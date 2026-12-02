@@ -1,3 +1,4 @@
+import {HERO_PROFILES} from './heroes.js';
 import {BALL_CATALOG,getBall} from './balls.js';
 
 // One real action contract per legal T1 profile. Numbers here drive both the
@@ -54,13 +55,187 @@ const definitions=[
   ['combo','천격 마무리','combo-finish','독립 직접타 연계 뒤 결정타','한 번의 발사형 마무리','연계 만료와 긴 회복',{},'heaven-finisher'],
 ];
 
+// Hero actions own their clocks in sim/heroes.js. This is a safety timeout,
+// not a promise that every action lasts six seconds or that a damage ledger expires.
+export const HERO_AWAKENING_META=Object.freeze(Object.fromEntries([
+  [
+    "fuse_bomber",
+    "다음 폭탄 묶음을 발사할 때",
+    "작은 두 폭탄 대신 주인도 맞는 대형 폭탄 한 개를 굴립니다.",
+    "도화선 1.90초 후 단발 폭발"
+  ],
+  [
+    "spark_alchemist",
+    "다음 점화 가루를 설치할 때",
+    "한 원형 연소진의 중심과 외곽을 차례로 점화합니다.",
+    "점화 준비 뒤 중심·외곽 0.25초 간격"
+  ],
+  [
+    "ember_pact",
+    "체력이 최대체력의 35% 이하가 될 때",
+    "추가 체력 비용 없이 계약을 바꾸고 마지막에 전방 충격파를 냅니다.",
+    "계약 2.00초 뒤 단발 충격파"
+  ],
+  [
+    "tai_chi",
+    "흐름 180을 모은 뒤 다음 손바닥 공격 때",
+    "저장한 주충격의 반대 방향으로 큰 반원 되치기를 하고 흐름을 모두 씁니다.",
+    "손바닥 예고 0.30초 후 단발"
+  ],
+  [
+    "bubble_crafter",
+    "다음 거품을 만들 수 있을 때",
+    "기존 한 거품을 내구도 1.6배인 왕거품으로 바꾸고 한 번 터뜨립니다.",
+    "최대 1.80초·파괴되면 조기 종료"
+  ],
+  [
+    "iceberg_sculptor",
+    "다음 얼음을 만들 수 있을 때",
+    "얼음 하나를 실제로 길쭉한 빙하선으로 바꾸고 강타 뒤 없앱니다.",
+    "최대 2.80초·첫 강타 뒤 종료"
+  ],
+  [
+    "magnet_lord",
+    "다음 극성장을 켤 때",
+    "지원하는 금속 궤도를 한 번 반전하고 자기 금속탄을 회수합니다.",
+    "0.40초 경고 후 1회 반전·장 최대 1.00초"
+  ],
+  [
+    "photon_disc",
+    "원반이 없는 상태에서 다음 투척 때",
+    "두 벽점을 미리 표시하고 그 경로를 거쳐 강한 귀환을 합니다.",
+    "경로 경고 0.30초·이후 비행 최대 2.50초"
+  ],
+  [
+    "volt_yoyo",
+    "다음 요요 왕복을 시작할 때",
+    "한 번의 회수 마지막 구간에서만 줄에도 좁은 전기 판정이 생깁니다.",
+    "왕복 최대 1.20초·줄 판정 마지막 0.35초"
+  ],
+  [
+    "sand_regent",
+    "모래 3칸을 가진 채 손 공격을 마칠 때",
+    "모래 세 칸을 모두 써서 넓은 두 시각적 손을 한 판정으로 닫습니다.",
+    "손을 닫기 전 0.50초 예고"
+  ],
+  [
+    "scrap_mech",
+    "장갑 세 조각이 분리되고 체력이 30% 이하일 때",
+    "두 공격 파츠를 전방 드릴로 합친 뒤 영구히 접습니다. 체력을 회복하지 않습니다.",
+    "드릴 1.80초 뒤 영구 접힘"
+  ],
+  [
+    "domino_builder",
+    "다음 세 칸 도미노 공격을 시작할 때",
+    "세 칸 순서는 유지하고 마지막 칸을 넓은 부채꼴 왕도미노로 바꿉니다.",
+    "최초 예고 0.40초·칸 사이 약 0.18초"
+  ],
+  [
+    "symbiote",
+    "다음 촉수 공격 때 두 촉수가 모두 살아 있으면",
+    "두 촉수를 크게 펼친 뒤 좁게 모아 한 번 때리고 이후 재생이 느려집니다.",
+    "0.50초 예고 후 단발·이후 재생 2.50초"
+  ],
+  [
+    "gulper",
+    "포만 두 칸을 가진 채 다음 뱉기를 할 때",
+    "포만을 모두 쓰고 한 개의 넓은 왕꿀꺽포를 뱉습니다.",
+    "기본 뱉기 예고 0.30초 후 단일 탄"
+  ],
+  [
+    "burrower",
+    "다음 잠행을 시작할 때",
+    "출발점과 고정된 도착점에서 차례로 충격을 냅니다.",
+    "잠행 전 0.35초 예고·이동 최대 0.55초"
+  ],
+  [
+    "flash_draw",
+    "다음 발도 경로를 준비할 때",
+    "거리와 속력 상한 안에서 최대 두 번 벽에 반사하는 세 구간을 미리 보여줍니다.",
+    "경로 예고 0.45초·질주 최대 0.35초"
+  ],
+  [
+    "duel_guard",
+    "허용된 근접 공격을 실제로 패링했을 때",
+    "성공 패링의 반격권을 한 번의 강한 좁은 찌르기로 바꿉니다.",
+    "성공 패링 다음 틱의 단발 찌르기"
+  ],
+  [
+    "crescent_reaper",
+    "다음 낫 휘두르기를 시작할 때",
+    "낫 끝을 두껍게 바꾸고 한 상대에게 한 번 강하게 걸어 당깁니다.",
+    "휘두르기 최대 1.20초·대상당 1회"
+  ],
+  [
+    "infinity_adept",
+    "공간막의 에너지 세 칸을 실제로 모두 썼을 때",
+    "방어가 끝난 뒤 경계를 압축해 좁은 전방 공간포를 냅니다.",
+    "소진 후 0.30초 경고 뒤 단발"
+  ],
+  [
+    "chronarch",
+    "다음 시간장을 만들 때",
+    "기존 시간장 하나의 정지를 늘리고 종료 파동을 강화합니다.",
+    "0.50초 경고·운동 정지 0.25초"
+  ],
+  [
+    "room_surgeon",
+    "다음 위치 교환이 합법적으로 성공했을 때",
+    "출입 두 지점을 잇는 좁은 공간선을 예고한 뒤 한 번 벱니다.",
+    "구역 기본 예고 0.45초·교환 뒤 선 예고 0.25초"
+  ],
+  [
+    "trickster",
+    "다음 스프링 장난감을 설치할 때",
+    "같은 장난감이 적을 튕긴 뒤 모루 대신 넓은 고무망치로 바뀝니다.",
+    "덫 대기 최대 2.50초·낙하 기본 예고 0.45초"
+  ],
+  [
+    "turret_engineer",
+    "같은 포탑이 살아서 2단계에 오른 뒤 다음 사격 때",
+    "기존 포탑을 충전해 단일 대포를 쏘고 냉각합니다.",
+    "과충전 0.60초·추가 냉각 1.00초"
+  ],
+  [
+    "thread_puppet",
+    "살아 있는 인형을 실제로 회수했을 때",
+    "기존 인형 하나를 주인 앞의 큰 팔로 교체해 한 번 때립니다.",
+    "팔 유지 1.80초·처음 0.50초 경고"
+  ],
+  [
+    "one_punch",
+    "다음 주먹의 긴 충전을 마쳤을 때",
+    "예고 방향의 실제 주먹 범위와 넉백을 키운 진심 한 방을 냅니다.",
+    "충전 3.80초·마지막 예고 0.45초·후딜 1.00초"
+  ],
+  [
+    "cue_master",
+    "다음 합법 큐볼 샷을 추진할 때",
+    "한 큐볼의 세 벽점 경로를 미리 보여준 뒤 제한된 고속 샷을 칩니다.",
+    "경로 경고 0.30초·기존 큐볼의 남은 수명 안에서 진행"
+  ],
+  [
+    "wall_runner",
+    "다음 벽타기를 마치고 도약 경로를 준비할 때",
+    "벽에서 내부 지점으로 갔다가 짧게 꺾는 삼각 경로를 표시하고 실행합니다.",
+    "벽타기 0.70초·경로 예고 0.25초·도약 최대 0.40초"
+  ],
+  [
+    "balloon_brawler",
+    "다음 부풀기를 시작할 때",
+    "반지름 1.4배까지 부푼 뒤 강하게 분사하고 작은 몸으로 회복합니다.",
+    "팽창 예고 0.50초·분사 0.40초·작은 몸 회복 0.60초"
+  ]
+].map(([id,condition,effect,actionTiming])=>[id,Object.freeze({trigger:'발전 2단계·준비 0.30초 후, '+condition,effect,actionTiming,activationTimeoutTicks:360,budgetLifetime:'match'})])));
+for(const p of HERO_PROFILES){const m=HERO_AWAKENING_META[p.id];definitions.push([p.id,p.awakeningName,p.id,m.trigger,m.effect,p.weakness,{},'hero']);}
 export const AWAKENINGS=Object.freeze(Object.fromEntries(definitions.map(([profileId,name,kinds,trigger,effect,weakness,modifiers,special])=>[profileId,Object.freeze({
   id:'mythic-'+profileId,profileId,name,trigger,effect,weakness,actionKinds:Object.freeze(kinds.split(',')),
-  telegraphTicks:['phoenix','rewind'].includes(profileId)?0:18,durationTicks:['ring','summoner','thermal','gravity'].includes(profileId)?150:profileId==='saw'?72:96,
+  ...(special==='hero'?{actionTiming:HERO_AWAKENING_META[profileId].actionTiming,activationTimeoutTicks:360,budgetLifetime:'match'}:{}),
+  telegraphTicks:['phoenix','rewind'].includes(profileId)?0:18,durationTicks:special==='hero'?360:['ring','summoner','thermal','gravity'].includes(profileId)?150:profileId==='saw'?72:96,
   recoveryTicks:['mace','greatsword','combo','reactor','saw'].includes(profileId)?72:36,
   maxTargetPower:2.75,maxTargetHpFraction:.30,
   modifiers:Object.freeze(modifiers),special,vfx:'mythic-'+special,sfx:['mace','titan','greatsword','combo'].includes(profileId)?'heavy':'awakening',
-  description:effect+' · '+trigger+' · 경기당 1회 / '+((['ring','summoner','thermal','gravity'].includes(profileId)?150:profileId==='saw'?72:96)/60).toFixed(1)+'초 이하',
+  description:special==='hero'?effect+' · '+trigger+' · 경기당 1회 · '+HERO_AWAKENING_META[profileId].actionTiming:effect+' · '+trigger+' · 경기당 1회 / '+((['ring','summoner','thermal','gravity'].includes(profileId)?150:profileId==='saw'?72:96)/60).toFixed(1)+'초 이하',
 })])));
 export const AWAKENING_PROFILE_IDS=Object.freeze([...new Set(BALL_CATALOG.filter(b=>b.tier===1).map(b=>b.classId))]);
 export function awakeningFor(build){
@@ -69,6 +244,6 @@ export function awakeningFor(build){
 }
 export function validateAwakenings(){
   const ids=Object.keys(AWAKENINGS);
-  if(ids.length!==49||AWAKENING_PROFILE_IDS.length!==49||ids.some(id=>!AWAKENING_PROFILE_IDS.includes(id)))throw new Error('T1 각성 카탈로그가 합법 49개 프로필과 일치하지 않습니다.');
+  if(ids.length!==77||AWAKENING_PROFILE_IDS.length!==77||ids.some(id=>!AWAKENING_PROFILE_IDS.includes(id)))throw new Error('T1 각성 카탈로그가 합법 77개 프로필과 일치하지 않습니다.');
   return {profiles:ids.length,basic:!ids.includes('basic')};
 }

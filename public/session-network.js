@@ -1,3 +1,7 @@
+import {PROTOCOL_VERSION} from './packages/protocol/index.js';
+import {CONTENT_VERSION} from './packages/content/balls.js';
+import {RULESET_VERSION} from './packages/sim/index.js';
+
 const STORAGE_KEY = "ds-ball-forge-session-v1";
 const terminalMessages = {
   4001: "다른 창에서 이 참가 정보로 접속했습니다.",
@@ -47,7 +51,8 @@ export class GameConnection {
       return Promise.reject(new Error("서버에 다시 연결한 뒤 시도해 주세요."));
     }
     const commandId = requestId();
-    const payload = { ...fields, type, commandId };
+    const payload = { ...fields, type, commandId, version:PROTOCOL_VERSION };
+    if(handshake)Object.assign(payload,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
     if (!handshake) payload.runId = this.runId;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -92,13 +97,20 @@ export class GameConnection {
           this.requests.delete(msg.commandId);
           if (msg.ok) entry.resolve(msg.data || {});
           else {
-            if (entry.handshake && args.mode === "resume") {
+            if (entry.handshake && args.mode === "resume" && msg.code!=='VERSION_MISMATCH') {
               remember(null);
               this.identity = null;
             }
-            entry.reject(new Error(typeof msg.error === "string" ? msg.error : "요청을 처리할 수 없습니다."));
+            const error=new Error(msg.code==='VERSION_MISMATCH'?'새로고침이 필요해요. 새로고침한 뒤 다시 참가해 주세요.':typeof msg.error === "string" ? msg.error : "요청을 처리할 수 없습니다.");error.code=msg.code;entry.reject(error);
           }
         } else {
+          if(['state','battle'].includes(msg.type)){
+            const stamp=msg.type==='state'?msg.room:msg;
+            if(Number.isFinite(stamp.stateSeq)&&stamp.stateSeq<=(this.stateSeq??-1))return;
+            if(Number.isFinite(stamp.runGeneration)&&stamp.runGeneration<(this.runGeneration??-1))return;
+            if(Number.isFinite(stamp.stateSeq))this.stateSeq=stamp.stateSeq;
+            if(Number.isFinite(stamp.runGeneration))this.runGeneration=stamp.runGeneration;
+          }
           if (msg.type === "state") this.runId = msg.room.runId;
           this.handlers.message(msg);
         }
@@ -138,13 +150,14 @@ export class GameConnection {
 
   retry() {
     if (this.closed) return;
-    this.handlers.status("연결을 복원하고 있습니다. 전투는 서버에서 계속 진행됩니다.");
+    this.handlers.status("다시 연결하고 있어요 · 잠시 기다려 주세요");
     const delay = Math.min(8000, 500 * 2 ** this.retries++);
     clearTimeout(this.retryTimer);
     this.retryTimer = setTimeout(async () => {
       try { await this.open({ mode: "resume" }, true); }
       catch (error) {
         if (this.closed) return;
+        if(error.code==='VERSION_MISMATCH'){this.end(false);this.handlers.terminal(error.message);return;}
         if (this.identity) this.retry();
         else {
           this.end(true);

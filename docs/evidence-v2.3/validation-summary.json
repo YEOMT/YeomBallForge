@@ -1,0 +1,191 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "tests": {
+    "status": "PASS",
+    "count": 484
+  },
+  "scope": {
+    "local": "One Windows i5-1340P development PC, loopback shared server/client process; no AWS capacity claim",
+    "load": "Three alternating serial before/after runs, same legal roster/traits/seed and verified left/right scene signature; each about six seconds real clock. Separate new-hero roster has no v2.2 equivalent. Fast-forward completion and rumble are excluded from real-time ranking metrics.",
+    "soak": "Final 15-minute wall-clock run without parallel project CPU tests; earlier two concurrent attempts timed out and are preserved.",
+    "memory": "Heap/RSS are sampled retained memory/peak observations, not exact allocated bytes. V8 allocation profiling NOT RUN.",
+    "profile": "Node Inspector 500us function self-time and component instrumentation; sampling overhead and whole-match duration affect cumulative totals."
+  },
+  "comparison": {
+    "tickP95": {
+      "before": [
+        1.62,
+        1.73,
+        1.65
+      ],
+      "after": [
+        2.14,
+        1.46,
+        1.56
+      ],
+      "beforeMedian": 1.65,
+      "afterMedian": 1.56,
+      "ratio": 0.9454545454545455,
+      "hero": 2.38
+    },
+    "ackP95": {
+      "before": [
+        137.73,
+        120.33,
+        145.6
+      ],
+      "after": [
+        172.52,
+        126.39,
+        143.81
+      ],
+      "beforeMedian": 137.73,
+      "afterMedian": 143.81,
+      "ratio": 1.0441443403760982,
+      "hero": 160.77
+    },
+    "cpu": {
+      "before": [
+        73.38,
+        64.59,
+        62.83
+      ],
+      "after": [
+        70.52,
+        61.81,
+        64.38
+      ],
+      "beforeMedian": 64.59,
+      "afterMedian": 64.38,
+      "ratio": 0.996748722712494,
+      "hero": 67.08
+    },
+    "heapPeak": {
+      "before": [
+        42.18,
+        43.35,
+        41.35
+      ],
+      "after": [
+        45.36,
+        45.01,
+        47.91
+      ],
+      "beforeMedian": 42.18,
+      "afterMedian": 45.36,
+      "ratio": 1.0753911806543386,
+      "hero": 48.12
+    },
+    "rssPeak": {
+      "before": [
+        147.58,
+        146.19,
+        152.05
+      ],
+      "after": [
+        152.84,
+        149.26,
+        158.9
+      ],
+      "beforeMedian": 147.58,
+      "afterMedian": 152.84,
+      "ratio": 1.0356416858652933,
+      "hero": 155.71
+    },
+    "maxPacket": {
+      "before": [
+        17677,
+        17683,
+        17797
+      ],
+      "after": [
+        17043,
+        18052,
+        18112
+      ],
+      "beforeMedian": 17683,
+      "afterMedian": 18052,
+      "ratio": 1.0208674998586214,
+      "hero": 16449
+    },
+    "recordedFrame": {
+      "before": [
+        2605,
+        2605,
+        2605
+      ],
+      "after": [
+        3106,
+        3106,
+        3106
+      ],
+      "beforeMedian": 2605,
+      "afterMedian": 3106,
+      "ratio": 1.1923224568138195,
+      "hero": 3952
+    },
+    "archive": {
+      "before": [
+        763103,
+        763526,
+        763668
+      ],
+      "after": [
+        800644,
+        800417,
+        800513
+      ],
+      "beforeMedian": 763526,
+      "afterMedian": 800513,
+      "ratio": 1.048442358217009,
+      "hero": 999646
+    }
+  },
+  "loadTickBelow4ms": true,
+  "soak": {
+    "status": "PASS",
+    "wallMs": 900745.6797999999,
+    "matches": 386,
+    "maxActive": 15,
+    "reconnects": 14,
+    "replays": 38,
+    "pauses": 1,
+    "privacy": 0,
+    "rematch": true,
+    "tick": {
+      "p95": 2.894099999917671,
+      "max": 64.9261000000406
+    },
+    "ack": {
+      "p50": 66.07589999999618,
+      "p95": 194.84139999991748,
+      "max": 477.8944999999949
+    },
+    "heapPeak": 170.37480926513672,
+    "rssPeak": 387.453125,
+    "archivePeak": 3052011
+  },
+  "rumble": {
+    "status": "PASS",
+    "scenes": 39,
+    "totalRuns": 78,
+    "neverAdmitted": [],
+    "peakFields": 30,
+    "peakProjectiles": 90,
+    "peakProxies": 120,
+    "peakAuthorityEvents": 124,
+    "peakFrameBytes": 122804,
+    "maxControl": 9
+  }
+}

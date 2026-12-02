@@ -1,0 +1,278 @@
+{
+  "scope": "Real wall-clock local 31 sockets with assigned legal combat builds, shared server/client process. Server and simulation source fingerprint excludes browser-only public files. Not natural classroom or AWS. Concurrent development checks may affect timing; use the separate quiet serial load comparison.",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 35,
+    "sha256": "bb3815e9ad5bb73461530e80db922760068d03bc144e79a2f842162cd4c07054"
+  },
+  "durationRequestedMs": 900000,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.570236206054688
+  },
+  "audit": {
+    "privacy": 0,
+    "reconnects": 0,
+    "replays": 0,
+    "pauses": 0,
+    "commands": 820,
+    "maxPacket": 30176,
+    "closed": [
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      }
+    ]
+  },
+  "samples": [
+    {
+      "wallMs": 613.8768,
+      "logicalMs": 894,
+      "active": 15,
+      "completed": 0,
+      "records": 0,
+      "archiveBytes": 0,
+      "heapMiB": 25.395164489746094,
+      "rssMiB": 113.08984375
+    },
+    {
+      "wallMs": 30136.8626,
+      "logicalMs": 30313,
+      "active": 15,
+      "completed": 0,
+      "records": 0,
+      "archiveBytes": 0,
+      "heapMiB": 75.20235443115234,
+      "rssMiB": 229.875
+    }
+  ],
+  "errors": [
+    "Error: ack timeout: answer; socketState=1; lastClose=null\n    at command (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.3/tools/soak-v23.mjs:18:568)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at listOnTimeout (node:internal/timers:644:9)\n    at process.processTimers (node:internal/timers:618:7)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.3/tools/soak-v23.mjs:34:29\n    at async Promise.all (index 0)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.3/tools/soak-v23.mjs:31:5"
+  ],
+  "roster": [
+    "fuse_bomber",
+    "spark_alchemist",
+    "ember_pact",
+    "tai_chi",
+    "bubble_crafter",
+    "iceberg_sculptor",
+    "magnet_lord",
+    "photon_disc",
+    "volt_yoyo",
+    "sand_regent",
+    "scrap_mech",
+    "domino_builder",
+    "symbiote",
+    "gulper",
+    "burrower",
+    "flash_draw",
+    "duel_guard",
+    "crescent_reaper",
+    "infinity_adept",
+    "chronarch",
+    "room_surgeon",
+    "trickster",
+    "turret_engineer",
+    "thread_puppet",
+    "one_punch",
+    "cue_master",
+    "wall_runner",
+    "balloon_brawler",
+    "mace",
+    "star"
+  ],
+  "commandFailure": {
+    "type": "answer",
+    "commandId": "fd67b261-7115-483c-94f4-7c27c75cd19b",
+    "elapsedMs": 3515.859400000001,
+    "serverAccepted": true,
+    "serverBuffered": 145335,
+    "clientBuffered": 0,
+    "clientState": 1,
+    "lastAck": {
+      "commandId": "9e4cc70b-addc-4b53-b23f-82fd5dcc6c55",
+      "ok": true,
+      "at": 31193.1571
+    },
+    "eventLoopMaxMs": 1213.202431,
+    "logicalMs": 35622,
+    "completed": 13
+  },
+  "status": "FAIL",
+  "observedWallMs": 35361.4565,
+  "ackObserved": {
+    "n": 820,
+    "p95": 1750.6519000000008,
+    "max": 1853.4796999999999
+  },
+  "eventLoopObserved": {
+    "p95": 93.716479,
+    "max": 1213.202431
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 35,
+    "sha256": "bb3815e9ad5bb73461530e80db922760068d03bc144e79a2f842162cd4c07054"
+  },
+  "sourceStable": true
+}

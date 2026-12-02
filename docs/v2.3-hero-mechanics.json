@@ -1,0 +1,499 @@
+{
+  "version": "2.3.0",
+  "evidenceScope": "Code-derived mechanics, with prepared boundary fixtures distinguished from natural balance measurements.",
+  "source": [
+    "packages/content/heroes.js",
+    "packages/sim/heroes.js",
+    "packages/sim/hero-contracts.js",
+    "packages/sim/arena.js"
+  ],
+  "tests": {
+    "combatSuite": "docs/evidence-v2.3/combat-tests.txt",
+    "tests": 355,
+    "pass": 355,
+    "preparedT1": "28 legal T1 fixtures activate once; this is not a natural activation-rate claim",
+    "traits": "84 T10 class/trait cases plus 5 exclusion boundaries",
+    "budgets": "11 actual body/part/chain/creator/awakened-reflector/action/creation boundary cases",
+    "newPreparedBoundaries": [
+      "T1 inner/outer ignition15ticks",
+      "supported tether cut / unsupported pass",
+      "finite boundary force reversal",
+      "fixed path no retarget",
+      "one gulp per opening / retained food",
+      "T1 disc/cue18tick stationary route warning",
+      "burst independent ordinary-body cooldown",
+      "balloon180tick cycle",
+      "promotion of an existing normal cue preserves a single1.8A awakening-shot cap",
+      "normal hits cannot bypass hero-specific resource/HP/healthy-part conditions",
+      "28 unique metadata effects and action timings separate from 360-tick active timeout",
+      "56 natural legal T1 matches require every hero start to own a frozen custom ledger",
+      "already awakened or budget-exhausted reflectors cannot cap or debit an inherited HERO attack",
+      "creation and action hooks preserve original HERO awakening identity",
+      "natural seed21 T5 reactor/gulper: two actual captures and fed hits reach stage1",
+      "spark real ignition: two/four distinct positive body-hit roots unlock stages1/2 and then its own T1; zero/self/derived/parts excluded; two targets count once",
+      "natural seed101 legal T1 spark/decoy evolves after real enemy ignitions without priming",
+      "domino, room and trickster grow only after all required positive body-hit conditions",
+      "disc and puppet require positive body hit then real return using the same object root; disc hit must follow a bounce",
+      "yoyo counts applied primary head hits and does not receive extra return growth"
+    ],
+    "growthAudit": "docs/evidence-v2.3/hero-growth-audit.json"
+  },
+  "sharedAwakening": "A is frozen on activation; each root/defender owner sums body+parts up to min(2.75A,30% initial maxHP). Chains inherit both roots. Overkill spends actual HP only. Generic v2.2 action/hit/object activation is excluded for hero profiles and inherited hero-budget reflections; damage ownership still changes on reflection while awakening identity stays with its causal root.",
+  "profiles": [
+    {
+      "id": "fuse_bomber",
+      "base": "12틱 무장·18틱 간격의 두 굴림 폭탄, 각 96틱 도화선·주인 절반 피해",
+      "stage1": "벽 반사한 폭탄의 폭발 반경 ×1.10",
+      "stage2": "실제 반사 후 폭발의 밀기 ×1.20",
+      "awakening": "1개 큰 폭탄으로 교체: 114틱 도화선, 4R, 1.6A",
+      "limits": "2 투사체; 폭발 최대3공; 기본 묶음1.1A; root당 연쇄2개/깊이2",
+      "geometryBudget": {
+        "projectiles": 2,
+        "fields": 0,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "spark_alchemist",
+      "base": "가루 구역과 36틱 뒤 좁은 점화 탄; 실제 가루 접촉만 점화",
+      "stage1": "고정각 부채꼴 가루",
+      "stage2": "점화 직전15틱 질량별 약한 안쪽 힘",
+      "awakening": "원형 구역 하나의 안쪽→15틱 뒤 바깥쪽 순차 발화, 타깃당1회",
+      "limits": "1 필드+1 투사체; 기본1A/각성1.7A; 최대3공",
+      "geometryBudget": {
+        "projectiles": 1,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "heroAfterHit: positive primary hero-powder body hit from an ignited owner field; distinct root once. At2/4 hits stage1/2, then next approved field consumes T1."
+    },
+    {
+      "id": "ember_pact",
+      "base": "비치명4% 체력 비용으로90틱 실제 두 뿔을 펴고36틱 접음",
+      "stage1": "뿔 좌우 각도 .4→.55",
+      "stage2": "첫 유효 타격에45 역방향 충격",
+      "awakening": "HP35% 이하: 비용 없는120틱 계약 교체·마지막1.3A 전방파",
+      "limits": "총 비용12%; 두 뿔 공유36틱 적중 간격; 2 프록시",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 2
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "tai_chi",
+      "base": "정면 피해12% 방어와 강한 넉백45% 저장을 별도로 처리",
+      "stage1": "부채꼴 확장과 타격 옆힘35",
+      "stage2": "손바닥 후 반대 충격45",
+      "awakening": "가득 찬 흐름을 실제 저장 주충격 반대 방향으로1.4A·유한 밀기",
+      "limits": "흐름180 상한;24틱 방어간격; DOT/뒤쪽은 저장하지 않음",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "bubble_crafter",
+      "base": "8% HP 거품이 느리게 밀고 파괴/108틱 만료에.7A 단발 물결",
+      "stage1": "거품 질량1→1.3",
+      "stage2": "물결 시 주인에게 실제 역방향 충격50",
+      "awakening": "동일 거품 내구도×1.6; 파괴/만료 동일 종결",
+      "limits": "필드1; 반경1.8R(27.3상한); 밀기 재적용36틱; 부품HP",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "iceberg_sculptor",
+      "base": "12% HP·질량1.5 이동 얼음을 양쪽이 밀 수 있고 속력90 초과 때만 피해",
+      "stage1": "벽 반사 방향에.09rad 홈 보정",
+      "stage2": "벽에서 감속 .90→.99",
+      "awakening": "48길이/10반경 실제 캡슐 빙하선, 강타1.8A 후 삭제",
+      "limits": "고체1;168틱수명; 타깃36틱 간격; 환경 추진은 특성 주 공격 아님",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "magnet_lord",
+      "base": "metal 허용 탄의 속력/소유권을 유지한 제한 굴절과 18틱 충전 금속탄",
+      "stage1": "장 전반 인력/후반 척력 실제 방향 전환",
+      "stage2": "후반 전환 때 자기 금속탄만 최대15%·속력300까지 가속",
+      "awakening": "24틱 경고 후 한 번 반전, 자기 금속탄 반환",
+      "limits": "필드1+탄1; 탄 전체25도; 지원 ring/mace/trinity/saw 궤도12도; 틱당3대상",
+      "geometryBudget": {
+        "projectiles": 1,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "photon_disc",
+      "base": "원반 하나가 최대2 벽반사 후 귀환; 왕복 같은 상대2회",
+      "stage1": "첫 벽 반사에서 한 번 최대10도 보정",
+      "stage2": "귀환 방향에 넓은 호 편향",
+      "awakening": "두 고정 벽점을 18틱 정지 경고로 먼저 표시한 뒤 비행·귀환",
+      "limits": "탄1;150틱수명; 기본root1.2A/각성1.7A; 실제회수만 준비단축",
+      "geometryBudget": {
+        "projectiles": 1,
+        "fields": 0,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "heroAfterHit sets bouncedHit only after positive hero-disc body damage with an already-recorded wall bounce. Actual owner return uses the original object root; no return, zero damage or hit-before-bounce gives no growth."
+    },
+    {
+      "id": "volt_yoyo",
+      "base": "48틱 뻗기와30틱 회수, 기본 줄 무피해",
+      "stage1": "회수30→24틱",
+      "stage2": "회수 각도를 한 번의 넓은 호로 변화",
+      "awakening": "회수 마지막21틱에만 실제 좁은 줄 캡슐 활성",
+      "limits": "최대길이65; 머리2타/대상/왕복; 줄은 리듬 스택 제외; 프록시2",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 2
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "heroAfterHit grows only from positive primary head damage using the frozen root/contact ordinal. Returning and reactive T1 line damage add no growth."
+    },
+    {
+      "id": "sand_regent",
+      "base": "모래3칸을 정면35%방어1칸과1.1A손2칸이 공유",
+      "stage1": "손 부채꼴 폭 .60→.66",
+      "stage2": "적중 뒤 옆힘35",
+      "awakening": "3칸 전부를30틱 경고 후1.6A 단일 손에 사용",
+      "limits": "자원3; 회복90틱; 1 손프록시; 무자원 공격 취소",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "scrap_mech",
+      "base": "누적 직접 HP손실10%마다 장갑이 벗겨져 실제 궤도 무기로 전환",
+      "stage1": "첫 장갑 분리 때 공격 궤도 파츠",
+      "stage2": "세 번째 장갑 분리, 공격 파츠2개/방어0",
+      "awakening": "HP30% 이하108틱 전방 드릴, 종료 뒤 영구 접힘",
+      "limits": "방어9→6→3→0%; 프록시2·공유36틱 간격; HP복구 없음",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 2
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "domino_builder",
+      "base": "24틱 최초 경고 후11틱 간격으로 한 위치씩 활성화",
+      "stage1": "두 번째 칸 밀기90→135",
+      "stage2": "세 번째 칸을 .65rad 실제 부채꼴로 변경",
+      "awakening": "같은3칸 중 마지막 .85rad 넓은 부채꼴1.1A",
+      "limits": "필드1 상태전환;3개경로미리보기; 동일root2타·기본1.2A/각성1.7A",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "Two positive body hits on the same target in one object sequence; count is advanced after damage application. Intercepted/zero first or second fall cannot satisfy the combo."
+    },
+    {
+      "id": "symbiote",
+      "base": "끝 원+몸통 캡슐이 각자 실제7% HP 부품에 연결되어 절단/재생",
+      "stage1": "촉수길이48→52.8",
+      "stage2": "첫 촉수 당김 뒤 반대 촉수 옆 타격",
+      "awakening": "살아 있는 두 촉수를 펼친30틱경고 후 좁은1.6A 모으기",
+      "limits": "4 프록시; 부품손상은본체HP/킬아님; 재생120틱·각성뒤150틱",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 4
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "gulper",
+      "base": "27틱 입당 작은 일반 탄1개 섭취;1칸이면 보관,2칸/240틱 뒤 뱉기 마지막 뱉기 예고 시작에만 상대의 짧은 예상 위치를 골라 방향을 고정하며 예고 뒤 추적하지 않음.",
+      "stage1": "입 허용각 .6→.8",
+      "stage2": "뱉기 반동45→85",
+      "awakening": "최대포만2칸을 승인된 단일1.7A 큰 탄으로 소비",
+      "limits": "포만2; 칸당r+8%/질량+10%/속력-4%; 슬롯미승인시자원/각성유지",
+      "geometryBudget": {
+        "projectiles": 1,
+        "fields": 0,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "burrower",
+      "base": "21틱 경고 뒤 고정 단일예측 목적지까지 최장33틱·165거리 실제 이동",
+      "stage1": "출현 적중에 옆힘35·밀기 증가",
+      "stage2": "도중 최대20도 한 번 보정하고 경로 갱신",
+      "awakening": "출발.65A와도착.95A 순차 충격",
+      "limits": "고체통과금지;지하신규표적/접촉제외·DOT/시간/예약범위피해유지",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "flash_draw",
+      "base": "27틱 경로경고와21틱 고정 질주·39틱 칼회복",
+      "stage1": "진행방향과좌/우1후보 중 고정 선택",
+      "stage2": "종료시 짧은 역방향 .25A 검끝",
+      "awakening": "속력/거리예산 내 최대2벽반사·3구간 경로를 먼저 표시",
+      "limits": "1 sweep프록시; 기본1.55A/각성1.8A root상한; 후딜평범한몸체유지",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "duel_guard",
+      "base": "13틱 정면70도 근접 패링; 성공1.2A/실패.65A 좁은찌르기",
+      "stage1": "찌르기 길이50→55",
+      "stage2": "성공 뒤 옆 충격55",
+      "awakening": "성공패링 후 단발1.7A 반격",
+      "limits": "허용직접근접만45%방어; 반격재귀제외; 실패/성공뒤30틱노출",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 2
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "crescent_reaper",
+      "base": "낫 끝만72틱 휩쓸고9틱 약한 당김·24틱 휴지",
+      "stage1": "원호 범위15도 확장",
+      "stage2": "당김 끝의 방향성 해제 충격30",
+      "awakening": "같은 한 끝프록시를 두껍게 바꾼1.6A 단발",
+      "limits": "손잡이무피해; 끝1프록시·타깃72틱재적중; 즉사없음",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "infinity_adept",
+      "base": "3칸 경계에 새로 진입한공/허용탄만 감속;48틱뒤 .7A 전방파",
+      "stage1": "경계12거리 안의 실제 인력/척력 힘을30틱에 전환",
+      "stage2": "기본 반발파 .7→1.0A",
+      "awakening": "장 완전소모 뒤18틱 경고한1.6A 전방포",
+      "limits": "필드1·에너지3·60틱; 막 안 기존공격/빔/DOT무효화안함; 마지막18틱 단발조준",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "chronarch",
+      "base": "30틱 고정영역 경고 후 최대2공/2탄9틱 운동정지·12틱 바늘충전",
+      "stage1": "생성전에만 상대의 .25초 앞 위치 예측",
+      "stage2": "종료 시 .4A 바깥파동",
+      "awakening": "같은 장의 정지15틱·종료1A",
+      "limits": "필드1+탄1;180틱창총제어18틱·재면역120틱; DOT/도화선/수명진행",
+      "geometryBudget": {
+        "projectiles": 1,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "room_surgeon",
+      "base": "27틱 구역경고 후 합법 두좌표만원자교환,9틱뒤고정55선베기",
+      "stage1": "교환 뒤 이동각을 최대15도 한 번 보정",
+      "stage2": "적공이구역밖이면 허용일반탄1개를 대안교환",
+      "awakening": "합법출입두지점을잇는 실제캡슐선을15틱후1.5A",
+      "limits": "필드1;벽/겹침제한·유한후보·seed/tick중재; 소유권/HP불변·보간리셋",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "Positive body cut damage on an object that completed a legal swap; swap alone or a part-intercepted cut cannot grow."
+    },
+    {
+      "id": "trickster",
+      "base": "스프링.35A와고정예상점27틱경고후모루.85A로 상태전환",
+      "stage1": "스프링 밀기방향을벽쪽으로 선택",
+      "stage2": "모루뒤 주인 역충격65",
+      "awakening": "모루대신큰고무망치1.35A",
+      "limits": "필드1·root기본1.2A/각성1.7A; 스프링파생은축전미소비",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "Positive spring damage records the actual target; positive anvil damage to that same target completes the chain. Geometry-only contact or part damage cannot complete it."
+    },
+    {
+      "id": "turret_engineer",
+      "base": "15% HP 고정포탑이48틱마다12틱충전한.35A탄 발사",
+      "stage1": "동일포탑실제2탄적중 후 관통1회",
+      "stage2": "4적중 후 고정 포신각 .06rad 조절",
+      "awakening": "살아 있는2단계포탑의36틱과충전1.6A·60틱냉각",
+      "limits": "포탑1·탄2·300틱수명;파괴후120틱재설치·성장초기화·킬아님",
+      "geometryBudget": {
+        "projectiles": 2,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "thread_puppet",
+      "base": "12% HP 인형과65길이 실제절단가능실,회수후42틱재준비",
+      "stage1": "복귀속력180→220",
+      "stage2": "복귀호를한번그리며타깃당추가1회",
+      "awakening": "기존인형을108틱 전방팔로교체,30틱경고후1.5A",
+      "limits": "인형1·실캡슐1; 절단/파괴120틱공백;실피해없음·지원칼만절단",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ],
+      "growthEvidence": "Positive body damage marks the owner-created puppet; only its actual subsequent return grows, using its original object root."
+    },
+    {
+      "id": "one_punch",
+      "base": "228틱충전·27틱고정방향경고·1.8A/밀기240·60틱접힘",
+      "stage1": "주먹각 .30→.33·주인반동40→60",
+      "stage2": "끝지점12반경 .2A의 짧은충격",
+      "awakening": "88거리·2.2A·밀기285의진심펀치",
+      "limits": "1프록시;기본전체2A/각성2.2A;body.65유지;확정명중/처형없음",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "cue_master",
+      "base": "14% HP 큐볼을168틱마다추진,양쪽몸체/벽/고체와충돌",
+      "stage1": "벽감속 .90→.99",
+      "stage2": "다음 추진 때 딱1회최대15도조정",
+      "awakening": "세 고정 벽점의18틱 정지경고 뒤 속력330샷",
+      "limits": "지속고체1; 속력90이하피해0; 주인피해제외·반사불허·lastImpulseActor별도",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 1,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "wall_runner",
+      "base": "벽에닿은뒤42틱 벽따라가기·모서리1회·15틱예고후24틱도약",
+      "stage1": "착지옆충격45",
+      "stage2": "준비때내측각0/±15도중하나선택후고정",
+      "awakening": "벽→내부→짧은반대궤적의2고정선분예고및실행",
+      "limits": "외부객체0·sweep1; 전체경로타깃1회; 벽체류매틱축전금지·stability속력비용",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 1
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    },
+    {
+      "id": "balloon_brawler",
+      "base": "실제180틱 시작주기;48틱 공기/r1→1.25·약한탄성증가,2피격/만료뒤24틱분사. 준비 시작때적방향을고정하고일반몸체쿨다운과분리한첫1회접촉root",
+      "stage1": "분사12틱 전에최대10도만단발보정해남은예고에표시",
+      "stage2": "분사끝에역충격45",
+      "awakening": "30틱경고r1.4뒤1.6A분사·r.85로36틱회복",
+      "limits": "외부객체0;질량1.05·합성속력425cap;팽창/누설은특성스택아님",
+      "geometryBudget": {
+        "projectiles": 0,
+        "fields": 0,
+        "proxies": 0
+      },
+      "knownRemaining": [
+        "Natural activation rates and balance limitations are reported in docs/v2.3-balance.md; prepared fixtures do not establish competitive balance."
+      ]
+    }
+  ]
+}

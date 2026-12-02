@@ -4,3 +4,5 @@
 *.webp binary
 *.ttf binary
 public/assets/Barlow-LICENSE.txt -whitespace
+docs/evidence-v2.3/** linguist-generated=true
+docs/v2.3-content.json linguist-generated=true

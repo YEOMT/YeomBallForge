@@ -31,6 +31,11 @@ export const SOUND_RECIPES=Object.freeze({
   absorb:[[740,170,.17,'sine',.046],[1300,390,.11,'triangle',.016]],
   skill:[[340,120,.10,'triangle',.039],[870,460,.045,'sine',.017]],
   charge:[[180,480,.20,'sine',.022]],
+  pop:[[490,130,.065,'sine',.042],[1750,830,.035,'triangle',.011]],
+  time:[[1120,1115,.035,'sine',.016],[310,180,.16,'triangle',.014]],
+  space:[[150,85,.15,'sine',.032],[920,1420,.08,'sine',.015]],
+  part:[[680,190,.10,'noise',.018],[1800,720,.06,'triangle',.014]],
+  return:[[310,550,.065,'sine',.014]],
   evolution:[[440,660,.20,'sine',.025],[660,880,.15,'triangle',.013]],
   awakening:[[220,440,.28,'triangle',.034],[880,1320,.24,'sine',.026]],
   ko:[[180,35,.34,'triangle',.07],[610,90,.18,'sine',.038]],
@@ -53,10 +58,10 @@ function synth(owner,tone,gainScale,variation=1,music=false,onDone=()=>{}){
   source.onended=cleanup;nodes.add(node);peakNodes=Math.max(peakNodes,nodes.size);source.start(now);source.stop(now+duration+.012);return node;
 }
 function musicStep(){const owner=currentOwner(),s=owners.get(owner);if(!s?.options.music||hidden()||context?.state!=='running'||[...nodes].filter(n=>n.music).length>=2)return;const p=s.options,note=[130.81,164.81,196,164.81,146.83,174.61,220,174.61][musicNotes++%8];synth(owner,[note,note,.9,'sine',.035],p.volume*p.musicVolume,1,true);}
-export function soundCategory(e){if(e.type==='charge'||/^(charge|beamcharge|thermalcharge|snipercharge|salvocharge|punchcharge|great-charge)$/.test(e.kind))return 'charge';if(e.type==='shot')return e.summon?'summon-shot':'flight';if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';if(impactCategory(e)==='dot')return 'dot';if(/shard|prism|cardshot/.test(e.kind))return 'glass';if(/bloom|web-cross|seed/.test(e.kind))return 'organic';if(/collapse|gravity/.test(e.kind))return 'void';if(/punch|stretch/.test(e.kind))return 'rubber';if(/blaze|phoenixfire|reform/.test(e.kind))return 'flame';if(/echo|rewind/.test(e.kind))return 'echo';if(/curse/.test(e.kind))return 'mark';if(/sonic|^beat$/.test(e.kind))return 'sonic';return impactCategory(e);}
+export function soundCategory(e){if(e.type==='charge'||/charge$/.test(e.kind))return 'charge';if(e.type==='return-complete')return 'return';if(e.type==='part-break')return 'part';if(e.type==='control-start'||e.type==='control-end')return 'time';if(e.type==='swap')return 'space';if(e.kind==='hero-fist'||e.kind==='one_punch')return 'heavy';if(e.type==='shot')return e.summon?'summon-shot':'flight';if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';if(impactCategory(e)==='dot')return 'dot';if(/shard|prism|cardshot/.test(e.kind))return 'glass';if(/bloom|web-cross|seed/.test(e.kind))return 'organic';if(/collapse|gravity/.test(e.kind))return 'void';if(/punch|stretch/.test(e.kind))return 'rubber';if(/blaze|phoenixfire|reform|ember_pact/.test(e.kind))return 'flame';if(/echo|rewind/.test(e.kind))return 'echo';if(/curse/.test(e.kind))return 'mark';if(/sonic|^beat$/.test(e.kind))return 'sonic';return impactCategory(e);}
 export function playCombatSound(e,owner=currentOwner()){
-  const state=owners.get(owner),p=state?.options;if(owner!==currentOwner()||!p?.sound||hidden()||context?.state!=='running'||e.kind==='pressure'||!['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start'].includes(e.type))return;
-  if(e.type==='hit'&&!(e.damage>0))return;
+  const state=owners.get(owner),p=state?.options;if(owner!==currentOwner()||!p?.sound||hidden()||context?.state!=='running'||e.kind==='pressure'||!['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete'].includes(e.type))return;
+  if((e.type==='hit'||e.type==='part-hit')&&!(e.damage>0))return;
   const material=soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
   if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<(material==='slash'?40:65))return;

@@ -7,69 +7,78 @@ import {ELEMENTS} from './packages/content/classes.js';
 import {tierOf} from './packages/content/economy.js';
 import {compatibleTraits} from './packages/content/traits.js';
 import {openReplay,openComparison,openDemo,reserveLab} from './replay-lab.js';
+import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,rankChangeText} from './classroom-flow.js';
+import {fillIcons} from './icons.js';
 
 const btn=(action,label,value='',off=false,style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
-function patch(node,html){if(node._html!==html){node.innerHTML=html;node._html=html;}}
+function patch(node,html){if(node._html!==html){const opened=[...node.querySelectorAll('details')].map((d,i)=>d.open?i:-1),focus=document.activeElement?.closest('[data-action]'),action=focus?.dataset.action,value=focus?.dataset.value;node.innerHTML=html;node._html=html;for(const i of opened)if(i>=0&&node.querySelectorAll('details')[i])node.querySelectorAll('details')[i].open=true;if(action&&focus&&!focus.isConnected)[...node.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.value===value)?.focus({preventScroll:true});}}
 const snapshotBuild=slot=>({...slot,id:slot?.instanceId||'practice',name:'내 보관 공'});
+const deltaText=value=>Number.isFinite(value)?`${value>0?'+':''}${value}점`:'점수 기록 없음';
 export class RankingView{
   constructor(root,session){
-    this.root=root;this.s=session;this.tab=session.teacher?'live':'quiz';this.answer=null;this.receiptTimes=new Map();this.filters={name:'',path:'all',element:'all',action:''};
-    root.innerHTML='<section class="ranking-app"><div class="rank-overview" data-rank-overview></div><nav class="rank-tabs" aria-label="수업 활동" data-rank-tabs></nav><div class="rank-layout"><aside class="rank-inventory" data-rank-inventory></aside><main class="rank-main" data-rank-main></main><aside class="rank-standings" data-rank-standings></aside></div></section>';
+    this.root=root;this.s=session;this.tab=session.teacher?'live':'quiz';this.answer=null;this.protect=false;this.localSlot=null;this.allCandidates=false;this.receiptSeen=new Map();
+    root.innerHTML='<section class="ranking-app"><div class="rank-overview" data-rank-overview></div><nav class="rank-tabs" aria-label="수업 활동" data-rank-tabs></nav><div class="rank-layout"><aside class="rank-inventory" data-rank-inventory></aside><main class="rank-main" data-rank-main></main><aside class="rank-standings" data-rank-standings></aside></div><button class="sf-button rank-mobile-board" data-action="standings">학급 TOP 10 · 내 순위</button></section>';
     this.nodes=Object.fromEntries(['overview','tabs','inventory','main','standings'].map(k=>[k,root.querySelector(`[data-rank-${k}]`)]));
-    this.filterInput=e=>{const key=e.target.dataset.slotFilter;if(!key)return;this.filters[key]=e.target.value;this.renderInventory(this.selected(),this.s.room.phase==='ACTIVE'&&!this.s.room.paused);};
-    root.addEventListener('input',this.filterInput);root.addEventListener('change',this.filterInput);
+    this.change=e=>{if(e.target.matches('[data-forge-protect]')){this.protect=e.target.checked;this.update();}};root.addEventListener('change',this.change);
+    this.ack=new ForegroundReceipt(()=>{const s=this.s,b=this.selected(),receipt=b?.lastForge;return {eligible:!s.teacher&&this.tab==='forge'&&!s.busy&&!s.networkMessage&&s.connection?.ready!==false&&receipt&&!receipt.acknowledged&&forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0)),node:root.querySelector('[data-result-id]'),key:[s.room.runId,b?.slotId,receipt?.resultId].join(':'),slotId:b?.slotId,resultId:receipt?.resultId,delay:forgeDisplayMs(receipt,s.options?.reduced)};},c=>this.s.cmd('ackForge',{slotId:c.slotId,resultId:c.resultId}));
   }
-  selected(){const inv=this.s.me.inventory;const id=inv?.selectedSlotId??0;const b=inv?.slots?.[id];return b?{...b,tickets:inv.tickets,shields:inv.shields,slotId:id,pendingForge:b.lastForge}:null;}
+  selected(){const inv=this.s.me.inventory;const id=this.localSlot??inv?.selectedSlotId??0;const b=inv?.slots?.[id];return b?{...b,tickets:inv.tickets,shields:inv.shields,slotId:id,pendingForge:b.lastForge}:null;}
   update(){
     const s=this.s,m=s.me,r=s.room,inv=m.inventory,own=this.selected(),active=r.phase==='ACTIVE'&&!r.paused,rank=r.ranking||{};
-    patch(this.nodes.overview,`<div><span class="sf-kicker">RANKING CHALLENGE</span><h2>${r.phase==='DRAINING'?'진행 경기와 선택을 정리하고 있습니다':r.phase==='RESULTS'?'수업 결과':'풀고, 키우고, 다시 도전하세요'}</h2></div>${s.teacher?`<div class="rank-wallet"><strong>${r.players.length}/30명</strong><span>대기 ${rank.queued??0}명 · 경기 ${(rank.matches||[]).filter(x=>!x.done).length}개</span></div>`:`<div class="rank-wallet"><strong>강화권 ${inv?.tickets??0}</strong><span>유지권 ${inv?.shields??0} · 내 순위 ${m.rank||'—'}위 · ${m.rating??1000}점 (${m.ratingDelta>0?'+':''}${m.ratingDelta||0})</span></div>`}`);
-    const tabs=s.teacher?[['live','선택 경기 중계'],['roster','참가 현황']]:[['quiz','문제 풀기'],['forge','강화 · 보관'],['live',m.currentMatch?'내 경기 진행 중':'대기 · 내 경기'],['history','최근 3경기']];
-    patch(this.nodes.tabs,tabs.map(([id,label])=>btn('rankTab',label,id,false,this.tab===id?'sf-selected':'')).join(''));
+    if(r.phase==='RESULTS'&&this.phase!=='RESULTS')this.tab='live';this.phase=r.phase;
+    patch(this.nodes.overview,`<div><h2>${r.phase==='DRAINING'?'대결 마무리 중':r.phase==='RESULTS'?'수업 결과':s.teacher?'우리 반 대결':'문제를 풀고, 공을 키워 자동 대결!'}</h2>${r.phase==='DRAINING'?'<p>새 문제·강화·대결은 끝났어요. 남은 선택을 마쳐요.</p>':''}</div>${s.teacher?`<div class="rank-wallet"><strong>${r.players.length}/30명</strong><span>대기 ${rank.queued??0}명 · 경기 ${(rank.matches||[]).filter(x=>!x.done).length}개</span></div>`:`<div class="rank-wallet"><strong>강화권 ${inv?.tickets??0}장</strong><span>내 순위 ${m.rank||'—'}위 · ${m.rating??1000}점</span></div>`}`);
+    const tabs=s.teacher?[['live','선택 경기'],['roster','운영']]:[['quiz','문제'],['forge','강화'],['live',m.currentMatch?'대결 · 진행 중':m.queue?'대결 · 대기 중':'대결']];
+    patch(this.nodes.tabs,tabs.map(([id,label])=>btn('rankTab',`<i data-icon="${{quiz:'book',forge:'hammer',live:'swords',roster:'users'}[id]}"></i>${label}`,id,false,(this.tab===id||this.tab==='history'&&id==='live')?'sf-selected':'')).join(''));fillIcons();
     this.renderInventory(own,active);
     this.renderStandings(rank,m);
     if(!s.teacher&&r.phase==='RESULTS'&&(m.autoFinalized||[]).length){
       if(!this.nodes.final){this.nodes.final=document.createElement('section');this.nodes.final.className='sf-panel rank-final';this.nodes.tabs.after(this.nodes.final);}
       patch(this.nodes.final,`<h3>종료 시 자동 확정한 공</h3><p>남은 선택을 현재 규칙의 기본 후보로 완료했습니다. 미응답 히든은 거절했습니다.</p><ul>${m.autoFinalized.map(x=>`<li>슬롯 ${x.slotId+1} · ${esc(getBall(x.ballId)?.name||x.ballId)} · ${esc(pathLabel(x.path))} · ${esc(compatibleTraits(getBall(x.ballId)?.classId).find(t=>t.id===x.traitId)?.name||'특성 없음')}</li>`).join('')}</ul>`);
     }else if(this.nodes.final){this.nodes.final.remove();this.nodes.final=null;}
-    if(this.tab==='live'){this.renderLive();return;}
+    this.nodes.inventory.hidden=s.teacher?false:this.tab!=='forge';
+    this.root.querySelector('.rank-layout').classList.toggle('rank-forging',!s.teacher&&this.tab==='forge');
+    this.root.querySelector('.rank-mobile-board').textContent=`학급 TOP 10 · 내 순위 ${m.rank||'—'}위`;
+    if(this.tab==='live'){this.ack.refresh();this.renderLive();return;}
     this.view?.destroy();this.view=null;this.liveId=null;
     if(this.tab==='quiz')this.renderQuiz(active);
     if(this.tab==='forge'){
       if(!own){patch(this.nodes.main,'<section class="sf-panel sf-wait"><h3>빈 보관 슬롯입니다</h3><p>왼쪽에서 T20 공을 무료로 생성하세요. 강화권은 재지급되지 않습니다.</p></section>');return;}
-      const receipt=own.lastForge;
-      if(receipt&&!receipt.acknowledged&&!this.receiptTimes.has(receipt.resultId)){
-        this.receiptTimes.set(receipt.resultId,performance.now());clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>this.update(),320);
-      }
-      const model={...s,me:own,editTrait:this.editTrait,receiptReady:!receipt||performance.now()-(this.receiptTimes.get(receipt.resultId)||0)>=300};
+      const receipt=own.lastForge;if(receipt&&!receipt.acknowledged&&!this.receiptSeen.has(receipt.resultId)){this.receiptSeen.set(receipt.resultId,performance.now());if(this.receiptSeen.size>96)this.receiptSeen.delete(this.receiptSeen.keys().next().value);clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>this.update(),310);}
+      const model={...s,me:own,editTrait:this.editTrait,receiptReady:!receipt||performance.now()-(this.receiptSeen.get(receipt.resultId)||0)>=300,protect:this.protect,allCandidates:this.allCandidates};
       patch(this.nodes.main,renderForge(model,{ranking:true}));
       const canvas=this.nodes.main.querySelector('[data-emblem]');if(canvas&&!canvas.dataset.drawn){canvas.dataset.drawn='true';drawEmblem(canvas,own);}
     }
-    if(this.tab==='history')this.renderHistory();
+    if(this.tab==='history')this.renderHistory();this.ack.refresh();
     if(this.tab==='roster')patch(this.nodes.main,`<section class="sf-panel"><h3>참가·연결 상태</h3><ul class="sf-roster">${r.players.map(p=>`<li><strong>${esc(p.name)}</strong><span>${p.connected?'연결됨':'재접속 대기'} · ${p.waiting?'다음 판 대기':p.currentMatch?'경기 중':p.queued?'대기열':'수업 중'}</span></li>`).join('')}</ul></section>`);
   }
   renderInventory(own,active){
     const s=this.s,m=s.me,inv=m.inventory;
-    if(s.teacher){patch(this.nodes.inventory,`<section class="sf-panel"><span class="sf-kicker">CLASS CONTROL</span><h3>호스트 송출</h3><p>진행 경기 한 개만 표시합니다. 경기 종료 후에도 선택한 결과가 유지됩니다.</p><p class="sf-note">${s.room.paused?'일시정지 중':'수업 진행 시간은 모든 학생에게 같습니다.'}</p>${btn('endRanking','수업 종료 · 정리', '',s.busy||s.room.phase!=='ACTIVE','sf-danger')}</section>`);return;}
+    if(s.teacher){patch(this.nodes.inventory,`<section class="sf-panel"><h3>수업 운영</h3><p>${s.room.paused?'잠시 멈췄어요':'선택한 한 경기를 중계합니다.'}</p>${s.room.phase==='ACTIVE'?btn('endRanking','수업 종료','',s.busy,'sf-danger'):''}</section>`);return;}
     if(!inv)return;
-    const disabled=s.busy||s.room.paused;
-    if(!this.nodes.inventory.querySelector('[data-slot-list]')){
-      this.nodes.inventory.innerHTML=`<section class="sf-panel"><header class="sf-section-heading"><h3>나의 공 3칸</h3><span>공통 지갑</span></header><details class="rank-filters"><summary>보관 공 검색·필터</summary><label>이름<input type="search" data-slot-filter="name" placeholder="공 이름"></label><label>계열<select data-slot-filter="path"><option value="all">모든 계열</option><option value="common">공용 경로</option>${Object.values(PATHS).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label><label>출전 속성<select data-slot-filter="element"><option value="all">모든 속성</option>${Object.entries(ELEMENTS).map(([id,e])=>`<option value="${id}">${esc(e.name)}</option>`).join('')}</select></label><label>행동<input type="search" data-slot-filter="action" placeholder="방어, 돌진, 소환…"></label>${btn('clearSlotFilters','필터 초기화')}</details><p class="sf-note" data-slot-count></p><div class="rank-slots" data-slot-list></div><div data-slot-ready></div></section>`;
-      for(const input of this.nodes.inventory.querySelectorAll('[data-slot-filter]'))input.value=this.filters[input.dataset.slotFilter];
-    }
-    const f=this.filters,contains=(text,q)=>String(text||'').toLocaleLowerCase().includes(q.trim().toLocaleLowerCase());
-    const visible=inv.slots.map(b=>!b||(contains(ballOf(b).name,f.name)&&(f.path==='all'||(b.path||'common')===f.path)&&(f.element==='all'||b.element===f.element)&&contains(`${ballOf(b).trigger} ${ballOf(b).description}`,f.action)));
-    patch(this.nodes.inventory.querySelector('[data-slot-count]'),`보관 공 ${inv.slots.filter((b,i)=>b&&visible[i]).length}/${inv.slots.filter(Boolean).length}개 · 빈 슬롯은 유지됩니다.`);
-    patch(this.nodes.inventory.querySelector('[data-slot-list]'),inv.slots.map((b,i)=>b?`<article class="rank-slot ${own?.slotId===i?'selected':''}" ${visible[i]?'':'hidden'}>${btn('selectSlot',`${portrait(ballOf(b),'ball-portrait-small')}<span><small>슬롯 ${i+1} · T${tierOf(b.level)}</small><strong>${esc(ballOf(b).name)}</strong></span>`,i,disabled)}<small>${b.locked?'출전 확정 · 수정 불가':b.storageLocked?'보관 잠금':'육성 가능'}</small><div class="sf-actions">${btn('storageLock',b.storageLocked?'잠금 해제':'보관 잠금',i,disabled||b.locked||!active)}${btn('resetBall','초기화',i,disabled||b.locked||b.storageLocked||!active)}</div></article>`:`<article class="rank-slot rank-empty"><span>빈 슬롯 ${i+1}</span>${btn('createBall','무료 T20 생성',i,disabled||!active)}</article>`).join(''));
-    patch(this.nodes.inventory.querySelector('[data-slot-ready]'),own?`<div class="rank-ready"><p>출전 · T${tierOf(own.level)} ${esc(ballOf(own).name)}${own.traitId?' · '+esc(compatibleTraits(own).find(t=>t.id===own.traitId)?.name||''):''}</p>${m.queue?btn('cancelQueue','대기열 취소','',disabled):m.currentMatch?btn('rankTab','내 경기 바로가기','live'):btn('queue','이 공으로 랭킹전 준비',own.slotId,disabled||!active||forgeNeedsChoice(own)||(own.lastForge&&!own.lastForge.acknowledged),'sf-primary')}<p class="sf-note">${esc(s.room.ranking?.queueNotice||'대기·경기 중에도 퀴즈와 다른 공은 사용할 수 있습니다.')}</p></div>`:'');
+    patch(this.nodes.inventory,`<section class="sf-panel"><header class="sf-section-heading"><h3>내 공</h3><span>세 슬롯</span></header><div class="rank-slots">${inv.slots.map((b,i)=>b?`<article class="rank-slot ${own?.slotId===i?'selected':''}">${btn('selectSlot',`${portrait(ballOf(b),'ball-portrait-small')}<span><small>슬롯 ${i+1} · T${tierOf(b.level)}</small><strong>${esc(ballOf(b).profileName||ballOf(b).name)}</strong></span>`,i,false)}<small>${b.locked?'출전 중':b.storageLocked?'보관 잠금':own?.slotId===i?'육성':'보관'}</small><details class="slot-menu"><summary aria-label="슬롯 ${i+1} 관리">관리</summary>${btn('storageLock',b.storageLocked?'잠금 해제':'보관 잠금',i,s.busy||b.locked||!active)}${btn('resetBall','T20 초기화',i,s.busy||b.locked||b.storageLocked||!active)}</details></article>`:`<article class="rank-slot rank-empty"><span>빈 슬롯 ${i+1}</span>${btn('createBall','T20 만들기',i,s.busy||!active)}</article>`).join('')}</div></section>`);
   }
+  boardMarkup(rank,m){return `<ol class="rank-board">${(rank.top10||[]).map((p,i)=>`<li class="${p.id===m.id?'mine':''}"><span>${p.rank||i+1}</span><strong>${esc(p.name)}</strong><b>${p.rating??1000}</b></li>`).join('')||'<li class="rank-board-empty">첫 경기를 기다립니다.</li>'}</ol>${!this.s.teacher?`<p class="rank-own">내 순위 ${m.rank||'—'}위 · ${m.rating??1000}점</p>`:''}`;}
   renderStandings(rank,m){
-    const rows=rank.top10||[];
-    patch(this.nodes.standings,`<section class="sf-panel"><header class="sf-section-heading"><h3>학급 TOP 10</h3><span>Elo</span></header><ol class="rank-board">${rows.map((p,i)=>`<li class="${p.id===m.id?'mine':''}"><span>${p.rank||i+1}</span><strong>${esc(p.name)}</strong><b>${p.rating??1000}</b></li>`).join('')||'<li class="rank-board-empty">첫 경기를 기다립니다.</li>'}</ol>${!this.s.teacher?`<p class="rank-own">내 순위 ${m.rank||'—'}위 · ${m.rating??1000}점</p><p class="sf-note">정식 학생 대전만 반영됩니다.</p>`:''}</section>${!this.s.teacher?`<section class="sf-panel rank-goals"><h3>이번 수업의 나</h3><p>개인 최고 ${m.bestRating??m.rating??1000}점</p>${(m.goals||[]).slice(0,3).map(g=>`<p>${g.complete?'✓':'○'} ${esc(g.name||g.label)}</p>`).join('')}</section>`:''}`);
+    const html=this.boardMarkup(rank,m);
+    patch(this.nodes.standings,`<section class="sf-panel"><header class="sf-section-heading"><h3>학급 TOP 10</h3><span>점수</span></header>${html}</section>${!this.s.teacher?`<details class="sf-panel rank-goals"><summary>이번 수업의 나</summary><p>개인 최고 ${m.bestRating??m.rating??1000}점</p>${(m.goals||[]).slice(0,3).map(g=>`<p>${g.complete?'✓':'○'} ${esc(g.name||g.label)}</p>`).join('')}</details>`:''}`);
+    const panel=this.s.root.querySelector('dialog[open] [data-mobile-standings]');if(panel)patch(panel,html);
   }
   renderQuiz(active){
-    const m=this.s.me,feed=this.answer,q=feed?.question||m.question;
-    if(!q){patch(this.nodes.main,`<section class="sf-panel sf-wait"><span class="sf-kicker">REVIEW BREAK</span><h3>복습하거나 공을 키워보세요</h3><p>${m.quizWaitMs>0?`다음 보상 문항까지 약 ${Math.ceil(m.quizWaitMs/1000)}초`:'새 문항을 확인할 수 있습니다.'}</p>${btn('nextQuestion','다음 문항 확인','',!active||this.s.busy||m.quizWaitMs>0)}${btn('rankTab','강화실로','forge')}<p class="sf-note">같은 문항은 90초와 다른 문항 학습 조건을 모두 만족해야 다시 보상받습니다.</p></section>`);return;}
-    patch(this.nodes.main,`<section class="sf-panel sf-quiz"><div class="sf-quiz-meta"><b>문제 ${m.answered+(!feed?1:0)}</b><span>정답 ${m.correct}개 · 정답마다 +2장</span></div><h3>${esc(q.text)}</h3><div class="sf-answers">${q.answers.map((a,i)=>btn('rankAnswer',`<span>${'ABCD'[i]}</span>${esc(a.text)}`,a.id,!active||this.s.busy||!!feed,'sf-answer'+(feed?.correctText===a.text?' sf-correct':feed?.choice===a.id?' sf-wrong':''))).join('')}</div>${feed?`<div class="sf-feedback" role="status"><b>${feed.correct?'정답 · 강화권 +2장':`정답은 ${esc(feed.correctText)}`}</b><p>${esc(feed.explanation||'정답과 보기를 다시 비교해 보세요.')}</p>${btn('rankNext','이해했어요 · 다음 문항','',!active)}</div>`:'<p class="sf-note">랭킹이 갱신되어도 이 문제와 화면 위치는 유지됩니다.</p>'}</section>`);
+    const m=this.s.me,feed=this.answer,q=feed?.question||this.submittingQuestion||m.question;
+    if(!q){patch(this.nodes.main,`<section class="sf-panel sf-wait"><h3>다음 문제 준비 중</h3><p>${m.quizWaitMs>0?`약 ${Math.ceil(m.quizWaitMs/1000)}초 뒤 다시 풀 수 있어요.`:'공을 키우거나 대결해 보세요.'}</p>${btn('nextQuestion','다음 문제','',!active||this.s.busy||m.quizWaitMs>0)}${btn('rankTab','강화','forge')}${btn('rankTab','대결','live')}<details><summary>다시 풀기 안내</summary><p>같은 문항은 90초와 다른 문항 학습 조건을 모두 만족해야 다시 보상받습니다.</p></details></section>`);return;}
+    const key=q.attemptId||q.id;
+    if(this.nodes.main.querySelector('.sf-quiz')?.dataset.questionKey!==key){
+      this.nodes.main.innerHTML=`<section class="sf-panel sf-quiz" data-question-key="${esc(key)}"><div class="sf-quiz-meta"><b data-quiz-count></b><span>정답마다 +2장</span></div><h3>${esc(q.text)}</h3><div class="sf-answers">${q.answers.map((a,i)=>btn('rankAnswer',`<span>${'ABCD'[i]}</span><span>${esc(a.text)}</span>`,a.id,false,'sf-answer')).join('')}</div><div data-answer-feedback></div></section>`;this.nodes.main._html=null;
+    }
+    const root=this.nodes.main;
+    root.querySelector('[data-quiz-count]').textContent=`문제 ${m.answered+(!feed?1:0)}`;
+    for(const button of root.querySelectorAll('[data-action=rankAnswer]')){
+      const a=q.answers.find(x=>x.id===button.dataset.value);button.disabled=!active||this.s.busy||!!feed;
+      button.classList.toggle('sf-correct',Boolean(feed&&feed.correctText===a?.text));button.classList.toggle('sf-wrong',Boolean(feed&&feed.choice===a?.id&&feed.correctText!==a?.text));
+    }
+    const explain=feed?.explanation||'정답과 보기를 다시 비교해 보세요.';
+    const feedback=feed?`<div class="sf-feedback" role="status"><b>${feed.correct?'정답! +2':`정답은 ${esc(feed.correctText)}`}</b>${explain.length>140?`<details><summary>해설 읽기</summary><p>${esc(explain)}</p></details>`:`<p>${esc(explain)}</p>`}${btn('rankNext','다음 문제','',!active||this.s.busy,'sf-primary')}</div>`:'';
+    patch(root.querySelector('[data-answer-feedback]'),feedback);
   }
   renderLive(){
     const s=this.s,m=s.me,matches=s.room.ranking?.matches||[],focus=s.teacher?m.focus:m.currentMatch;
@@ -77,13 +86,16 @@ export class RankingView{
     if((b?.arenas?.[0]?.id||b?.selectedResult?.matchId||null)!==(focus||null))b=s.room.battle;
     const arena=b?.arenas?.[0];
     if(!this.nodes.main.querySelector('[data-rank-live]')){
-      this.nodes.main.innerHTML='<section class="sf-panel rank-live" data-rank-live><div data-live-featured></div><div data-live-selector></div><div class="rank-live-title" data-live-title></div><canvas class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas><div data-live-status></div></section>';this.nodes.main._html=null;
+      this.nodes.main.innerHTML='<section class="sf-panel rank-live" data-rank-live><div data-live-selector></div><div class="rank-live-title" data-live-title></div><div data-live-entry></div><canvas class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas><div data-live-status></div><div data-live-featured></div><div data-live-history></div></section>';this.nodes.main._html=null;
       this.view=new ArenaView(this.nodes.main.querySelector('canvas'),{...s.options,playerId:s.teacher?null:m.id});
     }
     const root=this.nodes.main;
     patch(root.querySelector('[data-live-featured]'),s.teacher?featuredMarkup(s.room.ranking?.featured):'');
     patch(root.querySelector('[data-live-selector]'),s.teacher?`<div class="sf-match-tabs">${matches.map(x=>btn('rankWatch',esc((x.names||[]).join(' vs ')+(x.done?' · 종료':'')),x.id,false,x.id===arena?.id?'sf-selected':'')).join('')}</div>`:'');
-    patch(root.querySelector('[data-live-title]'),`<span class="sf-kicker">LIVE · ${arena?'실시간 경기':'출전 대기'}</span><h3>${arena?esc(arena.balls.map(p=>p.name).join(' vs ')):b?.selectedResult?'선택 경기 종료':m.queue?'준비한 학생과 연결하고 있습니다':'준비한 공으로 대기열에 참가하세요'}</h3>`);
+    patch(root.querySelector('[data-live-title]'),`<h3>${arena?esc(arena.balls.map(p=>p.name).join(' vs ')):b?.selectedResult?'경기 결과':m.queue?'상대를 찾고 있어요':s.teacher?'중계할 경기를 골라주세요':'내 공으로 대결해요'}</h3>`);
+    const own=this.selected(),active=s.room.phase==='ACTIVE'&&!s.room.paused,latest=m.recentMatches?.[0];
+    patch(root.querySelector('[data-live-entry]'),s.teacher||arena?'':`<div class="rank-entry">${own?portrait(ballOf(own))+`<h4>T${tierOf(own.level)} ${esc(ballOf(own).name)}</h4>`:''}${m.queue?btn('cancelQueue','대기 취소','',s.busy||!active):own?btn('queue',latest?'한 번 더':'대결하기',own.slotId,s.busy||!active||!!m.currentMatch||forgeNeedsChoice(own)||(own.lastForge&&!own.lastForge.acknowledged),'sf-primary'):btn('rankTab','공 만들기','forge',false,'sf-primary')}${latest?`<p>${esc(({win:'승리',loss:'패배',draw:'무승부',void:'무효 경기'})[latest.result]||'경기 종료')} · ${esc(deltaText(latest.ratingDelta))} · 내 순위 ${m.rank||'—'}위</p><p data-result-rank>${esc(rankChangeText(latest.summary))}</p><p>${esc(summaryLines(latest.summary)[0]||'')}</p>`:''}<div class="sf-actions">${btn('rankTab','공 바꾸기','forge')}${btn('rankTab','문제 풀기','quiz')}</div></div><section class="rank-inline-board"><h4>학급 TOP 10</h4>${this.boardMarkup(s.room.ranking||{},m)}</section>`);
+    patch(root.querySelector('[data-live-history]'),s.teacher?'':`<div class="sf-actions">${btn('rankTab','최근 경기','history')}</div>`);
     patch(root.querySelector('[data-live-status]'),b?.selectedResult?`<p>확정 결과 · ${esc(b.selectedResult.status==='void'?'무효 경기':b.selectedResult.draw?'무승부':(b.selectedResult.participants?.find(p=>p.id===b.selectedResult.winnerId)?.name||'승자')+' 승리')}</p>${b.selectedResult.status==='void'?`<p>${esc(b.selectedResult.reason||'승점 변동이 없는 경기입니다.')}</p>`:''}<div class="sf-actions">${btn('replay','이 경기 원본 재생',b.selectedResult.matchId)}${highlightButtons(b.selectedResult.matchId,b.selectedResult.highlights)}</div>`:arena?.done?'<p>경기 종료 · 최근 경기에서 결과와 원본 재생을 볼 수 있습니다.</p>':`<p class="sf-note">${esc(s.room.ranking?.queueNotice||(s.teacher?'원하는 경기를 선택해 송출하세요.':m.currentMatch?'문제 풀기 탭으로 이동해도 경기는 계속됩니다.':'준비된 상대가 없으면 기다리거나 퀴즈를 풀 수 있습니다.'))}</p>`);
     root.querySelector('canvas').hidden=!arena;
     this.view?.setOptions(s.options);if(arena)this.view?.update(arena);
@@ -91,13 +103,15 @@ export class RankingView{
   updateFrame(frame){this.frame=frame;if(this.tab==='live')this.renderLive();}
   renderHistory(){
     const list=this.s.me.recentMatches||[];
-    patch(this.nodes.main,`<section class="sf-panel"><span class="sf-kicker">LAST THREE · RECORDED</span><h3>최근 경기에서 다음 선택을 찾으세요</h3><p>현재 수업의 서버 기록입니다. 리플레이와 연습은 점수·강화권을 지급하지 않습니다.</p>${list.map(x=>`<article class="rank-history"><header><h4>${esc(typeof x.opponent==='string'?x.opponent:x.opponent?.name||'최근 상대')} · ${esc(({win:'승리',loss:'패배',draw:'무승부',void:'무효'})[x.result]||'경기 종료')}</h4><strong>${x.ratingDelta>0?'+':''}${x.ratingDelta??0}점</strong></header>${summaryLines(x.summary).slice(0,3).map(line=>`<p>${esc(line)}</p>`).join('')}<div class="sf-actions">${btn('retryMatch','같은 공 재도전',x.matchId,this.s.busy||this.s.room.paused||this.s.room.phase!=='ACTIVE'||!!this.s.me.queue||!!this.s.me.currentMatch,'sf-primary')}${btn('replay','원본 재생',x.matchId)}${highlightButtons(x.matchId,x.highlights)}${btn('compare','마지막 빌드와 비교 연습',x.matchId)}${btn('rankTab','보관 공 선택','forge')}${btn('rankTab','문제 풀기','quiz')}</div></article>`).join('')||'<div class="sf-empty">완료한 정식 경기 기록이 여기에 남습니다.</div>'}</section>`);
+    patch(this.nodes.main,`<section class="sf-panel"><span class="sf-kicker">LAST THREE · RECORDED</span><h3>최근 경기에서 다음 선택을 찾으세요</h3><p>현재 수업의 서버 기록입니다. 리플레이와 연습은 점수·강화권을 지급하지 않습니다.</p>${list.map(x=>`<article class="rank-history"><header><h4>${esc(typeof x.opponent==='string'?x.opponent:x.opponent?.name||'최근 상대')} · ${esc(({win:'승리',loss:'패배',draw:'무승부',void:'무효'})[x.result]||'경기 종료')}</h4><strong>${esc(deltaText(x.ratingDelta))}</strong></header><p data-result-rank>${esc(rankChangeText(x.summary))}</p>${summaryLines(x.summary).slice(0,3).map(line=>`<p>${esc(line)}</p>`).join('')}<div class="sf-actions">${btn('retryMatch','같은 공 재도전',x.matchId,this.s.busy||this.s.room.paused||this.s.room.phase!=='ACTIVE'||!!this.s.me.queue||!!this.s.me.currentMatch,'sf-primary')}${btn('replay','원본 재생',x.matchId)}${highlightButtons(x.matchId,x.highlights)}${btn('compare','마지막 빌드와 비교 연습',x.matchId)}${btn('rankTab','보관 공 선택','forge')}${btn('rankTab','문제 풀기','quiz')}</div></article>`).join('')||'<div class="sf-empty">완료한 정식 경기 기록이 여기에 남습니다.</div>'}</section>`);
   }
   async action(action,value){
     const s=this.s,m=s.me,b=this.selected(),slotId=b?.slotId??0,resultId=b?.lastForge?.resultId;
-    if(action==='rankTab'){this.tab=value;this.update();return true;}
+    if(action==='rankTab'){this.tab=value;this.ack.cancel();this.update();return true;}
+    if(action==='standings'){s.modal('학급 TOP 10',`<div data-mobile-standings>${this.boardMarkup(s.room.ranking||{},m)}</div>`);return true;}
+    if(action==='allCandidates'){this.allCandidates=!this.allCandidates;this.update();return true;}
     if(action==='clearSlotFilters'){
-      this.filters={name:'',path:'all',element:'all',action:''};for(const input of this.nodes.inventory.querySelectorAll('[data-slot-filter]'))input.value=this.filters[input.dataset.slotFilter];this.renderInventory(b,s.room.phase==='ACTIVE'&&!s.room.paused);return true;
+      this.renderInventory(b,s.room.phase==='ACTIVE'&&!s.room.paused);return true;
     }
     if(action==='recoverForge'){
       if(b?.lastForge&&!b.lastForge.acknowledged)await s.cmd('ackForge',{slotId,resultId});
@@ -116,16 +130,16 @@ export class RankingView{
         await s.cmd('queue',{slotId:index});this.tab='live';this.update();
       }catch(e){s.notify(e.message);}finally{this.retrying=false;}return true;
     }
-    if(action==='selectSlot'){this.editTrait=false;await s.cmd('selectSlot',{slotId:Number(value)});this.tab='forge';this.update();return true;}
+    if(action==='selectSlot'){this.editTrait=false;this.allCandidates=false;this.ack.cancel();this.localSlot=Number(value);if(s.room.phase==='ACTIVE'&&!s.room.paused&&!s.networkMessage)await s.cmd('selectSlot',{slotId:Number(value)});this.tab='forge';this.update();return true;}
     if(action==='createBall'){await s.cmd(action,{slotId:Number(value)});return true;}
     if(action==='storageLock'){const x=m.inventory.slots[Number(value)];await s.cmd(action,{slotId:Number(value),enabled:!x.storageLocked});return true;}
     if(action==='resetBall'){if(await s.modal('이 공을 T20으로 초기화할까요?','<p>이 공의 폼·경로·특성은 사라집니다. 다른 슬롯과 지갑·레이팅은 유지됩니다. 히든 추첨은 다시 받을 수 없습니다.</p>','초기화'))await s.cmd(action,{slotId:Number(value)});return true;}
     if(action==='queue'||action==='cancelQueue'){await s.cmd(action,action==='queue'?{slotId}:{});return true;}
-    if(action==='rankAnswer'){if(this.answer||!m.question)return true;const question=m.question;await s.cmd('answer',{questionId:question.id,attemptId:question.attemptId,answerId:value},data=>{this.answer={...data,question,choice:value};});return true;}
+    if(action==='rankAnswer'){if(this.answer||this.submittingQuestion||!m.question)return true;const question=m.question;this.submittingQuestion=question;try{await s.cmd('answer',{questionId:question.id,attemptId:question.attemptId,answerId:value},data=>{this.answer={...data,question,choice:value};});}finally{this.submittingQuestion=null;this.update();}return true;}
     if(action==='rankNext'){this.answer=null;this.update();if(!s.me.question)await s.cmd('nextQuestion');return true;}
     if(action==='nextQuestion'){await s.cmd(action);return true;}
     if(action==='rankWatch'){await s.cmd('watch',{matchId:value});return true;}
-    if(action==='endRanking'){if(await s.modal('수업을 마칠까요?','<p>새 보상·강화·매칭을 마감하고 진행 경기와 이미 승인한 선택을 정리합니다.</p>','종료 정리'))await s.cmd('endSession');return true;}
+    if(action==='endRanking'){const minutes=Math.ceil((s.room.ranking?.remainingMs||0)/60000),matches=(s.room.ranking?.matches||[]).filter(x=>!x.done).length;if(await s.modal('수업을 마칠까요?',`<p>남은 시간 약 ${minutes}분 · 진행 경기 ${matches}개</p><p>새 문제·강화·매칭을 마감하고 진행 경기와 남은 선택을 마칩니다.</p>`,'수업 종료'))await s.cmd('endSession');return true;}
     if(action==='editTrait'){this.editTrait=!this.editTrait;this.update();return true;}
     if(action==='demo'||action==='awakeningDemo'){await openDemo(s.root.querySelector('dialog'),value,{...s.options,awakening:action==='awakeningDemo'});return true;}
     if(['highlight','replay','compare'].includes(action)){
@@ -144,11 +158,11 @@ export class RankingView{
       if(action==='ackForge')fields.resultId=value;
       if(action==='enhance'||action==='protectedEnhance'){fields.protect=action==='protectedEnhance';fields.buyMissing=fields.protect;}
       if(action==='shield')fields.enabled=!b.useShield;
-      await s.cmd(action==='protectedEnhance'?'enhance':action,fields,()=>{if(action==='chooseTrait')this.editTrait=false;});return true;
+      await s.cmd(action==='protectedEnhance'?'enhance':action,fields,()=>{if(action==='chooseTrait')this.editTrait=false;if(['choosePath','chooseBall'].includes(action))this.allCandidates=false;if(['enhance','protectedEnhance'].includes(action)&&this.tab==='forge')requestAnimationFrame(()=>this.nodes.main.querySelector('[data-result-id]')?.scrollIntoView({block:'center',behavior:'instant'}));});return true;
     }
     return false;
   }
-  destroy(){clearTimeout(this.receiptTimer);this.view?.destroy();this.root.removeEventListener('input',this.filterInput);this.root.removeEventListener('change',this.filterInput);}
+  destroy(){clearTimeout(this.receiptTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
 }
 export function summaryLines(summary){
   if(!summary)return [];

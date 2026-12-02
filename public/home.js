@@ -43,16 +43,17 @@ function entry(mode) {
     document.querySelector('#try-practice').onclick=practice;return;
   }
   overlay(student?'학생으로 참가':'교사 방 만들기','<form class="entry-form">'+(student?
-    '<label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label><label>닉네임<input name="name" maxlength="16" autocomplete="off" placeholder="아레나에서 사용할 이름" required></label>':
+    '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room">수업 '+htmlEsc(queryCode)+' <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label>':
     '<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p>방을 만든 뒤 학생에게 QR 또는 6자리 방 코드를 공유하세요.</p>')+
-    '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'아레나 참가':'새 방 만들기')+'</button></form>');
+    '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'참가하기':'새 방 만들기')+'</button></form>');
   const form=body.querySelector('form');
   if(student && /^\d{6}$/.test(queryCode)) {form.elements.code.value=queryCode; form.elements.name.focus();}
+  form.querySelector('[data-other-room]')?.addEventListener('click',()=>{form.querySelector('[data-code-entry]').hidden=false;form.elements.code.focus();});
   form.onsubmit=async event=>{
     event.preventDefault(); const submit=form.querySelector('[type=submit]'); submit.disabled=true;
     body.querySelector('.error').textContent='';
     try {await connect({mode,...Object.fromEntries(new FormData(form))});}
-    catch(error){form.querySelector('.error').textContent=error.message;}
+    catch(error){const box=form.querySelector('.error');box.textContent=error.message;if(error.code==='VERSION_MISMATCH'){const reload=document.createElement('button');reload.type='button';reload.className='secondary';reload.textContent='새로고침';reload.onclick=()=>location.reload();box.append(reload);}}
     finally{submit.disabled=false;}
   };
 }
@@ -70,20 +71,20 @@ async function practice() {
   }catch(error){if(target.isConnected)target.innerHTML='<p class="error">연습실을 열 수 없습니다. '+htmlEsc(error.message)+'</p>';}
 }
 function codex() {
-  overlay('볼 도감','<p class="muted">T20 → T1 · ' + BALL_CATALOG.length + '종의 티어별 볼 · 8가지 성장 경로. 같은 기믹도 티어와 전투 수치가 달라집니다.</p><div class="codex-controls"><label>이름·능력 검색<input type="search" data-codex-search placeholder="검기, 빙결, 그림자…"></label><label>티어<select data-codex-tier><option value="all">모든 티어</option>'+Array.from({length:20},(_,i)=>'<option value="'+(20-i)+'">T'+(20-i)+'</option>').join('')+'</select></label><label>성장 경로<select data-codex-path><option value="all">모든 경로</option><option value="common">공용</option>'+Object.values(PATHS).map(path=>'<option value="'+path.id+'">'+path.name+'</option>').join('')+'<option value="hidden">히든</option></select></label></div><p class="codex-count muted" role="status"></p><div class="ball-catalog-grid"></div><button class="secondary codex-more" hidden>더 보기</button>',true);
-  const grid=body.querySelector('.ball-catalog-grid'), search=body.querySelector('[data-codex-search]'), tier=body.querySelector('[data-codex-tier]'), path=body.querySelector('[data-codex-path]'), more=body.querySelector('.codex-more');
+  overlay('공 도감','<p class="muted">궁금한 공을 고르고, 움직임을 살펴보세요.</p><div class="codex-controls"><label>이름·능력<input type="search" data-codex-search placeholder="검기, 방어, 소환…"></label><label>티어<select data-codex-tier><option value="profile">공마다 한 장</option><option value="all">모든 폼</option>'+Array.from({length:20},(_,i)=>'<option value="'+(20-i)+'">T'+(20-i)+'</option>').join('')+'</select></label><label>경로<select data-codex-path><option value="all">모든 경로</option><option value="common">공용</option>'+Object.values(PATHS).map(path=>'<option value="'+path.id+'">'+path.name+'</option>').join('')+'<option value="hidden">히든</option></select></label><label>테마<select data-codex-theme><option value="all">모든 테마</option><option value="hero">히어로</option><option value="magic">마법</option><option value="mecha">메카</option><option value="comic">코믹</option></select></label><label>전투 방식<select data-codex-style><option value="all">모든 방식</option><option value="melee">근접</option><option value="ranged">원거리</option><option value="defense">방어</option><option value="deploy">설치·소환</option><option value="mobility">이동</option><option value="control">제어</option></select></label><label>발견<select data-codex-used><option value="all">모든 공</option><option value="used">이번 수업에서 쓴 공</option></select></label></div><p class="codex-count muted" role="status"></p><div class="ball-catalog-grid"></div><button class="secondary codex-more" hidden>더 보기</button>',true);
+  const grid=body.querySelector('.ball-catalog-grid'),search=body.querySelector('[data-codex-search]'),tier=body.querySelector('[data-codex-tier]'),path=body.querySelector('[data-codex-path]'),theme=body.querySelector('[data-codex-theme]'),style=body.querySelector('[data-codex-style]'),used=body.querySelector('[data-codex-used]'),more=body.querySelector('.codex-more');
+  // Pick a legal T10 form when available; basic keeps its legal T19/T20 form.
+  const profilePool=[...new Set(BALL_CATALOG.map(b=>b.classId))].map(id=>BALL_CATALOG.find(b=>b.classId===id&&b.tier===10)||BALL_CATALOG.find(b=>b.classId===id));
   let limit=24;
+  const legacyStyle=b=>{const c=CLASSES[b.classId]||{};if(c.combatStyle)return c.combatStyle;return /소환|설치|장판|벽|씨앗/.test(c.description)?'deploy':/방어|반격|방패/.test(c.description)?'defense':/탄|포격|사격|열선|빔/.test(c.description)?'ranged':/돌진|질주|공간/.test(c.description)?'mobility':/정지|감속|얼음/.test(c.description)?'control':'melee';};
   function render(reset=false){
-    if(reset)limit=24;
-    const query=search.value.trim().toLocaleLowerCase();
-    const found=BALL_CATALOG.filter(ball=>(tier.value==='all'||ball.tier===Number(tier.value))&&(path.value==='all'||(path.value==='common'?ball.common:path.value==='hidden'?ball.hidden:ball.path===path.value))&&(!query||[ball.name,ball.description,ball.trigger,PATHS[ball.path]?.name,ball.motif].join(' ').toLocaleLowerCase().includes(query)));
-    grid.innerHTML=found.slice(0,limit).map(ball=>'<div>'+ballCard(ball)+'<button class="secondary sf-demo-link" data-codex-demo="'+ball.id+'">6초 능력 시연</button>'+(ball.tier===1?'<button class="secondary sf-demo-link sf-awakening-demo" data-codex-awakening="'+ball.id+'">T1 각성 시연</button>':'')+'</div>').join('')||'<p class="muted">검색 조건에 맞는 공이 없습니다.</p>';
-    body.querySelector('.codex-count').textContent=found.length+'종 중 '+Math.min(found.length,limit)+'종 표시';
-    more.hidden=found.length<=limit;
+    if(reset)limit=24;const query=search.value.trim().toLocaleLowerCase(),pool=tier.value==='profile'?profilePool:BALL_CATALOG;
+    const found=pool.filter(ball=>(['profile','all'].includes(tier.value)||ball.tier===Number(tier.value))&&(path.value==='all'||(path.value==='common'?ball.common:path.value==='hidden'?ball.hidden:ball.path===path.value))&&(theme.value==='all'||CLASSES[ball.classId]?.themes?.includes(theme.value))&&(style.value==='all'||[legacyStyle(ball)].flat().includes(style.value))&&(used.value==='all'||window.forgeSeenProfiles?.has(ball.classId))&&(!query||[ball.name,CLASSES[ball.classId]?.name,ball.description,ball.trigger,PATHS[ball.path]?.name].join(' ').toLocaleLowerCase().includes(query)));
+    grid.innerHTML=found.slice(0,limit).map(ball=>{const t1=BALL_CATALOG.find(x=>x.classId===ball.classId&&x.tier===1);return '<div>'+ballCard(ball,{compact:true})+'<button class="secondary sf-demo-link" data-codex-demo="'+ball.id+'">능력 보기</button>'+(t1?'<button class="secondary sf-demo-link sf-awakening-demo" data-codex-awakening="'+t1.id+'">T1 체험</button>':'')+'<details class="sf-ball-details"><summary>장점·약점·수치</summary>'+ballCard(ball)+'</details></div>';}).join('')||'<p class="muted">이 조건의 공이 없어요. 필터를 바꿔보세요.</p>';
+    body.querySelector('.codex-count').textContent=found.length+'종 중 '+Math.min(found.length,limit)+'종 표시';more.hidden=found.length<=limit;
   }
-  search.oninput=()=>render(true);tier.onchange=()=>render(true);path.onchange=()=>render(true);more.onclick=()=>{limit+=24;render();};
-  grid.onclick=e=>{const b=e.target.closest('[data-codex-demo]'),a=e.target.closest('[data-codex-awakening]');if(b)openDemo(labDialog,b.dataset.codexDemo,preferences());if(a)openDemo(labDialog,a.dataset.codexAwakening,{...preferences(),awakening:true});};
-  render();
+  search.oninput=()=>render(true);for(const select of [tier,path,theme,style,used])select.onchange=()=>render(true);more.onclick=()=>{limit+=24;render();};
+  grid.onclick=e=>{const b=e.target.closest('[data-codex-demo]'),a=e.target.closest('[data-codex-awakening]');if(b)openDemo(labDialog,b.dataset.codexDemo,preferences());if(a)openDemo(labDialog,a.dataset.codexAwakening,{...preferences(),awakening:true});};render();
 }
 function settings(){
   const p={sound:false,music:false,announcements:true,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'hybrid',low:false,shake:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
@@ -102,7 +103,7 @@ function settings(){
 window.openForgeCodex=codex; window.openForgeSettings=settings; window.openForgePractice=practice;
 fillIcons(); const actions={join:()=>entry('join'),create:()=>entry('create'),guide,codex,settings,practice};
 const connectionStatus=document.querySelector('[data-connection-status]');
-if(connectionStatus)connectionStatus.textContent=previewOnly?'혼자 연습은 바로 플레이 · 실시간 수업은 수업 서버 연결 후 이용':'교사 방 만들기 → 방 코드로 함께 참가';
+if(connectionStatus)connectionStatus.textContent=previewOnly?'수업 연결 준비 중 · 혼자 연습할 수 있어요':'선생님이 공유한 QR이나 방 코드로 참가하세요';
 const rosterPreview=document.querySelector('[data-roster-preview]');
 if(rosterPreview)rosterPreview.innerHTML=['fire-10-crimson','blade-10-blade','space-10-portal','summon-10-summoner'].map(id=>getBall(id)).filter(Boolean).map(ball=>'<button class="home-ball" data-open="codex">'+portrait(ball)+'<span>'+htmlEsc(ball.name)+'</span><small>'+htmlEsc(PATHS[ball.path].name)+'</small></button>').join('');
 for(const b of document.querySelectorAll('[data-open]')) b.onclick=()=>actions[b.dataset.open]();

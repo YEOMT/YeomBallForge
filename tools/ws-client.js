@@ -1,6 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import WebSocket from 'ws';
+import {PROTOCOL_VERSION} from '../packages/protocol/index.js';
+import {CONTENT_VERSION} from '../packages/content/balls.js';
+import {RULESET_VERSION} from '../packages/sim/index.js';
 
 export class TestPeer {
   static async connect(url) {
@@ -37,7 +40,7 @@ export class TestPeer {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { this.pending.delete(commandId); reject(new Error('ack timeout: ' + type)); }, 3500);
       this.pending.set(commandId, { resolve, reject, timer });
-      this.ws.send(JSON.stringify({ runId: this.state?.room.runId, ...fields, type, commandId }));
+      this.ws.send(JSON.stringify({ version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,runId: this.state?.room.runId, ...fields, type, commandId }));
     });
   }
   async until(check, limit = 3000) {

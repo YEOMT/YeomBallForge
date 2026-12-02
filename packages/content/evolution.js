@@ -1,3 +1,4 @@
+import {HERO_PROFILES,HEROES} from './heroes.js';
 import {CLASSES} from './classes.js';
 import {BALL_CATALOG} from './balls.js';
 export const VAMPIRE_MATCH_HEAL_CAP=.35;
@@ -57,8 +58,9 @@ const definitions=[
   row('fracture','준비된 균열','frost-touch',2,['ice-shatter'],{shatterPush:85},'감속과 표식이 유효할 때 한 번만 소모됩니다.',{duration:1}),
   row('combo','발사 연계','jab',3,['combo-finish'],{finisherPush:175},'연계 시간이 끊기면 준비도 만료됩니다.',{duration:1,window:180,readyTtl:180,recovery:100}),
 ];
+for(const p of HERO_PROFILES)definitions.push(row(p.id,p.name+' 발전','hero-effective',p.goal*2,[p.id],{},p.weakness,{stages:2,hero:true,window:7200,duration:7200,recovery:0}));
 export const EVOLUTIONS=Object.freeze(Object.fromEntries(definitions.map(d=>[d.profileId,Object.freeze({...d,actions:Object.freeze(d.actions),effects:Object.freeze(d.effects),supportedTiers:Object.freeze([...new Set(BALL_CATALOG.filter(f=>f.classId===d.profileId).map(f=>f.tier))].sort((a,b)=>b-a))})])));
 if(Object.keys(CLASSES).length!==definitions.length||Object.keys(CLASSES).some(id=>!EVOLUTIONS[id]))throw new Error('Every combat profile requires exactly one evolution.');
 export function evolutionFor(build){return EVOLUTIONS[typeof build==='string'?build:build?.classId]??null;}
 export const EVOLUTION_TRIGGER_LABELS=Object.freeze({body:'몸체 유효타',wall:'벽 반사',blade:'회전 날 유효타',block:'실제 방어',dash:'돌진 유효타',arc:'방전 유효타','mace-wall':'벽 충전 철퇴 유효타','thorn-poison':'독 2중첩 대상의 가시 유효타',bloom:'씨앗 발아 유효타',prism:'분광탄 묶음 유효타',collapse:'중심 붕괴 유효타',crescent:'검기 유효타',trinity:'독립 검격',shadowdash:'잔영 돌진 유효타',punch:'주먹 유효타',beam:'차지포 유효타',icewave:'냉기 파동 유효타',portalstrike:'이동 후 공간 유효타','summon-hit':'사역마 유효타','chain-pull':'유효 사슬 당김',sonic:'음파 유효타',absorb:'일반 탄환 흡수',taken:'비환경 피해 손실',return:'벽 반사 후 방패 회수',swing:'스윙 완주',salvo:'살보 발사',capture:'일반 탄환 포획','wall-deflect':'벽의 적·탄환 반사','morph-success':'형태 유효 행동','small-travel':'작은 형태 이동 거리','fire-hit':'화염 계열 유효타',thermal:'차지 열선 묶음 유효타','curse-touch':'저주 직접타','card-cycle':'카드 순환 행동',saw:'연속 톱 접촉',snipe:'고정 조준 명중','trail-cross':'빛 선분 유효 횡단','copy-hit':'허용 복사 유효타',travel:'실제 이동 거리',lightningstrike:'고정 낙뢰 유효타','current-bend':'적·탄환 방향 변경','decoy-block':'분신의 실제 차단 피해','web-cross':'균사 연결선 유효 횡단',lifesteal:'간격을 지킨 실제 흡혈','frost-touch':'냉기 직접 표식',jab:'연계 직접타'});
-export function evolutionDescription(build){const d=evolutionFor(build);if(!d)return '';const count=d.trigger==='taken'?Math.round(d.count*100)+'% HP':d.count;return `${d.name} · ${EVOLUTION_TRIGGER_LABELS[d.trigger]} ${count} 누적 → ${d.duration>1?(d.duration/60).toFixed(1)+'초 변화':'다음 고유 행동 1회'} · 회복 ${(d.recovery/60).toFixed(1)}초. ${d.weakness}`;}
+export function evolutionDescription(build){const d=evolutionFor(build);if(!d)return '';if(d.hero){const p=HEROES[d.profileId];return `${p.summary}의 실제 유효 행동 ${p.goal}/${p.goal*2}회로 두 단계 발전 · ${p.weakness}`;}const count=d.trigger==='taken'?Math.round(d.count*100)+'% HP':d.count;return `${d.name} · ${EVOLUTION_TRIGGER_LABELS[d.trigger]} ${count} 누적 → ${d.duration>1?(d.duration/60).toFixed(1)+'초 변화':'다음 고유 행동 1회'} · 회복 ${(d.recovery/60).toFixed(1)}초. ${d.weakness}`;}

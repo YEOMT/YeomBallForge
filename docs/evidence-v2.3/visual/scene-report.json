@@ -1,0 +1,636 @@
+{
+  "generatedAt": "2026-12-02T05:44:44.226Z",
+  "baselineSha": "628c81aad776c69754bfa90663edd43d8d1ef6e8",
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "scenes": [
+    {
+      "version": "before",
+      "type": "natural",
+      "tick": 360,
+      "file": "before-natural.png",
+      "rows": [
+        {
+          "id": "mace",
+          "other": "trinity",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            246.2,
+            232.8
+          ],
+          "objects": [
+            "mace",
+            "trinity",
+            "trinity",
+            "trinity"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "trinity",
+          "other": "tide",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            268.3,
+            277
+          ],
+          "objects": [
+            "trinity",
+            "trinity",
+            "trinity",
+            "shield"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "tide",
+          "other": "bolt",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            254.6,
+            285.2
+          ],
+          "objects": [
+            "shield"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "beam",
+          "other": "crimson",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            281.3,
+            298.7
+          ],
+          "objects": [],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "bolt",
+          "other": "frost",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            285.7,
+            240.1
+          ],
+          "objects": [],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "frost",
+          "other": "mace",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            268.8,
+            271.7
+          ],
+          "objects": [
+            "mace"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "summoner",
+          "other": "star",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            273.5,
+            253.2
+          ],
+          "objects": [
+            "familiar",
+            "familiar",
+            "shadow",
+            "shadow"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "star",
+          "other": "beam",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            259.2,
+            250.2
+          ],
+          "objects": [],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "type": "natural",
+      "tick": 360,
+      "file": "after-natural.png",
+      "rows": [
+        {
+          "id": "mace",
+          "other": "trinity",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            246.2,
+            232.8
+          ],
+          "objects": [
+            "mace",
+            "trinity",
+            "trinity",
+            "trinity"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "trinity",
+          "other": "tide",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            268.3,
+            277
+          ],
+          "objects": [
+            "trinity",
+            "trinity",
+            "trinity",
+            "shield"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "tide",
+          "other": "bolt",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            254.6,
+            285.2
+          ],
+          "objects": [
+            "shield"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "beam",
+          "other": "crimson",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            281.3,
+            298.7
+          ],
+          "objects": [],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "bolt",
+          "other": "frost",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            285.7,
+            240.1
+          ],
+          "objects": [],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "frost",
+          "other": "mace",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            268.8,
+            271.7
+          ],
+          "objects": [
+            "mace"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "summoner",
+          "other": "star",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            273.5,
+            253.2
+          ],
+          "objects": [
+            "familiar",
+            "familiar",
+            "shadow",
+            "shadow"
+          ],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "star",
+          "other": "beam",
+          "selection": "fixed tick",
+          "selectedTick": 360,
+          "hp": [
+            259.2,
+            250.2
+          ],
+          "objects": [],
+          "prepared": [],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "type": "hero-demo",
+      "tier": 10,
+      "awakening": false,
+      "file": "after-hero-demo-t10.png",
+      "rows": [
+        {
+          "id": "one_punch",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 279,
+          "hp": [
+            270.4,
+            274.9
+          ],
+          "objects": [],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 1
+        },
+        {
+          "id": "sand_regent",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 54,
+          "hp": [
+            254.8,
+            284.8
+          ],
+          "objects": [],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "magnet_lord",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 48,
+          "hp": [
+            254.8,
+            290.9
+          ],
+          "objects": [
+            "hero-magnetic-field"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "symbiote",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 3,
+          "hp": [
+            254.8,
+            301.6
+          ],
+          "objects": [
+            "hero-tentacle-tip",
+            "hero-tentacle-body",
+            "hero-tentacle-tip",
+            "hero-tentacle-body"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 0
+        },
+        {
+          "id": "chronarch",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 294,
+          "hp": [
+            254.8,
+            280.2
+          ],
+          "objects": [
+            "hero-time-field"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 1
+        },
+        {
+          "id": "room_surgeon",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 288,
+          "hp": [
+            240.6,
+            258.8
+          ],
+          "objects": [],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 1
+        },
+        {
+          "id": "fuse_bomber",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 288,
+          "hp": [
+            254.8,
+            274.8
+          ],
+          "objects": [
+            "hero-bomb"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 1
+        },
+        {
+          "id": "turret_engineer",
+          "other": null,
+          "selection": "prepared action",
+          "selectedTick": 300,
+          "hp": [
+            254.8,
+            269.5
+          ],
+          "objects": [
+            "hero-turret",
+            "hero-turret-shot"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": false,
+          "peakGrowth": 2
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "type": "hero-demo",
+      "tier": 1,
+      "awakening": true,
+      "file": "after-hero-demo-t1.png",
+      "rows": [
+        {
+          "id": "one_punch",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 282,
+          "hp": [
+            326.6,
+            259.1
+          ],
+          "objects": [],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "sand_regent",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 57,
+          "hp": [
+            307.7,
+            269.8
+          ],
+          "objects": [],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "magnet_lord",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 51,
+          "hp": [
+            307.7,
+            287.7
+          ],
+          "objects": [
+            "hero-magnetic-field"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "symbiote",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 57,
+          "hp": [
+            307.7,
+            269.8
+          ],
+          "objects": [
+            "hero-tentacle-tip",
+            "hero-tentacle-body",
+            "hero-tentacle-tip",
+            "hero-tentacle-body"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "chronarch",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 57,
+          "hp": [
+            307.7,
+            287.7
+          ],
+          "objects": [
+            "hero-time-field"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "room_surgeon",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 69,
+          "hp": [
+            307.7,
+            271.8
+          ],
+          "objects": [],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "fuse_bomber",
+          "other": null,
+          "selection": "actual awakening + 9 ticks (no awakened hit in prepared scene)",
+          "selectedTick": 33,
+          "hp": [
+            307.7,
+            301.6
+          ],
+          "objects": [
+            "hero-bomb"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        },
+        {
+          "id": "turret_engineer",
+          "other": null,
+          "selection": "actual awakening hit/control + 3 ticks",
+          "selectedTick": 81,
+          "hp": [
+            307.7,
+            269.8
+          ],
+          "objects": [
+            "hero-turret",
+            "hero-turret-shot"
+          ],
+          "prepared": [
+            "상대의 첫 준비 기술은 시연 후로 지연",
+            "합법 T1 폼과 고유 진화 준비 조건을 배치함",
+            "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리"
+          ],
+          "awakeningStarted": true,
+          "peakGrowth": 2
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "sourceStable": true
+}

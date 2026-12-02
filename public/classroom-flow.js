@@ -1,0 +1,93 @@
+// Presentation rules only. The server remains authoritative for every command.
+export function rankChangeText(summary) {
+  const before=summary?.rankBefore,after=summary?.rankAfter;
+  if(!Number.isInteger(before)||before<1||!Number.isInteger(after)||after<1)return '';
+  const change=before-after;
+  return `이번 경기 순위 ${before}위 → ${after}위 · ${change===0?'유지':Math.abs(change)+'계단 '+(change>0?'상승':'하락')}`;
+}
+
+export function forgeChoiceAllowed(room, build, serverNow = Date.now()) {
+  if (!room || !build || room.paused || build.locked || build.storageLocked) return false;
+  if (room.phase === 'ACTIVE') return room.ranking?.remainingMs !== 0;
+  if (room.phase === 'DRAINING') return (room.ranking?.remainingMs ?? room.remainingMs ?? 0) > 0;
+  if (room.phase === 'FORGE') return room.deadline == null || room.deadline > serverNow;
+  return false;
+}
+
+export function forgeDisplayMs(receipt, reduced = false) {
+  // The existing receipt contract has a 300 ms minimum acknowledgement age.
+  return reduced ? 300 : receipt?.success && [10, 5, 1].includes(receipt.tier) ? 1000 : 600;
+}
+
+export function recommendChoices(choices, currentClassId) {
+  if (choices.length <= 3) return choices;
+  const keep = choices.find(x => x.classId === currentClassId && !x.hidden)
+    || choices.find(x => !x.common && !x.hidden) || choices.find(x => !x.hidden);
+  const alternate = choices.find(x => !x.common && !x.hidden && x.id !== keep?.id);
+  const common = choices.find(x => x.common && !x.hidden && x.id !== keep?.id);
+  const found = [keep, alternate, common].filter(Boolean);
+  for (const item of choices) if (!item.hidden && found.length < 3 && !found.includes(item)) found.push(item);
+  return found;
+}
+
+export function classroomClock(room, battle, serverNow = Date.now()) {
+  if (!room || ['LOBBY', 'RESULTS'].includes(room.phase)) return null;
+  if (['ACTIVE', 'DRAINING'].includes(room.phase)) {
+    const left = room.ranking?.remainingMs ?? room.remainingMs;
+    return Number.isFinite(left) ? Math.max(0, left - (room.paused ? 0 : Math.max(0, serverNow - room.serverTime))) : null;
+  }
+  if (room.phase === 'BATTLE') {
+    if (battle?.waitTicks > 0) return null;
+    const arena = battle?.arenas?.find(a => !a.done);
+    if (!arena) return null;
+    const limit = arena.limitTicks ?? battle.limitTicks;
+    return Number.isFinite(limit) ? Math.max(0, (limit - arena.tick) * 1000 / 60) : null;
+  }
+  return room.paused ? room.remainingMs : room.deadline == null ? null : Math.max(0, room.deadline - serverNow);
+}
+
+/** Only acknowledge a continuously visible, foreground receipt. Never chooses a ball. */
+export class ForegroundReceipt {
+  constructor(context, acknowledge) {
+    this.context = context; this.acknowledge = acknowledge; this.attempted = new Set();
+    this.refresh = this.refresh.bind(this);
+    document.addEventListener('visibilitychange', this.refresh);
+    window.addEventListener('scroll', this.refresh, true);
+    window.addEventListener('resize', this.refresh);
+  }
+  current() {
+    const c = this.context();
+    if (!c?.eligible || !c.node?.isConnected || document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return null;
+    const rect = c.node.getBoundingClientRect();
+    if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth) return null;
+    const visibleHeight=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
+    if(visibleHeight<Math.min(160,rect.height)||visibleHeight/rect.height<.6)return null;
+    // Reading the result and destination tier is the prerequisite, not seeing a
+    // pixel of its border. Sticky navigation must not cover either headline.
+    const summaries=[c.node.querySelector?.('h3'),c.node.querySelector?.('.sf-result-tier')].filter(Boolean);
+    for(const summary of summaries){
+      const r=summary.getBoundingClientRect();
+      if(r.top<0||r.bottom>innerHeight||r.left<0||r.right>innerWidth)return null;
+      if(document.elementFromPoint){const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(top!==summary&&!summary.contains(top))return null;}
+    }
+    return c;
+  }
+  cancel() { clearTimeout(this.timer); this.timer = null; this.key = null; }
+  refresh() {
+    const c = this.current();
+    if (!c || this.attempted.has(c.key)) { this.cancel(); return; }
+    if (this.key === c.key && this.timer) return;
+    this.cancel(); this.key = c.key;
+    this.timer = setTimeout(async () => {
+      const latest = this.current();
+      if (latest?.key !== c.key) { this.cancel(); return; }
+      this.attempted.add(c.key); this.cancel();
+      if (this.attempted.size > 96) this.attempted.delete(this.attempted.values().next().value);
+      await this.acknowledge(latest);
+    }, c.delay);
+  }
+  destroy() {
+    this.cancel(); document.removeEventListener('visibilitychange', this.refresh);
+    window.removeEventListener('scroll', this.refresh, true); window.removeEventListener('resize', this.refresh);
+  }
+}

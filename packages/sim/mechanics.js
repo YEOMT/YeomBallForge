@@ -1,5 +1,6 @@
 import {NEW_PROFILES} from '../content/new-profiles.js';
 import {VAMPIRE_MATCH_HEAL_CAP,CURRENT_MIN_TURN_RADIANS} from '../content/evolution.js';
+import {interactionAllowed,reflectOwnership} from './hero-contracts.js';
 const ids=new Set(NEW_PROFILES.map(p=>p.id));
 const TAU=Math.PI*2;
 const sq=(x,y)=>x*x+y*y;
@@ -10,6 +11,14 @@ function heal(a,b,amount,c,kind){let value=Math.max(0,Math.min(amount,b.maxHp-b.
 function turnBetween(x,y,nx,ny){return Math.hypot(x,y)>1e-6&&Math.hypot(nx,ny)>1e-6?Math.abs(Math.atan2(x*ny-y*nx,x*nx+y*ny)):0;}
 function target(a,b,c){return ['returner','reactor','sniper','captor'].includes(b.classId)?c.aimTarget(a,b):c.nearby(a,b,Infinity,b,1)[0];}
 function aimAt(b,t){return Math.atan2(t.y-b.y,t.x-b.x);}
+// Solve a bounded linear intercept at the instant a fixed warning is drawn.
+// Subsequent movement is never re-aimed; changing direction remains a counter.
+function interceptAim(origin,target,speed,delay=0){
+  const vx=target.vx??0,vy=target.vy??0,dx=target.x+vx*delay-origin.x,dy=target.y+vy*delay-origin.y;
+  const aa=vx*vx+vy*vy-speed*speed,bb=2*(dx*vx+dy*vy),cc=dx*dx+dy*dy,disc=bb*bb-4*aa*cc;
+  let flight=0;if(disc>=0&&Math.abs(aa)>1e-6){const roots=[(-bb-Math.sqrt(disc))/(2*aa),(-bb+Math.sqrt(disc))/(2*aa)].filter(t=>t>=0);flight=roots.length?Math.min(...roots):0;}else if(Math.abs(bb)>1e-6)flight=Math.max(0,-cc/bb);
+  return Math.atan2(dy+vy*Math.min(.6,flight),dx+vx*Math.min(.6,flight));
+}
 function ray(a,b,angle,range,width,power,kind,c,extra={}){
   const dx=Math.cos(angle),dy=Math.sin(angle);
   for(const t of c.nearby(a,b,range+30,b,4)){
@@ -26,16 +35,20 @@ function warning(a,b,kind,c,props){c.emit(a,'skill',kind,b,null,b.x,b.y,props);}
 export function newTimer(a,b,c){
   const s=b.state,t=a.tick,cl=b.cl,id=b.classId;
   if(!ids.has(id))return false;
+  if(id==='decoy'&&s.mirrorReturns){
+    for(const q of s.mirrorReturns)if(t>=q.at){c.shoot(a,b,'mirror-return',q.angle,{origin:q,power:cl.power,shotSpeed:cl.counterSpeed??360,shotLife:38,shotR:5,maxTargets:1,summon:true,rootAttackId:q.root,projectile:{awakeningId:q.awakeningId,awakeningRoot:q.awakeningRoot}});}
+    s.mirrorReturns=s.mirrorReturns.filter(q=>t<q.at);
+  }
   if(id==='returner'&&s.away&&!a.objects.some(o=>o.owner===b&&o.returnShield&&!o.cancelled)){s.away=false;b.next=Math.max(b.next,t+60);c.emit(a,'skill','shield-lost',b,null,b.x,b.y,{duration:60});}
   if(s.queued){for(const q of s.queued){if(q.at<=t&&q.target.alive)c.hit(a,b,q.target,q.kind,q.power,b,{reactive:true,attackId:q.root});}s.queued=s.queued.filter(q=>q.at>t);}
   if(id==='rewind'&&t%15===0){s.history??=[];s.history.push({x:b.x,y:b.y,hp:b.hp});if(s.history.length>9)s.history.shift();}
   if(id==='captor'){
     s.held??=[];
-    for(const o of [...a.objects])if(!o.field&&o.owner!==b&&!o.reflected&&!o.returning&&s.held.length<2&&sq(o.x-b.x,o.y-b.y)<48**2){
-      a.objects.splice(a.objects.indexOf(o),1);s.held.push({power:Math.min(1.2,o.power),kind:o.kind,rootAttackId:o.rootAttackId??o.id});
+    for(const o of [...a.objects])if(!o.field&&o.owner!==b&&interactionAllowed('captureOrbit',o)&&!o.returning&&s.held.length<2&&sq(o.x-b.x,o.y-b.y)<48**2){
+      a.objects.splice(a.objects.indexOf(o),1);o.cancelled=true;s.held.push({power:Math.min(1.2,o.power),kind:o.kind,rootAttackId:o.rootAttackId??o.id,creatorId:o.creatorId??o.owner.id,causalRootId:o.causalRootId??o.rootAttackId??o.id,budgetIds:[...(o.budgetIds??[])]});
       s.releaseAt??=t+60;c.emit(a,'block','capture',b,o.owner,o.x,o.y,{blocked:0,captured:true,rootAttackId:o.rootAttackId??o.id});
     }
-    if(s.held.length&&t>=s.releaseAt){c.action(a,b,'captured');const enemy=target(a,b,c);if(enemy)s.held.forEach((o,i)=>c.shoot(a,b,'captured',aimAt(b,enemy)+(i-.5)*.15,{power:o.power*.75,shotSpeed:280,shotLife:65,reflected:1,rootAttackId:o.rootAttackId}));s.held=[];s.releaseAt=null;}
+    if(s.held.length&&t>=s.releaseAt){c.action(a,b,'captured');const enemy=target(a,b,c);if(enemy)s.held.forEach((o,i)=>c.shoot(a,b,'captured',aimAt(b,enemy)+(i-.5)*.15,{power:o.power*.75,shotSpeed:280,shotLife:65,reflected:1,rootAttackId:o.rootAttackId,projectile:{creatorId:o.creatorId,damageOwnerId:b.id,causalRootId:o.causalRootId,budgetIds:o.budgetIds,lineageDepth:1}}));s.held=[];s.releaseAt=null;}
   }
   if(id==='saw'&&(s.lastContact??-999)<t-60)s.heat=0;
   if(t<b.next)return true;
@@ -95,10 +108,10 @@ export function newTimer(a,b,c){
       s.point={x:b.x,y:b.y};b.next=t+cl.cooldown;break;
     case 'mimic':
       if(enemy){s.copied=COPYABLE_ATTACKS[enemy.classId]??null;
-        if(!s.copied){c.emit(a,'skill','copy-unavailable',b,enemy,b.x,b.y);b.next=t+cl.cooldown;break;}
+        if(!s.copied){c.emit(a,'skill','copy-unavailable',b,enemy,b.x,b.y);c.shoot(a,b,'memory-bolt',aimAt(b,enemy),{power:cl.fallbackPower??.55,shotSpeed:245,shotLife:45,shotR:5,maxTargets:1});b.next=t+cl.cooldown;break;}
         c.action(a,b,'copy');if(s.copied==='cleave')arc(a,b,aimAt(b,enemy),75*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),1.3,.75,'copy-cleave',c,{push:70});
         else if(s.copied==='coldwave')c.pulse(a,b,'copy-cold',b,70*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),.4,3,0,false);
-        else c.shoot(a,b,s.copied==='crescent'?'copy-crescent':'copybolt',aimAt(b,enemy),{power:.7,shotSpeed:280,shotLife:60,shotR:s.copied==='crescent'?8:5,maxTargets:2});
+        else c.shoot(a,b,s.copied==='crescent'?'copy-crescent':'copybolt',interceptAim(b,enemy,300),{power:cl.power,shotSpeed:300,shotLife:60,shotR:s.copied==='crescent'?8:5,maxTargets:2});
         if(s.copied==='coldwave')for(const p of c.nearby(a,b,70*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),b,3)){p.slowUntil=Math.max(p.slowUntil,t+45);p.slowFactor=.8;}
         c.emit(a,'skill','copy',b,enemy,b.x,b.y,{copied:s.copied});}
       b.next=t+cl.cooldown;break;
@@ -114,7 +127,8 @@ export function newTimer(a,b,c){
     case 'decoy': {
       const limit=b.trait?.id==='squad_focus'?b.trait.params.count:2,mine=a.objects.filter(o=>o.owner===b&&o.kind==='decoy');if(mine.length>=limit)a.objects.splice(a.objects.indexOf(mine[0]),1);
       const hp=24*(b.trait?.id==='squad_focus'?b.trait.params.hp:1);
-      c.action(a,b,'decoy');c.spawn(a,b,'decoy',{x:c.clamp(b.x+35,a.inset+12,a.width-a.inset-12),y:b.y,r:12,hp,maxHp:hp,expires:t+150},true);b.next=t+cl.cooldown;break;
+      const theta=enemy?aimAt(b,enemy):b.heading;
+      c.action(a,b,'decoy');c.spawn(a,b,'decoy',{x:c.clamp(b.x+Math.cos(theta)*35,a.inset+12,a.width-a.inset-12),y:c.clamp(b.y+Math.sin(theta)*35,a.inset+12,a.height-a.inset-12),r:12,hp,maxHp:hp,expires:t+150},true);b.next=t+cl.cooldown;break;
     }
     case 'mycelium':c.action(a,b,'mycelium');c.spawn(a,b,'mycelium',{x:b.x,y:b.y,r:5,expires:t+230},true);b.next=t+cl.cooldown;break;
     case 'vampire':b.next=t+cl.cooldown;break;
@@ -161,6 +175,12 @@ export function newAfterHit(a,h,amount,c){
   }
 }
 function segmentHit(o,p,r=0){const dx=o.x2-o.x,dy=o.y2-o.y,l=dx*dx+dy*dy;const t=l?Math.max(0,Math.min(1,((p.x-o.x)*dx+(p.y-o.y)*dy)/l)):0;return sq(p.x-o.x-dx*t,p.y-o.y-dy*t)<(p.r+r)**2;}
+function mirrorReturn(a,o,enemy,c){
+  if(o.returnQueued||!enemy?.alive)return;o.returnQueued=true;const b=o.owner,t=a.tick;
+  b.state.mirrorReturns??=[];if(b.state.mirrorReturns.length>=2)return;
+  const q={x:o.x,y:o.y,r:5,angle:interceptAim(o,enemy,b.cl.counterSpeed??360,(b.cl.counterDelay??18)/60),at:t+(b.cl.counterDelay??18),root:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot};b.state.mirrorReturns.push(q);
+  c.emit(a,'skill','mirror-return-charge',b,enemy,o.x,o.y,{angle:q.angle,endX:o.x+Math.cos(q.angle)*228,endY:o.y+Math.sin(q.angle)*228,duration:b.cl.counterDelay??18,rootAttackId:q.root});
+}
 export function newField(a,o,live,expired,c){
   if(!o.field||!['wallsegment','lighttrail','cloudmark','watercurrent','decoy','mycelium','phoenixfire'].includes(o.kind))return false;
   const b=o.owner,t=a.tick;
@@ -170,20 +190,22 @@ export function newField(a,o,live,expired,c){
   }
   if(o.kind==='wallsegment'){
     o.warning=t<o.armAt;if(o.warning)return true;
-    for(const p of live)if(segmentHit(o,p,3)&&Math.abs(p.x-o.x)<p.r+4){const left=p.px<o.x;p.x=o.x+(left?-1:1)*(p.r+4);p.vx=(left?-1:1)*Math.abs(p.vx);p.kx=(left?-1:1)*Math.abs(p.kx);c.emit(a,'skill','wall-deflect',b,p,p.x,p.y,{rootAttackId:o.id});}
-    for(const shot of a.objects)if(!shot.field&&segmentHit(o,{...shot,r:shot.r??4},3)&&shot.lastWall!==o.id){const original=shot.owner;shot.vx*=-1;shot.lastWall=o.id;if(original!==b&&!shot.reflected&&!shot.returnShield){if(a.objects.filter(p=>!p.field&&p.owner===b&&!p.cancelled).length>=6){shot.cancelled=true;expired.add(shot);}else{shot.owner=b;shot.reflected=1;shot.hit.clear();}}c.emit(a,'skill','wall-deflect',b,original,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,reflected:shot.reflected});}
+    for(const p of live)if(segmentHit(o,p,3)&&Math.abs(p.x-o.x)<p.r+4){const left=p.px<o.x;p.x=o.x+(left?-1:1)*(p.r+4);p.vx=(left?-1:1)*Math.abs(p.vx);p.kx=(left?-1:1)*Math.abs(p.kx);c.emit(a,'skill','wall-deflect',b,p,p.x,p.y,{rootAttackId:o.id});
+      o.struck??=new Set();if(p!==b&&!o.struck.has(p.id)){o.struck.add(p.id);c.hit(a,b,p,'wall-rebound',b.cl.power,o,{reactive:true,field:true,push:65,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}}
+    for(const shot of a.objects)if(!shot.field&&interactionAllowed('wall',shot)&&segmentHit(o,{...shot,r:shot.r??4},3)&&shot.lastWall!==o.id){const original=shot.owner;shot.vx*=-1;shot.lastWall=o.id;if(original!==b&&interactionAllowed('reflect',shot)&&!shot.returnShield){if(a.objects.filter(p=>!p.field&&p.owner===b&&!p.cancelled).length>=6){shot.cancelled=true;expired.add(shot);}else if(reflectOwnership(shot,b))shot.hit.clear();}c.emit(a,'skill','wall-deflect',b,original,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,reflected:shot.reflected,creatorId:shot.creatorId,damageOwnerId:shot.damageOwnerId});}
   }
   if(o.kind==='lighttrail')for(const p of live)if(p!==b&&!o.hit.has(p.id)&&segmentHit(o,p,2)){o.hit.add(p.id);c.hit(a,b,p,'trail-cross',o.power,o,{reactive:true,slowTicks:40,slowFactor:.82,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}
   if(o.kind==='watercurrent'){
     const dx=Math.cos(o.angle),dy=Math.sin(o.angle);
-    for(const p of live)if(p!==b&&sq(p.x-o.x,p.y-o.y)<o.r**2){const vx=p.vx+p.kx,vy=p.vy+p.ky,impulse=4*(o.currentPower??o.forceScale??1)/p.cl.mass;p.kx+=dx*impulse;p.ky+=dy*impulse;const turnAngle=turnBetween(vx,vy,p.vx+p.kx,p.vy+p.ky);if(p.state.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){p.state.currentField=o.id;c.emit(a,'skill','current-bend',b,p,p.x,p.y,{rootAttackId:o.id,impulse,turnAngle});}}
+    for(const q of o.releases??[])if(t>=q.at&&!q.done){q.done=true;const p=a.index.get(q.targetId);if(p?.alive&&sq(p.x-o.x,p.y-o.y)<o.r**2)c.hit(a,b,p,'current-release',b.cl.power,o,{reactive:true,field:true,push:70,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}
+    for(const p of live)if(p!==b&&sq(p.x-o.x,p.y-o.y)<o.r**2){const vx=p.vx+p.kx,vy=p.vy+p.ky,impulse=4*(o.currentPower??o.forceScale??1)/p.cl.mass;p.kx+=dx*impulse;p.ky+=dy*impulse;const turnAngle=turnBetween(vx,vy,p.vx+p.kx,p.vy+p.ky);if(p.state.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){p.state.currentField=o.id;c.emit(a,'skill','current-bend',b,p,p.x,p.y,{rootAttackId:o.id,impulse,turnAngle});o.releases??=[];if(o.releases.length<3&&!o.releases.some(q=>q.targetId===p.id)){o.releases.push({targetId:p.id,at:t+(b.cl.releaseDelay??18),done:false});c.emit(a,'skill','current-release-charge',b,p,o.x,o.y,{r:o.r,duration:b.cl.releaseDelay??18,rootAttackId:o.rootAttackId??o.id});}}}
     for(const shot of a.objects)if(!shot.field&&sq(shot.x-o.x,shot.y-o.y)<o.r**2){const vx=shot.vx,vy=shot.vy,impulse=3*(o.currentPower??o.forceScale??1);shot.vx+=dx*impulse;shot.vy+=dy*impulse;const turnAngle=turnBetween(vx,vy,shot.vx,shot.vy);if(shot.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){shot.currentField=o.id;c.emit(a,'skill','current-bend',b,shot.owner,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,impulse,turnAngle});}}
   }
   if(o.kind==='decoy'){
     for(const shot of [...a.objects])if(o.hp>0&&!shot.field&&!shot.cancelled&&shot.owner!==b&&c.swept(shot.x,shot.y,shot.x+shot.vx/60,shot.y+shot.vy/60,{...o,px:o.x,py:o.y},o.r+shot.r)){
-      const damage=shot.owner.atk*shot.power;o.hp-=damage;expired.add(shot);shot.cancelled=true;c.emit(a,'block','decoy',b,shot.owner,o.x,o.y,{blocked:damage,rootAttackId:shot.rootAttackId??shot.id});
+      const damage=Math.min(o.hp,shot.owner.atk*shot.power);o.hp-=damage;expired.add(shot);shot.cancelled=true;c.emit(a,'block','decoy',b,shot.owner,o.x,o.y,{blocked:damage,rootAttackId:shot.rootAttackId??shot.id});if(damage>0)mirrorReturn(a,o,shot.owner,c);
     }
-    for(const p of live)if(o.hp>0&&p!==b&&sq(p.x-o.x,p.y-o.y)<(p.r+o.r)**2&&t-(o.contactAt??-999)>30){const blocked=Math.min(o.hp,p.atk*.7);o.contactAt=t;o.hp-=blocked;p.vx*=-1;p.vy*=-1;if(blocked>0)c.emit(a,'block','decoy',b,p,o.x,o.y,{blocked,rootAttackId:`${o.id}:body:${p.id}:${t}`,interceptedKind:'body'});}
+    for(const p of live)if(o.hp>0&&p!==b&&sq(p.x-o.x,p.y-o.y)<(p.r+o.r)**2&&t-(o.contactAt??-999)>30){const blocked=Math.min(o.hp,p.atk*.7);o.contactAt=t;o.hp-=blocked;p.vx*=-1;p.vy*=-1;if(blocked>0){c.emit(a,'block','decoy',b,p,o.x,o.y,{blocked,rootAttackId:`${o.id}:body:${p.id}:${t}`,interceptedKind:'body'});mirrorReturn(a,o,p,c);}}
     if(o.hp<=0){expired.add(o);c.emit(a,'skill','decoy-break',b,null,o.x,o.y);}
   }
   if(o.kind==='mycelium'){

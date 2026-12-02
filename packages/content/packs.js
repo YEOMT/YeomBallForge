@@ -1,9 +1,10 @@
+import {HERO_COMMON} from './heroes.js';
 // Room-wide, versioned candidate pools. Early forms and six common advanced
 // profiles stay available; only complete advanced growth paths are enabled.
 export const PACK_VERSION='classroom-packs-2.1.0';
 const common=Object.freeze(['elastic','beam','chain','idol','berserk','cannon']);
 const pack=(id,name,description,paths,profiles)=>Object.freeze({id,name,description,
-  paths:Object.freeze(paths),profiles:profiles?Object.freeze(profiles):null,common,version:PACK_VERSION});
+  paths:Object.freeze(paths),profiles:profiles?Object.freeze(profiles):null,common:id==='all'?Object.freeze([...common,...HERO_COMMON]):common,version:PACK_VERSION});
 export const PACKS=Object.freeze({
   all:pack('all','전체 팩','모든 성장 경로와 구현된 전투 프로필',['fire','water','lightning','earth','nature','blade','space','summon'],null),
   intro:pack('intro','입문 팩','강타·방어·포격을 중심으로 화염·물결·대지 세 경로',['fire','water','earth'],

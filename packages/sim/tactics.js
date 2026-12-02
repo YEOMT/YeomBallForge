@@ -9,6 +9,9 @@ export function configureTactic(b) {
 }
 export function damageTags(h) {
   if(!h.source)return ['environment'];
+  if(h.heroSelf||h.source===h.target)return ['self','derived'];
+  if(h.summon)return ['summon'];
+  if(h.heroTraitPrimary)return ['direct'];
   if(h.projectile?.summon)return ['summon'];
   if(h.field)return ['field','derived'];
   if(h.projectile?.reflected)return ['reflect','derived'];
@@ -19,11 +22,11 @@ export function damageTags(h) {
 function once(b,root){const s=b.tactic;if(s.seen.includes(root))return false;s.seen.push(root);if(s.seen.length>64)s.seen.shift();return true;}
 export function tacticBeforeHit(a,h,emit) {
   h.reasonTags=damageTags(h);if(h.evolutionId||h.projectile?.evolutionId)h.reasonTags.push('evolved');if(h.awakeningId||h.projectile?.awakeningId)h.reasonTags.push('awakening');h.procDepth=h.reasonTags.includes('direct')?0:1;
-  const b=h.source,t=b?.trait,s=b?.tactic;if(!t||!h.reasonTags.includes('direct'))return;
+  const b=h.source,t=b?.trait,s=b?.tactic;if(t?.id==='reinforced_parts'&&h.heroPrimary)h.power*=t.params.power;if(!t||!h.reasonTags.includes('direct'))return;
   const p=t.params;
   if(p.base)h.power*=p.base;
   if(['wall_charge','impact_rhythm','guard_riposte'].includes(t.id)&&s.readyUntil>=a.tick){h.power*=p.power;s.readyUntil=-1;s.count=0;emit(a,'trait',t.id,b,h.target,h.x,h.y,{rootAttackId:h.attackId,reasonTags:['trait','derived'],procDepth:1});}
-  if(t.id==='quick_return'&&h.projectile)h.power*=p.power;
+  if(t.id==='quick_return'&&h.projectile&&!h.source.hero)h.power*=p.power;
   if(t.id==='frost_fracture'&&h.target.slowUntil>=a.tick&&once(b,h.attackId)){
     const old=s.marks.get(h.target.id),count=(old&&old.until>=a.tick?old.count:0)+1;
     if(count>=p.marks){h.power+=p.power;s.marks.delete(h.target.id);emit(a,'trait','frost-fracture',b,h.target,h.x,h.y,{rootAttackId:h.attackId,reasonTags:['trait','derived'],procDepth:1});}
@@ -38,7 +41,7 @@ export function tacticAfterHit(a,h,amount,emit) {
     if(a.tick-s.last>p.window)s.count=0;s.last=a.tick;
     if(++s.count>=p.hits){s.count=0;s.readyUntil=a.tick+p.window;emit(a,'skill','rhythm-ready',b,null,b.x,b.y,{rootAttackId:h.attackId});}
   }
-  if(t.id==='residual_heat'&&['blaze','blade','missile','thermal','phoenixfire'].includes(h.kind)){
+  if(t.id==='residual_heat'&&['blaze','blade','missile','thermal','phoenixfire','ember_pact','hero-ignition','hero-bomb','hero-powder'].includes(h.kind)){
     h.target.dots.set('traitheat/'+b.id,{owner:b,kind:'residualheat',attackId:h.attackId,next:a.tick+p.interval,end:a.tick+p.ticks,stacks:1,power:p.power});
   }
 }

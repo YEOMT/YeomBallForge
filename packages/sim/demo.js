@@ -1,3 +1,4 @@
+import {isHero} from '../content/heroes.js';
 import {createArena,primeEvolutionDemo} from './arena.js';
 import {CLASSES} from '../content/classes.js';
 import {BALL_CATALOG,getBall} from '../content/balls.js';
@@ -32,7 +33,7 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false}={}){
   if(id==='greatsword'){b.state.travel=70;setup.push('이동 축력 완료');}
   if(id==='berserk'){b.rage=35;setup.push('직접 피격 투지 35');}
   if(id==='cannon'){b.charge=1;b.x=b.px=14;b.vx=-160;setup.push('벽 반사 1회 누적');}
-  if(ranged){arena.objects.push({id:'demo-shot',kind:'crescent',owner:q,field:false,x:b.x+60,y:b.y,vx:-240,vy:0,r:6,power:.8,born:-1,expires:80,hit:new Set(),maxTargets:1,reflected:0});setup.push('다가오는 일반 투사체 1개');}
+  if(ranged){arena.objects.push({id:'demo-shot',kind:'crescent',tags:['physical','metal','small','reflectable','capturable','absorbable'],owner:q,field:false,x:b.x+60,y:b.y,vx:-240,vy:0,r:6,power:.8,born:-1,expires:80,hit:new Set(),maxTargets:1,reflected:0});setup.push('다가오는 일반 투사체 1개');}
   if(['curse','fracture','combo'].includes(id)){q.x=q.px=145;b.state.targetId=q.id;b.state.marks=id==='combo'?3:2;b.state.markAt=0;b.state.stored=b.atk;setup.push(`직접타 표식 ${b.state.marks}개 누적`);}
   if(id==='trail'){b.state.point={x:180,y:108};q.x=q.px=145;setup.push('이전 이동점과 현재 위치 사이를 지나는 상대');}
   if(awakening){
@@ -41,7 +42,7 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false}={}){
     if(['tide','crystal','berserk'].includes(id)){q.next=1;setup.push('방어·격투 확인을 위해 상대의 첫 기술 허용');}
     if(['tide','crystal'].includes(id)){
       b.vx=q.vx=80;b.vy=q.vy=0;q.x=q.px=b.x+55;q.next=360;
-      arena.objects.push({id:'demo-guard-shot',kind:'crescent',owner:q,field:false,x:b.x+170,y:b.y,vx:-220,vy:0,r:6,power:.8,born:0,expires:100,hit:new Set(),maxTargets:1,reflected:0});
+      arena.objects.push({id:'demo-guard-shot',kind:'crescent',tags:['physical','metal','small','reflectable','capturable','absorbable'],owner:q,field:false,x:b.x+170,y:b.y,vx:-220,vy:0,r:6,power:.8,born:0,expires:100,hit:new Set(),maxTargets:1,reflected:0});
       setup.push('예고가 끝난 뒤 전면에 도달하는 실제 일반 탄환');
     }
     if(id==='elastic'){b.vx=q.vx=80;b.vy=q.vy=0;q.x=q.px=b.x+50;setup.push('고정 조준의 전면 주먹 사거리');}
@@ -61,6 +62,7 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false}={}){
     if(id==='mycelium'){arena.objects.push({id:'demo-node',kind:'mycelium',owner:b,field:true,x:215,y:112,r:5,born:-1,expires:220});setup.push('이미 설치한 균사 노드 1개');}
     if(['curse','fracture','combo'].includes(id)){q.vx=q.vy=0;b.vx=b.vy=0;q.x=q.px=b.x+35;setup.push('표식 소비 직접타 사거리 배치');}
   }
+  if(isHero(id)){b.hero.next=24;b.hero.aim=0;b.heading=0;b.vx=b.vy=q.vx=q.vy=0;b.cl.speed=q.cl.speed=0;b.x=b.px=90;b.y=b.py=108;q.x=q.px=140;q.y=q.py=108;q.next=9999;setup.push('고유 동작 비교를 위한 정지 훈련 상대와 고정 거리');if(id==='wall_runner'){b.x=b.px=14;b.hero.wallReady=true;b.vy=80;b.cl.speed=172;q.x=q.px=75;}if(id==='duel_guard'){b.hero.phase='guard';b.hero.parried=true;b.hero.until=25;}if(id==='fuse_bomber'){q.x=q.px=245;}if(id==='infinity_adept'){b.hero.demoExhaust=true;}if(id==='turret_engineer')b.hero.demoTurret=awakening;if(id==='scrap_mech'&&!awakening){q.next=1;q.x=q.px=115;q.cl.speed=30;setup.push('장갑이 실제 피격되어 분리되도록 상대 공격 허용');}}
   arena.demo={kind:awakening?'prepared-awakening':'assigned-scenario',awakening,durationSeconds:6,profileId:id,ballId:build.ballId,setup:setup.length?setup:['가까운 상대와 빠른 최초 준비'],notice:'상황을 배치한 '+(awakening?'각성':'능력')+' 시연 · 실제 발동 시간과 승률 예측이 아닙니다.'};
   return arena;
 }

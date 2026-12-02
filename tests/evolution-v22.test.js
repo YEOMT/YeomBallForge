@@ -1,7 +1,9 @@
 import test from 'node:test';
+import {isHero} from '../packages/content/heroes.js';
+const EVOLUTIONS=Object.fromEntries(Object.entries(ALL_EVOLUTIONS).filter(([id])=>!isHero(id))); // v2.2's 50 contracts remain regression-tested; heroes have separate behavior tests.
 import assert from 'node:assert/strict';
 import {createArena,stepArena,arenaSnapshot,primeEvolutionDemo} from '../packages/sim/arena.js';
-import {EVOLUTIONS,VAMPIRE_MATCH_HEAL_CAP} from '../packages/content/evolution.js';
+import {EVOLUTIONS as ALL_EVOLUTIONS,VAMPIRE_MATCH_HEAL_CAP} from '../packages/content/evolution.js';
 import {BALL_CATALOG} from '../packages/content/balls.js';
 import {evolutionSignal,evolutionAction,evolutionTick,evolutionObject,evolutionHit} from '../packages/sim/evolution.js';
 import {flushHealing} from '../packages/sim/mechanics.js';
@@ -11,7 +13,7 @@ const build=id=>{const f=BALL_CATALOG.find(f=>f.classId===id&&f.tier===(id==='ba
 const pose=(b,x,y)=>Object.assign(b,{x,y,px:x,py:y,vx:0,vy:0,kx:0,ky:0});
 function arena(id){const a=createArena([build(id),{...build('basic'),id:'b'}],{seed:22});for(const b of a.balls){b.cl.speed=0;b.next=9999;b.hp=b.maxHp=10000;}pose(a.balls[0],100,100);pose(a.balls[1],160,100);return a;}
 function steps(a,n=1){for(let i=0;i<n;i++)stepArena(a);}
-function projectile(a,owner,target,extra={}){const o={id:'fixture-'+a.serial++,owner,kind:'fixture',field:false,x:target.x-15,y:target.y,vx:300,vy:0,r:5,power:1,born:-1,expires:a.tick+20,maxTargets:1,hit:new Set(),rootAttackId:'fixture-root-'+a.serial,reflected:0,...extra};a.objects.push(o);return o;}
+function projectile(a,owner,target,extra={}){const o={id:'fixture-'+a.serial++,owner,kind:'fixture',tags:['physical','small','reflectable','capturable','absorbable'],field:false,x:target.x-15,y:target.y,vx:300,vy:0,r:5,power:1,born:-1,expires:a.tick+20,maxTargets:1,hit:new Set(),rootAttackId:'fixture-root-'+a.serial,reflected:0,...extra};a.objects.push(o);return o;}
 function weaponHit(a){const [b,q]=a.balls;pose(b,100,100);b.angle=-b.cl.spin;b.immunity.clear();pose(q,100+b.cl.orbit,100);steps(a);}
 const ownEvents=(a,id,type)=>a.events.filter(e=>e.sourceId==='a'&&(!id||e.kind===id)&&(!type||e.type===type));
 

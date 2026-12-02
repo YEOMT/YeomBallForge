@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "matches": 600,
+  "shards": 3,
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 28,
+    "sha256": "ef482b37dd30a6c65f5fea4ef728daf9f1b46ce104f3e301f731183d8e3c620c"
+  },
+  "comparison": "Every raw match record and every matchup group exactly equal to serial execution"
+}

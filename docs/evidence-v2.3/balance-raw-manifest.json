@@ -1,0 +1,142 @@
+[
+  {
+    "report": "before",
+    "path": "artifacts/v23-baseline-legacy-grid.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 10823773,
+    "sha256": "41110ae2f7e77410119aa0f9d58e84a89db9d1167a89d676a404b368eba2649d",
+    "matches": 18816,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 24,
+      "sha256": "97fb97624ac1b29fa201b3a1c8a61537abddd50f4489622bd933653deb82453b"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  },
+  {
+    "report": "legacy",
+    "path": "artifacts/v23-final-legacy-grid.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 10886565,
+    "sha256": "1f549b9d6d41ccb6cc44a794752597489a7fea2af0cfb63c3f181c30acae5dbf",
+    "matches": 18816,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 28,
+      "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  },
+  {
+    "report": "all",
+    "path": "artifacts/v23-final-grid.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 31368200,
+    "sha256": "fb60709bb0287933f5de203aa8e8b4bfbb220e1df8d9e9f928f4ea05070b5194",
+    "matches": 46816,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 28,
+      "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  },
+  {
+    "report": "depth",
+    "path": "artifacts/v23-final-depth.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 5522750,
+    "sha256": "9ba8758ef34e38b363e4ff3e567e34b623c5374c9159cecf77291c9a22472cee",
+    "matches": 6272,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 28,
+      "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  },
+  {
+    "report": "selected",
+    "path": "artifacts/v23-final-selected.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 5493012,
+    "sha256": "1e2bd343841c7522207da26ad3498807b328224ec5d9e9f953a8b6c6e00d9212",
+    "matches": 7400,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 28,
+      "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  },
+  {
+    "report": "legacySelected",
+    "path": "artifacts/v23-final-legacy-selected.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 907474,
+    "sha256": "ac628b76bcd499140c6ace0db5610a3dea9092e3576e4a1ff386f775b894ec0e",
+    "matches": 1600,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 28,
+      "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  },
+  {
+    "report": "beforeSelected",
+    "path": "artifacts/v23-baseline-selected.matches.json",
+    "storage": "JSON or lossless .json.gz sibling",
+    "bytes": 870670,
+    "sha256": "9f864a7875efe1abac13d7200fa791ff2b69b03e56461e9645399787bb2a18b1",
+    "matches": 1600,
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 24,
+      "sha256": "97fb97624ac1b29fa201b3a1c8a61537abddd50f4489622bd933653deb82453b"
+    },
+    "sourcePatch": null,
+    "sourceCoverage": null
+  }
+]

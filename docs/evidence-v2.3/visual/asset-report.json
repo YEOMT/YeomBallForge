@@ -1,0 +1,204 @@
+{
+  "scope": "Local actual Canvas renderer and legal demo builds. Emulated viewports; human listening, physical-device FPS and classroom usability NOT RUN.",
+  "generatedAt": "2026-12-01T11:43:57.700Z",
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "ddfb8863420302ece697f78895acde55a2e6b5932e75ee1501087574db0c7a58"
+  },
+  "node": "v24.22.3",
+  "browser": "134.0.6998.35",
+  "portraits": [
+    {
+      "src": "/assets/balls/fuse_bomber.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/spark_alchemist.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/ember_pact.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/tai_chi.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/bubble_crafter.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/iceberg_sculptor.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/magnet_lord.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/photon_disc.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/volt_yoyo.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/sand_regent.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/scrap_mech.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/domino_builder.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/symbiote.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/gulper.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/burrower.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/flash_draw.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/duel_guard.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/crescent_reaper.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/infinity_adept.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/chronarch.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/room_surgeon.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/trickster.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/turret_engineer.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/thread_puppet.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/one_punch.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/cue_master.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/wall_runner.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    },
+    {
+      "src": "/assets/balls/balloon_brawler.svg",
+      "width": 150,
+      "height": 150,
+      "loaded": true
+    }
+  ],
+  "coverage": [],
+  "viewports": [],
+  "errors": [],
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "ddfb8863420302ece697f78895acde55a2e6b5932e75ee1501087574db0c7a58"
+  },
+  "sourceStable": true
+}
