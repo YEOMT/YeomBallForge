@@ -1,0 +1,544 @@
+TAP version 13
+# Subtest: T10 trait benefit/cost/exclusion: fuse_bomber / residual_heat
+ok 1 - T10 trait benefit/cost/exclusion: fuse_bomber / residual_heat
+  ---
+  duration_ms: 12.1094
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: fuse_bomber / wall_charge
+ok 2 - T10 trait benefit/cost/exclusion: fuse_bomber / wall_charge
+  ---
+  duration_ms: 2.3987
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: fuse_bomber / stability
+ok 3 - T10 trait benefit/cost/exclusion: fuse_bomber / stability
+  ---
+  duration_ms: 0.5771
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: spark_alchemist / residual_heat
+ok 4 - T10 trait benefit/cost/exclusion: spark_alchemist / residual_heat
+  ---
+  duration_ms: 1.2982
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: spark_alchemist / pulse_focus
+ok 5 - T10 trait benefit/cost/exclusion: spark_alchemist / pulse_focus
+  ---
+  duration_ms: 1.2606
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: spark_alchemist / stability
+ok 6 - T10 trait benefit/cost/exclusion: spark_alchemist / stability
+  ---
+  duration_ms: 0.3511
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: ember_pact / residual_heat
+ok 7 - T10 trait benefit/cost/exclusion: ember_pact / residual_heat
+  ---
+  duration_ms: 1.5078
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: ember_pact / impact_rhythm
+ok 8 - T10 trait benefit/cost/exclusion: ember_pact / impact_rhythm
+  ---
+  duration_ms: 0.8634
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: ember_pact / stability
+ok 9 - T10 trait benefit/cost/exclusion: ember_pact / stability
+  ---
+  duration_ms: 0.4163
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: tai_chi / guard_riposte
+ok 10 - T10 trait benefit/cost/exclusion: tai_chi / guard_riposte
+  ---
+  duration_ms: 1.3
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: tai_chi / stability
+ok 11 - T10 trait benefit/cost/exclusion: tai_chi / stability
+  ---
+  duration_ms: 0.3381
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: tai_chi / wall_charge
+ok 12 - T10 trait benefit/cost/exclusion: tai_chi / wall_charge
+  ---
+  duration_ms: 1.1233
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: bubble_crafter / reinforced_parts
+ok 13 - T10 trait benefit/cost/exclusion: bubble_crafter / reinforced_parts
+  ---
+  duration_ms: 0.9447
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: bubble_crafter / wall_charge
+ok 14 - T10 trait benefit/cost/exclusion: bubble_crafter / wall_charge
+  ---
+  duration_ms: 1.2954
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: bubble_crafter / stability
+ok 15 - T10 trait benefit/cost/exclusion: bubble_crafter / stability
+  ---
+  duration_ms: 0.2474
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: iceberg_sculptor / reinforced_parts
+ok 16 - T10 trait benefit/cost/exclusion: iceberg_sculptor / reinforced_parts
+  ---
+  duration_ms: 1.2977
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: iceberg_sculptor / wall_charge
+ok 17 - T10 trait benefit/cost/exclusion: iceberg_sculptor / wall_charge
+  ---
+  duration_ms: 1.881
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: iceberg_sculptor / stability
+ok 18 - T10 trait benefit/cost/exclusion: iceberg_sculptor / stability
+  ---
+  duration_ms: 0.2496
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: magnet_lord / pulse_focus
+ok 19 - T10 trait benefit/cost/exclusion: magnet_lord / pulse_focus
+  ---
+  duration_ms: 2.7307
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: magnet_lord / wall_charge
+ok 20 - T10 trait benefit/cost/exclusion: magnet_lord / wall_charge
+  ---
+  duration_ms: 0.9173
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: magnet_lord / stability
+ok 21 - T10 trait benefit/cost/exclusion: magnet_lord / stability
+  ---
+  duration_ms: 0.3391
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: photon_disc / quick_return
+ok 22 - T10 trait benefit/cost/exclusion: photon_disc / quick_return
+  ---
+  duration_ms: 1.0138
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: photon_disc / wall_charge
+ok 23 - T10 trait benefit/cost/exclusion: photon_disc / wall_charge
+  ---
+  duration_ms: 0.6388
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: photon_disc / stability
+ok 24 - T10 trait benefit/cost/exclusion: photon_disc / stability
+  ---
+  duration_ms: 0.1572
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: volt_yoyo / quick_return
+ok 25 - T10 trait benefit/cost/exclusion: volt_yoyo / quick_return
+  ---
+  duration_ms: 0.8502
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: volt_yoyo / impact_rhythm
+ok 26 - T10 trait benefit/cost/exclusion: volt_yoyo / impact_rhythm
+  ---
+  duration_ms: 0.4827
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: volt_yoyo / stability
+ok 27 - T10 trait benefit/cost/exclusion: volt_yoyo / stability
+  ---
+  duration_ms: 0.3408
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: sand_regent / guard_riposte
+ok 28 - T10 trait benefit/cost/exclusion: sand_regent / guard_riposte
+  ---
+  duration_ms: 0.4037
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: sand_regent / wall_charge
+ok 29 - T10 trait benefit/cost/exclusion: sand_regent / wall_charge
+  ---
+  duration_ms: 0.5322
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: sand_regent / stability
+ok 30 - T10 trait benefit/cost/exclusion: sand_regent / stability
+  ---
+  duration_ms: 0.2325
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: scrap_mech / long_reach
+ok 31 - T10 trait benefit/cost/exclusion: scrap_mech / long_reach
+  ---
+  duration_ms: 0.5366
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: scrap_mech / impact_rhythm
+ok 32 - T10 trait benefit/cost/exclusion: scrap_mech / impact_rhythm
+  ---
+  duration_ms: 0.9616
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: scrap_mech / stability
+ok 33 - T10 trait benefit/cost/exclusion: scrap_mech / stability
+  ---
+  duration_ms: 0.2967
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: domino_builder / pulse_focus
+ok 34 - T10 trait benefit/cost/exclusion: domino_builder / pulse_focus
+  ---
+  duration_ms: 0.925
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: domino_builder / wall_charge
+ok 35 - T10 trait benefit/cost/exclusion: domino_builder / wall_charge
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: domino_builder / stability
+ok 36 - T10 trait benefit/cost/exclusion: domino_builder / stability
+  ---
+  duration_ms: 0.179
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: symbiote / reinforced_parts
+ok 37 - T10 trait benefit/cost/exclusion: symbiote / reinforced_parts
+  ---
+  duration_ms: 0.545
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: symbiote / impact_rhythm
+ok 38 - T10 trait benefit/cost/exclusion: symbiote / impact_rhythm
+  ---
+  duration_ms: 0.5135
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: symbiote / stability
+ok 39 - T10 trait benefit/cost/exclusion: symbiote / stability
+  ---
+  duration_ms: 0.2213
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: gulper / pulse_focus
+ok 40 - T10 trait benefit/cost/exclusion: gulper / pulse_focus
+  ---
+  duration_ms: 2.0177
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: gulper / wall_charge
+ok 41 - T10 trait benefit/cost/exclusion: gulper / wall_charge
+  ---
+  duration_ms: 0.7652
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: gulper / stability
+ok 42 - T10 trait benefit/cost/exclusion: gulper / stability
+  ---
+  duration_ms: 0.1939
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: burrower / pulse_focus
+ok 43 - T10 trait benefit/cost/exclusion: burrower / pulse_focus
+  ---
+  duration_ms: 1.2886
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: burrower / wall_charge
+ok 44 - T10 trait benefit/cost/exclusion: burrower / wall_charge
+  ---
+  duration_ms: 0.6035
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: burrower / stability
+ok 45 - T10 trait benefit/cost/exclusion: burrower / stability
+  ---
+  duration_ms: 0.2425
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: flash_draw / pulse_focus
+ok 46 - T10 trait benefit/cost/exclusion: flash_draw / pulse_focus
+  ---
+  duration_ms: 0.7907
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: flash_draw / wall_charge
+ok 47 - T10 trait benefit/cost/exclusion: flash_draw / wall_charge
+  ---
+  duration_ms: 0.7757
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: flash_draw / stability
+ok 48 - T10 trait benefit/cost/exclusion: flash_draw / stability
+  ---
+  duration_ms: 0.2221
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: duel_guard / guard_riposte
+ok 49 - T10 trait benefit/cost/exclusion: duel_guard / guard_riposte
+  ---
+  duration_ms: 0.3992
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: duel_guard / impact_rhythm
+ok 50 - T10 trait benefit/cost/exclusion: duel_guard / impact_rhythm
+  ---
+  duration_ms: 0.7619
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: duel_guard / stability
+ok 51 - T10 trait benefit/cost/exclusion: duel_guard / stability
+  ---
+  duration_ms: 0.2695
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: crescent_reaper / long_reach
+ok 52 - T10 trait benefit/cost/exclusion: crescent_reaper / long_reach
+  ---
+  duration_ms: 0.4288
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: crescent_reaper / impact_rhythm
+ok 53 - T10 trait benefit/cost/exclusion: crescent_reaper / impact_rhythm
+  ---
+  duration_ms: 0.6064
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: crescent_reaper / stability
+ok 54 - T10 trait benefit/cost/exclusion: crescent_reaper / stability
+  ---
+  duration_ms: 0.2343
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: infinity_adept / pulse_focus
+ok 55 - T10 trait benefit/cost/exclusion: infinity_adept / pulse_focus
+  ---
+  duration_ms: 0.4209
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: infinity_adept / wall_charge
+ok 56 - T10 trait benefit/cost/exclusion: infinity_adept / wall_charge
+  ---
+  duration_ms: 1.1416
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: infinity_adept / stability
+ok 57 - T10 trait benefit/cost/exclusion: infinity_adept / stability
+  ---
+  duration_ms: 0.1958
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: chronarch / pulse_focus
+ok 58 - T10 trait benefit/cost/exclusion: chronarch / pulse_focus
+  ---
+  duration_ms: 1.3654
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: chronarch / wall_charge
+ok 59 - T10 trait benefit/cost/exclusion: chronarch / wall_charge
+  ---
+  duration_ms: 0.8294
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: chronarch / stability
+ok 60 - T10 trait benefit/cost/exclusion: chronarch / stability
+  ---
+  duration_ms: 0.1778
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: room_surgeon / pulse_focus
+ok 61 - T10 trait benefit/cost/exclusion: room_surgeon / pulse_focus
+  ---
+  duration_ms: 0.3898
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: room_surgeon / wall_charge
+ok 62 - T10 trait benefit/cost/exclusion: room_surgeon / wall_charge
+  ---
+  duration_ms: 1.4294
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: room_surgeon / stability
+ok 63 - T10 trait benefit/cost/exclusion: room_surgeon / stability
+  ---
+  duration_ms: 0.2079
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: trickster / pulse_focus
+ok 64 - T10 trait benefit/cost/exclusion: trickster / pulse_focus
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: trickster / wall_charge
+ok 65 - T10 trait benefit/cost/exclusion: trickster / wall_charge
+  ---
+  duration_ms: 0.6683
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: trickster / stability
+ok 66 - T10 trait benefit/cost/exclusion: trickster / stability
+  ---
+  duration_ms: 0.1642
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: turret_engineer / reinforced_parts
+ok 67 - T10 trait benefit/cost/exclusion: turret_engineer / reinforced_parts
+  ---
+  duration_ms: 0.7342
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: turret_engineer / pulse_focus
+ok 68 - T10 trait benefit/cost/exclusion: turret_engineer / pulse_focus
+  ---
+  duration_ms: 1.4775
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: turret_engineer / stability
+ok 69 - T10 trait benefit/cost/exclusion: turret_engineer / stability
+  ---
+  duration_ms: 0.2452
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: thread_puppet / reinforced_parts
+ok 70 - T10 trait benefit/cost/exclusion: thread_puppet / reinforced_parts
+  ---
+  duration_ms: 0.6608
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: thread_puppet / quick_return
+ok 71 - T10 trait benefit/cost/exclusion: thread_puppet / quick_return
+  ---
+  duration_ms: 0.4493
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: thread_puppet / stability
+ok 72 - T10 trait benefit/cost/exclusion: thread_puppet / stability
+  ---
+  duration_ms: 0.2255
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: one_punch / pulse_focus
+ok 73 - T10 trait benefit/cost/exclusion: one_punch / pulse_focus
+  ---
+  duration_ms: 3.3273
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: one_punch / wall_charge
+ok 74 - T10 trait benefit/cost/exclusion: one_punch / wall_charge
+  ---
+  duration_ms: 0.5812
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: one_punch / stability
+ok 75 - T10 trait benefit/cost/exclusion: one_punch / stability
+  ---
+  duration_ms: 0.2922
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: cue_master / reinforced_parts
+ok 76 - T10 trait benefit/cost/exclusion: cue_master / reinforced_parts
+  ---
+  duration_ms: 1.2505
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: cue_master / wall_charge
+ok 77 - T10 trait benefit/cost/exclusion: cue_master / wall_charge
+  ---
+  duration_ms: 1.8658
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: cue_master / stability
+ok 78 - T10 trait benefit/cost/exclusion: cue_master / stability
+  ---
+  duration_ms: 0.1841
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: wall_runner / pulse_focus
+ok 79 - T10 trait benefit/cost/exclusion: wall_runner / pulse_focus
+  ---
+  duration_ms: 1.0519
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: wall_runner / wall_charge
+ok 80 - T10 trait benefit/cost/exclusion: wall_runner / wall_charge
+  ---
+  duration_ms: 0.645
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: wall_runner / stability
+ok 81 - T10 trait benefit/cost/exclusion: wall_runner / stability
+  ---
+  duration_ms: 0.1883
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: balloon_brawler / impact_rhythm
+ok 82 - T10 trait benefit/cost/exclusion: balloon_brawler / impact_rhythm
+  ---
+  duration_ms: 0.4567
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: balloon_brawler / wall_charge
+ok 83 - T10 trait benefit/cost/exclusion: balloon_brawler / wall_charge
+  ---
+  duration_ms: 0.3859
+  type: 'test'
+  ...
+# Subtest: T10 trait benefit/cost/exclusion: balloon_brawler / stability
+ok 84 - T10 trait benefit/cost/exclusion: balloon_brawler / stability
+  ---
+  duration_ms: 0.1459
+  type: 'test'
+  ...
+# Subtest: E.1 chained bomb cannot spread wall charge or heat to a derived explosion
+ok 85 - E.1 chained bomb cannot spread wall charge or heat to a derived explosion
+  ---
+  duration_ms: 0.5629
+  type: 'test'
+  ...
+# Subtest: E.1 trickster preserves owner wall charge through spring then consumes it once on anvil
+ok 86 - E.1 trickster preserves owner wall charge through spring then consumes it once on anvil
+  ---
+  duration_ms: 0.3154
+  type: 'test'
+  ...
+# Subtest: E.1 T1 yoyo line does not create an extra head direct-hit rhythm count
+ok 87 - E.1 T1 yoyo line does not create an extra head direct-hit rhythm count
+  ---
+  duration_ms: 0.7375
+  type: 'test'
+  ...
+# Subtest: E.1 resting wall run does not count repeated bounces and pays stability movement cost
+ok 88 - E.1 resting wall run does not count repeated bounces and pays stability movement cost
+  ---
+  duration_ms: 0.44
+  type: 'test'
+  ...
+# Subtest: E.1 enemy-propelled iceberg damage does not consume the owner primary charge
+ok 89 - E.1 enemy-propelled iceberg damage does not consume the owner primary charge
+  ---
+  duration_ms: 0.2652
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.269

@@ -57,7 +57,7 @@ export class Broadcast {
       : s.me.waiting ? "관전 중 · 다음 판부터 참가합니다."
       : current ? "나의 경기 · " + names(current.ids)
       : upcoming ? "다음 출전 대기 · " + names(upcoming.ids)
-      : lost ? who(s.room,lost.winnerId) + "에게 패했습니다. 자동 관전에서 승자를 따라갑니다." : "다음 대진을 기다리고 있습니다.";
+      : lost ? "내 경기가 끝났어요 · 호스트 화면을 봐 주세요." : "다음 경기 준비 중";
     if (b.waitTicks > 0) this.upnext.textContent = "다음 경기까지 " + Math.ceil(b.waitTicks / 60) + "초 · " + this.upnext.textContent;
     insertIfChanged(this.options, (document.fullscreenEnabled ? button("fullscreen","중계 전체 화면") : "") + button("audio",s.options.sound ? "소리 켜짐" : "소리 꺼짐",s.options.sound ? "sf-selected" : "") +
       button("shake",s.options.shake ? "흔들림 켜짐" : "흔들림 꺼짐") + button("effects",s.options.reduced ? "간소 효과" : "기본 효과"));
@@ -67,8 +67,7 @@ export class Broadcast {
       if (!this.focusId) this.focusId = arenaList[0]?.id || null;
       if(b.selectedResult)this.upnext.textContent='선택 경기 종료 · 결과를 확인한 뒤 다음 중계 경기를 선택하세요.';
     }
-    insertIfChanged(this.switch, active.length && (s.teacher || (!rumble && !current && active.length>1)) ?
-      (!s.teacher ? button("watch","자동 관전",!this.focusId ? "sf-selected" : "",false,"") : '') +
+    insertIfChanged(this.switch, active.length && s.teacher ?
       active.map(m => button("watch", esc(names(m.ids)), this.focusId === m.id ? "sf-selected" : "", false,m.id)).join('') : "");
     const ownArena = !s.teacher && arenaList.find(a => a.balls?.some(p => p.id === s.me.id));
     const focusArena = arenaList.find(a => a.id === this.focusId);
@@ -80,7 +79,7 @@ export class Broadcast {
         this.stages.insertAdjacentHTML('beforeend','<div class="sf-panel sf-between"></div>');
       }
       this.stages.querySelector('.sf-between').textContent = b.waitTicks > 0
-        ? "다음 경기 준비 중 · " + Math.ceil(b.waitTicks / 60) + "초" : "경기장에 연결하고 있습니다.";
+        ? "다음 경기 준비 중 · " + Math.ceil(b.waitTicks / 60) + "초" : !s.teacher&&lost?"내 경기가 끝났어요 · 호스트 화면을 봐 주세요.":"다음 경기 준비 중";
     } else this.stages.querySelector('.sf-between')?.remove();
     const cheerOff = !!s.room.paused || Date.now() < (s.cheerUntil || 0);
     insertIfChanged(this.react, ["🔥","👏","⚡","💫"].map(e => button("cheer",e,"sf-emoji",cheerOff,e)).join(''));

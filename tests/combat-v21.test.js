@@ -11,12 +11,12 @@ import {summarizeEvents} from '../packages/sim/replay.js';
 const make=(id,other='basic',traitId=null)=>createArena([{id:'a',name:'A',classId:id,level:15,traitId},{id:'b',name:'B',classId:other,level:15}],{seed:21});
 const pose=(b,x,y,vx=0,vy=172)=>Object.assign(b,{x,y,px:x,py:y,vx,vy,kx:0,ky:0});
 const step=(a,n=1)=>{for(let i=0;i<n&&!a.done;i++)stepArena(a);};
-const shot=(a,owner,x,y,kind='test')=>{const o={id:'manual-'+a.serial++,kind,owner,field:false,x,y,vx:200,vy:0,r:5,power:1,born:-1,expires:a.tick+200,maxTargets:1,hit:new Set(),reflected:0};a.objects.push(o);return o;};
+const shot=(a,owner,x,y,kind='test')=>{const o={id:'manual-'+a.serial++,kind,owner,field:false,x,y,vx:200,vy:0,r:5,power:1,born:-1,expires:a.tick+200,maxTargets:1,hit:new Set(),reflected:0,tags:['physical','small','capturable','reflectable','absorbable']};a.objects.push(o);return o;};
 
-test('v2.1 catalog has 24 new behavioral profiles, 508 forms and three valid fixed traits per profile',()=>{
-  assert.equal(RULESET_VERSION,'2.2.0');assert.equal(NEW_PROFILES.length,24);assert.equal(Object.keys(CLASSES).length,50);assert.equal(BALL_CATALOG.length,508);
-  assert.equal(Object.keys(TRAITS).length,10);
-  for(const p of Object.values(CLASSES)){
+test('v2.3 preserves the legacy 24 additions, 508 forms and three valid traits per legacy profile',()=>{
+  assert.equal(RULESET_VERSION,'2.3.0');assert.equal(NEW_PROFILES.length,24);assert.equal(Object.values(CLASSES).filter(p=>!p.hero).length,50);assert.equal(BALL_CATALOG.filter(f=>!CLASSES[f.classId].hero).length,508);
+  assert.equal(Object.keys(TRAITS).filter(id=>id!=='reinforced_parts').length,10);
+  for(const p of Object.values(CLASSES).filter(p=>!p.hero)){
     const ts=compatibleTraits(p.id);assert.equal(ts.length,3);assert.equal(new Set(ts.map(t=>t.id)).size,3);
     for(const t of ts){assert.ok(t.name&&t.description&&t.tradeoff&&traitCompatible(p.id,t.id));
       if(t.id==='long_reach')assert.ok(p.orbit&&p.spin);

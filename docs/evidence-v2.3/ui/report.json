@@ -1,0 +1,324 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "startedAt": "2026-12-02T05:45:01.287Z",
+  "scope": "Functional regression only: local Chromium and actual server. Other local balance/soak tasks may run concurrently; timing is not performance evidence. Advanced tiers explicitly assigned test fixtures; viewport emulation, not human usability or physical devices.",
+  "checks": [
+    {
+      "name": "QR name-only entry, real lobby and first question",
+      "status": "PASS",
+      "evidence": {
+        "students": 2,
+        "initialTickets": 10,
+        "tabs": 3,
+        "tourScenes": 3,
+        "tourLegalBuilds": [
+          "core-19",
+          "common-18-mace"
+        ],
+        "reducedThreeStaticScenes": true,
+        "tourWalletUnchanged": true,
+        "hostStartInterruptsTour": true
+      }
+    },
+    {
+      "name": "question node, focus and scroll survive ranking and pause",
+      "status": "PASS",
+      "evidence": {
+        "reward": 2,
+        "stableDOM": true,
+        "noAutoNext": true,
+        "phaseOnlyLiveAnnouncements": 2,
+        "noClockOrRankingAnnouncements": true
+      }
+    },
+    {
+      "name": "real forge result is visible before guarded automatic acknowledgement",
+      "status": "PASS",
+      "evidence": {
+        "actualReceipt": true,
+        "cost": 1,
+        "resultBeforeSelection": true
+      }
+    },
+    {
+      "name": "protection toggle quotes atomic total without buying",
+      "status": "PASS",
+      "evidence": {
+        "fixture": "legal T3, empty ward wallet",
+        "totalCost": 5,
+        "toggleCost": 0,
+        "explicitUnprotectedRisk": true,
+        "primaryFiveHitPointsClear": true
+      }
+    },
+    {
+      "name": "hidden, other activity and pause cannot auto-ack or choose",
+      "status": "PASS",
+      "evidence": {
+        "visibility": "emulated document visibility event",
+        "noHiddenAck": true,
+        "noPauseAck": true,
+        "noAutomaticBallChoice": true
+      }
+    },
+    {
+      "name": "deterministic three recommendations retain every legal candidate",
+      "status": "PASS",
+      "evidence": {
+        "legal": 18,
+        "recommended": 3,
+        "noReroll": true,
+        "primaryFiveHitPointsClear": true
+      }
+    },
+    {
+      "name": "mobile TOP 10 is one action and does not destroy current question",
+      "status": "PASS",
+      "evidence": {
+        "oneAction": true,
+        "sameQuestionNode": true,
+        "serverRows": 2
+      }
+    },
+    {
+      "name": "viewport, keyboard and 200 percent layout",
+      "status": "PASS",
+      "evidence": {
+        "viewportEmulations": [
+          [
+            1920,
+            1080
+          ],
+          [
+            1280,
+            720
+          ],
+          [
+            1024,
+            768
+          ],
+          [
+            390,
+            844
+          ],
+          [
+            360,
+            800
+          ],
+          [
+            844,
+            390
+          ]
+        ],
+        "zoomEquivalent": "1280/2 CSS viewport; browser optical zoom NOT RUN",
+        "keyboard": true
+      }
+    },
+    {
+      "name": "actual match, locked build, other slot, reconnect and original replay",
+      "status": "PASS",
+      "evidence": {
+        "fixture": "both legal T10 builds assigned before real UI queues",
+        "matchId": "c36c0e3e-483d-4144-b431-717e8fe8d781",
+        "ownOnly": true,
+        "otherSlotAllowed": true,
+        "reconnected": true,
+        "originalReplay": true,
+        "frozenRanks": {
+          "before": 2,
+          "after": 2,
+          "reconnectAndReplay": true
+        }
+      }
+    },
+    {
+      "name": "paused local slot inspection sends no selectSlot and end resumes drain",
+      "status": "PASS",
+      "evidence": {
+        "pausedEnd": true,
+        "resultsReadOnly": true,
+        "rematchFreshRun": true,
+        "tickets": 10,
+        "rating": 1000
+      }
+    },
+    {
+      "name": "codex filters and legal isolated lab tier traits",
+      "status": "PASS",
+      "evidence": {
+        "profiles": 78,
+        "leftTier": 1,
+        "rightTier": 5,
+        "trait": "pulse_focus",
+        "noSessionWallet": true
+      }
+    },
+    {
+      "name": "stale state and battle packets cannot restore an older run",
+      "status": "PASS",
+      "evidence": {
+        "received": [
+          "state:one",
+          "state:two",
+          "battle:two"
+        ],
+        "runId": "two",
+        "version": 4,
+        "content": "2.3.0",
+        "combat": "2.3.0"
+      }
+    },
+    {
+      "name": "primary targets, measured text contrast and modal focus restoration",
+      "status": "PASS",
+      "evidence": {
+        "measuredFlatTextOnly": [
+          {
+            "selector": ".sf-quiz h3",
+            "foreground": [
+              241,
+              244,
+              236
+            ],
+            "background": [
+              23,
+              28,
+              28
+            ],
+            "contrast": 15.493835306472088
+          },
+          {
+            "selector": ".sf-answer>span:last-child",
+            "foreground": [
+              241,
+              244,
+              236
+            ],
+            "background": [
+              34,
+              42,
+              39
+            ],
+            "contrast": 13.224831064583013
+          },
+          {
+            "selector": ".rank-wallet span",
+            "foreground": [
+              189,
+              203,
+              191
+            ],
+            "background": [
+              12,
+              16,
+              16
+            ],
+            "contrast": 11.354450409032234
+          },
+          {
+            "selector": ".rank-mobile-board",
+            "foreground": [
+              237,
+              246,
+              217
+            ],
+            "background": [
+              32,
+              46,
+              33
+            ],
+            "contrast": 12.742836458188103
+          }
+        ],
+        "primaryTargets": [
+          {
+            "width": 104,
+            "height": 44
+          },
+          {
+            "width": 104,
+            "height": 44
+          },
+          {
+            "width": 104,
+            "height": 44
+          },
+          {
+            "width": 294,
+            "height": 61
+          },
+          {
+            "width": 294,
+            "height": 61
+          },
+          {
+            "width": 294,
+            "height": 61
+          },
+          {
+            "width": 294,
+            "height": 61
+          },
+          {
+            "width": 336,
+            "height": 44
+          }
+        ],
+        "escapeFocusRestored": true,
+        "wholeProductWCAGAudit": "NOT RUN"
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-home-after.png",
+    "02-lobby-mobile-after.png",
+    "03-host-lobby-after.png",
+    "14-tour-tickets-after.png",
+    "15-tour-forge-after.png",
+    "16-tour-battle-after.png",
+    "17-tour-reduced-after.png",
+    "04-question-mobile-after.png",
+    "05-forge-result-after.png",
+    "06-protection-total-after.png",
+    "07-all-candidates-after.png",
+    "viewport-1920x1080.png",
+    "viewport-1280x720.png",
+    "viewport-1024x768.png",
+    "viewport-390x844.png",
+    "viewport-360x800.png",
+    "viewport-844x390.png",
+    "11-own-live-after.png",
+    "12-host-live-after.png",
+    "18-result-rank-after.png",
+    "13-original-replay-after.png",
+    "08-host-results-after.png",
+    "09-codex-after.png",
+    "10-lab-after.png"
+  ],
+  "endSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "sourceStable": true,
+  "finishedAt": "2026-12-02T05:46:02.800Z"
+}

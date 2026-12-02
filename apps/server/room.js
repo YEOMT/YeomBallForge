@@ -24,6 +24,9 @@ export class Room {
   constructor(code, now = Date.now()) {
     this.code = code;
     this.runId = randomUUID();
+    this.runGeneration = 1;
+    this.stateSeq = 0;
+    this.phaseRevision = 0;
     this.phase = 'LOBBY';
     this.settings = { ...DEFAULTS };
     this.bank = defaultBank();
@@ -74,6 +77,7 @@ export class Room {
     this.setPhase('QUIZ', now, this.settings.quizSeconds);
   }
   setPhase(phase, now, seconds = 0) {
+    this.phaseRevision++;
     this.phase = phase;
     this.paused = false;
     this.left = 0;
@@ -84,7 +88,7 @@ export class Room {
   advance(now) {
     switch (this.phase) {
       case 'LOBBY': return this.startQuiz(now);
-      case 'ACTIVE': this.ranking.end(); return;
+      case 'ACTIVE': this.ranking.end(now); return;
       case 'QUIZ':
         for (const p of this.active()) fundBuild(p.build, p.correct);
         return this.setPhase('FORGE', now, this.settings.forgeSeconds);
@@ -127,6 +131,7 @@ export class Room {
   reset(now) {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
+    this.runGeneration++;
     this.competition = null;
     this.ranking = null;
     this.lastBroadcast = null;
@@ -168,6 +173,7 @@ export class Room {
       } else {
       ensure(!this.isPrivateRumble(p), '럼블 전장은 호스트 화면에서 관전할 수 있습니다.');
       ensure(this.phase === 'BATTLE' && (msg.matchId === null || this.competition.active.some(a => a.id === msg.matchId)), '현재 방송 중인 경기를 선택하세요.');
+      ensure(p.role==='teacher'||msg.matchId===null||this.competition.active.some(a=>a.id===msg.matchId&&a.balls.some(b=>b.id===p.id)), '학생은 자신의 경기를 관전할 수 있습니다.');
       p.focus = msg.matchId;
       }
     } else if(msg.type==='replay'&&this.ranking) {
@@ -244,17 +250,19 @@ export class Room {
       }
       case 'start': this.startQuiz(now); break;
       case 'advance': this.advance(now); break;
-      case 'endSession': ensure(this.ranking&&this.phase==='ACTIVE','진행 중인 랭킹 수업만 종료할 수 있습니다.');this.ranking.end();break;
+      case 'endSession': ensure(this.ranking&&this.phase==='ACTIVE','진행 중인 랭킹 수업만 종료할 수 있습니다.');this.ranking.end(now);break;
       case 'pause':
         ensure(!this.paused && !['LOBBY', 'RESULTS'].includes(this.phase), '지금은 일시정지할 수 없습니다.');
         this.left = this.deadline === null ? 0 : Math.max(0, this.deadline - now);
         this.deadline = null;
         this.paused = true;
+        this.phaseRevision++;
         if(this.ranking)this.ranking.lastAt=now;
         break;
       case 'resumeGame':
         ensure(this.paused, '이미 진행 중입니다.');
         this.paused = false;
+        this.phaseRevision++;
         this.deadline = this.phase === 'BATTLE' ? null : now + this.left;
         this.lastTickAt = now;
         if(this.ranking)this.ranking.lastAt=now;
@@ -271,13 +279,7 @@ export class Room {
     if (p.role === 'teacher') return p.focus ?? active[0]?.id ?? null;
     const includes = (a, id) => a.balls.some(b => b.id === id);
     const own = active.find(a => includes(a, p.id));
-    if (own) return own.id;
-    if (chosen) return chosen.id;
-    let follow = p.id;
-    for (const m of this.competition?.bracket ?? []) {
-      if (m.winnerId && m.ids.includes(follow)) follow = m.winnerId;
-    }
-    return (active.find(a => includes(a, follow)) || active[0])?.id ?? null;
+    return own?.id ?? null;
   }
   isPrivateRumble(p) {
     return p.role === 'student' && this.competition?.stage === 'rumble';
@@ -324,10 +326,13 @@ export class Room {
     if(p.role==='teacher')frame.featured=this.featured.update(c.active,this.lastTickAt);
     return frame;
   }
+  stateOrder(){return {stateSeq:++this.stateSeq,phaseRevision:this.phaseRevision,runGeneration:this.runGeneration};}
+  battlePacket(p){return {type:'battle',runId:this.runId,...this.stateOrder(),battle:this.frame(p)};}
   state(p, now) {
+    const order=this.stateOrder();
     if(this.ranking) {
       const current=this.ranking.state(p),isTeacher=p.role==='teacher';
-      return {type:'state',room:{code:this.code,runId:this.runId,phase:this.phase,paused:this.paused,deadline:this.deadline,
+      return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
         serverTime:now,remainingMs:current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?{ranking:this.ranking.standings()}:null,cheers:[],announcements:this.announcementsAt(now),
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
@@ -342,7 +347,7 @@ export class Room {
       ...(isTeacher ? { answered: s.answered, correct: s.correct, best: s.build.best } : {})
     }));
     const build=publicBuild(p.build);
-    return { type: 'state', room: { code: this.code, runId: this.runId, phase: this.phase, paused: this.paused,
+    return { type: 'state', room: { code: this.code, runId: this.runId, ...order, phase: this.phase, paused: this.paused,
       deadline: this.deadline, remainingMs: this.paused ? this.left : Math.max(0, (this.deadline ?? now) - now),
       serverTime: now, settings: this.settings, players, ...(isTeacher ? { bank: bankPreview(this.bank) } : {}),
       battle: this.competition && this.frame(p), results: this.resultsFor(p),

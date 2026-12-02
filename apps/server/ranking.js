@@ -97,7 +97,7 @@ export class RankingSession {
     ensure(p.inventory&&!p.waiting,'수업에 참가한 뒤 사용하세요.');
     ensure(!this.room.paused,'경기가 일시정지 상태입니다.');
     if(msg.type==='replay')return this.replay(p,msg.matchId);
-    if(msg.type==='selectSlot') {this.selected(p,msg.slotId);p.inventory.selectedSlotId=msg.slotId;return {};}
+    if(msg.type==='selectSlot') {ensure(this.room.phase==='ACTIVE'&&this.clockMs<this.endAt,'접수 시간이 종료되었습니다.');this.selected(p,msg.slotId);p.inventory.selectedSlotId=msg.slotId;return {};}
     const active=this.room.phase==='ACTIVE'&&this.clockMs<this.endAt;
     const drain=this.room.phase==='DRAINING';
     ensure(active||(drain&&CHOICE_COMMANDS.has(msg.type)),'접수 시간이 종료되었습니다.');
@@ -149,7 +149,9 @@ export class RankingSession {
     this.metrics.maxFrameBytes=Math.max(this.metrics.maxFrameBytes,bytes);
   }
   recordEvents(m) {
-    for(const e of m.arena.events)if(e.seq>m.lastSeq){
+    if(m.arena.eventOverflow){m.recordLimited=true;m.recordFailure='원본 사건 한도 초과';}
+    for(const e of m.arena.tickEvents??m.arena.events)if(e.seq>m.lastSeq){
+      if(e.seq!==m.lastSeq+1){m.recordLimited=true;m.recordFailure='원본 사건 순서 누락';break;}
       const bytes=Buffer.byteLength(JSON.stringify(e));
       if(m.rawBytes+bytes>RANKING_RULES.maxRecordBytes){m.recordLimited=true;break;}
       m.events.push(clone(e));m.lastSeq=e.seq;m.rawBytes+=bytes;
@@ -157,7 +159,7 @@ export class RankingSession {
     this.metrics.maxEvents=Math.max(this.metrics.maxEvents,m.events.length);
     // The simulator bounds rate, lifetime and duration. A broken future ruleset
     // is voided rather than storing unbounded data or fabricating a replay.
-    if(m.events.length>RANKING_RULES.recordMaxEvents||m.recordLimited) this.settle(m,true,'경기 기록 상한 초과: 무효 경기');
+    if(m.events.length>RANKING_RULES.recordMaxEvents||m.recordLimited) this.settle(m,true,(m.recordFailure??'경기 기록 상한 초과')+': 무효 경기');
   }
   settle(m,voided=false,reason='') {
     if(this.completed.has(m.id))return;
@@ -169,17 +171,20 @@ export class RankingSession {
     if(!voided)ensure(m.arena.done&&(draw||players.some(p=>p.id===winnerId)),'완료된 서버 경기만 정산할 수 있습니다.');
     const score=draw ? 0.5 : winnerId===players[0].id?1:0;
     const delta=voided?0:eloDelta(m.ratings[0],m.ratings[1],score);
+    const rankBefore=new Map(this.standings().map(p=>[p.id,p.rank]));
+    const settledRatings=new Map(players.map((p,i)=>[p.id,p.rating+(i===0?delta:-delta)]));
+    const rankAfter=new Map(this.standings(settledRatings).map(p=>[p.id,p.rank]));
     this.completed.add(m.id);this.version++;
     this.recordFrame(m);m.status=voided?'void':'complete';
     const finalHash=createHash('sha256').update(JSON.stringify({frame:m.frames.at(-1),events:m.events,outcome})).digest('hex');
     m.summary={matchId:m.id,status:m.status,winnerId:voided?null:winnerId,draw:!voided&&draw,reason:reason||m.arena.reason,
       durationTicks:m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
       highlights:voided?[]:buildHighlights(m.id,m.frames,m.events),
-      players:players.map((p,i)=>({id:p.id,ratingBefore:m.ratings[i],ratingAfter:p.rating+(i===0?delta:-delta),delta:i===0?delta:-delta,...summarizeEvents(m.events,p.id)}))};
+      players:players.map((p,i)=>({id:p.id,ratingBefore:m.ratings[i],ratingAfter:settledRatings.get(p.id),delta:i===0?delta:-delta,rankBefore:rankBefore.get(p.id),rankAfter:rankAfter.get(p.id),rankDelta:rankBefore.get(p.id)-rankAfter.get(p.id),...summarizeEvents(m.events,p.id)}))};
     const record={matchId:m.id,snapshot:{matchId:m.id,participants:m.builds.map(b=>b.id),frozenBuilds:m.builds,seed:m.seed,
       rulesetVersion:RULESET_VERSION,contentVersion:CONTENT_VERSION,economyVersion:ECONOMY_VERSION,packId:this.room.settings.packId,status:m.status,startTick:0,outcomePolicy:'ranking'},
       frames:m.frames,events:m.events,finalHash,summary:m.summary,retention:{scope:'current-session',recentPerStudent:3},
-      ...(m.recordLimited?{unavailableReason:'기록 상한을 넘겨 무효 처리된 경기입니다. 완전한 원본 재생을 지원하지 않습니다.'}:{})};
+      ...(m.recordLimited?{unavailableReason:(m.recordFailure??'기록 상한 초과')+'로 무효 처리된 경기입니다. 완전한 원본 재생을 지원하지 않습니다.'}:{})};
     const bytes=deflateSync(JSON.stringify(record),{level:1});
     this.records.set(m.id,{bytes,summary:m.summary,endedAt:this.clockMs});this.recordBytes+=bytes.length;
     for(const [i,p] of players.entries()) {
@@ -203,10 +208,13 @@ export class RankingSession {
     const r=this.records.get(id);ensure(r,'현재 세션의 보존된 경기 기록이 없습니다.');
     return JSON.parse(inflateSync(r.bytes).toString());
   }
-  end() {
+  end(now=this.lastAt) {
     if(this.room.phase!=='ACTIVE')return;
-    this.room.phase='DRAINING';this.drainAt=this.clockMs+45000;
-    this.room.deadline=this.lastAt+45000;
+    // A teacher can end a paused class. Drain accepted matches on logical time
+    // from this instant; the real time spent paused is never caught up.
+    this.advanceClock(now);this.room.paused=false;this.room.left=0;
+    this.room.phase='DRAINING';this.room.phaseRevision++;this.drainAt=this.clockMs+RANKING_RULES.drainMs;
+    this.room.deadline=now+RANKING_RULES.drainMs;
     for(const p of this.room.active())if(p.queue)this.cancel(p);
   }
   finish() {
@@ -221,7 +229,7 @@ export class RankingSession {
         }
       }
     }
-    this.room.phase='RESULTS';this.room.deadline=null;this.pruneRecords();
+    this.room.phase='RESULTS';this.room.phaseRevision++;this.room.deadline=null;this.pruneRecords();
   }
   tick(now) {
     const delta=this.advanceClock(now);if(this.room.paused)return false;
@@ -259,7 +267,7 @@ export class RankingSession {
   }
   matchInfo(m){return {id:m.id,ids:m.builds.map(b=>b.id),names:m.builds.map(b=>b.name),done:false};}
   matchList(){return [...this.active.values()].map(m=>this.matchInfo(m));}
-  standings() {return this.room.active().slice().sort((a,b)=>b.rating-a.rating||a.id.localeCompare(b.id)).map((p,i)=>({id:p.id,name:p.name,rank:i+1,rating:p.rating,delta:p.ratingDelta,connected:Boolean(p.socket)}));}
+  standings(ratings=new Map()) {return this.room.active().map(p=>({id:p.id,name:p.name,rating:ratings.get(p.id)??p.rating,delta:p.ratingDelta,connected:Boolean(p.socket)})).sort((a,b)=>b.rating-a.rating||a.id.localeCompare(b.id)).map((p,i)=>({...p,rank:i+1}));}
   state(p) {
     const standings=this.standings(),ranking={version:this.version,top10:standings.slice(0,10),matches:p.role==='teacher'?this.matchList():[],
       queued:this.room.active().filter(p=>p.queue).length,clockMs:this.clockMs,draining:this.room.phase==='DRAINING',
@@ -275,9 +283,9 @@ export class RankingSession {
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,
       queue:p.queue?{slotId:p.queue.slotId,queuedAt:p.queue.queuedAt}:null,currentMatch:p.currentMatch,
       rating:p.rating,rank:standings.find(r=>r.id===p.id)?.rank??null,ratingDelta:p.ratingDelta,bestRating:p.bestRating,
-      recentMatches:p.recentMatches.map(id=>{const r=this.records.get(id)?.summary;if(!r)return null;return {...r,
-        opponent:r.participants.find(x=>x.id!==p.id),result:r.status==='void'?'void':r.draw?'draw':r.winnerId===p.id?'win':'loss',
-        ratingDelta:r.players.find(x=>x.id===p.id)?.delta??0,summary:r.players.find(x=>x.id===p.id)};}).filter(Boolean),
+      recentMatches:p.recentMatches.map(id=>{const r=this.records.get(id)?.summary;if(!r)return null;const own=r.players?.find(x=>x.id===p.id);return {...r,
+        opponent:r.participants?.find(x=>x.id!==p.id)??null,result:r.status==='void'?'void':r.draw?'draw':r.winnerId?r.winnerId===p.id?'win':'loss':'unknown',
+        ratingDelta:own?.delta??null,summary:own??null};}).filter(Boolean),
       autoFinalized:p.autoFinalized??[],achievements:clone(p.achievements),goals:[
         {id:'two-profiles',name:'서로 다른 공 2종 출전',current:Math.min(2,p.achievements.profiles.length),target:2,complete:p.achievements.profiles.length>=2},
         {id:'guard-riposte',name:'유효 방어 뒤 반격 성공',current:Number(p.achievements.guardRiposte),target:1,complete:p.achievements.guardRiposte},

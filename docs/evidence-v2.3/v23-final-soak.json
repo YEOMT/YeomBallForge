@@ -1,0 +1,628 @@
+{
+  "scope": "Real wall-clock local 31 sockets with assigned legal combat builds, shared server/client process. Server and simulation source fingerprint excludes browser-only public files. Not natural classroom or AWS.",
+  "executionCondition": "No parallel project CPU tests; background OS activity is not controlled.",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 35,
+    "sha256": "4f6155a2aace3a6167c0bdda3ce18d606d9cd4ca645267d9469f8976889ba581"
+  },
+  "durationRequestedMs": 900000,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.570236206054688
+  },
+  "audit": {
+    "privacy": 0,
+    "reconnects": 14,
+    "replays": 38,
+    "pauses": 1,
+    "commands": 22698,
+    "maxPacket": 1439359,
+    "closed": [
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      }
+    ]
+  },
+  "samples": [
+    {
+      "wallMs": 80.38900000000001,
+      "logicalMs": 196,
+      "active": 15,
+      "completed": 0,
+      "records": 0,
+      "archiveBytes": 0,
+      "heapMiB": 21.77246856689453,
+      "rssMiB": 99.984375
+    },
+    {
+      "wallMs": 30407.2986,
+      "logicalMs": 30515,
+      "active": 15,
+      "completed": 0,
+      "records": 0,
+      "archiveBytes": 0,
+      "heapMiB": 45.690696716308594,
+      "rssMiB": 218.93359375
+    },
+    {
+      "wallMs": 60057.927800000005,
+      "logicalMs": 60267,
+      "active": 15,
+      "completed": 15,
+      "records": 15,
+      "archiveBytes": 1005796,
+      "heapMiB": 45.83872985839844,
+      "rssMiB": 251.7109375
+    },
+    {
+      "wallMs": 90063.7199,
+      "logicalMs": 90180,
+      "active": 15,
+      "completed": 30,
+      "records": 30,
+      "archiveBytes": 1998989,
+      "heapMiB": 79.17996215820312,
+      "rssMiB": 302.671875
+    },
+    {
+      "wallMs": 120588.83069999999,
+      "logicalMs": 120732,
+      "active": 15,
+      "completed": 45,
+      "records": 45,
+      "archiveBytes": 2991323,
+      "heapMiB": 116.97247314453125,
+      "rssMiB": 311.56640625
+    },
+    {
+      "wallMs": 150996.86849999998,
+      "logicalMs": 151111,
+      "active": 15,
+      "completed": 60,
+      "records": 46,
+      "archiveBytes": 3052011,
+      "heapMiB": 155.55823516845703,
+      "rssMiB": 347.9453125
+    },
+    {
+      "wallMs": 180498.21289999998,
+      "logicalMs": 180744,
+      "active": 15,
+      "completed": 75,
+      "records": 46,
+      "archiveBytes": 3042910,
+      "heapMiB": 101.07095336914062,
+      "rssMiB": 354.2578125
+    },
+    {
+      "wallMs": 210704.61609999998,
+      "logicalMs": 210819,
+      "active": 15,
+      "completed": 90,
+      "records": 46,
+      "archiveBytes": 3032066,
+      "heapMiB": 114.5653076171875,
+      "rssMiB": 369.31640625
+    },
+    {
+      "wallMs": 240820.1341,
+      "logicalMs": 240984,
+      "active": 14,
+      "completed": 97,
+      "records": 46,
+      "archiveBytes": 3018592,
+      "heapMiB": 68.70784759521484,
+      "rssMiB": 346.0625
+    },
+    {
+      "wallMs": 271080.06590000005,
+      "logicalMs": 271347,
+      "active": 15,
+      "completed": 107,
+      "records": 46,
+      "archiveBytes": 3009901,
+      "heapMiB": 96.25135040283203,
+      "rssMiB": 367.12890625
+    },
+    {
+      "wallMs": 300555.2653,
+      "logicalMs": 300772,
+      "active": 15,
+      "completed": 121,
+      "records": 46,
+      "archiveBytes": 2980132,
+      "heapMiB": 94.3143310546875,
+      "rssMiB": 353.015625
+    },
+    {
+      "wallMs": 330510.04770000005,
+      "logicalMs": 330617,
+      "active": 15,
+      "completed": 136,
+      "records": 46,
+      "archiveBytes": 2999669,
+      "heapMiB": 135.26128387451172,
+      "rssMiB": 364.98828125
+    },
+    {
+      "wallMs": 360114.31470000005,
+      "logicalMs": 360369,
+      "active": 15,
+      "completed": 151,
+      "records": 46,
+      "archiveBytes": 3013892,
+      "heapMiB": 80.93608856201172,
+      "rssMiB": 348.79296875
+    },
+    {
+      "wallMs": 390707.33690000005,
+      "logicalMs": 390823,
+      "active": 15,
+      "completed": 166,
+      "records": 46,
+      "archiveBytes": 3045198,
+      "heapMiB": 151.13233947753906,
+      "rssMiB": 375.5546875
+    },
+    {
+      "wallMs": 420969.7821,
+      "logicalMs": 421169,
+      "active": 15,
+      "completed": 180,
+      "records": 46,
+      "archiveBytes": 3026143,
+      "heapMiB": 89.22393798828125,
+      "rssMiB": 354.3046875
+    },
+    {
+      "wallMs": 450542.95810000005,
+      "logicalMs": 450663,
+      "active": 15,
+      "completed": 190,
+      "records": 46,
+      "archiveBytes": 3005337,
+      "heapMiB": 110.98889923095703,
+      "rssMiB": 368.78125
+    },
+    {
+      "wallMs": 481286.09180000005,
+      "logicalMs": 479774,
+      "active": 14,
+      "completed": 200,
+      "records": 46,
+      "archiveBytes": 3003675,
+      "heapMiB": 145.435791015625,
+      "rssMiB": 387.453125
+    },
+    {
+      "wallMs": 510619.45440000005,
+      "logicalMs": 508713,
+      "active": 15,
+      "completed": 213,
+      "records": 46,
+      "archiveBytes": 2997819,
+      "heapMiB": 69.07782745361328,
+      "rssMiB": 350.80078125
+    },
+    {
+      "wallMs": 540073.3565999999,
+      "logicalMs": 538181,
+      "active": 15,
+      "completed": 228,
+      "records": 46,
+      "archiveBytes": 3024289,
+      "heapMiB": 73.74881744384766,
+      "rssMiB": 363.25
+    },
+    {
+      "wallMs": 570236.1383,
+      "logicalMs": 568325,
+      "active": 15,
+      "completed": 243,
+      "records": 46,
+      "archiveBytes": 3030451,
+      "heapMiB": 111.67433166503906,
+      "rssMiB": 373.9296875
+    },
+    {
+      "wallMs": 600392.8844999999,
+      "logicalMs": 598507,
+      "active": 15,
+      "completed": 257,
+      "records": 46,
+      "archiveBytes": 3022661,
+      "heapMiB": 108.9859848022461,
+      "rssMiB": 367.34765625
+    },
+    {
+      "wallMs": 630265.0981,
+      "logicalMs": 628354,
+      "active": 15,
+      "completed": 268,
+      "records": 46,
+      "archiveBytes": 3032949,
+      "heapMiB": 105.18429565429688,
+      "rssMiB": 376.21484375
+    },
+    {
+      "wallMs": 660877.1163,
+      "logicalMs": 658995,
+      "active": 15,
+      "completed": 281,
+      "records": 46,
+      "archiveBytes": 3050154,
+      "heapMiB": 95.1326904296875,
+      "rssMiB": 354.56640625
+    },
+    {
+      "wallMs": 690316.0316,
+      "logicalMs": 688417,
+      "active": 15,
+      "completed": 292,
+      "records": 46,
+      "archiveBytes": 3050075,
+      "heapMiB": 77.85222625732422,
+      "rssMiB": 370.6796875
+    },
+    {
+      "wallMs": 720792.6275,
+      "logicalMs": 718976,
+      "active": 15,
+      "completed": 306,
+      "records": 46,
+      "archiveBytes": 3050543,
+      "heapMiB": 123.79832458496094,
+      "rssMiB": 385.53515625
+    },
+    {
+      "wallMs": 750811.7613,
+      "logicalMs": 748913,
+      "active": 15,
+      "completed": 319,
+      "records": 46,
+      "archiveBytes": 3010169,
+      "heapMiB": 83.25836181640625,
+      "rssMiB": 356.35546875
+    },
+    {
+      "wallMs": 780023.743,
+      "logicalMs": 778203,
+      "active": 15,
+      "completed": 334,
+      "records": 46,
+      "archiveBytes": 2992121,
+      "heapMiB": 112.34435272216797,
+      "rssMiB": 360.9453125
+    },
+    {
+      "wallMs": 810841.3798,
+      "logicalMs": 808935,
+      "active": 15,
+      "completed": 349,
+      "records": 46,
+      "archiveBytes": 2997987,
+      "heapMiB": 86.10222625732422,
+      "rssMiB": 365.22265625
+    },
+    {
+      "wallMs": 840620.8968,
+      "logicalMs": 838838,
+      "active": 15,
+      "completed": 361,
+      "records": 46,
+      "archiveBytes": 3011094,
+      "heapMiB": 111.24571228027344,
+      "rssMiB": 372.484375
+    },
+    {
+      "wallMs": 870872.8298,
+      "logicalMs": 868965,
+      "active": 15,
+      "completed": 373,
+      "records": 46,
+      "archiveBytes": 3013276,
+      "heapMiB": 170.37480926513672,
+      "rssMiB": 379.53515625
+    }
+  ],
+  "errors": [],
+  "roster": [
+    "fuse_bomber",
+    "spark_alchemist",
+    "ember_pact",
+    "tai_chi",
+    "bubble_crafter",
+    "iceberg_sculptor",
+    "magnet_lord",
+    "photon_disc",
+    "volt_yoyo",
+    "sand_regent",
+    "scrap_mech",
+    "domino_builder",
+    "symbiote",
+    "gulper",
+    "burrower",
+    "flash_draw",
+    "duel_guard",
+    "crescent_reaper",
+    "infinity_adept",
+    "chronarch",
+    "room_surgeon",
+    "trickster",
+    "turret_engineer",
+    "thread_puppet",
+    "one_punch",
+    "cue_master",
+    "wall_runner",
+    "balloon_brawler",
+    "mace",
+    "star"
+  ],
+  "wallMs": 900745.6797999999,
+  "completedMatches": 386,
+  "maxActive": 15,
+  "cpuOneCorePercent": 54.742976964317606,
+  "ack": {
+    "p50": 66.07589999999618,
+    "p95": 194.84139999991748,
+    "max": 477.8944999999949
+  },
+  "tickBatch": {
+    "p95": 2.894099999917671,
+    "max": 64.9261000000406
+  },
+  "eventLoop": {
+    "p95": 40.861695,
+    "max": 156.762111
+  },
+  "rematch": true,
+  "status": "PASS",
+  "observedWallMs": 979373.9611,
+  "ackObserved": {
+    "n": 22698,
+    "p95": 194.84139999991748,
+    "max": 477.8944999999949
+  },
+  "eventLoopObserved": {
+    "p95": 40.402943,
+    "max": 156.762111
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 35,
+    "sha256": "4f6155a2aace3a6167c0bdda3ce18d606d9cd4ca645267d9469f8976889ba581"
+  },
+  "sourceStable": true
+}

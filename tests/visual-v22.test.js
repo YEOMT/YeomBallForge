@@ -27,7 +27,8 @@ test('all 24 new profiles resolve to their own original geometry and all 50 mani
   for(const profile of NEW_PROFILES){assert.equal(profile.portraitKey,profile.id);const svg=await fs.readFile(new URL('../public/assets/balls/'+profile.id+'.svg',import.meta.url),'utf8');const geometry=[...svg.matchAll(/<(?:path|polygon|circle|ellipse|rect)[^>]*>/g)].map(m=>m[0].replace(/(?:fill|stroke)="[^"]*"/g,'')).join('');geometries.add(geometry);assert.match(svg,/viewBox="0 0 128 128"/);}
   assert.equal(geometries.size,24);assert.equal(manifest.assets.length,50);assert.equal(manifest.aliases,0);
   for(const asset of manifest.assets){const svg=await fs.readFile(new URL('../public/'+asset.path,import.meta.url));assert.equal(createHash('sha256').update(svg).digest('hex'),asset.sha256);}
-  assert.equal(Object.keys(CLASSES).length,50);
+  // v2.3 adds 28 profiles; the archived 50-entry manifest remains unchanged.
+  for(const asset of manifest.assets)assert.ok(CLASSES[asset.profileId]);
 });
 test('layered audio deduplicates roots, bounds simultaneous sources, and synchronously cleans owner/mute',async()=>{
   class Param {setValueAtTime(){} exponentialRampToValueAtTime(){} linearRampToValueAtTime(){}}

@@ -1,4 +1,4 @@
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
 export const DEFAULTS = Object.freeze({ mode: 'ranking', sessionMinutes:15, packId:'all', questionCount: 20, quizSeconds: 120, forgeSeconds: 120 });
 export const MAX_STUDENTS = 30;
 export const MAX_PAYLOAD = 128 * 1024;
@@ -11,5 +11,9 @@ export function checkEnvelope(packet) {
   ensure(packet && typeof packet === 'object' && !Array.isArray(packet), '요청 형식을 확인하세요.');
   ensure(typeof packet.type === 'string' && packet.type.length <= 24, '명령 이름이 올바르지 않습니다.');
   ensure(typeof packet.commandId === 'string' && /^[a-zA-Z0-9._:-]{1,96}$/.test(packet.commandId), '명령 번호가 올바르지 않습니다.');
-  ensure(packet.version === undefined || packet.version === PROTOCOL_VERSION, '게임 창을 새로고침해 버전을 맞춰 주세요.');
+  if(packet.version !== undefined && packet.version !== PROTOCOL_VERSION)throw versionMismatch();
+}
+export function versionMismatch(){const error=new Error('새로고침이 필요해요. 게임 창을 새로고침한 뒤 다시 참가해 주세요.');error.code='VERSION_MISMATCH';return error;}
+export function checkCompatibility(packet,{contentVersion,combatVersion}){
+  if(packet.version!==PROTOCOL_VERSION||packet.contentVersion!==contentVersion||packet.combatVersion!==combatVersion)throw versionMismatch();
 }

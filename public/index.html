@@ -6,7 +6,7 @@
   <meta name="description" content="퀴즈를 풀고 나만의 공을 강화해 최대 30명이 함께하는 자동 전투에 출전하세요.">
   <title>DS Ball Forge · 아레나 로비</title>
   <link rel="icon" href="./assets/forge.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./session.css"><link rel="stylesheet" href="./ranking.css"><link rel="stylesheet" href="./combat-v22.css">
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./session.css"><link rel="stylesheet" href="./ranking.css"><link rel="stylesheet" href="./combat-v22.css"><link rel="stylesheet" href="./classroom-v23.css">
   <script src="./config.js"></script><script type="module" src="./home.js"></script>
 </head>
 <body>
@@ -21,10 +21,10 @@
         <div class="hero-content">
           <div class="hero-kicker"><i></i> CLASSROOM BATTLE ARENA</div>
           <h1 id="game-title">BALL <em>FORGE</em></h1>
-          <p>정답으로 강화하고, 나만의 공으로 승부하세요.<br>T20에서 T1까지, 마지막 한 번의 선택.</p>
+          <p>문제를 풀고, 공을 키워 자동 대결!</p>
           <div class="hero-meta"><span><i data-icon="users"></i> 최대 30인</span><span><i data-icon="bolt"></i> 기본 10장 + 정답당 2장</span></div>
-          <button class="primary hero-play" data-open="practice">▷ 혼자 연습하기</button>
-          <small class="hero-practice-note">퀴즈 · 강화 · 공 선택 · CPU 대전</small>
+          <button class="primary hero-play" data-open="join">참가하기</button>
+          <button class="text-btn hero-practice-note" data-open="practice">혼자 연습하기</button>
         </div>
         <div class="hero-corner" aria-hidden="true"></div>
       </section>
@@ -33,7 +33,7 @@
         <div class="section-heading"><div><span class="line"></span><h2 id="entry-title">아레나 입장</h2></div><button class="text-btn" data-open="guide"><i data-icon="book"></i> 플레이 가이드</button></div>
         <p class="connection-status" data-connection-status role="status"></p>
         <div class="entry-grid">
-          <article class="access player-card"><div class="role-icon" data-icon="gamepad"></div><div class="access-copy"><small>PLAYER</small><h3>학생으로 참가</h3><p>선생님이 공유한 방 코드로 참가하세요.</p></div><button class="primary entry-button" data-open="join"><i data-icon="enter"></i> 방 코드 입력</button></article>
+          <article class="access player-card"><div class="role-icon" data-icon="gamepad"></div><div class="access-copy"><h3>학생으로 참가</h3><p>선생님이 공유한 방 코드로 참가하세요.</p></div><button class="secondary entry-button" data-open="join"><i data-icon="enter"></i> 방 코드 입력</button></article>
           <article class="access teacher-card"><div class="role-icon" data-icon="screen"></div><div class="access-copy"><small>HOST</small><h3>교사 방 만들기</h3><p>퀴즈와 경기 방식을 설정하고 수업을 진행하세요.</p></div><button class="secondary entry-button" data-open="create"><i data-icon="plus"></i> 새 방 만들기</button></article>
         </div>
         <div id="restore" hidden><button class="secondary" id="resume"></button><span id="restore-msg" role="status"></span></div>

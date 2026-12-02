@@ -1,6 +1,7 @@
+import { HERO_PROFILES,HERO_COMMON } from './heroes.js';
 import { NEW_PROFILES } from './new-profiles.js';
 import {packAllowsBall} from './packs.js';
-export const CONTENT_VERSION = '2.2.0';
+export const CONTENT_VERSION = '2.3.0';
 import { CLASSES, ELEMENTS } from './classes.js';
 import { tierOf, levelOf, HIDDEN_CLASSES } from './economy.js';
 export { tierOf, levelOf } from './economy.js';
@@ -22,8 +23,8 @@ const PATH_ARCHETYPES = {
   earth: ['mace', 'crystal'], nature: ['thorn', 'seed'], blade: ['blade', 'trinity'],
   space: ['portal', 'star'], summon: ['summoner', 'ninja'],
 };
-for (const profile of NEW_PROFILES) PATH_ARCHETYPES[profile.path].push(profile.id);
-const COMMON_ARCHETYPES = Object.freeze(['elastic', 'beam', 'chain', 'idol', 'berserk', 'cannon']);
+for (const profile of [...NEW_PROFILES,...HERO_PROFILES.filter(p=>p.path!=='common')]) PATH_ARCHETYPES[profile.path].push(profile.id);
+const COMMON_ARCHETYPES = Object.freeze(['elastic', 'beam', 'chain', 'idol', 'berserk', 'cannon',...HERO_COMMON]);
 const EVOLUTION_TITLES = ['수련', '숙련', '정예', '비전', '초월', '전설', '천공', '성좌', '불멸', '근원'];
 const PATH_NAMES = {
   fire: [

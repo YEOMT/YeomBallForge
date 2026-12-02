@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 28,
+    "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+  },
+  "n": 1680,
+  "genericHeroStartCount": 0,
+  "gaps": 0,
+  "overflow": 0,
+  "actorTotals": {
+    "positiveBodyHits": 34553,
+    "positivePartHits": 530,
+    "partsBroken": 137,
+    "partsLost": 137
+  },
+  "T1Matches": 560,
+  "T1Starts": 94,
+  "T1WithEnemyMarkedBodyHit": 27,
+  "noNaturalT1InThisSample": [
+    "spark_alchemist",
+    "ember_pact",
+    "tai_chi",
+    "sand_regent",
+    "domino_builder",
+    "gulper",
+    "burrower",
+    "flash_draw",
+    "duel_guard",
+    "infinity_adept",
+    "chronarch",
+    "room_surgeon",
+    "trickster"
+  ],
+  "ledgerCapsIntact": true
+}

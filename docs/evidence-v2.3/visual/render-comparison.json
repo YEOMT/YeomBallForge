@@ -1,0 +1,1860 @@
+{
+  "scope": "Sequential local headless Chromium. Legacy comparison uses identical T5 builds/seed/settings. New HERO scenes are separately labeled (no v2.2 counterpart). 6.5 seconds per 30-ball scene. Canvas CPU timing is wall-clock instrumentation, not a physical mobile FPS guarantee. Heap deltas are retained JS heap observations, not allocation profiles.",
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "cases": [
+    {
+      "version": "before",
+      "scene": "legacy-t5",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "low": false,
+        "reduced": false,
+        "skin": "hybrid"
+      },
+      "builds": [
+        {
+          "id": "returner",
+          "tier": 5
+        },
+        {
+          "id": "pendulum",
+          "tier": 5
+        },
+        {
+          "id": "reactor",
+          "tier": 5
+        },
+        {
+          "id": "captor",
+          "tier": 5
+        },
+        {
+          "id": "rewind",
+          "tier": 5
+        },
+        {
+          "id": "mason",
+          "tier": 5
+        },
+        {
+          "id": "morph",
+          "tier": 5
+        },
+        {
+          "id": "titan",
+          "tier": 5
+        },
+        {
+          "id": "phoenix",
+          "tier": 5
+        },
+        {
+          "id": "thermal",
+          "tier": 5
+        },
+        {
+          "id": "curse",
+          "tier": 5
+        },
+        {
+          "id": "cards",
+          "tier": 5
+        },
+        {
+          "id": "saw",
+          "tier": 5
+        },
+        {
+          "id": "sniper",
+          "tier": 5
+        },
+        {
+          "id": "trail",
+          "tier": 5
+        },
+        {
+          "id": "mimic",
+          "tier": 5
+        },
+        {
+          "id": "greatsword",
+          "tier": 5
+        },
+        {
+          "id": "storm",
+          "tier": 5
+        },
+        {
+          "id": "current",
+          "tier": 5
+        },
+        {
+          "id": "decoy",
+          "tier": 5
+        },
+        {
+          "id": "mycelium",
+          "tier": 5
+        },
+        {
+          "id": "vampire",
+          "tier": 5
+        },
+        {
+          "id": "fracture",
+          "tier": 5
+        },
+        {
+          "id": "combo",
+          "tier": 5
+        },
+        {
+          "id": "mace",
+          "tier": 5
+        },
+        {
+          "id": "beam",
+          "tier": 5
+        },
+        {
+          "id": "frost",
+          "tier": 5
+        },
+        {
+          "id": "summoner",
+          "tier": 5
+        },
+        {
+          "id": "star",
+          "tier": 5
+        },
+        {
+          "id": "tide",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 307,
+      "renderCpuMeanMs": 4.24634146856514,
+      "renderCpuMedianMs": 3.700000047683716,
+      "renderCpuP95Ms": 7.700000047683716,
+      "renderCpuMaxMs": 14.200000047683716,
+      "rafIntervalP95Ms": 33.40000000000009,
+      "rafMedianMs": 16.699999999999932,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 22,
+      "maxEffects": 96,
+      "maxEvents": 48,
+      "finalTick": 396
+    },
+    {
+      "version": "before",
+      "scene": "legacy-t5",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "low": true,
+        "reduced": true,
+        "skin": "orb"
+      },
+      "builds": [
+        {
+          "id": "returner",
+          "tier": 5
+        },
+        {
+          "id": "pendulum",
+          "tier": 5
+        },
+        {
+          "id": "reactor",
+          "tier": 5
+        },
+        {
+          "id": "captor",
+          "tier": 5
+        },
+        {
+          "id": "rewind",
+          "tier": 5
+        },
+        {
+          "id": "mason",
+          "tier": 5
+        },
+        {
+          "id": "morph",
+          "tier": 5
+        },
+        {
+          "id": "titan",
+          "tier": 5
+        },
+        {
+          "id": "phoenix",
+          "tier": 5
+        },
+        {
+          "id": "thermal",
+          "tier": 5
+        },
+        {
+          "id": "curse",
+          "tier": 5
+        },
+        {
+          "id": "cards",
+          "tier": 5
+        },
+        {
+          "id": "saw",
+          "tier": 5
+        },
+        {
+          "id": "sniper",
+          "tier": 5
+        },
+        {
+          "id": "trail",
+          "tier": 5
+        },
+        {
+          "id": "mimic",
+          "tier": 5
+        },
+        {
+          "id": "greatsword",
+          "tier": 5
+        },
+        {
+          "id": "storm",
+          "tier": 5
+        },
+        {
+          "id": "current",
+          "tier": 5
+        },
+        {
+          "id": "decoy",
+          "tier": 5
+        },
+        {
+          "id": "mycelium",
+          "tier": 5
+        },
+        {
+          "id": "vampire",
+          "tier": 5
+        },
+        {
+          "id": "fracture",
+          "tier": 5
+        },
+        {
+          "id": "combo",
+          "tier": 5
+        },
+        {
+          "id": "mace",
+          "tier": 5
+        },
+        {
+          "id": "beam",
+          "tier": 5
+        },
+        {
+          "id": "frost",
+          "tier": 5
+        },
+        {
+          "id": "summoner",
+          "tier": 5
+        },
+        {
+          "id": "star",
+          "tier": 5
+        },
+        {
+          "id": "tide",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 34,
+        "damageLabelLimit": 96
+      },
+      "frames": 389,
+      "renderCpuMeanMs": 3.0642276443440095,
+      "renderCpuMedianMs": 3,
+      "renderCpuP95Ms": 4.899999976158142,
+      "renderCpuMaxMs": 7.200000047683716,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 22,
+      "maxEffects": 24,
+      "maxEvents": 48,
+      "finalTick": 396
+    },
+    {
+      "version": "before",
+      "scene": "legacy-t5",
+      "config": {
+        "width": 844,
+        "height": 390,
+        "low": false,
+        "reduced": true,
+        "skin": "portrait"
+      },
+      "builds": [
+        {
+          "id": "returner",
+          "tier": 5
+        },
+        {
+          "id": "pendulum",
+          "tier": 5
+        },
+        {
+          "id": "reactor",
+          "tier": 5
+        },
+        {
+          "id": "captor",
+          "tier": 5
+        },
+        {
+          "id": "rewind",
+          "tier": 5
+        },
+        {
+          "id": "mason",
+          "tier": 5
+        },
+        {
+          "id": "morph",
+          "tier": 5
+        },
+        {
+          "id": "titan",
+          "tier": 5
+        },
+        {
+          "id": "phoenix",
+          "tier": 5
+        },
+        {
+          "id": "thermal",
+          "tier": 5
+        },
+        {
+          "id": "curse",
+          "tier": 5
+        },
+        {
+          "id": "cards",
+          "tier": 5
+        },
+        {
+          "id": "saw",
+          "tier": 5
+        },
+        {
+          "id": "sniper",
+          "tier": 5
+        },
+        {
+          "id": "trail",
+          "tier": 5
+        },
+        {
+          "id": "mimic",
+          "tier": 5
+        },
+        {
+          "id": "greatsword",
+          "tier": 5
+        },
+        {
+          "id": "storm",
+          "tier": 5
+        },
+        {
+          "id": "current",
+          "tier": 5
+        },
+        {
+          "id": "decoy",
+          "tier": 5
+        },
+        {
+          "id": "mycelium",
+          "tier": 5
+        },
+        {
+          "id": "vampire",
+          "tier": 5
+        },
+        {
+          "id": "fracture",
+          "tier": 5
+        },
+        {
+          "id": "combo",
+          "tier": 5
+        },
+        {
+          "id": "mace",
+          "tier": 5
+        },
+        {
+          "id": "beam",
+          "tier": 5
+        },
+        {
+          "id": "frost",
+          "tier": 5
+        },
+        {
+          "id": "summoner",
+          "tier": 5
+        },
+        {
+          "id": "star",
+          "tier": 5
+        },
+        {
+          "id": "tide",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 389,
+      "renderCpuMeanMs": 3.8336043383693954,
+      "renderCpuMedianMs": 4,
+      "renderCpuP95Ms": 6.399999976158142,
+      "renderCpuMaxMs": 8.200000047683716,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 22,
+      "maxEffects": 96,
+      "maxEvents": 48,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "legacy-t5",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "low": false,
+        "reduced": false,
+        "skin": "hybrid"
+      },
+      "builds": [
+        {
+          "id": "returner",
+          "tier": 5
+        },
+        {
+          "id": "pendulum",
+          "tier": 5
+        },
+        {
+          "id": "reactor",
+          "tier": 5
+        },
+        {
+          "id": "captor",
+          "tier": 5
+        },
+        {
+          "id": "rewind",
+          "tier": 5
+        },
+        {
+          "id": "mason",
+          "tier": 5
+        },
+        {
+          "id": "morph",
+          "tier": 5
+        },
+        {
+          "id": "titan",
+          "tier": 5
+        },
+        {
+          "id": "phoenix",
+          "tier": 5
+        },
+        {
+          "id": "thermal",
+          "tier": 5
+        },
+        {
+          "id": "curse",
+          "tier": 5
+        },
+        {
+          "id": "cards",
+          "tier": 5
+        },
+        {
+          "id": "saw",
+          "tier": 5
+        },
+        {
+          "id": "sniper",
+          "tier": 5
+        },
+        {
+          "id": "trail",
+          "tier": 5
+        },
+        {
+          "id": "mimic",
+          "tier": 5
+        },
+        {
+          "id": "greatsword",
+          "tier": 5
+        },
+        {
+          "id": "storm",
+          "tier": 5
+        },
+        {
+          "id": "current",
+          "tier": 5
+        },
+        {
+          "id": "decoy",
+          "tier": 5
+        },
+        {
+          "id": "mycelium",
+          "tier": 5
+        },
+        {
+          "id": "vampire",
+          "tier": 5
+        },
+        {
+          "id": "fracture",
+          "tier": 5
+        },
+        {
+          "id": "combo",
+          "tier": 5
+        },
+        {
+          "id": "mace",
+          "tier": 5
+        },
+        {
+          "id": "beam",
+          "tier": 5
+        },
+        {
+          "id": "frost",
+          "tier": 5
+        },
+        {
+          "id": "summoner",
+          "tier": 5
+        },
+        {
+          "id": "star",
+          "tier": 5
+        },
+        {
+          "id": "tide",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 317,
+      "renderCpuMeanMs": 4.00370370579087,
+      "renderCpuMedianMs": 4.399999976158142,
+      "renderCpuP95Ms": 7.199999928474426,
+      "renderCpuMaxMs": 10.800000071525574,
+      "rafIntervalP95Ms": 33.399999999999636,
+      "rafMedianMs": 16.699999999999932,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 19,
+      "maxEffects": 96,
+      "maxEvents": 43,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "legacy-t5",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "low": true,
+        "reduced": true,
+        "skin": "orb"
+      },
+      "builds": [
+        {
+          "id": "returner",
+          "tier": 5
+        },
+        {
+          "id": "pendulum",
+          "tier": 5
+        },
+        {
+          "id": "reactor",
+          "tier": 5
+        },
+        {
+          "id": "captor",
+          "tier": 5
+        },
+        {
+          "id": "rewind",
+          "tier": 5
+        },
+        {
+          "id": "mason",
+          "tier": 5
+        },
+        {
+          "id": "morph",
+          "tier": 5
+        },
+        {
+          "id": "titan",
+          "tier": 5
+        },
+        {
+          "id": "phoenix",
+          "tier": 5
+        },
+        {
+          "id": "thermal",
+          "tier": 5
+        },
+        {
+          "id": "curse",
+          "tier": 5
+        },
+        {
+          "id": "cards",
+          "tier": 5
+        },
+        {
+          "id": "saw",
+          "tier": 5
+        },
+        {
+          "id": "sniper",
+          "tier": 5
+        },
+        {
+          "id": "trail",
+          "tier": 5
+        },
+        {
+          "id": "mimic",
+          "tier": 5
+        },
+        {
+          "id": "greatsword",
+          "tier": 5
+        },
+        {
+          "id": "storm",
+          "tier": 5
+        },
+        {
+          "id": "current",
+          "tier": 5
+        },
+        {
+          "id": "decoy",
+          "tier": 5
+        },
+        {
+          "id": "mycelium",
+          "tier": 5
+        },
+        {
+          "id": "vampire",
+          "tier": 5
+        },
+        {
+          "id": "fracture",
+          "tier": 5
+        },
+        {
+          "id": "combo",
+          "tier": 5
+        },
+        {
+          "id": "mace",
+          "tier": 5
+        },
+        {
+          "id": "beam",
+          "tier": 5
+        },
+        {
+          "id": "frost",
+          "tier": 5
+        },
+        {
+          "id": "summoner",
+          "tier": 5
+        },
+        {
+          "id": "star",
+          "tier": 5
+        },
+        {
+          "id": "tide",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 33,
+        "damageLabelLimit": 96
+      },
+      "frames": 388,
+      "renderCpuMeanMs": 2.7309782631371333,
+      "renderCpuMedianMs": 2.5,
+      "renderCpuP95Ms": 4.899999976158142,
+      "renderCpuMaxMs": 7.600000023841858,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 19,
+      "maxEffects": 24,
+      "maxEvents": 43,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "legacy-t5",
+      "config": {
+        "width": 844,
+        "height": 390,
+        "low": false,
+        "reduced": true,
+        "skin": "portrait"
+      },
+      "builds": [
+        {
+          "id": "returner",
+          "tier": 5
+        },
+        {
+          "id": "pendulum",
+          "tier": 5
+        },
+        {
+          "id": "reactor",
+          "tier": 5
+        },
+        {
+          "id": "captor",
+          "tier": 5
+        },
+        {
+          "id": "rewind",
+          "tier": 5
+        },
+        {
+          "id": "mason",
+          "tier": 5
+        },
+        {
+          "id": "morph",
+          "tier": 5
+        },
+        {
+          "id": "titan",
+          "tier": 5
+        },
+        {
+          "id": "phoenix",
+          "tier": 5
+        },
+        {
+          "id": "thermal",
+          "tier": 5
+        },
+        {
+          "id": "curse",
+          "tier": 5
+        },
+        {
+          "id": "cards",
+          "tier": 5
+        },
+        {
+          "id": "saw",
+          "tier": 5
+        },
+        {
+          "id": "sniper",
+          "tier": 5
+        },
+        {
+          "id": "trail",
+          "tier": 5
+        },
+        {
+          "id": "mimic",
+          "tier": 5
+        },
+        {
+          "id": "greatsword",
+          "tier": 5
+        },
+        {
+          "id": "storm",
+          "tier": 5
+        },
+        {
+          "id": "current",
+          "tier": 5
+        },
+        {
+          "id": "decoy",
+          "tier": 5
+        },
+        {
+          "id": "mycelium",
+          "tier": 5
+        },
+        {
+          "id": "vampire",
+          "tier": 5
+        },
+        {
+          "id": "fracture",
+          "tier": 5
+        },
+        {
+          "id": "combo",
+          "tier": 5
+        },
+        {
+          "id": "mace",
+          "tier": 5
+        },
+        {
+          "id": "beam",
+          "tier": 5
+        },
+        {
+          "id": "frost",
+          "tier": 5
+        },
+        {
+          "id": "summoner",
+          "tier": 5
+        },
+        {
+          "id": "star",
+          "tier": 5
+        },
+        {
+          "id": "tide",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 388,
+      "renderCpuMeanMs": 3.9980978266052576,
+      "renderCpuMedianMs": 4.200000047683716,
+      "renderCpuP95Ms": 6.400000095367432,
+      "renderCpuMaxMs": 9.399999976158142,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 19,
+      "maxEffects": 96,
+      "maxEvents": 43,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "heroes-t5",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "low": false,
+        "reduced": false,
+        "skin": "hybrid"
+      },
+      "builds": [
+        {
+          "id": "fuse_bomber",
+          "tier": 5
+        },
+        {
+          "id": "spark_alchemist",
+          "tier": 5
+        },
+        {
+          "id": "ember_pact",
+          "tier": 5
+        },
+        {
+          "id": "tai_chi",
+          "tier": 5
+        },
+        {
+          "id": "bubble_crafter",
+          "tier": 5
+        },
+        {
+          "id": "iceberg_sculptor",
+          "tier": 5
+        },
+        {
+          "id": "magnet_lord",
+          "tier": 5
+        },
+        {
+          "id": "photon_disc",
+          "tier": 5
+        },
+        {
+          "id": "volt_yoyo",
+          "tier": 5
+        },
+        {
+          "id": "sand_regent",
+          "tier": 5
+        },
+        {
+          "id": "scrap_mech",
+          "tier": 5
+        },
+        {
+          "id": "domino_builder",
+          "tier": 5
+        },
+        {
+          "id": "symbiote",
+          "tier": 5
+        },
+        {
+          "id": "gulper",
+          "tier": 5
+        },
+        {
+          "id": "burrower",
+          "tier": 5
+        },
+        {
+          "id": "flash_draw",
+          "tier": 5
+        },
+        {
+          "id": "duel_guard",
+          "tier": 5
+        },
+        {
+          "id": "crescent_reaper",
+          "tier": 5
+        },
+        {
+          "id": "infinity_adept",
+          "tier": 5
+        },
+        {
+          "id": "chronarch",
+          "tier": 5
+        },
+        {
+          "id": "room_surgeon",
+          "tier": 5
+        },
+        {
+          "id": "trickster",
+          "tier": 5
+        },
+        {
+          "id": "turret_engineer",
+          "tier": 5
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 5
+        },
+        {
+          "id": "one_punch",
+          "tier": 5
+        },
+        {
+          "id": "cue_master",
+          "tier": 5
+        },
+        {
+          "id": "wall_runner",
+          "tier": 5
+        },
+        {
+          "id": "balloon_brawler",
+          "tier": 5
+        },
+        {
+          "id": "symbiote",
+          "tier": 5
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 28,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 322,
+      "renderCpuMeanMs": 4.074503307310951,
+      "renderCpuMedianMs": 4.299999952316284,
+      "renderCpuP95Ms": 7.199999928474426,
+      "renderCpuMaxMs": 11.599999904632568,
+      "rafIntervalP95Ms": 33.399999999999636,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 34,
+      "maxEffects": 96,
+      "maxEvents": 47,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "heroes-t5",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "low": true,
+        "reduced": true,
+        "skin": "orb"
+      },
+      "builds": [
+        {
+          "id": "fuse_bomber",
+          "tier": 5
+        },
+        {
+          "id": "spark_alchemist",
+          "tier": 5
+        },
+        {
+          "id": "ember_pact",
+          "tier": 5
+        },
+        {
+          "id": "tai_chi",
+          "tier": 5
+        },
+        {
+          "id": "bubble_crafter",
+          "tier": 5
+        },
+        {
+          "id": "iceberg_sculptor",
+          "tier": 5
+        },
+        {
+          "id": "magnet_lord",
+          "tier": 5
+        },
+        {
+          "id": "photon_disc",
+          "tier": 5
+        },
+        {
+          "id": "volt_yoyo",
+          "tier": 5
+        },
+        {
+          "id": "sand_regent",
+          "tier": 5
+        },
+        {
+          "id": "scrap_mech",
+          "tier": 5
+        },
+        {
+          "id": "domino_builder",
+          "tier": 5
+        },
+        {
+          "id": "symbiote",
+          "tier": 5
+        },
+        {
+          "id": "gulper",
+          "tier": 5
+        },
+        {
+          "id": "burrower",
+          "tier": 5
+        },
+        {
+          "id": "flash_draw",
+          "tier": 5
+        },
+        {
+          "id": "duel_guard",
+          "tier": 5
+        },
+        {
+          "id": "crescent_reaper",
+          "tier": 5
+        },
+        {
+          "id": "infinity_adept",
+          "tier": 5
+        },
+        {
+          "id": "chronarch",
+          "tier": 5
+        },
+        {
+          "id": "room_surgeon",
+          "tier": 5
+        },
+        {
+          "id": "trickster",
+          "tier": 5
+        },
+        {
+          "id": "turret_engineer",
+          "tier": 5
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 5
+        },
+        {
+          "id": "one_punch",
+          "tier": 5
+        },
+        {
+          "id": "cue_master",
+          "tier": 5
+        },
+        {
+          "id": "wall_runner",
+          "tier": 5
+        },
+        {
+          "id": "balloon_brawler",
+          "tier": 5
+        },
+        {
+          "id": "symbiote",
+          "tier": 5
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 28,
+        "damageLabels": 20,
+        "damageLabelLimit": 96
+      },
+      "frames": 389,
+      "renderCpuMeanMs": 3.001084003345107,
+      "renderCpuMedianMs": 2.799999952316284,
+      "renderCpuP95Ms": 5.100000023841858,
+      "renderCpuMaxMs": 7.899999976158142,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 34,
+      "maxEffects": 24,
+      "maxEvents": 47,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "heroes-t5",
+      "config": {
+        "width": 844,
+        "height": 390,
+        "low": false,
+        "reduced": true,
+        "skin": "portrait"
+      },
+      "builds": [
+        {
+          "id": "fuse_bomber",
+          "tier": 5
+        },
+        {
+          "id": "spark_alchemist",
+          "tier": 5
+        },
+        {
+          "id": "ember_pact",
+          "tier": 5
+        },
+        {
+          "id": "tai_chi",
+          "tier": 5
+        },
+        {
+          "id": "bubble_crafter",
+          "tier": 5
+        },
+        {
+          "id": "iceberg_sculptor",
+          "tier": 5
+        },
+        {
+          "id": "magnet_lord",
+          "tier": 5
+        },
+        {
+          "id": "photon_disc",
+          "tier": 5
+        },
+        {
+          "id": "volt_yoyo",
+          "tier": 5
+        },
+        {
+          "id": "sand_regent",
+          "tier": 5
+        },
+        {
+          "id": "scrap_mech",
+          "tier": 5
+        },
+        {
+          "id": "domino_builder",
+          "tier": 5
+        },
+        {
+          "id": "symbiote",
+          "tier": 5
+        },
+        {
+          "id": "gulper",
+          "tier": 5
+        },
+        {
+          "id": "burrower",
+          "tier": 5
+        },
+        {
+          "id": "flash_draw",
+          "tier": 5
+        },
+        {
+          "id": "duel_guard",
+          "tier": 5
+        },
+        {
+          "id": "crescent_reaper",
+          "tier": 5
+        },
+        {
+          "id": "infinity_adept",
+          "tier": 5
+        },
+        {
+          "id": "chronarch",
+          "tier": 5
+        },
+        {
+          "id": "room_surgeon",
+          "tier": 5
+        },
+        {
+          "id": "trickster",
+          "tier": 5
+        },
+        {
+          "id": "turret_engineer",
+          "tier": 5
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 5
+        },
+        {
+          "id": "one_punch",
+          "tier": 5
+        },
+        {
+          "id": "cue_master",
+          "tier": 5
+        },
+        {
+          "id": "wall_runner",
+          "tier": 5
+        },
+        {
+          "id": "balloon_brawler",
+          "tier": 5
+        },
+        {
+          "id": "symbiote",
+          "tier": 5
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 5
+        }
+      ],
+      "prepared": false,
+      "cache": {
+        "portraits": 28,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 386,
+      "renderCpuMeanMs": 4.093715848167086,
+      "renderCpuMedianMs": 4.299999952316284,
+      "renderCpuP95Ms": 7.099999904632568,
+      "renderCpuMaxMs": 10.800000071525574,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 34,
+      "maxEffects": 96,
+      "maxEvents": 47,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "heroes-prepared-t1",
+      "config": {
+        "width": 1440,
+        "height": 900,
+        "low": false,
+        "reduced": false,
+        "skin": "hybrid"
+      },
+      "builds": [
+        {
+          "id": "fuse_bomber",
+          "tier": 1
+        },
+        {
+          "id": "spark_alchemist",
+          "tier": 1
+        },
+        {
+          "id": "ember_pact",
+          "tier": 1
+        },
+        {
+          "id": "tai_chi",
+          "tier": 1
+        },
+        {
+          "id": "bubble_crafter",
+          "tier": 1
+        },
+        {
+          "id": "iceberg_sculptor",
+          "tier": 1
+        },
+        {
+          "id": "magnet_lord",
+          "tier": 1
+        },
+        {
+          "id": "photon_disc",
+          "tier": 1
+        },
+        {
+          "id": "volt_yoyo",
+          "tier": 1
+        },
+        {
+          "id": "sand_regent",
+          "tier": 1
+        },
+        {
+          "id": "scrap_mech",
+          "tier": 1
+        },
+        {
+          "id": "domino_builder",
+          "tier": 1
+        },
+        {
+          "id": "symbiote",
+          "tier": 1
+        },
+        {
+          "id": "gulper",
+          "tier": 1
+        },
+        {
+          "id": "burrower",
+          "tier": 1
+        },
+        {
+          "id": "flash_draw",
+          "tier": 1
+        },
+        {
+          "id": "duel_guard",
+          "tier": 1
+        },
+        {
+          "id": "crescent_reaper",
+          "tier": 1
+        },
+        {
+          "id": "infinity_adept",
+          "tier": 1
+        },
+        {
+          "id": "chronarch",
+          "tier": 1
+        },
+        {
+          "id": "room_surgeon",
+          "tier": 1
+        },
+        {
+          "id": "trickster",
+          "tier": 1
+        },
+        {
+          "id": "turret_engineer",
+          "tier": 1
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 1
+        },
+        {
+          "id": "one_punch",
+          "tier": 1
+        },
+        {
+          "id": "cue_master",
+          "tier": 1
+        },
+        {
+          "id": "wall_runner",
+          "tier": 1
+        },
+        {
+          "id": "balloon_brawler",
+          "tier": 1
+        },
+        {
+          "id": "symbiote",
+          "tier": 1
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 1
+        }
+      ],
+      "prepared": true,
+      "cache": {
+        "portraits": 28,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 343,
+      "renderCpuMeanMs": 3.710216719668716,
+      "renderCpuMedianMs": 4.100000023841858,
+      "renderCpuP95Ms": 6,
+      "renderCpuMaxMs": 8.600000023841858,
+      "rafIntervalP95Ms": 33.399999999999636,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 34,
+      "maxEffects": 96,
+      "maxEvents": 78,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "heroes-prepared-t1",
+      "config": {
+        "width": 390,
+        "height": 844,
+        "low": true,
+        "reduced": true,
+        "skin": "orb"
+      },
+      "builds": [
+        {
+          "id": "fuse_bomber",
+          "tier": 1
+        },
+        {
+          "id": "spark_alchemist",
+          "tier": 1
+        },
+        {
+          "id": "ember_pact",
+          "tier": 1
+        },
+        {
+          "id": "tai_chi",
+          "tier": 1
+        },
+        {
+          "id": "bubble_crafter",
+          "tier": 1
+        },
+        {
+          "id": "iceberg_sculptor",
+          "tier": 1
+        },
+        {
+          "id": "magnet_lord",
+          "tier": 1
+        },
+        {
+          "id": "photon_disc",
+          "tier": 1
+        },
+        {
+          "id": "volt_yoyo",
+          "tier": 1
+        },
+        {
+          "id": "sand_regent",
+          "tier": 1
+        },
+        {
+          "id": "scrap_mech",
+          "tier": 1
+        },
+        {
+          "id": "domino_builder",
+          "tier": 1
+        },
+        {
+          "id": "symbiote",
+          "tier": 1
+        },
+        {
+          "id": "gulper",
+          "tier": 1
+        },
+        {
+          "id": "burrower",
+          "tier": 1
+        },
+        {
+          "id": "flash_draw",
+          "tier": 1
+        },
+        {
+          "id": "duel_guard",
+          "tier": 1
+        },
+        {
+          "id": "crescent_reaper",
+          "tier": 1
+        },
+        {
+          "id": "infinity_adept",
+          "tier": 1
+        },
+        {
+          "id": "chronarch",
+          "tier": 1
+        },
+        {
+          "id": "room_surgeon",
+          "tier": 1
+        },
+        {
+          "id": "trickster",
+          "tier": 1
+        },
+        {
+          "id": "turret_engineer",
+          "tier": 1
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 1
+        },
+        {
+          "id": "one_punch",
+          "tier": 1
+        },
+        {
+          "id": "cue_master",
+          "tier": 1
+        },
+        {
+          "id": "wall_runner",
+          "tier": 1
+        },
+        {
+          "id": "balloon_brawler",
+          "tier": 1
+        },
+        {
+          "id": "symbiote",
+          "tier": 1
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 1
+        }
+      ],
+      "prepared": true,
+      "cache": {
+        "portraits": 28,
+        "damageLabels": 30,
+        "damageLabelLimit": 96
+      },
+      "frames": 389,
+      "renderCpuMeanMs": 2.952303519416954,
+      "renderCpuMedianMs": 2.899999976158142,
+      "renderCpuP95Ms": 5,
+      "renderCpuMaxMs": 11.299999952316284,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 34,
+      "maxEffects": 24,
+      "maxEvents": 78,
+      "finalTick": 396
+    },
+    {
+      "version": "after",
+      "scene": "heroes-prepared-t1",
+      "config": {
+        "width": 844,
+        "height": 390,
+        "low": false,
+        "reduced": true,
+        "skin": "portrait"
+      },
+      "builds": [
+        {
+          "id": "fuse_bomber",
+          "tier": 1
+        },
+        {
+          "id": "spark_alchemist",
+          "tier": 1
+        },
+        {
+          "id": "ember_pact",
+          "tier": 1
+        },
+        {
+          "id": "tai_chi",
+          "tier": 1
+        },
+        {
+          "id": "bubble_crafter",
+          "tier": 1
+        },
+        {
+          "id": "iceberg_sculptor",
+          "tier": 1
+        },
+        {
+          "id": "magnet_lord",
+          "tier": 1
+        },
+        {
+          "id": "photon_disc",
+          "tier": 1
+        },
+        {
+          "id": "volt_yoyo",
+          "tier": 1
+        },
+        {
+          "id": "sand_regent",
+          "tier": 1
+        },
+        {
+          "id": "scrap_mech",
+          "tier": 1
+        },
+        {
+          "id": "domino_builder",
+          "tier": 1
+        },
+        {
+          "id": "symbiote",
+          "tier": 1
+        },
+        {
+          "id": "gulper",
+          "tier": 1
+        },
+        {
+          "id": "burrower",
+          "tier": 1
+        },
+        {
+          "id": "flash_draw",
+          "tier": 1
+        },
+        {
+          "id": "duel_guard",
+          "tier": 1
+        },
+        {
+          "id": "crescent_reaper",
+          "tier": 1
+        },
+        {
+          "id": "infinity_adept",
+          "tier": 1
+        },
+        {
+          "id": "chronarch",
+          "tier": 1
+        },
+        {
+          "id": "room_surgeon",
+          "tier": 1
+        },
+        {
+          "id": "trickster",
+          "tier": 1
+        },
+        {
+          "id": "turret_engineer",
+          "tier": 1
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 1
+        },
+        {
+          "id": "one_punch",
+          "tier": 1
+        },
+        {
+          "id": "cue_master",
+          "tier": 1
+        },
+        {
+          "id": "wall_runner",
+          "tier": 1
+        },
+        {
+          "id": "balloon_brawler",
+          "tier": 1
+        },
+        {
+          "id": "symbiote",
+          "tier": 1
+        },
+        {
+          "id": "thread_puppet",
+          "tier": 1
+        }
+      ],
+      "prepared": true,
+      "cache": {
+        "portraits": 28,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 388,
+      "renderCpuMeanMs": 4.0154891312122345,
+      "renderCpuMedianMs": 4.200000047683716,
+      "renderCpuP95Ms": 6.399999976158142,
+      "renderCpuMaxMs": 8.800000071525574,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "maxObjects": 34,
+      "maxEffects": 96,
+      "maxEvents": 78,
+      "finalTick": 396
+    }
+  ],
+  "errors": [],
+  "node": "v24.22.3",
+  "platform": "win32",
+  "browser": "134.0.6998.35",
+  "generatedAt": "2026-12-02T05:53:45.961Z",
+  "baselineSha": "628c81aad776c69754bfa90663edd43d8d1ef6e8",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "sourceStable": true
+}

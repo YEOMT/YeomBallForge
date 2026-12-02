@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "Staged runtime blobs before commit; tests and browser reports retain their exact working-file fingerprint. Only Git line-ending normalization may differ.",
+  "working": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "b7571f6020d3d010eae2086b1c247caa12fc487b70425292b0de2c7b09772bd8"
+  },
+  "staged": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "differences": [
+    {
+      "path": "public/icons.js",
+      "change": "Only CRLF to LF per .gitattributes",
+      "workingBytes": 607,
+      "stagedBytes": 606
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 import test from 'node:test';
+import {isHero} from '../packages/content/heroes.js';
+const AWAKENING_PROFILE_IDS=ALL_AWAKENING_PROFILE_IDS.filter(id=>!isHero(id)); // Historical 49, new 28 have independent fixtures.
 import assert from 'node:assert/strict';
 import {BALL_CATALOG,getBall} from '../packages/content/balls.js';
 import {CLASSES} from '../packages/content/classes.js';
-import {AWAKENINGS,AWAKENING_PROFILE_IDS,awakeningFor,validateAwakenings} from '../packages/content/awakening.js';
+import {AWAKENINGS,AWAKENING_PROFILE_IDS as ALL_AWAKENING_PROFILE_IDS,awakeningFor,validateAwakenings} from '../packages/content/awakening.js';
 import {createArena,stepArena,arenaSnapshot,primeEvolutionDemo} from '../packages/sim/arena.js';
 import {createDemoArena,DEMO_PROFILES,NORMAL_DEMO_PROFILES,AWAKENING_DEMO_PROFILES} from '../packages/sim/demo.js';
 import {awakeningAction,awakeningTick,awakeningHit,awakeningDamageBudget,awakeningRemainingDamage,awakeningAfterHit,awakeningSignal} from '../packages/sim/awakening.js';
@@ -76,10 +78,10 @@ test('representative eight first gate executes actual T1 actions through normal 
   for(const id of DEMO_PROFILES)assertRun(id,runDemo(id));
 });
 
-test('catalog derives exactly 49 legal awakenings and all 50 normal / 49 mythic demos',()=>{
-  assert.deepEqual(validateAwakenings(),{profiles:49,basic:true});
-  assert.equal(NORMAL_DEMO_PROFILES.length,50);assert.equal(AWAKENING_DEMO_PROFILES.length,49);
-  assert.deepEqual(new Set(AWAKENING_PROFILE_IDS),new Set(BALL_CATALOG.filter(b=>b.tier===1).map(b=>b.classId)));
+test('expanded catalog preserves 49 original awakenings and includes 78 normal / 77 mythic demos',()=>{
+  assert.deepEqual(validateAwakenings(),{profiles:77,basic:true});
+  assert.equal(NORMAL_DEMO_PROFILES.length,78);assert.equal(AWAKENING_DEMO_PROFILES.length,77);
+  assert.deepEqual(new Set(ALL_AWAKENING_PROFILE_IDS),new Set(BALL_CATALOG.filter(b=>b.tier===1).map(b=>b.classId)));
   assert.throws(()=>createDemoArena('basic',{awakening:true}),/T1/);
   for(const id of NORMAL_DEMO_PROFILES){const t=runDemo(id,false);assert.equal(getBall(t.ball.ballId).level,t.ball.level);assert.equal(t.arena.demo.awakening,false);assert.ok(t.events.some(e=>['skill','hit','block','field'].includes(e.type))||t.frames.some(f=>f.snapshot.objects.some(o=>o.ownerId==='demo')),id+' normal mechanic');}
 });

@@ -5,6 +5,12 @@ const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
 const active=(a,b)=>b.awakeningState?.status==='active'&&b.awakeningState.activeUntil>=a.tick;
 const definition=b=>AWAKENINGS[b.classId];
 const has=(b,kind)=>definition(b)?.actionKinds.includes(kind);
+// Only an actual server ledger grants this bypass; a label alone never does.
+// The optional owner check keeps inherited damage out of another awakening's stats.
+function hasHeroLedger(a,h,ownerId){
+  const ids=h?.heroBudgetIds??h?.projectile?.budgetIds??h?.budgetIds;
+  return Boolean(ids?.some(id=>{const ledger=a.heroBudgets?.get(id);return ledger&&(ownerId==null||ledger.ownerId===ownerId);}));
+}
 const singleHit=new Set(['crimson','tide','mace','elastic','chain','portal','berserk','pendulum','titan','curse','vampire','fracture','combo','hourglass','greatsword']);
 function event(a,b,type,c,extra={}){c.emit(a,type,definition(b).id,b,null,b.x,b.y,{awakeningId:definition(b).id,reasonTags:['awakening'],...extra});}
 export function configureAwakening(b){
@@ -58,7 +64,7 @@ function begin(a,b,kind,c,detail){
   if(d.special==='last-card'&&b.state.card===0){s.modifiers.guard=1.18;b.state.guardUntil=Math.max(b.state.guardUntil??0,a.tick+115);}
 }
 export function awakeningAction(a,b,kind,c,detail={}){
-  const s=b.awakeningState,d=definition(b);if(!s||!d||!awakeningFor(b)||!b.alive||(b.hp<=0&&!(b.classId==='phoenix'&&kind==='reform')))return false;
+  const s=b.awakeningState,d=definition(b);if(d?.special==='hero'||hasHeroLedger(a,detail))return false;if(!s||!d||!awakeningFor(b)||!b.alive||(b.hp<=0&&!(b.classId==='phoenix'&&kind==='reform')))return false;
   // Reformation and rewind augment the existing once-only action, never heal
   // or resurrect independently. Their valid action is itself the prerequisite.
   if((b.classId==='phoenix'&&kind==='reform'&&!b.state.revived)||(b.classId==='rewind'&&kind==='rewind'&&!b.state.used))arm(a,b,c,b.classId==='phoenix'?'최초 치명 피해':'실제 피해 손실',b.classId==='phoenix');
@@ -100,6 +106,7 @@ export function awakeningTick(a,b,c){
   }
 }
 export function awakeningObject(a,b,kind,props,c){
+  if(definition(b)?.special==='hero'||hasHeroLedger(a,props))return props;
   awakeningAction(a,b,kind,c,props);
   if(!active(a,b)||!has(b,kind))return props;
   const s=b.awakeningState,d=definition(b);s.objectCount++;
@@ -146,7 +153,7 @@ export function awakeningObject(a,b,kind,props,c){
   return props;
 }
 export function awakeningHit(a,h,c){
-  const b=h.source;if(!b)return;
+  const b=h.source;if(!b||definition(b)?.special==='hero'||hasHeroLedger(a,h))return;
   awakeningAction(a,b,h.kind,c,{target:h.target});
   const s=b.awakeningState,d=definition(b),marked=h.awakeningId||h.projectile?.awakeningId;
   if(!s||(!active(a,b)&&!marked)||(!has(b,h.kind)&&!marked))return;
@@ -181,21 +188,27 @@ export function awakeningHit(a,h,c){
 // Reserve the same root budget before side effects/impulse. The later actual
 // amount can be smaller from simultaneous overkill; it can never exceed it.
 export function awakeningRemainingDamage(a,h,value){
+  // A genuine inherited hero ledger already reserves body + part damage in heroDamageBudget.
+  // The reflector's unrelated personal awakening must neither cap nor pay for this attack.
+  if(hasHeroLedger(a,h))return value;
   const b=h.source,s=b?.awakeningState,d=definition(b??{});
   if(!s?.used||!d||!(h.awakeningId||h.projectile?.awakeningId)||value<=0)return value;
   const key=h.target.id,cap=Math.min(b.atk*d.maxTargetPower,h.target.maxHp*d.maxTargetHpFraction),used=s.budgetDamage[key]??0;
   return Math.max(0,Math.min(value,cap-used));
 }
 export function awakeningDamageBudget(a,h,value){
+  if(hasHeroLedger(a,h))return value;
   const permitted=awakeningRemainingDamage(a,h,value),s=h.source?.awakeningState;
   if(s?.used&&(h.awakeningId||h.projectile?.awakeningId)&&permitted>0)s.budgetDamage[h.target.id]=(s.budgetDamage[h.target.id]??0)+permitted;
   return permitted;
 }
 export function awakeningAfterHit(a,h,amount,c){
   const b=h.source,s=b?.awakeningState;if(!s||!h.awakeningId||amount<=0)return;
+  // Reflection keeps damage ownership, but cannot relabel someone else's hero awakening as the reflector's own.
+  if(hasHeroLedger(a,h)&&!hasHeroLedger(a,h,b.id))return;
   s.applied+=amount;const key=`${h.attackId}/${h.target.id}`;s.rootDamage[key]=(s.rootDamage[key]??0)+amount;
   if(Object.keys(s.rootDamage).length>32)delete s.rootDamage[Object.keys(s.rootDamage)[0]];
-  event(a,b,'awakening-hit',c,{rootAttackId:h.attackId,targetId:h.target.id,damage:amount,impulse:h.push??0,action:h.kind});
+  if(definition(b)?.special!=='hero')event(a,b,'awakening-hit',c,{rootAttackId:h.attackId,targetId:h.target.id,damage:amount,impulse:h.push??0,action:h.kind});
   if(singleHit.has(b.classId)&&has(b,h.kind)&&!s.primaryResolved&&(b.classId!=='berserk'||['body','ragebody'].includes(h.kind))){s.primaryResolved=true;s.recoveryUntil=Math.max(a.tick+definition(b).recoveryTicks,s.activeUntil+1);b.next=Math.max(b.next,s.recoveryUntil);}
   if(b.classId==='vampire'&&!s.consumed&&['body','ragebody'].includes(h.kind)&&b.hp>0){s.consumed=true;const healing=Math.min(amount*.22,b.maxHp*.025,b.maxHp-b.hp);if(healing>0){a.healing??=[];a.healing.push({ball:b,amount:healing,kind:'mythic-lifesteal'});}}
 }

@@ -13,7 +13,7 @@ const makeDuel = (a, b) => createArena([{ ...builds(1)[0], classId: a, id: 'a' }
 function pose(b, x, y, vx, vy) { Object.assign(b, { x, y, px: x, py: y, vx, vy }); }
 
 test('class metadata matches active rules and elemental modifiers', () => {
-  assert.equal(ids.length, 50);
+  assert.equal(ids.length, 78);
   assert.equal(Object.values(CLASSES).filter(c => c.hidden).length, 3);
   for (const c of Object.values(CLASSES)) assert.ok(c.description && c.trigger && c.weakness && c.speed && c.mass);
   assert.equal(advantage('fire', 'nature'), 1.2);
@@ -337,7 +337,7 @@ test('chain applies a timed pull and the third musical beat is a stronger shockw
 test('star absorbs one incoming projectile and emits a counter that cannot recursively reflect', () => {
   const a=makeDuel('star','cannon'),[p,q]=a.balls;
   pose(p,150,100,0,170);pose(q,40,100,0,170);p.next=1000;
-  a.objects.push({id:'incoming',kind:'wave',owner:q,field:false,x:120,y:100,vx:2400,vy:0,
+  a.objects.push({id:'incoming',kind:'wave',tags:['energy','small','reflectable','capturable','absorbable'],owner:q,field:false,x:120,y:100,vx:2400,vy:0,
     born:0,expires:50,r:3,power:1,hit:new Set(),maxTargets:2,push:0,reflected:0});
   stepArena(a);
   assert.equal(p.hp,p.maxHp);assert.equal(p.charge,1);assert.ok(p.blocked>0);

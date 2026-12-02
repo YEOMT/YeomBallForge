@@ -1,3 +1,4 @@
+import { HERO_PROFILES } from './heroes.js';
 import { NEW_PROFILES } from './new-profiles.js';
 // World units and fixed 60 Hz ticks. These numbers are shared by the server and codex.
 export const ELEMENTS = {
@@ -45,7 +46,7 @@ export const CLASSES = {
   berserk: ball('berserk', '한계돌파자', 'neutral', '闘', '주기적으로 힘을 폭발시켜 강한 충돌을 노리는 맨손 격투 공이다.', '투지 폭발', '강한 순간이 끝나면 다시 충전해야 한다.', { cooldown: 120, power: 1.3, bodyPower: 1.02, speed: 182, color: '#b44048' }),
 };
 
-for (const profile of NEW_PROFILES) CLASSES[profile.id] = profile;
+for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = profile;
 
 export const COMBAT = Object.freeze({
   hz: 60, bodyCooldown: 36, radius: 13, speedCap: 425, hpBase: 200, hpPerLevel: 6,

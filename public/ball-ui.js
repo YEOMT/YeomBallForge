@@ -34,11 +34,12 @@ export function combatIdentity(ball){
 export function ballCard(ball, {action, disabled = false, selected = false, compact = false, level} = {}) {
   const cl = CLASSES[ball.classId] || CLASSES.basic;
   const tag = ball.hidden ? '히든' : ball.common ? '공용' : pathLabel(ball.path);
-  const heading = '<span class="ball-card-top">' + portrait(ball) + '<span><span class="ball-tag">T' + ball.tier + ' · ' + htmlEsc(tag) + '</span><strong>' + htmlEsc(ball.name) + '</strong></span></span>';
+  const heading = '<span class="ball-card-top">' + portrait(ball) + '<span><span class="ball-tag">T' + ball.tier + ' · ' + htmlEsc(tag) + '</span><strong>' + htmlEsc(cl.name||ball.name) + '</strong></span></span>';
   const detail = statLine(ball, level) + '<span class="ball-trigger">출전 속성 · '+htmlEsc(ball.hidden?'선택한 경로의 속성':ELEMENTS[ball.element]?.name||'무속성')+'</span><span class="ball-description">' + htmlEsc(ball.description || cl.description) + '</span>' +
     (!compact ? '<span class="ball-trigger"><b>전투 스킬</b> ' + htmlEsc(ball.trigger || cl.trigger) + '</span><span class="ball-weakness"><b>약점</b> ' + htmlEsc(ball.weakness || cl.weakness) + '</span>' : '');
-  const contents = heading + detail + (!compact?combatIdentity(ball):'') + (action ? '<span class="ball-pick">' + (selected ? '선택한 공' : '이 공 선택 →') + '</span>' : '');
-  return action ? '<button type="button" class="ball-card' + (selected ? ' is-selected' : '') + '" data-action="' + action + '" data-value="' + htmlEsc(ball.id) + '"' + (disabled ? ' disabled' : '') + '>' + contents + '</button>' : '<article class="ball-card">' + contents + '</article>';
+  const summary='<span class="ball-description">'+htmlEsc(cl.shortDescription||cl.cardLine||ball.cardLine||cl.trigger||ball.trigger||cl.description)+'</span>';
+  const contents = heading + (compact?summary:detail+combatIdentity(ball)) + (action ? '<span class="ball-pick">' + (selected ? '선택한 공' : '이 공 선택 →') + '</span>' : '');
+  return action ? '<button type="button" class="ball-card' + (compact?' ball-card-compact':'') + (selected ? ' is-selected' : '') + '" data-action="' + action + '" data-value="' + htmlEsc(ball.id) + '"' + (disabled ? ' disabled' : '') + '>' + contents + '</button>' : '<article class="ball-card'+(compact?' ball-card-compact':'')+'">' + contents + '</article>';
 }
 
 export function pathCards({action = 'choosePath', disabled = false,paths} = {}) {

@@ -7,11 +7,13 @@ import { PATHS, getBall } from "./packages/content/balls.js";
 import { tierOf } from "./packages/content/economy.js";
 import {RankingView} from './ranking-view.js';
 import {openDemo,closeLab} from './replay-lab.js';
+import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from './classroom-flow.js';
+import {fillIcons} from './icons.js';
 
 export { getSavedSession };
 
 const screens = { LOBBY:lobby, QUIZ:quiz, FORGE:forge, LOCKED:locked, RESULTS:results };
-const nextPhase = { QUIZ:"강화 시작", FORGE:"빌드 잠금", LOCKED:"대전 시작" };
+const nextPhase = { QUIZ:"강화 시작", FORGE:"출전 확정", LOCKED:"경기 시작" };
 const symbols = {ACTIVE:'✦',DRAINING:'◷',LOBBY:"⌂", QUIZ:"?", FORGE:"✧", LOCKED:"◆", BATTLE:"✹", RESULTS:"★" };
 
 function formatClock(ms) {
@@ -29,6 +31,20 @@ function readOptions() {
 function nodeWith(root, selector, html) {
   const node = root.querySelector(selector);
   if (node._html !== html) {
+    const prior=node.querySelector('.sf-quiz[data-question-key]');
+    if(prior){
+      const template=document.createElement('template');template.innerHTML=html;
+      const next=template.content.querySelector('.sf-quiz[data-question-key]');
+      if(next?.dataset.questionKey===prior.dataset.questionKey){
+        for(const old of prior.querySelectorAll('[data-action=answer]')){const fresh=[...next.querySelectorAll('[data-action=answer]')].find(x=>x.dataset.value===old.dataset.value);if(fresh){old.disabled=fresh.disabled;old.className=fresh.className;}}
+        for(const selector of ['.sf-quiz-meta','progress','.sf-feedback','[data-action=quizNext]']){
+          const old=prior.querySelector(selector),fresh=next.querySelector(selector);
+          if(old&&fresh){if(selector==='progress')old.value=fresh.value;else if(old.outerHTML!==fresh.outerHTML)old.replaceWith(fresh);}
+          else if(fresh)prior.append(fresh);else old?.remove();
+        }
+        node._html=html;return false;
+      }
+    }
     node.innerHTML = html;
     node._html = html;
     return true;
@@ -78,12 +94,13 @@ class SessionUI {
     this.attached = true;
     this.root.classList.add("sf-session");
     this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="codex">볼 도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
-      '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
+      '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
     this.root.addEventListener("click",this.click);
     this.root.addEventListener("input",this.input);
     this.root.addEventListener("change",this.change);
     this.root.addEventListener("submit",this.submit);
     window.addEventListener("forge-settings",this.settingsChanged);
+    this.ack=new ForegroundReceipt(()=>{const r=this.me?.pendingForge;return {eligible:!this.teacher&&!this.ranking&&!this.busy&&!this.networkMessage&&this.connection.ready&&r&&!r.acknowledged&&forgeChoiceAllowed(this.room,this.me,Date.now()+(this.serverOffset||0)),node:this.root.querySelector('[data-result-id]'),key:[this.room?.runId,this.me?.slotId??0,r?.resultId].join(':'),resultId:r?.resultId,delay:forgeDisplayMs(r,this.options.reduced)};},c=>this.cmd('ackForge',{resultId:c.resultId}));
     this.timer = setInterval(() => this.updateClock(),250);
     this.render();
   }
@@ -101,15 +118,14 @@ class SessionUI {
     if (old?.battle?.stage !== this.room.battle?.stage) this.lastFrame = null;
     const priorMatch=this.me?.currentMatch;
     this.me = message.me;
+    if(old?.runId!==this.room.runId)window.forgeSeenProfiles=new Set();
+    window.forgeSeenProfiles??=new Set();
+    for(const b of this.me.inventory?.slots||[this.me])if(b?.classId)window.forgeSeenProfiles.add(b.classId);
     if(this.me.currentMatch&&this.me.currentMatch!==priorMatch&&this.attached){
-      closeLab(this.root.querySelector('dialog'));
-      this.feedback='내 경기가 배정됐습니다. 내 경기 탭에서 바로 관전할 수 있습니다.';
+      if(!this.firstMatchNotice){this.firstMatchNotice=true;this.notify('내 경기가 시작됐어요. 대결에서 볼 수 있어요.');}
     }
     const receipt=this.me.pendingForge;
-    if(receipt&&!receipt.acknowledged&&receipt.resultId!==this.shownReceipt){
-      this.shownReceipt=receipt.resultId;this.receiptReady=false;clearTimeout(this.receiptTimer);
-      this.receiptTimer=setTimeout(()=>{this.receiptReady=true;this.render();},320);
-    }
+    if(receipt&&!receipt.acknowledged&&receipt.resultId!==this.shownReceipt){this.shownReceipt=receipt.resultId;this.receiptReady=false;clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>{this.receiptReady=true;this.render();},310);}
     this.teacher = this.me.role === "teacher";
     this.serverOffset = this.room.serverTime - Date.now();
     if (this.room.phase === "LOBBY") {
@@ -119,7 +135,7 @@ class SessionUI {
       this.formState = formState;
     } else this.formState = null;
     if (old && (old.runId !== this.room.runId || old.phase !== this.room.phase)) {
-      this.answerFeedback = null;
+      this.answerFeedback = null;this.ack?.cancel();this.allCandidates=false;
       this.forgeFx = null;
       clearTimeout(this.fxTimer);
       clearTimeout(this.answerTimer);
@@ -129,6 +145,7 @@ class SessionUI {
       if (old.runId !== this.room.runId) {
         this.ranking?.destroy();this.ranking=null;
         this.chosenElement = "fire";
+        this.firstMatchNotice=false;
         this.cheerUntil = 0;
       }
       this.feedback = "";
@@ -140,7 +157,8 @@ class SessionUI {
   render() {
     if (!this.attached || this.destroyed) return;
     const { room, me } = this;
-    const banner = this.networkMessage || (room?.paused ? "교사가 일시정지했습니다. 남은 시간과 경기가 함께 멈춥니다." : "");
+    const banner = this.networkMessage || (room?.paused ? "잠시 멈췄어요 · 현재 화면은 그대로예요" : "");
+    this.root.querySelector('[data-banner]').setAttribute('aria-live',this.networkMessage?'polite':'off');
     nodeWith(this.root,"[data-banner]",banner ? '<div class="sf-banner">' + esc(banner) + '</div>' : '');
     nodeWith(this.root,"[data-feedback]",this.feedback ? '<div class="sf-toast">' + esc(this.feedback) + '</div>' : '');
     if (this.ended) {
@@ -149,7 +167,7 @@ class SessionUI {
       this.broadcast = null;
       nodeWith(this.root,"[data-head]","");
       nodeWith(this.root,"[data-news]","");
-      nodeWith(this.root,"[data-body]",'<section class="sf-panel sf-wait"><h2>접속 종료</h2><p>' + esc(this.ended) + '</p>' + button("exit","입장 화면으로","sf-primary") + '</section>');
+      nodeWith(this.root,"[data-body]",'<section class="sf-panel sf-wait"><h2>접속 종료</h2><p>' + esc(this.ended) + '</p>' + (this.ended.includes('새로고침')?button('refresh','새로고침','sf-primary'):button("exit","입장 화면으로","sf-primary")) + '</section>');
       nodeWith(this.root,"[data-ops]","");
       return;
     }
@@ -157,10 +175,15 @@ class SessionUI {
       nodeWith(this.root,"[data-body]",'<div class="sf-panel sf-wait">방 정보를 불러오고 있습니다.</div>');
       return;
     }
-    const hasClock = room.deadline != null || (room.paused && room.phase !== "BATTLE");
+    const hasClock = !['LOBBY','RESULTS'].includes(room.phase);
+    const phaseKey=[room.runId,room.phase,room.paused,me.waiting].join(':');
+    if(this.phaseAnnouncementKey!==phaseKey){
+      this.phaseAnnouncementKey=phaseKey;
+      nodeWith(this.root,'[data-phase-announcement]',esc(modes[room.settings.mode]+' · '+(room.paused?'잠시 멈췄어요':me.waiting?'다음 판 대기':phases[room.phase])));
+    }
     const role = this.teacher ? "교사" : me.waiting ? "관전자" : esc(me.name || this.identity?.name || "학생");
     nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b>방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
-      esc(phases[room.phase]) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
+      esc(room.paused?'잠시 멈췄어요':phases[room.phase]) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
     this.updateClock();
     const news=this.options.announcements===false?[]:room.announcements||[];
     nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · T'+x.tier+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
@@ -195,22 +218,23 @@ class SessionUI {
     const actions = [];
     if (this.teacher) {
       const off = this.busy || !!this.networkMessage;
-      if (room.phase === "LOBBY") actions.push(button("start",room.settings.mode==='ranking'?'랭킹 수업 시작':'퀴즈 시작',"sf-primary",off || !room.players.length || (room.settings.mode==='ranking'?room.bank?.count<1:room.bank?.count < room.settings.questionCount)));
+      if (room.phase === "LOBBY") actions.push(button("start",'시작하기',"sf-primary",off || !room.players.length || (room.settings.mode==='ranking'?room.bank?.count<1:room.bank?.count < room.settings.questionCount)));
       if (room.phase === "RESULTS") actions.push(button("rematch","같은 방에서 새 판","sf-primary",off));
       if (!["LOBBY","RESULTS"].includes(room.phase)) {
-        actions.push(button(room.paused ? "resumeGame" : "pause",room.paused ? "진행 재개" : "일시정지","",off));
-        if (nextPhase[room.phase]) actions.push(button("advance",nextPhase[room.phase],"sf-primary",off));
+        actions.push(button(room.paused ? "resumeGame" : "pause",room.paused ? "계속하기" : "일시정지","",off));
+        if (nextPhase[room.phase]) actions.push(button("advance",nextPhase[room.phase],"sf-primary",off||room.paused));
       }
-      actions.push(button("close","방 닫기","sf-danger",off));
+      actions.push('<details class="sf-close-room"><summary>방 관리</summary>'+button("close","방 닫기","sf-danger",off)+'</details>');
     }
     nodeWith(this.root,"[data-ops]",actions.join(''));
+    this.ack?.refresh();fillIcons(this.root);
   }
 
   updateClock() {
     const clock = this.attached && this.root.querySelector("[data-clock]");
     if (!clock || !this.room) return;
-    const remaining = this.room.paused ? this.room.remainingMs : this.room.deadline - (Date.now() + this.serverOffset);
-    const time = formatClock(remaining);
+    const remaining=classroomClock(this.room,this.lastFrame||this.room.battle,Date.now()+(this.serverOffset||0));
+    const time = remaining==null?'':formatClock(remaining);
     if (clock.textContent !== time) clock.textContent = time;
   }
 
@@ -238,13 +262,14 @@ class SessionUI {
 
   modal(heading, html, yesLabel) {
     const d = this.root.querySelector("dialog");
+    const opener=document.activeElement,action=opener?.dataset?.action,value=opener?.dataset?.value;
     if (d.open) d.close();
     d.innerHTML = '<div class="sf-modal"><h2>' + esc(heading) + '</h2><div class="sf-modal-body">' + html +
       '</div><form method="dialog" class="sf-actions"><button class="sf-button" value="cancel">' + (yesLabel ? "취소" : "닫기") + '</button>' +
       (yesLabel ? '<button class="sf-button sf-primary" value="ok">' + esc(yesLabel) + '</button>' : '') + '</form></div>';
     d.returnValue = "";
     d.showModal();
-    return new Promise(resolve => d.addEventListener("close",() => resolve(d.returnValue === "ok"),{once:true}));
+    return new Promise(resolve => d.addEventListener("close",() => {const target=opener?.isConnected?opener:[...this.root.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.value===value);target?.focus({preventScroll:true});resolve(d.returnValue === "ok");},{once:true}));
   }
 
   async previewBank(offset = 0) {
@@ -261,6 +286,7 @@ class SessionUI {
     const control = event.target.closest("[data-action]");
     if (!control || control.disabled || !this.root.contains(control)) return;
     const action = control.dataset.action, value = control.dataset.value;
+    if(action==='refresh'){location.reload();return;}
     if (action === "exit") {
       this.dispose(false);
       this.args.onExit?.();
@@ -274,6 +300,9 @@ class SessionUI {
     switch (action) {
       case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
       case 'demo': case 'awakeningDemo': await openDemo(this.root.querySelector('dialog'),value,{...this.options,awakening:action==='awakeningDemo'});break;
+      case 'lobbyDemo': {const {openLobbyTour}=await import('./lobby-tour.js');if(this.room.phase==='LOBBY')openLobbyTour(this.root.querySelector('dialog'),this.options);break;}
+      case 'allCandidates': this.allCandidates=!this.allCandidates;this.render();break;
+      case 'quizNext': this.answerFeedback=null;this.render();break;
       case 'editTrait': this.editTrait=!this.editTrait;this.render();break;
       case 'chooseTrait': await this.cmd(action,{traitId:value,resultId:m.pendingForge?.resultId},()=>{this.editTrait=false;});break;
       case 'ackForge': await this.cmd(action,{resultId:value});break;
@@ -287,7 +316,7 @@ class SessionUI {
         await this.cmd("start"); break;
       case "pause": case "resumeGame": case "rematch": await this.cmd(action,{phase:r.phase}); break;
       case "advance":
-        if (await this.modal(nextPhase[r.phase],'<p>현재 단계를 지금 마치고 다음 단계로 진행합니다.</p>',"진행")) await this.cmd(action,{phase:r.phase});
+        await this.cmd(action,{phase:r.phase});
         break;
       case "close":
         if (await this.modal("수업 방을 닫을까요?",'<p>모든 참가자의 연결이 종료되고 이 방의 기록이 사라집니다.</p>',"방 닫기")) await this.cmd(action);
@@ -301,8 +330,6 @@ class SessionUI {
         await this.cmd("answer",{questionId:question.id,attemptId:question.attemptId,answerId:value},data => {
           if (this.room.phase !== "QUIZ") return;
           this.answerFeedback = {...data,question,choice:value,index};
-          clearTimeout(this.answerTimer);
-          this.answerTimer = setTimeout(() => { this.answerFeedback = null; this.render(); },data.correct ? 700 : 1500);
         });
         break;
       }
@@ -382,6 +409,7 @@ class SessionUI {
   }
 
   async onChange(event) {
+    if(event.target.matches('[data-forge-protect]')&&!this.ranking){this.protect=event.target.checked;this.render();return;}
     if (event.target.dataset.file !== "bank") return;
     const file = event.target.files?.[0];
     if (!file) return;
@@ -414,6 +442,7 @@ class SessionUI {
     for (const timer of [this.fxTimer,this.toastTimer,this.answerTimer,this.cheerTimer]) clearTimeout(timer);
     this.broadcast?.destroy();
     this.ranking?.destroy();
+    this.ack?.destroy();
     clearTimeout(this.receiptTimer);
     if (!this.attached) return;
     this.root.querySelector("dialog[open]")?.close();

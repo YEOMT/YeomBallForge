@@ -1,4 +1,5 @@
 import {CLASSES,ELEMENTS} from './packages/content/classes.js';
+import {HERO_INSIGNIA} from './hero-render.js';
 const skins=new Map(),TAU=Math.PI*2;
 function circle(c,r,fill,stroke,width){c.beginPath();c.arc(0,0,r,0,TAU);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
 const insignia={
@@ -27,13 +28,15 @@ vampire:'M-.42-.3 L-.12-.1 L0-.37 L.14-.09 L.42-.3 L.32.23 L.13.15 L 0 .4 L-.13.
 fracture:'M0-.42 L.31-.21 L.39.13 L.1.39 L-.27.29 L-.4-.08 Z M0-.42 L-.1-.13 L.13.07 L-.04.4 M-.38-.08 L-.1-.13 M.13.07 L.39.13',
 combo:'M-.42-.05 L-.27-.25 L-.07-.13 L-.02.18 L-.23.35 L-.43.22 Z M.06-.24 L.25-.39 L.44-.2 L.4.05 L.15.21 L.04.08 Z M-.32-.03 L-.12.01 M.17-.19 L.35-.13',
 };
-function emblem(c,id,color,fallback){c.strokeStyle=color;c.fillStyle=color;c.lineWidth=.052;c.lineCap='round';c.lineJoin='round';if(insignia[id]){const p=new Path2D(insignia[id]);c.stroke(p);}else{c.textAlign='center';c.textBaseline='middle';c.font='bold .57px "Segoe UI Symbol",sans-serif';c.fillText(fallback,0,.018);}}
+function emblem(c,id,color,fallback){c.strokeStyle=color;c.fillStyle=color;c.lineWidth=.052;c.lineCap='round';c.lineJoin='round';if(insignia[id]||HERO_INSIGNIA[id]){const p=new Path2D(insignia[id]||HERO_INSIGNIA[id]);c.stroke(p);}else{c.textAlign='center';c.textBaseline='middle';c.font='bold .57px "Segoe UI Symbol",sans-serif';c.fillText(fallback,0,.018);}}
 // Restores the project's original 23c5c34 layered metal/core material, without
 // replacing current collision, weapon, portrait or interpolation code.
 export function orbSkin(b){
   const cl=CLASSES[b.classId]||CLASSES.basic,material=cl.material||cl.orbMaterial||(['tide','crystal','frost','returner','current','fracture','captor','rewind','mimic'].includes(b.classId)?'glass':'metal');
   const color=b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;
-  const band=b.level>=19?5:b.level>=15?4:b.level>=10?3:b.level>=5?2:b.level>=2?1:0,key=`${b.classId}/${color}/${band}/${material}`;
+  // Hero tier presentation has three stable bands; transient growth/parts are
+  // rendered separately from server hero state, never baked into this cache.
+  const band=HERO_INSIGNIA[b.classId]?(b.level>=19?5:b.level>=15?3:1):(b.level>=19?5:b.level>=15?4:b.level>=10?3:b.level>=5?2:b.level>=2?1:0),key=`${b.classId}/${color}/${band}/${material}`;
   if(skins.has(key))return skins.get(key);
   const canvas=document.createElement('canvas');canvas.width=canvas.height=144;const c=canvas.getContext('2d');c.translate(72,72);c.scale(58,58);
   const g=c.createRadialGradient(-.38,-.45,.03,0,0,1.04);g.addColorStop(0,'#f5fff1');g.addColorStop(.16,color);g.addColorStop(.44,material==='glass'?'#9fd1db':'#485952');g.addColorStop(.70,'#152329');g.addColorStop(.92,'#101416');g.addColorStop(1,color);

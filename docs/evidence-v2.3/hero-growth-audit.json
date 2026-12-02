@@ -1,0 +1,275 @@
+{
+  "version": "2.3.0",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 28,
+    "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+  },
+  "scope": "Static name and branch tracing across all28 growth-to-stage2-to-own-T1 routes; controlled actual-engine regressions for seven changed profiles. This does not establish natural T1 activation frequency or balance.",
+  "runtimeChanged": [
+    "packages/sim/heroes.js"
+  ],
+  "regressionChanged": [
+    "tests/heroes-v23.test.js"
+  ],
+  "changedProfiles": [
+    "spark_alchemist",
+    "photon_disc",
+    "volt_yoyo",
+    "domino_builder",
+    "room_surgeon",
+    "trickster",
+    "thread_puppet"
+  ],
+  "regressions": {
+    "added": 11,
+    "combatSuiteTests": 355,
+    "pass": 355,
+    "fail": 0,
+    "log": "docs/evidence-v2.3/combat-tests.txt"
+  },
+  "naturalSpark": {
+    "fixture": "legal T1 spark_alchemist versus legal T1 decoy, seed101, normal arena; no priming or position changes",
+    "before": "Three positive powder roots, zero progress/stage0 (direct read-only reproduction before fix).",
+    "after": "Actual positive ignition roots advance progress; regression requires at least2 roots and stage1. A separate prepared-position fixture verifies4 real ignition roots -> stage2 -> actual approved T1.",
+    "notClaimed": "Natural T1 activation rate and competitive balance; use full final analysis."
+  },
+  "notes": [
+    "spark used a VFX event kind in the applied-hit allowlist; now actual hero-powder is the source.",
+    "Six related profiles previously counted pending contacts or a redundant return before confirming required applied damage.",
+    "No additional missing growth attack-kind route found in the remaining27 profiles; natural zero activation can still reflect unmet HP/resource/return/healthy-part conditions.",
+    "Physical push, admitted time-control, actual turn and damage-driven armour loss are explicit growth conditions, not damage-kind aliases.",
+    "Damage/source ownership and original object root remain distinct for reflection; external reflected attacks cannot mark the creator as having hit."
+  ],
+  "routes": [
+    {
+      "id": "fuse_bomber",
+      "growth": "hero-bomb positive enemy damage",
+      "awakening": "next approved bomb",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "spark_alchemist",
+      "growth": "hero-powder positive primary body damage",
+      "awakening": "next approved field",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "heroAfterHit: positive primary hero-powder body hit from an ignited owner field; distinct root once. At2/4 hits stage1/2, then next approved field consumes T1."
+    },
+    {
+      "id": "ember_pact",
+      "growth": "ember_pact primary body damage",
+      "awakening": "HP <=35%, no extra cost",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "tai_chi",
+      "growth": "accepted frontal impulse and primary palm hit",
+      "awakening": "full180 stored impulse at palm",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "bubble_crafter",
+      "growth": "physical enemy bubble push",
+      "awakening": "next approved bubble",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "iceberg_sculptor",
+      "growth": "hero-ice positive owner-propelled body damage",
+      "awakening": "next approved ice",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "magnet_lord",
+      "growth": "actual metal/orbit turn and hero-metal positive damage",
+      "awakening": "next approved field",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "photon_disc",
+      "growth": "positive post-bounce body hit then actual owner return",
+      "awakening": "next disc",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "heroAfterHit sets bouncedHit only after positive hero-disc body damage with an already-recorded wall bounce. Actual owner return uses the original object root; no return, zero damage or hit-before-bounce gives no growth."
+    },
+    {
+      "id": "volt_yoyo",
+      "growth": "positive primary head hit/contact ordinal",
+      "awakening": "next retract cycle",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "heroAfterHit grows only from positive primary head damage using the frozen root/contact ordinal. Returning and reactive T1 line damage add no growth."
+    },
+    {
+      "id": "sand_regent",
+      "growth": "actual frontal block and primary hand hit",
+      "awakening": "three sand at hand action",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "scrap_mech",
+      "growth": "applied nonreactive enemy damage strips real armour thresholds",
+      "awakening": "stage2 and HP <=30%",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "domino_builder",
+      "growth": "two positive same-enemy body falls in same sequence",
+      "awakening": "next approved domino",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "Two positive body hits on the same target in one object sequence; count is advanced after damage application. Intercepted/zero first or second fall cannot satisfy the combo."
+    },
+    {
+      "id": "symbiote",
+      "growth": "positive primary tentacle body hit",
+      "awakening": "both parts healthy",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "gulper",
+      "growth": "positive hero-spit body hit retaining ateFood",
+      "awakening": "two foods at approved spit",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "burrower",
+      "growth": "positive primary burrow strike",
+      "awakening": "next burrow entry",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "flash_draw",
+      "growth": "positive primary dash body hit",
+      "awakening": "next fixed-path draw",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "duel_guard",
+      "growth": "valid frontal parry and primary counter body hit",
+      "awakening": "next successful parry",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "crescent_reaper",
+      "growth": "positive primary outer-tip body hit",
+      "awakening": "next reap",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "infinity_adept",
+      "growth": "actual finite-energy entering enemy/projectile slowdown and positive release hit",
+      "awakening": "barrier energy exhausted",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "chronarch",
+      "growth": "actual granted enemy hard-control duration",
+      "awakening": "next approved time field",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "room_surgeon",
+      "growth": "positive cut after legal swap",
+      "awakening": "next legal swap",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "Positive body cut damage on an object that completed a legal swap; swap alone or a part-intercepted cut cannot grow."
+    },
+    {
+      "id": "trickster",
+      "growth": "positive spring then positive same-target anvil",
+      "awakening": "next approved trap",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "Positive spring damage records the actual target; positive anvil damage to that same target completes the chain. Geometry-only contact or part damage cannot complete it."
+    },
+    {
+      "id": "turret_engineer",
+      "growth": "positive turret shot from existing living turret",
+      "awakening": "grown living turret and charge",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "thread_puppet",
+      "growth": "positive puppet body hit then actual return",
+      "awakening": "next puppet return",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": "Positive body damage marks the owner-created puppet; only its actual subsequent return grows, using its original object root."
+    },
+    {
+      "id": "one_punch",
+      "growth": "positive hero-fist body hit",
+      "awakening": "next warning/strike",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "cue_master",
+      "growth": "positive bounced hero-cue body hit",
+      "awakening": "next cue propulsion",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "wall_runner",
+      "growth": "positive primary post-wall jump body hit",
+      "awakening": "next jump",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    },
+    {
+      "id": "balloon_brawler",
+      "growth": "positive primary air-dash body hit",
+      "awakening": "next inflation",
+      "kindRoutePresent": true,
+      "method": "static inspection",
+      "correction": null
+    }
+  ]
+}

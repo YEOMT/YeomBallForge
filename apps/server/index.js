@@ -7,7 +7,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 import QRCode from 'qrcode';
-import { checkEnvelope, ensure, MAX_PAYLOAD, PROTOCOL_VERSION } from '../../packages/protocol/index.js';
+import { checkEnvelope, checkCompatibility, ensure, MAX_PAYLOAD, PROTOCOL_VERSION } from '../../packages/protocol/index.js';
+import { CONTENT_VERSION } from '../../packages/content/balls.js';
+import { RULESET_VERSION } from '../../packages/sim/index.js';
 import { Room } from './room.js';
 import { RANKING_RULES } from './ranking.js';
 
@@ -26,6 +28,7 @@ const outputStates = new WeakMap();
 const contentPaths = new Set(['/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js',
+  '/packages/content/heroes.js','/packages/content/interactions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js',
   '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/demo.js',
   '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js']);
 function localJoinOrigin(req, listener) {
@@ -183,6 +186,7 @@ export function createGameServer(options = {}) {
       clearTimeout(idle);
       if (old && old !== ws) old.close(4001, 'session replaced');
       return { code: r.code, role: p.role, playerId: p.id, token: p.token, connectionEpoch: p.epoch,
+        version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,
         joinOrigin: p.role === 'teacher' && !prod ? localJoinOrigin(req, server.address()) : undefined };
     }
     ws.on('message', (raw, binary) => {
@@ -195,6 +199,7 @@ export function createGameServer(options = {}) {
         checkEnvelope(msg);
         let data;
         if (!user) {
+          checkCompatibility(msg,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
           if (msg.type === 'create') {
             ensure(take(authLimits, req.socket.remoteAddress, now, 20, 5 * 60_000), '방 생성 시도가 많습니다. 잠시 후 다시 시도하세요.');
             ensure(typeof msg.password === 'string' && msg.password.length <= 1024 && timingSafeEqual(hash(msg.password), passHash), '교사 비밀번호를 확인하세요.');
@@ -232,15 +237,15 @@ export function createGameServer(options = {}) {
         if (room.closed) return drop(room, 'room closed');
         if (msg.type === 'bankPreview' || msg.type === 'replay') return;
         if (msg.type === 'watch') {
-          output(ws, { type: 'battle', battle: room.frame(user) }, true);
+          output(ws, room.battlePacket(user), true);
           return;
         }
         output(ws, room.state(user, now));
-        if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && msg.type === 'resume') output(ws, { type: 'battle', battle: room.frame(user) }, true);
+        if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && msg.type === 'resume') output(ws, room.battlePacket(user), true);
         dirty.add(room);
       } catch (err) {
         output(ws, { type: 'ack', commandId: typeof msg?.commandId === 'string' ? msg.commandId.slice(0, 96) : null, ok: false,
-          error: err instanceof SyntaxError ? '올바른 JSON 요청이 아닙니다.' : err.message });
+          error: err instanceof SyntaxError ? '올바른 JSON 요청이 아닙니다.' : err.message, ...(err.code==='VERSION_MISMATCH'?{code:err.code,recovery:'refresh'}:{}) });
       }
     });
     ws.on('close', () => {
@@ -279,7 +284,7 @@ export function createGameServer(options = {}) {
           if (privateRumble && !stateDue) continue;
           // A personal summary must never share another student's cached packet.
           const focus = privateRumble || room.ranking ? p.role + ':' + p.id + ':' + room.focus(p) : room.focus(p);
-          if (!cache.has(focus)) cache.set(focus, JSON.stringify({ type: 'battle', battle: room.frame(p) }));
+          if (!cache.has(focus)) cache.set(focus, JSON.stringify(room.battlePacket(p)));
           output(p.socket, cache.get(focus), true);
         }
       }

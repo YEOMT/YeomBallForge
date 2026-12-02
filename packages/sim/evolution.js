@@ -1,3 +1,4 @@
+import {isHero} from '../content/heroes.js';
 import {evolutionFor,CURRENT_MIN_TURN_RADIANS} from '../content/evolution.js';
 const DIRECT_ONLY=new Set(['body','blade','dash','arc','mace-wall','thorn-poison','crescent','trinity','shadowdash','punch','beam','icewave','portalstrike','sonic','thermal','curse-touch','saw','snipe','frost-touch','jab','copy-hit','fire-hit','morph-success']);
 const hitKinds={body:['body','ragebody'],blade:['blade'],dash:['dash'],arc:['arc'],'mace-wall':['mace'],'thorn-poison':['thorn'],crescent:['crescent'],trinity:['trinity'],shadowdash:['shadowdash'],punch:['punch'],beam:['beam'],icewave:['icewave'],portalstrike:['portalstrike'],sonic:['sonic'],thermal:['thermal'],'curse-touch':['curse-touch'],saw:['saw'],snipe:['snipe'],'frost-touch':['frost-touch'],jab:['jab'],'copy-hit':['copy-cleave','copy-cold','copy-crescent','copybolt'],'fire-hit':['body','blaze','phoenixfire'],'morph-success':['body','morphshot'],'chain-pull':['chain'],bloom:['bloom'],collapse:['collapse'],prism:['prism'],lightningstrike:['lightningstrike'],'trail-cross':['trail-cross'],'web-cross':['web-cross']};
@@ -24,6 +25,7 @@ export function evolutionCharge(a,b,amount,root,c){
   return true;
 }
 export function evolutionSignal(a,b,signal,e,c){
+  if(isHero(b))return;
   const s=b?.evolution,d=evolutionFor(b);if(!s||!d||!b.alive||e?.reasonTags?.includes('evolution'))return;
   if(b.classId==='morph'&&signal==='event'&&e.type==='block'&&e.kind==='morph'&&e.blocked>0&&s.effects.guard){delete s.effects.guard;s.formConsumed=true;}
   if(s.ready||s.activeUntil>=a.tick||s.recoveryUntil>a.tick)return;
@@ -59,6 +61,7 @@ export function evolutionSignal(a,b,signal,e,c){
   if(e.type==='heal'&&d.trigger==='lifesteal'&&e.kind==='lifesteal'&&e.healing>0)evolutionCharge(a,b,1,root,c);
 }
 export function evolutionTick(a,b,c){
+  if(isHero(b))return;
   const s=b.evolution,d=evolutionFor(b);if(!s)return;
   for(const q of s.queue??[])if(q.at===a.tick&&q.target?.alive&&(q.kind!=='ice-fracture'||q.target.slowUntil>=a.tick)&&(q.kind!=='exit-cut'||Math.hypot(q.target.x-q.x,q.target.y-q.y)<=34+q.target.r))c.hit(a,b,q.target,q.kind,q.power,{x:q.x,y:q.y},{reactive:true,attackId:q.root,evolutionId:s.kind,push:q.push??0});
   if(s.queue)s.queue=s.queue.filter(q=>q.at>a.tick);
@@ -70,6 +73,7 @@ export function evolutionTick(a,b,c){
   if((d.trigger==='travel'||(d.trigger==='small-travel'&&!b.state.large))&&b.teleportedAt<a.tick-1&&distance<15)evolutionCharge(a,b,distance,`${a.id}:${b.id}:travel:${a.tick}`,c);
 }
 export function evolutionAction(a,b,kind,c,detail={}){
+  if(isHero(b))return false;
   const s=b.evolution,d=evolutionFor(b);if(!s||!s.ready||!b.alive||!d.actions.includes(kind))return false;
   if(b.classId==='fracture'&&detail.target?.slowUntil<a.tick)return false;
   if(b.classId==='mace'&&(b.state.wallCharge??0)<3)return false;
