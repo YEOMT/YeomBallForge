@@ -1,0 +1,1163 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "startedAt": "2026-12-03T08:41:45.832Z",
+  "scope": "Actual local Chromium and WebSocket server; legal advanced builds explicitly assigned fixtures. Browser viewport emulation is not physical-device or human usability evidence.",
+  "checks": [
+    {
+      "name": "compact home, QR entry and separate teacher setup",
+      "status": "PASS",
+      "evidence": {
+        "students": 2,
+        "initialTickets": 10,
+        "homeJoinButtons": 1,
+        "teacherSetupFolded": true,
+        "qrNameOnly": true
+      }
+    },
+    {
+      "name": "question DOM and foreground receipt guards",
+      "status": "PASS",
+      "evidence": {
+        "stableQuestion": true,
+        "guardedReceipt": true,
+        "normalCost": 1
+      }
+    },
+    {
+      "name": "single table quotes, both costs consumed, no ward UI",
+      "status": "PASS",
+      "evidence": {
+        "normalCost": 2,
+        "protectedTotal": 4,
+        "paidOnOutcome": true,
+        "noWardInventory": true
+      }
+    },
+    {
+      "name": "growth and battle slots remain independent through queue and reconnect",
+      "status": "PASS",
+      "evidence": {
+        "grow": 1,
+        "battle": 0,
+        "reconnected": true,
+        "onlyBattleLocked": true
+      }
+    },
+    {
+      "name": "original replay and retry use current identity without replay download",
+      "status": "PASS",
+      "evidence": {
+        "recordedReplay": true,
+        "directOriginalClip": true,
+        "clipBoundsMatch": true,
+        "retryReplayRequests": 0
+      }
+    },
+    {
+      "name": "codex 78 profiles, Lv18–20 demos and shared-engine domain duel",
+      "status": "PASS",
+      "evidence": {
+        "profiles": 78,
+        "grades": [
+          18,
+          19,
+          20
+        ],
+        "preparedAndNaturalDistinct": true
+      }
+    },
+    {
+      "name": "local practice uses same quotes and separate explicit battle selection",
+      "status": "PASS",
+      "evidence": {
+        "sameQuote": true,
+        "foregroundAckInsidePracticeDialog": true,
+        "battlePicker": true
+      }
+    },
+    {
+      "name": "hidden receipt, pause and advanced milestone remain guarded",
+      "status": "FAIL",
+      "error": "Error: Condition timeout: ()=>student.inventory.slots[0].lastForge.acknowledged\n    at wait (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:14:193)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:65:406\n    at async check (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:19:21)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:59:2",
+      "room": {
+        "phase": "ACTIVE",
+        "paused": false,
+        "runId": "ef616fef-3e99-4196-bb37-12f0e600cb94",
+        "clock": 88839
+      },
+      "players": [
+        {
+          "id": "soHWuWWvPW64",
+          "queue": null,
+          "currentMatch": null,
+          "growSlotId": 0,
+          "battleSlotId": 0,
+          "slots": [
+            {
+              "slotId": 0,
+              "level": 17,
+              "revision": 10,
+              "locked": false,
+              "pendingChoice": false,
+              "lastForge": {
+                "resultId": "v24-visibility-fixture",
+                "success": true,
+                "level": 17,
+                "tier": 3,
+                "acknowledged": false,
+                "createdAt": 34592,
+                "readyAt": 35592,
+                "ticketCost": 2
+              }
+            },
+            {
+              "slotId": 1,
+              "level": 0,
+              "revision": 0,
+              "locked": false,
+              "pendingChoice": false
+            },
+            null
+          ]
+        },
+        {
+          "id": "clE9YsS9p3zi",
+          "queue": null,
+          "currentMatch": null,
+          "growSlotId": 0,
+          "battleSlotId": 0,
+          "slots": [
+            {
+              "slotId": 0,
+              "level": 17,
+              "revision": 3,
+              "locked": false,
+              "pendingChoice": false
+            },
+            null,
+            null
+          ]
+        }
+      ],
+      "dom": {
+        "receiptTrace": [
+          {
+            "at": 1796287349362,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287349362,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287350205,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287350205,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287350516,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287350516,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287351270,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287351270,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287352357,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287352357,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287353376,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287353376,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287354381,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287354381,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287355445,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287355446,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287356536,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287356536,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287357606,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287357606,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287358659,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287358659,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287359699,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287359699,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287360753,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287360753,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287361856,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287361857,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287362926,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287362926,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287364013,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287364013,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287365027,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287365027,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287366117,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287366117,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287367198,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287367198,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287368237,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287368237,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287369296,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287369296,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287370388,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287370388,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287371787,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287371787,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287372773,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287372773,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287373806,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287373806,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287374785,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287374786,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287375981,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287375981,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287377295,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287377295,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287378250,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287378251,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287379251,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287379251,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287380463,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287380463,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287381346,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287381346,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287382400,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287382400,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287383699,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287383699,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287384939,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287384939,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287385756,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287385756,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287386788,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287386788,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287387882,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287387882,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287388883,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287388883,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287389951,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287389951,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287390969,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287390969,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287391983,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287391983,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287393032,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287393032,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287394113,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287394113,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287395144,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287395144,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287396220,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287396220,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287397276,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287397276,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287398303,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287398303,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287399368,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287399368,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287400440,
+            "eligible": true,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          },
+          {
+            "at": 1796287400440,
+            "eligible": false,
+            "visible": "visible",
+            "key": "ef616fef-3e99-4196-bb37-12f0e600cb94:0:v24-visibility-fixture",
+            "valid": false,
+            "attempted": false,
+            "timer": false
+          }
+        ],
+        "at": 1796287400626,
+        "visibility": "visible",
+        "testHidden": false,
+        "scrollY": 0,
+        "viewport": [
+          390,
+          844
+        ],
+        "receiptId": "v24-visibility-fixture",
+        "receiptRect": {
+          "x": 12,
+          "y": 552.296875,
+          "width": 366,
+          "height": 510.390625,
+          "top": 552.296875,
+          "right": 378,
+          "bottom": 1062.6875,
+          "left": 12
+        },
+        "headings": [
+          {
+            "text": "강화 성공!",
+            "rect": {
+              "x": 143,
+              "y": 579.296875,
+              "width": 104,
+              "height": 32,
+              "top": 579.296875,
+              "right": 247,
+              "bottom": 611.296875,
+              "left": 143
+            },
+            "coverTag": "<h3>강화 성공!</h3>"
+          },
+          {
+            "text": "Lv.18",
+            "rect": {
+              "x": 140.484375,
+              "y": 623.296875,
+              "width": 109.015625,
+              "height": 62,
+              "top": 623.296875,
+              "right": 249.5,
+              "bottom": 685.296875,
+              "left": 140.484375
+            },
+            "coverTag": "<strong class=\"sf-result-tier\">Lv.18</strong>"
+          }
+        ],
+        "dialogs": [],
+        "bodyText": "DS\nBALL FORGE\n볼 도감\n환경 설정\n방 456627\n별사탕\n✦\n랭킹\n13:32\n랭킹 도전 · 랭킹\n우리 반 수업\n강화권 46장\n내 순위 2위 · 984점\n문제\n강화\n대결\n내 공\n세 슬롯\n슬롯 1 · Lv.18\n별의 대장장이\n육성\n관리\n슬롯 2 · Lv.1\n기본 볼\n보관\n관리\n빈 슬롯 3\nLv.1 만들기\n강화 성공!\nLv.18\n\n강화권 2장 사용\n\n영역 각성 해금 · 전투 중 게이지를 채우면 펼쳐져요.\n\n선택 전 외형 예시 · 전투 발동 아님\n계속하기\nLv.18 거암철퇴구\n영역 각성 해금\n\n회전 철퇴 머리 적중\n\n긴 무기\n\n능력 보기\n영역 체험\n특성 변경\n공 도감\n능력·약점·수치\n강화\nLv.18 → Lv.19\n성공 18%\n일반 강화 · 2장\n\n실패 시 Lv.1\n\n보호 강화 · 4장\n\n실패해도 Lv.18 유지\n\n성공·실패 모두 표시된 비용을 사용해요.\n\n결과와 선택을 마치면 강화할 수 있어요.\n\n학급 TOP 10 · 내 순위 2위"
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "home-390x844.png",
+    "host-lobby-390x844.png",
+    "student-lobby-390x844.png",
+    "quiz-390x844.png",
+    "forge-lv18-390x844.png",
+    "forge-costs-390x844.png",
+    "protected-result-390x844.png",
+    "battle-selection-390x844.png",
+    "live-390x844.png",
+    "host-live-390x844.png",
+    "host-live-scrolled-1920x1080.png",
+    "result-390x844.png",
+    "original-replay-390x844.png",
+    "codex-390x844.png",
+    "domain-duel-390x844.png",
+    "diagnostic-failure.png"
+  ],
+  "notRun": [
+    "physical Safari/Android/iOS",
+    "human observers",
+    "physical audio listening",
+    "browser optical 200% zoom"
+  ],
+  "hostScroll": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scrollY": 75,
+    "canvas": {
+      "x": 299,
+      "y": 372.5,
+      "width": 1062,
+      "height": 708
+    },
+    "operatingResumeReachable": true
+  },
+  "finishedAt": "2026-12-03T08:43:20.976Z",
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "sourceChangedDuringRun": false
+}

@@ -1,17 +1,20 @@
 import {createArena,stepArena,arenaSnapshot} from './packages/sim/arena.js';
 import {createDemoArena} from './packages/sim/demo.js';
-import {getBall} from './packages/content/balls.js';
+import {getBall,BALL_CATALOG} from './packages/content/balls.js';
 import {compatibleTraits} from './packages/content/traits.js';
 import {CLASSES} from './packages/content/classes.js';
-import {AWAKENINGS} from './packages/content/awakening.js';
+import {DOMAINS} from './packages/content/domains.js';
+import {prepareDomainDemo} from './packages/sim/domains.js';
 import {ArenaView} from './arena.js';
 import {htmlEsc as esc} from './ball-ui.js';
 import {rankChangeText} from './classroom-flow.js';
+import {createReplayFrameReader} from './packages/replay/frame-codec.js';
 
 const active=new WeakMap();
 const generations=new WeakMap();
 const reservations=new WeakMap();
-const begin=dialog=>{reservations.get(dialog)?.dispose();const token=(generations.get(dialog)||0)+1;generations.set(dialog,token);return token;};
+const pendingReaders=new WeakMap();
+const begin=dialog=>{reservations.get(dialog)?.dispose();pendingReaders.get(dialog)?.close();pendingReaders.delete(dialog);const token=(generations.get(dialog)||0)+1;generations.set(dialog,token);return token;};
 // Reserve before the network wait: an older reply must not replace a newer
 // demo, comparison, replay request, or a dialog the user has closed.
 export function reserveLab(dialog){
@@ -24,51 +27,76 @@ export function reserveLab(dialog){
 function prepare(dialog,title,intro,extra=''){
   active.get(dialog)?.();
   dialog.classList.add('sf-dialog','sf-replay-dialog');
-  dialog.innerHTML=`<section class="sf-modal sf-replay"><header><div><span class="sf-kicker">BALL FORGE · LAB</span><h2>${esc(title)}</h2></div><form method="dialog"><button class="sf-button" value="close">닫기</button></form></header><p class="sf-note">${esc(intro)}</p>${extra}<canvas width="960" height="640" aria-label="기록 또는 연습 경기"></canvas><div class="replay-controls"><button type="button" class="sf-button" data-replay-toggle>일시정지</button><label>속도 <select data-replay-speed><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label><input type="range" data-replay-seek min="0" max="1" value="0" step="1" aria-label="재생 위치"><time data-replay-time></time><button type="button" class="sf-button" data-replay-last>마지막 4초</button></div><p role="status" data-replay-status></p><details><summary>실제 판정 기록</summary><div class="replay-event-list" data-replay-events></div></details></section>`;
+  dialog.innerHTML=`<section class="sf-modal sf-replay"><header><div><h2>${esc(title)}</h2></div><form method="dialog"><button class="sf-button" value="close">닫기</button></form></header><p class="sf-note">${esc(intro)}</p>${extra}<canvas width="960" height="640" aria-label="기록 또는 연습 경기"></canvas><div class="replay-controls"><button type="button" class="sf-button" data-replay-toggle>일시정지</button><label>속도 <select data-replay-speed><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label><input type="range" data-replay-seek min="0" max="1" value="0" step="1" aria-label="재생 위치"><time data-replay-time></time><button type="button" class="sf-button" data-replay-last>마지막 4초</button></div><p role="status" data-replay-status></p><details><summary>실제 판정 기록</summary><div class="replay-event-list" data-replay-events></div></details></section>`;
   // Reuse an open dialog: close() queues an event that could otherwise dispose
   // the replacement player after it has already opened.
   if(!dialog.open)dialog.showModal();
   return dialog.querySelector('.sf-replay');
 }
-function playback(dialog,root,record,options={}){
-  const frames=record.frames;
-  if(!Array.isArray(frames)||!frames.length)throw new Error('보존된 전장 상태가 없어 원본을 재생할 수 없습니다.');
+function playback(dialog,root,record,options={},reader=createReplayFrameReader(record,{allowLocalPractice:options.allowLocalPractice===true})){
+  const ticks=reader.ticks;
   const canvas=root.querySelector('canvas'),range=root.querySelector('[data-replay-seek]'),toggle=root.querySelector('[data-replay-toggle]'),clock=root.querySelector('[data-replay-time]');
   if(options.clip)root.querySelector('[data-replay-speed]').value='0.5';
-  const first=frames[0].tick,lastTick=frames.at(-1).tick,start=Math.max(first,options.clip?.fromTick??first),end=Math.min(lastTick,options.clip?.toTick??lastTick);if(end<=start)throw new Error('기록의 재생 구간을 확인하세요.');let tick=start,last=performance.now(),speed=Number(root.querySelector('[data-replay-speed]').value)||1,paused=false,index=-1,raf,view;
+  const first=ticks[0],lastTick=ticks.at(-1),start=Math.max(first,options.clip?.fromTick??first),end=Math.min(lastTick,options.clip?.toTick??lastTick);if(end<=start){reader.close();throw new Error('기록의 재생 구간을 확인하세요.');}let tick=start,last=performance.now(),speed=Number(root.querySelector('[data-replay-speed]').value)||1,paused=false,index=-1,raf,view;
   const events=record.events||[];
-  function resetView(){view?.destroy();view=new ArenaView(canvas,{...options,replay:true,playbackRate:speed});index=-1;}
+  let disposed=false,version=0,wanted=null,reading=false,started=false,settleReady,wakeRead;
+  const ready=new Promise(resolve=>{settleReady=resolve;});
+  function resetView(){version++;wanted=null;wakeRead?.();view?.destroy();reader.releaseExcept(-1);view=new ArenaView(canvas,{...options,replay:true,replayFrameLimit:2,playbackRate:speed});index=-1;}
   resetView();range.max=end;range.min=start;
+  // Keep one read in flight and only the newest requested position. A seek or
+  // replacement cannot let an older decode paint over the new player.
+  async function readWanted(){
+    if(reading||disposed)return;reading=true;
+    try{
+      while(wanted&&!disposed){
+        const request=wanted;let frame;
+        while(!disposed&&request===wanted&&!view.releaseReplayFrames())await new Promise(resolve=>{const timer=setTimeout(()=>{wakeRead=null;resolve();},16);wakeRead=()=>{clearTimeout(timer);wakeRead=null;resolve();};});
+        if(disposed)return;if(request!==wanted)continue;
+        reader.releaseExcept(index);
+        try{frame=await reader.get(request.index);}catch(error){if(disposed)return;if(request.version!==version)continue;throw error;}
+        if(disposed)return;if(request.version!==version)continue;
+        const from=index>=0?ticks[index]:ticks[request.index];
+        view.update({...frame,events:events.filter(e=>e.tick>from&&e.tick<=frame.tick)});
+        index=request.index;if(wanted===request)wanted=null;started=true;settleReady(true);
+      }
+    }catch(error){
+      cleanup();root.querySelector('h2').textContent='원본 재생 불가';root.querySelector('.sf-note').textContent=error.message;
+      canvas.hidden=true;root.querySelector('.replay-controls').hidden=true;
+    }finally{reading=false;}
+  }
   function show(){
-    let i=frames.findLastIndex(f=>f.tick<=tick);i=Math.max(0,i);
-    if(i!==index){
-      const from=index>=0?frames[index].tick:frames[i].tick;
-      const current={...frames[i],events:events.filter(e=>e.tick>from&&e.tick<=frames[i].tick)};
-      view.update(current);index=i;
-    }
+    let lo=0,hi=ticks.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(ticks[mid]<=tick)lo=mid;else hi=mid-1;}
+    if(lo!==index&&(!wanted||wanted.index!==lo||wanted.version!==version)){wanted={index:lo,version};void readWanted();}
     range.value=tick;clock.textContent=`${(tick/60).toFixed(1)} / ${(end/60).toFixed(1)}초`;
   }
-  function loop(now){const delta=Math.min(100,now-last);last=now;if(!paused)tick=Math.min(end,tick+delta*.06*speed);show();if(tick>=end){paused=true;toggle.textContent='다시 재생';}raf=requestAnimationFrame(loop);}
+  function loop(now){if(disposed)return;const delta=Math.min(100,now-last);last=now;if(started&&!paused)tick=Math.min(end,tick+delta*.06*speed);show();if(tick>=end){paused=true;toggle.textContent='다시 재생';}raf=requestAnimationFrame(loop);}
   toggle.onclick=()=>{if(tick>=end){tick=start;resetView();}paused=!paused;toggle.textContent=paused?'재생':'일시정지';};
   root.querySelector('[data-replay-speed]').onchange=e=>{speed=Number(e.target.value);view.setOptions({playbackRate:speed});};
   range.oninput=()=>{tick=Number(range.value);resetView();show();};
   root.querySelector('[data-replay-last]').onclick=()=>{tick=Math.max(start,end-240);paused=false;toggle.textContent='일시정지';resetView();show();};
   const detail=root.querySelector('[data-replay-events]');
   detail.textContent=events.filter(e=>e.type==='hit'||e.type==='block'||e.type==='ko').slice(-160).map(e=>`${(e.tick/60).toFixed(2)}초 · ${e.kind} · ${e.sourceId||e.source||'전장'} → ${e.targetId||e.target||''} · 피해 ${(e.damage||0).toFixed(1)} / 방어 ${(e.blocked||0).toFixed(1)} · ${e.eventId||e.seq}`).join('\n')||'피해·방어 사건 없음';
-  let disposed=false;
   const onClose=()=>{if(!dialog.open)cleanup();};
-  const cleanup=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(raf);view.destroy();dialog.removeEventListener('close',onClose);if(active.get(dialog)===cleanup)active.delete(dialog);};
+  const cleanup=()=>{if(disposed)return;disposed=true;version++;wanted=null;wakeRead?.();reader.close();cancelAnimationFrame(raf);view.destroy();settleReady(false);dialog.removeEventListener('close',onClose);if(active.get(dialog)===cleanup)active.delete(dialog);};
   active.set(dialog,cleanup);dialog.addEventListener('close',onClose);show();raf=requestAnimationFrame(loop);
+  cleanup.ready=ready;
   return cleanup;
 }
 export async function openReplay(dialog,record,options={}){
   const token=begin(dialog),current=()=>generations.get(dialog)===token;
-  const canceled=()=>{if(!dialog.open&&current())begin(dialog);};
+  let reader,transferred=false;
+  const canceled=()=>{if(!dialog.open&&current()){reader?.close();begin(dialog);}};
   dialog.addEventListener('close',canceled);
   try{
+    active.get(dialog)?.();
+    const loading=prepare(dialog,'원본 기록 읽는 중','보존된 경기 기록을 읽고 있어요.');loading.querySelector('canvas').hidden=true;loading.querySelector('.replay-controls').hidden=true;
     if(record.unavailableReason)throw new Error(record.unavailableReason);
+    reader=createReplayFrameReader(record,{allowLocalPractice:options.allowLocalPractice===true});
+    pendingReaders.set(dialog,reader);
     if(record.finalHash&&crypto.subtle){
-      const data=JSON.stringify({frame:record.frames.at(-1),events:record.events,outcome:record.frames.at(-1).outcome??undefined});
+      const final=await reader.get(reader.length-1);
+      if(!current())return;
+      const data=JSON.stringify({frame:final,events:record.events,outcome:final.outcome??undefined});
       const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data)))].map(n=>n.toString(16).padStart(2,'0')).join('');
       if(hash!==record.finalHash)throw new Error('경기 기록 무결성 검사에 실패했습니다. 다른 시뮬레이션을 원본으로 표시하지 않습니다.');
     }
@@ -77,10 +105,10 @@ export async function openReplay(dialog,record,options={}){
     if(options.highlightId&&!clip)throw new Error('보존된 원본 하이라이트 구간이 없습니다.');
     const ranks=(record.summary?.players||[]).filter(p=>rankChangeText(p)).map(p=>`<p data-record-rank>${esc(record.summary.participants?.find(x=>x.id===p.id)?.name||'참가자')} · ${esc(rankChangeText(p))}</p>`).join('');
     const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'CPU 연습 기록 · 이 기기에서 판정':'최근 경기 · 원본 기록 재생',record.practice?'이 기기에서 기록한 연습 상태와 사건입니다. 실제 학생 랭킹전이 아니며 재화·Elo를 지급하지 않습니다.':'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',ranks);
-    root.querySelector('[data-replay-status]').textContent=`규칙 ${record.snapshot?.rulesetVersion||'기록 버전'} · ${record.summary?.draw?'무승부':record.summary?.reason||'확정 결과'} · 기록 시드 ${record.snapshot?.seed??'—'}`;
-    playback(dialog,root,record,{...options,clip});
+    root.querySelector('[data-replay-status]').textContent=record.summary?.draw?'무승부':record.summary?.reason||'확정 결과';
+    pendingReaders.delete(dialog);const stop=playback(dialog,root,record,{...options,clip},reader);transferred=true;await stop.ready;
   }catch(e){if(!current())return;const root=prepare(dialog,'원본 재생 불가',e.message);root.querySelector('canvas').hidden=true;root.querySelector('.replay-controls').hidden=true;}
-  finally{dialog.removeEventListener('close',canceled);}
+  finally{if(!transferred)reader?.close();if(pendingReaders.get(dialog)===reader)pendingReaders.delete(dialog);dialog.removeEventListener('close',canceled);}
 }
 export function simulateRecord(builds,{seed=261126,ticks=2400,prepareState}={}){
   const arena=createArena(structuredClone(builds),{mode:'duel',seed,id:`lab-${seed}`,outcomePolicy:'ranking'});
@@ -95,15 +123,15 @@ export async function openDemo(dialog,ballId,options={}){
   const ball=getBall(ballId);if(!ball)return;
   begin(dialog);
   const b={id:'demo',name:ball.name,ballId:ball.id,classId:ball.classId,level:20-ball.tier,element:ball.element,path:ball.path,traitId:null};
-  const arena=createDemoArena(b,{awakening:Boolean(options.awakening)}),frames=[arenaSnapshot(arena)],events=[];let seq=0;
-  while(!arena.done&&arena.tick<360){stepArena(arena);for(const e of arena.events)if(e.seq>seq){events.push(structuredClone(e));seq=e.seq;}if(arena.tick%3===0)frames.push(arenaSnapshot(arena));}
+  const arena=createDemoArena(b,{awakening:Boolean(options.awakening)});const demoTicks=options.awakening?600:360;arena.limitTicks=demoTicks;const frames=[arenaSnapshot(arena)],events=[];let seq=0;
+  while(!arena.done&&arena.tick<demoTicks){stepArena(arena);for(const e of arena.events)if(e.seq>seq){events.push(structuredClone(e));seq=e.seq;}if(arena.tick%3===0)frames.push(arenaSnapshot(arena));}
   if(frames.at(-1).tick!==arena.tick)frames.push(arenaSnapshot(arena));
   for(const f of frames)f.events=[];
   const record={frames,events,practice:true};
-  const root=prepare(dialog,(options.awakening?'6초 고유 각성 시연 · ':'6초 능력 시연 · ')+ball.name,'같은 전투 규칙으로 상대와 시작 위치·첫 준비시간을 배치한 시연입니다. 평소 발동 시간이나 승률을 보장하지 않습니다.');
-  const profile=options.awakening?AWAKENINGS[b.classId]:CLASSES[b.classId];
-  root.querySelector('[data-replay-status]').textContent=(profile?.trigger||'')+' · 준비한 상황: '+arena.demo.setup.join(', ')+' · 대응법: '+(profile?.weakness||'');
-  playback(dialog,root,record,options);
+  const root=prepare(dialog,(options.awakening?'10초 영역 각성 시연 · ':'6초 능력 시연 · ')+ball.name,'같은 전투 규칙으로 상대와 시작 위치·첫 준비시간을 배치한 시연입니다. 평소 발동 시간이나 승률을 보장하지 않습니다.');
+  const profile=options.awakening?DOMAINS[b.classId]:CLASSES[b.classId];
+  root.querySelector('[data-replay-status]').textContent=(options.awakening?profile?.['grade'+(21-ball.tier)]:profile?.trigger||'')+' · 준비한 상황: '+arena.demo.setup.join(', ')+' · 대응법: '+(profile?.counterplay||profile?.weakness||'');
+  await playback(dialog,root,record,{...options,allowLocalPractice:true}).ready;
 }
 export function openComparison(dialog,record,build,playerId,options={}){
   const opponent=record.snapshot?.frozenBuilds?.find(p=>p.id!==playerId);
@@ -116,9 +144,25 @@ export function openComparison(dialog,record,build,playerId,options={}){
     const seed=Number(root.querySelector('[data-lab-seed]').value);if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)return;
     stop?.();const copy={...structuredClone(original),id:playerId,traitId:root.querySelector('[data-lab-trait]').value||null};
     const trial=simulateRecord([copy,structuredClone(opponent)],{seed});
-    stop=playback(dialog,root,trial,options);
+    stop=playback(dialog,root,trial,{...options,allowLocalPractice:true});
     root.querySelector('[data-replay-status]').textContent='연습 결과 · '+(trial.summary.results?.map(x=>`${x.name||x.id} ${x.rank}위`).join(' / ')||trial.summary.reason||'종료')+' · 실제 보관 공과 레이팅은 변경되지 않았습니다.';
   }
   root.querySelector('[data-lab-run]').onclick=run;run();
 }
 export function closeLab(dialog){begin(dialog);active.get(dialog)?.();if(dialog.open)dialog.close();}
+
+export function openDomainDuel(dialog,ballId,options={}){
+  const selected=getBall(ballId);if(!selected)return;
+  begin(dialog);
+  const choices=BALL_CATALOG.filter(b=>b.tier===selected.tier),initial=choices.find(b=>b.classId!==selected.classId)||selected;
+  const root=prepare(dialog,'영역 대결 체험','자연 시작과 게이지를 미리 채운 시연을 구분합니다. 보관 공·강화권·랭킹은 바뀌지 않아요.',`<div class="lab-config"><label>상대 공<select data-domain-opponent>${choices.map(b=>`<option value="${b.id}" ${b.id===initial.id?'selected':''}>${esc(b.profileName||b.name)}</option>`).join('')}</select></label><label>시작 방식<select data-domain-setup><option value="prepared">양쪽 영역 준비 시연</option><option value="natural">자연 시작</option></select></label><label>재현 시드<input data-domain-seed type="number" min="0" max="4294967295" value="240001"></label><button class="sf-button sf-primary" data-domain-run>대결 체험</button></div>`);
+  let stop;
+  const run=()=>{
+    const seed=Number(root.querySelector('[data-domain-seed]').value);if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)return;
+    stop?.();const prepared=root.querySelector('[data-domain-setup]').value==='prepared',other=getBall(root.querySelector('[data-domain-opponent]').value);
+    const builds=[selected,other].map((b,i)=>({id:'domain-demo-'+i,name:b.profileName||b.name,classId:b.classId,ballId:b.id,level:b.level,path:b.path,element:b.element,traitId:compatibleTraits(b.classId)[0]?.id??null}));
+    const record=simulateRecord(builds,{seed,prepareState:prepared?a=>prepareDomainDemo(a,{both:true}):undefined});
+    stop=playback(dialog,root,record,{...options,allowLocalPractice:true});root.querySelector('[data-replay-status]').textContent=(prepared?'준비 시연 · 양쪽 게이지를 미리 충전':'자연 시작 · 생존 시간과 실제 행동으로 충전')+' · Lv.'+(21-selected.tier);
+  };
+  root.querySelector('[data-domain-run]').onclick=run;run();
+}

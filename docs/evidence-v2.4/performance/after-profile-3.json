@@ -1,0 +1,697 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 51,
+    "sha256": "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P"
+  },
+  "method": "Inspector CPU sampling 500us, deterministic accelerated legal T5 scenes. Separate snapshot/JSON/deflate timers; no injected production timer branches.",
+  "executionCondition": "No parallel project CPU tests; background OS activity is not controlled.",
+  "scenarios": [
+    {
+      "name": "legacy-15-duels",
+      "seeds": [
+        210126,
+        210127,
+        210128,
+        210129,
+        210130,
+        210131,
+        210132,
+        210133,
+        210134,
+        210135,
+        210136,
+        210137,
+        210138,
+        210139,
+        210140
+      ],
+      "roster": [
+        [
+          "earth-5-mace",
+          "water-5-frost"
+        ],
+        [
+          "blade-5-blade",
+          "summon-5-summoner"
+        ],
+        [
+          "water-5-tide",
+          "space-5-star"
+        ],
+        [
+          "common-5-cannon",
+          "fire-5-reactor"
+        ],
+        [
+          "fire-5-crimson",
+          "water-5-returner"
+        ],
+        [
+          "water-5-frost",
+          "earth-5-mason"
+        ],
+        [
+          "summon-5-summoner",
+          "fire-5-thermal"
+        ],
+        [
+          "space-5-star",
+          "summon-5-decoy"
+        ],
+        [
+          "fire-5-reactor",
+          "nature-5-mycelium"
+        ],
+        [
+          "water-5-returner",
+          "water-5-fracture"
+        ],
+        [
+          "earth-5-mason",
+          "earth-5-mace"
+        ],
+        [
+          "fire-5-thermal",
+          "blade-5-blade"
+        ],
+        [
+          "summon-5-decoy",
+          "water-5-tide"
+        ],
+        [
+          "nature-5-mycelium",
+          "common-5-cannon"
+        ],
+        [
+          "water-5-fracture",
+          "fire-5-crimson"
+        ]
+      ],
+      "elapsedMs": 827.7745,
+      "cpuMs": 1219,
+      "components": {
+        "update": {
+          "n": 2400,
+          "mean": 0.16514583333333402,
+          "p50": 0.11450000000002092,
+          "p95": 0.39440000000001874,
+          "max": 6.546100000000024
+        },
+        "snapshot": {
+          "n": 6000,
+          "mean": 0.01293313333333298,
+          "p50": 0.009000000000014552,
+          "p95": 0.02740000000000009,
+          "max": 1.8250999999999067
+        },
+        "serialize": {
+          "n": 6000,
+          "mean": 0.02528106666666747,
+          "p50": 0.013899999999978263,
+          "p95": 0.0747000000000071,
+          "max": 4.437000000000012
+        },
+        "archive": {
+          "n": 15,
+          "mean": 12.11550000000002,
+          "p50": 11.841499999999996,
+          "p95": 17.211599999999976,
+          "max": 21.712800000000016
+        }
+      },
+      "heapPeakMiB": 109.1690673828125,
+      "rssPeakMiB": 204.92578125,
+      "maxSnapshotBytes": 23085,
+      "maxObjects": 6,
+      "maxHeroProxies": 0,
+      "compressedSceneBytes": [
+        70560,
+        75948,
+        70026,
+        65483,
+        41969,
+        54693,
+        46260,
+        59686,
+        64263,
+        66001,
+        38400,
+        32771,
+        37051,
+        69476,
+        60122
+      ],
+      "sampledFunctions": [
+        {
+          "fn": " @ profile-v24.mjs:0",
+          "selfMs": 152.89099999999996
+        },
+        {
+          "fn": "writeSync @ :0",
+          "selfMs": 95.79800000000003
+        },
+        {
+          "fn": "stepArena @ arena.js:745",
+          "selfMs": 60.025999999999996
+        },
+        {
+          "fn": "(garbage collector) @ :0",
+          "selfMs": 38.419000000000004
+        },
+        {
+          "fn": "advanceObjects @ arena.js:519",
+          "selfMs": 37.209999999999994
+        },
+        {
+          "fn": " @ :0",
+          "selfMs": 36.49399999999999
+        },
+        {
+          "fn": "arenaSnapshot @ arena.js:786",
+          "selfMs": 33.334999999999994
+        },
+        {
+          "fn": "utf8Write @ buffer:988",
+          "selfMs": 30.596999999999994
+        },
+        {
+          "fn": "move @ arena.js:384",
+          "selfMs": 26.636000000000006
+        },
+        {
+          "fn": "onTimer @ arena.js:172",
+          "selfMs": 21.004000000000005
+        },
+        {
+          "fn": " @ profile-v24.mjs:30",
+          "selfMs": 17.910999999999998
+        },
+        {
+          "fn": "applyDamage @ arena.js:647",
+          "selfMs": 16.734999999999996
+        },
+        {
+          "fn": "post @ node:inspector:115",
+          "selfMs": 16.564
+        },
+        {
+          "fn": "refreshDomains @ domains.js:21",
+          "selfMs": 16.203000000000003
+        },
+        {
+          "fn": " @ arena.js:787",
+          "selfMs": 15.646
+        },
+        {
+          "fn": "newField @ mechanics.js:191",
+          "selfMs": 14.527
+        },
+        {
+          "fn": " @ arena.js:789",
+          "selfMs": 13.882
+        },
+        {
+          "fn": "evolutionTick @ evolution.js:63",
+          "selfMs": 13.555
+        },
+        {
+          "fn": "emit @ arena.js:89",
+          "selfMs": 11.583000000000002
+        },
+        {
+          "fn": "newTimer @ mechanics.js:37",
+          "selfMs": 10.429000000000002
+        },
+        {
+          "fn": "clamp @ arena.js:23",
+          "selfMs": 9.474
+        },
+        {
+          "fn": "domainObjectBefore @ domains.js:203",
+          "selfMs": 8.718
+        },
+        {
+          "fn": "interactionAllowed @ hero-contracts.js:74",
+          "selfMs": 7.781000000000001
+        },
+        {
+          "fn": "domainProjectileTick @ domain-projectiles.js:124",
+          "selfMs": 7.038
+        },
+        {
+          "fn": "evolutionFor @ evolution.js:64",
+          "selfMs": 6.808999999999999
+        },
+        {
+          "fn": "shoot @ arena.js:154",
+          "selfMs": 6.018
+        },
+        {
+          "fn": "domainSignal @ domains.js:98",
+          "selfMs": 5.225
+        },
+        {
+          "fn": "hit @ arena.js:125",
+          "selfMs": 4.465
+        },
+        {
+          "fn": " @ arena.js:485",
+          "selfMs": 4.002999999999999
+        },
+        {
+          "fn": "(program) @ :0",
+          "selfMs": 3.912
+        },
+        {
+          "fn": "spawn @ arena.js:142",
+          "selfMs": 3.724
+        },
+        {
+          "fn": " @ arena.js:815",
+          "selfMs": 3.638
+        },
+        {
+          "fn": "contact @ arena.js:438",
+          "selfMs": 3.4150000000000005
+        },
+        {
+          "fn": "domainTick @ domains.js:32",
+          "selfMs": 3.34
+        },
+        {
+          "fn": "orbitHits @ arena.js:494",
+          "selfMs": 3.263
+        },
+        {
+          "fn": "domainProjectileBefore @ domain-projectiles.js:109",
+          "selfMs": 3.159
+        },
+        {
+          "fn": "isHero @ heroes.js:37",
+          "selfMs": 3.1550000000000002
+        },
+        {
+          "fn": "awakeningDamageBudget @ awakening.js:225",
+          "selfMs": 3.133
+        },
+        {
+          "fn": "swept @ arena.js:32",
+          "selfMs": 3.0589999999999997
+        },
+        {
+          "fn": "flushHeroSpawns @ hero-contracts.js:35",
+          "selfMs": 3.051
+        },
+        {
+          "fn": "evolutionCharge @ evolution.js:18",
+          "selfMs": 2.98
+        },
+        {
+          "fn": " @ domains.js:23",
+          "selfMs": 2.9299999999999997
+        },
+        {
+          "fn": "round @ arena.js:25",
+          "selfMs": 2.541
+        },
+        {
+          "fn": "byteLength @ node:buffer:854",
+          "selfMs": 2.252
+        },
+        {
+          "fn": "action @ arena.js:103",
+          "selfMs": 2.154
+        },
+        {
+          "fn": "now @ :0",
+          "selfMs": 2.15
+        },
+        {
+          "fn": "collide @ arena.js:451",
+          "selfMs": 2.124
+        },
+        {
+          "fn": "nearby @ arena.js:114",
+          "selfMs": 1.982
+        },
+        {
+          "fn": "newAfterHit @ mechanics.js:165",
+          "selfMs": 1.944
+        },
+        {
+          "fn": "weapons @ arena.js:480",
+          "selfMs": 1.921
+        },
+        {
+          "fn": "get @ util:638",
+          "selfMs": 1.916
+        },
+        {
+          "fn": "evolutionScale @ evolution.js:90",
+          "selfMs": 1.811
+        },
+        {
+          "fn": " @ arena.js:753",
+          "selfMs": 1.686
+        },
+        {
+          "fn": "heroMove @ heroes.js:277",
+          "selfMs": 1.542
+        },
+        {
+          "fn": "flushAtomicSwaps @ hero-contracts.js:125",
+          "selfMs": 1.506
+        }
+      ],
+      "totalSampledMs": 847.1200000000002
+    },
+    {
+      "name": "legacy-30-rumble",
+      "seeds": [
+        210126
+      ],
+      "roster": [
+        [
+          "earth-5-mace",
+          "blade-5-blade",
+          "water-5-tide",
+          "common-5-cannon",
+          "fire-5-crimson",
+          "water-5-frost",
+          "summon-5-summoner",
+          "space-5-star",
+          "fire-5-reactor",
+          "water-5-returner",
+          "earth-5-mason",
+          "fire-5-thermal",
+          "summon-5-decoy",
+          "nature-5-mycelium",
+          "water-5-fracture",
+          "earth-5-mace",
+          "blade-5-blade",
+          "water-5-tide",
+          "common-5-cannon",
+          "fire-5-crimson",
+          "water-5-frost",
+          "summon-5-summoner",
+          "space-5-star",
+          "fire-5-reactor",
+          "water-5-returner",
+          "earth-5-mason",
+          "fire-5-thermal",
+          "summon-5-decoy",
+          "nature-5-mycelium",
+          "water-5-fracture"
+        ]
+      ],
+      "elapsedMs": 351.84709999999995,
+      "cpuMs": 532,
+      "components": {
+        "update": {
+          "n": 2092,
+          "mean": 0.07633269598470727,
+          "p50": 0.01340000000004693,
+          "p95": 0.31379999999990105,
+          "max": 2.8606999999999516
+        },
+        "snapshot": {
+          "n": 349,
+          "mean": 0.05708481375357479,
+          "p50": 0.04189999999994143,
+          "p95": 0.1432999999999538,
+          "max": 0.5320999999999003
+        },
+        "serialize": {
+          "n": 349,
+          "mean": 0.15328137535816638,
+          "p50": 0.11379999999985557,
+          "p95": 0.2945999999999458,
+          "max": 1.9972999999999956
+        },
+        "archive": {
+          "n": 1,
+          "mean": 110.98980000000006,
+          "p50": 110.98980000000006,
+          "p95": 110.98980000000006,
+          "max": 110.98980000000006
+        }
+      },
+      "heapPeakMiB": 175.28560638427734,
+      "rssPeakMiB": 322.80859375,
+      "maxSnapshotBytes": 61217,
+      "maxObjects": 24,
+      "maxHeroProxies": 0,
+      "compressedSceneBytes": [
+        1054813
+      ],
+      "sampledFunctions": [
+        {
+          "fn": "writeSync @ :0",
+          "selfMs": 83.707
+        },
+        {
+          "fn": " @ profile-v24.mjs:0",
+          "selfMs": 45.016000000000005
+        },
+        {
+          "fn": "post @ node:inspector:115",
+          "selfMs": 31.011
+        },
+        {
+          "fn": "newField @ mechanics.js:191",
+          "selfMs": 25.146999999999995
+        },
+        {
+          "fn": "stepArena @ arena.js:745",
+          "selfMs": 21.102
+        },
+        {
+          "fn": "move @ arena.js:384",
+          "selfMs": 16.043
+        },
+        {
+          "fn": "utf8Write @ buffer:988",
+          "selfMs": 13.137
+        },
+        {
+          "fn": " @ :0",
+          "selfMs": 10.037
+        },
+        {
+          "fn": "refreshDomains @ domains.js:21",
+          "selfMs": 9.027000000000001
+        },
+        {
+          "fn": "collide @ arena.js:451",
+          "selfMs": 8.121
+        },
+        {
+          "fn": "nearby @ arena.js:114",
+          "selfMs": 7.351999999999999
+        },
+        {
+          "fn": "advanceObjects @ arena.js:519",
+          "selfMs": 7.025
+        },
+        {
+          "fn": "newAfterHit @ mechanics.js:165",
+          "selfMs": 6.539000000000001
+        },
+        {
+          "fn": "(garbage collector) @ :0",
+          "selfMs": 5.891
+        },
+        {
+          "fn": " @ profile-v24.mjs:30",
+          "selfMs": 5.674999999999999
+        },
+        {
+          "fn": "onTimer @ arena.js:172",
+          "selfMs": 5.543
+        },
+        {
+          "fn": "applyDamage @ arena.js:647",
+          "selfMs": 4.594
+        },
+        {
+          "fn": "orbitHits @ arena.js:494",
+          "selfMs": 4.378
+        },
+        {
+          "fn": "clamp @ arena.js:23",
+          "selfMs": 4.254
+        },
+        {
+          "fn": "newProjectile @ mechanics.js:226",
+          "selfMs": 4.128
+        },
+        {
+          "fn": "arenaSnapshot @ arena.js:786",
+          "selfMs": 4.094
+        },
+        {
+          "fn": "domainObjectBefore @ domains.js:203",
+          "selfMs": 3.6310000000000002
+        },
+        {
+          "fn": "interactionAllowed @ hero-contracts.js:74",
+          "selfMs": 3.2619999999999996
+        },
+        {
+          "fn": "swept @ arena.js:32",
+          "selfMs": 3.1529999999999996
+        },
+        {
+          "fn": "spawn @ arena.js:142",
+          "selfMs": 3.1020000000000003
+        },
+        {
+          "fn": " @ arena.js:789",
+          "selfMs": 2.991
+        },
+        {
+          "fn": " @ arena.js:117",
+          "selfMs": 2.825
+        },
+        {
+          "fn": " @ arena.js:787",
+          "selfMs": 2.591
+        },
+        {
+          "fn": "reconcileDomainSlows @ domain-control.js:48",
+          "selfMs": 2.4930000000000003
+        },
+        {
+          "fn": "domainTick @ domains.js:32",
+          "selfMs": 2.475
+        },
+        {
+          "fn": "contact @ arena.js:438",
+          "selfMs": 2.261
+        },
+        {
+          "fn": "domainProjectileTick @ domain-projectiles.js:124",
+          "selfMs": 2.1799999999999997
+        },
+        {
+          "fn": "evolutionCharge @ evolution.js:18",
+          "selfMs": 2.129
+        },
+        {
+          "fn": "evolutionFor @ evolution.js:64",
+          "selfMs": 2.0380000000000003
+        },
+        {
+          "fn": "round @ arena.js:25",
+          "selfMs": 1.391
+        },
+        {
+          "fn": "awakeningHit @ awakening.js:177",
+          "selfMs": 1.308
+        },
+        {
+          "fn": "memoryUsage @ per_thread:216",
+          "selfMs": 1.161
+        },
+        {
+          "fn": "dispatch @ :0",
+          "selfMs": 1.148
+        },
+        {
+          "fn": " @ domains.js:231",
+          "selfMs": 1.134
+        },
+        {
+          "fn": "segmentHit @ mechanics.js:179",
+          "selfMs": 1.129
+        },
+        {
+          "fn": "evolutionAfterHit @ evolution.js:109",
+          "selfMs": 1.104
+        },
+        {
+          "fn": "heroTimer @ heroes.js:120",
+          "selfMs": 1.104
+        },
+        {
+          "fn": "advanceDomainObject @ domains.js:133",
+          "selfMs": 1.086
+        },
+        {
+          "fn": "fieldLine @ mechanics.js:180",
+          "selfMs": 1.083
+        },
+        {
+          "fn": "domainPrepareHit @ domains.js:177",
+          "selfMs": 1.082
+        },
+        {
+          "fn": "domainSignal @ domains.js:98",
+          "selfMs": 1.075
+        },
+        {
+          "fn": "isHero @ heroes.js:37",
+          "selfMs": 1.0679999999999998
+        },
+        {
+          "fn": "newResource @ mechanics.js:239",
+          "selfMs": 1.0599999999999998
+        },
+        {
+          "fn": "attackTags @ interactions.js:14",
+          "selfMs": 1.05
+        },
+        {
+          "fn": "evolutionScale @ evolution.js:90",
+          "selfMs": 1.033
+        },
+        {
+          "fn": "weapons @ arena.js:480",
+          "selfMs": 1.024
+        },
+        {
+          "fn": "heroObject @ heroes.js:218",
+          "selfMs": 1.001
+        },
+        {
+          "fn": "evolutionTick @ evolution.js:63",
+          "selfMs": 0.9740000000000001
+        },
+        {
+          "fn": "hit @ arena.js:125",
+          "selfMs": 0.951
+        },
+        {
+          "fn": "direct @ mechanics.js:10",
+          "selfMs": 0.946
+        }
+      ],
+      "totalSampledMs": 383.9240000000001
+    }
+  ],
+  "recordingScope": "Synthetic raw-snapshot retention and whole-scene deflate, identical diagnostic algorithm in both versions. It is not RankingSession recording and does not exercise the new per-frame transport codec, canonical event archive, settlement or replay response. Use real socket/soak for production recording bytes and end-to-end costs.",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 51,
+    "sha256": "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+  },
+  "sourceStable": true
+}

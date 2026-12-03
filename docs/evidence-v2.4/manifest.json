@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-12-03T10:39:40.830Z",
+  "fullSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "currentPackagesSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "excluded": [
+      "packages/replay"
+    ],
+    "files": 42,
+    "sha256": "d029064b61cddd9f92603dc092d212992fb07e13db3fb403ff96692ebaf64286"
+  },
+  "measuredPackagesSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "excluded": [
+      "packages/replay"
+    ],
+    "files": 42,
+    "sha256": "68c93e02ae1ec74b0d41769456fcad98c140b5ac83f203c20e8c5f308f0e6631"
+  },
+  "sourceEquivalence": "Measured combat bytes are reconstructed by reverting only the exact, SHA-verified presentation strings listed in description-corrections.json. All other bytes, including every mechanic and numeric value, must match the measured 42-file source. The current raw source hash is reported separately. This is not a new simulation run.",
+  "baselinePackagesSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "excluded": [
+      "packages/replay"
+    ],
+    "files": 28,
+    "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+  },
+  "unitTests": {
+    "tests": 797,
+    "pass": 797,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "copied": [
+    {
+      "file": "docs/evidence-v2.4/checks-final.json",
+      "bytes": 1250,
+      "sha256": "5e883e0955ec16cd5e7cc0b5356641fa388484382804f37f9852b22d4198b7a8"
+    },
+    {
+      "file": "docs/evidence-v2.4/unit-tests.json",
+      "bytes": 617,
+      "sha256": "351379dc6974671772cab1be3e9533d567f05dae5b80cbf5cd24b9fa531dd7f5"
+    },
+    {
+      "file": "docs/evidence-v2.4/health.json",
+      "bytes": 769,
+      "sha256": "5f0f4f05e8f0a7ac9285e16107c10690892328838c663f5111b9c03ebbe40c0e"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-baseline-full.json",
+      "bytes": 2507793,
+      "sha256": "88f0bbbf394c270758ec9cc7ec1a23fe5e2a5882e0e7f8fb3224c3daca1520e9"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-baseline-full.matches.json.gz",
+      "bytes": 2270844,
+      "sha256": "f6ccbc3ff4bb7c59ad13574b3317658e97106619a894d8e384bb868414a59230"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-baseline-heldout.json",
+      "bytes": 690792,
+      "sha256": "ad06163e1867d10e642d6759122ba72a4027089a67f36706bec3864d59a274a9"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-baseline-heldout.matches.json.gz",
+      "bytes": 190420,
+      "sha256": "815bfdb1e75b9814cd51be70fb8191067d7bd57e8ccfafd630973259730f2d15"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-grid.json",
+      "bytes": 4347564,
+      "sha256": "5910cd7b5400b89955df32c9c9c08ca8c06cfb009b99d2f35dcdfe079a93e6c6"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-grid.matches.json.gz",
+      "bytes": 2619819,
+      "sha256": "0054287775bc74c36051df97679628ee984b8e67632f957e718863857d0e129a"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-heldout.json",
+      "bytes": 1205123,
+      "sha256": "3158d8f6c89c80a42317cda42fa70b3929e5a6a9d970319027974605a94394f9"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-heldout.matches.json.gz",
+      "bytes": 212272,
+      "sha256": "6e9488da31c15eb6c8d7940740d85084fe136e44ad89af29c10b6812a2d1ab21"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-levels.json",
+      "bytes": 922291,
+      "sha256": "5d840cb40706aed7a496ae0addeab376e907449670c587868930183ad007a35b"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-levels.matches.json.gz",
+      "bytes": 273796,
+      "sha256": "c6fdd2d9a6683fd087a48e12f4e7a846ce9334498aa4e5686632ae3805baf2b3"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-domains.json",
+      "bytes": 1411130,
+      "sha256": "607ac6b6ec22ecb835d1a82813dcbd78bc43945846de14228a64aec9922af71c"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-domains.matches.json.gz",
+      "bytes": 429409,
+      "sha256": "46cde589cd8a304ee6e3606396f84041be0612343a210740fdad9b2a3fddd873"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-gap.json",
+      "bytes": 176785,
+      "sha256": "c159a9bd8d6ce5cb5d08212d7070aeed3d86730be813712d9e2831eed7b4ea06"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-gap.matches.json.gz",
+      "bytes": 596034,
+      "sha256": "79a378f82c241d65d1d73e0a5795dd12a0357d3dc5db89304d3a10e7d5af35d8"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-extremes.json",
+      "bytes": 14864,
+      "sha256": "fc413775e688d8f7d224053f45e0fc01955db2cceca491821f551282f3ea5baf"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-extremes.matches.json.gz",
+      "bytes": 53118,
+      "sha256": "74dfc42b9e77185c99827b7ea81b76de699785633c74f0dd1ab70733b286560f"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-traits.json",
+      "bytes": 982735,
+      "sha256": "f17e0d3f489e483363e7d9357de68e59606a93b34c1dd41644972525c341408b"
+    },
+    {
+      "file": "docs/evidence-v2.4/balance-final-traits.matches.json.gz",
+      "bytes": 247171,
+      "sha256": "c0bd199e3ef52109a35f62ca4ec6ab1ed583f8451fbb6471ad3fde97de98bbc3"
+    },
+    {
+      "file": "docs/evidence-v2.4/matrix.json",
+      "bytes": 1620,
+      "sha256": "3769a864a602241e946c0eead72c4900a9df0ad845a16246776a1ca573ef7037"
+    },
+    {
+      "file": "docs/evidence-v2.4/rumble.json",
+      "bytes": 1561469,
+      "sha256": "8410b5dd887994d60a414113960b94d7f3719593a351a7943c860f4d431509bf"
+    },
+    {
+      "file": "docs/evidence-v2.4/physics.json",
+      "bytes": 17335,
+      "sha256": "770d3ad26e0230cd12d3d7aeab7e8f1ee52f0c3974de7c3b8e259c24b54fecb2"
+    },
+    {
+      "file": "docs/evidence-v2.4/gulper-after.json",
+      "bytes": 5050,
+      "sha256": "89f9ee189af17cac874b9a3ec26d0b3f8509f54e8efd45bc284a88da07fc3b96"
+    },
+    {
+      "file": "docs/evidence-v2.4/gulper-before.json",
+      "bytes": 5201,
+      "sha256": "ce98daa511b05ebe420686d76bc3cc41f869fd4f881ae922c4831e5d8b551c27"
+    },
+    {
+      "file": "docs/evidence-v2.4/pressure-experiment.json",
+      "bytes": 790561,
+      "sha256": "4ace20a3b4faf5561f243e178334efb1e47b0a4f2a88ba6060391c9d6a9c84f5"
+    }
+  ]
+}

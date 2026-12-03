@@ -4,6 +4,7 @@ import {createArena,stepArena,primeEvolutionDemo} from '../packages/sim/arena.js
 import {HERO_IDS,HEROES} from '../packages/content/heroes.js';
 import {BALL_CATALOG} from '../packages/content/balls.js';
 import {compatibleTraits} from '../packages/content/traits.js';
+import {prepareSignatureFixture} from './domain-fixtures.js';
 
 // Prepared legal T10 scenes isolate a particular mechanical event. They do not
 // pretend that a naturally moving duel has the same hit rate or damage output.
@@ -168,7 +169,7 @@ function focusSetup(id,traitId){
     excluded={r:o.r,life:o.expires-o.born};
     if(id==='spark_alchemist'){benefit=o.r;pose(s.q,o.x+49,o.y);o.ignited=true;step(s);}
     else if(id==='infinity_adept'){benefit=null;pose(s.q,s.b.x+90,s.b.y);o.releaseAt=s.a.tick+1;step(s);benefit=s.a.events.findLast(e=>e.type==='skill'&&e.kind===id)?.r;}
-    else if(id==='room_surgeon'){o.phase='cut';o.x=80;o.y=100;o.angle=0;o.readyAt=s.a.tick+1;pose(s.q,120,119);step(s);benefit=s.records.some(r=>r.h.source===s.b&&r.h.value>0);}
+    else if(id==='room_surgeon'){o.phase='cut';o.x=80;o.y=100;o.angle=0;o.readyAt=s.a.tick+1;pose(s.q,120,100+s.q.r+6);step(s);benefit=s.records.some(r=>r.h.source===s.b&&r.h.value>0);}
     else {const shotKind={magnet_lord:'hero-metal',chronarch:'hero-needle',turret_engineer:'hero-turret-shot'}[id];until(s,()=>object(shotKind));const shot=object(shotKind);benefit=shot.maxTargets;excluded.shotR=shot.r;const q2=createArena([form('basic',{id:'target2'})]).balls[0];pose(s.q,150,100);pose(q2,190,100);q2.cl.speed=0;q2.next=99999;s.a.balls.push(q2);s.a.index.set(q2.id,q2);shot.x=130;shot.y=100;shot.vx=300;shot.vy=0;step(s,15);excluded.secondHit=s.records.some(r=>r.h.projectile===shot&&r.h.target===q2&&r.h.value>0);}
   }else if(id==='trickster'){
     until(s,()=>object('hero-spring'));const o=object('hero-spring');pose(s.q,o.x,o.y);step(s);assert.equal(o.kind,'hero-anvil');cost=o.readyAt-s.a.tick;benefit=o.r;excluded.springR=19;
@@ -178,12 +179,12 @@ function focusSetup(id,traitId){
     if(id==='wall_runner'){step(s,3);s.b.hero.phase='wall-run';s.b.hero.wall='left';s.b.hero.wallSign=1;s.b.hero.until=s.a.tick+1;}
     cost=phase(name);excluded={};
     if(id==='domino_builder'){until(s,()=>object('hero-domino'));const o=object('hero-domino');benefit=o.r;const baseRadius=22,edge=baseRadius+s.q.r+(baseRadius*.35)/2;pose(s.q,o.x+edge,o.y);o.nextAt=s.a.tick+1;step(s);}
-    else if(id==='gulper'){until(s,()=>object('hero-spit'));const o=object('hero-spit');benefit=o.r;excluded.maxTargets=o.maxTargets;pose(s.q,150,120);o.x=145;o.y=100;o.vx=250;o.vy=0;step(s);}
+    else if(id==='gulper'){until(s,()=>object('hero-spit'));const o=object('hero-spit');benefit=o.r;excluded.maxTargets=o.maxTargets;const baseR=o.r/(traitId==='pulse_focus'?1.35:1);pose(s.q,150,100+s.q.r+baseR*1.175);o.x=145;o.y=100;o.vx=250;o.vy=0;const start=s.records.length;step(s);excluded.edgeHit=s.records.slice(start).some(r=>r.h.projectile===o&&r.h.target===s.q&&r.h.value>0);}
     else if(id==='burrower'){until(s,x=>x.b.hero.phase==='burrow');excluded.duration=s.b.hero.until-s.a.tick;pose(s.b,80,100);pose(s.q,130,100);s.b.hero.until=s.a.tick+1;step(s);benefit=s.a.events.findLast(e=>e.type==='skill'&&e.kind===id&&!e.phase)?.r;}
     else if(id==='one_punch'){pose(s.b,80,100);pose(s.q,80+Math.cos(.35)*60,100+Math.sin(.35)*60);s.b.hero.aim=0;s.b.hero.until=s.a.tick+1;step(s);const event=s.a.events.findLast(e=>e.type==='skill'&&e.kind==='hero-fist');benefit=event.halfAngle;excluded.recovery=s.b.hero.until-s.a.tick;}
-    else {until(s,x=>x.b.hero.phase===(id==='flash_draw'?'draw':'jump'));const p=s.a.heroProxies.find(p=>p.owner===s.b&&p.kind==='hero-draw-path');benefit=p.r;excluded.duration=s.b.hero.until-s.a.tick;pose(s.b,80,100);pose(s.q,86,129);s.b.hero.aim=0;s.b.hero.dashHits.clear();step(s);}
+    else {until(s,x=>x.b.hero.phase===(id==='flash_draw'?'draw':'jump'));const p=s.a.heroProxies.find(p=>p.owner===s.b&&p.kind==='hero-draw-path');benefit=p.r;excluded.duration=s.b.hero.until-s.a.tick;pose(s.b,80,100);pose(s.q,86,100+s.q.r+(HEROES[id].attackWidth??6)*1.175);s.b.hero.aim=0;s.b.hero.dashHits.clear();step(s);}
   }
-  return {...s,cost,benefit,excluded,hit:id==='trickster'?excluded.wideHit:s.q.hp<s.q.maxHp};
+  return {...s,cost,benefit,excluded,hit:id==='trickster'?excluded.wideHit:id==='gulper'?excluded.edgeHit:s.q.hp<s.q.maxHp};
 }
 function focus(id){
   const base=focusSetup(id),focused=focusSetup(id,'pulse_focus');assert.equal(focused.cost,Math.ceil(base.cost*1.3),'actual warning duration tradeoff');
@@ -213,10 +214,12 @@ test('E.1 trickster preserves owner wall charge through spring then consumes it 
   step(s);const spring=s.records.find(r=>r.h.kind==='hero-spring')?.h;assert.ok(spring?.value>0);assert.ok(spring.reasonTags.includes('derived'));assert.equal(s.b.tactic.readyUntil,ready);
   pose(s.q,o.x,o.y);o.readyAt=s.a.tick+1;step(s);assert.ok(s.records.some(r=>r.h.kind==='hero-anvil'&&r.h.value>0));assert.ok(s.b.tactic.readyUntil<s.a.tick);assert.equal(s.a.events.filter(e=>e.type==='trait'&&e.kind==='wall_charge').length,1);
 });
-test('E.1 T1 yoyo line does not create an extra head direct-hit rhythm count',()=>{
-  const s=scene('volt_yoyo','impact_rhythm',1);quiet(s);primeEvolutionDemo(s.a,s.b);until(s,x=>x.b.awakeningState.status==='active');
-  pose(s.b,80,100);pose(s.q,110,100);s.b.hero.phase='retract';s.b.hero.until=s.a.tick+20;s.b.hero.aim=0;s.b.hero.tipHits=new Map([[s.q.id,2]]);s.b.hero.marks.clear();s.b.tactic.count=0;s.b.tactic.readyUntil=-1;
-  const start=s.records.length;step(s);const hits=s.records.slice(start).filter(r=>r.h.source===s.b&&r.h.target===s.q);assert.ok(hits.some(r=>r.h.value>0),'real awakened line damage');assert.equal(s.b.tactic.count,0,'line segments are excluded from head rhythm');
+test('E.1 Lv20 yoyo has no damaging tether and its returned-head strike preserves root rhythm deduplication',()=>{
+  const s=scene('volt_yoyo','impact_rhythm',1);primaryFixture(s);assert.equal(s.b.hero.effectiveTipRoot,s.b.hero.root,'real earlier primary head hit');prepareSignatureFixture(s.a,s.b);
+  pose(s.b,80,100);pose(s.q,115,100);s.b.hero.phase='retract';s.b.hero.until=s.a.tick+20;s.b.hero.aim=0;s.b.hero.tipHits=new Map([[s.q.id,2]]);s.b.hero.marks.clear();s.b.tactic.count=0;s.b.tactic.readyUntil=-1;
+  const start=s.records.length;step(s);assert.equal(s.records.slice(start).filter(r=>r.h.source===s.b&&r.h.target===s.q).length,0,'body on the tether is not hit');assert.equal(s.b.tactic.count,0);
+  until(s,x=>x.b.hero.phase==='head-warning');const locked=s.b.hero.yoyoStrikeAim;assert.equal(s.a.events.filter(e=>e.type==='domain-finisher'&&e.sourceId===s.b.id).length,1);pose(s.q,130,100);step(s,18);assert.equal(s.b.hero.yoyoStrikeAim,locked);assert.equal(s.b.tactic.count,0,'the warning deals no damage');
+  step(s,12);const hits=s.records.slice(start).filter(r=>r.h.source===s.b&&r.h.target===s.q&&r.h.value>0);assert.equal(hits.length,1,'one real moving-head impact');assert.equal(s.b.tactic.count,0,'the original head already credited this root');assert.equal(s.a.heroProxies.some(p=>p.active&&p.kind==='hero-yoyo-line'),false);
 });
 test('E.1 resting wall run does not count repeated bounces and pays stability movement cost',()=>{
   const base=scene('wall_runner'),stable=scene('wall_runner','stability');

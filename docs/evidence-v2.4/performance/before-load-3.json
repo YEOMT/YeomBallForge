@@ -1,0 +1,914 @@
+{
+  "version": "2.3.0",
+  "generatedAt": "2026-12-02T13:43:24.806Z",
+  "combatTuning": {
+    "duelSeconds": 40,
+    "pressureSeconds": 30,
+    "pressureBase": 10,
+    "pressureGrowth": 12
+  },
+  "scope": "One Windows development PC, loopback, assigned builds. Not AWS or physical school-device performance.",
+  "environment": {
+    "node": "v24.22.3",
+    "os": "win32 10.0.26200 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.57
+  },
+  "audit": [
+    {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 10136.99,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "p50": 0,
+        "p95": 1.11,
+        "max": 4.42
+      },
+      "ackMs": {
+        "count": 1230,
+        "p50": 25.52,
+        "p95": 92.89,
+        "max": 124.58
+      },
+      "eventLoopMs": {
+        "p95": 23.22,
+        "max": 92.67
+      },
+      "cpuOneCorePercent": 49.18,
+      "heapStartMiB": 19.72,
+      "heapPeakMiB": 52.22,
+      "rssPeakMiB": 154.59,
+      "maxPacketBytes": 18447,
+      "totalFrames": 3130,
+      "privacyErrors": 0,
+      "largestRecordedFrameBytes": 3114,
+      "assigned": [
+        {
+          "id": "b07bb4e5-e411-4000-973b-49337c6aa169",
+          "seed": 210126,
+          "builds": [
+            {
+              "id": "5x7zv1_PxXzM",
+              "name": "부하1",
+              "instanceId": "5x7zv1_PxXzM-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mace",
+              "ballId": "earth-5-mace",
+              "profileId": "mace",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "UA1Ku0GE-beD",
+              "name": "부하2",
+              "instanceId": "UA1Ku0GE-beD-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "blade",
+              "ballId": "blade-5-blade",
+              "profileId": "blade",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "0c027cbc-bcf9-4d7f-9a6f-3a25ef9b2c45",
+          "seed": 210127,
+          "builds": [
+            {
+              "id": "nljxkFFpbCJb",
+              "name": "부하3",
+              "instanceId": "nljxkFFpbCJb-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "tide",
+              "ballId": "water-5-tide",
+              "profileId": "tide",
+              "path": "water",
+              "element": "water",
+              "traitId": "guard_riposte",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "R5Hcw7LDOjZu",
+              "name": "부하4",
+              "instanceId": "R5Hcw7LDOjZu-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "cannon",
+              "ballId": "common-5-cannon",
+              "profileId": "cannon",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "071bb126-fa51-47fc-97f5-8e94c4a416ef",
+          "seed": 210128,
+          "builds": [
+            {
+              "id": "PPCMtGskSZR_",
+              "name": "부하5",
+              "instanceId": "PPCMtGskSZR_-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "crimson",
+              "ballId": "fire-5-crimson",
+              "profileId": "crimson",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "residual_heat",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "dIPdS25KfDvH",
+              "name": "부하6",
+              "instanceId": "dIPdS25KfDvH-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "frost",
+              "ballId": "water-5-frost",
+              "profileId": "frost",
+              "path": "water",
+              "element": "water",
+              "traitId": "frost_fracture",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "9e3ecf1a-e227-47e8-9c59-7cd7ff8b3b33",
+          "seed": 210129,
+          "builds": [
+            {
+              "id": "Cf9t1GDZoJYE",
+              "name": "부하7",
+              "instanceId": "Cf9t1GDZoJYE-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "summoner",
+              "ballId": "summon-5-summoner",
+              "profileId": "summoner",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "squad_focus",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "eCfxncQ0XQ7e",
+              "name": "부하8",
+              "instanceId": "eCfxncQ0XQ7e-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "star",
+              "ballId": "space-5-star",
+              "profileId": "star",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "b72acabe-5cee-4ce6-ab50-5c5dfab34614",
+          "seed": 210130,
+          "builds": [
+            {
+              "id": "eKC9Gw0EDr-A",
+              "name": "부하9",
+              "instanceId": "eKC9Gw0EDr-A-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "reactor",
+              "ballId": "fire-5-reactor",
+              "profileId": "reactor",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "pulse_focus",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "I6x7plWqgLLs",
+              "name": "부하10",
+              "instanceId": "I6x7plWqgLLs-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "returner",
+              "ballId": "water-5-returner",
+              "profileId": "returner",
+              "path": "water",
+              "element": "water",
+              "traitId": "quick_return",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "3dc61d76-917b-4462-b047-eb81fe074da7",
+          "seed": 210131,
+          "builds": [
+            {
+              "id": "yev48NA64ktS",
+              "name": "부하11",
+              "instanceId": "yev48NA64ktS-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mason",
+              "ballId": "earth-5-mason",
+              "profileId": "mason",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "K1dziqx8PzmM",
+              "name": "부하12",
+              "instanceId": "K1dziqx8PzmM-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "thermal",
+              "ballId": "fire-5-thermal",
+              "profileId": "thermal",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "pulse_focus",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "44db9a74-ebfc-433e-a7d0-c9b513ad4444",
+          "seed": 210132,
+          "builds": [
+            {
+              "id": "wlIy1GiCOcTZ",
+              "name": "부하13",
+              "instanceId": "wlIy1GiCOcTZ-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "decoy",
+              "ballId": "summon-5-decoy",
+              "profileId": "decoy",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "squad_focus",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "QjSKnvtlNjW9",
+              "name": "부하14",
+              "instanceId": "QjSKnvtlNjW9-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mycelium",
+              "ballId": "nature-5-mycelium",
+              "profileId": "mycelium",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "073f6233-ec2e-4899-b904-6bf22e952b16",
+          "seed": 210133,
+          "builds": [
+            {
+              "id": "-Xx5u3n-6yTS",
+              "name": "부하15",
+              "instanceId": "-Xx5u3n-6yTS-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "fracture",
+              "ballId": "water-5-fracture",
+              "profileId": "fracture",
+              "path": "water",
+              "element": "water",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "0wiI4Rf0_GWH",
+              "name": "부하16",
+              "instanceId": "0wiI4Rf0_GWH-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mace",
+              "ballId": "earth-5-mace",
+              "profileId": "mace",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "c302846b-1466-490d-80c4-4fd52ff0c2e6",
+          "seed": 210134,
+          "builds": [
+            {
+              "id": "EMb6S6lMHdft",
+              "name": "부하17",
+              "instanceId": "EMb6S6lMHdft-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "blade",
+              "ballId": "blade-5-blade",
+              "profileId": "blade",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "vhlmSSiOPw8d",
+              "name": "부하18",
+              "instanceId": "vhlmSSiOPw8d-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "tide",
+              "ballId": "water-5-tide",
+              "profileId": "tide",
+              "path": "water",
+              "element": "water",
+              "traitId": "guard_riposte",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "d74a5e9b-ce62-4c84-a808-0598576b20ce",
+          "seed": 210135,
+          "builds": [
+            {
+              "id": "5p1-uYnNOKsF",
+              "name": "부하19",
+              "instanceId": "5p1-uYnNOKsF-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "cannon",
+              "ballId": "common-5-cannon",
+              "profileId": "cannon",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "ZFfWKV_HjetK",
+              "name": "부하20",
+              "instanceId": "ZFfWKV_HjetK-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "crimson",
+              "ballId": "fire-5-crimson",
+              "profileId": "crimson",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "residual_heat",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "7827ec5f-358e-4567-8a66-8b755773924c",
+          "seed": 210136,
+          "builds": [
+            {
+              "id": "u_3b4btYHmFu",
+              "name": "부하21",
+              "instanceId": "u_3b4btYHmFu-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "frost",
+              "ballId": "water-5-frost",
+              "profileId": "frost",
+              "path": "water",
+              "element": "water",
+              "traitId": "frost_fracture",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "dTgoQTGWSHpf",
+              "name": "부하22",
+              "instanceId": "dTgoQTGWSHpf-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "summoner",
+              "ballId": "summon-5-summoner",
+              "profileId": "summoner",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "squad_focus",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "07687564-6487-4c35-9483-2638c500707e",
+          "seed": 210137,
+          "builds": [
+            {
+              "id": "5QgzTZM0Wvq5",
+              "name": "부하23",
+              "instanceId": "5QgzTZM0Wvq5-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "star",
+              "ballId": "space-5-star",
+              "profileId": "star",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "jPfFDBv-Isbk",
+              "name": "부하24",
+              "instanceId": "jPfFDBv-Isbk-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "reactor",
+              "ballId": "fire-5-reactor",
+              "profileId": "reactor",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "pulse_focus",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "b159a60a-d7b9-4dd0-9e92-7d5c663d4639",
+          "seed": 210138,
+          "builds": [
+            {
+              "id": "rW8Pd25BJARX",
+              "name": "부하25",
+              "instanceId": "rW8Pd25BJARX-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "returner",
+              "ballId": "water-5-returner",
+              "profileId": "returner",
+              "path": "water",
+              "element": "water",
+              "traitId": "quick_return",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "G87DOi2SqjY8",
+              "name": "부하26",
+              "instanceId": "G87DOi2SqjY8-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mason",
+              "ballId": "earth-5-mason",
+              "profileId": "mason",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "6a60d83e-92af-46d9-a5dd-499338507a8e",
+          "seed": 210139,
+          "builds": [
+            {
+              "id": "dwUlh81BCupi",
+              "name": "부하27",
+              "instanceId": "dwUlh81BCupi-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "thermal",
+              "ballId": "fire-5-thermal",
+              "profileId": "thermal",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "pulse_focus",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "oiUr6D0OUGNx",
+              "name": "부하28",
+              "instanceId": "oiUr6D0OUGNx-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "decoy",
+              "ballId": "summon-5-decoy",
+              "profileId": "decoy",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "squad_focus",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        },
+        {
+          "id": "748febc9-86fa-4720-a5b9-3e780591ce62",
+          "seed": 210140,
+          "builds": [
+            {
+              "id": "yKk-kmRY7gET",
+              "name": "부하29",
+              "instanceId": "yKk-kmRY7gET-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mycelium",
+              "ballId": "nature-5-mycelium",
+              "profileId": "mycelium",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "uyVjhOmT2QLx",
+              "name": "부하30",
+              "instanceId": "uyVjhOmT2QLx-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "fracture",
+              "ballId": "water-5-fracture",
+              "profileId": "fracture",
+              "path": "water",
+              "element": "water",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ]
+        }
+      ],
+      "replay": {
+        "records": 15,
+        "compressedBytes": 800382,
+        "frames": 324,
+        "events": 407,
+        "roundTrip": true
+      }
+    },
+    {
+      "mode": "rumble",
+      "balls": 30,
+      "simulationOnly": true,
+      "wallMs": 202.56,
+      "gameTicks": 2113,
+      "tickBatchMs": {
+        "p95": 1.85,
+        "max": 4.92
+      },
+      "maxObjects": 35,
+      "maxEventBuffer": 128,
+      "maxHostFrameBytes": 59787,
+      "studentPrivacy": true
+    }
+  ],
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 35,
+    "sha256": "4f6155a2aace3a6167c0bdda3ce18d606d9cd4ca645267d9469f8976889ba581"
+  },
+  "roster": [
+    "mace",
+    "blade",
+    "tide",
+    "cannon",
+    "crimson",
+    "frost",
+    "summoner",
+    "star",
+    "reactor",
+    "returner",
+    "mason",
+    "thermal",
+    "decoy",
+    "mycelium",
+    "fracture"
+  ],
+  "economyVersion": "forge-economy-2.1.0",
+  "fixtureLevel": 16,
+  "executionCondition": "No parallel project CPU tests; OS background activity uncontrolled.",
+  "sceneSignature": [
+    {
+      "seed": 210126,
+      "builds": [
+        {
+          "classId": "mace",
+          "ballId": "earth-5-mace",
+          "level": 15,
+          "traitId": "long_reach"
+        },
+        {
+          "classId": "blade",
+          "ballId": "blade-5-blade",
+          "level": 15,
+          "traitId": "stability"
+        }
+      ]
+    },
+    {
+      "seed": 210127,
+      "builds": [
+        {
+          "classId": "tide",
+          "ballId": "water-5-tide",
+          "level": 15,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "cannon",
+          "ballId": "common-5-cannon",
+          "level": 15,
+          "traitId": "stability"
+        }
+      ]
+    },
+    {
+      "seed": 210128,
+      "builds": [
+        {
+          "classId": "crimson",
+          "ballId": "fire-5-crimson",
+          "level": 15,
+          "traitId": "residual_heat"
+        },
+        {
+          "classId": "frost",
+          "ballId": "water-5-frost",
+          "level": 15,
+          "traitId": "frost_fracture"
+        }
+      ]
+    },
+    {
+      "seed": 210129,
+      "builds": [
+        {
+          "classId": "summoner",
+          "ballId": "summon-5-summoner",
+          "level": 15,
+          "traitId": "squad_focus"
+        },
+        {
+          "classId": "star",
+          "ballId": "space-5-star",
+          "level": 15,
+          "traitId": "stability"
+        }
+      ]
+    },
+    {
+      "seed": 210130,
+      "builds": [
+        {
+          "classId": "reactor",
+          "ballId": "fire-5-reactor",
+          "level": 15,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "returner",
+          "ballId": "water-5-returner",
+          "level": 15,
+          "traitId": "quick_return"
+        }
+      ]
+    },
+    {
+      "seed": 210131,
+      "builds": [
+        {
+          "classId": "mason",
+          "ballId": "earth-5-mason",
+          "level": 15,
+          "traitId": "stability"
+        },
+        {
+          "classId": "thermal",
+          "ballId": "fire-5-thermal",
+          "level": 15,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210132,
+      "builds": [
+        {
+          "classId": "decoy",
+          "ballId": "summon-5-decoy",
+          "level": 15,
+          "traitId": "squad_focus"
+        },
+        {
+          "classId": "mycelium",
+          "ballId": "nature-5-mycelium",
+          "level": 15,
+          "traitId": "stability"
+        }
+      ]
+    },
+    {
+      "seed": 210133,
+      "builds": [
+        {
+          "classId": "fracture",
+          "ballId": "water-5-fracture",
+          "level": 15,
+          "traitId": "stability"
+        },
+        {
+          "classId": "mace",
+          "ballId": "earth-5-mace",
+          "level": 15,
+          "traitId": "long_reach"
+        }
+      ]
+    },
+    {
+      "seed": 210134,
+      "builds": [
+        {
+          "classId": "blade",
+          "ballId": "blade-5-blade",
+          "level": 15,
+          "traitId": "stability"
+        },
+        {
+          "classId": "tide",
+          "ballId": "water-5-tide",
+          "level": 15,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210135,
+      "builds": [
+        {
+          "classId": "cannon",
+          "ballId": "common-5-cannon",
+          "level": 15,
+          "traitId": "stability"
+        },
+        {
+          "classId": "crimson",
+          "ballId": "fire-5-crimson",
+          "level": 15,
+          "traitId": "residual_heat"
+        }
+      ]
+    },
+    {
+      "seed": 210136,
+      "builds": [
+        {
+          "classId": "frost",
+          "ballId": "water-5-frost",
+          "level": 15,
+          "traitId": "frost_fracture"
+        },
+        {
+          "classId": "summoner",
+          "ballId": "summon-5-summoner",
+          "level": 15,
+          "traitId": "squad_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210137,
+      "builds": [
+        {
+          "classId": "star",
+          "ballId": "space-5-star",
+          "level": 15,
+          "traitId": "stability"
+        },
+        {
+          "classId": "reactor",
+          "ballId": "fire-5-reactor",
+          "level": 15,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210138,
+      "builds": [
+        {
+          "classId": "returner",
+          "ballId": "water-5-returner",
+          "level": 15,
+          "traitId": "quick_return"
+        },
+        {
+          "classId": "mason",
+          "ballId": "earth-5-mason",
+          "level": 15,
+          "traitId": "stability"
+        }
+      ]
+    },
+    {
+      "seed": 210139,
+      "builds": [
+        {
+          "classId": "thermal",
+          "ballId": "fire-5-thermal",
+          "level": 15,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "decoy",
+          "ballId": "summon-5-decoy",
+          "level": 15,
+          "traitId": "squad_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210140,
+      "builds": [
+        {
+          "classId": "mycelium",
+          "ballId": "nature-5-mycelium",
+          "level": 15,
+          "traitId": "stability"
+        },
+        {
+          "classId": "fracture",
+          "ballId": "water-5-fracture",
+          "level": 15,
+          "traitId": "stability"
+        }
+      ]
+    }
+  ],
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 35,
+    "sha256": "4f6155a2aace3a6167c0bdda3ce18d606d9cd4ca645267d9469f8976889ba581"
+  },
+  "sourceStable": true,
+  "status": "PASS"
+}

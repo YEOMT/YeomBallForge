@@ -1,4 +1,9 @@
 import {awakeningFor,AWAKENINGS} from '../content/awakening.js';
+import {domainSourceAllowed} from './domains.js';
+import {domainContains} from '../content/domain-geometry.js';
+import {trackDomainObjectUpgrade,rememberExistingDomainObject} from './domain-restoration.js';
+import {assignDomainBodyValue} from './domain-control.js';
+import {oldestDomainSeed,armOldestDomainSeed} from './domain-finishers.js';
 
 const TAU=Math.PI*2,clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
 const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
@@ -12,10 +17,10 @@ function hasHeroLedger(a,h,ownerId){
   return Boolean(ids?.some(id=>{const ledger=a.heroBudgets?.get(id);return ledger&&(ownerId==null||ledger.ownerId===ownerId);}));
 }
 const singleHit=new Set(['crimson','tide','mace','elastic','chain','portal','berserk','pendulum','titan','curse','vampire','fracture','combo','hourglass','greatsword']);
-function event(a,b,type,c,extra={}){c.emit(a,type,definition(b).id,b,null,b.x,b.y,{awakeningId:definition(b).id,reasonTags:['awakening'],...extra});}
+function event(a,b,type,c,extra={}){c.emit(a,type,definition(b).id,b,null,b.x,b.y,{awakeningId:definition(b).id,domainId:b.domainState?.id,reasonTags:['awakening'],...extra});}
 export function configureAwakening(b){
   const def=awakeningFor(b);
-  b.awakeningState={id:def?.id??null,name:def?.name??'',status:def?'charging':'locked',ready:false,used:false,triggerCount:0,readyAt:-1,activeUntil:-1,recoveryUntil:-1,reason:def?'고유 진화 조건':'합법 T1 폼 필요',modifiers:{},queue:[],seen:[],rootDamage:{},budgetDamage:{},applied:0,healing:0,actionCount:0};
+  b.awakeningState={id:def?.id??null,name:def?.name??'',status:def?'charging':'locked',ready:false,used:false,triggerCount:0,readyAt:-1,activeUntil:-1,recoveryUntil:-1,reason:def?'고유 진화 조건':'합법 Lv.20 폼 필요',modifiers:{},queue:[],seen:[],rootDamage:{},budgetDamage:{},applied:0,healing:0,actionCount:0};
 }
 function arm(a,b,c,reason,lethal=false){
   const s=b.awakeningState,d=definition(b);if(!s||s.status!=='charging'||!awakeningFor(b)||!b.alive||b.hp<=0&&!lethal)return;
@@ -23,6 +28,7 @@ function arm(a,b,c,reason,lethal=false){
   event(a,b,'awakening-ready',c,{duration:d.telegraphTicks,trigger:reason});
 }
 export function awakeningSignal(a,b,signal,detail={},c){
+  if(b.domainState){if(signal==='event'&&detail.type==='heal'&&['mythic-lifesteal','domain-lifesteal'].includes(detail.kind)&&detail.healing>0&&b.awakeningState.used){b.awakeningState.healing+=detail.healing;b.domainState.healing+=detail.healing;}return;}
   const e=signal==='event'?detail:null;
   if(signal==='evo-ready'||signal==='evo-activate'||e&&['evo-ready','evo-activate'].includes(e.type)){
     // A recovery cannot spend its one chance while the fighter is healthy.
@@ -41,7 +47,7 @@ function strike(a,b,target,kind,power,c,props={}){if(target?.alive&&target.hp>0)
 function nearest(a,b,c,range=Infinity){return c.nearby(a,b,range,b,1)[0];}
 function recoil(b,amount){const theta=b.aim??b.heading;b.kx-=Math.cos(theta)*amount;b.ky-=Math.sin(theta)*amount;}
 function begin(a,b,kind,c,detail){
-  const s=b.awakeningState,d=definition(b);s.status='active';s.ready=false;s.used=true;s.activeUntil=a.tick+d.durationTicks;s.modifiers={...d.modifiers};s.reason=d.effect;s.root=`${a.id}:${b.id}:mythic`;s.actionCount++;s.startTick=a.tick;s.actionKind=kind;s.firstRoot=null;s.objectCount=0;s.consumed=false;s.targetId=detail?.target?.id??detail?.targetId??null;
+  const s=b.awakeningState,d=definition(b);s.status='active';s.ready=false;s.used=true;s.activeUntil=b.domainState?.endsAt??a.tick+d.durationTicks;s.modifiers={...d.modifiers};s.reason=d.effect;s.root=b.domainState?s.root:`${a.id}:${b.id}:mythic`;s.actionCount++;s.startTick=a.tick;s.actionKind=kind;s.firstRoot=null;s.objectCount=0;s.consumed=false;s.targetId=detail?.target?.id??detail?.targetId??null;
   b.awakeningUsed=true;b.awakeningUntil=s.activeUntil;
   event(a,b,'awakening-start',c,{rootAttackId:s.root,duration:d.durationTicks,action:kind,modifiers:s.modifiers,vfx:d.vfx,sfx:d.sfx});
   if(['double-dash','cross-dash'].includes(d.special)){
@@ -55,15 +61,25 @@ function begin(a,b,kind,c,detail){
   if(d.special==='finale'){schedule(b,a.tick+18,'beat',{index:2,x:b.x,y:b.y});schedule(b,a.tick+36,'beat',{index:3,x:b.x,y:b.y});}
   if(d.special==='greater-familiar'){
     const familiar=a.objects.find(o=>o.owner===b&&o.kind==='familiar');
-    if(familiar){familiar.greaterUntil=s.activeUntil;familiar.awakeningId=d.id;familiar.r=10;familiar.fireIntervalScale=1;familiar.expires=Math.min(familiar.expires,s.activeUntil);}
+    if(familiar){const ordinary=rememberExistingDomainObject(familiar);familiar.greaterUntil=s.activeUntil;familiar.awakeningId=d.id;familiar.r=10;familiar.fireIntervalScale=1;familiar.expires=Math.min(familiar.expires,s.activeUntil);if(b.domainState)trackDomainObjectUpgrade(familiar,ordinary);}
   }
-  if(d.special==='giant-impact'&&b.state.large){b.r=Math.min(22,b.r*1.12);b.x=clamp(b.x,a.inset+b.r,a.width-a.inset-b.r);b.y=clamp(b.y,a.inset+b.r,a.height-a.inset-b.r);}
-  if(d.special==='resolve')b.rageUntil=Math.max(b.rageUntil,a.tick+60);
+  if(d.special==='giant-impact'&&b.state.large){assignDomainBodyValue(a,b,'ball','r',Math.min(22,b.r*1.12));b.x=clamp(b.x,a.inset+b.r,a.width-a.inset-b.r);b.y=clamp(b.y,a.inset+b.r,a.height-a.inset-b.r);}
+  if(d.special==='resolve')assignDomainBodyValue(a,b,'ball','rageUntil',Math.max(b.rageUntil,a.tick+60));
   if(d.special==='anchor'){b.kx=0;b.ky=0;}
+  if(d.special==='worldseed'&&b.domainState)armOldestDomainSeed(a,b,c);
   if(d.special==='complete-form'&&b.state.form===2)s.modifiers.guard=1.25;
-  if(d.special==='last-card'&&b.state.card===0){s.modifiers.guard=1.18;b.state.guardUntil=Math.max(b.state.guardUntil??0,a.tick+115);}
+  if(d.special==='last-card'&&b.state.card===0){s.modifiers.guard=1.18;assignDomainBodyValue(a,b,'state','guardUntil',Math.max(b.state.guardUntil??0,a.tick+115));}
 }
 export function awakeningAction(a,b,kind,c,detail={}){
+  if(b.domainState){
+    const d=b.domainState,def=definition(b),s=b.awakeningState;
+    const lethalReform=b.classId==='phoenix'&&kind==='reform'&&!b.state.revived&&b.alive&&d.status==='active'&&a.tick<d.endsAt&&domainContains(a.domain,b,b);
+    if(!d.signatureAvailable||d.signatureUsed||def?.special==='hero'||!has(b,kind)||!domainSourceAllowed(a,b)&&!lethalReform)return false;
+    if(b.classId==='seed'&&(kind!=='seed'||!oldestDomainSeed(a,b)||a.tick+24>=d.endsAt))return false;
+    if(b.classId==='captor'&&(b.state.held?.length??0)<2||b.classId==='star'&&!b.charge||b.classId==='titan'&&!b.state.large||b.classId==='phoenix'&&kind!=='reform'||b.classId==='rewind'&&kind!=='rewind')return false;
+    if(b.classId==='berserk'&&b.hp/b.maxHp>.4&&b.rage<60||b.classId==='thorn'&&!a.balls.some(t=>[...t.dots.values()].some(dot=>dot.owner===b&&dot.kind==='poison'&&dot.stacks>=2)))return false;
+    const saved={root:s.root,startTick:s.startTick,activeUntil:s.activeUntil};begin(a,b,kind,c,detail);Object.assign(s,saved);b.awakeningUntil=s.activeUntil;d.signatureUsed=true;d.signatureRunning=true;d.signatureAvailable=false;return true;
+  }
   const s=b.awakeningState,d=definition(b);if(d?.special==='hero'||hasHeroLedger(a,detail))return false;if(!s||!d||!awakeningFor(b)||!b.alive||(b.hp<=0&&!(b.classId==='phoenix'&&kind==='reform')))return false;
   // Reformation and rewind augment the existing once-only action, never heal
   // or resurrect independently. Their valid action is itself the prerequisite.
@@ -76,9 +92,10 @@ export function awakeningAction(a,b,kind,c,detail={}){
   if(b.classId==='thorn'&&!a.balls.some(t=>[...t.dots.values()].some(dot=>dot.owner===b&&dot.kind==='poison'&&dot.stacks>=2)))return false;
   begin(a,b,kind,c,detail);return true;
 }
-export function awakeningScale(b,key){return b.awakeningState?.status==='active'&&!(b.classId==='tide'&&b.awakeningState.primaryResolved)&&Object.hasOwn(b.awakeningState.modifiers,key)?b.awakeningState.modifiers[key]:null;}
+export function awakeningScale(b,key){if(b.domainState&&(!b.domainState.signatureRunning||!b.domainState.owned))return null;return b.awakeningState?.status==='active'&&!(b.classId==='tide'&&b.awakeningState.primaryResolved)&&Object.hasOwn(b.awakeningState.modifiers,key)?b.awakeningState.modifiers[key]:null;}
 export function awakeningTick(a,b,c){
   const s=b.awakeningState;if(!s)return;
+  if(b.domainState&&!b.domainState.signatureRunning)return;
   if(!b.alive||b.hp<=0){
     awakeningSignal(a,b,'death',{},c);return;
   }
@@ -86,8 +103,9 @@ export function awakeningTick(a,b,c){
   if(s.status==='ready'&&a.tick>s.deadline){s.status='cancelled';s.ready=false;s.reason='준비 후 유효 행동 없음';event(a,b,'awakening-end',c,{reason:'ready-expired'});}
   if(s.status!=='active')return;
   for(const q of s.queue.filter(q=>q.at<=a.tick)){
+    if(b.domainState&&!domainSourceAllowed(a,b))continue;
     if(q.kind==='dash-warning')event(a,b,'awakening-path',c,{angle:q.angle,r:Math.min(425,b.cl.dashSpeed??390)*Math.min(30,b.cl.dashTicks??25)/60,duration:18,rootAttackId:s.root});
-    if(q.kind==='dash'){b.aim=q.angle;b.vx=Math.cos(q.angle)*Math.min(425,b.cl.dashSpeed??390);b.vy=Math.sin(q.angle)*Math.min(425,b.cl.dashSpeed??390);b.dashUntil=a.tick+Math.min(30,b.cl.dashTicks??25);event(a,b,'awakening-dash',c,{angle:q.angle,duration:b.dashUntil-a.tick,rootAttackId:s.root});}
+    if(q.kind==='dash'){b.aim=q.angle;b.vx=Math.cos(q.angle)*Math.min(425,b.cl.dashSpeed??390);b.vy=Math.sin(q.angle)*Math.min(425,b.cl.dashSpeed??390);assignDomainBodyValue(a,b,'ball','dashUntil',Math.min(a.tick+Math.min(30,b.cl.dashTicks??25),b.domainState?b.domainState.endsAt-1:Infinity));event(a,b,'awakening-dash',c,{angle:q.angle,duration:b.dashUntil-a.tick,rootAttackId:s.root});}
     if(q.kind==='frost-shatter')for(const t of c.nearby(a,q,q.range,b,4))if(t.slowUntil>=a.tick)strike(a,b,t,'mythic-frost-shatter',.28,c,{push:45});
     if(q.kind==='beat'){event(a,b,'awakening-beat',c,{x:q.x,y:q.y,beat:q.index,r:b.cl.range??95,rootAttackId:s.root});for(const t of c.nearby(a,q,b.cl.range??95,b,3))strike(a,b,t,'mythic-beat',.18,c,{push:q.index===3?75:0});}
     if(q.kind==='chain-break'){const t=a.index.get(q.targetId);if(t?.alive&&Math.hypot(t.x-b.x,t.y-b.y)<140)strike(a,b,t,'mythic-chain-break',.25,c,{push:155});b.tether=null;}
@@ -106,9 +124,12 @@ export function awakeningTick(a,b,c){
   }
 }
 export function awakeningObject(a,b,kind,props,c){
+  const ordinary={...props};
+  if(b.domainState&&b.classId==='seed')return props; // Lv20 reuses the oldest existing seed.
+  if(b.domainState&&!b.domainState.signatureRunning&&!b.domainState.signatureAvailable)return props;
   if(definition(b)?.special==='hero'||hasHeroLedger(a,props))return props;
   awakeningAction(a,b,kind,c,props);
-  if(!active(a,b)||!has(b,kind))return props;
+  if(!active(a,b)||!has(b,kind)||b.domainState&&!domainSourceAllowed(a,b,props.x==null?b:props))return props;
   const s=b.awakeningState,d=definition(b);s.objectCount++;
   const limit=['prism','reactor','storm'].includes(b.classId)?3:['captor','star'].includes(b.classId)?2:1;
   if(s.objectCount>limit)return props;
@@ -116,7 +137,7 @@ export function awakeningObject(a,b,kind,props,c){
   // multiply an evolved projectile radius by the mythic radius again.
   const base=props._baseAwakening;
   if(base)for(const key of ['x','y','r','vx','vy','expires','x2','y2','hp','maxHp'])if(base[key]!=null)props[key]=base[key];
-  props.awakeningId=d.id;props.awakeningRoot=s.root;
+  props.awakeningId=d.id;props.awakeningRoot=s.root;if(b.domainState){props.budgetIds=[s.root];props.domainBase=ordinary;}
   const speed=factor=>{props.vx*=factor;props.vy*=factor;};
   switch(d.special){
     case 'deepcannon':props.r*=1.35;recoil(b,90);break;
@@ -130,7 +151,7 @@ export function awakeningObject(a,b,kind,props,c){
       // Evolution can reuse an existing familiar before this hook. Apply the
       // final mythic shape to that same object, not discarded spawn props.
       const familiar=props.upgradedExistingId&&a.objects.find(o=>o.id===props.upgradedExistingId&&o.owner===b&&o.kind==='familiar');
-      if(familiar)Object.assign(familiar,{r:10,fireIntervalScale:1,greaterUntil:s.activeUntil,awakeningId:d.id,awakeningRoot:s.root,upgradeUntil:null,expires:Math.min(familiar.expires,s.activeUntil)});
+      if(familiar){const ordinary=rememberExistingDomainObject(familiar);Object.assign(familiar,{r:10,fireIntervalScale:1,greaterUntil:s.activeUntil,awakeningId:d.id,awakeningRoot:s.root,upgradeUntil:null,expires:Math.min(familiar.expires,s.activeUntil)});if(b.domainState)trackDomainObjectUpgrade(familiar,ordinary);}
       break;
     }
     case 'constellation-return':props.r*=1.2;props.push=85;props.reflected=1;recoil(b,35);break;
@@ -149,17 +170,21 @@ export function awakeningObject(a,b,kind,props,c){
     case 'mirror-guard':props.hp=Math.min(42,(props.hp??24)*1.4);props.maxHp=props.hp;props.r=Math.min(14,props.r*1.1);break;
     case 'web-bloom':{const nodes=a.objects.filter(o=>o.owner===b&&o.kind==='mycelium').slice(0,3);nodes.forEach((o,i)=>schedule(b,a.tick+12+i*8,'web-bloom',{x:o.x,y:o.y}));break;}
   }
+  if(b.domainState)trackDomainObjectUpgrade(props,ordinary,kind);
   event(a,b,'awakening-shape',c,{rootAttackId:s.root,action:kind,r:props.r,x2:props.x2,y2:props.y2,hp:props.hp,expires:props.expires});
   return props;
 }
 export function awakeningHit(a,h,c){
+  if(h.domainId)return;
   const b=h.source;if(!b||definition(b)?.special==='hero'||hasHeroLedger(a,h))return;
+  if(b.domainState&&b.classId==='seed'&&!h.awakeningId&&!h.projectile?.awakeningId)return;
+  if(b.domainState&&(!b.domainState.signatureRunning&&!b.domainState.signatureAvailable||!domainSourceAllowed(a,b)||!domainSourceAllowed(a,b,h.target)))return;
   awakeningAction(a,b,h.kind,c,{target:h.target});
   const s=b.awakeningState,d=definition(b),marked=h.awakeningId||h.projectile?.awakeningId;
   if(!s||(!active(a,b)&&!marked)||(!has(b,h.kind)&&!marked))return;
   if(s.primaryResolved&&singleHit.has(b.classId)&&!marked)return;
   if(h.kind==='pressure'||!h.target?.alive)return;
-  h.awakeningId=d.id;h.awakeningRoot=s.root;
+  h.awakeningId=d.id;h.awakeningRoot=s.root;if(b.domainState)h.heroBudgetIds=[s.root];
   if(d.modifiers.push&&h._basePush!=null)h.push=h._basePush*d.modifiers.push;
   if(h.projectile?.mythicOneTarget){const key=`projectile/${h.projectile.awakeningRoot??s.root}/${h.target.id}`;if(s.seen.includes(key)){h.cancelled=true;return;}s.seen.push(key);}
   if(s.seen.length>64)s.seen.splice(0,s.seen.length-64);
@@ -172,7 +197,7 @@ export function awakeningHit(a,h,c){
     case 'history-echo':h.push=70;h.power*=1.12;break;
     case 'giant-punch':if(!s.consumed){recoil(b,90);s.consumed=true;}break;
     case 'radiant-beam':if(!s.consumed){recoil(b,120);s.consumed=true;}break;
-    case 'exit-cross':if(!s.consumed){schedule(b,a.tick+8,'exit-cross',{x:b.x,y:b.y});s.consumed=true;}break;
+    case 'exit-cross':if(!s.consumed){if(!b.domainState)schedule(b,a.tick+8,'exit-cross',{x:b.x,y:b.y});s.consumed=true;}break;
     case 'chain-break':if(!s.consumed){schedule(b,a.tick+26,'chain-break',{targetId:h.target.id});s.consumed=true;}break;
     case 'resolve':if(!s.consumed&&['body','ragebody'].includes(h.kind)){h.push=190;s.consumed=true;b.rage=0;b.rageUntil=a.tick+1;}break;
     case 'crescent-swing':h.push=Math.max(h.push??0,190);break;
@@ -188,6 +213,7 @@ export function awakeningHit(a,h,c){
 // Reserve the same root budget before side effects/impulse. The later actual
 // amount can be smaller from simultaneous overkill; it can never exceed it.
 export function awakeningRemainingDamage(a,h,value){
+  if(h.domainFallback)return value;
   // A genuine inherited hero ledger already reserves body + part damage in heroDamageBudget.
   // The reflector's unrelated personal awakening must neither cap nor pay for this attack.
   if(hasHeroLedger(a,h))return value;
@@ -197,12 +223,14 @@ export function awakeningRemainingDamage(a,h,value){
   return Math.max(0,Math.min(value,cap-used));
 }
 export function awakeningDamageBudget(a,h,value){
+  if(h.domainFallback)return value;
   if(hasHeroLedger(a,h))return value;
   const permitted=awakeningRemainingDamage(a,h,value),s=h.source?.awakeningState;
   if(s?.used&&(h.awakeningId||h.projectile?.awakeningId)&&permitted>0)s.budgetDamage[h.target.id]=(s.budgetDamage[h.target.id]??0)+permitted;
   return permitted;
 }
 export function awakeningAfterHit(a,h,amount,c){
+  if(h.domainFallback)return;
   const b=h.source,s=b?.awakeningState;if(!s||!h.awakeningId||amount<=0)return;
   // Reflection keeps damage ownership, but cannot relabel someone else's hero awakening as the reflector's own.
   if(hasHeroLedger(a,h)&&!hasHeroLedger(a,h,b.id))return;
@@ -213,6 +241,7 @@ export function awakeningAfterHit(a,h,amount,c){
   if(b.classId==='vampire'&&!s.consumed&&['body','ragebody'].includes(h.kind)&&b.hp>0){s.consumed=true;const healing=Math.min(amount*.22,b.maxHp*.025,b.maxHp-b.hp);if(healing>0){a.healing??=[];a.healing.push({ball:b,amount:healing,kind:'mythic-lifesteal'});}}
 }
 export function awakeningSnapshot(a,b){
-  const s=b.awakeningState;if(!s||s.status==='locked')return {id:null,name:'',status:'locked',ready:false,used:false,activeUntil:-1,reason:s?.reason??'합법 T1 폼 필요'};
+  if(b.domainState){const d=b.domainState,s=b.awakeningState;return {id:s.id,domainId:d.id,name:s.name,status:d.status,ready:d.status==='warning',used:s.used,grade:d.grade,gauge:Math.min(1,(a.tick+d.bonus)/960),startedAt:d.startTick,activeUntil:d.endsAt,endsAt:d.endsAt,remainingTicks:d.status==='active'?Math.max(0,d.endsAt-a.tick):0,triggerCount:s.triggerCount,reason:s.reason,actionCount:d.actions,signatureActionCount:s.actionCount,applied:Math.round(s.applied*10)/10,healing:d.healing,control:d.control,signatureUsed:d.signatureUsed};}
+  const s=b.awakeningState;if(!s||s.status==='locked')return {id:null,name:'',status:'locked',ready:false,used:false,activeUntil:-1,reason:s?.reason??'합법 Lv.20 폼 필요'};
   return {id:s.id,name:s.name,status:s.status,ready:s.ready,used:s.used,activeUntil:s.activeUntil,recoveryUntil:s.recoveryUntil,triggerCount:s.triggerCount,reason:s.reason,actionCount:s.actionCount,applied:Math.round(s.applied*10)/10,healing:Math.round(s.healing*10)/10};
 }

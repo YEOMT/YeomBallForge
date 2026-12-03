@@ -1,3 +1,4 @@
+import {commandFields} from './commands-v24.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
@@ -10,13 +11,14 @@ import {parseBank} from '../apps/server/quiz.js';
 import {getBallChoices} from '../packages/content/balls.js';
 import {PACK_LIST,validatePack} from '../packages/content/packs.js';
 import {BALL_CATALOG} from '../packages/content/balls.js';
+import {unpackFrame} from '../apps/server/replay-record.js';
 import {HIDDEN_CLASSES} from '../packages/content/economy.js';
 
 function setup(count=2,bank) {
   const room=new Room('210021',0);if(bank)room.bank=parseBank(bank);
   const students=Array.from({length:count},(_,i)=>room.add(`학생${i}`));room.startQuiz(0);
   let serial=0;
-  const op=(p,type,fields={},at=room.ranking.lastAt,id='op'+(++serial))=>{room.tick(at);return room.dispatch(p,{type,commandId:id,runId:room.runId,...fields},at);};
+  const op=(p,type,fields={},at=room.ranking.lastAt,id='op'+(++serial))=>{room.tick(at);return room.dispatch(p,{type,commandId:id,runId:room.runId,...commandFields(p,type,fields)},at);};
   return {room,students,op};
 }
 function answer(f,p,at,id) {const q=p.rankingQuestion;return f.op(p,'answer',{questionId:q.id,attemptId:q.attemptId,answerId:q.correctAnswer.id},at,id);}
@@ -52,23 +54,23 @@ test('one-question bank offers timed review and pause freezes quiz cooldown and 
   f.op(f.room.teacher,'resumeGame',{},100000);f.room.tick(188999);assert.equal(p.rankingQuestion,null);
   f.room.tick(189000);assert.ok(p.rankingQuestion);assert.equal(p.inventory.tickets,12);
 });
-test('forge receipt is immutable across duplicate clicks, choices require result acknowledgement and 300ms',()=>{
+test('forge receipt is immutable across duplicate clicks, choices require result acknowledgement and 600ms',()=>{
   const f=setup(),[p]=f.students;
   const receipt=f.op(p,'enhance',{slotId:0,protect:false},0,'hammer');
   assert.equal(p.inventory.tickets,9);assert.equal(receipt.acknowledged,false);
   assert.deepEqual(f.op(p,'enhance',{slotId:1,protect:false},0,'hammer'),receipt);assert.equal(p.inventory.tickets,9);
   assert.throws(()=>f.op(p,'enhance',{slotId:0},10),/확인/);
-  assert.throws(()=>f.op(p,'ackForge',{slotId:0,resultId:receipt.resultId},299),/확인/);
-  f.op(p,'ackForge',{slotId:0,resultId:receipt.resultId},300);
+  assert.throws(()=>f.op(p,'ackForge',{slotId:0,resultId:receipt.resultId},599),/확인/);
+  f.op(p,'ackForge',{slotId:0,resultId:receipt.resultId},600);
   assert.equal(p.inventory.slots[0].lastForge.acknowledged,true);
-  assert.deepEqual(f.op(p,'enhance',{slotId:0},300,'hammer'),receipt);
-  assert.equal(f.room.state(p,300).me.pendingForge.resultId,receipt.resultId);
+  assert.deepEqual(f.op(p,'enhance',{slotId:0},600,'hammer'),receipt);
+  assert.equal(f.room.state(p,600).me.pendingForge.resultId,receipt.resultId);
 });
 test('protected insufficient request is atomic and cannot borrow another concurrent slot wallet',()=>{
   const f=setup(),[p]=f.students;f.op(p,'createBall',{slotId:1});
-  p.inventory.slots[0].level=18;finalizeBuild(p.inventory.slots[0]);p.inventory.tickets=6;
+  p.inventory.slots[0].level=18;finalizeBuild(p.inventory.slots[0]);p.inventory.tickets=5;
   const before=structuredClone(p.inventory);
-  assert.throws(()=>f.op(p,'enhance',{slotId:0,protect:true,buyMissing:true}),/부족/);assert.deepEqual(p.inventory,before);
+  assert.throws(()=>f.op(p,'enhance',{slotId:0,protect:true}),/부족/);assert.deepEqual(p.inventory,before);
   p.inventory.tickets=1;f.op(p,'enhance',{slotId:1,protect:false});
   assert.equal(p.inventory.tickets,0);assert.throws(()=>f.op(p,'enhance',{slotId:0,protect:false}),/부족/);
 });
@@ -101,7 +103,7 @@ test('15 simultaneous duels are private, Top10 exposes no wallets and each stude
 test('DRAINING rejects new rewards/matching/forge, permits only approved choices and finishes within logical 45s',()=>{
   const f=setup(2),[a,b]=f.students;
   a.inventory.slots[0].level=2;a.inventory.slots[0].pendingChoice=true;
-  a.inventory.slots[0].lastForge={resultId:'approved',commandId:'already',createdAt:0,acknowledged:false};
+  a.inventory.slots[0].lastForge={resultId:'approved',commandId:'already',createdAt:0,readyAt:300,acknowledged:false};
   f.op(f.room.teacher,'endSession',{},500);
   assert.equal(f.room.phase,'DRAINING');assert.throws(()=>f.op(b,'queue',{slotId:0},501));
   assert.throws(()=>f.op(b,'answer',{},502));assert.throws(()=>f.op(b,'enhance',{slotId:0},503));
@@ -117,8 +119,8 @@ test('recorded replay preserves authoritative final frame and recent three share
   for(let n=0;n<4;n++) {f.op(a,'queue',{slotId:0});f.op(b,'queue',{slotId:0});const id=a.currentMatch;matchIds.push(id);finish(f);}
   assert.equal(a.recentMatches.length,3);assert.equal(b.recentMatches.length,3);
   const replay=f.op(a,'replay',{matchId:a.recentMatches[0]}),wallet=a.inventory.tickets,rating=a.rating;
-  assert.equal(replay.frames.at(-1).done,true);assert.equal(replay.finalHash,replay.summary.finalHash);
-  assert.equal(replay.snapshot.rulesetVersion,'2.3.0');assert.ok(replay.frames.length>2);assert.ok(replay.events.length>0);
+  assert.equal(unpackFrame(replay.frames.at(-1)).done,true);assert.equal(replay.finalHash,replay.summary.finalHash);
+  assert.equal(replay.snapshot.rulesetVersion,'2.4.0');assert.ok(replay.frames.length>2);assert.ok(replay.events.length>0);
   assert.throws(()=>f.op(c,'replay',{matchId:a.recentMatches[0]}),/최근/);
   assert.throws(()=>f.op(a,'replay',{matchId:matchIds[0]}),/최근/);
   f.op(a,'replay',{matchId:a.recentMatches[0]});assert.equal(a.rating,rating);assert.equal(a.inventory.tickets,wallet);
@@ -134,9 +136,9 @@ test('DRAINING rejects completed trait edits but allows each pending approved se
   ready.lastForge={resultId:'ready',commandId:'old-ready',createdAt:0,acknowledged:true};
   f.op(a,'chooseTrait',{slotId:0,resultId:'ready',traitId:'stability'},400);
   f.op(a,'createBall',{slotId:1},400);
-  Object.assign(a.inventory.slots[1],{level:2,pendingChoice:true,lastForge:{resultId:'keep-draining',createdAt:0,acknowledged:false}});
+  Object.assign(a.inventory.slots[1],{level:2,pendingChoice:true,lastForge:{resultId:'keep-draining',createdAt:0,readyAt:300,acknowledged:false}});
   Object.assign(b.inventory.slots[0],{level:10,pendingChoice:true,awakeningRolled:true,hiddenOffer:HIDDEN_CLASSES[0],hiddenDecision:null,
-    lastForge:{resultId:'pending-t10',commandId:'old-pending',createdAt:0,acknowledged:false}});
+    lastForge:{resultId:'pending-t10',commandId:'old-pending',createdAt:0,readyAt:300,acknowledged:false}});
   f.op(f.room.teacher,'endSession',{},500);
   const before=structuredClone(a.inventory);
   assert.throws(()=>f.op(a,'chooseTrait',{slotId:0,resultId:'ready',traitId:'impact_rhythm'},501),/남은 선택/);
@@ -151,7 +153,7 @@ test('DRAINING rejects completed trait edits but allows each pending approved se
   assert.equal(b.inventory.slots[0].pendingTrait,true);
   f.op(b,'chooseTrait',{...fields,traitId:'stability'},514,'drain-trait');
   const completed=structuredClone(b.inventory);
-  assert.deepEqual(f.op(b,'chooseTrait',{...fields,traitId:'stability'},515,'drain-trait'),{resultId:'pending-t10',ready:true,walletAfter:{tickets:10,shields:0}});
+  assert.deepEqual(f.op(b,'chooseTrait',{...fields,traitId:'stability'},515,'drain-trait'),{resultId:'pending-t10',ready:true,walletAfter:{tickets:10}});
   assert.throws(()=>f.op(b,'chooseTrait',{...fields,traitId:'long_reach'},516),/남은 선택/);
   assert.deepEqual(b.inventory,completed);assert.equal(f.room.phase,'DRAINING');
 });
@@ -172,7 +174,7 @@ test('record capacity bounds memory without fake replay, extra Elo or dropping r
   f.op(a,'queue',{slotId:0});f.op(b,'queue',{slotId:0});assert.equal(f.room.ranking.active.size,0);
   assert.match(f.room.state(a,0).room.ranking.queueNotice,/기록 메모리/);
   f.room.ranking.recordBytes=0;f.room.ranking.matchWaiting();const match=[...f.room.ranking.active.values()][0];
-  match.rawBytes=RANKING_RULES.maxRecordBytes-1;f.room.tick(100);
+  match.storageBytes=RANKING_RULES.maxRecordBytes-1;f.room.tick(100);
   assert.equal(f.room.ranking.active.size,0);assert.equal(a.rating,1000);assert.equal(b.rating,1000);
   const replay=f.op(a,'replay',{matchId:a.recentMatches[0]},100);assert.equal(replay.summary.status,'void');assert.match(replay.unavailableReason,/기록 상한/);
   assert.equal(a.achievements.matches,0);
@@ -183,10 +185,10 @@ test('real ranking WebSockets restore teacher/student identity, receipt, wallet 
   const hostIdentity=await host.send('create',{password:'ranking-test'});await host.until(p=>p.state);
   const aIdentity=await a.send('join',{code:hostIdentity.code,name:'가'});await a.until(p=>p.state);await b.send('join',{code:hostIdentity.code,name:'나'});await b.until(p=>p.state);
   await host.send('start');await a.until(p=>p.state.room.phase==='ACTIVE');assert.equal(a.state.me.inventory.tickets,10);
-  const result=await a.send('enhance',{slotId:0,protect:false},'same-hammer');
+  const result=await a.send('enhance',commandFields(a,'enhance',{slotId:0,protect:false}),'same-hammer');
   const old=a.ws,closed=once(old,'close');a=await TestPeer.connect(url);await a.send('resume',aIdentity);await a.until(p=>p.state?.me.pendingForge?.resultId===result.resultId);assert.equal((await closed)[0],4001);
   assert.equal(a.state.me.inventory.tickets,9);await a.send('enhance',{slotId:0,protect:false},'same-hammer');
-  await new Promise(r=>setTimeout(r,310));await a.send('ackForge',{slotId:0,resultId:result.resultId});await a.send('queue',{slotId:0});await b.send('queue',{slotId:0});
+  await new Promise(r=>setTimeout(r,620));await a.send('ackForge',{slotId:0,resultId:result.resultId});await a.until(p=>p.state.me.inventory.slots[0].lastForge?.acknowledged);await b.until(p=>p.state.room.phase==='ACTIVE');await a.send('queue',commandFields(a,'queue',{slotId:0}));await b.send('queue',commandFields(b,'queue',{slotId:0}));
   await a.until(p=>p.lastFrame?.arenas?.length===1);await b.until(p=>p.lastFrame?.arenas?.length===1);
   assert.equal(a.lastFrame.arenas[0].id,b.lastFrame.arenas[0].id);assert.equal(a.lastFrame.matches.length,1);
   host.disconnect();host=await TestPeer.connect(url);await host.send('resume',hostIdentity);await host.until(p=>p.state?.me.role==='teacher');assert.equal(host.state.room.ranking.matches.length,1);

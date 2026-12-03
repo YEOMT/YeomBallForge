@@ -1,0 +1,659 @@
+{
+  "status": "MEASURED",
+  "reports": [
+    {
+      "label": "before",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "packages",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 28,
+        "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+      },
+      "radius": 13,
+      "speedCap": 425,
+      "decay": 0.955,
+      "fixture": "Prepared identical unblocked mace contact; no domain, baseline locomotion zero, no further attack during 350ms tail. Distances are simulator units.",
+      "hit": {
+        "start": {
+          "x": 128,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 1,
+          "matchId": "arena",
+          "eventId": "arena:1",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 115,
+          "y": 101.1,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 215,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "wallCharged": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 147.14871339844078,
+            "y": 98.3280794581054,
+            "displacement": 19.22156453346175,
+            "kx": 162.48360810387584,
+            "ky": -14.18683733248317
+          },
+          "12": {
+            "x": 161.67517460215402,
+            "y": 97.05973894967727,
+            "displacement": 33.803291548747204,
+            "kx": 123.26216285384996,
+            "ky": -10.762317959727202
+          },
+          "21": {
+            "x": 177.16331132201245,
+            "y": 95.70743222291243,
+            "displacement": 49.350352767391726,
+            "kx": 81.44419371023208,
+            "ky": -7.111089797462164
+          }
+        },
+        "wallSlams": [],
+        "radius": 13
+      },
+      "control": {
+        "start": {
+          "x": 128,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 1,
+          "matchId": "arena",
+          "eventId": "arena:1",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 115,
+          "y": 101.1,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 215,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "wallCharged": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 128,
+            "y": 100,
+            "displacement": 0,
+            "kx": 0,
+            "ky": 0
+          },
+          "12": {
+            "x": 128,
+            "y": 100,
+            "displacement": 0,
+            "kx": 0,
+            "ky": 0
+          },
+          "21": {
+            "x": 128,
+            "y": 100,
+            "displacement": 0,
+            "kx": 0,
+            "ky": 0
+          }
+        },
+        "wallSlams": [],
+        "radius": 13
+      },
+      "displacement": {
+        "100ms": {
+          "total": 19.22156453346175,
+          "impulseOnly": 19.22156453346175
+        },
+        "200ms": {
+          "total": 33.803291548747204,
+          "impulseOnly": 33.803291548747204
+        },
+        "350ms": {
+          "total": 49.350352767391726,
+          "impulseOnly": 49.350352767391726
+        }
+      },
+      "wall": {
+        "start": {
+          "x": 270,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 1,
+          "matchId": "arena",
+          "eventId": "arena:1",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 257,
+          "y": 101.1,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 215,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "wallCharged": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 272.5429277558476,
+            "y": 98.3280794581054,
+            "displacement": 3.0433205335404865,
+            "kx": -81.24180405193792,
+            "ky": -14.18683733248316
+          },
+          "12": {
+            "x": 265.279697153991,
+            "y": 97.05973894967727,
+            "displacement": 5.561150420739021,
+            "kx": -61.63108142692498,
+            "ky": -10.762317959727191
+          },
+          "21": {
+            "x": 257.5356287940617,
+            "y": 95.70743222291243,
+            "displacement": 13.182817896046117,
+            "kx": -40.72209685511604,
+            "ky": -7.111089797462157
+          }
+        },
+        "wallSlams": [
+          {
+            "seq": 3,
+            "matchId": "arena",
+            "eventId": "arena:3",
+            "rootAttackId": "arena:A:1:mace",
+            "tick": 4,
+            "type": "hit",
+            "kind": "wallslam",
+            "sourceId": "A",
+            "targetId": "B",
+            "source": "A",
+            "target": "B",
+            "x": 264.5,
+            "y": 95.6,
+            "damage": 5.6,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "earth",
+            "reasonTags": [
+              "derived"
+            ],
+            "procDepth": 1,
+            "nx": 1,
+            "ny": 0.3,
+            "attackId": "arena:A:1:mace",
+            "wallCharged": false,
+            "impactKind": "wall",
+            "impactGrade": 1
+          }
+        ],
+        "radius": 13
+      },
+      "stable": {
+        "start": {
+          "x": 128,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 1,
+          "matchId": "arena",
+          "eventId": "arena:1",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 115,
+          "y": 101.1,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 215,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "wallCharged": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 138.8721570027358,
+            "y": 99.05072564149104,
+            "displacement": 10.913520041666658,
+            "kx": 73.98739526536795,
+            "ky": -6.460018666085203
+          },
+          "12": {
+            "x": 144.65006699242673,
+            "y": 98.54624232713067,
+            "displacement": 16.713412046130035,
+            "kx": 39.31993532722242,
+            "ky": -3.4331187799229865
+          },
+          "21": {
+            "x": 148.66449811831032,
+            "y": 98.19573262322899,
+            "displacement": 20.743116044811853,
+            "kx": 15.233348571920885,
+            "ky": -1.3300605565128472
+          }
+        },
+        "wallSlams": [],
+        "radius": 13
+      },
+      "rumble": {
+        "initialOverlaps": 0,
+        "nonfinite": 0,
+        "escaped": 0,
+        "maxObjects": 0,
+        "maxImpulse": 324.3513775066074,
+        "ticks": 2838
+      }
+    },
+    {
+      "label": "after",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "packages",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 42,
+        "sha256": "68c93e02ae1ec74b0d41769456fcad98c140b5ac83f203c20e8c5f308f0e6631"
+      },
+      "radius": 15,
+      "speedCap": 425,
+      "decay": 0.955,
+      "fixture": "Prepared identical unblocked mace contact; no domain, baseline locomotion zero, no further attack during 350ms tail. Distances are simulator units.",
+      "hit": {
+        "start": {
+          "x": 128,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 2,
+          "matchId": "arena",
+          "eventId": "arena:2",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 113.1,
+          "y": 101.3,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 262.3,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "weaponAngle": 0.048,
+          "initialMaxHp": 298.7,
+          "wallContact": false,
+          "wallCharged": false,
+          "wallFullyCharged": false,
+          "reflected": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 151.3614303460977,
+            "y": 97.9602569388886,
+            "displacement": 23.450308730823284,
+            "kx": 198.2300018867285,
+            "ky": -17.307941545629472
+          },
+          "12": {
+            "x": 169.08371301462788,
+            "y": 96.41288151860628,
+            "displacement": 41.240015689471555,
+            "kx": 150.37983868169695,
+            "ky": -13.130027910867192
+          },
+          "21": {
+            "x": 187.97923981285518,
+            "y": 94.76306731195318,
+            "displacement": 60.20743037621791,
+            "kx": 99.36191632648317,
+            "ky": -8.675529552903843
+          }
+        },
+        "wallSlams": [],
+        "radius": 15
+      },
+      "control": {
+        "start": {
+          "x": 128,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 2,
+          "matchId": "arena",
+          "eventId": "arena:2",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 113.1,
+          "y": 101.3,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 262.3,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "weaponAngle": 0.048,
+          "initialMaxHp": 298.7,
+          "wallContact": false,
+          "wallCharged": false,
+          "wallFullyCharged": false,
+          "reflected": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 128,
+            "y": 100,
+            "displacement": 0,
+            "kx": 0,
+            "ky": 0
+          },
+          "12": {
+            "x": 128,
+            "y": 100,
+            "displacement": 0,
+            "kx": 0,
+            "ky": 0
+          },
+          "21": {
+            "x": 128,
+            "y": 100,
+            "displacement": 0,
+            "kx": 0,
+            "ky": 0
+          }
+        },
+        "wallSlams": [],
+        "radius": 15
+      },
+      "displacement": {
+        "100ms": {
+          "total": 23.450308730823284,
+          "impulseOnly": 23.450308730823284
+        },
+        "200ms": {
+          "total": 41.240015689471555,
+          "impulseOnly": 41.240015689471555
+        },
+        "350ms": {
+          "total": 60.20743037621791,
+          "impulseOnly": 60.20743037621791
+        }
+      },
+      "wall": {
+        "start": {
+          "x": 270,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 2,
+          "matchId": "arena",
+          "eventId": "arena:2",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 255.1,
+          "y": 101.3,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 262.3,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "weaponAngle": 0.048,
+          "initialMaxHp": 298.7,
+          "wallContact": false,
+          "wallCharged": false,
+          "wallFullyCharged": false,
+          "reflected": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 267.57639285837143,
+            "y": 97.9602569388886,
+            "displacement": 3.1677157909612204,
+            "kx": -99.11500094336425,
+            "ky": -17.307941545629454
+          },
+          "12": {
+            "x": 258.71525152410635,
+            "y": 96.41288151860628,
+            "displacement": 11.841155651529137,
+            "kx": -75.18991934084848,
+            "ky": -13.130027910867176
+          },
+          "21": {
+            "x": 249.26748812499267,
+            "y": 94.76306731195318,
+            "displacement": 21.38369735631454,
+            "kx": -49.680958163241584,
+            "ky": -8.675529552903836
+          }
+        },
+        "wallSlams": [
+          {
+            "seq": 4,
+            "matchId": "arena",
+            "eventId": "arena:4",
+            "rootAttackId": "arena:A:1:mace",
+            "tick": 3,
+            "type": "hit",
+            "kind": "wallslam",
+            "sourceId": "A",
+            "targetId": "B",
+            "source": "A",
+            "target": "B",
+            "x": 290,
+            "y": 99.3,
+            "damage": 5.6,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "earth",
+            "reasonTags": [
+              "derived"
+            ],
+            "procDepth": 1,
+            "nx": 1,
+            "ny": 0,
+            "attackId": "arena:A:1:mace",
+            "initialMaxHp": 298.7,
+            "wallContact": true,
+            "impactOriginTick": 1,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "impactKind": "wall",
+            "impactGrade": 1
+          }
+        ],
+        "radius": 15
+      },
+      "stable": {
+        "start": {
+          "x": 128,
+          "y": 100,
+          "tick": 1
+        },
+        "impact": {
+          "seq": 2,
+          "matchId": "arena",
+          "eventId": "arena:2",
+          "rootAttackId": "arena:A:1:mace",
+          "tick": 1,
+          "type": "hit",
+          "kind": "mace",
+          "sourceId": "A",
+          "targetId": "B",
+          "source": "A",
+          "target": "B",
+          "x": 113.1,
+          "y": 101.3,
+          "damage": 20.7,
+          "blocked": 0,
+          "impulse": 262.3,
+          "element": "earth",
+          "reasonTags": [
+            "direct"
+          ],
+          "procDepth": 0,
+          "nx": 1,
+          "ny": -0.1,
+          "attackId": "arena:A:1:mace",
+          "weaponAngle": 0.048,
+          "initialMaxHp": 298.7,
+          "wallContact": false,
+          "wallCharged": false,
+          "wallFullyCharged": false,
+          "reflected": false,
+          "impactKind": "heavy",
+          "impactGrade": 3
+        },
+        "points": {
+          "6": {
+            "x": 141.2640315433377,
+            "y": 98.84188528261905,
+            "displacement": 13.314494450833335,
+            "kx": 90.26462222374893,
+            "ky": -7.881222772623947
+          },
+          "12": {
+            "x": 148.31308173076064,
+            "y": 98.2264156390994,
+            "displacement": 20.390362696278675,
+            "kx": 47.970321099211375,
+            "ky": -4.188404911506044
+          },
+          "21": {
+            "x": 153.2106877043386,
+            "y": 97.79879380033934,
+            "displacement": 25.306601574670466,
+            "kx": 18.584685257743494,
+            "ky": -1.6226738789456738
+          }
+        },
+        "wallSlams": [],
+        "radius": 15
+      },
+      "rumble": {
+        "initialOverlaps": 0,
+        "nonfinite": 0,
+        "escaped": 0,
+        "maxObjects": 0,
+        "maxImpulse": 435.8807566117692,
+        "ticks": 1216
+      }
+    }
+  ],
+  "strong350msChange": 0.21999999999999997,
+  "scope": "Actual shared-engine fixture and natural 30-orb rumble; not human feel/audio evaluation",
+  "humanEvaluation": "NOT RUN"
+}

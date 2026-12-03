@@ -1,0 +1,758 @@
+{
+  "capturedAt": "2026-12-03T09:54:42.726Z",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "e29c747287e70fa140261baa374d1719c5f1c00519365d2117a2959c8630ad36"
+  },
+  "files": [
+    {
+      "file": "apps/server/broadcast.js",
+      "sha256": "07487e13d8e0aaab2d3ad1607345fd98ad1b2b66d07c6d42657b92d0bfcabb40"
+    },
+    {
+      "file": "apps/server/forge-actions.js",
+      "sha256": "112980f414c2922187e9712b0628032433f56aafe266090c775bbf50664b6a2e"
+    },
+    {
+      "file": "apps/server/forge.js",
+      "sha256": "a394d682cd847eb0dc669101bff5b429611325d32303bd7ecacea51c8648fb9b"
+    },
+    {
+      "file": "apps/server/index.js",
+      "sha256": "c0e1b41534431cbd19d3bb705e9e04b9b678259ffd1871b102c45365eee73d50"
+    },
+    {
+      "file": "apps/server/quiz.js",
+      "sha256": "720800900ca9e9799327ddf4c8659dba824446fec7b841bd7b56d536168d6b49"
+    },
+    {
+      "file": "apps/server/ranking.js",
+      "sha256": "79cfd339fe537763f3cff01857684bb4aa9617ad38bb90c31ad5e38a71e2f14f"
+    },
+    {
+      "file": "apps/server/replay-record.js",
+      "sha256": "185e516c2fa7c95f4afa81517d981fd1c8ecb8edaed36ad8bbdc3f874f6b0d67"
+    },
+    {
+      "file": "apps/server/room.js",
+      "sha256": "2e57c5157e98f2d1fb4f8729300b861ed36c67e313afd19d8e730d55a4550e57"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "245737746664af4abe69319c371ff9d660c83d6867a9216584fe734356839b25"
+    },
+    {
+      "file": "package.json",
+      "sha256": "942418652bd30718f670fd8e5042649615c4b9c0377340cdebbe17cd951d0989"
+    },
+    {
+      "file": "packages/content/awakening.js",
+      "sha256": "362195da851cd270ba8fe1cf905fe86bef8f90d2ddf4aa3303d4046020b12b7a"
+    },
+    {
+      "file": "packages/content/balls.js",
+      "sha256": "55e4c40bd0d65235bda662bab8039dadb42c5b8320fed0f4189abbfba64e5f89"
+    },
+    {
+      "file": "packages/content/classes.js",
+      "sha256": "42985bea830b36350748edb97687607473bdefe5523306ab932c6276184d5210"
+    },
+    {
+      "file": "packages/content/domain-descriptions.js",
+      "sha256": "6fe27d25f29c99ddb52ef2d0c142d9dfa9448fe9cd0bcb3fac7c8732fcf8fdca"
+    },
+    {
+      "file": "packages/content/domain-geometry.js",
+      "sha256": "29f56c7aabdd48fc17f4c25a79c7a008f986e818a649102bdac0bfed0bc02051"
+    },
+    {
+      "file": "packages/content/domains.js",
+      "sha256": "a7bad157f8547243c677170cb8e925e7e3242a12b4651be9001d6ac5df68136c"
+    },
+    {
+      "file": "packages/content/economy.js",
+      "sha256": "71c53906cc9976b1bb4169f9147a31413868104412a8d0ba6af90552da5859d2"
+    },
+    {
+      "file": "packages/content/evolution.js",
+      "sha256": "ffef9d266fb0480f54699e9432c8ed81c454a519aa57ab8f150d3937c224857b"
+    },
+    {
+      "file": "packages/content/forge.js",
+      "sha256": "14a0b2f2edd1f8b0f5bb2ad2f742e6c098f0795c60a577f6246e725ece0a2cd5"
+    },
+    {
+      "file": "packages/content/heroes.js",
+      "sha256": "f23b95bc9805ef10e35a5a347ad94b26cffd959803d3d7c334f3325f1f84b149"
+    },
+    {
+      "file": "packages/content/interactions.js",
+      "sha256": "eb4730657512ccf5d536f0b150750fb76b1d4cc875fb459bed09dc33058505fc"
+    },
+    {
+      "file": "packages/content/inventory.js",
+      "sha256": "40da3bf9945a62c209474cb7213ffefb84b3b0539ee0903643e9f28b9241e0e7"
+    },
+    {
+      "file": "packages/content/new-profiles.js",
+      "sha256": "0e38cf2c4d149a6c9f7e718f6b73b0c28dda3df23ddacec2706cf01f6b0be86c"
+    },
+    {
+      "file": "packages/content/packs.js",
+      "sha256": "fbde4637f4e7dff930ad77625ebf641a4259034331508f5b511ee8147ce4c58f"
+    },
+    {
+      "file": "packages/content/practice-loop.js",
+      "sha256": "176c3a195c55571c1f1013f889823075856847caadee69a273d28e9f7fe12719"
+    },
+    {
+      "file": "packages/content/traits.js",
+      "sha256": "d388757f48918e83d7119f7a7cbbfcae3a43cdc9be12d33207c07cee2153b67d"
+    },
+    {
+      "file": "packages/protocol/index.js",
+      "sha256": "0ac4e61de9b65d31b9c888c91a2f34b1f3cbeeff4a211f804cea62c59f52a40b"
+    },
+    {
+      "file": "packages/replay/frame-codec.js",
+      "sha256": "93e0e1aa10fc71ffca911f6583a8a9569f22f736636fa8d055ffe41612b5b450"
+    },
+    {
+      "file": "packages/sim/arena.js",
+      "sha256": "620c2db2caaecd16477642cb2290c0822b020b56541496e6b80419541a583379"
+    },
+    {
+      "file": "packages/sim/awakening.js",
+      "sha256": "d2f2d0e9fd6f6001acf13a7a1cea9ac9089e3a5a4e7615f84199a2cee4ccd7c4"
+    },
+    {
+      "file": "packages/sim/demo.js",
+      "sha256": "733f01773661574d04aee25c64069192dd72b438af780d190807fc3e3e79a412"
+    },
+    {
+      "file": "packages/sim/domain-control.js",
+      "sha256": "6f61ff69a9f8f1ba9d2dda3f43f9d7db1223b39ab4326fb6b551f591c3651414"
+    },
+    {
+      "file": "packages/sim/domain-demo.js",
+      "sha256": "42e660a919016de3f40bbb51c564a2640794940b48fc14747b6483e30623c9ab"
+    },
+    {
+      "file": "packages/sim/domain-finishers.js",
+      "sha256": "7a1ddb67fe3c435776010134a46a6123a7c12f908a22fed778ab4b59a4ba2461"
+    },
+    {
+      "file": "packages/sim/domain-hero-finishers.js",
+      "sha256": "3a0411a6446d9c182b38980ed7d797108cf0b37746ccade58a276f4118f47ad6"
+    },
+    {
+      "file": "packages/sim/domain-hero-kinetics.js",
+      "sha256": "971716b75563b88b78a6e353785b15d3f194fdc876117db2afd525b6bcf3a6d3"
+    },
+    {
+      "file": "packages/sim/domain-hero-parts.js",
+      "sha256": "d427cce60972ea325680bbefa85b2e6975c0fd7364ec8ba7da702795165e023f"
+    },
+    {
+      "file": "packages/sim/domain-legacy-motion.js",
+      "sha256": "ac6ac7de8e9e651fe7483922f34a0f39e05b8d54896d1d9e49717dc7dcf60f30"
+    },
+    {
+      "file": "packages/sim/domain-profile-actions.js",
+      "sha256": "ca4c08ef0c00e6d3ded1e867919dc475e19d8699aa704071af182bfc537402ad"
+    },
+    {
+      "file": "packages/sim/domain-projectiles.js",
+      "sha256": "1c7ba74bb25a003e51b484e958211f9042322aa1f580785819171d73e10b27b0"
+    },
+    {
+      "file": "packages/sim/domain-restoration.js",
+      "sha256": "980da70335100a88f9003434fcdb140f6f2bfe909e7134a2683c5b61c54bd882"
+    },
+    {
+      "file": "packages/sim/domains.js",
+      "sha256": "6994961f210e654c03d3a420d746bab002aa22b8ff76fbef58149ebd40e940f9"
+    },
+    {
+      "file": "packages/sim/evolution.js",
+      "sha256": "3d309722eedc0deb729703d70a654176a914391840d28b5674daf45c6d3aa32e"
+    },
+    {
+      "file": "packages/sim/hero-contracts.js",
+      "sha256": "630087f2b39443986d8c75eb3ebe78ed7df10a559856e6ccb72c6ca43a8b8cdc"
+    },
+    {
+      "file": "packages/sim/heroes.js",
+      "sha256": "7bbb015581b16ea4a3a37dda4bebfebb15669286bfb103afcc137394fd659317"
+    },
+    {
+      "file": "packages/sim/highlights.js",
+      "sha256": "c570c26f047e8d1d078f6ae02a423320acf53700b985862a7e896e8995966887"
+    },
+    {
+      "file": "packages/sim/index.js",
+      "sha256": "6f9ee709c64f4a3609ff5818b9ff1b6c1507b1c5092a21bcb986632dec021f4d"
+    },
+    {
+      "file": "packages/sim/mechanics.js",
+      "sha256": "553763ce73ee18afc7d2f7b94d2f0d71560fd9fbc8b4610a6ca19130151c4225"
+    },
+    {
+      "file": "packages/sim/random.js",
+      "sha256": "fd2ba80a0be0575a5adef0dcc0a3d56eb139825b68939e5047dd8f7fa4451928"
+    },
+    {
+      "file": "packages/sim/replay.js",
+      "sha256": "775df714e9d3375da75aa6d5da4c69540958d3dce430c2f2577fd17fca78b1a9"
+    },
+    {
+      "file": "packages/sim/tactics.js",
+      "sha256": "5c1a145b3e35ed302b87de4946b368d64a3e6bd3d084ab5322f9ee0841dbce9e"
+    },
+    {
+      "file": "public/arena.js",
+      "sha256": "aa92e9ea7630644cd58869962c6e402999f0a2153e18f0ff320c67fcc921167f"
+    },
+    {
+      "file": "public/assets/Barlow-LICENSE.txt",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "file": "public/assets/BarlowCondensed-ExtraBoldItalic.ttf",
+      "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9"
+    },
+    {
+      "file": "public/assets/arena-keyart.jpg",
+      "sha256": "466c267bf9f2d59f6cb7cf680a0aa7c441484e9746e333d07c5894949ee26b14"
+    },
+    {
+      "file": "public/assets/balls/balloon_brawler.svg",
+      "sha256": "b4eb0c16a07095a51aad797f92bd1138493b3f1adf19d6fa842f0e4672747556"
+    },
+    {
+      "file": "public/assets/balls/basic.svg",
+      "sha256": "db320341b152de0163cfe0466064b4e162e94cf25cdc55cbb406739a0092a0f0"
+    },
+    {
+      "file": "public/assets/balls/beam.svg",
+      "sha256": "8d7a18b55dbb5826837444aba46b7b0744481931937304fdc22cbc2f766b5837"
+    },
+    {
+      "file": "public/assets/balls/berserk.svg",
+      "sha256": "cd01fda64c9ec0e59bbae23498a9e08bb0f46bc4aab02257f5609be3faa77588"
+    },
+    {
+      "file": "public/assets/balls/blade.svg",
+      "sha256": "a3306c0fe234cd32dd1205bc8895fb86d27568211a9adfba3023601590ddeee4"
+    },
+    {
+      "file": "public/assets/balls/bolt.svg",
+      "sha256": "62be054ca16d18ac81e30d59442b30813d867e069720cbbef3f4bf2f6d9fefd0"
+    },
+    {
+      "file": "public/assets/balls/bubble_crafter.svg",
+      "sha256": "46e972c0d9d540ad3d2d0c37731324ed26443f01c55c5dbf82eb64cb47028360"
+    },
+    {
+      "file": "public/assets/balls/burrower.svg",
+      "sha256": "c5f99c4f8c7893a9ed9985dec48bf270061d3a5ac2e5806adabc2f4b56e1cb48"
+    },
+    {
+      "file": "public/assets/balls/cannon.svg",
+      "sha256": "0cdf8ffff94246c530f75113d6c2c8c3c4f6e4f68113b93f80ab361fb88df99e"
+    },
+    {
+      "file": "public/assets/balls/captor.svg",
+      "sha256": "51912731188f7273cad07fa0777a5072ec5de2f93e31882683c87a077b573d40"
+    },
+    {
+      "file": "public/assets/balls/cards.svg",
+      "sha256": "b55eeb374c8697d77ea68718d0dbce261ef3a36115da209acaeb2c91ade3953a"
+    },
+    {
+      "file": "public/assets/balls/chain.svg",
+      "sha256": "fcd8033432fc8c50d94b9089d1f7197cd5278bc469757f8bc01bdafad92cc05b"
+    },
+    {
+      "file": "public/assets/balls/chronarch.svg",
+      "sha256": "a927275c83f8de11910b9ad7383422017e43a7899a778b19a5599e2b00b91fc6"
+    },
+    {
+      "file": "public/assets/balls/combo.svg",
+      "sha256": "d48db70969bb1434738fad439ed233028ad6478352cc8f32e7c5b09604daecd4"
+    },
+    {
+      "file": "public/assets/balls/crescent_reaper.svg",
+      "sha256": "c517896976b825e2425de2d53523965c70774d4fd2a66f45d58e1dacf971bdeb"
+    },
+    {
+      "file": "public/assets/balls/crimson.svg",
+      "sha256": "ceaea2ffd0d642f19bd539cbd989abab5003c0611909e8fcc7dc32c79a5ed051"
+    },
+    {
+      "file": "public/assets/balls/crystal.svg",
+      "sha256": "631398de7aacbcf7ab6216391d9c0b8b6c71524aee254bc470f10df6d91506d3"
+    },
+    {
+      "file": "public/assets/balls/cue_master.svg",
+      "sha256": "59576a57ff8b56fc10b0b063e4881257b75886620eb20a9d9999f52b90d8cab7"
+    },
+    {
+      "file": "public/assets/balls/current.svg",
+      "sha256": "92016849160c7a2c22b0f6cc57fc16042fec03d024f50e8394379576ef4541fb"
+    },
+    {
+      "file": "public/assets/balls/curse.svg",
+      "sha256": "42bae904dd021591346932bb5f322dfa53c85263b48c8aaa4870b801970981cb"
+    },
+    {
+      "file": "public/assets/balls/decoy.svg",
+      "sha256": "36a7bab26a192282fca332eee043a3e3d4e512905c6eef2791075c60f11068d9"
+    },
+    {
+      "file": "public/assets/balls/domino_builder.svg",
+      "sha256": "e0f297ac59cb5ac3e7fc50a1b6ab416c0a6834f3d816e66fbb4ceeeb381d1321"
+    },
+    {
+      "file": "public/assets/balls/duel_guard.svg",
+      "sha256": "95611527a92e4a0550bd303935ebbc9fd29e05ddea68b296e3dcf56bac36c186"
+    },
+    {
+      "file": "public/assets/balls/elastic.svg",
+      "sha256": "f165419a4ca2579bb0017317fb0a61f77cbd08c1cf78701194556c2c17fd6f87"
+    },
+    {
+      "file": "public/assets/balls/ember_pact.svg",
+      "sha256": "4e3622186ccd55b5c1c57391db9de1dd8444d8492a4f902f74009e5a57b7aaeb"
+    },
+    {
+      "file": "public/assets/balls/flash_draw.svg",
+      "sha256": "2e43b8c93156a02071f380c68d4bd02cd23ea86271e0d212560ff16d77f1ca50"
+    },
+    {
+      "file": "public/assets/balls/fracture.svg",
+      "sha256": "9b6d442fc480cdee16f2de7eae43e0e0124777440298638b8b345b92ee5d7d90"
+    },
+    {
+      "file": "public/assets/balls/frost.svg",
+      "sha256": "d43e361da4dfce53d895c95d689d1b47b7cd755e1a0d1e1fdcff897d148f9fcc"
+    },
+    {
+      "file": "public/assets/balls/fuse_bomber.svg",
+      "sha256": "b1a84951a934851b0315cd8077c25235e25185bb8b4f0e8d2220fa348816221f"
+    },
+    {
+      "file": "public/assets/balls/gravity.svg",
+      "sha256": "09113918bf9a8f5975a2f15e53beda8dd96d2778b85a8cebce53d0c18deb82bb"
+    },
+    {
+      "file": "public/assets/balls/greatsword.svg",
+      "sha256": "1d196404fbe547f56e56c7751d5f9004342844cc618479ec1eb147baf9c62017"
+    },
+    {
+      "file": "public/assets/balls/gulper.svg",
+      "sha256": "e6761c3f242acea0fa8dfccff1772a8fbdfd513ec8ad108a532e54f9b2a80b72"
+    },
+    {
+      "file": "public/assets/balls/hourglass.svg",
+      "sha256": "4549e6ecb62f584e067234157a52cbdd313edc2c6f32e90180368daff275d5a9"
+    },
+    {
+      "file": "public/assets/balls/iceberg_sculptor.svg",
+      "sha256": "617c10ba191659fec12ce294dba3892c20070bd9b93cde5a7379b0207493933a"
+    },
+    {
+      "file": "public/assets/balls/idol.svg",
+      "sha256": "fa61d3914f353ec7bf1dee8369e0375f98245eaa43bf3ac82a5d77821d56eb8c"
+    },
+    {
+      "file": "public/assets/balls/infinity_adept.svg",
+      "sha256": "23a29943e8123f8b1e5a93acec48cea9e19a94a58d800be91b2effb5023eea87"
+    },
+    {
+      "file": "public/assets/balls/mace.svg",
+      "sha256": "2c42d66856165b3afb411469abe74c896d7d23869c15983fbbda9b5b46870840"
+    },
+    {
+      "file": "public/assets/balls/magnet.svg",
+      "sha256": "6cdc7c38467568e0f432420fc77b95fae82151fd18a8fe829fbf5ed3a9073440"
+    },
+    {
+      "file": "public/assets/balls/magnet_lord.svg",
+      "sha256": "4b66c20df04e5a1e216bd68158f113c9643ccb42ef15a6b0bb8f09363360ec18"
+    },
+    {
+      "file": "public/assets/balls/manifest-v2.2.json",
+      "sha256": "38440be86da3b8918990d3423a72d71a0b6be2471a2319a680f8a94c3e2e6bb2"
+    },
+    {
+      "file": "public/assets/balls/manifest-v2.3.json",
+      "sha256": "b12eeb9bb3096084ed241ea250eb5992126f4013523e179dd09b7d2abed3ca24"
+    },
+    {
+      "file": "public/assets/balls/mason.svg",
+      "sha256": "3feb3d6b87ac4e51a85ebe9f937959f6f62bc1890b23244f441709df5c61d78b"
+    },
+    {
+      "file": "public/assets/balls/mimic.svg",
+      "sha256": "98885ca6004b356be6602b6e3182a58f71f7210641bbfbb26143deaebdc41917"
+    },
+    {
+      "file": "public/assets/balls/morph.svg",
+      "sha256": "67421f190459fddeff2823fcf09431c221be5345df84000a767e44e8e3afaa22"
+    },
+    {
+      "file": "public/assets/balls/mycelium.svg",
+      "sha256": "51558f265938416f34c64f5aaa602c7164315c0ec9aaa1945c63bf59dfe7d698"
+    },
+    {
+      "file": "public/assets/balls/ninja.svg",
+      "sha256": "c880b3f6692a1e4cfb7ca57fcd020055348e7c907ea07457a8a67bdba9041951"
+    },
+    {
+      "file": "public/assets/balls/one_punch.svg",
+      "sha256": "172a895441d1d88dba4803d8b9b58521886f1617127f8cfe2e44386eb60c6791"
+    },
+    {
+      "file": "public/assets/balls/pendulum.svg",
+      "sha256": "1b44071caaf8cb828bbddcd6e8ef936bf94b698d4654ae53554b058a84562c44"
+    },
+    {
+      "file": "public/assets/balls/phoenix.svg",
+      "sha256": "00357b8d97568eabeb7febc72d4a0e1a1b7f8a00fb822d67a7cfc39345ca29e7"
+    },
+    {
+      "file": "public/assets/balls/photon_disc.svg",
+      "sha256": "fb5ef7b8322dd252b0091966d3292150b1f651c8980ccede963ae67e54b7b25b"
+    },
+    {
+      "file": "public/assets/balls/portal.svg",
+      "sha256": "9d816ee6cb039f1419246d2d4603f37672a4fa7a73cf8d63661a35dfb7c443bc"
+    },
+    {
+      "file": "public/assets/balls/prism.svg",
+      "sha256": "e6cabe6eba75fc7423e9cc614b2e4811989133f31226de12e08cce6c53f91802"
+    },
+    {
+      "file": "public/assets/balls/reactor.svg",
+      "sha256": "e663550dfc088334e630aff1943f8b7a4d7aecf97e7442237c95447a6c1a365e"
+    },
+    {
+      "file": "public/assets/balls/returner.svg",
+      "sha256": "67376d3493615fdbed1041498fc4372a4c9cec5d4c7319d2f6499ac048bc923c"
+    },
+    {
+      "file": "public/assets/balls/rewind.svg",
+      "sha256": "c1dc02fc9d83a9f3683f4de5aac5706a9d95f087c8fe3960dad24202959ebfdb"
+    },
+    {
+      "file": "public/assets/balls/ring.svg",
+      "sha256": "dd78615becf4190c3d07a60b149ed459582993b81328c58c18a6f80ddc20654c"
+    },
+    {
+      "file": "public/assets/balls/room_surgeon.svg",
+      "sha256": "8f74659ed8fad4605f36c50b88c863e65836e7b6b00254e506fd50c68f4a85fd"
+    },
+    {
+      "file": "public/assets/balls/sand_regent.svg",
+      "sha256": "eb20bed611026b9b0e9be32a0f16b328b4fafe64533821e53e950f59ece34873"
+    },
+    {
+      "file": "public/assets/balls/saw.svg",
+      "sha256": "2da8e5af56b86555fd6dc38f6e44c6c3684b0c4129ea6389aa9b66e0b346c3b6"
+    },
+    {
+      "file": "public/assets/balls/scrap_mech.svg",
+      "sha256": "76610f0d51e265abecc3e97bb4fa9598a82ecb503f4af0b5200610b81a462f1d"
+    },
+    {
+      "file": "public/assets/balls/seed.svg",
+      "sha256": "946a622b78a12b43153cea28d5cd52c096b821f3ee5d609130011ac8c90def4b"
+    },
+    {
+      "file": "public/assets/balls/sniper.svg",
+      "sha256": "fcbc619606155396349f8810c8cfea68f87a35e7fa6c73e5bb3d35ed495ba313"
+    },
+    {
+      "file": "public/assets/balls/spark_alchemist.svg",
+      "sha256": "7b718b9e7e1fb9f9667eed21ed6e32ce7b8ea6e6ce181df9e6fa4aef788120f5"
+    },
+    {
+      "file": "public/assets/balls/star.svg",
+      "sha256": "679efbafd62cfe010662552c14b1028c118c7db89fb58e1e301fd5314c7d01cf"
+    },
+    {
+      "file": "public/assets/balls/storm.svg",
+      "sha256": "996aab9ba08a97ab0aa3df01126c199f27e69a918d1e87eede42ff577d497afb"
+    },
+    {
+      "file": "public/assets/balls/summoner.svg",
+      "sha256": "54c7b64cf57f7ac409bfee6b69f312ab4eca40f0011da6c756c906fdaf20d296"
+    },
+    {
+      "file": "public/assets/balls/symbiote.svg",
+      "sha256": "07f631645ba602a46faeec39ccd9930ad81c3984fbecdfb020d86e8cf3a1ca12"
+    },
+    {
+      "file": "public/assets/balls/tai_chi.svg",
+      "sha256": "5eef253bff4998398482bdd2a49b1aad9bd05a5b1ed8556b4690511b72f0e19d"
+    },
+    {
+      "file": "public/assets/balls/thermal.svg",
+      "sha256": "376d53fe872e32c6f9dd3dbe48d9a20867d7511746f49a4b3c1ff317cdcb1526"
+    },
+    {
+      "file": "public/assets/balls/thorn.svg",
+      "sha256": "356dff27514ba4d83a8cf8feeabda066def8f46d20ebea5bf81dcdf91c6b17ee"
+    },
+    {
+      "file": "public/assets/balls/thread_puppet.svg",
+      "sha256": "e368774190fee215cca25bfa33c82f616471f36d0a5582746e1c294feb8398a0"
+    },
+    {
+      "file": "public/assets/balls/tide.svg",
+      "sha256": "7dada1d0f2f0e34aa9851e6f72111b53acb53564e9bd3d2baa853aedb886237a"
+    },
+    {
+      "file": "public/assets/balls/titan.svg",
+      "sha256": "e21639a04c79e4813c4f4b9a2fe03d39f2054dafb8489f3569e705a304283ec1"
+    },
+    {
+      "file": "public/assets/balls/trail.svg",
+      "sha256": "4a844e5cc075d4a3213839a023e9fe516dc8ed4185de5e2d4316f83b534fdf9e"
+    },
+    {
+      "file": "public/assets/balls/trickster.svg",
+      "sha256": "2fa4ff29ef15259150144c6e3886b78e74bf28d9490aa7b77b7f1de66c959076"
+    },
+    {
+      "file": "public/assets/balls/trinity.svg",
+      "sha256": "082de5d9f4d2834a8f16724676e86345ad638045f211f5285bdfe1e1a7123aef"
+    },
+    {
+      "file": "public/assets/balls/turret_engineer.svg",
+      "sha256": "4cfb6fdd1e7fbda4df50f2f8d759dd4ebdefe74bf9e7cc340f66181e5f4e13d1"
+    },
+    {
+      "file": "public/assets/balls/vampire.svg",
+      "sha256": "1353041a6bb1b9a0df8ee244ff6b3cd46aed64e8ee4e1cf0b23fa240409d8eca"
+    },
+    {
+      "file": "public/assets/balls/volt_yoyo.svg",
+      "sha256": "a928d6229a1cba7c96aef49b5e458cec019f4188b4e863ce023bd97dcb2be0a5"
+    },
+    {
+      "file": "public/assets/balls/wall_runner.svg",
+      "sha256": "1a0b01bc33fc51e03a4e7a61dedad7d6d8d1103edc51494894b551cb69136baf"
+    },
+    {
+      "file": "public/assets/forge.svg",
+      "sha256": "1e313f2df3073a78a0a502f5855df376eb404aa713e2891a6f44eae739c9b25e"
+    },
+    {
+      "file": "public/assets/ui/lucide-icons.js",
+      "sha256": "2fa5f9f4d299634afb69a5e3ba445f298638f881b594a6b3373c4dd4e415d9d5"
+    },
+    {
+      "file": "public/assets/ui/lucide/LICENSE",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "file": "public/assets/ui/lucide/book-open.svg",
+      "sha256": "9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e"
+    },
+    {
+      "file": "public/assets/ui/lucide/external-link.svg",
+      "sha256": "3891241b8c3bfc3a8a930078f26ffc5a7e9763da6d0162ace2050b28d4c1d1fe"
+    },
+    {
+      "file": "public/assets/ui/lucide/gamepad-2.svg",
+      "sha256": "b0671de7afbebdafc4d655d867d9851947170b906fb187e749410039df867509"
+    },
+    {
+      "file": "public/assets/ui/lucide/git-branch.svg",
+      "sha256": "041f04acc8f92657b849540f0440e2e85d0df0b8da2365611e81b9bebfafc4eb"
+    },
+    {
+      "file": "public/assets/ui/lucide/hammer.svg",
+      "sha256": "db75caf31bd080726be0c2dab09372498b999cbdcf10c756f44636831f9529f5"
+    },
+    {
+      "file": "public/assets/ui/lucide/log-in.svg",
+      "sha256": "80c1d2a429824e86166775e3f81e84bd9e5630ed5da85d209eb87d91ccd3e936"
+    },
+    {
+      "file": "public/assets/ui/lucide/manifest.json",
+      "sha256": "cf320041e0ba36f699cc408a03a372087f9cd15c7f7b9cbd65acad3caa5c651b"
+    },
+    {
+      "file": "public/assets/ui/lucide/monitor.svg",
+      "sha256": "d1a443233345724859de8e4fb48968ba91e885e12ddbd710701548bd91b39428"
+    },
+    {
+      "file": "public/assets/ui/lucide/orbit.svg",
+      "sha256": "e2b8b7d7f82044181860cbc2dab9b7e8d3c4778fbbce9a62f5c4038175f4faf4"
+    },
+    {
+      "file": "public/assets/ui/lucide/plus.svg",
+      "sha256": "7f6af73bf1ff6c4bca3f18351c8d1bdec6749c0c2530c4de5da85d520c21df17"
+    },
+    {
+      "file": "public/assets/ui/lucide/settings.svg",
+      "sha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b"
+    },
+    {
+      "file": "public/assets/ui/lucide/swords.svg",
+      "sha256": "2dcf7d618baa1fbf21064bc99eb754b8b6d589f444781975a6ea0008be4e2e82"
+    },
+    {
+      "file": "public/assets/ui/lucide/trophy.svg",
+      "sha256": "c641553befdb899b2eb01075c0962c73b4b0e0d1835d9d407f5d5d4d70f77d03"
+    },
+    {
+      "file": "public/assets/ui/lucide/users.svg",
+      "sha256": "eeed488a1ec95ba730dd69996536fb65061d6ea273afb2429ae47e65eebf401c"
+    },
+    {
+      "file": "public/assets/ui/lucide/x.svg",
+      "sha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117"
+    },
+    {
+      "file": "public/assets/ui/lucide/zap.svg",
+      "sha256": "4c395891eab4d1e5627c5d414a16db037317cb2f12453de0f3a1130964c6d444"
+    },
+    {
+      "file": "public/ball-ui.js",
+      "sha256": "4b8d06d4160f292926b3005f361ac7073b9f684f3f6a5268d7e995bc46fcd12b"
+    },
+    {
+      "file": "public/broadcast-ui.js",
+      "sha256": "8cc47b8e094e24e4d7bed858266fa176b4ebf928fbd14ff4d85ee3d6c082cdc2"
+    },
+    {
+      "file": "public/classroom-flow.js",
+      "sha256": "689147da8b7370fd937befcaca56e1e3d300774a14c464511e1977264565c58f"
+    },
+    {
+      "file": "public/classroom-v23.css",
+      "sha256": "af6e87d5ba05e242c8cfadb3235ef724023a52194aacfa8493751f4af5117d8a"
+    },
+    {
+      "file": "public/classroom-v24.css",
+      "sha256": "296e691725e8219945c47ac781d6e3cca477c77329eb1ef09c998b9151e1683e"
+    },
+    {
+      "file": "public/combat-feedback.js",
+      "sha256": "3a19bffff080cd9b3a021778be4619896ab6b61b463ec188665b0694599c1fd7"
+    },
+    {
+      "file": "public/combat-hud.js",
+      "sha256": "d84701d8da84222c07b568cc1204bc47b988cb4541675356de6f67b037283565"
+    },
+    {
+      "file": "public/combat-v22.css",
+      "sha256": "c9bed65d4c0d0dba2e4f0c61027049c0986a5fe37c7757c7c5341911cf8c277b"
+    },
+    {
+      "file": "public/config.js",
+      "sha256": "04f7f9c40ce4d3f97a8c5d2c0338bb188cb4bb825ce40bbd470a6ceac5d383a3"
+    },
+    {
+      "file": "public/domain-render.js",
+      "sha256": "8f2f0ae036810c12dc38b82fc0df2d762d857740c040353cebf5ec9c841381c7"
+    },
+    {
+      "file": "public/forge-preview.js",
+      "sha256": "2d003b4bf89154ae327b3673397db6871614567aa045592e8b93cfc1ec102d45"
+    },
+    {
+      "file": "public/forge-view.js",
+      "sha256": "b1ee23f634a46b75bc9df7ac4ac147493b76de8fcacdf0bb5cdff62008be1d83"
+    },
+    {
+      "file": "public/game-audio.js",
+      "sha256": "45c827fa5d01006b98f6556f2d999c0a1d9a35c85a18e80fbadc64746bd9925a"
+    },
+    {
+      "file": "public/hero-render.js",
+      "sha256": "cc501160bb59c30d09160d04e81cc3943410a7282d3f669bfe310a567c411811"
+    },
+    {
+      "file": "public/home.js",
+      "sha256": "fa0d31b054caa79ae5bc7039d0fdca928d9055a5c43e0404778c75895d6a1385"
+    },
+    {
+      "file": "public/icons.js",
+      "sha256": "13fe35943c6335cd361f95c1ff2dea6c2980097e87b8d82ca42323d8a31ca8d2"
+    },
+    {
+      "file": "public/index.html",
+      "sha256": "6b02a0d8540ed7747f56613b66003577979b51a53e70ab78f8f1d474a8ad4874"
+    },
+    {
+      "file": "public/lobby-tour.js",
+      "sha256": "3d139059bba89f3aa6c66e3ab017c0c787e880810ab9eb28a5dfb6e984f2b791"
+    },
+    {
+      "file": "public/orb-materials.js",
+      "sha256": "9484931365d2a3b47f07f25e7998b5f6ed2fbdfb62508fa06fbd3ba2501f2150"
+    },
+    {
+      "file": "public/practice.js",
+      "sha256": "b7aa3abd189cd472f3e3db98793045d956413bbb8a6cccb6c3debd9fa662b9ab"
+    },
+    {
+      "file": "public/presentation.js",
+      "sha256": "9f3410a66d02b660e09a166370cacd4894c912e52337d656be653d15070d516e"
+    },
+    {
+      "file": "public/ranking-view.js",
+      "sha256": "783f869358ad9e9d27edfbeedc4c00d5ea89ee936ffc639234331c8239358b2b"
+    },
+    {
+      "file": "public/ranking.css",
+      "sha256": "d19bbcc18112d773dff0ce006be0816da630c4f09871e276f5729a5b70bf5b4e"
+    },
+    {
+      "file": "public/replay-lab.js",
+      "sha256": "b78bc67f31da4d5b257919db9a51ea65b5d14398a0a9c51bddff0987c193a575"
+    },
+    {
+      "file": "public/sample-quiz.txt",
+      "sha256": "8727ac45fbca83e076b38afd4c557bc47e9d4741e1387c5615f5ef0dc6e2b60d"
+    },
+    {
+      "file": "public/session-battle.js",
+      "sha256": "2f1eb9723e894be3667c2746ce25213132f6edb8649df37bc24a330ef88d9c4d"
+    },
+    {
+      "file": "public/session-network.js",
+      "sha256": "a422dac632d276d196208d80ce89a6a36a4dbe7a67d1b55f6696751cb6ceec6b"
+    },
+    {
+      "file": "public/session-screens.js",
+      "sha256": "719b2757987b4e5ed910da2fabace59cb03e5c7226eb98e943d7c0eef12782b1"
+    },
+    {
+      "file": "public/session.css",
+      "sha256": "535fd273166bff189a8d83424d32001e9e283e60b76a6771483a4b4a6e2b9b5c"
+    },
+    {
+      "file": "public/session.js",
+      "sha256": "4b40910bccf4244b6be023fd30dcc7486371c623539cda3b23f08b7d470c4498"
+    },
+    {
+      "file": "public/style.css",
+      "sha256": "66512995912454351c6015a3f281cc6d8d520a90e201359f3c931ec3cc77c645"
+    }
+  ],
+  "sessionNormalizedSha": "4b40910bccf4244b6be023fd30dcc7486371c623539cda3b23f08b7d470c4498"
+}

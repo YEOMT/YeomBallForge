@@ -1,0 +1,5115 @@
+{
+  "startedAt": "2026-12-03T10:14:49.905Z",
+  "scope": "Local production dist served at /YeomBallForge/. Exact copied-source freshness, subpath imports, offline practice, 78 portraits and 77 domains at Lv18/19/20. This is not a GitHub Pages deployment, WSS connection or performance test.",
+  "smoke": false,
+  "checks": [
+    "Offline quiz practice at actual /YeomBallForge/ subpath, no WSS configured or attempted",
+    "All 77 domain definitions × 3 grades have legal forms and text",
+    "309 complete actual demo dialogs / canvas paths; every checked domain activated through engine",
+    "Three corrected Lv20 profiles visibly match current descriptions in actual codex cards and demo status at PC/mobile widths; all12 metadata replacements present"
+  ],
+  "errors": [],
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "distBefore": {
+    "files": 176,
+    "bytes": 1500126,
+    "sha256": "fb8a567967632874643e84dfe5b48219c6b231a1fb7fd540c6f35239efcee701",
+    "algorithm": "SHA-256 of sorted relative paths, sizes and SHA-256 content hashes",
+    "manifest": [
+      {
+        "path": ".nojekyll",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "arena.js",
+        "bytes": 29335,
+        "sha256": "aa92e9ea7630644cd58869962c6e402999f0a2153e18f0ff320c67fcc921167f"
+      },
+      {
+        "path": "assets/arena-keyart.jpg",
+        "bytes": 400952,
+        "sha256": "466c267bf9f2d59f6cb7cf680a0aa7c441484e9746e333d07c5894949ee26b14"
+      },
+      {
+        "path": "assets/balls/balloon_brawler.svg",
+        "bytes": 1092,
+        "sha256": "b4eb0c16a07095a51aad797f92bd1138493b3f1adf19d6fa842f0e4672747556"
+      },
+      {
+        "path": "assets/balls/basic.svg",
+        "bytes": 753,
+        "sha256": "db320341b152de0163cfe0466064b4e162e94cf25cdc55cbb406739a0092a0f0"
+      },
+      {
+        "path": "assets/balls/beam.svg",
+        "bytes": 1217,
+        "sha256": "8d7a18b55dbb5826837444aba46b7b0744481931937304fdc22cbc2f766b5837"
+      },
+      {
+        "path": "assets/balls/berserk.svg",
+        "bytes": 956,
+        "sha256": "cd01fda64c9ec0e59bbae23498a9e08bb0f46bc4aab02257f5609be3faa77588"
+      },
+      {
+        "path": "assets/balls/blade.svg",
+        "bytes": 1107,
+        "sha256": "a3306c0fe234cd32dd1205bc8895fb86d27568211a9adfba3023601590ddeee4"
+      },
+      {
+        "path": "assets/balls/bolt.svg",
+        "bytes": 1104,
+        "sha256": "62be054ca16d18ac81e30d59442b30813d867e069720cbbef3f4bf2f6d9fefd0"
+      },
+      {
+        "path": "assets/balls/bubble_crafter.svg",
+        "bytes": 1109,
+        "sha256": "46e972c0d9d540ad3d2d0c37731324ed26443f01c55c5dbf82eb64cb47028360"
+      },
+      {
+        "path": "assets/balls/burrower.svg",
+        "bytes": 1127,
+        "sha256": "c5f99c4f8c7893a9ed9985dec48bf270061d3a5ac2e5806adabc2f4b56e1cb48"
+      },
+      {
+        "path": "assets/balls/cannon.svg",
+        "bytes": 961,
+        "sha256": "0cdf8ffff94246c530f75113d6c2c8c3c4f6e4f68113b93f80ab361fb88df99e"
+      },
+      {
+        "path": "assets/balls/captor.svg",
+        "bytes": 1076,
+        "sha256": "51912731188f7273cad07fa0777a5072ec5de2f93e31882683c87a077b573d40"
+      },
+      {
+        "path": "assets/balls/cards.svg",
+        "bytes": 1129,
+        "sha256": "b55eeb374c8697d77ea68718d0dbce261ef3a36115da209acaeb2c91ade3953a"
+      },
+      {
+        "path": "assets/balls/chain.svg",
+        "bytes": 1341,
+        "sha256": "fcd8033432fc8c50d94b9089d1f7197cd5278bc469757f8bc01bdafad92cc05b"
+      },
+      {
+        "path": "assets/balls/chronarch.svg",
+        "bytes": 1101,
+        "sha256": "a927275c83f8de11910b9ad7383422017e43a7899a778b19a5599e2b00b91fc6"
+      },
+      {
+        "path": "assets/balls/combo.svg",
+        "bytes": 1036,
+        "sha256": "d48db70969bb1434738fad439ed233028ad6478352cc8f32e7c5b09604daecd4"
+      },
+      {
+        "path": "assets/balls/crescent_reaper.svg",
+        "bytes": 1090,
+        "sha256": "c517896976b825e2425de2d53523965c70774d4fd2a66f45d58e1dacf971bdeb"
+      },
+      {
+        "path": "assets/balls/crimson.svg",
+        "bytes": 1157,
+        "sha256": "ceaea2ffd0d642f19bd539cbd989abab5003c0611909e8fcc7dc32c79a5ed051"
+      },
+      {
+        "path": "assets/balls/crystal.svg",
+        "bytes": 889,
+        "sha256": "631398de7aacbcf7ab6216391d9c0b8b6c71524aee254bc470f10df6d91506d3"
+      },
+      {
+        "path": "assets/balls/cue_master.svg",
+        "bytes": 1150,
+        "sha256": "59576a57ff8b56fc10b0b063e4881257b75886620eb20a9d9999f52b90d8cab7"
+      },
+      {
+        "path": "assets/balls/current.svg",
+        "bytes": 1054,
+        "sha256": "92016849160c7a2c22b0f6cc57fc16042fec03d024f50e8394379576ef4541fb"
+      },
+      {
+        "path": "assets/balls/curse.svg",
+        "bytes": 1009,
+        "sha256": "42bae904dd021591346932bb5f322dfa53c85263b48c8aaa4870b801970981cb"
+      },
+      {
+        "path": "assets/balls/decoy.svg",
+        "bytes": 1099,
+        "sha256": "36a7bab26a192282fca332eee043a3e3d4e512905c6eef2791075c60f11068d9"
+      },
+      {
+        "path": "assets/balls/domino_builder.svg",
+        "bytes": 1176,
+        "sha256": "e0f297ac59cb5ac3e7fc50a1b6ab416c0a6834f3d816e66fbb4ceeeb381d1321"
+      },
+      {
+        "path": "assets/balls/duel_guard.svg",
+        "bytes": 1062,
+        "sha256": "95611527a92e4a0550bd303935ebbc9fd29e05ddea68b296e3dcf56bac36c186"
+      },
+      {
+        "path": "assets/balls/elastic.svg",
+        "bytes": 1301,
+        "sha256": "f165419a4ca2579bb0017317fb0a61f77cbd08c1cf78701194556c2c17fd6f87"
+      },
+      {
+        "path": "assets/balls/ember_pact.svg",
+        "bytes": 1036,
+        "sha256": "4e3622186ccd55b5c1c57391db9de1dd8444d8492a4f902f74009e5a57b7aaeb"
+      },
+      {
+        "path": "assets/balls/flash_draw.svg",
+        "bytes": 1122,
+        "sha256": "2e43b8c93156a02071f380c68d4bd02cd23ea86271e0d212560ff16d77f1ca50"
+      },
+      {
+        "path": "assets/balls/fracture.svg",
+        "bytes": 1030,
+        "sha256": "9b6d442fc480cdee16f2de7eae43e0e0124777440298638b8b345b92ee5d7d90"
+      },
+      {
+        "path": "assets/balls/frost.svg",
+        "bytes": 1161,
+        "sha256": "d43e361da4dfce53d895c95d689d1b47b7cd755e1a0d1e1fdcff897d148f9fcc"
+      },
+      {
+        "path": "assets/balls/fuse_bomber.svg",
+        "bytes": 1086,
+        "sha256": "b1a84951a934851b0315cd8077c25235e25185bb8b4f0e8d2220fa348816221f"
+      },
+      {
+        "path": "assets/balls/gravity.svg",
+        "bytes": 1163,
+        "sha256": "09113918bf9a8f5975a2f15e53beda8dd96d2778b85a8cebce53d0c18deb82bb"
+      },
+      {
+        "path": "assets/balls/greatsword.svg",
+        "bytes": 983,
+        "sha256": "1d196404fbe547f56e56c7751d5f9004342844cc618479ec1eb147baf9c62017"
+      },
+      {
+        "path": "assets/balls/gulper.svg",
+        "bytes": 1115,
+        "sha256": "e6761c3f242acea0fa8dfccff1772a8fbdfd513ec8ad108a532e54f9b2a80b72"
+      },
+      {
+        "path": "assets/balls/hourglass.svg",
+        "bytes": 1439,
+        "sha256": "4549e6ecb62f584e067234157a52cbdd313edc2c6f32e90180368daff275d5a9"
+      },
+      {
+        "path": "assets/balls/iceberg_sculptor.svg",
+        "bytes": 1046,
+        "sha256": "617c10ba191659fec12ce294dba3892c20070bd9b93cde5a7379b0207493933a"
+      },
+      {
+        "path": "assets/balls/idol.svg",
+        "bytes": 1430,
+        "sha256": "fa61d3914f353ec7bf1dee8369e0375f98245eaa43bf3ac82a5d77821d56eb8c"
+      },
+      {
+        "path": "assets/balls/infinity_adept.svg",
+        "bytes": 1082,
+        "sha256": "23a29943e8123f8b1e5a93acec48cea9e19a94a58d800be91b2effb5023eea87"
+      },
+      {
+        "path": "assets/balls/mace.svg",
+        "bytes": 867,
+        "sha256": "2c42d66856165b3afb411469abe74c896d7d23869c15983fbbda9b5b46870840"
+      },
+      {
+        "path": "assets/balls/magnet_lord.svg",
+        "bytes": 1110,
+        "sha256": "4b66c20df04e5a1e216bd68158f113c9643ccb42ef15a6b0bb8f09363360ec18"
+      },
+      {
+        "path": "assets/balls/magnet.svg",
+        "bytes": 949,
+        "sha256": "6cdc7c38467568e0f432420fc77b95fae82151fd18a8fe829fbf5ed3a9073440"
+      },
+      {
+        "path": "assets/balls/manifest-v2.2.json",
+        "bytes": 19369,
+        "sha256": "38440be86da3b8918990d3423a72d71a0b6be2471a2319a680f8a94c3e2e6bb2"
+      },
+      {
+        "path": "assets/balls/manifest-v2.3.json",
+        "bytes": 32819,
+        "sha256": "b12eeb9bb3096084ed241ea250eb5992126f4013523e179dd09b7d2abed3ca24"
+      },
+      {
+        "path": "assets/balls/mason.svg",
+        "bytes": 1014,
+        "sha256": "3feb3d6b87ac4e51a85ebe9f937959f6f62bc1890b23244f441709df5c61d78b"
+      },
+      {
+        "path": "assets/balls/mimic.svg",
+        "bytes": 1046,
+        "sha256": "98885ca6004b356be6602b6e3182a58f71f7210641bbfbb26143deaebdc41917"
+      },
+      {
+        "path": "assets/balls/morph.svg",
+        "bytes": 1120,
+        "sha256": "67421f190459fddeff2823fcf09431c221be5345df84000a767e44e8e3afaa22"
+      },
+      {
+        "path": "assets/balls/mycelium.svg",
+        "bytes": 1135,
+        "sha256": "51558f265938416f34c64f5aaa602c7164315c0ec9aaa1945c63bf59dfe7d698"
+      },
+      {
+        "path": "assets/balls/ninja.svg",
+        "bytes": 1221,
+        "sha256": "c880b3f6692a1e4cfb7ca57fcd020055348e7c907ea07457a8a67bdba9041951"
+      },
+      {
+        "path": "assets/balls/one_punch.svg",
+        "bytes": 1044,
+        "sha256": "172a895441d1d88dba4803d8b9b58521886f1617127f8cfe2e44386eb60c6791"
+      },
+      {
+        "path": "assets/balls/pendulum.svg",
+        "bytes": 1057,
+        "sha256": "1b44071caaf8cb828bbddcd6e8ef936bf94b698d4654ae53554b058a84562c44"
+      },
+      {
+        "path": "assets/balls/phoenix.svg",
+        "bytes": 1032,
+        "sha256": "00357b8d97568eabeb7febc72d4a0e1a1b7f8a00fb822d67a7cfc39345ca29e7"
+      },
+      {
+        "path": "assets/balls/photon_disc.svg",
+        "bytes": 1122,
+        "sha256": "fb5ef7b8322dd252b0091966d3292150b1f651c8980ccede963ae67e54b7b25b"
+      },
+      {
+        "path": "assets/balls/portal.svg",
+        "bytes": 1228,
+        "sha256": "9d816ee6cb039f1419246d2d4603f37672a4fa7a73cf8d63661a35dfb7c443bc"
+      },
+      {
+        "path": "assets/balls/prism.svg",
+        "bytes": 1235,
+        "sha256": "e6cabe6eba75fc7423e9cc614b2e4811989133f31226de12e08cce6c53f91802"
+      },
+      {
+        "path": "assets/balls/reactor.svg",
+        "bytes": 1082,
+        "sha256": "e663550dfc088334e630aff1943f8b7a4d7aecf97e7442237c95447a6c1a365e"
+      },
+      {
+        "path": "assets/balls/returner.svg",
+        "bytes": 1054,
+        "sha256": "67376d3493615fdbed1041498fc4372a4c9cec5d4c7319d2f6499ac048bc923c"
+      },
+      {
+        "path": "assets/balls/rewind.svg",
+        "bytes": 1100,
+        "sha256": "c1dc02fc9d83a9f3683f4de5aac5706a9d95f087c8fe3960dad24202959ebfdb"
+      },
+      {
+        "path": "assets/balls/ring.svg",
+        "bytes": 1239,
+        "sha256": "dd78615becf4190c3d07a60b149ed459582993b81328c58c18a6f80ddc20654c"
+      },
+      {
+        "path": "assets/balls/room_surgeon.svg",
+        "bytes": 1155,
+        "sha256": "8f74659ed8fad4605f36c50b88c863e65836e7b6b00254e506fd50c68f4a85fd"
+      },
+      {
+        "path": "assets/balls/sand_regent.svg",
+        "bytes": 1029,
+        "sha256": "eb20bed611026b9b0e9be32a0f16b328b4fafe64533821e53e950f59ece34873"
+      },
+      {
+        "path": "assets/balls/saw.svg",
+        "bytes": 1020,
+        "sha256": "2da8e5af56b86555fd6dc38f6e44c6c3684b0c4129ea6389aa9b66e0b346c3b6"
+      },
+      {
+        "path": "assets/balls/scrap_mech.svg",
+        "bytes": 1084,
+        "sha256": "76610f0d51e265abecc3e97bb4fa9598a82ecb503f4af0b5200610b81a462f1d"
+      },
+      {
+        "path": "assets/balls/seed.svg",
+        "bytes": 924,
+        "sha256": "946a622b78a12b43153cea28d5cd52c096b821f3ee5d609130011ac8c90def4b"
+      },
+      {
+        "path": "assets/balls/sniper.svg",
+        "bytes": 1068,
+        "sha256": "fcbc619606155396349f8810c8cfea68f87a35e7fa6c73e5bb3d35ed495ba313"
+      },
+      {
+        "path": "assets/balls/spark_alchemist.svg",
+        "bytes": 1156,
+        "sha256": "7b718b9e7e1fb9f9667eed21ed6e32ce7b8ea6e6ce181df9e6fa4aef788120f5"
+      },
+      {
+        "path": "assets/balls/star.svg",
+        "bytes": 962,
+        "sha256": "679efbafd62cfe010662552c14b1028c118c7db89fb58e1e301fd5314c7d01cf"
+      },
+      {
+        "path": "assets/balls/storm.svg",
+        "bytes": 989,
+        "sha256": "996aab9ba08a97ab0aa3df01126c199f27e69a918d1e87eede42ff577d497afb"
+      },
+      {
+        "path": "assets/balls/summoner.svg",
+        "bytes": 1271,
+        "sha256": "54c7b64cf57f7ac409bfee6b69f312ab4eca40f0011da6c756c906fdaf20d296"
+      },
+      {
+        "path": "assets/balls/symbiote.svg",
+        "bytes": 1091,
+        "sha256": "07f631645ba602a46faeec39ccd9930ad81c3984fbecdfb020d86e8cf3a1ca12"
+      },
+      {
+        "path": "assets/balls/tai_chi.svg",
+        "bytes": 1107,
+        "sha256": "5eef253bff4998398482bdd2a49b1aad9bd05a5b1ed8556b4690511b72f0e19d"
+      },
+      {
+        "path": "assets/balls/thermal.svg",
+        "bytes": 1015,
+        "sha256": "376d53fe872e32c6f9dd3dbe48d9a20867d7511746f49a4b3c1ff317cdcb1526"
+      },
+      {
+        "path": "assets/balls/thorn.svg",
+        "bytes": 1144,
+        "sha256": "356dff27514ba4d83a8cf8feeabda066def8f46d20ebea5bf81dcdf91c6b17ee"
+      },
+      {
+        "path": "assets/balls/thread_puppet.svg",
+        "bytes": 1169,
+        "sha256": "e368774190fee215cca25bfa33c82f616471f36d0a5582746e1c294feb8398a0"
+      },
+      {
+        "path": "assets/balls/tide.svg",
+        "bytes": 1132,
+        "sha256": "7dada1d0f2f0e34aa9851e6f72111b53acb53564e9bd3d2baa853aedb886237a"
+      },
+      {
+        "path": "assets/balls/titan.svg",
+        "bytes": 996,
+        "sha256": "e21639a04c79e4813c4f4b9a2fe03d39f2054dafb8489f3569e705a304283ec1"
+      },
+      {
+        "path": "assets/balls/trail.svg",
+        "bytes": 955,
+        "sha256": "4a844e5cc075d4a3213839a023e9fe516dc8ed4185de5e2d4316f83b534fdf9e"
+      },
+      {
+        "path": "assets/balls/trickster.svg",
+        "bytes": 1102,
+        "sha256": "2fa4ff29ef15259150144c6e3886b78e74bf28d9490aa7b77b7f1de66c959076"
+      },
+      {
+        "path": "assets/balls/trinity.svg",
+        "bytes": 1165,
+        "sha256": "082de5d9f4d2834a8f16724676e86345ad638045f211f5285bdfe1e1a7123aef"
+      },
+      {
+        "path": "assets/balls/turret_engineer.svg",
+        "bytes": 1140,
+        "sha256": "4cfb6fdd1e7fbda4df50f2f8d759dd4ebdefe74bf9e7cc340f66181e5f4e13d1"
+      },
+      {
+        "path": "assets/balls/vampire.svg",
+        "bytes": 1030,
+        "sha256": "1353041a6bb1b9a0df8ee244ff6b3cd46aed64e8ee4e1cf0b23fa240409d8eca"
+      },
+      {
+        "path": "assets/balls/volt_yoyo.svg",
+        "bytes": 1138,
+        "sha256": "a928d6229a1cba7c96aef49b5e458cec019f4188b4e863ce023bd97dcb2be0a5"
+      },
+      {
+        "path": "assets/balls/wall_runner.svg",
+        "bytes": 1109,
+        "sha256": "1a0b01bc33fc51e03a4e7a61dedad7d6d8d1103edc51494894b551cb69136baf"
+      },
+      {
+        "path": "assets/Barlow-LICENSE.txt",
+        "bytes": 4377,
+        "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+      },
+      {
+        "path": "assets/BarlowCondensed-ExtraBoldItalic.ttf",
+        "bytes": 113004,
+        "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9"
+      },
+      {
+        "path": "assets/forge.svg",
+        "bytes": 252,
+        "sha256": "1e313f2df3073a78a0a502f5855df376eb404aa713e2891a6f44eae739c9b25e"
+      },
+      {
+        "path": "assets/ui/lucide-icons.js",
+        "bytes": 3672,
+        "sha256": "2fa5f9f4d299634afb69a5e3ba445f298638f881b594a6b3373c4dd4e415d9d5"
+      },
+      {
+        "path": "assets/ui/lucide/book-open.svg",
+        "bytes": 387,
+        "sha256": "9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e"
+      },
+      {
+        "path": "assets/ui/lucide/external-link.svg",
+        "bytes": 332,
+        "sha256": "3891241b8c3bfc3a8a930078f26ffc5a7e9763da6d0162ace2050b28d4c1d1fe"
+      },
+      {
+        "path": "assets/ui/lucide/gamepad-2.svg",
+        "bytes": 680,
+        "sha256": "b0671de7afbebdafc4d655d867d9851947170b906fb187e749410039df867509"
+      },
+      {
+        "path": "assets/ui/lucide/git-branch.svg",
+        "bytes": 313,
+        "sha256": "041f04acc8f92657b849540f0440e2e85d0df0b8da2365611e81b9bebfafc4eb"
+      },
+      {
+        "path": "assets/ui/lucide/hammer.svg",
+        "bytes": 483,
+        "sha256": "db75caf31bd080726be0c2dab09372498b999cbdcf10c756f44636831f9529f5"
+      },
+      {
+        "path": "assets/ui/lucide/LICENSE",
+        "bytes": 3208,
+        "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+      },
+      {
+        "path": "assets/ui/lucide/log-in.svg",
+        "bytes": 319,
+        "sha256": "80c1d2a429824e86166775e3f81e84bd9e5630ed5da85d209eb87d91ccd3e936"
+      },
+      {
+        "path": "assets/ui/lucide/manifest.json",
+        "bytes": 7120,
+        "sha256": "cf320041e0ba36f699cc408a03a372087f9cd15c7f7b9cbd65acad3caa5c651b"
+      },
+      {
+        "path": "assets/ui/lucide/monitor.svg",
+        "bytes": 346,
+        "sha256": "d1a443233345724859de8e4fb48968ba91e885e12ddbd710701548bd91b39428"
+      },
+      {
+        "path": "assets/ui/lucide/orbit.svg",
+        "bytes": 418,
+        "sha256": "e2b8b7d7f82044181860cbc2dab9b7e8d3c4778fbbce9a62f5c4038175f4faf4"
+      },
+      {
+        "path": "assets/ui/lucide/plus.svg",
+        "bytes": 256,
+        "sha256": "7f6af73bf1ff6c4bca3f18351c8d1bdec6749c0c2530c4de5da85d520c21df17"
+      },
+      {
+        "path": "assets/ui/lucide/settings.svg",
+        "bytes": 586,
+        "sha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b"
+      },
+      {
+        "path": "assets/ui/lucide/swords.svg",
+        "bytes": 556,
+        "sha256": "2dcf7d618baa1fbf21064bc99eb754b8b6d589f444781975a6ea0008be4e2e82"
+      },
+      {
+        "path": "assets/ui/lucide/trophy.svg",
+        "bytes": 554,
+        "sha256": "c641553befdb899b2eb01075c0962c73b4b0e0d1835d9d407f5d5d4d70f77d03"
+      },
+      {
+        "path": "assets/ui/lucide/users.svg",
+        "bytes": 383,
+        "sha256": "eeed488a1ec95ba730dd69996536fb65061d6ea273afb2429ae47e65eebf401c"
+      },
+      {
+        "path": "assets/ui/lucide/x.svg",
+        "bytes": 260,
+        "sha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117"
+      },
+      {
+        "path": "assets/ui/lucide/zap.svg",
+        "bytes": 390,
+        "sha256": "4c395891eab4d1e5627c5d414a16db037317cb2f12453de0f3a1130964c6d444"
+      },
+      {
+        "path": "ball-ui.js",
+        "bytes": 5506,
+        "sha256": "4b8d06d4160f292926b3005f361ac7073b9f684f3f6a5268d7e995bc46fcd12b"
+      },
+      {
+        "path": "broadcast-ui.js",
+        "bytes": 734,
+        "sha256": "8cc47b8e094e24e4d7bed858266fa176b4ebf928fbd14ff4d85ee3d6c082cdc2"
+      },
+      {
+        "path": "classroom-flow.js",
+        "bytes": 5102,
+        "sha256": "689147da8b7370fd937befcaca56e1e3d300774a14c464511e1977264565c58f"
+      },
+      {
+        "path": "classroom-v23.css",
+        "bytes": 10275,
+        "sha256": "af6e87d5ba05e242c8cfadb3235ef724023a52194aacfa8493751f4af5117d8a"
+      },
+      {
+        "path": "classroom-v24.css",
+        "bytes": 4921,
+        "sha256": "296e691725e8219945c47ac781d6e3cca477c77329eb1ef09c998b9151e1683e"
+      },
+      {
+        "path": "combat-feedback.js",
+        "bytes": 7695,
+        "sha256": "3a19bffff080cd9b3a021778be4619896ab6b61b463ec188665b0694599c1fd7"
+      },
+      {
+        "path": "combat-hud.js",
+        "bytes": 5938,
+        "sha256": "d84701d8da84222c07b568cc1204bc47b988cb4541675356de6f67b037283565"
+      },
+      {
+        "path": "combat-v22.css",
+        "bytes": 1636,
+        "sha256": "c9bed65d4c0d0dba2e4f0c61027049c0986a5fe37c7757c7c5341911cf8c277b"
+      },
+      {
+        "path": "config.js",
+        "bytes": 81,
+        "sha256": "2685af6be6bd261b920aa7ebc016cb07561815b55b33055d2a4698dfbea65729"
+      },
+      {
+        "path": "domain-render.js",
+        "bytes": 7286,
+        "sha256": "8f2f0ae036810c12dc38b82fc0df2d762d857740c040353cebf5ec9c841381c7"
+      },
+      {
+        "path": "forge-preview.js",
+        "bytes": 1258,
+        "sha256": "2d003b4bf89154ae327b3673397db6871614567aa045592e8b93cfc1ec102d45"
+      },
+      {
+        "path": "forge-view.js",
+        "bytes": 10663,
+        "sha256": "b1ee23f634a46b75bc9df7ac4ac147493b76de8fcacdf0bb5cdff62008be1d83"
+      },
+      {
+        "path": "game-audio.js",
+        "bytes": 9346,
+        "sha256": "45c827fa5d01006b98f6556f2d999c0a1d9a35c85a18e80fbadc64746bd9925a"
+      },
+      {
+        "path": "hero-render.js",
+        "bytes": 15402,
+        "sha256": "cc501160bb59c30d09160d04e81cc3943410a7282d3f669bfe310a567c411811"
+      },
+      {
+        "path": "home.js",
+        "bytes": 16078,
+        "sha256": "fa0d31b054caa79ae5bc7039d0fdca928d9055a5c43e0404778c75895d6a1385"
+      },
+      {
+        "path": "icons.js",
+        "bytes": 606,
+        "sha256": "13fe35943c6335cd361f95c1ff2dea6c2980097e87b8d82ca42323d8a31ca8d2"
+      },
+      {
+        "path": "index.html",
+        "bytes": 2799,
+        "sha256": "6b02a0d8540ed7747f56613b66003577979b51a53e70ab78f8f1d474a8ad4874"
+      },
+      {
+        "path": "lobby-tour.js",
+        "bytes": 3954,
+        "sha256": "3d139059bba89f3aa6c66e3ab017c0c787e880810ab9eb28a5dfb6e984f2b791"
+      },
+      {
+        "path": "orb-materials.js",
+        "bytes": 5774,
+        "sha256": "9484931365d2a3b47f07f25e7998b5f6ed2fbdfb62508fa06fbd3ba2501f2150"
+      },
+      {
+        "path": "packages/content/awakening.js",
+        "bytes": 18811,
+        "sha256": "edeb6857565f89d0aaa0b83ceff9242139917f1e9ccbf1c3d5e41f068bbc4448"
+      },
+      {
+        "path": "packages/content/balls.js",
+        "bytes": 9649,
+        "sha256": "55e4c40bd0d65235bda662bab8039dadb42c5b8320fed0f4189abbfba64e5f89"
+      },
+      {
+        "path": "packages/content/classes.js",
+        "bytes": 10724,
+        "sha256": "42985bea830b36350748edb97687607473bdefe5523306ab932c6276184d5210"
+      },
+      {
+        "path": "packages/content/domain-descriptions.js",
+        "bytes": 30987,
+        "sha256": "41f43d695e26e26a68fde60eb4fb279c7a9d2a274b28116b10e569b69ecdf720"
+      },
+      {
+        "path": "packages/content/domain-geometry.js",
+        "bytes": 3015,
+        "sha256": "29f56c7aabdd48fc17f4c25a79c7a008f986e818a649102bdac0bfed0bc02051"
+      },
+      {
+        "path": "packages/content/domains.js",
+        "bytes": 7543,
+        "sha256": "a7bad157f8547243c677170cb8e925e7e3242a12b4651be9001d6ac5df68136c"
+      },
+      {
+        "path": "packages/content/economy.js",
+        "bytes": 2593,
+        "sha256": "71c53906cc9976b1bb4169f9147a31413868104412a8d0ba6af90552da5859d2"
+      },
+      {
+        "path": "packages/content/evolution.js",
+        "bytes": 11975,
+        "sha256": "ffef9d266fb0480f54699e9432c8ed81c454a519aa57ab8f150d3937c224857b"
+      },
+      {
+        "path": "packages/content/forge.js",
+        "bytes": 13294,
+        "sha256": "14a0b2f2edd1f8b0f5bb2ad2f742e6c098f0795c60a577f6246e725ece0a2cd5"
+      },
+      {
+        "path": "packages/content/heroes.js",
+        "bytes": 9408,
+        "sha256": "f23b95bc9805ef10e35a5a347ad94b26cffd959803d3d7c334f3325f1f84b149"
+      },
+      {
+        "path": "packages/content/interactions.js",
+        "bytes": 988,
+        "sha256": "eb4730657512ccf5d536f0b150750fb76b1d4cc875fb459bed09dc33058505fc"
+      },
+      {
+        "path": "packages/content/inventory.js",
+        "bytes": 5718,
+        "sha256": "40da3bf9945a62c209474cb7213ffefb84b3b0539ee0903643e9f28b9241e0e7"
+      },
+      {
+        "path": "packages/content/new-profiles.js",
+        "bytes": 6552,
+        "sha256": "0e38cf2c4d149a6c9f7e718f6b73b0c28dda3df23ddacec2706cf01f6b0be86c"
+      },
+      {
+        "path": "packages/content/packs.js",
+        "bytes": 2343,
+        "sha256": "fbde4637f4e7dff930ad77625ebf641a4259034331508f5b511ee8147ce4c58f"
+      },
+      {
+        "path": "packages/content/practice-loop.js",
+        "bytes": 5228,
+        "sha256": "176c3a195c55571c1f1013f889823075856847caadee69a273d28e9f7fe12719"
+      },
+      {
+        "path": "packages/content/traits.js",
+        "bytes": 4299,
+        "sha256": "d388757f48918e83d7119f7a7cbbfcae3a43cdc9be12d33207c07cee2153b67d"
+      },
+      {
+        "path": "packages/protocol/index.js",
+        "bytes": 1464,
+        "sha256": "0ac4e61de9b65d31b9c888c91a2f34b1f3cbeeff4a211f804cea62c59f52a40b"
+      },
+      {
+        "path": "packages/replay/frame-codec.js",
+        "bytes": 7624,
+        "sha256": "93e0e1aa10fc71ffca911f6583a8a9569f22f736636fa8d055ffe41612b5b450"
+      },
+      {
+        "path": "packages/sim/arena.js",
+        "bytes": 53161,
+        "sha256": "620c2db2caaecd16477642cb2290c0822b020b56541496e6b80419541a583379"
+      },
+      {
+        "path": "packages/sim/awakening.js",
+        "bytes": 23555,
+        "sha256": "d2f2d0e9fd6f6001acf13a7a1cea9ac9089e3a5a4e7615f84199a2cee4ccd7c4"
+      },
+      {
+        "path": "packages/sim/demo.js",
+        "bytes": 9276,
+        "sha256": "733f01773661574d04aee25c64069192dd72b438af780d190807fc3e3e79a412"
+      },
+      {
+        "path": "packages/sim/domain-control.js",
+        "bytes": 3707,
+        "sha256": "6f61ff69a9f8f1ba9d2dda3f43f9d7db1223b39ab4326fb6b551f591c3651414"
+      },
+      {
+        "path": "packages/sim/domain-demo.js",
+        "bytes": 2700,
+        "sha256": "42e660a919016de3f40bbb51c564a2640794940b48fc14747b6483e30623c9ab"
+      },
+      {
+        "path": "packages/sim/domain-finishers.js",
+        "bytes": 3388,
+        "sha256": "7a1ddb67fe3c435776010134a46a6123a7c12f908a22fed778ab4b59a4ba2461"
+      },
+      {
+        "path": "packages/sim/domain-hero-finishers.js",
+        "bytes": 8778,
+        "sha256": "3a0411a6446d9c182b38980ed7d797108cf0b37746ccade58a276f4118f47ad6"
+      },
+      {
+        "path": "packages/sim/domain-hero-kinetics.js",
+        "bytes": 3187,
+        "sha256": "971716b75563b88b78a6e353785b15d3f194fdc876117db2afd525b6bcf3a6d3"
+      },
+      {
+        "path": "packages/sim/domain-hero-parts.js",
+        "bytes": 7357,
+        "sha256": "d427cce60972ea325680bbefa85b2e6975c0fd7364ec8ba7da702795165e023f"
+      },
+      {
+        "path": "packages/sim/domain-legacy-motion.js",
+        "bytes": 11891,
+        "sha256": "ac6ac7de8e9e651fe7483922f34a0f39e05b8d54896d1d9e49717dc7dcf60f30"
+      },
+      {
+        "path": "packages/sim/domain-profile-actions.js",
+        "bytes": 12879,
+        "sha256": "ca4c08ef0c00e6d3ded1e867919dc475e19d8699aa704071af182bfc537402ad"
+      },
+      {
+        "path": "packages/sim/domain-projectiles.js",
+        "bytes": 12675,
+        "sha256": "1c7ba74bb25a003e51b484e958211f9042322aa1f580785819171d73e10b27b0"
+      },
+      {
+        "path": "packages/sim/domain-restoration.js",
+        "bytes": 2468,
+        "sha256": "980da70335100a88f9003434fcdb140f6f2bfe909e7134a2683c5b61c54bd882"
+      },
+      {
+        "path": "packages/sim/domains.js",
+        "bytes": 27813,
+        "sha256": "6994961f210e654c03d3a420d746bab002aa22b8ff76fbef58149ebd40e940f9"
+      },
+      {
+        "path": "packages/sim/evolution.js",
+        "bytes": 14340,
+        "sha256": "3d309722eedc0deb729703d70a654176a914391840d28b5674daf45c6d3aa32e"
+      },
+      {
+        "path": "packages/sim/hero-contracts.js",
+        "bytes": 13457,
+        "sha256": "630087f2b39443986d8c75eb3ebe78ed7df10a559856e6ccb72c6ca43a8b8cdc"
+      },
+      {
+        "path": "packages/sim/heroes.js",
+        "bytes": 75468,
+        "sha256": "7bbb015581b16ea4a3a37dda4bebfebb15669286bfb103afcc137394fd659317"
+      },
+      {
+        "path": "packages/sim/highlights.js",
+        "bytes": 3707,
+        "sha256": "c570c26f047e8d1d078f6ae02a423320acf53700b985862a7e896e8995966887"
+      },
+      {
+        "path": "packages/sim/index.js",
+        "bytes": 5862,
+        "sha256": "6f9ee709c64f4a3609ff5818b9ff1b6c1507b1c5092a21bcb986632dec021f4d"
+      },
+      {
+        "path": "packages/sim/mechanics.js",
+        "bytes": 28691,
+        "sha256": "553763ce73ee18afc7d2f7b94d2f0d71560fd9fbc8b4610a6ca19130151c4225"
+      },
+      {
+        "path": "packages/sim/random.js",
+        "bytes": 612,
+        "sha256": "fd2ba80a0be0575a5adef0dcc0a3d56eb139825b68939e5047dd8f7fa4451928"
+      },
+      {
+        "path": "packages/sim/replay.js",
+        "bytes": 1638,
+        "sha256": "775df714e9d3375da75aa6d5da4c69540958d3dce430c2f2577fd17fca78b1a9"
+      },
+      {
+        "path": "packages/sim/tactics.js",
+        "bytes": 4090,
+        "sha256": "5c1a145b3e35ed302b87de4946b368d64a3e6bd3d084ab5322f9ee0841dbce9e"
+      },
+      {
+        "path": "practice.js",
+        "bytes": 37959,
+        "sha256": "b7aa3abd189cd472f3e3db98793045d956413bbb8a6cccb6c3debd9fa662b9ab"
+      },
+      {
+        "path": "presentation.js",
+        "bytes": 3048,
+        "sha256": "9f3410a66d02b660e09a166370cacd4894c912e52337d656be653d15070d516e"
+      },
+      {
+        "path": "ranking-view.js",
+        "bytes": 28112,
+        "sha256": "783f869358ad9e9d27edfbeedc4c00d5ea89ee936ffc639234331c8239358b2b"
+      },
+      {
+        "path": "ranking.css",
+        "bytes": 10309,
+        "sha256": "d19bbcc18112d773dff0ce006be0816da630c4f09871e276f5729a5b70bf5b4e"
+      },
+      {
+        "path": "replay-lab.js",
+        "bytes": 16531,
+        "sha256": "b78bc67f31da4d5b257919db9a51ea65b5d14398a0a9c51bddff0987c193a575"
+      },
+      {
+        "path": "sample-quiz.txt",
+        "bytes": 284,
+        "sha256": "8727ac45fbca83e076b38afd4c557bc47e9d4741e1387c5615f5ef0dc6e2b60d"
+      },
+      {
+        "path": "session-battle.js",
+        "bytes": 11984,
+        "sha256": "2f1eb9723e894be3667c2746ce25213132f6edb8649df37bc24a330ef88d9c4d"
+      },
+      {
+        "path": "session-network.js",
+        "bytes": 7145,
+        "sha256": "a422dac632d276d196208d80ce89a6a36a4dbe7a67d1b55f6696751cb6ceec6b"
+      },
+      {
+        "path": "session-screens.js",
+        "bytes": 14181,
+        "sha256": "719b2757987b4e5ed910da2fabace59cb03e5c7226eb98e943d7c0eef12782b1"
+      },
+      {
+        "path": "session.css",
+        "bytes": 19622,
+        "sha256": "535fd273166bff189a8d83424d32001e9e283e60b76a6771483a4b4a6e2b9b5c"
+      },
+      {
+        "path": "session.js",
+        "bytes": 26550,
+        "sha256": "671a3656e447ad9c63c4a0b648e87c97395ecf98107481244470d1ef2a362ad6"
+      },
+      {
+        "path": "style.css",
+        "bytes": 20666,
+        "sha256": "66512995912454351c6015a3f281cc6d8d520a90e201359f3c931ec3cc77c645"
+      }
+    ]
+  },
+  "freshness": {
+    "comparedFiles": 174,
+    "config": "generated config verified in browser",
+    "exactCopiedSource": true
+  },
+  "browser": "134.0.6998.35",
+  "node": "v24.22.3",
+  "coverage": {
+    "profiles": 78,
+    "domainProfiles": 77,
+    "definitions": [
+      {
+        "id": "crimson",
+        "level": 18,
+        "domainId": "domain-crimson",
+        "ballId": "fire-3-crimson"
+      },
+      {
+        "id": "crimson",
+        "level": 19,
+        "domainId": "domain-crimson",
+        "ballId": "fire-2-crimson"
+      },
+      {
+        "id": "crimson",
+        "level": 20,
+        "domainId": "domain-crimson",
+        "ballId": "fire-1-crimson"
+      },
+      {
+        "id": "ring",
+        "level": 18,
+        "domainId": "domain-ring",
+        "ballId": "fire-3-ring"
+      },
+      {
+        "id": "ring",
+        "level": 19,
+        "domainId": "domain-ring",
+        "ballId": "fire-2-ring"
+      },
+      {
+        "id": "ring",
+        "level": 20,
+        "domainId": "domain-ring",
+        "ballId": "fire-1-ring"
+      },
+      {
+        "id": "tide",
+        "level": 18,
+        "domainId": "domain-tide",
+        "ballId": "water-3-tide"
+      },
+      {
+        "id": "tide",
+        "level": 19,
+        "domainId": "domain-tide",
+        "ballId": "water-2-tide"
+      },
+      {
+        "id": "tide",
+        "level": 20,
+        "domainId": "domain-tide",
+        "ballId": "water-1-tide"
+      },
+      {
+        "id": "cannon",
+        "level": 18,
+        "domainId": "domain-cannon",
+        "ballId": "common-3-cannon"
+      },
+      {
+        "id": "cannon",
+        "level": 19,
+        "domainId": "domain-cannon",
+        "ballId": "common-2-cannon"
+      },
+      {
+        "id": "cannon",
+        "level": 20,
+        "domainId": "domain-cannon",
+        "ballId": "common-1-cannon"
+      },
+      {
+        "id": "bolt",
+        "level": 18,
+        "domainId": "domain-bolt",
+        "ballId": "lightning-3-bolt"
+      },
+      {
+        "id": "bolt",
+        "level": 19,
+        "domainId": "domain-bolt",
+        "ballId": "lightning-2-bolt"
+      },
+      {
+        "id": "bolt",
+        "level": 20,
+        "domainId": "domain-bolt",
+        "ballId": "lightning-1-bolt"
+      },
+      {
+        "id": "magnet",
+        "level": 18,
+        "domainId": "domain-magnet",
+        "ballId": "lightning-3-magnet"
+      },
+      {
+        "id": "magnet",
+        "level": 19,
+        "domainId": "domain-magnet",
+        "ballId": "lightning-2-magnet"
+      },
+      {
+        "id": "magnet",
+        "level": 20,
+        "domainId": "domain-magnet",
+        "ballId": "lightning-1-magnet"
+      },
+      {
+        "id": "mace",
+        "level": 18,
+        "domainId": "domain-mace",
+        "ballId": "earth-3-mace"
+      },
+      {
+        "id": "mace",
+        "level": 19,
+        "domainId": "domain-mace",
+        "ballId": "earth-2-mace"
+      },
+      {
+        "id": "mace",
+        "level": 20,
+        "domainId": "domain-mace",
+        "ballId": "earth-1-mace"
+      },
+      {
+        "id": "crystal",
+        "level": 18,
+        "domainId": "domain-crystal",
+        "ballId": "earth-3-crystal"
+      },
+      {
+        "id": "crystal",
+        "level": 19,
+        "domainId": "domain-crystal",
+        "ballId": "earth-2-crystal"
+      },
+      {
+        "id": "crystal",
+        "level": 20,
+        "domainId": "domain-crystal",
+        "ballId": "earth-1-crystal"
+      },
+      {
+        "id": "thorn",
+        "level": 18,
+        "domainId": "domain-thorn",
+        "ballId": "nature-3-thorn"
+      },
+      {
+        "id": "thorn",
+        "level": 19,
+        "domainId": "domain-thorn",
+        "ballId": "nature-2-thorn"
+      },
+      {
+        "id": "thorn",
+        "level": 20,
+        "domainId": "domain-thorn",
+        "ballId": "nature-1-thorn"
+      },
+      {
+        "id": "seed",
+        "level": 18,
+        "domainId": "domain-seed",
+        "ballId": "nature-3-seed"
+      },
+      {
+        "id": "seed",
+        "level": 19,
+        "domainId": "domain-seed",
+        "ballId": "nature-2-seed"
+      },
+      {
+        "id": "seed",
+        "level": 20,
+        "domainId": "domain-seed",
+        "ballId": "nature-1-seed"
+      },
+      {
+        "id": "prism",
+        "level": 18,
+        "domainId": "domain-prism",
+        "ballId": "hidden-3-prism"
+      },
+      {
+        "id": "prism",
+        "level": 19,
+        "domainId": "domain-prism",
+        "ballId": "hidden-2-prism"
+      },
+      {
+        "id": "prism",
+        "level": 20,
+        "domainId": "domain-prism",
+        "ballId": "hidden-1-prism"
+      },
+      {
+        "id": "gravity",
+        "level": 18,
+        "domainId": "domain-gravity",
+        "ballId": "hidden-3-gravity"
+      },
+      {
+        "id": "gravity",
+        "level": 19,
+        "domainId": "domain-gravity",
+        "ballId": "hidden-2-gravity"
+      },
+      {
+        "id": "gravity",
+        "level": 20,
+        "domainId": "domain-gravity",
+        "ballId": "hidden-1-gravity"
+      },
+      {
+        "id": "hourglass",
+        "level": 18,
+        "domainId": "domain-hourglass",
+        "ballId": "hidden-3-hourglass"
+      },
+      {
+        "id": "hourglass",
+        "level": 19,
+        "domainId": "domain-hourglass",
+        "ballId": "hidden-2-hourglass"
+      },
+      {
+        "id": "hourglass",
+        "level": 20,
+        "domainId": "domain-hourglass",
+        "ballId": "hidden-1-hourglass"
+      },
+      {
+        "id": "blade",
+        "level": 18,
+        "domainId": "domain-blade",
+        "ballId": "blade-3-blade"
+      },
+      {
+        "id": "blade",
+        "level": 19,
+        "domainId": "domain-blade",
+        "ballId": "blade-2-blade"
+      },
+      {
+        "id": "blade",
+        "level": 20,
+        "domainId": "domain-blade",
+        "ballId": "blade-1-blade"
+      },
+      {
+        "id": "trinity",
+        "level": 18,
+        "domainId": "domain-trinity",
+        "ballId": "blade-3-trinity"
+      },
+      {
+        "id": "trinity",
+        "level": 19,
+        "domainId": "domain-trinity",
+        "ballId": "blade-2-trinity"
+      },
+      {
+        "id": "trinity",
+        "level": 20,
+        "domainId": "domain-trinity",
+        "ballId": "blade-1-trinity"
+      },
+      {
+        "id": "ninja",
+        "level": 18,
+        "domainId": "domain-ninja",
+        "ballId": "summon-3-ninja"
+      },
+      {
+        "id": "ninja",
+        "level": 19,
+        "domainId": "domain-ninja",
+        "ballId": "summon-2-ninja"
+      },
+      {
+        "id": "ninja",
+        "level": 20,
+        "domainId": "domain-ninja",
+        "ballId": "summon-1-ninja"
+      },
+      {
+        "id": "elastic",
+        "level": 18,
+        "domainId": "domain-elastic",
+        "ballId": "common-3-elastic"
+      },
+      {
+        "id": "elastic",
+        "level": 19,
+        "domainId": "domain-elastic",
+        "ballId": "common-2-elastic"
+      },
+      {
+        "id": "elastic",
+        "level": 20,
+        "domainId": "domain-elastic",
+        "ballId": "common-1-elastic"
+      },
+      {
+        "id": "beam",
+        "level": 18,
+        "domainId": "domain-beam",
+        "ballId": "common-3-beam"
+      },
+      {
+        "id": "beam",
+        "level": 19,
+        "domainId": "domain-beam",
+        "ballId": "common-2-beam"
+      },
+      {
+        "id": "beam",
+        "level": 20,
+        "domainId": "domain-beam",
+        "ballId": "common-1-beam"
+      },
+      {
+        "id": "frost",
+        "level": 18,
+        "domainId": "domain-frost",
+        "ballId": "water-3-frost"
+      },
+      {
+        "id": "frost",
+        "level": 19,
+        "domainId": "domain-frost",
+        "ballId": "water-2-frost"
+      },
+      {
+        "id": "frost",
+        "level": 20,
+        "domainId": "domain-frost",
+        "ballId": "water-1-frost"
+      },
+      {
+        "id": "portal",
+        "level": 18,
+        "domainId": "domain-portal",
+        "ballId": "space-3-portal"
+      },
+      {
+        "id": "portal",
+        "level": 19,
+        "domainId": "domain-portal",
+        "ballId": "space-2-portal"
+      },
+      {
+        "id": "portal",
+        "level": 20,
+        "domainId": "domain-portal",
+        "ballId": "space-1-portal"
+      },
+      {
+        "id": "summoner",
+        "level": 18,
+        "domainId": "domain-summoner",
+        "ballId": "summon-3-summoner"
+      },
+      {
+        "id": "summoner",
+        "level": 19,
+        "domainId": "domain-summoner",
+        "ballId": "summon-2-summoner"
+      },
+      {
+        "id": "summoner",
+        "level": 20,
+        "domainId": "domain-summoner",
+        "ballId": "summon-1-summoner"
+      },
+      {
+        "id": "chain",
+        "level": 18,
+        "domainId": "domain-chain",
+        "ballId": "common-3-chain"
+      },
+      {
+        "id": "chain",
+        "level": 19,
+        "domainId": "domain-chain",
+        "ballId": "common-2-chain"
+      },
+      {
+        "id": "chain",
+        "level": 20,
+        "domainId": "domain-chain",
+        "ballId": "common-1-chain"
+      },
+      {
+        "id": "idol",
+        "level": 18,
+        "domainId": "domain-idol",
+        "ballId": "common-3-idol"
+      },
+      {
+        "id": "idol",
+        "level": 19,
+        "domainId": "domain-idol",
+        "ballId": "common-2-idol"
+      },
+      {
+        "id": "idol",
+        "level": 20,
+        "domainId": "domain-idol",
+        "ballId": "common-1-idol"
+      },
+      {
+        "id": "star",
+        "level": 18,
+        "domainId": "domain-star",
+        "ballId": "space-3-star"
+      },
+      {
+        "id": "star",
+        "level": 19,
+        "domainId": "domain-star",
+        "ballId": "space-2-star"
+      },
+      {
+        "id": "star",
+        "level": 20,
+        "domainId": "domain-star",
+        "ballId": "space-1-star"
+      },
+      {
+        "id": "berserk",
+        "level": 18,
+        "domainId": "domain-berserk",
+        "ballId": "common-3-berserk"
+      },
+      {
+        "id": "berserk",
+        "level": 19,
+        "domainId": "domain-berserk",
+        "ballId": "common-2-berserk"
+      },
+      {
+        "id": "berserk",
+        "level": 20,
+        "domainId": "domain-berserk",
+        "ballId": "common-1-berserk"
+      },
+      {
+        "id": "returner",
+        "level": 18,
+        "domainId": "domain-returner",
+        "ballId": "water-3-returner"
+      },
+      {
+        "id": "returner",
+        "level": 19,
+        "domainId": "domain-returner",
+        "ballId": "water-2-returner"
+      },
+      {
+        "id": "returner",
+        "level": 20,
+        "domainId": "domain-returner",
+        "ballId": "water-1-returner"
+      },
+      {
+        "id": "pendulum",
+        "level": 18,
+        "domainId": "domain-pendulum",
+        "ballId": "earth-3-pendulum"
+      },
+      {
+        "id": "pendulum",
+        "level": 19,
+        "domainId": "domain-pendulum",
+        "ballId": "earth-2-pendulum"
+      },
+      {
+        "id": "pendulum",
+        "level": 20,
+        "domainId": "domain-pendulum",
+        "ballId": "earth-1-pendulum"
+      },
+      {
+        "id": "reactor",
+        "level": 18,
+        "domainId": "domain-reactor",
+        "ballId": "fire-3-reactor"
+      },
+      {
+        "id": "reactor",
+        "level": 19,
+        "domainId": "domain-reactor",
+        "ballId": "fire-2-reactor"
+      },
+      {
+        "id": "reactor",
+        "level": 20,
+        "domainId": "domain-reactor",
+        "ballId": "fire-1-reactor"
+      },
+      {
+        "id": "captor",
+        "level": 18,
+        "domainId": "domain-captor",
+        "ballId": "space-3-captor"
+      },
+      {
+        "id": "captor",
+        "level": 19,
+        "domainId": "domain-captor",
+        "ballId": "space-2-captor"
+      },
+      {
+        "id": "captor",
+        "level": 20,
+        "domainId": "domain-captor",
+        "ballId": "space-1-captor"
+      },
+      {
+        "id": "rewind",
+        "level": 18,
+        "domainId": "domain-rewind",
+        "ballId": "space-3-rewind"
+      },
+      {
+        "id": "rewind",
+        "level": 19,
+        "domainId": "domain-rewind",
+        "ballId": "space-2-rewind"
+      },
+      {
+        "id": "rewind",
+        "level": 20,
+        "domainId": "domain-rewind",
+        "ballId": "space-1-rewind"
+      },
+      {
+        "id": "mason",
+        "level": 18,
+        "domainId": "domain-mason",
+        "ballId": "earth-3-mason"
+      },
+      {
+        "id": "mason",
+        "level": 19,
+        "domainId": "domain-mason",
+        "ballId": "earth-2-mason"
+      },
+      {
+        "id": "mason",
+        "level": 20,
+        "domainId": "domain-mason",
+        "ballId": "earth-1-mason"
+      },
+      {
+        "id": "morph",
+        "level": 18,
+        "domainId": "domain-morph",
+        "ballId": "summon-3-morph"
+      },
+      {
+        "id": "morph",
+        "level": 19,
+        "domainId": "domain-morph",
+        "ballId": "summon-2-morph"
+      },
+      {
+        "id": "morph",
+        "level": 20,
+        "domainId": "domain-morph",
+        "ballId": "summon-1-morph"
+      },
+      {
+        "id": "titan",
+        "level": 18,
+        "domainId": "domain-titan",
+        "ballId": "earth-3-titan"
+      },
+      {
+        "id": "titan",
+        "level": 19,
+        "domainId": "domain-titan",
+        "ballId": "earth-2-titan"
+      },
+      {
+        "id": "titan",
+        "level": 20,
+        "domainId": "domain-titan",
+        "ballId": "earth-1-titan"
+      },
+      {
+        "id": "phoenix",
+        "level": 18,
+        "domainId": "domain-phoenix",
+        "ballId": "fire-3-phoenix"
+      },
+      {
+        "id": "phoenix",
+        "level": 19,
+        "domainId": "domain-phoenix",
+        "ballId": "fire-2-phoenix"
+      },
+      {
+        "id": "phoenix",
+        "level": 20,
+        "domainId": "domain-phoenix",
+        "ballId": "fire-1-phoenix"
+      },
+      {
+        "id": "thermal",
+        "level": 18,
+        "domainId": "domain-thermal",
+        "ballId": "fire-3-thermal"
+      },
+      {
+        "id": "thermal",
+        "level": 19,
+        "domainId": "domain-thermal",
+        "ballId": "fire-2-thermal"
+      },
+      {
+        "id": "thermal",
+        "level": 20,
+        "domainId": "domain-thermal",
+        "ballId": "fire-1-thermal"
+      },
+      {
+        "id": "curse",
+        "level": 18,
+        "domainId": "domain-curse",
+        "ballId": "nature-3-curse"
+      },
+      {
+        "id": "curse",
+        "level": 19,
+        "domainId": "domain-curse",
+        "ballId": "nature-2-curse"
+      },
+      {
+        "id": "curse",
+        "level": 20,
+        "domainId": "domain-curse",
+        "ballId": "nature-1-curse"
+      },
+      {
+        "id": "cards",
+        "level": 18,
+        "domainId": "domain-cards",
+        "ballId": "summon-3-cards"
+      },
+      {
+        "id": "cards",
+        "level": 19,
+        "domainId": "domain-cards",
+        "ballId": "summon-2-cards"
+      },
+      {
+        "id": "cards",
+        "level": 20,
+        "domainId": "domain-cards",
+        "ballId": "summon-1-cards"
+      },
+      {
+        "id": "saw",
+        "level": 18,
+        "domainId": "domain-saw",
+        "ballId": "blade-3-saw"
+      },
+      {
+        "id": "saw",
+        "level": 19,
+        "domainId": "domain-saw",
+        "ballId": "blade-2-saw"
+      },
+      {
+        "id": "saw",
+        "level": 20,
+        "domainId": "domain-saw",
+        "ballId": "blade-1-saw"
+      },
+      {
+        "id": "sniper",
+        "level": 18,
+        "domainId": "domain-sniper",
+        "ballId": "lightning-3-sniper"
+      },
+      {
+        "id": "sniper",
+        "level": 19,
+        "domainId": "domain-sniper",
+        "ballId": "lightning-2-sniper"
+      },
+      {
+        "id": "sniper",
+        "level": 20,
+        "domainId": "domain-sniper",
+        "ballId": "lightning-1-sniper"
+      },
+      {
+        "id": "trail",
+        "level": 18,
+        "domainId": "domain-trail",
+        "ballId": "lightning-3-trail"
+      },
+      {
+        "id": "trail",
+        "level": 19,
+        "domainId": "domain-trail",
+        "ballId": "lightning-2-trail"
+      },
+      {
+        "id": "trail",
+        "level": 20,
+        "domainId": "domain-trail",
+        "ballId": "lightning-1-trail"
+      },
+      {
+        "id": "mimic",
+        "level": 18,
+        "domainId": "domain-mimic",
+        "ballId": "space-3-mimic"
+      },
+      {
+        "id": "mimic",
+        "level": 19,
+        "domainId": "domain-mimic",
+        "ballId": "space-2-mimic"
+      },
+      {
+        "id": "mimic",
+        "level": 20,
+        "domainId": "domain-mimic",
+        "ballId": "space-1-mimic"
+      },
+      {
+        "id": "greatsword",
+        "level": 18,
+        "domainId": "domain-greatsword",
+        "ballId": "blade-3-greatsword"
+      },
+      {
+        "id": "greatsword",
+        "level": 19,
+        "domainId": "domain-greatsword",
+        "ballId": "blade-2-greatsword"
+      },
+      {
+        "id": "greatsword",
+        "level": 20,
+        "domainId": "domain-greatsword",
+        "ballId": "blade-1-greatsword"
+      },
+      {
+        "id": "storm",
+        "level": 18,
+        "domainId": "domain-storm",
+        "ballId": "lightning-3-storm"
+      },
+      {
+        "id": "storm",
+        "level": 19,
+        "domainId": "domain-storm",
+        "ballId": "lightning-2-storm"
+      },
+      {
+        "id": "storm",
+        "level": 20,
+        "domainId": "domain-storm",
+        "ballId": "lightning-1-storm"
+      },
+      {
+        "id": "current",
+        "level": 18,
+        "domainId": "domain-current",
+        "ballId": "water-3-current"
+      },
+      {
+        "id": "current",
+        "level": 19,
+        "domainId": "domain-current",
+        "ballId": "water-2-current"
+      },
+      {
+        "id": "current",
+        "level": 20,
+        "domainId": "domain-current",
+        "ballId": "water-1-current"
+      },
+      {
+        "id": "decoy",
+        "level": 18,
+        "domainId": "domain-decoy",
+        "ballId": "summon-3-decoy"
+      },
+      {
+        "id": "decoy",
+        "level": 19,
+        "domainId": "domain-decoy",
+        "ballId": "summon-2-decoy"
+      },
+      {
+        "id": "decoy",
+        "level": 20,
+        "domainId": "domain-decoy",
+        "ballId": "summon-1-decoy"
+      },
+      {
+        "id": "mycelium",
+        "level": 18,
+        "domainId": "domain-mycelium",
+        "ballId": "nature-3-mycelium"
+      },
+      {
+        "id": "mycelium",
+        "level": 19,
+        "domainId": "domain-mycelium",
+        "ballId": "nature-2-mycelium"
+      },
+      {
+        "id": "mycelium",
+        "level": 20,
+        "domainId": "domain-mycelium",
+        "ballId": "nature-1-mycelium"
+      },
+      {
+        "id": "vampire",
+        "level": 18,
+        "domainId": "domain-vampire",
+        "ballId": "nature-3-vampire"
+      },
+      {
+        "id": "vampire",
+        "level": 19,
+        "domainId": "domain-vampire",
+        "ballId": "nature-2-vampire"
+      },
+      {
+        "id": "vampire",
+        "level": 20,
+        "domainId": "domain-vampire",
+        "ballId": "nature-1-vampire"
+      },
+      {
+        "id": "fracture",
+        "level": 18,
+        "domainId": "domain-fracture",
+        "ballId": "water-3-fracture"
+      },
+      {
+        "id": "fracture",
+        "level": 19,
+        "domainId": "domain-fracture",
+        "ballId": "water-2-fracture"
+      },
+      {
+        "id": "fracture",
+        "level": 20,
+        "domainId": "domain-fracture",
+        "ballId": "water-1-fracture"
+      },
+      {
+        "id": "combo",
+        "level": 18,
+        "domainId": "domain-combo",
+        "ballId": "blade-3-combo"
+      },
+      {
+        "id": "combo",
+        "level": 19,
+        "domainId": "domain-combo",
+        "ballId": "blade-2-combo"
+      },
+      {
+        "id": "combo",
+        "level": 20,
+        "domainId": "domain-combo",
+        "ballId": "blade-1-combo"
+      },
+      {
+        "id": "fuse_bomber",
+        "level": 18,
+        "domainId": "domain-fuse_bomber",
+        "ballId": "fire-3-fuse_bomber"
+      },
+      {
+        "id": "fuse_bomber",
+        "level": 19,
+        "domainId": "domain-fuse_bomber",
+        "ballId": "fire-2-fuse_bomber"
+      },
+      {
+        "id": "fuse_bomber",
+        "level": 20,
+        "domainId": "domain-fuse_bomber",
+        "ballId": "fire-1-fuse_bomber"
+      },
+      {
+        "id": "spark_alchemist",
+        "level": 18,
+        "domainId": "domain-spark_alchemist",
+        "ballId": "fire-3-spark_alchemist"
+      },
+      {
+        "id": "spark_alchemist",
+        "level": 19,
+        "domainId": "domain-spark_alchemist",
+        "ballId": "fire-2-spark_alchemist"
+      },
+      {
+        "id": "spark_alchemist",
+        "level": 20,
+        "domainId": "domain-spark_alchemist",
+        "ballId": "fire-1-spark_alchemist"
+      },
+      {
+        "id": "ember_pact",
+        "level": 18,
+        "domainId": "domain-ember_pact",
+        "ballId": "fire-3-ember_pact"
+      },
+      {
+        "id": "ember_pact",
+        "level": 19,
+        "domainId": "domain-ember_pact",
+        "ballId": "fire-2-ember_pact"
+      },
+      {
+        "id": "ember_pact",
+        "level": 20,
+        "domainId": "domain-ember_pact",
+        "ballId": "fire-1-ember_pact"
+      },
+      {
+        "id": "tai_chi",
+        "level": 18,
+        "domainId": "domain-tai_chi",
+        "ballId": "water-3-tai_chi"
+      },
+      {
+        "id": "tai_chi",
+        "level": 19,
+        "domainId": "domain-tai_chi",
+        "ballId": "water-2-tai_chi"
+      },
+      {
+        "id": "tai_chi",
+        "level": 20,
+        "domainId": "domain-tai_chi",
+        "ballId": "water-1-tai_chi"
+      },
+      {
+        "id": "bubble_crafter",
+        "level": 18,
+        "domainId": "domain-bubble_crafter",
+        "ballId": "water-3-bubble_crafter"
+      },
+      {
+        "id": "bubble_crafter",
+        "level": 19,
+        "domainId": "domain-bubble_crafter",
+        "ballId": "water-2-bubble_crafter"
+      },
+      {
+        "id": "bubble_crafter",
+        "level": 20,
+        "domainId": "domain-bubble_crafter",
+        "ballId": "water-1-bubble_crafter"
+      },
+      {
+        "id": "iceberg_sculptor",
+        "level": 18,
+        "domainId": "domain-iceberg_sculptor",
+        "ballId": "water-3-iceberg_sculptor"
+      },
+      {
+        "id": "iceberg_sculptor",
+        "level": 19,
+        "domainId": "domain-iceberg_sculptor",
+        "ballId": "water-2-iceberg_sculptor"
+      },
+      {
+        "id": "iceberg_sculptor",
+        "level": 20,
+        "domainId": "domain-iceberg_sculptor",
+        "ballId": "water-1-iceberg_sculptor"
+      },
+      {
+        "id": "magnet_lord",
+        "level": 18,
+        "domainId": "domain-magnet_lord",
+        "ballId": "lightning-3-magnet_lord"
+      },
+      {
+        "id": "magnet_lord",
+        "level": 19,
+        "domainId": "domain-magnet_lord",
+        "ballId": "lightning-2-magnet_lord"
+      },
+      {
+        "id": "magnet_lord",
+        "level": 20,
+        "domainId": "domain-magnet_lord",
+        "ballId": "lightning-1-magnet_lord"
+      },
+      {
+        "id": "photon_disc",
+        "level": 18,
+        "domainId": "domain-photon_disc",
+        "ballId": "lightning-3-photon_disc"
+      },
+      {
+        "id": "photon_disc",
+        "level": 19,
+        "domainId": "domain-photon_disc",
+        "ballId": "lightning-2-photon_disc"
+      },
+      {
+        "id": "photon_disc",
+        "level": 20,
+        "domainId": "domain-photon_disc",
+        "ballId": "lightning-1-photon_disc"
+      },
+      {
+        "id": "volt_yoyo",
+        "level": 18,
+        "domainId": "domain-volt_yoyo",
+        "ballId": "lightning-3-volt_yoyo"
+      },
+      {
+        "id": "volt_yoyo",
+        "level": 19,
+        "domainId": "domain-volt_yoyo",
+        "ballId": "lightning-2-volt_yoyo"
+      },
+      {
+        "id": "volt_yoyo",
+        "level": 20,
+        "domainId": "domain-volt_yoyo",
+        "ballId": "lightning-1-volt_yoyo"
+      },
+      {
+        "id": "sand_regent",
+        "level": 18,
+        "domainId": "domain-sand_regent",
+        "ballId": "earth-3-sand_regent"
+      },
+      {
+        "id": "sand_regent",
+        "level": 19,
+        "domainId": "domain-sand_regent",
+        "ballId": "earth-2-sand_regent"
+      },
+      {
+        "id": "sand_regent",
+        "level": 20,
+        "domainId": "domain-sand_regent",
+        "ballId": "earth-1-sand_regent"
+      },
+      {
+        "id": "scrap_mech",
+        "level": 18,
+        "domainId": "domain-scrap_mech",
+        "ballId": "earth-3-scrap_mech"
+      },
+      {
+        "id": "scrap_mech",
+        "level": 19,
+        "domainId": "domain-scrap_mech",
+        "ballId": "earth-2-scrap_mech"
+      },
+      {
+        "id": "scrap_mech",
+        "level": 20,
+        "domainId": "domain-scrap_mech",
+        "ballId": "earth-1-scrap_mech"
+      },
+      {
+        "id": "domino_builder",
+        "level": 18,
+        "domainId": "domain-domino_builder",
+        "ballId": "earth-3-domino_builder"
+      },
+      {
+        "id": "domino_builder",
+        "level": 19,
+        "domainId": "domain-domino_builder",
+        "ballId": "earth-2-domino_builder"
+      },
+      {
+        "id": "domino_builder",
+        "level": 20,
+        "domainId": "domain-domino_builder",
+        "ballId": "earth-1-domino_builder"
+      },
+      {
+        "id": "symbiote",
+        "level": 18,
+        "domainId": "domain-symbiote",
+        "ballId": "nature-3-symbiote"
+      },
+      {
+        "id": "symbiote",
+        "level": 19,
+        "domainId": "domain-symbiote",
+        "ballId": "nature-2-symbiote"
+      },
+      {
+        "id": "symbiote",
+        "level": 20,
+        "domainId": "domain-symbiote",
+        "ballId": "nature-1-symbiote"
+      },
+      {
+        "id": "gulper",
+        "level": 18,
+        "domainId": "domain-gulper",
+        "ballId": "nature-3-gulper"
+      },
+      {
+        "id": "gulper",
+        "level": 19,
+        "domainId": "domain-gulper",
+        "ballId": "nature-2-gulper"
+      },
+      {
+        "id": "gulper",
+        "level": 20,
+        "domainId": "domain-gulper",
+        "ballId": "nature-1-gulper"
+      },
+      {
+        "id": "burrower",
+        "level": 18,
+        "domainId": "domain-burrower",
+        "ballId": "nature-3-burrower"
+      },
+      {
+        "id": "burrower",
+        "level": 19,
+        "domainId": "domain-burrower",
+        "ballId": "nature-2-burrower"
+      },
+      {
+        "id": "burrower",
+        "level": 20,
+        "domainId": "domain-burrower",
+        "ballId": "nature-1-burrower"
+      },
+      {
+        "id": "flash_draw",
+        "level": 18,
+        "domainId": "domain-flash_draw",
+        "ballId": "blade-3-flash_draw"
+      },
+      {
+        "id": "flash_draw",
+        "level": 19,
+        "domainId": "domain-flash_draw",
+        "ballId": "blade-2-flash_draw"
+      },
+      {
+        "id": "flash_draw",
+        "level": 20,
+        "domainId": "domain-flash_draw",
+        "ballId": "blade-1-flash_draw"
+      },
+      {
+        "id": "duel_guard",
+        "level": 18,
+        "domainId": "domain-duel_guard",
+        "ballId": "blade-3-duel_guard"
+      },
+      {
+        "id": "duel_guard",
+        "level": 19,
+        "domainId": "domain-duel_guard",
+        "ballId": "blade-2-duel_guard"
+      },
+      {
+        "id": "duel_guard",
+        "level": 20,
+        "domainId": "domain-duel_guard",
+        "ballId": "blade-1-duel_guard"
+      },
+      {
+        "id": "crescent_reaper",
+        "level": 18,
+        "domainId": "domain-crescent_reaper",
+        "ballId": "blade-3-crescent_reaper"
+      },
+      {
+        "id": "crescent_reaper",
+        "level": 19,
+        "domainId": "domain-crescent_reaper",
+        "ballId": "blade-2-crescent_reaper"
+      },
+      {
+        "id": "crescent_reaper",
+        "level": 20,
+        "domainId": "domain-crescent_reaper",
+        "ballId": "blade-1-crescent_reaper"
+      },
+      {
+        "id": "infinity_adept",
+        "level": 18,
+        "domainId": "domain-infinity_adept",
+        "ballId": "space-3-infinity_adept"
+      },
+      {
+        "id": "infinity_adept",
+        "level": 19,
+        "domainId": "domain-infinity_adept",
+        "ballId": "space-2-infinity_adept"
+      },
+      {
+        "id": "infinity_adept",
+        "level": 20,
+        "domainId": "domain-infinity_adept",
+        "ballId": "space-1-infinity_adept"
+      },
+      {
+        "id": "chronarch",
+        "level": 18,
+        "domainId": "domain-chronarch",
+        "ballId": "space-3-chronarch"
+      },
+      {
+        "id": "chronarch",
+        "level": 19,
+        "domainId": "domain-chronarch",
+        "ballId": "space-2-chronarch"
+      },
+      {
+        "id": "chronarch",
+        "level": 20,
+        "domainId": "domain-chronarch",
+        "ballId": "space-1-chronarch"
+      },
+      {
+        "id": "room_surgeon",
+        "level": 18,
+        "domainId": "domain-room_surgeon",
+        "ballId": "space-3-room_surgeon"
+      },
+      {
+        "id": "room_surgeon",
+        "level": 19,
+        "domainId": "domain-room_surgeon",
+        "ballId": "space-2-room_surgeon"
+      },
+      {
+        "id": "room_surgeon",
+        "level": 20,
+        "domainId": "domain-room_surgeon",
+        "ballId": "space-1-room_surgeon"
+      },
+      {
+        "id": "trickster",
+        "level": 18,
+        "domainId": "domain-trickster",
+        "ballId": "summon-3-trickster"
+      },
+      {
+        "id": "trickster",
+        "level": 19,
+        "domainId": "domain-trickster",
+        "ballId": "summon-2-trickster"
+      },
+      {
+        "id": "trickster",
+        "level": 20,
+        "domainId": "domain-trickster",
+        "ballId": "summon-1-trickster"
+      },
+      {
+        "id": "turret_engineer",
+        "level": 18,
+        "domainId": "domain-turret_engineer",
+        "ballId": "summon-3-turret_engineer"
+      },
+      {
+        "id": "turret_engineer",
+        "level": 19,
+        "domainId": "domain-turret_engineer",
+        "ballId": "summon-2-turret_engineer"
+      },
+      {
+        "id": "turret_engineer",
+        "level": 20,
+        "domainId": "domain-turret_engineer",
+        "ballId": "summon-1-turret_engineer"
+      },
+      {
+        "id": "thread_puppet",
+        "level": 18,
+        "domainId": "domain-thread_puppet",
+        "ballId": "summon-3-thread_puppet"
+      },
+      {
+        "id": "thread_puppet",
+        "level": 19,
+        "domainId": "domain-thread_puppet",
+        "ballId": "summon-2-thread_puppet"
+      },
+      {
+        "id": "thread_puppet",
+        "level": 20,
+        "domainId": "domain-thread_puppet",
+        "ballId": "summon-1-thread_puppet"
+      },
+      {
+        "id": "one_punch",
+        "level": 18,
+        "domainId": "domain-one_punch",
+        "ballId": "common-3-one_punch"
+      },
+      {
+        "id": "one_punch",
+        "level": 19,
+        "domainId": "domain-one_punch",
+        "ballId": "common-2-one_punch"
+      },
+      {
+        "id": "one_punch",
+        "level": 20,
+        "domainId": "domain-one_punch",
+        "ballId": "common-1-one_punch"
+      },
+      {
+        "id": "cue_master",
+        "level": 18,
+        "domainId": "domain-cue_master",
+        "ballId": "common-3-cue_master"
+      },
+      {
+        "id": "cue_master",
+        "level": 19,
+        "domainId": "domain-cue_master",
+        "ballId": "common-2-cue_master"
+      },
+      {
+        "id": "cue_master",
+        "level": 20,
+        "domainId": "domain-cue_master",
+        "ballId": "common-1-cue_master"
+      },
+      {
+        "id": "wall_runner",
+        "level": 18,
+        "domainId": "domain-wall_runner",
+        "ballId": "common-3-wall_runner"
+      },
+      {
+        "id": "wall_runner",
+        "level": 19,
+        "domainId": "domain-wall_runner",
+        "ballId": "common-2-wall_runner"
+      },
+      {
+        "id": "wall_runner",
+        "level": 20,
+        "domainId": "domain-wall_runner",
+        "ballId": "common-1-wall_runner"
+      },
+      {
+        "id": "balloon_brawler",
+        "level": 18,
+        "domainId": "domain-balloon_brawler",
+        "ballId": "common-3-balloon_brawler"
+      },
+      {
+        "id": "balloon_brawler",
+        "level": 19,
+        "domainId": "domain-balloon_brawler",
+        "ballId": "common-2-balloon_brawler"
+      },
+      {
+        "id": "balloon_brawler",
+        "level": 20,
+        "domainId": "domain-balloon_brawler",
+        "ballId": "common-1-balloon_brawler"
+      }
+    ],
+    "demos": [
+      {
+        "profile": "basic",
+        "kind": "ordinary",
+        "level": 1
+      },
+      {
+        "profile": "crimson",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "crimson",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-crimson"
+      },
+      {
+        "profile": "crimson",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-crimson"
+      },
+      {
+        "profile": "crimson",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-crimson"
+      },
+      {
+        "profile": "ring",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "ring",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-ring"
+      },
+      {
+        "profile": "ring",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-ring"
+      },
+      {
+        "profile": "ring",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-ring"
+      },
+      {
+        "profile": "tide",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "tide",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-tide"
+      },
+      {
+        "profile": "tide",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-tide"
+      },
+      {
+        "profile": "tide",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-tide"
+      },
+      {
+        "profile": "cannon",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "cannon",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-cannon"
+      },
+      {
+        "profile": "cannon",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-cannon"
+      },
+      {
+        "profile": "cannon",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-cannon"
+      },
+      {
+        "profile": "bolt",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "bolt",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-bolt"
+      },
+      {
+        "profile": "bolt",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-bolt"
+      },
+      {
+        "profile": "bolt",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-bolt"
+      },
+      {
+        "profile": "magnet",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "magnet",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-magnet"
+      },
+      {
+        "profile": "magnet",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-magnet"
+      },
+      {
+        "profile": "magnet",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-magnet"
+      },
+      {
+        "profile": "mace",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "mace",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-mace"
+      },
+      {
+        "profile": "mace",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-mace"
+      },
+      {
+        "profile": "mace",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-mace"
+      },
+      {
+        "profile": "crystal",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "crystal",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-crystal"
+      },
+      {
+        "profile": "crystal",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-crystal"
+      },
+      {
+        "profile": "crystal",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-crystal"
+      },
+      {
+        "profile": "thorn",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "thorn",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-thorn"
+      },
+      {
+        "profile": "thorn",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-thorn"
+      },
+      {
+        "profile": "thorn",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-thorn"
+      },
+      {
+        "profile": "seed",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "seed",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-seed"
+      },
+      {
+        "profile": "seed",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-seed"
+      },
+      {
+        "profile": "seed",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-seed"
+      },
+      {
+        "profile": "prism",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "prism",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-prism"
+      },
+      {
+        "profile": "prism",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-prism"
+      },
+      {
+        "profile": "prism",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-prism"
+      },
+      {
+        "profile": "gravity",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "gravity",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-gravity"
+      },
+      {
+        "profile": "gravity",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-gravity"
+      },
+      {
+        "profile": "gravity",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-gravity"
+      },
+      {
+        "profile": "hourglass",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "hourglass",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-hourglass"
+      },
+      {
+        "profile": "hourglass",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-hourglass"
+      },
+      {
+        "profile": "hourglass",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-hourglass"
+      },
+      {
+        "profile": "blade",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "blade",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-blade"
+      },
+      {
+        "profile": "blade",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-blade"
+      },
+      {
+        "profile": "blade",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-blade"
+      },
+      {
+        "profile": "trinity",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "trinity",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-trinity"
+      },
+      {
+        "profile": "trinity",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-trinity"
+      },
+      {
+        "profile": "trinity",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-trinity"
+      },
+      {
+        "profile": "ninja",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "ninja",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-ninja"
+      },
+      {
+        "profile": "ninja",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-ninja"
+      },
+      {
+        "profile": "ninja",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-ninja"
+      },
+      {
+        "profile": "elastic",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "elastic",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-elastic"
+      },
+      {
+        "profile": "elastic",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-elastic"
+      },
+      {
+        "profile": "elastic",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-elastic"
+      },
+      {
+        "profile": "beam",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "beam",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-beam"
+      },
+      {
+        "profile": "beam",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-beam"
+      },
+      {
+        "profile": "beam",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-beam"
+      },
+      {
+        "profile": "frost",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "frost",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-frost"
+      },
+      {
+        "profile": "frost",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-frost"
+      },
+      {
+        "profile": "frost",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-frost"
+      },
+      {
+        "profile": "portal",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "portal",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-portal"
+      },
+      {
+        "profile": "portal",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-portal"
+      },
+      {
+        "profile": "portal",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-portal"
+      },
+      {
+        "profile": "summoner",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "summoner",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-summoner"
+      },
+      {
+        "profile": "summoner",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-summoner"
+      },
+      {
+        "profile": "summoner",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-summoner"
+      },
+      {
+        "profile": "chain",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "chain",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-chain"
+      },
+      {
+        "profile": "chain",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-chain"
+      },
+      {
+        "profile": "chain",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-chain"
+      },
+      {
+        "profile": "idol",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "idol",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-idol"
+      },
+      {
+        "profile": "idol",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-idol"
+      },
+      {
+        "profile": "idol",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-idol"
+      },
+      {
+        "profile": "star",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "star",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-star"
+      },
+      {
+        "profile": "star",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-star"
+      },
+      {
+        "profile": "star",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-star"
+      },
+      {
+        "profile": "berserk",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "berserk",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-berserk"
+      },
+      {
+        "profile": "berserk",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-berserk"
+      },
+      {
+        "profile": "berserk",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-berserk"
+      },
+      {
+        "profile": "returner",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "returner",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-returner"
+      },
+      {
+        "profile": "returner",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-returner"
+      },
+      {
+        "profile": "returner",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-returner"
+      },
+      {
+        "profile": "pendulum",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "pendulum",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-pendulum"
+      },
+      {
+        "profile": "pendulum",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-pendulum"
+      },
+      {
+        "profile": "pendulum",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-pendulum"
+      },
+      {
+        "profile": "reactor",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "reactor",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-reactor"
+      },
+      {
+        "profile": "reactor",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-reactor"
+      },
+      {
+        "profile": "reactor",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-reactor"
+      },
+      {
+        "profile": "captor",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "captor",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-captor"
+      },
+      {
+        "profile": "captor",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-captor"
+      },
+      {
+        "profile": "captor",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-captor"
+      },
+      {
+        "profile": "rewind",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "rewind",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-rewind"
+      },
+      {
+        "profile": "rewind",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-rewind"
+      },
+      {
+        "profile": "rewind",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-rewind"
+      },
+      {
+        "profile": "mason",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "mason",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-mason"
+      },
+      {
+        "profile": "mason",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-mason"
+      },
+      {
+        "profile": "mason",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-mason"
+      },
+      {
+        "profile": "morph",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "morph",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-morph"
+      },
+      {
+        "profile": "morph",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-morph"
+      },
+      {
+        "profile": "morph",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-morph"
+      },
+      {
+        "profile": "titan",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "titan",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-titan"
+      },
+      {
+        "profile": "titan",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-titan"
+      },
+      {
+        "profile": "titan",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-titan"
+      },
+      {
+        "profile": "phoenix",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "phoenix",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-phoenix"
+      },
+      {
+        "profile": "phoenix",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-phoenix"
+      },
+      {
+        "profile": "phoenix",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-phoenix"
+      },
+      {
+        "profile": "thermal",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "thermal",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-thermal"
+      },
+      {
+        "profile": "thermal",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-thermal"
+      },
+      {
+        "profile": "thermal",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-thermal"
+      },
+      {
+        "profile": "curse",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "curse",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-curse"
+      },
+      {
+        "profile": "curse",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-curse"
+      },
+      {
+        "profile": "curse",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-curse"
+      },
+      {
+        "profile": "cards",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "cards",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-cards"
+      },
+      {
+        "profile": "cards",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-cards"
+      },
+      {
+        "profile": "cards",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-cards"
+      },
+      {
+        "profile": "saw",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "saw",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-saw"
+      },
+      {
+        "profile": "saw",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-saw"
+      },
+      {
+        "profile": "saw",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-saw"
+      },
+      {
+        "profile": "sniper",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "sniper",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-sniper"
+      },
+      {
+        "profile": "sniper",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-sniper"
+      },
+      {
+        "profile": "sniper",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-sniper"
+      },
+      {
+        "profile": "trail",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "trail",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-trail"
+      },
+      {
+        "profile": "trail",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-trail"
+      },
+      {
+        "profile": "trail",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-trail"
+      },
+      {
+        "profile": "mimic",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "mimic",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-mimic"
+      },
+      {
+        "profile": "mimic",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-mimic"
+      },
+      {
+        "profile": "mimic",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-mimic"
+      },
+      {
+        "profile": "greatsword",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "greatsword",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-greatsword"
+      },
+      {
+        "profile": "greatsword",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-greatsword"
+      },
+      {
+        "profile": "greatsword",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-greatsword"
+      },
+      {
+        "profile": "storm",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "storm",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-storm"
+      },
+      {
+        "profile": "storm",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-storm"
+      },
+      {
+        "profile": "storm",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-storm"
+      },
+      {
+        "profile": "current",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "current",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-current"
+      },
+      {
+        "profile": "current",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-current"
+      },
+      {
+        "profile": "current",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-current"
+      },
+      {
+        "profile": "decoy",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "decoy",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-decoy"
+      },
+      {
+        "profile": "decoy",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-decoy"
+      },
+      {
+        "profile": "decoy",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-decoy"
+      },
+      {
+        "profile": "mycelium",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "mycelium",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-mycelium"
+      },
+      {
+        "profile": "mycelium",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-mycelium"
+      },
+      {
+        "profile": "mycelium",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-mycelium"
+      },
+      {
+        "profile": "vampire",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "vampire",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-vampire"
+      },
+      {
+        "profile": "vampire",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-vampire"
+      },
+      {
+        "profile": "vampire",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-vampire"
+      },
+      {
+        "profile": "fracture",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "fracture",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-fracture"
+      },
+      {
+        "profile": "fracture",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-fracture"
+      },
+      {
+        "profile": "fracture",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-fracture"
+      },
+      {
+        "profile": "combo",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "combo",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-combo"
+      },
+      {
+        "profile": "combo",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-combo"
+      },
+      {
+        "profile": "combo",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-combo"
+      },
+      {
+        "profile": "fuse_bomber",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "fuse_bomber",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-fuse_bomber"
+      },
+      {
+        "profile": "fuse_bomber",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-fuse_bomber"
+      },
+      {
+        "profile": "fuse_bomber",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-fuse_bomber"
+      },
+      {
+        "profile": "spark_alchemist",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "spark_alchemist",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-spark_alchemist"
+      },
+      {
+        "profile": "spark_alchemist",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-spark_alchemist"
+      },
+      {
+        "profile": "spark_alchemist",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-spark_alchemist"
+      },
+      {
+        "profile": "ember_pact",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "ember_pact",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-ember_pact"
+      },
+      {
+        "profile": "ember_pact",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-ember_pact"
+      },
+      {
+        "profile": "ember_pact",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-ember_pact"
+      },
+      {
+        "profile": "tai_chi",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "tai_chi",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-tai_chi"
+      },
+      {
+        "profile": "tai_chi",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-tai_chi"
+      },
+      {
+        "profile": "tai_chi",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-tai_chi"
+      },
+      {
+        "profile": "bubble_crafter",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "bubble_crafter",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-bubble_crafter"
+      },
+      {
+        "profile": "bubble_crafter",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-bubble_crafter"
+      },
+      {
+        "profile": "bubble_crafter",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-bubble_crafter"
+      },
+      {
+        "profile": "iceberg_sculptor",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "iceberg_sculptor",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-iceberg_sculptor"
+      },
+      {
+        "profile": "iceberg_sculptor",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-iceberg_sculptor"
+      },
+      {
+        "profile": "iceberg_sculptor",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-iceberg_sculptor"
+      },
+      {
+        "profile": "magnet_lord",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "magnet_lord",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-magnet_lord"
+      },
+      {
+        "profile": "magnet_lord",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-magnet_lord"
+      },
+      {
+        "profile": "magnet_lord",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-magnet_lord"
+      },
+      {
+        "profile": "photon_disc",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "photon_disc",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-photon_disc"
+      },
+      {
+        "profile": "photon_disc",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-photon_disc"
+      },
+      {
+        "profile": "photon_disc",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-photon_disc"
+      },
+      {
+        "profile": "volt_yoyo",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "volt_yoyo",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-volt_yoyo"
+      },
+      {
+        "profile": "volt_yoyo",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-volt_yoyo"
+      },
+      {
+        "profile": "volt_yoyo",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-volt_yoyo"
+      },
+      {
+        "profile": "sand_regent",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "sand_regent",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-sand_regent"
+      },
+      {
+        "profile": "sand_regent",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-sand_regent"
+      },
+      {
+        "profile": "sand_regent",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-sand_regent"
+      },
+      {
+        "profile": "scrap_mech",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "scrap_mech",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-scrap_mech"
+      },
+      {
+        "profile": "scrap_mech",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-scrap_mech"
+      },
+      {
+        "profile": "scrap_mech",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-scrap_mech"
+      },
+      {
+        "profile": "domino_builder",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "domino_builder",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-domino_builder"
+      },
+      {
+        "profile": "domino_builder",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-domino_builder"
+      },
+      {
+        "profile": "domino_builder",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-domino_builder"
+      },
+      {
+        "profile": "symbiote",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "symbiote",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-symbiote"
+      },
+      {
+        "profile": "symbiote",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-symbiote"
+      },
+      {
+        "profile": "symbiote",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-symbiote"
+      },
+      {
+        "profile": "gulper",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "gulper",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-gulper"
+      },
+      {
+        "profile": "gulper",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-gulper"
+      },
+      {
+        "profile": "gulper",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-gulper"
+      },
+      {
+        "profile": "burrower",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "burrower",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-burrower"
+      },
+      {
+        "profile": "burrower",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-burrower"
+      },
+      {
+        "profile": "burrower",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-burrower"
+      },
+      {
+        "profile": "flash_draw",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "flash_draw",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-flash_draw"
+      },
+      {
+        "profile": "flash_draw",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-flash_draw"
+      },
+      {
+        "profile": "flash_draw",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-flash_draw"
+      },
+      {
+        "profile": "duel_guard",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "duel_guard",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-duel_guard"
+      },
+      {
+        "profile": "duel_guard",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-duel_guard"
+      },
+      {
+        "profile": "duel_guard",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-duel_guard"
+      },
+      {
+        "profile": "crescent_reaper",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "crescent_reaper",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-crescent_reaper"
+      },
+      {
+        "profile": "crescent_reaper",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-crescent_reaper"
+      },
+      {
+        "profile": "crescent_reaper",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-crescent_reaper"
+      },
+      {
+        "profile": "infinity_adept",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "infinity_adept",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-infinity_adept"
+      },
+      {
+        "profile": "infinity_adept",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-infinity_adept"
+      },
+      {
+        "profile": "infinity_adept",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-infinity_adept"
+      },
+      {
+        "profile": "chronarch",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "chronarch",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-chronarch"
+      },
+      {
+        "profile": "chronarch",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-chronarch"
+      },
+      {
+        "profile": "chronarch",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-chronarch"
+      },
+      {
+        "profile": "room_surgeon",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "room_surgeon",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-room_surgeon"
+      },
+      {
+        "profile": "room_surgeon",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-room_surgeon"
+      },
+      {
+        "profile": "room_surgeon",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-room_surgeon"
+      },
+      {
+        "profile": "trickster",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "trickster",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-trickster"
+      },
+      {
+        "profile": "trickster",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-trickster"
+      },
+      {
+        "profile": "trickster",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-trickster"
+      },
+      {
+        "profile": "turret_engineer",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "turret_engineer",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-turret_engineer"
+      },
+      {
+        "profile": "turret_engineer",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-turret_engineer"
+      },
+      {
+        "profile": "turret_engineer",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-turret_engineer"
+      },
+      {
+        "profile": "thread_puppet",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "thread_puppet",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-thread_puppet"
+      },
+      {
+        "profile": "thread_puppet",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-thread_puppet"
+      },
+      {
+        "profile": "thread_puppet",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-thread_puppet"
+      },
+      {
+        "profile": "one_punch",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "one_punch",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-one_punch"
+      },
+      {
+        "profile": "one_punch",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-one_punch"
+      },
+      {
+        "profile": "one_punch",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-one_punch"
+      },
+      {
+        "profile": "cue_master",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "cue_master",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-cue_master"
+      },
+      {
+        "profile": "cue_master",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-cue_master"
+      },
+      {
+        "profile": "cue_master",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-cue_master"
+      },
+      {
+        "profile": "wall_runner",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "wall_runner",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-wall_runner"
+      },
+      {
+        "profile": "wall_runner",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-wall_runner"
+      },
+      {
+        "profile": "wall_runner",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-wall_runner"
+      },
+      {
+        "profile": "balloon_brawler",
+        "kind": "ordinary",
+        "level": 16
+      },
+      {
+        "profile": "balloon_brawler",
+        "kind": "prepared-domain",
+        "level": 18,
+        "domainId": "domain-balloon_brawler"
+      },
+      {
+        "profile": "balloon_brawler",
+        "kind": "prepared-domain",
+        "level": 19,
+        "domainId": "domain-balloon_brawler"
+      },
+      {
+        "profile": "balloon_brawler",
+        "kind": "prepared-domain",
+        "level": 20,
+        "domainId": "domain-balloon_brawler"
+      }
+    ],
+    "portraits": 78
+  },
+  "correctedDescriptions": {
+    "metadata": [
+      {
+        "id": "bubble_crafter",
+        "name": "거품장인",
+        "ballId": "water-1-bubble_crafter",
+        "grade20": "영역 후반, 남아 있는 실제 거품 하나가 고정 예고 뒤 큰 팝으로 터져요. 내구도와 수명은 늘지 않아요.",
+        "trigger": "발전 2단계·준비 0.30초 후, 영역 안에 내구도와 수명이 남은 실제 거품이 있을 때",
+        "effect": "남아 있는 실제 거품 하나를 고정 예고한 뒤 큰 팝으로 터뜨립니다. 내구도와 수명은 늘리지 않습니다.",
+        "actionTiming": "고정 예고 0.30초 뒤 팝·파괴나 영역 종료 시 추가 효과 취소"
+      },
+      {
+        "id": "thread_puppet",
+        "name": "실매듭인형사",
+        "ballId": "summon-1-thread_puppet",
+        "grade20": "영역 후반, 회수 중인 실제 인형이 온전한 실을 유지하며 고정 예고한 교차 경로를 움직여 공격해요.",
+        "trigger": "발전 2단계·준비 0.30초 후, 살아 있는 실제 인형이 회수 중이고 실이 온전할 때",
+        "effect": "실제 인형이 고정 예고한 두 교차 경로를 이동해 타격합니다. 이동 중 실이 끊기거나 인형이 파괴되면 취소합니다.",
+        "actionTiming": "고정 예고 0.30초 뒤 실제 교차 이동·대상마다 한 번"
+      },
+      {
+        "id": "ember_pact",
+        "name": "홍염계약자",
+        "ballId": "fire-1-ember_pact",
+        "grade20": "영역 후반, 체력 비용을 낸 저체력 계약자가 고정 예고 뒤 전방으로 한 번 방출해요. 추가 체력은 쓰지 않아요.",
+        "trigger": "발전 2단계·준비 0.30초 후, 체력 비용을 실제 지불했고 체력이 최대체력의 35% 이하일 때",
+        "effect": "추가 체력을 쓰지 않고 고정 예고한 전방으로 한 번 방출합니다. 진행 중인 일반 계약의 남은 시간은 유지합니다.",
+        "actionTiming": "고정 예고 0.30초 뒤 단발 방출"
+      }
+    ],
+    "exactCorrections": 12,
+    "views": [
+      {
+        "id": "bubble_crafter",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "cardText": "영역 · 거품 공방 영역 후반, 남아 있는 실제 거품 하나가 고정 예고 뒤 큰 팝으로 터져요. 내구도와 수명은 늘지 않아요.\n충전 뒤 8초간 전개\n대응 · 실제 HP/개체 한도, 영구 차단 없음",
+        "demoText": "영역 후반, 남아 있는 실제 거품 하나가 고정 예고 뒤 큰 팝으로 터져요. 내구도와 수명은 늘지 않아요. · 준비한 상황: 양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진, 양쪽의 시간 게이지 준비, 실제 18틱 예고와 영역 판정 사용, 소유자의 고정 절반 안에 두 공 배치 · 상대는 자기 영역 밖, 자연 이동 속도 0의 훈련 표적 · 충돌·넉백·공격은 공통 엔진, 첫 기술 24틱, 상대의 주기 기술은 시연 뒤로 지연 · 대응법: 실제 HP/개체 한도, 영구 차단 없음",
+        "cardVisible": true,
+        "demoVisible": true,
+        "noHorizontalOverflow": true
+      },
+      {
+        "id": "thread_puppet",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "cardText": "영역 · 꼭두각시 무대 영역 후반, 회수 중인 실제 인형이 온전한 실을 유지하며 고정 예고한 교차 경로를 움직여 공격해요.\n충전 뒤 8초간 전개\n대응 · 실 절단/인형 파괴, 실제 피해 귀속",
+        "demoText": "영역 후반, 회수 중인 실제 인형이 온전한 실을 유지하며 고정 예고한 교차 경로를 움직여 공격해요. · 준비한 상황: 양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진, 양쪽의 시간 게이지 준비, 실제 18틱 예고와 영역 판정 사용, 소유자의 고정 절반 안에 두 공 배치 · 상대는 자기 영역 밖, 자연 이동 속도 0의 훈련 표적 · 충돌·넉백·공격은 공통 엔진, 첫 기술 24틱, 상대의 주기 기술은 시연 뒤로 지연 · 대응법: 실 절단/인형 파괴, 실제 피해 귀속",
+        "cardVisible": true,
+        "demoVisible": true,
+        "noHorizontalOverflow": true
+      },
+      {
+        "id": "ember_pact",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "cardText": "영역 · 홍염 계약 영역 후반, 체력 비용을 낸 저체력 계약자가 고정 예고 뒤 전방으로 한 번 방출해요. 추가 체력은 쓰지 않아요.\n충전 뒤 8초간 전개\n대응 · 자해 비용 보존, 공짜 회복 없음",
+        "demoText": "영역 후반, 체력 비용을 낸 저체력 계약자가 고정 예고 뒤 전방으로 한 번 방출해요. 추가 체력은 쓰지 않아요. · 준비한 상황: 양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진, 양쪽의 시간 게이지 준비, 실제 18틱 예고와 영역 판정 사용, 소유자의 고정 절반 안에 두 공 배치 · 상대는 자기 영역 밖, 자연 이동 속도 0의 훈련 표적 · 충돌·넉백·공격은 공통 엔진, 첫 기술 24틱, 상대의 주기 기술은 시연 뒤로 지연 · 대응법: 자해 비용 보존, 공짜 회복 없음",
+        "cardVisible": true,
+        "demoVisible": true,
+        "noHorizontalOverflow": true
+      },
+      {
+        "id": "bubble_crafter",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "cardText": "영역 · 거품 공방 영역 후반, 남아 있는 실제 거품 하나가 고정 예고 뒤 큰 팝으로 터져요. 내구도와 수명은 늘지 않아요.\n충전 뒤 8초간 전개\n대응 · 실제 HP/개체 한도, 영구 차단 없음",
+        "demoText": "영역 후반, 남아 있는 실제 거품 하나가 고정 예고 뒤 큰 팝으로 터져요. 내구도와 수명은 늘지 않아요. · 준비한 상황: 양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진, 양쪽의 시간 게이지 준비, 실제 18틱 예고와 영역 판정 사용, 소유자의 고정 절반 안에 두 공 배치 · 상대는 자기 영역 밖, 자연 이동 속도 0의 훈련 표적 · 충돌·넉백·공격은 공통 엔진, 첫 기술 24틱, 상대의 주기 기술은 시연 뒤로 지연 · 대응법: 실제 HP/개체 한도, 영구 차단 없음",
+        "cardVisible": true,
+        "demoVisible": true,
+        "noHorizontalOverflow": true
+      },
+      {
+        "id": "thread_puppet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "cardText": "영역 · 꼭두각시 무대 영역 후반, 회수 중인 실제 인형이 온전한 실을 유지하며 고정 예고한 교차 경로를 움직여 공격해요.\n충전 뒤 8초간 전개\n대응 · 실 절단/인형 파괴, 실제 피해 귀속",
+        "demoText": "영역 후반, 회수 중인 실제 인형이 온전한 실을 유지하며 고정 예고한 교차 경로를 움직여 공격해요. · 준비한 상황: 양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진, 양쪽의 시간 게이지 준비, 실제 18틱 예고와 영역 판정 사용, 소유자의 고정 절반 안에 두 공 배치 · 상대는 자기 영역 밖, 자연 이동 속도 0의 훈련 표적 · 충돌·넉백·공격은 공통 엔진, 첫 기술 24틱, 상대의 주기 기술은 시연 뒤로 지연 · 대응법: 실 절단/인형 파괴, 실제 피해 귀속",
+        "cardVisible": true,
+        "demoVisible": true,
+        "noHorizontalOverflow": true
+      },
+      {
+        "id": "ember_pact",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "cardText": "영역 · 홍염 계약 영역 후반, 체력 비용을 낸 저체력 계약자가 고정 예고 뒤 전방으로 한 번 방출해요. 추가 체력은 쓰지 않아요.\n충전 뒤 8초간 전개\n대응 · 자해 비용 보존, 공짜 회복 없음",
+        "demoText": "영역 후반, 체력 비용을 낸 저체력 계약자가 고정 예고 뒤 전방으로 한 번 방출해요. 추가 체력은 쓰지 않아요. · 준비한 상황: 양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진, 양쪽의 시간 게이지 준비, 실제 18틱 예고와 영역 판정 사용, 소유자의 고정 절반 안에 두 공 배치 · 상대는 자기 영역 밖, 자연 이동 속도 0의 훈련 표적 · 충돌·넉백·공격은 공통 엔진, 첫 기술 24틱, 상대의 주기 기술은 시연 뒤로 지연 · 대응법: 자해 비용 보존, 공짜 회복 없음",
+        "cardVisible": true,
+        "demoVisible": true,
+        "noHorizontalOverflow": true
+      }
+    ],
+    "screenshots": [
+      "bubble_crafter-card-1280.png",
+      "bubble_crafter-demo-1280.png",
+      "thread_puppet-card-1280.png",
+      "thread_puppet-demo-1280.png",
+      "ember_pact-card-1280.png",
+      "ember_pact-demo-1280.png",
+      "bubble_crafter-card-390.png",
+      "bubble_crafter-demo-390.png",
+      "thread_puppet-card-390.png",
+      "thread_puppet-demo-390.png",
+      "ember_pact-card-390.png",
+      "ember_pact-demo-390.png"
+    ]
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "distAfter": {
+    "files": 176,
+    "bytes": 1500126,
+    "sha256": "fb8a567967632874643e84dfe5b48219c6b231a1fb7fd540c6f35239efcee701",
+    "algorithm": "SHA-256 of sorted relative paths, sizes and SHA-256 content hashes",
+    "manifest": [
+      {
+        "path": ".nojekyll",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "arena.js",
+        "bytes": 29335,
+        "sha256": "aa92e9ea7630644cd58869962c6e402999f0a2153e18f0ff320c67fcc921167f"
+      },
+      {
+        "path": "assets/arena-keyart.jpg",
+        "bytes": 400952,
+        "sha256": "466c267bf9f2d59f6cb7cf680a0aa7c441484e9746e333d07c5894949ee26b14"
+      },
+      {
+        "path": "assets/balls/balloon_brawler.svg",
+        "bytes": 1092,
+        "sha256": "b4eb0c16a07095a51aad797f92bd1138493b3f1adf19d6fa842f0e4672747556"
+      },
+      {
+        "path": "assets/balls/basic.svg",
+        "bytes": 753,
+        "sha256": "db320341b152de0163cfe0466064b4e162e94cf25cdc55cbb406739a0092a0f0"
+      },
+      {
+        "path": "assets/balls/beam.svg",
+        "bytes": 1217,
+        "sha256": "8d7a18b55dbb5826837444aba46b7b0744481931937304fdc22cbc2f766b5837"
+      },
+      {
+        "path": "assets/balls/berserk.svg",
+        "bytes": 956,
+        "sha256": "cd01fda64c9ec0e59bbae23498a9e08bb0f46bc4aab02257f5609be3faa77588"
+      },
+      {
+        "path": "assets/balls/blade.svg",
+        "bytes": 1107,
+        "sha256": "a3306c0fe234cd32dd1205bc8895fb86d27568211a9adfba3023601590ddeee4"
+      },
+      {
+        "path": "assets/balls/bolt.svg",
+        "bytes": 1104,
+        "sha256": "62be054ca16d18ac81e30d59442b30813d867e069720cbbef3f4bf2f6d9fefd0"
+      },
+      {
+        "path": "assets/balls/bubble_crafter.svg",
+        "bytes": 1109,
+        "sha256": "46e972c0d9d540ad3d2d0c37731324ed26443f01c55c5dbf82eb64cb47028360"
+      },
+      {
+        "path": "assets/balls/burrower.svg",
+        "bytes": 1127,
+        "sha256": "c5f99c4f8c7893a9ed9985dec48bf270061d3a5ac2e5806adabc2f4b56e1cb48"
+      },
+      {
+        "path": "assets/balls/cannon.svg",
+        "bytes": 961,
+        "sha256": "0cdf8ffff94246c530f75113d6c2c8c3c4f6e4f68113b93f80ab361fb88df99e"
+      },
+      {
+        "path": "assets/balls/captor.svg",
+        "bytes": 1076,
+        "sha256": "51912731188f7273cad07fa0777a5072ec5de2f93e31882683c87a077b573d40"
+      },
+      {
+        "path": "assets/balls/cards.svg",
+        "bytes": 1129,
+        "sha256": "b55eeb374c8697d77ea68718d0dbce261ef3a36115da209acaeb2c91ade3953a"
+      },
+      {
+        "path": "assets/balls/chain.svg",
+        "bytes": 1341,
+        "sha256": "fcd8033432fc8c50d94b9089d1f7197cd5278bc469757f8bc01bdafad92cc05b"
+      },
+      {
+        "path": "assets/balls/chronarch.svg",
+        "bytes": 1101,
+        "sha256": "a927275c83f8de11910b9ad7383422017e43a7899a778b19a5599e2b00b91fc6"
+      },
+      {
+        "path": "assets/balls/combo.svg",
+        "bytes": 1036,
+        "sha256": "d48db70969bb1434738fad439ed233028ad6478352cc8f32e7c5b09604daecd4"
+      },
+      {
+        "path": "assets/balls/crescent_reaper.svg",
+        "bytes": 1090,
+        "sha256": "c517896976b825e2425de2d53523965c70774d4fd2a66f45d58e1dacf971bdeb"
+      },
+      {
+        "path": "assets/balls/crimson.svg",
+        "bytes": 1157,
+        "sha256": "ceaea2ffd0d642f19bd539cbd989abab5003c0611909e8fcc7dc32c79a5ed051"
+      },
+      {
+        "path": "assets/balls/crystal.svg",
+        "bytes": 889,
+        "sha256": "631398de7aacbcf7ab6216391d9c0b8b6c71524aee254bc470f10df6d91506d3"
+      },
+      {
+        "path": "assets/balls/cue_master.svg",
+        "bytes": 1150,
+        "sha256": "59576a57ff8b56fc10b0b063e4881257b75886620eb20a9d9999f52b90d8cab7"
+      },
+      {
+        "path": "assets/balls/current.svg",
+        "bytes": 1054,
+        "sha256": "92016849160c7a2c22b0f6cc57fc16042fec03d024f50e8394379576ef4541fb"
+      },
+      {
+        "path": "assets/balls/curse.svg",
+        "bytes": 1009,
+        "sha256": "42bae904dd021591346932bb5f322dfa53c85263b48c8aaa4870b801970981cb"
+      },
+      {
+        "path": "assets/balls/decoy.svg",
+        "bytes": 1099,
+        "sha256": "36a7bab26a192282fca332eee043a3e3d4e512905c6eef2791075c60f11068d9"
+      },
+      {
+        "path": "assets/balls/domino_builder.svg",
+        "bytes": 1176,
+        "sha256": "e0f297ac59cb5ac3e7fc50a1b6ab416c0a6834f3d816e66fbb4ceeeb381d1321"
+      },
+      {
+        "path": "assets/balls/duel_guard.svg",
+        "bytes": 1062,
+        "sha256": "95611527a92e4a0550bd303935ebbc9fd29e05ddea68b296e3dcf56bac36c186"
+      },
+      {
+        "path": "assets/balls/elastic.svg",
+        "bytes": 1301,
+        "sha256": "f165419a4ca2579bb0017317fb0a61f77cbd08c1cf78701194556c2c17fd6f87"
+      },
+      {
+        "path": "assets/balls/ember_pact.svg",
+        "bytes": 1036,
+        "sha256": "4e3622186ccd55b5c1c57391db9de1dd8444d8492a4f902f74009e5a57b7aaeb"
+      },
+      {
+        "path": "assets/balls/flash_draw.svg",
+        "bytes": 1122,
+        "sha256": "2e43b8c93156a02071f380c68d4bd02cd23ea86271e0d212560ff16d77f1ca50"
+      },
+      {
+        "path": "assets/balls/fracture.svg",
+        "bytes": 1030,
+        "sha256": "9b6d442fc480cdee16f2de7eae43e0e0124777440298638b8b345b92ee5d7d90"
+      },
+      {
+        "path": "assets/balls/frost.svg",
+        "bytes": 1161,
+        "sha256": "d43e361da4dfce53d895c95d689d1b47b7cd755e1a0d1e1fdcff897d148f9fcc"
+      },
+      {
+        "path": "assets/balls/fuse_bomber.svg",
+        "bytes": 1086,
+        "sha256": "b1a84951a934851b0315cd8077c25235e25185bb8b4f0e8d2220fa348816221f"
+      },
+      {
+        "path": "assets/balls/gravity.svg",
+        "bytes": 1163,
+        "sha256": "09113918bf9a8f5975a2f15e53beda8dd96d2778b85a8cebce53d0c18deb82bb"
+      },
+      {
+        "path": "assets/balls/greatsword.svg",
+        "bytes": 983,
+        "sha256": "1d196404fbe547f56e56c7751d5f9004342844cc618479ec1eb147baf9c62017"
+      },
+      {
+        "path": "assets/balls/gulper.svg",
+        "bytes": 1115,
+        "sha256": "e6761c3f242acea0fa8dfccff1772a8fbdfd513ec8ad108a532e54f9b2a80b72"
+      },
+      {
+        "path": "assets/balls/hourglass.svg",
+        "bytes": 1439,
+        "sha256": "4549e6ecb62f584e067234157a52cbdd313edc2c6f32e90180368daff275d5a9"
+      },
+      {
+        "path": "assets/balls/iceberg_sculptor.svg",
+        "bytes": 1046,
+        "sha256": "617c10ba191659fec12ce294dba3892c20070bd9b93cde5a7379b0207493933a"
+      },
+      {
+        "path": "assets/balls/idol.svg",
+        "bytes": 1430,
+        "sha256": "fa61d3914f353ec7bf1dee8369e0375f98245eaa43bf3ac82a5d77821d56eb8c"
+      },
+      {
+        "path": "assets/balls/infinity_adept.svg",
+        "bytes": 1082,
+        "sha256": "23a29943e8123f8b1e5a93acec48cea9e19a94a58d800be91b2effb5023eea87"
+      },
+      {
+        "path": "assets/balls/mace.svg",
+        "bytes": 867,
+        "sha256": "2c42d66856165b3afb411469abe74c896d7d23869c15983fbbda9b5b46870840"
+      },
+      {
+        "path": "assets/balls/magnet_lord.svg",
+        "bytes": 1110,
+        "sha256": "4b66c20df04e5a1e216bd68158f113c9643ccb42ef15a6b0bb8f09363360ec18"
+      },
+      {
+        "path": "assets/balls/magnet.svg",
+        "bytes": 949,
+        "sha256": "6cdc7c38467568e0f432420fc77b95fae82151fd18a8fe829fbf5ed3a9073440"
+      },
+      {
+        "path": "assets/balls/manifest-v2.2.json",
+        "bytes": 19369,
+        "sha256": "38440be86da3b8918990d3423a72d71a0b6be2471a2319a680f8a94c3e2e6bb2"
+      },
+      {
+        "path": "assets/balls/manifest-v2.3.json",
+        "bytes": 32819,
+        "sha256": "b12eeb9bb3096084ed241ea250eb5992126f4013523e179dd09b7d2abed3ca24"
+      },
+      {
+        "path": "assets/balls/mason.svg",
+        "bytes": 1014,
+        "sha256": "3feb3d6b87ac4e51a85ebe9f937959f6f62bc1890b23244f441709df5c61d78b"
+      },
+      {
+        "path": "assets/balls/mimic.svg",
+        "bytes": 1046,
+        "sha256": "98885ca6004b356be6602b6e3182a58f71f7210641bbfbb26143deaebdc41917"
+      },
+      {
+        "path": "assets/balls/morph.svg",
+        "bytes": 1120,
+        "sha256": "67421f190459fddeff2823fcf09431c221be5345df84000a767e44e8e3afaa22"
+      },
+      {
+        "path": "assets/balls/mycelium.svg",
+        "bytes": 1135,
+        "sha256": "51558f265938416f34c64f5aaa602c7164315c0ec9aaa1945c63bf59dfe7d698"
+      },
+      {
+        "path": "assets/balls/ninja.svg",
+        "bytes": 1221,
+        "sha256": "c880b3f6692a1e4cfb7ca57fcd020055348e7c907ea07457a8a67bdba9041951"
+      },
+      {
+        "path": "assets/balls/one_punch.svg",
+        "bytes": 1044,
+        "sha256": "172a895441d1d88dba4803d8b9b58521886f1617127f8cfe2e44386eb60c6791"
+      },
+      {
+        "path": "assets/balls/pendulum.svg",
+        "bytes": 1057,
+        "sha256": "1b44071caaf8cb828bbddcd6e8ef936bf94b698d4654ae53554b058a84562c44"
+      },
+      {
+        "path": "assets/balls/phoenix.svg",
+        "bytes": 1032,
+        "sha256": "00357b8d97568eabeb7febc72d4a0e1a1b7f8a00fb822d67a7cfc39345ca29e7"
+      },
+      {
+        "path": "assets/balls/photon_disc.svg",
+        "bytes": 1122,
+        "sha256": "fb5ef7b8322dd252b0091966d3292150b1f651c8980ccede963ae67e54b7b25b"
+      },
+      {
+        "path": "assets/balls/portal.svg",
+        "bytes": 1228,
+        "sha256": "9d816ee6cb039f1419246d2d4603f37672a4fa7a73cf8d63661a35dfb7c443bc"
+      },
+      {
+        "path": "assets/balls/prism.svg",
+        "bytes": 1235,
+        "sha256": "e6cabe6eba75fc7423e9cc614b2e4811989133f31226de12e08cce6c53f91802"
+      },
+      {
+        "path": "assets/balls/reactor.svg",
+        "bytes": 1082,
+        "sha256": "e663550dfc088334e630aff1943f8b7a4d7aecf97e7442237c95447a6c1a365e"
+      },
+      {
+        "path": "assets/balls/returner.svg",
+        "bytes": 1054,
+        "sha256": "67376d3493615fdbed1041498fc4372a4c9cec5d4c7319d2f6499ac048bc923c"
+      },
+      {
+        "path": "assets/balls/rewind.svg",
+        "bytes": 1100,
+        "sha256": "c1dc02fc9d83a9f3683f4de5aac5706a9d95f087c8fe3960dad24202959ebfdb"
+      },
+      {
+        "path": "assets/balls/ring.svg",
+        "bytes": 1239,
+        "sha256": "dd78615becf4190c3d07a60b149ed459582993b81328c58c18a6f80ddc20654c"
+      },
+      {
+        "path": "assets/balls/room_surgeon.svg",
+        "bytes": 1155,
+        "sha256": "8f74659ed8fad4605f36c50b88c863e65836e7b6b00254e506fd50c68f4a85fd"
+      },
+      {
+        "path": "assets/balls/sand_regent.svg",
+        "bytes": 1029,
+        "sha256": "eb20bed611026b9b0e9be32a0f16b328b4fafe64533821e53e950f59ece34873"
+      },
+      {
+        "path": "assets/balls/saw.svg",
+        "bytes": 1020,
+        "sha256": "2da8e5af56b86555fd6dc38f6e44c6c3684b0c4129ea6389aa9b66e0b346c3b6"
+      },
+      {
+        "path": "assets/balls/scrap_mech.svg",
+        "bytes": 1084,
+        "sha256": "76610f0d51e265abecc3e97bb4fa9598a82ecb503f4af0b5200610b81a462f1d"
+      },
+      {
+        "path": "assets/balls/seed.svg",
+        "bytes": 924,
+        "sha256": "946a622b78a12b43153cea28d5cd52c096b821f3ee5d609130011ac8c90def4b"
+      },
+      {
+        "path": "assets/balls/sniper.svg",
+        "bytes": 1068,
+        "sha256": "fcbc619606155396349f8810c8cfea68f87a35e7fa6c73e5bb3d35ed495ba313"
+      },
+      {
+        "path": "assets/balls/spark_alchemist.svg",
+        "bytes": 1156,
+        "sha256": "7b718b9e7e1fb9f9667eed21ed6e32ce7b8ea6e6ce181df9e6fa4aef788120f5"
+      },
+      {
+        "path": "assets/balls/star.svg",
+        "bytes": 962,
+        "sha256": "679efbafd62cfe010662552c14b1028c118c7db89fb58e1e301fd5314c7d01cf"
+      },
+      {
+        "path": "assets/balls/storm.svg",
+        "bytes": 989,
+        "sha256": "996aab9ba08a97ab0aa3df01126c199f27e69a918d1e87eede42ff577d497afb"
+      },
+      {
+        "path": "assets/balls/summoner.svg",
+        "bytes": 1271,
+        "sha256": "54c7b64cf57f7ac409bfee6b69f312ab4eca40f0011da6c756c906fdaf20d296"
+      },
+      {
+        "path": "assets/balls/symbiote.svg",
+        "bytes": 1091,
+        "sha256": "07f631645ba602a46faeec39ccd9930ad81c3984fbecdfb020d86e8cf3a1ca12"
+      },
+      {
+        "path": "assets/balls/tai_chi.svg",
+        "bytes": 1107,
+        "sha256": "5eef253bff4998398482bdd2a49b1aad9bd05a5b1ed8556b4690511b72f0e19d"
+      },
+      {
+        "path": "assets/balls/thermal.svg",
+        "bytes": 1015,
+        "sha256": "376d53fe872e32c6f9dd3dbe48d9a20867d7511746f49a4b3c1ff317cdcb1526"
+      },
+      {
+        "path": "assets/balls/thorn.svg",
+        "bytes": 1144,
+        "sha256": "356dff27514ba4d83a8cf8feeabda066def8f46d20ebea5bf81dcdf91c6b17ee"
+      },
+      {
+        "path": "assets/balls/thread_puppet.svg",
+        "bytes": 1169,
+        "sha256": "e368774190fee215cca25bfa33c82f616471f36d0a5582746e1c294feb8398a0"
+      },
+      {
+        "path": "assets/balls/tide.svg",
+        "bytes": 1132,
+        "sha256": "7dada1d0f2f0e34aa9851e6f72111b53acb53564e9bd3d2baa853aedb886237a"
+      },
+      {
+        "path": "assets/balls/titan.svg",
+        "bytes": 996,
+        "sha256": "e21639a04c79e4813c4f4b9a2fe03d39f2054dafb8489f3569e705a304283ec1"
+      },
+      {
+        "path": "assets/balls/trail.svg",
+        "bytes": 955,
+        "sha256": "4a844e5cc075d4a3213839a023e9fe516dc8ed4185de5e2d4316f83b534fdf9e"
+      },
+      {
+        "path": "assets/balls/trickster.svg",
+        "bytes": 1102,
+        "sha256": "2fa4ff29ef15259150144c6e3886b78e74bf28d9490aa7b77b7f1de66c959076"
+      },
+      {
+        "path": "assets/balls/trinity.svg",
+        "bytes": 1165,
+        "sha256": "082de5d9f4d2834a8f16724676e86345ad638045f211f5285bdfe1e1a7123aef"
+      },
+      {
+        "path": "assets/balls/turret_engineer.svg",
+        "bytes": 1140,
+        "sha256": "4cfb6fdd1e7fbda4df50f2f8d759dd4ebdefe74bf9e7cc340f66181e5f4e13d1"
+      },
+      {
+        "path": "assets/balls/vampire.svg",
+        "bytes": 1030,
+        "sha256": "1353041a6bb1b9a0df8ee244ff6b3cd46aed64e8ee4e1cf0b23fa240409d8eca"
+      },
+      {
+        "path": "assets/balls/volt_yoyo.svg",
+        "bytes": 1138,
+        "sha256": "a928d6229a1cba7c96aef49b5e458cec019f4188b4e863ce023bd97dcb2be0a5"
+      },
+      {
+        "path": "assets/balls/wall_runner.svg",
+        "bytes": 1109,
+        "sha256": "1a0b01bc33fc51e03a4e7a61dedad7d6d8d1103edc51494894b551cb69136baf"
+      },
+      {
+        "path": "assets/Barlow-LICENSE.txt",
+        "bytes": 4377,
+        "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+      },
+      {
+        "path": "assets/BarlowCondensed-ExtraBoldItalic.ttf",
+        "bytes": 113004,
+        "sha256": "331783dae9ec0c398f4d32c9fd5a56d4c602caa0c1628c2b9cbfe93f48eb68c9"
+      },
+      {
+        "path": "assets/forge.svg",
+        "bytes": 252,
+        "sha256": "1e313f2df3073a78a0a502f5855df376eb404aa713e2891a6f44eae739c9b25e"
+      },
+      {
+        "path": "assets/ui/lucide-icons.js",
+        "bytes": 3672,
+        "sha256": "2fa5f9f4d299634afb69a5e3ba445f298638f881b594a6b3373c4dd4e415d9d5"
+      },
+      {
+        "path": "assets/ui/lucide/book-open.svg",
+        "bytes": 387,
+        "sha256": "9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e"
+      },
+      {
+        "path": "assets/ui/lucide/external-link.svg",
+        "bytes": 332,
+        "sha256": "3891241b8c3bfc3a8a930078f26ffc5a7e9763da6d0162ace2050b28d4c1d1fe"
+      },
+      {
+        "path": "assets/ui/lucide/gamepad-2.svg",
+        "bytes": 680,
+        "sha256": "b0671de7afbebdafc4d655d867d9851947170b906fb187e749410039df867509"
+      },
+      {
+        "path": "assets/ui/lucide/git-branch.svg",
+        "bytes": 313,
+        "sha256": "041f04acc8f92657b849540f0440e2e85d0df0b8da2365611e81b9bebfafc4eb"
+      },
+      {
+        "path": "assets/ui/lucide/hammer.svg",
+        "bytes": 483,
+        "sha256": "db75caf31bd080726be0c2dab09372498b999cbdcf10c756f44636831f9529f5"
+      },
+      {
+        "path": "assets/ui/lucide/LICENSE",
+        "bytes": 3208,
+        "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+      },
+      {
+        "path": "assets/ui/lucide/log-in.svg",
+        "bytes": 319,
+        "sha256": "80c1d2a429824e86166775e3f81e84bd9e5630ed5da85d209eb87d91ccd3e936"
+      },
+      {
+        "path": "assets/ui/lucide/manifest.json",
+        "bytes": 7120,
+        "sha256": "cf320041e0ba36f699cc408a03a372087f9cd15c7f7b9cbd65acad3caa5c651b"
+      },
+      {
+        "path": "assets/ui/lucide/monitor.svg",
+        "bytes": 346,
+        "sha256": "d1a443233345724859de8e4fb48968ba91e885e12ddbd710701548bd91b39428"
+      },
+      {
+        "path": "assets/ui/lucide/orbit.svg",
+        "bytes": 418,
+        "sha256": "e2b8b7d7f82044181860cbc2dab9b7e8d3c4778fbbce9a62f5c4038175f4faf4"
+      },
+      {
+        "path": "assets/ui/lucide/plus.svg",
+        "bytes": 256,
+        "sha256": "7f6af73bf1ff6c4bca3f18351c8d1bdec6749c0c2530c4de5da85d520c21df17"
+      },
+      {
+        "path": "assets/ui/lucide/settings.svg",
+        "bytes": 586,
+        "sha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b"
+      },
+      {
+        "path": "assets/ui/lucide/swords.svg",
+        "bytes": 556,
+        "sha256": "2dcf7d618baa1fbf21064bc99eb754b8b6d589f444781975a6ea0008be4e2e82"
+      },
+      {
+        "path": "assets/ui/lucide/trophy.svg",
+        "bytes": 554,
+        "sha256": "c641553befdb899b2eb01075c0962c73b4b0e0d1835d9d407f5d5d4d70f77d03"
+      },
+      {
+        "path": "assets/ui/lucide/users.svg",
+        "bytes": 383,
+        "sha256": "eeed488a1ec95ba730dd69996536fb65061d6ea273afb2429ae47e65eebf401c"
+      },
+      {
+        "path": "assets/ui/lucide/x.svg",
+        "bytes": 260,
+        "sha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117"
+      },
+      {
+        "path": "assets/ui/lucide/zap.svg",
+        "bytes": 390,
+        "sha256": "4c395891eab4d1e5627c5d414a16db037317cb2f12453de0f3a1130964c6d444"
+      },
+      {
+        "path": "ball-ui.js",
+        "bytes": 5506,
+        "sha256": "4b8d06d4160f292926b3005f361ac7073b9f684f3f6a5268d7e995bc46fcd12b"
+      },
+      {
+        "path": "broadcast-ui.js",
+        "bytes": 734,
+        "sha256": "8cc47b8e094e24e4d7bed858266fa176b4ebf928fbd14ff4d85ee3d6c082cdc2"
+      },
+      {
+        "path": "classroom-flow.js",
+        "bytes": 5102,
+        "sha256": "689147da8b7370fd937befcaca56e1e3d300774a14c464511e1977264565c58f"
+      },
+      {
+        "path": "classroom-v23.css",
+        "bytes": 10275,
+        "sha256": "af6e87d5ba05e242c8cfadb3235ef724023a52194aacfa8493751f4af5117d8a"
+      },
+      {
+        "path": "classroom-v24.css",
+        "bytes": 4921,
+        "sha256": "296e691725e8219945c47ac781d6e3cca477c77329eb1ef09c998b9151e1683e"
+      },
+      {
+        "path": "combat-feedback.js",
+        "bytes": 7695,
+        "sha256": "3a19bffff080cd9b3a021778be4619896ab6b61b463ec188665b0694599c1fd7"
+      },
+      {
+        "path": "combat-hud.js",
+        "bytes": 5938,
+        "sha256": "d84701d8da84222c07b568cc1204bc47b988cb4541675356de6f67b037283565"
+      },
+      {
+        "path": "combat-v22.css",
+        "bytes": 1636,
+        "sha256": "c9bed65d4c0d0dba2e4f0c61027049c0986a5fe37c7757c7c5341911cf8c277b"
+      },
+      {
+        "path": "config.js",
+        "bytes": 81,
+        "sha256": "2685af6be6bd261b920aa7ebc016cb07561815b55b33055d2a4698dfbea65729"
+      },
+      {
+        "path": "domain-render.js",
+        "bytes": 7286,
+        "sha256": "8f2f0ae036810c12dc38b82fc0df2d762d857740c040353cebf5ec9c841381c7"
+      },
+      {
+        "path": "forge-preview.js",
+        "bytes": 1258,
+        "sha256": "2d003b4bf89154ae327b3673397db6871614567aa045592e8b93cfc1ec102d45"
+      },
+      {
+        "path": "forge-view.js",
+        "bytes": 10663,
+        "sha256": "b1ee23f634a46b75bc9df7ac4ac147493b76de8fcacdf0bb5cdff62008be1d83"
+      },
+      {
+        "path": "game-audio.js",
+        "bytes": 9346,
+        "sha256": "45c827fa5d01006b98f6556f2d999c0a1d9a35c85a18e80fbadc64746bd9925a"
+      },
+      {
+        "path": "hero-render.js",
+        "bytes": 15402,
+        "sha256": "cc501160bb59c30d09160d04e81cc3943410a7282d3f669bfe310a567c411811"
+      },
+      {
+        "path": "home.js",
+        "bytes": 16078,
+        "sha256": "fa0d31b054caa79ae5bc7039d0fdca928d9055a5c43e0404778c75895d6a1385"
+      },
+      {
+        "path": "icons.js",
+        "bytes": 606,
+        "sha256": "13fe35943c6335cd361f95c1ff2dea6c2980097e87b8d82ca42323d8a31ca8d2"
+      },
+      {
+        "path": "index.html",
+        "bytes": 2799,
+        "sha256": "6b02a0d8540ed7747f56613b66003577979b51a53e70ab78f8f1d474a8ad4874"
+      },
+      {
+        "path": "lobby-tour.js",
+        "bytes": 3954,
+        "sha256": "3d139059bba89f3aa6c66e3ab017c0c787e880810ab9eb28a5dfb6e984f2b791"
+      },
+      {
+        "path": "orb-materials.js",
+        "bytes": 5774,
+        "sha256": "9484931365d2a3b47f07f25e7998b5f6ed2fbdfb62508fa06fbd3ba2501f2150"
+      },
+      {
+        "path": "packages/content/awakening.js",
+        "bytes": 18811,
+        "sha256": "edeb6857565f89d0aaa0b83ceff9242139917f1e9ccbf1c3d5e41f068bbc4448"
+      },
+      {
+        "path": "packages/content/balls.js",
+        "bytes": 9649,
+        "sha256": "55e4c40bd0d65235bda662bab8039dadb42c5b8320fed0f4189abbfba64e5f89"
+      },
+      {
+        "path": "packages/content/classes.js",
+        "bytes": 10724,
+        "sha256": "42985bea830b36350748edb97687607473bdefe5523306ab932c6276184d5210"
+      },
+      {
+        "path": "packages/content/domain-descriptions.js",
+        "bytes": 30987,
+        "sha256": "41f43d695e26e26a68fde60eb4fb279c7a9d2a274b28116b10e569b69ecdf720"
+      },
+      {
+        "path": "packages/content/domain-geometry.js",
+        "bytes": 3015,
+        "sha256": "29f56c7aabdd48fc17f4c25a79c7a008f986e818a649102bdac0bfed0bc02051"
+      },
+      {
+        "path": "packages/content/domains.js",
+        "bytes": 7543,
+        "sha256": "a7bad157f8547243c677170cb8e925e7e3242a12b4651be9001d6ac5df68136c"
+      },
+      {
+        "path": "packages/content/economy.js",
+        "bytes": 2593,
+        "sha256": "71c53906cc9976b1bb4169f9147a31413868104412a8d0ba6af90552da5859d2"
+      },
+      {
+        "path": "packages/content/evolution.js",
+        "bytes": 11975,
+        "sha256": "ffef9d266fb0480f54699e9432c8ed81c454a519aa57ab8f150d3937c224857b"
+      },
+      {
+        "path": "packages/content/forge.js",
+        "bytes": 13294,
+        "sha256": "14a0b2f2edd1f8b0f5bb2ad2f742e6c098f0795c60a577f6246e725ece0a2cd5"
+      },
+      {
+        "path": "packages/content/heroes.js",
+        "bytes": 9408,
+        "sha256": "f23b95bc9805ef10e35a5a347ad94b26cffd959803d3d7c334f3325f1f84b149"
+      },
+      {
+        "path": "packages/content/interactions.js",
+        "bytes": 988,
+        "sha256": "eb4730657512ccf5d536f0b150750fb76b1d4cc875fb459bed09dc33058505fc"
+      },
+      {
+        "path": "packages/content/inventory.js",
+        "bytes": 5718,
+        "sha256": "40da3bf9945a62c209474cb7213ffefb84b3b0539ee0903643e9f28b9241e0e7"
+      },
+      {
+        "path": "packages/content/new-profiles.js",
+        "bytes": 6552,
+        "sha256": "0e38cf2c4d149a6c9f7e718f6b73b0c28dda3df23ddacec2706cf01f6b0be86c"
+      },
+      {
+        "path": "packages/content/packs.js",
+        "bytes": 2343,
+        "sha256": "fbde4637f4e7dff930ad77625ebf641a4259034331508f5b511ee8147ce4c58f"
+      },
+      {
+        "path": "packages/content/practice-loop.js",
+        "bytes": 5228,
+        "sha256": "176c3a195c55571c1f1013f889823075856847caadee69a273d28e9f7fe12719"
+      },
+      {
+        "path": "packages/content/traits.js",
+        "bytes": 4299,
+        "sha256": "d388757f48918e83d7119f7a7cbbfcae3a43cdc9be12d33207c07cee2153b67d"
+      },
+      {
+        "path": "packages/protocol/index.js",
+        "bytes": 1464,
+        "sha256": "0ac4e61de9b65d31b9c888c91a2f34b1f3cbeeff4a211f804cea62c59f52a40b"
+      },
+      {
+        "path": "packages/replay/frame-codec.js",
+        "bytes": 7624,
+        "sha256": "93e0e1aa10fc71ffca911f6583a8a9569f22f736636fa8d055ffe41612b5b450"
+      },
+      {
+        "path": "packages/sim/arena.js",
+        "bytes": 53161,
+        "sha256": "620c2db2caaecd16477642cb2290c0822b020b56541496e6b80419541a583379"
+      },
+      {
+        "path": "packages/sim/awakening.js",
+        "bytes": 23555,
+        "sha256": "d2f2d0e9fd6f6001acf13a7a1cea9ac9089e3a5a4e7615f84199a2cee4ccd7c4"
+      },
+      {
+        "path": "packages/sim/demo.js",
+        "bytes": 9276,
+        "sha256": "733f01773661574d04aee25c64069192dd72b438af780d190807fc3e3e79a412"
+      },
+      {
+        "path": "packages/sim/domain-control.js",
+        "bytes": 3707,
+        "sha256": "6f61ff69a9f8f1ba9d2dda3f43f9d7db1223b39ab4326fb6b551f591c3651414"
+      },
+      {
+        "path": "packages/sim/domain-demo.js",
+        "bytes": 2700,
+        "sha256": "42e660a919016de3f40bbb51c564a2640794940b48fc14747b6483e30623c9ab"
+      },
+      {
+        "path": "packages/sim/domain-finishers.js",
+        "bytes": 3388,
+        "sha256": "7a1ddb67fe3c435776010134a46a6123a7c12f908a22fed778ab4b59a4ba2461"
+      },
+      {
+        "path": "packages/sim/domain-hero-finishers.js",
+        "bytes": 8778,
+        "sha256": "3a0411a6446d9c182b38980ed7d797108cf0b37746ccade58a276f4118f47ad6"
+      },
+      {
+        "path": "packages/sim/domain-hero-kinetics.js",
+        "bytes": 3187,
+        "sha256": "971716b75563b88b78a6e353785b15d3f194fdc876117db2afd525b6bcf3a6d3"
+      },
+      {
+        "path": "packages/sim/domain-hero-parts.js",
+        "bytes": 7357,
+        "sha256": "d427cce60972ea325680bbefa85b2e6975c0fd7364ec8ba7da702795165e023f"
+      },
+      {
+        "path": "packages/sim/domain-legacy-motion.js",
+        "bytes": 11891,
+        "sha256": "ac6ac7de8e9e651fe7483922f34a0f39e05b8d54896d1d9e49717dc7dcf60f30"
+      },
+      {
+        "path": "packages/sim/domain-profile-actions.js",
+        "bytes": 12879,
+        "sha256": "ca4c08ef0c00e6d3ded1e867919dc475e19d8699aa704071af182bfc537402ad"
+      },
+      {
+        "path": "packages/sim/domain-projectiles.js",
+        "bytes": 12675,
+        "sha256": "1c7ba74bb25a003e51b484e958211f9042322aa1f580785819171d73e10b27b0"
+      },
+      {
+        "path": "packages/sim/domain-restoration.js",
+        "bytes": 2468,
+        "sha256": "980da70335100a88f9003434fcdb140f6f2bfe909e7134a2683c5b61c54bd882"
+      },
+      {
+        "path": "packages/sim/domains.js",
+        "bytes": 27813,
+        "sha256": "6994961f210e654c03d3a420d746bab002aa22b8ff76fbef58149ebd40e940f9"
+      },
+      {
+        "path": "packages/sim/evolution.js",
+        "bytes": 14340,
+        "sha256": "3d309722eedc0deb729703d70a654176a914391840d28b5674daf45c6d3aa32e"
+      },
+      {
+        "path": "packages/sim/hero-contracts.js",
+        "bytes": 13457,
+        "sha256": "630087f2b39443986d8c75eb3ebe78ed7df10a559856e6ccb72c6ca43a8b8cdc"
+      },
+      {
+        "path": "packages/sim/heroes.js",
+        "bytes": 75468,
+        "sha256": "7bbb015581b16ea4a3a37dda4bebfebb15669286bfb103afcc137394fd659317"
+      },
+      {
+        "path": "packages/sim/highlights.js",
+        "bytes": 3707,
+        "sha256": "c570c26f047e8d1d078f6ae02a423320acf53700b985862a7e896e8995966887"
+      },
+      {
+        "path": "packages/sim/index.js",
+        "bytes": 5862,
+        "sha256": "6f9ee709c64f4a3609ff5818b9ff1b6c1507b1c5092a21bcb986632dec021f4d"
+      },
+      {
+        "path": "packages/sim/mechanics.js",
+        "bytes": 28691,
+        "sha256": "553763ce73ee18afc7d2f7b94d2f0d71560fd9fbc8b4610a6ca19130151c4225"
+      },
+      {
+        "path": "packages/sim/random.js",
+        "bytes": 612,
+        "sha256": "fd2ba80a0be0575a5adef0dcc0a3d56eb139825b68939e5047dd8f7fa4451928"
+      },
+      {
+        "path": "packages/sim/replay.js",
+        "bytes": 1638,
+        "sha256": "775df714e9d3375da75aa6d5da4c69540958d3dce430c2f2577fd17fca78b1a9"
+      },
+      {
+        "path": "packages/sim/tactics.js",
+        "bytes": 4090,
+        "sha256": "5c1a145b3e35ed302b87de4946b368d64a3e6bd3d084ab5322f9ee0841dbce9e"
+      },
+      {
+        "path": "practice.js",
+        "bytes": 37959,
+        "sha256": "b7aa3abd189cd472f3e3db98793045d956413bbb8a6cccb6c3debd9fa662b9ab"
+      },
+      {
+        "path": "presentation.js",
+        "bytes": 3048,
+        "sha256": "9f3410a66d02b660e09a166370cacd4894c912e52337d656be653d15070d516e"
+      },
+      {
+        "path": "ranking-view.js",
+        "bytes": 28112,
+        "sha256": "783f869358ad9e9d27edfbeedc4c00d5ea89ee936ffc639234331c8239358b2b"
+      },
+      {
+        "path": "ranking.css",
+        "bytes": 10309,
+        "sha256": "d19bbcc18112d773dff0ce006be0816da630c4f09871e276f5729a5b70bf5b4e"
+      },
+      {
+        "path": "replay-lab.js",
+        "bytes": 16531,
+        "sha256": "b78bc67f31da4d5b257919db9a51ea65b5d14398a0a9c51bddff0987c193a575"
+      },
+      {
+        "path": "sample-quiz.txt",
+        "bytes": 284,
+        "sha256": "8727ac45fbca83e076b38afd4c557bc47e9d4741e1387c5615f5ef0dc6e2b60d"
+      },
+      {
+        "path": "session-battle.js",
+        "bytes": 11984,
+        "sha256": "2f1eb9723e894be3667c2746ce25213132f6edb8649df37bc24a330ef88d9c4d"
+      },
+      {
+        "path": "session-network.js",
+        "bytes": 7145,
+        "sha256": "a422dac632d276d196208d80ce89a6a36a4dbe7a67d1b55f6696751cb6ceec6b"
+      },
+      {
+        "path": "session-screens.js",
+        "bytes": 14181,
+        "sha256": "719b2757987b4e5ed910da2fabace59cb03e5c7226eb98e943d7c0eef12782b1"
+      },
+      {
+        "path": "session.css",
+        "bytes": 19622,
+        "sha256": "535fd273166bff189a8d83424d32001e9e283e60b76a6771483a4b4a6e2b9b5c"
+      },
+      {
+        "path": "session.js",
+        "bytes": 26550,
+        "sha256": "671a3656e447ad9c63c4a0b648e87c97395ecf98107481244470d1ef2a362ad6"
+      },
+      {
+        "path": "style.css",
+        "bytes": 20666,
+        "sha256": "66512995912454351c6015a3f281cc6d8d520a90e201359f3c931ec3cc77c645"
+      }
+    ]
+  },
+  "sourceStable": true,
+  "distStable": true,
+  "finishedAt": "2026-12-03T10:15:04.454Z",
+  "requests": 188,
+  "status": "PASS"
+}

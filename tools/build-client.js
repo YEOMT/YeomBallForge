@@ -13,7 +13,7 @@ if(wsUrl){
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await cp(path.join(root,'public'),out,{recursive:true});
-for(const folder of ['content','protocol','sim']){
+for(const folder of ['content','protocol','sim','replay']){
   const dest=path.join(out,'packages',folder);await mkdir(dest,{recursive:true});
   await cp(path.join(root,'packages',folder),dest,{recursive:true});
 }

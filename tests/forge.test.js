@@ -32,13 +32,13 @@ test('funding is ten plus two per correct answer and cannot be refilled twice', 
 });
 test('display tiers descend from twenty to one with target chances and a level nineteen cap', () => {
   assert.equal(MAX_LEVEL, 19);
-  assert.deepEqual(SUCCESS_PERCENT, [0,95,92,90,88,85,82,80,78,75,72,68,60,52,44,35,26,18,10,3]);
+  assert.deepEqual(SUCCESS_PERCENT, [0,90,87,84,81,78,75,72,69,66,63,60,56,50,44,38,30,24,18,3]);
   for (let level = 0; level <= MAX_LEVEL; level++) {
     assert.equal(tierOf(level), 20 - level);
     assert.equal(levelOf(tierOf(level)), level);
   }
   for (let previous = 0; previous < MAX_LEVEL; previous++) {
-    const setup = () => ready(previous, { tickets: 2 });
+    const setup = () => ready(previous, { tickets: 3 });
     assert.equal(enhance(setup(), () => nextChance(previous) / 100 - .000001, () => .9).success, true);
     if (nextChance(previous) < 100) assert.equal(enhance(setup(), () => nextChance(previous) / 100).success, false);
   }
@@ -66,20 +66,10 @@ test('every promotion from tier eighteen requires a real legal ball choice befor
     assert.equal(getBall(b.ballId).tier, 20 - level);
   }
 });
-test('v2.1 shields preserve success and T20 floor, and protect actual drops or resets', () => {
-  const floor = ready(0); buyShield(floor); toggleShield(floor, true);
-  assert.equal(enhance(floor, () => .99).level, 0); assert.equal(floor.shields, 1);
-  const b = ready(9); buyShield(b); toggleShield(b, true);
-  enhance(b, () => 0, () => .9); selectPending(b);
-  assert.equal(b.level, 10); assert.equal(b.shields, 1);
-  assert.equal(enhance(b, () => .99).protected, true);
-  assert.equal(b.shields, 0); assert.equal(b.level, 10);
-  assert.throws(() => enhance(b, () => .99));
-  toggleShield(b, false); enhance(b, () => .99);
-  assert.equal(b.level, 0); assert.equal(b.best, 10); assert.equal(b.ballId, 'core-20');
-  const empty = { ...b, tickets: 0, shields: 2 };
-  assert.throws(() => enhance(empty)); assert.throws(() => buyShield(empty));
+test('obsolete ward purchase and inventory toggle reject without any spend',()=>{
+ const b=ready(10),before=structuredClone(b);assert.throws(()=>buyShield(b));assert.throws(()=>toggleShield(b,true));assert.deepEqual(b,before);
 });
+
 test('a common choice preserves the path; lower-tier failure restores its historical form', () => {
   const b = ready(9);
   enhance(b, () => 0, () => .9);

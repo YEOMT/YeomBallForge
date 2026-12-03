@@ -1,3 +1,4 @@
+import {commandFields} from './commands-v24.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -11,7 +12,7 @@ function legacyRoom(...args) { const room=new Room(...args); room.settings.mode=
 
 test('authoritative deadline boundary, duplicate handling and lock', () => {
   const r = legacyRoom('012345', 0), p = r.add('동명이인');
-  const op = (who,type,id,at,extra) => r.dispatch(who,{ type, commandId:id, runId:r.runId,...extra },at);
+  const op = (who,type,id,at,extra) => r.dispatch(who,{ type, commandId:id, runId:r.runId,...commandFields(who,type,extra) },at);
   op(r.teacher,'start','a',0);
   const q = p.questions[0], fields = { questionId:q.id, attemptId:q.attemptId, answerId:q.correctAnswer.id };
   assert.equal(op(p,'answer','b',119999,fields).correct,true);
@@ -20,7 +21,7 @@ test('authoritative deadline boundary, duplicate handling and lock', () => {
   r.tick(120000); assert.equal(p.build.tickets,12);
   const before = op(p,'enhance','d',120001);
   assert.deepEqual(op(p,'enhance','d',120002),before); assert.equal(p.build.tickets,11);
-  op(p,'buyShield','e',120003); op(p,'buyShield','e',120004); assert.equal(p.build.shields,1);
+  assert.throws(()=>op(p,'buyShield','e',120003)); assert.equal(p.build.shields,undefined);
   op(r.teacher,'pause','f',120005); r.tick(999999);
   assert.equal(r.phase,'FORGE'); assert.throws(() => op(p,'enhance','g',120006));
   op(r.teacher,'resumeGame','h',1000000); assert.equal(r.deadline,1119995);
@@ -63,7 +64,7 @@ test('real sockets restore roles, deny replay, protect teacher data, and keep th
     await assert.rejects(student.send('answer',answer),/첫 제출/);
     await teacher.send('advance'); await student.until(c=>c.state.room.phase==='FORGE');
     assert.equal(student.state.me.tickets,12);
-    await student.send('enhance',{},'hammer');
+    await student.send('enhance',commandFields(student,'enhance'),'hammer');
     if (n===0) {
       const old = student.ws;
       const replaced = once(old,'close');
@@ -78,7 +79,7 @@ test('real sockets restore roles, deny replay, protect teacher data, and keep th
       assert.equal(teacher.state.room.bank.filename,'우리반.txt');
       await assert.rejects(student.send('enhance',{connectionEpoch:1}),/이전 연결/);
     }
-    await new Promise(resolve=>setTimeout(resolve,310));
+    await new Promise(resolve=>setTimeout(resolve,620));
     await student.send('ackForge',{resultId:student.state.me.pendingForge.resultId});
     await student.send('lock'); await assert.rejects(student.send('enhance'),/변경/);
     await teacher.send('advance'); await teacher.send('advance');

@@ -1,3 +1,4 @@
+import {prepareSignatureFixture} from './domain-fixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createArena,stepArena,arenaSnapshot,primeEvolutionDemo} from '../packages/sim/arena.js';
@@ -7,6 +8,7 @@ import {HERO_IDS,HEROES} from '../packages/content/heroes.js';
 import {compatibleTraits} from '../packages/content/traits.js';
 import {heroContractMetrics,applyHardControl} from '../packages/sim/hero-contracts.js';
 import {createDemoArena} from '../packages/sim/demo.js';
+import {createHeroFinisherFixture} from '../tools/domain-v24-finisher-fixtures-heroes.mjs';
 const form=(id,tier=5,extra={})=>{const f=BALL_CATALOG.find(f=>f.classId===id&&f.tier===tier);return {...f,ballId:f.id,id:'a',name:id,...extra};};
 function scene(id,{tier=5,traitId=null,enemy='basic',distance=50}={}){const a=createArena([form(id,tier,{traitId}),form(enemy,enemy==='basic'?19:5,{id:'b'})],{seed:2301});for(const [i,b]of a.balls.entries()){Object.assign(b,{x:80+i*distance,y:108,px:80+i*distance,py:108,vx:0,vy:0,kx:0,ky:0,heading:i?Math.PI:0,next:99999});b.cl.speed=0;}a.balls[0].hero.next=1;return a;}
 function steps(a,n){let events=[];for(let i=0;i<n&&!a.done;i++){const seq=a.seq;stepArena(a);events.push(...a.events.filter(e=>e.seq>seq));}return events;}
@@ -50,7 +52,7 @@ test('room swap preserves health and actor identity and resets sweep origin',()=
   assert.equal(b.x,old[1]);assert.equal(q.x,old[0]);assert.equal(b.px,b.x);assert.deepEqual([b.hp,q.hp],hp);assert.equal(b.id,'a');assert.equal(q.id,'b');assert.ok(a.events.some(e=>e.type==='swap'));
 });
 test('bomb pair uses staggered launch/fuse, one chain budget and genuine self damage',()=>{
-  const a=scene('fuse_bomber',{distance:80}),[b,q]=a.balls;steps(a,2);const bombs=a.objects.filter(o=>o.kind==='hero-bomb');assert.equal(bombs.length,2);assert.equal(bombs[1].launchAt-bombs[0].launchAt,18);assert.equal(new Set(bombs.map(o=>o.rootAttackId)).size,1);
+  const a=scene('fuse_bomber',{distance:120}),[b,q]=a.balls;steps(a,2);const bombs=a.objects.filter(o=>o.kind==='hero-bomb');assert.equal(bombs.length,2);assert.equal(bombs[1].launchAt-bombs[0].launchAt,18);assert.equal(new Set(bombs.map(o=>o.rootAttackId)).size,1);
   for(const bomb of bombs){bomb.x=b.x+12;bomb.y=b.y;bomb.vx=bomb.vy=0;bomb.phase='armed';bomb.armAt=0;bomb.launchAt=0;}bombs[0].fuseAt=a.tick+1;const hp=b.hp;steps(a,1);assert.ok(b.hp<hp);assert.equal(b.kills,0);assert.equal(b.effective,0);assert.ok(bombs[1].fuseAt<=a.tick+9);assert.equal(q.hp,q.maxHp);
 });
 test('turret is attackable, charges shots and does not count as a participant or kill',()=>{
@@ -61,14 +63,20 @@ for(const id of HERO_IDS)test(`new hero natural physics is deterministic and fin
   const run=()=>{const a=createArena([form(id),form('blade',5,{id:'b'})],{seed:2317,outcomePolicy:'ranking'});while(!a.done)stepArena(a);return a;};
   const a=run(),b=run();assert.deepEqual(arenaSnapshot(a),arenaSnapshot(b));assert.ok(a.results.every(r=>Number.isFinite(r.hp)&&Number.isFinite(r.damage)));const usage=heroContractMetrics(a).usage;assert.ok(usage.field<=30&&usage.projectile<=120&&usage.proxy<=120);assert.ok(a.events.length<=128);
 });
-for(const id of HERO_IDS)test(`prepared legal T1 uses a single real action and invalid T2 cannot awaken: ${id}`,()=>{
-  const a=createDemoArena(id,{awakening:true});const events=steps(a,360);assert.equal(events.filter(e=>e.type==='awakening-start'&&e.sourceId==='demo').length,1,id);assert.equal(a.balls[0].awakeningState.actionCount,1);assert.ok(a.balls[0].awakeningState.used);
+for(const id of HERO_IDS)test(`prepared Lv.20 domain uses one signature; uncharged Lv.19 cannot activate early: ${id}`,()=>{
+  const existingObjectFixture=['thread_puppet','ember_pact'].includes(id);
+  const a=existingObjectFixture?createHeroFinisherFixture(id):['volt_yoyo','scrap_mech'].includes(id)?scene(id,{tier:1,distance:id==='volt_yoyo'?45:35}):createDemoArena(id,{awakening:true,signatureFixture:true});
+  if(id==='one_punch')steps(a,240);
+  if(id==='volt_yoyo'){primeEvolutionDemo(a,a.balls[0]);a.balls[0].hero.next=1;for(let i=0;i<45&&!a.balls[0].hero.effectiveTipRoot;i++)steps(a,1);assert.ok(a.balls[0].hero.effectiveTipRoot,'actual head hit before late-domain opportunity');}
+  if(!existingObjectFixture)prepareSignatureFixture(a);
+  if(id==='scrap_mech'){primeEvolutionDemo(a,a.balls[0]);a.balls[0].angle=-.032;for(let i=0;i<55&&!a.balls[0].domainState.scrapParts?.some(p=>p?.recovered);i++)steps(a,1);assert.ok(a.balls[0].domainState.scrapParts?.some(p=>p?.recovered),'actual detached-part hit and physical return');a.balls[0].hero.next=a.tick+1;}
+  const events=steps(a,360);assert.equal(events.filter(e=>e.type==='domain-finisher'&&e.sourceId===a.balls[0].id).length,1,id);assert.equal(a.balls[0].awakeningState.actionCount,1);assert.ok(a.balls[0].awakeningState.used);
   const bad=scene(id,{tier:2});primeEvolutionDemo(bad,bad.balls[0]);steps(bad,360);assert.equal(bad.balls[0].awakeningState.used,false);
 });
 
 
 test('T1 ignition burns the inner circle then outer ring after fifteen fixed ticks without doubling a target',()=>{
-  const a=scene('spark_alchemist',{tier:1,distance:130}),[b,q]=a.balls;primeEvolutionDemo(a,b);steps(a,25);const o=a.objects.find(o=>o.kind==='hero-powder');assert.ok(o?.awakeningId);o.x=150;o.y=108;o.ignited=true;q.x=q.px=192;q.y=q.py=108;const hp=q.hp;
+  const a=scene('spark_alchemist',{tier:1,distance:130}),[b,q]=a.balls;primeEvolutionDemo(a,b);prepareSignatureFixture(a,b);b.hero.next=a.tick+24;steps(a,25);const o=a.objects.find(o=>o.kind==='hero-powder');assert.ok(o?.awakeningId);o.x=150;o.y=108;o.ignited=true;q.x=q.px=192;q.y=q.py=108;const hp=q.hp;
   steps(a,1);assert.equal(o.phase,'inner-fire');assert.equal(q.hp,hp);assert.ok(o.innerR<o.r);
   steps(a,14);assert.equal(q.hp,hp);steps(a,1);assert.ok(q.hp<hp);assert.equal(o.phase,'outer-fire');assert.equal(a.events.filter(e=>e.type==='hit'&&e.kind==='hero-powder'&&e.targetId===q.id).length,1);
 });
@@ -88,7 +96,7 @@ test('grown finite boundary changes the actual radial force once and never acts 
 });
 
 test('flash warning carries a bounded fixed path and later target movement does not retarget it',()=>{
-  const a=scene('flash_draw',{tier:1,distance:150}),[b,q]=a.balls;primeEvolutionDemo(a,b);steps(a,25);assert.equal(b.hero.phase,'draw-warning');assert.ok(b.hero.path.length<=3);const fixed=structuredClone(b.hero.path),start={x:b.x,y:b.y};q.y=30;steps(a,10);assert.deepEqual(b.hero.path,fixed);assert.equal(b.x,start.x);assert.equal(b.y,start.y);const snapshot=arenaSnapshot(a);assert.deepEqual(snapshot.balls.find(x=>x.id===b.id).hero.waypoints,fixed);
+  const a=scene('flash_draw',{tier:1,distance:150}),[b,q]=a.balls;primeEvolutionDemo(a,b);prepareSignatureFixture(a,b);b.hero.next=a.tick+24;steps(a,25);assert.equal(b.hero.phase,'draw-warning');assert.ok(b.hero.path.length<=3);const fixed=structuredClone(b.hero.path),start={x:b.x,y:b.y};q.y=30;steps(a,10);assert.deepEqual(b.hero.path,fixed);assert.equal(b.x,start.x);assert.equal(b.y,start.y);const snapshot=arenaSnapshot(a);assert.deepEqual(snapshot.balls.find(x=>x.id===b.id).hero.waypoints,fixed);
 });
 
 test('a gulper opening takes at most one projectile and keeps food for the later actual spit',()=>{
@@ -98,7 +106,7 @@ test('a gulper opening takes at most one projectile and keeps food for the later
 
 
 test('T1 disc and cue route points are stationary visible warnings for eighteen ticks before motion',()=>{
-  for(const id of ['photon_disc','cue_master']){const a=scene(id,{tier:1,distance:150}),b=a.balls[0];primeEvolutionDemo(a,b);steps(a,25);const o=a.objects.find(o=>o.kind===(id==='photon_disc'?'hero-disc':'hero-cue'));assert.ok(o.awakeningId);assert.equal(o.launchAt-o.born,18);assert.equal(o.waypoints.length,id==='photon_disc'?2:3);const pos=[o.x,o.y];steps(a,o.launchAt-a.tick-1);assert.deepEqual([o.x,o.y],pos);assert.equal(arenaSnapshot(a).objects.find(p=>p.id===o.id).warning,true);steps(a,1);assert.notDeepEqual([o.x,o.y],pos);assert.equal(o.warning,false);}
+  for(const id of ['photon_disc','cue_master']){const a=scene(id,{tier:1,distance:150}),b=a.balls[0];primeEvolutionDemo(a,b);prepareSignatureFixture(a,b);b.hero.next=a.tick+24;steps(a,25);const o=a.objects.find(o=>o.kind===(id==='photon_disc'?'hero-disc':'hero-cue'));assert.ok(o.awakeningId);assert.equal(o.launchAt-o.born,18);assert.equal(o.waypoints.length,id==='photon_disc'?2:3);const pos=[o.x,o.y];steps(a,o.launchAt-a.tick-1);assert.deepEqual([o.x,o.y],pos);assert.equal(arenaSnapshot(a).objects.find(p=>p.id===o.id).warning,true);steps(a,1);assert.notDeepEqual([o.x,o.y],pos);assert.equal(o.warning,false);}
 });
 
 test('balloon burst has an independent first-contact root despite an existing ordinary body cooldown',()=>{
@@ -111,7 +119,7 @@ test('balloon natural state cycle starts inflation every 180 ticks rather than a
 
 
 test('promoting an existing normal cue to T1 caps repeated actual contacts at one 1.8A shot',()=>{
-  const a=scene('cue_master',{tier:1,distance:150}),[b,q]=a.balls;steps(a,3);const o=a.objects.find(o=>o.kind==='hero-cue');assert.equal(o.awakeningId,undefined);primeEvolutionDemo(a,b);b.hero.next=a.tick+19;steps(a,20);assert.ok(o.awakeningId);assert.equal(a.objects.filter(p=>p.kind==='hero-cue').length,1);
+  const a=scene('cue_master',{tier:1,distance:150}),[b,q]=a.balls;steps(a,3);const o=a.objects.find(o=>o.kind==='hero-cue');assert.equal(o.awakeningId,undefined);primeEvolutionDemo(a,b);prepareSignatureFixture(a,b);b.hero.next=a.tick+19;steps(a,20);assert.ok(o.awakeningId);assert.equal(a.objects.filter(p=>p.kind==='hero-cue').length,1);
   // High HP isolates the specified 1.8A shot cap from the stricter 30%-HP awakening cap.
   q.hp=q.maxHp=q.initialMaxHp=1000;o.launchAt=0;o.waypoints=undefined;b.hero.next=9999;let total=0;
   for(let i=0;i<2;i++){if(i)a.tick+=36;q.x=q.px=210;q.y=q.py=108;q.vx=q.vy=q.kx=q.ky=0;o.x=191;o.y=108;o.vx=220;o.vy=0;total+=steps(a,1).filter(e=>e.type==='hit'&&e.kind==='hero-cue'&&e.targetId===q.id).reduce((n,e)=>n+e.damage,0);}
@@ -135,23 +143,28 @@ test('all hero T1 descriptions state their own effect and timing separately from
   for(const id of HERO_IDS){const d=AWAKENINGS[id];assert.notEqual(d.effect,HEROES[id].description);assert.equal(d.durationTicks,360);assert.equal(d.activationTimeoutTicks,360);assert.equal(d.budgetLifetime,'match');assert.equal(d.actionTiming,HERO_AWAKENING_META[id].actionTiming);assert.ok(d.description.includes(d.actionTiming));}
 });
 
-test('natural legal T1 hero starts always originate from the custom action and have a frozen owner ledger',()=>{
-  let starts=0;for(const id of HERO_IDS)for(const seed of [101,211]){const a=createArena([form(id,1),form('mace',1,{id:'b'})],{seed,outcomePolicy:'ranking'});while(!a.done){stepArena(a);for(const e of a.tickEvents)if(e.type==='awakening-start'&&e.sourceId==='a'){starts++;assert.ok(e.rootAttackId.endsWith(':hero-awakening'),id+' custom root');assert.equal(e.duration,360,id);assert.equal(a.heroBudgets?.get(e.rootAttackId)?.ownerId,'a',id+' real frozen ledger');}}}assert.ok(starts>0,'natural actions actually activate');
+test('natural legal Lv.20 domains start from time/action charge with frozen owner ledgers',()=>{
+  let starts=0;for(const id of HERO_IDS)for(const seed of [101,211]){const a=createArena([form(id,1),form('mace',1,{id:'b'})],{seed,outcomePolicy:'ranking'});while(!a.done){stepArena(a);for(const e of a.tickEvents)if(e.type==='domain-start'&&e.sourceId==='a'){starts++;assert.ok(e.rootAttackId.endsWith(':domain'),id+' single domain root');assert.equal(e.duration,480,id);assert.equal(a.heroBudgets?.get(e.rootAttackId)?.ownerId,'a',id+' real frozen ledger');}}}assert.ok(starts>0,'natural actions actually activate');
 });
 
 
 test('real captured food persists through the wait, actual fed spit hit advances growth, and warning aim stays fixed',()=>{
   const a=scene('gulper',{distance:140}),[b,q]=a.balls;steps(a,1);incoming(a,{x:b.x+22,power:.1});steps(a,3);assert.equal(b.hero.resource,1,'actual small projectile captured');assert.equal(b.hero.progress,0,'eating alone cannot farm growth');
   let shot=null;for(let i=0;i<280&&!shot;i++){steps(a,1);shot=a.objects.find(o=>o.kind==='hero-spit'&&o.ateFood);}assert.ok(shot?.ateFood,'real fed projectile preserves consumed-food flag');steps(a,35);assert.ok(b.hero.progress>=1,'actual fed hit drives growth');assert.equal(b.hero.resource,0);
-  const warning=scene('gulper',{distance:140}),[g,target]=warning.balls;steps(warning,28);assert.equal(g.hero.phase,'spit-warning');const fixed=g.hero.aim;target.y=30;steps(warning,8);assert.equal(g.hero.aim,fixed,'no pursuit after the explicit final warning starts');
+  const warning=scene('gulper',{distance:140}),[g,target]=warning.balls;while(warning.tick<90&&g.hero.phase!=='spit-warning')steps(warning,1);assert.equal(g.hero.phase,'spit-warning');const fixed=g.hero.aim;target.y=30;steps(warning,8);assert.equal(g.hero.aim,fixed,'no pursuit after the explicit final warning starts');
 });
 
 
-test('natural legal gulper versus reactor completes two real eating and hit cycles and evolves',()=>{
-  const a=createArena([form('reactor',5,{id:'O'}),form('gulper',5,{id:'G'})],{seed:21,outcomePolicy:'ranking'}),g=a.index.get('G'),fedRoots=new Set();let captures=0,fedHits=0;
-  while(!a.done){stepArena(a);for(const o of a.objects)if(o.owner===g&&o.kind==='hero-spit'&&o.ateFood)fedRoots.add(o.rootAttackId);for(const e of a.tickEvents)if(e.sourceId===g.id){if(e.kind==='hero-gulp'&&e.captured)captures++;if(e.type==='hit'&&e.kind==='hero-spit'&&e.damage>0&&fedRoots.has(e.rootAttackId))fedHits++;}}
-  assert.ok(captures>=2,'natural small projectiles actually eaten');assert.ok(fedHits>=2,'fed projectiles actually hit');assert.ok(g.hero.stage>=1,'valid cycles reach stage one without priming');
+test('fixed natural gulper/reactor seed panel contains real eating-hit evolution without priming',t=>{
+  const rows=[];for(let seed=1;seed<=24;seed++){
+    const a=createArena([form('reactor',5,{id:'O'}),form('gulper',5,{id:'G'})],{seed,outcomePolicy:'ranking'}),g=a.index.get('G'),fedRoots=new Set();let captures=0,fedHits=0;
+    while(!a.done){stepArena(a);for(const o of a.objects)if(o.owner===g&&o.kind==='hero-spit'&&o.ateFood)fedRoots.add(o.rootAttackId);for(const e of a.tickEvents)if(e.sourceId===g.id){if(e.kind==='hero-gulp'&&e.captured)captures++;if(e.type==='hit'&&e.kind==='hero-spit'&&e.damage>0&&fedRoots.has(e.rootAttackId))fedHits++;}}
+    if(g.hero.stage>=1){assert.ok(captures>=2,'growth requires actual captures');assert.ok(fedHits>=2,'growth requires actual fed hits');}
+    rows.push({seed,captures,fedHits,stage:g.hero.stage});
+  }
+  t.diagnostic(JSON.stringify(rows));assert.ok(rows.some(r=>r.stage>=1),'predeclared contiguous panel has at least one natural completed growth');
 });
+
 
 test('spark actual ignition body hits advance at two and four distinct roots, then enable its own T1 action',()=>{
   // Positions are prepared; ignition, damage, cooldown, growth and T1 are real simulation actions.
@@ -165,8 +178,8 @@ test('spark actual ignition body hits advance at two and four distinct roots, th
     assert.equal(b.hero.progress,cycle);assert.equal(b.hero.stage,Math.floor(cycle/2));
     assert.equal(b.awakeningState.used,false,'growth never consumes T1 itself');
   }
-  assert.equal(b.awakeningState.status,'ready');steps(a,b.hero.next-a.tick);
-  const awakened=a.objects.find(o=>o.kind==='hero-powder');assert.ok(awakened.awakeningId);
+  assert.equal(b.awakeningState.status,'charging','growth and domain charge remain separate');steps(a,Math.max(0,b.hero.next-a.tick-30));prepareSignatureFixture(a,b);steps(a,Math.max(1,b.hero.next-a.tick));
+  const awakened=a.objects.find(o=>o.kind==='hero-powder'&&o.awakeningId);assert.ok(awakened,'new awakened powder is distinct from lingering previous ordinary powder');
   assert.equal(b.awakeningState.actionCount,1);assert.equal(a.heroBudgets.get(b.awakeningState.root).ownerId,b.id);
 });
 

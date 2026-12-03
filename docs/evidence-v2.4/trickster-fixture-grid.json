@@ -1,0 +1,314 @@
+{
+  "kind": "predeclared prepared geometry grid; not natural activation, outcome or balance evidence",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "tools",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 124,
+    "sha256": "4ebf8997810eac7ef615c57dcb1ef3cd5d052a1a1545c919801c5bb3243161e5"
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "tools",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 124,
+    "sha256": "4ebf8997810eac7ef615c57dcb1ef3cd5d052a1a1545c919801c5bb3243161e5"
+  },
+  "sourceStable": true,
+  "positions": [
+    [
+      30,
+      70
+    ],
+    [
+      60,
+      100
+    ],
+    [
+      90,
+      130
+    ],
+    [
+      120,
+      160
+    ],
+    [
+      150,
+      190
+    ],
+    [
+      180,
+      220
+    ],
+    [
+      195,
+      235
+    ],
+    [
+      210,
+      250
+    ],
+    [
+      225,
+      265
+    ],
+    [
+      235,
+      275
+    ]
+  ],
+  "rows": [
+    {
+      "level": 18,
+      "x": 30,
+      "y": 70,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 18,
+      "x": 60,
+      "y": 100,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 18,
+      "x": 90,
+      "y": 130,
+      "difference": false,
+      "positive": 0,
+      "actions": 2
+    },
+    {
+      "level": 18,
+      "x": 120,
+      "y": 160,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 18,
+      "x": 150,
+      "y": 190,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 18,
+      "x": 180,
+      "y": 220,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 18,
+      "x": 195,
+      "y": 235,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 18,
+      "x": 210,
+      "y": 250,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 18,
+      "x": 225,
+      "y": 265,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 18,
+      "x": 235,
+      "y": 275,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 19,
+      "x": 30,
+      "y": 70,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 19,
+      "x": 60,
+      "y": 100,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 19,
+      "x": 90,
+      "y": 130,
+      "difference": true,
+      "positive": 1,
+      "actions": 2
+    },
+    {
+      "level": 19,
+      "x": 120,
+      "y": 160,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 19,
+      "x": 150,
+      "y": 190,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 19,
+      "x": 180,
+      "y": 220,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 19,
+      "x": 195,
+      "y": 235,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 19,
+      "x": 210,
+      "y": 250,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 19,
+      "x": 225,
+      "y": 265,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 19,
+      "x": 235,
+      "y": 275,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 20,
+      "x": 30,
+      "y": 70,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 20,
+      "x": 60,
+      "y": 100,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 20,
+      "x": 90,
+      "y": 130,
+      "difference": true,
+      "positive": 1,
+      "actions": 2
+    },
+    {
+      "level": 20,
+      "x": 120,
+      "y": 160,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 20,
+      "x": 150,
+      "y": 190,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 20,
+      "x": 180,
+      "y": 220,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 20,
+      "x": 195,
+      "y": 235,
+      "difference": false,
+      "positive": 0,
+      "actions": 0
+    },
+    {
+      "level": 20,
+      "x": 210,
+      "y": 250,
+      "difference": true,
+      "positive": 1,
+      "actions": 1
+    },
+    {
+      "level": 20,
+      "x": 225,
+      "y": 265,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    },
+    {
+      "level": 20,
+      "x": 235,
+      "y": 275,
+      "difference": false,
+      "positive": 0,
+      "actions": 1
+    }
+  ],
+  "selected": [
+    30,
+    70
+  ]
+}

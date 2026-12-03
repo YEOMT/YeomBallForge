@@ -1,9 +1,9 @@
-"""v2.1 exact Fraction cross-check of the shared forge's policy-A transitions.
+"""v2.1 historical Fraction cross-check of the archived policy-A transitions.
 
 The full A/B Bellman analysis lives in tools/economy-v21.mjs. This independent
-rational propagation reads the actual forge transition table from that module,
+rational propagation reads the frozen historical transition table from that module,
 checks terminal mass exactly equals one, and compares the Number-based result.
-No copied success table, no Monte Carlo, no claims about observed students.
+Not a v2.4 rules check. No Monte Carlo or claims about observed students.
 """
 from collections import defaultdict
 from fractions import Fraction

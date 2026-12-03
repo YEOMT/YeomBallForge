@@ -1,7 +1,8 @@
+import {publicLevel} from './packages/content/economy.js';
 import {renderForge} from './forge-view.js';
 import {PACK_LIST} from './packages/content/packs.js';
 import { CLASSES, ELEMENTS } from "./packages/content/classes.js";
-import { BASE_TICKETS, MAX_LEVEL, nextChance, SHIELD_COST, tierOf } from "./packages/content/economy.js";
+import { BASE_TICKETS, MAX_LEVEL, nextChance, tierOf } from "./packages/content/economy.js";
 import { getBallChoices } from "./packages/content/balls.js";
 import { ballOf, ballCard, portrait, pathCards, pathLabel, statLine, eliminationText } from "./ball-ui.js";
 
@@ -16,7 +17,7 @@ const classOf = p => CLASSES[p?.classId] || CLASSES.basic;
 const numbered = n => String(n).padStart(2, "0");
 export const who = (room, id) => room.players.find(p => p.id === id)?.name || "참가자";
 export const title = (over, heading, description = "") =>
-  '<div class="sf-heading"><span class="sf-kicker">' + esc(over) + '</span><h2>' + esc(heading) + '</h2>' +
+  '<div class="sf-heading"><h2>' + esc(heading) + '</h2>' +
   (description ? '<p>' + esc(description) + '</p>' : '') + '</div>';
 
 export function roster(s, allowRemove = false) {
@@ -27,7 +28,7 @@ export function roster(s, allowRemove = false) {
       const cl = classOf(p);
       const info = p.waiting ? "다음 판 대기" : !p.connected ? "재접속 대기" : room.phase === "QUIZ" && s.teacher
         ? '응답 ' + (p.answered || 0) + ' · 정답 ' + (p.correct || 0)
-        : room.phase === "FORGE" ? (p.locked ? "출전 확정" : "강화 중") + ' · T' + tierOf(p.level) : p.locked ? ballOf(p).name + ' · T' + tierOf(p.level) : "참가 완료";
+        : room.phase === "FORGE" ? (p.locked ? "출전 확정" : "강화 중") + ' · Lv.' + publicLevel(p.level) : p.locked ? ballOf(p).name + ' · Lv.' + publicLevel(p.level) : "참가 완료";
       return '<li>' + portrait(ballOf(p),'ball-portrait-small') + '<div><strong>' + esc(p.name) +
         (p.id === me.id ? ' <em>나</em>' : '') + '</strong><small>' + esc(info) + '</small></div>' +
         (allowRemove ? button("remove", "제외", "sf-link", s.busy, p.id) : '') + '</li>';
@@ -64,12 +65,12 @@ export function lobby(s) {
   qr.searchParams.set("url", url.toString());
   const flow='<div class="class-flow"><span><i data-icon="book"></i><b>문제</b></span>→<span><i data-icon="hammer"></i><b>강화</b></span>→<span><i data-icon="swords"></i><b>자동 대결</b></span></div>';
   if (!s.teacher) return title("", me.waiting ? "다음 판을 기다리고 있어요" : escPlainName(s) + "님, 반가워요") +
-    '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+flow+'<p>선생님이 시작하면 문제를 풀어요.</p>'+button('lobbyDemo','어떻게 대결하나요?')+'</section>' + roster(s) + '</div>';
+    '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 출발해요.</p>'+button('lobbyDemo','어떻게 대결하나요?')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
   return title("", "우리 반 준비 중", "입장을 확인하고 시작해 주세요.") +
-    '<div class="sf-grid"><div class="sf-stack"><section class="sf-panel sf-invite"><div><span class="sf-kicker">STUDENT ACCESS</span><h3>참가 코드</h3><strong class="sf-code">' +
+    '<div class="sf-grid"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code">' +
     esc(String(room.code).slice(0,3)) + ' ' + esc(String(room.code).slice(3)) + '</strong><p>학생 기기에서 QR을 스캔하거나 참가 코드를 입력하세요.</p>' +
     button("copy","참가 링크 복사","","", url.toString()) +button('lobbyDemo','짧은 대결 시연')+ '</div><img alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="160" height="160"></section>' +
-    roster(s,true) + '</div>' + settings(s) + '</div>';
+    roster(s,true) + '</div>' + '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3><p>'+esc(room.settings.mode==='ranking'?room.settings.sessionMinutes+'분':room.settings.questionCount+'문항')+' · '+esc(room.bank?.filename||'기본 문제은행')+'</p><details><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>';
 }
 
 function escPlainName(s) { return s.room.players.find(p => p.id === s.me.id)?.name || s.identity?.name || "학생"; }
@@ -112,12 +113,12 @@ export function locked(s) {
   const opponent = own?.ids.find(id => id !== s.me.id);
   const pairing = own ? own.bye ? "1라운드 부전승" : who(s.room,opponent) + "님과 1라운드 대결"
     : active.length === 1 ? "단독 출전" : "전원 럼블 · " + active.length + "명 동시 출전";
-  const draw = !s.teacher ? '<section class="sf-panel sf-opponent"><span class="sf-kicker">MY MATCH</span><h3>' + esc(pairing) + '</h3></section>'
+  const draw = !s.teacher ? '<section class="sf-panel sf-opponent"><h3>' + esc(pairing) + '</h3></section>'
     : bracket.length ? '<section class="sf-panel sf-draw"><h3>첫 라운드 대진</h3><ul>' +
       bracket.map(m => '<li><b>' + esc(m.ids.map(id => who(s.room,id)).join(" vs ")) + '</b>' + (m.bye ? ' · 부전승' : '') + '</li>').join('') +
       '</ul></section>' : '';
   return title("LINEUP", "출전할 공이 확정됐습니다", modes[s.room.settings.mode]) +
-    draw + '<div class="sf-lineup">' + active.map(p => '<article class="sf-panel">' + portrait(ballOf(p)) + '<h3>' + esc(p.name) + '</h3><p>T' + tierOf(p.level) + ' ' + esc(ballOf(p).name) + '</p></article>').join('') + '</div>';
+    draw + '<div class="sf-lineup">' + active.map(p => '<article class="sf-panel">' + portrait(ballOf(p)) + '<h3>' + esc(p.name) + '</h3><p>Lv.' + publicLevel(p.level) + ' ' + esc(ballOf(p).name) + '</p></article>').join('') + '</div>';
 }
 
 export function waiting(s) {
@@ -133,16 +134,15 @@ export function results(s) {
     const leaders = list.filter(p => p.rank === 1);
     const winners = leaders.map(p => p.name || who(room,p.id)).join(", ");
     const reason = leaders[0]?.reason;
-    return '<section class="sf-panel sf-results"><span class="sf-kicker">' + (kind === "rumble" ? 'RUMBLE' : 'TOURNAMENT') +
-      '</span><h3>' + label + '</h3><p class="sf-champion">✦ ' + esc(winners) + '</p>' + (reason ? '<p class="sf-verdict">' + esc(reason) + '</p>' : '') + '<div class="sf-table-wrap"><table><caption class="sf-sr">' + label +
+    return '<section class="sf-panel sf-results"><h3>' + label + '</h3><p class="sf-champion">✦ ' + esc(winners) + '</p>' + (reason ? '<p class="sf-verdict">' + esc(reason) + '</p>' : '') + '<div class="sf-table-wrap"><table><caption class="sf-sr">' + label +
       ' 순위표</caption><thead><tr><th>순위</th><th>참가자</th><th>유효 피해</th><th>처치</th>' + (kind === 'rumble' ? '<th>탈락 기록</th>' : '') + '</tr></thead><tbody>' +
       list.map(p => '<tr' + (p.id === me.id ? ' class="sf-own"' : '') + '><td>' + p.rank + '위</td><td>' + esc(p.name || who(room,p.id)) +
         (p.id === me.id ? ' · 나' : '') + '</td><td>' + Math.round(p.damage || 0) + '</td><td>' + (p.kills || 0) + '</td>' + (kind === 'rumble' ? '<td>' + esc(eliminationText(p,room)) + '</td>' : '') + '</tr>').join('') + '</tbody></table></div></section>';
   };
   return title("RESULTS", "경기 결과") + (!s.teacher && !me.waiting ? '<section class="sf-panel sf-personal"><h3>' + esc(escPlainName(s)) + '님의 기록</h3><div class="sf-metrics">' +
-    small("출전 공", 'T' + tierOf(me.level) + ' ' + ballOf(me).name) + small("최고 티어",'T' + tierOf(me.best)) + small("퀴즈 정답",me.correct + ' / ' + room.settings.questionCount) + '</div>' +
+    small("출전 공", 'Lv.' + publicLevel(me.level) + ' ' + ballOf(me).name) + small("최고 레벨",'Lv.' + publicLevel(me.best)) + small("퀴즈 정답",me.correct + ' / ' + room.settings.questionCount) + '</div>' +
     (scores.rumble?.find(p=>p.id===me.id) ? '<p class="sf-personal-verdict">럼블 ' + scores.rumble.find(p=>p.id===me.id).rank + '위 · ' + esc(eliminationText(scores.rumble.find(p=>p.id===me.id),room)) + '</p>' : '') + '</section>' : '') +
     '<div class="sf-result-grid">' + table("tournament","토너먼트") + (s.teacher ? table("rumble","전원 럼블") : '') + '</div>' +
     (s.teacher ? '<details class="sf-panel sf-learning"><summary>학습·강화 기록</summary><div class="sf-table-wrap"><table><thead><tr><th>참가자</th><th>응답</th><th>정답</th><th>출전 공</th></tr></thead><tbody>' +
-    room.players.filter(p=>!p.waiting).map(p=>'<tr><td>' + esc(p.name) + '</td><td>' + (p.answered || 0) + '</td><td>' + (p.correct || 0) + '</td><td>T' + tierOf(p.level) + ' ' + esc(ballOf(p).name) + '</td></tr>').join('') + '</tbody></table></div></details>' : '');
+    room.players.filter(p=>!p.waiting).map(p=>'<tr><td>' + esc(p.name) + '</td><td>' + (p.answered || 0) + '</td><td>' + (p.correct || 0) + '</td><td>Lv.' + publicLevel(p.level) + ' ' + esc(ballOf(p).name) + '</td></tr>').join('') + '</tbody></table></div></details>' : '');
 }

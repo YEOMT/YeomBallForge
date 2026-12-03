@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { ensure } from '../../packages/protocol/index.js';
-import { tierOf } from '../../packages/content/economy.js';
-import { enhance, buyShield, toggleShield, chooseClass, choosePath, chooseBall, resolveHidden, chooseTrait, buildReady, lockBuild } from './forge.js';
+import { tierOf, publicLevel,DOMAIN_UNLOCK_LEVEL } from '../../packages/content/economy.js';
+import { enhance, validateForgeQuote, forgeResultDelay, chooseClass, choosePath, chooseBall, resolveHidden, chooseTrait, buildReady, lockBuild } from './forge.js';
 
-export const FORGE_COMMANDS = new Set(['enhance','buyShield','shield','chooseClass','choosePath','chooseBall','hidden','chooseTrait','ackForge','lock']);
+export const FORGE_COMMANDS = new Set(['enhance','chooseClass','choosePath','chooseBall','hidden','chooseTrait','ackForge','lock']);
 export const CHOICE_COMMANDS = new Set(['ackForge','chooseClass','choosePath','chooseBall','hidden','chooseTrait']);
 const shape = b => ({level:b.level,tier:tierOf(b.level),ballId:b.ballId,classId:b.classId,path:b.path,element:b.element,traitId:b.traitId??null});
 
@@ -27,7 +27,7 @@ export function forgeAction(build, msg, now, {allowNew=true} = {}) {
   }
   if (msg.type==='ackForge') {
     ensure(receipt && msg.resultId===receipt.resultId,'확인할 강화 결과가 없습니다.');
-    ensure(now-receipt.createdAt>=300,'강화 결과를 확인한 뒤 계속하세요.');
+    ensure(now>=receipt.readyAt,'강화 결과를 확인한 뒤 계속하세요.');
     receipt.acknowledged=true;
     return {resultId:receipt.resultId,acknowledged:true};
   }
@@ -37,15 +37,15 @@ export function forgeAction(build, msg, now, {allowNew=true} = {}) {
   switch(msg.type) {
     case 'enhance': {
       ensure(!receipt || receipt.acknowledged,'강화 결과를 먼저 확인하세요.');
+      ensure(typeof msg.protect==='boolean','일반 또는 보호 강화를 선택하세요.');
+      validateForgeQuote(build,msg.quote,msg.protect);
       const before=shape(build);
-      const result=enhance(build,undefined,undefined,{protect:msg.protect,buyMissing:msg.buyMissing});
+      const result=enhance(build,undefined,undefined,{protect:msg.protect,quote:msg.quote,buyMissing:msg.buyMissing});
       const record={...result,commandId:msg.commandId,resultId:randomUUID(),before,after:shape(build),
-        createdAt:now,acknowledged:false,walletAfter:{tickets:build.tickets,shields:build.shields}};
+        createdAt:now,readyAt:now+forgeResultDelay(result),acknowledged:false,walletAfter:{tickets:build.tickets}};
       build.lastForge=structuredClone(record);
       return record;
     }
-    case 'buyShield': buyShield(build); break;
-    case 'shield': toggleShield(build,msg.enabled); break;
     case 'chooseClass': chooseClass(build,msg.classId); break;
     case 'choosePath': choosePath(build,msg.pathId); break;
     case 'chooseBall': chooseBall(build,msg.ballId); break;
@@ -56,13 +56,14 @@ export function forgeAction(build, msg, now, {allowNew=true} = {}) {
       lockBuild(build); break;
     default: throw new Error('알 수 없는 강화 명령입니다.');
   }
-  return {resultId:receipt?.resultId??null,ready:buildReady(build),walletAfter:{tickets:build.tickets,shields:build.shields}};
+  return {resultId:receipt?.resultId??null,ready:buildReady(build),walletAfter:{tickets:build.tickets}};
 }
 
 export function publicBuild(build) {
   if(!build)return null;
-  const {awakeningRolled,hiddenOffer,...visible}=structuredClone(build);
+  const {awakeningRolled,hiddenOffer,shields,useShield,...visible}=structuredClone(build);
   visible.hiddenOffer=build.classChosen && !build.pendingChoice && build.hiddenDecision===null?hiddenOffer:null;
   visible.tier=tierOf(build.level);
+  visible.displayLevel=publicLevel(build.level);visible.domainUnlocked=build.level>=DOMAIN_UNLOCK_LEVEL&&buildReady(build);
   return visible;
 }

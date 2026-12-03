@@ -1,8 +1,9 @@
+import {prepareSignatureFixture} from './domain-fixtures.js';
+import {prepareDomainDemo} from '../packages/sim/domains.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createArena,stepArena,primeEvolutionDemo} from '../packages/sim/arena.js';
 import {BALL_CATALOG} from '../packages/content/balls.js';
-import {AWAKENINGS} from '../packages/content/awakening.js';
 
 const near=(actual,expected,message)=>assert.ok(Math.abs(actual-expected)<1e-7,`${message}: ${actual} != ${expected}`);
 function form(classId,id,tier=1){const f=BALL_CATALOG.find(b=>b.classId===classId&&b.tier===tier);assert.ok(f);return {...f,id,name:id,ballId:f.id};}
@@ -14,7 +15,7 @@ function step(a,count=1){for(let i=0;i<count&&!a.done;i++)stepArena(a);}
 function setup(ids=['photon_disc','turret_engineer'],{activationAttack,crystalTier=5}={}){
   const a=createArena(ids.map((id,i)=>form(id,'p'+i,id==='crystal'?crystalTier:1)),{id:'hero-budget',seed:230701,mode:ids.length>2?'rumble':'duel'});
   a.balls.forEach((b,i)=>still(b,55+i*100,60+i*45));
-  for(const b of a.balls)if(['photon_disc','fuse_bomber'].includes(b.classId)){if(activationAttack!=null)b.atk=activationAttack;primeEvolutionDemo(a,b);b.hero.next=24;}
+  for(const b of a.balls)if(['photon_disc','fuse_bomber'].includes(b.classId)){if(activationAttack!=null)b.atk=activationAttack;primeEvolutionDemo(a,b);prepareSignatureFixture(a,b,{whole:!a.balls.some(q=>q!==b&&q.domainState.status==='active')});b.hero.next=a.tick+24;}
   const defender=a.balls.find(b=>b.classId==='turret_engineer');if(defender)defender.hero.next=1;
   step(a,24);for(const b of a.balls)still(b,b.x,b.y);
   for(const b of a.balls)if(['photon_disc','fuse_bomber'].includes(b.classId)){assert.ok(b.awakeningState.used);assert.ok(a.heroBudgets.has(b.awakeningState.root));}
@@ -25,7 +26,7 @@ function fixtureShot(a,owner,target,{root='shot-'+(++a.serial),budgetIds=[owner.
   a.objects.push(o);return o;
 }
 function turret(a,owner){const o=a.objects.find(o=>o.kind==='hero-turret'&&o.owner===owner);assert.ok(o);Object.assign(o,{x:140,y:60,fireAt:99999,chargeAt:99999,warning:false});return o;}
-const cap=(budget,target)=>Math.min(budget.attack*2.75,target.initialMaxHp*.30);
+const cap=(budget,target)=>Math.min(budget.attack*(budget.coefficient??2.75),target.initialMaxHp*(budget.hpFraction??.30));
 
 for(const activationAttack of [undefined,80])test(`one frozen awakening budget sums part/body damage under ${activationAttack?'initial HP':'attack'} bound`,()=>{
   const a=setup(undefined,{activationAttack}),[owner,target]=a.balls,part=turret(a,target),root=owner.awakeningState.root,budget=a.heroBudgets.get(root),frozenA=budget.attack,expected=cap(budget,target),bodyHp=target.hp,partHp=part.hp;
@@ -59,11 +60,11 @@ test('overkill reserves at most remaining budget and spends only actual part and
 test('multi-owner armed bomb chain preserves attribution and debits both inherited budgets',()=>{
   const a=setup(['fuse_bomber','fuse_bomber','turret_engineer']),[left,right,target]=a.balls;
   const first=a.objects.find(o=>o.owner===left&&o.kind==='hero-bomb'),second=a.objects.find(o=>o.owner===right&&o.kind==='hero-bomb');assert.ok(first&&second);
-  still(left,40,40);still(right,280,40);still(target,170,170);a.objects=[first,second];
-  for(const [i,o]of [first,second].entries())Object.assign(o,{x:target.x+35+i*15,y:target.y,vx:0,vy:0,phase:'armed',armAt:0,launchAt:0,fuseAt:i?a.tick+100:a.tick+1,expires:a.tick+120});
+  still(left,40,40);still(right,280,40);still(target,90,100);a.objects=[first,second];
+  for(const [i,o]of [first,second].entries())Object.assign(o,{x:85+i*50,y:100,vx:0,vy:0,phase:'armed',armAt:0,launchAt:0,fuseAt:i?a.tick+100:a.tick+1,expires:a.tick+120});
   const leftRoot=left.awakeningState.root,rightRoot=right.awakeningState.root,lb=a.heroBudgets.get(leftRoot),rb=a.heroBudgets.get(rightRoot),hp=target.hp;
   step(a);const firstApplied=hp-target.hp;assert.ok(firstApplied>0);assert.deepEqual(new Set(second.budgetIds),new Set([leftRoot,rightRoot]));assert.equal(second.owner,right);assert.equal(second.damageOwnerId,right.id);assert.equal(second.creatorId,right.id);assert.equal(second.causalRootId,first.rootAttackId);
-  const secondFuse=second.fuseAt;assert.equal(secondFuse,a.tick+9);for(let i=0;i<9;i++){still(target,170,170);step(a);}const secondApplied=hp-target.hp-firstApplied;assert.ok(secondApplied>0);
+  const secondFuse=second.fuseAt;assert.equal(secondFuse,a.tick+9);for(let i=0;i<9;i++){still(target,180,100);step(a);}const secondApplied=hp-target.hp-firstApplied;assert.ok(secondApplied>0);
   near(lb.used.get(target.id),firstApplied+secondApplied,'causal root pays direct and chain');near(rb.used.get(target.id),secondApplied,'second owner root pays its actual chain damage');assert.ok(lb.used.get(target.id)<=cap(lb,target)+1e-7);assert.ok(rb.used.get(target.id)<=cap(rb,target)+1e-7);
   const hits=a.events.filter(e=>e.type==='hit'&&e.targetId===target.id&&e.kind==='hero-bomb'&&e.damage>0);assert.deepEqual(new Set(hits.map(e=>e.sourceId)),new Set([left.id,right.id]));
 });
@@ -101,24 +102,25 @@ test('a wall-reflected hero projectile can hit its creator and cannot hit its ne
 for(const ownBudgetExhausted of [false,true])test(`an awakened wall reflector with ${ownBudgetExhausted?'exhausted':'unused'} own budget cannot constrain an inherited hero attack`,()=>{
   const a=setup(['photon_disc','mason','turret_engineer']),[creator,reflector,target]=a.balls,root=creator.awakeningState.root;
   a.objects=[];still(creator,45,45);still(reflector,190,100);still(target,80,180);
-  primeEvolutionDemo(a,reflector);step(a,18);reflector.next=a.tick;step(a);
+  primeEvolutionDemo(a,reflector);prepareSignatureFixture(a,reflector,{whole:false});step(a,1);reflector.next=a.tick;step(a);
   assert.equal(reflector.awakeningState.used,true,'reflector activates its own legal T1 wall awakening');
   const wall=a.objects.find(o=>o.kind==='wallsegment'&&o.owner===reflector);assert.ok(wall);wall.armAt=a.tick;reflector.next=99999;
-  if(ownBudgetExhausted){const d=AWAKENINGS.mason;reflector.awakeningState.budgetDamage[target.id]=Math.min(reflector.atk*d.maxTargetPower,target.maxHp*d.maxTargetHpFraction);}
-  const ownBudget={...reflector.awakeningState.budgetDamage},ownApplied=reflector.awakeningState.applied;
+  const ownLedger=a.heroBudgets.get(reflector.awakeningState.root);assert.ok(ownLedger);
+  if(ownBudgetExhausted)ownLedger.used.set(target.id,cap(ownLedger,target));
+  const ownBudget=[...ownLedger.used],ownApplied=reflector.awakeningState.applied;
   const shot=fixtureShot(a,creator,{x:wall.x+8,y:100,r:5},{root:'awake-wall-causal',power:1});shot.x=wall.x-2;step(a);assert.equal(shot.owner,reflector);
   const hp=target.hp;Object.assign(shot,{x:target.x-target.r-6,y:target.y,vx:300,vy:0});step(a);
   assert.ok(target.hp<hp,'the inherited attack genuinely applied damage');assert.deepEqual(shot.budgetIds,[root]);
-  assert.deepEqual(reflector.awakeningState.budgetDamage,ownBudget,'external hero damage must not debit reflector own generic awakening budget');
+  assert.deepEqual([...ownLedger.used],ownBudget,'external hero damage must not debit reflector own domain budget');
   near(reflector.awakeningState.applied,ownApplied,'external hero damage must not inflate reflector own awakening total');
 });
 
-test('a ready T1 crystal keeps original hero identity when the actual block also starts its own awakening',()=>{
+test('an active crystal domain keeps original hero identity when blocking an inherited attack',()=>{
   const a=setup(['photon_disc','crystal','turret_engineer'],{crystalTier:1}),[creator,reflector,target]=a.balls,root=creator.awakeningState.root,originalAwakening=creator.awakeningState.id;
-  a.objects=[];still(creator,45,45);still(reflector,190,100);still(target,80,170);primeEvolutionDemo(a,reflector);step(a,18);
+  a.objects=[];still(creator,45,45);still(reflector,190,100);still(target,80,170);primeEvolutionDemo(a,reflector);prepareSignatureFixture(a,reflector,{whole:false});step(a,1);still(reflector,75,80);
   reflector.blockedAt=-9999;reflector.vx=-.001;reflector.cl.speed=.001;
   fixtureShot(a,creator,reflector,{root:'ready-crystal-causal',hero:false,power:2});step(a);
-  assert.equal(reflector.awakeningState.used,true,'the real defensive action activates ready crystal T1');
+  assert.equal(reflector.awakeningState.used,true,'crystal already has its independently active domain');
   const shard=a.objects.find(o=>o.kind==='shard'&&o.owner===reflector);assert.ok(shard);assert.deepEqual(shard.budgetIds,[root]);
   assert.equal(shard.awakeningId,originalAwakening,'object decoration cannot replace inherited hero awakening identity');
   const ownBudget={...reflector.awakeningState.budgetDamage},ownApplied=reflector.awakeningState.applied;
@@ -127,13 +129,59 @@ test('a ready T1 crystal keeps original hero identity when the actual block also
   assert.deepEqual(reflector.awakeningState.budgetDamage,ownBudget);near(reflector.awakeningState.applied,ownApplied,'own awakening total remains separate');
 });
 
-test('an inherited return hit cannot start a crystal awakening that became ready after the real block',()=>{
+test('an inherited return hit cannot add charge to the reflector own domain',()=>{
   const a=setup(['photon_disc','crystal','turret_engineer'],{crystalTier:1}),[creator,reflector,target]=a.balls;
+  reflector.domainState.status='charging';reflector.awakeningState.status='charging';
   a.objects=[];still(creator,45,45);still(reflector,190,100);still(target,80,170);reflector.blockedAt=-9999;reflector.vx=-.001;reflector.cl.speed=.001;
   fixtureShot(a,creator,reflector,{root:'late-ready-crystal',hero:false,power:2});step(a);
   const shard=a.objects.find(o=>o.kind==='shard'&&o.owner===reflector);assert.ok(shard);assert.equal(reflector.awakeningState.used,false);
-  Object.assign(shard,{x:260,y:190,vx:0,vy:0});primeEvolutionDemo(a,reflector);step(a,18);assert.equal(reflector.awakeningState.status,'ready');
-  const hp=target.hp;Object.assign(shard,{x:target.x-target.r-6,y:target.y,vx:300,vy:0});step(a);assert.ok(target.hp<hp,'the original reflected hero attack still applies');
-  assert.equal(reflector.awakeningState.used,false,'foreign hero damage cannot act as the reflector own awakening action');
-  assert.equal(reflector.awakeningState.status,'ready','the legal next defensive opportunity remains available');
+  const bonus=reflector.domainState.bonus,seen=[...reflector.domainState.seen];
+  const hp=target.hp;Object.assign(shard,{x:target.x-target.r-6,y:target.y,vx:300,vy:0});step(a);assert.ok(target.hp<hp,'the inherited reflected hero attack still applies');
+  assert.equal(reflector.awakeningState.used,false);assert.equal(reflector.domainState.bonus,bonus);assert.deepEqual(reflector.domainState.seen,seen);
 });
+
+function gradeScene(level,count=2){
+  const a=createArena(Array.from({length:count},(_,i)=>form(i?'turret_engineer':'photon_disc','grade-'+i,i?5:21-level)),{id:'grade-budget-'+level,seed:240072,mode:count>2?'rumble':'duel'});
+  a.balls.forEach((b,i)=>still(b,45+i*45,50+(i%2)*90));
+  prepareDomainDemo(a,{both:false});a.balls[1].hero.next=1;step(a,19);
+  assert.equal(a.balls[0].domainState.status,'active');assert.equal(a.balls[0].domainState.signatureUsed,false);
+  return a;
+}
+test('reflected projectile applies part contact inside creator territory even when new owner stands outside it',()=>{
+  const a=setup(['photon_disc','crystal','turret_engineer'],{crystalTier:1}),[creator,reflector,target]=a.balls,part=turret(a,target),root=creator.awakeningState.root;
+  a.objects=[part];still(creator,45,45);still(reflector,190,100);still(target,80,170);
+  primeEvolutionDemo(a,reflector);prepareSignatureFixture(a,reflector,{whole:false});still(reflector,75,80);
+  reflector.blockedAt=-9999;reflector.vx=-.001;reflector.cl.speed=.001;
+  fixtureShot(a,creator,reflector,{root:'part-reflection',hero:false,power:2});step(a);
+  const shard=a.objects.find(o=>o.kind==='shard'&&o.owner===reflector);assert.ok(shard);assert.deepEqual(shard.budgetIds,[root]);
+  still(reflector,190,100);Object.assign(part,{x:80,y:120});const hp=part.hp;
+  Object.assign(shard,{x:part.x-part.r-6,y:part.y,vx:300,vy:0});step(a);
+  assert.ok(part.hp<hp,'actual projectile contact is inside creator territory');
+  near(a.heroBudgets.get(root).used.get(target.id),hp-part.hp,'part debits original frozen ledger');
+});
+for(const [level,coefficient,hpFraction]of [[18,2,.20],[19,2.4,.25],[20,2.75,.30]]){
+  test(`Lv.${level} actual domain shares its frozen coefficient/initial-HP cap across parts and body`,()=>{
+    const a=gradeScene(level),[owner,target]=a.balls,budget=a.heroBudgets.get(owner.awakeningState.root),part=turret(a,target),partHp=part.hp,bodyHp=target.hp;
+    assert.equal(budget.coefficient,coefficient);assert.equal(budget.hpFraction,hpFraction);
+    const expected=cap(budget,target);a.objects=[part];still(owner,45,150);still(target,230,150);
+    owner.atk*=5;target.maxHp*=3;
+    fixtureShot(a,owner,part,{root:'part'});step(a);fixtureShot(a,owner,target,{root:'body'});step(a);
+    near(partHp-part.hp+bodyHp-target.hp,expected,'actual part/body application is capped');near(budget.used.get(target.id),expected,'one awakening ledger');
+  });
+  test(`Lv.${level} rumble domain has one total three-target budget in addition to per-target caps`,()=>{
+    const a=gradeScene(level,5),[owner,...targets]=a.balls,budget=a.heroBudgets.get(owner.awakeningState.root);a.objects=[];
+    still(owner,30,30);targets.forEach((b,i)=>still(b,150+(i%2)*90,55+Math.floor(i/2)*100));
+    const hp=targets.map(b=>b.hp);for(const [i,t]of targets.entries()){fixtureShot(a,owner,t,{root:'target-'+i});step(a);}
+    near(targets.reduce((sum,t,i)=>sum+hp[i]-t.hp,0),budget.attack*coefficient*3,'total budget');
+    near(targets[3].hp,hp[3],'fourth target cannot exceed already exhausted aggregate');
+    assert.ok([...budget.used.values()].every(v=>v<=budget.attack*coefficient+1e-7));
+  });
+  test(`Lv.${level} expired domain rejects its late projectile while an ordinary attack remains legal`,()=>{
+    const a=gradeScene(level),[owner,target]=a.balls;a.objects=[];still(owner,45,150);still(target,230,150);
+    a.tick=owner.domainState.endsAt-1;const hp=target.hp;
+    fixtureShot(a,owner,target,{root:'late-domain'});step(a);near(target.hp,hp,'expired effect cannot deal damage');
+    assert.equal(owner.domainState.status,'spent');assert.equal(a.domain.regions.length,0);
+    fixtureShot(a,owner,target,{root:'ordinary-after',budgetIds:[],awakeningId:null,power:.5});step(a);
+    assert.ok(target.hp<hp,'normal attack still applies after expiry');
+  });
+}

@@ -1,8 +1,8 @@
 import { randomInt, randomUUID, createHash } from 'node:crypto';
 import { deflateSync, inflateSync } from 'node:zlib';
 import { ensure } from '../../packages/protocol/index.js';
-import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION } from '../../packages/content/economy.js';
-import { createInventory, fundInventory, inventoryBuild, createBall, resetInventoryBall, deleteBall, setStorageLock, mutateBall } from '../../packages/content/inventory.js';
+import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
+import { createInventory, fundInventory, inventoryBuild, createBall, resetInventoryBall, deleteBall, setStorageLock, mutateBall,selectBall,selectBattleBall } from '../../packages/content/inventory.js';
 import { buildReady, finalizeBuild } from '../../packages/content/forge.js';
 import { createArena, stepArena, arenaSnapshot, RULESET_VERSION } from '../../packages/sim/index.js';
 import {summarizeEvents} from '../../packages/sim/replay.js';
@@ -11,8 +11,10 @@ import {CONTENT_VERSION} from '../../packages/content/balls.js';
 import {FeaturedMatches} from './broadcast.js';
 import { assignQuestions, publicQuestion, shuffle } from './quiz.js';
 import { forgeAction, FORGE_COMMANDS, CHOICE_COMMANDS, publicBuild } from './forge-actions.js';
+import {packFrame,recordedFrames} from './replay-record.js';
+import {REPLAY_FRAME_ENCODING,validateReplayRecord,REPLAY_CODEC_LIMITS} from '../../packages/replay/frame-codec.js';
 
-export const RANKING_RULES=Object.freeze({version:'2.1.0',initialRating:1000,k:32,quizRepeatMs:90000,drainMs:45000,
+export const RANKING_RULES=Object.freeze({version:'2.4.0',initialRating:1000,k:32,quizRepeatMs:90000,drainMs:45000,
   maxMatches:15,frameEveryTicks:6,recentMatches:3,recordMaxTicks:2400,recordMaxEvents:40000,
   maxRecordBytes:2*1024*1024,maxArchiveBytes:64*1024*1024,maxCommands:8192});
 const clone=v=>structuredClone(v);
@@ -25,6 +27,9 @@ export class RankingSession {
     this.room=room;this.clockMs=0;this.lastAt=now;this.endAt=room.settings.sessionMinutes*60000;this.drainAt=null;
     this.accumulator=0;this.active=new Map();this.records=new Map();this.completed=new Set();this.version=0;this.recordBytes=0;
     this.metrics={ticks:0,tickMs:[],maxActive:0,maxEvents:0,maxFrameBytes:0};
+    this.economyRules=ECONOMY_RULES;
+    this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
+      reached:Array(20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
     this.featured=new FeaturedMatches();
     this.bankOrder=shuffle(room.bank.items);
     for(const p of room.active())this.join(p);
@@ -35,7 +40,8 @@ export class RankingSession {
     p.inventory.packId=this.room.settings.packId;p.inventory.slots[0].packId=this.room.settings.packId;
     p.queue=null;p.currentMatch=null;p.recentMatches=[];p.recentOpponents=[];p.quizLedger=new Map();p.answerHistory=[];p.rankingQuestion=null;
     p.quizCursor=randomInt(this.bankOrder.length);p.correct=0;p.answered=0;p.lastAnswer=null;
-    p.achievements={profiles:[],discovered:['basic'],guardRiposte:false,matches:0};this.nextQuestion(p);
+    p.achievements={profiles:[],discovered:['basic'],guardRiposte:false,matches:0};
+    p.combatRecords={firstDomain:null,maxHit:null,wallSlams:0,usedProfiles:[]};p.growthRecovering=[false,false,false];this.nextQuestion(p);
   }
   advanceClock(now) {
     const delta=Math.max(0,now-this.lastAt);this.lastAt=now;
@@ -69,6 +75,7 @@ export class RankingSession {
     ensure(q.answers.some(a=>a.id===msg.answerId),'보기 중 하나를 선택하세요.');
     const correct=q.correctAnswer.id===msg.answerId;
     p.answered++;p.answerHistory.push(q.id);if(correct){p.correct++;p.inventory.tickets+=TICKETS_PER_CORRECT;}
+    this.learning.answers++;if(correct)this.learning.correct++;
     p.quizLedger.set(q.id,{at:this.clockMs,serial:p.answered});p.rankingQuestion=null;
     p.lastAnswer={questionId:q.id,attemptId:q.attemptId,correct,correctText:q.correctAnswer.text,
       explanation:q.explanation||`정답은 ${q.correctAnswer.text}입니다. 문제와 보기를 다시 비교해 보세요.`,awarded:correct?TICKETS_PER_CORRECT:0};
@@ -80,33 +87,36 @@ export class RankingSession {
   snapshotBuild(p,slotId) {
     const b=inventoryBuild(p.inventory,slotId);
     return {id:p.id,name:p.name,instanceId:b.instanceId,slotId,level:b.level,tier:tierOf(b.level),classId:b.classId,
-      ballId:b.ballId,profileId:b.profileId??b.classId,path:b.path,element:b.element,traitId:b.traitId??null,buildVersion:b.buildVersion??'2.1.0'};
+      ballId:b.ballId,profileId:b.profileId??b.classId,path:b.path,element:b.element,traitId:b.traitId??null,
+      buildRevision:b.revision,buildVersion:b.buildVersion??'2.4.0'};
   }
-  queue(p,slotId) {
+  queue(p,slotId,instanceId,buildRevision) {
     this.selected(p,slotId);ensure(!p.queue&&!p.currentMatch,'이미 대기하거나 경기 중입니다.');
+    ensure(p.inventory.battleSlotId===slotId,'대결 탭에서 출전할 공을 먼저 선택하세요.');
     const b=p.inventory.slots[slotId];ensure(buildReady(b)&&(!b.lastForge||b.lastForge.acknowledged),'공·히든·특성 선택과 결과 확인을 마치세요.');
+    ensure(b.instanceId===instanceId&&b.revision===buildRevision,'출전 공이 바뀌었습니다. 현재 공을 확인하고 다시 눌러 주세요.');
     ensure(!b.locked,'이미 출전이 확정된 공입니다.');
-    p.queue={slotId,queuedAt:this.clockMs,build:this.snapshotBuild(p,slotId)};b.locked=true;
-    p.inventory.selectedSlotId=slotId;
+    p.queue={slotId,queuedAt:this.clockMs,build:this.snapshotBuild(p,slotId)};b.locked=true;b.revision++;
   }
   cancel(p) {
     ensure(!p.currentMatch,'이미 경기가 배정되어 대기를 취소할 수 없습니다.');
-    if(p.queue){p.inventory.slots[p.queue.slotId].locked=false;p.queue=null;}
+    if(p.queue){p.inventory.slots[p.queue.slotId].locked=false;p.inventory.slots[p.queue.slotId].revision++;p.queue=null;}
   }
   action(p,msg,now) {
     ensure(p.inventory&&!p.waiting,'수업에 참가한 뒤 사용하세요.');
     ensure(!this.room.paused,'경기가 일시정지 상태입니다.');
     if(msg.type==='replay')return this.replay(p,msg.matchId);
-    if(msg.type==='selectSlot') {ensure(this.room.phase==='ACTIVE'&&this.clockMs<this.endAt,'접수 시간이 종료되었습니다.');this.selected(p,msg.slotId);p.inventory.selectedSlotId=msg.slotId;return {};}
+    if(msg.type==='selectSlot') {ensure(this.room.phase==='ACTIVE'&&this.clockMs<this.endAt,'접수 시간이 종료되었습니다.');selectBall(p.inventory,msg.slotId);return {};}
     const active=this.room.phase==='ACTIVE'&&this.clockMs<this.endAt;
     const drain=this.room.phase==='DRAINING';
     ensure(active||(drain&&CHOICE_COMMANDS.has(msg.type)),'접수 시간이 종료되었습니다.');
     if(msg.type==='answer')return this.answer(p,msg);
     if(msg.type==='nextQuestion'){this.nextQuestion(p);return {question:publicQuestion(p.rankingQuestion),quizWaitMs:this.waitMs(p)};}
-    if(msg.type==='queue'){this.queue(p,msg.slotId??p.inventory.selectedSlotId);this.matchWaiting();return {};}
+    if(msg.type==='selectBattleSlot'){ensure(!p.queue&&!p.currentMatch,'이미 대기하거나 경기 중입니다.');selectBattleBall(p.inventory,msg.slotId,msg.instanceId,msg.buildRevision);return {};}
+    if(msg.type==='queue'){this.queue(p,msg.slotId,msg.instanceId,msg.buildRevision);this.matchWaiting();return {};}
     if(msg.type==='cancelQueue'){this.cancel(p);return {};}
     const slotId=msg.slotId??p.inventory.selectedSlotId;
-    if(msg.type==='createBall'){ensure(validSlot(slotId),'슬롯 번호를 확인하세요.');createBall(p.inventory,slotId).packId=this.room.settings.packId;p.inventory.selectedSlotId=slotId;return {};}
+    if(msg.type==='createBall'){ensure(validSlot(slotId),'슬롯 번호를 확인하세요.');createBall(p.inventory,slotId).packId=this.room.settings.packId;selectBall(p.inventory,slotId);return {};}
     this.selected(p,slotId);
     if(msg.type==='resetBall'){resetInventoryBall(p.inventory,slotId);return {};}
     if(msg.type==='deleteBall'){deleteBall(p.inventory,slotId);return {};}
@@ -114,6 +124,18 @@ export class RankingSession {
     ensure(FORGE_COMMANDS.has(msg.type)&&msg.type!=='lock','알 수 없는 학생 명령입니다.');
     let result;
     mutateBall(p.inventory,slotId,b=>{result=forgeAction(b,msg,this.clockMs,{allowNew:active});});
+    if(msg.type==='enhance'){
+      this.learning[msg.protect?'protectedAttempts':'normalAttempts']++;
+      if(!result.success)this.learning.failures++;
+      if(result.reset){this.learning.resets++;p.growthRecovering[slotId]=true;}
+      if(result.success){this.learning.reached[result.level]++;if(p.growthRecovering[slotId]&&result.level>=10){this.learning.recoveries++;p.growthRecovering[slotId]=false;}}
+    }
+    const lastForge=p.inventory.slots[slotId].lastForge;
+    if(['chooseBall','hidden','chooseTrait'].includes(msg.type)&&lastForge&&!lastForge.selectionRecorded&&buildReady(p.inventory.slots[slotId])){
+      const elapsed=this.clockMs-lastForge.createdAt;lastForge.selectionRecorded=true;
+      const timing=this.learning.selectionMs;timing.count++;timing.total+=elapsed;timing.max=Math.max(timing.max,elapsed);
+      timing[elapsed<1000?'under1000':elapsed<3000?'under3000':elapsed<10000?'under10000':'over10000']++;
+    }
     if(['chooseBall','hidden','chooseClass'].includes(msg.type))p.achievements.discovered=[...new Set([...p.achievements.discovered,p.inventory.slots[slotId].classId])];
     return result;
   }
@@ -135,17 +157,20 @@ export class RankingSession {
     const id=randomUUID(),seed=randomInt(0x100000000),builds=[clone(a.queue.build),clone(b.queue.build)];
     const arena=createArena(builds,{id,seed,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
     const match={id,seed,arena,builds,ratings:[a.rating,b.rating],slotIds:[a.queue.slotId,b.queue.slotId],startedAt:this.clockMs,
-      frames:[],events:[],lastSeq:0,status:'playing',summary:null,rawBytes:8192,recordLimited:false};
+      frames:[],events:[],lastSeq:0,status:'playing',summary:null,rawBytes:8192,storageBytes:8192,maxDecodedFrameBytes:0,recordLimited:false};
     this.active.set(id,match);a.currentMatch=b.currentMatch=id;a.queue=b.queue=null;
     this.recordFrame(match);this.metrics.maxActive=Math.max(this.metrics.maxActive,this.active.size);
     if(!this.room.teacher.focus)this.room.teacher.focus=id;
   }
   recordFrame(m) {
     const frame=arenaSnapshot(m.arena);frame.events=[];
-    const bytes=Buffer.byteLength(JSON.stringify(frame));
     if(m.frames.at(-1)?.tick===frame.tick)return;
-    if(m.rawBytes+bytes>RANKING_RULES.maxRecordBytes){m.recordLimited=true;return;}
-    m.frames.push(frame);m.rawBytes+=bytes;
+    let packed;try{packed=packFrame(frame);}catch{m.recordLimited=true;m.recordFailure='원본 프레임 형식 또는 크기 상한 초과';return;}
+    const bytes=packed.byteLength,stored=Buffer.byteLength(JSON.stringify(packed))+1,maxFrame=Math.max(m.maxDecodedFrameBytes,bytes);
+    // The same 2 MiB budget includes the encoded record and at most two
+    // decoded frame payloads. No whole expanded match is retained.
+    if(m.storageBytes+stored+maxFrame*REPLAY_CODEC_LIMITS.cachedFrames>RANKING_RULES.maxRecordBytes){m.recordLimited=true;return;}
+    m.frames.push(packed);m.rawBytes+=bytes;m.storageBytes+=stored;m.maxDecodedFrameBytes=maxFrame;
     this.metrics.maxFrameBytes=Math.max(this.metrics.maxFrameBytes,bytes);
   }
   recordEvents(m) {
@@ -153,8 +178,8 @@ export class RankingSession {
     for(const e of m.arena.tickEvents??m.arena.events)if(e.seq>m.lastSeq){
       if(e.seq!==m.lastSeq+1){m.recordLimited=true;m.recordFailure='원본 사건 순서 누락';break;}
       const bytes=Buffer.byteLength(JSON.stringify(e));
-      if(m.rawBytes+bytes>RANKING_RULES.maxRecordBytes){m.recordLimited=true;break;}
-      m.events.push(clone(e));m.lastSeq=e.seq;m.rawBytes+=bytes;
+      if(m.storageBytes+bytes+1+m.maxDecodedFrameBytes*REPLAY_CODEC_LIMITS.cachedFrames>RANKING_RULES.maxRecordBytes){m.recordLimited=true;break;}
+      m.events.push(clone(e));m.lastSeq=e.seq;m.rawBytes+=bytes;m.storageBytes+=bytes+1;
     }
     this.metrics.maxEvents=Math.max(this.metrics.maxEvents,m.events.length);
     // The simulator bounds rate, lifetime and duration. A broken future ruleset
@@ -163,6 +188,8 @@ export class RankingSession {
   }
   settle(m,voided=false,reason='') {
     if(this.completed.has(m.id))return;
+    this.recordFrame(m);
+    if(m.recordLimited){voided=true;reason=(m.recordFailure??'경기 기록 상한 초과')+': 무효 경기';}
     const players=m.builds.map(b=>this.room.students.get(b.id));
     ensure(players.every(Boolean),'경기 참가자를 찾을 수 없습니다.');
     const outcome=m.arena.outcome;
@@ -170,29 +197,50 @@ export class RankingSession {
     const winnerId=draw?null:(outcome?.winnerId??m.arena.results[0]?.id);
     if(!voided)ensure(m.arena.done&&(draw||players.some(p=>p.id===winnerId)),'완료된 서버 경기만 정산할 수 있습니다.');
     const score=draw ? 0.5 : winnerId===players[0].id?1:0;
-    const delta=voided?0:eloDelta(m.ratings[0],m.ratings[1],score);
+    let delta=voided?0:eloDelta(m.ratings[0],m.ratings[1],score);
     const rankBefore=new Map(this.standings().map(p=>[p.id,p.rank]));
+    const frames=recordedFrames(m.frames),finalFrame=frames.at(-1);
+    const finalHash=createHash('sha256').update(JSON.stringify({frame:finalFrame,events:m.events,outcome})).digest('hex');
+    const assemble=()=>{
     const settledRatings=new Map(players.map((p,i)=>[p.id,p.rating+(i===0?delta:-delta)]));
     const rankAfter=new Map(this.standings(settledRatings).map(p=>[p.id,p.rank]));
-    this.completed.add(m.id);this.version++;
-    this.recordFrame(m);m.status=voided?'void':'complete';
-    const finalHash=createHash('sha256').update(JSON.stringify({frame:m.frames.at(-1),events:m.events,outcome})).digest('hex');
+    m.status=voided?'void':'complete';
     m.summary={matchId:m.id,status:m.status,winnerId:voided?null:winnerId,draw:!voided&&draw,reason:reason||m.arena.reason,
       durationTicks:m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
-      highlights:voided?[]:buildHighlights(m.id,m.frames,m.events),
-      players:players.map((p,i)=>({id:p.id,ratingBefore:m.ratings[i],ratingAfter:settledRatings.get(p.id),delta:i===0?delta:-delta,rankBefore:rankBefore.get(p.id),rankAfter:rankAfter.get(p.id),rankDelta:rankBefore.get(p.id)-rankAfter.get(p.id),...summarizeEvents(m.events,p.id)}))};
-    const record={matchId:m.id,snapshot:{matchId:m.id,participants:m.builds.map(b=>b.id),frozenBuilds:m.builds,seed:m.seed,
+      highlights:voided?[]:buildHighlights(m.id,frames,m.events),
+      players:players.map((p,i)=>({id:p.id,slotId:m.builds[i].slotId,instanceId:m.builds[i].instanceId,buildRevision:m.builds[i].buildRevision,
+        ballId:m.builds[i].ballId,level:m.builds[i].level,traitId:m.builds[i].traitId,path:m.builds[i].path,
+        ratingBefore:m.ratings[i],ratingAfter:settledRatings.get(p.id),delta:i===0?delta:-delta,rankBefore:rankBefore.get(p.id),rankAfter:rankAfter.get(p.id),rankDelta:rankBefore.get(p.id)-rankAfter.get(p.id),...(voided?{}:summarizeEvents(m.events,p.id))}))};
+    return {matchId:m.id,snapshot:{matchId:m.id,participants:m.builds.map(b=>b.id),frozenBuilds:m.builds,seed:m.seed,
       rulesetVersion:RULESET_VERSION,contentVersion:CONTENT_VERSION,economyVersion:ECONOMY_VERSION,packId:this.room.settings.packId,status:m.status,startTick:0,outcomePolicy:'ranking'},
-      frames:m.frames,events:m.events,finalHash,summary:m.summary,retention:{scope:'current-session',recentPerStudent:3},
+      frameEncoding:REPLAY_FRAME_ENCODING,frames:m.frames,events:m.events,finalHash,summary:m.summary,retention:{scope:'current-session',recentPerStudent:3},
       ...(m.recordLimited?{unavailableReason:(m.recordFailure??'기록 상한 초과')+'로 무효 처리된 경기입니다. 완전한 원본 재생을 지원하지 않습니다.'}:{})};
+    };
+    let record=assemble(),recordBudget;
+    try{recordBudget=validateReplayRecord(record);}catch(error){
+      // Include the actual final metadata/summary before awarding any Elo.
+      // The incomplete prefix is explicitly unavailable, never a normal win.
+      m.recordLimited=true;m.recordFailure='기록 상한 또는 형식 오류';voided=true;delta=0;reason=m.recordFailure+': 무효 경기';record=assemble();recordBudget=validateReplayRecord(record);
+    }
+    m.recordMetrics={expandedSourceBytes:m.rawBytes,encodedRecordBytes:recordBudget.bytes,workingSerializedBytes:recordBudget.workingBytes,maxDecodedFrameBytes:m.maxDecodedFrameBytes};
     const bytes=deflateSync(JSON.stringify(record),{level:1});
+    ensure(bytes.length<=RANKING_RULES.maxRecordBytes,'경기 기록 압축 상한을 초과했습니다.');
+    this.completed.add(m.id);this.version++;
     this.records.set(m.id,{bytes,summary:m.summary,endedAt:this.clockMs});this.recordBytes+=bytes.length;
     for(const [i,p] of players.entries()) {
       p.rating+=i===0?delta:-delta;p.ratingDelta=i===0?delta:-delta;p.bestRating=Math.max(p.bestRating,p.rating);
-      p.currentMatch=null;p.inventory.slots[m.slotIds[i]].locked=false;
+      p.currentMatch=null;p.inventory.slots[m.slotIds[i]].locked=false;p.inventory.slots[m.slotIds[i]].revision++;
       p.recentOpponents=[...p.recentOpponents,players[1-i].id].slice(-3);
       p.recentMatches=[m.id,...p.recentMatches].slice(0,3);
       if(!voided){p.achievements.matches++;p.achievements.profiles=[...new Set([...p.achievements.profiles,m.builds[i].classId])];
+        const own=m.events.filter(e=>e.sourceId===p.id),records=p.combatRecords;
+        const domain=own.find(e=>e.type==='domain-start');
+        if(domain&&!records.firstDomain)records.firstDomain={matchId:m.id,tick:domain.tick,domainId:domain.domainId};
+        for(const hit of own.filter(e=>e.type==='hit'&&e.damage>0)){
+          if(!records.maxHit||hit.damage>records.maxHit.damage)records.maxHit={damage:hit.damage,kind:hit.kind,matchId:m.id,tick:hit.tick};
+          if(hit.kind==='wallslam')records.wallSlams++;
+        }
+        records.usedProfiles=[...new Set([...records.usedProfiles,m.builds[i].classId])];
         p.achievements.guardRiposte ||= m.events.some(e=>e.sourceId===p.id&&e.type==='trait'&&e.kind==='guard_riposte'&&
           m.events.some(hit=>hit.type==='hit'&&hit.sourceId===p.id&&hit.rootAttackId===e.rootAttackId&&hit.damage>0));}
     }
@@ -206,7 +254,7 @@ export class RankingSession {
   replay(p,id) {
     ensure(p.role==='teacher'||p.recentMatches?.includes(id),'내 최근 경기만 재생할 수 있습니다.');
     const r=this.records.get(id);ensure(r,'현재 세션의 보존된 경기 기록이 없습니다.');
-    return JSON.parse(inflateSync(r.bytes).toString());
+    return JSON.parse(inflateSync(r.bytes,{maxOutputLength:REPLAY_CODEC_LIMITS.responseBytes}).toString());
   }
   end(now=this.lastAt) {
     if(this.room.phase!=='ACTIVE')return;
@@ -274,11 +322,11 @@ export class RankingSession {
       remainingMs:this.room.phase==='RESULTS'?0:Math.max(0,(this.room.phase==='DRAINING'?this.drainAt:this.endAt)-this.clockMs),
       economyVersion:ECONOMY_VERSION,rulesetVersion:RULESET_VERSION,packId:this.room.settings.packId,
       queueNotice:this.recordBytes+(this.active.size+1)*RANKING_RULES.maxRecordBytes>RANKING_RULES.maxArchiveBytes?'경기 기록 메모리 상한으로 새 매칭을 기다리고 있습니다.':null};
-    if(p.role==='teacher'){ranking.featured=this.featured.update([...this.active.values()],this.clockMs,standings);return {ranking,me:{focus:p.focus}};}
+    if(p.role==='teacher'){ranking.featured=this.featured.update([...this.active.values()],this.clockMs,standings);return {ranking,me:{focus:p.focus,learning:clone(this.learning)}};}
     const inv=p.inventory;
     if(!inv)return {ranking,me:{waiting:true}};
     const slots=inv.slots.map(publicBuild),selected=slots[inv.selectedSlotId];
-    return {ranking,me:{inventory:{slots,selectedSlotId:inv.selectedSlotId,tickets:inv.tickets,shields:inv.shields,funded:inv.funded},
+    return {ranking,me:{inventory:{slots,selectedSlotId:inv.selectedSlotId,growSlotId:inv.growSlotId,battleSlotId:inv.battleSlotId,tickets:inv.tickets,funded:inv.funded,highestBuild:publicBuild(inv.highestBuild)},
       pendingForge:selected?.lastForge??null,question:this.room.phase==='ACTIVE'?publicQuestion(p.rankingQuestion):null,
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,
       queue:p.queue?{slotId:p.queue.slotId,queuedAt:p.queue.queuedAt}:null,currentMatch:p.currentMatch,
@@ -286,7 +334,7 @@ export class RankingSession {
       recentMatches:p.recentMatches.map(id=>{const r=this.records.get(id)?.summary;if(!r)return null;const own=r.players?.find(x=>x.id===p.id);return {...r,
         opponent:r.participants?.find(x=>x.id!==p.id)??null,result:r.status==='void'?'void':r.draw?'draw':r.winnerId?r.winnerId===p.id?'win':'loss':'unknown',
         ratingDelta:own?.delta??null,summary:own??null};}).filter(Boolean),
-      autoFinalized:p.autoFinalized??[],achievements:clone(p.achievements),goals:[
+      autoFinalized:p.autoFinalized??[],achievements:clone(p.achievements),combatRecords:clone(p.combatRecords),goals:[
         {id:'two-profiles',name:'서로 다른 공 2종 출전',current:Math.min(2,p.achievements.profiles.length),target:2,complete:p.achievements.profiles.length>=2},
         {id:'guard-riposte',name:'유효 방어 뒤 반격 성공',current:Number(p.achievements.guardRiposte),target:1,complete:p.achievements.guardRiposte},
         {id:'personal-best',name:'시작 점수보다 높은 개인 최고점',current:p.bestRating,target:1001,complete:p.bestRating>1000}

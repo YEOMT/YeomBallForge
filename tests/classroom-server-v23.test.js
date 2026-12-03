@@ -1,3 +1,4 @@
+import {commandFields} from './commands-v24.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
@@ -7,7 +8,7 @@ import {TestPeer} from '../tools/ws-client.js';
 import {PROTOCOL_VERSION,checkCompatibility} from '../packages/protocol/index.js';
 import {CONTENT_VERSION} from '../packages/content/balls.js';
 import {RULESET_VERSION} from '../packages/sim/index.js';
-const fixture=(count=2)=>{const r=new Room('230000',0),students=Array.from({length:count},(_,i)=>r.add('학생'+i));r.startQuiz(0);let seq=0;return {r,students,op:(p,type,at=0,fields={})=>r.dispatch(p,{runId:r.runId,commandId:'c'+(++seq),type,...fields},at)};};
+const fixture=(count=2)=>{const r=new Room('230000',0),students=Array.from({length:count},(_,i)=>r.add('학생'+i));r.startQuiz(0);let seq=0;return {r,students,op:(p,type,at=0,fields={})=>r.dispatch(p,{runId:r.runId,commandId:'c'+(++seq),type,...commandFields(p,type,fields)},at)};};
 test('ending a paused class resumes only its drain clock and settles accepted matches once',()=>{
  const {r,students:[a,b],op}=fixture();op(a,'queue',0,{slotId:0});op(b,'queue',0,{slotId:0});r.tick(1000);op(r.teacher,'pause',1000);const t=r.ranking.clockMs;const match=[...r.ranking.active.values()][0],before=match.arena.tick;r.tick(50000);assert.equal(match.arena.tick,before);
  op(r.teacher,'endSession',50000);assert.equal(r.phase,'DRAINING');assert.equal(r.paused,false);assert.equal(r.ranking.clockMs,t);assert.equal(r.deadline,95000);assert.throws(()=>op(a,'enhance',50001,{slotId:0}),/종료/);

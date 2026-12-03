@@ -13,7 +13,7 @@ const definitions=[
   ['mace','대지 분쇄','mace','충전 철퇴의 다음 유효 접촉','실제 대형 머리와 강한 벽 충격','무거운 회수와 안쪽 사각',{weaponR:1.24,push:1.35},'earthbreak'],
   ['crystal','만상 결정','crystal,shard','준비된 결정의 유효 방어','막은 방향의 넓은 결정 파편','반사 재귀와 자동 전방위 방어 없음',{},'crystal-shard'],
   ['thorn','독화 만개','thorn','독 표식 상대의 다음 가시 접촉','남은 독 일부를 소비한 접촉 파열','소모한 독은 지속 피해와 이중 계산하지 않음',{},'poison-bloom'],
-  ['seed','세계수 발아','seed,bloom','강화 씨앗 준비 뒤 발아','한 씨앗의 넓은 발아 고리','예고 뒤 범위 밖으로 회피',{fieldRadius:1.22},'worldseed'],
+  ['seed','세계수 발아','seed,bloom','영역 안에 남아 있는 가장 오래된 씨앗','기존 씨앗 하나의 고정 예고 뒤 큰 발아 고리','예고 뒤 범위 밖으로 회피',{fieldRadius:1.22},'worldseed'],
   ['prism','칠색 굴절','prism','분광 진화 뒤 다음 세 탄','세 탄의 제한된 굴절 궤도','같은 적에게 세 탄 중 한 번만 각성 증폭',{},'refraction'],
   ['gravity','특이점 붕괴','gravity,collapse','강화 중력장 생성','짧게 강한 흡인 후 작은 중심 붕괴','중심 밖으로 벗어나기',{pull:1.22},'singularity'],
   ['hourglass','역사의 반향','echo,hourglass','시간 방어 뒤 저장 반격','저장한 공격자의 위치에 지연 반향','사망한 대상에는 불발',{},'history-echo'],
@@ -23,7 +23,7 @@ const definitions=[
   ['elastic','거인의 탄성격','punch,stretch,elastic','강화 주먹 준비 뒤 사거리 진입','긴 실제 주먹과 반동·회수','옆과 뒤에 사각',{range:1.23,push:1.3},'giant-punch'],
   ['beam','성광 파동포','beam','강화 차지 뒤 발사','두꺼운 단발 선분 포격과 반동','고정 조준과 긴 재사용',{beamR:1.55,push:1.3},'radiant-beam'],
   ['frost','극야 파쇄','icewave,frost','냉기 진화 뒤 다음 파동','결정 링 뒤 한 번의 지연 파쇄','냉기 대상이 범위를 벗어나면 파쇄 회피',{range:1.08},'polar-fracture'],
-  ['portal','차원절단','portalstrike,portal','공간 진화 뒤 출구 도달','출구의 짧은 교차 절단','이동 경로 전체에는 피해 없음',{},'exit-cross'],
+  ['portal','차원절단','portalstrike,portal','실제 공간 이동 뒤 출구 도달','고정 예고한 출구의 두 짧은 교차선','이동 경로 전체에는 피해 없음',{},'exit-cross'],
   ['summoner','상위 계약','familiar,summon,summoner','사역마 유효 피해 계약 완충','기존 사역마 한 개를 잠시 상위형으로 교체','동시 소환 수와 발사 간격 유지',{},'greater-familiar'],
   ['chain','결속 파단','chain','강화 사슬 적중','짧은 당김 뒤 제한된 파단 밀침','연속 구속과 벽 통과 불가',{},'chain-break'],
   ['idol','피날레 공명','sonic,beat,idol','실제 세 박자 뒤 다음 파동','세 시간차 공명 고리','한 대상당 묶음 피해 상한',{range:1.08},'finale'],
@@ -33,7 +33,7 @@ const definitions=[
   ['pendulum','초승 스윙','swingdash,swing-release,pendulum','실제 스윙 누적 뒤 줄 해제','원호 끝 관성 발사 강타','정해진 원호와 긴 준비',{push:1.3,dashTicks:1.15,releaseSpeed:1.25},'crescent-swing'],
   ['reactor','최종 살보','missile,reactor','과열 직전의 살보','산개를 집중 궤도로 바꾼 세 발','즉시 냉각하여 다음 발사 지연',{},'final-salvo'],
   ['captor','염력 역전','captured,captor','실제로 포획한 두 탄의 반환','두 저장탄의 빠른 방향성 반격','반사탄 재포획 금지',{},'psychic-return'],
-  ['rewind','시간의 닻','rewind','실제 피해 손실과 최초 되감기','위치 닻과 제한된 기존 회복','추가 회복·부활·재사용 없음',{},'anchor'],
+  ['rewind','시간의 닻','rewind','실제 피해 손실과 최초 되감기','실제 기록 지점으로 복귀한 뒤 예고하는 단발 반향','추가 회복·부활·재사용 없음',{},'anchor'],
   ['mason','연성 성벽','wallsegment,mason','유효 반사 뒤 다음 벽','탈출 공간을 남긴 긴 반사벽','기존 벽 교체와 예고 유지',{fieldLife:1.1},'rampart'],
   ['morph','삼형 완성','morph,morphshot,morph-gap','형태 한 순환의 실제 행동','예정된 현재 형태의 대표 동작','세 형태를 동시에 사용하지 않음',{},'complete-form'],
   ['titan','거신 충돌','resize,body,titan','축소 이동 뒤 큰 형태','실제 큰 몸·질량과 첫 충격','피격 범위 확대와 느린 회복',{bodyMass:1.18,push:1.3},'giant-impact'],
@@ -72,9 +72,9 @@ export const HERO_AWAKENING_META=Object.freeze(Object.fromEntries([
   ],
   [
     "ember_pact",
-    "체력이 최대체력의 35% 이하가 될 때",
-    "추가 체력 비용 없이 계약을 바꾸고 마지막에 전방 충격파를 냅니다.",
-    "계약 2.00초 뒤 단발 충격파"
+    "체력 비용을 실제 지불했고 체력이 최대체력의 35% 이하일 때",
+    "추가 체력을 쓰지 않고 고정 예고한 전방으로 한 번 방출합니다. 진행 중인 일반 계약의 남은 시간은 유지합니다.",
+    "고정 예고 0.30초 뒤 단발 방출"
   ],
   [
     "tai_chi",
@@ -84,9 +84,9 @@ export const HERO_AWAKENING_META=Object.freeze(Object.fromEntries([
   ],
   [
     "bubble_crafter",
-    "다음 거품을 만들 수 있을 때",
-    "기존 한 거품을 내구도 1.6배인 왕거품으로 바꾸고 한 번 터뜨립니다.",
-    "최대 1.80초·파괴되면 조기 종료"
+    "영역 안에 내구도와 수명이 남은 실제 거품이 있을 때",
+    "남아 있는 실제 거품 하나를 고정 예고한 뒤 큰 팝으로 터뜨립니다. 내구도와 수명은 늘리지 않습니다.",
+    "고정 예고 0.30초 뒤 팝·파괴나 영역 종료 시 추가 효과 취소"
   ],
   [
     "iceberg_sculptor",
@@ -109,8 +109,8 @@ export const HERO_AWAKENING_META=Object.freeze(Object.fromEntries([
   [
     "volt_yoyo",
     "다음 요요 왕복을 시작할 때",
-    "한 번의 회수 마지막 구간에서만 줄에도 좁은 전기 판정이 생깁니다.",
-    "왕복 최대 1.20초·줄 판정 마지막 0.35초"
+    "유효한 머리 타격 뒤 완전히 회수하고, 고정 예고한 요요 머리만 한 번 더 내밉니다.",
+    "완전 회수 뒤 0.30초 예고·머리 이동 0.20초"
   ],
   [
     "sand_regent",
@@ -198,9 +198,9 @@ export const HERO_AWAKENING_META=Object.freeze(Object.fromEntries([
   ],
   [
     "thread_puppet",
-    "살아 있는 인형을 실제로 회수했을 때",
-    "기존 인형 하나를 주인 앞의 큰 팔로 교체해 한 번 때립니다.",
-    "팔 유지 1.80초·처음 0.50초 경고"
+    "살아 있는 실제 인형이 회수 중이고 실이 온전할 때",
+    "실제 인형이 고정 예고한 두 교차 경로를 이동해 타격합니다. 이동 중 실이 끊기거나 인형이 파괴되면 취소합니다.",
+    "고정 예고 0.30초 뒤 실제 교차 이동·대상마다 한 번"
   ],
   [
     "one_punch",
@@ -240,10 +240,10 @@ export const AWAKENINGS=Object.freeze(Object.fromEntries(definitions.map(([profi
 export const AWAKENING_PROFILE_IDS=Object.freeze([...new Set(BALL_CATALOG.filter(b=>b.tier===1).map(b=>b.classId))]);
 export function awakeningFor(build){
   const form=getBall(build?.ballId);
-  return build?.level===19&&form?.tier===1&&form.classId===build.classId?AWAKENINGS[build.classId]??null:null;
+  return build?.level>=17&&build?.level<=19&&form?.level===build.level&&form.classId===build.classId?AWAKENINGS[build.classId]??null:null;
 }
 export function validateAwakenings(){
   const ids=Object.keys(AWAKENINGS);
-  if(ids.length!==77||AWAKENING_PROFILE_IDS.length!==77||ids.some(id=>!AWAKENING_PROFILE_IDS.includes(id)))throw new Error('T1 각성 카탈로그가 합법 77개 프로필과 일치하지 않습니다.');
+  if(ids.length!==77||AWAKENING_PROFILE_IDS.length!==77||ids.some(id=>!AWAKENING_PROFILE_IDS.includes(id)))throw new Error('Lv.18 이상 영역 카탈로그가 합법 77개 프로필과 일치하지 않습니다.');
   return {profiles:ids.length,basic:!ids.includes('basic')};
 }

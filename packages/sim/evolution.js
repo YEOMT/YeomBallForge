@@ -65,7 +65,7 @@ export function evolutionTick(a,b,c){
   const s=b.evolution,d=evolutionFor(b);if(!s)return;
   for(const q of s.queue??[])if(q.at===a.tick&&q.target?.alive&&(q.kind!=='ice-fracture'||q.target.slowUntil>=a.tick)&&(q.kind!=='exit-cut'||Math.hypot(q.target.x-q.x,q.target.y-q.y)<=34+q.target.r))c.hit(a,b,q.target,q.kind,q.power,{x:q.x,y:q.y},{reactive:true,attackId:q.root,evolutionId:s.kind,push:q.push??0});
   if(s.queue)s.queue=s.queue.filter(q=>q.at>a.tick);
-  if(s.activeUntil>=0&&a.tick>s.activeUntil){s.effects={};s.activeUntil=-1;s.stage=0;s.expired++;if(b.classId==='titan'&&b.state.large&&b.awakeningState?.status!=='active')b.cl.mass=1.7;if(b.classId==='morph'&&s.activeForm===0&&b.state.form===0)b.cl.speed=218;event(a,b,'evo-expire',c);}
+  if(s.activeUntil>=0&&a.tick>s.activeUntil){s.effects={};s.activeUntil=-1;s.stage=0;s.expired++;if(b.classId==='titan'&&b.state.large&&(b.domainState?!(b.domainState.signatureRunning&&b.domainState.owned):b.awakeningState?.status!=='active'))b.cl.mass=1.7;if(b.classId==='morph'&&s.activeForm===0&&b.state.form===0)b.cl.speed=218;event(a,b,'evo-expire',c);}
   if(s.ready&&a.tick-s.readyAt>d.readyTtl){s.ready=false;s.value=0;s.stage=0;s.targetHits=[];s.formMask=0;s.chargeTargetId=null;s.expired++;event(a,b,'evo-expire',c,{reason:'준비 시간 만료'});}
   if(!s.ready&&s.value>0&&a.tick-s.last>d.window){s.value=0;s.stage=0;}
   if(d.trigger!=='travel'&&d.trigger!=='small-travel')return;

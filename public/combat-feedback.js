@@ -1,7 +1,7 @@
 // Presentation recipes consume authoritative event categories only. No combat RNG.
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const FEEDBACK_LIMITS=Object.freeze({maxStopMs:90,stopPerSecondMs:120,normalEffects:96,lowEffects:24,sfxVoices:4,sfxNodes:8});
-export function effectPriority(e){return e.type==='ko'?5:['awakening-start','awakening-path','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:3):e.type==='shot'||e.type==='wall'?0:2;}
+export function effectPriority(e){return e.type==='ko'?6:['domain-start','domain-end','domain-partition'].includes(e.type)?5:['awakening-start','awakening-path','domain-warning','domain-action','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:(e.damage>0&&e.damage/(e.initialMaxHp||300)>=.08?5:3)):e.type==='shot'||e.type==='wall'?0:2;}
 function lowestEffect(effects){let lowest=0;for(let i=1;i<effects.length;i++)if(effectPriority(effects[i])<effectPriority(effects[lowest]))lowest=i;return lowest;}
 export function trimEffects(effects,limit){while(effects.length>limit)effects.splice(lowestEffect(effects),1);}
 export function retainEffect(effects,event,limit){trimEffects(effects,limit);if(effects.length>=limit){const lowest=lowestEffect(effects);if(effectPriority(effects[lowest])>effectPriority(event))return false;effects.splice(lowest,1);}effects.push(event);return true;}
@@ -11,6 +11,7 @@ export function impactCategory(e){
   if(e.kind==='wallslam')return 'wallslam';
   if(e.type==='block')return e.kind==='absorb'?'absorb':'guard';
   if(e.type==='wall')return 'bounce';
+  if(e.type?.startsWith('domain-'))return 'awakening';
   if(e.type?.startsWith('awakening-'))return 'awakening';
   if(e.type?.startsWith('evo-'))return 'evolution';
   if(e.type==='hero-growth')return 'evolution';
@@ -49,4 +50,45 @@ export function feedbackFor(e){
   const actual=Number(e.damage||e.blocked||0),grade=Number.isFinite(e.impactGrade)?clamp(e.impactGrade,0,3):clamp(Math.max(actual/25,impulse/170),.35,2);
   const scale=clamp(.7+grade*.25,.7,1.2),damageEvent=(e.type==='hit'&&actual>0)||e.type==='block'||e.type==='ko';
   return {category,grade,stopMs:damageEvent?Math.min(90,r[0]*scale):0,shake:damageEvent?r[1]*scale:0,squash:r[2],stretch:r[3],duration:r[4],weight:Math.min(1,actual/45),direction:Math.atan2(e.ny||0,e.nx||1)};
+}
+
+// Screen-space labels use applied damage, never attack power or a cosmetic crit.
+export function damageNumber(e,{width=960,initialMaxHp=300}={}){
+  const healing=e.type==='heal',part=e.type==='part-hit',blocked=e.type==='block';
+  const amount=Math.max(0,Number(healing?e.healing:blocked?e.blocked:e.damage)||0);
+  if(!blocked&&amount<=0)return null;
+  const ratio=amount/Math.max(1,e.initialMaxHp||initialMaxHp),dot=impactCategory(e)==='dot';
+  const critical=e.critical===true&&typeof e.criticalReason==='string'&&e.criticalReason.length>0;
+  const size=blocked||healing?18:dot?15:critical||ratio>=.12?38:ratio>=.08?31:ratio>=.03?21:16;
+  const number=amount>=1?String(Math.round(amount)):String(Number(amount.toFixed(amount<.1?2:1)));
+  const text=healing?'+'+number:blocked?e.kind==='absorb'?'흡수':e.kind==='evade'?'회피':'방어 '+number:(part?'부품 −':'−')+number;
+  return {text,amount,ratio,critical,size:Math.min(size,width<540?32:42),large:!dot&&!healing&&!blocked&&(critical||ratio>=.08),
+    color:healing?'#287d4a':blocked||part?'#0369a1':dot?'#64748b':ratio>=.08?'#a61920':'#8c2923'};
+}
+
+// Only weak repeated damage shares a label. Original events remain untouched;
+// large attacks and different kinds/targets keep their own root and timing.
+export function damageGroups(events){
+  const result=[],groups=new Map();
+  for(const event of events){
+    if(!['hit','part-hit','heal','block'].includes(event.type))continue;
+    const weak=event.type==='hit'&&event.damage>0&&impactCategory(event)==='dot';
+    const key=weak?`${event.targetId}/${event.kind}`:null;
+    const old=key&&groups.get(key);
+    if(old&&event.tick-old.tick<=9){old.damage+=event.damage;old.at=Math.max(old.at,event.at);old.eventIds.push(event.eventId||event.seq);continue;}
+    const group={...event,eventIds:[event.eventId||event.seq]};result.push(group);if(key)groups.set(key,group);
+  }
+  return result;
+}
+
+// Screen-space placement prevents adjacent applied values reading as one number.
+// The event ledger stays intact even when a crowded frame cannot fit a label.
+export function placeDamageLabel({x,y,width,height,bounds},placed){
+  const offsets=[[0,0],[0,-height-5],[0,height+5],[-width-8,0],[width+8,0],[0,-2*(height+5)],[0,2*(height+5)],[-width-8,-height-5],[width+8,-height-5]];
+  for(const [dx,dy] of offsets){
+    const px=clamp(x+dx,bounds.left+width/2,bounds.right-width/2),py=clamp(y+dy,bounds.top+height,bounds.bottom);
+    const box={x:px,y:py,width,height,left:px-width/2,right:px+width/2,top:py-height,bottom:py};
+    if(placed.every(p=>box.right+4<=p.left||box.left-4>=p.right||box.bottom+4<=p.top||box.top-4>=p.bottom)){placed.push(box);return box;}
+  }
+  return null;
 }

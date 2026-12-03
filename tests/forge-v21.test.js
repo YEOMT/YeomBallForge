@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {SUCCESS_PERCENT, ECONOMY_RULES, wardRequired} from '../packages/content/economy.js';
+import {SUCCESS_PERCENT, ECONOMY_RULES, normalCost} from '../packages/content/economy.js';
 import {initialBuild, finalizeBuild, enhance, forgeQuote, forgeCandidates, chooseBall, choosePath, chooseClass, chooseTrait, resolveHidden, buildReady, resetBuild} from '../packages/content/forge.js';
 import {compatibleTraits} from '../packages/content/traits.js';
 import {getBallChoices} from '../packages/content/balls.js';
@@ -12,38 +12,17 @@ function ready(level,extra={}) {
   finalizeBuild(b);return b;
 }
 test('all nineteen target probabilities are public and below 100 percent',()=>{
-  assert.deepEqual(SUCCESS_PERCENT,[0,95,92,90,88,85,82,80,78,75,72,68,60,52,44,35,26,18,10,3]);
+  assert.deepEqual(SUCCESS_PERCENT,[0,90,87,84,81,78,75,72,69,66,63,60,56,50,44,38,30,24,18,3]);
   assert.ok(SUCCESS_PERCENT.slice(1).every(p=>p>0&&p<100));
   for(let level=0;level<19;level++)assert.equal(ECONOMY_RULES.successByTargetTier[19-level],SUCCESS_PERCENT[level+1]);
 });
 test('failure boundaries use the current tier, never the target tier',()=>{
   for(const [level,after] of [[0,0],[1,0],[9,8],[10,0],[18,0]]){
     const b=ready(level),r=enhance(b,()=>.999,()=>.5,{protect:false});
-    assert.equal(b.level,after);assert.equal(b.tickets,99);assert.equal(r.reset,level>=10);
+    assert.equal(b.level,after);assert.equal(b.tickets,100-normalCost(level));assert.equal(r.reset,level>=10);
     if(level>=10){assert.equal(b.path,null);assert.equal(b.traitId,null);assert.equal(b.hiddenClass,null);}
   }
   const final=ready(19),before=structuredClone(final);assert.throws(()=>enhance(final,()=>0));assert.deepEqual(final,before);
-});
-test('ward needs are 1 for T5, 2 for T4–T2 and 3 for T1; success preserves all wards',()=>{
-  for(const [level,need] of [[0,0],[1,1],[14,1],[15,2],[17,2],[18,3]]){
-    assert.equal(wardRequired(level),need);
-    const success=ready(level,{shields:3});enhance(success,()=>0,()=>.5,{protect:true});assert.equal(success.shields,3);
-    const failure=ready(level,{shields:3}),r=enhance(failure,()=>.999,()=>.5,{protect:true});
-    assert.equal(failure.shields,3-need);assert.equal(r.wardConsumed,need);assert.equal(failure.level,level);
-  }
-});
-test('protected shortfall rejects before RNG; explicit combined purchase is atomic',()=>{
-  const b=ready(18,{shields:2,tickets:3}),before=structuredClone(b);let draws=0;
-  assert.throws(()=>enhance(b,()=>{draws++;return 0;},()=>.5,{protect:true}));
-  assert.deepEqual(b,before);assert.equal(draws,0);
-  assert.deepEqual({...forgeQuote(b,true),version:undefined},{version:undefined,previousTier:2,targetTier:1,chance:3,failureTier:20,wardRequired:3,wardOwned:2,wardShortfall:1,purchaseCost:2,attemptCost:1,totalCost:3});
-  const poor=ready(18,{shields:2,tickets:2}),copy=structuredClone(poor);
-  assert.throws(()=>enhance(poor,()=>{draws++;return 0;},()=>.5,{protect:true,buyMissing:true}));
-  assert.deepEqual(poor,copy);assert.equal(draws,0);
-  const r=enhance(b,()=>.999,()=>.5,{protect:true,buyMissing:true});
-  assert.equal(r.wardPurchased,1);assert.equal(r.wardConsumed,3);assert.equal(b.tickets,0);assert.equal(b.shields,0);assert.equal(b.level,18);
-  const invalid=ready(9,{awakeningRolled:false}),saved=structuredClone(invalid);
-  assert.throws(()=>enhance(invalid,()=>0,()=>2));assert.deepEqual(invalid,saved);
 });
 test('final hidden profile precedes one trait choice; compatible traits survive later upgrades',()=>{
   const b=ready(9,{awakeningRolled:false});let draw=0;

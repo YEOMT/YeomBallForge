@@ -1,0 +1,29 @@
+✔ ranking is the default; active late join funds once and shared wallet has independent three slots (10.0571ms)
+✔ continuous quiz gives +2 once, unseen first, 90 seconds AND distinct-intervening rule beyond 20 answers (6.3674ms)
+✔ one-question bank offers timed review and pause freezes quiz cooldown and session clock (3.7719ms)
+✔ forge receipt is immutable across duplicate clicks, choices require result acknowledgement and 600ms (17.1635ms)
+✔ protected insufficient request is atomic and cannot borrow another concurrent slot wallet (5.9788ms)
+✔ queue snapshot locks one slot, allows quiz and another slot, cancel loses to assigned match, Elo settles once (323.9274ms)
+✔ 15 simultaneous duels are private, Top10 exposes no wallets and each student retains own rank (14.4599ms)
+✔ DRAINING rejects new rewards/matching/forge, permits only approved choices and finishes within logical 45s (3.1428ms)
+✔ recorded replay preserves authoritative final frame and recent three shared records, never grants rewards (625.5533ms)
+✔ DRAINING rejects completed trait edits but allows each pending approved selection exactly once (3.5749ms)
+✔ every classroom pack has legal complete paths, is fixed after start and survives slot reset (4.2006ms)
+✔ record capacity bounds memory without fake replay, extra Elo or dropping recent records (3.5153ms)
+✔ real ranking WebSockets restore teacher/student identity, receipt, wallet and their own selected game (935.91ms)
+✔ one legitimate replay awaiting compression does not close the following command ACK (8.3974ms)
+✔ live frames still drop at 256 KiB while a bounded replay is pending (6.6134ms)
+✔ replay allowance never hides 1 MiB of unrelated queued output (10.5681ms)
+✔ only one replay can be pending and its byte and archive shape limits are enforced (20.5939ms)
+✔ stalled replay allowance expires and closing the socket clears its timer (15.4997ms)
+✔ send failure clears replay allowance instead of retaining a pending payload (4.1183ms)
+✔ real compressed replay and following forge ACK arrive, parallel replay is rejected before archive inflation (995.5461ms)
+ℹ Archive fixture: 1740624 bytes; compressed replay delivery and subsequent forge ACK verified.
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2801.5398

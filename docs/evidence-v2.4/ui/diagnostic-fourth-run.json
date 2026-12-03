@@ -1,0 +1,266 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "startedAt": "2026-12-03T08:36:40.722Z",
+  "scope": "Actual local Chromium and WebSocket server; legal advanced builds explicitly assigned fixtures. Browser viewport emulation is not physical-device or human usability evidence.",
+  "checks": [
+    {
+      "name": "compact home, QR entry and separate teacher setup",
+      "status": "PASS",
+      "evidence": {
+        "students": 2,
+        "initialTickets": 10,
+        "homeJoinButtons": 1,
+        "teacherSetupFolded": true,
+        "qrNameOnly": true
+      }
+    },
+    {
+      "name": "question DOM and foreground receipt guards",
+      "status": "PASS",
+      "evidence": {
+        "stableQuestion": true,
+        "guardedReceipt": true,
+        "normalCost": 1
+      }
+    },
+    {
+      "name": "single table quotes, both costs consumed, no ward UI",
+      "status": "PASS",
+      "evidence": {
+        "normalCost": 2,
+        "protectedTotal": 4,
+        "paidOnOutcome": true,
+        "noWardInventory": true
+      }
+    },
+    {
+      "name": "growth and battle slots remain independent through queue and reconnect",
+      "status": "PASS",
+      "evidence": {
+        "grow": 1,
+        "battle": 0,
+        "reconnected": true,
+        "onlyBattleLocked": true
+      }
+    },
+    {
+      "name": "original replay and retry use current identity without replay download",
+      "status": "PASS",
+      "evidence": {
+        "recordedReplay": true,
+        "directOriginalClip": true,
+        "clipBoundsMatch": true,
+        "retryReplayRequests": 0
+      }
+    },
+    {
+      "name": "codex 78 profiles, Lv18–20 demos and shared-engine domain duel",
+      "status": "PASS",
+      "evidence": {
+        "profiles": 78,
+        "grades": [
+          18,
+          19,
+          20
+        ],
+        "preparedAndNaturalDistinct": true
+      }
+    },
+    {
+      "name": "local practice uses same quotes and separate explicit battle selection",
+      "status": "PASS",
+      "evidence": {
+        "sameQuote": true,
+        "foregroundAckInsidePracticeDialog": true,
+        "battlePicker": true
+      }
+    },
+    {
+      "name": "hidden receipt, pause and advanced milestone remain guarded",
+      "status": "FAIL",
+      "error": "Error: Condition timeout: ()=>student.inventory.slots[0].lastForge.acknowledged\n    at wait (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:14:193)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processTimers (node:internal/timers:615:9)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:53:406\n    at async check (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:18:50)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:49:2",
+      "players": [
+        {
+          "id": "T1t-lfbyyEZi",
+          "queue": null,
+          "currentMatch": null,
+          "battleSlotId": 0,
+          "slots": [
+            {
+              "level": 17,
+              "revision": 11,
+              "locked": false,
+              "pendingChoice": false,
+              "lastForge": {
+                "resultId": "v24-visibility-fixture",
+                "success": true,
+                "level": 17,
+                "tier": 3,
+                "acknowledged": false,
+                "createdAt": 44819,
+                "readyAt": 45819,
+                "ticketCost": 2
+              }
+            },
+            {
+              "level": 0,
+              "revision": 0,
+              "locked": false,
+              "pendingChoice": false
+            },
+            null
+          ]
+        },
+        {
+          "id": "6wPdqjE0sDEa",
+          "queue": null,
+          "currentMatch": null,
+          "battleSlotId": 0,
+          "slots": [
+            {
+              "level": 17,
+              "revision": 3,
+              "locked": false,
+              "pendingChoice": false
+            },
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "home-1920x1080.png",
+    "home-1280x720.png",
+    "home-1024x768.png",
+    "home-390x844.png",
+    "home-360x800.png",
+    "home-844x390.png",
+    "host-lobby-1920x1080.png",
+    "host-lobby-1280x720.png",
+    "host-lobby-1024x768.png",
+    "host-lobby-390x844.png",
+    "host-lobby-360x800.png",
+    "host-lobby-844x390.png",
+    "student-lobby-1920x1080.png",
+    "student-lobby-1280x720.png",
+    "student-lobby-1024x768.png",
+    "student-lobby-390x844.png",
+    "student-lobby-360x800.png",
+    "student-lobby-844x390.png",
+    "quiz-1920x1080.png",
+    "quiz-1280x720.png",
+    "quiz-1024x768.png",
+    "quiz-390x844.png",
+    "quiz-360x800.png",
+    "quiz-844x390.png",
+    "forge-lv18-1920x1080.png",
+    "forge-lv18-1280x720.png",
+    "forge-lv18-1024x768.png",
+    "forge-lv18-390x844.png",
+    "forge-lv18-360x800.png",
+    "forge-lv18-844x390.png",
+    "forge-costs-1920x1080.png",
+    "forge-costs-1280x720.png",
+    "forge-costs-1024x768.png",
+    "forge-costs-390x844.png",
+    "forge-costs-360x800.png",
+    "forge-costs-844x390.png",
+    "protected-result-1920x1080.png",
+    "protected-result-1280x720.png",
+    "protected-result-1024x768.png",
+    "protected-result-390x844.png",
+    "protected-result-360x800.png",
+    "protected-result-844x390.png",
+    "battle-selection-1920x1080.png",
+    "battle-selection-1280x720.png",
+    "battle-selection-1024x768.png",
+    "battle-selection-390x844.png",
+    "battle-selection-360x800.png",
+    "battle-selection-844x390.png",
+    "live-1920x1080.png",
+    "live-1280x720.png",
+    "live-1024x768.png",
+    "live-390x844.png",
+    "live-360x800.png",
+    "live-844x390.png",
+    "host-live-1920x1080.png",
+    "host-live-1280x720.png",
+    "host-live-1024x768.png",
+    "host-live-390x844.png",
+    "host-live-360x800.png",
+    "host-live-844x390.png",
+    "host-live-scrolled-1920x1080.png",
+    "result-1920x1080.png",
+    "result-1280x720.png",
+    "result-1024x768.png",
+    "result-390x844.png",
+    "result-360x800.png",
+    "result-844x390.png",
+    "original-replay-1920x1080.png",
+    "original-replay-1280x720.png",
+    "original-replay-1024x768.png",
+    "original-replay-390x844.png",
+    "original-replay-360x800.png",
+    "original-replay-844x390.png",
+    "codex-1920x1080.png",
+    "codex-1280x720.png",
+    "codex-1024x768.png",
+    "codex-390x844.png",
+    "codex-360x800.png",
+    "codex-844x390.png",
+    "domain-duel-1920x1080.png",
+    "domain-duel-1280x720.png",
+    "domain-duel-1024x768.png",
+    "domain-duel-390x844.png",
+    "domain-duel-360x800.png",
+    "domain-duel-844x390.png"
+  ],
+  "notRun": [
+    "physical Safari/Android/iOS",
+    "human observers",
+    "physical audio listening",
+    "browser optical 200% zoom"
+  ],
+  "hostScroll": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scrollY": 75,
+    "canvas": {
+      "x": 299,
+      "y": 372.5,
+      "width": 1062,
+      "height": 708
+    },
+    "operatingResumeReachable": true
+  },
+  "finishedAt": "2026-12-03T08:38:29.760Z",
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "sourceChangedDuringRun": false
+}
