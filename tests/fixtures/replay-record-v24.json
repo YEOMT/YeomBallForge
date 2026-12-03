@@ -1,0 +1,80 @@
+[
+  {
+    "matchId": "3d390634-e7fb-4daa-b64b-dd64ecf5348c",
+    "seed": 1683647249,
+    "builds": [
+      {
+        "id": "d0y0vj8JbqIz",
+        "name": "장기검사13",
+        "instanceId": "d0y0vj8JbqIz-0-0",
+        "slotId": 0,
+        "level": 17,
+        "tier": 3,
+        "classId": "symbiote",
+        "ballId": "nature-3-symbiote",
+        "profileId": "symbiote",
+        "path": "nature",
+        "element": "nature",
+        "traitId": "reinforced_parts",
+        "buildRevision": 0,
+        "buildVersion": "2.4.0"
+      },
+      {
+        "id": "ae_QVD4S4kY2",
+        "name": "장기검사14",
+        "instanceId": "ae_QVD4S4kY2-0-0",
+        "slotId": 0,
+        "level": 18,
+        "tier": 2,
+        "classId": "gulper",
+        "ballId": "nature-2-gulper",
+        "profileId": "gulper",
+        "path": "nature",
+        "element": "nature",
+        "traitId": "pulse_focus",
+        "buildRevision": 0,
+        "buildVersion": "2.4.0"
+      }
+    ],
+    "originalHash": "9f9cae51bcc539088c89f5409efdbbaf4891d923d974cd93082f0a8e81096ccf"
+  },
+  {
+    "matchId": "1f5f2576-eacd-4c6f-be3c-46db0d40c4b9",
+    "seed": 3597082627,
+    "builds": [
+      {
+        "id": "hWXEC3ysPvNS",
+        "name": "장기검사24",
+        "instanceId": "hWXEC3ysPvNS-0-0",
+        "slotId": 0,
+        "level": 19,
+        "tier": 1,
+        "classId": "thread_puppet",
+        "ballId": "summon-1-thread_puppet",
+        "profileId": "thread_puppet",
+        "path": "summon",
+        "element": "neutral",
+        "traitId": "reinforced_parts",
+        "buildRevision": 0,
+        "buildVersion": "2.4.0"
+      },
+      {
+        "id": "ShBUsj21TXfH",
+        "name": "장기검사23",
+        "instanceId": "ShBUsj21TXfH-0-0",
+        "slotId": 0,
+        "level": 18,
+        "tier": 2,
+        "classId": "turret_engineer",
+        "ballId": "summon-2-turret_engineer",
+        "profileId": "turret_engineer",
+        "path": "summon",
+        "element": "neutral",
+        "traitId": "reinforced_parts",
+        "buildRevision": 0,
+        "buildVersion": "2.4.0"
+      }
+    ],
+    "originalHash": "e947ae85cc166a4f90197f412da053e7410ec6054eaeb0ff0c6f9b59e3796ce8"
+  }
+]

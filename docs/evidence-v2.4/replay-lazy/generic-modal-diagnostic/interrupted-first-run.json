@@ -1,0 +1,5 @@
+{
+  "status": "INTERRUPTED",
+  "scope": "Diagnostic browser tool fixture, not a production PASS or performance run",
+  "reason": "The first generic-modal diagnostic waited without a deadline for bankPreview. The newly created teacher session had not received its initial run state. The diagnostic was interrupted; process inspection afterwards found no remaining task Chromium or Node processes. A bounded state wait and request diagnostic were added. The next preserved failure identifies stale-run rejection; the third run waits for real initial state and reproduces the actual retained replay player before the production fix."
+}

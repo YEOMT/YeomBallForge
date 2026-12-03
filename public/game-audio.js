@@ -1,4 +1,4 @@
-import {impactCategory,FEEDBACK_LIMITS} from './combat-feedback.js';
+import {impactCategory,effectPriority,FEEDBACK_LIMITS} from './combat-feedback.js';
 let context,compressor,musicTimer,musicNotes=0;
 const owners=new Map(),nodes=new Set(),voices=new Set();
 let peakNodes=0,peakVoices=0,played=0,dropped=0;
@@ -38,6 +38,8 @@ export const SOUND_RECIPES=Object.freeze({
   return:[[310,550,.065,'sine',.014]],
   evolution:[[440,660,.20,'sine',.025],[660,880,.15,'triangle',.013]],
   awakening:[[220,440,.28,'triangle',.034],[880,1320,.24,'sine',.026]],
+  domain:[[110,220,.30,'sine',.043],[660,990,.24,'triangle',.018]],
+  'domain-end':[[440,220,.19,'sine',.020],[660,330,.15,'triangle',.012]],
   ko:[[180,35,.34,'triangle',.07],[610,90,.18,'sine',.038]],
 });
 const hidden=()=>typeof document!=='undefined'&&document.hidden;
@@ -60,13 +62,17 @@ function synth(owner,tone,gainScale,variation=1,music=false,onDone=()=>{}){
 function musicStep(){const owner=currentOwner(),s=owners.get(owner);if(!s?.options.music||hidden()||context?.state!=='running'||[...nodes].filter(n=>n.music).length>=2)return;const p=s.options,note=[130.81,164.81,196,164.81,146.83,174.61,220,174.61][musicNotes++%8];synth(owner,[note,note,.9,'sine',.035],p.volume*p.musicVolume,1,true);}
 export function soundCategory(e){if(e.type==='charge'||/charge$/.test(e.kind))return 'charge';if(e.type==='return-complete')return 'return';if(e.type==='part-break')return 'part';if(e.type==='control-start'||e.type==='control-end')return 'time';if(e.type==='swap')return 'space';if(e.kind==='hero-fist'||e.kind==='one_punch')return 'heavy';if(e.type==='shot')return e.summon?'summon-shot':'flight';if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';if(impactCategory(e)==='dot')return 'dot';if(/shard|prism|cardshot/.test(e.kind))return 'glass';if(/bloom|web-cross|seed/.test(e.kind))return 'organic';if(/collapse|gravity/.test(e.kind))return 'void';if(/punch|stretch/.test(e.kind))return 'rubber';if(/blaze|phoenixfire|reform|ember_pact/.test(e.kind))return 'flame';if(/echo|rewind/.test(e.kind))return 'echo';if(/curse/.test(e.kind))return 'mark';if(/sonic|^beat$/.test(e.kind))return 'sonic';return impactCategory(e);}
 export function playCombatSound(e,owner=currentOwner()){
-  const state=owners.get(owner),p=state?.options;if(owner!==currentOwner()||!p?.sound||hidden()||context?.state!=='running'||e.kind==='pressure'||!['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete'].includes(e.type))return;
+  const state=owners.get(owner),p=state?.options;if(owner!==currentOwner()||!p?.sound||hidden()||context?.state!=='running'||e.kind==='pressure'||!['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete'].includes(e.type))return;
   if((e.type==='hit'||e.type==='part-hit')&&!(e.damage>0))return;
-  const material=soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
+  const material=e.type==='domain-start'?'domain':['domain-end','domain-cancel'].includes(e.type)?'domain-end':soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
   if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<(material==='slash'?40:65))return;
-  if(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){dropped++;return;}
+  const priority=effectPriority(e);
+  while(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){
+    const victim=[...voices].filter(v=>v.priority<priority).sort((a,b)=>a.priority-b.priority)[0];
+    if(!victim){dropped++;return;}for(const node of victim.nodes)node.stop();voices.delete(victim);
+  }
   state.roots.set(key,now);if(state.roots.size>256)state.roots.delete(state.roots.keys().next().value);state.intervals.set(material,now);
-  const voice={owner},variation=1+((e.seq||0)%5-2)*.011;let remaining=recipe.length;voices.add(voice);peakVoices=Math.max(peakVoices,voices.size);played++;
-  for(const layer of recipe)synth(owner,layer,Math.max(0,Math.min(1,p.volume))*Math.max(0,Math.min(1,p.sfxVolume)),variation,false,()=>{if(--remaining===0)voices.delete(voice);});
+  const voice={owner,priority,nodes:[]},variation=1+((e.seq||0)%5-2)*.011;let remaining=recipe.length;voices.add(voice);peakVoices=Math.max(peakVoices,voices.size);played++;
+  for(const layer of recipe)voice.nodes.push(synth(owner,layer,Math.max(0,Math.min(1,p.volume))*Math.max(0,Math.min(1,p.sfxVolume)),variation,false,()=>{if(--remaining===0)voices.delete(voice);}));
 }

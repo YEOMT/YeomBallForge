@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-03T08:33:19.400Z",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "checks": [
+    {
+      "name": "test",
+      "exitCode": 0,
+      "wallMs": 96542,
+      "log": "artifacts/v24-test-final.log"
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "wallMs": 2974,
+      "log": "artifacts/v24-build-final.log"
+    },
+    {
+      "name": "health",
+      "exitCode": 0,
+      "wallMs": 2198,
+      "log": "artifacts/v24-health-final.log"
+    },
+    {
+      "name": "economy",
+      "exitCode": 0,
+      "wallMs": 1184,
+      "log": "artifacts/v24-economy-final.log"
+    }
+  ],
+  "status": "PASS",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "sourceStable": true,
+  "finishedAt": "2026-12-03T08:35:04.082Z"
+}

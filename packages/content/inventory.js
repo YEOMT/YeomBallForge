@@ -1,4 +1,4 @@
-import {BASE_TICKETS} from './economy.js';
+import {BASE_TICKETS,PATH_UNLOCK_LEVEL} from './economy.js';
 import {initialBuild, resetBuild, buildReady} from './forge.js';
 import {ensure} from '../protocol/index.js';
 
@@ -19,8 +19,8 @@ function freshBall(inv, slotId) {
   return ball;
 }
 export function createInventory(prefix = 'ball') {
-  const inv = {prefix:String(prefix), slots:[null,null,null], selectedSlotId:0,
-    tickets:0, shields:0, funded:false, hiddenLedger:[false,false,false], generations:[0,0,0]};
+  const inv = {prefix:String(prefix), slots:[null,null,null], selectedSlotId:0,growSlotId:0,battleSlotId:0,
+    tickets:0, funded:false, hiddenLedger:[false,false,false], generations:[0,0,0],highestBuild:null};
   inv.slots[0] = freshBall(inv, 0);
   return inv;
 }
@@ -31,7 +31,7 @@ export function fundInventory(inv) {
 }
 export function inventoryBuild(inv, slotId = inv.selectedSlotId) {
   const ball = slot(inv, slotId);
-  return {...structuredClone(ball), tickets:inv.tickets, shields:inv.shields, funded:inv.funded,
+  return {...structuredClone(ball), tickets:inv.tickets, funded:inv.funded,
     awakeningRolled:Boolean(ball.awakeningRolled || inv.hiddenLedger[slotId])};
 }
 export function mutateBall(inv, slotId, transition) {
@@ -40,15 +40,19 @@ export function mutateBall(inv, slotId, transition) {
   const next = inventoryBuild(inv, slotId);
   const result = transition(next);
   ensure(!result || typeof result.then !== 'function', '공 변경은 동기적으로 처리해야 합니다.');
-  ensure(Number.isSafeInteger(next.tickets) && next.tickets >= 0 && Number.isSafeInteger(next.shields) && next.shields >= 0, '지갑 잔액을 확인하세요.');
+  ensure(Number.isSafeInteger(next.tickets) && next.tickets >= 0, '지갑 잔액을 확인하세요.');
   ensure(next.instanceId === current.instanceId && next.slotId === slotId, '공 식별자가 일치하지 않습니다.');
-  const tickets = next.tickets, shields = next.shields;
+  const tickets = next.tickets;
   delete next.tickets; delete next.shields; delete next.funded;
   next.revision = current.revision + 1;
-  inv.tickets = tickets; inv.shields = shields;
+  inv.tickets = tickets;delete inv.shields;
   inv.hiddenLedger[slotId] ||= Boolean(next.awakeningRolled);
   next.awakeningRolled ||= inv.hiddenLedger[slotId];
   inv.slots[slotId] = next;
+  if(current.level>=PATH_UNLOCK_LEVEL&&next.level===0&&inv.battleSlotId===slotId)inv.battleSlotId=null;
+  if(buildReady(next)&&(!inv.highestBuild||next.level>inv.highestBuild.level)){
+    const {lastForge,...record}=next;inv.highestBuild=structuredClone(record);
+  }
   return result;
 }
 export function createBall(inv, slotId) {
@@ -58,15 +62,19 @@ export function createBall(inv, slotId) {
   return inv.slots[slotId];
 }
 export function resetInventoryBall(inv, slotId) {
+  ensure(!slot(inv,slotId).lastForge||slot(inv,slotId).lastForge.acknowledged,'강화 결과부터 확인하세요.');
   mutateBall(inv, slotId, resetBuild);
+  if(inv.battleSlotId===slotId)inv.battleSlotId=null;
   return inv.slots[slotId];
 }
 export function deleteBall(inv, slotId) {
   const ball = slot(inv, slotId);
   ensure(!ball.locked && !ball.storageLocked, '출전 또는 보관 잠금을 먼저 해제하세요.');
+  ensure(!ball.lastForge||ball.lastForge.acknowledged,'강화 결과부터 확인하세요.');
   inv.hiddenLedger[slotId] ||= Boolean(ball.awakeningRolled);
   inv.slots[slotId] = null;
-  if (inv.selectedSlotId === slotId) inv.selectedSlotId = inv.slots.findIndex(Boolean);
+  if (inv.selectedSlotId === slotId) inv.growSlotId=inv.selectedSlotId = inv.slots.findIndex(Boolean);
+  if(inv.battleSlotId===slotId)inv.battleSlotId=null;
 }
 export function setStorageLock(inv, slotId, enabled) {
   const ball = slot(inv, slotId);
@@ -75,11 +83,18 @@ export function setStorageLock(inv, slotId, enabled) {
   ball.storageLocked = enabled; ball.revision++;
 }
 export function selectBall(inv, slotId) {
-  slot(inv, slotId); inv.selectedSlotId = slotId;
+  slot(inv, slotId); inv.growSlotId=inv.selectedSlotId = slotId;
 }
-export function freezeBattleBuild(inv, slotId = inv.selectedSlotId) {
+export function selectBattleBall(inv,slotId,instanceId,buildRevision) {
+  const ball=slot(inv,slotId);
+  ensure(ball.instanceId===instanceId&&ball.revision===buildRevision,'출전 공이 바뀌었습니다. 현재 공을 확인하고 다시 선택하세요.');
+  ensure(!ball.locked&&buildReady(ball)&&(!ball.lastForge||ball.lastForge.acknowledged),'공 선택과 강화 결과 확인을 마친 뒤 출전하세요.');
+  inv.battleSlotId=slotId;
+  return ball;
+}
+export function freezeBattleBuild(inv, slotId = inv.battleSlotId) {
   const ball = slot(inv, slotId);
-  ensure(!ball.locked && buildReady(ball), '출전 공의 선택을 완료하세요.');
+  ensure(!ball.locked && buildReady(ball)&&(!ball.lastForge||ball.lastForge.acknowledged), '출전 공의 선택과 강화 결과 확인을 완료하세요.');
   ball.locked = true; ball.revision++;
   // The caller keeps this independent snapshot until settlement/cancel. Stored
   // balls may enter battle; storage lock still prevents future forge changes.

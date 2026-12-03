@@ -1,0 +1,944 @@
+{
+  "version": "2.4.0",
+  "generatedAt": "2026-12-03T09:09:58.879Z",
+  "combatTuning": {
+    "duelSeconds": 40,
+    "pressureSeconds": 32,
+    "pressureBase": 3,
+    "pressureGrowth": 1.5
+  },
+  "scope": "One Windows development PC, loopback, assigned builds. Not AWS or physical school-device performance.",
+  "environment": {
+    "node": "v24.22.3",
+    "os": "win32 10.0.26200 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.57
+  },
+  "audit": [
+    {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 30072.13,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "p50": 0,
+        "p95": 3.6,
+        "max": 11.07
+      },
+      "ackMs": {
+        "count": 1887,
+        "p50": 65.16,
+        "p95": 176.06,
+        "max": 246.52
+      },
+      "eventLoopMs": {
+        "p95": 27.98,
+        "max": 73.14
+      },
+      "cpuOneCorePercent": 74.35,
+      "heapStartMiB": 15.57,
+      "heapPeakMiB": 95.97,
+      "rssPeakMiB": 242.36,
+      "maxPacketBytes": 28383,
+      "totalFrames": 9534,
+      "privacyErrors": 0,
+      "largestRecordedFrameBytes": 5071,
+      "assigned": [
+        {
+          "id": "8894c139-d842-4eba-a9d8-b0fe3b721ca8",
+          "seed": 210126,
+          "builds": [
+            {
+              "id": "OvP9UVv8aaQ1",
+              "name": "부하1",
+              "instanceId": "OvP9UVv8aaQ1-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "one_punch",
+              "ballId": "common-1-one_punch",
+              "profileId": "one_punch",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "eZ25bhYK2O9N",
+              "name": "부하2",
+              "instanceId": "eZ25bhYK2O9N-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "sand_regent",
+              "ballId": "earth-1-sand_regent",
+              "profileId": "sand_regent",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "8ba192d2-5ccd-4538-b063-c351c5fb4050",
+          "seed": 210127,
+          "builds": [
+            {
+              "id": "i4kL2Xw9lfNN",
+              "name": "부하3",
+              "instanceId": "i4kL2Xw9lfNN-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "magnet_lord",
+              "ballId": "lightning-1-magnet_lord",
+              "profileId": "magnet_lord",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "lyJ-zyOLxIgG",
+              "name": "부하4",
+              "instanceId": "lyJ-zyOLxIgG-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "symbiote",
+              "ballId": "nature-1-symbiote",
+              "profileId": "symbiote",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "994bbf49-037a-40a0-8e77-c26b6300a99e",
+          "seed": 210128,
+          "builds": [
+            {
+              "id": "PcdKZX9ZSkXF",
+              "name": "부하5",
+              "instanceId": "PcdKZX9ZSkXF-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "chronarch",
+              "ballId": "space-1-chronarch",
+              "profileId": "chronarch",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "dNeFHy-fD-ol",
+              "name": "부하6",
+              "instanceId": "dNeFHy-fD-ol-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "room_surgeon",
+              "ballId": "space-1-room_surgeon",
+              "profileId": "room_surgeon",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "ed174e49-dee0-486d-8074-17818ca3b5f9",
+          "seed": 210129,
+          "builds": [
+            {
+              "id": "JY_Ab8GlK48o",
+              "name": "부하7",
+              "instanceId": "JY_Ab8GlK48o-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "fuse_bomber",
+              "ballId": "fire-1-fuse_bomber",
+              "profileId": "fuse_bomber",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "residual_heat",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "jGu4Exs_DyDY",
+              "name": "부하8",
+              "instanceId": "jGu4Exs_DyDY-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "turret_engineer",
+              "ballId": "summon-1-turret_engineer",
+              "profileId": "turret_engineer",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "c098f163-8fec-4f39-b71b-ba4d766f7087",
+          "seed": 210130,
+          "builds": [
+            {
+              "id": "vq5-aXmCuO9o",
+              "name": "부하9",
+              "instanceId": "vq5-aXmCuO9o-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "iceberg_sculptor",
+              "ballId": "water-1-iceberg_sculptor",
+              "profileId": "iceberg_sculptor",
+              "path": "water",
+              "element": "water",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "1tGpIXDPxRKq",
+              "name": "부하10",
+              "instanceId": "1tGpIXDPxRKq-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "thread_puppet",
+              "ballId": "summon-1-thread_puppet",
+              "profileId": "thread_puppet",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "9372f8c8-d0f6-44c0-b1ce-af042a2585e7",
+          "seed": 210131,
+          "builds": [
+            {
+              "id": "K_ftXxG70Vor",
+              "name": "부하11",
+              "instanceId": "K_ftXxG70Vor-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "photon_disc",
+              "ballId": "lightning-1-photon_disc",
+              "profileId": "photon_disc",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "quick_return",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "2tRtaGH20TmM",
+              "name": "부하12",
+              "instanceId": "2tRtaGH20TmM-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "gulper",
+              "ballId": "nature-1-gulper",
+              "profileId": "gulper",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "2fa4d012-6123-4c5b-ad2f-0e8b6253542c",
+          "seed": 210132,
+          "builds": [
+            {
+              "id": "jn7vFT-c5kg0",
+              "name": "부하13",
+              "instanceId": "jn7vFT-c5kg0-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "scrap_mech",
+              "ballId": "earth-1-scrap_mech",
+              "profileId": "scrap_mech",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "naMjnC29QCsu",
+              "name": "부하14",
+              "instanceId": "naMjnC29QCsu-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "duel_guard",
+              "ballId": "blade-1-duel_guard",
+              "profileId": "duel_guard",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "2518562d-2cdb-4c87-97a3-649f0cfe736d",
+          "seed": 210133,
+          "builds": [
+            {
+              "id": "a3ALUz7P_Hby",
+              "name": "부하15",
+              "instanceId": "a3ALUz7P_Hby-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "cue_master",
+              "ballId": "common-1-cue_master",
+              "profileId": "cue_master",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "wIRfpaOltbu-",
+              "name": "부하16",
+              "instanceId": "wIRfpaOltbu--0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "one_punch",
+              "ballId": "common-1-one_punch",
+              "profileId": "one_punch",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "a985fdf2-fc99-42f3-942e-0480e3ed93a5",
+          "seed": 210134,
+          "builds": [
+            {
+              "id": "lIJro-O2pLmB",
+              "name": "부하17",
+              "instanceId": "lIJro-O2pLmB-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "sand_regent",
+              "ballId": "earth-1-sand_regent",
+              "profileId": "sand_regent",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "hdL91XdenkU4",
+              "name": "부하18",
+              "instanceId": "hdL91XdenkU4-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "magnet_lord",
+              "ballId": "lightning-1-magnet_lord",
+              "profileId": "magnet_lord",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "600f6957-8d35-46c0-a2c2-eaf3645cbf32",
+          "seed": 210135,
+          "builds": [
+            {
+              "id": "pmHyGw4au4pn",
+              "name": "부하19",
+              "instanceId": "pmHyGw4au4pn-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "symbiote",
+              "ballId": "nature-1-symbiote",
+              "profileId": "symbiote",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "UhpLzWkPDPY2",
+              "name": "부하20",
+              "instanceId": "UhpLzWkPDPY2-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "chronarch",
+              "ballId": "space-1-chronarch",
+              "profileId": "chronarch",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "7ef70120-1f47-46c0-9c48-f760a51bd5ed",
+          "seed": 210136,
+          "builds": [
+            {
+              "id": "vcWytWjoUDt9",
+              "name": "부하21",
+              "instanceId": "vcWytWjoUDt9-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "room_surgeon",
+              "ballId": "space-1-room_surgeon",
+              "profileId": "room_surgeon",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "5sTZXwoIBHK8",
+              "name": "부하22",
+              "instanceId": "5sTZXwoIBHK8-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "fuse_bomber",
+              "ballId": "fire-1-fuse_bomber",
+              "profileId": "fuse_bomber",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "residual_heat",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "c28282a1-765b-4975-af8d-1c1de4b6ee96",
+          "seed": 210137,
+          "builds": [
+            {
+              "id": "ap8gMDvQ4vja",
+              "name": "부하23",
+              "instanceId": "ap8gMDvQ4vja-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "turret_engineer",
+              "ballId": "summon-1-turret_engineer",
+              "profileId": "turret_engineer",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "NFp7XRtFmRzg",
+              "name": "부하24",
+              "instanceId": "NFp7XRtFmRzg-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "iceberg_sculptor",
+              "ballId": "water-1-iceberg_sculptor",
+              "profileId": "iceberg_sculptor",
+              "path": "water",
+              "element": "water",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "1a6b27d7-b689-49c9-adab-cff0d4418a18",
+          "seed": 210138,
+          "builds": [
+            {
+              "id": "PWyzRyLINtgb",
+              "name": "부하25",
+              "instanceId": "PWyzRyLINtgb-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "thread_puppet",
+              "ballId": "summon-1-thread_puppet",
+              "profileId": "thread_puppet",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "q39MC5glCb0_",
+              "name": "부하26",
+              "instanceId": "q39MC5glCb0_-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "photon_disc",
+              "ballId": "lightning-1-photon_disc",
+              "profileId": "photon_disc",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "quick_return",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "f8fcd2f5-baac-4b66-80f2-af2dbe9c2681",
+          "seed": 210139,
+          "builds": [
+            {
+              "id": "jE4_BBG5RIz9",
+              "name": "부하27",
+              "instanceId": "jE4_BBG5RIz9-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "gulper",
+              "ballId": "nature-1-gulper",
+              "profileId": "gulper",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "F-hk7HYuZIRi",
+              "name": "부하28",
+              "instanceId": "F-hk7HYuZIRi-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "scrap_mech",
+              "ballId": "earth-1-scrap_mech",
+              "profileId": "scrap_mech",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "f8b584e7-8726-471d-bb33-04e0db3088cc",
+          "seed": 210140,
+          "builds": [
+            {
+              "id": "v7Ls91gDlYPy",
+              "name": "부하29",
+              "instanceId": "v7Ls91gDlYPy-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "duel_guard",
+              "ballId": "blade-1-duel_guard",
+              "profileId": "duel_guard",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "jvIRz29d-QST",
+              "name": "부하30",
+              "instanceId": "jvIRz29d-QST-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "cue_master",
+              "ballId": "common-1-cue_master",
+              "profileId": "cue_master",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        }
+      ],
+      "replay": {
+        "records": 15,
+        "compressedBytes": 1515835,
+        "frames": 392,
+        "events": 1036,
+        "roundTrip": true
+      }
+    },
+    {
+      "mode": "rumble",
+      "balls": 30,
+      "simulationOnly": true,
+      "wallMs": 835.35,
+      "gameTicks": 2859,
+      "tickBatchMs": {
+        "p95": 5.99,
+        "max": 9.95
+      },
+      "maxObjects": 39,
+      "maxEventBuffer": 128,
+      "maxHostFrameBytes": 71252,
+      "studentPrivacy": true
+    }
+  ],
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 49,
+    "sha256": "b718096b4f59adbfd5a1e7d5cd06f8390d14131f46be10f1550cab3ad8052815"
+  },
+  "roster": [
+    "one_punch",
+    "sand_regent",
+    "magnet_lord",
+    "symbiote",
+    "chronarch",
+    "room_surgeon",
+    "fuse_bomber",
+    "turret_engineer",
+    "iceberg_sculptor",
+    "thread_puppet",
+    "photon_disc",
+    "gulper",
+    "scrap_mech",
+    "duel_guard",
+    "cue_master"
+  ],
+  "economyVersion": "forge-economy-2.4.0",
+  "fixtureLevel": 20,
+  "executionCondition": "No parallel project CPU tests; OS background activity uncontrolled.",
+  "sceneSignature": [
+    {
+      "seed": 210126,
+      "builds": [
+        {
+          "classId": "one_punch",
+          "ballId": "common-1-one_punch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "sand_regent",
+          "ballId": "earth-1-sand_regent",
+          "level": 19,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210127,
+      "builds": [
+        {
+          "classId": "magnet_lord",
+          "ballId": "lightning-1-magnet_lord",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "symbiote",
+          "ballId": "nature-1-symbiote",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210128,
+      "builds": [
+        {
+          "classId": "chronarch",
+          "ballId": "space-1-chronarch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "room_surgeon",
+          "ballId": "space-1-room_surgeon",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210129,
+      "builds": [
+        {
+          "classId": "fuse_bomber",
+          "ballId": "fire-1-fuse_bomber",
+          "level": 19,
+          "traitId": "residual_heat"
+        },
+        {
+          "classId": "turret_engineer",
+          "ballId": "summon-1-turret_engineer",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210130,
+      "builds": [
+        {
+          "classId": "iceberg_sculptor",
+          "ballId": "water-1-iceberg_sculptor",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210131,
+      "builds": [
+        {
+          "classId": "photon_disc",
+          "ballId": "lightning-1-photon_disc",
+          "level": 19,
+          "traitId": "quick_return"
+        },
+        {
+          "classId": "gulper",
+          "ballId": "nature-1-gulper",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210132,
+      "builds": [
+        {
+          "classId": "scrap_mech",
+          "ballId": "earth-1-scrap_mech",
+          "level": 19,
+          "traitId": "long_reach"
+        },
+        {
+          "classId": "duel_guard",
+          "ballId": "blade-1-duel_guard",
+          "level": 19,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210133,
+      "builds": [
+        {
+          "classId": "cue_master",
+          "ballId": "common-1-cue_master",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "one_punch",
+          "ballId": "common-1-one_punch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210134,
+      "builds": [
+        {
+          "classId": "sand_regent",
+          "ballId": "earth-1-sand_regent",
+          "level": 19,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "magnet_lord",
+          "ballId": "lightning-1-magnet_lord",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210135,
+      "builds": [
+        {
+          "classId": "symbiote",
+          "ballId": "nature-1-symbiote",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "chronarch",
+          "ballId": "space-1-chronarch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210136,
+      "builds": [
+        {
+          "classId": "room_surgeon",
+          "ballId": "space-1-room_surgeon",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "fuse_bomber",
+          "ballId": "fire-1-fuse_bomber",
+          "level": 19,
+          "traitId": "residual_heat"
+        }
+      ]
+    },
+    {
+      "seed": 210137,
+      "builds": [
+        {
+          "classId": "turret_engineer",
+          "ballId": "summon-1-turret_engineer",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "iceberg_sculptor",
+          "ballId": "water-1-iceberg_sculptor",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210138,
+      "builds": [
+        {
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "photon_disc",
+          "ballId": "lightning-1-photon_disc",
+          "level": 19,
+          "traitId": "quick_return"
+        }
+      ]
+    },
+    {
+      "seed": 210139,
+      "builds": [
+        {
+          "classId": "gulper",
+          "ballId": "nature-1-gulper",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "scrap_mech",
+          "ballId": "earth-1-scrap_mech",
+          "level": 19,
+          "traitId": "long_reach"
+        }
+      ]
+    },
+    {
+      "seed": 210140,
+      "builds": [
+        {
+          "classId": "duel_guard",
+          "ballId": "blade-1-duel_guard",
+          "level": 19,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "cue_master",
+          "ballId": "common-1-cue_master",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    }
+  ],
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 49,
+    "sha256": "b718096b4f59adbfd5a1e7d5cd06f8390d14131f46be10f1550cab3ad8052815"
+  },
+  "sourceStable": true,
+  "status": "PASS"
+}

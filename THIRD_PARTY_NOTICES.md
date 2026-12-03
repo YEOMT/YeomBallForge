@@ -6,7 +6,7 @@
 
 | 라이브러리 | 용도 | 라이선스 |
 |---|---|---|
-| [ws](https://github.com/websockets/ws) 8.22.1 | 서버 WebSocket 연결·프레임 | MIT |
+| [ws](https://github.com/websockets/ws) 8.23.1 | 서버 WebSocket 연결·프레임 | MIT |
 | [qrcode](https://github.com/soldair/node-qrcode) 1.5.4 | 방 참가 QR PNG 생성 | MIT |
 
 간접 의존성의 버전·무결성·라이선스 정보는 `package-lock.json`과 각 배포 패키지에 있습니다. 클라이언트는 브라우저의 WebSocket, Canvas 2D, Web Audio를 사용합니다.
@@ -34,3 +34,5 @@ v2.2의 저음·절단·금속 방어·냉기·전기·소환/발사/적중·흡
 신규 영웅 28개의 초상화는 `tools/generate-v23-assets.mjs`에 직접 작성한 고유 SVG 구도이며, 28개의 구체 문양은 `public/hero-render.js`의 독립 경로입니다. 기존 50개 초상화의 바이트와 SHA-256을 보존했습니다. [v2.3 자산 manifest](public/assets/balls/manifest-v2.3.json)는 78개의 서로 다른 파일과 제작 내역을 기록합니다. Lucide의 UI 도형을 캐릭터 초상화로 중복 집계하지 않습니다.
 
 v2.3의 거품·시간·공간·부품 파괴·실제 귀환 음향도 직접 작성한 Web Audio 합성입니다. 기존 음원/음성 수 상한과 owner 정리를 유지하며, 상용 캐릭터 음성·음악·원작 로고·스크린샷을 배포하지 않습니다.
+
+v2.4는 위 고정 Lucide 아이콘·78개 원본 초상화·기존 글꼴을 그대로 사용합니다. 영역의 타일·시계·격자·궤적과 실제 몸체 안의 변형은 `public/domain-render.js`에 작성한 Canvas 도형입니다. 추가 외부 이미지·음원·엔진 패키지는 도입하지 않았습니다. `ws`는 [공식 보안 공지 GHSA-37g9-w4hg-h9qr](https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr)의 자동 pong 버퍼 문제 수정판을 포함하는 8.23.1로 고정했습니다.

@@ -12,6 +12,7 @@ import { CONTENT_VERSION } from '../../packages/content/balls.js';
 import { RULESET_VERSION } from '../../packages/sim/index.js';
 import { Room } from './room.js';
 import { RANKING_RULES } from './ranking.js';
+import {validateReplayRecord} from '../../packages/replay/frame-codec.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
@@ -27,10 +28,10 @@ export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRec
 const outputStates = new WeakMap();
 const contentPaths = new Set(['/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/protocol/index.js',
-  '/packages/content/evolution.js','/packages/content/awakening.js',
-  '/packages/content/heroes.js','/packages/content/interactions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js',
+  '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
+  '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
   '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/demo.js',
-  '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js']);
+  '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js','/packages/replay/frame-codec.js']);
 function localJoinOrigin(req, listener) {
   if (!req.headers.origin || !listener || typeof listener === 'string') return;
   const origin = new URL(req.headers.origin);
@@ -65,6 +66,7 @@ export function output(ws, packet, frame = false, replay = false) {
       Array.isArray(record.frames)&&record.frames.length<=Math.ceil(RANKING_RULES.recordMaxTicks/RANKING_RULES.frameEveryTicks)+2&&
       Array.isArray(record.events)&&record.events.length<=RANKING_RULES.recordMaxEvents&&bytes<=REPLAY_OUTPUT_LIMITS.maxBytes,
     '리플레이 응답이 전송 상한을 초과했습니다.');
+    if(record.frameEncoding!==undefined)validateReplayRecord(record);
   } else if(state.ordinaryBytes+bytes>STALE_BUFFER){ws.close(1013,'slow connection');return false;}
   const pending=replay?{bytes,timer:null}:null;
   if(pending){

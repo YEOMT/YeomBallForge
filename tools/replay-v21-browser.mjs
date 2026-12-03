@@ -42,23 +42,23 @@ try{
     const original=crypto.subtle.digest.bind(crypto.subtle);let finish;
     crypto.subtle.digest=()=>new Promise(resolve=>{finish=resolve;});
     const promise=replayProbe.api.openReplay(replayProbe.dialog,{frames:[{tick:0}],events:[],finalHash:'0'.repeat(64)});
-    replayProbe.api.closeLab(replayProbe.dialog);finish(new Uint8Array(32).buffer);await promise;crypto.subtle.digest=original;
+    while(!finish)await new Promise(resolve=>setTimeout(resolve,0));replayProbe.api.closeLab(replayProbe.dialog);finish(new Uint8Array(32).buffer);await promise;crypto.subtle.digest=original;
   });
   assert.equal(await page.evaluate(()=>replayProbe.dialog.open),false);assert.equal(await page.evaluate(()=>replayProbe.live.size),0);
   report.checks.push({name:'late-integrity-result-cannot-reopen-closed-lab',status:'PASS'});
   const result=await page.evaluate(async()=>{
     const {getBall}=await import('/packages/content/balls.js');
     const builds=['earth-5-mace','water-5-tide'].map((id,i)=>{const b=getBall(id);return {id:'p'+i,name:'검사'+i,ballId:id,classId:b.classId,level:15,path:b.path,element:b.element};});
-    const record=replayProbe.api.simulateRecord(builds,{seed:261126});record.practice=false;record.snapshot.rulesetVersion='2.1.0';
+    const record=replayProbe.api.simulateRecord(builds,{seed:261126});record.frames=record.frames.filter((f,i,all)=>f.tick%6===0||i===all.length-1);record.practice=false;record.snapshot.rulesetVersion='2.1.0';
     const data=JSON.stringify({frame:record.frames.at(-1),events:record.events,outcome:record.frames.at(-1).outcome??undefined});
     record.finalHash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(data)))].map(n=>n.toString(16).padStart(2,'0')).join('');
-    await replayProbe.api.openReplay(replayProbe.dialog,record,{reduced:true});window.replayRecord=record;
+    await replayProbe.api.openReplay(replayProbe.dialog,record,{reduced:true,allowLocalPractice:true});window.replayRecord=record;
     return {frames:record.frames.length,events:record.events.length,done:record.frames.at(-1).done,hash:record.finalHash};
   });
   assert.equal(result.done,true);assert.equal(await page.locator('.sf-replay canvas').isVisible(),true);
   assert.match(await page.locator('.sf-replay h2').textContent(),/원본 기록 재생/);
   report.checks.push({name:'recorded-frames-integrity-and-original-label',status:'PASS',...result,fixture:'local shared-sim record; not a real ranked match'});
-  await page.evaluate(async()=>{await replayProbe.api.openReplay(replayProbe.dialog,{...window.replayRecord,finalHash:'f'.repeat(64)});});
+  await page.evaluate(async()=>{await replayProbe.api.openReplay(replayProbe.dialog,{...window.replayRecord,finalHash:'f'.repeat(64)},{allowLocalPractice:true});});
   assert.equal(await page.locator('.sf-replay canvas').isVisible(),false);assert.match(await page.locator('.sf-replay h2').textContent(),/원본 재생 불가/);assert.equal(await page.evaluate(()=>replayProbe.live.size),0);
   report.checks.push({name:'corrupted-record-never-labeled-as-playable-original',status:'PASS'});
 }catch(e){report.failure=e.stack;console.error(e);}

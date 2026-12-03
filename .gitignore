@@ -5,4 +5,7 @@ dist/
 !.env.example
 artifacts/
 *.log
+!docs/evidence-v2.4/replay-storage-tests.log
+!docs/evidence-v2.4/replay-server-tests.log
 __pycache__/
+.npm-cache/

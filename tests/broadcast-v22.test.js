@@ -8,13 +8,13 @@ const ball=(id,hp=100)=>({id,name:id,level:15,classId:'mace',hp,maxHp:100,alive:
 const arena=(id,n=1)=>({id,tick:60,balls:[ball(id+'a',n*10),ball(id+'b',n*10)],done:false});
 test('teacher recommendations are bounded, throttled and contain facts rather than extra snapshots',()=>{
   const f=new FeaturedMatches(),a=Array.from({length:15},(_,i)=>arena('m'+i));a[4].balls[0].level=19;
-  const first=f.update(a,0);assert.equal(first.length,3);assert.equal(first[0].matchId,'m4');assert.ok(first[0].reasons.includes('T1 공 출전'));
+  const first=f.update(a,0);assert.equal(first.length,3);assert.equal(first[0].matchId,'m4');assert.ok(first[0].reasons.includes('Lv.20 공 출전'));
   assert.equal(f.update(a,749),first);a[4].done=true;assert.ok(!f.update(a,750).some(x=>x.matchId==='m4'));
   assert.ok(first.every(x=>!('balls' in x)&&!('objects'in x)));f.update([],1500);assert.equal(f.history.size,0);
 });
 test('rank recommendations are teacher-only and never steal manual broadcast focus',()=>{
   const r=new Room('220022',0),p=Array.from({length:8},(_,i)=>r.add('학생'+i));r.startQuiz(0);
-  for(const x of p)r.ranking.queue(x,0);r.tick(50);const focus=r.teacher.focus;
+  for(const x of p)r.ranking.queue(x,0,x.inventory.slots[0].instanceId,x.inventory.slots[0].revision);r.tick(50);const focus=r.teacher.focus;
   const host=r.state(r.teacher,50),student=r.state(p[0],50);assert.equal(host.room.ranking.featured.length,3);
   assert.equal(student.room.ranking.featured,undefined);assert.equal(student.room.battle.arenas.length,1);
   r.tick(850);r.state(r.teacher,850);assert.equal(r.teacher.focus,focus);
@@ -38,4 +38,11 @@ test('highlights reference only actual bounded record events and never invent aw
   const rows=buildHighlights('m',frames,events);assert.ok(rows.length<=6);assert.ok(rows.some(x=>x.kind==='wallslam'));assert.ok(rows.some(x=>x.kind==='counter'));
   assert.ok(!rows.some(x=>x.kind==='awakening'));assert.ok(rows.every(x=>x.fromTick>=0&&x.toTick<=200&&x.eventIds.every(id=>events.some(e=>e.eventId===id))));
   assert.ok(!JSON.stringify(rows).includes('"frames"'));
+});
+test('reflection and lower-level victory clips require actual provenance and a surviving winner',()=>{
+  const events=[{eventId:'m:1',seq:1,tick:300,type:'hit',kind:'shard',sourceId:'a',targetId:'b',creatorId:'b',reflected:true,damage:20,rootAttackId:'shot'},
+    {eventId:'m:2',seq:2,tick:302,type:'ko',sourceId:'a',targetId:'b',cause:'reflected'}];
+  const frames=[{tick:0,balls:[{id:'a',level:14,hp:100,maxHp:100,alive:true},{id:'b',level:18,hp:100,maxHp:100,alive:true}]},{tick:310,balls:[{id:'a',level:14,hp:5,maxHp:100,alive:true},{id:'b',level:18,hp:0,maxHp:100,alive:false}]}];
+  const highlights=buildHighlights('m',frames,events);assert.ok(highlights.some(h=>h.kind==='reflection'));assert.ok(highlights.some(h=>h.kind==='lower-level-win'&&h.winnerLevel===15&&h.opponentLevel===19));
+  assert.ok(!buildHighlights('m',frames,events.map(e=>({...e,reflected:false,cause:'pressure'}))).some(h=>['reflection','lower-level-win'].includes(h.kind)));
 });

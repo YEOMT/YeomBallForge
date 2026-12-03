@@ -1,0 +1,67 @@
+{
+  "startedAt": "2026-12-03T09:03:47.103Z",
+  "status": "FAIL",
+  "scope": "Real completed v2.3 server archives read by the unmodified current openReplay viewer. Legal builds are assigned before queue admission; logical time advances in 100 ms increments without changing combat, HP, attacks, RNG seeds, frames, events or outcomes. This is a local compatibility check, not historical production recovery, deployment, performance or a natural awakening coverage claim.",
+  "cases": [],
+  "errors": [],
+  "screenshots": [],
+  "notRun": [
+    "Previously deployed server archives (none supplied)",
+    "Real classroom devices",
+    "Production migration and deployment"
+  ],
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "baselineBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "browser": "134.0.6998.35",
+  "node": "v24.22.3",
+  "failure": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:59991/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:59991/\", waiting until \"load\"\u001b[22m\n\n    at C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.4\\tools\\replay-compat-v24-browser.mjs:69:14",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "baselineAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "sourceStable": true,
+  "baselineStable": true,
+  "finishedAt": "2026-12-03T09:03:48.913Z"
+}

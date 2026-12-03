@@ -4,7 +4,7 @@ import {BALL_CATALOG, PATHS, getBall} from './packages/content/balls.js';
 import {ballCard, portrait, htmlEsc} from './ball-ui.js';
 import {CLASSES} from './packages/content/classes.js';
 import {nextChance} from './packages/content/economy.js';
-import {openDemo,closeLab} from './replay-lab.js';
+import {openDemo,openDomainDuel,closeLab} from './replay-lab.js';
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
 const queryCode = new URLSearchParams(location.search).get('code') || '';
@@ -58,7 +58,7 @@ function entry(mode) {
   };
 }
 function guide() {
-  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 기본 10장을 한 번 받습니다. 정답마다 2장을 즉시 얻고 퀴즈·강화·대전을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>공 3칸과 하나의 지갑</b><p>T20 공은 빈 슬롯에 무료로 만들 수 있습니다. 좋은 공은 잠가 보관하고 다른 공을 육성하세요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>T20 → T1, 모든 단계에 실패 가능</b><p>시도당 1장, 최종 T1 성공률 '+nextChance(18)+'%. 현재 T19~T11 실패는 한 단계 하락, 현재 T10~T2 실패는 해당 공만 T20으로 초기화합니다. 유지권 1개는 2장이며 목표에 따라 1/2/3개가 필요합니다. 보호 실패 때만 소모됩니다.</p></li><li><b>경로·공·특성 선택</b><p>T18부터 공을 선택하고 T10부터 경로와 전술 특성 하나를 고릅니다. 무속성 공의 외형을 속성 보너스와 혼동하지 마세요. 방 전체에 같은 공 후보 풀이 적용됩니다.</p></li><li><b>완료된 정식 경기만 Elo 반영</b><p>학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생과 비교 연습에는 재화·승점이 없습니다. 토너먼트와 럼블도 기존 단일 출전 방식으로 선택할 수 있습니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
+  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 기본 10장을 한 번 받습니다. 정답마다 2장을 즉시 얻고 퀴즈·강화·대전을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>공 3칸과 하나의 지갑</b><p>Lv.1 공은 빈 슬롯에 무료로 만들 수 있습니다. 좋은 공은 잠가 보관하고 다른 공을 육성하세요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.20, 비용과 위험을 확인하세요</b><p>목표 Lv.2~6은 1장, Lv.7~19는 2장, Lv.20은 3장입니다. 보호 강화는 정확히 두 배이며 성공·실패 모두 비용을 사용합니다. 일반 실패는 현재 Lv.2~10에서 한 단계 하락, Lv.11~19에서 해당 공만 Lv.1로 초기화합니다. Lv.1은 하락하지 않습니다.</p></li><li><b>경로·공·특성 선택</b><p>Lv.3부터 공을 선택하고 Lv.11부터 경로와 전술 특성 하나를 고릅니다. 무속성 공의 외형을 속성 보너스와 혼동하지 마세요. 방 전체에 같은 공 후보 풀이 적용됩니다.</p></li><li><b>완료된 정식 경기만 Elo 반영</b><p>학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생과 비교 연습에는 재화·승점이 없습니다. 토너먼트와 럼블도 기존 단일 출전 방식으로 선택할 수 있습니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
   document.querySelector('#practice').onclick=()=>practice();
 }
 async function practice() {
@@ -71,27 +71,27 @@ async function practice() {
   }catch(error){if(target.isConnected)target.innerHTML='<p class="error">연습실을 열 수 없습니다. '+htmlEsc(error.message)+'</p>';}
 }
 function codex() {
-  overlay('공 도감','<p class="muted">궁금한 공을 고르고, 움직임을 살펴보세요.</p><div class="codex-controls"><label>이름·능력<input type="search" data-codex-search placeholder="검기, 방어, 소환…"></label><label>티어<select data-codex-tier><option value="profile">공마다 한 장</option><option value="all">모든 폼</option>'+Array.from({length:20},(_,i)=>'<option value="'+(20-i)+'">T'+(20-i)+'</option>').join('')+'</select></label><label>경로<select data-codex-path><option value="all">모든 경로</option><option value="common">공용</option>'+Object.values(PATHS).map(path=>'<option value="'+path.id+'">'+path.name+'</option>').join('')+'<option value="hidden">히든</option></select></label><label>테마<select data-codex-theme><option value="all">모든 테마</option><option value="hero">히어로</option><option value="magic">마법</option><option value="mecha">메카</option><option value="comic">코믹</option></select></label><label>전투 방식<select data-codex-style><option value="all">모든 방식</option><option value="melee">근접</option><option value="ranged">원거리</option><option value="defense">방어</option><option value="deploy">설치·소환</option><option value="mobility">이동</option><option value="control">제어</option></select></label><label>발견<select data-codex-used><option value="all">모든 공</option><option value="used">이번 수업에서 쓴 공</option></select></label></div><p class="codex-count muted" role="status"></p><div class="ball-catalog-grid"></div><button class="secondary codex-more" hidden>더 보기</button>',true);
+  overlay('공 도감','<p class="muted">궁금한 공을 고르고, 움직임을 살펴보세요.</p><div class="codex-controls"><label>이름·능력<input type="search" data-codex-search placeholder="검기, 방어, 소환…"></label><label>레벨<select data-codex-tier><option value="profile">공마다 한 장</option><option value="all">모든 폼</option>'+Array.from({length:20},(_,i)=>'<option value="'+(20-i)+'">Lv.'+(i+1)+'</option>').join('')+'</select></label><label>경로<select data-codex-path><option value="all">모든 경로</option><option value="common">공용</option>'+Object.values(PATHS).map(path=>'<option value="'+path.id+'">'+path.name+'</option>').join('')+'<option value="hidden">히든</option></select></label><label>테마<select data-codex-theme><option value="all">모든 테마</option><option value="hero">히어로</option><option value="magic">마법</option><option value="mecha">메카</option><option value="comic">코믹</option></select></label><label>전투 방식<select data-codex-style><option value="all">모든 방식</option><option value="melee">근접</option><option value="ranged">원거리</option><option value="defense">방어</option><option value="deploy">설치·소환</option><option value="mobility">이동</option><option value="control">제어</option></select></label><label>발견<select data-codex-used><option value="all">모든 공</option><option value="used">이번 수업에서 쓴 공</option></select></label></div><p class="codex-count muted" role="status"></p><div class="ball-catalog-grid"></div><button class="secondary codex-more" hidden>더 보기</button>',true);
   const grid=body.querySelector('.ball-catalog-grid'),search=body.querySelector('[data-codex-search]'),tier=body.querySelector('[data-codex-tier]'),path=body.querySelector('[data-codex-path]'),theme=body.querySelector('[data-codex-theme]'),style=body.querySelector('[data-codex-style]'),used=body.querySelector('[data-codex-used]'),more=body.querySelector('.codex-more');
-  // Pick a legal T10 form when available; basic keeps its legal T19/T20 form.
+  // Pick a legal Lv.11 form when available; basic keeps its legal Lv.2/Lv.1 form.
   const profilePool=[...new Set(BALL_CATALOG.map(b=>b.classId))].map(id=>BALL_CATALOG.find(b=>b.classId===id&&b.tier===10)||BALL_CATALOG.find(b=>b.classId===id));
   let limit=24;
   const legacyStyle=b=>{const c=CLASSES[b.classId]||{};if(c.combatStyle)return c.combatStyle;return /소환|설치|장판|벽|씨앗/.test(c.description)?'deploy':/방어|반격|방패/.test(c.description)?'defense':/탄|포격|사격|열선|빔/.test(c.description)?'ranged':/돌진|질주|공간/.test(c.description)?'mobility':/정지|감속|얼음/.test(c.description)?'control':'melee';};
   function render(reset=false){
     if(reset)limit=24;const query=search.value.trim().toLocaleLowerCase(),pool=tier.value==='profile'?profilePool:BALL_CATALOG;
     const found=pool.filter(ball=>(['profile','all'].includes(tier.value)||ball.tier===Number(tier.value))&&(path.value==='all'||(path.value==='common'?ball.common:path.value==='hidden'?ball.hidden:ball.path===path.value))&&(theme.value==='all'||CLASSES[ball.classId]?.themes?.includes(theme.value))&&(style.value==='all'||[legacyStyle(ball)].flat().includes(style.value))&&(used.value==='all'||window.forgeSeenProfiles?.has(ball.classId))&&(!query||[ball.name,CLASSES[ball.classId]?.name,ball.description,ball.trigger,PATHS[ball.path]?.name].join(' ').toLocaleLowerCase().includes(query)));
-    grid.innerHTML=found.slice(0,limit).map(ball=>{const t1=BALL_CATALOG.find(x=>x.classId===ball.classId&&x.tier===1);return '<div>'+ballCard(ball,{compact:true})+'<button class="secondary sf-demo-link" data-codex-demo="'+ball.id+'">능력 보기</button>'+(t1?'<button class="secondary sf-demo-link sf-awakening-demo" data-codex-awakening="'+t1.id+'">T1 체험</button>':'')+'<details class="sf-ball-details"><summary>장점·약점·수치</summary>'+ballCard(ball)+'</details></div>';}).join('')||'<p class="muted">이 조건의 공이 없어요. 필터를 바꿔보세요.</p>';
+    grid.innerHTML=found.slice(0,limit).map(ball=>{const domains=[3,2,1].map(t=>BALL_CATALOG.find(x=>x.classId===ball.classId&&x.tier===t)).filter(Boolean);return '<div>'+ballCard(ball,{compact:true})+'<button class="secondary sf-demo-link" data-codex-demo="'+ball.id+'">능력 보기</button>'+(domains.length?'<details class="sf-domain-demos"><summary>영역 각성 체험</summary><div>'+domains.map(x=>'<button class="secondary sf-demo-link sf-awakening-demo" data-codex-awakening="'+x.id+'">Lv.'+(21-x.tier)+'</button>').join('')+'</div><button class="secondary" data-domain-duel="'+domains[0].id+'">영역 대결 체험</button></details>':'')+'<details class="sf-ball-details"><summary>장점·약점·수치</summary>'+ballCard(ball)+'</details></div>';}).join('')||'<p class="muted">이 조건의 공이 없어요. 필터를 바꿔보세요.</p>';
     body.querySelector('.codex-count').textContent=found.length+'종 중 '+Math.min(found.length,limit)+'종 표시';more.hidden=found.length<=limit;
   }
   search.oninput=()=>render(true);for(const select of [tier,path,theme,style,used])select.onchange=()=>render(true);more.onclick=()=>{limit+=24;render();};
-  grid.onclick=e=>{const b=e.target.closest('[data-codex-demo]'),a=e.target.closest('[data-codex-awakening]');if(b)openDemo(labDialog,b.dataset.codexDemo,preferences());if(a)openDemo(labDialog,a.dataset.codexAwakening,{...preferences(),awakening:true});};render();
+  grid.onclick=e=>{const b=e.target.closest('[data-codex-demo]'),a=e.target.closest('[data-codex-awakening]');if(b)openDemo(labDialog,b.dataset.codexDemo,preferences());if(a)openDemo(labDialog,a.dataset.codexAwakening,{...preferences(),awakening:true});const duel=e.target.closest('[data-domain-duel]');if(duel)openDomainDuel(labDialog,duel.dataset.domainDuel,preferences());};render();
 }
 function settings(){
   const p={sound:false,music:false,announcements:true,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'hybrid',low:false,shake:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
   overlay('환경 설정','<div class="prefs"></div>');
   const wrapper=body.querySelector('.prefs');
   const save=()=>{try{localStorage.setItem('ballforge-prefs',JSON.stringify(p));}catch{}window.dispatchEvent(new Event('forge-settings'));};
-  for(const [key,label] of Object.entries({sound:'효과음 재생',music:'음악 재생',announcements:'T1·히든 수업 소식',shake:'강한 타격 시 화면 흔들림',reduced:'모션 줄이기',low:'저사양 모드'})){
+  for(const [key,label] of Object.entries({sound:'효과음 재생',music:'음악 재생',announcements:'Lv.20·히든 수업 소식',shake:'강한 타격 시 화면 흔들림',reduced:'모션 줄이기',low:'저사양 모드'})){
     const item=document.createElement('label'), input=document.createElement('input');input.type='checkbox';input.checked=p[key];item.append(input,label);wrapper.append(item);
     input.onchange=()=>{p[key]=input.checked;if(['sound','music'].includes(key)&&input.checked)unlockAudio();save();};
   }
@@ -103,7 +103,8 @@ function settings(){
 window.openForgeCodex=codex; window.openForgeSettings=settings; window.openForgePractice=practice;
 fillIcons(); const actions={join:()=>entry('join'),create:()=>entry('create'),guide,codex,settings,practice};
 const connectionStatus=document.querySelector('[data-connection-status]');
-if(connectionStatus)connectionStatus.textContent=previewOnly?'수업 연결 준비 중 · 혼자 연습할 수 있어요':'선생님이 공유한 QR이나 방 코드로 참가하세요';
+if(connectionStatus)connectionStatus.textContent=previewOnly?'수업 서버 연결 필요':'선생님의 방 코드로 참가하세요';
+if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
 const rosterPreview=document.querySelector('[data-roster-preview]');
 if(rosterPreview)rosterPreview.innerHTML=['fire-10-crimson','blade-10-blade','space-10-portal','summon-10-summoner'].map(id=>getBall(id)).filter(Boolean).map(ball=>'<button class="home-ball" data-open="codex">'+portrait(ball)+'<span>'+htmlEsc(ball.name)+'</span><small>'+htmlEsc(PATHS[ball.path].name)+'</small></button>').join('');
 for(const b of document.querySelectorAll('[data-open]')) b.onclick=()=>actions[b.dataset.open]();

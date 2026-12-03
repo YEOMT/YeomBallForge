@@ -1,0 +1,722 @@
+{
+  "startedAt": "2026-12-03T10:15:38.094Z",
+  "status": "PASS",
+  "scope": "Real completed v2.3 server archives read by the unmodified current openReplay viewer. Legal builds are assigned before queue admission; logical time advances in 100 ms increments without changing combat, HP, attacks, RNG seeds, frames, events or outcomes. This is a local compatibility check, not historical production recovery, deployment, performance or a natural awakening coverage claim.",
+  "cases": [
+    {
+      "fixture": {
+        "id": "legacy-lv16",
+        "profiles": [
+          "mace",
+          "blade"
+        ],
+        "level": 16
+      },
+      "originalSha256": "637156fb1b67a28b0090e0995783531e90b1cd06bf66a930a3465254a332988f",
+      "serverEvidence": {
+        "admission": "Room.startQuiz → RankingSession.queue → matchWaiting → tick → recordEvents/recordFrame → settle → replay",
+        "seed": 78040652,
+        "versions": {
+          "matchId": "4c20bd87-8a7c-4979-9127-5fd6fdf37b0e",
+          "participants": [
+            "cOkYRh57NKK6",
+            "V5WQ6-U7za16"
+          ],
+          "frozenBuilds": [
+            {
+              "id": "cOkYRh57NKK6",
+              "name": "이전 기록 1",
+              "instanceId": "cOkYRh57NKK6-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "mace",
+              "ballId": "earth-5-mace",
+              "profileId": "mace",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "V5WQ6-U7za16",
+              "name": "이전 기록 2",
+              "instanceId": "V5WQ6-U7za16-0-0",
+              "slotId": 0,
+              "level": 15,
+              "tier": 5,
+              "classId": "blade",
+              "ballId": "blade-5-blade",
+              "profileId": "blade",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ],
+          "seed": 78040652,
+          "rulesetVersion": "2.3.0",
+          "contentVersion": "2.3.0",
+          "economyVersion": "forge-economy-2.1.0",
+          "packId": "all",
+          "status": "complete",
+          "startTick": 0,
+          "outcomePolicy": "ranking"
+        },
+        "frameCount": 248,
+        "eventCount": 123,
+        "bytes": 612924,
+        "finalHash": "3b4bbc99935fdddc6cb5feedd0c23a93478481db818c6ff137927b798e06286a",
+        "finalTick": 1481,
+        "oldAwakeningEvents": 0,
+        "beforeSettlement": [
+          {
+            "tickets": 10,
+            "rating": 1000
+          },
+          {
+            "tickets": 10,
+            "rating": 1000
+          }
+        ],
+        "afterSettlement": [
+          {
+            "tickets": 10,
+            "rating": 984
+          },
+          {
+            "tickets": 10,
+            "rating": 1016
+          }
+        ],
+        "finalState": [
+          {
+            "id": "cOkYRh57NKK6",
+            "x": 218.9,
+            "y": 21.6,
+            "hp": 0,
+            "alive": false,
+            "rank": 2
+          },
+          {
+            "id": "V5WQ6-U7za16",
+            "x": 257.4,
+            "y": 21.6,
+            "hp": 85.8,
+            "alive": true,
+            "rank": 1
+          }
+        ],
+        "outcome": {
+          "draw": false,
+          "winnerId": "V5WQ6-U7za16"
+        }
+      },
+      "viewer": {
+        "title": "최근 경기 · 원본 기록 재생",
+        "status": "마지막 생존",
+        "clock": "24.7 / 24.7초",
+        "originalUnchanged": true,
+        "frozenRecord": true,
+        "checkedFrames": [
+          {
+            "index": 0,
+            "tick": 0,
+            "balls": [
+              {
+                "id": "cOkYRh57NKK6",
+                "x": 205,
+                "y": 87.6,
+                "hp": 298.7,
+                "alive": true,
+                "rank": 0
+              },
+              {
+                "id": "V5WQ6-U7za16",
+                "x": 68.9,
+                "y": 128.6,
+                "hp": 298.7,
+                "alive": true,
+                "rank": 0
+              }
+            ],
+            "outcome": null
+          },
+          {
+            "index": 124,
+            "tick": 744,
+            "balls": [
+              {
+                "id": "cOkYRh57NKK6",
+                "x": 228.6,
+                "y": 15.5,
+                "hp": 218.2,
+                "alive": true,
+                "rank": 0
+              },
+              {
+                "id": "V5WQ6-U7za16",
+                "x": 234,
+                "y": 71.8,
+                "hp": 246.6,
+                "alive": true,
+                "rank": 0
+              }
+            ],
+            "outcome": null
+          },
+          {
+            "index": 247,
+            "tick": 1481,
+            "balls": [
+              {
+                "id": "cOkYRh57NKK6",
+                "x": 218.9,
+                "y": 21.6,
+                "hp": 0,
+                "alive": false,
+                "rank": 2
+              },
+              {
+                "id": "V5WQ6-U7za16",
+                "x": 257.4,
+                "y": 21.6,
+                "hp": 85.8,
+                "alive": true,
+                "rank": 1
+              }
+            ],
+            "outcome": {
+              "draw": false,
+              "winnerId": "V5WQ6-U7za16"
+            }
+          }
+        ],
+        "rendererFinalTick": 1481,
+        "rendererOutcome": {
+          "draw": false,
+          "winnerId": "V5WQ6-U7za16"
+        },
+        "visible": true,
+        "recordsOnly": true
+      },
+      "screenshot": "legacy-lv16-original-last-frame.png"
+    },
+    {
+      "fixture": {
+        "id": "hero-lv20",
+        "profiles": [
+          "bubble_crafter",
+          "thread_puppet"
+        ],
+        "level": 20
+      },
+      "originalSha256": "5dd7c087f03e4601c25ae797ac9c6f2f9b6c5e632ae0ddf90a6cddee0f07bd6c",
+      "serverEvidence": {
+        "admission": "Room.startQuiz → RankingSession.queue → matchWaiting → tick → recordEvents/recordFrame → settle → replay",
+        "seed": 2865489388,
+        "versions": {
+          "matchId": "c1d20030-528d-42fa-b890-60b22a7fd10b",
+          "participants": [
+            "6B-1h-VPGZjt",
+            "XFMJ97gEWv2C"
+          ],
+          "frozenBuilds": [
+            {
+              "id": "6B-1h-VPGZjt",
+              "name": "이전 기록 1",
+              "instanceId": "6B-1h-VPGZjt-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "bubble_crafter",
+              "ballId": "water-1-bubble_crafter",
+              "profileId": "bubble_crafter",
+              "path": "water",
+              "element": "water",
+              "traitId": "reinforced_parts",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "XFMJ97gEWv2C",
+              "name": "이전 기록 2",
+              "instanceId": "XFMJ97gEWv2C-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "thread_puppet",
+              "ballId": "summon-1-thread_puppet",
+              "profileId": "thread_puppet",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildVersion": "2.1.0"
+            }
+          ],
+          "seed": 2865489388,
+          "rulesetVersion": "2.3.0",
+          "contentVersion": "2.3.0",
+          "economyVersion": "forge-economy-2.1.0",
+          "packId": "all",
+          "status": "complete",
+          "startTick": 0,
+          "outcomePolicy": "ranking"
+        },
+        "frameCount": 335,
+        "eventCount": 584,
+        "bytes": 1357799,
+        "finalHash": "e4fd16b7e6e3a6362f66907051bfdf82e1bcdb6a67738b9fa653101794d56560",
+        "finalTick": 2004,
+        "oldAwakeningEvents": 6,
+        "beforeSettlement": [
+          {
+            "tickets": 10,
+            "rating": 1000
+          },
+          {
+            "tickets": 10,
+            "rating": 1000
+          }
+        ],
+        "afterSettlement": [
+          {
+            "tickets": 10,
+            "rating": 984
+          },
+          {
+            "tickets": 10,
+            "rating": 1016
+          }
+        ],
+        "finalState": [
+          {
+            "id": "6B-1h-VPGZjt",
+            "x": 190.9,
+            "y": 54.5,
+            "hp": 0,
+            "alive": false,
+            "rank": 2
+          },
+          {
+            "id": "XFMJ97gEWv2C",
+            "x": 15.9,
+            "y": 180.2,
+            "hp": 78.2,
+            "alive": true,
+            "rank": 1
+          }
+        ],
+        "outcome": {
+          "draw": false,
+          "winnerId": "XFMJ97gEWv2C"
+        }
+      },
+      "viewer": {
+        "title": "최근 경기 · 원본 기록 재생",
+        "status": "마지막 생존",
+        "clock": "33.4 / 33.4초",
+        "originalUnchanged": true,
+        "frozenRecord": true,
+        "checkedFrames": [
+          {
+            "index": 0,
+            "tick": 0,
+            "balls": [
+              {
+                "id": "6B-1h-VPGZjt",
+                "x": 54.6,
+                "y": 107,
+                "hp": 307.7,
+                "alive": true,
+                "rank": 0
+              },
+              {
+                "id": "XFMJ97gEWv2C",
+                "x": 218.4,
+                "y": 87.1,
+                "hp": 307.7,
+                "alive": true,
+                "rank": 0
+              }
+            ],
+            "outcome": null
+          },
+          {
+            "index": 167,
+            "tick": 1002,
+            "balls": [
+              {
+                "id": "6B-1h-VPGZjt",
+                "x": 149.1,
+                "y": 62.3,
+                "hp": 200.1,
+                "alive": true,
+                "rank": 0
+              },
+              {
+                "id": "XFMJ97gEWv2C",
+                "x": 29,
+                "y": 161,
+                "hp": 235,
+                "alive": true,
+                "rank": 0
+              }
+            ],
+            "outcome": null
+          },
+          {
+            "index": 334,
+            "tick": 2004,
+            "balls": [
+              {
+                "id": "6B-1h-VPGZjt",
+                "x": 190.9,
+                "y": 54.5,
+                "hp": 0,
+                "alive": false,
+                "rank": 2
+              },
+              {
+                "id": "XFMJ97gEWv2C",
+                "x": 15.9,
+                "y": 180.2,
+                "hp": 78.2,
+                "alive": true,
+                "rank": 1
+              }
+            ],
+            "outcome": {
+              "draw": false,
+              "winnerId": "XFMJ97gEWv2C"
+            }
+          }
+        ],
+        "rendererFinalTick": 2004,
+        "rendererOutcome": {
+          "draw": false,
+          "winnerId": "XFMJ97gEWv2C"
+        },
+        "visible": true,
+        "recordsOnly": true
+      },
+      "screenshot": "hero-lv20-original-last-frame.png"
+    },
+    {
+      "fixture": {
+        "id": "legacy-lv20",
+        "profiles": [
+          "seed",
+          "rewind"
+        ],
+        "level": 20
+      },
+      "originalSha256": "bc80b2091842c93e0c10afe09b59196a55a7fbb6ee7058c5058cb847e47e39b3",
+      "serverEvidence": {
+        "admission": "Room.startQuiz → RankingSession.queue → matchWaiting → tick → recordEvents/recordFrame → settle → replay",
+        "seed": 2381636196,
+        "versions": {
+          "matchId": "5240cdfa-897e-43fc-8a32-4d86fdf9a351",
+          "participants": [
+            "BvZElZCrjCqX",
+            "eOo5LrcJsmEc"
+          ],
+          "frozenBuilds": [
+            {
+              "id": "BvZElZCrjCqX",
+              "name": "이전 기록 1",
+              "instanceId": "BvZElZCrjCqX-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "seed",
+              "ballId": "nature-1-seed",
+              "profileId": "seed",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            },
+            {
+              "id": "eOo5LrcJsmEc",
+              "name": "이전 기록 2",
+              "instanceId": "eOo5LrcJsmEc-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "rewind",
+              "ballId": "space-1-rewind",
+              "profileId": "rewind",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "stability",
+              "buildVersion": "2.1.0"
+            }
+          ],
+          "seed": 2381636196,
+          "rulesetVersion": "2.3.0",
+          "contentVersion": "2.3.0",
+          "economyVersion": "forge-economy-2.1.0",
+          "packId": "all",
+          "status": "complete",
+          "startTick": 0,
+          "outcomePolicy": "ranking"
+        },
+        "frameCount": 341,
+        "eventCount": 648,
+        "bytes": 1223339,
+        "finalHash": "c8cb0ccfb4eef2b4022f54e218ceadddc012a572b7b33c71d660a6c4becd72bc",
+        "finalTick": 2038,
+        "oldAwakeningEvents": 7,
+        "beforeSettlement": [
+          {
+            "tickets": 10,
+            "rating": 1000
+          },
+          {
+            "tickets": 10,
+            "rating": 1000
+          }
+        ],
+        "afterSettlement": [
+          {
+            "tickets": 10,
+            "rating": 1016
+          },
+          {
+            "tickets": 10,
+            "rating": 984
+          }
+        ],
+        "finalState": [
+          {
+            "id": "BvZElZCrjCqX",
+            "x": 225.9,
+            "y": 177.9,
+            "hp": 68.1,
+            "alive": true,
+            "rank": 1
+          },
+          {
+            "id": "eOo5LrcJsmEc",
+            "x": 248.7,
+            "y": 193.3,
+            "hp": 0,
+            "alive": false,
+            "rank": 2
+          }
+        ],
+        "outcome": {
+          "draw": false,
+          "winnerId": "BvZElZCrjCqX"
+        }
+      },
+      "viewer": {
+        "title": "최근 경기 · 원본 기록 재생",
+        "status": "마지막 생존",
+        "clock": "34.0 / 34.0초",
+        "originalUnchanged": true,
+        "frozenRecord": true,
+        "checkedFrames": [
+          {
+            "index": 0,
+            "tick": 0,
+            "balls": [
+              {
+                "id": "BvZElZCrjCqX",
+                "x": 219.4,
+                "y": 81,
+                "hp": 307.7,
+                "alive": true,
+                "rank": 0
+              },
+              {
+                "id": "eOo5LrcJsmEc",
+                "x": 80.8,
+                "y": 139.8,
+                "hp": 307.7,
+                "alive": true,
+                "rank": 0
+              }
+            ],
+            "outcome": null
+          },
+          {
+            "index": 170,
+            "tick": 1020,
+            "balls": [
+              {
+                "id": "BvZElZCrjCqX",
+                "x": 197.9,
+                "y": 90.9,
+                "hp": 272.7,
+                "alive": true,
+                "rank": 0
+              },
+              {
+                "id": "eOo5LrcJsmEc",
+                "x": 258.2,
+                "y": 88.2,
+                "hp": 228.8,
+                "alive": true,
+                "rank": 0
+              }
+            ],
+            "outcome": null
+          },
+          {
+            "index": 340,
+            "tick": 2038,
+            "balls": [
+              {
+                "id": "BvZElZCrjCqX",
+                "x": 225.9,
+                "y": 177.9,
+                "hp": 68.1,
+                "alive": true,
+                "rank": 1
+              },
+              {
+                "id": "eOo5LrcJsmEc",
+                "x": 248.7,
+                "y": 193.3,
+                "hp": 0,
+                "alive": false,
+                "rank": 2
+              }
+            ],
+            "outcome": {
+              "draw": false,
+              "winnerId": "BvZElZCrjCqX"
+            }
+          }
+        ],
+        "rendererFinalTick": 2038,
+        "rendererOutcome": {
+          "draw": false,
+          "winnerId": "BvZElZCrjCqX"
+        },
+        "visible": true,
+        "recordsOnly": true
+      },
+      "screenshot": "legacy-lv20-original-last-frame.png"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "legacy-lv16-original-last-frame.png",
+    "hero-lv20-original-last-frame.png",
+    "legacy-lv20-original-last-frame.png",
+    "corrupt-original-rejected.png"
+  ],
+  "notRun": [
+    "Previously deployed server archives (none supplied)",
+    "Real classroom devices",
+    "Production migration and deployment"
+  ],
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "baselineBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "browser": "134.0.6998.35",
+  "node": "v24.22.3",
+  "servedSource": [
+    {
+      "file": "replay-lab.js",
+      "sha256": "b78bc67f31da4d5b257919db9a51ea65b5d14398a0a9c51bddff0987c193a575"
+    },
+    {
+      "file": "arena.js",
+      "sha256": "aa92e9ea7630644cd58869962c6e402999f0a2153e18f0ff320c67fcc921167f"
+    }
+  ],
+  "currentSimulatorBefore": [
+    {
+      "url": "http://127.0.0.1:51185/packages/sim/arena.js",
+      "function": "createArena",
+      "count": 0
+    },
+    {
+      "url": "http://127.0.0.1:51185/packages/sim/arena.js",
+      "function": "stepArena",
+      "count": 0
+    }
+  ],
+  "rejectedCorrupt": {
+    "title": "원본 재생 불가",
+    "message": "경기 기록 무결성 검사에 실패했습니다. 다른 시뮬레이션을 원본으로 표시하지 않습니다.",
+    "canvasHidden": true,
+    "controlsHidden": true
+  },
+  "unavailable": {
+    "title": "원본 재생 불가",
+    "message": "이전 기록에 보존된 전장 상태가 없어 원본을 재생할 수 없습니다.",
+    "canvasHidden": true
+  },
+  "currentSimulatorCalls": [
+    {
+      "url": "http://127.0.0.1:51185/packages/sim/arena.js",
+      "function": "createArena",
+      "count": 0,
+      "coverageDelta": "unchanged script omitted by V8; initial function was instrumented"
+    },
+    {
+      "url": "http://127.0.0.1:51185/packages/sim/arena.js",
+      "function": "stepArena",
+      "count": 0,
+      "coverageDelta": "unchanged script omitted by V8; initial function was instrumented"
+    }
+  ],
+  "readOnly": {
+    "currentRooms": 0,
+    "currentSimulationCalls": 0,
+    "noWebSocket": true,
+    "noRewards": true
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "baselineAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "sourceStable": true,
+  "baselineStable": true,
+  "finishedAt": "2026-12-03T10:15:43.700Z"
+}

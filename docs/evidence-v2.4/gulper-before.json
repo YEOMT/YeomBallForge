@@ -1,0 +1,263 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 28,
+    "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+  },
+  "generatedAt": "2026-12-02T13:37:22.619Z",
+  "sourceStable": true,
+  "scope": "24 preselected seeds 1..24, natural legal Lv.16 reactor/gulper; no priming, no trait synthetic screen. Cross-version comparison includes physics and other version changes, not an isolated causal ablation.",
+  "rows": [
+    {
+      "seed": 1,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.61666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 2,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 34.03333333333333,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 3,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.86666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 4,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 34.05,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 5,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 34.483333333333334,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 6,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 32.9,
+      "mouthTicks": 264
+    },
+    {
+      "seed": 7,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 32.53333333333333,
+      "mouthTicks": 247
+    },
+    {
+      "seed": 8,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.46666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 9,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.666666666666664,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 10,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.03333333333333,
+      "mouthTicks": 269
+    },
+    {
+      "seed": 11,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 26.733333333333334,
+      "mouthTicks": 216
+    },
+    {
+      "seed": 12,
+      "captures": 1,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.81666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 13,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 32.78333333333333,
+      "mouthTicks": 245
+    },
+    {
+      "seed": 14,
+      "captures": 1,
+      "spitHits": 1,
+      "progress": 1,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.03333333333333,
+      "mouthTicks": 243
+    },
+    {
+      "seed": 15,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.25,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 16,
+      "captures": 1,
+      "spitHits": 1,
+      "progress": 1,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 34.05,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 17,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.2,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 18,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.71666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 19,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.35,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 20,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.61666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 21,
+      "captures": 2,
+      "spitHits": 2,
+      "progress": 2,
+      "stage": 1,
+      "winner": "O",
+      "seconds": 34,
+      "mouthTicks": 265
+    },
+    {
+      "seed": 22,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 33.56666666666667,
+      "mouthTicks": 270
+    },
+    {
+      "seed": 23,
+      "captures": 0,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 31.616666666666667,
+      "mouthTicks": 243
+    },
+    {
+      "seed": 24,
+      "captures": 2,
+      "spitHits": 0,
+      "progress": 0,
+      "stage": 0,
+      "winner": "O",
+      "seconds": 30.383333333333333,
+      "mouthTicks": 243
+    }
+  ],
+  "totals": {
+    "captures": 7,
+    "spitHits": 4,
+    "evolved": 1,
+    "wins": 0
+  }
+}

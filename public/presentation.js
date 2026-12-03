@@ -2,9 +2,10 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 // Display time is independent of authoritative simulation time. Damage, HP,
 // sounds and effects are consumed only with the same committed display frame.
 export class PresentationClock{
-  constructor(){this.frames=[];this.tick=0;this.hold=0;this.windowStart=0;this.spent=0;this.last=null;}
+  constructor({maxFrames=64}={}){this.maxFrames=maxFrames===2?2:64;this.frames=[];this.tick=0;this.hold=0;this.windowStart=0;this.spent=0;this.last=null;}
   reset(frame){this.frames=frame?[frame]:[];this.tick=frame?.tick||0;this.last=null;this.hold=0;this.spent=0;this.windowStart=0;this.finishedKey=null;this.finishedAt=null;}
-  push(frame){const last=this.frames.at(-1);if(!last||last.id!==frame.id||frame.tick<last.tick||frame.tick-last.tick>120){this.reset(frame);return;}if(frame.tick===last.tick)return;this.frames.push(frame);if(this.frames.length>64)this.frames.shift();this.tick=Math.max(this.tick,this.frames[0].tick);}
+  push(frame){const last=this.frames.at(-1);if(!last||last.id!==frame.id||frame.tick<last.tick||frame.tick-last.tick>120){this.reset(frame);return;}if(frame.tick===last.tick)return;this.frames.push(frame);if(this.frames.length>this.maxFrames)this.frames.shift();this.tick=Math.max(this.tick,this.frames[0].tick);}
+  releaseReplayFrames(){if(this.maxFrames!==2)return false;const latest=this.frames.at(-1);if(latest&&this.tick<latest.tick)return false;this.frames=latest?[latest]:[];return true;}
   stop(ms,now){if(now-this.windowStart>=1000){this.windowStart=now;this.spent=0;}const used=Math.max(0,Math.min(100,ms,120-this.spent));this.spent+=used;this.hold+=used;return used;}
   sample(now,{reduced=false,playbackRate=1}={}){
     if(!this.frames.length)return null;

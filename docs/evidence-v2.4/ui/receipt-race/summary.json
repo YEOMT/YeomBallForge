@@ -1,0 +1,57 @@
+{
+  "source": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f",
+  "status": "DIAGNOSTIC_FAIL_RETAINED",
+  "cause": "The scripted scroll happened before the resumed client receipt controls were active. Later UI replacement left scrollY=0 and only57.2% of the receipt visible, below the actual60% guard. Production guard correctly refused acknowledgement.",
+  "room": {
+    "phase": "ACTIVE",
+    "paused": false,
+    "runId": "ef616fef-3e99-4196-bb37-12f0e600cb94",
+    "clock": 88839
+  },
+  "dom": {
+    "visibility": "visible",
+    "scrollY": 0,
+    "receiptRect": {
+      "x": 12,
+      "y": 552.296875,
+      "width": 366,
+      "height": 510.390625,
+      "top": 552.296875,
+      "right": 378,
+      "bottom": 1062.6875,
+      "left": 12
+    },
+    "headings": [
+      {
+        "text": "강화 성공!",
+        "rect": {
+          "x": 143,
+          "y": 579.296875,
+          "width": 104,
+          "height": 32,
+          "top": 579.296875,
+          "right": 247,
+          "bottom": 611.296875,
+          "left": 143
+        },
+        "coverTag": "<h3>강화 성공!</h3>"
+      },
+      {
+        "text": "Lv.18",
+        "rect": {
+          "x": 140.484375,
+          "y": 623.296875,
+          "width": 109.015625,
+          "height": 62,
+          "top": 623.296875,
+          "right": 249.5,
+          "bottom": 685.296875,
+          "left": 140.484375
+        },
+        "coverTag": "<strong class=\"sf-result-tier\">Lv.18</strong>"
+      }
+    ],
+    "dialogs": []
+  },
+  "fix": "Wait for server resume and actual client Continue enabled; scroll the latest receipt; assert visibleRatio>=.6 before waiting for acknowledgement. No production code or timeout changes."
+}

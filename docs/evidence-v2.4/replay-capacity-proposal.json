@@ -1,0 +1,147 @@
+{
+  "scope": "Exact failed local-soak seed/build/ID replay, accelerated functional diagnostic. Per-frame deflate is a measured proposal, not a shipped codec or performance claim.",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 42,
+    "sha256": "68c93e02ae1ec74b0d41769456fcad98c140b5ac83f203c20e8c5f308f0e6631"
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 42,
+    "sha256": "68c93e02ae1ec74b0d41769456fcad98c140b5ac83f203c20e8c5f308f0e6631"
+  },
+  "sourceStable": true,
+  "input": "artifacts/v24-soak-record-diagnostic-2.json",
+  "rows": [
+    {
+      "matchId": "3d390634-e7fb-4daa-b64b-dd64ecf5348c",
+      "seed": 1683647249,
+      "builds": [
+        {
+          "id": "d0y0vj8JbqIz",
+          "name": "장기검사13",
+          "instanceId": "d0y0vj8JbqIz-0-0",
+          "slotId": 0,
+          "level": 17,
+          "tier": 3,
+          "classId": "symbiote",
+          "ballId": "nature-3-symbiote",
+          "profileId": "symbiote",
+          "path": "nature",
+          "element": "nature",
+          "traitId": "reinforced_parts",
+          "buildRevision": 0,
+          "buildVersion": "2.4.0"
+        },
+        {
+          "id": "ae_QVD4S4kY2",
+          "name": "장기검사14",
+          "instanceId": "ae_QVD4S4kY2-0-0",
+          "slotId": 0,
+          "level": 18,
+          "tier": 2,
+          "classId": "gulper",
+          "ballId": "nature-2-gulper",
+          "profileId": "gulper",
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus",
+          "buildRevision": 0,
+          "buildVersion": "2.4.0"
+        }
+      ],
+      "firstOverflow": {
+        "tick": 2263,
+        "kind": "events",
+        "bytes": 2097477
+      },
+      "finalTick": 2400,
+      "outcome": {
+        "draw": false,
+        "winnerId": "d0y0vj8JbqIz"
+      },
+      "frames": 401,
+      "events": 1159,
+      "lastSeq": 1159,
+      "rawFrameBytes": 1639489,
+      "rawEventBytes": 726463,
+      "rawTotalBytes": 2372582,
+      "maxFrameBytes": 4744,
+      "encodedFrameBytes": 797781,
+      "proposedWireContentBytes": 1524265,
+      "proposedDecodedWorkingBytes": 744143,
+      "originalHash": "9f9cae51bcc539088c89f5409efdbbaf4891d923d974cd93082f0a8e81096ccf",
+      "fullJsonDeflateBytes": 140579
+    },
+    {
+      "matchId": "1f5f2576-eacd-4c6f-be3c-46db0d40c4b9",
+      "seed": 3597082627,
+      "builds": [
+        {
+          "id": "hWXEC3ysPvNS",
+          "name": "장기검사24",
+          "instanceId": "hWXEC3ysPvNS-0-0",
+          "slotId": 0,
+          "level": 19,
+          "tier": 1,
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "profileId": "thread_puppet",
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "reinforced_parts",
+          "buildRevision": 0,
+          "buildVersion": "2.4.0"
+        },
+        {
+          "id": "ShBUsj21TXfH",
+          "name": "장기검사23",
+          "instanceId": "ShBUsj21TXfH-0-0",
+          "slotId": 0,
+          "level": 18,
+          "tier": 2,
+          "classId": "turret_engineer",
+          "ballId": "summon-2-turret_engineer",
+          "profileId": "turret_engineer",
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "reinforced_parts",
+          "buildRevision": 0,
+          "buildVersion": "2.4.0"
+        }
+      ],
+      "firstOverflow": {
+        "tick": 2304,
+        "kind": "frame",
+        "bytes": 2099642
+      },
+      "finalTick": 2400,
+      "outcome": {
+        "draw": false,
+        "winnerId": "hWXEC3ysPvNS"
+      },
+      "frames": 401,
+      "events": 1183,
+      "lastSeq": 1183,
+      "rawFrameBytes": 1538823,
+      "rawEventBytes": 745469,
+      "rawTotalBytes": 2290898,
+      "maxFrameBytes": 4909,
+      "encodedFrameBytes": 768477,
+      "proposedWireContentBytes": 1513967,
+      "proposedDecodedWorkingBytes": 763479,
+      "originalHash": "e947ae85cc166a4f90197f412da053e7410ec6054eaeb0ff0c6f9b59e3796ce8",
+      "fullJsonDeflateBytes": 123343
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import {createInventory,fundInventory,inventoryBuild,mutateBall} from './inventory.js';
-import {enhance,buyShield,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
+import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
 import {ensure} from '../protocol/index.js';
 
 // Explicitly noncompetitive, in-memory practice. Answer keys are deliberately
@@ -51,11 +51,13 @@ export function practiceForge(lesson,slotId,action,value,now,draw=Math.random) {
   const previous=practiceReceipt(lesson,slotId);
   const selection=['choosePath','chooseBall','hidden','chooseTrait'].includes(action);
   ensure(lesson.phase==='ACTIVE'||(lesson.phase==='DRAINING'&&selection&&previous),'지금은 신규 강화를 할 수 없습니다.');
-  if(action!=='buyShield')ensure(!previous||previous.acknowledged,'강화 결과부터 확인하세요.');
+  ensure(!previous||previous.acknowledged,'강화 결과부터 확인하세요.');
   let result;
   result=mutateBall(lesson.inventory,slotId,b=>{
-    if(action==='enhance'||action==='protectedEnhance')return enhance(b,draw,draw,{protect:action==='protectedEnhance',buyMissing:action==='protectedEnhance'});
-    if(action==='buyShield')return buyShield(b);
+    if(action==='enhance'||action==='protectedEnhance'){
+      const protect=action==='protectedEnhance';validateForgeQuote(b,value?.quote,protect);
+      return enhance(b,draw,draw,{protect,quote:value.quote});
+    }
     if(action==='choosePath')return choosePath(b,value);
     if(action==='chooseBall')return chooseBall(b,value);
     if(action==='chooseTrait')return chooseTrait(b,value);
@@ -63,7 +65,8 @@ export function practiceForge(lesson,slotId,action,value,now,draw=Math.random) {
     throw new Error('지원하지 않는 연습 강화 명령입니다.');
   });
   if(action==='enhance'||action==='protectedEnhance'){
-    const receipt={...result,resultId:`practice-forge-${++lesson.forgeSerial}`,acknowledged:false,readyAt:now+300};
+    const receipt={...result,resultId:`practice-forge-${++lesson.forgeSerial}`,acknowledged:false,readyAt:now+forgeResultDelay(result)};
+    lesson.inventory.slots[slotId].lastForge=receipt;
     lesson.receipts[slotId]=receipt;return receipt;
   }
   return result;

@@ -1,0 +1,325 @@
+{
+  "scope": "Focused actual browser render of explicit UI fixtures. Candidate stats and Lv18 exterior come from legal shared content/engine; result summary is a labeled presentation fixture, not combat outcome evidence. Hit-target measurements are CSS boxes, not physical touch tests.",
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "checks": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "screen": "candidate",
+      "comparison": true,
+      "rows": 3
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "screen": "unlock",
+      "actualDomain": "domain-mace",
+      "disclosure": "선택 전 외형 예시 · 전투 발동 아님"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "screen": "result",
+      "directClip": true,
+      "identityHidden": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "screen": "candidate",
+      "comparison": true,
+      "rows": 3
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "screen": "unlock",
+      "actualDomain": "domain-mace",
+      "disclosure": "선택 전 외형 예시 · 전투 발동 아님"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "screen": "result",
+      "directClip": true,
+      "identityHidden": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "screen": "candidate",
+      "comparison": true,
+      "rows": 3
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "screen": "unlock",
+      "actualDomain": "domain-mace",
+      "disclosure": "선택 전 외형 예시 · 전투 발동 아님"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "screen": "result",
+      "directClip": true,
+      "identityHidden": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "screen": "candidate",
+      "comparison": true,
+      "rows": 3
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "screen": "unlock",
+      "actualDomain": "domain-mace",
+      "disclosure": "선택 전 외형 예시 · 전투 발동 아님"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "screen": "result",
+      "directClip": true,
+      "identityHidden": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "screen": "candidate",
+      "comparison": true,
+      "rows": 3
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "screen": "unlock",
+      "actualDomain": "domain-mace",
+      "disclosure": "선택 전 외형 예시 · 전투 발동 아님"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "screen": "result",
+      "directClip": true,
+      "identityHidden": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "screen": "candidate",
+      "comparison": true,
+      "rows": 3
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "screen": "unlock",
+      "actualDomain": "domain-mace",
+      "disclosure": "선택 전 외형 예시 · 전투 발동 아님"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "screen": "result",
+      "directClip": true,
+      "identityHidden": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "candidate-1920x1080.png",
+    "unlock-1920x1080.png",
+    "result-1920x1080.png",
+    "candidate-1280x720.png",
+    "unlock-1280x720.png",
+    "result-1280x720.png",
+    "candidate-1024x768.png",
+    "unlock-1024x768.png",
+    "result-1024x768.png",
+    "candidate-390x844.png",
+    "unlock-390x844.png",
+    "result-390x844.png",
+    "candidate-360x800.png",
+    "unlock-360x800.png",
+    "result-360x800.png",
+    "candidate-844x390.png",
+    "unlock-844x390.png",
+    "result-844x390.png"
+  ],
+  "targets": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "screen": "candidate",
+      "count": 18,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "screen": "unlock",
+      "count": 6,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "screen": "result",
+      "count": 9,
+      "minimumWidth": 94.3125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "screen": "candidate",
+      "count": 18,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "screen": "unlock",
+      "count": 6,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "screen": "result",
+      "count": 9,
+      "minimumWidth": 94.3125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "screen": "candidate",
+      "count": 18,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "screen": "unlock",
+      "count": 6,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "screen": "result",
+      "count": 9,
+      "minimumWidth": 94.3125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "screen": "candidate",
+      "count": 18,
+      "minimumWidth": 73.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "screen": "unlock",
+      "count": 6,
+      "minimumWidth": 73.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "screen": "result",
+      "count": 9,
+      "minimumWidth": 88.3125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "screen": "candidate",
+      "count": 18,
+      "minimumWidth": 73.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "screen": "unlock",
+      "count": 6,
+      "minimumWidth": 73.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "screen": "result",
+      "count": 9,
+      "minimumWidth": 88.3125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "screen": "candidate",
+      "count": 18,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "screen": "unlock",
+      "count": 6,
+      "minimumWidth": 79.28125,
+      "minimumHeight": 44
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "screen": "result",
+      "count": 9,
+      "minimumWidth": 94.3125,
+      "minimumHeight": 44
+    }
+  ],
+  "complete": true,
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "sourceStable": true,
+  "status": "PASS"
+}

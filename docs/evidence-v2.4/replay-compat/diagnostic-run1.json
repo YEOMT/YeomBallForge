@@ -1,0 +1,65 @@
+{
+  "startedAt": "2026-12-03T09:03:25.513Z",
+  "status": "FAIL",
+  "scope": "Real completed v2.3 server archives read by the unmodified current openReplay viewer. Legal builds are assigned before queue admission; logical time advances in 100 ms increments without changing combat, HP, attacks, RNG seeds, frames, events or outcomes. This is a local compatibility check, not historical production recovery, deployment, performance or a natural awakening coverage claim.",
+  "cases": [],
+  "errors": [],
+  "screenshots": [],
+  "notRun": [
+    "Previously deployed server archives (none supplied)",
+    "Real classroom devices",
+    "Production migration and deployment"
+  ],
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "baselineBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "failure": "Error: 이름을 1~18자로 입력하세요.\n    at ensure (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v24-baseline/packages/protocol/index.js:8:25)\n    at Room.add (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v24-baseline/apps/server/room.js:52:5)\n    at file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/replay-compat-v24-browser.mjs:30:57\n    at Array.map (<anonymous>)\n    at oldRecords (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/replay-compat-v24-browser.mjs:30:35)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/replay-compat-v24-browser.mjs:62:17",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "baselineAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "sourceStable": true,
+  "baselineStable": true,
+  "finishedAt": "2026-12-03T09:03:26.258Z"
+}

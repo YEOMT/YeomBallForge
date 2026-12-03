@@ -1,0 +1,1614 @@
+{
+  "generatedAt": "2026-12-02T14:37:02.995Z",
+  "status": "FUNCTIONAL_COMPLETE",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "scope": "Functional deterministic shared-simulator tests during concurrent balance analysis. No CPU/latency/FPS or deployed capacity claim.",
+  "method": {
+    "profiles": [
+      "mace",
+      "blade",
+      "chronarch",
+      "room_surgeon",
+      "summoner",
+      "cannon",
+      "sand_regent",
+      "scrap_mech",
+      "balloon_brawler",
+      "chain",
+      "symbiote",
+      "gulper"
+    ],
+    "level": 19,
+    "seeds": 100,
+    "seedFormula": "310013 + index*7919",
+    "arrays": "Both participant arrays for every seed; paired observations are correlated, not 200 independent random seeds.",
+    "trait": "The first compatible real trait for each profile, identically selected on both participants.",
+    "idReplay": "Opposite lexicographic aliases only. Same match ID, seed, build array, initial XY/velocity/heading/weapon angle/tie. Identity tokens are mapped before hashing authoritative events and full-tick body/object physical traces.",
+    "mirror": "Separate initial-condition reflection diagnostic only: x/px/vx/kx/heading/weapon angle and exposed spin/hero aim fields plus initial domain side are reflected. Runtime fixed signed rotations, orbit additions, profile offsets and learned paths are not globally parity-transformed. Hash equality or inequality here is NOT proof of full mirror equivalence or unfair bias.",
+    "mirrorSeeds": 10,
+    "wilson": "95% binary Wilson intervals are descriptive. Swapped-array pairs are correlated; intervals must not be presented as independent-seed inference.",
+    "pass": "Functional completion/finite states/no event loss only; equality and fairness targets are separately reported, never hidden by PASS."
+  },
+  "versions": [
+    {
+      "version": "before",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v24-baseline",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "packages",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 28,
+        "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+      },
+      "sourceAfter": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "packages",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 28,
+        "sha256": "ee58c1c9676e684a04e2cf0464f10bf34d712a771c80e4d16a635ff276f233d1"
+      },
+      "sourceStable": true
+    }
+  ],
+  "mirrors": [
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 310013,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1684,
+      "reflectedTicks": 1684
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 317932,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1858,
+      "reflectedTicks": 1858
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 325851,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1633,
+      "reflectedTicks": 1633
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 333770,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1885,
+      "reflectedTicks": 1885
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 341689,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1928,
+      "reflectedTicks": 1928
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 349608,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1642,
+      "reflectedTicks": 1642
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1811,
+      "reflectedTicks": 1811
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 365446,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1827,
+      "reflectedTicks": 1768
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 373365,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1900,
+      "reflectedTicks": 1489
+    },
+    {
+      "version": "before",
+      "profile": "mace",
+      "seed": 381284,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1782,
+      "reflectedTicks": 1782
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 310013,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1397,
+      "reflectedTicks": 1397
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 317932,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1206,
+      "reflectedTicks": 1206
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 325851,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1953,
+      "reflectedTicks": 1953
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 333770,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1825,
+      "reflectedTicks": 1825
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 341689,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1928,
+      "reflectedTicks": 1953
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 349608,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1872,
+      "reflectedTicks": 1872
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 357527,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1326,
+      "reflectedTicks": 1326
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 365446,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2013,
+      "reflectedTicks": 2013
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 373365,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1665,
+      "reflectedTicks": 1665
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "seed": 381284,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1932,
+      "reflectedTicks": 1932
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 310013,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2080,
+      "reflectedTicks": 2080
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 317932,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2062,
+      "reflectedTicks": 2062
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 325851,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2049,
+      "reflectedTicks": 2049
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 333770,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2086,
+      "reflectedTicks": 2086
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 341689,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2068,
+      "reflectedTicks": 2068
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 349608,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2072,
+      "reflectedTicks": 2072
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2028,
+      "reflectedTicks": 2028
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 365446,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2098,
+      "reflectedTicks": 2098
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 373365,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2057,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "seed": 381284,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2029,
+      "reflectedTicks": 2029
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 310013,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2055,
+      "reflectedTicks": 2022
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 317932,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2073,
+      "reflectedTicks": 2073
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 325851,
+      "baseWinner": "actor-B",
+      "reflectedWinner": null,
+      "baseTicks": 2055,
+      "reflectedTicks": 2091
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 333770,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2075,
+      "reflectedTicks": 2059
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 341689,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2037,
+      "reflectedTicks": 2065
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 349608,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2073,
+      "reflectedTicks": 2073
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 357527,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2120,
+      "reflectedTicks": 2120
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 365446,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2057,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 373365,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2089,
+      "reflectedTicks": 2089
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "seed": 381284,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2073,
+      "reflectedTicks": 2107
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 310013,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1917,
+      "reflectedTicks": 1920
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 317932,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1977,
+      "reflectedTicks": 1959
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 325851,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1902,
+      "reflectedTicks": 1882
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 333770,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1843,
+      "reflectedTicks": 1869
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 341689,
+      "baseWinner": null,
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1972,
+      "reflectedTicks": 1930
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 349608,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1949,
+      "reflectedTicks": 1880
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1958,
+      "reflectedTicks": 1944
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 365446,
+      "baseWinner": "actor-B",
+      "reflectedWinner": null,
+      "baseTicks": 2008,
+      "reflectedTicks": 2029
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 373365,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1871,
+      "reflectedTicks": 1893
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "seed": 381284,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1928,
+      "reflectedTicks": 1912
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 310013,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1997,
+      "reflectedTicks": 1997
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 317932,
+      "baseWinner": null,
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1975,
+      "reflectedTicks": 1975
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 325851,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2045,
+      "reflectedTicks": 2045
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 333770,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1978,
+      "reflectedTicks": 1978
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 341689,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2045,
+      "reflectedTicks": 2045
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 349608,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2057,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2057,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 365446,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1826,
+      "reflectedTicks": 1826
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 373365,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1975,
+      "reflectedTicks": 1975
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "seed": 381284,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1962,
+      "reflectedTicks": 1962
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 310013,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2061,
+      "reflectedTicks": 2061
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 317932,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1992,
+      "reflectedTicks": 2008
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 325851,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2117,
+      "reflectedTicks": 2117
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 333770,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2071,
+      "reflectedTicks": 2071
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 341689,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2096,
+      "reflectedTicks": 2096
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 349608,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2087,
+      "reflectedTicks": 2087
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2051,
+      "reflectedTicks": 2051
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 365446,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2097,
+      "reflectedTicks": 2097
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 373365,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2096,
+      "reflectedTicks": 2096
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "seed": 381284,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2096,
+      "reflectedTicks": 2096
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 310013,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2083,
+      "reflectedTicks": 2083
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 317932,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1924,
+      "reflectedTicks": 1924
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 325851,
+      "baseWinner": null,
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2011,
+      "reflectedTicks": 2011
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 333770,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2012,
+      "reflectedTicks": 2012
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 341689,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2067,
+      "reflectedTicks": 2067
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 349608,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2028,
+      "reflectedTicks": 2028
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 357527,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2020,
+      "reflectedTicks": 2020
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 365446,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2065,
+      "reflectedTicks": 2065
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 373365,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2046,
+      "reflectedTicks": 2046
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "seed": 381284,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1972,
+      "reflectedTicks": 1972
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 310013,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2163,
+      "reflectedTicks": 2163
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 317932,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2076,
+      "reflectedTicks": 2076
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 325851,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2073,
+      "reflectedTicks": 2054
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 333770,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2086,
+      "reflectedTicks": 2086
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 341689,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2138,
+      "reflectedTicks": 2138
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 349608,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1976,
+      "reflectedTicks": 1976
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 357527,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2076,
+      "reflectedTicks": 2076
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 365446,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2039,
+      "reflectedTicks": 2039
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 373365,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2057,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "seed": 381284,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2135,
+      "reflectedTicks": 2135
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 310013,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1528,
+      "reflectedTicks": 1528
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 317932,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1496,
+      "reflectedTicks": 1496
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 325851,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1929,
+      "reflectedTicks": 1929
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 333770,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1939,
+      "reflectedTicks": 1939
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 341689,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1828,
+      "reflectedTicks": 1828
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 349608,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 1023,
+      "reflectedTicks": 1023
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 1693,
+      "reflectedTicks": 1693
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 365446,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1813,
+      "reflectedTicks": 1813
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 373365,
+      "baseWinner": "actor-B",
+      "reflectedWinner": null,
+      "baseTicks": 1658,
+      "reflectedTicks": 1546
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "seed": 381284,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1929,
+      "reflectedTicks": 1929
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 310013,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2032,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 317932,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2118,
+      "reflectedTicks": 2057
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 325851,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2073,
+      "reflectedTicks": 2109
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 333770,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2085,
+      "reflectedTicks": 2142
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 341689,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2085,
+      "reflectedTicks": 2116
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 349608,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2093,
+      "reflectedTicks": 2111
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 357527,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2125,
+      "reflectedTicks": 2102
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 365446,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2075,
+      "reflectedTicks": 2093
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 373365,
+      "baseWinner": null,
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2136,
+      "reflectedTicks": 2037
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "seed": 381284,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2111,
+      "reflectedTicks": 2134
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 310013,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 1941,
+      "reflectedTicks": 1941
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 317932,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2047,
+      "reflectedTicks": 2047
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 325851,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2104,
+      "reflectedTicks": 2104
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 333770,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2009,
+      "reflectedTicks": 2009
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 341689,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2073,
+      "reflectedTicks": 2073
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 349608,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2095,
+      "reflectedTicks": 2095
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 357527,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2055,
+      "reflectedTicks": 2055
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 365446,
+      "baseWinner": "actor-B",
+      "reflectedWinner": "actor-B",
+      "baseTicks": 2047,
+      "reflectedTicks": 2047
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 373365,
+      "baseWinner": null,
+      "reflectedWinner": null,
+      "baseTicks": 2000,
+      "reflectedTicks": 2000
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "seed": 381284,
+      "baseWinner": "actor-A",
+      "reflectedWinner": "actor-A",
+      "baseTicks": 2080,
+      "reflectedTicks": 2080
+    }
+  ],
+  "summary": [
+    {
+      "version": "before",
+      "profile": "mace",
+      "n": 200,
+      "valid": 200,
+      "draws": 12,
+      "decisive": 188,
+      "leftWins": 80,
+      "rightWins": 108,
+      "leftWinRate": 0.425531914893617,
+      "leftDescriptiveWilson95": [
+        0.35704298384346933,
+        0.4970031635736518
+      ],
+      "identityAWins": 94,
+      "arrayFirstWins": 118,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "n": 200,
+      "valid": 200,
+      "draws": 22,
+      "decisive": 178,
+      "leftWins": 84,
+      "rightWins": 94,
+      "leftWinRate": 0.47191011235955055,
+      "leftDescriptiveWilson95": [
+        0.3999431100712031,
+        0.5450639303207211
+      ],
+      "identityAWins": 89,
+      "arrayFirstWins": 82,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "n": 200,
+      "valid": 200,
+      "draws": 40,
+      "decisive": 160,
+      "leftWins": 86,
+      "rightWins": 74,
+      "leftWinRate": 0.5375,
+      "leftDescriptiveWilson95": [
+        0.4602705834613386,
+        0.6129709519007986
+      ],
+      "identityAWins": 80,
+      "arrayFirstWins": 76,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 196,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 4,
+      "idMismatchExamples": [
+        {
+          "seed": 729720,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 729720,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "n": 200,
+      "valid": 200,
+      "draws": 58,
+      "decisive": 142,
+      "leftWins": 70,
+      "rightWins": 72,
+      "leftWinRate": 0.49295774647887325,
+      "leftDescriptiveWilson95": [
+        0.41200311841184817,
+        0.5742833599587576
+      ],
+      "identityAWins": 71,
+      "arrayFirstWins": 78,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 198,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 2,
+      "idMismatchExamples": [
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "n": 200,
+      "valid": 200,
+      "draws": 18,
+      "decisive": 182,
+      "leftWins": 82,
+      "rightWins": 100,
+      "leftWinRate": 0.45054945054945056,
+      "leftDescriptiveWilson95": [
+        0.3800303518388465,
+        0.523112896636366
+      ],
+      "identityAWins": 91,
+      "arrayFirstWins": 96,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "cannon",
+      "n": 200,
+      "valid": 200,
+      "draws": 40,
+      "decisive": 160,
+      "leftWins": 92,
+      "rightWins": 68,
+      "leftWinRate": 0.575,
+      "leftDescriptiveWilson95": [
+        0.497526568922741,
+        0.6489565018015333
+      ],
+      "identityAWins": 80,
+      "arrayFirstWins": 80,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "sand_regent",
+      "n": 200,
+      "valid": 200,
+      "draws": 4,
+      "decisive": 196,
+      "leftWins": 114,
+      "rightWins": 82,
+      "leftWinRate": 0.5816326530612245,
+      "leftDescriptiveWilson95": [
+        0.5116529523422386,
+        0.6484739812221909
+      ],
+      "identityAWins": 98,
+      "arrayFirstWins": 54,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "scrap_mech",
+      "n": 200,
+      "valid": 200,
+      "draws": 40,
+      "decisive": 160,
+      "leftWins": 78,
+      "rightWins": 82,
+      "leftWinRate": 0.4875,
+      "leftDescriptiveWilson95": [
+        0.41125569298429376,
+        0.5643304618949939
+      ],
+      "identityAWins": 80,
+      "arrayFirstWins": 74,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "balloon_brawler",
+      "n": 200,
+      "valid": 200,
+      "draws": 96,
+      "decisive": 104,
+      "leftWins": 44,
+      "rightWins": 60,
+      "leftWinRate": 0.4230769230769231,
+      "leftDescriptiveWilson95": [
+        0.33253214360061817,
+        0.5191019109182202
+      ],
+      "identityAWins": 52,
+      "arrayFirstWins": 46,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "chain",
+      "n": 200,
+      "valid": 200,
+      "draws": 148,
+      "decisive": 52,
+      "leftWins": 30,
+      "rightWins": 22,
+      "leftWinRate": 0.5769230769230769,
+      "leftDescriptiveWilson95": [
+        0.44194325373903387,
+        0.7013194791649878
+      ],
+      "identityAWins": 26,
+      "arrayFirstWins": 22,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "symbiote",
+      "n": 200,
+      "valid": 200,
+      "draws": 26,
+      "decisive": 174,
+      "leftWins": 102,
+      "rightWins": 72,
+      "leftWinRate": 0.5862068965517241,
+      "leftDescriptiveWilson95": [
+        0.5119358243859511,
+        0.656753750018896
+      ],
+      "identityAWins": 87,
+      "arrayFirstWins": 96,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 0,
+      "idMismatchExamples": []
+    },
+    {
+      "version": "before",
+      "profile": "gulper",
+      "n": 200,
+      "valid": 200,
+      "draws": 58,
+      "decisive": 142,
+      "leftWins": 56,
+      "rightWins": 86,
+      "leftWinRate": 0.39436619718309857,
+      "leftDescriptiveWilson95": [
+        0.3177834929578365,
+        0.4765136826012494
+      ],
+      "identityAWins": 71,
+      "arrayFirstWins": 76,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 198,
+      "idCollisionEqual": 200,
+      "idMismatchCount": 2,
+      "idMismatchExamples": [
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 108
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 108
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "ALL",
+      "n": 2400,
+      "valid": 2400,
+      "draws": 562,
+      "decisive": 1838,
+      "leftWins": 918,
+      "rightWins": 920,
+      "leftWinRate": 0.499455930359086,
+      "leftDescriptiveWilson95": [
+        0.4766225540572395,
+        0.5222915761517305
+      ],
+      "identityAWins": 919,
+      "arrayFirstWins": 898,
+      "idOutcomeEqual": 2400,
+      "idEventEqual": 2392,
+      "idCollisionEqual": 2400,
+      "idMismatchCount": 8,
+      "idMismatchExamples": [
+        {
+          "seed": 729720,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 729720,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 108
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 108
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-02T14:50:51.450Z"
+}

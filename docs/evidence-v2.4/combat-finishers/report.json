@@ -1,0 +1,1718 @@
+{
+  "startedAt": "2026-12-03T08:36:00.583Z",
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "scope": "Six Lv20 finishers from actual shared-engine events. Paired finisher off/on retain the same domain and use the same disclosed legal prior states, positions and resources; only finisher permission differs. Warning/resolve snapshots are captured at the same authoritative tick, with no forced successful hits, damage or maxHP changes. This is not a natural activation-rate or human usability study.",
+  "cases": [
+    {
+      "id": "portal",
+      "owner": "demo",
+      "level": 20,
+      "initial": [
+        {
+          "classId": "portal",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 60,
+          "y": 100,
+          "angle": 0.9455437748135446,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 275,
+          "y": 100,
+          "angle": 1.528802122253431,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "initialObjects": [],
+      "setup": [
+        "합법 Lv.20 두 공, 평상시 HP/공격 계수 유지",
+        "영역 마지막90tick을 명시적으로 준비; 자연발동 증거 아님",
+        "이동속도0과 상대 주기 공격 지연으로 고정 예고의 기하를 분리 측정",
+        "상대는 오른쪽 실제 벽에 배치; 일반 포털 예고와 순간이동, 직접타 및 벽 반동이 실제 실행됨"
+      ],
+      "selected": {
+        "warning": {
+          "index": 13,
+          "tick": 31
+        },
+        "resolve": {
+          "index": 37,
+          "tick": 55
+        }
+      },
+      "domainHits": [
+        {
+          "tick": 31,
+          "kind": "portalstrike",
+          "damage": 20.5,
+          "domainId": "domain-portal",
+          "rootAttackId": "arena:demo:31:portalstrike"
+        },
+        {
+          "tick": 55,
+          "kind": "mythic-exit-cross",
+          "damage": 4.7,
+          "domainId": "domain-portal",
+          "rootAttackId": "arena:demo:domain"
+        },
+        {
+          "tick": 62,
+          "kind": "domain-portal",
+          "damage": 7.4,
+          "domainId": "domain-portal",
+          "rootAttackId": "arena:demo:domain:environment:1"
+        }
+      ],
+      "finisherPositiveHits": [
+        {
+          "tick": 55,
+          "kind": "mythic-exit-cross",
+          "damage": 4.7,
+          "domainId": "domain-portal",
+          "rootAttackId": "arena:demo:domain"
+        }
+      ],
+      "finalEvents": [
+        {
+          "seq": 4,
+          "matchId": "arena",
+          "eventId": "arena:4",
+          "rootAttackId": "arena:demo:domain",
+          "tick": 31,
+          "type": "domain-action",
+          "kind": "domain-portal",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 238,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "neutral",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-portal",
+          "awakeningId": "mythic-portal",
+          "shape": "line",
+          "r": 5,
+          "segments": [
+            {
+              "x": 206,
+              "y": 100,
+              "x2": 270,
+              "y2": 100,
+              "r": 5
+            },
+            {
+              "x": 238,
+              "y": 68,
+              "x2": 238,
+              "y2": 132,
+              "r": 5
+            }
+          ],
+          "action": "warning",
+          "duration": 24,
+          "finisherKind": "mythic-exit-cross"
+        },
+        {
+          "seq": 12,
+          "matchId": "arena",
+          "eventId": "arena:12",
+          "rootAttackId": "arena:demo:domain",
+          "tick": 55,
+          "type": "domain-action",
+          "kind": "domain-hazard",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 238,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "neutral",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-portal",
+          "awakeningId": "mythic-portal",
+          "shape": "line",
+          "r": 5,
+          "segments": [
+            {
+              "x": 206,
+              "y": 100,
+              "x2": 270,
+              "y2": 100,
+              "r": 5
+            },
+            {
+              "x": 238,
+              "y": 68,
+              "x2": 238,
+              "y2": 132,
+              "r": 5
+            }
+          ],
+          "domain": true,
+          "field": true,
+          "finisherKind": "mythic-exit-cross",
+          "born": 31,
+          "readyAt": 55,
+          "expires": 56,
+          "warning": false,
+          "power": 0.24,
+          "push": 50,
+          "maxTargets": 2,
+          "id": "o1",
+          "action": "resolve",
+          "affected": 1,
+          "duration": 12
+        }
+      ],
+      "file": "portal-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "warning",
+          "mode": "off",
+          "tick": 31,
+          "hp": [
+            323.4,
+            302.9
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "domain-hazard",
+              "shape": "line",
+              "x": 238,
+              "y": 100,
+              "x2": 290,
+              "y2": 100,
+              "r": 5,
+              "warning": true,
+              "segments": [
+                {
+                  "x": 60,
+                  "y": 82,
+                  "x2": 60,
+                  "y2": 118,
+                  "r": 5
+                },
+                {
+                  "x": 198,
+                  "y": 100,
+                  "x2": 278,
+                  "y2": 100,
+                  "r": 8
+                }
+              ],
+              "domainId": "domain-portal"
+            }
+          ]
+        },
+        {
+          "phase": "warning",
+          "mode": "on",
+          "tick": 31,
+          "hp": [
+            323.4,
+            302.9
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "domain-hazard",
+              "shape": "line",
+              "x": 238,
+              "y": 100,
+              "r": 5,
+              "warning": true,
+              "segments": [
+                {
+                  "x": 206,
+                  "y": 100,
+                  "x2": 270,
+                  "y2": 100,
+                  "r": 5
+                },
+                {
+                  "x": 238,
+                  "y": 68,
+                  "x2": 238,
+                  "y2": 132,
+                  "r": 5
+                }
+              ],
+              "domainId": "domain-portal"
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "off",
+          "tick": 55,
+          "hp": [
+            307.4,
+            286.8
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "domain-hazard",
+              "shape": "line",
+              "x": 238,
+              "y": 100,
+              "x2": 290,
+              "y2": 100,
+              "r": 5,
+              "warning": true,
+              "segments": [
+                {
+                  "x": 60,
+                  "y": 82,
+                  "x2": 60,
+                  "y2": 118,
+                  "r": 5
+                },
+                {
+                  "x": 198,
+                  "y": 100,
+                  "x2": 278,
+                  "y2": 100,
+                  "r": 8
+                }
+              ],
+              "domainId": "domain-portal"
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "on",
+          "tick": 55,
+          "hp": [
+            307.4,
+            282.1
+          ],
+          "objects": [
+            {
+              "id": "o2",
+              "kind": "domain-hazard",
+              "shape": "line",
+              "x": 238,
+              "y": 100,
+              "x2": 290,
+              "y2": 100,
+              "r": 5,
+              "warning": true,
+              "segments": [
+                {
+                  "x": 60,
+                  "y": 82,
+                  "x2": 60,
+                  "y2": 118,
+                  "r": 5
+                },
+                {
+                  "x": 198,
+                  "y": 100,
+                  "x2": 278,
+                  "y2": 100,
+                  "r": 8
+                }
+              ],
+              "domainId": "domain-portal"
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "warning",
+          "tick": 31,
+          "onSha256": "4e88070481e82d023d37fff35c55bbb4e7744448c4ff0e239a58e0a97a6c4408",
+          "offSha256": "fb1e53f6294a49b071a2190fea55febb5364c1b7ddffb66cd8949eb76398f371"
+        },
+        {
+          "phase": "resolve",
+          "tick": 55,
+          "onSha256": "4d052a89a03d8f047db02cd77e94c6037608d9bd6c701415be84aa04cf16b251",
+          "offSha256": "64e1c8788aa34736695bb466c0b8f938498a4dd9a414d0ba3c752ca1330e29cb"
+        }
+      ]
+    },
+    {
+      "id": "seed",
+      "owner": "demo",
+      "level": 20,
+      "initial": [
+        {
+          "classId": "seed",
+          "level": 19,
+          "hp": 307.71999999999997,
+          "maxHp": 307.71999999999997,
+          "x": 60,
+          "y": 100,
+          "angle": 0.9455437748135446,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 145,
+          "y": 100,
+          "angle": 1.528802122253431,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "initialObjects": [
+        {
+          "id": "prior-seed-0",
+          "kind": "seed",
+          "x": 110,
+          "y": 100,
+          "rootAttackId": "prior-seed-root-0",
+          "born": -32,
+          "expires": 178
+        },
+        {
+          "id": "prior-seed-1",
+          "kind": "seed",
+          "x": 200,
+          "y": 100,
+          "rootAttackId": "prior-seed-root-1",
+          "born": -22,
+          "expires": 188
+        }
+      ],
+      "setup": [
+        "합법 Lv.20 두 공, 평상시 HP/공격 계수 유지",
+        "영역 마지막90tick을 명시적으로 준비; 자연발동 증거 아님",
+        "이동속도0과 상대 주기 공격 지연으로 고정 예고의 기하를 분리 측정",
+        "평범한 기존 씨앗2개: 가장 오래된 씨앗x110, 더 최근 씨앗x200; 상대x145는 기존 발동거리27 밖/종결 발아범위44.8 안"
+      ],
+      "selected": {
+        "warning": {
+          "index": 1,
+          "tick": 19
+        },
+        "resolve": {
+          "index": 25,
+          "tick": 43
+        }
+      },
+      "domainHits": [
+        {
+          "tick": 43,
+          "kind": "bloom",
+          "damage": 16.9,
+          "domainId": "domain-seed",
+          "rootAttackId": "arena:demo:domain"
+        }
+      ],
+      "finisherPositiveHits": [
+        {
+          "tick": 43,
+          "kind": "bloom",
+          "damage": 16.9,
+          "domainId": "domain-seed",
+          "rootAttackId": "arena:demo:domain"
+        }
+      ],
+      "finalEvents": [
+        {
+          "seq": 2,
+          "matchId": "arena",
+          "eventId": "arena:2",
+          "rootAttackId": "arena:demo:domain",
+          "tick": 19,
+          "type": "domain-action",
+          "kind": "domain-seed",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 110,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "nature",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-seed",
+          "awakeningId": "mythic-seed",
+          "r": 44.800000000000004,
+          "readyAt": 43,
+          "root": "arena:demo:domain",
+          "shape": "circle",
+          "action": "warning",
+          "duration": 24,
+          "reusedObjectId": "prior-seed-0"
+        },
+        {
+          "seq": 4,
+          "matchId": "arena",
+          "eventId": "arena:4",
+          "rootAttackId": "arena:demo:domain",
+          "tick": 43,
+          "type": "domain-action",
+          "kind": "domain-seed",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 110,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "nature",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-seed",
+          "awakeningId": "mythic-seed",
+          "r": 44.800000000000004,
+          "readyAt": 43,
+          "root": "arena:demo:domain",
+          "shape": "circle",
+          "action": "resolve",
+          "duration": 12,
+          "reusedObjectId": "prior-seed-0"
+        }
+      ],
+      "file": "seed-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "warning",
+          "mode": "off",
+          "tick": 19,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "prior-seed-0",
+              "kind": "seed",
+              "x": 110,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            },
+            {
+              "id": "prior-seed-1",
+              "kind": "seed",
+              "x": 200,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            },
+            {
+              "id": "o1",
+              "kind": "seed",
+              "x": 60,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "warning",
+          "mode": "on",
+          "tick": 19,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "prior-seed-0",
+              "kind": "seed",
+              "x": 110,
+              "y": 100,
+              "r": 27,
+              "warning": false,
+              "domainSeedFinisher": {
+                "x": 110,
+                "y": 100,
+                "r": 44.800000000000004,
+                "readyAt": 43,
+                "root": "arena:demo:domain",
+                "domainId": "domain-seed"
+              }
+            },
+            {
+              "id": "prior-seed-1",
+              "kind": "seed",
+              "x": 200,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "off",
+          "tick": 43,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "prior-seed-0",
+              "kind": "seed",
+              "x": 110,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            },
+            {
+              "id": "prior-seed-1",
+              "kind": "seed",
+              "x": 200,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            },
+            {
+              "id": "o1",
+              "kind": "seed",
+              "x": 60,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "on",
+          "tick": 43,
+          "hp": [
+            307.7,
+            306.5
+          ],
+          "objects": [
+            {
+              "id": "prior-seed-1",
+              "kind": "seed",
+              "x": 200,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "warning",
+          "tick": 19,
+          "onSha256": "eb4d00d1b19dd4024718f953035ac93659d8ba37d6d92b817fab9bf782b067e3",
+          "offSha256": "f1ed25cd3c042aba39ebf86fb9a81ea4931a61f29981fee592c836aa638acb65"
+        },
+        {
+          "phase": "resolve",
+          "tick": 43,
+          "onSha256": "643bd10d4ab9747ae2ca137af76db6f92ae9687b17de2620006972f660f4c9b7",
+          "offSha256": "51baa30ec70c21e1f789c4e0524d2a83dbcec2542b360e553d6c74962a8a2a79"
+        }
+      ]
+    },
+    {
+      "id": "rewind",
+      "owner": "demo",
+      "level": 20,
+      "initial": [
+        {
+          "classId": "rewind",
+          "level": 19,
+          "hp": 215.40399999999997,
+          "maxHp": 307.71999999999997,
+          "x": 60,
+          "y": 100,
+          "angle": 0.9455437748135446,
+          "vx": 0,
+          "vy": 0
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 145,
+          "y": 100,
+          "angle": 1.528802122253431,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "initialObjects": [],
+      "setup": [
+        "합법 Lv.20 두 공, 평상시 HP/공격 계수 유지",
+        "영역 마지막90tick을 명시적으로 준비; 자연발동 증거 아님",
+        "이동속도0과 상대 주기 공격 지연으로 고정 예고의 기하를 분리 측정",
+        "이미30% HP를 잃은 공과 과거 x100/y100 정상HP 기록4개; 원래 한 번 되감기와 회복 조건만 준비"
+      ],
+      "selected": {
+        "warning": {
+          "index": 1,
+          "tick": 19
+        },
+        "resolve": {
+          "index": 25,
+          "tick": 43
+        }
+      },
+      "domainHits": [
+        {
+          "tick": 43,
+          "kind": "mythic-rewind-echo",
+          "damage": 6.4,
+          "domainId": "domain-rewind",
+          "rootAttackId": "arena:demo:domain"
+        },
+        {
+          "tick": 50,
+          "kind": "domain-history",
+          "damage": 7.6,
+          "domainId": "domain-rewind",
+          "rootAttackId": "arena:demo:domain:environment:1"
+        }
+      ],
+      "finisherPositiveHits": [
+        {
+          "tick": 43,
+          "kind": "mythic-rewind-echo",
+          "damage": 6.4,
+          "domainId": "domain-rewind",
+          "rootAttackId": "arena:demo:domain"
+        }
+      ],
+      "finalEvents": [
+        {
+          "seq": 4,
+          "matchId": "arena",
+          "eventId": "arena:4",
+          "rootAttackId": "arena:demo:domain",
+          "tick": 19,
+          "type": "domain-action",
+          "kind": "domain-rewind",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 100,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "neutral",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-rewind",
+          "awakeningId": "mythic-rewind",
+          "shape": "ring",
+          "r": 51,
+          "innerR": 25,
+          "action": "warning",
+          "duration": 24,
+          "finisherKind": "mythic-rewind-echo"
+        },
+        {
+          "seq": 6,
+          "matchId": "arena",
+          "eventId": "arena:6",
+          "rootAttackId": "arena:demo:domain",
+          "tick": 43,
+          "type": "domain-action",
+          "kind": "domain-hazard",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 100,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "neutral",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-rewind",
+          "awakeningId": "mythic-rewind",
+          "shape": "ring",
+          "r": 51,
+          "innerR": 25,
+          "domain": true,
+          "field": true,
+          "finisherKind": "mythic-rewind-echo",
+          "born": 19,
+          "readyAt": 43,
+          "expires": 44,
+          "warning": false,
+          "power": 0.32,
+          "push": 0,
+          "maxTargets": 2,
+          "id": "o1",
+          "action": "resolve",
+          "affected": 1,
+          "duration": 12
+        }
+      ],
+      "file": "rewind-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "warning",
+          "mode": "off",
+          "tick": 19,
+          "hp": [
+            252.3,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "domain-hazard",
+              "shape": "ring",
+              "x": 100,
+              "y": 100,
+              "x2": 62.265376856075875,
+              "y2": 104.4831034101419,
+              "r": 43,
+              "warning": true,
+              "domainId": "domain-rewind"
+            }
+          ]
+        },
+        {
+          "phase": "warning",
+          "mode": "on",
+          "tick": 19,
+          "hp": [
+            252.3,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "domain-hazard",
+              "shape": "ring",
+              "x": 100,
+              "y": 100,
+              "r": 51,
+              "warning": true,
+              "domainId": "domain-rewind"
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "off",
+          "tick": 43,
+          "hp": [
+            252.3,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "domain-hazard",
+              "shape": "ring",
+              "x": 100,
+              "y": 100,
+              "x2": 62.265376856075875,
+              "y2": 104.4831034101419,
+              "r": 43,
+              "warning": true,
+              "domainId": "domain-rewind"
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "on",
+          "tick": 43,
+          "hp": [
+            252.3,
+            317.1
+          ],
+          "objects": [
+            {
+              "id": "o2",
+              "kind": "domain-hazard",
+              "shape": "ring",
+              "x": 100,
+              "y": 100,
+              "x2": 138,
+              "y2": 100,
+              "r": 43,
+              "warning": true,
+              "domainId": "domain-rewind"
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "warning",
+          "tick": 19,
+          "onSha256": "30d248b9d52e2fbd1a486e8542784a52be17ab57ec2623fb505bffe455ffd001",
+          "offSha256": "bfeeca97d80bafdd644130cb4a7a3e34041cd9b44115f020eb2915dbf309fec2"
+        },
+        {
+          "phase": "resolve",
+          "tick": 43,
+          "onSha256": "d14d676702283445acb80ea9eaffc875953025cac2e7dd0548512a641a861179",
+          "offSha256": "a71d2ca7ff280aafbe22f3555266f85c7227bb0317d1d7946dcfe3ab619483b0"
+        }
+      ]
+    },
+    {
+      "id": "bubble_crafter",
+      "owner": "demo",
+      "level": 20,
+      "initial": [
+        {
+          "classId": "bubble_crafter",
+          "level": 19,
+          "hp": 307.71999999999997,
+          "maxHp": 307.71999999999997,
+          "x": 54.958333333333336,
+          "y": 100,
+          "angle": 0.670547007970564,
+          "vx": 0,
+          "vy": 0,
+          "resource": 0,
+          "stage": 0,
+          "next": 1000000
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 155,
+          "y": 100,
+          "angle": 3.647121373353226,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "initialObjects": [
+        {
+          "id": "o1",
+          "kind": "hero-bubble",
+          "x": 100,
+          "y": 100,
+          "rootAttackId": "arena:demo:hero:1",
+          "born": 1,
+          "expires": 109,
+          "hp": 24.6176
+        }
+      ],
+      "setup": [
+        "합법 Lv.20 두 공과 정상 HP/공격 계수. 상대 주기 공격과 자연 이동만 중지",
+        "첫2tick은 실제 객체/부품 생성 스케줄러를 실행",
+        "영역 마지막90tick을 준비한 종결 진단; 자연발동/수업 빈도 증거 아님",
+        "이미 생성된 정상 HP/수명의 거품 하나를 x100에 배치. 상대x155는 기존 팝 밖/큰 팝 안. 새 거품이나 HP 보충 없음"
+      ],
+      "selected": {
+        "warning": {
+          "index": 1,
+          "tick": 21
+        },
+        "resolve": {
+          "index": 19,
+          "tick": 39
+        }
+      },
+      "domainHits": [
+        {
+          "tick": 39,
+          "kind": "hero-bubble",
+          "damage": 24.9,
+          "domainId": "domain-bubble_crafter",
+          "rootAttackId": "arena:demo:hero:1"
+        }
+      ],
+      "finisherPositiveHits": [
+        {
+          "tick": 39,
+          "kind": "hero-bubble",
+          "damage": 24.9,
+          "domainId": "domain-bubble_crafter",
+          "rootAttackId": "arena:demo:hero:1"
+        }
+      ],
+      "finalEvents": [
+        {
+          "seq": 4,
+          "matchId": "arena",
+          "eventId": "arena:4",
+          "rootAttackId": "arena:demo:hero:1",
+          "tick": 21,
+          "type": "domain-finisher-warning",
+          "kind": "bubble-pop",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 100,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "water",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-bubble_crafter",
+          "awakeningId": "mythic-bubble_crafter",
+          "objectId": "o1",
+          "r": 51,
+          "duration": 18
+        },
+        {
+          "seq": 6,
+          "matchId": "arena",
+          "eventId": "arena:6",
+          "rootAttackId": "arena:demo:hero:1",
+          "tick": 39,
+          "type": "domain-finisher-resolve",
+          "kind": "bubble-pop",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 100,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "water",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-bubble_crafter",
+          "awakeningId": "mythic-bubble_crafter",
+          "objectId": "o1",
+          "r": 51
+        }
+      ],
+      "file": "bubble_crafter-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "warning",
+          "mode": "off",
+          "tick": 21,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "hero-bubble",
+              "x": 100.3,
+              "y": 100.1,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "warning",
+          "mode": "on",
+          "tick": 21,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "hero-bubble",
+              "phase": "pop-warning",
+              "x": 100,
+              "y": 100,
+              "r": 27,
+              "warning": true,
+              "segments": [
+                {
+                  "x": 100,
+                  "y": 100,
+                  "x2": 100,
+                  "y2": 100,
+                  "r": 51
+                }
+              ],
+              "domainId": "domain-bubble_crafter"
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "off",
+          "tick": 39,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "hero-bubble",
+              "x": 105.9,
+              "y": 101.4,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "on",
+          "tick": 39,
+          "hp": [
+            307.7,
+            298.6
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "hero-bubble",
+              "x": 100,
+              "y": 100,
+              "r": 27,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "warning",
+          "tick": 21,
+          "onSha256": "03c9f51b5065f5353c301e9f4363519c01a09dacc0ca4004de2feec4c50e9cde",
+          "offSha256": "7e0dd5941c9c519871da9b59005ca873072341aab42d008df4a7d5398461e892"
+        },
+        {
+          "phase": "resolve",
+          "tick": 39,
+          "onSha256": "83b9d765dd605960e1c26899ce026f6fac90961a6ee698f7998970922bea6f2b",
+          "offSha256": "dc798376711f0277a71766ce3aa0616ddc5c2ee02e8d677d61a0bd7aa18ae29f"
+        }
+      ]
+    },
+    {
+      "id": "thread_puppet",
+      "owner": "demo",
+      "level": 20,
+      "initial": [
+        {
+          "classId": "thread_puppet",
+          "level": 19,
+          "hp": 307.71999999999997,
+          "maxHp": 307.71999999999997,
+          "x": 60,
+          "y": 100,
+          "angle": 0.670547007970564,
+          "vx": 0,
+          "vy": 0,
+          "resource": 0,
+          "stage": 0,
+          "next": 1000000
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 98,
+          "y": 100,
+          "angle": 3.647121373353226,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "initialObjects": [
+        {
+          "id": "o1",
+          "kind": "hero-puppet",
+          "x": 82,
+          "y": 100,
+          "rootAttackId": "arena:demo:hero:1",
+          "born": 2,
+          "expires": 422,
+          "hp": 36.926399999999994
+        }
+      ],
+      "setup": [
+        "합법 Lv.20 두 공과 정상 HP/공격 계수. 상대 주기 공격과 자연 이동만 중지",
+        "첫2tick은 실제 객체/부품 생성 스케줄러를 실행",
+        "영역 마지막90tick을 준비한 종결 진단; 자연발동/수업 빈도 증거 아님",
+        "실제 생성된 인형 하나가 온전한 실로 귀환 중인 위치x82. HP/수명 보존, 과거 적중은 주입하지 않음. 교차점x98에 표적"
+      ],
+      "selected": {
+        "warning": {
+          "index": 1,
+          "tick": 21
+        },
+        "resolve": {
+          "index": 52,
+          "tick": 72
+        }
+      },
+      "domainHits": [
+        {
+          "tick": 43,
+          "kind": "hero-puppet",
+          "damage": 29.8,
+          "domainId": "domain-thread_puppet",
+          "rootAttackId": "arena:demo:hero:1:domain-cross"
+        }
+      ],
+      "finisherPositiveHits": [
+        {
+          "tick": 43,
+          "kind": "hero-puppet",
+          "damage": 29.8,
+          "domainId": "domain-thread_puppet",
+          "rootAttackId": "arena:demo:hero:1:domain-cross"
+        }
+      ],
+      "finalEvents": [
+        {
+          "seq": 5,
+          "matchId": "arena",
+          "eventId": "arena:5",
+          "rootAttackId": "arena:demo:hero:1:domain-cross",
+          "tick": 21,
+          "type": "domain-finisher-warning",
+          "kind": "puppet-cross",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 60,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "neutral",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-thread_puppet",
+          "awakeningId": "mythic-thread_puppet",
+          "objectId": "o1",
+          "segments": [
+            {
+              "x": 80,
+              "y": 82,
+              "x2": 116,
+              "y2": 118,
+              "r": 10
+            },
+            {
+              "x": 80,
+              "y": 118,
+              "x2": 116,
+              "y2": 82,
+              "r": 10
+            }
+          ],
+          "duration": 18
+        },
+        {
+          "seq": 7,
+          "matchId": "arena",
+          "eventId": "arena:7",
+          "rootAttackId": "arena:demo:hero:1:domain-cross",
+          "tick": 72,
+          "type": "domain-finisher-resolve",
+          "kind": "puppet-cross",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 60,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "neutral",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-thread_puppet",
+          "awakeningId": "mythic-thread_puppet",
+          "objectId": "o1",
+          "hitTargets": 1
+        }
+      ],
+      "file": "thread_puppet-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "warning",
+          "mode": "off",
+          "tick": 21,
+          "hp": [
+            307.7,
+            313.5
+          ],
+          "objects": [
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-puppet-thread",
+              "x": 60,
+              "y": 100,
+              "x2": 82,
+              "y2": 100,
+              "r": 2,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "warning",
+          "mode": "on",
+          "tick": 21,
+          "hp": [
+            307.7,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "hero-puppet",
+              "phase": "cross-warning",
+              "x": 79,
+              "y": 100,
+              "r": 10,
+              "warning": true,
+              "segments": [
+                {
+                  "x": 80,
+                  "y": 82,
+                  "x2": 116,
+                  "y2": 118,
+                  "r": 10
+                },
+                {
+                  "x": 80,
+                  "y": 118,
+                  "x2": 116,
+                  "y2": 82,
+                  "r": 10
+                }
+              ],
+              "domainId": "domain-thread_puppet"
+            },
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-puppet-thread",
+              "x": 60,
+              "y": 100,
+              "x2": 82,
+              "y2": 100,
+              "r": 2,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "off",
+          "tick": 72,
+          "hp": [
+            307.7,
+            305.9
+          ],
+          "objects": [
+            {
+              "id": "o3",
+              "kind": "hero-puppet",
+              "phase": "out",
+              "x": 87,
+              "y": 100,
+              "r": 10,
+              "warning": false
+            },
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-puppet-thread",
+              "x": 60,
+              "y": 100,
+              "x2": 84,
+              "y2": 100,
+              "r": 2,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "on",
+          "tick": 72,
+          "hp": [
+            307.7,
+            293.6
+          ],
+          "objects": [
+            {
+              "id": "o1",
+              "kind": "hero-puppet",
+              "phase": "out",
+              "x": 116,
+              "y": 82,
+              "r": 10,
+              "warning": false
+            },
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-puppet-thread",
+              "x": 60,
+              "y": 100,
+              "x2": 115.35533905932738,
+              "y2": 82.64466094067262,
+              "r": 2,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "warning",
+          "tick": 21,
+          "onSha256": "1f984cc5ad20bfba83fd458e8c8222527f6236527e85452218fc046be936265f",
+          "offSha256": "62d94b14003b67c223eeb0ff292442f43b6e6abd1164bfbe75a539b3249ec65a"
+        },
+        {
+          "phase": "resolve",
+          "tick": 72,
+          "onSha256": "11df8d10ab1fbaa2169afc9df0a1678f8cb6bdae7e83477f521df46bad48237b",
+          "offSha256": "a145e5b147644a42e5c280d5afd2605cd213262e04aaacc104ebcd7fd1552bbb"
+        }
+      ]
+    },
+    {
+      "id": "ember_pact",
+      "owner": "demo",
+      "level": 20,
+      "initial": [
+        {
+          "classId": "ember_pact",
+          "level": 19,
+          "hp": 92.31599999999999,
+          "maxHp": 307.71999999999997,
+          "x": 60,
+          "y": 100,
+          "angle": 0.670547007970564,
+          "vx": 0,
+          "vy": 0,
+          "resource": 0,
+          "stage": 0,
+          "next": 1000000
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "hp": 323.42,
+          "maxHp": 323.42,
+          "x": 120,
+          "y": 100,
+          "angle": 3.647121373353226,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "initialObjects": [],
+      "setup": [
+        "합법 Lv.20 두 공과 정상 HP/공격 계수. 상대 주기 공격과 자연 이동만 중지",
+        "첫2tick은 실제 객체/부품 생성 스케줄러를 실행",
+        "영역 마지막90tick을 준비한 종결 진단; 자연발동/수업 빈도 증거 아님",
+        "기존 계약 자해 비용 기록은 첫2tick의 실제 값 보존. 이전 적대 피해로 남은 HP30% 상태와 x120 표적. 추가 자해/회복/가짜 적중 없음"
+      ],
+      "selected": {
+        "warning": {
+          "index": 1,
+          "tick": 21
+        },
+        "resolve": {
+          "index": 19,
+          "tick": 39
+        }
+      },
+      "domainHits": [
+        {
+          "tick": 39,
+          "kind": "ember-pact-release",
+          "damage": 25.9,
+          "domainId": "domain-ember_pact",
+          "rootAttackId": "arena:demo:domain:pact-release"
+        }
+      ],
+      "finisherPositiveHits": [
+        {
+          "tick": 39,
+          "kind": "ember-pact-release",
+          "damage": 25.9,
+          "domainId": "domain-ember_pact",
+          "rootAttackId": "arena:demo:domain:pact-release"
+        }
+      ],
+      "finalEvents": [
+        {
+          "seq": 5,
+          "matchId": "arena",
+          "eventId": "arena:5",
+          "rootAttackId": "arena:demo:domain:pact-release",
+          "tick": 21,
+          "type": "domain-finisher-warning",
+          "kind": "pact-release",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 60,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "fire",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-ember_pact",
+          "awakeningId": "mythic-ember_pact",
+          "angle": 0,
+          "r": 55,
+          "halfAngle": 0.55,
+          "at": 39,
+          "root": "arena:demo:domain:pact-release",
+          "duration": 18
+        },
+        {
+          "seq": 7,
+          "matchId": "arena",
+          "eventId": "arena:7",
+          "rootAttackId": "arena:demo:domain:pact-release",
+          "tick": 39,
+          "type": "domain-finisher-resolve",
+          "kind": "pact-release",
+          "sourceId": "demo",
+          "targetId": null,
+          "source": "demo",
+          "target": null,
+          "x": 60,
+          "y": 100,
+          "damage": 0,
+          "blocked": 0,
+          "impulse": 0,
+          "element": "fire",
+          "reasonTags": [],
+          "procDepth": 0,
+          "domainId": "domain-ember_pact",
+          "awakeningId": "mythic-ember_pact",
+          "r": 55,
+          "angle": 0
+        }
+      ],
+      "file": "ember_pact-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "warning",
+          "mode": "off",
+          "tick": 21,
+          "hp": [
+            92.3,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 87.9,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "id": "demo/hero-proxy-1",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 112.1,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "warning",
+          "mode": "on",
+          "tick": 21,
+          "hp": [
+            92.3,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 87.9,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "id": "demo/hero-proxy-1",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 112.1,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "id": "demo/pact-release",
+              "kind": "hero-pact-release",
+              "shape": "sector",
+              "x": 60,
+              "y": 100,
+              "r": 55,
+              "warning": true,
+              "domainId": "domain-ember_pact"
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "off",
+          "tick": 39,
+          "hp": [
+            92.3,
+            323.4
+          ],
+          "objects": [
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 87.9,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "id": "demo/hero-proxy-1",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 112.1,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "resolve",
+          "mode": "on",
+          "tick": 39,
+          "hp": [
+            92.3,
+            297.6
+          ],
+          "objects": [
+            {
+              "id": "demo/hero-proxy-0",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 87.9,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "id": "demo/hero-proxy-1",
+              "kind": "hero-horn",
+              "x": 88.6,
+              "y": 112.1,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "warning",
+          "tick": 21,
+          "onSha256": "6c4f71945c8745ec3c4272519b2a5bac4d478202affa4f14181bb5e888049130",
+          "offSha256": "c68d308f9ea398ce60eff8140e30c49b2778c17ecf5cba4d115cb7b528004bf1"
+        },
+        {
+          "phase": "resolve",
+          "tick": 39,
+          "onSha256": "97ce1b3db82b023bd3ca61b55965f28fcc20e2f8ad4b5a0ef869c1de18320596",
+          "offSha256": "8a2e146ffb37d1e4fc7fad51e2aed84022ee042a91b51e89bfc71155a2fd2b70"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "servedSource": [
+    {
+      "file": "arena.js",
+      "sha256": "28d1a34dab88e7f4b1a0636e93944843306c9a38cfedbeccdfd2f104a01a7c9b"
+    },
+    {
+      "file": "domain-render.js",
+      "sha256": "8f2f0ae036810c12dc38b82fc0df2d762d857740c040353cebf5ec9c841381c7"
+    },
+    {
+      "file": "hero-render.js",
+      "sha256": "cc501160bb59c30d09160d04e81cc3943410a7282d3f669bfe310a567c411811"
+    }
+  ],
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 183,
+    "sha256": "b79b1a9ef74069d8f78675ef000410cafdc9ecbc1ab4f4b2d537af111e09f91f"
+  },
+  "sourceStable": true,
+  "finishedAt": "2026-12-03T08:36:13.345Z",
+  "status": "PASS"
+}

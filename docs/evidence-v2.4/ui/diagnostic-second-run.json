@@ -1,0 +1,152 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 179,
+    "sha256": "64b35d2d0423a4a2db0571bde63c028cb70a3a4c42f5e48dff773699ac1002aa"
+  },
+  "startedAt": "2026-12-02T14:41:31.017Z",
+  "scope": "Actual local Chromium and WebSocket server; legal advanced builds explicitly assigned fixtures. Browser viewport emulation is not physical-device or human usability evidence.",
+  "checks": [
+    {
+      "name": "compact home, QR entry and separate teacher setup",
+      "status": "PASS",
+      "evidence": {
+        "students": 2,
+        "initialTickets": 10,
+        "homeJoinButtons": 1,
+        "teacherSetupFolded": true,
+        "qrNameOnly": true
+      }
+    },
+    {
+      "name": "question DOM and foreground receipt guards",
+      "status": "PASS",
+      "evidence": {
+        "stableQuestion": true,
+        "guardedReceipt": true,
+        "normalCost": 1
+      }
+    },
+    {
+      "name": "single table quotes, both costs consumed, no ward UI",
+      "status": "PASS",
+      "evidence": {
+        "normalCost": 2,
+        "protectedTotal": 4,
+        "paidOnOutcome": true,
+        "noWardInventory": true
+      }
+    },
+    {
+      "name": "growth and battle slots remain independent through queue and reconnect",
+      "status": "PASS",
+      "evidence": {
+        "grow": 1,
+        "battle": 0,
+        "reconnected": true,
+        "onlyBattleLocked": true
+      }
+    },
+    {
+      "name": "original replay and retry use current identity without replay download",
+      "status": "FAIL",
+      "error": "TypeError: Cannot read properties of undefined (reading '0')\n    at file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:41:284\n    at async check (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:18:50)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.4/tools/classroom-v24-browser.mjs:39:2"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "home-1920x1080.png",
+    "home-1280x720.png",
+    "home-1024x768.png",
+    "home-390x844.png",
+    "home-360x800.png",
+    "home-844x390.png",
+    "host-lobby-1920x1080.png",
+    "host-lobby-1280x720.png",
+    "host-lobby-1024x768.png",
+    "host-lobby-390x844.png",
+    "host-lobby-360x800.png",
+    "host-lobby-844x390.png",
+    "student-lobby-1920x1080.png",
+    "student-lobby-1280x720.png",
+    "student-lobby-1024x768.png",
+    "student-lobby-390x844.png",
+    "student-lobby-360x800.png",
+    "student-lobby-844x390.png",
+    "quiz-1920x1080.png",
+    "quiz-1280x720.png",
+    "quiz-1024x768.png",
+    "quiz-390x844.png",
+    "quiz-360x800.png",
+    "quiz-844x390.png",
+    "forge-lv18-1920x1080.png",
+    "forge-lv18-1280x720.png",
+    "forge-lv18-1024x768.png",
+    "forge-lv18-390x844.png",
+    "forge-lv18-360x800.png",
+    "forge-lv18-844x390.png",
+    "forge-costs-1920x1080.png",
+    "forge-costs-1280x720.png",
+    "forge-costs-1024x768.png",
+    "forge-costs-390x844.png",
+    "forge-costs-360x800.png",
+    "forge-costs-844x390.png",
+    "protected-result-1920x1080.png",
+    "protected-result-1280x720.png",
+    "protected-result-1024x768.png",
+    "protected-result-390x844.png",
+    "protected-result-360x800.png",
+    "protected-result-844x390.png",
+    "battle-selection-1920x1080.png",
+    "battle-selection-1280x720.png",
+    "battle-selection-1024x768.png",
+    "battle-selection-390x844.png",
+    "battle-selection-360x800.png",
+    "battle-selection-844x390.png",
+    "live-1920x1080.png",
+    "live-1280x720.png",
+    "live-1024x768.png",
+    "live-390x844.png",
+    "live-360x800.png",
+    "live-844x390.png",
+    "host-live-1920x1080.png",
+    "host-live-1280x720.png",
+    "host-live-1024x768.png",
+    "host-live-390x844.png",
+    "host-live-360x800.png",
+    "host-live-844x390.png",
+    "result-1920x1080.png",
+    "result-1280x720.png",
+    "result-1024x768.png",
+    "result-390x844.png",
+    "result-360x800.png",
+    "result-844x390.png"
+  ],
+  "notRun": [
+    "physical Safari/Android/iOS",
+    "human observers",
+    "physical audio listening",
+    "browser optical 200% zoom"
+  ],
+  "finishedAt": "2026-12-02T14:42:28.296Z",
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 179,
+    "sha256": "64b35d2d0423a4a2db0571bde63c028cb70a3a4c42f5e48dff773699ac1002aa"
+  },
+  "sourceChangedDuringRun": false
+}

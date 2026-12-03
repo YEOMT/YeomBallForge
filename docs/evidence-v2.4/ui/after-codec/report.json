@@ -1,0 +1,288 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "e29c747287e70fa140261baa374d1719c5f1c00519365d2117a2959c8630ad36"
+  },
+  "startedAt": "2026-12-03T09:44:00.739Z",
+  "scope": "Actual local Chromium and WebSocket server; legal advanced builds explicitly assigned fixtures. Browser viewport emulation is not physical-device or human usability evidence.",
+  "checks": [
+    {
+      "name": "compact home, QR entry and separate teacher setup",
+      "status": "PASS",
+      "evidence": {
+        "students": 2,
+        "initialTickets": 10,
+        "homeJoinButtons": 1,
+        "teacherSetupFolded": true,
+        "qrNameOnly": true
+      }
+    },
+    {
+      "name": "question DOM and foreground receipt guards",
+      "status": "PASS",
+      "evidence": {
+        "stableQuestion": true,
+        "guardedReceipt": true,
+        "normalCost": 1
+      }
+    },
+    {
+      "name": "single table quotes, both costs consumed, no ward UI",
+      "status": "PASS",
+      "evidence": {
+        "normalCost": 2,
+        "protectedTotal": 4,
+        "paidOnOutcome": true,
+        "noWardInventory": true
+      }
+    },
+    {
+      "name": "growth and battle slots remain independent through queue and reconnect",
+      "status": "PASS",
+      "evidence": {
+        "grow": 1,
+        "battle": 0,
+        "reconnected": true,
+        "onlyBattleLocked": true
+      }
+    },
+    {
+      "name": "original replay and retry use current identity without replay download",
+      "status": "PASS",
+      "evidence": {
+        "recordedReplay": true,
+        "directOriginalClip": true,
+        "clipBoundsMatch": true,
+        "retryReplayRequests": 0
+      }
+    },
+    {
+      "name": "codex 78 profiles, Lv18–20 demos and shared-engine domain duel",
+      "status": "PASS",
+      "evidence": {
+        "profiles": 78,
+        "grades": [
+          18,
+          19,
+          20
+        ],
+        "preparedAndNaturalDistinct": true
+      }
+    },
+    {
+      "name": "local practice uses same quotes and separate explicit battle selection",
+      "status": "PASS",
+      "evidence": {
+        "sameQuote": true,
+        "foregroundAckInsidePracticeDialog": true,
+        "battlePicker": true
+      }
+    },
+    {
+      "name": "hidden receipt, pause and advanced milestone remain guarded",
+      "status": "PASS",
+      "evidence": {
+        "hiddenNoAck": true,
+        "otherTabNoAck": true,
+        "pauseNoAck": true,
+        "milestoneMs": 1000,
+        "visibleReceipt": {
+          "at": 1796291089610,
+          "scrollY": 389,
+          "top": 168.40077209472656,
+          "bottom": 668.5836334228516,
+          "visibleRatio": 1
+        }
+      }
+    },
+    {
+      "name": "unconfigured public client opens practice and never fakes QR join",
+      "status": "PASS",
+      "evidence": {
+        "practicePrimary": true,
+        "noFakeJoin": true
+      }
+    },
+    {
+      "name": "classic rumble phases, server quote and private student screen",
+      "status": "PASS",
+      "evidence": {
+        "phases": [
+          "LOBBY",
+          "QUIZ",
+          "FORGE",
+          "LOCKED",
+          "BATTLE"
+        ],
+        "normalQuoteWorks": true,
+        "privatePersonal": true
+      }
+    },
+    {
+      "name": "reset clears battle intent and history cannot silently restore it",
+      "status": "PASS",
+      "evidence": {
+        "resetClearsIntent": true,
+        "noOldBuildRestore": true,
+        "explicitPicker": true
+      }
+    },
+    {
+      "name": "keyboard and 200% equivalent layout",
+      "status": "PASS",
+      "evidence": {
+        "keyboard": true,
+        "equivalentCSSViewport": "640x450 at 1280x900 / 2; actual optical zoom NOT RUN"
+      }
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "home-1920x1080.png",
+    "home-1280x720.png",
+    "home-1024x768.png",
+    "home-390x844.png",
+    "home-360x800.png",
+    "home-844x390.png",
+    "host-lobby-1920x1080.png",
+    "host-lobby-1280x720.png",
+    "host-lobby-1024x768.png",
+    "host-lobby-390x844.png",
+    "host-lobby-360x800.png",
+    "host-lobby-844x390.png",
+    "student-lobby-1920x1080.png",
+    "student-lobby-1280x720.png",
+    "student-lobby-1024x768.png",
+    "student-lobby-390x844.png",
+    "student-lobby-360x800.png",
+    "student-lobby-844x390.png",
+    "quiz-1920x1080.png",
+    "quiz-1280x720.png",
+    "quiz-1024x768.png",
+    "quiz-390x844.png",
+    "quiz-360x800.png",
+    "quiz-844x390.png",
+    "forge-lv18-1920x1080.png",
+    "forge-lv18-1280x720.png",
+    "forge-lv18-1024x768.png",
+    "forge-lv18-390x844.png",
+    "forge-lv18-360x800.png",
+    "forge-lv18-844x390.png",
+    "forge-costs-1920x1080.png",
+    "forge-costs-1280x720.png",
+    "forge-costs-1024x768.png",
+    "forge-costs-390x844.png",
+    "forge-costs-360x800.png",
+    "forge-costs-844x390.png",
+    "protected-result-1920x1080.png",
+    "protected-result-1280x720.png",
+    "protected-result-1024x768.png",
+    "protected-result-390x844.png",
+    "protected-result-360x800.png",
+    "protected-result-844x390.png",
+    "battle-selection-1920x1080.png",
+    "battle-selection-1280x720.png",
+    "battle-selection-1024x768.png",
+    "battle-selection-390x844.png",
+    "battle-selection-360x800.png",
+    "battle-selection-844x390.png",
+    "live-1920x1080.png",
+    "live-1280x720.png",
+    "live-1024x768.png",
+    "live-390x844.png",
+    "live-360x800.png",
+    "live-844x390.png",
+    "host-live-1920x1080.png",
+    "host-live-1280x720.png",
+    "host-live-1024x768.png",
+    "host-live-390x844.png",
+    "host-live-360x800.png",
+    "host-live-844x390.png",
+    "host-live-scrolled-1920x1080.png",
+    "result-1920x1080.png",
+    "result-1280x720.png",
+    "result-1024x768.png",
+    "result-390x844.png",
+    "result-360x800.png",
+    "result-844x390.png",
+    "original-replay-1920x1080.png",
+    "original-replay-1280x720.png",
+    "original-replay-1024x768.png",
+    "original-replay-390x844.png",
+    "original-replay-360x800.png",
+    "original-replay-844x390.png",
+    "codex-1920x1080.png",
+    "codex-1280x720.png",
+    "codex-1024x768.png",
+    "codex-390x844.png",
+    "codex-360x800.png",
+    "codex-844x390.png",
+    "domain-duel-1920x1080.png",
+    "domain-duel-1280x720.png",
+    "domain-duel-1024x768.png",
+    "domain-duel-390x844.png",
+    "domain-duel-360x800.png",
+    "domain-duel-844x390.png",
+    "no-server-qr.png",
+    "classic-forge-1920x1080.png",
+    "classic-forge-1280x720.png",
+    "classic-forge-1024x768.png",
+    "classic-forge-390x844.png",
+    "classic-forge-360x800.png",
+    "classic-forge-844x390.png",
+    "rumble-personal-1920x1080.png",
+    "rumble-personal-1280x720.png",
+    "rumble-personal-1024x768.png",
+    "rumble-personal-390x844.png",
+    "rumble-personal-360x800.png",
+    "rumble-personal-844x390.png",
+    "rumble-host-1920x1080.png",
+    "rumble-host-1280x720.png",
+    "rumble-host-1024x768.png",
+    "rumble-host-390x844.png",
+    "rumble-host-360x800.png",
+    "rumble-host-844x390.png"
+  ],
+  "notRun": [
+    "physical Safari/Android/iOS",
+    "human observers",
+    "physical audio listening",
+    "browser optical 200% zoom"
+  ],
+  "hostScroll": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scrollY": 75,
+    "canvas": {
+      "x": 299,
+      "y": 372.5,
+      "width": 1062,
+      "height": 708
+    },
+    "operatingResumeReachable": true
+  },
+  "finishedAt": "2026-12-03T09:44:59.050Z",
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "e29c747287e70fa140261baa374d1719c5f1c00519365d2117a2959c8630ad36"
+  },
+  "sourceChangedDuringRun": false
+}

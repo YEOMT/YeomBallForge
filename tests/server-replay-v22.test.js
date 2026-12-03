@@ -1,3 +1,4 @@
+import {commandFields} from './commands-v24.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {EventEmitter,once} from 'node:events';
@@ -96,7 +97,7 @@ test('real compressed replay and following forge ACK arrive, parallel replay is 
   assert.ok(bytes>1024*1024&&bytes<RANKING_RULES.maxRecordBytes,'bounded archive fixture spans the old stale threshold: '+bytes);
   t.diagnostic('Archive fixture: '+bytes+' bytes; compressed replay delivery and subsequent forge ACK verified.');
   ranking.records.set(record.matchId,{bytes:deflateSync(text),summary:record.summary});member.recentMatches=[record.matchId];
-  const forge=await student.send('enhance');await new Promise(resolve=>setTimeout(resolve,310));
+  const forge=await student.send('enhance',commandFields(student,'enhance'));await new Promise(resolve=>setTimeout(resolve,620));
   let inflated=0,finishReplay;
   const originalReplay=ranking.replay.bind(ranking);ranking.replay=(...args)=>{inflated++;return originalReplay(...args);};
   const socket=member.socket,send=socket.send.bind(socket);

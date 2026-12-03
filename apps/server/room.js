@@ -1,6 +1,6 @@
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS } from '../../packages/protocol/index.js';
-import { tierOf, ECONOMY_VERSION } from '../../packages/content/economy.js';
+import { tierOf, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
 import { createCompetition, stepCompetition, competitionSnapshot, arenaSnapshot } from '../../packages/sim/index.js';
 import { initialBuild, fundBuild, lockBuild, buildReady } from './forge.js';
 import { forgeAction, FORGE_COMMANDS, publicBuild } from './forge-actions.js';
@@ -17,7 +17,7 @@ const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
 export function member(role, name) {
   return { id: randomBytes(9).toString('base64url'), token: randomBytes(32).toString('base64url'), epoch: 0, socket: null, role, name,
-    waiting: false, build: initialBuild(), questions: [], correct: 0, answered: 0,
+    waiting: false, build: {...initialBuild(),instanceId:randomUUID(),slotId:0}, questions: [], correct: 0, answered: 0,
     lastAnswer: null, seen: new Map(), focus: null, lastCheer: 0 };
 }
 export class Room {
@@ -29,6 +29,7 @@ export class Room {
     this.phaseRevision = 0;
     this.phase = 'LOBBY';
     this.settings = { ...DEFAULTS };
+    this.economyRules=ECONOMY_RULES;
     this.bank = defaultBank();
     this.teacher = member('teacher', '교사');
     this.students = new Map();
@@ -137,10 +138,10 @@ export class Room {
     this.lastBroadcast = null;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
     for (const p of this.members()) {
-      Object.assign(p, { build: initialBuild(), waiting: false, questions: [], correct: 0,
+      Object.assign(p, { build: {...initialBuild(),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
       p.seen.clear();
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements'])delete p[key];
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering'])delete p[key];
     }
     this.setPhase('LOBBY', now);
   }
@@ -200,7 +201,7 @@ export class Room {
         p.lastAnswer = { questionId: q.id, ...result };
       } else {
         ensure(FORGE_COMMANDS.has(msg.type) && this.phase === 'FORGE' && !p.build.locked, '현재 공을 변경할 수 없습니다.');
-        const next=structuredClone(p.build);result=forgeAction(next,msg,now);p.build=next;
+        const next=structuredClone(p.build);result=forgeAction(next,msg,now);next.revision++;p.build=next;
       }
       }
     }

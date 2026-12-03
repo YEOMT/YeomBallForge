@@ -1,0 +1,637 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "excluded": [
+      "packages/replay"
+    ],
+    "files": 42,
+    "sha256": "68c93e02ae1ec74b0d41769456fcad98c140b5ac83f203c20e8c5f308f0e6631"
+  },
+  "version": "2.4.0",
+  "rules": "2.4.0",
+  "suite": "extremes",
+  "eventGaps": 0,
+  "selfDamage": 0,
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "scope": "Local deterministic common simulator; no hosted capacity/FPS claim"
+  },
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809
+  ],
+  "deepSeeds": [],
+  "generatedAt": "2026-12-03T09:40:25.323Z",
+  "actionEvidenceScope": "Actual positive enemy hits, reflected hits, wall hits, part breaks and explicit miss flags. Warned actions are not successful dodges; mechanics without explicit miss events are not assigned inferred misses. Post-domain damage is ordinary damage after an observed own domain end/cancel.",
+  "preregisteredLevelPairs": {
+    "neutral": [
+      [
+        "mace",
+        "greatsword"
+      ],
+      [
+        "cannon",
+        "reactor"
+      ],
+      [
+        "sniper",
+        "beam"
+      ],
+      [
+        "tide",
+        "crystal"
+      ],
+      [
+        "seed",
+        "mycelium"
+      ],
+      [
+        "idol",
+        "storm"
+      ],
+      [
+        "returner",
+        "mason"
+      ],
+      [
+        "chain",
+        "pendulum"
+      ],
+      [
+        "combo",
+        "berserk"
+      ],
+      [
+        "prism",
+        "magnet"
+      ],
+      [
+        "current",
+        "thermal"
+      ],
+      [
+        "flash_draw",
+        "wall_runner"
+      ]
+    ],
+    "favorable": [
+      [
+        "crimson",
+        "thorn"
+      ],
+      [
+        "thermal",
+        "mycelium"
+      ],
+      [
+        "bolt",
+        "tide"
+      ],
+      [
+        "magnet",
+        "frost"
+      ],
+      [
+        "tide",
+        "crimson"
+      ],
+      [
+        "cannon",
+        "thermal"
+      ],
+      [
+        "mace",
+        "bolt"
+      ],
+      [
+        "pendulum",
+        "magnet"
+      ],
+      [
+        "thorn",
+        "mace"
+      ],
+      [
+        "seed",
+        "titan"
+      ],
+      [
+        "mycelium",
+        "sand_regent"
+      ],
+      [
+        "ember_pact",
+        "seed"
+      ]
+    ],
+    "unfavorable": [
+      [
+        "thorn",
+        "crimson"
+      ],
+      [
+        "mycelium",
+        "thermal"
+      ],
+      [
+        "tide",
+        "bolt"
+      ],
+      [
+        "frost",
+        "magnet"
+      ],
+      [
+        "crimson",
+        "tide"
+      ],
+      [
+        "thermal",
+        "cannon"
+      ],
+      [
+        "bolt",
+        "mace"
+      ],
+      [
+        "magnet",
+        "pendulum"
+      ],
+      [
+        "mace",
+        "thorn"
+      ],
+      [
+        "titan",
+        "seed"
+      ],
+      [
+        "sand_regent",
+        "mycelium"
+      ],
+      [
+        "seed",
+        "ember_pact"
+      ]
+    ]
+  },
+  "traitPolicy": "No-trait synthetic screening, legal form IDs; separate legal trait tests are not a full trait grid.",
+  "methodology": {
+    "legalT5Profiles": 77,
+    "positions": "Seeded createArena initial layout; compatibility816 only uses legacy fixed XY",
+    "swapped": "Both build-array sides for every seed",
+    "synthetic": "Basic T5 and element override counterfactual cases explicitly flagged; excluded from legal T5 profile rates",
+    "pressure": "Unchanged production policy; endings and pressure damage counted separately",
+    "awakening": "Damage and healing are actual awakening-marked amounts, not counterfactual incremental benefit. awakeningBlockedA sums actual positive block events within ordered awakening-start/end windows, including ordinary defense during that window; it is not incremental awakening defense. Damage-free spatial utility is covered by effect tests, not falsely counted as a damaging hit.",
+    "wilson": "95% Wilson binary win rate; draws are separately reported, not treated as wins",
+    "subset": null
+  },
+  "n": 1200,
+  "elapsedMs": 17585.8175,
+  "sections": {
+    "extreme-preregistered": {
+      "n": 1200,
+      "synthetic": 0,
+      "meanSeconds": 31.326027777777792,
+      "medianSeconds": 30.833333333333332,
+      "p95Seconds": 40,
+      "endings": {
+        "natural-ko": 643,
+        "pressure-ko": 161,
+        "post-pressure-attack-ko": 69,
+        "post-pressure-mixed-attack-ko": 75,
+        "limit-adjudication": 250,
+        "simultaneous-draw": 2
+      },
+      "pressureShare": 0.11294981813335568
+    }
+  },
+  "seconds": {
+    "mean": 31.326027777777792,
+    "median": 30.833333333333332,
+    "p95": 40
+  },
+  "endings": {
+    "natural-ko": 643,
+    "pressure-ko": 161,
+    "post-pressure-attack-ko": 69,
+    "post-pressure-mixed-attack-ko": 75,
+    "limit-adjudication": 250,
+    "simultaneous-draw": 2
+  },
+  "rootDamageReview": {
+    "matchesAbove25Percent": 0,
+    "maxRatio": 0.21286472148541113
+  },
+  "profiles": [],
+  "groups": [
+    {
+      "label": "extreme-preregistered",
+      "a": "blade",
+      "b": "balloon_brawler",
+      "tierA": 5,
+      "tierB": 5,
+      "synthetic": false,
+      "n": 200,
+      "wins": 200,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 140,
+        "pressure-ko": 23,
+        "post-pressure-attack-ko": 23,
+        "post-pressure-mixed-attack-ko": 14
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "crescent": 35392.799999999996,
+        "body": 40314.59999999999,
+        "balloon_brawler": 6821.0999999999985,
+        "pressure": 1977.3000000000131
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3224,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1610,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 512,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.9812,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 28.57066666666667,
+      "pressureShare": 0.02265811321653414
+    },
+    {
+      "label": "extreme-preregistered",
+      "a": "symbiote",
+      "b": "one_punch",
+      "tierA": 5,
+      "tierB": 5,
+      "synthetic": false,
+      "n": 200,
+      "wins": 200,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 147,
+        "pressure-ko": 43,
+        "post-pressure-mixed-attack-ko": 7,
+        "post-pressure-attack-ko": 2,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "symbiote": 11206.700000000006,
+        "body": 36219.90000000001,
+        "pressure": 26303.900000000212,
+        "hero-fist": 1185.6000000000006
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2580,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 824,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 426,
+          "explicitMisses": 1283,
+          "warnedActions": 1390,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.9812,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.41608333333332,
+      "pressureShare": 0.3648413847904834
+    },
+    {
+      "label": "extreme-preregistered",
+      "a": "summoner",
+      "b": "pendulum",
+      "tierA": 5,
+      "tierB": 5,
+      "synthetic": false,
+      "n": 200,
+      "wins": 200,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 163,
+        "post-pressure-mixed-attack-ko": 11,
+        "pressure-ko": 9,
+        "post-pressure-attack-ko": 17
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "shadow": 37323.00000000002,
+        "body": 38678.299999999996,
+        "swingdash": 6049.100000000002,
+        "pressure": 840.2000000000044
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 5793,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1478,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.9812,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 27.732166666666686,
+      "pressureShare": 0.0102174322090697
+    },
+    {
+      "label": "extreme-preregistered",
+      "a": "mace",
+      "b": "summoner",
+      "tierA": 5,
+      "tierB": 5,
+      "synthetic": false,
+      "n": 200,
+      "wins": 11,
+      "draws": 2,
+      "endings": {
+        "natural-ko": 164,
+        "post-pressure-mixed-attack-ko": 8,
+        "post-pressure-attack-ko": 12,
+        "pressure-ko": 14,
+        "simultaneous-draw": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "shadow": 37656.5,
+        "body": 46864.19999999999,
+        "mace": 18175.99999999999,
+        "wallslam": 1947.4999999999989,
+        "pressure": 886.8000000000051
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2740,
+          "reflectedHits": 0,
+          "wallHits": 342,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 5964,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.055,
+      "wilson95": [
+        0.031,
+        0.0958
+      ],
+      "drawRate": 0.01,
+      "meanSeconds": 26.40524999999999,
+      "pressureShare": 0.008521107313053656
+    },
+    {
+      "label": "extreme-preregistered",
+      "a": "chain",
+      "b": "ember_pact",
+      "tierA": 5,
+      "tierB": 5,
+      "synthetic": false,
+      "n": 200,
+      "wins": 200,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 170,
+        "post-pressure-attack-ko": 11,
+        "post-pressure-mixed-attack-ko": 8,
+        "pressure-ko": 11
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "chain": 23895.9,
+        "body": 57514.20000000002,
+        "ember_pact": 7405.599999999998,
+        "pressure": 582.9000000000029
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4095,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2110,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 565,
+          "warnedActions": 620,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.9812,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 27.159583333333327,
+      "pressureShare": 0.007234688411432634
+    },
+    {
+      "label": "extreme-preregistered",
+      "a": "crystal",
+      "b": "cannon",
+      "tierA": 5,
+      "tierB": 5,
+      "synthetic": false,
+      "n": 200,
+      "wins": 171,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 103,
+        "pressure-ko": 61,
+        "post-pressure-mixed-attack-ko": 27,
+        "natural-ko": 5,
+        "post-pressure-attack-ko": 4
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wave": 10516.200000000006,
+        "shard": 17509.2,
+        "body": 42279.8,
+        "pressure": 23227.700000000183
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2499,
+          "reflectedHits": 1043,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1963,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.855,
+      "wilson95": [
+        0.7995,
+        0.8971
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.672416666666656,
+      "pressureShare": 0.26422618285956
+    }
+  ],
+  "review": {
+    "overallOutside35to65": [],
+    "deepOutside20to80": []
+  },
+  "shard": {
+    "count": 3,
+    "complete": true,
+    "parts": [
+      "artifacts/v24-final-extremes-0.json",
+      "artifacts/v24-final-extremes-1.json",
+      "artifacts/v24-final-extremes-2.json"
+    ],
+    "totalCases": 1200,
+    "sourceGridCases": 1200,
+    "partition": "whole matchup groups in canonical order, modulo shard count"
+  },
+  "sourceStable": true,
+  "status": "COMPLETE",
+  "elapsedScope": "Sum of shard computation durations; parallel wall-clock completion is shorter."
+}

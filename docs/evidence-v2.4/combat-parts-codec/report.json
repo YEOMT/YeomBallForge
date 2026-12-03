@@ -1,0 +1,1292 @@
+{
+  "startedAt": "2026-12-03T09:47:32.942Z",
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "e29c747287e70fa140261baa374d1719c5f1c00519365d2117a2959c8630ad36"
+  },
+  "scope": "Supplemental actual shared-engine physical palm and scrap fixtures, domain on/off at the same ticks. Prior armor loss, HP and stationary targets are disclosed. No fake hit, damage, successful recovery or maxHP changes. This does not replace missing effects in default codex scenes or establish natural activation rates.",
+  "cases": [
+    {
+      "id": "sand_regent",
+      "level": 18,
+      "owner": "demo",
+      "initial": [
+        {
+          "classId": "sand_regent",
+          "level": 17,
+          "hp": 295.96,
+          "maxHp": 295.96,
+          "x": 90,
+          "y": 108,
+          "angle": 4.240828438155306,
+          "vx": 60,
+          "vy": 0,
+          "resource": 3,
+          "stage": 2,
+          "next": 24
+        },
+        {
+          "classId": "elastic",
+          "level": 15,
+          "hp": 301.6,
+          "maxHp": 301.6,
+          "x": 140,
+          "y": 108,
+          "angle": 2.652668432390627,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "setup": [
+        "상대의 첫 준비 기술은 시연 후로 지연",
+        "합법 Lv.20 폼과 고유 진화 준비 조건을 배치함",
+        "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리",
+        "영역 on/off 양쪽에 같은 정지 훈련 배치와 이전 성장 상태를 사용. 피격 성공·영역 활성·최대 HP·승패를 주입하지 않음.",
+        "기존 모래3칸, 정상 손 공격/전면 방어와 동일 은행을 소비. 주인이 실제60unit/s 이동하여 고정 손 예고와 움직이는 몸의 차이를 검사."
+      ],
+      "selected": {
+        "physical": 24,
+        "hit": 54
+      },
+      "positiveHits": [
+        {
+          "tick": 54,
+          "damage": 20.8,
+          "rootAttackId": "demo-sand_regent-awakening:demo:hero:2",
+          "domainId": "domain-sand_regent"
+        }
+      ],
+      "returns": [],
+      "finishers": [],
+      "file": "sand_regent-lv18-paired.png",
+      "rendered": [
+        {
+          "phase": "physical",
+          "mode": "off",
+          "tick": 24,
+          "hp": [
+            286.7,
+            282.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-sand-hand",
+              "x": 113.1,
+              "y": 108,
+              "r": 64,
+              "warning": true
+            }
+          ]
+        },
+        {
+          "phase": "physical",
+          "mode": "on",
+          "tick": 24,
+          "hp": [
+            286.7,
+            282.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-sand-hand",
+              "x": 112.3,
+              "y": 108,
+              "r": 64,
+              "warning": true
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "off",
+          "tick": 54,
+          "hp": [
+            286.7,
+            262
+          ],
+          "objects": []
+        },
+        {
+          "phase": "hit",
+          "mode": "on",
+          "tick": 54,
+          "hp": [
+            286.7,
+            262
+          ],
+          "objects": []
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "physical",
+          "tick": 24,
+          "onSha256": "cdfbdb396621c859eecad1f2a8199883d7748435ed6af983225983574338a0a1",
+          "offSha256": "f9bef6804fdd2dfd343701ce86adabbc8db5271b8fae58be2e5cc1918ffd9082"
+        },
+        {
+          "phase": "hit",
+          "tick": 54,
+          "onSha256": "77a934c2242c3ced6e1be30fbf34316d8d9fa175c6691e13837ab7a9755535a2",
+          "offSha256": "55fa4bb1b9defc88f60e063026036c7aa7d7352fec1701ff991b7b16fdb1f76c"
+        }
+      ]
+    },
+    {
+      "id": "sand_regent",
+      "level": 19,
+      "owner": "demo",
+      "initial": [
+        {
+          "classId": "sand_regent",
+          "level": 18,
+          "hp": 301.84,
+          "maxHp": 301.84,
+          "x": 90,
+          "y": 108,
+          "angle": 4.240828438155306,
+          "vx": 60,
+          "vy": 0,
+          "resource": 3,
+          "stage": 2,
+          "next": 24
+        },
+        {
+          "classId": "elastic",
+          "level": 15,
+          "hp": 301.6,
+          "maxHp": 301.6,
+          "x": 140,
+          "y": 108,
+          "angle": 2.652668432390627,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "setup": [
+        "상대의 첫 준비 기술은 시연 후로 지연",
+        "합법 Lv.20 폼과 고유 진화 준비 조건을 배치함",
+        "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리",
+        "영역 on/off 양쪽에 같은 정지 훈련 배치와 이전 성장 상태를 사용. 피격 성공·영역 활성·최대 HP·승패를 주입하지 않음.",
+        "기존 모래3칸, 정상 손 공격/전면 방어와 동일 은행을 소비. 주인이 실제60unit/s 이동하여 고정 손 예고와 움직이는 몸의 차이를 검사."
+      ],
+      "selected": {
+        "physical": 24,
+        "hit": 54,
+        "return": 54
+      },
+      "positiveHits": [
+        {
+          "tick": 54,
+          "damage": 21.3,
+          "rootAttackId": "demo-sand_regent-awakening:demo:hero:2",
+          "domainId": "domain-sand_regent"
+        }
+      ],
+      "returns": [
+        {
+          "tick": 54,
+          "type": "domain-resource-return",
+          "rootAttackId": "demo-sand_regent-awakening:demo:hero:2",
+          "returned": 1
+        }
+      ],
+      "finishers": [],
+      "file": "sand_regent-lv19-paired.png",
+      "rendered": [
+        {
+          "phase": "physical",
+          "mode": "off",
+          "tick": 24,
+          "hp": [
+            292.6,
+            282.2
+          ],
+          "objects": [
+            {
+              "kind": "hero-sand-hand",
+              "x": 113.1,
+              "y": 108,
+              "r": 64,
+              "warning": true
+            }
+          ]
+        },
+        {
+          "phase": "physical",
+          "mode": "on",
+          "tick": 24,
+          "hp": [
+            292.6,
+            282.2
+          ],
+          "objects": [
+            {
+              "kind": "hero-sand-hand",
+              "x": 112.3,
+              "y": 108,
+              "r": 64,
+              "warning": true
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "off",
+          "tick": 54,
+          "hp": [
+            292.6,
+            260.9
+          ],
+          "objects": []
+        },
+        {
+          "phase": "hit",
+          "mode": "on",
+          "tick": 54,
+          "hp": [
+            292.6,
+            260.9
+          ],
+          "objects": []
+        },
+        {
+          "phase": "return",
+          "mode": "off",
+          "tick": 54,
+          "hp": [
+            292.6,
+            260.9
+          ],
+          "objects": []
+        },
+        {
+          "phase": "return",
+          "mode": "on",
+          "tick": 54,
+          "hp": [
+            292.6,
+            260.9
+          ],
+          "objects": []
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "physical",
+          "tick": 24,
+          "onSha256": "18c9d62fb69ef6aa9bd23dc006b809a3696fe0624b0c9a7981046a9cbcf68b80",
+          "offSha256": "0d38f9c4fe599706c863758590cb05d282b0b2a2e9771f65e43a2f69eda54907"
+        },
+        {
+          "phase": "hit",
+          "tick": 54,
+          "onSha256": "a89d249125b3f8debbc08cb0e88f7c0bfec2168b3cf382afe54a48fe93caab52",
+          "offSha256": "c71e2e36fdd9d092c8169178cb42a94d1e8aa64cf7b91dbc24fd32e072e2953b"
+        },
+        {
+          "phase": "return",
+          "tick": 54,
+          "onSha256": "a89d249125b3f8debbc08cb0e88f7c0bfec2168b3cf382afe54a48fe93caab52",
+          "offSha256": "c71e2e36fdd9d092c8169178cb42a94d1e8aa64cf7b91dbc24fd32e072e2953b"
+        }
+      ]
+    },
+    {
+      "id": "sand_regent",
+      "level": 20,
+      "owner": "demo",
+      "initial": [
+        {
+          "classId": "sand_regent",
+          "level": 19,
+          "hp": 307.71999999999997,
+          "maxHp": 307.71999999999997,
+          "x": 90,
+          "y": 108,
+          "angle": 4.240828438155306,
+          "vx": 60,
+          "vy": 0,
+          "resource": 3,
+          "stage": 2,
+          "next": 24
+        },
+        {
+          "classId": "elastic",
+          "level": 15,
+          "hp": 301.6,
+          "maxHp": 301.6,
+          "x": 140,
+          "y": 108,
+          "angle": 2.652668432390627,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "setup": [
+        "상대의 첫 준비 기술은 시연 후로 지연",
+        "합법 Lv.20 폼과 고유 진화 준비 조건을 배치함",
+        "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리",
+        "영역 on/off 양쪽에 같은 정지 훈련 배치와 이전 성장 상태를 사용. 피격 성공·영역 활성·최대 HP·승패를 주입하지 않음.",
+        "기존 모래3칸, 정상 손 공격/전면 방어와 동일 은행을 소비. 주인이 실제60unit/s 이동하여 고정 손 예고와 움직이는 몸의 차이를 검사."
+      ],
+      "selected": {
+        "physical": 24,
+        "hit": 54,
+        "return": 54,
+        "finisher": 474
+      },
+      "positiveHits": [
+        {
+          "tick": 54,
+          "damage": 21.9,
+          "rootAttackId": "demo-sand_regent-awakening:demo:hero:2",
+          "domainId": "domain-sand_regent"
+        }
+      ],
+      "returns": [
+        {
+          "tick": 54,
+          "type": "domain-resource-return",
+          "rootAttackId": "demo-sand_regent-awakening:demo:hero:2",
+          "returned": 1
+        }
+      ],
+      "finishers": [
+        {
+          "tick": 474,
+          "type": "domain-finisher"
+        }
+      ],
+      "file": "sand_regent-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "physical",
+          "mode": "off",
+          "tick": 24,
+          "hp": [
+            298.5,
+            281.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-sand-hand",
+              "x": 113.1,
+              "y": 108,
+              "r": 64,
+              "warning": true
+            }
+          ]
+        },
+        {
+          "phase": "physical",
+          "mode": "on",
+          "tick": 24,
+          "hp": [
+            298.5,
+            281.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-sand-hand",
+              "x": 112.3,
+              "y": 108,
+              "r": 64,
+              "warning": true
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "off",
+          "tick": 54,
+          "hp": [
+            298.5,
+            259.8
+          ],
+          "objects": []
+        },
+        {
+          "phase": "hit",
+          "mode": "on",
+          "tick": 54,
+          "hp": [
+            298.5,
+            259.8
+          ],
+          "objects": []
+        },
+        {
+          "phase": "return",
+          "mode": "off",
+          "tick": 54,
+          "hp": [
+            298.5,
+            259.8
+          ],
+          "objects": []
+        },
+        {
+          "phase": "return",
+          "mode": "on",
+          "tick": 54,
+          "hp": [
+            298.5,
+            259.8
+          ],
+          "objects": []
+        },
+        {
+          "phase": "finisher",
+          "mode": "off",
+          "tick": 474,
+          "hp": [
+            298.5,
+            259.8
+          ],
+          "objects": []
+        },
+        {
+          "phase": "finisher",
+          "mode": "on",
+          "tick": 474,
+          "hp": [
+            298.5,
+            259.8
+          ],
+          "objects": []
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "physical",
+          "tick": 24,
+          "onSha256": "13ec8a1f98e79cce4ee7959227e96ea19085321f8c3638eda976146dac4d3155",
+          "offSha256": "f1c072b3fb27248ee7cb6c2f4dd5126f2d9f0cdefa1a06f82ad970084d0333d0"
+        },
+        {
+          "phase": "hit",
+          "tick": 54,
+          "onSha256": "0d92242ab99f236c472fbbe3559910141e17cb328f3e431f508d3f31abf537a0",
+          "offSha256": "4de9ddbba67b2a537b90fa310b6b5070ab5a4963b4aca5f74e857cb833952126"
+        },
+        {
+          "phase": "return",
+          "tick": 54,
+          "onSha256": "0d92242ab99f236c472fbbe3559910141e17cb328f3e431f508d3f31abf537a0",
+          "offSha256": "4de9ddbba67b2a537b90fa310b6b5070ab5a4963b4aca5f74e857cb833952126"
+        },
+        {
+          "phase": "finisher",
+          "tick": 474,
+          "onSha256": "8df723cb149947b78066abb4f460e15711e7789805b5f68ca1c3f0a61f2a30bd",
+          "offSha256": "2c4ee2979c38409f61f72ea88d64dbfbe14da6ecf7c78606f1464a2c6d85ef1d"
+        }
+      ]
+    },
+    {
+      "id": "scrap_mech",
+      "level": 18,
+      "owner": "demo",
+      "initial": [
+        {
+          "classId": "scrap_mech",
+          "level": 17,
+          "hp": 73.99,
+          "maxHp": 295.96,
+          "x": 90,
+          "y": 108,
+          "angle": -1.4,
+          "vx": 0,
+          "vy": 0,
+          "resource": 0,
+          "stage": 2,
+          "next": 24
+        },
+        {
+          "classId": "elastic",
+          "level": 15,
+          "hp": 301.6,
+          "maxHp": 301.6,
+          "x": 125,
+          "y": 108,
+          "angle": 2.652668432390627,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "setup": [
+        "상대의 첫 준비 기술은 시연 후로 지연",
+        "합법 Lv.20 폼과 고유 진화 준비 조건을 배치함",
+        "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리",
+        "영역 on/off 양쪽에 같은 정지 훈련 배치와 이전 성장 상태를 사용. 피격 성공·영역 활성·최대 HP·승패를 주입하지 않음.",
+        "앞서 실제 장갑3개가 떨어진 HP25% 상태. 부품은영역준비전먼저맞지않도록상방−1.4rad에서회전시작하며 타격과 회수는 엔진에서 새로 발생해야 발전. Lv20 다음 기계 행동은 영역 후반410tick에 예약."
+      ],
+      "selected": {
+        "physical": 19,
+        "hit": 21,
+        "return": 57
+      },
+      "positiveHits": [
+        {
+          "tick": 21,
+          "damage": 12.3,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:1",
+          "domainId": "domain-scrap_mech"
+        }
+      ],
+      "returns": [
+        {
+          "tick": 57,
+          "type": "domain-part-return",
+          "partIndex": 0,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:1"
+        }
+      ],
+      "finishers": [],
+      "file": "scrap_mech-lv18-paired.png",
+      "rendered": [
+        {
+          "phase": "physical",
+          "mode": "off",
+          "tick": 19,
+          "hp": [
+            74,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 116,
+              "y": 84.5,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 64,
+              "y": 131.5,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "physical",
+          "mode": "on",
+          "tick": 19,
+          "hp": [
+            74,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 116,
+              "y": 84.5,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 64,
+              "y": 131.5,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "off",
+          "tick": 21,
+          "hp": [
+            74,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 117.5,
+              "y": 86.4,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 62.5,
+              "y": 129.6,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "on",
+          "tick": 21,
+          "hp": [
+            74,
+            289.3
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 118.4,
+              "y": 87.7,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 61.6,
+              "y": 128.3,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "return",
+          "mode": "off",
+          "tick": 57,
+          "hp": [
+            74,
+            289.3
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 119,
+              "y": 127.6,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 61,
+              "y": 88.4,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "return",
+          "mode": "on",
+          "tick": 57,
+          "hp": [
+            74,
+            289.3
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 106,
+              "y": 122.8,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 74,
+              "y": 93.2,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "physical",
+          "tick": 19,
+          "onSha256": "da9cf0567623fcdcbe14305827aa620ec865debbfd0c1ab5dbfae8d75e3c08d1",
+          "offSha256": "85fc4e96f1c113c37f17bd5a69845402d21d743334f502e71a848488d571a928"
+        },
+        {
+          "phase": "hit",
+          "tick": 21,
+          "onSha256": "fab47f7d420650455ac574e012a82cfbae257759e2e8ebeafacc7da00df21c98",
+          "offSha256": "8e1c41adcce993fcf52001848939f08621621440dbf16fcc9b765e5e85a31493"
+        },
+        {
+          "phase": "return",
+          "tick": 57,
+          "onSha256": "3cc34e654d805eb7fb6bf1555b064304f5aa994a3a9118a7a7bf2b78bab8b12b",
+          "offSha256": "ef0b7eda2ad68278cc2f4061f44ba39aaada7c57f0540938ce212795f12d95c0"
+        }
+      ]
+    },
+    {
+      "id": "scrap_mech",
+      "level": 19,
+      "owner": "demo",
+      "initial": [
+        {
+          "classId": "scrap_mech",
+          "level": 18,
+          "hp": 75.46,
+          "maxHp": 301.84,
+          "x": 90,
+          "y": 108,
+          "angle": -1.4,
+          "vx": 0,
+          "vy": 0,
+          "resource": 0,
+          "stage": 2,
+          "next": 24
+        },
+        {
+          "classId": "elastic",
+          "level": 15,
+          "hp": 301.6,
+          "maxHp": 301.6,
+          "x": 125,
+          "y": 108,
+          "angle": 2.652668432390627,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "setup": [
+        "상대의 첫 준비 기술은 시연 후로 지연",
+        "합법 Lv.20 폼과 고유 진화 준비 조건을 배치함",
+        "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리",
+        "영역 on/off 양쪽에 같은 정지 훈련 배치와 이전 성장 상태를 사용. 피격 성공·영역 활성·최대 HP·승패를 주입하지 않음.",
+        "앞서 실제 장갑3개가 떨어진 HP25% 상태. 부품은영역준비전먼저맞지않도록상방−1.4rad에서회전시작하며 타격과 회수는 엔진에서 새로 발생해야 발전. Lv20 다음 기계 행동은 영역 후반410tick에 예약."
+      ],
+      "selected": {
+        "physical": 19,
+        "hit": 21,
+        "return": 57
+      },
+      "positiveHits": [
+        {
+          "tick": 21,
+          "damage": 12.6,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:1",
+          "domainId": "domain-scrap_mech"
+        }
+      ],
+      "returns": [
+        {
+          "tick": 57,
+          "type": "domain-part-return",
+          "partIndex": 0,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:1"
+        }
+      ],
+      "finishers": [],
+      "file": "scrap_mech-lv19-paired.png",
+      "rendered": [
+        {
+          "phase": "physical",
+          "mode": "off",
+          "tick": 19,
+          "hp": [
+            75.5,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 116,
+              "y": 84.5,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 64,
+              "y": 131.5,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "physical",
+          "mode": "on",
+          "tick": 19,
+          "hp": [
+            75.5,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 116,
+              "y": 84.5,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 64,
+              "y": 131.5,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "off",
+          "tick": 21,
+          "hp": [
+            75.5,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 117.5,
+              "y": 86.4,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 62.5,
+              "y": 129.6,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "on",
+          "tick": 21,
+          "hp": [
+            75.5,
+            289
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 118.4,
+              "y": 87.7,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 61.6,
+              "y": 128.3,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "return",
+          "mode": "off",
+          "tick": 57,
+          "hp": [
+            75.5,
+            289
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 119,
+              "y": 127.6,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 61,
+              "y": 88.4,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "return",
+          "mode": "on",
+          "tick": 57,
+          "hp": [
+            75.5,
+            289
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 106,
+              "y": 122.8,
+              "x2": 96.54175515650621,
+              "y2": 133.08565744019197,
+              "r": 5,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 74,
+              "y": 93.2,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "physical",
+          "tick": 19,
+          "onSha256": "9cdf51bf8eed54e6e07a40e5aaff62822040e61a99b1880064ba34d64231e39d",
+          "offSha256": "0e0bd16a03cd3fd4b8273bc9c706aae768fe39cc543082c9cb59b937a768be6f"
+        },
+        {
+          "phase": "hit",
+          "tick": 21,
+          "onSha256": "1eeff5770c7a609bfbf1d9b6e6f7a01c6e00a9d868ffd1ae166e71d6d9846fd5",
+          "offSha256": "c005e69d921f30f2e8d4d12079863dd906bbe5fd48a3f896479779282a25f946"
+        },
+        {
+          "phase": "return",
+          "tick": 57,
+          "onSha256": "5108e0c476aba93ac22f07addd1ced6abf8c432a482ee677189b3726d19e42ff",
+          "offSha256": "3cef04920cca24359a4711e331894e7d7191454470088b1db1fe54c08727484d"
+        }
+      ]
+    },
+    {
+      "id": "scrap_mech",
+      "level": 20,
+      "owner": "demo",
+      "initial": [
+        {
+          "classId": "scrap_mech",
+          "level": 19,
+          "hp": 76.92999999999999,
+          "maxHp": 307.71999999999997,
+          "x": 90,
+          "y": 108,
+          "angle": -1.4,
+          "vx": 0,
+          "vy": 0,
+          "resource": 0,
+          "stage": 2,
+          "next": 410
+        },
+        {
+          "classId": "elastic",
+          "level": 15,
+          "hp": 301.6,
+          "maxHp": 301.6,
+          "x": 125,
+          "y": 108,
+          "angle": 2.652668432390627,
+          "vx": 0,
+          "vy": 0
+        }
+      ],
+      "setup": [
+        "상대의 첫 준비 기술은 시연 후로 지연",
+        "합법 Lv.20 폼과 고유 진화 준비 조건을 배치함",
+        "고유 동작 비교를 위한 정지 훈련 상대와 고정 거리",
+        "영역 on/off 양쪽에 같은 정지 훈련 배치와 이전 성장 상태를 사용. 피격 성공·영역 활성·최대 HP·승패를 주입하지 않음.",
+        "앞서 실제 장갑3개가 떨어진 HP25% 상태. 부품은영역준비전먼저맞지않도록상방−1.4rad에서회전시작하며 타격과 회수는 엔진에서 새로 발생해야 발전. Lv20 다음 기계 행동은 영역 후반410tick에 예약."
+      ],
+      "selected": {
+        "physical": 19,
+        "hit": 21,
+        "return": 57,
+        "finisher": 410
+      },
+      "positiveHits": [
+        {
+          "tick": 21,
+          "damage": 12.9,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:1",
+          "domainId": "domain-scrap_mech"
+        },
+        {
+          "tick": 410,
+          "damage": 29.8,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:2",
+          "domainId": "domain-scrap_mech"
+        }
+      ],
+      "returns": [
+        {
+          "tick": 57,
+          "type": "domain-part-return",
+          "partIndex": 0,
+          "rootAttackId": "demo-scrap_mech-awakening:demo:hero:1"
+        }
+      ],
+      "finishers": [
+        {
+          "tick": 410,
+          "type": "domain-finisher"
+        }
+      ],
+      "file": "scrap_mech-lv20-paired.png",
+      "rendered": [
+        {
+          "phase": "physical",
+          "mode": "off",
+          "tick": 19,
+          "hp": [
+            76.9,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 116,
+              "y": 84.5,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 64,
+              "y": 131.5,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "physical",
+          "mode": "on",
+          "tick": 19,
+          "hp": [
+            76.9,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 116,
+              "y": 84.5,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 64,
+              "y": 131.5,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "off",
+          "tick": 21,
+          "hp": [
+            76.9,
+            301.6
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 117.5,
+              "y": 86.4,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 62.5,
+              "y": 129.6,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "hit",
+          "mode": "on",
+          "tick": 21,
+          "hp": [
+            76.9,
+            288.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 118.4,
+              "y": 87.7,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 61.6,
+              "y": 128.3,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "return",
+          "mode": "off",
+          "tick": 57,
+          "hp": [
+            76.9,
+            288.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 119,
+              "y": 127.6,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 61,
+              "y": 88.4,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "return",
+          "mode": "on",
+          "tick": 57,
+          "hp": [
+            76.9,
+            288.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 106,
+              "y": 122.8,
+              "x2": 96.54175515650621,
+              "y2": 133.08565744019197,
+              "r": 5,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 74,
+              "y": 93.2,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "finisher",
+          "mode": "off",
+          "tick": 410,
+          "hp": [
+            76.9,
+            275.7
+          ],
+          "objects": [
+            {
+              "kind": "hero-scrap-blade",
+              "x": 122.5,
+              "y": 121.1,
+              "r": 7,
+              "warning": false
+            },
+            {
+              "kind": "hero-scrap-blade",
+              "x": 57.5,
+              "y": 94.9,
+              "r": 7,
+              "warning": false
+            }
+          ]
+        },
+        {
+          "phase": "finisher",
+          "mode": "on",
+          "tick": 410,
+          "hp": [
+            76.9,
+            258.8
+          ],
+          "objects": [
+            {
+              "kind": "hero-drill",
+              "x": 124.4,
+              "y": 132.1,
+              "r": 11,
+              "warning": false
+            }
+          ]
+        }
+      ],
+      "snapshotPairs": [
+        {
+          "phase": "physical",
+          "tick": 19,
+          "onSha256": "198cec718d6d8f7c01ca43d45b2ae7b64e9bacb4abd658778858dd254c5ef3eb",
+          "offSha256": "c8437be49a74628b84c62729afa4eeb38ffe20a6e187732ac0cdf0d5afba7369"
+        },
+        {
+          "phase": "hit",
+          "tick": 21,
+          "onSha256": "d3e6347845dbb8baf7be2e440282d8689364dbf6fcf07f346bd442ff687f0a35",
+          "offSha256": "3174d8a9697590d5647a92d5d7f976e7603ff9295a9e72f46472dac8660577fe"
+        },
+        {
+          "phase": "return",
+          "tick": 57,
+          "onSha256": "2c6bfb9aa104ab147536efeadd2547baa574aa4bb11801c8d092d57aafe7374d",
+          "offSha256": "88c80f83b2f062981ef45881c8672dd11bf2d460289446368d64c2d295984be8"
+        },
+        {
+          "phase": "finisher",
+          "tick": 410,
+          "onSha256": "72a575f08b386a2890cddc8fef9dbe4f94bda20f4f0fa39e875158269e54b220",
+          "offSha256": "d61f0bb2e3b91f2017424778281fa9cf422c2a8a9f267d278e7f90820f56c156"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "servedSource": [
+    {
+      "file": "arena.js",
+      "sha256": "aa92e9ea7630644cd58869962c6e402999f0a2153e18f0ff320c67fcc921167f"
+    },
+    {
+      "file": "domain-render.js",
+      "sha256": "8f2f0ae036810c12dc38b82fc0df2d762d857740c040353cebf5ec9c841381c7"
+    },
+    {
+      "file": "hero-render.js",
+      "sha256": "cc501160bb59c30d09160d04e81cc3943410a7282d3f669bfe310a567c411811"
+    }
+  ],
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "e29c747287e70fa140261baa374d1719c5f1c00519365d2117a2959c8630ad36"
+  },
+  "sourceStable": true,
+  "finishedAt": "2026-12-03T09:47:36.079Z"
+}

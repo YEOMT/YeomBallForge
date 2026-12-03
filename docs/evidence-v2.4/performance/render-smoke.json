@@ -1,0 +1,1263 @@
+{
+  "startedAt": "2026-12-02T13:27:21.827Z",
+  "scope": "Local headless Chromium 30-ball Canvas CPU and RAF observations. Both versions use identical legal Lv16 profiles, trait choices, seed and fixed 6-tick snapshot feed. Prepared Lv18/19/20 scenes only precharge all 30 time gauges; movement, attacks and HP remain natural. Simulation snapshots are computed before measured playback. This is not deployed server, physical mobile, hardware GPU timing, allocation profiling or human listening evidence.",
+  "smoke": true,
+  "runs": 1,
+  "feeds": 12,
+  "profiles": [
+    "mace",
+    "blade",
+    "chronarch",
+    "room_surgeon",
+    "summoner",
+    "cannon",
+    "sand_regent",
+    "scrap_mech",
+    "fuse_bomber",
+    "spark_alchemist",
+    "ember_pact",
+    "tai_chi",
+    "bubble_crafter",
+    "iceberg_sculptor",
+    "magnet_lord",
+    "photon_disc",
+    "volt_yoyo",
+    "one_punch",
+    "symbiote",
+    "crescent_reaper",
+    "gulper",
+    "burrower",
+    "flash_draw",
+    "duel_guard",
+    "domino_builder",
+    "balloon_brawler",
+    "infinity_adept",
+    "wall_runner",
+    "trickster",
+    "turret_engineer"
+  ],
+  "baselineCommit": "2d3c640a2b2ad08d519224a836a1db2c47db1edc",
+  "baselineSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 166,
+    "sha256": "dcbbae5e15dcab315f3e0c1e4dc165ad4b46e61fadaf8aed4335d5aedffdc898"
+  },
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 175,
+    "sha256": "0f28f8eda18e3a559bf2609a73e89de783a54d30d1e0aab83243057342901100"
+  },
+  "node": "v24.22.3",
+  "platform": "win32",
+  "cases": [
+    {
+      "version": "before",
+      "scene": {
+        "kind": "ordinary",
+        "level": 16
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "builds": [
+        {
+          "id": "render-0",
+          "name": "mace",
+          "ballId": "earth-5-mace",
+          "classId": "mace",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-1",
+          "name": "blade",
+          "ballId": "blade-5-blade",
+          "classId": "blade",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-2",
+          "name": "chronarch",
+          "ballId": "space-5-chronarch",
+          "classId": "chronarch",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-3",
+          "name": "room_surgeon",
+          "ballId": "space-5-room_surgeon",
+          "classId": "room_surgeon",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-4",
+          "name": "summoner",
+          "ballId": "summon-5-summoner",
+          "classId": "summoner",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        },
+        {
+          "id": "render-5",
+          "name": "cannon",
+          "ballId": "common-5-cannon",
+          "classId": "cannon",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-6",
+          "name": "sand_regent",
+          "ballId": "earth-5-sand_regent",
+          "classId": "sand_regent",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-7",
+          "name": "scrap_mech",
+          "ballId": "earth-5-scrap_mech",
+          "classId": "scrap_mech",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-8",
+          "name": "fuse_bomber",
+          "ballId": "fire-5-fuse_bomber",
+          "classId": "fuse_bomber",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-9",
+          "name": "spark_alchemist",
+          "ballId": "fire-5-spark_alchemist",
+          "classId": "spark_alchemist",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-10",
+          "name": "ember_pact",
+          "ballId": "fire-5-ember_pact",
+          "classId": "ember_pact",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-11",
+          "name": "tai_chi",
+          "ballId": "water-5-tai_chi",
+          "classId": "tai_chi",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-12",
+          "name": "bubble_crafter",
+          "ballId": "water-5-bubble_crafter",
+          "classId": "bubble_crafter",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-13",
+          "name": "iceberg_sculptor",
+          "ballId": "water-5-iceberg_sculptor",
+          "classId": "iceberg_sculptor",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-14",
+          "name": "magnet_lord",
+          "ballId": "lightning-5-magnet_lord",
+          "classId": "magnet_lord",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-15",
+          "name": "photon_disc",
+          "ballId": "lightning-5-photon_disc",
+          "classId": "photon_disc",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "quick_return"
+        },
+        {
+          "id": "render-16",
+          "name": "volt_yoyo",
+          "ballId": "lightning-5-volt_yoyo",
+          "classId": "volt_yoyo",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "quick_return"
+        },
+        {
+          "id": "render-17",
+          "name": "one_punch",
+          "ballId": "common-5-one_punch",
+          "classId": "one_punch",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-18",
+          "name": "symbiote",
+          "ballId": "nature-5-symbiote",
+          "classId": "symbiote",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-19",
+          "name": "crescent_reaper",
+          "ballId": "blade-5-crescent_reaper",
+          "classId": "crescent_reaper",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-20",
+          "name": "gulper",
+          "ballId": "nature-5-gulper",
+          "classId": "gulper",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-21",
+          "name": "burrower",
+          "ballId": "nature-5-burrower",
+          "classId": "burrower",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-22",
+          "name": "flash_draw",
+          "ballId": "blade-5-flash_draw",
+          "classId": "flash_draw",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-23",
+          "name": "duel_guard",
+          "ballId": "blade-5-duel_guard",
+          "classId": "duel_guard",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-24",
+          "name": "domino_builder",
+          "ballId": "earth-5-domino_builder",
+          "classId": "domino_builder",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-25",
+          "name": "balloon_brawler",
+          "ballId": "common-5-balloon_brawler",
+          "classId": "balloon_brawler",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "impact_rhythm"
+        },
+        {
+          "id": "render-26",
+          "name": "infinity_adept",
+          "ballId": "space-5-infinity_adept",
+          "classId": "infinity_adept",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-27",
+          "name": "wall_runner",
+          "ballId": "common-5-wall_runner",
+          "classId": "wall_runner",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-28",
+          "name": "trickster",
+          "ballId": "summon-5-trickster",
+          "classId": "trickster",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-29",
+          "name": "turret_engineer",
+          "ballId": "summon-5-turret_engineer",
+          "classId": "turret_engineer",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "reinforced_parts"
+        }
+      ],
+      "prepared": false,
+      "snapshotHash": "566db8a8a102a4c58799fc2b11fefbd67066eb3c8abcca24a3a68f0093753b30",
+      "snapshotCount": 12,
+      "simulationPreparationMs": 88.20000004768372,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 73,
+      "sampledFrames": 63,
+      "renderCpuMeanMs": 4.895238109997341,
+      "renderCpuMedianMs": 4,
+      "renderCpuP95Ms": 9.399999976158142,
+      "renderCpuMaxMs": 13.800000071525574,
+      "rafIntervalP95Ms": 33.40000000000009,
+      "rafMedianMs": 16.699999999999818,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxObjects": 31,
+      "maxEffects": 96,
+      "maxEvents": 41,
+      "maxDomains": 0,
+      "eventCount": 148,
+      "domainStarts": 0,
+      "finalTick": 72,
+      "playbackMs": 1541.6000000238419,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "scene": {
+        "kind": "ordinary",
+        "level": 16
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "builds": [
+        {
+          "id": "render-0",
+          "name": "mace",
+          "ballId": "earth-5-mace",
+          "classId": "mace",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-1",
+          "name": "blade",
+          "ballId": "blade-5-blade",
+          "classId": "blade",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-2",
+          "name": "chronarch",
+          "ballId": "space-5-chronarch",
+          "classId": "chronarch",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-3",
+          "name": "room_surgeon",
+          "ballId": "space-5-room_surgeon",
+          "classId": "room_surgeon",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-4",
+          "name": "summoner",
+          "ballId": "summon-5-summoner",
+          "classId": "summoner",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        },
+        {
+          "id": "render-5",
+          "name": "cannon",
+          "ballId": "common-5-cannon",
+          "classId": "cannon",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-6",
+          "name": "sand_regent",
+          "ballId": "earth-5-sand_regent",
+          "classId": "sand_regent",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-7",
+          "name": "scrap_mech",
+          "ballId": "earth-5-scrap_mech",
+          "classId": "scrap_mech",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-8",
+          "name": "fuse_bomber",
+          "ballId": "fire-5-fuse_bomber",
+          "classId": "fuse_bomber",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-9",
+          "name": "spark_alchemist",
+          "ballId": "fire-5-spark_alchemist",
+          "classId": "spark_alchemist",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-10",
+          "name": "ember_pact",
+          "ballId": "fire-5-ember_pact",
+          "classId": "ember_pact",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-11",
+          "name": "tai_chi",
+          "ballId": "water-5-tai_chi",
+          "classId": "tai_chi",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-12",
+          "name": "bubble_crafter",
+          "ballId": "water-5-bubble_crafter",
+          "classId": "bubble_crafter",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-13",
+          "name": "iceberg_sculptor",
+          "ballId": "water-5-iceberg_sculptor",
+          "classId": "iceberg_sculptor",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-14",
+          "name": "magnet_lord",
+          "ballId": "lightning-5-magnet_lord",
+          "classId": "magnet_lord",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-15",
+          "name": "photon_disc",
+          "ballId": "lightning-5-photon_disc",
+          "classId": "photon_disc",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "quick_return"
+        },
+        {
+          "id": "render-16",
+          "name": "volt_yoyo",
+          "ballId": "lightning-5-volt_yoyo",
+          "classId": "volt_yoyo",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "quick_return"
+        },
+        {
+          "id": "render-17",
+          "name": "one_punch",
+          "ballId": "common-5-one_punch",
+          "classId": "one_punch",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-18",
+          "name": "symbiote",
+          "ballId": "nature-5-symbiote",
+          "classId": "symbiote",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-19",
+          "name": "crescent_reaper",
+          "ballId": "blade-5-crescent_reaper",
+          "classId": "crescent_reaper",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-20",
+          "name": "gulper",
+          "ballId": "nature-5-gulper",
+          "classId": "gulper",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-21",
+          "name": "burrower",
+          "ballId": "nature-5-burrower",
+          "classId": "burrower",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-22",
+          "name": "flash_draw",
+          "ballId": "blade-5-flash_draw",
+          "classId": "flash_draw",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-23",
+          "name": "duel_guard",
+          "ballId": "blade-5-duel_guard",
+          "classId": "duel_guard",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-24",
+          "name": "domino_builder",
+          "ballId": "earth-5-domino_builder",
+          "classId": "domino_builder",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-25",
+          "name": "balloon_brawler",
+          "ballId": "common-5-balloon_brawler",
+          "classId": "balloon_brawler",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "impact_rhythm"
+        },
+        {
+          "id": "render-26",
+          "name": "infinity_adept",
+          "ballId": "space-5-infinity_adept",
+          "classId": "infinity_adept",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-27",
+          "name": "wall_runner",
+          "ballId": "common-5-wall_runner",
+          "classId": "wall_runner",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-28",
+          "name": "trickster",
+          "ballId": "summon-5-trickster",
+          "classId": "trickster",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-29",
+          "name": "turret_engineer",
+          "ballId": "summon-5-turret_engineer",
+          "classId": "turret_engineer",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "reinforced_parts"
+        }
+      ],
+      "prepared": false,
+      "snapshotHash": "33a68f7dd74d23cf0159a3afcd30eb6db899d143a1f9c101c54c8d16ecadf854",
+      "snapshotCount": 12,
+      "simulationPreparationMs": 195.89999997615814,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 53,
+      "sampledFrames": 43,
+      "renderCpuMeanMs": 7.141860457353814,
+      "renderCpuMedianMs": 7.099999904632568,
+      "renderCpuP95Ms": 11.899999976158142,
+      "renderCpuMaxMs": 15.699999928474426,
+      "rafIntervalP95Ms": 33.40000000000009,
+      "rafMedianMs": 33.299999999999955,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxObjects": 32,
+      "maxEffects": 96,
+      "maxEvents": 50,
+      "maxDomains": 0,
+      "eventCount": 163,
+      "domainStarts": 0,
+      "finalTick": 72,
+      "playbackMs": 1671.2000000476837,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "scene": {
+        "kind": "prepared-domain",
+        "level": 18
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "builds": [
+        {
+          "id": "render-0",
+          "name": "mace",
+          "ballId": "earth-3-mace",
+          "classId": "mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-1",
+          "name": "blade",
+          "ballId": "blade-3-blade",
+          "classId": "blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-2",
+          "name": "chronarch",
+          "ballId": "space-3-chronarch",
+          "classId": "chronarch",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-3",
+          "name": "room_surgeon",
+          "ballId": "space-3-room_surgeon",
+          "classId": "room_surgeon",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-4",
+          "name": "summoner",
+          "ballId": "summon-3-summoner",
+          "classId": "summoner",
+          "level": 17,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        },
+        {
+          "id": "render-5",
+          "name": "cannon",
+          "ballId": "common-3-cannon",
+          "classId": "cannon",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-6",
+          "name": "sand_regent",
+          "ballId": "earth-3-sand_regent",
+          "classId": "sand_regent",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-7",
+          "name": "scrap_mech",
+          "ballId": "earth-3-scrap_mech",
+          "classId": "scrap_mech",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-8",
+          "name": "fuse_bomber",
+          "ballId": "fire-3-fuse_bomber",
+          "classId": "fuse_bomber",
+          "level": 17,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-9",
+          "name": "spark_alchemist",
+          "ballId": "fire-3-spark_alchemist",
+          "classId": "spark_alchemist",
+          "level": 17,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-10",
+          "name": "ember_pact",
+          "ballId": "fire-3-ember_pact",
+          "classId": "ember_pact",
+          "level": 17,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "render-11",
+          "name": "tai_chi",
+          "ballId": "water-3-tai_chi",
+          "classId": "tai_chi",
+          "level": 17,
+          "path": "water",
+          "element": "water",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-12",
+          "name": "bubble_crafter",
+          "ballId": "water-3-bubble_crafter",
+          "classId": "bubble_crafter",
+          "level": 17,
+          "path": "water",
+          "element": "water",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-13",
+          "name": "iceberg_sculptor",
+          "ballId": "water-3-iceberg_sculptor",
+          "classId": "iceberg_sculptor",
+          "level": 17,
+          "path": "water",
+          "element": "water",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-14",
+          "name": "magnet_lord",
+          "ballId": "lightning-3-magnet_lord",
+          "classId": "magnet_lord",
+          "level": 17,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-15",
+          "name": "photon_disc",
+          "ballId": "lightning-3-photon_disc",
+          "classId": "photon_disc",
+          "level": 17,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "quick_return"
+        },
+        {
+          "id": "render-16",
+          "name": "volt_yoyo",
+          "ballId": "lightning-3-volt_yoyo",
+          "classId": "volt_yoyo",
+          "level": 17,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "quick_return"
+        },
+        {
+          "id": "render-17",
+          "name": "one_punch",
+          "ballId": "common-3-one_punch",
+          "classId": "one_punch",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-18",
+          "name": "symbiote",
+          "ballId": "nature-3-symbiote",
+          "classId": "symbiote",
+          "level": 17,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "render-19",
+          "name": "crescent_reaper",
+          "ballId": "blade-3-crescent_reaper",
+          "classId": "crescent_reaper",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "render-20",
+          "name": "gulper",
+          "ballId": "nature-3-gulper",
+          "classId": "gulper",
+          "level": 17,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-21",
+          "name": "burrower",
+          "ballId": "nature-3-burrower",
+          "classId": "burrower",
+          "level": 17,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-22",
+          "name": "flash_draw",
+          "ballId": "blade-3-flash_draw",
+          "classId": "flash_draw",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-23",
+          "name": "duel_guard",
+          "ballId": "blade-3-duel_guard",
+          "classId": "duel_guard",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "render-24",
+          "name": "domino_builder",
+          "ballId": "earth-3-domino_builder",
+          "classId": "domino_builder",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-25",
+          "name": "balloon_brawler",
+          "ballId": "common-3-balloon_brawler",
+          "classId": "balloon_brawler",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "impact_rhythm"
+        },
+        {
+          "id": "render-26",
+          "name": "infinity_adept",
+          "ballId": "space-3-infinity_adept",
+          "classId": "infinity_adept",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-27",
+          "name": "wall_runner",
+          "ballId": "common-3-wall_runner",
+          "classId": "wall_runner",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-28",
+          "name": "trickster",
+          "ballId": "summon-3-trickster",
+          "classId": "trickster",
+          "level": 17,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "render-29",
+          "name": "turret_engineer",
+          "ballId": "summon-3-turret_engineer",
+          "classId": "turret_engineer",
+          "level": 17,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "reinforced_parts"
+        }
+      ],
+      "prepared": true,
+      "snapshotHash": "35ad7c8325ed8cfc14992e73aeb2183f1f2cb1ad4d5e379d0fd461c86a8b6e48",
+      "snapshotCount": 12,
+      "simulationPreparationMs": 139.80000007152557,
+      "cache": {
+        "portraits": 30,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "frames": 52,
+      "sampledFrames": 42,
+      "renderCpuMeanMs": 8.914285716556368,
+      "renderCpuMedianMs": 6.600000023841858,
+      "renderCpuP95Ms": 29.800000071525574,
+      "renderCpuMaxMs": 36.5,
+      "rafIntervalP95Ms": 50.100000000000136,
+      "rafMedianMs": 33.299999999999955,
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxObjects": 35,
+      "maxEffects": 96,
+      "maxEvents": 71,
+      "maxDomains": 30,
+      "eventCount": 258,
+      "domainStarts": 30,
+      "finalTick": 72,
+      "playbackMs": 1823.3999999761581,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    }
+  ],
+  "audio": {
+    "scope": "Synthetic audio budget and priority exercise after a real click; no human listening claim",
+    "start": {
+      "owners": 1,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 0,
+      "peakVoices": 0,
+      "played": 0,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "full": {
+      "owners": 1,
+      "nodes": 6,
+      "graphNodes": 13,
+      "sfxNodes": 6,
+      "voices": 4,
+      "peakNodes": 6,
+      "peakVoices": 4,
+      "played": 4,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "priority": {
+      "owners": 1,
+      "nodes": 7,
+      "graphNodes": 15,
+      "sfxNodes": 7,
+      "voices": 4,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "switched": {
+      "owners": 2,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "cleanup": {
+      "owners": 0,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "highPriorityAccepted": true,
+    "oldOwnerSilent": true
+  },
+  "errors": [],
+  "notRun": [
+    "Physical low-end mobile FPS",
+    "Hardware GPU frame time / power",
+    "Heap allocation profiler (retained heap only)",
+    "Human speaker/headphone listening and game-feel evaluation"
+  ],
+  "browser": "134.0.6998.35",
+  "checksComplete": true,
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 175,
+    "sha256": "cb98c6b74fd066900089f18761f942cc9d61f4dff1c5654831f434b5cd63ce60"
+  },
+  "sourceStable": false,
+  "finishedAt": "2026-12-02T13:27:48.504Z",
+  "status": "FAIL"
+}

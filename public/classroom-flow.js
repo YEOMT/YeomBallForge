@@ -15,8 +15,8 @@ export function forgeChoiceAllowed(room, build, serverNow = Date.now()) {
 }
 
 export function forgeDisplayMs(receipt, reduced = false) {
-  // The existing receipt contract has a 300 ms minimum acknowledgement age.
-  return reduced ? 300 : receipt?.success && [10, 5, 1].includes(receipt.tier) ? 1000 : 600;
+  // Visible reading time remains intact even when motion is reduced.
+  return receipt?.success && [10, 5, 3, 1].includes(receipt.tier) ? 1000 : 600;
 }
 
 export function recommendChoices(choices, currentClassId) {
@@ -57,7 +57,7 @@ export class ForegroundReceipt {
   }
   current() {
     const c = this.context();
-    if (!c?.eligible || !c.node?.isConnected || document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return null;
+    if (!c?.eligible || !c.node?.isConnected || document.visibilityState !== 'visible' || (c.allowedDialog?[...document.querySelectorAll('dialog[open]')].some(d=>d!==c.allowedDialog):document.querySelector('dialog[open]'))) return null;
     const rect = c.node.getBoundingClientRect();
     if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth) return null;
     const visibleHeight=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);

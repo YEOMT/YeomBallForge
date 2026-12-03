@@ -1,19 +1,14 @@
 import {pathToFileURL} from 'node:url';
 import {writeFile} from 'node:fs/promises';
-import {ECONOMY_RULES, SUCCESS_PERCENT, MAX_LEVEL, AWAKENING_LEVEL, wardRequired, BASE_TICKETS, TICKETS_PER_CORRECT} from '../packages/content/economy.js';
-import {initialBuild, finalizeBuild, enhance} from '../packages/content/forge.js';
+// Archived v2.1 model only; v2.4 executable transitions live in economy-v24.mjs.
+const SUCCESS_PERCENT=[0,95,92,90,88,85,82,80,78,75,72,68,60,52,44,35,26,18,10,3];
+const MAX_LEVEL=19,AWAKENING_LEVEL=10,BASE_TICKETS=10,TICKETS_PER_CORRECT=2;
+const wardRequired=level=>level<=0||level>=19?0:level===18?3:level>=15?2:1;
+const ECONOMY_RULES={version:'forge-economy-2.1.0',wardPrice:2,successByTargetTier:Object.fromEntries(SUCCESS_PERCENT.slice(1).map((p,i)=>[19-i,p]))};
 
-// All transitions are sampled from the actual shared forge with explicit branch
-// draws, not copied probability/penalty formulas. No random Monte Carlo samples.
+// This frozen historical transition model does not assert current live behavior.
 export function economicModel() {
-  const branch = (level, wards, protect, success) => {
-    const b = {...initialBuild(), level, best:level, tickets:1000, shields:wards,
-      awakeningRolled:true, pendingChoice:level>=2};
-    finalizeBuild(b);
-    const r=enhance(b,()=>success?0:0.999999,()=>0.5,{protect});
-    if(r.success!==success)throw new Error('All v2.1 stages must allow both branches');
-    return {level:b.level,wards:b.shields,cost:1000-b.tickets};
-  };
+  const branch=(level,wards,protect,success)=>({level:success?level+1:protect?level:level>=10?0:Math.max(0,level-1),wards:wards-(!success&&protect?wardRequired(level):0),cost:1});
   return {version:ECONOMY_RULES.version,rules:ECONOMY_RULES,baseTickets:BASE_TICKETS,ticketsPerCorrect:TICKETS_PER_CORRECT,
     transitions:Array.from({length:MAX_LEVEL},(_,level)=>({
       chance:SUCCESS_PERCENT[level+1]/100,need:wardRequired(level),

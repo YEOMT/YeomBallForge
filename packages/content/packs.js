@@ -23,11 +23,11 @@ export function packAllowsBall(id,ball) {
 }
 export function validatePack(id,catalog) {
   const p=getPack(id),errors=[];if(!p)return {ok:false,errors:['알 수 없는 수업 팩입니다.']};
-  for(let tier=18;tier>=11;tier--)if(catalog.filter(b=>b.tier===tier&&!b.hidden&&packAllowsBall(id,b)).length<2)errors.push(`T${tier} 후보 2개 필요`);
+  for(let tier=18;tier>=11;tier--)if(catalog.filter(b=>b.tier===tier&&!b.hidden&&packAllowsBall(id,b)).length<2)errors.push(`Lv.${21-tier} 후보 2개 필요`);
   for(let tier=10;tier>=1;tier--) {
     const pool=catalog.filter(b=>b.tier===tier&&!b.hidden&&packAllowsBall(id,b));
-    if(pool.filter(b=>b.common).length<6)errors.push(`T${tier} 공용 후보 6개 필요`);
-    for(const path of p.paths)if(pool.filter(b=>!b.common&&b.path===path).length<3)errors.push(`T${tier} ${path} 후보 3개 필요`);
+    if(pool.filter(b=>b.common).length<6)errors.push(`Lv.${21-tier} 공용 후보 6개 필요`);
+    for(const path of p.paths)if(pool.filter(b=>!b.common&&b.path===path).length<3)errors.push(`Lv.${21-tier} ${path} 후보 3개 필요`);
   }
   return {ok:errors.length===0,errors};
 }

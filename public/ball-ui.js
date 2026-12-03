@@ -1,10 +1,11 @@
+import {publicLevel} from './packages/content/economy.js';
 import { CLASSES, ELEMENTS, COMBAT } from './packages/content/classes.js';
 import { getBall, PATHS, tierOf } from './packages/content/balls.js';
 import {evolutionDescription} from './packages/content/evolution.js';
-import {AWAKENINGS} from './packages/content/awakening.js';
+import {DOMAINS} from './packages/content/domains.js';
 
 export const htmlEsc = value => String(value ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-export const tierLabel = build => 'T' + tierOf(Number(build?.level) || 0);
+export const tierLabel = build => 'Lv.' + publicLevel(Number(build?.level) || 0);
 export const ballOf = build => getBall(build?.ballId) || { ...(CLASSES[build?.classId] || CLASSES.basic), classId:build?.classId || 'basic', tier:tierOf(build?.level || 0) };
 export const pathLabel = path => PATHS[path]?.name || '공용';
 export const portraitUrl = ball => new URL('./assets/balls/' + (ball?.portraitKey || ball?.classId || 'basic') + '.svg', import.meta.url).href;
@@ -27,14 +28,14 @@ export function statLine(ball, level) {
   return '<span class="ball-stats"><span>♥ HP <b>' + stats.hp + '</b></span><span>✦ 기본 공격 <b>' + stats.attack + '</b></span><span>➜ 속도 <b>' + stats.speed + '</b></span></span>';
 }
 export function combatIdentity(ball){
-  const evolution=evolutionDescription(ball.classId),awakening=ball.tier===1?AWAKENINGS[ball.classId]:null;
-  return `<span class="ball-evolution"><b>전투 진화</b> ${htmlEsc(evolution)}</span>${awakening?`<span class="ball-awakening"><b>T1 · ${htmlEsc(awakening.name)}</b> ${htmlEsc(awakening.description||awakening.trigger)}<br>조건 · ${htmlEsc(awakening.trigger)}<br>빈틈 · ${htmlEsc(awakening.weakness)}</span>`:''}`;
+  const evolution=evolutionDescription(ball.classId),awakening=ball.tier<=3?DOMAINS[ball.classId]:null;
+  return `<span class="ball-evolution"><b>전투 진화</b> ${htmlEsc(evolution)}</span>${awakening?`<span class="ball-awakening"><b>영역 · ${htmlEsc(awakening.name)}</b> ${htmlEsc(awakening['grade'+(21-ball.tier)])}<br>충전 뒤 8초간 전개<br>대응 · ${htmlEsc(awakening.counterplay)}</span>`:''}`;
 }
 
 export function ballCard(ball, {action, disabled = false, selected = false, compact = false, level} = {}) {
   const cl = CLASSES[ball.classId] || CLASSES.basic;
   const tag = ball.hidden ? '히든' : ball.common ? '공용' : pathLabel(ball.path);
-  const heading = '<span class="ball-card-top">' + portrait(ball) + '<span><span class="ball-tag">T' + ball.tier + ' · ' + htmlEsc(tag) + '</span><strong>' + htmlEsc(cl.name||ball.name) + '</strong></span></span>';
+  const heading = '<span class="ball-card-top">' + portrait(ball) + '<span><span class="ball-tag">Lv.' + (21-ball.tier) + ' · ' + htmlEsc(tag) + '</span><strong>' + htmlEsc(cl.name||ball.name) + '</strong></span></span>';
   const detail = statLine(ball, level) + '<span class="ball-trigger">출전 속성 · '+htmlEsc(ball.hidden?'선택한 경로의 속성':ELEMENTS[ball.element]?.name||'무속성')+'</span><span class="ball-description">' + htmlEsc(ball.description || cl.description) + '</span>' +
     (!compact ? '<span class="ball-trigger"><b>전투 스킬</b> ' + htmlEsc(ball.trigger || cl.trigger) + '</span><span class="ball-weakness"><b>약점</b> ' + htmlEsc(ball.weakness || cl.weakness) + '</span>' : '');
   const summary='<span class="ball-description">'+htmlEsc(cl.shortDescription||cl.cardLine||ball.cardLine||cl.trigger||ball.trigger||cl.description)+'</span>';

@@ -3,8 +3,9 @@ import {PresentationClock,HpTrail} from './presentation.js';
 import {drawOrb} from './orb-materials.js';
 import {drawCombatHud,hudHeight as getHudHeight} from './combat-hud.js';
 import {unlockAudio,audioOptions,releaseAudio,silenceAudio,playCombatSound} from './game-audio.js';
-import {feedbackFor,retainEffect,trimEffects,FEEDBACK_LIMITS} from './combat-feedback.js';
+import {feedbackFor,retainEffect,trimEffects,FEEDBACK_LIMITS,damageNumber,damageGroups,placeDamageLabel} from './combat-feedback.js';
 import {drawHeroObject,drawHeroState} from './hero-render.js';
+import {DomainPaint,drawDomainHazard,drawDomainMorph} from './domain-render.js';
 export {unlockAudio};
 
 const TAU=Math.PI*2, clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
@@ -73,6 +74,7 @@ export function drawEmblem(canvas,b){
   const w=canvas.clientWidth||240,h=canvas.clientHeight||180,dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   const c=canvas.getContext('2d');c.scale(dpr,dpr);const r=Math.min(w,h)*.32,cl=CLASSES[b.classId]||CLASSES.basic;
   const glow=c.createRadialGradient(w/2,h/2,r*.1,w/2,h/2,r*1.5);glow.addColorStop(0,cl.color+'70');glow.addColorStop(1,cl.color+'00');circle(c,w/2,h/2,r*1.5,glow);sprite(c,b,w/2,h/2,r);
+  if(b.awakeningState?.status==='active'){c.save();c.translate(w/2,h/2);drawDomainMorph(c,{...b,r},b.previewTick||0,{reduced:true});c.restore();}
   const key=b.ballId||b.classId;canvas.dataset.emblem=key;
   portrait(b,()=>{if(canvas.isConnected&&canvas.dataset.emblem===key)drawEmblem(canvas,b);});
 }
@@ -141,7 +143,7 @@ export class ArenaView{
   constructor(canvas,options={}){
     this.canvas=canvas;this.ctx=canvas.getContext('2d');
     this.options={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,sound:false,shake:true,...options};
-    this.timeline=new PresentationClock();this.hpTrail=new HpTrail();audioOptions(this,this.options);
+    this.timeline=new PresentationClock({maxFrames:this.options.replay?this.options.replayFrameLimit:64});this.hpTrail=new HpTrail();this.domainPaint=new DomainPaint();audioOptions(this,this.options);
     this.fx=[];this.hits=new Map();this.bounds=canvas.getBoundingClientRect();
     this.observer=new ResizeObserver(entries=>{this.bounds=entries[0].contentRect;});this.observer.observe(canvas);
     canvas.tabIndex=0;canvas.title='공을 누르거나 방향키로 선택하여 이름과 체력을 확인하세요.';
@@ -164,25 +166,30 @@ export class ArenaView{
     if(!next)return;
     this.latest=next;this.timeline.push(next);
   }
+  releaseReplayFrames(){
+    if(!this.options.replay||this.options.replayFrameLimit!==2)return true;
+    if(this.latest&&this.current!==this.latest||!this.timeline.releaseReplayFrames())return false;
+    this.previous=null;this.oldBalls?.clear();this.oldObjects?.clear();return true;
+  }
   accept(next,displayTime){
     const same=this.current?.id===next.id && next.tick>=this.current.tick;
     if(same&&next.tick===this.current.tick)return;
     this.previous=same?this.current:null;this.current=next;this.received=displayTime;
     this.oldBalls=new Map((this.previous?.balls||[]).map(b=>[b.id,b]));
     this.oldObjects=setupObjects(this.previous);this.walls=new Map();
-    if(!same){this.seq=0;this.fx.length=0;this.hits.clear();this.view=null;this.hpTrail.reset();silenceAudio(this);}
+    if(!same){this.seq=0;this.fx.length=0;this.hits.clear();this.view=null;this.hpTrail.reset();this.domainPaint.reset();silenceAudio(this);}
     for(const e of next.events||[]){
       if(e.type==='wall'){let arr=this.walls.get(e.sourceId);if(!arr)this.walls.set(e.sourceId,arr=[]);arr.push(e);}
       if(e.seq<=this.seq)continue;this.seq=e.seq;
       if(!same)continue;
       const feedback=feedbackFor(e);
       if(e.type==='hit'&&e.damage>0&&feedback.category!=='dot')this.hits.set(e.targetId,{at:this.received,nx:e.nx||1,ny:e.ny||0,...feedback});
-      if(e.kind!=='pressure'&&!['evo-charge','evo-consume','evo-expire','awakening-hit'].includes(e.type))retainEffect(this.fx,{...e,feedback,at:this.received},this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
+      if(!['evo-charge','evo-consume','evo-expire','awakening-hit'].includes(e.type))retainEffect(this.fx,{...e,feedback,at:this.received},this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
       if(next.mode!=='rumble'&&feedback.stopMs>0&&!this.options.reduced)this.timeline.stop(feedback.stopMs,performance.now());
       if(this.options.sound)playCombatSound(e,this);
     }
   }
-  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.current=null;releaseAudio(this);}
+  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.current=null;this.previous=null;this.latest=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
   frame(realNow){
     this.frameId=requestAnimationFrame(t=>this.frame(t));
     if(document.hidden){if(!this.wasHidden)silenceAudio(this);this.wasHidden=true;return;}
@@ -208,6 +215,7 @@ export class ArenaView{
     c.translate(ox,oy);c.scale(scale,scale);
     const s=f.inset, cw=f.width-s*2,ch=f.height-s*2;
     c.fillStyle='#ffffff';c.fillRect(s,s,cw,ch);c.save();c.beginPath();c.rect(s,s,cw,ch);c.clip();
+    this.domainPaint.draw(c,f,this.options);
     for(const b of players){
       if(!this.options.reduced&&(b.dash||b.charge||b.level>=5)){
         const theta=Math.atan2(b.vy,b.vx);c.save();c.translate(b.x,b.y);c.rotate(theta);
@@ -217,6 +225,7 @@ export class ArenaView{
       c.save();c.translate(b.x,b.y);if(power&&!this.options.reduced){const a=Math.atan2(hit.ny,hit.nx);c.rotate(a);c.scale(1-hit.squash*power,1+hit.stretch*power);c.rotate(-a);}
       sprite(c,b,0,0,b.r,this.options.skin||b.renderMode||'hybrid');if(power>.4)circle(c,0,0,b.r,'#ffffff44');
       drawHeroState(c,b);
+      drawDomainMorph(c,b,f.tick,this.options);
       if(b.evolution?.ready||b.awakeningState?.status==='active'){c.save();c.setLineDash(b.awakeningState?.status==='active'?[3,1]:[1,3]);circle(c,0,0,b.r+1.5,null,b.awakeningState?.status==='active'?'#a47c1f':b.color,1.1);c.restore();}
       if(b.status?.includes('frost')){c.save();c.strokeStyle='#4cabc6';c.lineWidth=.9;for(let i=0;i<5;i++){const a=i*TAU/5,r=b.r*.78;line(c,Math.cos(a)*r,Math.sin(a)*r,Math.cos(a)*(r+2),Math.sin(a)*(r+2),'#b1e5ed',1.2);}c.restore();}
       // A short, local T1 entrance; never covers the quiz or delays the match.
@@ -236,6 +245,12 @@ export class ArenaView{
       }
     }
     for(const obj of f.objects){
+      if(['domain-hazard','domain-crystal'].includes(obj.kind)){drawDomainHazard(c,obj,f,this.domainPaint);continue;}
+      // Ultimate warnings use the authority's fixed geometry. The living part
+      // keeps its real body/HP; only its additional attack is territory-clipped.
+      if(obj.domainId&&['pop-warning','cross-warning'].includes(obj.phase)&&obj.segments?.length)drawDomainHazard(c,{...obj,shape:'line'},f,this.domainPaint);
+      if(obj.domainSeedFinisher)drawDomainHazard(c,{...obj.domainSeedFinisher,ownerId:obj.ownerId,shape:'circle',warning:true},f,this.domainPaint);
+      if(obj.domainId&&obj.kind==='hero-pact-release'){drawDomainHazard(c,{...obj,shape:'sector'},f,this.domainPaint,{resolved:!obj.warning});continue;}
       const next=sample.next.objects.find(o=>o.id===obj.id),b=byId.get(obj.ownerId);let pos=next?(next.teleportedAt>prevTick?next:mix(obj,next,t)):obj;
       if(b&&(obj.kind==='shield'||obj.kind==='crystal'))pos=b;
       const end=next&&Number.isFinite(obj.x2)&&Number.isFinite(obj.y2)&&Number.isFinite(next.x2)&&Number.isFinite(next.y2)?next.teleportedAt>prevTick?{x2:next.x2,y2:next.y2}:{x2:obj.x2+(next.x2-obj.x2)*t,y2:obj.y2+(next.y2-obj.y2)*t}:{};
@@ -244,6 +259,7 @@ export class ArenaView{
     this.fx=this.fx.filter(e=>now-e.at<760);
     for(const e of this.fx){
       if(now-e.at>440||e.kind==='pressure')continue;
+      if(e.type?.startsWith('domain-')){if(e.type==='domain-action'&&e.action==='resolve'&&now-e.at<200)drawDomainHazard(c,e,f,this.domainPaint,{resolved:true});continue;}
       const u=(now-e.at)/440,color=colors.get(e.sourceId)||'#64748b',small=['poison','burn'].includes(e.kind),category=e.feedback?.category;
       c.save();c.globalAlpha=1-u;
       const r=e.r?Math.max(1,e.r*u):e.type==='ko'?5+26*u:small?2+3*u:2+11*u;
@@ -297,13 +313,18 @@ export class ArenaView{
       if(!priority(b)&&labels.some(p=>Math.abs(p.y-y)<15&&Math.abs(p.x-x)<(p.length+length)/2))continue;
       labels.push({x,y,length});c.fillStyle='#ffffffd9';c.fillRect(x-length/2,y-11,length,14);c.fillStyle=b.id===this.options.playerId?'#1d4ed8':'#172033';c.fillText(label,x,y,length);
     }
-    for(const e of this.fx){
-      const partDamage=e.type==='part-hit'&&e.damage>0,isDamage=(e.type==='hit'||partDamage)&&e.damage>0,blocked=e.type==='block',healed=e.type==='heal'&&e.healing>0;if(!isDamage&&!blocked&&!healed)continue;
-      const u=(now-e.at)/760,amount=isDamage?Math.max(1,Math.round(e.damage)):0;
-      const text=isDamage?(partDamage?'부품 −':'−')+amount:healed?'+'+Math.round(e.healing):e.kind==='absorb'?'흡수':e.kind==='evade'?'회피':'방어 '+Math.round(e.blocked||0);
-      const size=clamp(13+Math.sqrt(amount)*.8,13,22),x=clamp(ox+e.x*scale+((e.seq%3)-1)*9,22,w-22),y=clamp(oy+e.y*scale-16-u*28,hudHeight+16,h-8);
+    const damageBoxes=players.map(b=>({left:ox+(b.x-b.r)*scale-2,right:ox+(b.x+b.r)*scale+2,top:oy+(b.y-b.r)*scale-2,bottom:oy+(b.y+b.r)*scale+2}));
+    for(const p of labels)damageBoxes.push({left:p.x-p.length/2,right:p.x+p.length/2,top:p.y-12,bottom:p.y+3});
+    for(const e of damageGroups(this.fx).sort((a,b)=>(b.damage||0)-(a.damage||0)||b.seq-a.seq)){
+      const label=damageNumber(e,{width:w,initialMaxHp:byId.get(e.targetId)?.maxHp});if(!label)continue;
+      const u=clamp((now-e.at)/760,0,1),{text,color}=label;
+      const pop=label.large&&!this.options.reduced?1+.16*Math.max(0,1-u*5):1,size=Math.round(label.size*pop);
+      const margin=Math.max(size,Math.min(w*.3,text.length*size*.32));
+      const targetRadius=byId.get(e.targetId)?.r??15;
+      const wantedX=clamp(ox+e.x*scale+((e.seq%3)-1)*9+(label.large?(e.nx||0)*u*18:0),margin,w-margin),wantedY=clamp(oy+(e.y-targetRadius)*scale-6-u*(label.large?38:25),hudHeight+size,h-8);
+      c.font='900 '+size+'px "Segoe UI", "Malgun Gothic",sans-serif';
+      const placed=placeDamageLabel({x:wantedX,y:wantedY,width:Math.min(w-12,c.measureText(text).width+7),height:size+4,bounds:{left:6,right:w-6,top:hudHeight+4,bottom:h-8}},damageBoxes);if(!placed)continue;const {x,y}=placed;
       c.save();c.globalAlpha=Math.min(1,(1-u)*2);
-      const color=healed?'#287d4a':blocked||partDamage?'#0369a1':e.kind==='poison'?'#4d7c0f':e.kind==='pressure'?'#64748b':amount>=25?'#b91c1c':'#8c2923';
       if(this.options.low)lowDamageLabel(c,text,x,y,size,color);
       else{c.font='900 '+size+'px "Segoe UI", "Malgun Gothic",sans-serif';c.lineWidth=3.5;c.strokeStyle='#ffffff';c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y);}c.restore();
     }

@@ -1,0 +1,7196 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "excluded": [
+      "packages/replay"
+    ],
+    "files": 42,
+    "sha256": "68c93e02ae1ec74b0d41769456fcad98c140b5ac83f203c20e8c5f308f0e6631"
+  },
+  "version": "2.4.0",
+  "rules": "2.4.0",
+  "suite": "level-gap",
+  "eventGaps": 0,
+  "selfDamage": 0,
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "scope": "Local deterministic common simulator; no hosted capacity/FPS claim"
+  },
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809
+  ],
+  "deepSeeds": [],
+  "generatedAt": "2026-12-03T09:38:30.495Z",
+  "actionEvidenceScope": "Actual positive enemy hits, reflected hits, wall hits, part breaks and explicit miss flags. Warned actions are not successful dodges; mechanics without explicit miss events are not assigned inferred misses. Post-domain damage is ordinary damage after an observed own domain end/cancel.",
+  "preregisteredLevelPairs": {
+    "neutral": [
+      [
+        "mace",
+        "greatsword"
+      ],
+      [
+        "cannon",
+        "reactor"
+      ],
+      [
+        "sniper",
+        "beam"
+      ],
+      [
+        "tide",
+        "crystal"
+      ],
+      [
+        "seed",
+        "mycelium"
+      ],
+      [
+        "idol",
+        "storm"
+      ],
+      [
+        "returner",
+        "mason"
+      ],
+      [
+        "chain",
+        "pendulum"
+      ],
+      [
+        "combo",
+        "berserk"
+      ],
+      [
+        "prism",
+        "magnet"
+      ],
+      [
+        "current",
+        "thermal"
+      ],
+      [
+        "flash_draw",
+        "wall_runner"
+      ]
+    ],
+    "favorable": [
+      [
+        "crimson",
+        "thorn"
+      ],
+      [
+        "thermal",
+        "mycelium"
+      ],
+      [
+        "bolt",
+        "tide"
+      ],
+      [
+        "magnet",
+        "frost"
+      ],
+      [
+        "tide",
+        "crimson"
+      ],
+      [
+        "cannon",
+        "thermal"
+      ],
+      [
+        "mace",
+        "bolt"
+      ],
+      [
+        "pendulum",
+        "magnet"
+      ],
+      [
+        "thorn",
+        "mace"
+      ],
+      [
+        "seed",
+        "titan"
+      ],
+      [
+        "mycelium",
+        "sand_regent"
+      ],
+      [
+        "ember_pact",
+        "seed"
+      ]
+    ],
+    "unfavorable": [
+      [
+        "thorn",
+        "crimson"
+      ],
+      [
+        "mycelium",
+        "thermal"
+      ],
+      [
+        "tide",
+        "bolt"
+      ],
+      [
+        "frost",
+        "magnet"
+      ],
+      [
+        "crimson",
+        "tide"
+      ],
+      [
+        "thermal",
+        "cannon"
+      ],
+      [
+        "bolt",
+        "mace"
+      ],
+      [
+        "magnet",
+        "pendulum"
+      ],
+      [
+        "mace",
+        "thorn"
+      ],
+      [
+        "titan",
+        "seed"
+      ],
+      [
+        "sand_regent",
+        "mycelium"
+      ],
+      [
+        "seed",
+        "ember_pact"
+      ]
+    ]
+  },
+  "traitPolicy": "No-trait synthetic screening, legal form IDs; separate legal trait tests are not a full trait grid.",
+  "methodology": {
+    "legalT5Profiles": 77,
+    "positions": "Seeded createArena initial layout; compatibility816 only uses legacy fixed XY",
+    "swapped": "Both build-array sides for every seed",
+    "synthetic": "Basic T5 and element override counterfactual cases explicitly flagged; excluded from legal T5 profile rates",
+    "pressure": "Unchanged production policy; endings and pressure damage counted separately",
+    "awakening": "Damage and healing are actual awakening-marked amounts, not counterfactual incremental benefit. awakeningBlockedA sums actual positive block events within ordered awakening-start/end windows, including ordinary defense during that window; it is not incremental awakening defense. Damage-free spatial utility is covered by effect tests, not falsely counted as a damaging hit.",
+    "wilson": "95% Wilson binary win rate; draws are separately reported, not treated as wins",
+    "subset": null
+  },
+  "n": 8352,
+  "elapsedMs": 289143.765,
+  "sections": {
+    "gap-neutral": {
+      "n": 2400,
+      "synthetic": 0,
+      "meanSeconds": 35.72325694444446,
+      "medianSeconds": 37.75,
+      "p95Seconds": 40,
+      "endings": {
+        "pressure-ko": 632,
+        "post-pressure-mixed-attack-ko": 248,
+        "natural-ko": 493,
+        "post-pressure-attack-ko": 187,
+        "limit-adjudication": 807,
+        "simultaneous-draw": 33
+      },
+      "pressureShare": 0.17274707526108898
+    },
+    "control-boundary-neutral": {
+      "n": 192,
+      "synthetic": 0,
+      "meanSeconds": 35.8052951388889,
+      "medianSeconds": 39.15,
+      "p95Seconds": 40,
+      "endings": {
+        "limit-adjudication": 84,
+        "post-pressure-mixed-attack-ko": 14,
+        "post-pressure-attack-ko": 13,
+        "pressure-ko": 33,
+        "natural-ko": 48
+      },
+      "pressureShare": 0.19884881355894535
+    },
+    "control-same-level-neutral": {
+      "n": 192,
+      "synthetic": 0,
+      "meanSeconds": 35.879861111111104,
+      "medianSeconds": 39.18333333333333,
+      "p95Seconds": 40,
+      "endings": {
+        "limit-adjudication": 85,
+        "pressure-ko": 37,
+        "post-pressure-mixed-attack-ko": 13,
+        "post-pressure-attack-ko": 9,
+        "natural-ko": 48
+      },
+      "pressureShare": 0.21181821348877405
+    },
+    "control-same-level-favorable": {
+      "n": 192,
+      "synthetic": 0,
+      "meanSeconds": 36.722395833333344,
+      "medianSeconds": 39.43333333333333,
+      "p95Seconds": 40,
+      "endings": {
+        "pressure-ko": 56,
+        "limit-adjudication": 81,
+        "post-pressure-attack-ko": 10,
+        "natural-ko": 24,
+        "post-pressure-mixed-attack-ko": 19,
+        "simultaneous-draw": 2
+      },
+      "pressureShare": 0.22701069074405286
+    },
+    "gap-favorable": {
+      "n": 2400,
+      "synthetic": 0,
+      "meanSeconds": 36.66146527777782,
+      "medianSeconds": 38.38333333333333,
+      "p95Seconds": 40,
+      "endings": {
+        "limit-adjudication": 811,
+        "pressure-ko": 786,
+        "post-pressure-mixed-attack-ko": 306,
+        "post-pressure-attack-ko": 164,
+        "natural-ko": 295,
+        "simultaneous-draw": 38
+      },
+      "pressureShare": 0.18607328739201198
+    },
+    "control-boundary-favorable": {
+      "n": 192,
+      "synthetic": 0,
+      "meanSeconds": 36.8509548611111,
+      "medianSeconds": 39.46666666666667,
+      "p95Seconds": 40,
+      "endings": {
+        "natural-ko": 25,
+        "post-pressure-attack-ko": 13,
+        "pressure-ko": 52,
+        "limit-adjudication": 85,
+        "post-pressure-mixed-attack-ko": 16,
+        "simultaneous-draw": 1
+      },
+      "pressureShare": 0.2172981035282265
+    },
+    "gap-unfavorable": {
+      "n": 2400,
+      "synthetic": 0,
+      "meanSeconds": 34.620034722222336,
+      "medianSeconds": 36.71666666666667,
+      "p95Seconds": 40,
+      "endings": {
+        "pressure-ko": 724,
+        "limit-adjudication": 516,
+        "natural-ko": 586,
+        "post-pressure-attack-ko": 229,
+        "post-pressure-mixed-attack-ko": 342,
+        "simultaneous-draw": 3
+      },
+      "pressureShare": 0.149509750136252
+    },
+    "control-boundary-unfavorable": {
+      "n": 192,
+      "synthetic": 0,
+      "meanSeconds": 36.30503472222221,
+      "medianSeconds": 39.2,
+      "p95Seconds": 40,
+      "endings": {
+        "pressure-ko": 45,
+        "limit-adjudication": 85,
+        "natural-ko": 34,
+        "post-pressure-attack-ko": 5,
+        "post-pressure-mixed-attack-ko": 22,
+        "simultaneous-draw": 1
+      },
+      "pressureShare": 0.21226111807071235
+    },
+    "control-same-level-unfavorable": {
+      "n": 192,
+      "synthetic": 0,
+      "meanSeconds": 36.72239583333332,
+      "medianSeconds": 39.43333333333333,
+      "p95Seconds": 40,
+      "endings": {
+        "pressure-ko": 56,
+        "post-pressure-mixed-attack-ko": 19,
+        "limit-adjudication": 81,
+        "simultaneous-draw": 2,
+        "natural-ko": 24,
+        "post-pressure-attack-ko": 10
+      },
+      "pressureShare": 0.22701069074405292
+    }
+  },
+  "seconds": {
+    "mean": 35.766560903575886,
+    "median": 37.88333333333333,
+    "p95": 40
+  },
+  "endings": {
+    "pressure-ko": 2421,
+    "post-pressure-mixed-attack-ko": 999,
+    "natural-ko": 1577,
+    "post-pressure-attack-ko": 640,
+    "limit-adjudication": 2635,
+    "simultaneous-draw": 80
+  },
+  "rootDamageReview": {
+    "matchesAbove25Percent": 0,
+    "maxRatio": 0.21058389169971287
+  },
+  "profiles": [],
+  "groups": [
+    {
+      "label": "gap-neutral",
+      "a": "mace",
+      "b": "greatsword",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 63,
+      "draws": 12,
+      "endings": {
+        "pressure-ko": 55,
+        "post-pressure-mixed-attack-ko": 16,
+        "natural-ko": 78,
+        "post-pressure-attack-ko": 28,
+        "limit-adjudication": 11,
+        "simultaneous-draw": 12
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 57981.700000000004,
+        "mace": 21104.100000000002,
+        "greatslash": 22163.9,
+        "wallslam": 1902.300000000001,
+        "pressure": 6442.500000000048,
+        "domain-edge": 39.9
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3089,
+          "reflectedHits": 0,
+          "wallHits": 346,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2531,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 155,
+          "damageAfterOwnDomainEnded": 15275.200000000008
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 12975.800000000003
+      },
+      "winRate": 0.315,
+      "wilson95": [
+        0.2546,
+        0.3823
+      ],
+      "drawRate": 0.06,
+      "meanSeconds": 32.06625,
+      "pressureShare": 0.05852669012044273
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "sniper",
+      "b": "beam",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 4,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 10,
+        "post-pressure-mixed-attack-ko": 2,
+        "post-pressure-attack-ko": 3,
+        "pressure-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 2485.8999999999996,
+        "beam": 1904.2000000000003,
+        "snipe": 774.4000000000002,
+        "pressure": 1881.4000000000108
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 111,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 156,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 43,
+          "damageAfterOwnDomainEnded": 1280.5
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 650.5999999999999
+      },
+      "winRate": 0.25,
+      "wilson95": [
+        0.1018,
+        0.495
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.77395833333334,
+      "pressureShare": 0.27893788461558616
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "idol",
+      "b": "storm",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 15,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 9,
+        "pressure-ko": 4,
+        "post-pressure-mixed-attack-ko": 2,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "sonic": 1873.3000000000004,
+        "body": 2546.300000000001,
+        "pressure": 1752.90000000001,
+        "lightningstrike": 497.2
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 212,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 130,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.9375,
+      "wilson95": [
+        0.7167,
+        0.9889
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.375,
+      "pressureShare": 0.2798136762459428
+    },
+    {
+      "label": "gap-neutral",
+      "a": "combo",
+      "b": "berserk",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 46,
+        "pressure-ko": 68,
+        "post-pressure-attack-ko": 19,
+        "post-pressure-mixed-attack-ko": 24,
+        "natural-ko": 43
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 43276.60000000002,
+        "ragewave": 19498.50000000001,
+        "pressure": 14623.600000000095,
+        "jab": 11216.699999999997,
+        "ragebody": 4173.600000000006,
+        "combo-finish": 4222.400000000004,
+        "domain-rage": 14.2
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2484,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1959,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 95,
+          "damageAfterOwnDomainEnded": 17647.599999999995
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 11468.500000000002
+      },
+      "winRate": 0.005,
+      "wilson95": [
+        0.0009,
+        0.0278
+      ],
+      "drawRate": 0,
+      "meanSeconds": 35.45816666666667,
+      "pressureShare": 0.16002732657231675
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "current",
+      "b": "thermal",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 14,
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "thermal": 309.59999999999997,
+        "body": 6078.7,
+        "current-release": 1246.7000000000003,
+        "pressure": 44.70000000000025,
+        "domain-beam": 6.1
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 281,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 229,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 4,
+          "damageAfterOwnDomainEnded": 572.7
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 726.4000000000001
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 26.642708333333335,
+      "pressureShare": 0.00545556612848215
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "thermal",
+      "b": "mycelium",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 9,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 4,
+        "limit-adjudication": 12
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 924.3000000000001,
+        "body": 3098.7000000000007,
+        "thermal": 639.2,
+        "pressure": 2224.000000000013
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 167,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 283,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.5625,
+      "wilson95": [
+        0.3318,
+        0.769
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.76979166666666,
+      "pressureShare": 0.3384833989575328
+    },
+    {
+      "label": "gap-favorable",
+      "a": "tide",
+      "b": "crimson",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 186,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 128,
+        "pressure-ko": 46,
+        "post-pressure-mixed-attack-ko": 19,
+        "post-pressure-attack-ko": 5,
+        "natural-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 32346.90000000002,
+        "blaze": 22076.999999999985,
+        "burn": 11153.000000000005,
+        "surge": 12388.5,
+        "pressure": 24513.0000000002,
+        "domain-path": 213.4999999999999
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2429,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 7642,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 288,
+          "damageAfterOwnDomainEnded": 15341.400000000005
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 7340.699999999998
+      },
+      "winRate": 0.93,
+      "wilson95": [
+        0.8859,
+        0.9578
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.00241666666666,
+      "pressureShare": 0.24887449970840603
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "mace",
+      "b": "bolt",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 13,
+        "post-pressure-attack-ko": 2,
+        "pressure-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4355.3,
+        "mace": 2135.0000000000005,
+        "dash": 1881,
+        "wallslam": 97.99999999999999,
+        "domain-path": 48,
+        "pressure": 28.09999999999998
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 237,
+          "reflectedHits": 0,
+          "wallHits": 14,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 156,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 46,
+          "damageAfterOwnDomainEnded": 508
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 1211.6
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 26.947916666666664,
+      "pressureShare": 0.00317442586215687
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "seed",
+      "b": "titan",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 11,
+        "limit-adjudication": 2,
+        "post-pressure-attack-ko": 2,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 1977.5,
+        "body": 3855.500000000001,
+        "pressure": 1346.9000000000112
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 236,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 124,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.10208333333333,
+      "pressureShare": 0.18644664769013114
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "thorn",
+      "b": "crimson",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 2,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 54,
+        "limit-adjudication": 25,
+        "natural-ko": 68,
+        "post-pressure-attack-ko": 24,
+        "post-pressure-mixed-attack-ko": 29
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 18112.19999999997,
+        "blaze": 38485.50000000002,
+        "burn": 12709.500000000002,
+        "thorn": 2917.3999999999996,
+        "poison": 8187.299999999999,
+        "pressure": 10306.600000000073,
+        "domain-path": 295.79999999999984
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4129,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 6210,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 292,
+          "damageAfterOwnDomainEnded": 16646.600000000006
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 14220.000000000005
+      },
+      "winRate": 0.01,
+      "wilson95": [
+        0.0027,
+        0.0357
+      ],
+      "drawRate": 0,
+      "meanSeconds": 33.263166666666656,
+      "pressureShare": 0.11675784687963225
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "tide",
+      "b": "bolt",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 6,
+        "limit-adjudication": 7,
+        "natural-ko": 1,
+        "post-pressure-attack-ko": 1,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3782.6,
+        "surge": 729,
+        "dash": 2175.7000000000003,
+        "pressure": 1615.5000000000089,
+        "domain-path": 42
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 211,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 162,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 48,
+          "damageAfterOwnDomainEnded": 1456.7
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 1001.6999999999998
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.76770833333333,
+      "pressureShare": 0.20048545478167187
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "thermal",
+      "b": "cannon",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 2,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 6,
+        "post-pressure-mixed-attack-ko": 3,
+        "limit-adjudication": 7
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3351.6000000000004,
+        "thermal": 460.2000000000001,
+        "wave": 1215.8,
+        "pressure": 1850.7000000000135
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 157,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 143,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.125,
+      "wilson95": [
+        0.035,
+        0.3602
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.753125,
+      "pressureShare": 0.28108600078077806
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "mace",
+      "b": "thorn",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 5,
+      "draws": 1,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 17,
+        "post-pressure-attack-ko": 19,
+        "natural-ko": 120,
+        "pressure-ko": 34,
+        "limit-adjudication": 9,
+        "simultaneous-draw": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "thorn": 5906.299999999998,
+        "body": 57104.50000000003,
+        "poison": 15693.399999999994,
+        "mace": 17074,
+        "wallslam": 1811.2999999999988,
+        "pressure": 5058.000000000035,
+        "domain-mark": 43.5
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3061,
+          "reflectedHits": 0,
+          "wallHits": 386,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 5156,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 32,
+          "damageAfterOwnDomainEnded": 12152.1
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 15577.300000000001
+      },
+      "winRate": 0.025,
+      "wilson95": [
+        0.0107,
+        0.0572
+      ],
+      "drawRate": 0.005,
+      "meanSeconds": 29.082000000000022,
+      "pressureShare": 0.04709494128167019
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "sand_regent",
+      "b": "mycelium",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 5,
+        "limit-adjudication": 9,
+        "post-pressure-mixed-attack-ko": 1,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1600.8,
+        "body": 3242.499999999999,
+        "sand_regent": 361.19999999999993,
+        "pressure": 1977.1000000000126
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 124,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 133,
+          "warnedActions": 165,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 312,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 1533.5
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 726.5
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.12916666666667,
+      "pressureShare": 0.28168799445034204
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "mace",
+      "b": "greatsword",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 12,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 9,
+        "pressure-ko": 3,
+        "limit-adjudication": 3,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4461.900000000001,
+        "greatslash": 1482.8,
+        "mace": 1598.4,
+        "wallslam": 185.2,
+        "pressure": 600.8000000000036
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 252,
+          "reflectedHits": 0,
+          "wallHits": 34,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 199,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.75,
+      "wilson95": [
+        0.505,
+        0.8982
+      ],
+      "drawRate": 0,
+      "meanSeconds": 32.740625,
+      "pressureShare": 0.07208388891195291
+    },
+    {
+      "label": "gap-neutral",
+      "a": "tide",
+      "b": "crystal",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 9,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 172,
+        "post-pressure-mixed-attack-ko": 8,
+        "pressure-ko": 20
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 33883.5,
+        "shard": 16581.7,
+        "surge": 9285,
+        "pressure": 28045.60000000023
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2217,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2743,
+          "reflectedHits": 1145,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 234,
+          "damageAfterOwnDomainEnded": 14444.099999999999
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 7036
+      },
+      "winRate": 0.045,
+      "wilson95": [
+        0.0239,
+        0.0833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.819250000000004,
+      "pressureShare": 0.3337201462828627
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "idol",
+      "b": "storm",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 15,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 8,
+        "pressure-ko": 5,
+        "post-pressure-mixed-attack-ko": 2,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "sonic": 2032.9999999999998,
+        "body": 2795.3999999999996,
+        "pressure": 1711.000000000011,
+        "lightningstrike": 504.3,
+        "domain-strike": 21.6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 216,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 132,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 48,
+          "damageAfterOwnDomainEnded": 641.3000000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 522.1
+      },
+      "winRate": 0.9375,
+      "wilson95": [
+        0.7167,
+        0.9889
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.266666666666666,
+      "pressureShare": 0.2605874086000331
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "combo",
+      "b": "berserk",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 3,
+      "draws": 0,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 1,
+        "pressure-ko": 7,
+        "limit-adjudication": 7,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "jab": 967.9999999999999,
+        "body": 2897.6000000000004,
+        "ragewave": 1372.9999999999998,
+        "combo-finish": 291.2000000000001,
+        "pressure": 1759.9000000000121,
+        "ragebody": 401.69999999999993
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 193,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 145,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.1875,
+      "wilson95": [
+        0.0659,
+        0.4301
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.530208333333334,
+      "pressureShare": 0.23973888013620734
+    },
+    {
+      "label": "gap-neutral",
+      "a": "flash_draw",
+      "b": "wall_runner",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 22,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 153,
+        "pressure-ko": 40,
+        "post-pressure-mixed-attack-ko": 7
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 54519.500000000015,
+        "flash_draw": 6627.4,
+        "pressure": 27567.400000000234,
+        "wall_runner": 6870.200000000006,
+        "domain-wallpath": 56.8
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1940,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 12,
+          "warnedActions": 1790,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1762,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 1692,
+          "damageAfterOwnDomainEnded": 13774.00000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 6298.40000000001
+      },
+      "winRate": 0.11,
+      "wilson95": [
+        0.0738,
+        0.1609
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.715916666666644,
+      "pressureShare": 0.29782501607023715
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "thermal",
+      "b": "mycelium",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 9,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 1,
+        "limit-adjudication": 12,
+        "pressure-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1007.1999999999996,
+        "body": 3333.3,
+        "thermal": 673.2000000000002,
+        "pressure": 2229.200000000013
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 168,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 284,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 1074.7
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 507.79999999999995
+      },
+      "winRate": 0.5625,
+      "wilson95": [
+        0.3318,
+        0.769
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.78333333333333,
+      "pressureShare": 0.32377237641468215
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "tide",
+      "b": "crimson",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 2,
+        "limit-adjudication": 11,
+        "post-pressure-mixed-attack-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 2095.5999999999995,
+        "blaze": 1266.5,
+        "burn": 625.6,
+        "surge": 805.3,
+        "pressure": 2119.200000000011
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 158,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 480,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.496874999999996,
+      "pressureShare": 0.31742609176548475
+    },
+    {
+      "label": "gap-favorable",
+      "a": "pendulum",
+      "b": "magnet",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 110,
+        "post-pressure-mixed-attack-ko": 41,
+        "limit-adjudication": 22,
+        "post-pressure-attack-ko": 23,
+        "natural-ko": 4
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 24821.700000000033,
+        "body": 53147.30000000001,
+        "domain-arc": 447.30000000000047,
+        "pressure": 16017.100000000135,
+        "swingdash": 10116
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2046,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 4351,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 460,
+          "damageAfterOwnDomainEnded": 21140.59999999999
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 10627.299999999996
+      },
+      "winRate": 0.005,
+      "wilson95": [
+        0.0009,
+        0.0278
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.04049999999998,
+      "pressureShare": 0.1566263282974204
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "seed",
+      "b": "titan",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 9,
+        "limit-adjudication": 3,
+        "post-pressure-attack-ko": 2,
+        "post-pressure-mixed-attack-ko": 1,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 2092.6,
+        "body": 4144.5,
+        "pressure": 1412.8000000000109
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 237,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 124,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 13,
+          "damageAfterOwnDomainEnded": 1157.3
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 483.2
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.282291666666666,
+      "pressureShare": 0.18404298348004716
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "thorn",
+      "b": "crimson",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 1,
+      "endings": {
+        "limit-adjudication": 9,
+        "post-pressure-mixed-attack-ko": 2,
+        "simultaneous-draw": 1,
+        "natural-ko": 1,
+        "pressure-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 1236.7999999999997,
+        "blaze": 2421.8,
+        "burn": 806.6999999999997,
+        "thorn": 272.59999999999997,
+        "poison": 828.3,
+        "pressure": 1712.2000000000096
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 364,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 438,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0.0625,
+      "meanSeconds": 37.96041666666667,
+      "pressureShare": 0.25019277418754915
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "frost",
+      "b": "magnet",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 35,
+        "pressure-ko": 74,
+        "post-pressure-attack-ko": 28,
+        "natural-ko": 33,
+        "post-pressure-mixed-attack-ko": 30
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 27599.400000000038,
+        "body": 36952.4,
+        "pressure": 13267.600000000088,
+        "icewave": 6307.200000000003,
+        "ice-fracture": 218.39999999999984,
+        "domain-arc": 431.2000000000004
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2014,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 3142,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 379,
+          "damageAfterOwnDomainEnded": 18420.5
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 10896.999999999996
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.0188
+      ],
+      "drawRate": 0,
+      "meanSeconds": 35.683000000000014,
+      "pressureShare": 0.15870879205406319
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "thermal",
+      "b": "cannon",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 5,
+        "post-pressure-mixed-attack-ko": 5,
+        "limit-adjudication": 6
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3668.1000000000004,
+        "thermal": 514.6,
+        "wave": 1242.7,
+        "pressure": 1809.4000000000137,
+        "domain-recoil": 7.2
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 162,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 145,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 42,
+          "damageAfterOwnDomainEnded": 1705.1
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 576.1
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.59374999999999,
+      "pressureShare": 0.2619204243103092
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "mace",
+      "b": "thorn",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 5,
+        "natural-ko": 8,
+        "pressure-ko": 2,
+        "limit-adjudication": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4267.3,
+        "mace": 1330.8000000000002,
+        "wallslam": 137.59999999999997,
+        "thorn": 535,
+        "poison": 1519.2000000000005,
+        "pressure": 282.2000000000012
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 243,
+          "reflectedHits": 0,
+          "wallHits": 29,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 462,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 28.207291666666663,
+      "pressureShare": 0.0391414561496361
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "seed",
+      "b": "ember_pact",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 76,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 71,
+        "pressure-ko": 80,
+        "post-pressure-mixed-attack-ko": 22,
+        "post-pressure-attack-ko": 14,
+        "natural-ko": 13
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 19492.800000000003,
+        "ember_pact": 7142.599999999997,
+        "body": 47895.89999999998,
+        "pressure": 20306.60000000015,
+        "domain-contract": 44
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2994,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1712,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 1047,
+          "warnedActions": 1123,
+          "damageAfterOwnDomainEnded": 11714.500000000004
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 7458.500000000012
+      },
+      "winRate": 0.38,
+      "wilson95": [
+        0.3156,
+        0.4489
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.66116666666664,
+      "pressureShare": 0.2192732718496053
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "mace",
+      "b": "greatsword",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 11,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 9,
+        "post-pressure-mixed-attack-ko": 1,
+        "limit-adjudication": 3,
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4745.800000000001,
+        "greatslash": 1599.9999999999995,
+        "mace": 1696.6,
+        "wallslam": 199.3,
+        "pressure": 569.7000000000031
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 251,
+          "reflectedHits": 0,
+          "wallHits": 34,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 197,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 10,
+          "damageAfterOwnDomainEnded": 1119.6
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 985.0000000000001
+      },
+      "winRate": 0.6875,
+      "wilson95": [
+        0.444,
+        0.8584
+      ],
+      "drawRate": 0,
+      "meanSeconds": 32.31666666666666,
+      "pressureShare": 0.0655767837900152
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "tide",
+      "b": "crystal",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 4,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 16
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 1800.6000000000001,
+        "shard": 1014,
+        "surge": 615,
+        "pressure": 2313.60000000001
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 136,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 173,
+          "reflectedHits": 78,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.25,
+      "wilson95": [
+        0.1018,
+        0.495
+      ],
+      "drawRate": 0,
+      "meanSeconds": 40,
+      "pressureShare": 0.4229941895548425
+    },
+    {
+      "label": "gap-neutral",
+      "a": "returner",
+      "b": "mason",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 138,
+      "draws": 11,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 37,
+        "natural-ko": 68,
+        "limit-adjudication": 3,
+        "pressure-ko": 59,
+        "simultaneous-draw": 11,
+        "post-pressure-attack-ko": 22
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "returnshield": 24436.49999999999,
+        "wall-rebound": 16648,
+        "body": 62886.10000000003,
+        "pressure": 5087.30000000004,
+        "domain-return": 417.5999999999997
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3850,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 3288,
+          "reflectedHits": 48,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 496,
+          "damageAfterOwnDomainEnded": 12185.300000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 12303.599999999995
+      },
+      "winRate": 0.69,
+      "wilson95": [
+        0.6228,
+        0.75
+      ],
+      "drawRate": 0.055,
+      "meanSeconds": 32.25983333333335,
+      "pressureShare": 0.04653994848279517
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "combo",
+      "b": "berserk",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 7,
+        "limit-adjudication": 6,
+        "post-pressure-mixed-attack-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "jab": 1044.9,
+        "body": 3069.8999999999996,
+        "ragewave": 1615.1000000000004,
+        "combo-finish": 308,
+        "pressure": 1720.400000000012,
+        "ragebody": 372.29999999999995
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 191,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 147,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 7,
+          "damageAfterOwnDomainEnded": 1604.1
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 881.2
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.37708333333334,
+      "pressureShare": 0.22022971416438245
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "flash_draw",
+      "b": "wall_runner",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 9,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 15,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3552.400000000001,
+        "flash_draw": 397.7,
+        "pressure": 2287.000000000011,
+        "wall_runner": 520.8
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 134,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 144,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 123,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 130,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.5625,
+      "wilson95": [
+        0.3318,
+        0.769
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.93125,
+      "pressureShare": 0.3507786748775565
+    },
+    {
+      "label": "gap-favorable",
+      "a": "bolt",
+      "b": "tide",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 109,
+      "draws": 7,
+      "endings": {
+        "pressure-ko": 62,
+        "limit-adjudication": 80,
+        "simultaneous-draw": 7,
+        "post-pressure-mixed-attack-ko": 26,
+        "natural-ko": 16,
+        "post-pressure-attack-ko": 9
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "dash": 29270.999999999985,
+        "body": 51437.69999999997,
+        "surge": 10578.400000000001,
+        "pressure": 19206.800000000138,
+        "domain-guard": 195.1999999999999
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2185,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2963,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 263,
+          "damageAfterOwnDomainEnded": 18802.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 9471.099999999999
+      },
+      "winRate": 0.545,
+      "wilson95": [
+        0.4758,
+        0.6125
+      ],
+      "drawRate": 0.035,
+      "meanSeconds": 37.478916666666684,
+      "pressureShare": 0.18090222257922278
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "tide",
+      "b": "crimson",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 2,
+        "limit-adjudication": 12,
+        "post-pressure-mixed-attack-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 2222.7999999999997,
+        "blaze": 1376.0000000000002,
+        "burn": 706.7999999999998,
+        "surge": 858.2,
+        "pressure": 2129.9000000000115,
+        "domain-path": 6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 158,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 485,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 20,
+          "damageAfterOwnDomainEnded": 1109.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 435.2
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.525,
+      "pressureShare": 0.3029686366398871
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "pendulum",
+      "b": "magnet",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 7,
+        "post-pressure-mixed-attack-ko": 4,
+        "pressure-ko": 4,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 1790.5,
+        "body": 4011.4000000000015,
+        "pressure": 1854.9000000000117,
+        "swingdash": 658.5
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 158,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 338,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.655208333333334,
+      "pressureShare": 0.22908124127012547
+    },
+    {
+      "label": "gap-favorable",
+      "a": "mycelium",
+      "b": "sand_regent",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 186,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 113,
+        "pressure-ko": 59,
+        "post-pressure-attack-ko": 6,
+        "post-pressure-mixed-attack-ko": 22
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 20474.400000000005,
+        "body": 47324.299999999996,
+        "pressure": 26016.200000000226,
+        "sand_regent": 3438.9999999999936
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4451,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1712,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 1677,
+          "warnedActions": 2032,
+          "damageAfterOwnDomainEnded": 12409.900000000014
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 5601.600000000002
+      },
+      "winRate": 0.93,
+      "wilson95": [
+        0.8859,
+        0.9578
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.38916666666666,
+      "pressureShare": 0.27463615414086545
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "thorn",
+      "b": "crimson",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 9,
+        "pressure-ko": 2,
+        "natural-ko": 2,
+        "post-pressure-mixed-attack-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 1309.1000000000001,
+        "blaze": 2611.7000000000003,
+        "burn": 887.6000000000004,
+        "thorn": 292.79999999999995,
+        "poison": 871.5,
+        "pressure": 1617.6000000000088,
+        "domain-path": 8.4
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 362,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 431,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 19,
+          "damageAfterOwnDomainEnded": 1552.9999999999998
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 945.7
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.03229166666667,
+      "pressureShare": 0.22727384368656645
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "frost",
+      "b": "magnet",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 5,
+        "limit-adjudication": 7,
+        "natural-ko": 1,
+        "post-pressure-mixed-attack-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 1949.8999999999996,
+        "body": 2577.7,
+        "icewave": 499.2,
+        "ice-fracture": 20.8,
+        "pressure": 1689.0000000000098
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 153,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 237,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.06666666666666,
+      "pressureShare": 0.2603038208309307
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "bolt",
+      "b": "mace",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 180,
+        "post-pressure-attack-ko": 8,
+        "pressure-ko": 8,
+        "post-pressure-mixed-attack-ko": 4
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 48954.89999999997,
+        "dash": 18301.2,
+        "mace": 24497.699999999997,
+        "wallslam": 1617.0999999999979,
+        "pressure": 722.2000000000053,
+        "domain-wall": 110.69999999999999
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1644,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2699,
+          "reflectedHits": 0,
+          "wallHits": 220,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 29,
+          "damageAfterOwnDomainEnded": 4841.5
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 13703.000000000004
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.0188
+      ],
+      "drawRate": 0,
+      "meanSeconds": 23.95933333333335,
+      "pressureShare": 0.0070458450137907466
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "mace",
+      "b": "thorn",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 2,
+        "natural-ko": 11,
+        "pressure-ko": 1,
+        "post-pressure-mixed-attack-ko": 1,
+        "limit-adjudication": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4389.3,
+        "mace": 1365.6,
+        "wallslam": 146.30000000000004,
+        "thorn": 573.6000000000001,
+        "poison": 1613.5,
+        "pressure": 212.60000000000088
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 235,
+          "reflectedHits": 0,
+          "wallHits": 29,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 450,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 4,
+          "damageAfterOwnDomainEnded": 1024.1
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 1265.5
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 27.376041666666666,
+      "pressureShare": 0.029657830250869023
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "seed",
+      "b": "ember_pact",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 9,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 7,
+        "limit-adjudication": 8,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 1300,
+        "ember_pact": 506,
+        "body": 3032.0000000000005,
+        "pressure": 1927.400000000012
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 201,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 120,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 87,
+          "warnedActions": 93,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.5625,
+      "wilson95": [
+        0.3318,
+        0.769
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.989583333333336,
+      "pressureShare": 0.30778128776029307
+    },
+    {
+      "label": "gap-neutral",
+      "a": "cannon",
+      "b": "reactor",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 41,
+      "draws": 3,
+      "endings": {
+        "pressure-ko": 78,
+        "limit-adjudication": 57,
+        "post-pressure-attack-ko": 19,
+        "post-pressure-mixed-attack-ko": 28,
+        "natural-ko": 15,
+        "simultaneous-draw": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "missile": 19301.000000000004,
+        "body": 50321.4,
+        "pressure": 18478.500000000127,
+        "wave": 13391.899999999994,
+        "domain-recoil": 111.00000000000003
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1896,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 3432,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 445,
+          "damageAfterOwnDomainEnded": 17999.5
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 9344.100000000013
+      },
+      "winRate": 0.205,
+      "wilson95": [
+        0.1549,
+        0.2663
+      ],
+      "drawRate": 0.015,
+      "meanSeconds": 37.35891666666667,
+      "pressureShare": 0.18812471406605438
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "tide",
+      "b": "crystal",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 2,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 16
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 1925.3999999999996,
+        "shard": 1107.6,
+        "surge": 647.8,
+        "pressure": 2313.60000000001
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 136,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 173,
+          "reflectedHits": 78,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 21,
+          "damageAfterOwnDomainEnded": 894.5000000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 543.3
+      },
+      "winRate": 0.125,
+      "wilson95": [
+        0.035,
+        0.3602
+      ],
+      "drawRate": 0,
+      "meanSeconds": 40,
+      "pressureShare": 0.40643754041919555
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "returner",
+      "b": "mason",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 13,
+        "pressure-ko": 1,
+        "post-pressure-attack-ko": 1,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wall-rebound": 1056.4,
+        "body": 4621.600000000002,
+        "returnshield": 1932.5,
+        "pressure": 78.00000000000054
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 301,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 242,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 29.065625,
+      "pressureShare": 0.009361498838316721
+    },
+    {
+      "label": "gap-neutral",
+      "a": "prism",
+      "b": "magnet",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 30,
+      "draws": 4,
+      "endings": {
+        "limit-adjudication": 60,
+        "pressure-ko": 84,
+        "post-pressure-mixed-attack-ko": 33,
+        "post-pressure-attack-ko": 19,
+        "simultaneous-draw": 4
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "prism": 25016.09999999999,
+        "arc": 25439.700000000004,
+        "body": 34131.79999999998,
+        "pressure": 19926.000000000164,
+        "domain-arc": 503.19999999999965
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4687,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 3445,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 408,
+          "damageAfterOwnDomainEnded": 18666.499999999978
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 10063.599999999997
+      },
+      "winRate": 0.15,
+      "wilson95": [
+        0.1071,
+        0.2061
+      ],
+      "drawRate": 0.02,
+      "meanSeconds": 37.97924999999998,
+      "pressureShare": 0.19580372755865683
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "flash_draw",
+      "b": "wall_runner",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 8,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 15,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3818.000000000001,
+        "flash_draw": 426.99999999999994,
+        "pressure": 2287.000000000011,
+        "wall_runner": 567.3000000000001
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 134,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 144,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 123,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 137,
+          "damageAfterOwnDomainEnded": 969.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 475.80000000000007
+      },
+      "winRate": 0.5,
+      "wilson95": [
+        0.28,
+        0.72
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.93125,
+      "pressureShare": 0.3347055272232061
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "bolt",
+      "b": "tide",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 14,
+      "draws": 1,
+      "endings": {
+        "simultaneous-draw": 1,
+        "pressure-ko": 5,
+        "limit-adjudication": 7,
+        "post-pressure-mixed-attack-ko": 2,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3937.9,
+        "dash": 2033.7999999999997,
+        "surge": 760.4,
+        "pressure": 1530.3000000000095
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 172,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 232,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.875,
+      "wilson95": [
+        0.6398,
+        0.965
+      ],
+      "drawRate": 0.0625,
+      "meanSeconds": 37.8625,
+      "pressureShare": 0.19268710114531495
+    },
+    {
+      "label": "gap-favorable",
+      "a": "cannon",
+      "b": "thermal",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 158,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 102,
+        "pressure-ko": 66,
+        "post-pressure-mixed-attack-ko": 26,
+        "post-pressure-attack-ko": 5,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wave": 14538.299999999988,
+        "body": 54268.7,
+        "thermal": 5799.799999999997,
+        "pressure": 23493.60000000019,
+        "domain-beam": 111.00000000000003
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2047,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2194,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 76,
+          "damageAfterOwnDomainEnded": 12648.200000000004
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 6911.100000000005
+      },
+      "winRate": 0.79,
+      "wilson95": [
+        0.7284,
+        0.8407
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.80441666666669,
+      "pressureShare": 0.2464025277469171
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "pendulum",
+      "b": "magnet",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 5,
+        "post-pressure-mixed-attack-ko": 5,
+        "pressure-ko": 4,
+        "post-pressure-attack-ko": 1,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 1948.8000000000004,
+        "body": 4191.899999999998,
+        "domain-arc": 48.800000000000004,
+        "pressure": 1753.8000000000136,
+        "swingdash": 786.4
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 157,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 345,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 34,
+          "damageAfterOwnDomainEnded": 1663.4000000000003
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 836.9000000000001
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.34895833333333,
+      "pressureShare": 0.2058056528437129
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "mycelium",
+      "b": "sand_regent",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 15,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 5,
+        "limit-adjudication": 10,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1476.4000000000003,
+        "body": 3015,
+        "sand_regent": 340.19999999999993,
+        "pressure": 2053.200000000013
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 313,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 124,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 133,
+          "warnedActions": 165,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.9375,
+      "wilson95": [
+        0.7167,
+        0.9889
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.32604166666667,
+      "pressureShare": 0.30482864098876705
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "mycelium",
+      "b": "thermal",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 32,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 119,
+        "pressure-ko": 47,
+        "post-pressure-mixed-attack-ko": 25,
+        "post-pressure-attack-ko": 7,
+        "natural-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 13956.299999999997,
+        "body": 51207.8,
+        "pressure": 24007.0000000002,
+        "thermal": 6920.599999999999,
+        "domain-beam": 114.39999999999998
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4326,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2208,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 84,
+          "damageAfterOwnDomainEnded": 15198.400000000003
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 7916.400000000002
+      },
+      "winRate": 0.16,
+      "wilson95": [
+        0.1157,
+        0.2171
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.847333333333324,
+      "pressureShare": 0.2549012826272406
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "frost",
+      "b": "magnet",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 3,
+        "post-pressure-mixed-attack-ko": 1,
+        "limit-adjudication": 7,
+        "pressure-ko": 5
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 2078.6000000000004,
+        "body": 2830.0999999999995,
+        "icewave": 535.3,
+        "ice-fracture": 22,
+        "pressure": 1566.1000000000106,
+        "domain-arc": 17.2
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 156,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 236,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 28,
+          "damageAfterOwnDomainEnded": 1636.7000000000003
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 767.6
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.440625,
+      "pressureShare": 0.22944489875374532
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "bolt",
+      "b": "mace",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 12,
+        "post-pressure-mixed-attack-ko": 1,
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "mace": 1911.6000000000001,
+        "wallslam": 91.2,
+        "body": 4075.5000000000005,
+        "dash": 1727.1,
+        "pressure": 144.80000000000115
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 148,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 233,
+          "reflectedHits": 0,
+          "wallHits": 14,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 26.479166666666668,
+      "pressureShare": 0.016669827402092927
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "titan",
+      "b": "seed",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 69,
+        "natural-ko": 63,
+        "post-pressure-mixed-attack-ko": 29,
+        "post-pressure-attack-ko": 30,
+        "limit-adjudication": 9
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 25800.799999999985,
+        "body": 51649.199999999975,
+        "pressure": 8544.300000000074,
+        "domain-roots": 162.39999999999992
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1579,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2944,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 261,
+          "damageAfterOwnDomainEnded": 13678.699999999999
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 12699.599999999997
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.0188
+      ],
+      "drawRate": 0,
+      "meanSeconds": 33.63241666666666,
+      "pressureShare": 0.09667826913064051
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "seed",
+      "b": "ember_pact",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 8,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 3,
+        "limit-adjudication": 10,
+        "post-pressure-mixed-attack-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 1383.2000000000003,
+        "ember_pact": 550.5999999999999,
+        "body": 3276.1999999999994,
+        "pressure": 1904.400000000011
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 202,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 121,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 87,
+          "warnedActions": 95,
+          "damageAfterOwnDomainEnded": 1101.7000000000003
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 458.8
+      },
+      "winRate": 0.5,
+      "wilson95": [
+        0.28,
+        0.72
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.89583333333333,
+      "pressureShare": 0.2910786206963681
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "cannon",
+      "b": "reactor",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 7,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 9,
+        "post-pressure-mixed-attack-ko": 2,
+        "pressure-ko": 4,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wave": 849.3999999999999,
+        "body": 3009.1000000000004,
+        "missile": 1205.9,
+        "pressure": 2004.900000000012
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 119,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 228,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.4375,
+      "wilson95": [
+        0.231,
+        0.6682
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.13958333333334,
+      "pressureShare": 0.30248717450481094
+    },
+    {
+      "label": "gap-neutral",
+      "a": "seed",
+      "b": "mycelium",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 39,
+      "draws": 2,
+      "endings": {
+        "limit-adjudication": 50,
+        "pressure-ko": 89,
+        "natural-ko": 2,
+        "post-pressure-mixed-attack-ko": 33,
+        "post-pressure-attack-ko": 24,
+        "simultaneous-draw": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 18425.59999999999,
+        "bloom": 22272.19999999999,
+        "body": 43060.699999999975,
+        "pressure": 19944.100000000166
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2992,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 4318,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 14971.199999999986
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 9681.099999999999
+      },
+      "winRate": 0.195,
+      "wilson95": [
+        0.1461,
+        0.2554
+      ],
+      "drawRate": 0.01,
+      "meanSeconds": 38.02933333333337,
+      "pressureShare": 0.19673020401599492
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "returner",
+      "b": "mason",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 13,
+        "pressure-ko": 1,
+        "post-pressure-attack-ko": 1,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wall-rebound": 1147.5999999999997,
+        "body": 4936.400000000001,
+        "returnshield": 2071,
+        "pressure": 83.80000000000062,
+        "domain-reflect": 7.2
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 301,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 242,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 41,
+          "damageAfterOwnDomainEnded": 559.8
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 931.4
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 29.05104166666667,
+      "pressureShare": 0.009361580690077883
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "prism",
+      "b": "magnet",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 11,
+      "draws": 0,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 3,
+        "pressure-ko": 6,
+        "limit-adjudication": 7
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "prism": 2119.6000000000004,
+        "arc": 1675.6,
+        "body": 2292,
+        "pressure": 1955.4000000000137
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 380,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 244,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.6875,
+      "wilson95": [
+        0.444,
+        0.8584
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.07395833333334,
+      "pressureShare": 0.24766604983359916
+    },
+    {
+      "label": "gap-favorable",
+      "a": "crimson",
+      "b": "thorn",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 182,
+      "draws": 1,
+      "endings": {
+        "limit-adjudication": 57,
+        "pressure-ko": 68,
+        "post-pressure-mixed-attack-ko": 25,
+        "post-pressure-attack-ko": 21,
+        "natural-ko": 28,
+        "simultaneous-draw": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "blaze": 38381.99999999999,
+        "body": 22381.900000000005,
+        "burn": 12764.099999999997,
+        "thorn": 3550.7999999999997,
+        "poison": 9939.5,
+        "pressure": 16474.7000000001,
+        "domain-mark": 6.1
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 6942,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 4573,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 14,
+          "damageAfterOwnDomainEnded": 12906.199999999986
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 8120.300000000007
+      },
+      "winRate": 0.91,
+      "wilson95": [
+        0.8622,
+        0.9423
+      ],
+      "drawRate": 0.005,
+      "meanSeconds": 36.469833333333305,
+      "pressureShare": 0.1683001897228945
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "bolt",
+      "b": "tide",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 14,
+      "draws": 1,
+      "endings": {
+        "simultaneous-draw": 1,
+        "pressure-ko": 4,
+        "limit-adjudication": 7,
+        "post-pressure-attack-ko": 3,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4103.800000000001,
+        "dash": 2141.4999999999995,
+        "surge": 789.5,
+        "pressure": 1688.8000000000102,
+        "domain-guard": 6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 168,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 227,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 16,
+          "damageAfterOwnDomainEnded": 1504.3000000000002
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 658.3000000000001
+      },
+      "winRate": 0.875,
+      "wilson95": [
+        0.6398,
+        0.965
+      ],
+      "drawRate": 0.0625,
+      "meanSeconds": 38.307291666666664,
+      "pressureShare": 0.20078371766153338
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "cannon",
+      "b": "thermal",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 14,
+      "draws": 0,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 3,
+        "pressure-ko": 6,
+        "limit-adjudication": 7
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wave": 1215.8000000000002,
+        "body": 3351.6,
+        "thermal": 460.20000000000005,
+        "pressure": 1850.7000000000135
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 143,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 157,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.875,
+      "wilson95": [
+        0.6398,
+        0.965
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.753125,
+      "pressureShare": 0.28108600078077806
+    },
+    {
+      "label": "gap-favorable",
+      "a": "thorn",
+      "b": "mace",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 96,
+      "draws": 9,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 34,
+        "natural-ko": 80,
+        "pressure-ko": 43,
+        "limit-adjudication": 12,
+        "post-pressure-attack-ko": 22,
+        "simultaneous-draw": 9
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "mace": 20380.999999999996,
+        "wallslam": 2160.800000000001,
+        "body": 60540.700000000004,
+        "thorn": 5885.000000000002,
+        "poison": 16328.2,
+        "pressure": 7105.900000000055,
+        "domain-wall": 156.6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 5611,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 3321,
+          "reflectedHits": 0,
+          "wallHits": 412,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 76,
+          "damageAfterOwnDomainEnded": 12000.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 12682.599999999995
+      },
+      "winRate": 0.48,
+      "wilson95": [
+        0.4118,
+        0.549
+      ],
+      "drawRate": 0.045,
+      "meanSeconds": 31.698250000000012,
+      "pressureShare": 0.06424238215539525
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "mycelium",
+      "b": "sand_regent",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 15,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 6,
+        "limit-adjudication": 10
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1555.3999999999994,
+        "body": 3302.2000000000003,
+        "pressure": 2081.7000000000135,
+        "sand_regent": 281.6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 314,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 121,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 136,
+          "warnedActions": 163,
+          "damageAfterOwnDomainEnded": 990.4000000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 417.6
+      },
+      "winRate": 0.9375,
+      "wilson95": [
+        0.7167,
+        0.9889
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.401041666666664,
+      "pressureShare": 0.29447383679557615
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "mycelium",
+      "b": "thermal",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 7,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 12,
+        "pressure-ko": 4
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 924.3000000000001,
+        "body": 3098.7000000000003,
+        "thermal": 639.2,
+        "pressure": 2224.000000000013
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 283,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 167,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.4375,
+      "wilson95": [
+        0.231,
+        0.6682
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.76979166666666,
+      "pressureShare": 0.3384833989575328
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "crimson",
+      "b": "tide",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 64,
+        "limit-adjudication": 65,
+        "post-pressure-mixed-attack-ko": 34,
+        "post-pressure-attack-ko": 17,
+        "natural-ko": 20
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "blaze": 18989.69999999999,
+        "body": 34249.7,
+        "burn": 9278.600000000002,
+        "surge": 12689.999999999985,
+        "pressure": 17701.600000000122,
+        "domain-guard": 365.39999999999975
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 7126,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2355,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 257,
+          "damageAfterOwnDomainEnded": 19618.5
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 11002.2
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.0188
+      ],
+      "drawRate": 0,
+      "meanSeconds": 36.929666666666684,
+      "pressureShare": 0.19503449202267995
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "bolt",
+      "b": "mace",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 14,
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "mace": 1965.8000000000002,
+        "wallslam": 101.59999999999998,
+        "body": 4282.400000000001,
+        "dash": 1701.3,
+        "pressure": 129.00000000000128
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 143,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 226,
+          "reflectedHits": 0,
+          "wallHits": 14,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 2,
+          "damageAfterOwnDomainEnded": 409.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 1217.5000000000002
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 25.217708333333334,
+      "pressureShare": 0.01373544383879276
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "titan",
+      "b": "seed",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 11,
+        "limit-adjudication": 2,
+        "post-pressure-attack-ko": 2,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 1977.5,
+        "body": 3855.500000000001,
+        "pressure": 1346.9000000000115
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 124,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 236,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.10208333333333,
+      "pressureShare": 0.18644664769013114
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "cannon",
+      "b": "reactor",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 4,
+      "draws": 0,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 2,
+        "limit-adjudication": 12,
+        "pressure-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wave": 841,
+        "body": 2876,
+        "missile": 1316.0000000000005,
+        "pressure": 2021.3000000000102,
+        "domain-recoil": 7.2
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 108,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 220,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 38,
+          "damageAfterOwnDomainEnded": 1303.1000000000004
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 543.2
+      },
+      "winRate": 0.25,
+      "wilson95": [
+        0.1018,
+        0.495
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.188541666666666,
+      "pressureShare": 0.30119961736375983
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "seed",
+      "b": "mycelium",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 8,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 8,
+        "limit-adjudication": 7,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1276.3000000000002,
+        "bloom": 1602.3000000000002,
+        "body": 2980.8000000000006,
+        "pressure": 2012.9000000000146
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 217,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 327,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.5,
+      "wilson95": [
+        0.28,
+        0.72
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.223958333333336,
+      "pressureShare": 0.26188919071650363
+    },
+    {
+      "label": "gap-neutral",
+      "a": "chain",
+      "b": "pendulum",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 200,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 124,
+        "post-pressure-attack-ko": 32,
+        "pressure-ko": 28,
+        "post-pressure-mixed-attack-ko": 16
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "chain": 26818.900000000016,
+        "body": 63997.9,
+        "swingdash": 9248.600000000004,
+        "pressure": 2247.000000000014,
+        "domain-swing": 44.4
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4881,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2202,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 91,
+          "damageAfterOwnDomainEnded": 9290.699999999995
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 11029.89999999999
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.9812,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 30.270499999999984,
+      "pressureShare": 0.022564744836578332
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "prism",
+      "b": "magnet",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 10,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 2,
+        "pressure-ko": 7,
+        "limit-adjudication": 6,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "prism": 2220.5999999999995,
+        "arc": 1779.2,
+        "body": 2302.1,
+        "pressure": 2083.400000000014,
+        "domain-arc": 50.4
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 372,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 242,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 32,
+          "damageAfterOwnDomainEnded": 1450.7
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 661.6
+      },
+      "winRate": 0.625,
+      "wilson95": [
+        0.3864,
+        0.8152
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.409375000000004,
+      "pressureShare": 0.2519758422390082
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "crimson",
+      "b": "thorn",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 14,
+      "draws": 1,
+      "endings": {
+        "limit-adjudication": 9,
+        "post-pressure-mixed-attack-ko": 2,
+        "simultaneous-draw": 1,
+        "natural-ko": 1,
+        "pressure-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "blaze": 2421.8,
+        "body": 1236.7999999999997,
+        "burn": 806.6999999999997,
+        "thorn": 272.59999999999997,
+        "poison": 828.3,
+        "pressure": 1712.2000000000096
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 438,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 364,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.875,
+      "wilson95": [
+        0.6398,
+        0.965
+      ],
+      "drawRate": 0.0625,
+      "meanSeconds": 37.96041666666667,
+      "pressureShare": 0.2501927741875491
+    },
+    {
+      "label": "gap-favorable",
+      "a": "magnet",
+      "b": "frost",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 199,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 83,
+        "pressure-ko": 83,
+        "post-pressure-mixed-attack-ko": 21,
+        "post-pressure-attack-ko": 11,
+        "natural-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 26415.99999999999,
+        "body": 40233.30000000001,
+        "icewave": 7350.900000000005,
+        "pressure": 21399.600000000166,
+        "domain-cold": 113.39999999999996,
+        "ice-fracture": 255.2000000000002
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3319,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2184,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 163,
+          "damageAfterOwnDomainEnded": 10719.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 5920.499999999992
+      },
+      "winRate": 0.995,
+      "wilson95": [
+        0.9722,
+        0.9991
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.305333333333344,
+      "pressureShare": 0.23162794763022973
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "cannon",
+      "b": "thermal",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 14,
+      "draws": 0,
+      "endings": {
+        "post-pressure-mixed-attack-ko": 1,
+        "pressure-ko": 7,
+        "limit-adjudication": 8
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "wave": 1269.8,
+        "body": 3586.8,
+        "thermal": 518.5,
+        "pressure": 1912.0000000000127,
+        "domain-beam": 14.4
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 142,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 161,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 8,
+          "damageAfterOwnDomainEnded": 916.1999999999999
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 473.9000000000001
+      },
+      "winRate": 0.875,
+      "wilson95": [
+        0.6398,
+        0.965
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.93124999999999,
+      "pressureShare": 0.27199968973456223
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "thorn",
+      "b": "mace",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 5,
+        "natural-ko": 8,
+        "pressure-ko": 2,
+        "limit-adjudication": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "thorn": 535.0000000000001,
+        "body": 4267.3,
+        "poison": 1519.2000000000005,
+        "mace": 1330.8000000000002,
+        "wallslam": 137.59999999999997,
+        "pressure": 282.2000000000012
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 462,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 243,
+          "reflectedHits": 0,
+          "wallHits": 29,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 28.207291666666663,
+      "pressureShare": 0.0391414561496361
+    },
+    {
+      "label": "gap-favorable",
+      "a": "ember_pact",
+      "b": "seed",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 16,
+      "draws": 4,
+      "endings": {
+        "post-pressure-attack-ko": 18,
+        "limit-adjudication": 51,
+        "post-pressure-mixed-attack-ko": 31,
+        "pressure-ko": 90,
+        "simultaneous-draw": 4,
+        "natural-ko": 6
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 21429.300000000003,
+        "ember_pact": 6432.5,
+        "body": 45918.8,
+        "pressure": 18632.500000000153,
+        "domain-roots": 108
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1697,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 1044,
+          "warnedActions": 1103,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2994,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 285,
+          "damageAfterOwnDomainEnded": 12389.800000000005
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 8926.699999999993
+      },
+      "winRate": 0.08,
+      "wilson95": [
+        0.0498,
+        0.126
+      ],
+      "drawRate": 0.02,
+      "meanSeconds": 37.57533333333334,
+      "pressureShare": 0.20654092616873965
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "mycelium",
+      "b": "thermal",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 6,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 12,
+        "pressure-ko": 4
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 986.5,
+        "body": 3191.9999999999995,
+        "thermal": 673.1999999999999,
+        "pressure": 2225.7000000000126,
+        "domain-beam": 8.6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 280,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 162,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 8,
+          "damageAfterOwnDomainEnded": 1059.2
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 589.6999999999999
+      },
+      "winRate": 0.375,
+      "wilson95": [
+        0.1848,
+        0.6136
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.77395833333334,
+      "pressureShare": 0.3288400257279889
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "crimson",
+      "b": "tide",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 2,
+        "limit-adjudication": 11,
+        "post-pressure-mixed-attack-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "blaze": 1266.5,
+        "body": 2095.5999999999995,
+        "burn": 625.6000000000001,
+        "surge": 805.3,
+        "pressure": 2119.200000000011
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 480,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 158,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.496874999999996,
+      "pressureShare": 0.3174260917654848
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "magnet",
+      "b": "pendulum",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 22,
+      "draws": 2,
+      "endings": {
+        "pressure-ko": 70,
+        "post-pressure-attack-ko": 14,
+        "limit-adjudication": 56,
+        "post-pressure-mixed-attack-ko": 45,
+        "natural-ko": 13,
+        "simultaneous-draw": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 22430,
+        "body": 54464.20000000001,
+        "swingdash": 11136.699999999988,
+        "pressure": 18063.300000000156,
+        "domain-swing": 8.8
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 4295,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2053,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 86,
+          "damageAfterOwnDomainEnded": 16771.699999999986
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 10355.699999999986
+      },
+      "winRate": 0.11,
+      "wilson95": [
+        0.0738,
+        0.1609
+      ],
+      "drawRate": 0.01,
+      "meanSeconds": 37.16425000000001,
+      "pressureShare": 0.17025521850629485
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "titan",
+      "b": "seed",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 9,
+        "post-pressure-mixed-attack-ko": 4,
+        "limit-adjudication": 1,
+        "natural-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 2132.2000000000003,
+        "body": 4067.2000000000003,
+        "pressure": 1107.9000000000092,
+        "domain-roots": 27
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 122,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 239,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 26,
+          "damageAfterOwnDomainEnded": 1598.9000000000003
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 1143.6
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 36.11041666666667,
+      "pressureShare": 0.1487426014102965
+    },
+    {
+      "label": "gap-neutral",
+      "a": "sniper",
+      "b": "beam",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 23,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 141,
+        "post-pressure-attack-ko": 5,
+        "pressure-ko": 43,
+        "post-pressure-mixed-attack-ko": 9,
+        "natural-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "snipe": 7522.5,
+        "body": 39445.499999999985,
+        "pressure": 25589.60000000019,
+        "beam": 16138.300000000003
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1622,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1949,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 516,
+          "damageAfterOwnDomainEnded": 12109
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 9323.900000000001
+      },
+      "winRate": 0.115,
+      "wilson95": [
+        0.0779,
+        0.1666
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.217666666666666,
+      "pressureShare": 0.3034807028385962
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "seed",
+      "b": "mycelium",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 7,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 6,
+        "limit-adjudication": 8,
+        "post-pressure-mixed-attack-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1403.9,
+        "bloom": 1700.3999999999996,
+        "body": 3191.2,
+        "pressure": 1955.3000000000136
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 217,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 328,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 1474.2999999999997
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 702.9000000000002
+      },
+      "winRate": 0.4375,
+      "wilson95": [
+        0.231,
+        0.6682
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.072916666666664,
+      "pressureShare": 0.24308850501097048
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "chain",
+      "b": "pendulum",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 12,
+        "pressure-ko": 2,
+        "post-pressure-attack-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "chain": 1962.5,
+        "body": 4521.2,
+        "swingdash": 748.7999999999997,
+        "pressure": 65.70000000000033
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 365,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 167,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 28.613541666666666,
+      "pressureShare": 0.008816975734905155
+    },
+    {
+      "label": "gap-neutral",
+      "a": "current",
+      "b": "thermal",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 199,
+      "draws": 1,
+      "endings": {
+        "natural-ko": 158,
+        "pressure-ko": 14,
+        "post-pressure-attack-ko": 12,
+        "post-pressure-mixed-attack-ko": 13,
+        "limit-adjudication": 2,
+        "simultaneous-draw": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "current-release": 16851.100000000006,
+        "body": 77968.20000000016,
+        "thermal": 4440,
+        "domain-beam": 31.5,
+        "pressure": 1464.9000000000099
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3799,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 3030,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 77,
+          "damageAfterOwnDomainEnded": 7695.9
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 10970.399999999994
+      },
+      "winRate": 0.995,
+      "wilson95": [
+        0.9722,
+        0.9991
+      ],
+      "drawRate": 0.005,
+      "meanSeconds": 27.74483333333335,
+      "pressureShare": 0.014609937628578089
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "crimson",
+      "b": "thorn",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 13,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 9,
+        "post-pressure-mixed-attack-ko": 1,
+        "pressure-ko": 5,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "blaze": 2561.1000000000004,
+        "body": 1338.6,
+        "burn": 876.2000000000003,
+        "thorn": 296.1,
+        "poison": 903.5999999999999,
+        "pressure": 1731.6000000000101,
+        "domain-mark": 12
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 437,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 365,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 5,
+          "damageAfterOwnDomainEnded": 1041
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 817.5
+      },
+      "winRate": 0.8125,
+      "wilson95": [
+        0.5699,
+        0.9341
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.046875,
+      "pressureShare": 0.24028336080068965
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "magnet",
+      "b": "frost",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 5,
+        "post-pressure-attack-ko": 1,
+        "limit-adjudication": 7,
+        "post-pressure-mixed-attack-ko": 2,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 1949.8999999999999,
+        "body": 2577.7,
+        "icewave": 499.2,
+        "pressure": 1689.0000000000098,
+        "ice-fracture": 20.8
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 237,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 153,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.06666666666666,
+      "pressureShare": 0.2603038208309307
+    },
+    {
+      "label": "gap-favorable",
+      "a": "mace",
+      "b": "bolt",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 163,
+      "draws": 15,
+      "endings": {
+        "natural-ko": 137,
+        "simultaneous-draw": 15,
+        "pressure-ko": 25,
+        "post-pressure-mixed-attack-ko": 7,
+        "post-pressure-attack-ko": 15,
+        "limit-adjudication": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "mace": 26009.900000000005,
+        "body": 56066.39999999999,
+        "dash": 23829.099999999995,
+        "wallslam": 1916.8000000000002,
+        "domain-path": 622.2000000000008,
+        "pressure": 2235.2000000000176
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3182,
+          "reflectedHits": 0,
+          "wallHits": 290,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2030,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 579,
+          "damageAfterOwnDomainEnded": 9437.400000000003
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 13036.100000000008
+      },
+      "winRate": 0.815,
+      "wilson95": [
+        0.7554,
+        0.8627
+      ],
+      "drawRate": 0.075,
+      "meanSeconds": 27.97716666666663,
+      "pressureShare": 0.019659369789442924
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "thorn",
+      "b": "mace",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "post-pressure-attack-ko": 3,
+        "pressure-ko": 4,
+        "natural-ko": 8,
+        "limit-adjudication": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "thorn": 554.8,
+        "body": 4572.1,
+        "poison": 1630.8000000000002,
+        "mace": 1458.2,
+        "wallslam": 134,
+        "pressure": 287.00000000000136,
+        "domain-wall": 34
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 457,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 245,
+          "reflectedHits": 0,
+          "wallHits": 26,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 6,
+          "damageAfterOwnDomainEnded": 675.4
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 1067.2
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 28.61770833333333,
+      "pressureShare": 0.03783137200945823
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "ember_pact",
+      "b": "seed",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 7,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 8,
+        "pressure-ko": 7,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 1300,
+        "ember_pact": 506,
+        "body": 3032.0000000000005,
+        "pressure": 1927.400000000012
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 120,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 87,
+          "warnedActions": 93,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 201,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.4375,
+      "wilson95": [
+        0.231,
+        0.6682
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.989583333333336,
+      "pressureShare": 0.30778128776029307
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "tide",
+      "b": "bolt",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 46,
+        "post-pressure-attack-ko": 19,
+        "pressure-ko": 74,
+        "limit-adjudication": 27,
+        "post-pressure-mixed-attack-ko": 34
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 49073.400000000016,
+        "dash": 29501.900000000005,
+        "surge": 9220.200000000006,
+        "pressure": 12470.900000000089,
+        "domain-path": 444.19999999999965
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2836,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2162,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 598,
+          "damageAfterOwnDomainEnded": 17851.899999999987
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 12999.499999999989
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.0188
+      ],
+      "drawRate": 0,
+      "meanSeconds": 34.84566666666666,
+      "pressureShare": 0.12478775455167349
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "crimson",
+      "b": "tide",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 13,
+        "pressure-ko": 1,
+        "post-pressure-mixed-attack-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "blaze": 1269.6000000000001,
+        "body": 2173.3999999999996,
+        "burn": 638.9999999999999,
+        "surge": 819,
+        "domain-guard": 8.4,
+        "pressure": 2166.100000000011
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 462,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 150,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 18,
+          "damageAfterOwnDomainEnded": 1495.6000000000004
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 627.6
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.1936
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.61770833333333,
+      "pressureShare": 0.3150384707374331
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "magnet",
+      "b": "pendulum",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 15,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 7,
+        "post-pressure-mixed-attack-ko": 4,
+        "pressure-ko": 4,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 1790.5,
+        "body": 4011.4000000000015,
+        "pressure": 1854.9000000000117,
+        "swingdash": 658.5000000000001
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 338,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 158,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.9375,
+      "wilson95": [
+        0.7167,
+        0.9889
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.655208333333334,
+      "pressureShare": 0.22908124127012547
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "sand_regent",
+      "b": "mycelium",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 47,
+        "pressure-ko": 85,
+        "natural-ko": 2,
+        "post-pressure-mixed-attack-ko": 42,
+        "post-pressure-attack-ko": 24
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 21850.39999999999,
+        "body": 44137.40000000001,
+        "pressure": 18811.30000000016,
+        "sand_regent": 2915.999999999998
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 1604,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 1625,
+          "warnedActions": 1948,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 4216,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 15517.899999999983
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 10149.100000000006
+      },
+      "winRate": 0.005,
+      "wilson95": [
+        0.0009,
+        0.0278
+      ],
+      "drawRate": 0,
+      "meanSeconds": 37.776916666666665,
+      "pressureShare": 0.21754910619138798
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "sniper",
+      "b": "beam",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 7,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 12,
+        "post-pressure-mixed-attack-ko": 2,
+        "pressure-ko": 1,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 2109.0999999999995,
+        "pressure": 1993.8000000000097,
+        "beam": 1376.3000000000002,
+        "snipe": 650.6
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 100,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 132,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.4375,
+      "wilson95": [
+        0.231,
+        0.6682
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.06458333333334,
+      "pressureShare": 0.34078810199927373
+    },
+    {
+      "label": "gap-neutral",
+      "a": "idol",
+      "b": "storm",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 153,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 112,
+        "post-pressure-attack-ko": 7,
+        "pressure-ko": 54,
+        "post-pressure-mixed-attack-ko": 24,
+        "natural-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "sonic": 22199.79999999998,
+        "body": 42649.2,
+        "lightningstrike": 7677.9,
+        "pressure": 23544.800000000196,
+        "domain-strike": 473.59999999999957
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2868,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 2031,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 600,
+          "damageAfterOwnDomainEnded": 10471.199999999999
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 6997.699999999999
+      },
+      "winRate": 0.765,
+      "wilson95": [
+        0.7016,
+        0.8184
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.75916666666667,
+      "pressureShare": 0.25501174465995313
+    },
+    {
+      "label": "control-boundary-neutral",
+      "a": "chain",
+      "b": "pendulum",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 12,
+        "pressure-ko": 1,
+        "post-pressure-attack-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "chain": 2085.4,
+        "body": 4872.5,
+        "swingdash": 816,
+        "pressure": 69.50000000000038
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 366,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 168,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 6,
+          "damageAfterOwnDomainEnded": 726.3000000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 783.8000000000001
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 28.633333333333333,
+      "pressureShare": 0.008629792462625173
+    },
+    {
+      "label": "control-same-level-neutral",
+      "a": "current",
+      "b": "thermal",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 14,
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "thermal": 283.79999999999995,
+        "body": 5637.500000000002,
+        "current-release": 1190.7,
+        "pressure": 41.3000000000002
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 281,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 227,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 26.8,
+      "pressureShare": 0.0054002605113779726
+    },
+    {
+      "label": "gap-favorable",
+      "a": "thermal",
+      "b": "mycelium",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 30,
+      "draws": 2,
+      "endings": {
+        "pressure-ko": 57,
+        "limit-adjudication": 118,
+        "post-pressure-mixed-attack-ko": 18,
+        "post-pressure-attack-ko": 4,
+        "natural-ko": 1,
+        "simultaneous-draw": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 15627.999999999995,
+        "body": 50462.60000000002,
+        "thermal": 6466.499999999999,
+        "pressure": 25942.900000000216
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2230,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 4347,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 14687.300000000001
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 7923.900000000002
+      },
+      "winRate": 0.15,
+      "wilson95": [
+        0.1071,
+        0.2061
+      ],
+      "drawRate": 0.01,
+      "meanSeconds": 39.35758333333333,
+      "pressureShare": 0.27040960943205805
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "magnet",
+      "b": "frost",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 16,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 2,
+        "post-pressure-attack-ko": 1,
+        "limit-adjudication": 10,
+        "post-pressure-mixed-attack-ko": 2,
+        "natural-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 2083.1000000000004,
+        "body": 2772.7,
+        "icewave": 540.8000000000001,
+        "pressure": 1723.3000000000086,
+        "ice-fracture": 22.4
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 237,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 153,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 14,
+          "damageAfterOwnDomainEnded": 755.2
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 466
+      },
+      "winRate": 1,
+      "wilson95": [
+        0.8064,
+        1
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.1625,
+      "pressureShare": 0.2518090174329374
+    },
+    {
+      "label": "control-same-level-favorable",
+      "a": "mace",
+      "b": "bolt",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 15,
+      "draws": 0,
+      "endings": {
+        "natural-ko": 12,
+        "post-pressure-mixed-attack-ko": 1,
+        "post-pressure-attack-ko": 1,
+        "pressure-ko": 2
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 4075.5,
+        "mace": 1911.6000000000001,
+        "dash": 1727.1,
+        "wallslam": 91.2,
+        "pressure": 144.80000000000115
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 233,
+          "reflectedHits": 0,
+          "wallHits": 14,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 148,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.9375,
+      "wilson95": [
+        0.7167,
+        0.9889
+      ],
+      "drawRate": 0,
+      "meanSeconds": 26.479166666666664,
+      "pressureShare": 0.016669827402092927
+    },
+    {
+      "label": "gap-favorable",
+      "a": "seed",
+      "b": "titan",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 190,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 44,
+        "pressure-ko": 77,
+        "post-pressure-mixed-attack-ko": 36,
+        "post-pressure-attack-ko": 25,
+        "natural-ko": 18
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 25837.99999999999,
+        "body": 57231.29999999999,
+        "pressure": 16194.00000000012,
+        "domain-mass": 62.999999999999986
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 3208,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1736,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 205,
+          "damageAfterOwnDomainEnded": 12825.600000000011
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 7367.000000000001
+      },
+      "winRate": 0.95,
+      "wilson95": [
+        0.9104,
+        0.9726
+      ],
+      "drawRate": 0,
+      "meanSeconds": 36.83866666666666,
+      "pressureShare": 0.16465729133255366
+    },
+    {
+      "label": "control-boundary-favorable",
+      "a": "ember_pact",
+      "b": "seed",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 5,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 8,
+        "pressure-ko": 5,
+        "post-pressure-mixed-attack-ko": 3
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "bloom": 1424.2,
+        "ember_pact": 534.5999999999999,
+        "body": 3234.2000000000003,
+        "pressure": 1893.1000000000124,
+        "domain-roots": 3.8
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 120,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 87,
+          "warnedActions": 93,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 203,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 14,
+          "damageAfterOwnDomainEnded": 1165.3999999999999
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 526.6
+      },
+      "winRate": 0.3125,
+      "wilson95": [
+        0.1416,
+        0.556
+      ],
+      "drawRate": 0,
+      "meanSeconds": 38.85729166666667,
+      "pressureShare": 0.2906321726634754
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "tide",
+      "b": "bolt",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 1,
+      "endings": {
+        "pressure-ko": 5,
+        "simultaneous-draw": 1,
+        "limit-adjudication": 7,
+        "post-pressure-mixed-attack-ko": 2,
+        "post-pressure-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 3937.9,
+        "surge": 760.3999999999999,
+        "dash": 2033.7999999999997,
+        "pressure": 1530.3000000000093
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 232,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 172,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0.0625,
+      "meanSeconds": 37.8625,
+      "pressureShare": 0.19268710114531495
+    },
+    {
+      "label": "gap-unfavorable",
+      "a": "thermal",
+      "b": "cannon",
+      "tierA": 6,
+      "tierB": 2,
+      "synthetic": false,
+      "n": 200,
+      "wins": 0,
+      "draws": 0,
+      "endings": {
+        "limit-adjudication": 53,
+        "post-pressure-mixed-attack-ko": 31,
+        "natural-ko": 26,
+        "pressure-ko": 65,
+        "post-pressure-attack-ko": 25
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "body": 50566.00000000005,
+        "thermal": 5070.0000000000055,
+        "wave": 16467.800000000025,
+        "pressure": 16423.50000000011,
+        "domain-recoil": 74
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 2054,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 1998,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 544,
+          "damageAfterOwnDomainEnded": 15621.199999999993
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 12125.400000000018
+      },
+      "winRate": 0,
+      "wilson95": [
+        0,
+        0.0188
+      ],
+      "drawRate": 0,
+      "meanSeconds": 36.595499999999994,
+      "pressureShare": 0.1860301815263431
+    },
+    {
+      "label": "control-boundary-unfavorable",
+      "a": "magnet",
+      "b": "pendulum",
+      "tierA": 4,
+      "tierB": 3,
+      "synthetic": false,
+      "n": 16,
+      "wins": 8,
+      "draws": 1,
+      "endings": {
+        "limit-adjudication": 10,
+        "simultaneous-draw": 1,
+        "pressure-ko": 3,
+        "natural-ko": 1,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "arc": 1893.6999999999996,
+        "body": 4317.5,
+        "pressure": 1874.5000000000107,
+        "swingdash": 704.3000000000002
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 337,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 158,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 5,
+          "damageAfterOwnDomainEnded": 1204.2
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 869.4000000000001
+      },
+      "winRate": 0.5,
+      "wilson95": [
+        0.28,
+        0.72
+      ],
+      "drawRate": 0.0625,
+      "meanSeconds": 38.70520833333334,
+      "pressureShare": 0.21922780820416612
+    },
+    {
+      "label": "control-same-level-unfavorable",
+      "a": "sand_regent",
+      "b": "mycelium",
+      "tierA": 6,
+      "tierB": 6,
+      "synthetic": false,
+      "n": 16,
+      "wins": 1,
+      "draws": 0,
+      "endings": {
+        "pressure-ko": 5,
+        "limit-adjudication": 10,
+        "post-pressure-mixed-attack-ko": 1
+      },
+      "readyA": 0,
+      "activatedA": 0,
+      "effectiveA": 0,
+      "damageByKind": {
+        "web-cross": 1476.4000000000003,
+        "body": 3015,
+        "sand_regent": 340.19999999999993,
+        "pressure": 2053.200000000013
+      },
+      "awakeningDamageA": 0,
+      "awakeningHealingA": 0,
+      "awakeningBlockedA": 0,
+      "activationTicksA": [],
+      "actionEvidence": {
+        "A": {
+          "positiveHits": 124,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 133,
+          "warnedActions": 165,
+          "damageAfterOwnDomainEnded": 0
+        },
+        "B": {
+          "positiveHits": 313,
+          "reflectedHits": 0,
+          "wallHits": 0,
+          "partBreaks": 0,
+          "explicitMisses": 0,
+          "warnedActions": 0,
+          "damageAfterOwnDomainEnded": 0
+        }
+      },
+      "damageDuringOwnDomain": {
+        "A": 0,
+        "B": 0
+      },
+      "winRate": 0.0625,
+      "wilson95": [
+        0.0111,
+        0.2833
+      ],
+      "drawRate": 0,
+      "meanSeconds": 39.32604166666667,
+      "pressureShare": 0.3048286409887671
+    }
+  ],
+  "review": {
+    "overallOutside35to65": [],
+    "deepOutside20to80": []
+  },
+  "shard": {
+    "count": 8,
+    "complete": true,
+    "parts": [
+      "artifacts/v24-final-gap-0.json",
+      "artifacts/v24-final-gap-1.json",
+      "artifacts/v24-final-gap-2.json",
+      "artifacts/v24-final-gap-3.json",
+      "artifacts/v24-final-gap-4.json",
+      "artifacts/v24-final-gap-5.json",
+      "artifacts/v24-final-gap-6.json",
+      "artifacts/v24-final-gap-7.json"
+    ],
+    "totalCases": 8352,
+    "sourceGridCases": 8352,
+    "partition": "whole matchup groups in canonical order, modulo shard count"
+  },
+  "sourceStable": true,
+  "status": "COMPLETE",
+  "elapsedScope": "Sum of shard computation durations; parallel wall-clock completion is shorter."
+}

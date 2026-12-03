@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-12-03T10:10:17.336Z",
+  "scope": "Exact string-only corrections for three hero profiles in two content files; original line endings/BOM preserved. Reverse listed replacements with exact counts before fingerprinting measured combat sources.",
+  "files": [
+    {
+      "path": "packages/content/domain-descriptions.js",
+      "beforeSha256": "6fe27d25f29c99ddb52ef2d0c142d9dfa9448fe9cd0bcb3fac7c8732fcf8fdca",
+      "afterSha256": "41f43d695e26e26a68fde60eb4fb279c7a9d2a274b28116b10e569b69ecdf720",
+      "replacements": [
+        {
+          "old": "영역 후반, 조건이 맞으면 추가 체력 비용 없이 계약을 바꾸고 마지막에 전방 충격파를 냅니다.",
+          "new": "영역 후반, 체력 비용을 낸 저체력 계약자가 고정 예고 뒤 전방으로 한 번 방출해요. 추가 체력은 쓰지 않아요.",
+          "count": 1
+        },
+        {
+          "old": "영역 후반, 조건이 맞으면 기존 한 거품을 내구도 1.6배인 왕거품으로 바꾸고 한 번 터뜨립니다.",
+          "new": "영역 후반, 남아 있는 실제 거품 하나가 고정 예고 뒤 큰 팝으로 터져요. 내구도와 수명은 늘지 않아요.",
+          "count": 1
+        },
+        {
+          "old": "영역 후반, 조건이 맞으면 기존 인형 하나를 주인 앞의 큰 팔로 교체해 한 번 때립니다.",
+          "new": "영역 후반, 회수 중인 실제 인형이 온전한 실을 유지하며 고정 예고한 교차 경로를 움직여 공격해요.",
+          "count": 1
+        }
+      ],
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 468,
+        "bom": false
+      }
+    },
+    {
+      "path": "packages/content/awakening.js",
+      "beforeSha256": "362195da851cd270ba8fe1cf905fe86bef8f90d2ddf4aa3303d4046020b12b7a",
+      "afterSha256": "edeb6857565f89d0aaa0b83ceff9242139917f1e9ccbf1c3d5e41f068bbc4448",
+      "replacements": [
+        {
+          "old": "체력이 최대체력의 35% 이하가 될 때",
+          "new": "체력 비용을 실제 지불했고 체력이 최대체력의 35% 이하일 때",
+          "count": 1
+        },
+        {
+          "old": "추가 체력 비용 없이 계약을 바꾸고 마지막에 전방 충격파를 냅니다.",
+          "new": "추가 체력을 쓰지 않고 고정 예고한 전방으로 한 번 방출합니다. 진행 중인 일반 계약의 남은 시간은 유지합니다.",
+          "count": 1
+        },
+        {
+          "old": "계약 2.00초 뒤 단발 충격파",
+          "new": "고정 예고 0.30초 뒤 단발 방출",
+          "count": 1
+        },
+        {
+          "old": "다음 거품을 만들 수 있을 때",
+          "new": "영역 안에 내구도와 수명이 남은 실제 거품이 있을 때",
+          "count": 1
+        },
+        {
+          "old": "기존 한 거품을 내구도 1.6배인 왕거품으로 바꾸고 한 번 터뜨립니다.",
+          "new": "남아 있는 실제 거품 하나를 고정 예고한 뒤 큰 팝으로 터뜨립니다. 내구도와 수명은 늘리지 않습니다.",
+          "count": 1
+        },
+        {
+          "old": "최대 1.80초·파괴되면 조기 종료",
+          "new": "고정 예고 0.30초 뒤 팝·파괴나 영역 종료 시 추가 효과 취소",
+          "count": 1
+        },
+        {
+          "old": "살아 있는 인형을 실제로 회수했을 때",
+          "new": "살아 있는 실제 인형이 회수 중이고 실이 온전할 때",
+          "count": 1
+        },
+        {
+          "old": "기존 인형 하나를 주인 앞의 큰 팔로 교체해 한 번 때립니다.",
+          "new": "실제 인형이 고정 예고한 두 교차 경로를 이동해 타격합니다. 이동 중 실이 끊기거나 인형이 파괴되면 취소합니다.",
+          "count": 1
+        },
+        {
+          "old": "팔 유지 1.80초·처음 0.50초 경고",
+          "new": "고정 예고 0.30초 뒤 실제 교차 이동·대상마다 한 번",
+          "count": 1
+        }
+      ],
+      "lineEndings": {
+        "crlf": 0,
+        "lf": 249,
+        "bom": false
+      }
+    }
+  ],
+  "usageAudit": [
+    {
+      "paths": [
+        "packages/content/domain-descriptions.js:314",
+        "packages/content/domain-descriptions.js:326",
+        "packages/content/domain-descriptions.js:440",
+        "packages/content/domains.js:85"
+      ],
+      "fields": [
+        "DOMAIN_DESCRIPTIONS[ember_pact|bubble_crafter|thread_puppet].grade20"
+      ],
+      "finding": "Only Korean grade20 strings change. DOMAINS spreads these descriptions over separate numeric/mechanical data. trigger, actionKinds, shape, r, push, prerequisite, warningTicks, repeatLimit, eligibleTags and all numeric rules remain byte-identical."
+    },
+    {
+      "paths": [
+        "public/ball-ui.js:31",
+        "public/ball-ui.js:32",
+        "public/replay-lab.js:133"
+      ],
+      "fields": [
+        "DOMAINS[id][grade + publicLevel]"
+      ],
+      "finding": "Changed grade20 values are escaped/displayed as HTML codex text and replay demo status text. Text length can alter these DOM text layouts, so final UI text/layout checks remain appropriate; this is not a claim that all browser pixels are unchanged."
+    },
+    {
+      "paths": [
+        "packages/content/awakening.js:229",
+        "packages/content/awakening.js:230",
+        "packages/content/awakening.js:231",
+        "packages/content/awakening.js:238"
+      ],
+      "fields": [
+        "HERO_AWAKENING_META.condition→trigger",
+        "effect",
+        "actionTiming",
+        "AWAKENINGS.trigger/effect/actionTiming/description"
+      ],
+      "finding": "Only three hero metadata triples change. IDs, names, special=hero, telegraph/duration/recovery ticks, budget coefficients, modifier objects, vfx and sfx remain byte-identical. New wording reflects actual paid-contract/remaining-object/uncut-thread prerequisites and 18-tick warnings."
+    },
+    {
+      "paths": [
+        "packages/sim/awakening.js:50",
+        "packages/sim/awakening.js:73",
+        "packages/sim/awakening.js:77",
+        "packages/sim/awakening.js:83",
+        "packages/sim/awakening.js:244",
+        "packages/sim/heroes.js:30"
+      ],
+      "fields": [
+        "definition.effect",
+        "awakeningState.reason"
+      ],
+      "finding": "Generic begin() can copy definition.effect into snapshot reason; both domain and legacy awakeningAction guards reject special=hero before begin(). The three changed hero profiles instead use heroes.tryAwake(), which neither reads these text fields nor copies them into state/events. No physical predicate, RNG, damage, timer, event key or queue admission parses the changed strings."
+    },
+    {
+      "paths": [
+        "packages/sim/domain-hero-finishers.js:16",
+        "packages/sim/domain-hero-finishers.js:28",
+        "packages/sim/domain-hero-finishers.js:43"
+      ],
+      "finding": "Actual bubble reuses a surviving object, freezes an 18-tick warning and preserves HP/lifetime. Paid low-health ember emits its fixed 18-tick release without new HP cost. Returning puppet requires an active uncut thread, sufficient original lifetime and domain time; two actual crossing segments use one target hit set. This code is read only and unchanged."
+    },
+    {
+      "paths": [
+        "public/arena.js",
+        "public/domain-render.js",
+        "tools/render-v24-browser.mjs:31",
+        "tools/render-v24-browser.mjs:33"
+      ],
+      "fields": [
+        "DOMAINS.family/name",
+        "snapshot geometry/status/grade/events"
+      ],
+      "finding": "Canvas drawing uses family/name and authoritative geometry/status/events, not grade18/19/20 description strings or hero condition/effect/actionTiming. The render benchmark computes snapshots before timing and replaces the DOM with a Canvas; changed codex/status text is outside its timed drawing path. Static call-site audit only; no performance rerun or broad all-content exclusion claimed."
+    }
+  ],
+  "verification": {
+    "exactByteRestoration": true,
+    "replacementCount": 12,
+    "machineCodeChanged": false,
+    "numericRulesChanged": false,
+    "runtimeTests": "NOT RUN by this correction step; final checks are owned by root",
+    "canvasPerformance": "No new timing measurement; usage-path audit only"
+  }
+}

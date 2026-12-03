@@ -1,0 +1,21 @@
+✔ a simultaneous burst retains every authoritative event while display ring stays at 128 (21.3221ms)
+✔ authoritative burst safety cap explicitly voids the match and never awards Elo or a complete replay (29.1215ms)
+✔ skipping an authoritative drain is detected as a gap and cannot silently make a replay (3.5542ms)
+✔ real failed record 1683647249 now completes within unchanged budgets with every original frame/event/hash (389.2557ms)
+✔ real failed record 3597082627 now completes within unchanged budgets with every original frame/event/hash (349.3324ms)
+✔ shared browser reader restores exact frames with native deflate and retains at most two decoded frames (16.0645ms)
+✔ third decode evicts before inflation; close aborts pending decode and never repopulates cache (1.2989ms)
+✔ legacy server full frames and explicitly trusted local practice preserve their original objects (1.2319ms)
+✔ malformed encoding, base64, tick order, count and declared sizes reject before unbounded decompression (13.7582ms)
+✔ compressed bombs, prototype keys, nonfinite values and oversized working sets are refused (7.4913ms)
+✔ missing native decompression support gives an explicit unsupported-browser message (0.5868ms)
+✔ non-cadence final frame is budgeted before completed status or Elo (5.7285ms)
+✔ actual summary metadata is included before awarding Elo; overflow preserves prefix but explicitly voids the replay (48.3359ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1119.8547

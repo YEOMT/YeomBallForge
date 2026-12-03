@@ -8,7 +8,7 @@ function fixture(){
   const players=Array.from({length:4},(_,i)=>room.add('학생'+i)).sort((a,b)=>a.id.localeCompare(b.id));
   room.startQuiz(0);
   const ranking=room.ranking;
-  ranking.queue(players[3],0);ranking.queue(players[0],0);ranking.matchWaiting();
+  ranking.queue(players[3],0,players[3].inventory.slots[0].instanceId,players[3].inventory.slots[0].revision);ranking.queue(players[0],0,players[0].inventory.slots[0].instanceId,players[0].inventory.slots[0].revision);ranking.matchWaiting();
   return {room,ranking,players,match:[...ranking.active.values()][0]};
 }
 // A completed outcome is a settlement fixture, not evidence of combat balance.

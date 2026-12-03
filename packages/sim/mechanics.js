@@ -1,13 +1,15 @@
 import {NEW_PROFILES} from '../content/new-profiles.js';
 import {VAMPIRE_MATCH_HEAL_CAP,CURRENT_MIN_TURN_RADIANS} from '../content/evolution.js';
 import {interactionAllowed,reflectOwnership} from './hero-contracts.js';
+import {ordinaryDomainFieldHit,domainFieldValue} from './domain-restoration.js';
+import {applyDomainAwareSlow,assignDomainBodyValue} from './domain-control.js';
 const ids=new Set(NEW_PROFILES.map(p=>p.id));
 const TAU=Math.PI*2;
 const sq=(x,y)=>x*x+y*y;
 const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const direct=h=>h.reasonTags?.includes('direct');
 export const COPYABLE_ATTACKS=Object.freeze({ring:'cleave',mace:'cleave',thorn:'cleave',trinity:'cleave',saw:'cleave',greatsword:'cleave',elastic:'cleave',blade:'crescent',frost:'coldwave',fracture:'coldwave',cannon:'bolt',sniper:'bolt'});
-function heal(a,b,amount,c,kind){let value=Math.max(0,Math.min(amount,b.maxHp-b.hp));const drain=b.classId==='vampire'&&['lifesteal','mythic-lifesteal'].includes(kind);if(drain)value=Math.min(value,Math.max(0,b.maxHp*VAMPIRE_MATCH_HEAL_CAP-(b.state.lifestealTotal??0)));if(!value)return;if(drain)b.state.lifestealTotal=(b.state.lifestealTotal??0)+value;b.hp+=value;c.emit(a,'heal',kind,b,b,b.x,b.y,{healing:value});}
+function heal(a,b,amount,c,kind,attackId){let value=Math.max(0,Math.min(amount,b.maxHp-b.hp));const drain=b.classId==='vampire'&&['lifesteal','mythic-lifesteal','domain-lifesteal'].includes(kind);if(drain)value=Math.min(value,Math.max(0,b.maxHp*VAMPIRE_MATCH_HEAL_CAP-(b.state.lifestealTotal??0)));if(!value)return;if(drain)b.state.lifestealTotal=(b.state.lifestealTotal??0)+value;b.hp+=value;c.emit(a,'heal',kind,b,b,b.x,b.y,{healing:value,rootAttackId:attackId,domainId:kind==='domain-lifesteal'?b.domainState?.id:undefined});}
 function turnBetween(x,y,nx,ny){return Math.hypot(x,y)>1e-6&&Math.hypot(nx,ny)>1e-6?Math.abs(Math.atan2(x*ny-y*nx,x*nx+y*ny)):0;}
 function target(a,b,c){return ['returner','reactor','sniper','captor'].includes(b.classId)?c.aimTarget(a,b):c.nearby(a,b,Infinity,b,1)[0];}
 function aimAt(b,t){return Math.atan2(t.y-b.y,t.x-b.x);}
@@ -36,7 +38,7 @@ export function newTimer(a,b,c){
   const s=b.state,t=a.tick,cl=b.cl,id=b.classId;
   if(!ids.has(id))return false;
   if(id==='decoy'&&s.mirrorReturns){
-    for(const q of s.mirrorReturns)if(t>=q.at){c.shoot(a,b,'mirror-return',q.angle,{origin:q,power:cl.power,shotSpeed:cl.counterSpeed??360,shotLife:38,shotR:5,maxTargets:1,summon:true,rootAttackId:q.root,projectile:{awakeningId:q.awakeningId,awakeningRoot:q.awakeningRoot}});}
+    for(const q of s.mirrorReturns)if(t>=q.at){c.shoot(a,b,'mirror-return',q.angle,{origin:q,power:cl.power,shotSpeed:cl.counterSpeed??360,shotLife:38,shotR:5,maxTargets:1,summon:true,rootAttackId:q.root,projectile:{awakeningId:q.awakeningId,awakeningRoot:q.awakeningRoot,budgetIds:q.budgetIds,domainBase:q.domainBase}});}
     s.mirrorReturns=s.mirrorReturns.filter(q=>t<q.at);
   }
   if(id==='returner'&&s.away&&!a.objects.some(o=>o.owner===b&&o.returnShield&&!o.cancelled)){s.away=false;b.next=Math.max(b.next,t+60);c.emit(a,'skill','shield-lost',b,null,b.x,b.y,{duration:60});}
@@ -83,7 +85,7 @@ export function newTimer(a,b,c){
       if(s.form===1&&enemy)c.shoot(a,b,'morphshot',aimAt(b,enemy),{power:.9,shotSpeed:280,shotLife:65});
       c.emit(a,'skill','morph',b,null,b.x,b.y,{form:s.form,nextForm:(s.form+1)%3});b.next=t+cl.cooldown;break;
     case 'titan':
-      s.large=!s.large;b.r=s.large?19:9;b.cl.mass=s.large?1.7:.65;b.cl.speed=s.large?135:215;b.cl.bodyPower=s.large?1.4:.7;c.action(a,b,'resize');if(s.large)b.cl.mass=Math.min(2,1.7*c.combatScale(b,'bodyMass'));
+      s.large=!s.large;b.r=(s.large?19:9)*15/13;b.cl.mass=s.large?1.7:.65;b.cl.speed=s.large?135:215;b.cl.bodyPower=s.large?1.4:.7;c.action(a,b,'resize');if(s.large)assignDomainBodyValue(a,b,'cl','mass',Math.min(2,1.7*c.combatScale(b,'bodyMass')),Math.min(2,1.7*(b.evolution?.effects?.bodyMass??1)));
       b.x=c.clamp(b.x,a.inset+b.r,a.width-a.inset-b.r);b.y=c.clamp(b.y,a.inset+b.r,a.height-a.inset-b.r);
       c.emit(a,'skill','resize',b,null,b.x,b.y,{r:b.r,large:s.large});b.next=t+cl.cooldown;break;
     case 'phoenix':b.next=t+cl.cooldown;break;
@@ -112,7 +114,7 @@ export function newTimer(a,b,c){
         c.action(a,b,'copy');if(s.copied==='cleave')arc(a,b,aimAt(b,enemy),75*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),1.3,.75,'copy-cleave',c,{push:70});
         else if(s.copied==='coldwave')c.pulse(a,b,'copy-cold',b,70*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),.4,3,0,false);
         else c.shoot(a,b,s.copied==='crescent'?'copy-crescent':'copybolt',interceptAim(b,enemy,300),{power:cl.power,shotSpeed:300,shotLife:60,shotR:s.copied==='crescent'?8:5,maxTargets:2});
-        if(s.copied==='coldwave')for(const p of c.nearby(a,b,70*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),b,3)){p.slowUntil=Math.max(p.slowUntil,t+45);p.slowFactor=.8;}
+        if(s.copied==='coldwave')for(const p of c.nearby(a,b,70*c.combatScale(b,'copyRange')*c.combatScale(b,'range'),b,3))applyDomainAwareSlow(a,p,{ticks:45,factor:.8,replaceFactor:true});
         c.emit(a,'skill','copy',b,enemy,b.x,b.y,{copied:s.copied});}
       b.next=t+cl.cooldown;break;
     case 'greatsword':
@@ -139,7 +141,7 @@ export function newTimer(a,b,c){
 }
 export function newMove(a,b,c){
   const s=b.state;
-  if(s.swing){const p=s.swing;if(a.tick>=p.until){c.action(a,b,'swing-release');c.emit(a,'skill','swing-release',b,null,b.x,b.y);b.vx=-Math.sin(p.angle)*280*c.combatScale(b,'releaseSpeed');b.vy=Math.cos(p.angle)*280*c.combatScale(b,'releaseSpeed');b.dashUntil=a.tick+24;b.cl.dashSpeed=280*c.combatScale(b,'releaseSpeed');s.swing=null;return false;}
+  if(s.swing){const p=s.swing;if(a.tick>=p.until){c.action(a,b,'swing-release');c.emit(a,'skill','swing-release',b,null,b.x,b.y);b.vx=-Math.sin(p.angle)*280*c.combatScale(b,'releaseSpeed');b.vy=Math.cos(p.angle)*280*c.combatScale(b,'releaseSpeed');b.dashUntil=a.tick+24;assignDomainBodyValue(a,b,'cl','dashSpeed',280*c.combatScale(b,'releaseSpeed'),280*(b.evolution?.effects?.releaseSpeed??1));s.swing=null;return false;}
     p.angle+=.035;b.x=c.clamp(p.x+Math.cos(p.angle)*p.r,a.inset+b.r,a.width-a.inset-b.r);b.y=c.clamp(p.y+Math.sin(p.angle)*p.r,a.inset+b.r,a.height-a.inset-b.r);b.vx=-Math.sin(p.angle)*172;b.vy=Math.cos(p.angle)*172;return true;}
   return false;
 }
@@ -175,10 +177,15 @@ export function newAfterHit(a,h,amount,c){
   }
 }
 function segmentHit(o,p,r=0){const dx=o.x2-o.x,dy=o.y2-o.y,l=dx*dx+dy*dy;const t=l?Math.max(0,Math.min(1,((p.x-o.x)*dx+(p.y-o.y)*dy)/l)):0;return sq(p.x-o.x-dx*t,p.y-o.y-dy*t)<(p.r+r)**2;}
+function fieldLine(a,o,target){
+  if(!o.domainBase&&!o.domainOriginal)return o;
+  return {x:domainFieldValue(a,o,target,'x',o.x),y:domainFieldValue(a,o,target,'y',o.y),x2:domainFieldValue(a,o,target,'x2',o.x2),y2:domainFieldValue(a,o,target,'y2',o.y2)};
+}
 function mirrorReturn(a,o,enemy,c){
   if(o.returnQueued||!enemy?.alive)return;o.returnQueued=true;const b=o.owner,t=a.tick;
   b.state.mirrorReturns??=[];if(b.state.mirrorReturns.length>=2)return;
-  const q={x:o.x,y:o.y,r:5,angle:interceptAim(o,enemy,b.cl.counterSpeed??360,(b.cl.counterDelay??18)/60),at:t+(b.cl.counterDelay??18),root:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot};b.state.mirrorReturns.push(q);
+  const base=o.domainBase??o.domainOriginal;
+  const q={x:o.x,y:o.y,r:5,angle:interceptAim(o,enemy,b.cl.counterSpeed??360,(b.cl.counterDelay??18)/60),at:t+(b.cl.counterDelay??18),root:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,budgetIds:o.budgetIds,domainBase:base?{r:5,power:b.cl.power,push:0,maxTargets:1,budgetIds:[...(base.budgetIds??[])],awakeningId:base.awakeningId,awakeningRoot:base.awakeningRoot}:undefined};b.state.mirrorReturns.push(q);
   c.emit(a,'skill','mirror-return-charge',b,enemy,o.x,o.y,{angle:q.angle,endX:o.x+Math.cos(q.angle)*228,endY:o.y+Math.sin(q.angle)*228,duration:b.cl.counterDelay??18,rootAttackId:q.root});
 }
 export function newField(a,o,live,expired,c){
@@ -190,16 +197,16 @@ export function newField(a,o,live,expired,c){
   }
   if(o.kind==='wallsegment'){
     o.warning=t<o.armAt;if(o.warning)return true;
-    for(const p of live)if(segmentHit(o,p,3)&&Math.abs(p.x-o.x)<p.r+4){const left=p.px<o.x;p.x=o.x+(left?-1:1)*(p.r+4);p.vx=(left?-1:1)*Math.abs(p.vx);p.kx=(left?-1:1)*Math.abs(p.kx);c.emit(a,'skill','wall-deflect',b,p,p.x,p.y,{rootAttackId:o.id});
-      o.struck??=new Set();if(p!==b&&!o.struck.has(p.id)){o.struck.add(p.id);c.hit(a,b,p,'wall-rebound',b.cl.power,o,{reactive:true,field:true,push:65,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}}
-    for(const shot of a.objects)if(!shot.field&&interactionAllowed('wall',shot)&&segmentHit(o,{...shot,r:shot.r??4},3)&&shot.lastWall!==o.id){const original=shot.owner;shot.vx*=-1;shot.lastWall=o.id;if(original!==b&&interactionAllowed('reflect',shot)&&!shot.returnShield){if(a.objects.filter(p=>!p.field&&p.owner===b&&!p.cancelled).length>=6){shot.cancelled=true;expired.add(shot);}else if(reflectOwnership(shot,b))shot.hit.clear();}c.emit(a,'skill','wall-deflect',b,original,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,reflected:shot.reflected,creatorId:shot.creatorId,damageOwnerId:shot.damageOwnerId});}
+    for(const p of live){const geometry=fieldLine(a,o,p);if(segmentHit(geometry,p,3)&&Math.abs(p.x-geometry.x)<p.r+4){const left=p.px<geometry.x;p.x=geometry.x+(left?-1:1)*(p.r+4);p.vx=(left?-1:1)*Math.abs(p.vx);p.kx=(left?-1:1)*Math.abs(p.kx);c.emit(a,'skill','wall-deflect',b,p,p.x,p.y,{rootAttackId:o.id});
+      o.struck??=new Set();if(p!==b&&!o.struck.has(p.id)){o.struck.add(p.id);c.hit(a,b,p,'wall-rebound',b.cl.power,geometry,{reactive:true,field:true,push:65,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId,...ordinaryDomainFieldHit(o,{shape:'line',...geometry,r:4},b.cl.power,65)});}}}
+    for(const shot of a.objects)if(!shot.field&&interactionAllowed('wall',shot)&&segmentHit(fieldLine(a,o,shot),{...shot,r:shot.r??4},3)&&shot.lastWall!==o.id){const original=shot.owner;shot.vx*=-1;shot.lastWall=o.id;if(original!==b&&interactionAllowed('reflect',shot)&&!shot.returnShield){if(a.objects.filter(p=>!p.field&&p.owner===b&&!p.cancelled).length>=6){shot.cancelled=true;expired.add(shot);}else if(reflectOwnership(shot,b))shot.hit.clear();}c.emit(a,'skill','wall-deflect',b,original,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,reflected:shot.reflected,creatorId:shot.creatorId,damageOwnerId:shot.damageOwnerId});}
   }
-  if(o.kind==='lighttrail')for(const p of live)if(p!==b&&!o.hit.has(p.id)&&segmentHit(o,p,2)){o.hit.add(p.id);c.hit(a,b,p,'trail-cross',o.power,o,{reactive:true,slowTicks:40,slowFactor:.82,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}
+  if(o.kind==='lighttrail')for(const p of live)if(p!==b&&!o.hit.has(p.id)&&segmentHit(fieldLine(a,o,p),p,2)){o.hit.add(p.id);c.hit(a,b,p,'trail-cross',domainFieldValue(a,o,p,'power',o.power),o,{reactive:true,slowTicks:40,slowFactor:.82,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId,...ordinaryDomainFieldHit(o,{shape:'line',x:o.x,y:o.y,x2:o.x2,y2:o.y2,r:2,slowTicks:40,slowFactor:.82},o.power,0)});}
   if(o.kind==='watercurrent'){
     const dx=Math.cos(o.angle),dy=Math.sin(o.angle);
-    for(const q of o.releases??[])if(t>=q.at&&!q.done){q.done=true;const p=a.index.get(q.targetId);if(p?.alive&&sq(p.x-o.x,p.y-o.y)<o.r**2)c.hit(a,b,p,'current-release',b.cl.power,o,{reactive:true,field:true,push:70,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}
-    for(const p of live)if(p!==b&&sq(p.x-o.x,p.y-o.y)<o.r**2){const vx=p.vx+p.kx,vy=p.vy+p.ky,impulse=4*(o.currentPower??o.forceScale??1)/p.cl.mass;p.kx+=dx*impulse;p.ky+=dy*impulse;const turnAngle=turnBetween(vx,vy,p.vx+p.kx,p.vy+p.ky);if(p.state.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){p.state.currentField=o.id;c.emit(a,'skill','current-bend',b,p,p.x,p.y,{rootAttackId:o.id,impulse,turnAngle});o.releases??=[];if(o.releases.length<3&&!o.releases.some(q=>q.targetId===p.id)){o.releases.push({targetId:p.id,at:t+(b.cl.releaseDelay??18),done:false});c.emit(a,'skill','current-release-charge',b,p,o.x,o.y,{r:o.r,duration:b.cl.releaseDelay??18,rootAttackId:o.rootAttackId??o.id});}}}
-    for(const shot of a.objects)if(!shot.field&&sq(shot.x-o.x,shot.y-o.y)<o.r**2){const vx=shot.vx,vy=shot.vy,impulse=3*(o.currentPower??o.forceScale??1);shot.vx+=dx*impulse;shot.vy+=dy*impulse;const turnAngle=turnBetween(vx,vy,shot.vx,shot.vy);if(shot.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){shot.currentField=o.id;c.emit(a,'skill','current-bend',b,shot.owner,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,impulse,turnAngle});}}
+    for(const q of o.releases??[])if(t>=q.at&&!q.done){q.done=true;const p=a.index.get(q.targetId);if(p?.alive&&sq(p.x-o.x,p.y-o.y)<domainFieldValue(a,o,p,'r',o.r)**2)c.hit(a,b,p,'current-release',b.cl.power,o,{reactive:true,field:true,push:70,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId,...ordinaryDomainFieldHit(o,o.r,b.cl.power,70)});}
+    for(const p of live)if(p!==b&&sq(p.x-o.x,p.y-o.y)<domainFieldValue(a,o,p,'r',o.r)**2){const vx=p.vx+p.kx,vy=p.vy+p.ky,impulse=4*domainFieldValue(a,o,p,'currentPower',domainFieldValue(a,o,p,'forceScale',1))/p.cl.mass;p.kx+=dx*impulse;p.ky+=dy*impulse;const turnAngle=turnBetween(vx,vy,p.vx+p.kx,p.vy+p.ky);if(p.state.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){p.state.currentField=o.id;c.emit(a,'skill','current-bend',b,p,p.x,p.y,{rootAttackId:o.id,impulse,turnAngle});o.releases??=[];if(o.releases.length<3&&!o.releases.some(q=>q.targetId===p.id)){o.releases.push({targetId:p.id,at:t+(b.cl.releaseDelay??18),done:false});c.emit(a,'skill','current-release-charge',b,p,o.x,o.y,{r:domainFieldValue(a,o,p,'r',o.r),duration:b.cl.releaseDelay??18,rootAttackId:o.rootAttackId??o.id});}}}
+    for(const shot of a.objects)if(!shot.field&&sq(shot.x-o.x,shot.y-o.y)<domainFieldValue(a,o,shot,'r',o.r)**2){const vx=shot.vx,vy=shot.vy,impulse=3*domainFieldValue(a,o,shot,'currentPower',domainFieldValue(a,o,shot,'forceScale',1));shot.vx+=dx*impulse;shot.vy+=dy*impulse;const turnAngle=turnBetween(vx,vy,shot.vx,shot.vy);if(shot.currentField!==o.id&&turnAngle>=CURRENT_MIN_TURN_RADIANS){shot.currentField=o.id;c.emit(a,'skill','current-bend',b,shot.owner,shot.x,shot.y,{rootAttackId:shot.rootAttackId??shot.id,impulse,turnAngle});}}
   }
   if(o.kind==='decoy'){
     for(const shot of [...a.objects])if(o.hp>0&&!shot.field&&!shot.cancelled&&shot.owner!==b&&c.swept(shot.x,shot.y,shot.x+shot.vx/60,shot.y+shot.vy/60,{...o,px:o.x,py:o.y},o.r+shot.r)){
@@ -210,7 +217,8 @@ export function newField(a,o,live,expired,c){
   }
   if(o.kind==='mycelium'){
     const nodes=a.objects.filter(n=>n.owner===b&&n.kind==='mycelium');const i=nodes.indexOf(o),next=nodes[i+1];
-    if(next){o.x2=next.x;o.y2=next.y;for(const p of live)if(p!==b&&segmentHit(o,p,2)&&t-(p.state.webAt??-999)>60){p.state.webAt=t;c.hit(a,b,p,'web-cross',b.cl.power+(o.webPulse??0),o,{reactive:true,slowTicks:Math.round(50*(o.slowScale??1)),slowFactor:.65,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId});}}else{o.x2=undefined;o.y2=undefined;}
+    const baseline=o.domainBase||o.domainOriginal?{...o.domainOriginal,...o.domainBase}:o;
+    if(next){o.x2=next.x;o.y2=next.y;for(const p of live)if(p!==b&&segmentHit(fieldLine(a,o,p),p,2)&&t-(p.state.webAt??-999)>60){p.state.webAt=t;const power=b.cl.power+domainFieldValue(a,o,p,'webPulse',0);c.hit(a,b,p,'web-cross',power,o,{reactive:true,slowTicks:Math.round(50*domainFieldValue(a,o,p,'slowScale',1)),slowFactor:.65,attackId:o.rootAttackId??o.id,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,evolutionId:o.evolutionId,...ordinaryDomainFieldHit(o,{shape:'line',x:o.x,y:o.y,x2:o.x2,y2:o.y2,r:2,slowTicks:Math.round(50*(baseline.slowScale??1)),slowFactor:.65},b.cl.power+(baseline.webPulse??0),0)});}}else{o.x2=undefined;o.y2=undefined;}
   }
   if(o.kind==='phoenixfire'&&t-(o.pulseAt??-999)>=30){o.pulseAt=t;c.pulse(a,b,'phoenixfire',o,o.r,.35,3,0,true);}
   return true;
@@ -219,7 +227,7 @@ export function newProjectile(a,o,live,expired,c){
   if(!o.returnShield)return false;const b=o.owner,t=a.tick;
   if(!b.alive){expired.add(o);return true;}
   if(t>=o.turnAt)o.returning=true;
-  if(o.returning){const [nx,ny]=c.unit(b.x-o.x,b.y-o.y);o.vx=nx*(o.returnSpeed??330*(o.returnSpeedScale??1));o.vy=ny*(o.returnSpeed??330*(o.returnSpeedScale??1));if(sq(b.x-o.x,b.y-o.y)<(b.r+o.r+5)**2){expired.add(o);b.state.away=false;b.next=t+Math.ceil(70*(b.trait?.id==='quick_return'?b.trait.params.cooldown:1));c.emit(a,'skill','shield-return',b,null,b.x,b.y,{reflected:!!o.wallReflected,rootAttackId:o.rootAttackId??o.id});return true;}}
+  if(o.returning){let [nx,ny]=c.unit(b.x-o.x,b.y-o.y);if(o.domainReturnUntil>=t&&o.domainReturnAngle!=null){nx=Math.cos(o.domainReturnAngle);ny=Math.sin(o.domainReturnAngle);}o.vx=nx*(o.returnSpeed??330*(o.returnSpeedScale??1));o.vy=ny*(o.returnSpeed??330*(o.returnSpeedScale??1));if(sq(b.x-o.x,b.y-o.y)<(b.r+o.r+5)**2){expired.add(o);b.state.away=false;b.next=t+Math.ceil(70*(b.trait?.id==='quick_return'?b.trait.params.cooldown:1));c.emit(a,'skill','shield-return',b,null,b.x,b.y,{reflected:!!o.wallReflected,rootAttackId:o.rootAttackId??o.id});return true;}}
   let x=o.x+o.vx/60,y=o.y+o.vy/60;
   if(x<o.r||x>a.width-o.r){o.vx*=-1;o.returning=true;o.wallReflected=true;x=c.clamp(x,o.r,a.width-o.r);}
   if(y<o.r||y>a.height-o.r){o.vy*=-1;o.returning=true;o.wallReflected=true;y=c.clamp(y,o.r,a.height-o.r);}
@@ -227,7 +235,7 @@ export function newProjectile(a,o,live,expired,c){
   o.x=x;o.y=y;if(t>=o.expires){expired.add(o);b.state.away=false;b.next=t+60;}return true;
 }
 export function newLethal(a,b,c){if(b.classId!=='phoenix'||b.state.revived)return false;c.action(a,b,'reform');b.state.revived=true;b.hp=b.maxHp*.16;c.emit(a,'heal','phoenix',b,b,b.x,b.y,{healing:b.hp});c.spawn(a,b,'phoenixfire',{r:48,expires:a.tick+90},true);c.emit(a,'skill','reform',b,null,b.x,b.y,{remaining:0});return true;}
-export function flushHealing(a,c){for(const h of a.healing??[])if(h.ball.hp>0)heal(a,h.ball,h.amount,c,h.kind);a.healing=[];}
+export function flushHealing(a,c){for(const h of a.healing??[])if(h.ball.hp>0)heal(a,h.ball,h.amount,c,h.kind,h.attackId);a.healing=[];}
 export function newResource(a,b){const s=b.state;
   const resource=(name,value,max,ready=false)=>({name,value,max,ready});
   switch(b.classId){

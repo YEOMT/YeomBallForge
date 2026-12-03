@@ -1,0 +1,260 @@
+{
+  "startedAt": "2026-12-03T10:04:02.311Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "native-decoder-opens-only-final-integrity-and-current-frame",
+      "status": "PASS",
+      "title": "최근 경기 · 원본 기록 재생",
+      "firstTick": 0,
+      "inflates": 2,
+      "live": 1
+    },
+    {
+      "name": "initial-middle-final-seek-preserves-exact-original-HP-position-outcome",
+      "status": "PASS",
+      "ticks": [
+        0,
+        990,
+        1970
+      ]
+    },
+    {
+      "name": "slow-decode-fast-seek-coalesces-only-newest-position",
+      "status": "PASS",
+      "ticks": [
+        120
+      ],
+      "current": 120,
+      "live": 1
+    },
+    {
+      "name": "forward-playback-decodes-with-at-most-one-old-frame-and-two-view-frames",
+      "status": "PASS",
+      "updates": [
+        0,
+        6,
+        12,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78
+      ],
+      "maxTimeline": 2,
+      "maxBeforeDecode": 1,
+      "rate": 2
+    },
+    {
+      "name": "slow-forward-decoding-progresses-without-unbounded-request-queue",
+      "status": "PASS",
+      "ticks": [
+        0,
+        12,
+        42
+      ],
+      "maxTimeline": 2,
+      "maxBeforeDecode": 1
+    },
+    {
+      "name": "close-during-decode-discards-result-and-releases-all-view-frames",
+      "status": "PASS"
+    },
+    {
+      "name": "close-during-final-integrity-read-cannot-reopen-dialog",
+      "status": "PASS"
+    },
+    {
+      "name": "new-local-lab-wins-over-older-encoded-integrity-response",
+      "status": "PASS"
+    },
+    {
+      "name": "corrupt-final-hash",
+      "status": "PASS",
+      "title": "원본 재생 불가",
+      "note": "경기 기록 무결성 검사에 실패했습니다. 다른 시뮬레이션을 원본으로 표시하지 않습니다.",
+      "canvasHidden": true,
+      "controlsHidden": true,
+      "live": 0
+    },
+    {
+      "name": "corrupt-first-frame",
+      "status": "PASS",
+      "title": "원본 재생 불가",
+      "note": "압축 원본 프레임이 손상되었거나 복원 크기를 초과하여 읽을 수 없습니다.",
+      "canvasHidden": true,
+      "controlsHidden": true,
+      "live": 0
+    },
+    {
+      "name": "unsupported-encoding",
+      "status": "PASS",
+      "title": "원본 재생 불가",
+      "note": "원본 기록 형식 오류: 지원되지 않는 프레임 버전",
+      "canvasHidden": true,
+      "controlsHidden": true,
+      "live": 0
+    },
+    {
+      "name": "unsupported-decoder",
+      "status": "PASS",
+      "title": "원본 재생 불가",
+      "note": "이 브라우저는 원본 압축 프레임 복원을 지원하지 않습니다. 최신 브라우저에서 다시 열어 주세요.",
+      "canvasHidden": true,
+      "controlsHidden": true,
+      "live": 0
+    },
+    {
+      "name": "old-full-frame-original-remains-readable",
+      "status": "PASS"
+    },
+    {
+      "name": "delayed-real-bank-preview-replaces-replay-and-releases-RAF-audio",
+      "status": "PASS",
+      "title": "교사용 문제 미리보기",
+      "before": {
+        "owners": 1,
+        "nodes": 1,
+        "graphNodes": 3,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 1,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      },
+      "after": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 1,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 1,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      },
+      "live": 0,
+      "updatesAfterReplacement": 0,
+      "latePaints": 0
+    },
+    {
+      "name": "generic-modal-cancels-pending-native-frame-decode",
+      "status": "PASS",
+      "title": "복사 안내",
+      "live": 0,
+      "latePaints": 0
+    },
+    {
+      "name": "generic-modal-wins-over-late-integrity-result",
+      "status": "PASS",
+      "title": "공유 안내",
+      "live": 0,
+      "latePaints": 0
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "encoded-original-final-frame.png",
+    "unsupported-decoder-message.png"
+  ],
+  "scope": "Current local replay viewer reads losslessly encoded copies of an actual completed v2.3 server archive. Native browser deflate decoding; delayed transport probes exercise seek/close/replacement races. No new simulator outcome, online rewards, deployment, performance result or 2MiB JavaScript heap claim.",
+  "notRun": [
+    "Real devices and unsupported old browser installations",
+    "Browser allocation profiler; serialized working-byte budget is not JS heap",
+    "Production server migration or AWS capacity"
+  ],
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "cfe3feaa527cfb6894ad085f59dc7e92ea529fd6fe7c82a8d9d0314703c2a17e"
+  },
+  "archive": {
+    "frames": 330,
+    "events": 468,
+    "finalHash": "73cdb8f5f723ff2394cef8dc091ea78b833006169c023420571d9e5c45a47482",
+    "encoded": true,
+    "bytes": 670714,
+    "maxFrameBytes": 2385,
+    "workingBytes": 675484,
+    "originalBytes": 990578,
+    "source": "replay-compat/legacy-lv16-original.json"
+  },
+  "browser": "134.0.6998.35",
+  "node": "v24.22.3",
+  "genericModalDiagnostic": {
+    "title": "교사용 문제 미리보기",
+    "before": {
+      "owners": 1,
+      "nodes": 1,
+      "graphNodes": 3,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 1,
+      "peakVoices": 0,
+      "played": 0,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "after": {
+      "owners": 0,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 1,
+      "peakVoices": 0,
+      "played": 0,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "live": 0,
+    "updatesAfterReplacement": 0,
+    "latePaints": 0
+  },
+  "cleanup": {
+    "live": 0,
+    "latePaints": 0,
+    "open": false
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "cfe3feaa527cfb6894ad085f59dc7e92ea529fd6fe7c82a8d9d0314703c2a17e"
+  },
+  "sourceStable": true,
+  "finishedAt": "2026-12-03T10:04:08.744Z"
+}

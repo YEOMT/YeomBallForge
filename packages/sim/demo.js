@@ -1,3 +1,5 @@
+import {setupDomainScenario} from './domain-demo.js';
+import {prepareDomainDemo} from './domains.js';
 import {isHero} from '../content/heroes.js';
 import {createArena,primeEvolutionDemo} from './arena.js';
 import {CLASSES} from '../content/classes.js';
@@ -7,12 +9,21 @@ export const DEMO_PROFILES=Object.freeze(['mace','trinity','tide','beam','bolt',
 export const NORMAL_DEMO_PROFILES=Object.freeze(Object.keys(CLASSES));
 export const AWAKENING_DEMO_PROFILES=AWAKENING_PROFILE_IDS;
 function catalogBuild(classId,tier){const form=BALL_CATALOG.find(b=>b.classId===classId&&b.tier===tier);if(!form)throw new Error('합법적인 시연 폼을 찾을 수 없습니다.');return {classId,ballId:form.id,level:form.level,element:form.element,path:form.path};}
-export function createDemoArena(buildOrClassId,{seed=2101,awakening=false}={}){
+export function createDemoArena(buildOrClassId,{seed=2101,awakening=false,domain=false,natural=false,level,opponent,signatureFixture=false}={}){
   const given=typeof buildOrClassId==='string'?{classId:buildOrClassId}:structuredClone(buildOrClassId);
+  if((domain||awakening)&&!signatureFixture){
+    const publicLevel=Math.max(18,Math.min(20,level??(Number.isInteger(given.level)?given.level+1:20)));
+    const first=catalogBuild(given.classId,21-publicLevel),second=catalogBuild(opponent??(given.classId==='chronarch'?'titan':given.classId==='blade'?'mace':'blade'),21-publicLevel);
+    const a=createArena([{...first,id:'demo',name:CLASSES[first.classId].name},{...second,id:'dummy',name:CLASSES[second.classId].name}],{seed,id:'domain-demo-'+given.classId,limitTicks:natural?1200:600});
+    if(!natural)prepareDomainDemo(a,{both:true});
+    a.demo={kind:natural?'natural-domain':'prepared-domain',awakening:true,domain:true,durationSeconds:natural?20:10,profileId:given.classId,ballId:first.ballId,setup:natural?['충전 없이 실제 전투 시간으로 시작']:['양쪽의 시간 게이지만 준비, 실제 예고와 공격은 공통 엔진'],notice:natural?'자연 충전 전투 · 비보상':'게이지를 준비한 영역 시연 · 자연 발동률과 다름'};
+    if(!natural)setupDomainScenario(a,given.classId);
+    return a;
+  }
   const id=given.classId;if(!CLASSES[id])throw new Error('시연할 공을 찾을 수 없습니다.');
-  if(awakening&&!AWAKENING_PROFILE_IDS.includes(id))throw new Error('이 프로필에는 합법 T1 각성이 없습니다.');
+  if(awakening&&!AWAKENING_PROFILE_IDS.includes(id))throw new Error('이 프로필에는 합법 Lv.20 각성이 없습니다.');
   const form=getBall(given.ballId),valid=form?.classId===id&&form.level===given.level;
-  const build=awakening?catalogBuild(id,1):valid?given:catalogBuild(id,id==='basic'?19:5);
+  const build=awakening?catalogBuild(id,level?21-level:1):valid?given:catalogBuild(id,id==='basic'?19:5);
   const ranged=['star','captor','decoy'].includes(id);
   const enemyClass=id==='mimic'?'ring':ranged?'blade':id==='basic'?'basic':'elastic';
   const enemy=catalogBuild(enemyClass,enemyClass==='basic'?19:5);
@@ -38,7 +49,7 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false}={}){
   if(id==='trail'){b.state.point={x:180,y:108};q.x=q.px=145;setup.push('이전 이동점과 현재 위치 사이를 지나는 상대');}
   if(awakening){
     primeEvolutionDemo(arena,b);b.next=24;
-    setup.push('합법 T1 폼과 고유 진화 준비 조건을 배치함');
+    setup.push('합법 Lv.20 폼과 고유 진화 준비 조건을 배치함');
     if(['tide','crystal','berserk'].includes(id)){q.next=1;setup.push('방어·격투 확인을 위해 상대의 첫 기술 허용');}
     if(['tide','crystal'].includes(id)){
       b.vx=q.vx=80;b.vy=q.vy=0;q.x=q.px=b.x+55;q.next=360;
