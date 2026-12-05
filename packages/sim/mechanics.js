@@ -85,7 +85,7 @@ export function newTimer(a,b,c){
       if(s.form===1&&enemy)c.shoot(a,b,'morphshot',aimAt(b,enemy),{power:.9,shotSpeed:280,shotLife:65});
       c.emit(a,'skill','morph',b,null,b.x,b.y,{form:s.form,nextForm:(s.form+1)%3});b.next=t+cl.cooldown;break;
     case 'titan':
-      s.large=!s.large;b.r=(s.large?19:9)*15/13;b.cl.mass=s.large?1.7:.65;b.cl.speed=s.large?135:215;b.cl.bodyPower=s.large?1.4:.7;c.action(a,b,'resize');if(s.large)assignDomainBodyValue(a,b,'cl','mass',Math.min(2,1.7*c.combatScale(b,'bodyMass')),Math.min(2,1.7*(b.evolution?.effects?.bodyMass??1)));
+      s.large=!s.large;b.r=(s.large?19:9)*(b.baseRadius??17)/13;b.cl.mass=s.large?1.7:.65;b.cl.speed=s.large?135:215;b.cl.bodyPower=s.large?1.4:.7;c.action(a,b,'resize');if(s.large)assignDomainBodyValue(a,b,'cl','mass',Math.min(2,1.7*c.combatScale(b,'bodyMass')),Math.min(2,1.7*(b.evolution?.effects?.bodyMass??1)));
       b.x=c.clamp(b.x,a.inset+b.r,a.width-a.inset-b.r);b.y=c.clamp(b.y,a.inset+b.r,a.height-a.inset-b.r);
       c.emit(a,'skill','resize',b,null,b.x,b.y,{r:b.r,large:s.large});b.next=t+cl.cooldown;break;
     case 'phoenix':b.next=t+cl.cooldown;break;
@@ -171,7 +171,11 @@ export function newAfterHit(a,h,amount,c){
   }
   if(b.classId==='vampire'&&['body','ragebody'].includes(h.kind)&&t-(s.healAt??-999)>=60){s.healAt=t;c.action(a,b,'lifesteal');a.healing??=[];a.healing.push({ball:b,amount:Math.min(amount*.3*c.combatScale(b,'heal'),b.maxHp*c.evolutionEffect(b,'healCap',.035)),kind:'lifesteal'});}
   if(['curse','fracture','combo'].includes(b.classId)){
-    const same=s.targetId===target.id&&t-(s.markAt??-999)<180;s.targetId=target.id;s.marks=same?(s.marks??0)+1:1;s.markAt=t;s.stored=same?(s.stored??0)+amount:amount;
+    // The delayed curse will receive burning at its own application tick.
+    // Bank the effective hit without its already-applied burning factor so a
+    // post-30s mark cannot multiply burning again through the derived release.
+    const stored=b.classId==='curse'?amount/(h.burningMultiplier??1):amount;
+    const same=s.targetId===target.id&&t-(s.markAt??-999)<180;s.targetId=target.id;s.marks=same?(s.marks??0)+1:1;s.markAt=t;s.stored=same?(s.stored??0)+stored:stored;
     const max=b.classId==='combo'?4:3;
     if(s.marks>=max){s.queued??=[];s.queued.push({at:t+(b.classId==='curse'?30:1),target,kind:{curse:'curse-release',fracture:'ice-shatter',combo:'combo-finish'}[b.classId],power:b.classId==='curse'?Math.min(1.3,s.stored/b.atk*.35):b.classId==='fracture'?.8:1.2,root:h.attackId});s.marks=0;s.stored=0;c.emit(a,'skill','marks-release',b,target,target.x,target.y,{rootAttackId:h.attackId});}
   }

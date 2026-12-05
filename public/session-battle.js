@@ -167,6 +167,7 @@ export class Broadcast {
       entry.view.setOptions({...s.options,playerId:s.me.id});
       entry.view.update(a);
       const balls = a.balls || [];
+      entry.card.dataset.duel=String(balls.length===2);
       const alive = balls.filter(x => x.alive).length;
       const battleTitle = a.mode === "rumble" || balls.length > 2 ? "생존 " + alive + " / " + balls.length + "명" : balls.map(p => p.name).join(' vs ');
       if (entry.title.textContent !== battleTitle) entry.title.textContent = battleTitle;

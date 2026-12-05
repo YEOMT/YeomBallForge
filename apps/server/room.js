@@ -1,18 +1,18 @@
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
-import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS } from '../../packages/protocol/index.js';
-import { tierOf, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
+import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
+import { tierOf, ECONOMY_VERSION, ECONOMY_RULES } from '../../packages/content/economy.js';
 import { createCompetition, stepCompetition, competitionSnapshot, arenaSnapshot } from '../../packages/sim/index.js';
-import { initialBuild, fundBuild, lockBuild, buildReady } from './forge.js';
+import { initialBuild, buildReady } from './forge.js';
 import { forgeAction, FORGE_COMMANDS, publicBuild } from './forge-actions.js';
 import { RankingSession, RANKING_RULES } from './ranking.js';
 import {getPack,validatePack} from '../../packages/content/packs.js';
 import {BALL_CATALOG,getBall} from '../../packages/content/balls.js';
 import {CLASSES} from '../../packages/content/classes.js';
 import {FeaturedMatches} from './broadcast.js';
-import { defaultBank, parseBank, bankPreview, assignQuestions, publicQuestion, shuffle } from './quiz.js';
+import { defaultBank, parseBank, bankPreview, publicQuestion } from './quiz.js';
 
 const TEACHER_COMMANDS = new Set(['settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession']);
-const modes = new Set(['ranking','tournament', 'rumble', 'combined']);
+const modes = new Set(CLASSROOM_MODES);
 const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
 export function member(role, name) {
@@ -53,29 +53,23 @@ export class Room {
     ensure(typeof name === 'string' && name.trim().length > 0 && [...name.trim()].length <= 18 && !/[\x00-\x1f\x7f]/.test(name), '이름을 1~18자로 입력하세요.');
     const user = member('student', name.trim());
     while (user.id === this.teacher.id || this.students.has(user.id)) user.id = randomBytes(9).toString('base64url');
-    user.waiting = this.phase !== 'LOBBY' && !(this.settings.mode==='ranking'&&this.phase==='ACTIVE');
+    user.waiting = this.phase !== 'LOBBY' && !(this.settings.mode==='ranking'&&['QUIZ','FORGE','ACTIVE'].includes(this.phase));
     this.students.set(user.id, user);
-    if(this.ranking&&this.phase==='ACTIVE')this.ranking.join(user);
+    if(this.ranking&&!user.waiting)this.ranking.join(user);
     return user;
   }
   active() { return [...this.students.values()].filter(p => !p.waiting); }
   startQuiz(now) {
     ensure(this.phase === 'LOBBY', '로비에서 시작할 수 있습니다.');
     ensure(this.students.size, '참가 학생이 한 명 이상 필요합니다.');
+    ensure(modes.has(this.settings.mode),'랭킹 도전 또는 토너먼트를 선택하세요.');
+    ensure(this.bank.count>0,'문제은행에 유효한 문항이 필요합니다.');
     const pack=validatePack(this.settings.packId,BALL_CATALOG);
     ensure(pack.ok,pack.errors.join(' · '));
-    this.settings=Object.freeze({...this.settings});
+    this.settings=Object.freeze({...this.settings,questionCount:this.bank.count,quizSeconds:60,forgeSeconds:30});
     for(const p of this.active())p.build.packId=this.settings.packId;
-    if(this.settings.mode==='ranking') {
-      ensure(this.bank.count>0,'문제은행에 유효한 문항이 필요합니다.');
-      this.setPhase('ACTIVE',now,this.settings.sessionMinutes*60);
-      this.ranking=new RankingSession(this,now);
-      return;
-    }
-    ensure(this.bank.count >= this.settings.questionCount, '고유 문항이 부족합니다. 문제 수를 줄이거나 문제은행을 보충하세요.');
-    const selected = shuffle(this.bank.items).slice(0, this.settings.questionCount);
-    for (const p of this.active()) p.questions = assignQuestions(selected);
     this.setPhase('QUIZ', now, this.settings.quizSeconds);
+    this.ranking=new RankingSession(this,now);
   }
   setPhase(phase, now, seconds = 0) {
     this.phaseRevision++;
@@ -91,23 +85,22 @@ export class Room {
       case 'LOBBY': return this.startQuiz(now);
       case 'ACTIVE': this.ranking.end(now); return;
       case 'QUIZ':
-        for (const p of this.active()) fundBuild(p.build, p.correct);
-        return this.setPhase('FORGE', now, this.settings.forgeSeconds);
-      case 'FORGE': {
-        for (const p of this.active()) lockBuild(p.build);
-        const builds = this.active().map(p => ({ id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
-          classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: p.build.element, traitId:p.build.traitId }));
-        this.competition = createCompetition(builds, this.settings.mode, randomInt(0x100000000), randomBytes(9).toString('base64url'));
-        this.teacher.focus=this.competition.active[0]?.id??null;
-        return this.setPhase('LOCKED', now, 5);
-      }
+      case 'FORGE': return this.ranking.advancePreparation(now,true);
       case 'LOCKED':
         return this.setPhase(this.competition.done ? 'RESULTS' : 'BATTLE', now);
       default: throw new Error('현재 단계에서는 다음 단계로 넘길 수 없습니다.');
     }
   }
+  startTournament(now){
+        ensure(this.settings.mode==='tournament','새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
+        const builds = this.active().map(p => ({ id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
+          classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: p.build.element, traitId:p.build.traitId }));
+        this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'));
+        this.teacher.focus=this.competition.active[0]?.id??null;
+        return this.setPhase('LOCKED', now, 5);
+  }
   tick(now) {
-    if(this.ranking&&!this.closed)return this.ranking.tick(now);
+    if(this.ranking&&!this.closed&&['QUIZ','FORGE','ACTIVE','DRAINING'].includes(this.phase))return this.ranking.tick(now);
     if (this.closed || this.paused) return false;
     if (this.deadline !== null && now >= this.deadline) {
       this.advance(now);
@@ -141,7 +134,7 @@ export class Room {
       Object.assign(p, { build: {...initialBuild(),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
       p.seen.clear();
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering'])delete p[key];
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','tournamentSelection'])delete p[key];
     }
     this.setPhase('LOBBY', now);
   }
@@ -160,6 +153,9 @@ export class Room {
       ensure(old.type === msg.type, '명령 번호가 이미 사용되었습니다.');
       return structuredClone(old.result);
     }
+    const advanced=this.tick(now);
+    ensure(!(advanced&&['advance','pause'].includes(msg.type)),'단계가 변경되었습니다. 현재 단계를 확인하세요.');
+    if(msg.phase!==undefined)ensure(msg.phase===this.phase,'단계가 변경되었습니다.');
     // Replays must keep their original response even across phase changes.
     ensure(p.seen.size < (this.ranking?RANKING_RULES.maxCommands:2048) || ['close', 'rematch', 'lock'].includes(msg.type), '이번 판의 명령 수 제한에 도달했습니다.');
     let result = {};
@@ -167,7 +163,7 @@ export class Room {
       ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
       result = this.teacherAction(msg, now);
     } else if (msg.type === 'watch') {
-      if(this.ranking) {
+      if(this.ranking&&this.settings.mode==='ranking') {
         ensure(p.role==='teacher'||msg.matchId===p.currentMatch,'학생은 자신의 경기를 관전할 수 있습니다.');
         ensure(msg.matchId===null||this.ranking.active.has(msg.matchId)||this.ranking.records.has(msg.matchId),'현재 경기 또는 보존된 결과를 선택하세요.');
         p.focus=msg.matchId;this.ranking.pruneRecords();
@@ -177,7 +173,7 @@ export class Room {
       ensure(p.role==='teacher'||msg.matchId===null||this.competition.active.some(a=>a.id===msg.matchId&&a.balls.some(b=>b.id===p.id)), '학생은 자신의 경기를 관전할 수 있습니다.');
       p.focus = msg.matchId;
       }
-    } else if(msg.type==='replay'&&this.ranking) {
+    } else if(msg.type==='replay'&&this.ranking&&this.settings.mode==='ranking') {
       return this.ranking.replay(p,msg.matchId);
     } else if (msg.type === 'cheer') {
       ensure(this.phase === 'BATTLE' && !this.paused && EMOJI.includes(msg.emoji) && now - p.lastCheer >= 2400, '잠시 뒤 다시 응원하세요.');
@@ -228,15 +224,19 @@ export class Room {
         ensure(this.phase === 'LOBBY', '로비에서만 설정할 수 있습니다.');
         const next = { ...this.settings };
         for (const key of Object.keys(next)) if (msg[key] !== undefined) next[key] = msg[key];
-        ensure(modes.has(next.mode) && intIn(next.questionCount, 1, 20) &&
-          intIn(next.quizSeconds, 1, 600) && intIn(next.forgeSeconds, 1, 600) && intIn(next.sessionMinutes,5,30) && getPack(next.packId), '모드, 수업 팩, 문항 수(1~20), 제한시간과 랭킹 시간(5~30분)을 확인하세요.');
+        ensure(modes.has(next.mode) && intIn(next.questionCount, 1, 1500) &&
+          next.quizSeconds===60 && next.forgeSeconds===30 && intIn(next.sessionMinutes,5,30) && getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 30초와 자유시간(5~30분)을 확인하세요.');
+        next.questionCount=this.bank.count;
         this.settings = next;
         break;
       }
-      case 'bank':
+      case 'bank': {
         ensure(this.phase === 'LOBBY', '로비에서만 업로드할 수 있습니다.');
-        this.bank = parseBank(msg.text, msg.filename);
+        const next=msg.reset===true?defaultBank():parseBank(msg.text, msg.filename);
+        ensure(next.count>0&&!next.errors.length,'빈 파일 또는 문제은행 형식 오류를 고친 뒤 다시 업로드하세요. 기존 문제은행은 유지됩니다.');
+        this.bank=next;this.settings={...this.settings,questionCount:next.count};
         break;
+      }
       case 'bankPreview':
         ensure(intIn(msg.offset ?? 0, 0, 1500), '미리보기 위치가 올바르지 않습니다.');
         return bankPreview(this.bank, msg.offset);
@@ -250,8 +250,11 @@ export class Room {
         break;
       }
       case 'start': this.startQuiz(now); break;
-      case 'advance': this.advance(now); break;
-      case 'endSession': ensure(this.ranking&&this.phase==='ACTIVE','진행 중인 랭킹 수업만 종료할 수 있습니다.');this.ranking.end(now);break;
+      case 'advance': ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');this.advance(now); break;
+      case 'endSession':
+        ensure(msg.confirm===true,'수업 종료를 확인하세요.');
+        ensure(this.ranking&&['QUIZ','FORGE','ACTIVE'].includes(this.phase),'준비 또는 자유시간에 종료할 수 있습니다.');
+        if(this.phase==='ACTIVE')this.ranking.end(now);else this.ranking.finish();break;
       case 'pause':
         ensure(!this.paused && !['LOBBY', 'RESULTS'].includes(this.phase), '지금은 일시정지할 수 없습니다.');
         this.left = this.deadline === null ? 0 : Math.max(0, this.deadline - now);
@@ -274,7 +277,7 @@ export class Room {
     return {};
   }
   focus(p) {
-    if(this.ranking)return this.ranking.focus(p);
+    if(this.ranking&&this.settings.mode==='ranking')return this.ranking.focus(p);
     const active = this.competition?.active ?? [];
     const chosen = active.find(a => a.id === p.focus);
     if (p.role === 'teacher') return p.focus ?? active[0]?.id ?? null;
@@ -309,7 +312,7 @@ export class Room {
       cause: result?.cause ?? ball.cause ?? null };
   }
   frame(p) {
-    if(this.ranking)return this.ranking.frame(p);
+    if(this.ranking&&this.settings.mode==='ranking')return this.ranking.frame(p);
     const c = this.competition;
     if (!c) return null;
     if (this.isPrivateRumble(p)) {
@@ -334,10 +337,13 @@ export class Room {
     if(this.ranking) {
       const current=this.ranking.state(p),isTeacher=p.role==='teacher';
       return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
-        serverTime:now,remainingMs:current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,
-        ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?{ranking:this.ranking.standings()}:null,cheers:[],announcements:this.announcementsAt(now),
+        serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,
+        ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?(this.settings.mode==='ranking'?{ranking:this.ranking.standings()}:this.resultsFor(p)):null,cheers:[],announcements:this.announcementsAt(now),
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
-          rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,...(isTeacher?{correct:s.correct,answered:s.answered}:{})})),
+          rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,...(isTeacher?{correct:s.correct,answered:s.answered,
+            initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
+            initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,
+            level:Math.max(0,...(s.inventory?.slots??[]).filter(Boolean).map(b=>b.level))}:{})})),
         ...(isTeacher?{bank:bankPreview(this.bank)}:{})},me:{id:p.id,name:p.name,role:p.role,waiting:p.waiting,...current.me}};
     }
     const isTeacher = p.role === 'teacher';

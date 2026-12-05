@@ -6,15 +6,15 @@ export function setupMotionFixture(a,id,level){
   b.next=24;q.next=600;b.heading=0;
   const descriptions=['고유 행동의 준비 상태를 둔 비교 실험 · 이벤트와 성공 타격은 생성하지 않음'];
   if(id==='beam'){
-    pose(b,70,80);pose(q,170,80,0,45);b.cl.speed=0;q.cl.speed=45;b.charge=0;
-    descriptions.push('24틱부터 실제 광축 차지 · 45unit/s로 횡이동하는 표적이 발사 시 좁은 가장자리를 통과 · 고정 예고 뒤 재조준하지 않음');
+    pose(b,70,80);pose(q,170,80,0,48);b.cl.speed=0;q.cl.speed=48;b.charge=0;
+    descriptions.push('v2.5 반경17 경계 표적: 24틱부터 실제 광축 차지 · 48unit/s 횡이동 · 고정 예고 뒤 재조준하지 않음. 사전48/50/52/55 격자의 첫 유효 배치');
   }
   if(id==='chain'){
     pose(b,85,110);pose(q,140,110);b.cl.speed=q.cl.speed=0;
     descriptions.push('55단위 사슬 사거리 · 두 공의 자연 이동을 정지한 표적 실험 · 실제 당김은 유지');
   }
   if(id==='titan'){
-    pose(b,160,110,135,0);pose(q,270,110);q.cl.speed=0;b.state.large=true;b.r=15*19/13;b.cl.mass=1.7;b.cl.speed=135;b.cl.bodyPower=1.4;b.next=600;
+    pose(b,160,110,135,0);pose(q,270,110);q.cl.speed=0;b.state.large=true;b.r=b.baseRadius*19/13;b.cl.mass=1.7;b.cl.speed=135;b.cl.bodyPower=1.4;b.next=600;
     descriptions.push('이미 거대 형태의 실제 반지름·질량·속도 · 전방 벽 앞 정지 표적 · 충돌 반사 유지');
   }
   if(id==='pendulum'){

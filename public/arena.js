@@ -94,6 +94,11 @@ function setupObjects(frame){return new Map((frame?.objects||[]).map(o=>[o.id,o]
 function drawObject(c,o,b,tick){
   if(drawHeroObject(c,o,b,tick))return;
   const col=b?.color||'#536b8d',r=o.r,lineR=o.lineR??o.r;
+  if(o.kind==='blade-warning'&&Number.isFinite(o.x2)&&Number.isFinite(o.y2)){
+    // A live authority snapshot follows the launch point, with a locked angle.
+    // Its faint corridor is the actual projectile radius, not a wider hitbox.
+    c.save();c.lineCap='round';line(c,o.x,o.y,o.x2,o.y2,col+'16',lineR*2);c.setLineDash([5,4]);line(c,o.x,o.y,o.x2,o.y2,col+'aa',1);circle(c,o.x2,o.y2,lineR,null,col+'66',.7);c.restore();return;
+  }
   if(o.x2!=null&&o.y2!=null){c.save();if(o.warning){c.setLineDash([4,3]);line(c,o.x,o.y,o.x2,o.y2,col+'66',Math.max(1,lineR*2));}else{line(c,o.x,o.y,o.x2,o.y2,col+'99',Math.max(.5,lineR*2));line(c,o.x,o.y,o.x2,o.y2,'#effaff',Math.max(.4,lineR*.55));}if(o.kind==='mycelium'){circle(c,o.x,o.y,r,col+'44',col,1);circle(c,o.x,o.y,1.5,'#eff5d5');}c.restore();return;}
   if(['cloudmark','watercurrent','mycelium','phoenixfire'].includes(o.kind)){
     c.save();if(o.warning)c.setLineDash([3,3]);circle(c,o.x,o.y,r,col+'12',col+'bb',1.4);if(o.kind==='watercurrent')line(c,o.x-Math.cos(o.angle)*r*.5,o.y-Math.sin(o.angle)*r*.5,o.x+Math.cos(o.angle)*r*.5,o.y+Math.sin(o.angle)*r*.5,col,2);c.restore();return;
@@ -217,9 +222,10 @@ export class ArenaView{
     c.fillStyle='#ffffff';c.fillRect(s,s,cw,ch);c.save();c.beginPath();c.rect(s,s,cw,ch);c.clip();
     this.domainPaint.draw(c,f,this.options);
     for(const b of players){
-      if(!this.options.reduced&&(b.dash||b.charge||b.level>=5)){
+      const recentImpact=this.hits.get(b.id),knocked=recentImpact&&now-recentImpact.at<recentImpact.duration&&['heavy','wallslam','blast'].includes(recentImpact.category);
+      if(!this.options.reduced&&(b.dash||b.charge||b.level>=5||knocked)){
         const theta=Math.atan2(b.vy,b.vx);c.save();c.translate(b.x,b.y);c.rotate(theta);
-        c.beginPath();c.moveTo(0,-b.r*.65);c.lineTo(-b.r*(b.dash?3.4:1.9),0);c.lineTo(0,b.r*.65);c.fillStyle=b.color+'63';c.fill();c.restore();
+        c.beginPath();c.moveTo(0,-b.r*.65);c.lineTo(-b.r*(b.dash?3.4:knocked?3:1.9),0);c.lineTo(0,b.r*.65);c.fillStyle=b.color+'63';c.fill();c.restore();
       }
       const hit=this.hits.get(b.id),power=hit?clamp(1-(now-hit.at)/hit.duration,0,1):0;
       c.save();c.translate(b.x,b.y);if(power&&!this.options.reduced){const a=Math.atan2(hit.ny,hit.nx);c.rotate(a);c.scale(1-hit.squash*power,1+hit.stretch*power);c.rotate(-a);}
@@ -259,6 +265,7 @@ export class ArenaView{
     this.fx=this.fx.filter(e=>now-e.at<760);
     for(const e of this.fx){
       if(now-e.at>440||e.kind==='pressure')continue;
+      if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
       if(e.type?.startsWith('domain-')){if(e.type==='domain-action'&&e.action==='resolve'&&now-e.at<200)drawDomainHazard(c,e,f,this.domainPaint,{resolved:true});continue;}
       const u=(now-e.at)/440,color=colors.get(e.sourceId)||'#64748b',small=['poison','burn'].includes(e.kind),category=e.feedback?.category;
       c.save();c.globalAlpha=1-u;
@@ -290,7 +297,10 @@ export class ArenaView{
       }
       if(e.kind==='wallslam'&&!this.options.reduced){
         const nx=e.nx||0,ny=e.ny||-1,a=Math.atan2(ny,nx);
-        for(let i=0;i<(this.options.low?3:6);i++){const angle=a+(i-2.5)*.4,d=4+u*19;c.fillStyle=color;c.fillRect(e.x+Math.cos(angle)*d,e.y+Math.sin(angle)*d,2.5*(1-u)+.7,2.5*(1-u)+.7);}
+        // The authority supplies the contact point and outward wall normal.
+        // Fragments travel back into the arena; no inferred collision or damage.
+        for(let i=0;i<(this.options.low?3:6);i++){const angle=a+Math.PI+(i-2.5)*.35,d=4+u*24;c.fillStyle=color;c.fillRect(e.x+Math.cos(angle)*d,e.y+Math.sin(angle)*d,3*(1-u)+.7,3*(1-u)+.7);}
+        const tx=-ny,ty=nx;c.lineWidth=1.3;c.strokeStyle='#354150';c.beginPath();c.moveTo(e.x-tx*15,e.y-ty*15);c.lineTo(e.x-tx*5-nx*4,e.y-ty*5-ny*4);c.lineTo(e.x,e.y);c.lineTo(e.x+tx*6-nx*5,e.y+ty*6-ny*5);c.lineTo(e.x+tx*16,e.y+ty*16);c.stroke();
       }
       if(category==='slash'&&e.type==='hit'){const a=Math.atan2(e.ny||0,e.nx||1)+Math.PI/2,d=4+10*u;line(c,e.x-Math.cos(a)*d,e.y-Math.sin(a)*d,e.x+Math.cos(a)*d,e.y+Math.sin(a)*d,'#fff',3*(1-u));line(c,e.x-Math.cos(a)*d,e.y-Math.sin(a)*d,e.x+Math.cos(a)*d,e.y+Math.sin(a)*d,color,1);}
       else if(category==='heavy'||category==='wallslam'){const a=Math.atan2(e.ny||0,e.nx||1);c.save();c.translate(e.x,e.y);c.rotate(a);c.scale(1.5,.65);circle(c,0,0,r,null,color,2*(1-u)+.4);c.restore();}
@@ -299,9 +309,13 @@ export class ArenaView{
       if(!this.options.reduced&&!small&&e.type==='hit'){const direction=Math.atan2(e.ny||0,e.nx||1),count=this.options.low?2:category==='heavy'?5:3;for(let i=0;i<count;i++){const a=direction+(i-(count-1)/2)*.38;line(c,e.x+Math.cos(a)*r,e.y+Math.sin(a)*r,e.x+Math.cos(a)*(r+4+(e.feedback?.grade||0)*2),e.y+Math.sin(a)*(r+4+(e.feedback?.grade||0)*2),color,1);}}
       c.restore();
     }
-    c.restore();c.strokeStyle=f.pressure?'#dc6024':'#26334a';c.lineWidth=1.8;c.strokeRect(s,s,cw,ch);
+    c.restore();c.strokeStyle=f.burning?'#e45d26':f.pressure?'#dc6024':'#26334a';c.lineWidth=f.burning?4:1.8;c.strokeRect(s,s,cw,ch);
     c.setTransform(d,0,0,d,0,0);
     drawCombatHud(c,f,w,hudHeight,now,this.hpTrail,this.selected||this.options.playerId);
+    if(f.burning&&!f.done&&f.tick-(f.burningStartTick??1800)<54){
+      const centerY=hudHeight+Math.min(52,(h-hudHeight)*.16),size=Math.min(30,Math.max(18,w*.038));
+      c.save();c.textAlign='center';c.textBaseline='middle';c.font=`900 ${size}px "Segoe UI","Malgun Gothic",sans-serif`;c.lineWidth=5;c.strokeStyle='#381c16';c.strokeText('버닝타임',w/2,centerY);c.fillStyle='#ffd8a5';c.fillText('버닝타임',w/2,centerY);c.restore();
+    }
     const priority=b=>b.id===this.options.playerId?2:b.id===this.selected?1:0;
     const sorted=players.sort((a,b)=>priority(b)-priority(a));
     this.targets=sorted.map(b=>({id:b.id,x:ox+b.x*scale,y:oy+b.y*scale,r:b.r*scale}));

@@ -12,7 +12,7 @@ export function initialBuild() {
     pendingChoice: false, choiceHistory: {}, classChosen: false, awakeningRolled: false,
     hiddenOffer: null, hiddenClass: null, hiddenDecision: null, funded: false, locked: false,
     storageLocked: false, traitId: null, traitPreference: null, pendingTrait: false,
-    economyVersion: ECONOMY_VERSION, buildVersion: '2.4.0', packId:'all' };
+    economyVersion: ECONOMY_VERSION, buildVersion: '2.5.0', packId:'all' };
 }
 export function fundBuild(build, correct) {
   ensure(Number.isInteger(correct) && correct >= 0 && correct <= 20, '정답 수를 확인하세요.');
@@ -86,7 +86,7 @@ export function validateForgeQuote(build, quote, protect) {
   for(const key of Object.keys(current))ensure(quote[key]===current[key],'공의 상태나 강화 비용이 바뀌었습니다. 확인한 뒤 다시 눌러 주세요.');
   return current;
 }
-export const forgeResultDelay=result=>result.success&&[10,15,17,19].includes(result.level)?1000:600;
+export const forgeResultDelay=result=>result.success&&[10,15,17,19].includes(result.level)?750:400;
 function drawUnit(fn) {
   const value = fn();
   ensure(Number.isFinite(value) && value >= 0 && value < 1, '강화 난수 범위를 확인하세요.');
@@ -211,7 +211,8 @@ export function finalizeBuild(build) {
     if (build.level >= CHOICE_LEVEL && (build.pendingChoice || !selected || selected.tier !== tierOf(build.level))) {
       build.pendingChoice = true;
       if (build.level >= PATH_UNLOCK_LEVEL && !build.path) choosePath(build, packPaths(build.packId).includes(DEFAULT_PATH) ? DEFAULT_PATH : packPaths(build.packId)[0]);
-      const choice = getBallChoices(build)[0];
+      const candidates=getBallChoices(build);
+      const choice = candidates.find(ball=>ball.classId===(selected?.classId??build.classId))??candidates[0];
       ensure(choice, '출전할 볼을 찾을 수 없습니다.'); chooseBall(build, choice.id);
     } else if (build.level < CHOICE_LEVEL) applyBall(build, getBall('core-' + tierOf(build.level)));
     if (hiddenPending(build)) resolveHidden(build, false);

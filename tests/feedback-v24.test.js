@@ -6,10 +6,10 @@ test('applied damage ratio determines number prominence without invented critica
   const event={type:'hit',kind:'body',initialMaxHp:300};
   assert.equal(damageNumber({...event,damage:0}),null);
   assert.equal(damageNumber({...event,damage:.4}).text,'−0.4');
-  assert.equal(damageNumber({...event,damage:8}).size,16);
-  assert.equal(damageNumber({...event,damage:18}).size,21);
-  assert.equal(damageNumber({...event,damage:30}).size,31);
-  assert.equal(damageNumber({...event,damage:45}).size,38);
+  assert.equal(damageNumber({...event,damage:8}).size,19);
+  assert.equal(damageNumber({...event,damage:18}).size,23);
+  assert.equal(damageNumber({...event,damage:30}).size,33);
+  assert.equal(damageNumber({...event,damage:45}).size,40);
   assert.equal(damageNumber({...event,damage:45}).critical,false);
   assert.equal(damageNumber({...event,damage:45},{width:360}).size,32);
   assert.equal(damageNumber({...event,damage:45,kind:'pressure'}).size,15);

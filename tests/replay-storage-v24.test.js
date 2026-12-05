@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {deflateSync} from 'node:zlib';
+import {deflateSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {Room} from '../apps/server/room.js';
 import {RANKING_RULES} from '../apps/server/ranking.js';
@@ -14,18 +14,31 @@ const frame=tick=>({id:'fixture',tick,balls:[],objects:[],events:[],done:false})
 const record=(frames=[frame(0),frame(6),frame(12)])=>({frameEncoding:REPLAY_FRAME_ENCODING,frames:frames.map(packFrame),events:[]});
 const jsonPack=(text,tick=0,byteLength=Buffer.byteLength(text))=>({tick,byteLength,data:deflateSync(text).toString('base64')});
 
-for(const fixture of fixtures)test(`real failed record ${fixture.seed} now completes within unchanged budgets with every original frame/event/hash`,()=>{
- const room=new Room('240241',0),people=fixture.builds.map((b,i)=>{const p=room.add(b.name);room.students.delete(p.id);p.id=b.id;room.students.set(p.id,p);return p;});room.startQuiz(0);
+for(const fixture of fixtures)test(`historical stress seed ${fixture.seed} records the new ruleset exactly within unchanged budgets`,()=>{
+ const room=new Room('240241',0),people=fixture.builds.map((b,i)=>{const p=room.add(b.name);room.students.delete(p.id);p.id=b.id;room.students.set(p.id,p);return p;});room.startQuiz(0);room.advance(0);room.advance(0);
  for(const [i,p]of people.entries())room.dispatch(p,{type:'queue',slotId:0,instanceId:p.inventory.slots[0].instanceId,buildRevision:p.inventory.slots[0].revision,runId:room.runId,commandId:'queue'+i},0);
  const ranking=room.ranking,m=[...ranking.active.values()][0];ranking.active.delete(m.id);Object.assign(m,{id:fixture.matchId,seed:fixture.seed,builds:structuredClone(fixture.builds),arena:createArena(fixture.builds,{id:fixture.matchId,seed:fixture.seed,mode:'duel',outcomePolicy:'ranking',limitTicks:2400}),frames:[],events:[],lastSeq:0,rawBytes:8192,storageBytes:8192,maxDecodedFrameBytes:0});ranking.active.set(m.id,m);room.teacher.focus=m.id;for(const p of people)p.currentMatch=m.id;ranking.recordFrame(m);
  const original=createArena(fixture.builds,{id:fixture.matchId,seed:fixture.seed,mode:'duel',outcomePolicy:'ranking',limitTicks:2400}),frames=[],events=[];
  const capture=()=>{if(frames.at(-1)?.tick===original.tick)return;const f=arenaSnapshot(original);f.events=[];frames.push(f);};capture();
  while(!original.done){stepArena(original);events.push(...original.tickEvents.map(e=>structuredClone(e)));if(original.tick%6===0||original.done)capture();}
  while(ranking.active.size)ranking.tick(ranking.lastAt+100);
- const replay=ranking.replay(people[0],m.id);assert.equal(replay.summary.status,'complete');assert.equal(replay.unavailableReason,undefined);assert.equal(replay.frameEncoding,REPLAY_FRAME_ENCODING);assert.equal(replay.frames.length,401);assert.deepEqual(replay.events,JSON.parse(JSON.stringify(events)));
+ const replay=ranking.replay(people[0],m.id);assert.equal(replay.summary.status,'complete');assert.equal(replay.unavailableReason,undefined);assert.equal(replay.frameEncoding,REPLAY_FRAME_ENCODING);assert.equal(replay.frames.length,frames.length);assert.deepEqual(replay.events,JSON.parse(JSON.stringify(events)));
  for(let i=0;i<frames.length;i++)assert.deepEqual(unpackFrame(replay.frames[i]),JSON.parse(JSON.stringify(frames[i])));
- const hash=createHash('sha256').update(JSON.stringify({frame:frames.at(-1),events,outcome:original.outcome})).digest('hex');assert.equal(hash,fixture.originalHash);assert.equal(replay.finalHash,hash);assert.equal(replay.summary.finalHash,hash);
- assert.ok(m.rawBytes>RANKING_RULES.maxRecordBytes,'the actual old raw limit is still crossed');assert.ok(validateReplayRecord(replay).workingBytes<=RANKING_RULES.maxRecordBytes);assert.ok(ranking.recordBytes<RANKING_RULES.maxRecordBytes);assert.equal(m.lastSeq,m.arena.seq);assert.equal(m.recordLimited,false);assert.ok(people.every(p=>p.achievements.matches===1));
+ const hash=createHash('sha256').update(JSON.stringify({frame:frames.at(-1),events,outcome:original.outcome})).digest('hex');assert.equal(replay.finalHash,hash);assert.equal(replay.summary.finalHash,hash);
+ assert.ok(validateReplayRecord(replay).workingBytes<=RANKING_RULES.maxRecordBytes);assert.ok(ranking.recordBytes<RANKING_RULES.maxRecordBytes);assert.equal(m.lastSeq,m.arena.seq);assert.equal(m.recordLimited,false);assert.ok(people.every(p=>p.achievements.matches===1));
+});
+
+test('actual archived v2.4 frames decode without rerunning new physics and retain both frozen original hashes',async()=>{
+ // Generated once from the immutable main commit noted in this fixture. Unlike
+ // the new-match tests above, playback never calls either version's simulator.
+ const archived=JSON.parse(gunzipSync(await fs.readFile(new URL('./fixtures/replay-original-v24.json.gz',import.meta.url)),{maxOutputLength:8*1024*1024}));
+ assert.equal(archived.baseline,'64d733f56c96801866ef5632037c803b554e7806');
+ for(const [i,record] of archived.records.entries()){
+  assert.equal(record.rulesetVersion,'2.4.0');assert.equal(record.frames.length,401);assert.ok(8192+Buffer.byteLength(JSON.stringify(record.events))+record.frames.reduce((sum,f)=>sum+f.byteLength,0)>RANKING_RULES.maxRecordBytes);
+  const reader=createReplayFrameReader(record);let final;
+  for(let index=0;index<record.frames.length;index++){final=await reader.get(index);assert.deepEqual(final,unpackFrame(record.frames[index]));assert.ok(reader.cachedFrames<=2);}
+  const hash=createHash('sha256').update(JSON.stringify({frame:final,events:record.events,outcome:record.outcome})).digest('hex');assert.equal(hash,fixtures[i].originalHash);assert.equal(hash,record.finalHash);reader.close();
+ }
 });
 
 test('shared browser reader restores exact frames with native deflate and retains at most two decoded frames',async()=>{
@@ -62,7 +75,7 @@ test('missing native decompression support gives an explicit unsupported-browser
 });
 
 function finishedAtOneTick(){
- const room=new Room('240242',0),people=[room.add('A'),room.add('B')];room.startQuiz(0);
+ const room=new Room('240242',0),people=[room.add('A'),room.add('B')];room.startQuiz(0);room.advance(0);room.advance(0);
  for(const [i,p]of people.entries())room.dispatch(p,{type:'queue',slotId:0,instanceId:p.inventory.slots[0].instanceId,buildRevision:p.inventory.slots[0].revision,runId:room.runId,commandId:'queue'+i},0);
  const ranking=room.ranking,m=[...ranking.active.values()][0],[b,q]=m.arena.balls;q.hp=1;m.arena.pending.push({target:q,source:b,kind:'fixture-impact',power:10,nx:1,ny:0,x:q.x,y:q.y,attackId:'final-frame-fixture',reactive:true});stepArena(m.arena);assert.ok(m.arena.done);assert.equal(m.arena.tick,1);ranking.recordEvents(m);return {ranking,m,people};
 }

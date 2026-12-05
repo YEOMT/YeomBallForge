@@ -17,7 +17,7 @@ export function createHeroFinisherFixture(id,{enabled=true,level=20}={}){
  }
  if(id==='thread_puppet'){
   const o=a.objects.find(o=>o.owner===b&&o.kind==='hero-puppet');if(!o)throw Error('ordinary puppet was not really admitted');
-  Object.assign(o,{x:82,y:100,returning:true});Object.assign(q,{x:98,px:98,y:100,py:100});setup.push('실제 생성된 인형 하나가 온전한 실로 귀환 중인 위치x82. HP/수명 보존, 과거 적중은 주입하지 않음. 교차점x98에 표적');
+  Object.assign(o,{x:82,y:100,returning:true});Object.assign(q,{x:110,px:110,y:100,py:100});setup.push('실제 생성된 귀환 인형x82. HP/수명 보존. 반경17에서 초기 객체 접촉을 피한 표적x110: 사전100,105,110,115,120,125,130,140 격자의 첫 유효 배치. 과거 적중 주입 없음');
  }
  if(id==='ember_pact'){
   b.hp=b.maxHp*.3;Object.assign(q,{x:120,px:120});setup.push('기존 계약 자해 비용 기록은 첫2tick의 실제 값 보존. 이전 적대 피해로 남은 HP30% 상태와 x120 표적. 추가 자해/회복/가짜 적중 없음');

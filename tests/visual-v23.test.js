@@ -42,3 +42,16 @@ test('hero impacts, broken parts, spatial swaps and local time are materially di
   for(const type of ['part-break','control-start','control-end','swap','return-complete']){const e={type,kind:'hero-time-field'};assert.equal(feedbackFor(e).shake,0);assert.equal(feedbackFor(e).stopMs,0);assert.ok(SOUND_RECIPES[soundCategory(e)]);}
   const fx=Array.from({length:24},()=>({type:'shot'}));retainEffect(fx,{type:'control-start',kind:'hero-time-field'},24);retainEffect(fx,{type:'part-break'},24);assert.equal(fx.length,24);assert.ok(fx.some(e=>e.type==='control-start'));assert.ok(fx.some(e=>e.type==='part-break'));
 });
+
+test('dash warning keeps the movement route and authoritative blade reach separate after a reflected turn',()=>{
+  const c=context(),segments=[];let from;
+  c.moveTo=(x,y)=>{from={x,y};};c.lineTo=(x,y)=>{segments.push({from:{...from},to:{x,y}});};
+  const warning={kind:'hero-path',warning:true,x:10,y:20,r:14,tipReach:11.5,waypoints:[{x:100,y:20},{x:100,y:80}],angle:0};
+  const original=structuredClone(warning);drawHeroObject(c,warning,{color:'#445566'});
+  assert.ok(segments.some(s=>s.from.x===10&&s.from.y===20&&s.to.x===100&&s.to.y===20));
+  assert.ok(segments.some(s=>s.from.x===100&&s.from.y===20&&s.to.x===111.5&&s.to.y===20));
+  assert.ok(segments.some(s=>s.from.x===100&&s.from.y===80&&s.to.x===100&&s.to.y===91.5));
+  assert.equal(segments.some(s=>s.from.x===100&&s.from.y===80&&s.to.x===111.5),false);
+  assert.ok(c.calls.some(call=>call[0]==='arc'&&call[1]===100&&call[2]===91.5&&call[3]===14));
+  assert.deepEqual(warning,original,'rendering cannot change the authoritative movement route');
+});

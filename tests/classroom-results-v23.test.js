@@ -6,7 +6,8 @@ import {rankChangeText} from '../public/classroom-flow.js';
 function fixture(){
   const room=new Room('230023',0);
   const players=Array.from({length:4},(_,i)=>room.add('학생'+i)).sort((a,b)=>a.id.localeCompare(b.id));
-  room.startQuiz(0);
+  room.startQuiz(0);room.advance(0);room.advance(0);
+  players.sort((a,b)=>a.initialRank-b.initialRank);
   const ranking=room.ranking;
   ranking.queue(players[3],0,players[3].inventory.slots[0].instanceId,players[3].inventory.slots[0].revision);ranking.queue(players[0],0,players[0].inventory.slots[0].instanceId,players[0].inventory.slots[0].revision);ranking.matchWaiting();
   return {room,ranking,players,match:[...ranking.active.values()][0]};
@@ -14,7 +15,7 @@ function fixture(){
 // A completed outcome is a settlement fixture, not evidence of combat balance.
 function complete(match,winnerId,draw=false){match.arena.done=true;match.arena.outcome={winnerId:draw?null:winnerId,draw};match.arena.draw=draw;match.arena.reason=draw?'draw fixture':'winner fixture';}
 
-test('settlement freezes actual before/after ranks, including intervening standings and ID tie order',()=>{
+test('settlement freezes actual before/after ranks, including intervening standings and fixed initial tie order',()=>{
   const {room,ranking,players:p,match}=fixture();
   p[1].rating=1010; // Another completed match may change the board while this one runs.
   complete(match,p[3].id);ranking.settle(match);
@@ -30,7 +31,7 @@ test('settlement freezes actual before/after ranks, including intervening standi
   assert.equal(p[3].rating,500,'duplicate settlement cannot apply Elo twice');
 });
 
-test('draw and void preserve tied rank order and never invent upward movement',()=>{
+test('invalid old draw outcomes become technical void and preserve tied rank order and never invent upward movement',()=>{
   for(const voided of [false,true]){
     const {ranking,players,match}=fixture();complete(match,null,true);ranking.settle(match,voided,'fixture');
     assert.deepEqual(ranking.standings().map(x=>x.id),players.map(p=>p.id));

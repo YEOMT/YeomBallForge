@@ -1,4 +1,3 @@
-import {paintForgePreview} from './forge-preview.js';
 import {publicLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
 import { lobby, quiz, forge, locked, results, waiting, phases, modes, esc, button, who } from "./session-screens.js";
@@ -8,7 +7,7 @@ import { CLASSES } from "./packages/content/classes.js";
 import { PATHS, getBall } from "./packages/content/balls.js";
 import { tierOf } from "./packages/content/economy.js";
 import {RankingView} from './ranking-view.js';
-import {openDemo,closeLab} from './replay-lab.js';
+import {closeLab} from './replay-lab.js';
 import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from './classroom-flow.js';
 import {fillIcons} from './icons.js';
 
@@ -95,7 +94,7 @@ class SessionUI {
   attach() {
     this.attached = true;
     this.root.classList.add("sf-session");
-    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="codex">볼 도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
+    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
       '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
     this.root.addEventListener("click",this.click);
     this.root.addEventListener("input",this.input);
@@ -190,11 +189,12 @@ class SessionUI {
     const news=this.options.announcements===false?[]:room.announcements||[];
     nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier)+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
     const body = this.root.querySelector("[data-body]");
-    if(room.settings.mode==='ranking' && ['ACTIVE','DRAINING','RESULTS'].includes(room.phase) && !me.waiting){
+    if((['QUIZ','FORGE'].includes(room.phase) || room.settings.mode==='ranking' && ['ACTIVE','DRAINING','RESULTS'].includes(room.phase)) && !me.waiting){
       this.broadcast?.destroy();this.broadcast=null;
       if(!this.ranking){body._html=null;this.ranking=new RankingView(body,this);}
       this.ranking.update();
     } else if (room.phase === "BATTLE") {
+      this.ranking?.destroy();this.ranking=null;
       if (!this.broadcast) {
         body._html = null;
         this.broadcast = new Broadcast(body,this);
@@ -213,14 +213,14 @@ class SessionUI {
           if (field && ["questionCount","quizSeconds","forgeSeconds","mode"].includes(field)) body.querySelector('[name="' + field + '"]')?.focus({preventScroll:true});
           if (prevDetail && body.querySelector(".sf-learning")) body.querySelector(".sf-learning").open = true;
           const canvas = body.querySelector("canvas[data-emblem]");
-          if (canvas) drawEmblem(canvas,{ballId:me.ballId,classId:me.classId || "basic", element:me.element || "neutral", level:me.level || 0});paintForgePreview(body,me);
+          if (canvas) drawEmblem(canvas,{ballId:me.ballId,classId:me.classId || "basic", element:me.element || "neutral", level:me.level || 0});
         }
       }
     }
     const actions = [];
     if (this.teacher) {
       const off = this.busy || !!this.networkMessage;
-      if (room.phase === "LOBBY") actions.push(button("start",'시작하기',"sf-primary",off || !room.players.length || (room.settings.mode==='ranking'?room.bank?.count<1:room.bank?.count < room.settings.questionCount)));
+      if (room.phase === "LOBBY") actions.push(button("start",'시작하기',"sf-primary",off || !room.players.length || room.bank?.count<1));
       if (room.phase === "RESULTS") actions.push(button("rematch","같은 방에서 새 판","sf-primary",off));
       if (!["LOBBY","RESULTS"].includes(room.phase)) {
         actions.push(button(room.paused ? "resumeGame" : "pause",room.paused ? "계속하기" : "일시정지","",off));
@@ -238,6 +238,7 @@ class SessionUI {
     const remaining=classroomClock(this.room,this.lastFrame||this.room.battle,Date.now()+(this.serverOffset||0));
     const time = remaining==null?'':formatClock(remaining);
     if (clock.textContent !== time) clock.textContent = time;
+    const prep=this.root.querySelector("[data-prep-clock]");if(prep)prep.textContent=time;
   }
 
   notify(message) {
@@ -294,15 +295,13 @@ class SessionUI {
       this.args.onExit?.();
       return;
     }
-    if (action === "codex") { window.openForgeCodex?.(); return; }
+    if (["codex","demo","awakeningDemo","lobbyDemo","compare","chooseClass"].includes(action)) return;
     if (action === "prefs") { window.openForgeSettings?.(); return; }
     const m = this.me, r = this.room;
     if (!r || this.ended) return;
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
     switch (action) {
       case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
-      case 'demo': case 'awakeningDemo': await openDemo(this.root.querySelector('dialog'),value,{...this.options,awakening:action==='awakeningDemo'});break;
-      case 'lobbyDemo': {const {openLobbyTour}=await import('./lobby-tour.js');if(this.room.phase==='LOBBY')openLobbyTour(this.root.querySelector('dialog'),this.options);break;}
       case 'allCandidates': this.allCandidates=!this.allCandidates;this.render();break;
       case 'quizNext': this.answerFeedback=null;this.render();break;
       case 'editTrait': this.editTrait=!this.editTrait;this.render();break;
@@ -318,7 +317,7 @@ class SessionUI {
         await this.cmd("start"); break;
       case "pause": case "resumeGame": case "rematch": await this.cmd(action,{phase:r.phase}); break;
       case "advance":
-        await this.cmd(action,{phase:r.phase});
+        if(await this.modal("다음 단계로 이동할까요?",'<p>현재 단계의 남은 시간을 종료합니다. 아직 끝내지 못한 응답과 선택을 확인해 주세요.</p>',"단계 종료")) await this.cmd(action,{phase:r.phase,confirm:true});
         break;
       case "close":
         if (await this.modal("수업 방을 닫을까요?",'<p>모든 참가자의 연결이 종료되고 이 방의 기록이 사라집니다.</p>',"방 닫기")) await this.cmd(action);
@@ -357,13 +356,6 @@ class SessionUI {
         break;
       }
       case "element": this.chosenElement = value; this.render(); break;
-      case "chooseClass": {
-        const chosen = CLASSES[value];
-        if (await this.modal(chosen.name + ' 전직','<p>' + esc(chosen.description) + '</p><p>확정하면 이번 판에 다시 선택할 수 없습니다.</p>',"전직 확정")) {
-          await this.cmd(action,{classId:value},() => this.notify(chosen.name + ' 전직 완료'));
-        }
-        break;
-      }
       case "hidden":
         if (await this.modal(value === "yes" ? "히든 공을 해금할까요?" : "현재 공을 유지할까요?",'<p>' + (value === 'yes' ? '현재 경로를 유지하며 히든 기믹으로 각성합니다. 다음 레벨에서 해금한 히든 공도 선택할 수 있습니다.' : '이번 히든 제안을 넘기고 현재 공으로 강화를 계속합니다.') + '</p>',"선택 확정")) {
           await this.cmd(action,{accept:value === "yes",resultId:m.pendingForge?.resultId},() => {

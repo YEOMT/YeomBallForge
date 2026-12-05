@@ -13,7 +13,7 @@ test('teacher recommendations are bounded, throttled and contain facts rather th
   assert.ok(first.every(x=>!('balls' in x)&&!('objects'in x)));f.update([],1500);assert.equal(f.history.size,0);
 });
 test('rank recommendations are teacher-only and never steal manual broadcast focus',()=>{
-  const r=new Room('220022',0),p=Array.from({length:8},(_,i)=>r.add('학생'+i));r.startQuiz(0);
+  const r=new Room('220022',0),p=Array.from({length:8},(_,i)=>r.add('학생'+i));r.startQuiz(0);r.advance(0);r.advance(0);
   for(const x of p)r.ranking.queue(x,0,x.inventory.slots[0].instanceId,x.inventory.slots[0].revision);r.tick(50);const focus=r.teacher.focus;
   const host=r.state(r.teacher,50),student=r.state(p[0],50);assert.equal(host.room.ranking.featured.length,3);
   assert.equal(student.room.ranking.featured,undefined);assert.equal(student.room.battle.arenas.length,1);
@@ -25,7 +25,7 @@ test('duel recommendations never invent both-sides reasons or thirty-name cards 
   assert.deepEqual(f.update([rumble],0),[]);assert.equal(f.history.size,0);
 });
 test('milestone announcements only expose valid ready forms once per slot and reset with the room',()=>{
-  const r=new Room('220023',0),p=r.add('<student>');r.startQuiz(0);const b=p.inventory.slots[0];
+  const r=new Room('220023',0),p=r.add('<student>');r.startQuiz(0);r.advance(0);r.advance(0);const b=p.inventory.slots[0];
   Object.assign(b,{level:19,ballId:'earth-1-mace',classId:'mace',path:'earth',pendingChoice:true});
   r.observeMilestones(p,1);assert.equal(r.announcements.length,0);finalizeBuild(b);r.observeMilestones(p,2);r.observeMilestones(p,3);
   assert.equal(r.announcements.length,1);assert.equal(r.announcements[0].tier,1);

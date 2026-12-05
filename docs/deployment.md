@@ -4,7 +4,7 @@
 
 ## 정적 페이지에서 되는 것
 
-서버가 연결되지 않은 빌드도 도감, 볼 실험실, 샘플 퀴즈·강화·CPU 토너먼트/30인 럼블 연습을 실행합니다. 화면에 **이 기기 연습**임을 표시합니다. 실제 교실 방 생성·참가는 `BALLFORGE_WS_URL`가 연결되어야 합니다. 비어 있으면 실시간 서버 미설정 안내를 표시합니다.
+v2.5 서버 미연결 빌드에서는 **이 기기 연습**으로 기본 영어 40문항, 60초 문제와 30초 두 슬롯 강화, 자연 시작 CPU 1:1 대결을 실행합니다. 능력 시연·신규 럼블·복합 모드는 제공하지 않습니다. 실제 교실 방 생성·참가는 `BALLFORGE_WS_URL`가 연결되어야 합니다. 비어 있으면 실시간 서버 미설정 안내를 표시합니다.
 
 ```sh
 npm ci --ignore-scripts
@@ -12,7 +12,13 @@ npm test
 npm run build
 ```
 
-빌드는 이전 `dist/`를 지운 뒤 정적 파일과 브라우저용 공통 모듈을 복사합니다. 모든 경로는 `/YeomBallForge/` 같은 하위 경로에서 동작합니다. 교사 비밀번호·문제은행·서버 난수는 배포물에 포함하지 않습니다.
+빌드는 이전 `dist/`를 지운 뒤 정적 파일과 브라우저용 공통 모듈을 복사합니다. 모든 경로는 `/YeomBallForge/` 같은 하위 경로에서 동작합니다. 교사 비밀번호·교사가 업로드한 문제은행 정답·서버 난수는 배포물에 포함하지 않습니다. 기본 영어 40문항은 로컬 연습용 공개 데이터입니다.
+
+## v2.5 검토 범위와 버전 교체
+
+이번 패치는 PR 검토용이며 AWS·Render·GitHub Pages 배포를 실행하지 않습니다. 기존 서버·방·리버스 프록시·DNS·Actions 변수도 변경하지 않습니다. 아래 운영 절차는 별도 배포가 승인되었을 때의 안내입니다.
+
+v2.5 클라이언트와 서버는 protocol 6, content 2.5.0, combat 2.5.0을 함께 사용합니다. 실제 ruleset 문자열은 `/health`와 `packages/sim/index.js`에서 확인합니다. 구버전 클라이언트는 버전 오류를 안내하고 새 수업으로 접속해야 합니다. 세 슬롯의 이전 run을 두 슬롯으로 잘라 이관하지 않습니다. 방이 메모리에 있으므로 진행 중 수업을 마치고 필요한 기록을 보존한 뒤 서버와 정적 클라이언트를 같은 검토 커밋으로 교체해야 합니다. 롤백은 두 구성요소를 함께 이전 검증 커밋으로 되돌리고 새 방을 시작합니다. 과거 리플레이는 저장된 프레임으로 읽으며 새 물리로 재판정하지 않습니다.
 
 ## 실시간 서버: 같은 교실 PC
 
@@ -40,10 +46,10 @@ Render의 무료 서비스는 유휴 시 내려가고 다음 HTTP 요청이나 W
 게임 전용 프로세스와 TLS를 종료할 도메인/프록시가 필요합니다. 초기 인메모리 방 구조에서는 단일 인스턴스로 운영합니다. 서버 측 비공개 환경 파일에 `NODE_ENV=production`, `TEACHER_PASSWORD`, `ALLOWED_ORIGINS`를 설정합니다.
 
 ```sh
-docker build -t yeomballforge:1.1.0 .
+docker build -t yeomballforge:2.5.0 .
 docker run -d --name yeomballforge --restart unless-stopped \
   --env-file /etc/yeomballforge/server.env \
-  -p 127.0.0.1:3310:3000 yeomballforge:1.1.0
+  -p 127.0.0.1:3310:3000 yeomballforge:2.5.0
 ```
 
 예시 Caddy 설정은 다음과 같습니다. 주소와 포트는 실제 서버에 맞춰 바꿉니다.
@@ -61,6 +67,6 @@ ballforge.example.org {
 1. GitHub 저장소 변수 **BALLFORGE_WS_URL**에 실제 `wss://<게임도메인>/ws`를 지정합니다. 이는 공개 접속 주소이며 비밀번호가 아닙니다.
 2. `main`에 변경을 반영하거나 **Actions → Publish arena → Run workflow**로 다시 빌드합니다. `public/config.js` 대신 빌드 결과의 `config.js`에 접속 주소가 들어갑니다.
 3. GitHub Pages의 게시 원본은 **GitHub Actions**를 사용합니다. 배포 환경이 브랜치를 제한한다면 `main`을 허용해야 합니다. [공식 Pages 게시 원본 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-4. 공개 페이지에서 교사 방 생성 → 별도 학생 기기 참가 → 퀴즈 → 강화 선택 → 토너먼트 자기 경기/호스트 경기 선택 → 럼블 학생 개인 카드 → 새로고침 재접속을 확인합니다.
+4. 공개 페이지에서 교사 방 생성 → 별도 학생 기기 참가 → 60초 문제 → 30초 두 슬롯 강화 → 첫 순위 → 랭킹 자유 도전/호스트 경기 선택 → 새로고침 재접속을 확인합니다. 토너먼트는 같은 준비 단계 뒤 대진표와 한 명의 승자 진출을 별도로 확인합니다.
 
 서버 주소에 비밀번호·쿼리·해시를 넣을 수 없고 경로는 `/ws`만 허용합니다. HTTPS 페이지는 WSS 서버에 연결합니다. 같은 서버에서 직접 제공되는 UI는 같은 출처의 WebSocket을 사용합니다.

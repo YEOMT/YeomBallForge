@@ -50,8 +50,8 @@ export function setupHeroFixture(a,id,level){
     case 'room_surgeon':note('겹치지 않는 두 합법 좌표 사이의 실제 교환·후속 절단.');break;
     case 'trickster':place(30,108,70,108);note('실제 스프링 반경 안에서 시작하고 실제 모루 예고는 그대로 기다림. 왼쪽벽방향스프링효과와연계. 사전열거10위치×3레벨진단의첫양수배치를사용하며전체실패행도docs/evidence-v2.4/trickster-fixture-grid.json에보존.');break;
     case 'turret_engineer':b.hero.demoTurret=true;note('이전 유효 공격4회의 성장 상태인 기존 포탑 한 개. 발사·파괴는 공통 엔진.');break;
-    case 'thread_puppet':place(240,108,275,108);note('기존 인형 하나의 제한 거리와 실제 귀환을 벽 옆에서 확인. 벽 반동으로정지했던줄구간에다시진입가능.');break;
-    case 'one_punch':place(205,108,255,108);note('실제 긴 충전과 고정 예고 후 벽 옆 표적. 충전시간을 단축하지 않음.');break;
+    case 'thread_puppet':place(230,108,273,108);note('반경17에서 초기 몸체 비접촉. 사전220/265,230/273,235/273,200/250 격자의 첫 전등급 유효 배치. 실제 인형 귀환과 벽 반동을 검사.');break;
+    case 'one_punch':place(180,108,230,108);note('사전70/120,100/150,180/230 격자의 첫 전등급 유효 배치. 실제 긴 충전·고정 예고·넉백 뒤 영역 판정. 충전시간을 단축하지 않음.');break;
     case 'cue_master':{
       place(90,108,230,115);b.hero.next=120;const hp=b.maxHp*.14;
       a.objects.push({id:'fixture-cue-in-motion',kind:'hero-cue',hero:true,owner:b,creatorId:b.id,damageOwnerId:b.id,field:true,x:270,y:50,vx:80,vy:130,r:10,hp,maxHp:hp,mass:1.15,power:HEROES[id].power,born:-1,expires:420,solid:true,tags:['physical','cuttable'],bounces:0,ownerPropelled:true,lastImpulseActor:b.id,rootAttackId:'fixture-cue-original',attackCap:2.4,hit:new Set()});

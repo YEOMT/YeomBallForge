@@ -40,7 +40,7 @@ export class TestPeer {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { this.pending.delete(commandId); reject(new Error('ack timeout: ' + type)); }, 3500);
       this.pending.set(commandId, { resolve, reject, timer });
-      this.ws.send(JSON.stringify({ version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,runId: this.state?.room.runId, ...fields, type, commandId }));
+      this.ws.send(JSON.stringify({ version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,runId:this.state?.room.runId,phase:this.state?.room.phase,...fields,type,commandId }));
     });
   }
   async until(check, limit = 3000) {

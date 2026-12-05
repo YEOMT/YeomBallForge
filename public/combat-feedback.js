@@ -43,7 +43,7 @@ export function impactCategory(e){
   return e.kind==='body'||e.impactKind==='body'?'body':'skill';
 }
 export function healthGeometry(x,width,blue,red,mirrored=false){const b=clamp(blue,0,1),r=clamp(Math.max(blue,red),0,1);return {blueX:mirrored?x+width-width*b:x,blueWidth:width*b,redX:mirrored?x+width-width*r:x,redWidth:width*r};}
-const RECIPES={body:[12,.6,.06,.06,120],slash:[10,.7,.07,.05,120],heavy:[62,4.5,.22,.18,220],blast:[48,3.3,.17,.13,190],wallslam:[48,3.6,.18,.14,220],guard:[22,1.1,.04,.04,130],bounce:[0,0,.01,.01,80],ice:[0,0,.04,.03,160],electric:[28,1.5,.12,.09,130],water:[25,1.1,.1,.08,180],summon:[18,.5,.07,.05,160],absorb:[15,.4,.05,.05,180],skill:[30,1.6,.12,.09,160],ko:[80,5,.2,.16,240],awakening:[0,0,0,0,240],evolution:[0,0,0,0,180],dot:[0,0,0,0,100],organic:[14,.4,.09,.05,150],pop:[17,.5,.16,.12,150],time:[0,0,.02,.02,180],space:[12,.2,.05,.05,180],part:[0,0,.02,.02,160]};
+const RECIPES={body:[12,.6,.08,.06,120],slash:[10,.7,.09,.07,120],heavy:[66,4.5,.27,.22,220],blast:[48,3.3,.23,.18,190],wallslam:[58,3.9,.28,.22,240],guard:[22,1.1,.04,.04,130],bounce:[0,0,.01,.01,80],ice:[0,0,.04,.03,160],electric:[28,1.5,.12,.09,130],water:[25,1.1,.1,.08,180],summon:[18,.5,.07,.05,160],absorb:[15,.4,.05,.05,180],skill:[30,1.6,.12,.09,160],ko:[80,5,.26,.2,240],awakening:[0,0,0,0,240],evolution:[0,0,0,0,180],dot:[0,0,0,0,100],organic:[14,.4,.09,.05,150],pop:[17,.5,.16,.12,150],time:[0,0,.02,.02,180],space:[12,.2,.05,.05,180],part:[0,0,.02,.02,160]};
 export function feedbackFor(e){
   const category=impactCategory(e),r=RECIPES[category]||RECIPES.skill;
   const impulse=typeof e.impulse==='number'?e.impulse:Math.hypot(e.impulse?.x||0,e.impulse?.y||0);
@@ -59,7 +59,7 @@ export function damageNumber(e,{width=960,initialMaxHp=300}={}){
   if(!blocked&&amount<=0)return null;
   const ratio=amount/Math.max(1,e.initialMaxHp||initialMaxHp),dot=impactCategory(e)==='dot';
   const critical=e.critical===true&&typeof e.criticalReason==='string'&&e.criticalReason.length>0;
-  const size=blocked||healing?18:dot?15:critical||ratio>=.12?38:ratio>=.08?31:ratio>=.03?21:16;
+  const size=blocked||healing?18:dot?15:critical||ratio>=.12?40:ratio>=.08?33:ratio>=.03?23:19;
   const number=amount>=1?String(Math.round(amount)):String(Number(amount.toFixed(amount<.1?2:1)));
   const text=healing?'+'+number:blocked?e.kind==='absorb'?'흡수':e.kind==='evade'?'회피':'방어 '+number:(part?'부품 −':'−')+number;
   return {text,amount,ratio,critical,size:Math.min(size,width<540?32:42),large:!dot&&!healing&&!blocked&&(critical||ratio>=.08),

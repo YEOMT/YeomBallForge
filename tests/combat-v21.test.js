@@ -14,7 +14,7 @@ const step=(a,n=1)=>{for(let i=0;i<n&&!a.done;i++)stepArena(a);};
 const shot=(a,owner,x,y,kind='test')=>{const o={id:'manual-'+a.serial++,kind,owner,field:false,x,y,vx:200,vy:0,r:5,power:1,born:-1,expires:a.tick+200,maxTargets:1,hit:new Set(),reflected:0,tags:['physical','small','capturable','reflectable','absorbable']};a.objects.push(o);return o;};
 
 test('v2.3 preserves the legacy 24 additions, 508 forms and three valid traits per legacy profile',()=>{
-  assert.equal(RULESET_VERSION,'2.4.0');assert.equal(NEW_PROFILES.length,24);assert.equal(Object.values(CLASSES).filter(p=>!p.hero).length,50);assert.equal(BALL_CATALOG.filter(f=>!CLASSES[f.classId].hero).length,508);
+  assert.equal(RULESET_VERSION,'2.5.0');assert.equal(NEW_PROFILES.length,24);assert.equal(Object.values(CLASSES).filter(p=>!p.hero).length,50);assert.equal(BALL_CATALOG.filter(f=>!CLASSES[f.classId].hero).length,508);
   assert.equal(Object.keys(TRAITS).filter(id=>id!=='reinforced_parts').length,10);
   for(const p of Object.values(CLASSES).filter(p=>!p.hero)){
     const ts=compatibleTraits(p.id);assert.equal(ts.length,3);assert.equal(new Set(ts.map(t=>t.id)).size,3);
@@ -29,12 +29,12 @@ test('v2.3 preserves the legacy 24 additions, 508 forms and three valid traits p
   for(const path of Object.keys(PATHS))for(let tier=1;tier<=10;tier++)assert.ok(BALL_CATALOG.filter(b=>b.path===path&&b.tier===tier).length>=3);
 });
 
-test('ranking simultaneous KO is a draw while tournament retains a seeded advancer',()=>{
+test('new ranking and tournament simultaneous KO both settle one recorded advancer',()=>{
   const builds=[{id:'a',classId:'basic',level:0},{id:'b',classId:'basic',level:0}];
   for(const policy of ['ranking','tournament']){
     const a=createArena(builds,{seed:2,outcomePolicy:policy});pose(a.balls[0],90,90,172,0);pose(a.balls[1],116,90,-172,0);a.balls.forEach(b=>{b.hp=1;});step(a);
-    assert.equal(a.outcome.draw,policy==='ranking');assert.equal(a.results[0].rank,1);if(policy==='ranking'){assert.equal(a.outcome.winnerId,null);assert.equal(a.results[1].rank,1);}
-    assert.equal(a.limitTicks,40*60);assert.equal(a.pressureTick,32*60);
+    assert.equal(a.outcome.draw,false);assert.equal(a.outcome.reason,'decision_double_ko');assert.equal(a.results[0].rank,1);assert.ok(a.outcome.winnerId);assert.equal(a.results[1].rank,2);
+    assert.equal(a.limitTicks,40*60);assert.equal(a.pressureTick,Infinity);
   }
 });
 
@@ -147,7 +147,7 @@ test('causal summary references true events and presentation reads never mutate 
 
 test('long-reach hitboxes match rendered weapon coordinates and charge/guard traits have real triggers',()=>{
   const a=make('mace','basic','long_reach'),b=a.balls[0],weapon=arenaSnapshot(a).objects.find(o=>o.kind==='mace');
-  assert.equal(b.cl.orbit,CLASSES.mace.orbit*TRAITS.long_reach.params.reach);assert.ok(Math.abs(Math.hypot(weapon.x-b.x,weapon.y-b.y)-b.cl.orbit)<.15);
+  assert.equal(b.cl.orbit,CLASSES.mace.orbit*TRAITS.long_reach.params.reach);assert.ok(Math.abs(Math.hypot(weapon.x-b.x,weapon.y-b.y)-(b.cl.orbit+b.r-15))<.15);
   const wall=make('basic','basic','wall_charge'),w=wall.balls[0];
   for(let i=0;i<3;i++){wall.tick=i*13;pose(w,13,100,-172,0);step(wall);}
   assert.ok(w.tactic.readyUntil>=wall.tick);pose(w,90,90,172,0);pose(wall.balls[1],116,90,-172,0);step(wall);
@@ -172,7 +172,9 @@ test('residual heat, frost fracture, focused windup and squad limits are data-dr
 
 test('decoy is selected as a projectile aim target and its destruction never counts as a player KO',()=>{
   const a=make('decoy','blade'),[b,q]=a.balls;pose(b,30,100);pose(q,170,100);b.next=0;q.next=999;step(a);
-  const decoy=a.objects.find(o=>o.kind==='decoy');decoy.x=110;decoy.y=60;q.next=a.tick;step(a);const crescent=a.objects.find(o=>o.kind==='crescent');assert.ok(crescent.vy<0,'shooter aims at the closer raised decoy');
+  const decoy=a.objects.find(o=>o.kind==='decoy');decoy.x=110;decoy.y=60;q.next=a.tick;step(a);
+  assert.ok(q.state.bladeAim.angle<0,'the warning locks onto the closer raised decoy');assert.ok(!a.objects.some(o=>o.kind==='crescent'),'v2.5 gives the target a visible 24-tick firing warning');
+  step(a,24);const crescent=a.objects.find(o=>o.kind==='crescent');assert.ok(crescent.vy<0,'the committed shot keeps the decoy direction');
   decoy.hp=.1;shot(a,q,decoy.x,decoy.y);step(a);assert.ok(!a.objects.includes(decoy));assert.equal(a.balls.filter(b=>b.alive).length,2);assert.equal(a.events.filter(e=>e.type==='ko').length,0);
 });
 

@@ -6,7 +6,7 @@ import {createInventory,fundInventory,createBall,mutateBall,selectBall,selectBat
 import {Room} from '../apps/server/room.js';
 import {analyzer,monteCarlo} from '../tools/economy-v24.mjs';
 const ready=level=>{const b={...initialBuild(),level,best:level,pendingChoice:level>=2,tickets:1000,awakeningRolled:true};finalizeBuild(b);return b;};
-const fixture=()=>{const room=new Room('240024',0),p=room.add('학생');room.startQuiz(0);let seq=0;return {room,p,op:(type,fields={},at=0)=>room.dispatch(p,{runId:room.runId,commandId:'v24-'+(++seq),type,...fields},at)};};
+const fixture=()=>{const room=new Room('240024',0),p=room.add('학생');room.startQuiz(0);room.advance(0);room.advance(0);let seq=0;return {room,p,op:(type,fields={},at=0)=>room.dispatch(p,{runId:room.runId,commandId:'v24-'+(++seq),type,...fields},at)};};
 
 test('v2.4 nineteen probabilities and two-fold totals charge on either branch',()=>{
   assert.equal(PATH_UNLOCK_LEVEL,10);assert.equal(DOMAIN_UNLOCK_LEVEL,17);
@@ -41,9 +41,9 @@ test('network missing/stale quote never mutates; exact command replay returns or
   const quote=forgeQuote(b,false);op('storageLock',{slotId:0,enabled:true});op('storageLock',{slotId:0,enabled:false});
   const lockedBefore=structuredClone(p.inventory);assert.throws(()=>op('enhance',{slotId:0,protect:false,quote}));assert.deepEqual(p.inventory,lockedBefore);
   const msg={runId:room.runId,commandId:'once',type:'enhance',slotId:0,protect:false,quote:forgeQuote(p.inventory.slots[0],false)};
-  const receipt=room.dispatch(p,msg,0);assert.equal(receipt.readyAt,600);assert.equal(p.inventory.tickets,9);
+  const receipt=room.dispatch(p,msg,0);assert.equal(receipt.readyAt,400);assert.equal(p.inventory.tickets,9);
   assert.deepEqual(room.dispatch(p,msg,200),receipt);assert.equal(p.inventory.tickets,9);
-  assert.throws(()=>op('ackForge',{slotId:0,resultId:receipt.resultId},599));
+  assert.throws(()=>op('ackForge',{slotId:0,resultId:receipt.resultId},399));
   assert.throws(()=>op('resetBall',{slotId:0}));assert.throws(()=>op('deleteBall',{slotId:0}));
   room.ranking.clockMs=600;op('ackForge',{slotId:0,resultId:receipt.resultId},600);
   assert.equal(p.inventory.slots[0].lastForge.acknowledged,true);

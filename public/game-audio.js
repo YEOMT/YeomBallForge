@@ -8,9 +8,9 @@ const defaults={sound:false,music:false,volume:.6,sfxVolume:.7,musicVolume:.2};
 export const SOUND_RECIPES=Object.freeze({
   body:[[175,55,.07,'sine',.065],[470,180,.025,'triangle',.012]],
   slash:[[1450,370,.055,'triangle',.034],[3100,900,.035,'noise',.013]],
-  heavy:[[112,30,.24,'sine',.105],[690,170,.075,'triangle',.045]],
+  heavy:[[105,27,.25,'sine',.108],[760,145,.085,'triangle',.047]],
   blast:[[135,42,.20,'sawtooth',.045],[1350,240,.12,'noise',.022]],
-  wallslam:[[88,28,.22,'sine',.10],[240,80,.13,'noise',.032]],
+  wallslam:[[92,25,.26,'sine',.105],[520,95,.16,'noise',.039]],
   bounce:[[140,65,.045,'sine',.026]],
   guard:[[890,560,.13,'triangle',.047],[1700,1100,.06,'sine',.018]],
   ice:[[2000,2700,.07,'sine',.025],[4100,1700,.08,'noise',.014]],

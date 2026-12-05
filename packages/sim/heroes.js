@@ -9,6 +9,7 @@ import {applyDomainAwareSlow} from './domain-control.js';
 import {heroFinisherTimer,heroFinisherObject,startPuppetCross} from './domain-hero-finishers.js';
 import {domainBurrowTrack,domainBurrowAim,domainCueBankHit,domainCueAim} from './domain-legacy-motion.js';
 import {requestHeroSpawn,applyHardControl,isMotionFrozen,queueAtomicSwap,interactionAllowed,firstValidContact,sweptCircleCapsuleTOI} from './hero-contracts.js';
+import {burningMultiplier} from './knockout.js';
 
 const PARRY_KINDS=new Set(['body','ragebody','blade','mace','thorn','trinity','saw','punch','greatslash','jab','combo-finish','blaze','dash','shadowdash','ember_pact','tai_chi','sand_regent','scrap_mech','symbiote','burrower','flash_draw','duel_guard','crescent_reaper','hero-fist','wall_runner','balloon_brawler']);
 const CUT_KINDS=new Set(['blade','trinity','saw','crescent','triad-crescent','mythic-triad','greatslash','flash_draw','duel_guard','crescent_reaper','hero-disc']);
@@ -18,6 +19,11 @@ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const rnd=v=>Math.round(v*10)/10;
 const own=(a,b,kind)=>a.objects.find(o=>o.owner===b&&o.hero&&(!kind||o.kind===kind)&&!o.cancelled);
 const width=(b,n)=>n*(b.trait?.id==='pulse_focus'?1.35:1);
+// Flash's blade protrudes half a body radius ahead of its physical circle.
+// An inscribed blade can only touch exactly head-on after body separation;
+// this front reach gives glancing approaches a real, still narrow hit window.
+const dashReach=(b,r)=>Math.max(0,b.r-r)+(b.classId==='flash_draw'?b.r*.5:0);
+const dashTip=(b,r)=>{const reach=dashReach(b,r);return {x:b.x+Math.cos(b.hero.aim)*reach,y:b.y+Math.sin(b.hero.aim)*reach};};
 const windup=(b,n)=>Math.ceil(n*(b.trait?.id==='pulse_focus'?1.30:1));
 const partHP=(b,p)=>b.maxHp*p*(b.trait?.id==='reinforced_parts'?1.3:1);
 function wallRoute(a,origin,theta,count,r){let x=origin.x,y=origin.y,dx=Math.cos(theta),dy=Math.sin(theta);const result=[],lo=a.inset+r,hiX=a.width-lo,hiY=a.height-lo;for(let i=0;i<count;i++){const tx=Math.abs(dx)<1e-8?Infinity:((dx>0?hiX:lo)-x)/dx,ty=Math.abs(dy)<1e-8?Infinity:((dy>0?hiY:lo)-y)/dy,travel=Math.max(.01,Math.min(tx>1e-6?tx:Infinity,ty>1e-6?ty:Infinity));if(!Number.isFinite(travel))break;x=clamp(x+dx*travel,lo,hiX);y=clamp(y+dy*travel,lo,hiY);result.push({x,y});if(tx<ty)dx=-dx;else dy=-dy;x+=dx*.001;y+=dy*.001;}return result;}
@@ -75,7 +81,18 @@ function arc(a,b,c,{kind=b.classId,range=HEROES[b.classId].range,half=.55,power=
 }
 function cue(a,b,c,name,ticks=HEROES[b.classId].windup){const s=b.hero,target=c.aimTarget(a,b);s.aim=target?angle(b,target):b.heading;
   if(b.classId==='gulper'&&target){const lead=windup(b,ticks)/60,flight=Math.min(.4,distance(b,target)/250);s.aim=Math.atan2(target.y+target.vy*(lead+flight)-(b.y+b.vy*lead),target.x+target.vx*(lead+flight)-(b.x+b.vx*lead));}
-  if(b.classId==='flash_draw'){const candidates=[b.heading];if(s.stage>=1)candidates.push(b.heading+(target&&delta(angle(b,target),b.heading)<0?-1:1)*Math.PI/6);s.aim=candidates.sort((x,y)=>(target?segmentDistance(target,b.x,b.y,b.x+Math.cos(x)*140,b.y+Math.sin(x)*140).distance:0)-(target?segmentDistance(target,b.x,b.y,b.x+Math.cos(y)*140,b.y+Math.sin(y)*140).distance:0))[0];}
+  if(b.classId==='one_punch'&&target){const lead=windup(b,ticks)/60*.75;s.aim=angle(b,{x:clamp(target.x+target.vx*lead,target.r,a.width-target.r),y:clamp(target.y+target.vy*lead,target.r,a.height-target.r)});}
+  // Correct the old heading-only draw before its warning begins. Once the
+  // warning is visible, its path is locked and still may miss or be intercepted.
+  if(b.classId==='flash_draw'){
+    const lead=windup(b,ticks)/60+Math.min(.18,distance(b,target??b)/800);
+    // Account for the visible windup and a bounded travel time before locking
+    // the route. Reflect the estimate at walls; do not home after the cue.
+    const fold=(v,lo,hi)=>{const span=hi-lo,n=((v-lo)%(span*2)+span*2)%(span*2);return lo+(n<=span?n:span*2-n);};
+    const point=target?{x:fold(target.x+(target.vx+target.kx*.5)*lead,target.r,a.width-target.r),y:fold(target.y+(target.vy+target.ky*.5)*lead,target.r,a.height-target.r)}:b;
+    const desired=target?angle(b,point):b.heading,turn=s.stage>=1?1.1:.85;
+    s.aim=b.heading+clamp(delta(desired,b.heading),-turn,turn);
+  }
   if(b.classId==='wall_runner'&&s.stage>=2&&target){const candidates=[s.aim,s.aim-.2618,s.aim+.2618];s.aim=candidates.sort((x,y)=>segmentDistance(target,b.x,b.y,b.x+Math.cos(x)*70,b.y+Math.sin(x)*70).distance-segmentDistance(target,b.x,b.y,b.x+Math.cos(y)*70,b.y+Math.sin(y)*70).distance)[0];}
   domainKineticAim(a,b,name,c);
   if(b.classId==='domino_builder')s.path=Array.from({length:3},(_,i)=>({x:b.x+Math.cos(s.aim)*(25+i*30),y:b.y+Math.sin(s.aim)*(25+i*30)}));
@@ -133,7 +150,7 @@ export function heroTimer(a,b,c){if(!b.hero)return false;const s=b.hero,p=HEROES
     case 'ember_pact':if(s.phase==='contract'){if(hasAwake(b))arc(a,b,c,{power:1.3,range:55});endAwake(a,b,c);phase(a,b,c,'folded',36);}else if(s.phase==='horn-ready'){arc(a,b,c,{power:.65,range:38});cool(a,b,c);}else cool(a,b,c);break;
     case 'tai_chi':{const awake=tryAwake(a,b,c,s.resource>=s.resourceMax);arc(a,b,c,{theta:awake?(s.storedAim??s.aim):s.aim,power:awake?1.4:.6+Math.min(1,s.resource/180)*.4,push:90+s.resource*.6,half:s.stage>=1?1.1:.55,range:awake?70:50});if(s.stage>=2){b.kx-=Math.cos(s.aim)*45;b.ky-=Math.sin(s.aim)*45;}s.resource=0;s.storedImpulse=0;endAwake(a,b,c);cool(a,b,c);break;}
     case 'sand_regent':{if(s.resource<2){cool(a,b,c,6);break;}const awake=tryAwake(a,b,c,s.resource===3&&b.domainState.sandPalm?.root===s.root&&b.domainState.sandPalm.ultimateEligible),cost=awake?3:2;s.resource-=cost;s.recoverAt=t+90;arc(a,b,c,{range:awake?83:64,power:awake?1.6:1.1,push:180,half:(s.stage>=1?.66:.6),...domainSandStrike(a,b,c,cost)});endAwake(a,b,c);cool(a,b,c);break;}
-    case 'one_punch':if(s.phase==='charging'){tryAwake(a,b,c);cue(a,b,c,'fist-warning',27);}else if(s.phase==='fist-warning'){arc(a,b,c,{kind:'hero-fist',power:hasAwake(b)?2.2:1.8,range:hasAwake(b)?88:70,push:hasAwake(b)?285:240,half:width(b,s.stage>=1?.33:.3),heroAttackCap:hasAwake(b)?2.2:2});if(s.stage>=2)arc(a,b,c,{kind:'hero-fist-shock',origin:{x:b.x+Math.cos(s.aim)*70,y:b.y+Math.sin(s.aim)*70},range:12,half:Math.PI,power:.2,push:55,reactive:true,heroAttackCap:hasAwake(b)?2.2:2});b.kx-=Math.cos(s.aim)*(s.stage>=1?60:40);b.ky-=Math.sin(s.aim)*(s.stage>=1?60:40);endAwake(a,b,c);phase(a,b,c,'folded',60);}else cool(a,b,c,1);break;
+    case 'one_punch':if(s.phase==='charging'){tryAwake(a,b,c);cue(a,b,c,'fist-warning',27);}else if(s.phase==='fist-warning'){arc(a,b,c,{kind:'hero-fist',power:hasAwake(b)?2.2:1.8,range:hasAwake(b)?88:82,push:hasAwake(b)?285:240,half:width(b,s.stage>=1?.44:.4),heroAttackCap:hasAwake(b)?2.2:2});if(s.stage>=2)arc(a,b,c,{kind:'hero-fist-shock',origin:{x:b.x+Math.cos(s.aim)*70,y:b.y+Math.sin(s.aim)*70},range:12,half:Math.PI,power:.2,push:55,reactive:true,heroAttackCap:hasAwake(b)?2.2:2});b.kx-=Math.cos(s.aim)*(s.stage>=1?60:40);b.ky-=Math.sin(s.aim)*(s.stage>=1?60:40);endAwake(a,b,c);phase(a,b,c,'folded',60);}else cool(a,b,c,1);break;
     case 'volt_yoyo':if(s.phase==='extend'){s.retractTicks=domainYoyoRetractTicks(a,b,s.stage>=1?24:30);phase(a,b,c,'retract',s.retractTicks);}else if(s.phase==='retract'){returned(a,b,c,'yoyo',s.effectiveTipRoot===s.root);if(tryAwake(a,b,c,s.effectiveTipRoot===s.root&&b.domainState.endsAt-t>=30)){s.yoyoStrikeOrigin={x:b.x,y:b.y};s.yoyoStrikeAim=s.aim;phase(a,b,c,'head-warning',18,{r:72,warning:true});}else{endAwake(a,b,c);cool(a,b,c,Math.round(42*(b.trait?.id==='quick_return'?.65:1)));}}else if(s.phase==='head-warning'){phase(a,b,c,'head-strike',12);s.tipHits=new Map();}else{endAwake(a,b,c);cool(a,b,c,60);}break;
     case 'scrap_mech':endAwake(a,b,c);s.spentDrill=true;cool(a,b,c);break;
     case 'domino_builder':{tryAwake(a,b,c);queueSpawn(a,b,c,'hero-domino',{x:b.x+Math.cos(s.aim)*25,y:b.y+Math.sin(s.aim)*25,r:width(b,22),angle:s.aim,phase:'fall',waypoints:s.path,index:0,nextAt:t,expires:t+36,attackCap:hasAwake(b)?1.7:1.2,hitCount:new Map(),awakeningId:hasAwake(b)?b.awakeningState.id:undefined,budgetIds:hasAwake(b)?[b.awakeningState.root]:[]},{field:true,onCommit:()=>cool(a,b,c)});break;}
@@ -162,11 +179,11 @@ function allowedDamage(a,b,defender,amount,ids=[]){
 function spendDamage(a,defender,value,ids=[]){for(const id of ids){const budget=a.heroBudgets?.get(id);if(budget)budget.used.set(defender.id,(budget.used.get(defender.id)??0)+value);}}
 export function heroDamageBudget(a,h,amount,spend=false){const ids=h.heroBudgetIds??h.projectile?.budgetIds??[];let n=allowedDamage(a,h.source,h.target,amount,ids);if(h.heroAttackCap){a.heroAttackDamage??=new Map();const key=h.attackId+'/'+h.target.id;n=Math.min(n,Math.max(0,h.heroAttackCap*h.source.atk-(a.heroAttackDamage.get(key)??0)));if(spend){a.heroAttackDamage.set(key,(a.heroAttackDamage.get(key)??0)+n);h.heroAttackReservation={key,amount:n};}}if(spend){h.heroReserved=n;h.heroBudgetIds=ids;for(const id of ids){const budget=a.heroBudgets?.get(id);if(budget){budget.reserved??=new Map();budget.reserved.set(h.target.id,(budget.reserved.get(h.target.id)??0)+n);}}}return n;}
 function budgetForAttack(a,o,t,power){return power;}
-function partDamage(a,part,attacker,power,attackId,c,budgetIds=[],origin=attacker){
+function partDamage(a,part,attacker,power,attackId,c,budgetIds=[],origin=attacker,alreadyScaled=false){
   if(part?.partRef)part=part.partRef;
   if(!part||part.hp<=0||part.owner===attacker||!part.owner?.alive)return false;const ledgers=budgetIds.map(id=>a.heroBudgets?.get(id)).filter(l=>l?.domainId),domainLedger=ledgers.find(l=>l.ownerId===attacker.id)??ledgers.at(-1);if(domainLedger){const owner=a.index.get(domainLedger.ownerId);if(!domainSourceAllowed(a,owner,part)||!domainSourceAllowed(a,owner,origin))return false;}
   part.damageRoots??=new Map();if(part.damageRoots.get(attackId)===a.tick)return true;part.damageRoots.set(attackId,a.tick);if(part.damageRoots.size>64)part.damageRoots.delete(part.damageRoots.keys().next().value);
-  const defender=part.owner,raw=power*attacker.atk*(attacker.trait?.id==='reinforced_parts'?.94:1),value=Math.min(part.hp,allowedDamage(a,attacker,defender,raw,budgetIds));
+  const defender=part.owner,raw=power*attacker.atk*(attacker.trait?.id==='reinforced_parts'?.94:1)*(alreadyScaled?1:burningMultiplier(a)),value=Math.min(part.hp,allowedDamage(a,attacker,defender,raw,budgetIds));
   part.hp-=value;spendDamage(a,defender,value,budgetIds);note(a,attacker,c,'part-hit',part.kind??'hero-part',{x:part.x,y:part.y,objectId:part.id,domainId:domainLedger?.domainId,damage:value,hp:part.hp,maxHp:part.maxHp,rootAttackId:attackId,defenderId:defender.id},defender);
   if(value>0){a.heroPartClaims??=new Map();a.heroPartClaims.set(attackId+'/'+defender.id,a.tick);if(a.heroPartClaims.size>1024)for(const [key,tick]of a.heroPartClaims)if(a.tick-tick>600)a.heroPartClaims.delete(key);}
   if(part.hp<=0){part.destroyed=true;part.regrowAt=a.tick+120+(defender.hero?.regrowExtra??0);note(a,attacker,c,'part-break',part.kind??'hero-part',{x:part.x,y:part.y,objectId:part.id,rootAttackId:attackId},defender);if(defender.classId==='turret_engineer'){defender.hero.stage=0;defender.hero.progress=0;defender.evolution.stage=0;defender.hero.next=a.tick+120;}if(['cue_master','thread_puppet'].includes(defender.classId))defender.hero.next=a.tick+120;}
@@ -275,7 +292,7 @@ export function heroObject(a,o,live,expired,c){if(!o.hero)return false;const b=a
   return true;
 }
 export function heroMove(a,b,c){const s=b.hero;if(!s)return false;const t=a.tick;
-  if(b.classId==='balloon_brawler'&&s.phase==='inflate'){if(s.stage>=1&&s.until-t===12){const q=c.aimTarget(a,b);if(q)s.aim+=clamp(delta(angle(b,q),s.aim),-.1745,.1745);note(a,b,c,'skill','balloon_brawler',{phase:'inflate',angle:s.aim,duration:12,warning:true});}s.resource=Math.round(100*(1-(s.until-t)/(hasAwake(b)?30:48)));const r=s.baseR*domainKineticInflation(a,b,1+(hasAwake(b)?.4:.25)*clamp(s.resource/100,0,1));resize(a,b,r,s.baseMass*1.05,s.baseSpeed*.85);}
+  if(b.classId==='balloon_brawler'&&s.phase==='inflate'){if(s.until-t===12){const q=c.aimTarget(a,b),turn=s.stage>=1?.70:.52;if(q){const desired=angle(b,{x:clamp(q.x+q.vx*.20,q.r,a.width-q.r),y:clamp(q.y+q.vy*.20,q.r,a.height-q.r)});s.aim+=clamp(delta(desired,s.aim),-turn,turn);}note(a,b,c,'skill','balloon_brawler',{phase:'inflate',angle:s.aim,duration:12,warning:true});}s.resource=Math.round(100*(1-(s.until-t)/(hasAwake(b)?30:48)));const r=s.baseR*domainKineticInflation(a,b,1+(hasAwake(b)?.4:.25)*clamp(s.resource/100,0,1));resize(a,b,r,s.baseMass*1.05,s.baseSpeed*.85);}
   if(b.classId==='gulper'){
     const body=domainGulperBody(a,b,{r:s.baseR*(1+s.resource*.08),mass:s.baseMass*(1+s.resource*.10),speed:s.baseSpeed*(1-s.resource*.04)});resize(a,b,body.r,body.mass,body.speed);
     // A bounded mouth turn follows an approaching edible object, not its owner.
@@ -286,7 +303,7 @@ export function heroMove(a,b,c){const s=b.hero;if(!s)return false;const t=a.tick
       if(incoming){const turn=clamp(delta(angle(b,incoming),s.aim),-.06,.06),candidate=s.aim+turn;s.aim=(s.mouthAim??s.aim)+clamp(delta(candidate,s.mouthAim??s.aim),-.55,.55);}
     }
   }
-  if(['draw-warning','jump-warning'].includes(s.phase))return true;
+  if(['draw-warning','jump-warning','fist-warning'].includes(s.phase))return true;
   if(['draw','burrow','air-dash','jump'].includes(s.phase)){
     if(['draw','jump','burrow'].includes(s.phase)&&s.path?.length){let point=s.path[s.pathIndex];if(point&&distance(b,point)<.05&&s.pathIndex<s.path.length-1)point=s.path[++s.pathIndex];if(point)s.aim=angle(b,point);}
     const earnedExit=s.phase==='burrow'&&domainBurrowTrack(a,b);
@@ -313,6 +330,9 @@ export function heroMove(a,b,c){const s=b.hero;if(!s)return false;const t=a.tick
 export function heroContact(a,b,target,c){const s=b.hero;if(!s)return false;
   if(['burrow','wall-run'].includes(s.phase))return true;
   if(['draw','air-dash','jump'].includes(s.phase)){
+    // A body collision does not expand the blade/path to the larger v2.5
+    // body radius. A narrow miss may still cause ordinary contact damage.
+    if(['draw','jump'].includes(s.phase)){const radius=width(b,HEROES[b.classId].attackWidth??6),tip=dashTip(b,radius);if(!c.swept(b.px,b.py,tip.x,tip.y,target,radius+target.r))return false;}
     s.dashHits??=new Set();if(s.dashHits.has(target.id))return true;s.dashHits.add(target.id);
     primary(a,b,target,c,b.classId,hasAwake(b)?1.6:HEROES[b.classId].power,b,{push:160,heroAttackCap:b.classId==='flash_draw'?(hasAwake(b)?1.8:1.55):undefined});return true;
   }
@@ -320,10 +340,12 @@ export function heroContact(a,b,target,c){const s=b.hero;if(!s)return false;
 }
 export function heroDefend(a,h,damage,c){if(!a.hasHeroes)return null;const b=h.target,s=b.hero;if(h.heroSelf||h.source===b)return null;
   if(a.heroPartClaims?.has(h.attackId+'/'+b.id))return 0;
-  if(h.source&&!h.reactive&&!h.projectile&&!h.field){const origin={x:h.fromX??h.source.x,y:h.fromY??h.source.y},parts=[...a.objects,...(a.heroProxies??[])].filter(p=>p.hero&&p.owner===b&&p.hp>0&&distance(origin,p)-p.r<distance(origin,b)-b.r&&segmentDistance(p,origin.x,origin.y,b.x,b.y).distance<p.r+4).sort((p,q)=>distance(origin,p)-distance(origin,q));if(parts[0]&&partDamage(a,parts[0],h.source,damage/h.source.atk,h.attackId,c,h.heroBudgetIds??[],origin))return 0;}
+  if(h.source&&!h.reactive&&!h.projectile&&!h.field){const origin={x:h.fromX??h.source.x,y:h.fromY??h.source.y},parts=[...a.objects,...(a.heroProxies??[])].filter(p=>p.hero&&p.owner===b&&p.hp>0&&distance(origin,p)-p.r<distance(origin,b)-b.r&&segmentDistance(p,origin.x,origin.y,b.x,b.y).distance<p.r+4).sort((p,q)=>distance(origin,p)-distance(origin,q));if(parts[0]&&partDamage(a,parts[0],h.source,damage/h.source.atk,h.attackId,c,h.heroBudgetIds??[],origin,true))return 0;}
   if(!s)return null;const front=-(Math.cos(b.heading)*h.nx+Math.sin(b.heading)*h.ny),direct=!h.reactive&&!h.projectile&&!h.field;let reduction=0;
   if(b.classId==='tai_chi'&&front>.25&&!h.reactive&&a.tick-b.blockedAt>=24){reduction=damage*.12*(b.trait?.id==='guard_riposte'?.85:1);if(h.push>40){const saved=Math.min(180-s.resource,h.push*.45);s.resource+=saved;if(h.push>(s.storedImpulse??0)){s.storedImpulse=h.push;s.storedAim=Math.atan2(-h.ny,-h.nx);}h.push-=saved;grow(a,b,h.attackId+':momentum',c);}b.blockedAt=a.tick;}
-  if(b.classId==='sand_regent'&&front>.25&&!h.reactive&&s.resource>0&&a.tick-b.blockedAt>=24){reduction=damage*.35*(b.trait?.id==='guard_riposte'?.85:1);s.resource--;s.recoverAt=a.tick+90;b.blockedAt=a.tick;grow(a,b,h.attackId+':guard',c);}
+  // A committed sand-hand warning reserves two grains. Spending them on an
+  // incidental block used to cancel the advertised strike repeatedly.
+  if(b.classId==='sand_regent'&&front>.25&&!h.reactive&&s.resource>(s.phase==='windup'?2:0)&&a.tick-b.blockedAt>=24){reduction=damage*.35*(b.trait?.id==='guard_riposte'?.85:1);s.resource--;s.recoverAt=a.tick+90;b.blockedAt=a.tick;grow(a,b,h.attackId+':guard',c);}
   if(b.classId==='scrap_mech'&&!h.reactive)reduction=damage*s.resource*.03;
   if(b.classId==='duel_guard'&&s.phase==='guard'&&!s.parried&&direct&&PARRY_KINDS.has(h.kind)&&front>Math.cos(35*Math.PI/180)){reduction=damage*.45*(b.trait?.id==='guard_riposte'?.85:1);s.parried=true;s.until=a.tick+1;grow(a,b,h.attackId+':parry',c);}
   if(reduction>0){b.blocked+=reduction;c.tacticBlock(a,b,h,reduction,c.emit);note(a,b,c,'block',b.classId,{blocked:reduction,rootAttackId:h.attackId},h.source);}
@@ -365,7 +387,7 @@ export function heroAfterHit(a,h,amount,c){for(const id of h.heroBudgetIds??[]){
   }
 }
 export function heroWeapons(a,b,c){const s=b.hero;if(!s)return;const proxies=(a.heroProxies??[]).filter(p=>p.owner===b);const t=a.tick;
-  for(const p of proxies){p.active=false;p.warning=false;p.x2=p.y2=undefined;p.hp=p.maxHp=undefined;p.partRef=undefined;p.domainMechanic=false;p.domainPartIndex=undefined;p.domainNormal=undefined;}
+  for(const p of proxies){p.active=false;p.warning=false;p.x2=p.y2=undefined;p.hp=p.maxHp=undefined;p.partRef=undefined;p.tipReach=undefined;p.domainMechanic=false;p.domainPartIndex=undefined;p.domainNormal=undefined;}
   if(isMotionFrozen(a,b)||!b.alive)return;
   const put=(i,kind,x,y,r,extra={})=>{const p=proxies[i];if(!p)return null;Object.assign(p,{kind,x,y,r,active:true,px:p.x,py:p.y,...extra});return p;};
   const test=(p,power,push=60,interval=36)=>{if(!p)return;const shared=['scrap_mech','ember_pact'].includes(b.classId)?b.classId:p.id;for(const q of a.balls.filter(q=>q.alive&&q!==b)){const actual=(p.x2!=null?segmentDistance(q,p.x,p.y,p.x2,p.y2).distance:distance(p,q))<=p.r+q.r,ordinary=p.domainNormal&&!domainSourceAllowed(a,b,q)&&domainShapeContains(p.domainNormal,q,q.r);if((actual||ordinary)&&(s.marks.get(shared+'/'+q.id)??0)<=t){s.marks.set(shared+'/'+q.id,t+interval);primary(a,b,q,c,b.classId,power,p,{push,heroEntity:p,...domainHeroProxyOptions(a,b,p,{power,push})});}}};
@@ -380,10 +402,10 @@ export function heroWeapons(a,b,c){const s=b.hero;if(!s)return;const proxies=(a.
       break;
     }
     case 'crescent_reaper':if(s.phase==='reap'){const theta=b.angle+(s.stage>=1?.2618*(1-(s.until-t)/72):0),reach=b.cl.orbit??48;const p=put(0,'hero-reaper-tip',b.x+Math.cos(theta)*reach,b.y+Math.sin(theta)*reach,hasAwake(b)?10:7);test(p,hasAwake(b)?1.6:.9,-80,72);}break;
-    case 'flash_draw':case 'wall_runner':if(['draw-warning','jump-warning'].includes(s.phase)){put(0,'hero-path',b.x,b.y,width(b,HEROES[b.classId].attackWidth??6),{warning:true,waypoints:s.path,angle:s.aim,expires:s.until});}else if(['draw','jump'].includes(s.phase)){const radius=width(b,HEROES[b.classId].attackWidth??6);put(0,'hero-draw-path',b.px,b.py,radius,{x2:b.x,y2:b.y,lineR:radius});for(const q of a.balls)if(q.alive&&q!==b&&!s.dashHits.has(q.id)&&c.swept(b.px,b.py,b.x,b.y,q,radius+q.r)){s.dashHits.add(q.id);primary(a,b,q,c,b.classId,hasAwake(b)?1.6:HEROES[b.classId].power,b,{push:150,heroAttackCap:b.classId==='flash_draw'?(hasAwake(b)?1.8:1.55):undefined});}}break;
+    case 'flash_draw':case 'wall_runner':if(['draw-warning','jump-warning'].includes(s.phase)){const radius=width(b,HEROES[b.classId].attackWidth??6);put(0,'hero-path',b.x,b.y,radius,{warning:true,waypoints:s.path,angle:s.aim,expires:s.until,tipReach:b.classId==='flash_draw'?dashReach(b,radius):undefined});}else if(['draw','jump'].includes(s.phase)){const radius=width(b,HEROES[b.classId].attackWidth??6),tip=dashTip(b,radius);put(0,'hero-draw-path',b.px,b.py,radius,{x2:tip.x,y2:tip.y,lineR:radius});for(const q of a.balls)if(q.alive&&q!==b&&!s.dashHits.has(q.id)&&c.swept(b.px,b.py,tip.x,tip.y,q,radius+q.r)){s.dashHits.add(q.id);primary(a,b,q,c,b.classId,hasAwake(b)?1.6:HEROES[b.classId].power,b,{push:150,heroAttackCap:b.classId==='flash_draw'?(hasAwake(b)?1.8:1.55):undefined});}}break;
     case 'thread_puppet':{const o=own(a,b,'hero-puppet');if(o)put(0,'hero-puppet-thread',b.x,b.y,2,{x2:o.x,y2:o.y,lineR:2,tags:['cuttable']});break;}
     case 'duel_guard':if(s.phase==='guard')put(0,'hero-guard',b.x,b.y,b.r+12,{angle:b.heading,halfAngle:35*Math.PI/180,ready:!s.parried});break;
-    default:if(s.phase.includes('warning')||s.phase==='windup'){const kind=b.classId==='one_punch'?'hero-fist':b.classId==='sand_regent'?'hero-sand-hand':'hero-path',palm=b.classId==='sand_regent'&&domainSourceAllowed(a,b)&&b.domainState.sandPalm?.root===s.root?b.domainState.sandPalm:null;put(0,kind,palm?.x??b.x,palm?.y??b.y,palm?.r??HEROES[b.classId].range,{angle:palm?.angle??s.aim,halfAngle:palm?.halfAngle??(b.classId==='sand_regent'?(s.stage>=1?.66:.6):width(b,.3)),warning:true,expires:s.until});}
+    default:if(s.phase.includes('warning')||s.phase==='windup'){const kind=b.classId==='one_punch'?'hero-fist':b.classId==='sand_regent'?'hero-sand-hand':'hero-path',palm=b.classId==='sand_regent'&&domainSourceAllowed(a,b)&&b.domainState.sandPalm?.root===s.root?b.domainState.sandPalm:null;put(0,kind,palm?.x??b.x,palm?.y??b.y,palm?.r??(b.classId==='one_punch'?(hasAwake(b)?88:82):HEROES[b.classId].range),{angle:palm?.angle??s.aim,halfAngle:palm?.halfAngle??(b.classId==='sand_regent'?(s.stage>=1?.66:.6):b.classId==='one_punch'?width(b,s.stage>=1?.44:.4):width(b,.3)),warning:true,expires:s.until});}
   }
   if(s.marks.size>64)for(const [key,until]of s.marks)if(until<t)s.marks.delete(key);
 }

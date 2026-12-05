@@ -21,7 +21,7 @@ export function setupDomainScenario(a,profileId){
     setup.push('과거 벽 반사 충전 1회 · 실제 이동으로 24틱 이후 벽에 닿아 포격');
   }
   if(profileId==='chronarch'){
-    place(q,95);if(q.classId==='titan'){q.state.large=true;q.r=15*19/13;q.cl.mass=1.7;q.cl.bodyPower=1.4;setup.push('이미 거대 형태인 거신 표적 · 실제 반지름과 질량 유지');}setup.push('시계장 사거리 안의 50단위 표적');
+    place(q,95);if(q.classId==='titan'){q.state.large=true;q.r=q.baseRadius*19/13;q.cl.mass=1.7;q.cl.bodyPower=1.4;setup.push('이미 거대 형태인 거신 표적 · 실제 반지름과 질량 유지');}setup.push('시계장 사거리 안의 50단위 표적');
   }
   if(profileId==='room_surgeon')setup.push('공간 교환 구역 안의 60단위 표적');
   if(profileId==='sand_regent'){

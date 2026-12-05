@@ -81,7 +81,9 @@ test('real compressed replay and following forge ACK arrive, parallel replay is 
   const teacher=await TestPeer.connect(url),student=await TestPeer.connect(url);
   const host=await teacher.send('create',{password:'replay-test-secret'});await teacher.until(p=>p.state);
   const identity=await student.send('join',{code:host.code,name:'리플레이 검증'});await student.until(p=>p.state);
-  await teacher.send('start');await student.until(p=>p.state.room.phase==='ACTIVE');
+  await teacher.send('start');await teacher.until(p=>p.state.room.phase==='QUIZ');
+  await teacher.send('advance',{confirm:true});await teacher.until(p=>p.state.room.phase==='FORGE');
+  await teacher.send('advance',{confirm:true});await student.until(p=>p.state.room.phase==='ACTIVE');
   const room=app.rooms.get(host.code),member=room.students.get(identity.playerId),ranking=room.ranking;
   // Bounded archive fixture using the real two-fighter snapshot schema. This
   // tests transport/authorization, not a claim about simulated match outcomes.

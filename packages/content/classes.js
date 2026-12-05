@@ -49,11 +49,13 @@ export const CLASSES = {
 for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = profile;
 
 export const COMBAT = Object.freeze({
-  hz: 60, bodyCooldown: 36, radius: 15, speedCap: 425, hpBase: 200, hpPerLevel: 6,
+  hz: 60, bodyCooldown: 36, radius: 17, speedCap: 425, hpBase: 200, hpPerLevel: 6,
   attackBase: 10, attackPerLevel: .5, projectileLimit: 120, fieldLimit: 30,
   projectilesPerOwner: 6, fieldsPerOwner: 3, eventBuffer: 128, concurrentDuels: 4,
   duelSeconds: 40, finalSeconds: 40, rumbleSeconds: 120, intermissionSeconds: 5,
-  duelPressure: 32, finalPressure: 32, duelPressureBase: 3, duelPressureGrowth: 1.5, rumblePressure: 90, shrinkFrom: 45,
+  burningStart:30, burningInitial:1.35, burningFinal:1.60,
+  // Retained only for the disabled legacy rumble simulator/replay tooling.
+  rumblePressure: 90, shrinkFrom: 45,
 });
 
 export function advantage(attacker, defender) {

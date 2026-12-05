@@ -2,9 +2,15 @@ import {BASE_TICKETS,PATH_UNLOCK_LEVEL} from './economy.js';
 import {initialBuild, resetBuild, buildReady} from './forge.js';
 import {ensure} from '../protocol/index.js';
 
-export const INVENTORY_SLOTS = 3;
+export const INVENTORY_SLOTS = 2;
 const slotIndex = value => Number.isInteger(value) && value >= 0 && value < INVENTORY_SLOTS;
+function currentInventory(inv) {
+  ensure(Array.isArray(inv?.slots)&&inv.slots.length===INVENTORY_SLOTS&&
+    inv.generations?.length===INVENTORY_SLOTS&&inv.hiddenLedger?.length===INVENTORY_SLOTS,
+  '이전 버전의 공 보관함입니다. 기존 기록을 보존하고 새 수업을 시작하세요.');
+}
 function slot(inv, slotId) {
+  currentInventory(inv);
   ensure(slotIndex(slotId), '공 슬롯을 선택하세요.');
   ensure(inv.slots[slotId], '비어 있는 슬롯입니다.');
   return inv.slots[slotId];
@@ -19,13 +25,14 @@ function freshBall(inv, slotId) {
   return ball;
 }
 export function createInventory(prefix = 'ball') {
-  const inv = {prefix:String(prefix), slots:[null,null,null], selectedSlotId:0,growSlotId:0,battleSlotId:0,
-    tickets:0, funded:false, hiddenLedger:[false,false,false], generations:[0,0,0],highestBuild:null};
+  const inv = {prefix:String(prefix), slots:Array(INVENTORY_SLOTS).fill(null), selectedSlotId:0,growSlotId:0,battleSlotId:0,
+    tickets:0, funded:false, hiddenLedger:Array(INVENTORY_SLOTS).fill(false), generations:Array(INVENTORY_SLOTS).fill(0),highestBuild:null};
   inv.slots[0] = freshBall(inv, 0);
   return inv;
 }
 export const initialInventory = createInventory;
 export function fundInventory(inv) {
+  currentInventory(inv);
   if (!inv.funded) {inv.tickets = BASE_TICKETS; inv.funded = true;}
   return inv.tickets;
 }
@@ -56,10 +63,19 @@ export function mutateBall(inv, slotId, transition) {
   return result;
 }
 export function createBall(inv, slotId) {
+  currentInventory(inv);
   ensure(slotIndex(slotId) && inv.slots[slotId] === null, '비어 있는 공 슬롯을 선택하세요.');
   inv.generations[slotId]++;
   inv.slots[slotId] = freshBall(inv, slotId);
   return inv.slots[slotId];
+}
+// Deadline recovery creates an ordinary core without funding the wallet again.
+// Legacy three-slot runs are rejected, never silently truncated or migrated.
+export function ensureInventoryCore(inv) {
+  currentInventory(inv);
+  if(inv.slots.some(Boolean))return false;
+  createBall(inv,0);inv.growSlotId=inv.selectedSlotId=inv.battleSlotId=0;
+  return true;
 }
 export function resetInventoryBall(inv, slotId) {
   ensure(!slot(inv,slotId).lastForge||slot(inv,slotId).lastForge.acknowledged,'강화 결과부터 확인하세요.');

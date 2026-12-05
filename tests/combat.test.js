@@ -42,7 +42,7 @@ test('head-on contacts resolve reciprocal hits and simultaneous duel KOs via see
   for (const b of a.balls) b.hp = 2;
   stepArena(a);
   assert.ok(a.done);
-  assert.equal(a.results[0].id, a.balls.find(b => b.tie === 0).id);
+  assert.equal(a.results[0].id, a.balls.find(b => b.decisionTie === 0).id);
   assert.match(a.reason, /시드/);
   assert.deepEqual(a.results.map(r => r.damage), [2, 2]);
   assert.equal(a.events.filter(e => e.type === 'ko').length, 2);

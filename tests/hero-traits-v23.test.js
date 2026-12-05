@@ -28,7 +28,7 @@ function primaryFixture(s,{armed=false}={}){
   const start=s.records.length;
   const expire=()=>{b.hero.until=a.tick+1;b.hero.next=99999;};
   switch(id){
-    case 'ember_pact':b.hero.phase='contract';b.hero.until=a.tick+40;pose(q,80+Math.cos(.4)*31,100+Math.sin(.4)*31);break;
+    case 'ember_pact':b.hero.phase='contract';b.hero.until=a.tick+40;pose(q,80+Math.cos(.4)*41,100+Math.sin(.4)*41);break;
     case 'tai_chi':case 'sand_regent':b.hero.phase='windup';expire();b.hero.resource=id==='sand_regent'?3:0;break;
     case 'one_punch':b.hero.phase='fist-warning';expire();break;
     case 'duel_guard':b.hero.phase='guard';b.hero.parried=false;expire();break;
@@ -37,7 +37,7 @@ function primaryFixture(s,{armed=false}={}){
     case 'symbiote':b.hero.phase='tentacle';b.hero.side=0;b.hero.aim=.5;b.hero.until=a.tick+30;pose(q,128,100);break;
     case 'scrap_mech':b.hero.resource=2;b.angle=-(b.cl.spin||.032);pose(q,80+b.cl.orbit,100);break;
     case 'crescent_reaper':b.hero.phase='reap';b.hero.until=a.tick+40;b.angle=-(b.cl.spin||.032);pose(q,80+b.cl.orbit,100);break;
-    case 'volt_yoyo':b.hero.phase='extend';b.hero.until=a.tick+25;b.hero.tipHits=new Map();b.hero.marks.clear();pose(q,113,100);break;
+    case 'volt_yoyo':b.hero.phase='extend';b.hero.until=a.tick+25;b.hero.tipHits=new Map();b.hero.marks.clear();pose(q,116,100);break;
     case 'gulper':b.hero.phase='spit-warning';expire();break;
     case 'domino_builder':b.hero.phase='windup';expire();break;
     case 'magnet_lord':b.hero.metalAt=a.tick+1;break;
@@ -181,10 +181,10 @@ function focusSetup(id,traitId){
     if(id==='domino_builder'){until(s,()=>object('hero-domino'));const o=object('hero-domino');benefit=o.r;const baseRadius=22,edge=baseRadius+s.q.r+(baseRadius*.35)/2;pose(s.q,o.x+edge,o.y);o.nextAt=s.a.tick+1;step(s);}
     else if(id==='gulper'){until(s,()=>object('hero-spit'));const o=object('hero-spit');benefit=o.r;excluded.maxTargets=o.maxTargets;const baseR=o.r/(traitId==='pulse_focus'?1.35:1);pose(s.q,150,100+s.q.r+baseR*1.175);o.x=145;o.y=100;o.vx=250;o.vy=0;const start=s.records.length;step(s);excluded.edgeHit=s.records.slice(start).some(r=>r.h.projectile===o&&r.h.target===s.q&&r.h.value>0);}
     else if(id==='burrower'){until(s,x=>x.b.hero.phase==='burrow');excluded.duration=s.b.hero.until-s.a.tick;pose(s.b,80,100);pose(s.q,130,100);s.b.hero.until=s.a.tick+1;step(s);benefit=s.a.events.findLast(e=>e.type==='skill'&&e.kind===id&&!e.phase)?.r;}
-    else if(id==='one_punch'){pose(s.b,80,100);pose(s.q,80+Math.cos(.35)*60,100+Math.sin(.35)*60);s.b.hero.aim=0;s.b.hero.until=s.a.tick+1;step(s);const event=s.a.events.findLast(e=>e.type==='skill'&&e.kind==='hero-fist');benefit=event.halfAngle;excluded.recovery=s.b.hero.until-s.a.tick;}
-    else {until(s,x=>x.b.hero.phase===(id==='flash_draw'?'draw':'jump'));const p=s.a.heroProxies.find(p=>p.owner===s.b&&p.kind==='hero-draw-path');benefit=p.r;excluded.duration=s.b.hero.until-s.a.tick;pose(s.b,80,100);pose(s.q,86,100+s.q.r+(HEROES[id].attackWidth??6)*1.175);s.b.hero.aim=0;s.b.hero.dashHits.clear();step(s);}
+    else if(id==='one_punch'){pose(s.b,80,100);pose(s.q,80+Math.cos(.47)*60,100+Math.sin(.47)*60);s.b.hero.aim=0;s.b.hero.until=s.a.tick+1;step(s);const event=s.a.events.findLast(e=>e.type==='skill'&&e.kind==='hero-fist');benefit=event.halfAngle;excluded.recovery=s.b.hero.until-s.a.tick;}
+    else {until(s,x=>x.b.hero.phase===(id==='flash_draw'?'draw':'jump'));const p=s.a.heroProxies.find(p=>p.owner===s.b&&p.kind==='hero-draw-path');benefit=p.r;excluded.duration=s.b.hero.until-s.a.tick;pose(s.b,80,100);const ordinary=HEROES[id].attackWidth??6;pose(s.q,86,100+s.q.r+ordinary*1.175);s.b.hero.aim=0;s.b.hero.dashHits.clear();const start=s.records.length;step(s);excluded.edgeHit=s.records.slice(start).some(r=>r.h.kind===id&&r.h.heroPrimary&&r.h.value>0);}
   }
-  return {...s,cost,benefit,excluded,hit:id==='trickster'?excluded.wideHit:id==='gulper'?excluded.edgeHit:s.q.hp<s.q.maxHp};
+  return {...s,cost,benefit,excluded,hit:id==='trickster'?excluded.wideHit:['gulper','flash_draw','wall_runner'].includes(id)?excluded.edgeHit:s.q.hp<s.q.maxHp};
 }
 function focus(id){
   const base=focusSetup(id),focused=focusSetup(id,'pulse_focus');assert.equal(focused.cost,Math.ceil(base.cost*1.3),'actual warning duration tradeoff');

@@ -51,7 +51,13 @@ export function drawHeroObject(c,o,b,tick=0){
   if(!o.returning&&Array.isArray(o.waypoints)){
     // These are the server's fixed route points, not another collision body.
     const points=o.waypoints.slice(Math.max(0,o.waypoint||0),3).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
-    if(points.length){c.save();c.setLineDash([2,4]);let from=o;for(const point of points){line(c,from.x,from.y,point.x,point.y,col+'55',.65);circle(c,point.x,point.y,1.6,null,col+'99',.8);from=point;}c.restore();}
+    if(points.length){c.save();c.setLineDash([2,4]);let from=o;for(const point of points){
+      line(c,from.x,from.y,point.x,point.y,col+'55',.65);circle(c,point.x,point.y,1.6,null,col+'99',.8);
+      // The route remains a centreline. Only the authority's separate blade
+      // reach extends beyond it; each reflected segment keeps its own heading.
+      if(warning&&kind==='path'&&Number.isFinite(o.tipReach)&&o.tipReach>0){const dx=point.x-from.x,dy=point.y-from.y,length=Math.hypot(dx,dy);if(length>1e-6){const x2=point.x+dx/length*o.tipReach,y2=point.y+dy/length*o.tipReach;c.save();c.setLineDash([]);line(c,point.x,point.y,x2,y2,col+'22',r*2);c.setLineDash([2,2]);line(c,point.x,point.y,x2,y2,col+'aa',1);circle(c,x2,y2,r,null,col+'66',.7);c.restore();}}
+      from=point;
+    }c.restore();}
   }
   if(warning){c.setLineDash([4,3]);c.globalAlpha=.72;}
   if(geometry.kind==='capsule'){
