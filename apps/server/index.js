@@ -27,10 +27,10 @@ const STALE_BUFFER = 1024 * 1024;
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
 const outputStates = new WeakMap();
 const contentPaths = new Set(['/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
-  '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/protocol/index.js',
+  '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
   '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
-  '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/demo.js',
+  '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/knockout.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/demo.js',
   '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js','/packages/replay/frame-codec.js']);
 function localJoinOrigin(req, listener) {
   if (!req.headers.origin || !listener || typeof listener === 'string') return;
@@ -232,7 +232,7 @@ export function createGameServer(options = {}) {
           const advanced = room.tick(now);
           if (advanced) dirty.add(room);
           ensure(!(advanced && !user.seen.has(msg.commandId) && ['advance', 'pause'].includes(msg.type)), '단계가 변경되었습니다. 현재 단계를 확인하세요.');
-          if (msg.phase !== undefined && !user.seen.has(msg.commandId)) ensure(msg.phase === room.phase, '단계가 변경되었습니다.');
+          if (!user.seen.has(msg.commandId)) ensure(msg.phase === room.phase, '단계가 변경되었습니다. 현재 단계를 확인하세요.');
           data = room.dispatch(user, msg, now);
         }
         output(ws, { type: 'ack', commandId: msg.commandId, ok: true, data },false,msg.type==='replay');
@@ -276,7 +276,7 @@ export function createGameServer(options = {}) {
       }
       if (room.tick(now)) dirty.add(room);
       if (!frameDue) continue;
-      const stateDue = dirty.delete(room) || (summaryDue && ['BATTLE','ACTIVE','DRAINING'].includes(room.phase));
+      const stateDue = dirty.delete(room) || (summaryDue && ['QUIZ','FORGE','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
       const cache = new Map();
       for (const p of room.members()) {
         if (!p.socket) continue;

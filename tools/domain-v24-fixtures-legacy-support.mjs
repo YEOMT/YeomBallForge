@@ -54,8 +54,8 @@ export function setupLegacySupportFixture(a,id,level){
       place(q,195);b.next=9999;
       field(a,b,'support-decoy','decoy',{x:135,y:108,r:12,hp:24,maxHp:24,expires:150});
       shot(a,q,'support-decoy-shot',255,108,-180,.2);
-      shot(a,q,'support-decoy-second',110,0,0,.4);a.objects.at(-1).vy=90;
-      setup.push('기존 내구도 24의 분신 한 개, 분신을 실제 차단시키되 남겨 두는 약한 일반 탄환');break;
+      shot(a,q,'support-decoy-second',111,0,0,.4);a.objects.at(-1).vy=90;
+      setup.push('기존 내구도 24의 분신 한 개, 약한 일반 탄환. 반경17을 피해 예고 뒤 고리를 가르는 x111 경로: 사전111/112/114 격자의 첫 유효 배치');break;
     case 'mycelium':
       place(b,50,75);place(q,132);b.next=9999;
       [[90,108],[175,108],[175,155]].forEach(([x,y],i)=>field(a,b,'support-node-'+i,'mycelium',{x,y,r:5,expires:230}));

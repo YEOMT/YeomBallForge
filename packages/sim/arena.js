@@ -14,12 +14,13 @@ import {ordinaryDomainFieldHit,domainFieldValue} from './domain-restoration.js';
 import {applyDomainAwareSlow,assignDomainBodyValue} from './domain-control.js';
 import {domainLegacyFinisherSignal,resolveDomainSeed} from './domain-finishers.js';
 import {pactReleaseProxy} from './domain-hero-finishers.js';
+import {COMBAT_VERSION,BURNING_START_TICK,HEAVY_HITS,burningMultiplier,hostileDamageMultiplier,createDecisionLedger,recordEffectiveHostile,decideDuel} from './knockout.js';
 
 const TAU = Math.PI * 2;
 // Display keeps its 128-event ring. Recorders drain a separate bounded batch
 // after each simulation tick so simultaneous attacks cannot erase provenance.
 export const AUTHORITATIVE_EVENTS_PER_TICK=1024;
-const ENGAGEMENT_TURN=Object.freeze({mace:.020,trinity:.008,saw:.028,pendulum:.018,mason:.023,current:.023,decoy:.023,mimic:.021,captor:.018});
+const ENGAGEMENT_TURN=Object.freeze({mace:.020,trinity:.008,saw:.028,pendulum:.018,mason:.023,current:.023,decoy:.023,mimic:.021,captor:.018,one_punch:.018,tai_chi:.017,sand_regent:.015,infinity_adept:.012});
 const clamp = (v, low, high) => Math.max(low, Math.min(high, v));
 const dist2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
 const round = (v) => Math.round(v * 10) / 10;
@@ -63,22 +64,29 @@ export function createArena(builds, options = {}) {
       id: build.id, name: build.name, classId: cl.id, level, element: build.element ?? cl.element, cl, traitId: build.traitId??null,
       ballId: build.ballId ?? null, path: build.path ?? null, ballName: variant?.name ?? cl.name,
       portraitKey: variant?.portraitKey ?? cl.id, glyph: variant?.glyph ?? cl.icon,
-      x, y, px: x, py: y, r: rules.radius, vx: Math.cos(theta) * cl.speed, vy: Math.sin(theta) * cl.speed,
+      x, y, px: x, py: y, r: options.combatTuning?.radius??rules.radius, vx: Math.cos(theta) * cl.speed, vy: Math.sin(theta) * cl.speed,
       heading: theta, angle: random() * TAU, hp: maxHp, maxHp,initialMaxHp:maxHp, atk: (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1),
-      alive: true, rank: 0, kills: 0, damage: 0, effective: 0, blocked: 0, tie: 0,
+      alive: true, rank: 0, kills: 0, damage: 0, effective: 0, blocked: 0, tie: 0,decisionLedger:createDecisionLedger(),
       charge: 0, next: 30 + Math.floor(random() * 36), blockedAt: -999, rushAt: -999, dashUntil: -1,
       immunity: new Map(), dots: new Map(), delayed: null, wallHit: null, lastHit: -999, elimTick: null,
       slowUntil: -1, slowFactor: 1, teleportedAt: -1, combo: 0, beat: 0, rage: 0, rageUntil: -1,
       tether: null, killedById: null, killedByName: null, cause: null, kx:0,ky:0, state:{}, awakeningUsed:false, awakeningUntil:-1,
     };
-    configureTactic(ball);ball.baseCombat={...ball.cl};configureEvolution(ball);configureAwakening(ball);configureHero(ball);return ball;
+    ball.baseRadius=ball.r;configureTactic(ball);ball.baseCombat={...ball.cl};configureEvolution(ball);configureAwakening(ball);configureHero(ball);return ball;
   });
-  shuffled(balls, random).forEach((b, i) => { b.tie = i; });
+  // Preserve the original physical ordering and its RNG consumption. Combat
+  // targeting/killer attribution use this index, independent of display IDs.
+  shuffled(balls,random).forEach((b,i)=>{b.tie=i;});
+  // This separate order is consulted only after every combat criterion ties.
+  shuffled([...balls].sort((b,c)=>String(b.id).localeCompare(String(c.id))),randomStream(`${seed}:decision-order`)).forEach((b,i)=>{b.decisionTie=i;});
   const a = {
     id, mode, seed, hasHeroes:balls.some(b=>b.hero), width, height, inset: 0, tick: 0, balls, index: new Map(balls.map(b => [b.id, b])), outcomePolicy:options.outcomePolicy??'tournament',
     random, objects: [], events: [], tickEvents:[],eventOverflow:false, seq: 0, serial: 0, pending: [], done: false, reason: '', results: [],
     limitTicks: rules.hz * (rumble ? rules.rumbleSeconds : final ? rules.finalSeconds : rules.duelSeconds),
-    pressureTick: rules.hz * (rumble ? rules.rumblePressure : final ? rules.finalPressure : rules.duelPressure),
+    pressureTick: rumble?rules.hz*rules.rumblePressure:Infinity,
+    combatVersion:COMBAT_VERSION,burningStartTick:BURNING_START_TICK,burning:false,
+    // Local analysis fixtures only; network room builds never forward these.
+    combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
   configureDomains(a);
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
@@ -256,9 +264,17 @@ function onTimer(a, b) {
       break;
     }
     case 'blade': {
-      const target = aimTarget(a,b);
-      if (target){action(a,b,'crescent');shoot(a, b, 'crescent', Math.atan2(target.y - b.y, target.x - b.x), { ...cl, maxTargets: 2 });}
-      b.next = t + (cl.cooldown ?? 90);
+      // Keep the original full cycle and damage budget, but commit the firing
+      // direction before release so moving across the warning can avoid it.
+      if(!b.state.bladeAim){
+        const target=aimTarget(a,b);if(!target){b.next=t+6;break;}
+        b.state.bladeAim={angle:Math.atan2(target.y-b.y,target.x-b.x)};
+        b.aim=b.state.bladeAim.angle;b.next=t+24;
+        emit(a,'skill','bladecharge',b,target,b.x,b.y,{angle:b.aim,duration:24,r:cl.shotR??8});break;
+      }
+      const aim=b.state.bladeAim.angle;b.state.bladeAim=null;
+      action(a,b,'crescent');shoot(a,b,'crescent',aim,{...cl,maxTargets:2});
+      b.next=t+Math.max(1,(cl.cooldown??90)-24);
       break;
     }
     case 'elastic': {
@@ -386,8 +402,8 @@ function move(a, b) {
   if(isMotionFrozen(a,b)){b.px=b.x;b.py=b.y;return;}
   // Close-range identities need a reachable contact window against autonomous
   // ranged fire. This is bounded turning, never a positional snap or a hit.
-  const approach=ENGAGEMENT_TURN[b.classId];
-  if(approach&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+target.r*.45:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),angle=facing+clamp(delta,-approach,approach),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
+  const approach=ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase);
+  if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
   const factor = (b.slowUntil >= a.tick ? b.slowFactor : 1) * (b.rageUntil >= a.tick ? 1.18 : 1);
   const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed) * factor;
@@ -417,7 +433,7 @@ function move(a, b) {
       impact.nx*wallNx+impact.ny*wallNy>.25 && impactKx*wallNx+impactKy*wallNy>35) {
     (b.wallRoots??=new Set()).add(impact.attackId);
     hit(a, impact.source, b, 'wallslam', impact.power??impact.source.cl.wallPower, impact.source, { reactive: true, attackId: impact.attackId,awakeningId:impact.awakeningId,evolutionId:impact.evolutionId,
-      nx:wallNx,ny:wallNy,x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,impactOriginTick:impact.at,wallContact:true,wallFullyCharged:impact.wallFullyCharged,domainId:impact.domainId,heroBudgetIds:impact.heroBudgetIds });
+      nx:wallNx,ny:wallNy,x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,impactOriginTick:impact.at,wallContact:true,wallFullyCharged:impact.wallFullyCharged,domainId:impact.domainId,heroBudgetIds:impact.heroBudgetIds,heroAttackCap:impact.heroAttackCap });
   }
   b.wallHit = null;
   emit(a, 'wall', 'bounce', b, null, b.x, b.y, { vx: round(b.vx), vy: round(b.vy),wallX:round(b.x+wallNx*b.r),wallY:round(b.y+wallNy*b.r),nx:wallNx,ny:wallNy });
@@ -484,7 +500,7 @@ function weapons(b) {
   const count = kind === 'trinity' ? 3 : (kind === 'blade' || kind === 'electrode') ? 2 : 1;
   return Array.from({ length: count }, (_, i) => {
     const angle = b.angle + TAU * i / count;
-    const orbit=cl.orbit*combatScale(b,'orbit'),previous=(b.previousAngle??b.angle-cl.spin)+TAU*i/count;
+    const orbit=(cl.orbit+Math.max(0,b.r-15))*combatScale(b,'orbit'),previous=(b.previousAngle??b.angle-cl.spin)+TAU*i/count;
     return { id: b.id + '/w' + i, kind, ownerId: b.id, angle, r: cl.weaponR*combatScale(b,'weaponR'),
       x: b.x + Math.cos(angle) * orbit, y: b.y + Math.sin(angle) * orbit,
       px: b.px + Math.cos(previous) * orbit, py: b.py + Math.sin(previous) * orbit };
@@ -650,7 +666,8 @@ function applyDamage(a) {
     if (h.projectile?.cancelled) continue;
     const { target, source } = h;
     tacticBeforeHit(a,h,emit);
-    const raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,source ? source.atk * h.power * advantage(source.element, target.element) : h.power));
+    h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
+    const raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(source.element, target.element) : h.power)*hostileDamageMultiplier(a,h)));
     h.value = source ? defend(a, h, raw) : raw;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
     if (h.status && h.value > 0) dot(target, source, h.status, a.tick, h.attackId);
@@ -661,24 +678,27 @@ function applyDamage(a) {
     batches.get(target).push(h);
   }
   for (const [target, hits] of batches) {
+    target.lethalTickHpRatio=target.stepStartHpRatio??target.hp/target.maxHp;
     const total = hits.reduce((sum, h) => sum + h.value, 0);
     const fraction = total > 0 ? Math.min(1, target.hp / total) : 0;
     const bySource = new Map();
     for (const h of hits) {
       const amount = h.value * fraction;
-      const heavy=['mace','punch','greatslash','combo-finish','swingdash','hero-fist','hero-anvil'].includes(h.kind);
-      const actualPush=amount>0?(h.push??0)*(heavy?1.22:1):0;
+      const heavy=HEAVY_HITS.has(h.kind);
+      const actualPush=amount>0?(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       if(actualPush){const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;target.kx+=h.nx*actualPush/target.cl.mass*resistance;target.ky+=h.ny*actualPush/target.cl.mass*resistance;}
-      if(h.wall&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:h.wallPower??h.source.cl.wallPower,wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
+      const wallEligible=h.wall||!h.reactive&&['hero-fist','greatslash','hero-anvil'].includes(h.kind);
+      if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*(h.source.classId==='mace'?1.4:1),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
       if (h.source && h.source!==target && amount > 0) {
         h.source.damage += amount;
         h.source.effective += amount / target.maxHp;
+        recordEffectiveHostile(a,h,amount);
       }
       if (amount > 0) bySource.set(h.source ?? null, (bySource.get(h.source ?? null) ?? 0) + amount);
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         nx: round(h.nx), ny: round(h.ny), damage: round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
-        impulse:actualPush,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:Boolean(h.projectile?.reflected),creatorId:h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
+        impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:Boolean(h.projectile?.reflected),creatorId:h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...impactOf(h,amount,target),
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });
@@ -689,7 +709,7 @@ function applyDamage(a) {
     }
     if (target.hp === 0) {
       if(newLethal(a,target,mechanics))continue;
-      // Credit effective damage in the lethal tick, including environmental pressure.
+      // Both sides' queued damage is applied, even if its source also dies.
       const killer = [...bySource].sort((x, y) => y[1] - x[1] || (x[0]?.tie ?? Infinity) - (y[0]?.tie ?? Infinity))[0]?.[0] ?? null;
       const lethal = hits.filter(h => (h.source ?? null) === killer).sort((x, y) => y.value - x.value)[0];
       if (killer&&killer!==target) killer.kills++;
@@ -697,7 +717,7 @@ function applyDamage(a) {
       target.killedById = killer===target?null:killer?.id ?? null;
       target.killedByName = killer===target?null:killer?.name ?? null;
       target.cause = killer===target?'self':lethal?.projectile?.reflected ? 'reflected' :
-        ['poison', 'burn'].includes(lethal?.kind) ? 'status' : lethal?.kind ?? 'pressure';
+        ['poison', 'burn'].includes(lethal?.kind) ? 'status' : lethal?.kind ?? 'unknown';
       emit(a, 'ko', 'ko', killer, target, target.x, target.y,
         { killedById: target.killedById, killedByName: target.killedByName, cause: target.cause });
     }
@@ -719,17 +739,11 @@ function finish(a, reason) {
   flushHeroSpawns(a);
   a.reason = reason;
   if (a.mode !== 'rumble') {
-    const sorted = [...a.balls].sort((b, c) => compare(b, c) || b.tie - c.tie);
+    const {sorted,outcome}=decideDuel(a.balls);
     sorted.forEach((b, i) => { b.rank = i + 1; });
-    const draw=a.outcomePolicy==='ranking'&&sorted.length===2&&(sorted.every(b=>b.hp===0)||!compare(sorted[0],sorted[1]));
-    if(draw)sorted.forEach(b=>{b.rank=1;});
-    a.outcome={draw,winnerId:draw?null:sorted[0]?.id??null};
-    if (sorted.length === 2 && (a.tick >= a.limitTicks || sorted.every(b => !b.alive))) {
-      const [b, c] = sorted;
-      const rule = draw?'무승부':Math.abs(b.hp / b.maxHp - c.hp / c.maxHp) > 1e-10 ? '잔여 체력 비율' :
-        Math.abs(b.effective - c.effective) > 1e-10 ? '유효 피해 비율' : '경기 전 시드 추첨';
-      a.reason += ' · ' + rule;
-    }
+    a.outcome=outcome;
+    const labels={hp_ratio:'잔여 체력 비율',effective_damage:'유효 피해 비율',pre_lethal_hp:'치명타 직전 체력',max_root_damage:'최대 단일 공격',effective_roots:'유효 타격 수',first_hit_tick:'첫 유효 타격',seeded_order:'경기 전 시드 순서'};
+    if(outcome.reason!=='ko')a.reason+=' · '+labels[outcome.tieRule];
   } else {
     const sorted = a.balls.filter(b => b.alive).sort(compare);
     sorted.forEach((b, i) => { b.rank = i && !compare(sorted[i - 1], b) ? sorted[i - 1].rank : i + 1; });
@@ -746,11 +760,13 @@ export function stepArena(a) {
   if (a.done) return;
   a.tickEvents=[];
   a.tick++;
+  if(a.mode!=='rumble'&&!a.burning&&a.tick===BURNING_START_TICK&&a.combatTuning?.burning!==false){a.burning=true;emit(a,'burning-start','burning',null,null,a.width/2,a.height/2,{multiplier:burningMultiplier(a),endsAt:a.limitTicks});}
   if (a.mode === 'rumble' && a.tick >= rules.shrinkFrom * rules.hz) {
     const progress = (a.tick / rules.hz - rules.shrinkFrom) / (rules.rumbleSeconds - rules.shrinkFrom);
     a.inset = Math.min(a.width, a.height) * .30 * progress;
   }
   const live = a.balls.filter(b => b.alive);
+  for(const b of live)b.stepStartHpRatio=b.hp/b.maxHp;
   domainTick(a,mechanics);
   for (const b of live) onTimer(a, b);
   flushHeroSpawns(a);
@@ -769,25 +785,30 @@ export function stepArena(a) {
   flushAtomicSwaps(a);
   flushHeroSpawns(a);
   for(const b of live){const edge=a.inset+b.r;b.x=clamp(b.x,edge,a.width-edge);b.y=clamp(b.y,edge,a.height-edge);}
-  if (a.tick === a.pressureTick) emit(a, 'pressure', 'pressure', null, null, a.width / 2, a.height / 2);
-  if (a.tick >= a.pressureTick && (a.mode!=='rumble'||a.tick % 60 === 0)) {
-    const amount = a.mode==='rumble'?1+(a.tick-a.pressureTick)/70:
-      (rules.duelPressureBase+rules.duelPressureGrowth*(a.tick-a.pressureTick)/rules.hz)/rules.hz;
+  if (a.mode==='rumble'&&a.tick === a.pressureTick) emit(a, 'pressure', 'pressure', null, null, a.width / 2, a.height / 2);
+  if (a.mode==='rumble'&&a.tick >= a.pressureTick && a.tick % 60 === 0) {
+    const amount = 1+(a.tick-a.pressureTick)/70;
     for (const b of live) hit(a, null, b, 'pressure', amount, b, { reactive: true });
   }
   applyDamage(a);
   const left = live.filter(b => b.hp > 0).length;
   for (const b of live) if (b.hp === 0) { b.alive = false; b.rank = left + 1; }
   refreshDomains(a,mechanics);
-  if (left <= 1) finish(a, left ? '마지막 생존' : '동시 탈락');
+  if (left <= 1) finish(a, left ? '마지막 생존' : a.mode==='rumble'?'동시 탈락':'동시 타격 판정');
   else if (a.tick >= a.limitTicks) finish(a, '제한 시간 판정');
 }
 
 export function arenaSnapshot(a) {
   const objects = [...a.objects,...(a.heroProxies??[]).filter(p=>p.active)].map(o => ({ id: o.id, kind: o.kind, ownerId: o.owner.id, x: round(o.x), y: round(o.y), r: o.r,dangerR:o.kind==='gravity'?(o.mythicRange??o.owner.cl.coreRange*(o.coreScale??1)):o.kind==='seed'?(o.mythicRange??o.owner.cl.range*(o.evoRange??1)):undefined,
-    angle: round(o.angle ?? Math.atan2(o.vy ?? 0, o.vx ?? 1)),x2:o.x2,y2:o.y2,ready:o.ready,hp:o.hp,maxHp:o.maxHp,returning:o.returning,warning:o.warning??false,upgraded:o.upgraded??false,greaterUntil:o.greaterUntil,currentPower:o.currentPower,mythicFinal:o.mythicFinal,evolutionId:o.evolutionId,awakeningId:o.awakeningId,hero:o.hero,phase:o.phase,expires:o.expires,halfAngle:o.halfAngle,innerR:o.innerR,lineR:o.lineR??(o.kind==='mycelium'||o.kind==='lighttrail'?2:undefined),domainId:o.domainId??o.domainPop?.domainId??o.domainCross?.domainId,domainSeedFinisher:o.domainSeedFinisher&&domainSourceAllowed(a,o.owner,o)?{...o.domainSeedFinisher}:undefined,shape:o.shape,segments:o.segments,readyAt:o.readyAt,creatorId:o.creatorId,damageOwnerId:o.damageOwnerId,teleportedAt:o.teleportedAt,energy:o.energy,bounces:o.bounces,polarity:o.polarity,growth:o.growth,chargeAt:o.chargeAt,fireAt:o.fireAt,waypoints:o.waypoints,waypoint:o.waypoint }));
+    angle: round(o.angle ?? Math.atan2(o.vy ?? 0, o.vx ?? 1)),x2:o.x2,y2:o.y2,ready:o.ready,hp:o.hp,maxHp:o.maxHp,returning:o.returning,warning:o.warning??false,upgraded:o.upgraded??false,greaterUntil:o.greaterUntil,currentPower:o.currentPower,mythicFinal:o.mythicFinal,evolutionId:o.evolutionId,awakeningId:o.awakeningId,hero:o.hero,phase:o.phase,expires:o.expires,halfAngle:o.halfAngle,innerR:o.innerR,lineR:o.lineR??(o.kind==='mycelium'||o.kind==='lighttrail'?2:undefined),domainId:o.domainId??o.domainPop?.domainId??o.domainCross?.domainId,domainSeedFinisher:o.domainSeedFinisher&&domainSourceAllowed(a,o.owner,o)?{...o.domainSeedFinisher}:undefined,shape:o.shape,segments:o.segments,readyAt:o.readyAt,creatorId:o.creatorId,damageOwnerId:o.damageOwnerId,teleportedAt:o.teleportedAt,energy:o.energy,bounces:o.bounces,polarity:o.polarity,growth:o.growth,chargeAt:o.chargeAt,fireAt:o.fireAt,waypoints:o.waypoints,waypoint:o.waypoint,tipReach:o.tipReach }));
   const balls = a.balls.map(b => {
     if (b.alive) {
+      // Presentation-only projection of the current firing origin and locked
+      // direction. This is never inserted into collision or entity budgets.
+      if(b.classId==='blade'&&b.state.bladeAim){
+        const angle=b.state.bladeAim.angle,dx=Math.cos(angle),dy=Math.sin(angle),range=(b.cl.shotSpeed??270)*(b.cl.shotLife??65)/60,x=b.x+dx*b.r,y=b.y+dy*b.r,r=b.cl.shotR??6;
+        objects.push({id:b.id+'/blade-warning',kind:'blade-warning',ownerId:b.id,x,y,x2:x+dx*range,y2:y+dy*range,r,lineR:r,angle,warning:true,expires:b.next,readyAt:b.next});
+      }
       const pact=pactReleaseProxy(a,b);if(pact)objects.push({id:b.id+'/pact-release',ownerId:b.id,hero:true,...pact});
       if(b.state.swing)objects.push({id:b.id+'/swing',kind:'swing-rope',ownerId:b.id,x:b.x,y:b.y,x2:b.state.swing.x,y2:b.state.swing.y,r:2});
       for(let i=0;i<(b.state.held?.length??0);i++){const angle=a.tick*.06+i*Math.PI;objects.push({id:b.id+'/held'+i,kind:'captured-orbit',ownerId:b.id,x:round(b.x+Math.cos(angle)*26),y:round(b.y+Math.sin(angle)*26),r:5});}
@@ -812,12 +833,13 @@ export function arenaSnapshot(a) {
     };
   });
   return { id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:domainSnapshot(a),
-    limitTicks: a.limitTicks, pressureTick:a.pressureTick, pressure: a.tick >= a.pressureTick, balls, objects, events: a.events.filter(e => e.tick >= a.tick - 12),
+    limitTicks: a.limitTicks,combatVersion:a.combatVersion,burningStartTick:a.burningStartTick,burning:burningMultiplier(a)>1,burningMultiplier:burningMultiplier(a),
+    ...(a.mode==='rumble'?{pressureTick:a.pressureTick,pressure:a.tick>=a.pressureTick}:{}), balls, objects, events: a.events.filter(e => e.tick >= a.tick - 12),
     done: a.done, reason: a.reason,outcome:a.outcome??null };
 }
 
 function impactOf(h,damage,target){
-  const impactKind=!h.source||['burn','poison','residualheat'].includes(h.kind)?'dot':h.kind==='wallslam'?'wall':['mace','punch','greatslash','combo-finish','swingdash'].includes(h.kind)?'heavy':['blade','trinity','saw','thorn','crescent','jab'].includes(h.kind)?'cut':['beam','thermal','arc','dash','snipe'].includes(h.kind)?'energy':h.projectile?.summon?'summon':'body';
+  const impactKind=!h.source||['burn','poison','residualheat'].includes(h.kind)?'dot':h.kind==='wallslam'?'wall':HEAVY_HITS.has(h.kind)?'heavy':['blade','trinity','saw','thorn','crescent','jab'].includes(h.kind)?'cut':['beam','thermal','arc','dash','snipe'].includes(h.kind)?'energy':h.projectile?.summon?'summon':'body';
   const impactGrade=damage<=0||impactKind==='dot'?0:Math.min(3,Math.max(1,Math.ceil(Math.max(damage/Math.max(1,target.maxHp)*12,Math.abs(h.push??0)/100))));
   return {impactKind,impactGrade};
 }

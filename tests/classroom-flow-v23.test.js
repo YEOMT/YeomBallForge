@@ -11,9 +11,9 @@ test('forge UI guards distinguish view-only phases from allowed receipt completi
   assert.equal(forgeChoiceAllowed({phase:'ACTIVE',paused:true},build),false);
   assert.equal(forgeChoiceAllowed({phase:'ACTIVE'},{locked:true}),false);
   assert.equal(forgeChoiceAllowed({phase:'FORGE',deadline:30},build,31),false);
-  assert.equal(forgeDisplayMs({success:true,tier:10}),1000);
-  assert.equal(forgeDisplayMs({success:true,tier:19}),600);
-  assert.equal(forgeDisplayMs({success:true,tier:1},true),1000);
+  assert.equal(forgeDisplayMs({success:true,tier:10}),750);
+  assert.equal(forgeDisplayMs({success:true,tier:19}),400);
+  assert.equal(forgeDisplayMs({success:true,tier:1},true),750);
 });
 test('recommendation is a deterministic view over the original legal pool',()=>{
   const pool=[{id:'hidden',classId:'secret',hidden:true},{id:'a',classId:'a'},{id:'b',classId:'b'},{id:'c',classId:'c',common:true},{id:'d',common:true}];

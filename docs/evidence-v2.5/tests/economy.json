@@ -1,0 +1,792 @@
+{
+  "version": "forge-economy-2.4.0",
+  "method": "Complete finite-state first-hit DP (IEEE-754); independent seeded forward Monte Carlo",
+  "assumptions": [
+    "One ball, unlimited time, immediate choices, no new rewards",
+    "Policy normal below Lv.11, protected from Lv.11; stop when unaffordable",
+    "Optimal is a target-specific mathematical upper bound, not classroom play"
+  ],
+  "rules": {
+    "version": "forge-economy-2.4.0",
+    "enhancement": [
+      {
+        "sourceLevel": 0,
+        "targetLevel": 1,
+        "targetDisplayLevel": 2,
+        "chance": 90,
+        "normalCost": 1,
+        "protectedCost": null
+      },
+      {
+        "sourceLevel": 1,
+        "targetLevel": 2,
+        "targetDisplayLevel": 3,
+        "chance": 87,
+        "normalCost": 1,
+        "protectedCost": 2
+      },
+      {
+        "sourceLevel": 2,
+        "targetLevel": 3,
+        "targetDisplayLevel": 4,
+        "chance": 84,
+        "normalCost": 1,
+        "protectedCost": 2
+      },
+      {
+        "sourceLevel": 3,
+        "targetLevel": 4,
+        "targetDisplayLevel": 5,
+        "chance": 81,
+        "normalCost": 1,
+        "protectedCost": 2
+      },
+      {
+        "sourceLevel": 4,
+        "targetLevel": 5,
+        "targetDisplayLevel": 6,
+        "chance": 78,
+        "normalCost": 1,
+        "protectedCost": 2
+      },
+      {
+        "sourceLevel": 5,
+        "targetLevel": 6,
+        "targetDisplayLevel": 7,
+        "chance": 75,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 6,
+        "targetLevel": 7,
+        "targetDisplayLevel": 8,
+        "chance": 72,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 7,
+        "targetLevel": 8,
+        "targetDisplayLevel": 9,
+        "chance": 69,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 8,
+        "targetLevel": 9,
+        "targetDisplayLevel": 10,
+        "chance": 66,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 9,
+        "targetLevel": 10,
+        "targetDisplayLevel": 11,
+        "chance": 63,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 10,
+        "targetLevel": 11,
+        "targetDisplayLevel": 12,
+        "chance": 60,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 11,
+        "targetLevel": 12,
+        "targetDisplayLevel": 13,
+        "chance": 56,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 12,
+        "targetLevel": 13,
+        "targetDisplayLevel": 14,
+        "chance": 50,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 13,
+        "targetLevel": 14,
+        "targetDisplayLevel": 15,
+        "chance": 44,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 14,
+        "targetLevel": 15,
+        "targetDisplayLevel": 16,
+        "chance": 38,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 15,
+        "targetLevel": 16,
+        "targetDisplayLevel": 17,
+        "chance": 30,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 16,
+        "targetLevel": 17,
+        "targetDisplayLevel": 18,
+        "chance": 24,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 17,
+        "targetLevel": 18,
+        "targetDisplayLevel": 19,
+        "chance": 18,
+        "normalCost": 2,
+        "protectedCost": 4
+      },
+      {
+        "sourceLevel": 18,
+        "targetLevel": 19,
+        "targetDisplayLevel": 20,
+        "chance": 3,
+        "normalCost": 3,
+        "protectedCost": 6
+      }
+    ],
+    "successByTargetTier": {
+      "1": 3,
+      "2": 18,
+      "3": 24,
+      "4": 30,
+      "5": 38,
+      "6": 44,
+      "7": 50,
+      "8": 56,
+      "9": 60,
+      "10": 63,
+      "11": 66,
+      "12": 69,
+      "13": 72,
+      "14": 75,
+      "15": 78,
+      "16": 81,
+      "17": 84,
+      "18": 87,
+      "19": 90
+    },
+    "failurePolicy": "Lv.1 floor; Lv.2–10 drop one; Lv.11–19 reset Lv.1"
+  },
+  "model": [
+    {
+      "level": 0,
+      "chance": 0.9,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 1,
+          "success": 1,
+          "failure": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "chance": 0.87,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 1,
+          "success": 2,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 2,
+          "success": 2,
+          "failure": 1
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "chance": 0.84,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 1,
+          "success": 3,
+          "failure": 1
+        },
+        {
+          "protect": true,
+          "cost": 2,
+          "success": 3,
+          "failure": 2
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "chance": 0.81,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 1,
+          "success": 4,
+          "failure": 2
+        },
+        {
+          "protect": true,
+          "cost": 2,
+          "success": 4,
+          "failure": 3
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "chance": 0.78,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 1,
+          "success": 5,
+          "failure": 3
+        },
+        {
+          "protect": true,
+          "cost": 2,
+          "success": 5,
+          "failure": 4
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "chance": 0.75,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 6,
+          "failure": 4
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 6,
+          "failure": 5
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "chance": 0.72,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 7,
+          "failure": 5
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 7,
+          "failure": 6
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "chance": 0.69,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 8,
+          "failure": 6
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 8,
+          "failure": 7
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "chance": 0.66,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 9,
+          "failure": 7
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 9,
+          "failure": 8
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "chance": 0.63,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 10,
+          "failure": 8
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 10,
+          "failure": 9
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "chance": 0.6,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 11,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 11,
+          "failure": 10
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "chance": 0.56,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 12,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 12,
+          "failure": 11
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "chance": 0.5,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 13,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 13,
+          "failure": 12
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "chance": 0.44,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 14,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 14,
+          "failure": 13
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "chance": 0.38,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 15,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 15,
+          "failure": 14
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "chance": 0.3,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 16,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 16,
+          "failure": 15
+        }
+      ]
+    },
+    {
+      "level": 16,
+      "chance": 0.24,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 17,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 17,
+          "failure": 16
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "chance": 0.18,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 2,
+          "success": 18,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 4,
+          "success": 18,
+          "failure": 17
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "chance": 0.03,
+      "actions": [
+        {
+          "protect": false,
+          "cost": 3,
+          "success": 19,
+          "failure": 0
+        },
+        {
+          "protect": true,
+          "cost": 6,
+          "success": 19,
+          "failure": 18
+        }
+      ]
+    }
+  ],
+  "firstLv3With10": 99.9828141324543,
+  "medianLv11Tickets": 27,
+  "minimumPolicyLv20Tickets": 53,
+  "rows": [
+    {
+      "tickets": 50,
+      "correct": 20,
+      "policy": {
+        "Lv11": 90.80125914546437,
+        "Lv16": 9.724590476238498,
+        "Lv18": 0.16238775057153784,
+        "Lv20": 0
+      },
+      "optimalLv20": 0.0038208222008238755,
+      "monteCarlo": {
+        "samples": 100000,
+        "seed": 147456,
+        "hits": [
+          0,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          99963,
+          99371,
+          96859,
+          90862,
+          83851,
+          71311,
+          50811,
+          27190,
+          9651,
+          1823,
+          153,
+          5,
+          0
+        ],
+        "probability": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.99963,
+          0.99371,
+          0.96859,
+          0.90862,
+          0.83851,
+          0.71311,
+          0.50811,
+          0.2719,
+          0.09651,
+          0.01823,
+          0.00153,
+          0.00005,
+          0
+        ]
+      },
+      "monteCarloWithinSixSigma": true
+    },
+    {
+      "tickets": 70,
+      "correct": 30,
+      "policy": {
+        "Lv11": 97.9710907813831,
+        "Lv16": 51.682219954796395,
+        "Lv18": 8.681530688636997,
+        "Lv20": 0.023291979934208926
+      },
+      "optimalLv20": 0.08685067770810392,
+      "monteCarlo": {
+        "samples": 100000,
+        "seed": 147457,
+        "hits": [
+          0,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          99998,
+          99961,
+          99597,
+          98008,
+          96442,
+          93399,
+          86580,
+          73081,
+          51558,
+          26215,
+          8684,
+          1583,
+          18
+        ],
+        "probability": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.99998,
+          0.99961,
+          0.99597,
+          0.98008,
+          0.96442,
+          0.93399,
+          0.8658,
+          0.73081,
+          0.51558,
+          0.26215,
+          0.08684,
+          0.01583,
+          0.00018
+        ]
+      },
+      "monteCarloWithinSixSigma": true
+    },
+    {
+      "tickets": 90,
+      "correct": 40,
+      "policy": {
+        "Lv11": 99.55213396160752,
+        "Lv16": 83.40291274249032,
+        "Lv18": 36.236908454833646,
+        "Lv20": 0.4984140514807582
+      },
+      "optimalLv20": 0.7979762950145624,
+      "monteCarlo": {
+        "samples": 100000,
+        "seed": 147458,
+        "hits": [
+          0,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          99999,
+          99935,
+          99553,
+          99174,
+          98521,
+          96884,
+          92884,
+          83347,
+          63300,
+          36275,
+          13581,
+          504
+        ],
+        "probability": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.99999,
+          0.99935,
+          0.99553,
+          0.99174,
+          0.98521,
+          0.96884,
+          0.92884,
+          0.83347,
+          0.633,
+          0.36275,
+          0.13581,
+          0.00504
+        ]
+      },
+      "monteCarloWithinSixSigma": true
+    },
+    {
+      "tickets": 130,
+      "correct": 60,
+      "policy": {
+        "Lv11": 99.97812222021263,
+        "Lv16": 98.90401926757647,
+        "Lv18": 85.50491073715364,
+        "Lv20": 6.80579416493944
+      },
+      "optimalLv20": 7.812917951229763,
+      "monteCarlo": {
+        "samples": 100000,
+        "seed": 147459,
+        "hits": [
+          0,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          100000,
+          99982,
+          99964,
+          99921,
+          99836,
+          99616,
+          98909,
+          95766,
+          85329,
+          61944,
+          6833
+        ],
+        "probability": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.99982,
+          0.99964,
+          0.99921,
+          0.99836,
+          0.99616,
+          0.98909,
+          0.95766,
+          0.85329,
+          0.61944,
+          0.06833
+        ]
+      },
+      "monteCarloWithinSixSigma": true
+    }
+  ],
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages/content",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 19,
+    "sha256": "29db2e204e735abdc4bcc1c5ff50215b14058ee7bc58c26c4cedda0fb7f5a7f9"
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages/content",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 19,
+    "sha256": "29db2e204e735abdc4bcc1c5ff50215b14058ee7bc58c26c4cedda0fb7f5a7f9"
+  },
+  "sourceStable": true
+}

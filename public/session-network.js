@@ -53,7 +53,7 @@ export class GameConnection {
     const commandId = requestId();
     const payload = { ...fields, type, commandId, version:PROTOCOL_VERSION };
     if(handshake)Object.assign(payload,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
-    if (!handshake) payload.runId = this.runId;
+    if (!handshake) { payload.runId = this.runId; payload.phase = fields.phase ?? this.phase; }
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.requests.delete(commandId);
@@ -111,7 +111,7 @@ export class GameConnection {
             if(Number.isFinite(stamp.stateSeq))this.stateSeq=stamp.stateSeq;
             if(Number.isFinite(stamp.runGeneration))this.runGeneration=stamp.runGeneration;
           }
-          if (msg.type === "state") this.runId = msg.room.runId;
+          if (msg.type === "state") {this.runId = msg.room.runId; this.phase = msg.room.phase;}
           this.handlers.message(msg);
         }
       };

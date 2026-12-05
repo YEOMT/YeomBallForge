@@ -7,7 +7,7 @@ import { getBallChoices } from "./packages/content/balls.js";
 import { ballOf, ballCard, portrait, pathCards, pathLabel, statLine, eliminationText } from "./ball-ui.js";
 
 export const phases = { ACTIVE:"랭킹", DRAINING:"대결 마무리 중", LOBBY:"시작 대기", QUIZ:"문제 시간", FORGE:"강화 시간", LOCKED:"출전 준비", BATTLE:"자동 대결", RESULTS:"수업 결과" };
-export const modes = { ranking:"랭킹 도전", combined:"토너먼트 + 전원 럼블", tournament:"토너먼트", rumble:"전원 럼블" };
+export const modes = { ranking:"랭킹 도전 · 1:1", tournament:"토너먼트 · 1:1" };
 export const esc = value => String(value ?? "").replace(/[&<>"']/g, x => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[x]);
 const disabled = value => value ? " disabled" : "";
 export const button = (action, label, style = "", off = false, value = "") =>
@@ -42,7 +42,7 @@ function settings(s) {
   const numeric = (key, label, min, max) => '<label>' + label + '<input type="number" name="' + key + '" value="' + esc(cfg[key]) + '" min="' + min + '" max="' + max + '" required></label>';
   return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings"><label>경기 방식<select name="mode">' +
     Object.entries(modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
-    '</select></label>'+numeric("sessionMinutes","랭킹 수업 (분)",5,30)+'<details class="sf-advanced"><summary>고급 설정 · 공 구성과 공동 단계</summary><label>수업 공 구성<select name="packId">'+PACK_LIST.map(p=>'<option value="'+p.id+'"'+(p.id===cfg.packId?' selected':'')+'>'+p.name+'</option>').join('')+'</select></label><div class="sf-fields">' + numeric("questionCount","일회 퀴즈 문항 수",1,20) + numeric("quizSeconds","퀴즈 시간 (초)",1,600) + numeric("forgeSeconds","강화 시간 (초)",1,600) +
+    '</select></label>'+numeric("sessionMinutes","자유시간 (분)",5,30)+'<details class="sf-advanced"><summary>고급 설정 · 공 구성</summary><label>수업 공 구성<select name="packId">'+PACK_LIST.map(p=>'<option value="'+p.id+'"'+(p.id===cfg.packId?' selected':'')+'>'+p.name+'</option>').join('')+'</select></label><div class="sf-fields">' + '<p>문제 60초 → 강화 30초 → 대결</p>' +
     '</div></details><button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
     '<div class="sf-rule"></div><h4>문제은행</h4><p class="sf-note">' + esc(bank.filename || "기본 문제은행") + ' · 정상 ' + Number(bank.count || 0) + '문항 · 오류 ' + (bank.errors?.length || 0) + '건</p>' +
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
@@ -65,12 +65,12 @@ export function lobby(s) {
   qr.searchParams.set("url", url.toString());
   const flow='<div class="class-flow"><span><i data-icon="book"></i><b>문제</b></span>→<span><i data-icon="hammer"></i><b>강화</b></span>→<span><i data-icon="swords"></i><b>자동 대결</b></span></div>';
   if (!s.teacher) return title("", me.waiting ? "다음 판을 기다리고 있어요" : escPlainName(s) + "님, 반가워요") +
-    '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 출발해요.</p>'+button('lobbyDemo','어떻게 대결하나요?')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
+    '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 출발해요.</p>'+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
   return title("", "우리 반 준비 중", "입장을 확인하고 시작해 주세요.") +
     '<div class="sf-grid"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code">' +
     esc(String(room.code).slice(0,3)) + ' ' + esc(String(room.code).slice(3)) + '</strong><p>학생 기기에서 QR을 스캔하거나 참가 코드를 입력하세요.</p>' +
-    button("copy","참가 링크 복사","","", url.toString()) +button('lobbyDemo','짧은 대결 시연')+ '</div><img alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="160" height="160"></section>' +
-    roster(s,true) + '</div>' + '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3><p>'+esc(room.settings.mode==='ranking'?room.settings.sessionMinutes+'분':room.settings.questionCount+'문항')+' · '+esc(room.bank?.filename||'기본 문제은행')+'</p><details><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>';
+    button("copy","참가 링크 복사","","", url.toString()) + '</div><img alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="160" height="160"></section>' +
+    roster(s,true) + '</div>' + '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3><p>'+esc('문제 60초 · 강화 30초'+(room.settings.mode==='ranking'?' · 자유시간 '+room.settings.sessionMinutes+'분':''))+' · '+esc(room.bank?.filename||'기본 문제은행')+' · '+Number(room.bank?.count||0)+'문항</p><details><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>';
 }
 
 function escPlainName(s) { return s.room.players.find(p => p.id === s.me.id)?.name || s.identity?.name || "학생"; }
@@ -112,7 +112,7 @@ export function locked(s) {
   const own = bracket.find(m => m.ids.includes(s.me.id));
   const opponent = own?.ids.find(id => id !== s.me.id);
   const pairing = own ? own.bye ? "1라운드 부전승" : who(s.room,opponent) + "님과 1라운드 대결"
-    : active.length === 1 ? "단독 출전" : "전원 럼블 · " + active.length + "명 동시 출전";
+    : active.length === 1 ? "단독 출전" : "토너먼트 · " + active.length + "명 동시 출전";
   const draw = !s.teacher ? '<section class="sf-panel sf-opponent"><h3>' + esc(pairing) + '</h3></section>'
     : bracket.length ? '<section class="sf-panel sf-draw"><h3>첫 라운드 대진</h3><ul>' +
       bracket.map(m => '<li><b>' + esc(m.ids.map(id => who(s.room,id)).join(" vs ")) + '</b>' + (m.bye ? ' · 부전승' : '') + '</li>').join('') +
@@ -140,9 +140,9 @@ export function results(s) {
         (p.id === me.id ? ' · 나' : '') + '</td><td>' + Math.round(p.damage || 0) + '</td><td>' + (p.kills || 0) + '</td>' + (kind === 'rumble' ? '<td>' + esc(eliminationText(p,room)) + '</td>' : '') + '</tr>').join('') + '</tbody></table></div></section>';
   };
   return title("RESULTS", "경기 결과") + (!s.teacher && !me.waiting ? '<section class="sf-panel sf-personal"><h3>' + esc(escPlainName(s)) + '님의 기록</h3><div class="sf-metrics">' +
-    small("출전 공", 'Lv.' + publicLevel(me.level) + ' ' + ballOf(me).name) + small("최고 레벨",'Lv.' + publicLevel(me.best)) + small("퀴즈 정답",me.correct + ' / ' + room.settings.questionCount) + '</div>' +
-    (scores.rumble?.find(p=>p.id===me.id) ? '<p class="sf-personal-verdict">럼블 ' + scores.rumble.find(p=>p.id===me.id).rank + '위 · ' + esc(eliminationText(scores.rumble.find(p=>p.id===me.id),room)) + '</p>' : '') + '</section>' : '') +
-    '<div class="sf-result-grid">' + table("tournament","토너먼트") + (s.teacher ? table("rumble","전원 럼블") : '') + '</div>' +
+    small("출전 공", 'Lv.' + publicLevel(me.level) + ' ' + ballOf(me).name) + small("최고 레벨",'Lv.' + publicLevel(me.best)) + small("퀴즈 정답",(me.initialCorrect??me.correct) + ' / ' + (me.initialQuestionCount??room.bank?.count??40)) + '</div>' +
+    '</section>' : '') +
+    '<div class="sf-result-grid">' + table("tournament","토너먼트") + '</div>' +
     (s.teacher ? '<details class="sf-panel sf-learning"><summary>학습·강화 기록</summary><div class="sf-table-wrap"><table><thead><tr><th>참가자</th><th>응답</th><th>정답</th><th>출전 공</th></tr></thead><tbody>' +
     room.players.filter(p=>!p.waiting).map(p=>'<tr><td>' + esc(p.name) + '</td><td>' + (p.answered || 0) + '</td><td>' + (p.correct || 0) + '</td><td>Lv.' + publicLevel(p.level) + ' ' + esc(ballOf(p).name) + '</td></tr>').join('') + '</tbody></table></div></details>' : '');
 }

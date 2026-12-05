@@ -10,7 +10,7 @@ const textCache=new Map();
 function fit(c,text,width){const key=c.font+'/'+width+'/'+text;if(textCache.has(key))return textCache.get(key);let shown=String(text);if(c.measureText(shown).width>width){while(shown.length&&c.measureText(shown+'…').width>width)shown=shown.slice(0,-1);shown+='…';}if(textCache.size>600)textCache.clear();textCache.set(key,shown);return shown;}
 function label(c,text,x,y,width){c.fillText(fit(c,text,width),x,y);}
 export function drawCombatHud(c,f,w,h,now,trail,selected){
-  const duel=f.mode!=='rumble'&&f.balls.length===2,small=w<540,pad=small?9:14,gap=duel?(small?16:64):0;
+  const duel=f.mode!=='rumble'&&f.balls.length===2,small=w<540,pad=small?9:14,gap=duel?(small?32:64):0;
   c.fillStyle='#101c28';c.fillRect(0,0,w,h);c.fillStyle='#263c4b';c.fillRect(0,h-2,w,2);c.textBaseline='top';
   const focus=f.balls.find(b=>b.id===selected)||f.balls.find(b=>b.alive)||f.balls[0],list=duel?f.balls:[focus];
   list.forEach((b,i)=>{
@@ -33,7 +33,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected){
     if(auxiliary){c.fillStyle='#c1cbd0';c.font=`${small?9:10}px "Segoe UI","Malgun Gothic",sans-serif`;label(c,auxiliary,x,y+barH+62,width);}
   });
   const remaining=Math.max(0,Math.ceil(((f.limitTicks??2400)-f.tick)/60)),seconds=String(remaining).padStart(2,'0');
-  if(duel&&!small){c.textAlign='center';c.fillStyle='#e4ebec';c.font='700 19px Consolas,monospace';c.fillText(f.done?'끝':seconds,w/2,46);c.font='9px "Segoe UI",sans-serif';c.fillStyle='#8298a6';c.fillText('남은 초',w/2,71);}
-  else if(duel){c.textAlign='center';c.font='700 9px Consolas,monospace';c.fillStyle='#d7e4e9';c.fillText(f.done?'끝':seconds,w/2,11);}
+  if(duel&&!small){c.textAlign='center';c.fillStyle=f.burning?'#ffba77':'#e4ebec';c.font=`800 ${f.burning?25:21}px Consolas,monospace`;c.fillText(f.done?'끝':seconds,w/2,44);c.font='9px "Segoe UI",sans-serif';c.fillStyle=f.burning?'#ffba77':'#8298a6';c.fillText('남은 초',w/2,73);}
+  else if(duel){c.textAlign='center';c.font='800 13px Consolas,monospace';c.fillStyle=f.burning?'#ffba77':'#d7e4e9';c.fillText(f.done?'끝':seconds,w/2,9);}
   else{c.textAlign='right';c.fillStyle='#e7f3ff';c.font=`700 ${small?11:15}px "Segoe UI",sans-serif`;c.fillText(`생존 ${f.balls.filter(b=>b.alive).length}/${f.balls.length}`,w-pad,13);c.font='11px Consolas,monospace';c.fillText(f.done?'END':seconds+'s',w-pad,38);c.font='10px "Segoe UI",sans-serif';c.fillStyle='#9fb4c3';c.fillText('공 선택',w-pad,62);}
 }

@@ -1,5 +1,7 @@
-export const PROTOCOL_VERSION = 5;
-export const DEFAULTS = Object.freeze({ mode: 'ranking', sessionMinutes:15, packId:'all', questionCount: 20, quizSeconds: 120, forgeSeconds: 120 });
+export const PROTOCOL_VERSION = 6;
+export const PREPARATION = Object.freeze({quizMs:60000,forgeMs:30000});
+export const CLASSROOM_MODES = Object.freeze(['ranking','tournament']);
+export const DEFAULTS = Object.freeze({ mode: 'ranking', sessionMinutes:15, packId:'all', questionCount: 40, quizSeconds: 60, forgeSeconds: 30 });
 export const MAX_STUDENTS = 30;
 export const MAX_PAYLOAD = 128 * 1024;
 export const EMOJI = Object.freeze(['🔥', '👏', '⚡', '💫']);

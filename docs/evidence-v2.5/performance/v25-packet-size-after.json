@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-05T03:17:19.009Z",
+  "scope": "Actual post-change Room.state and battlePacket, same assigned legal fixtures and byte methodology as v25-packet-size-audit.json; no sockets, no stepping, no CPU/latency claim.",
+  "source": {
+    "rankingSha256": "53d3abd6d3b58c692fef36811fc7a3afc4e123e9dad923054605d577c6b9d822"
+  },
+  "cases": {
+    "initial-core-idle": {
+      "state": {
+        "teacher": 14896,
+        "students": {
+          "mean": 8993.966666666667,
+          "min": 8963,
+          "max": 9016,
+          "total": 269819
+        },
+        "total": 284715
+      },
+      "battle": {
+        "teacher": 370,
+        "students": {
+          "mean": 370,
+          "min": 370,
+          "max": 370,
+          "total": 11100
+        },
+        "total": 11470
+      },
+      "beforeChange": {
+        "teacher": 14896,
+        "students": {
+          "min": 12208,
+          "mean": 12238.966666666667,
+          "max": 12263,
+          "sum": 367169
+        },
+        "total": 382065
+      },
+      "initialBuildFieldMean": 333,
+      "savedStateBytes": 97350,
+      "savedStatePercent": 25.479957598837895,
+      "relativeV24StatePercent": 11.736634106330634
+    },
+    "initial-core-15-duels": {
+      "state": {
+        "teacher": 23242,
+        "students": {
+          "mean": 13286.166666666666,
+          "min": 13026,
+          "max": 13372,
+          "total": 398585
+        },
+        "total": 421827
+      },
+      "battle": {
+        "teacher": 5557,
+        "students": {
+          "mean": 3609.2,
+          "min": 3380,
+          "max": 3673,
+          "total": 108276
+        },
+        "total": 113833
+      },
+      "beforeChange": {
+        "teacher": 23245,
+        "students": {
+          "min": 16269,
+          "mean": 16530.5,
+          "max": 16617,
+          "sum": 495915
+        },
+        "total": 519160
+      },
+      "initialBuildFieldMean": 333,
+      "savedStateBytes": 97333,
+      "savedStatePercent": 18.748170120964634,
+      "relativeV24StatePercent": 8.061851074785388
+    },
+    "initial-high-idle": {
+      "state": {
+        "teacher": 14925,
+        "students": {
+          "mean": 9012.066666666668,
+          "min": 8963,
+          "max": 9050,
+          "total": 270362
+        },
+        "total": 285287
+      },
+      "battle": {
+        "teacher": 370,
+        "students": {
+          "mean": 370,
+          "min": 370,
+          "max": 370,
+          "total": 11100
+        },
+        "total": 11470
+      },
+      "beforeChange": {
+        "teacher": 14925,
+        "students": {
+          "min": 12226,
+          "mean": 12289.1,
+          "max": 12336,
+          "sum": 368673
+        },
+        "total": 383598
+      },
+      "initialBuildFieldMean": 365.1,
+      "savedStateBytes": 98311,
+      "savedStatePercent": 25.628652912684633,
+      "relativeV24StatePercent": 11.961115973140668
+    },
+    "initial-high-15-duels": {
+      "state": {
+        "teacher": 23276,
+        "students": {
+          "mean": 13303.133333333333,
+          "min": 13018,
+          "max": 13404,
+          "total": 399094
+        },
+        "total": 422370
+      },
+      "battle": {
+        "teacher": 5562,
+        "students": {
+          "mean": 3608.0666666666666,
+          "min": 3372,
+          "max": 3671,
+          "total": 108242
+        },
+        "total": 113804
+      },
+      "beforeChange": {
+        "teacher": 23272,
+        "students": {
+          "min": 16286,
+          "mean": 16581.633333333335,
+          "max": 16689,
+          "sum": 497449
+        },
+        "total": 520721
+      },
+      "initialBuildFieldMean": 365.1,
+      "savedStateBytes": 98351,
+      "savedStatePercent": 18.88746564859109,
+      "relativeV24StatePercent": 8.194025339283062
+    }
+  },
+  "originalServerSnapshotsPreserved": true,
+  "sourceAfter": "53d3abd6d3b58c692fef36811fc7a3afc4e123e9dad923054605d577c6b9d822"
+}

@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-12-05T03:13:39.620Z",
+  "scope": "Hypothetical output-only DTO transform on real v2.5 Room.state packets; no runtime/source edits, no sockets, no simulation stepping, no ACK limit changes.",
+  "keys": [
+    "slotId",
+    "instanceId",
+    "level",
+    "ballId",
+    "classId",
+    "path",
+    "element",
+    "traitId",
+    "hiddenClass"
+  ],
+  "cases": {
+    "initial-core-idle": {
+      "baseline": {
+        "teacher": 14895,
+        "students": {
+          "mean": 12237.966666666667,
+          "min": 12207,
+          "max": 12262,
+          "total": 367139
+        },
+        "total": 382034,
+        "initialBuildFieldMean": 1175
+      },
+      "variants": {
+        "teacherOnlyStandings": {
+          "teacher": 14895,
+          "students": {
+            "mean": 9834.966666666667,
+            "min": 9804,
+            "max": 9859,
+            "total": 295049
+          },
+          "total": 309944,
+          "initialBuildFieldMean": 1175,
+          "savedBytes": 72090,
+          "savedPercent": 18.87004821560385,
+          "relativeV24Percent": 21.637775745754674
+        },
+        "compactBuilds": {
+          "teacher": 14895,
+          "students": {
+            "mean": 11395.966666666667,
+            "min": 11365,
+            "max": 11420,
+            "total": 341879
+          },
+          "total": 356774,
+          "initialBuildFieldMean": 333,
+          "savedBytes": 25260,
+          "savedPercent": 6.611976944460441,
+          "relativeV24Percent": 40.016247463786605
+        },
+        "both": {
+          "teacher": 14895,
+          "students": {
+            "mean": 8992.966666666667,
+            "min": 8962,
+            "max": 9017,
+            "total": 269789
+          },
+          "total": 284684,
+          "initialBuildFieldMean": 333,
+          "savedBytes": 97350,
+          "savedPercent": 25.48202516006429,
+          "relativeV24Percent": 11.724468131031474
+        }
+      }
+    },
+    "initial-core-15-duels": {
+      "baseline": {
+        "teacher": 23241,
+        "students": {
+          "mean": 16529.166666666668,
+          "min": 16265,
+          "max": 16619,
+          "total": 495875
+        },
+        "total": 519116,
+        "initialBuildFieldMean": 1175
+      },
+      "variants": {
+        "teacherOnlyStandings": {
+          "teacher": 23241,
+          "students": {
+            "mean": 14126.166666666666,
+            "min": 13862,
+            "max": 14216,
+            "total": 423785
+          },
+          "total": 447026,
+          "initialBuildFieldMean": 1175,
+          "savedBytes": 72090,
+          "savedPercent": 13.887069556707942,
+          "relativeV24Percent": 14.51722397702615
+        },
+        "compactBuilds": {
+          "teacher": 23241,
+          "students": {
+            "mean": 15687.166666666666,
+            "min": 15423,
+            "max": 15777,
+            "total": 470615
+          },
+          "total": 493856,
+          "initialBuildFieldMean": 333,
+          "savedBytes": 25260,
+          "savedPercent": 4.8659644472526375,
+          "relativeV24Percent": 26.513934680305475
+        },
+        "both": {
+          "teacher": 23241,
+          "students": {
+            "mean": 13284.166666666666,
+            "min": 13020,
+            "max": 13374,
+            "total": 398525
+          },
+          "total": 421766,
+          "initialBuildFieldMean": 333,
+          "savedBytes": 97350,
+          "savedPercent": 18.75303400396058,
+          "relativeV24Percent": 8.046224353604515
+        }
+      }
+    },
+    "initial-high-idle": {
+      "baseline": {
+        "teacher": 14925,
+        "students": {
+          "mean": 12289.1,
+          "min": 12226,
+          "max": 12336,
+          "total": 368673
+        },
+        "total": 383598,
+        "initialBuildFieldMean": 1209.1333333333334
+      },
+      "variants": {
+        "teacherOnlyStandings": {
+          "teacher": 14925,
+          "students": {
+            "mean": 9856.1,
+            "min": 9793,
+            "max": 9903,
+            "total": 295683
+          },
+          "total": 310608,
+          "initialBuildFieldMean": 1209.1333333333334,
+          "savedBytes": 72990,
+          "savedPercent": 19.027732157101966,
+          "relativeV24Percent": 21.898363087646032
+        },
+        "compactBuilds": {
+          "teacher": 14925,
+          "students": {
+            "mean": 11445.066666666668,
+            "min": 11396,
+            "max": 11483,
+            "total": 343352
+          },
+          "total": 358277,
+          "initialBuildFieldMean": 365.1,
+          "savedBytes": 25321,
+          "savedPercent": 6.600920755582667,
+          "relativeV24Percent": 40.60610104038711
+        },
+        "both": {
+          "teacher": 14925,
+          "students": {
+            "mean": 9012.066666666668,
+            "min": 8963,
+            "max": 9050,
+            "total": 270362
+          },
+          "total": 285287,
+          "initialBuildFieldMean": 365.1,
+          "savedBytes": 98311,
+          "savedPercent": 25.628652912684633,
+          "relativeV24Percent": 11.961115973140668
+        }
+      }
+    },
+    "initial-high-15-duels": {
+      "baseline": {
+        "teacher": 23267,
+        "students": {
+          "mean": 16579.433333333334,
+          "min": 16282,
+          "max": 16689,
+          "total": 497383
+        },
+        "total": 520650,
+        "initialBuildFieldMean": 1209.1333333333334
+      },
+      "variants": {
+        "teacherOnlyStandings": {
+          "teacher": 23267,
+          "students": {
+            "mean": 14146.433333333332,
+            "min": 13849,
+            "max": 14256,
+            "total": 424393
+          },
+          "total": 447660,
+          "initialBuildFieldMean": 1209.1333333333334,
+          "savedBytes": 72990,
+          "savedPercent": 14.019014693171997,
+          "relativeV24Percent": 14.672295341486041
+        },
+        "compactBuilds": {
+          "teacher": 23267,
+          "students": {
+            "mean": 15735.4,
+            "min": 15452,
+            "max": 15836,
+            "total": 472062
+          },
+          "total": 495329,
+          "initialBuildFieldMean": 365.1,
+          "savedBytes": 25321,
+          "savedPercent": 4.863343897051762,
+          "relativeV24Percent": 26.88315547335687
+        },
+        "both": {
+          "teacher": 23267,
+          "students": {
+            "mean": 13302.4,
+            "min": 13019,
+            "max": 13403,
+            "total": 399072
+          },
+          "total": 422339,
+          "initialBuildFieldMean": 365.1,
+          "savedBytes": 98311,
+          "savedPercent": 18.88235859022376,
+          "relativeV24Percent": 8.186084399383176
+        }
+      }
+    }
+  },
+  "contract": [
+    "Server immutable initialBuilds and initialStandings remain untouched.",
+    "Student initialStandings omitted; teacher retains full initial standings.",
+    "Every student retains own initial scalar result and two position-preserving compact initial builds.",
+    "Current inventories, question privacy, battle events, original replay and full server frozen builds unchanged."
+  ],
+  "serverSnapshotsUnchanged": true
+}

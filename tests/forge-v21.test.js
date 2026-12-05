@@ -35,9 +35,9 @@ test('final hidden profile precedes one trait choice; compatible traits survive 
   chooseBall(b,`hidden-9-${b.hiddenClass}`);assert.equal(b.traitId,trait);assert.equal(b.pendingTrait,false);
   resetBuild(b);assert.equal(b.traitId,null);assert.equal(b.traitPreference,trait);assert.equal(b.awakeningRolled,true);
 });
-test('three slots share one atomic wallet and preserve hidden ledgers across destructive changes',()=>{
+test('two slots share one atomic wallet and preserve hidden ledgers across destructive changes',()=>{
   const inv=createInventory('test');fundInventory(inv);fundInventory(inv);assert.equal(inv.tickets,10);
-  createBall(inv,1);createBall(inv,2);assert.equal(inv.tickets,10);
+  createBall(inv,1);assert.throws(()=>createBall(inv,2));assert.equal(inv.tickets,10);
   inv.tickets=1;
   mutateBall(inv,0,b=>enhance(b,()=>0,()=>.5));
   const before=structuredClone(inv);assert.throws(()=>mutateBall(inv,1,b=>enhance(b,()=>0,()=>.5)));assert.deepEqual(inv,before);

@@ -183,6 +183,7 @@ function mechanismTrace(id,enabled){
   if(id==='basic'){primeEvolutionDemo(a,b);pose(a.balls[1],b.x+24,b.y);}
   if(id==='magnet'){pose(b,70,100);pose(a.balls[1],70+b.cl.range*1.1,100);for(const q of a.balls)q.cl.speed=0;b.next=1;}
   if(id==='berserk'){pose(b,100,100);pose(a.balls[1],125,100);for(const q of a.balls)q.cl.speed=0;b.rageUntil=90;b.next=9999;}
+  if(id==='portal'){pose(a.balls[1],265,108);a.demo.setup.push('반경17의 실제 벽 반동 뒤 고정 출구 절단이 닿도록 표적x265 배치');}
   if(!enabled){b.evolution.ready=false;b.evolution.value=0;b.evolution.recoveryUntil=99999;}
   const trace=[];let lastSeq=0;
   while(!a.done){stepArena(a);trace.push({balls:a.balls.map(p=>[p.x,p.y,p.hp,p.r,p.cl.mass,p.dashUntil,p.state.gapUntil,p.state.guardUntil,p.slowUntil]),weapons:arenaSnapshot(a).objects.filter(o=>o.id.startsWith(b.id+'/w')).map(o=>[o.x,o.y,o.r,o.angle]),objects:a.objects.filter(o=>o.owner===b).map(o=>[o.kind,o.x,o.y,o.r,o.vx,o.vy,o.expires,o.x2,o.y2,o.hp,o.pullScale,o.coreScale,o.fireIntervalScale,o.returnSpeedScale,o.forceScale,o.webPulse]),events:a.events.filter(e=>e.seq>lastSeq&&e.sourceId===b.id&&['hit','heal','block','skill'].includes(e.type)).map(e=>[e.type,e.kind,e.damage,e.healing,e.blocked,e.impulse,e.r,e.halfAngle,e.endX,e.endY])});lastSeq=a.seq;}

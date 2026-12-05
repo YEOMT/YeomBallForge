@@ -1,0 +1,59 @@
+/* v2.5: the existing artwork and typography stay; activity colors describe actions. */
+.ranking-app,.practice-app{--quiz:#2563eb;--forge:#b45309;--rank:#b91c1c;padding-bottom:env(safe-area-inset-bottom,0)}
+.rank-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;border:0;background:none;overflow:visible}
+.rank-tabs .sf-button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:54px;font-size:17px;border:2px solid var(--activity);background:#121a22;color:#f1f5f9;border-radius:10px;box-shadow:none}
+.rank-tabs .sf-button.sf-selected{background:var(--activity);color:#fff;border-color:var(--activity);box-shadow:inset 0 1px #ffffff28}
+.rank-tab-quiz{--activity:var(--quiz)}.rank-tab-forge{--activity:var(--forge)}.rank-tab-live,.rank-tab-battle{--activity:var(--rank)}.rank-tab-roster{--activity:#52667b}
+.rank-tabs .sf-button:disabled{opacity:.48}.rank-tabs .sf-button:focus-visible{outline:3px solid #f8fafc;outline-offset:3px}
+.rank-tabs:has(.rank-tab-roster){grid-template-columns:repeat(2,minmax(0,1fr))}
+.ranking-app[data-activity="quiz"] .sf-quiz{border-top:4px solid var(--quiz)}
+.ranking-app[data-activity="forge"] .sf-workbench{border-top:4px solid var(--forge)}
+.ranking-app[data-activity="live"] .rank-live{border-top:4px solid var(--rank)}
+.rank-layout:has(>.rank-inventory[hidden]){grid-template-columns:minmax(0,1fr) 250px}
+.rank-layout:has(>.rank-standings[hidden]){grid-template-columns:230px minmax(0,1fr)}
+.rank-layout:has(>.rank-inventory[hidden]):has(>.rank-standings[hidden]){grid-template-columns:minmax(0,1fr)}
+.rank-layout:has(.rank-preparation)>.rank-inventory{display:none}.rank-layout:has(.rank-preparation){grid-template-columns:minmax(0,1fr)}
+.rank-layout .rank-main{min-width:0}.rank-main>.sf-quiz{max-width:900px;margin-inline:auto}
+.rank-layout .sf-forge-core{grid-template-columns:130px minmax(0,1fr)}.rank-layout .sf-forge-core canvas{width:130px;height:130px}
+.rank-slots,.rank-battle-picks{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-slots{gap:8px}.rank-slot{min-width:0;padding:10px}.rank-slot>button{flex-direction:column;justify-content:center;text-align:center;min-height:100px}.rank-slot strong{overflow-wrap:anywhere}.rank-slot.selected{border-color:#e49550;box-shadow:inset 0 3px #e49550}.slot-menu summary{min-height:44px;padding:12px 0;cursor:pointer}.slot-menu button{display:block;width:100%;min-height:44px;margin:5px 0;font-size:12px;padding:8px 4px}
+.rank-layout.rank-forging{grid-template-columns:250px minmax(0,1fr) 225px}.rank-layout.rank-forging:has(>.rank-standings[hidden]){grid-template-columns:250px minmax(0,1fr)}
+.rank-layout.rank-forging>.rank-inventory{grid-column:1;grid-row:1}.rank-layout.rank-forging>.rank-main{grid-column:2;grid-row:1}.rank-layout.rank-forging>.rank-standings{grid-column:3;grid-row:1}
+.rank-layout .sf-forge-core{min-height:150px;align-content:center}.rank-layout .sf-forge-core h3{font-size:23px;line-height:1.4}.rank-layout .sf-forge-core canvas{grid-row:1/5}.rank-layout .sf-forge-core .sf-actions:empty{display:none}
+.rank-entry>[data-action="queue"],.rank-entry>[data-action="growthBattle"]{background:#b91c1c;border-color:#df3434;color:#fff;min-height:56px;font-size:18px}
+.ball-choice-grid>.ball-card{min-width:0}.ball-card.is-selected{border-color:#e49550;box-shadow:inset 0 0 0 1px #e49550}.ball-card-compact .ball-card-top{gap:12px}.ball-card-compact .ball-pick{margin-top:12px}.sf-hidden>.ball-portrait{width:100px;height:100px}.sf-hidden{text-align:center}.sf-hidden .sf-actions{justify-content:center}
+.sf-forge-result{padding:18px;gap:8px}.sf-forge-result h3{font-size:25px}.sf-forge-result.sf-success{animation-duration:.4s}.sf-forge-result.sf-milestone-success,.sf-forge-result.sf-master-success{animation-duration:.75s}
+.rank-preparation{text-align:center}.rank-preparation h2{font-size:clamp(22px,3vw,34px);margin-block:14px}.rank-preparation time{display:block;font:800 clamp(56px,8vw,100px)/1.25 Consolas,monospace;font-variant-numeric:tabular-nums;color:#f8fafc}.rank-prep-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;text-align:left;padding:0;gap:10px;margin:22px 0}.rank-prep-roster li{min-width:0;display:grid;gap:8px;background:#111923;border:1px solid #334155;border-radius:8px;padding:14px}.rank-prep-roster span{font-size:13px;color:#cbd5e1}.rank-seed-notice{margin-top:8px;padding:8px 12px;border-left:3px solid #e8bc72;background:#2e261d;color:#f4d9a8;font-size:14px}
+.practice-slot-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.practice-slot-bar .sf-panel{min-width:0;padding:14px}.practice-slot-bar .ball-card{border:0;padding:8px 0;background:none}.practice-slot-bar .sf-actions{flex-wrap:wrap}.practice-slot-bar .sf-actions button{min-height:44px}.practice-app .rank-tabs{margin-bottom:16px}.practice-app .rank-tabs button{flex:1}.practice-app .sf-quiz{border-top:4px solid var(--quiz)}
+@media(max-width:1200px){.rank-layout.rank-forging{grid-template-columns:230px minmax(0,1fr)}.rank-layout:has(>.rank-inventory[hidden]){grid-template-columns:minmax(0,1fr)}.rank-standings{grid-column:1/-1}.rank-layout.rank-forging>.rank-standings{grid-column:1/-1}.rank-layout.rank-forging:has(>.rank-standings[hidden]){grid-template-columns:230px minmax(0,1fr)}}
+@media(max-width:760px){.rank-tabs{position:sticky;top:0;z-index:8;background:#101716;padding-block:8px;gap:7px}.rank-tabs .sf-button{min-height:50px;padding:8px;font-size:15px}.rank-tabs .sf-button svg{width:18px;height:18px}.rank-layout,.rank-layout.rank-forging,.rank-layout:has(>.rank-standings[hidden]),.rank-layout.rank-forging:has(>.rank-standings[hidden]){grid-template-columns:minmax(0,1fr)}.rank-layout.rank-forging>.rank-inventory{grid-row:1}.rank-layout.rank-forging>.rank-main{grid-row:2}.rank-slots{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.rank-slot>button{flex-direction:row;min-height:60px;text-align:left}.rank-slot>button .ball-portrait-small{width:38px;height:38px}.rank-wallet strong{font-size:21px}.rank-overview{flex-direction:row;align-items:center;gap:10px;margin-bottom:10px}.rank-overview h2{font-size:21px}.rank-wallet{white-space:normal;text-align:right}.rank-wallet span{font-size:12px}.rank-prep-roster{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-layout .ball-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ball-choice-grid .ball-card-top{display:grid;justify-items:center;text-align:center;gap:8px}.ball-choice-grid .ball-card-top .ball-portrait{width:64px;height:64px}.ball-choice-grid .ball-card{padding:12px 8px}.ball-choice-grid .ball-card strong{font-size:14px}.ball-choice-grid .ball-tag{font-size:11px}.ball-choice-grid .ball-pick{font-size:12px}.sf-enhance-options{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-enhance-option .sf-button{min-height:58px;font-size:13px}.practice-slot-bar{gap:8px}.practice-slot-bar .sf-panel{padding:10px}.practice-slot-bar .sf-actions{display:grid}.practice-slot-bar .sf-actions button{font-size:12px}.rank-preparation time{font-size:64px}}
+@media(max-height:480px) and (orientation:landscape){.rank-tabs{position:static}.sf-wrap:has(.ranking-app){padding-top:14px}.rank-overview{margin-bottom:10px}.rank-preparation time{font-size:54px}.rank-prep-roster{grid-template-columns:repeat(3,minmax(0,1fr))}.rank-canvas{max-height:80dvh}.sf-forge-result{padding:12px}.rank-tabs .sf-button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.sf-forge-result{animation:none!important}}
+@media(max-width:1200px){.rank-layout.rank-forging>.rank-standings{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px){.rank-layout.rank-forging>.rank-inventory{grid-column:1;grid-row:1}.rank-layout.rank-forging>.rank-main{grid-column:1;grid-row:2}.rank-layout .sf-forge-core{min-height:140px;grid-template-columns:100px minmax(0,1fr)}.rank-layout .sf-forge-core canvas{width:100px;height:100px}.rank-layout .sf-forge-core h3{font-size:20px}.rank-mobile-board{bottom:max(12px,env(safe-area-inset-bottom,0px))}.rank-overview{min-height:64px}}
+.rank-layout:has(.rank-preparation):has(>.rank-standings[hidden]){grid-template-columns:minmax(0,1fr)}.rank-layout:has(.rank-preparation)>.rank-main{grid-column:1/-1;grid-row:1}
+@media(max-width:1200px){.rank-layout>.rank-standings{grid-column:1/-1;grid-row:2;position:static}.rank-layout:has(>.rank-inventory[hidden])>.rank-main{grid-column:1;grid-row:1}}
+/* The HP HUD needs its own height; a plain 4:3 canvas shrinks the mobile arena. */
+@media(max-width:760px) and (orientation:portrait){.sf-stages:not(:fullscreen) .sf-arena>canvas{height:calc(75vw + 116px);aspect-ratio:auto;max-height:none}}
+.sf-arena[data-duel="true"]>footer{display:none}
+/* Keep the 30-second forge's price/risk/actions above the phone fold. The
+   selected inventory card already supplies its portrait, name and level. */
+@media(max-width:760px){
+ .rank-forging .rank-inventory .sf-section-heading{display:none}
+ .rank-forging .rank-inventory>.sf-panel{padding:8px}
+ .rank-forging .rank-slots{margin-top:0;gap:6px}
+ .rank-forging .rank-slot{padding:6px}
+ .rank-forging .rank-slot>button{padding:0;min-height:44px;gap:6px}
+ .rank-forging .rank-slot>button .ball-portrait-small{width:32px;height:32px}
+ .rank-forging .rank-slot>small{font-size:10px;line-height:12px}
+ .rank-forging .slot-menu summary{padding:12px 0;min-height:44px;font-size:12px}
+ .rank-forging .sf-forge-core{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;min-height:0;padding:8px 12px;gap:8px}
+ .rank-forging .sf-forge-core canvas,.rank-forging .sf-forge-core h3{display:none}
+ .rank-forging .sf-forge-core:not(:has(.sf-domain-unlocked)):not(:has(.sf-trait-badge)):not(:has(.sf-actions:not(:empty))){display:none}
+ .rank-forging .sf-forge-core .sf-actions{margin:0;gap:0}
+ .rank-forging .sf-forge-core .sf-actions button{min-height:44px;padding:8px 12px}
+ .rank-forging .sf-forge-core .sf-trait-badge{margin:0;font-size:12px}
+ .rank-forging .sf-workbench .sf-enhance-options{margin-top:14px}
+ .rank-forging .sf-workbench .sf-column-actions:empty{display:none}
+}
+.ranking-app:not([data-activity="live"])>.rank-mobile-board{display:none}
+.rank-initial-record{border-top:1px solid #465444;margin-top:16px;padding-top:14px}.rank-initial-record h4{font-size:14px;color:#e8d3a4;margin-bottom:10px}.rank-initial-record p,.rank-initial-record li{font-size:12px;line-height:1.7}.rank-initial-record ul{margin:10px 0;padding-left:18px}

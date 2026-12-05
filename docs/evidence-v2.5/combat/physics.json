@@ -1,0 +1,319 @@
+{
+  "kind": "prepared-real-contact",
+  "seed": 25017,
+  "naturalFrequencyClaim": false,
+  "rows": [
+    {
+      "variant": "v2.4",
+      "wall": false,
+      "initial": {
+        "sourceBallId": "earth-6-mace",
+        "targetBallId": "common-6-cannon",
+        "radius": 15,
+        "atk": 17,
+        "hp": 275.48,
+        "baseSpeed": 0,
+        "mass": 1
+      },
+      "primary": {
+        "tick": 1,
+        "root": "arena:mace:1:mace",
+        "impulse": 262.3,
+        "damage": 20.1,
+        "nx": 1,
+        "ny": 0
+      },
+      "positions": [
+        {
+          "ms": 100,
+          "x": 148.45030873082328,
+          "y": 109,
+          "displacement": 23.45030873082328,
+          "speed": 198.98416642677705
+        },
+        {
+          "ms": 200,
+          "x": 166.24001568947156,
+          "y": 109,
+          "displacement": 41.24001568947156,
+          "speed": 150.95195763842665
+        },
+        {
+          "ms": 350,
+          "x": 185.2074303762179,
+          "y": 109,
+          "displacement": 60.2074303762179,
+          "speed": 99.73993798421147
+        }
+      ],
+      "wallHits": [],
+      "effectiveDamage": 20.06
+    },
+    {
+      "variant": "v2.5 heavyScale1 isolated control",
+      "wall": false,
+      "initial": {
+        "sourceBallId": "earth-6-mace",
+        "targetBallId": "common-6-cannon",
+        "radius": 17,
+        "atk": 17,
+        "hp": 275.48,
+        "baseSpeed": 0,
+        "mass": 1
+      },
+      "primary": {
+        "tick": 1,
+        "root": "arena:mace:1:mace",
+        "impulse": 262.3,
+        "damage": 25.1,
+        "nx": 1,
+        "ny": 0
+      },
+      "positions": [
+        {
+          "ms": 100,
+          "x": 148.45030873082328,
+          "y": 109,
+          "displacement": 23.45030873082328,
+          "speed": 198.98416642677705
+        },
+        {
+          "ms": 200,
+          "x": 166.24001568947156,
+          "y": 109,
+          "displacement": 41.24001568947156,
+          "speed": 150.95195763842665
+        },
+        {
+          "ms": 350,
+          "x": 185.2074303762179,
+          "y": 109,
+          "displacement": 60.2074303762179,
+          "speed": 99.73993798421147
+        }
+      ],
+      "wallHits": [],
+      "effectiveDamage": 25.075
+    },
+    {
+      "variant": "v2.5 default",
+      "wall": false,
+      "initial": {
+        "sourceBallId": "earth-6-mace",
+        "targetBallId": "common-6-cannon",
+        "radius": 17,
+        "atk": 17,
+        "hp": 275.48,
+        "baseSpeed": 0,
+        "mass": 1
+      },
+      "primary": {
+        "tick": 1,
+        "root": "arena:mace:1:mace",
+        "impulse": 309.514,
+        "damage": 25.1,
+        "nx": 1,
+        "ny": 0
+      },
+      "positions": [
+        {
+          "ms": 100,
+          "x": 152.6713643023715,
+          "y": 109,
+          "displacement": 27.6713643023715,
+          "speed": 234.80131638359694
+        },
+        {
+          "ms": 200,
+          "x": 173.66321851357648,
+          "y": 109,
+          "displacement": 48.66321851357648,
+          "speed": 178.12331001334348
+        },
+        {
+          "ms": 350,
+          "x": 196.04476784393717,
+          "y": 109,
+          "displacement": 71.04476784393717,
+          "speed": 117.69312682136955
+        }
+      ],
+      "wallHits": [],
+      "effectiveDamage": 25.075
+    },
+    {
+      "variant": "v2.4",
+      "wall": true,
+      "initial": {
+        "sourceBallId": "earth-6-mace",
+        "targetBallId": "common-6-cannon",
+        "radius": 15,
+        "atk": 17,
+        "hp": 275.48,
+        "baseSpeed": 0,
+        "mass": 1
+      },
+      "primary": {
+        "tick": 1,
+        "root": "arena:mace:1:mace",
+        "impulse": 262.3,
+        "damage": 20.1,
+        "nx": 1,
+        "ny": 0
+      },
+      "positions": [
+        {
+          "ms": 100,
+          "x": 275,
+          "y": 109,
+          "displacement": 20,
+          "speed": 99.49208321338853
+        },
+        {
+          "ms": 200,
+          "x": 266.1051465206759,
+          "y": 109,
+          "displacement": 11.105146520675873,
+          "speed": 75.47597881921332
+        },
+        {
+          "ms": 350,
+          "x": 256.6214391773027,
+          "y": 109,
+          "displacement": 1.6214391773027046,
+          "speed": 49.86996899210573
+        }
+      ],
+      "wallHits": [
+        {
+          "tick": 7,
+          "root": "arena:mace:1:mace",
+          "source": "mace",
+          "damage": 5.4,
+          "x": 290,
+          "y": 109,
+          "nx": 1,
+          "ny": 0,
+          "wallContact": true
+        }
+      ],
+      "effectiveDamage": 25.5
+    },
+    {
+      "variant": "v2.5 heavyScale1 isolated control",
+      "wall": true,
+      "initial": {
+        "sourceBallId": "earth-6-mace",
+        "targetBallId": "common-6-cannon",
+        "radius": 17,
+        "atk": 17,
+        "hp": 275.48,
+        "baseSpeed": 0,
+        "mass": 1
+      },
+      "primary": {
+        "tick": 1,
+        "root": "arena:mace:1:mace",
+        "impulse": 262.3,
+        "damage": 25.1,
+        "nx": 1,
+        "ny": 0
+      },
+      "positions": [
+        {
+          "ms": 100,
+          "x": 271.2636634692253,
+          "y": 109,
+          "displacement": 16.26366346922532,
+          "speed": 99.49208321338853
+        },
+        {
+          "ms": 200,
+          "x": 262.3688099899012,
+          "y": 109,
+          "displacement": 7.3688099899011945,
+          "speed": 75.47597881921332
+        },
+        {
+          "ms": 350,
+          "x": 252.885102646528,
+          "y": 109,
+          "displacement": 2.114897353472003,
+          "speed": 49.86996899210573
+        }
+      ],
+      "wallHits": [
+        {
+          "tick": 6,
+          "root": "arena:mace:1:mace",
+          "source": "mace",
+          "damage": 7.6,
+          "x": 290,
+          "y": 109,
+          "nx": 1,
+          "ny": 0,
+          "wallContact": true
+        }
+      ],
+      "effectiveDamage": 32.691
+    },
+    {
+      "variant": "v2.5 default",
+      "wall": true,
+      "initial": {
+        "sourceBallId": "earth-6-mace",
+        "targetBallId": "common-6-cannon",
+        "radius": 17,
+        "atk": 17,
+        "hp": 275.48,
+        "baseSpeed": 0,
+        "mass": 1
+      },
+      "primary": {
+        "tick": 1,
+        "root": "arena:mace:1:mace",
+        "impulse": 309.514,
+        "damage": 25.1,
+        "nx": 1,
+        "ny": 0
+      },
+      "positions": [
+        {
+          "ms": 100,
+          "x": 268.8057018399538,
+          "y": 109,
+          "displacement": 13.805701839953826,
+          "speed": 117.40065819179847
+        },
+        {
+          "ms": 200,
+          "x": 258.30977473435127,
+          "y": 109,
+          "displacement": 3.309774734351265,
+          "speed": 89.06165500667174
+        },
+        {
+          "ms": 350,
+          "x": 247.1190000691709,
+          "y": 109,
+          "displacement": 7.880999930829091,
+          "speed": 58.84656341068477
+        }
+      ],
+      "wallHits": [
+        {
+          "tick": 5,
+          "root": "arena:mace:1:mace",
+          "source": "mace",
+          "damage": 7.6,
+          "x": 290,
+          "y": 109,
+          "nx": 1,
+          "ny": 0,
+          "wallContact": true
+        }
+      ],
+      "effectiveDamage": 32.691
+    }
+  ]
+}

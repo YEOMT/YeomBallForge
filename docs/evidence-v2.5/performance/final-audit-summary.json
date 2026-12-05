@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-12-05T04:26:53.907Z",
+  "functional": "PASS",
+  "performance": "REFERENCE_TARGETS_NOT_MET",
+  "sources": {
+    "baseline": [
+      "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+    ],
+    "current": [
+      "29b8252f3a80f37604458827d1d0720a5a57bcc722607f2e9d54f441ee30f3a2"
+    ]
+  },
+  "pairedRuns": 6,
+  "pairedCurrentSettlements": 45,
+  "pairedCurrentDraws": 0,
+  "soak": {
+    "status": "PASS",
+    "preparationMs": 90121.82,
+    "activeMeasuredWallMs": 902107.3864000001,
+    "activeMeasuredLogicalMs": 899923,
+    "configuredActiveMs": 900000,
+    "observedFromActiveMs": 988403.2065999999,
+    "completedDuringWindow": 372,
+    "completedIncludingDrainAndRematch": 387,
+    "perRunSettlements": [
+      {
+        "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+        "observed": 386,
+        "completed": 386,
+        "missing": 0,
+        "void": 0,
+        "invalid": 0,
+        "unexpectedOutcome": 0
+      },
+      {
+        "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+        "observed": 1,
+        "completed": 1,
+        "missing": 0,
+        "void": 0,
+        "invalid": 0,
+        "unexpectedOutcome": 0
+      }
+    ],
+    "sequence": {
+      "events": 71207,
+      "missing": 0,
+      "duplicate": 0,
+      "outOfOrder": 0,
+      "tailMismatch": 0
+    },
+    "privacyErrors": 0,
+    "ledgerErrors": 0,
+    "reconnects": 14,
+    "replays": 36,
+    "pauses": 1,
+    "unexpectedDisconnects": 0,
+    "maxSimultaneous": 15,
+    "ack": {
+      "count": 23165,
+      "p50": 83.22090000001481,
+      "p95": 263.7048000000068,
+      "max": 1262.1487000000052
+    },
+    "rawTick": {
+      "count": 84494,
+      "p95": 5.072500000009313,
+      "max": 493.565900000016
+    },
+    "nonemptyTick": {
+      "count": 38905,
+      "p95": 6.14449999993667,
+      "max": 493.565900000016
+    },
+    "eventLoop": {
+      "p95": 44.662783,
+      "max": 497.549311
+    },
+    "frameGap": {
+      "count": 276171,
+      "p95": 229.23670000000857,
+      "max": 1478.7001000000164
+    },
+    "memory": {
+      "heapPeakMiB": 233.2521209716797,
+      "rssPeakMiB": 465.06640625,
+      "sampleIntervalMs": 100
+    },
+    "cpuOneCorePercent": 69.28221733048431,
+    "simulationWork": {
+      "calls": 84494,
+      "zeroArenaStepCalls": 45589,
+      "nonemptyCalls": 38905,
+      "arenaSteps": 794108,
+      "roomSteps": 53960,
+      "sharedProcessCpuMicrosecondsPerArenaTick": 787.0465981957115,
+      "scope": "Includes server/client/audit/idle CPU; not isolated simulator kernel time."
+    },
+    "recordStorage": {
+      "scope": "Serialized source/encoded record/at-most-two decoded frame byte budgets, not actual V8 heap measurements",
+      "maxExpandedSourceBytes": 1798983,
+      "maxEncodedRecordBytes": 935434,
+      "maxWorkingSerializedBytes": 944998,
+      "maxDecodedFrameBytes": 5181
+    },
+    "sampledArchiveBytesMax": 22363214,
+    "sampledRecordsMax": 46,
+    "ledgerRuns": [
+      {
+        "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+        "actors": 30,
+        "initialTickets": 300,
+        "awarded": 15000,
+        "spent": 8674,
+        "expectedTickets": 6626,
+        "walletChecks": 23223,
+        "initialRating": 30000,
+        "expectedRating": 30000,
+        "ratingDelta": 0,
+        "settlementPlayerSides": 772
+      },
+      {
+        "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+        "actors": 30,
+        "initialTickets": 300,
+        "awarded": 0,
+        "spent": 0,
+        "expectedTickets": 300,
+        "walletChecks": 2,
+        "initialRating": 30000,
+        "expectedRating": 30000,
+        "ratingDelta": 0,
+        "settlementPlayerSides": 2
+      }
+    ],
+    "sourceStable": true
+  },
+  "referenceLines": {
+    "note": "Retained v2.4 reference targets, distinct from functional v2.5 scenario pass.",
+    "rawTickP95Ms": 4,
+    "ackP95Ms": 250,
+    "pairedRawTickPass": false,
+    "pairedAckPass": true,
+    "soakRawTickPass": false,
+    "soakAckPass": false
+  },
+  "preservedFailure": {
+    "file": "v25-soak-preflight2.json",
+    "status": "FAIL",
+    "answerAckElapsedMs": 3770.0305999999982,
+    "serverAccepted": true,
+    "source": "fe87af0d76d6e1f549003666580d837abcd596cfca6d4b272cbe090f131ef601"
+  },
+  "notRun": [
+    "AWS or Render deployment",
+    "classroom Wi-Fi or WAN packet loss/latency",
+    "30 independent physical clients",
+    "longer-than-15-minute session soak",
+    "isolated server-only CPU or heap profiling"
+  ]
+}

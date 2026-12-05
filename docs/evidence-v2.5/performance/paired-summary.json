@@ -1,0 +1,1230 @@
+{
+  "generatedAt": "2026-12-05T04:04:54.815Z",
+  "status": "FUNCTIONAL_PASS",
+  "measurementOrder": [
+    "baseline-1",
+    "current-1",
+    "current-2",
+    "baseline-2",
+    "baseline-3",
+    "current-3"
+  ],
+  "sameScene": true,
+  "sameBank": true,
+  "sources": {
+    "baseline": [
+      "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+    ],
+    "current": [
+      "29b8252f3a80f37604458827d1d0720a5a57bcc722607f2e9d54f441ee30f3a2"
+    ]
+  },
+  "referenceLines": {
+    "rawTickP95Ms": 4,
+    "ackP95Ms": 250,
+    "scope": "Retained v2.4 reference targets, not a new v2.5 deployment acceptance or isolated nonempty-tick target."
+  },
+  "groups": {
+    "baseline": {
+      "runs": 3,
+      "metrics": {
+        "rawTickP95Ms": {
+          "min": 4.83,
+          "median": 5.01,
+          "max": 5.36
+        },
+        "nonemptyTickP95Ms": {
+          "min": 6.43,
+          "median": 6.87,
+          "max": 7.08
+        },
+        "rawTickMaxMs": {
+          "min": 11.17,
+          "median": 13.54,
+          "max": 143.42
+        },
+        "ackP95Ms": {
+          "min": 182.97,
+          "median": 197.53,
+          "max": 201.08
+        },
+        "ackMaxMs": {
+          "min": 256.17,
+          "median": 258.31,
+          "max": 305.78
+        },
+        "eventLoopP95Ms": {
+          "min": 29.34,
+          "median": 29.92,
+          "max": 29.93
+        },
+        "frameGapP95Ms": {
+          "min": 237.55,
+          "median": 244.8,
+          "max": 245.76
+        },
+        "rssPeakMiB": {
+          "min": 271.68,
+          "median": 273.69,
+          "max": 287.72
+        },
+        "heapPeakMiB": {
+          "min": 85.95,
+          "median": 91.85,
+          "max": 94.38
+        },
+        "cpuOneCorePercent": {
+          "min": 87.55,
+          "median": 89.97,
+          "max": 90.93
+        },
+        "cpuMicrosecondsPerArenaTick": {
+          "min": 972.78,
+          "median": 1004.57,
+          "max": 1010.61
+        },
+        "zeroArenaStepFraction": {
+          "min": 0.6138767087954604,
+          "median": 0.6175329712955779,
+          "max": 0.6189376443418014
+        },
+        "actualArenaSteps": {
+          "min": 27135,
+          "median": 27225,
+          "max": 27375
+        },
+        "averageActiveDuels": {
+          "min": 15,
+          "median": 15,
+          "max": 15
+        },
+        "studentBytes": {
+          "min": 142190402,
+          "median": 143803979,
+          "max": 146393027
+        }
+      },
+      "reference": {
+        "rawTickPass": false,
+        "ackPass": true
+      },
+      "settlements": 45,
+      "draws": 9
+    },
+    "current": {
+      "runs": 3,
+      "metrics": {
+        "rawTickP95Ms": {
+          "min": 4.29,
+          "median": 4.31,
+          "max": 4.55
+        },
+        "nonemptyTickP95Ms": {
+          "min": 6.61,
+          "median": 6.87,
+          "max": 6.96
+        },
+        "rawTickMaxMs": {
+          "min": 109.11,
+          "median": 116.28,
+          "max": 121.46
+        },
+        "ackP95Ms": {
+          "min": 195.24,
+          "median": 201.87,
+          "max": 206.5
+        },
+        "ackMaxMs": {
+          "min": 250.88,
+          "median": 286.08,
+          "max": 298.76
+        },
+        "eventLoopP95Ms": {
+          "min": 30.69,
+          "median": 31.18,
+          "max": 31.52
+        },
+        "frameGapP95Ms": {
+          "min": 252.3,
+          "median": 261.09,
+          "max": 262.28
+        },
+        "rssPeakMiB": {
+          "min": 265.56,
+          "median": 266.43,
+          "max": 267.11
+        },
+        "heapPeakMiB": {
+          "min": 88.14,
+          "median": 88.32,
+          "max": 90.13
+        },
+        "cpuOneCorePercent": {
+          "min": 94.29,
+          "median": 97.03,
+          "max": 97.41
+        },
+        "cpuMicrosecondsPerArenaTick": {
+          "min": 1055.41,
+          "median": 1086.83,
+          "max": 1090.73
+        },
+        "zeroArenaStepFraction": {
+          "min": 0.7688888888888888,
+          "median": 0.7716342472047787,
+          "max": 0.7732584610714828
+        },
+        "actualArenaSteps": {
+          "min": 27108,
+          "median": 27146,
+          "max": 27157
+        },
+        "averageActiveDuels": {
+          "min": 14.9,
+          "median": 14.9,
+          "max": 14.9
+        },
+        "studentBytes": {
+          "min": 150055254,
+          "median": 150164463,
+          "max": 151538118
+        }
+      },
+      "reference": {
+        "rawTickPass": false,
+        "ackPass": true
+      },
+      "settlements": 45,
+      "draws": 0
+    }
+  },
+  "rows": [
+    {
+      "version": "baseline",
+      "n": 1,
+      "file": "paired-baseline-1.json",
+      "windowMs": 30248.75,
+      "ackCount": 2466,
+      "rawSamples": 3867,
+      "nonemptySamples": 1479,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 2
+        },
+        {
+          "seed": 210127,
+          "tick": 2
+        },
+        {
+          "seed": 210128,
+          "tick": 2
+        },
+        {
+          "seed": 210129,
+          "tick": 2
+        },
+        {
+          "seed": 210130,
+          "tick": 2
+        },
+        {
+          "seed": 210131,
+          "tick": 1
+        },
+        {
+          "seed": 210132,
+          "tick": 1
+        },
+        {
+          "seed": 210133,
+          "tick": 1
+        },
+        {
+          "seed": 210134,
+          "tick": 1
+        },
+        {
+          "seed": 210135,
+          "tick": 1
+        },
+        {
+          "seed": 210136,
+          "tick": 1
+        },
+        {
+          "seed": 210137,
+          "tick": 1
+        },
+        {
+          "seed": 210138,
+          "tick": 1
+        },
+        {
+          "seed": 210139,
+          "tick": 0
+        },
+        {
+          "seed": 210140,
+          "tick": 0
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1817,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1817,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1817,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1817,
+          "done": false
+        },
+        {
+          "seed": 210130,
+          "tick": 1817,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210132,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210134,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1816,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1815,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1815,
+          "done": false
+        }
+      ],
+      "settlements": 15,
+      "draws": 3,
+      "void": 0,
+      "privacy": 0,
+      "rawTickP95Ms": 5.36,
+      "nonemptyTickP95Ms": 7.08,
+      "rawTickMaxMs": 13.54,
+      "ackP95Ms": 197.53,
+      "ackMaxMs": 258.31,
+      "eventLoopP95Ms": 29.93,
+      "frameGapP95Ms": 244.8,
+      "rssPeakMiB": 271.68,
+      "heapPeakMiB": 85.95,
+      "cpuOneCorePercent": 87.55,
+      "cpuMicrosecondsPerArenaTick": 972.78,
+      "zeroArenaStepFraction": 0.6175329712955779,
+      "actualArenaSteps": 27225,
+      "averageActiveDuels": 15,
+      "studentBytes": 143803979
+    },
+    {
+      "version": "baseline",
+      "n": 2,
+      "file": "paired-baseline-2.json",
+      "windowMs": 30567.38,
+      "ackCount": 2461,
+      "rawSamples": 3877,
+      "nonemptySamples": 1497,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 3
+        },
+        {
+          "seed": 210127,
+          "tick": 3
+        },
+        {
+          "seed": 210128,
+          "tick": 3
+        },
+        {
+          "seed": 210129,
+          "tick": 3
+        },
+        {
+          "seed": 210130,
+          "tick": 3
+        },
+        {
+          "seed": 210131,
+          "tick": 2
+        },
+        {
+          "seed": 210132,
+          "tick": 2
+        },
+        {
+          "seed": 210133,
+          "tick": 2
+        },
+        {
+          "seed": 210134,
+          "tick": 2
+        },
+        {
+          "seed": 210135,
+          "tick": 2
+        },
+        {
+          "seed": 210136,
+          "tick": 1
+        },
+        {
+          "seed": 210137,
+          "tick": 1
+        },
+        {
+          "seed": 210138,
+          "tick": 1
+        },
+        {
+          "seed": 210139,
+          "tick": 1
+        },
+        {
+          "seed": 210140,
+          "tick": 1
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1828,
+          "done": true
+        },
+        {
+          "seed": 210130,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210132,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210134,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1826,
+          "done": false
+        }
+      ],
+      "settlements": 15,
+      "draws": 3,
+      "void": 0,
+      "privacy": 0,
+      "rawTickP95Ms": 5.01,
+      "nonemptyTickP95Ms": 6.87,
+      "rawTickMaxMs": 143.42,
+      "ackP95Ms": 182.97,
+      "ackMaxMs": 256.17,
+      "eventLoopP95Ms": 29.34,
+      "frameGapP95Ms": 237.55,
+      "rssPeakMiB": 287.72,
+      "heapPeakMiB": 94.38,
+      "cpuOneCorePercent": 89.97,
+      "cpuMicrosecondsPerArenaTick": 1004.57,
+      "zeroArenaStepFraction": 0.6138767087954604,
+      "actualArenaSteps": 27375,
+      "averageActiveDuels": 15,
+      "studentBytes": 142190402
+    },
+    {
+      "version": "baseline",
+      "n": 3,
+      "file": "paired-baseline-3.json",
+      "windowMs": 30157.36,
+      "ackCount": 2477,
+      "rawSamples": 3897,
+      "nonemptySamples": 1485,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 2
+        },
+        {
+          "seed": 210127,
+          "tick": 2
+        },
+        {
+          "seed": 210128,
+          "tick": 2
+        },
+        {
+          "seed": 210129,
+          "tick": 2
+        },
+        {
+          "seed": 210130,
+          "tick": 2
+        },
+        {
+          "seed": 210131,
+          "tick": 1
+        },
+        {
+          "seed": 210132,
+          "tick": 1
+        },
+        {
+          "seed": 210133,
+          "tick": 1
+        },
+        {
+          "seed": 210134,
+          "tick": 1
+        },
+        {
+          "seed": 210135,
+          "tick": 1
+        },
+        {
+          "seed": 210136,
+          "tick": 1
+        },
+        {
+          "seed": 210137,
+          "tick": 0
+        },
+        {
+          "seed": 210138,
+          "tick": 0
+        },
+        {
+          "seed": 210139,
+          "tick": 0
+        },
+        {
+          "seed": 210140,
+          "tick": 0
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210130,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210132,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210134,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1809,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1809,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1809,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1809,
+          "done": false
+        }
+      ],
+      "settlements": 15,
+      "draws": 3,
+      "void": 0,
+      "privacy": 0,
+      "rawTickP95Ms": 4.83,
+      "nonemptyTickP95Ms": 6.43,
+      "rawTickMaxMs": 11.17,
+      "ackP95Ms": 201.08,
+      "ackMaxMs": 305.78,
+      "eventLoopP95Ms": 29.92,
+      "frameGapP95Ms": 245.76,
+      "rssPeakMiB": 273.69,
+      "heapPeakMiB": 91.85,
+      "cpuOneCorePercent": 90.93,
+      "cpuMicrosecondsPerArenaTick": 1010.61,
+      "zeroArenaStepFraction": 0.6189376443418014,
+      "actualArenaSteps": 27135,
+      "averageActiveDuels": 15,
+      "studentBytes": 146393027
+    },
+    {
+      "version": "current",
+      "n": 1,
+      "file": "paired-current-1.json",
+      "windowMs": 30419.98,
+      "ackCount": 2562,
+      "rawSamples": 6525,
+      "nonemptySamples": 1508,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 4
+        },
+        {
+          "seed": 210127,
+          "tick": 4
+        },
+        {
+          "seed": 210128,
+          "tick": 3
+        },
+        {
+          "seed": 210129,
+          "tick": 3
+        },
+        {
+          "seed": 210130,
+          "tick": 3
+        },
+        {
+          "seed": 210131,
+          "tick": 3
+        },
+        {
+          "seed": 210132,
+          "tick": 3
+        },
+        {
+          "seed": 210133,
+          "tick": 3
+        },
+        {
+          "seed": 210134,
+          "tick": 2
+        },
+        {
+          "seed": 210135,
+          "tick": 2
+        },
+        {
+          "seed": 210136,
+          "tick": 2
+        },
+        {
+          "seed": 210137,
+          "tick": 2
+        },
+        {
+          "seed": 210138,
+          "tick": 2
+        },
+        {
+          "seed": 210139,
+          "tick": 2
+        },
+        {
+          "seed": 210140,
+          "tick": 1
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210130,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1743,
+          "done": true
+        },
+        {
+          "seed": 210132,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1708,
+          "done": true
+        },
+        {
+          "seed": 210134,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1825,
+          "done": false
+        }
+      ],
+      "settlements": 15,
+      "draws": 0,
+      "void": 0,
+      "privacy": 0,
+      "rawTickP95Ms": 4.55,
+      "nonemptyTickP95Ms": 6.96,
+      "rawTickMaxMs": 116.28,
+      "ackP95Ms": 201.87,
+      "ackMaxMs": 286.08,
+      "eventLoopP95Ms": 31.18,
+      "frameGapP95Ms": 261.09,
+      "rssPeakMiB": 265.56,
+      "heapPeakMiB": 88.32,
+      "cpuOneCorePercent": 97.03,
+      "cpuMicrosecondsPerArenaTick": 1086.83,
+      "zeroArenaStepFraction": 0.7688888888888888,
+      "actualArenaSteps": 27157,
+      "averageActiveDuels": 14.9,
+      "studentBytes": 150055254
+    },
+    {
+      "version": "current",
+      "n": 2,
+      "file": "paired-current-2.json",
+      "windowMs": 30396.28,
+      "ackCount": 2596,
+      "rawSamples": 6589,
+      "nonemptySamples": 1494,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 3
+        },
+        {
+          "seed": 210127,
+          "tick": 3
+        },
+        {
+          "seed": 210128,
+          "tick": 3
+        },
+        {
+          "seed": 210129,
+          "tick": 3
+        },
+        {
+          "seed": 210130,
+          "tick": 3
+        },
+        {
+          "seed": 210131,
+          "tick": 2
+        },
+        {
+          "seed": 210132,
+          "tick": 2
+        },
+        {
+          "seed": 210133,
+          "tick": 2
+        },
+        {
+          "seed": 210134,
+          "tick": 1
+        },
+        {
+          "seed": 210135,
+          "tick": 1
+        },
+        {
+          "seed": 210136,
+          "tick": 1
+        },
+        {
+          "seed": 210137,
+          "tick": 1
+        },
+        {
+          "seed": 210138,
+          "tick": 0
+        },
+        {
+          "seed": 210139,
+          "tick": 0
+        },
+        {
+          "seed": 210140,
+          "tick": 0
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210130,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1743,
+          "done": true
+        },
+        {
+          "seed": 210132,
+          "tick": 1825,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1708,
+          "done": true
+        },
+        {
+          "seed": 210134,
+          "tick": 1824,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1824,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1824,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1824,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1823,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1823,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1823,
+          "done": false
+        }
+      ],
+      "settlements": 15,
+      "draws": 0,
+      "void": 0,
+      "privacy": 0,
+      "rawTickP95Ms": 4.31,
+      "nonemptyTickP95Ms": 6.61,
+      "rawTickMaxMs": 121.46,
+      "ackP95Ms": 195.24,
+      "ackMaxMs": 250.88,
+      "eventLoopP95Ms": 31.52,
+      "frameGapP95Ms": 252.3,
+      "rssPeakMiB": 267.11,
+      "heapPeakMiB": 88.14,
+      "cpuOneCorePercent": 97.41,
+      "cpuMicrosecondsPerArenaTick": 1090.73,
+      "zeroArenaStepFraction": 0.7732584610714828,
+      "actualArenaSteps": 27146,
+      "averageActiveDuels": 14.9,
+      "studentBytes": 150164463
+    },
+    {
+      "version": "current",
+      "n": 3,
+      "file": "paired-current-3.json",
+      "windowMs": 30342.65,
+      "ackCount": 2565,
+      "rawSamples": 6529,
+      "nonemptySamples": 1491,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 3
+        },
+        {
+          "seed": 210127,
+          "tick": 3
+        },
+        {
+          "seed": 210128,
+          "tick": 3
+        },
+        {
+          "seed": 210129,
+          "tick": 2
+        },
+        {
+          "seed": 210130,
+          "tick": 2
+        },
+        {
+          "seed": 210131,
+          "tick": 2
+        },
+        {
+          "seed": 210132,
+          "tick": 1
+        },
+        {
+          "seed": 210133,
+          "tick": 1
+        },
+        {
+          "seed": 210134,
+          "tick": 1
+        },
+        {
+          "seed": 210135,
+          "tick": 1
+        },
+        {
+          "seed": 210136,
+          "tick": 0
+        },
+        {
+          "seed": 210137,
+          "tick": 0
+        },
+        {
+          "seed": 210138,
+          "tick": 0
+        },
+        {
+          "seed": 210139,
+          "tick": 0
+        },
+        {
+          "seed": 210140,
+          "tick": 0
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1823,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1823,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1823,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1822,
+          "done": false
+        },
+        {
+          "seed": 210130,
+          "tick": 1822,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1743,
+          "done": true
+        },
+        {
+          "seed": 210132,
+          "tick": 1821,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1708,
+          "done": true
+        },
+        {
+          "seed": 210134,
+          "tick": 1821,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1821,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1820,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1820,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1820,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1820,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1820,
+          "done": false
+        }
+      ],
+      "settlements": 15,
+      "draws": 0,
+      "void": 0,
+      "privacy": 0,
+      "rawTickP95Ms": 4.29,
+      "nonemptyTickP95Ms": 6.87,
+      "rawTickMaxMs": 109.11,
+      "ackP95Ms": 206.5,
+      "ackMaxMs": 298.76,
+      "eventLoopP95Ms": 30.69,
+      "frameGapP95Ms": 262.28,
+      "rssPeakMiB": 266.43,
+      "heapPeakMiB": 90.13,
+      "cpuOneCorePercent": 94.29,
+      "cpuMicrosecondsPerArenaTick": 1055.41,
+      "zeroArenaStepFraction": 0.7716342472047787,
+      "actualArenaSteps": 27108,
+      "averageActiveDuels": 14.9,
+      "studentBytes": 151538118
+    }
+  ],
+  "changePercent": {
+    "rawTickP95Ms": -13.972055888223556,
+    "nonemptyTickP95Ms": 0,
+    "rawTickMaxMs": 758.7887740029541,
+    "ackP95Ms": 2.1971346124639357,
+    "ackMaxMs": 10.750648445666044,
+    "eventLoopP95Ms": 4.211229946524053,
+    "frameGapP95Ms": 6.65441176470587,
+    "rssPeakMiB": -2.652636194234348,
+    "heapPeakMiB": -3.843222645617861,
+    "cpuOneCorePercent": 7.847060131154837,
+    "cpuMicrosecondsPerArenaTick": 8.188578197636787,
+    "zeroArenaStepFraction": 24.95433977976882,
+    "actualArenaSteps": -0.29017447199265467,
+    "averageActiveDuels": -0.6666666666666599,
+    "studentBytes": 4.423023649436009
+  },
+  "caveats": [
+    "Medians are medians of three run-level P95 values, not pooled request P95.",
+    "v2.5 raw tick samples contain additional zero-arena-step clock checks; lower raw P95 is not proof of faster physics.",
+    "Exact arena tick deltas, starting tick skew and workload completion differences are reported.",
+    "CPU is the shared server/client/audit process; CPU per arena tick includes wire, forging and idle work.",
+    "Same scenes/seeds/bank, but not an identical request trace: quiz shuffles, forge draws and result delays change traffic.",
+    "No AWS, classroom Wi-Fi or independent physical clients."
+  ]
+}

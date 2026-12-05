@@ -53,7 +53,7 @@ test('enemy damage alone cannot grant an unpaid contract or release; paid expire
 
 test('bubble foreign territory clips only added reach and retains the ordinary smaller pop',()=>{
  for(const ordinaryReach of [true,false]){const a=createHeroFinisherFixture('bubble_crafter'),[b,q]=a.balls,o=a.objects.find(o=>o.owner===b);prepareSignatureFixture(a,q,{whole:false});
-  const border=(a.domain.bounds.left+a.domain.bounds.right)/2;Object.assign(o,{x:border-20,y:100,vx:0,vy:0});Object.assign(q,{x:border+(ordinaryReach?10:36),px:border+(ordinaryReach?10:36),y:100,py:100,vx:0,vy:0,kx:0,ky:0});
+  const border=(a.domain.bounds.left+a.domain.bounds.right)/2;Object.assign(o,{x:border-20,y:100,vx:0,vy:0});Object.assign(q,{x:border+(ordinaryReach?10:39),px:border+(ordinaryReach?10:39),y:100,py:100,vx:0,vy:0,kx:0,ky:0});
   const es=step(a,20),hits=es.filter(e=>e.type==='hit'&&e.kind==='hero-bubble'&&e.targetId===q.id&&e.damage>0);assert.equal(hits.length,ordinaryReach?1:0);
   if(ordinaryReach){assert.equal(hits[0].domainId,undefined);assert.equal(hits[0].awakeningId,undefined);}
   const ledger=a.heroBudgets.get(b.awakeningState.root);assert.equal(ledger.used.get(q.id)??0,0);

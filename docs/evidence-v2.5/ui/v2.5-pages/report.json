@@ -1,0 +1,48 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "scope": "Built static distribution mounted under /YeomBallForge/ on localhost. No AWS/public WSS success is inferred.",
+  "checks": [
+    {
+      "name": "subpath practice and shared English bank",
+      "status": "PASS"
+    },
+    {
+      "name": "subpath natural 1:1 sandbox renders real frame",
+      "status": "PASS"
+    },
+    {
+      "name": "unconfigured WSS does not pretend to join",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "pages-practice-390x844.png",
+    "pages-duel-390x844.png"
+  ],
+  "errors": [],
+  "status": "PASS",
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "sourceStable": true
+}

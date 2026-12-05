@@ -1,0 +1,886 @@
+{
+  "kind": "legal-unprimed-natural-motion",
+  "fingerprints": {
+    "baseline": "f1b4b1312c84fa4f6677ce6170d997e0334e2a04168a5b81f020713d83e38d3d",
+    "current": "4c57f59552db8259870d0b6a6419717ae067197d251fcd96c843416c43aa49f1"
+  },
+  "selection": "14 disclosed subjects versus six disclosed opponents, seeds401/402, same legal Lv15 forms; directional tuning sample, not a full-grid balance pass",
+  "cohorts": [
+    {
+      "name": "v2.4 default",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.4",
+      "seeds": [
+        401,
+        402
+      ],
+      "level": 14,
+      "rows": [
+        {
+          "profile": "mace",
+          "n": 10,
+          "wins": 7,
+          "attackKO": 8,
+          "ownHits": 161,
+          "ownUniqueDamage": 101.7,
+          "seconds": 29.7
+        },
+        {
+          "profile": "blade",
+          "n": 10,
+          "wins": 10,
+          "attackKO": 5,
+          "ownHits": 167,
+          "ownUniqueDamage": 177.8,
+          "seconds": 31
+        },
+        {
+          "profile": "summoner",
+          "n": 12,
+          "wins": 10,
+          "attackKO": 9,
+          "ownHits": 339,
+          "ownUniqueDamage": 174.3,
+          "seconds": 33.9
+        },
+        {
+          "profile": "chain",
+          "n": 12,
+          "wins": 9,
+          "attackKO": 10,
+          "ownHits": 278,
+          "ownUniqueDamage": 124.5,
+          "seconds": 29.1
+        },
+        {
+          "profile": "portal",
+          "n": 12,
+          "wins": 8,
+          "attackKO": 11,
+          "ownHits": 208,
+          "ownUniqueDamage": 164.1,
+          "seconds": 29.4
+        },
+        {
+          "profile": "symbiote",
+          "n": 12,
+          "wins": 11,
+          "attackKO": 3,
+          "ownHits": 151,
+          "ownUniqueDamage": 52.8,
+          "seconds": 37.4
+        },
+        {
+          "profile": "one_punch",
+          "n": 10,
+          "wins": 0,
+          "attackKO": 3,
+          "ownHits": 92,
+          "ownUniqueDamage": 9.1,
+          "seconds": 36.3
+        },
+        {
+          "profile": "balloon_brawler",
+          "n": 10,
+          "wins": 2,
+          "attackKO": 6,
+          "ownHits": 118,
+          "ownUniqueDamage": 50,
+          "seconds": 35.5
+        },
+        {
+          "profile": "flash_draw",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 3,
+          "ownHits": 104,
+          "ownUniqueDamage": 20.6,
+          "seconds": 36.1
+        },
+        {
+          "profile": "tai_chi",
+          "n": 12,
+          "wins": 7,
+          "attackKO": 2,
+          "ownHits": 100,
+          "ownUniqueDamage": 14.4,
+          "seconds": 38.7
+        },
+        {
+          "profile": "sand_regent",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 0,
+          "ownHits": 77,
+          "ownUniqueDamage": 9.6,
+          "seconds": 38.8
+        },
+        {
+          "profile": "infinity_adept",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 2,
+          "ownHits": 85,
+          "ownUniqueDamage": 18.1,
+          "seconds": 36.3
+        },
+        {
+          "profile": "fuse_bomber",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 4,
+          "ownHits": 184,
+          "ownUniqueDamage": 66.6,
+          "seconds": 36.7
+        },
+        {
+          "profile": "beam",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 2,
+          "ownHits": 124,
+          "ownUniqueDamage": 74.6,
+          "seconds": 38.1
+        }
+      ],
+      "matches": 156,
+      "attackKO": 68,
+      "pressureKO": 32,
+      "selfKO": 0,
+      "otherKO": 0,
+      "time": 56,
+      "draw": 6
+    },
+    {
+      "name": "v2.4 pressure removed only",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.4",
+      "combatTuning": {
+        "pressure": false
+      },
+      "seeds": [
+        401,
+        402
+      ],
+      "level": 14,
+      "rows": [
+        {
+          "profile": "mace",
+          "n": 10,
+          "wins": 8,
+          "attackKO": 9,
+          "ownHits": 166,
+          "ownUniqueDamage": 104.3,
+          "seconds": 30.3
+        },
+        {
+          "profile": "blade",
+          "n": 10,
+          "wins": 10,
+          "attackKO": 7,
+          "ownHits": 170,
+          "ownUniqueDamage": 180.7,
+          "seconds": 32.6
+        },
+        {
+          "profile": "summoner",
+          "n": 12,
+          "wins": 10,
+          "attackKO": 8,
+          "ownHits": 348,
+          "ownUniqueDamage": 179.5,
+          "seconds": 35.3
+        },
+        {
+          "profile": "chain",
+          "n": 12,
+          "wins": 9,
+          "attackKO": 12,
+          "ownHits": 283,
+          "ownUniqueDamage": 126.2,
+          "seconds": 29.5
+        },
+        {
+          "profile": "portal",
+          "n": 12,
+          "wins": 8,
+          "attackKO": 12,
+          "ownHits": 213,
+          "ownUniqueDamage": 168.4,
+          "seconds": 30.3
+        },
+        {
+          "profile": "symbiote",
+          "n": 12,
+          "wins": 11,
+          "attackKO": 3,
+          "ownHits": 154,
+          "ownUniqueDamage": 53.4,
+          "seconds": 38
+        },
+        {
+          "profile": "one_punch",
+          "n": 10,
+          "wins": 0,
+          "attackKO": 3,
+          "ownHits": 93,
+          "ownUniqueDamage": 9.1,
+          "seconds": 37
+        },
+        {
+          "profile": "balloon_brawler",
+          "n": 10,
+          "wins": 2,
+          "attackKO": 4,
+          "ownHits": 119,
+          "ownUniqueDamage": 50,
+          "seconds": 36.4
+        },
+        {
+          "profile": "flash_draw",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 4,
+          "ownHits": 104,
+          "ownUniqueDamage": 20.6,
+          "seconds": 36.2
+        },
+        {
+          "profile": "tai_chi",
+          "n": 12,
+          "wins": 7,
+          "attackKO": 1,
+          "ownHits": 102,
+          "ownUniqueDamage": 14.4,
+          "seconds": 39.7
+        },
+        {
+          "profile": "sand_regent",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 1,
+          "ownHits": 78,
+          "ownUniqueDamage": 9.6,
+          "seconds": 39.6
+        },
+        {
+          "profile": "infinity_adept",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 3,
+          "ownHits": 85,
+          "ownUniqueDamage": 18.1,
+          "seconds": 36.6
+        },
+        {
+          "profile": "fuse_bomber",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 3,
+          "ownHits": 189,
+          "ownUniqueDamage": 68.7,
+          "seconds": 37.5
+        },
+        {
+          "profile": "beam",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 4,
+          "ownHits": 127,
+          "ownUniqueDamage": 76.7,
+          "seconds": 38.4
+        }
+      ],
+      "matches": 156,
+      "attackKO": 74,
+      "pressureKO": 0,
+      "selfKO": 0,
+      "otherKO": 0,
+      "time": 82,
+      "draw": 4
+    },
+    {
+      "name": "v2.5 default",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.5",
+      "seeds": [
+        401,
+        402
+      ],
+      "level": 14,
+      "rows": [
+        {
+          "profile": "mace",
+          "n": 10,
+          "wins": 10,
+          "attackKO": 10,
+          "ownHits": 167,
+          "ownUniqueDamage": 134,
+          "seconds": 25.2
+        },
+        {
+          "profile": "blade",
+          "n": 10,
+          "wins": 8,
+          "attackKO": 10,
+          "ownHits": 174,
+          "ownUniqueDamage": 129.8,
+          "seconds": 28.9
+        },
+        {
+          "profile": "summoner",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 11,
+          "ownHits": 351,
+          "ownUniqueDamage": 174.3,
+          "seconds": 28.3
+        },
+        {
+          "profile": "chain",
+          "n": 12,
+          "wins": 9,
+          "attackKO": 12,
+          "ownHits": 274,
+          "ownUniqueDamage": 110.6,
+          "seconds": 24.2
+        },
+        {
+          "profile": "portal",
+          "n": 12,
+          "wins": 10,
+          "attackKO": 12,
+          "ownHits": 222,
+          "ownUniqueDamage": 130,
+          "seconds": 28.1
+        },
+        {
+          "profile": "symbiote",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 8,
+          "ownHits": 201,
+          "ownUniqueDamage": 65.5,
+          "seconds": 34.7
+        },
+        {
+          "profile": "one_punch",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 8,
+          "ownHits": 165,
+          "ownUniqueDamage": 88.1,
+          "seconds": 33.4
+        },
+        {
+          "profile": "balloon_brawler",
+          "n": 10,
+          "wins": 1,
+          "attackKO": 8,
+          "ownHits": 131,
+          "ownUniqueDamage": 85.2,
+          "seconds": 28.3
+        },
+        {
+          "profile": "flash_draw",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 148,
+          "ownUniqueDamage": 72.8,
+          "seconds": 31.5
+        },
+        {
+          "profile": "tai_chi",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 180,
+          "ownUniqueDamage": 37.2,
+          "seconds": 34.6
+        },
+        {
+          "profile": "sand_regent",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 137,
+          "ownUniqueDamage": 22.1,
+          "seconds": 34
+        },
+        {
+          "profile": "infinity_adept",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 6,
+          "ownHits": 134,
+          "ownUniqueDamage": 36.8,
+          "seconds": 33.7
+        },
+        {
+          "profile": "fuse_bomber",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 10,
+          "ownHits": 249,
+          "ownUniqueDamage": 88.9,
+          "seconds": 33.8
+        },
+        {
+          "profile": "beam",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 7,
+          "ownHits": 171,
+          "ownUniqueDamage": 96.2,
+          "seconds": 35.4
+        }
+      ],
+      "matches": 156,
+      "attackKO": 129,
+      "pressureKO": 0,
+      "selfKO": 0,
+      "otherKO": 0,
+      "time": 27,
+      "draw": 0
+    },
+    {
+      "name": "v2.5 burning disabled only",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.5",
+      "combatTuning": {
+        "burning": false
+      },
+      "seeds": [
+        401,
+        402
+      ],
+      "level": 14,
+      "rows": [
+        {
+          "profile": "mace",
+          "n": 10,
+          "wins": 10,
+          "attackKO": 9,
+          "ownHits": 165,
+          "ownUniqueDamage": 133.3,
+          "seconds": 26
+        },
+        {
+          "profile": "blade",
+          "n": 10,
+          "wins": 8,
+          "attackKO": 9,
+          "ownHits": 175,
+          "ownUniqueDamage": 126.7,
+          "seconds": 29.1
+        },
+        {
+          "profile": "summoner",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 11,
+          "ownHits": 356,
+          "ownUniqueDamage": 175.3,
+          "seconds": 28.6
+        },
+        {
+          "profile": "chain",
+          "n": 12,
+          "wins": 9,
+          "attackKO": 12,
+          "ownHits": 274,
+          "ownUniqueDamage": 110.6,
+          "seconds": 24.2
+        },
+        {
+          "profile": "portal",
+          "n": 12,
+          "wins": 10,
+          "attackKO": 11,
+          "ownHits": 222,
+          "ownUniqueDamage": 129.7,
+          "seconds": 28.1
+        },
+        {
+          "profile": "symbiote",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 5,
+          "ownHits": 195,
+          "ownUniqueDamage": 53.6,
+          "seconds": 36.6
+        },
+        {
+          "profile": "one_punch",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 5,
+          "ownHits": 165,
+          "ownUniqueDamage": 94.3,
+          "seconds": 35.3
+        },
+        {
+          "profile": "balloon_brawler",
+          "n": 10,
+          "wins": 1,
+          "attackKO": 8,
+          "ownHits": 135,
+          "ownUniqueDamage": 80.6,
+          "seconds": 28.4
+        },
+        {
+          "profile": "flash_draw",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 152,
+          "ownUniqueDamage": 77.2,
+          "seconds": 31.6
+        },
+        {
+          "profile": "tai_chi",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 4,
+          "ownHits": 175,
+          "ownUniqueDamage": 29.5,
+          "seconds": 36.6
+        },
+        {
+          "profile": "sand_regent",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 6,
+          "ownHits": 140,
+          "ownUniqueDamage": 16.7,
+          "seconds": 36.3
+        },
+        {
+          "profile": "infinity_adept",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 4,
+          "ownHits": 128,
+          "ownUniqueDamage": 26.1,
+          "seconds": 34.5
+        },
+        {
+          "profile": "fuse_bomber",
+          "n": 12,
+          "wins": 4,
+          "attackKO": 7,
+          "ownHits": 261,
+          "ownUniqueDamage": 93.6,
+          "seconds": 35.9
+        },
+        {
+          "profile": "beam",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 6,
+          "ownHits": 176,
+          "ownUniqueDamage": 93.3,
+          "seconds": 36.4
+        }
+      ],
+      "matches": 156,
+      "attackKO": 106,
+      "pressureKO": 0,
+      "selfKO": 1,
+      "otherKO": 0,
+      "time": 49,
+      "draw": 0
+    },
+    {
+      "name": "v2.5 radius15 only",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.5",
+      "combatTuning": {
+        "radius": 15
+      },
+      "seeds": [
+        401,
+        402
+      ],
+      "level": 14,
+      "rows": [
+        {
+          "profile": "mace",
+          "n": 10,
+          "wins": 9,
+          "attackKO": 10,
+          "ownHits": 161,
+          "ownUniqueDamage": 134.6,
+          "seconds": 29.9
+        },
+        {
+          "profile": "blade",
+          "n": 10,
+          "wins": 7,
+          "attackKO": 7,
+          "ownHits": 149,
+          "ownUniqueDamage": 138.8,
+          "seconds": 34.1
+        },
+        {
+          "profile": "summoner",
+          "n": 12,
+          "wins": 11,
+          "attackKO": 11,
+          "ownHits": 350,
+          "ownUniqueDamage": 182.3,
+          "seconds": 30.1
+        },
+        {
+          "profile": "chain",
+          "n": 12,
+          "wins": 10,
+          "attackKO": 12,
+          "ownHits": 275,
+          "ownUniqueDamage": 111.7,
+          "seconds": 24.9
+        },
+        {
+          "profile": "portal",
+          "n": 12,
+          "wins": 11,
+          "attackKO": 12,
+          "ownHits": 218,
+          "ownUniqueDamage": 152.6,
+          "seconds": 26
+        },
+        {
+          "profile": "symbiote",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 7,
+          "ownHits": 178,
+          "ownUniqueDamage": 58.9,
+          "seconds": 36.7
+        },
+        {
+          "profile": "one_punch",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 7,
+          "ownHits": 145,
+          "ownUniqueDamage": 84.8,
+          "seconds": 36.3
+        },
+        {
+          "profile": "balloon_brawler",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 9,
+          "ownHits": 129,
+          "ownUniqueDamage": 90,
+          "seconds": 32.5
+        },
+        {
+          "profile": "flash_draw",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 141,
+          "ownUniqueDamage": 65,
+          "seconds": 32.8
+        },
+        {
+          "profile": "tai_chi",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 7,
+          "ownHits": 164,
+          "ownUniqueDamage": 25.1,
+          "seconds": 36.6
+        },
+        {
+          "profile": "sand_regent",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 6,
+          "ownHits": 121,
+          "ownUniqueDamage": 13.5,
+          "seconds": 38
+        },
+        {
+          "profile": "infinity_adept",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 7,
+          "ownHits": 133,
+          "ownUniqueDamage": 27.7,
+          "seconds": 33.8
+        },
+        {
+          "profile": "fuse_bomber",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 8,
+          "ownHits": 214,
+          "ownUniqueDamage": 80.3,
+          "seconds": 35.8
+        },
+        {
+          "profile": "beam",
+          "n": 12,
+          "wins": 4,
+          "attackKO": 7,
+          "ownHits": 146,
+          "ownUniqueDamage": 85.3,
+          "seconds": 35.3
+        }
+      ],
+      "matches": 156,
+      "attackKO": 119,
+      "pressureKO": 0,
+      "selfKO": 0,
+      "otherKO": 0,
+      "time": 37,
+      "draw": 0
+    },
+    {
+      "name": "v2.5 directScale1 only",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.5",
+      "combatTuning": {
+        "directScale": 1
+      },
+      "seeds": [
+        401,
+        402
+      ],
+      "level": 14,
+      "rows": [
+        {
+          "profile": "mace",
+          "n": 10,
+          "wins": 9,
+          "attackKO": 10,
+          "ownHits": 176,
+          "ownUniqueDamage": 118.9,
+          "seconds": 26.9
+        },
+        {
+          "profile": "blade",
+          "n": 10,
+          "wins": 9,
+          "attackKO": 10,
+          "ownHits": 178,
+          "ownUniqueDamage": 132.6,
+          "seconds": 29.2
+        },
+        {
+          "profile": "summoner",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 11,
+          "ownHits": 351,
+          "ownUniqueDamage": 174.3,
+          "seconds": 28.3
+        },
+        {
+          "profile": "chain",
+          "n": 12,
+          "wins": 9,
+          "attackKO": 12,
+          "ownHits": 277,
+          "ownUniqueDamage": 111.4,
+          "seconds": 24.3
+        },
+        {
+          "profile": "portal",
+          "n": 12,
+          "wins": 10,
+          "attackKO": 12,
+          "ownHits": 224,
+          "ownUniqueDamage": 130,
+          "seconds": 28.3
+        },
+        {
+          "profile": "symbiote",
+          "n": 12,
+          "wins": 12,
+          "attackKO": 8,
+          "ownHits": 201,
+          "ownUniqueDamage": 65.5,
+          "seconds": 34.7
+        },
+        {
+          "profile": "one_punch",
+          "n": 10,
+          "wins": 3,
+          "attackKO": 8,
+          "ownHits": 180,
+          "ownUniqueDamage": 87.6,
+          "seconds": 34.4
+        },
+        {
+          "profile": "balloon_brawler",
+          "n": 10,
+          "wins": 0,
+          "attackKO": 8,
+          "ownHits": 134,
+          "ownUniqueDamage": 71.2,
+          "seconds": 29.3
+        },
+        {
+          "profile": "flash_draw",
+          "n": 12,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 155,
+          "ownUniqueDamage": 63.2,
+          "seconds": 32.7
+        },
+        {
+          "profile": "tai_chi",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 9,
+          "ownHits": 184,
+          "ownUniqueDamage": 32.3,
+          "seconds": 34.9
+        },
+        {
+          "profile": "sand_regent",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 9,
+          "ownHits": 141,
+          "ownUniqueDamage": 18.8,
+          "seconds": 34.8
+        },
+        {
+          "profile": "infinity_adept",
+          "n": 10,
+          "wins": 5,
+          "attackKO": 6,
+          "ownHits": 137,
+          "ownUniqueDamage": 29.4,
+          "seconds": 34.2
+        },
+        {
+          "profile": "fuse_bomber",
+          "n": 12,
+          "wins": 6,
+          "attackKO": 9,
+          "ownHits": 257,
+          "ownUniqueDamage": 84.7,
+          "seconds": 35.1
+        },
+        {
+          "profile": "beam",
+          "n": 12,
+          "wins": 3,
+          "attackKO": 7,
+          "ownHits": 175,
+          "ownUniqueDamage": 77.6,
+          "seconds": 36.3
+        }
+      ],
+      "matches": 156,
+      "attackKO": 128,
+      "pressureKO": 0,
+      "selfKO": 1,
+      "otherKO": 0,
+      "time": 27,
+      "draw": 0
+    }
+  ]
+}

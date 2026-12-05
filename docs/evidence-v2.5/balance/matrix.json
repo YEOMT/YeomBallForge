@@ -1,0 +1,69 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "excluded": [
+      "packages/replay"
+    ],
+    "files": 44,
+    "sha256": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+  },
+  "sourceStable": true,
+  "startedAt": "2026-12-05T03:28:42.074Z",
+  "endedAt": "2026-12-05T03:43:56.028Z",
+  "wallMs": 913954,
+  "results": [
+    {
+      "name": "grid",
+      "n": 46816,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "heldout",
+      "n": 3384,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "levels",
+      "n": 3520,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "domains",
+      "n": 3696,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "gap",
+      "n": 8352,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "extremes",
+      "n": 1200,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "traits",
+      "n": 2976,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    },
+    {
+      "name": "ablation",
+      "n": 1024,
+      "status": "COMPLETE",
+      "source": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+    }
+  ]
+}

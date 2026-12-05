@@ -1,0 +1,923 @@
+{
+  "status": "PASS",
+  "version": "2.4.0",
+  "generatedAt": "2026-12-05T04:02:47.095Z",
+  "combatTuning": {
+    "duelSeconds": 40,
+    "radius": 15,
+    "burningStartSeconds": null,
+    "pressureDamageEnabled": true
+  },
+  "preparation": "Baseline direct ACTIVE, all-peer barrier, then the same paused assigned-duel fixture/resume.",
+  "scope": "One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.",
+  "environment": {
+    "node": "v24.22.3",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.57
+  },
+  "audit": [
+    {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 30157.36,
+      "requestedWindowMs": 30000,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "count": 3897,
+        "p50": 0,
+        "p95": 4.83,
+        "max": 11.17
+      },
+      "ackMs": {
+        "count": 2477,
+        "p50": 93.65,
+        "p95": 201.08,
+        "max": 305.78
+      },
+      "nonemptyTickBatchMs": {
+        "count": 1485,
+        "p50": 2.75,
+        "p95": 6.43,
+        "max": 11.17
+      },
+      "simulationWork": {
+        "calls": 3897,
+        "zeroArenaStepCalls": 2412,
+        "nonemptyCalls": 1485,
+        "arenaSteps": 27135,
+        "roomSteps": 1809,
+        "sharedProcessCpuMicrosecondsPerArenaTick": 1010.61,
+        "scope": "CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time."
+      },
+      "eventLoopMs": {
+        "p95": 29.92,
+        "max": 63.05
+      },
+      "frameGapMs": {
+        "count": 9630,
+        "p95": 245.76,
+        "max": 357.07
+      },
+      "cpuOneCorePercent": 90.93,
+      "heapStartMiB": 22.03,
+      "heapPeakMiB": 91.85,
+      "rssPeakMiB": 273.69,
+      "maxPacketBytes": 26806,
+      "totalFrames": 9688,
+      "totalStates": 5867,
+      "studentBytes": 146393027,
+      "teacherBytes": 4009807,
+      "privacyErrors": 0,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 2
+        },
+        {
+          "seed": 210127,
+          "tick": 2
+        },
+        {
+          "seed": 210128,
+          "tick": 2
+        },
+        {
+          "seed": 210129,
+          "tick": 2
+        },
+        {
+          "seed": 210130,
+          "tick": 2
+        },
+        {
+          "seed": 210131,
+          "tick": 1
+        },
+        {
+          "seed": 210132,
+          "tick": 1
+        },
+        {
+          "seed": 210133,
+          "tick": 1
+        },
+        {
+          "seed": 210134,
+          "tick": 1
+        },
+        {
+          "seed": 210135,
+          "tick": 1
+        },
+        {
+          "seed": 210136,
+          "tick": 1
+        },
+        {
+          "seed": 210137,
+          "tick": 0
+        },
+        {
+          "seed": 210138,
+          "tick": 0
+        },
+        {
+          "seed": 210139,
+          "tick": 0
+        },
+        {
+          "seed": 210140,
+          "tick": 0
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210130,
+          "tick": 1811,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210132,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210134,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1810,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1809,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1809,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1809,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1809,
+          "done": false
+        }
+      ],
+      "simulatedDuelTicks": 27135,
+      "simulatedDuelSeconds": 452.25,
+      "completedDuringWindow": 0,
+      "activeDuelMs": 452356.95,
+      "averageActiveDuels": 15,
+      "measurementScope": "Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.",
+      "replay": {
+        "records": 15,
+        "compressedBytes": 7921468,
+        "frames": 392,
+        "events": 1036,
+        "roundTrip": true,
+        "hashVerified": true
+      },
+      "retiredModesRejected": "Not applicable to preserved v2.4 baseline"
+    }
+  ],
+  "settlements": {
+    "total": 15,
+    "draws": 3,
+    "void": 0,
+    "events": 14521,
+    "missing": 0,
+    "duplicate": 0,
+    "outOfOrder": 0,
+    "tailMismatch": 0,
+    "errors": [],
+    "rows": [
+      {
+        "matchId": "00d9ff44-7694-4335-a95a-caec71e0b660",
+        "seed": 210129,
+        "ticks": 1828,
+        "status": "complete",
+        "winnerId": "ovFHCHftVyy3",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "722987ce91f3c9005daf4a7eef6e539bda35ad8e121e7fe0badc4fa4446806c5",
+        "sequence": {
+          "events": 207,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 207,
+          "arenaSeq": 207
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1289278,
+          "encodedRecordBytes": 707128,
+          "workingSerializedBytes": 716504,
+          "maxDecodedFrameBytes": 4688
+        }
+      },
+      {
+        "matchId": "c5444fe6-2174-493e-860b-1250a5914075",
+        "seed": 210137,
+        "ticks": 1970,
+        "status": "complete",
+        "winnerId": "fwK8iZ1YFD1H",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "6f75d2f7df6060b2797f674cacb269a4e920aec0177bcd432745c883637163bd",
+        "sequence": {
+          "events": 289,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 289,
+          "arenaSeq": 289
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1429759,
+          "encodedRecordBytes": 804147,
+          "workingSerializedBytes": 813499,
+          "maxDecodedFrameBytes": 4676
+        }
+      },
+      {
+        "matchId": "a312ff64-aee9-4c9f-aed3-99fd0653d3c8",
+        "seed": 210132,
+        "ticks": 2245,
+        "status": "complete",
+        "winnerId": null,
+        "draw": true,
+        "reason": "동시 탈락 · 무승부",
+        "finalHash": "00f968f975f9697db7aa5ef14b443aeee00665300dcab9787d271c91b8c634d4",
+        "sequence": {
+          "events": 836,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 836,
+          "arenaSeq": 836
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1847914,
+          "encodedRecordBytes": 1228891,
+          "workingSerializedBytes": 1237107,
+          "maxDecodedFrameBytes": 4108
+        }
+      },
+      {
+        "matchId": "977a7bc1-0be2-4770-8d71-1e6754a6fd2d",
+        "seed": 210136,
+        "ticks": 2268,
+        "status": "complete",
+        "winnerId": "4aUhqBji9Wkk",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "93ae6611712afac140e7ef6bd5cbb2f0b1e517e766488d58acb99518297cabcf",
+        "sequence": {
+          "events": 909,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 909,
+          "arenaSeq": 909
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1916286,
+          "encodedRecordBytes": 1255419,
+          "workingSerializedBytes": 1264235,
+          "maxDecodedFrameBytes": 4408
+        }
+      },
+      {
+        "matchId": "c9362367-73ca-48ab-b3d4-4a14d858f642",
+        "seed": 210139,
+        "ticks": 2281,
+        "status": "complete",
+        "winnerId": null,
+        "draw": true,
+        "reason": "동시 탈락 · 무승부",
+        "finalHash": "21da995cd5e6b06d4c6095cac68d49213f4c937731933f3e44edc34aa405d3dd",
+        "sequence": {
+          "events": 890,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 890,
+          "arenaSeq": 890
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1865908,
+          "encodedRecordBytes": 1254272,
+          "workingSerializedBytes": 1262326,
+          "maxDecodedFrameBytes": 4027
+        }
+      },
+      {
+        "matchId": "ae333fa3-d8cb-4bad-a61e-9e25b82f7a52",
+        "seed": 210126,
+        "ticks": 2341,
+        "status": "complete",
+        "winnerId": "7L_I6G8HBg44",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "ffb6c6fd93e7b6721c690fa98d206173364cce5c46fb73ef4d88e9bde109bb97",
+        "sequence": {
+          "events": 1036,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1036,
+          "arenaSeq": 1036
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1918972,
+          "encodedRecordBytes": 1359439,
+          "workingSerializedBytes": 1367031,
+          "maxDecodedFrameBytes": 3796
+        }
+      },
+      {
+        "matchId": "dfd99827-f60e-456f-a928-8f4f4734e18d",
+        "seed": 210130,
+        "ticks": 2355,
+        "status": "complete",
+        "winnerId": "MQFEF6ww0obw",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "bbc57f406de57e024797e8aa8652a54258a4eb1e41b890fff1ab82dca5d33239",
+        "sequence": {
+          "events": 1092,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1092,
+          "arenaSeq": 1092
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2176346,
+          "encodedRecordBytes": 1456893,
+          "workingSerializedBytes": 1466195,
+          "maxDecodedFrameBytes": 4651
+        }
+      },
+      {
+        "matchId": "67403486-a211-49f4-839d-86e4b77ab7b2",
+        "seed": 210127,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "okjPX5FWJ15E",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "3dfb887c264211b946356bb89edf6259099a22f3828a2cb005bef930b77ce1d0",
+        "sequence": {
+          "events": 1182,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1182,
+          "arenaSeq": 1182
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2465389,
+          "encodedRecordBytes": 1564494,
+          "workingSerializedBytes": 1574636,
+          "maxDecodedFrameBytes": 5071
+        }
+      },
+      {
+        "matchId": "44a3dc4a-22d6-4e55-aed0-1205490d5354",
+        "seed": 210128,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": null,
+        "draw": true,
+        "reason": "제한 시간 판정 · 무승부",
+        "finalHash": "f9567f9c7163bab82aa9e770ec005ada2c10ba7e1f459f9ef44a3a8c4e215ac0",
+        "sequence": {
+          "events": 1112,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1112,
+          "arenaSeq": 1112
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2039232,
+          "encodedRecordBytes": 1358036,
+          "workingSerializedBytes": 1366084,
+          "maxDecodedFrameBytes": 4024
+        }
+      },
+      {
+        "matchId": "e54a4f59-2214-4279-affb-56a87e81ef60",
+        "seed": 210131,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "ATjUE1N4O72u",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "60695895c11fc1fc743c8b11988ddf991ed6039966fad4078eea35ccb4611500",
+        "sequence": {
+          "events": 1146,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1146,
+          "arenaSeq": 1146
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2082626,
+          "encodedRecordBytes": 1442544,
+          "workingSerializedBytes": 1450396,
+          "maxDecodedFrameBytes": 3926
+        }
+      },
+      {
+        "matchId": "9619cbd1-69c9-4d1d-8cb8-c84e80765b43",
+        "seed": 210133,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "xAOGKsbpZot_",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "49ebbda53e8bea030f9ce19f93d11321b4d0b91837b0e94b3ba90e8515e388cc",
+        "sequence": {
+          "events": 1125,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1125,
+          "arenaSeq": 1125
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2068655,
+          "encodedRecordBytes": 1446909,
+          "workingSerializedBytes": 1455291,
+          "maxDecodedFrameBytes": 4191
+        }
+      },
+      {
+        "matchId": "c0db91dc-b37e-44ec-a246-f04899969cb9",
+        "seed": 210134,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "wkM-bfixUUTp",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "27d7a293d5f022cc97e64049b376cb18f7fec82aff22bc654a4d7ab9ad172dc2",
+        "sequence": {
+          "events": 1224,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1224,
+          "arenaSeq": 1224
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2120395,
+          "encodedRecordBytes": 1480810,
+          "workingSerializedBytes": 1489420,
+          "maxDecodedFrameBytes": 4305
+        }
+      },
+      {
+        "matchId": "e8aaa816-4216-49a7-be04-92e54773653c",
+        "seed": 210135,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "0pGbqhjnNgX2",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "940b3f85de533bc49c1dcb36065466902afc97b7eaa18facc9a9e3c4e749be76",
+        "sequence": {
+          "events": 1158,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1158,
+          "arenaSeq": 1158
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2435133,
+          "encodedRecordBytes": 1547658,
+          "workingSerializedBytes": 1557762,
+          "maxDecodedFrameBytes": 5052
+        }
+      },
+      {
+        "matchId": "ee7aa75c-2ce2-4e5a-ae45-ef045d79c998",
+        "seed": 210138,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "5VlYuFoLQOvG",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "10100fa9ce9408c9eb5edf106052749a8e89af3cfd5aa12046af6782dba9025a",
+        "sequence": {
+          "events": 1178,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1178,
+          "arenaSeq": 1178
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2208849,
+          "encodedRecordBytes": 1501527,
+          "workingSerializedBytes": 1511103,
+          "maxDecodedFrameBytes": 4788
+        }
+      },
+      {
+        "matchId": "fd8e2213-c836-401e-ace9-4c255abe797b",
+        "seed": 210140,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "nIbnCp3_hUR7",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "27d48f55a566b8f7729d8e86f17b7f6a78ec3b3f62ccdb26f7926bbd3853571e",
+        "sequence": {
+          "events": 1137,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1137,
+          "arenaSeq": 1137
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2107045,
+          "encodedRecordBytes": 1455064,
+          "workingSerializedBytes": 1463382,
+          "maxDecodedFrameBytes": 4159
+        }
+      }
+    ]
+  },
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 51,
+    "sha256": "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+  },
+  "roster": [
+    "one_punch",
+    "sand_regent",
+    "magnet_lord",
+    "symbiote",
+    "chronarch",
+    "room_surgeon",
+    "fuse_bomber",
+    "turret_engineer",
+    "iceberg_sculptor",
+    "thread_puppet",
+    "photon_disc",
+    "gulper",
+    "scrap_mech",
+    "duel_guard",
+    "cue_master"
+  ],
+  "economyVersion": "forge-economy-2.4.0",
+  "fixtureLevel": 20,
+  "sceneSignature": [
+    {
+      "seed": 210126,
+      "builds": [
+        {
+          "classId": "one_punch",
+          "ballId": "common-1-one_punch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "sand_regent",
+          "ballId": "earth-1-sand_regent",
+          "level": 19,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210127,
+      "builds": [
+        {
+          "classId": "magnet_lord",
+          "ballId": "lightning-1-magnet_lord",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "symbiote",
+          "ballId": "nature-1-symbiote",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210128,
+      "builds": [
+        {
+          "classId": "chronarch",
+          "ballId": "space-1-chronarch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "room_surgeon",
+          "ballId": "space-1-room_surgeon",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210129,
+      "builds": [
+        {
+          "classId": "fuse_bomber",
+          "ballId": "fire-1-fuse_bomber",
+          "level": 19,
+          "traitId": "residual_heat"
+        },
+        {
+          "classId": "turret_engineer",
+          "ballId": "summon-1-turret_engineer",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210130,
+      "builds": [
+        {
+          "classId": "iceberg_sculptor",
+          "ballId": "water-1-iceberg_sculptor",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210131,
+      "builds": [
+        {
+          "classId": "photon_disc",
+          "ballId": "lightning-1-photon_disc",
+          "level": 19,
+          "traitId": "quick_return"
+        },
+        {
+          "classId": "gulper",
+          "ballId": "nature-1-gulper",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210132,
+      "builds": [
+        {
+          "classId": "scrap_mech",
+          "ballId": "earth-1-scrap_mech",
+          "level": 19,
+          "traitId": "long_reach"
+        },
+        {
+          "classId": "duel_guard",
+          "ballId": "blade-1-duel_guard",
+          "level": 19,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210133,
+      "builds": [
+        {
+          "classId": "cue_master",
+          "ballId": "common-1-cue_master",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "one_punch",
+          "ballId": "common-1-one_punch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210134,
+      "builds": [
+        {
+          "classId": "sand_regent",
+          "ballId": "earth-1-sand_regent",
+          "level": 19,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "magnet_lord",
+          "ballId": "lightning-1-magnet_lord",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210135,
+      "builds": [
+        {
+          "classId": "symbiote",
+          "ballId": "nature-1-symbiote",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "chronarch",
+          "ballId": "space-1-chronarch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210136,
+      "builds": [
+        {
+          "classId": "room_surgeon",
+          "ballId": "space-1-room_surgeon",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "fuse_bomber",
+          "ballId": "fire-1-fuse_bomber",
+          "level": 19,
+          "traitId": "residual_heat"
+        }
+      ]
+    },
+    {
+      "seed": 210137,
+      "builds": [
+        {
+          "classId": "turret_engineer",
+          "ballId": "summon-1-turret_engineer",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "iceberg_sculptor",
+          "ballId": "water-1-iceberg_sculptor",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210138,
+      "builds": [
+        {
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "photon_disc",
+          "ballId": "lightning-1-photon_disc",
+          "level": 19,
+          "traitId": "quick_return"
+        }
+      ]
+    },
+    {
+      "seed": 210139,
+      "builds": [
+        {
+          "classId": "gulper",
+          "ballId": "nature-1-gulper",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "scrap_mech",
+          "ballId": "earth-1-scrap_mech",
+          "level": 19,
+          "traitId": "long_reach"
+        }
+      ]
+    },
+    {
+      "seed": 210140,
+      "builds": [
+        {
+          "classId": "duel_guard",
+          "ballId": "blade-1-duel_guard",
+          "level": 19,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "cue_master",
+          "ballId": "common-1-cue_master",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    }
+  ],
+  "bank": {
+    "count": 40,
+    "sha256": "07a90565c3efd3bf37b48c54b09f946fefd3095f438f93eedd1de16be80c764e",
+    "setup": "Same 40-question text uploaded through authenticated LOBBY bank command on both versions."
+  },
+  "executionCondition": "No parallel project CPU tests; OS background activity uncontrolled.",
+  "comparisonWindowAtLeast30Seconds": true,
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 51,
+    "sha256": "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+  },
+  "sourceStable": true
+}

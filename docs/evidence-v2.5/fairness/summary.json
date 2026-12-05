@@ -1,0 +1,3792 @@
+{
+  "generatedAt": "2026-12-05T03:28:52.874Z",
+  "status": "FUNCTIONAL_COMPLETE",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "scope": "Functional deterministic shared-simulator tests during concurrent balance analysis. No CPU/latency/FPS or deployed capacity claim.",
+  "method": {
+    "profiles": [
+      "mace",
+      "blade",
+      "chronarch",
+      "room_surgeon",
+      "summoner",
+      "cannon",
+      "sand_regent",
+      "scrap_mech",
+      "balloon_brawler",
+      "chain",
+      "symbiote",
+      "gulper",
+      "flash_draw"
+    ],
+    "level": 19,
+    "seeds": 100,
+    "seedFormula": "310013 + index*7919",
+    "arrays": "Both participant arrays for every seed; paired observations are correlated, not 200 independent random seeds.",
+    "trait": "The first compatible real trait for each profile, identically selected on both participants.",
+    "idReplay": "Opposite lexicographic aliases only. Same match ID, seed, build array, initial XY/velocity/heading/weapon angle/tie. Identity tokens are mapped before hashing authoritative events and full-tick body/object physical traces.",
+    "mirror": "Separate initial-condition reflection diagnostic only: x/px/vx/kx/heading/weapon angle and exposed spin/hero aim fields plus initial domain side are reflected. Runtime fixed signed rotations, orbit additions, profile offsets and learned paths are not globally parity-transformed. Hash equality or inequality here is NOT proof of full mirror equivalence or unfair bias.",
+    "mirrorSeeds": 10,
+    "wilson": "95% binary Wilson intervals are descriptive. Swapped-array pairs are correlated; intervals must not be presented as independent-seed inference.",
+    "pass": "Functional completion/finite states/no event loss only; equality and fairness targets are separately reported, never hidden by PASS."
+  },
+  "versions": [
+    {
+      "version": "after",
+      "root": "C:\\Users\\jarsc\\OneDrive\\바탕 화면\\코딩게임\\BallForge\\.work\\ballforge-v2.5",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "packages",
+          "package.json",
+          "package-lock.json"
+        ],
+        "excluded": [
+          "packages/replay"
+        ],
+        "files": 44,
+        "sha256": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+      },
+      "sourceAfter": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "packages",
+          "package.json",
+          "package-lock.json"
+        ],
+        "excluded": [
+          "packages/replay"
+        ],
+        "files": 44,
+        "sha256": "f01c3baa629e18bdbd1629caa0f3da2b5dc146ce4abf14fccb92eb51a0f64e93"
+      },
+      "sourceStable": true
+    }
+  ],
+  "summary": [
+    {
+      "version": "after",
+      "profile": "mace",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 94,
+      "rightWins": 106,
+      "leftWinRate": 0.47,
+      "leftDescriptiveWilson95": [
+        0.402047548732656,
+        0.5390831708499798
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 96,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": []
+    },
+    {
+      "version": "after",
+      "profile": "blade",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 90,
+      "rightWins": 110,
+      "leftWinRate": 0.45,
+      "leftDescriptiveWilson95": [
+        0.38264068402248536,
+        0.5192438486152413
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 90,
+      "idOutcomeEqual": 196,
+      "idEventEqual": 198,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 310013,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 310013,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 1161
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 1161
+        },
+        {
+          "seed": 1054399,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1054399,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "chronarch",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 105,
+      "rightWins": 95,
+      "leftWinRate": 0.525,
+      "leftDescriptiveWilson95": [
+        0.4559739601468495,
+        0.5930837735342874
+      ],
+      "identityAWins": 99,
+      "arrayFirstWins": 99,
+      "idOutcomeEqual": 194,
+      "idEventEqual": 196,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 357527,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 729720,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 729720,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "room_surgeon",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 114,
+      "rightWins": 86,
+      "leftWinRate": 0.57,
+      "leftDescriptiveWilson95": [
+        0.5007048776415287,
+        0.636656776665654
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 92,
+      "idOutcomeEqual": 184,
+      "idEventEqual": 198,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 349608,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 349608,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 365446,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 365446,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 373365,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 373365,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 405041,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 405041,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 1086075,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "summoner",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 110,
+      "rightWins": 90,
+      "leftWinRate": 0.55,
+      "leftDescriptiveWilson95": [
+        0.4807561513847588,
+        0.6173593159775147
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 92,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": []
+    },
+    {
+      "version": "after",
+      "profile": "cannon",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 110,
+      "rightWins": 90,
+      "leftWinRate": 0.55,
+      "leftDescriptiveWilson95": [
+        0.4807561513847588,
+        0.6173593159775147
+      ],
+      "identityAWins": 98,
+      "arrayFirstWins": 108,
+      "idOutcomeEqual": 192,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 357527,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1054399,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1054399,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1078156,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1078156,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "sand_regent",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 104,
+      "rightWins": 96,
+      "leftWinRate": 0.52,
+      "leftDescriptiveWilson95": [
+        0.4510378507281443,
+        0.5882083362167652
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 66,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": []
+    },
+    {
+      "version": "after",
+      "profile": "scrap_mech",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 98,
+      "rightWins": 102,
+      "leftWinRate": 0.49,
+      "leftDescriptiveWilson95": [
+        0.4215627833121336,
+        0.5588141232154117
+      ],
+      "identityAWins": 98,
+      "arrayFirstWins": 84,
+      "idOutcomeEqual": 196,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 935614,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "balloon_brawler",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 106,
+      "rightWins": 94,
+      "leftWinRate": 0.53,
+      "leftDescriptiveWilson95": [
+        0.46091682915002014,
+        0.5979524512673439
+      ],
+      "identityAWins": 108,
+      "arrayFirstWins": 98,
+      "idOutcomeEqual": 128,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 310013,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 310013,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 325851,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 325851,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 333770,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 333770,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 341689,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 341689,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 349608,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 349608,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 436717,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 436717,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 468393,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 468393,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 500069,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 500069,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 507988,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 507988,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 603016,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 603016,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 634692,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 634692,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 650530,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 650530,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 658449,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 658449,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 682206,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 682206,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 698044,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 698044,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 721801,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 721801,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 729720,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 729720,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 753477,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 753477,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 816829,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 816829,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 872262,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 872262,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 927695,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 927695,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 959371,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 959371,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 991047,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 991047,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1014804,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1014804,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1022723,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1022723,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "chain",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 91,
+      "rightWins": 109,
+      "leftWinRate": 0.455,
+      "leftDescriptiveWilson95": [
+        0.3874821930988368,
+        0.5242138862751171
+      ],
+      "identityAWins": 99,
+      "arrayFirstWins": 91,
+      "idOutcomeEqual": 194,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 357527,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 785153,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 785153,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "symbiote",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 96,
+      "rightWins": 104,
+      "leftWinRate": 0.48,
+      "leftDescriptiveWilson95": [
+        0.41179166378323484,
+        0.5489621492718557
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 94,
+      "idOutcomeEqual": 196,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 428798,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "gulper",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 88,
+      "rightWins": 112,
+      "leftWinRate": 0.44,
+      "leftDescriptiveWilson95": [
+        0.37297819251186043,
+        0.5092832466534114
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 102,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 198,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 117
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 117
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "flash_draw",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 96,
+      "rightWins": 104,
+      "leftWinRate": 0.48,
+      "leftDescriptiveWilson95": [
+        0.41179166378323484,
+        0.5489621492718557
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 98,
+      "idOutcomeEqual": 176,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": [
+        {
+          "seed": 381284,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 381284,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 412960,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 412960,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 531745,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 531745,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 539664,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 539664,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 903938,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 903938,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 919776,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 919776,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 983128,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 983128,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1046480,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1046480,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "ALL",
+      "n": 2600,
+      "valid": 2600,
+      "draws": 0,
+      "decisive": 2600,
+      "leftWins": 1302,
+      "rightWins": 1298,
+      "leftWinRate": 0.5007692307692307,
+      "leftDescriptiveWilson95": [
+        0.48156327272214533,
+        0.519972919117204
+      ],
+      "identityAWins": 1302,
+      "arrayFirstWins": 1210,
+      "idOutcomeEqual": 2456,
+      "idEventEqual": 2590,
+      "idCollisionEqual": 2600,
+      "idMismatches": [
+        {
+          "seed": 310013,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 310013,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 1161
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 1161
+        },
+        {
+          "seed": 1054399,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1054399,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 729720,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 729720,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 60
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 349608,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 349608,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 365446,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 365446,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 373365,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 373365,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 405041,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 405041,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 57
+        },
+        {
+          "seed": 1086075,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 571340,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1054399,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1054399,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1078156,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1078156,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 310013,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 310013,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 325851,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 325851,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 333770,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 333770,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 341689,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 341689,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 349608,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 349608,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 436717,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 436717,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 468393,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 468393,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 500069,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 500069,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 507988,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 507988,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 587178,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 595097,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 603016,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 603016,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 634692,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 634692,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 650530,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 650530,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 658449,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 658449,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 674287,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 682206,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 682206,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 698044,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 698044,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 721801,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 721801,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 729720,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 729720,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 753477,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 753477,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 816829,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 816829,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 872262,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 872262,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 927695,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 927695,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 935614,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 959371,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 959371,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 991047,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 991047,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 998966,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1014804,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1014804,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1022723,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1022723,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 357527,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 785153,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 785153,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 428798,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 523826,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 848505,
+          "swapped": false,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 117
+        },
+        {
+          "seed": 848505,
+          "swapped": true,
+          "equal": {
+            "outcome": true,
+            "events": false,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": 117
+        },
+        {
+          "seed": 381284,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 381284,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 412960,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 412960,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 531745,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 531745,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 539664,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 539664,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 713882,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 777234,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 793072,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 903938,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 903938,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 919776,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 919776,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 983128,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 983128,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1046480,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1046480,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": false,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        },
+        {
+          "seed": 1086075,
+          "swapped": true,
+          "equal": {
+            "outcome": false,
+            "events": true,
+            "collision": true
+          },
+          "firstPhysicalDifference": null,
+          "firstEventDifference": null
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-05T03:41:00.995Z",
+  "audit": {
+    "pairs": 2600,
+    "naturalDuels": 5200,
+    "initialReflectionDiagnostics": 130,
+    "physicalTraceEqual": 2600,
+    "idOutcomeChanged": 144,
+    "changedOnlyFinalSeededCriterion": true,
+    "leftOutside35to65": [],
+    "arrayFirstOutside35to65": [
+      "sand_regent"
+    ]
+  },
+  "sandBaseline": {
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "excluded": [
+        "packages/replay"
+      ],
+      "files": 42,
+      "sha256": "d029064b61cddd9f92603dc092d212992fb07e13db3fb403ff96692ebaf64286"
+    },
+    "before": {
+      "version": "before",
+      "profile": "sand_regent",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 88,
+      "rightWins": 112,
+      "leftWinRate": 0.44,
+      "leftDescriptiveWilson95": [
+        0.37297819251186043,
+        0.5092832466534114
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 54,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": []
+    },
+    "after": {
+      "version": "after",
+      "profile": "sand_regent",
+      "n": 200,
+      "valid": 200,
+      "draws": 0,
+      "decisive": 200,
+      "leftWins": 104,
+      "rightWins": 96,
+      "leftWinRate": 0.52,
+      "leftDescriptiveWilson95": [
+        0.4510378507281443,
+        0.5882083362167652
+      ],
+      "identityAWins": 100,
+      "arrayFirstWins": 66,
+      "idOutcomeEqual": 200,
+      "idEventEqual": 200,
+      "idCollisionEqual": 200,
+      "idMismatches": []
+    },
+    "method": "Additional identical-seed legal mirror control on the unchanged v2.4 baseline; separate from the full v2.5 13-profile sample."
+  }
+}
