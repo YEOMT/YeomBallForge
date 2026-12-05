@@ -1,0 +1,266 @@
+{
+  "scope": "Selected PR evidence. Full unselected screenshots remain under artifacts/ and are reproducible with the committed tools; their names in raw reports refer to that local run.",
+  "files": [
+    {
+      "source": "artifacts\\v2.5-ui-before\\forge-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui-before\\forge-390x844.png",
+      "bytes": 73527
+    },
+    {
+      "source": "artifacts\\v2.5-ui-before\\candidates-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui-before\\candidates-390x844.png",
+      "bytes": 52195
+    },
+    {
+      "source": "artifacts\\v2.5-ui-before\\advanced-forge-1280x720.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui-before\\advanced-forge-1280x720.png",
+      "bytes": 118364
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\quiz-360x800.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\quiz-360x800.png",
+      "bytes": 26654
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\forge-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\forge-390x844.png",
+      "bytes": 40644
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\candidates-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\candidates-390x844.png",
+      "bytes": 65457
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\advanced-forge-1280x720.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\advanced-forge-1280x720.png",
+      "bytes": 118118
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\advanced-forge-full-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\advanced-forge-full-390x844.png",
+      "bytes": 50598
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\host-forge-1024x768.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\host-forge-1024x768.png",
+      "bytes": 42259
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\live-844x390.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\live-844x390.png",
+      "bytes": 31256
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\live-1280x720.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\live-1280x720.png",
+      "bytes": 57871
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\initial-ranking-1920x1080.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\initial-ranking-1920x1080.png",
+      "bytes": 59683
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\initial-record-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\initial-record-390x844.png",
+      "bytes": 28258
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\tournament-live-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\tournament-live-390x844.png",
+      "bytes": 36974
+    },
+    {
+      "source": "artifacts\\v2.5-ui\\tournament-result-1280x720.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\tournament-result-1280x720.png",
+      "bytes": 28246
+    },
+    {
+      "source": "artifacts\\v2.5-pages\\pages-practice-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-pages\\pages-practice-390x844.png",
+      "bytes": 33947
+    },
+    {
+      "source": "artifacts\\v2.5-pages\\pages-duel-390x844.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-pages\\pages-duel-390x844.png",
+      "bytes": 41575
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-mace-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-mace-impact.png",
+      "bytes": 52515
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-mace-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-mace-impact.png",
+      "bytes": 59217
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-blade-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-blade-impact.png",
+      "bytes": 53382
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-blade-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-blade-impact.png",
+      "bytes": 56624
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-elastic-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-elastic-impact.png",
+      "bytes": 55893
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-elastic-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-elastic-impact.png",
+      "bytes": 66709
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-beam-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-beam-impact.png",
+      "bytes": 49137
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-beam-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-beam-impact.png",
+      "bytes": 87488
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-summoner-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-summoner-impact.png",
+      "bytes": 52676
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-summoner-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-summoner-impact.png",
+      "bytes": 63066
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-chronarch-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-chronarch-impact.png",
+      "bytes": 64387
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-chronarch-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-chronarch-impact.png",
+      "bytes": 56899
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-room_surgeon-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-room_surgeon-impact.png",
+      "bytes": 55751
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-room_surgeon-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-room_surgeon-impact.png",
+      "bytes": 56656
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\before-one_punch-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\before-one_punch-impact.png",
+      "bytes": 57338
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-one_punch-impact.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-one_punch-impact.png",
+      "bytes": 65005
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-prepared-domain-fixture.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-prepared-domain-fixture.png",
+      "bytes": 69799
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-blade-warning.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-blade-warning.png",
+      "bytes": 59518
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-flash_draw-warning.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-flash_draw-warning.png",
+      "bytes": 68508
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-flash_draw-active.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-flash_draw-active.png",
+      "bytes": 56923
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-mace-wall.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-mace-wall.png",
+      "bytes": 74518
+    },
+    {
+      "source": "artifacts\\v2.5-visual\\after-mace-burning.png",
+      "path": "docs\\evidence-v2.5\\ui\\v2.5-visual\\after-mace-burning.png",
+      "bytes": 61551
+    }
+  ],
+  "reports": {
+    "v2.5-ui-before": {
+      "status": "PASS",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "apps",
+          "packages",
+          "public",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 185,
+        "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+      }
+    },
+    "v2.5-ui": {
+      "status": "PASS",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "apps",
+          "packages",
+          "public",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 188,
+        "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+      },
+      "sourceStable": true
+    },
+    "v2.5-pages": {
+      "status": "PASS",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "apps",
+          "packages",
+          "public",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 188,
+        "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+      },
+      "sourceStable": true
+    },
+    "v2.5-visual": {
+      "status": "PASS",
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "apps",
+          "packages",
+          "public",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 188,
+        "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+      },
+      "sourceStable": true
+    }
+  },
+  "bytes": 2249186
+}

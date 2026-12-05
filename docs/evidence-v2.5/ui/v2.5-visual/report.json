@@ -1,0 +1,1298 @@
+{
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "baselineSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "scope": "Actual canvas screenshots from naturally simulated legal Lv.18 duels. Before and after use identical builds, traits, seed and opponent. No prepared combat state is injected in natural cases. Selected impact tick is the first actual large/weapon hit, not necessarily the same time across versions. Separate prepared-domain fixture changes only awakening prerequisites. No human audio/game-feel or performance claim.",
+  "cases": [
+    {
+      "version": "before",
+      "profile": "mace",
+      "opponent": "blade",
+      "seed": 250501,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "mace",
+          "ballId": "earth-3-mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "0e65d3f870dc426c32017dbb2d7737bd84c839045a4b187704adf107cb10d39d",
+      "finalTick": 928,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1"
+      },
+      "pressureHits": 0,
+      "hostileDamage": 534.6,
+      "wallHits": 0,
+      "domainStarts": 1,
+      "large": {
+        "tick": 291,
+        "kind": "mace",
+        "damage": 27.3
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-mace-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 291,
+          "screenshot": "before-mace-impact.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "blade",
+      "opponent": "mace",
+      "seed": 250502,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "mace",
+          "ballId": "earth-3-mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        }
+      ],
+      "prepared": false,
+      "hash": "a5e40f49c535a21683d1368a6ff9238274a1a8815b7f3b5568790795bbdad419",
+      "finalTick": 1192,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-0"
+      },
+      "pressureHits": 0,
+      "hostileDamage": 485.6000000000001,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 166,
+        "kind": "crescent",
+        "damage": 21.3
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-blade-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 166,
+          "screenshot": "before-blade-impact.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "elastic",
+      "opponent": "blade",
+      "seed": 250503,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "elastic",
+          "ballId": "common-3-elastic",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "6029d6a4d6bcbdccdcba9986327d3afa7be8751f411808c816cfcdddd232876c",
+      "finalTick": 1882,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-0"
+      },
+      "pressureHits": 0,
+      "hostileDamage": 623.8000000000002,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 238,
+        "kind": "punch",
+        "damage": 20.1
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-elastic-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 238,
+          "screenshot": "before-elastic-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "before-elastic-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "beam",
+      "opponent": "blade",
+      "seed": 250504,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "beam",
+          "ballId": "common-3-beam",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "5df85ecfcac8693d983344e85e06cf242a41a60815043306f454ae8a9da9c396",
+      "finalTick": 1758,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1"
+      },
+      "pressureHits": 0,
+      "hostileDamage": 399.8999999999999,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 1679,
+        "kind": "beam",
+        "damage": 27.4
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-beam-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 1679,
+          "screenshot": "before-beam-impact.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "summoner",
+      "opponent": "blade",
+      "seed": 250505,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "summoner",
+          "ballId": "summon-3-summoner",
+          "level": 17,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "de0ff9ee21c7e4e5d055d41796bbc53c47a45bd6db2fe264ed8fbd7ae2d00bcd",
+      "finalTick": 1965,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1"
+      },
+      "pressureHits": 91,
+      "hostileDamage": 561.4000000000001,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 55,
+        "kind": "shadow",
+        "damage": 9.3
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-summoner-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 55,
+          "screenshot": "before-summoner-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "before-summoner-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "chronarch",
+      "opponent": "blade",
+      "seed": 250506,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "chronarch",
+          "ballId": "space-3-chronarch",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "db04f83e1af1cd09686896c279e2bb9088c793e9bddcd8384f60bebbf19d0e61",
+      "finalTick": 1783,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1"
+      },
+      "pressureHits": 0,
+      "hostileDamage": 468.29999999999995,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 59,
+        "kind": "hero-needle",
+        "damage": 13.2
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-chronarch-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 59,
+          "screenshot": "before-chronarch-impact.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "room_surgeon",
+      "opponent": "blade",
+      "seed": 250507,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "room_surgeon",
+          "ballId": "space-3-room_surgeon",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "6b409baf4e5f0fd3ce30c4c2db0b4d20d65a21f9847d4e7662a05393d2b27b86",
+      "finalTick": 2400,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1"
+      },
+      "pressureHits": 962,
+      "hostileDamage": 302.5,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 532,
+        "kind": "hero-room-zone",
+        "damage": 17
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-room_surgeon-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 532,
+          "screenshot": "before-room_surgeon-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "before-room_surgeon-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "before",
+      "profile": "one_punch",
+      "opponent": "blade",
+      "seed": 250508,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "one_punch",
+          "ballId": "common-3-one_punch",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "c1c8a90dd5b1b7a3e8c7afaa0f2d29c891d7a3e0ebf1929fc6b55769d3e1ffb5",
+      "finalTick": 2119,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1"
+      },
+      "pressureHits": 400,
+      "hostileDamage": 433.6,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 625,
+        "kind": "hero-fist",
+        "damage": 33
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "before-one_punch-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 625,
+          "screenshot": "before-one_punch-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "before-one_punch-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "mace",
+      "opponent": "blade",
+      "seed": 250501,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "mace",
+          "ballId": "earth-3-mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "36fabdc1beeb363cc5af7be453fc7aab67a03c1fc147228c33a3fb0f4bbafa36",
+      "finalTick": 2280,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-0",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 573.2000000000002,
+      "wallHits": 2,
+      "domainStarts": 2,
+      "large": {
+        "tick": 709,
+        "kind": "mace",
+        "damage": 34.1
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-mace-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 709,
+          "screenshot": "after-mace-impact.png"
+        },
+        {
+          "name": "wall",
+          "tick": 1020,
+          "screenshot": "after-mace-wall.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-mace-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "blade",
+      "opponent": "mace",
+      "seed": 250502,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "mace",
+          "ballId": "earth-3-mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        }
+      ],
+      "prepared": false,
+      "hash": "5b1902d3b122b062ba196e6fb9970fd9b12042d6cb1f063a8b8c8669b5e25dc3",
+      "finalTick": 1776,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 591.9000000000001,
+      "wallHits": 1,
+      "domainStarts": 2,
+      "large": {
+        "tick": 707,
+        "kind": "crescent",
+        "damage": 21.3
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-blade-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 707,
+          "screenshot": "after-blade-impact.png"
+        },
+        {
+          "name": "wall",
+          "tick": 1479,
+          "screenshot": "after-blade-wall.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "elastic",
+      "opponent": "blade",
+      "seed": 250503,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "elastic",
+          "ballId": "common-3-elastic",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "ee4941e86caaee39368d708e009d031c7af1781687a8620d81bc0ce38a224a12",
+      "finalTick": 2400,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1",
+        "reason": "decision_time",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 418.69999999999993,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 238,
+        "kind": "punch",
+        "damage": 25.2
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-elastic-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 238,
+          "screenshot": "after-elastic-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-elastic-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "beam",
+      "opponent": "blade",
+      "seed": 250504,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "beam",
+          "ballId": "common-3-beam",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "d2e0cf317287e3f9ad47b143e4fac1c05c0538e0b07e4b0d9bd640b4e3d17f71",
+      "finalTick": 2134,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 574.3999999999999,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 1088,
+        "kind": "beam",
+        "damage": 34.2
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-beam-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 1088,
+          "screenshot": "after-beam-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-beam-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "summoner",
+      "opponent": "blade",
+      "seed": 250505,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "summoner",
+          "ballId": "summon-3-summoner",
+          "level": 17,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "12e969eb23f3efab87aa716893736bb064bb338b48e407571844c6d983345341",
+      "finalTick": 2400,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-0",
+        "reason": "decision_time",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 297.80000000000007,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 54,
+        "kind": "shadow",
+        "damage": 9.3
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-summoner-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 54,
+          "screenshot": "after-summoner-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-summoner-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "chronarch",
+      "opponent": "blade",
+      "seed": 250506,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "chronarch",
+          "ballId": "space-3-chronarch",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "4e9dbdc3606289c883b8e4b45cc0c7e581eeabe6752b6aa9fc93aaa8fa0e3406",
+      "finalTick": 2241,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-0",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 569.0999999999999,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 1950,
+        "kind": "body",
+        "damage": 26.7
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-chronarch-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 1950,
+          "screenshot": "after-chronarch-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-chronarch-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "room_surgeon",
+      "opponent": "blade",
+      "seed": 250507,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "room_surgeon",
+          "ballId": "space-3-room_surgeon",
+          "level": 17,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "9ccc0411625623c64ce1ccc518c860d7a4c6799dbc79615e9d6b064c1ca7af63",
+      "finalTick": 2400,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1",
+        "reason": "decision_time",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 504.4,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 1982,
+        "kind": "body",
+        "damage": 26.9
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-room_surgeon-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 1982,
+          "screenshot": "after-room_surgeon-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-room_surgeon-burning.png"
+        }
+      ]
+    },
+    {
+      "version": "after",
+      "profile": "one_punch",
+      "opponent": "blade",
+      "seed": 250508,
+      "builds": [
+        {
+          "id": "visual-0",
+          "name": "내 공",
+          "classId": "one_punch",
+          "ballId": "common-3-one_punch",
+          "level": 17,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "visual-1",
+          "name": "상대 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "prepared": false,
+      "hash": "501606ee291f16bc8cc78c377b36f1ec554f752cd6ed6c9bb2059919a6a057be",
+      "finalTick": 2136,
+      "outcome": {
+        "draw": false,
+        "winnerId": "visual-1",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "pressureHits": 0,
+      "hostileDamage": 533.8,
+      "wallHits": 0,
+      "domainStarts": 2,
+      "large": {
+        "tick": 625,
+        "kind": "hero-fist",
+        "damage": 36.6
+      },
+      "checkpoints": [
+        {
+          "name": "15s",
+          "tick": 900,
+          "screenshot": "after-one_punch-15s.png"
+        },
+        {
+          "name": "impact",
+          "tick": 625,
+          "screenshot": "after-one_punch-impact.png"
+        },
+        {
+          "name": "burning",
+          "tick": 1830,
+          "screenshot": "after-one_punch-burning.png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "before-mace-15s.png",
+    "before-mace-impact.png",
+    "before-blade-15s.png",
+    "before-blade-impact.png",
+    "before-elastic-15s.png",
+    "before-elastic-impact.png",
+    "before-elastic-burning.png",
+    "before-beam-15s.png",
+    "before-beam-impact.png",
+    "before-summoner-15s.png",
+    "before-summoner-impact.png",
+    "before-summoner-burning.png",
+    "before-chronarch-15s.png",
+    "before-chronarch-impact.png",
+    "before-room_surgeon-15s.png",
+    "before-room_surgeon-impact.png",
+    "before-room_surgeon-burning.png",
+    "before-one_punch-15s.png",
+    "before-one_punch-impact.png",
+    "before-one_punch-burning.png",
+    "after-mace-15s.png",
+    "after-mace-impact.png",
+    "after-mace-wall.png",
+    "after-mace-burning.png",
+    "after-blade-15s.png",
+    "after-blade-impact.png",
+    "after-blade-wall.png",
+    "after-elastic-15s.png",
+    "after-elastic-impact.png",
+    "after-elastic-burning.png",
+    "after-beam-15s.png",
+    "after-beam-impact.png",
+    "after-beam-burning.png",
+    "after-summoner-15s.png",
+    "after-summoner-impact.png",
+    "after-summoner-burning.png",
+    "after-chronarch-15s.png",
+    "after-chronarch-impact.png",
+    "after-chronarch-burning.png",
+    "after-room_surgeon-15s.png",
+    "after-room_surgeon-impact.png",
+    "after-room_surgeon-burning.png",
+    "after-one_punch-15s.png",
+    "after-one_punch-impact.png",
+    "after-one_punch-burning.png",
+    "after-blade-warning.png",
+    "after-flash_draw-warning.png",
+    "after-flash_draw-active.png",
+    "after-prepared-domain-fixture.png"
+  ],
+  "errors": [],
+  "notRun": [
+    "human audio listening",
+    "human game-feel comparison",
+    "physical device rendering"
+  ],
+  "warningCases": [
+    {
+      "profile": "blade",
+      "seed": 250597,
+      "builds": [
+        {
+          "id": "warning-0",
+          "name": "내 공",
+          "classId": "blade",
+          "ballId": "blade-3-blade",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "warning-1",
+          "name": "상대 공",
+          "classId": "mace",
+          "ballId": "earth-3-mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        }
+      ],
+      "prepared": false,
+      "lockedHeading": true,
+      "warningClearedAtRelease": true,
+      "points": [
+        {
+          "name": "warning",
+          "tick": 65,
+          "geometry": {
+            "id": "warning-0/blade-warning",
+            "kind": "blade-warning",
+            "ownerId": "warning-0",
+            "x": 81.07682305378044,
+            "y": 86.84576813687652,
+            "x2": -174.3428668179879,
+            "y2": -37.69930992827281,
+            "r": 8,
+            "lineR": 8,
+            "angle": -2.687906453470058,
+            "warning": true,
+            "expires": 89,
+            "readyAt": 89
+          },
+          "screenshot": "after-blade-warning.png"
+        }
+      ]
+    },
+    {
+      "profile": "flash_draw",
+      "seed": 250598,
+      "builds": [
+        {
+          "id": "warning-0",
+          "name": "내 공",
+          "classId": "flash_draw",
+          "ballId": "blade-3-flash_draw",
+          "level": 17,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "warning-1",
+          "name": "상대 공",
+          "classId": "mace",
+          "ballId": "earth-3-mace",
+          "level": 17,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        }
+      ],
+      "prepared": false,
+      "lockedHeading": true,
+      "warningClearedAtRelease": true,
+      "points": [
+        {
+          "name": "warning",
+          "tick": 63,
+          "geometry": {
+            "id": "warning-0/hero-proxy-0",
+            "kind": "hero-path",
+            "ownerId": "warning-0",
+            "x": 38.9,
+            "y": 186.6,
+            "r": 18.900000000000002,
+            "angle": -1.8,
+            "warning": true,
+            "upgraded": false,
+            "hero": true,
+            "expires": 99,
+            "waypoints": [
+              {
+                "x": 17,
+                "y": 102.60347771247979
+              },
+              {
+                "x": 30.437359173981374,
+                "y": 51.091151940501206
+              }
+            ],
+            "tipReach": 8.5
+          },
+          "screenshot": "after-flash_draw-warning.png"
+        },
+        {
+          "name": "active",
+          "tick": 99,
+          "geometry": {
+            "id": "warning-0/hero-proxy-0",
+            "kind": "hero-draw-path",
+            "ownerId": "warning-0",
+            "x": 38.9,
+            "y": 186.6,
+            "r": 18.900000000000002,
+            "angle": -1.8,
+            "x2": 33.634637466073876,
+            "y2": 175.5231394695009,
+            "warning": false,
+            "upgraded": false,
+            "hero": true,
+            "expires": 99,
+            "lineR": 18.900000000000002,
+            "waypoints": [
+              {
+                "x": 17,
+                "y": 102.60347771247979
+              },
+              {
+                "x": 30.437359173981374,
+                "y": 51.091151940501206
+              }
+            ]
+          },
+          "screenshot": "after-flash_draw-active.png"
+        }
+      ]
+    }
+  ],
+  "preparedFixture": {
+    "prepared": true,
+    "seed": 250599,
+    "builds": [
+      {
+        "id": "fixture-0",
+        "name": "내 공",
+        "classId": "mace",
+        "ballId": "earth-3-mace",
+        "level": 17,
+        "path": "earth",
+        "element": "earth",
+        "traitId": null
+      },
+      {
+        "id": "fixture-1",
+        "name": "상대 공",
+        "classId": "blade",
+        "ballId": "blade-3-blade",
+        "level": 17,
+        "path": "blade",
+        "element": "neutral",
+        "traitId": null
+      }
+    ],
+    "tick": 220,
+    "domain": {
+      "revision": 2,
+      "mode": "duel",
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 290,
+        "bottom": 218
+      },
+      "regions": [
+        {
+          "ownerId": "fixture-1",
+          "domainId": "domain-blade",
+          "profileId": "blade",
+          "level": 18,
+          "anchor": {
+            "x": 266.57880311056806,
+            "y": 67.16811592299737
+          },
+          "rank": 0,
+          "side": "right",
+          "startedAt": 19,
+          "endsAt": 499
+        },
+        {
+          "ownerId": "fixture-0",
+          "domainId": "domain-mace",
+          "profileId": "mace",
+          "level": 18,
+          "anchor": {
+            "x": 99.48582564949677,
+            "y": 129.60555694667124
+          },
+          "rank": 1,
+          "side": "left",
+          "startedAt": 19,
+          "endsAt": 499
+        }
+      ]
+    },
+    "screenshot": "after-prepared-domain-fixture.png"
+  },
+  "complete": true,
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "sourceStable": true,
+  "status": "PASS"
+}

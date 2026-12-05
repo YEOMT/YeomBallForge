@@ -1,0 +1,257 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "scope": "Real local Chromium sessions and WebSocket authority; advanced balls explicitly assigned as legal UI fixtures. Viewport emulation is not physical-device or classroom usability evidence.",
+  "checks": [
+    {
+      "name": "home, lobby, two available modes and real QR join",
+      "status": "PASS",
+      "evidence": {
+        "students": 2,
+        "slots": 2,
+        "initialTickets": 10,
+        "defaultQuestions": 40
+      }
+    },
+    {
+      "name": "server-forced initial quiz and stable answer UI",
+      "status": "PASS",
+      "evidence": {
+        "forcedTab": true,
+        "stableQuestion": true,
+        "correctAward": 2,
+        "confirmedTeacherAdvance": true,
+        "blockedPreviewHandlers": 6,
+        "blockedGlobalPractice": true
+      }
+    },
+    {
+      "name": "two slots, independent battle choice and guarded short forge receipt",
+      "status": "PASS",
+      "evidence": {
+        "slots": 2,
+        "growAndBattleIndependent": true,
+        "receiptAcknowledged": true,
+        "initialSeed": [
+          {
+            "id": "5_OKaDZ3L5u-",
+            "name": "별사탕",
+            "rank": 1,
+            "rating": 1008,
+            "level": 2
+          },
+          {
+            "id": "Br1Fwy38MjJx",
+            "name": "달빛",
+            "rank": 2,
+            "rating": 1000,
+            "level": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "discovery-only legal candidates, protected price and active tab stability",
+      "status": "PASS",
+      "evidence": {
+        "noAbilityPreview": true,
+        "normalCost": 2,
+        "protectedCost": 4,
+        "choiceTargets44": true,
+        "stableActiveQuestion": true,
+        "initialRecordPreservedAfterGrowth": true
+      }
+    },
+    {
+      "name": "two real sessions play, reconnect and retain their original replay",
+      "status": "PASS",
+      "evidence": {
+        "reconnected": true,
+        "onlyBattleSlotLocked": true,
+        "realMatchCompleted": true,
+        "originalReplay": true
+      }
+    },
+    {
+      "name": "tournament shares two-slot preparation and enters its own bracket",
+      "status": "PASS",
+      "evidence": {
+        "modes": [
+          "QUIZ",
+          "FORGE",
+          "LOCKED",
+          "BATTLE",
+          "RESULTS"
+        ],
+        "twoSlotPreparation": true,
+        "explicitBattleSlot": 1,
+        "noRankingFreePhase": true
+      }
+    },
+    {
+      "name": "local practice uses English 40-question prep and natural duel only",
+      "status": "PASS",
+      "evidence": {
+        "englishQuestion": true,
+        "forcedPrep": true,
+        "noPreparedDemo": true
+      }
+    }
+  ],
+  "screenshots": [
+    "home-360x800.png",
+    "home-390x844.png",
+    "home-844x390.png",
+    "home-1024x768.png",
+    "home-1280x720.png",
+    "home-1920x1080.png",
+    "host-lobby-360x800.png",
+    "host-lobby-390x844.png",
+    "host-lobby-844x390.png",
+    "host-lobby-1024x768.png",
+    "host-lobby-1280x720.png",
+    "host-lobby-1920x1080.png",
+    "student-lobby-360x800.png",
+    "student-lobby-390x844.png",
+    "student-lobby-844x390.png",
+    "student-lobby-1024x768.png",
+    "student-lobby-1280x720.png",
+    "student-lobby-1920x1080.png",
+    "quiz-360x800.png",
+    "quiz-390x844.png",
+    "quiz-844x390.png",
+    "quiz-1024x768.png",
+    "quiz-1280x720.png",
+    "quiz-1920x1080.png",
+    "host-quiz-360x800.png",
+    "host-quiz-390x844.png",
+    "host-quiz-844x390.png",
+    "host-quiz-1024x768.png",
+    "host-quiz-1280x720.png",
+    "host-quiz-1920x1080.png",
+    "forge-360x800.png",
+    "forge-390x844.png",
+    "forge-full-390x844.png",
+    "forge-844x390.png",
+    "forge-1024x768.png",
+    "forge-1280x720.png",
+    "forge-1920x1080.png",
+    "host-forge-360x800.png",
+    "host-forge-390x844.png",
+    "host-forge-844x390.png",
+    "host-forge-1024x768.png",
+    "host-forge-1280x720.png",
+    "host-forge-1920x1080.png",
+    "initial-ranking-360x800.png",
+    "initial-ranking-390x844.png",
+    "initial-ranking-844x390.png",
+    "initial-ranking-1024x768.png",
+    "initial-ranking-1280x720.png",
+    "initial-ranking-1920x1080.png",
+    "advanced-forge-360x800.png",
+    "advanced-forge-390x844.png",
+    "advanced-forge-full-390x844.png",
+    "advanced-forge-844x390.png",
+    "advanced-forge-1024x768.png",
+    "advanced-forge-1280x720.png",
+    "advanced-forge-1920x1080.png",
+    "candidates-360x800.png",
+    "candidates-390x844.png",
+    "candidates-844x390.png",
+    "candidates-1024x768.png",
+    "candidates-1280x720.png",
+    "candidates-1920x1080.png",
+    "initial-record-360x800.png",
+    "initial-record-390x844.png",
+    "initial-record-844x390.png",
+    "initial-record-1024x768.png",
+    "initial-record-1280x720.png",
+    "initial-record-1920x1080.png",
+    "live-360x800.png",
+    "live-390x844.png",
+    "live-844x390.png",
+    "live-1024x768.png",
+    "live-1280x720.png",
+    "live-1920x1080.png",
+    "host-live-360x800.png",
+    "host-live-390x844.png",
+    "host-live-844x390.png",
+    "host-live-1024x768.png",
+    "host-live-1280x720.png",
+    "host-live-1920x1080.png",
+    "result-360x800.png",
+    "result-390x844.png",
+    "result-844x390.png",
+    "result-1024x768.png",
+    "result-1280x720.png",
+    "result-1920x1080.png",
+    "replay-360x800.png",
+    "replay-390x844.png",
+    "replay-844x390.png",
+    "replay-1024x768.png",
+    "replay-1280x720.png",
+    "replay-1920x1080.png",
+    "tournament-lineup-360x800.png",
+    "tournament-lineup-390x844.png",
+    "tournament-lineup-844x390.png",
+    "tournament-lineup-1024x768.png",
+    "tournament-lineup-1280x720.png",
+    "tournament-lineup-1920x1080.png",
+    "tournament-live-360x800.png",
+    "tournament-live-390x844.png",
+    "tournament-live-844x390.png",
+    "tournament-live-1024x768.png",
+    "tournament-live-1280x720.png",
+    "tournament-live-1920x1080.png",
+    "tournament-host-360x800.png",
+    "tournament-host-390x844.png",
+    "tournament-host-844x390.png",
+    "tournament-host-1024x768.png",
+    "tournament-host-1280x720.png",
+    "tournament-host-1920x1080.png",
+    "tournament-result-360x800.png",
+    "tournament-result-390x844.png",
+    "tournament-result-844x390.png",
+    "tournament-result-1024x768.png",
+    "tournament-result-1280x720.png",
+    "tournament-result-1920x1080.png",
+    "practice-quiz-360x800.png",
+    "practice-quiz-390x844.png",
+    "practice-quiz-844x390.png",
+    "practice-quiz-1024x768.png",
+    "practice-quiz-1280x720.png",
+    "practice-quiz-1920x1080.png"
+  ],
+  "errors": [],
+  "notRun": [
+    "AWS/public deployment",
+    "physical phones/tablets",
+    "human classroom usability",
+    "physical audio listening"
+  ],
+  "complete": true,
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "sourceStable": true,
+  "status": "PASS"
+}

@@ -1,0 +1,40 @@
+✔ a non-contact duel lasts exactly 2400 ticks with no pressure, HP drain, shrink or normal draw (43.8726ms)
+✔ timeout uses raw ordered criterion: hp_ratio (0.2757ms)
+✔ timeout uses raw ordered criterion: effective_damage (0.137ms)
+✔ timeout uses raw ordered criterion: max_root_damage (0.081ms)
+✔ timeout uses raw ordered criterion: effective_roots (0.0929ms)
+✔ timeout uses raw ordered criterion: first_hit_tick (0.073ms)
+✔ timeout uses raw ordered criterion: seeded_order (0.0725ms)
+✔ double KO compares hostile damage before lethal-tick HP, then root/first-hit/seed criteria (0.2005ms)
+✔ same-tick lethal hits are both applied, overkill excluded, array order never selects a winner (4.7925ms)
+✔ double KO remembers tick-start HP before a same-tick contract HP cost (4.5489ms)
+✔ root ledger excludes self damage and merges DOT/reflection/wall descendants of the same hostile root (0.8669ms)
+✔ self KO awards the surviving opponent while retaining self cause (0.6315ms)
+✔ decision epsilon is explicit and a seeded exact tie is input-order invariant (0.3795ms)
+✔ renaming participant IDs changes no physical tie, RNG continuation or combat state (6.5308ms)
+✔ burning is applied once to hostile poison at its actual application tick (0.5557ms)
+✔ burning is applied once to hostile burn at its actual application tick (0.2137ms)
+✔ burning is applied once to hostile wallslam at its actual application tick (0.1535ms)
+✔ burning is applied once to hostile reflection at its actual application tick (0.1441ms)
+✔ burning is applied once to hostile summon at its actual application tick (0.1568ms)
+✔ burning is applied once to hostile domain at its actual application tick (0.1115ms)
+✔ direct-hit multiplier precedes original caps; self damage is not multiplied (0.3539ms)
+✔ curse banks effective marks without already applied burning and multiplies its delayed release once (1.5149ms)
+✔ a pre-burning projectile gets the multiplier only on impact, with unchanged stored power (3.6541ms)
+✔ an actual crystal reflection preserves unmultiplied projectile power and changes damage ownership once (2.0962ms)
+✔ heavy hits create measurable 100/200/350 ms displacement rather than a cap-only visual increase (1.5971ms)
+✔ radius 17 and actual orbit geometry leave weapons clear of the body (0.4735ms)
+✔ flash_draw front reaches the larger physical body but side width is not silently expanded (6.2676ms)
+✔ wall_runner front reaches the larger physical body but side width is not silently expanded (1.8278ms)
+✔ blade fixes its direction for 24 ticks, follows the actual firing origin, and preserves the 90-tick cycle (3.0783ms)
+✔ flash draw predicts before its locked warning and discloses its real front reach (ordinary) (2.1542ms)
+✔ flash draw predicts before its locked warning and discloses its real front reach (pulse_focus) (1.0113ms)
+✔ a real wall impact spends one root and preserves its damage cap and original owner (0.9127ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.7275
