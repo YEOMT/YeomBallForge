@@ -22,6 +22,21 @@ for(const [folder,files]of Object.entries(selections)){
 }
 await fs.writeFile(path.join(target,'manifest.json'),JSON.stringify(manifest,null,2));
 const ui=JSON.parse(await fs.readFile('artifacts/v2.5-ui/report.json','utf8'));
+let render=null;try{render=JSON.parse(await fs.readFile('docs/evidence-v2.5/performance/render.json','utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
+if(render&&(render.status!=='PASS'||render.sourceStable!==true||render.sourceAfter.sha256!==finalReports[0]))throw Error('Render report must be a stable PASS of the same runtime source');
+const performanceText=render?`## 조용한 구간의 렌더 계측
+
+[원본 36구간 결과](evidence-v2.5/performance/render.json): 로컬 headless Chromium에서 390×844/1280×720, normal/low/reduced, 버전별 3회씩 계측했습니다. 동일한 합법 Lv.20 elastic/blade·stability·seed 250503의 자연 경기 60 snapshot을 측정 전에 생성했습니다. 두 버전 모두 tick 618–972의 6초 재생이며 30/60 snapshot에서 두 영역이 활성화됐고, 실제 큰 타격은 이전 2회/변경 1회였습니다. 준비 주입 없이 측정했으며 이 렌더 구간에는 버닝이 없습니다(별도 자연 경기 캡처로 검증).
+
+| 화면/품질 | v2.4 Canvas CPU p95 평균 | v2.5 평균 | 변화 |
+| --- | ---: | ---: | ---: |
+${render.comparisons.map(c=>`| ${c.viewport.width}×${c.viewport.height} ${c.quality} | ${c.metrics.renderCpuP95Ms.before.mean.toFixed(2)} ms | ${c.metrics.renderCpuP95Ms.after.mean.toFixed(2)} ms | ${c.metrics.renderCpuP95Ms.increasePercent.toFixed(1)}% |`).join('\n')}
+
+v2.5 RAF p95는 16.7–16.8ms였으며 50ms 초과 frame은 0개, FX 최대 9개였습니다. 별도 합성 오디오 예산 검사에서는 4 voice/최대 7 source(제한 8), 우선순위와 소유자 변경·BGM 정리를 통과했습니다. 모든 구간의 RAF와 audio owner/source 정리가 확인됐습니다. 실제 저사양 기기 FPS나 인간 청취 결과로 해석하지 않습니다.
+
+**브라우저 heap 비교는 판정 불가**입니다. 72개 메모리 관측값이 모두 10,000,000 bytes로 동일하게 반환되어 증가율을 계산하지 않았습니다. JSON에는 원본 관측값과 INCONCLUSIVE_UNIFORM_BROWSER_VALUE를 함께 보존했습니다. 정밀 heap 할당/누수 검증은 NOT RUN입니다.
+
+`:'';
 const md=`# v2.5 수업 UI 및 전투 표시 검증
 
 문제(파랑)·강화(주황)·랭킹(빨강)을 분리하고, 최초 문제 60초와 강화 30초에는 서버 단계에 맞는 탭만 열립니다. 자유시간에는 문제/결과 DOM과 사용자의 탭 선택을 유지합니다. 두 슬롯의 육성 선택과 출전 선택은 별개이며, 초기화·삭제 때 출전 선택 해제를 안내합니다. 첫 강화의 순위·레벨·점수·정답 수·두 슬롯 스냅샷은 기존 개인 기록과 모바일 순위 창에서 나중에도 읽기 전용으로 조회할 수 있습니다.
@@ -64,8 +79,8 @@ ${['wall','burning'].map(kind=>{const c=visual.cases.find(c=>c.version==='after'
 
 [별도 준비 각성 fixture](evidence-v2.5/ui/v2.5-visual/after-prepared-domain-fixture.png)는 충전 조건을 미리 채운 표시 검증이며 자연 경기 통계에 포함하지 않았습니다. 선별 ${manifest.files.length}장(${(manifest.bytes/1024/1024).toFixed(2)} MiB)의 [파일 목록](evidence-v2.5/ui/manifest.json); 전체 캡처는 로컬 artifacts에 보존됩니다.
 
-## NOT RUN
+${performanceText}## NOT RUN
 
-실제 iOS/Android/태블릿 기기, Safari, 30명 실제 학생 수업 및 인간 사용성, 스피커·헤드폰 청취, 인간 타격감 평가, 공개 AWS/Render/WSS 연결·운영 배포. 이 문서는 FPS/CPU 성능 결과를 주장하지 않으며 별도 서버·밸런스 검증 보고서를 참조합니다.
+실제 iOS/Android/태블릿 기기, Safari, 30명 실제 학생 수업 및 인간 사용성, 스피커·헤드폰 청취, 인간 타격감 평가, 정밀 브라우저 heap 할당/누수 검증, 공개 AWS/Render/WSS 연결·운영 배포. 서버 자원과 밸런스는 별도 검증 보고서를 참조합니다.
 `;
 await fs.writeFile('docs/v2.5-ui-validation.md',md);console.log(JSON.stringify({images:manifest.files.length,bytes:manifest.bytes,target}));

@@ -1,0 +1,400 @@
+{
+  "scope": "Real wall-clock local 31 sockets with assigned legal combat builds, shared server/client process. Server and simulation source fingerprint excludes browser-only public files. Not natural classroom or AWS.",
+  "executionCondition": "Parallel development activity was not excluded.",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 53,
+    "sha256": "fe87af0d76d6e1f549003666580d837abcd596cfca6d4b272cbe090f131ef601"
+  },
+  "durationRequestedMs": 4000,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.570236206054688
+  },
+  "audit": {
+    "privacy": 0,
+    "reconnects": 0,
+    "replays": 0,
+    "pauses": 0,
+    "commands": 129,
+    "maxPacket": 22627,
+    "closed": [],
+    "settlements": {
+      "total": 0,
+      "complete": 0,
+      "draws": 0,
+      "void": 0,
+      "invalid": 0,
+      "unexpectedOutcome": 0,
+      "runs": [
+        {
+          "runId": "4d59e8b7-78de-4a96-b567-4d3c455b9df0",
+          "observed": 0,
+          "completed": 0,
+          "missing": 0,
+          "void": 0,
+          "invalid": 0,
+          "unexpectedOutcome": 0
+        }
+      ],
+      "examples": []
+    },
+    "recordStorage": {
+      "scope": "Serialized source/encoded record/at-most-two decoded frame byte budgets, not actual V8 heap measurements",
+      "maxExpandedSourceBytes": 0,
+      "maxEncodedRecordBytes": 0,
+      "maxWorkingSerializedBytes": 0,
+      "maxDecodedFrameBytes": 0
+    },
+    "preparation": {
+      "startedPhase": "QUIZ",
+      "quizMs": 60000,
+      "forgeMs": 30000,
+      "initialWallet": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "forgeWallMs": 60112.0553,
+      "activeWallMs": 90087.4361,
+      "seededAt": 90000,
+      "initialStandings": [
+        {
+          "id": "Bavl0qype0U-",
+          "name": "장기검사15",
+          "rank": 1,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "8rTZgQ3fLLwP",
+          "name": "장기검사9",
+          "rank": 2,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "I4AKC4VDQhLA",
+          "name": "장기검사14",
+          "rank": 3,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "TpZ9HezYp57x",
+          "name": "장기검사6",
+          "rank": 4,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "rEVDe-vo3FvP",
+          "name": "장기검사11",
+          "rank": 5,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "u_hUAxEewzTP",
+          "name": "장기검사23",
+          "rank": 6,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "h2p-0Xmhh-sF",
+          "name": "장기검사28",
+          "rank": 7,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "2zLuB5iZho9Q",
+          "name": "장기검사1",
+          "rank": 8,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "xNwh_CMh-wHu",
+          "name": "장기검사13",
+          "rank": 9,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "zpl7dxhE1ryO",
+          "name": "장기검사22",
+          "rank": 10,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "VT03-DXGtCg7",
+          "name": "장기검사20",
+          "rank": 11,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "9AhvLVv3pLeR",
+          "name": "장기검사18",
+          "rank": 12,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "Wa3yJfitk6p9",
+          "name": "장기검사30",
+          "rank": 13,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "DRflf3adnSrn",
+          "name": "장기검사27",
+          "rank": 14,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "ZQ_IhdDuHy7x",
+          "name": "장기검사3",
+          "rank": 15,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "8OVwJuJeidDv",
+          "name": "장기검사24",
+          "rank": 16,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "v-RNkADHvrpw",
+          "name": "장기검사7",
+          "rank": 17,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "Vn6Q_h3yVVmk",
+          "name": "장기검사26",
+          "rank": 18,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "SncerU1CvVyr",
+          "name": "장기검사19",
+          "rank": 19,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "r5DT1GfdQv0H",
+          "name": "장기검사21",
+          "rank": 20,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "oT8NgN1EHeoM",
+          "name": "장기검사29",
+          "rank": 21,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "QKv-uNpI8sJW",
+          "name": "장기검사4",
+          "rank": 22,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "-udlIPuWTOcf",
+          "name": "장기검사10",
+          "rank": 23,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "xVcNfvMagkqM",
+          "name": "장기검사12",
+          "rank": 24,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "wykY5K7RYauX",
+          "name": "장기검사25",
+          "rank": 25,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "2KnU3Jy244LT",
+          "name": "장기검사8",
+          "rank": 26,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "V_g4vG-Az93q",
+          "name": "장기검사16",
+          "rank": 27,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "UOW2Zov8y4Xo",
+          "name": "장기검사2",
+          "rank": 28,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "jqrSb5s5AH5k",
+          "name": "장기검사5",
+          "rank": 29,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "SCvwtdVH0ZVs",
+          "name": "장기검사17",
+          "rank": 30,
+          "rating": 1000,
+          "level": 1
+        }
+      ]
+    },
+    "domains": {
+      "starts": 0,
+      "ends": 0,
+      "cancels": 0,
+      "partitions": 15,
+      "positiveHits": 0,
+      "maxPerArena": 0
+    }
+  },
+  "samples": [],
+  "errors": [
+    "Error: ack timeout: answer; socketState=1; lastClose=null\n    at command (file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.5/tools/soak-v25.mjs:32:590)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at listOnTimeout (node:internal/timers:644:9)\n    at process.processTimers (node:internal/timers:618:7)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.5/tools/soak-v25.mjs:120:29\n    at async Promise.all (index 5)\n    at async file:///C:/Users/jarsc/OneDrive/%EB%B0%94%ED%83%95%20%ED%99%94%EB%A9%B4/%EC%BD%94%EB%94%A9%EA%B2%8C%EC%9E%84/BallForge/.work/ballforge-v2.5/tools/soak-v25.mjs:117:5"
+  ],
+  "roster": [
+    "fuse_bomber",
+    "spark_alchemist",
+    "ember_pact",
+    "tai_chi",
+    "bubble_crafter",
+    "iceberg_sculptor",
+    "magnet_lord",
+    "photon_disc",
+    "volt_yoyo",
+    "sand_regent",
+    "scrap_mech",
+    "domino_builder",
+    "symbiote",
+    "gulper",
+    "burrower",
+    "flash_draw",
+    "duel_guard",
+    "crescent_reaper",
+    "infinity_adept",
+    "chronarch",
+    "room_surgeon",
+    "trickster",
+    "turret_engineer",
+    "thread_puppet",
+    "one_punch",
+    "cue_master",
+    "wall_runner",
+    "balloon_brawler",
+    "mace",
+    "star"
+  ],
+  "economyVersion": "forge-economy-2.4.0",
+  "fixtureLevels": [
+    18,
+    19,
+    20
+  ],
+  "commandFailure": {
+    "type": "answer",
+    "commandId": "26ca0459-400c-4241-99e3-102b314e4522",
+    "elapsedMs": 3770.0305999999982,
+    "serverAccepted": true,
+    "serverBuffered": 153831,
+    "clientBuffered": 0,
+    "clientState": 1,
+    "lastAck": {
+      "commandId": "1b5d7e96-3b04-4138-a02f-52cf32ee083d",
+      "ok": true,
+      "at": 91943.2815
+    },
+    "eventLoopMaxMs": 974.651391,
+    "logicalMs": 93805,
+    "completed": 0
+  },
+  "status": "FAIL",
+  "observedWallMs": 3933.8543999999965,
+  "ackObserved": {
+    "n": 129,
+    "p95": 160.62780000000203,
+    "max": 2351.972999999998
+  },
+  "eventLoopObserved": {
+    "p95": 526.909439,
+    "max": 974.651391
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 53,
+    "sha256": "fe87af0d76d6e1f549003666580d837abcd596cfca6d4b272cbe090f131ef601"
+  },
+  "sourceStable": true
+}

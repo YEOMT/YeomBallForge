@@ -1,0 +1,2974 @@
+{
+  "startedAt": "2026-12-05T03:46:12.688Z",
+  "scope": "Local headless Chromium two-ball Lv.20 Canvas CPU, RAF and retained-heap observations. Identical legal builds, traits and seed before/after; naturally occurring six-second windows contain two active domains and actual heavy hits or burning. Each version chooses its first qualifying window, so game ticks and load may differ. Every snapshot is simulated before measured playback. Audio stress is a separately disclosed synthetic budget test after a real click. No deployed-server, hardware-GPU, low-end-device FPS or human listening claim.",
+  "smoke": false,
+  "runs": 3,
+  "feeds": 60,
+  "baselineCommit": "64d733f56c96801866ef5632037c803b554e7806",
+  "baselineSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 185,
+    "sha256": "59f44c0e9ce8e9a64565fe6e85fa86898dffd90fd3c0755fe3ef303f3374b0b8"
+  },
+  "sourceBefore": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "node": "v24.22.3",
+  "platform": "win32",
+  "candidates": [
+    {
+      "candidate": {
+        "profiles": [
+          "elastic",
+          "blade"
+        ],
+        "seed": 250503
+      },
+      "before": {
+        "qualifies": true,
+        "finalTick": 1904
+      },
+      "after": {
+        "qualifies": true,
+        "finalTick": 2400
+      }
+    }
+  ],
+  "cases": [
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 381,
+      "sampledFrames": 371,
+      "renderCpuMeanMs": 1.6433962264833746,
+      "renderCpuMedianMs": 1.5999999977648258,
+      "renderCpuP95Ms": 2.600000001490116,
+      "renderCpuMaxMs": 3.800000000745058,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6342.89999999851,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 384,
+      "sampledFrames": 374,
+      "renderCpuMeanMs": 1.5585561497684788,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.699999999254942,
+      "renderCpuMaxMs": 4.100000001490116,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6415.699999999255,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 385,
+      "sampledFrames": 375,
+      "renderCpuMeanMs": 1.6352000000377496,
+      "renderCpuMedianMs": 1.7999999970197678,
+      "renderCpuP95Ms": 2.699999999254942,
+      "renderCpuMaxMs": 3.600000001490116,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6422.79999999702,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 389,
+      "sampledFrames": 379,
+      "renderCpuMeanMs": 1.5831134564938678,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 5,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6475,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 387,
+      "sampledFrames": 377,
+      "renderCpuMeanMs": 1.580636604760702,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 2.600000001490116,
+      "renderCpuMaxMs": 5.199999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6451.89999999851,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 384,
+      "sampledFrames": 374,
+      "renderCpuMeanMs": 1.5676470587856788,
+      "renderCpuMedianMs": 1.7999999970197678,
+      "renderCpuP95Ms": 2.5,
+      "renderCpuMaxMs": 4.399999998509884,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6427.39999999851,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 1,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 387,
+      "sampledFrames": 377,
+      "renderCpuMeanMs": 1.4740053050378115,
+      "renderCpuMedianMs": 1.4000000022351742,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 3.2999999970197678,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6457.900000002235,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 2,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.5522788204052973,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 5,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999955,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6402.900000002235,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 3,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 384,
+      "sampledFrames": 374,
+      "renderCpuMeanMs": 1.6406417112140095,
+      "renderCpuMedianMs": 1.800000000745058,
+      "renderCpuP95Ms": 2.5,
+      "renderCpuMaxMs": 4.199999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6409.199999999255,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 381,
+      "sampledFrames": 371,
+      "renderCpuMeanMs": 1.7301886792011016,
+      "renderCpuMedianMs": 1.7000000029802322,
+      "renderCpuP95Ms": 2.800000000745058,
+      "renderCpuMaxMs": 5,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999272,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6360.300000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 382,
+      "sampledFrames": 372,
+      "renderCpuMeanMs": 1.7333333333553647,
+      "renderCpuMedianMs": 1.7000000029802322,
+      "renderCpuP95Ms": 2.7999999970197678,
+      "renderCpuMaxMs": 5.199999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6366.60000000149,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.6723860587934707,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.699999999254942,
+      "renderCpuMaxMs": 5.299999997019768,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6383,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 377,
+      "sampledFrames": 367,
+      "renderCpuMeanMs": 1.7452316075888252,
+      "renderCpuMedianMs": 1.699999999254942,
+      "renderCpuP95Ms": 3,
+      "renderCpuMaxMs": 5.199999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6314.800000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.7565683647390984,
+      "renderCpuMedianMs": 1.699999999254942,
+      "renderCpuP95Ms": 3,
+      "renderCpuMaxMs": 5.300000000745058,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6387.800000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.7932975870674481,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 3.199999999254942,
+      "renderCpuMaxMs": 4.900000002235174,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999955,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6391.800000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 1,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 382,
+      "sampledFrames": 372,
+      "renderCpuMeanMs": 1.6395161290783236,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 2.7000000029802322,
+      "renderCpuMaxMs": 5.200000002980232,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6362,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 2,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.6428954425310323,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 3,
+      "renderCpuMaxMs": 4.100000001490116,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6391,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "before",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 3,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288",
+      "snapshotCount": 60,
+      "frames": 385,
+      "sampledFrames": 375,
+      "renderCpuMeanMs": 1.6320000000198682,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.600000001490116,
+      "renderCpuMaxMs": 4.5,
+      "updateCpuP95Ms": 0.09999999776482582,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 16,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6424.10000000149,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 386,
+      "sampledFrames": 376,
+      "renderCpuMeanMs": 1.7255319148361525,
+      "renderCpuMedianMs": 1.699999999254942,
+      "renderCpuP95Ms": 3,
+      "renderCpuMaxMs": 6.399999998509884,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6436.199999999255,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.5922252010484164,
+      "renderCpuMedianMs": 1.699999999254942,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 3.300000000745058,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6390.10000000149,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 384,
+      "sampledFrames": 374,
+      "renderCpuMeanMs": 1.5077540106413996,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.399999998509884,
+      "renderCpuMaxMs": 5.400000002235174,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6404.199999999255,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 389,
+      "sampledFrames": 379,
+      "renderCpuMeanMs": 1.536939313984169,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 2.300000000745058,
+      "renderCpuMaxMs": 3.800000000745058,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999272,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 8,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6483.199999999255,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 387,
+      "sampledFrames": 377,
+      "renderCpuMeanMs": 1.5188328914779092,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.399999998509884,
+      "renderCpuMaxMs": 6.399999998509884,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 8,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6456.300000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.6656836461345728,
+      "renderCpuMedianMs": 1.699999999254942,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 4.5,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 8,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6373.5,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 1,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 386,
+      "sampledFrames": 376,
+      "renderCpuMeanMs": 1.5401595744522327,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 2.300000000745058,
+      "renderCpuMaxMs": 3.199999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6440.300000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 2,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 382,
+      "sampledFrames": 372,
+      "renderCpuMeanMs": 1.6236559138883666,
+      "renderCpuMedianMs": 1.699999999254942,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 3.899999998509884,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999272,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6371.800000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 3,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 385,
+      "sampledFrames": 375,
+      "renderCpuMeanMs": 1.60906666658322,
+      "renderCpuMedianMs": 1.7999999970197678,
+      "renderCpuP95Ms": 2.600000001490116,
+      "renderCpuMaxMs": 3.300000000745058,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 366,
+        "height": 812
+      },
+      "canvasPixels": {
+        "width": 366,
+        "height": 812
+      },
+      "playbackMs": 6422.300000000745,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.7576407507441478,
+      "renderCpuMedianMs": 1.800000000745058,
+      "renderCpuP95Ms": 2.800000000745058,
+      "renderCpuMaxMs": 4.800000000745058,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999272,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6385.900000002235,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 381,
+      "sampledFrames": 371,
+      "renderCpuMeanMs": 1.746091644247025,
+      "renderCpuMedianMs": 1.800000000745058,
+      "renderCpuP95Ms": 2.699999999254942,
+      "renderCpuMaxMs": 3.699999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6350.60000000149,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 381,
+      "sampledFrames": 371,
+      "renderCpuMeanMs": 1.7654986521806517,
+      "renderCpuMedianMs": 1.7000000029802322,
+      "renderCpuP95Ms": 2.699999999254942,
+      "renderCpuMaxMs": 5.200000002980232,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6348.70000000298,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 1,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 380,
+      "sampledFrames": 370,
+      "renderCpuMeanMs": 1.7567567566661415,
+      "renderCpuMedianMs": 1.7999999970197678,
+      "renderCpuP95Ms": 2.7999999970197678,
+      "renderCpuMaxMs": 5,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 8,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6333.79999999702,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 2,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 380,
+      "sampledFrames": 370,
+      "renderCpuMeanMs": 1.747837837916371,
+      "renderCpuMedianMs": 1.7999999970197678,
+      "renderCpuP95Ms": 2.800000000745058,
+      "renderCpuMaxMs": 5.600000001490116,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 8,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6354.39999999851,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "run": 3,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 382,
+      "sampledFrames": 372,
+      "renderCpuMeanMs": 1.6104838710017904,
+      "renderCpuMedianMs": 1.5,
+      "renderCpuP95Ms": 2.600000001490116,
+      "renderCpuMaxMs": 4.300000000745058,
+      "updateCpuP95Ms": 0.09999999776482582,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 1,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 8,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6378,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 1,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 383,
+      "sampledFrames": 373,
+      "renderCpuMeanMs": 1.7257372653436405,
+      "renderCpuMedianMs": 1.800000000745058,
+      "renderCpuP95Ms": 2.7000000029802322,
+      "renderCpuMaxMs": 3.899999998509884,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.799999999999727,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6395.39999999851,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 2,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 381,
+      "sampledFrames": 371,
+      "renderCpuMeanMs": 1.552830188793715,
+      "renderCpuMedianMs": 1.6000000014901161,
+      "renderCpuP95Ms": 2.599999997764826,
+      "renderCpuMaxMs": 3.699999999254942,
+      "updateCpuP95Ms": 0.10000000149011612,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6352,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    },
+    {
+      "version": "after",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "run": 3,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3",
+      "snapshotCount": 60,
+      "frames": 382,
+      "sampledFrames": 372,
+      "renderCpuMeanMs": 1.7602150537654437,
+      "renderCpuMedianMs": 1.8999999985098839,
+      "renderCpuP95Ms": 2.800000000745058,
+      "renderCpuMaxMs": 3.699999999254942,
+      "updateCpuP95Ms": 0.09999999776482582,
+      "rafIntervalP95Ms": 16.700000000000728,
+      "rafMedianMs": 16.699999999999818,
+      "longFrames": {
+        "over33ms": 0,
+        "over50ms": 0,
+        "over100ms": 0
+      },
+      "heapBefore": 10000000,
+      "heapAfter": 10000000,
+      "retainedHeapDelta": 0,
+      "maxEffects": 9,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "canvasCss": {
+        "width": 1100,
+        "height": 688
+      },
+      "canvasPixels": {
+        "width": 1100,
+        "height": 688
+      },
+      "playbackMs": 6378.89999999851,
+      "cleanup": {
+        "rafStopped": true,
+        "audio": {
+          "owners": 0,
+          "nodes": 0,
+          "graphNodes": 0,
+          "sfxNodes": 0,
+          "voices": 0,
+          "peakNodes": 0,
+          "peakVoices": 0,
+          "played": 0,
+          "dropped": 0,
+          "limits": {
+            "sfxNodes": 8,
+            "voices": 4,
+            "musicNodes": 2
+          }
+        }
+      }
+    }
+  ],
+  "audio": {
+    "scope": "Synthetic budget and priority exercise after real click; not human listening",
+    "start": {
+      "owners": 1,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 0,
+      "peakVoices": 0,
+      "played": 0,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "full": {
+      "owners": 1,
+      "nodes": 6,
+      "graphNodes": 13,
+      "sfxNodes": 6,
+      "voices": 4,
+      "peakNodes": 6,
+      "peakVoices": 4,
+      "played": 4,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "priority": {
+      "owners": 1,
+      "nodes": 7,
+      "graphNodes": 15,
+      "sfxNodes": 7,
+      "voices": 4,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "music": {
+      "owners": 1,
+      "nodes": 1,
+      "graphNodes": 3,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "switched": {
+      "owners": 2,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "timersAfter": 0,
+    "cleanup": {
+      "owners": 0,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 7,
+      "peakVoices": 4,
+      "played": 5,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "highPriorityAccepted": true,
+    "oldOwnerSilent": true
+  },
+  "errors": [],
+  "notRun": [
+    "Physical low-end mobile FPS",
+    "Hardware GPU time and power",
+    "Heap allocation profiler / forced-GC retained size",
+    "Human audio listening and game-feel evaluation"
+  ],
+  "scenes": {
+    "before": {
+      "candidate": {
+        "profiles": [
+          "elastic",
+          "blade"
+        ],
+        "seed": 250503
+      },
+      "builds": [
+        {
+          "id": "render-0",
+          "name": "elastic",
+          "ballId": "common-1-elastic",
+          "classId": "elastic",
+          "level": 19,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-1",
+          "name": "blade",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "qualifies": true,
+      "prepared": false,
+      "simulationPreparationMs": 47.75520000000006,
+      "finalTick": 1904,
+      "firstTick": 618,
+      "lastTick": 972,
+      "coverage": {
+        "domainFrames": 30,
+        "burningFrames": 0,
+        "heavyHits": 2
+      },
+      "eventCount": 54,
+      "maxObjects": 2,
+      "maxDomains": 2,
+      "snapshotBytes": 228012,
+      "snapshotHash": "9b5fc217087593401c70a5b75c2b8046300274f6d2f65412ecd8eaf4dce44288"
+    },
+    "after": {
+      "candidate": {
+        "profiles": [
+          "elastic",
+          "blade"
+        ],
+        "seed": 250503
+      },
+      "builds": [
+        {
+          "id": "render-0",
+          "name": "elastic",
+          "ballId": "common-1-elastic",
+          "classId": "elastic",
+          "level": 19,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "render-1",
+          "name": "blade",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "qualifies": true,
+      "prepared": false,
+      "simulationPreparationMs": 56.9529,
+      "finalTick": 2400,
+      "firstTick": 618,
+      "lastTick": 972,
+      "coverage": {
+        "domainFrames": 30,
+        "burningFrames": 0,
+        "heavyHits": 1
+      },
+      "eventCount": 45,
+      "maxObjects": 2,
+      "maxDomains": 2,
+      "snapshotBytes": 226729,
+      "snapshotHash": "a953f60edaf5bdf343f7142da51a808af69003607ef43e0cda0a4ea3c42feaf3"
+    }
+  },
+  "browser": "134.0.6998.35",
+  "comparisons": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "quality": "normal",
+      "metrics": {
+        "renderCpuP95Ms": {
+          "before": {
+            "min": 2.600000001490116,
+            "max": 2.699999999254942,
+            "mean": 2.6666666666666665
+          },
+          "after": {
+            "min": 2.399999998509884,
+            "max": 3,
+            "mean": 2.6666666654249034
+          },
+          "increasePercent": -4.656611762854368e-8,
+          "interpretable": true
+        },
+        "rafIntervalP95Ms": {
+          "before": {
+            "min": 16.700000000000728,
+            "max": 16.700000000000728,
+            "mean": 16.700000000000728
+          },
+          "after": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999727,
+            "mean": 16.73333333333373
+          },
+          "increasePercent": 0.19960079840120049,
+          "interpretable": true
+        },
+        "heapAfter": {
+          "before": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "after": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "increasePercent": null,
+          "interpretable": false
+        }
+      },
+      "needsAnalysis": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "quality": "low",
+      "metrics": {
+        "renderCpuP95Ms": {
+          "before": {
+            "min": 2.5,
+            "max": 2.600000001490116,
+            "mean": 2.566666666418314
+          },
+          "after": {
+            "min": 2.300000000745058,
+            "max": 2.599999997764826,
+            "mean": 2.4333333323399224
+          },
+          "increasePercent": -5.194805224336085,
+          "interpretable": true
+        },
+        "rafIntervalP95Ms": {
+          "before": {
+            "min": 16.700000000000728,
+            "max": 16.700000000000728,
+            "mean": 16.700000000000728
+          },
+          "after": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999272,
+            "mean": 16.733333333333576
+          },
+          "increasePercent": 0.1996007984002901,
+          "interpretable": true
+        },
+        "heapAfter": {
+          "before": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "after": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "increasePercent": null,
+          "interpretable": false
+        }
+      },
+      "needsAnalysis": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "quality": "reduced",
+      "metrics": {
+        "renderCpuP95Ms": {
+          "before": {
+            "min": 2.5,
+            "max": 2.599999997764826,
+            "mean": 2.5666666651765504
+          },
+          "after": {
+            "min": 2.300000000745058,
+            "max": 2.600000001490116,
+            "mean": 2.5
+          },
+          "increasePercent": -2.597402540854077,
+          "interpretable": true
+        },
+        "rafIntervalP95Ms": {
+          "before": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999955,
+            "mean": 16.766666666666804
+          },
+          "after": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999727,
+            "mean": 16.766666666666577
+          },
+          "increasePercent": -1.354472090042691e-12,
+          "interpretable": true
+        },
+        "heapAfter": {
+          "before": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "after": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "increasePercent": null,
+          "interpretable": false
+        }
+      },
+      "needsAnalysis": false
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "quality": "normal",
+      "metrics": {
+        "renderCpuP95Ms": {
+          "before": {
+            "min": 2.699999999254942,
+            "max": 2.800000000745058,
+            "mean": 2.766666665673256
+          },
+          "after": {
+            "min": 2.699999999254942,
+            "max": 2.800000000745058,
+            "mean": 2.7333333330849805
+          },
+          "increasePercent": -1.2048192506112332,
+          "interpretable": true
+        },
+        "rafIntervalP95Ms": {
+          "before": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999272,
+            "mean": 16.733333333333576
+          },
+          "after": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999272,
+            "mean": 16.733333333333576
+          },
+          "increasePercent": 0,
+          "interpretable": true
+        },
+        "heapAfter": {
+          "before": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "after": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "increasePercent": null,
+          "interpretable": false
+        }
+      },
+      "needsAnalysis": false
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "quality": "low",
+      "metrics": {
+        "renderCpuP95Ms": {
+          "before": {
+            "min": 3,
+            "max": 3.199999999254942,
+            "mean": 3.066666666418314
+          },
+          "after": {
+            "min": 2.600000001490116,
+            "max": 2.800000000745058,
+            "mean": 2.7333333330849805
+          },
+          "increasePercent": -10.869565218271571,
+          "interpretable": true
+        },
+        "rafIntervalP95Ms": {
+          "before": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999955,
+            "mean": 16.766666666666804
+          },
+          "after": {
+            "min": 16.700000000000728,
+            "max": 16.700000000000728,
+            "mean": 16.700000000000728
+          },
+          "increasePercent": -0.3976143141117827,
+          "interpretable": true
+        },
+        "heapAfter": {
+          "before": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "after": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "increasePercent": null,
+          "interpretable": false
+        }
+      },
+      "needsAnalysis": false
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "quality": "reduced",
+      "metrics": {
+        "renderCpuP95Ms": {
+          "before": {
+            "min": 2.600000001490116,
+            "max": 3,
+            "mean": 2.7666666681567826
+          },
+          "after": {
+            "min": 2.599999997764826,
+            "max": 2.800000000745058,
+            "mean": 2.7000000004967055
+          },
+          "increasePercent": -2.409638588825447,
+          "interpretable": true
+        },
+        "rafIntervalP95Ms": {
+          "before": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999727,
+            "mean": 16.73333333333373
+          },
+          "after": {
+            "min": 16.700000000000728,
+            "max": 16.799999999999727,
+            "mean": 16.73333333333373
+          },
+          "increasePercent": 0,
+          "interpretable": true
+        },
+        "heapAfter": {
+          "before": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "after": {
+            "min": 10000000,
+            "max": 10000000,
+            "mean": 10000000
+          },
+          "increasePercent": null,
+          "interpretable": false
+        }
+      },
+      "needsAnalysis": false
+    }
+  ],
+  "checksComplete": true,
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "sourceStable": true,
+  "finishedAt": "2026-12-05T03:50:25.008Z",
+  "status": "PASS",
+  "heapMeasurement": {
+    "method": "performance.memory.usedJSHeapSize; no forced GC",
+    "samples": 72,
+    "distinctValues": 1,
+    "status": "INCONCLUSIVE_UNIFORM_BROWSER_VALUE",
+    "limitation": "Every browser value is identical; quantized values cannot establish a retained-heap regression or improvement."
+  }
+}

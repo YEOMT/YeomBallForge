@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {studentPacketIssues,eventSequenceAudit,LoadLedgerAudit} from '../tools/load-audit-v25.mjs';
+import {studentPacketIssues,eventSequenceAudit,LoadLedgerAudit,ActiveTickAudit} from '../tools/load-audit-v25.mjs';
 
 function packet(){return {type:'state',room:{players:[{id:'me',name:'나',rating:1000}],ranking:{top10:[]},battle:{arenas:[{balls:[{id:'me'},{id:'opponent'}]}]}},me:{id:'me',role:'student',inventory:{slots:[{instanceId:'me-0-0'},null]},initialBuilds:[{instanceId:'me-0-0'},null],question:{id:'q',answers:[{id:'a',text:'정답'}]}}};}
 
@@ -51,4 +51,13 @@ test('new-run audit keeps prior evidence and starts a separate once-funded ledge
   const {a,b,room,ledger}=ledgerFixture();room.runId='run-2';ledger.register(room);ledger.register(room);
   assert.equal(ledger.snapshot().length,4);assert.ok(ledger.snapshot().every(r=>r.initialTickets===10));
   a.inventory.tickets=12;assert.throws(()=>ledger.check(room));b.rating=1020;assert.throws(()=>ledger.check(room));
+});
+
+test('tick audit excludes idle room steps and counts a settled arena through its retained reference',()=>{
+  const a={tick:10},b={tick:20},ranking={room:{phase:'ACTIVE',paused:false},active:new Map([['a',{arena:a}],['b',{arena:b}]]),metrics:{ticks:0,tickMs:[]}},audit=new ActiveTickAudit();
+  audit.observe(ranking,()=>{ranking.metrics.tickMs.push(.01);});
+  audit.observe(ranking,()=>{a.tick+=3;b.tick+=1;ranking.active.delete('b');ranking.metrics.ticks+=3;ranking.metrics.tickMs.push(2);});
+  ranking.active.clear();audit.observe(ranking,()=>{ranking.metrics.ticks+=6;ranking.metrics.tickMs.push(.02);});
+  assert.deepEqual(audit.summary(),{calls:3,zeroArenaStepCalls:2,nonemptyCalls:1,arenaSteps:4,roomSteps:9});
+  assert.deepEqual(audit.worked,[2]);assert.deepEqual(audit.raw,[.01,2,.02]);
 });

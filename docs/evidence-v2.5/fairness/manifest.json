@@ -1,0 +1,17 @@
+[
+  {
+    "file": "pairs.json.gz",
+    "bytes": 688392,
+    "sha256": "8622b56e3cc03c2ee62a25dc7fda9746f7ad4b541cf69bd1f2d4bbe11b0a140f"
+  },
+  {
+    "file": "summary.json",
+    "bytes": 96235,
+    "sha256": "fa05fe111edaed9ac89f521e50efaa8d21a85ca6a32625066eab0f543601e8f4"
+  },
+  {
+    "file": "sand-baseline.json.gz",
+    "bytes": 52473,
+    "sha256": "75c4c0c81d72c059bf9c8b80b5fdd3f88f9735d9ba974e168bf7933bd88cfdd9"
+  }
+]

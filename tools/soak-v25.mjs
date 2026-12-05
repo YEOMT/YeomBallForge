@@ -9,7 +9,7 @@ import os from 'node:os';
 import {randomUUID,createHash} from 'node:crypto';
 import {sourceFingerprint} from './source-fingerprint.mjs';
 import {createReplayFrameReader} from '../packages/replay/frame-codec.js';
-import {studentPacketIssues,eventSequenceAudit,LoadLedgerAudit} from './load-audit-v25.mjs';
+import {studentPacketIssues,eventSequenceAudit,LoadLedgerAudit,ActiveTickAudit} from './load-audit-v25.mjs';
 const target=path.resolve(process.env.V25_TARGET_ROOT||'.'),load=p=>import(pathToFileURL(path.join(target,p)).href);
 const [{createGameServer},{TestPeer},{BALL_CATALOG},{getBallChoices},{finalizeBuild,forgeQuote},{compatibleTraits}]=await Promise.all([load('apps/server/index.js'),load('tools/ws-client.js'),load('packages/content/balls.js'),load('packages/content/balls.js'),load('packages/content/forge.js'),load('packages/content/traits.js')]);
 const {ECONOMY_VERSION,normalCost}=await load('packages/content/economy.js');
@@ -17,7 +17,7 @@ const currentEconomy=ECONOMY_VERSION==='forge-economy-2.4.0';
 const duration=Number(process.env.SOAK_MS||900000),out=process.env.SOAK_OUT||'artifacts/v25-soak.json';
 const app=createGameServer({password:'local-soak-fixture',production:false,origins:[]});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],latencies=[],samples=[],errors=[],audit={privacy:0,reconnects:0,replays:0,pauses:0,commands:0,maxPacket:0};
-let host,room,measuring=false;const measuredLatencies=[],measuredTicks=[],frameGaps=[],ledger=new LoadLedgerAudit();
+let host,room,measuring=false;const tickAudit=new ActiveTickAudit(),measuredLatencies=[],measuredTicks=tickAudit.raw,frameGaps=[],ledger=new LoadLedgerAudit();
 const traffic={states:0,battles:0,bytes:0,maxPacket:0};
 const pct=(a,p)=>[...a].sort((a,b)=>a-b)[Math.floor((a.length-1)*p)]??0;
 const max=a=>a.reduce((n,x)=>Math.max(n,x),0);
@@ -69,7 +69,7 @@ function inspectSettlement(m){
 }
 const settlementSessions=[];
 audit.settlements={total:0,complete:0,draws:0,void:0,invalid:0,unexpectedOutcome:0,runs:[],examples:[]};
-audit.sequence={events:0,missing:0,duplicate:0,outOfOrder:0,tailMismatch:0};audit.ledgerErrors=[];
+audit.sequence={events:0,missing:0,duplicate:0,outOfOrder:0,tailMismatch:0};audit.ledgerErrors=[];audit.completedArenaTicks=0;
 audit.recordStorage={scope:'Serialized source/encoded record/at-most-two decoded frame byte budgets, not actual V8 heap measurements',maxExpandedSourceBytes:0,maxEncodedRecordBytes:0,maxWorkingSerializedBytes:0,maxDecodedFrameBytes:0};
 function watchSettlements(ranking,runId){
  const row={runId,observed:0,completed:0,missing:0,void:0,invalid:0,unexpectedOutcome:0},seen=new Set(),original=ranking.settle.bind(ranking);
@@ -78,7 +78,7 @@ function watchSettlements(ranking,runId){
   const result=original(m,...args);
   if(ranking.completed.has(m.id)&&!seen.has(m.id)){
    seen.add(m.id);row.observed++;const check=inspectSettlement(m),all=audit.settlements;all.total++;
-   const seq=eventSequenceAudit(m);for(const key of Object.keys(audit.sequence))audit.sequence[key]+=Number(seq[key]);
+   const seq=eventSequenceAudit(m);for(const key of Object.keys(audit.sequence))audit.sequence[key]+=Number(seq[key]);audit.completedArenaTicks+=m.arena.tick;
    if(seq.missing||seq.duplicate||seq.outOfOrder||seq.tailMismatch)check.issues.push('event-sequence');
    try{ledger.settle(ranking.room,m);}catch(error){check.issues.push('independent-ledger');if(audit.ledgerErrors.length<20)audit.ledgerErrors.push({runId,matchId:m.id,error:error.message});}
    if(m.summary?.status==='complete')all.complete++;if(m.summary?.draw===true)all.draws++;
@@ -137,7 +137,7 @@ try{
   const roster=['fuse_bomber','spark_alchemist','ember_pact','tai_chi','bubble_crafter','iceberg_sculptor','magnet_lord','photon_disc','volt_yoyo','sand_regent','scrap_mech','domino_builder','symbiote','gulper','burrower','flash_draw','duel_guard','crescent_reaper','infinity_adept','chronarch','room_surgeon','trickster','turret_engineer','thread_puppet','one_punch','cue_master','wall_runner','balloon_brawler','mace','star'];report.roster=roster;report.economyVersion=ECONOMY_VERSION;report.fixtureLevels=[18,19,20];
   for(let i=0;i<peers.length;i++){const p=room.students.get(peers[i].state.me.id),f=BALL_CATALOG.find(x=>x.classId===roster[i%roster.length]&&x.tier===(3-i%3));Object.assign(p.inventory.slots[0],{level:20-f.tier,ballId:f.id,formId:f.id,classId:f.classId,profileId:f.classId,path:f.path??'fire',element:f.element,pendingChoice:false});finalizeBuild(p.inventory.slots[0]);}
   const tick=room.ranking.tick.bind(room.ranking);
-  room.ranking.tick=(...args)=>{const capture=measuring&&!room.paused&&['ACTIVE','DRAINING'].includes(room.phase);const value=tick(...args);if(capture)measuredTicks.push(room.ranking.metrics.tickMs.at(-1));return value;};
+  room.ranking.tick=(...args)=>measuring?tickAudit.observe(room.ranking,()=>tick(...args)):tick(...args);
   began=performance.now();cpuStart=process.cpuUsage();hostBytesAt=host.bytes;measuring=true;lag.enable();
   const sampleMemory=()=>{const m=process.memoryUsage();peakHeap=Math.max(peakHeap,m.heapUsed);peakRss=Math.max(peakRss,m.rss);};sampleMemory();memoryTimer=setInterval(sampleMemory,100);
   let iteration=0,nextSample=0,nextReconnect=60000,pauseDone=false;
@@ -166,7 +166,10 @@ try{
     checkSettlements();assert.equal(audit.privacy,0);assert.ok(room.ranking.recordBytes<=64*1024*1024);iteration++;await delay(1000);
   }
   measuring=false;clearInterval(memoryTimer);const cpu=process.cpuUsage(cpuStart);report.wallMs=performance.now()-began;report.completedMatches=room.ranking.completed.size;report.maxActive=room.ranking.metrics.maxActive;assert.equal(report.maxActive,15,'all 15 simultaneous duels must have been observed');report.cpuOneCorePercent=(cpu.user+cpu.system)/(report.wallMs*1000)*100;
+  report.logicalWindow={startedAt:activeLogicalAt,endedAt:room.ranking.clockMs,measuredMs:room.ranking.clockMs-activeLogicalAt,seededAt:room.ranking.seededAt,endAt:room.ranking.endAt,configuredActiveMs:room.ranking.endAt-room.ranking.seededAt};
   report.ack={count:measuredLatencies.length,p50:pct(measuredLatencies,.5),p95:pct(measuredLatencies,.95),max:max(measuredLatencies)};report.tickBatch={count:measuredTicks.length,p95:pct(measuredTicks,.95),max:max(measuredTicks)};report.eventLoop={p95:lag.percentile(95)/1e6,max:lag.max/1e6};
+  assert.equal(tickAudit.arenaSteps,audit.completedArenaTicks+[...room.ranking.active.values()].reduce((n,m)=>n+m.arena.tick,0),'actual arena tick audit includes every settled and still-active match');
+  report.nonemptyTickBatch={count:tickAudit.worked.length,p95:pct(tickAudit.worked,.95),max:max(tickAudit.worked)};report.simulationWork={...tickAudit.summary(),sharedProcessCpuMicrosecondsPerArenaTick:(cpu.user+cpu.system)/Math.max(1,tickAudit.arenaSteps),scope:'Includes server/client/audit/idle CPU; not isolated simulator kernel time.'};
   report.measuredTraffic={...traffic,teacherBytes:host.bytes-hostBytesAt,frameGapMs:{count:frameGaps.length,p95:pct(frameGaps,.95),max:max(frameGaps)},scope:'Student packet arrival gaps on active connections, intentional paused intervals excluded; ACK/tick samples only the measured ACTIVE window.'};report.memory={heapPeakMiB:peakHeap/2**20,rssPeakMiB:peakRss/2**20,sampleIntervalMs:100};lag.disable();
   if(room.phase==='ACTIVE')await command(host,'endSession');await allPhase('RESULTS',room.runId,50000);checkSettlements();
   const runId=room.runId;await command(host,'rematch');assert.notEqual(room.runId,runId);await allPhase('LOBBY');

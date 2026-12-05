@@ -1,0 +1,1763 @@
+{
+  "scope": "Real wall-clock local 31 sockets with assigned legal combat builds, shared server/client process. Server and simulation source fingerprint excludes browser-only public files. Not natural classroom or AWS.",
+  "executionCondition": "No parallel project CPU tests; background OS activity is not controlled.",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 53,
+    "sha256": "29b8252f3a80f37604458827d1d0720a5a57bcc722607f2e9d54f441ee30f3a2"
+  },
+  "durationRequestedMs": 900000,
+  "environment": {
+    "node": "v24.22.3",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.570236206054688
+  },
+  "audit": {
+    "privacy": 0,
+    "reconnects": 14,
+    "replays": 36,
+    "pauses": 1,
+    "commands": 23265,
+    "maxPacket": 880428,
+    "closed": [
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      },
+      {
+        "code": 1006,
+        "reason": "",
+        "expected": true
+      }
+    ],
+    "settlements": {
+      "total": 387,
+      "complete": 387,
+      "draws": 0,
+      "void": 0,
+      "invalid": 0,
+      "unexpectedOutcome": 0,
+      "runs": [
+        {
+          "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+          "observed": 386,
+          "completed": 386,
+          "missing": 0,
+          "void": 0,
+          "invalid": 0,
+          "unexpectedOutcome": 0
+        },
+        {
+          "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+          "observed": 1,
+          "completed": 1,
+          "missing": 0,
+          "void": 0,
+          "invalid": 0,
+          "unexpectedOutcome": 0
+        }
+      ],
+      "examples": []
+    },
+    "sequence": {
+      "events": 71207,
+      "missing": 0,
+      "duplicate": 0,
+      "outOfOrder": 0,
+      "tailMismatch": 0
+    },
+    "ledgerErrors": [],
+    "completedArenaTicks": 809618,
+    "recordStorage": {
+      "scope": "Serialized source/encoded record/at-most-two decoded frame byte budgets, not actual V8 heap measurements",
+      "maxExpandedSourceBytes": 1798983,
+      "maxEncodedRecordBytes": 935434,
+      "maxWorkingSerializedBytes": 944998,
+      "maxDecodedFrameBytes": 5181
+    },
+    "preparation": {
+      "startedPhase": "QUIZ",
+      "quizMs": 60000,
+      "forgeMs": 30000,
+      "initialWallet": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "forgeWallMs": 60045.6889,
+      "activeWallMs": 90121.82,
+      "seededAt": 90000,
+      "initialStandings": [
+        {
+          "id": "J3g3kAQfc4Sp",
+          "name": "장기검사10",
+          "rank": 1,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "ZNSGqqbigScA",
+          "name": "장기검사13",
+          "rank": 2,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "NmNPghAqinXY",
+          "name": "장기검사26",
+          "rank": 3,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "3dup1Vkqdf8N",
+          "name": "장기검사12",
+          "rank": 4,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "nbtUq8kbkfNl",
+          "name": "장기검사30",
+          "rank": 5,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "RLlhLOU47F5L",
+          "name": "장기검사17",
+          "rank": 6,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "5KvvPKD431AB",
+          "name": "장기검사27",
+          "rank": 7,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "02M3Vqu2cdrA",
+          "name": "장기검사21",
+          "rank": 8,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "BD8WO3YBupOj",
+          "name": "장기검사3",
+          "rank": 9,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "o01e6ihTw3oG",
+          "name": "장기검사18",
+          "rank": 10,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "7nFJeeyAGILb",
+          "name": "장기검사14",
+          "rank": 11,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "umbNm0xcR_IE",
+          "name": "장기검사8",
+          "rank": 12,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "8SWvad0shXNQ",
+          "name": "장기검사15",
+          "rank": 13,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "4XMUDVmwtn6Q",
+          "name": "장기검사6",
+          "rank": 14,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "eHk6HAbHWg8k",
+          "name": "장기검사25",
+          "rank": 15,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "QDr8-rCrnwKf",
+          "name": "장기검사28",
+          "rank": 16,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "da8oZ_1w7Z9u",
+          "name": "장기검사24",
+          "rank": 17,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "ejXj8yV6scfZ",
+          "name": "장기검사9",
+          "rank": 18,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "rHWV8rgsFOE8",
+          "name": "장기검사2",
+          "rank": 19,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "lNjOmRAm2489",
+          "name": "장기검사20",
+          "rank": 20,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "4ffrGxSHQZjw",
+          "name": "장기검사29",
+          "rank": 21,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "RByJK7tr4xG0",
+          "name": "장기검사19",
+          "rank": 22,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "E9VYsxTsjvs8",
+          "name": "장기검사23",
+          "rank": 23,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "HKfoYLJIN2dX",
+          "name": "장기검사1",
+          "rank": 24,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "rvS7b0KBqirJ",
+          "name": "장기검사16",
+          "rank": 25,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "01ntsA8ApPjc",
+          "name": "장기검사7",
+          "rank": 26,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "-xfRJ49-lU4z",
+          "name": "장기검사4",
+          "rank": 27,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "mjpahskinGE_",
+          "name": "장기검사22",
+          "rank": 28,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "jRP73WmoxFVz",
+          "name": "장기검사11",
+          "rank": 29,
+          "rating": 1000,
+          "level": 1
+        },
+        {
+          "id": "vykZ27TNpLTi",
+          "name": "장기검사5",
+          "rank": 30,
+          "rating": 1000,
+          "level": 1
+        }
+      ]
+    },
+    "domains": {
+      "starts": 771,
+      "ends": 739,
+      "cancels": 32,
+      "partitions": 1756,
+      "positiveHits": 52,
+      "maxPerArena": 2
+    }
+  },
+  "samples": [
+    {
+      "wallMs": 742.2131999999983,
+      "logicalMs": 90852,
+      "active": 15,
+      "completed": 0,
+      "records": 0,
+      "archiveBytes": 0,
+      "heapMiB": 29.552566528320312,
+      "rssMiB": 127.72265625
+    },
+    {
+      "wallMs": 30976.790699999998,
+      "logicalMs": 121090,
+      "active": 15,
+      "completed": 1,
+      "records": 1,
+      "archiveBytes": 329817,
+      "heapMiB": 59.22203063964844,
+      "rssMiB": 223.2890625
+    },
+    {
+      "wallMs": 60126.259300000005,
+      "logicalMs": 150363,
+      "active": 15,
+      "completed": 17,
+      "records": 17,
+      "archiveBytes": 7948924,
+      "heapMiB": 42.96949768066406,
+      "rssMiB": 270.58203125
+    },
+    {
+      "wallMs": 90207.57080000002,
+      "logicalMs": 180326,
+      "active": 15,
+      "completed": 33,
+      "records": 33,
+      "archiveBytes": 14888597,
+      "heapMiB": 70.2885971069336,
+      "rssMiB": 316.2890625
+    },
+    {
+      "wallMs": 120917.00510000001,
+      "logicalMs": 211179,
+      "active": 15,
+      "completed": 45,
+      "records": 43,
+      "archiveBytes": 20002766,
+      "heapMiB": 63.78086853027344,
+      "rssMiB": 316.703125
+    },
+    {
+      "wallMs": 150276.1969,
+      "logicalMs": 240400,
+      "active": 15,
+      "completed": 55,
+      "records": 45,
+      "archiveBytes": 21029280,
+      "heapMiB": 145.37869262695312,
+      "rssMiB": 353.9296875
+    },
+    {
+      "wallMs": 180155.9505,
+      "logicalMs": 270386,
+      "active": 15,
+      "completed": 69,
+      "records": 46,
+      "archiveBytes": 21543856,
+      "heapMiB": 61.52332305908203,
+      "rssMiB": 340.02734375
+    },
+    {
+      "wallMs": 210842.43289999999,
+      "logicalMs": 300962,
+      "active": 15,
+      "completed": 83,
+      "records": 46,
+      "archiveBytes": 21489437,
+      "heapMiB": 122.78235626220703,
+      "rssMiB": 358.296875
+    },
+    {
+      "wallMs": 241257.2851,
+      "logicalMs": 331557,
+      "active": 14,
+      "completed": 96,
+      "records": 46,
+      "archiveBytes": 21288602,
+      "heapMiB": 64.92132568359375,
+      "rssMiB": 353.81640625
+    },
+    {
+      "wallMs": 270455.7628,
+      "logicalMs": 361156,
+      "active": 14,
+      "completed": 106,
+      "records": 46,
+      "archiveBytes": 21455856,
+      "heapMiB": 113.37602233886719,
+      "rssMiB": 368.31640625
+    },
+    {
+      "wallMs": 301104.726,
+      "logicalMs": 391403,
+      "active": 15,
+      "completed": 121,
+      "records": 46,
+      "archiveBytes": 21674885,
+      "heapMiB": 83.59288024902344,
+      "rssMiB": 343.60546875
+    },
+    {
+      "wallMs": 330046.10420000006,
+      "logicalMs": 420157,
+      "active": 15,
+      "completed": 131,
+      "records": 46,
+      "archiveBytes": 22115099,
+      "heapMiB": 112.28543090820312,
+      "rssMiB": 361.9453125
+    },
+    {
+      "wallMs": 361522.47219999996,
+      "logicalMs": 451757,
+      "active": 15,
+      "completed": 144,
+      "records": 46,
+      "archiveBytes": 22140285,
+      "heapMiB": 131.82667541503906,
+      "rssMiB": 365.03515625
+    },
+    {
+      "wallMs": 390518.08570000005,
+      "logicalMs": 480631,
+      "active": 15,
+      "completed": 157,
+      "records": 46,
+      "archiveBytes": 22363214,
+      "heapMiB": 92.0466079711914,
+      "rssMiB": 371.7421875
+    },
+    {
+      "wallMs": 421305.90949999995,
+      "logicalMs": 511583,
+      "active": 15,
+      "completed": 171,
+      "records": 46,
+      "archiveBytes": 22238385,
+      "heapMiB": 90.600830078125,
+      "rssMiB": 397.21484375
+    },
+    {
+      "wallMs": 451450.4331,
+      "logicalMs": 541739,
+      "active": 14,
+      "completed": 185,
+      "records": 46,
+      "archiveBytes": 21785764,
+      "heapMiB": 149.12319946289062,
+      "rssMiB": 401.296875
+    },
+    {
+      "wallMs": 480977.0850000001,
+      "logicalMs": 569260,
+      "active": 14,
+      "completed": 194,
+      "records": 46,
+      "archiveBytes": 21779540,
+      "heapMiB": 164.50640869140625,
+      "rssMiB": 414.28515625
+    },
+    {
+      "wallMs": 510092.2907,
+      "logicalMs": 597997,
+      "active": 15,
+      "completed": 205,
+      "records": 46,
+      "archiveBytes": 21603954,
+      "heapMiB": 87.07438659667969,
+      "rssMiB": 397.9375
+    },
+    {
+      "wallMs": 541262.6854000001,
+      "logicalMs": 629346,
+      "active": 15,
+      "completed": 219,
+      "records": 46,
+      "archiveBytes": 21804554,
+      "heapMiB": 86.8212661743164,
+      "rssMiB": 398.2109375
+    },
+    {
+      "wallMs": 571002.8569,
+      "logicalMs": 658935,
+      "active": 15,
+      "completed": 233,
+      "records": 46,
+      "archiveBytes": 21568441,
+      "heapMiB": 152.02869415283203,
+      "rssMiB": 415.9140625
+    },
+    {
+      "wallMs": 601310.1488000001,
+      "logicalMs": 689379,
+      "active": 15,
+      "completed": 246,
+      "records": 46,
+      "archiveBytes": 21392321,
+      "heapMiB": 151.1754913330078,
+      "rssMiB": 420.203125
+    },
+    {
+      "wallMs": 630637.3655000001,
+      "logicalMs": 718563,
+      "active": 15,
+      "completed": 256,
+      "records": 46,
+      "archiveBytes": 21373480,
+      "heapMiB": 72.92036437988281,
+      "rssMiB": 404.2109375
+    },
+    {
+      "wallMs": 661451.4263,
+      "logicalMs": 749577,
+      "active": 14,
+      "completed": 271,
+      "records": 46,
+      "archiveBytes": 21627877,
+      "heapMiB": 113.91968536376953,
+      "rssMiB": 414.46875
+    },
+    {
+      "wallMs": 691416.4613000001,
+      "logicalMs": 779334,
+      "active": 15,
+      "completed": 282,
+      "records": 46,
+      "archiveBytes": 21941117,
+      "heapMiB": 81.81199645996094,
+      "rssMiB": 395.97265625
+    },
+    {
+      "wallMs": 720743.4999,
+      "logicalMs": 808784,
+      "active": 15,
+      "completed": 295,
+      "records": 46,
+      "archiveBytes": 21502870,
+      "heapMiB": 120.11797332763672,
+      "rssMiB": 403.85546875
+    },
+    {
+      "wallMs": 750873.2116,
+      "logicalMs": 838804,
+      "active": 15,
+      "completed": 309,
+      "records": 46,
+      "archiveBytes": 21594830,
+      "heapMiB": 119.34654998779297,
+      "rssMiB": 412.58984375
+    },
+    {
+      "wallMs": 780392.932,
+      "logicalMs": 868354,
+      "active": 15,
+      "completed": 321,
+      "records": 46,
+      "archiveBytes": 21112743,
+      "heapMiB": 198.1753158569336,
+      "rssMiB": 425.203125
+    },
+    {
+      "wallMs": 810924.5206,
+      "logicalMs": 898848,
+      "active": 15,
+      "completed": 332,
+      "records": 46,
+      "archiveBytes": 21255185,
+      "heapMiB": 96.41498565673828,
+      "rssMiB": 359.8359375
+    },
+    {
+      "wallMs": 840293.903,
+      "logicalMs": 928229,
+      "active": 15,
+      "completed": 346,
+      "records": 46,
+      "archiveBytes": 21207787,
+      "heapMiB": 115.09237670898438,
+      "rssMiB": 374.17578125
+    },
+    {
+      "wallMs": 870766.3276000001,
+      "logicalMs": 958674,
+      "active": 15,
+      "completed": 358,
+      "records": 46,
+      "archiveBytes": 21225314,
+      "heapMiB": 178.0229263305664,
+      "rssMiB": 408.49609375
+    }
+  ],
+  "errors": [],
+  "roster": [
+    "fuse_bomber",
+    "spark_alchemist",
+    "ember_pact",
+    "tai_chi",
+    "bubble_crafter",
+    "iceberg_sculptor",
+    "magnet_lord",
+    "photon_disc",
+    "volt_yoyo",
+    "sand_regent",
+    "scrap_mech",
+    "domino_builder",
+    "symbiote",
+    "gulper",
+    "burrower",
+    "flash_draw",
+    "duel_guard",
+    "crescent_reaper",
+    "infinity_adept",
+    "chronarch",
+    "room_surgeon",
+    "trickster",
+    "turret_engineer",
+    "thread_puppet",
+    "one_punch",
+    "cue_master",
+    "wall_runner",
+    "balloon_brawler",
+    "mace",
+    "star"
+  ],
+  "economyVersion": "forge-economy-2.4.0",
+  "fixtureLevels": [
+    18,
+    19,
+    20
+  ],
+  "wallMs": 902107.3864000001,
+  "completedMatches": 372,
+  "maxActive": 15,
+  "cpuOneCorePercent": 69.28221733048431,
+  "logicalWindow": {
+    "startedAt": 90112,
+    "endedAt": 990035,
+    "measuredMs": 899923,
+    "seededAt": 90000,
+    "endAt": 990000,
+    "configuredActiveMs": 900000
+  },
+  "ack": {
+    "count": 23165,
+    "p50": 83.22090000001481,
+    "p95": 263.7048000000068,
+    "max": 1262.1487000000052
+  },
+  "tickBatch": {
+    "count": 84494,
+    "p95": 5.072500000009313,
+    "max": 493.565900000016
+  },
+  "eventLoop": {
+    "p95": 44.662783,
+    "max": 497.549311
+  },
+  "nonemptyTickBatch": {
+    "count": 38905,
+    "p95": 6.14449999993667,
+    "max": 493.565900000016
+  },
+  "simulationWork": {
+    "calls": 84494,
+    "zeroArenaStepCalls": 45589,
+    "nonemptyCalls": 38905,
+    "arenaSteps": 794108,
+    "roomSteps": 53960,
+    "sharedProcessCpuMicrosecondsPerArenaTick": 787.0465981957115,
+    "scope": "Includes server/client/audit/idle CPU; not isolated simulator kernel time."
+  },
+  "measuredTraffic": {
+    "states": 79550,
+    "battles": 276335,
+    "bytes": 4430924110,
+    "maxPacket": 880428,
+    "teacherBytes": 133997266,
+    "frameGapMs": {
+      "count": 276171,
+      "p95": 229.23670000000857,
+      "max": 1478.7001000000164
+    },
+    "scope": "Student packet arrival gaps on active connections, intentional paused intervals excluded; ACK/tick samples only the measured ACTIVE window."
+  },
+  "memory": {
+    "heapPeakMiB": 233.2521209716797,
+    "rssPeakMiB": 465.06640625,
+    "sampleIntervalMs": 100
+  },
+  "rematch": true,
+  "status": "PASS",
+  "ledger": [
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "HKfoYLJIN2dX",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 290,
+      "expectedTickets": 220,
+      "walletChecks": 806,
+      "initialRating": 1000,
+      "expectedRating": 1141,
+      "ratingDelta": 141,
+      "settlements": 24
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "rHWV8rgsFOE8",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 277,
+      "expectedTickets": 233,
+      "walletChecks": 770,
+      "initialRating": 1000,
+      "expectedRating": 859,
+      "ratingDelta": -141,
+      "settlements": 24
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "BD8WO3YBupOj",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 293,
+      "expectedTickets": 217,
+      "walletChecks": 780,
+      "initialRating": 1000,
+      "expectedRating": 793,
+      "ratingDelta": -207,
+      "settlements": 32
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "-xfRJ49-lU4z",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 287,
+      "expectedTickets": 223,
+      "walletChecks": 784,
+      "initialRating": 1000,
+      "expectedRating": 1207,
+      "ratingDelta": 207,
+      "settlements": 32
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "vykZ27TNpLTi",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 280,
+      "expectedTickets": 230,
+      "walletChecks": 770,
+      "initialRating": 1000,
+      "expectedRating": 822,
+      "ratingDelta": -178,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "4XMUDVmwtn6Q",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 292,
+      "expectedTickets": 218,
+      "walletChecks": 773,
+      "initialRating": 1000,
+      "expectedRating": 1178,
+      "ratingDelta": 178,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "01ntsA8ApPjc",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 301,
+      "expectedTickets": 209,
+      "walletChecks": 775,
+      "initialRating": 1000,
+      "expectedRating": 822,
+      "ratingDelta": -178,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "umbNm0xcR_IE",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 284,
+      "expectedTickets": 226,
+      "walletChecks": 770,
+      "initialRating": 1000,
+      "expectedRating": 1178,
+      "ratingDelta": 178,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "ejXj8yV6scfZ",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 279,
+      "expectedTickets": 231,
+      "walletChecks": 773,
+      "initialRating": 1000,
+      "expectedRating": 814,
+      "ratingDelta": -186,
+      "settlements": 28
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "J3g3kAQfc4Sp",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 284,
+      "expectedTickets": 226,
+      "walletChecks": 771,
+      "initialRating": 1000,
+      "expectedRating": 1186,
+      "ratingDelta": 186,
+      "settlements": 28
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "jRP73WmoxFVz",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 282,
+      "expectedTickets": 228,
+      "walletChecks": 775,
+      "initialRating": 1000,
+      "expectedRating": 1157,
+      "ratingDelta": 157,
+      "settlements": 24
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "3dup1Vkqdf8N",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 293,
+      "expectedTickets": 217,
+      "walletChecks": 773,
+      "initialRating": 1000,
+      "expectedRating": 843,
+      "ratingDelta": -157,
+      "settlements": 24
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "ZNSGqqbigScA",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 280,
+      "expectedTickets": 230,
+      "walletChecks": 766,
+      "initialRating": 1000,
+      "expectedRating": 1162,
+      "ratingDelta": 162,
+      "settlements": 24
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "7nFJeeyAGILb",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 286,
+      "expectedTickets": 224,
+      "walletChecks": 768,
+      "initialRating": 1000,
+      "expectedRating": 838,
+      "ratingDelta": -162,
+      "settlements": 24
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "8SWvad0shXNQ",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 299,
+      "expectedTickets": 211,
+      "walletChecks": 775,
+      "initialRating": 1000,
+      "expectedRating": 1076,
+      "ratingDelta": 76,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "rvS7b0KBqirJ",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 291,
+      "expectedTickets": 219,
+      "walletChecks": 773,
+      "initialRating": 1000,
+      "expectedRating": 924,
+      "ratingDelta": -76,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "RLlhLOU47F5L",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 294,
+      "expectedTickets": 216,
+      "walletChecks": 770,
+      "initialRating": 1000,
+      "expectedRating": 849,
+      "ratingDelta": -151,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "o01e6ihTw3oG",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 290,
+      "expectedTickets": 220,
+      "walletChecks": 775,
+      "initialRating": 1000,
+      "expectedRating": 1151,
+      "ratingDelta": 151,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "RByJK7tr4xG0",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 282,
+      "expectedTickets": 228,
+      "walletChecks": 775,
+      "initialRating": 1000,
+      "expectedRating": 989,
+      "ratingDelta": -11,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "lNjOmRAm2489",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 299,
+      "expectedTickets": 211,
+      "walletChecks": 769,
+      "initialRating": 1000,
+      "expectedRating": 1011,
+      "ratingDelta": 11,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "02M3Vqu2cdrA",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 292,
+      "expectedTickets": 218,
+      "walletChecks": 771,
+      "initialRating": 1000,
+      "expectedRating": 1142,
+      "ratingDelta": 142,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "mjpahskinGE_",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 285,
+      "expectedTickets": 225,
+      "walletChecks": 772,
+      "initialRating": 1000,
+      "expectedRating": 858,
+      "ratingDelta": -142,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "E9VYsxTsjvs8",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 295,
+      "expectedTickets": 215,
+      "walletChecks": 772,
+      "initialRating": 1000,
+      "expectedRating": 908,
+      "ratingDelta": -92,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "da8oZ_1w7Z9u",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 310,
+      "expectedTickets": 200,
+      "walletChecks": 762,
+      "initialRating": 1000,
+      "expectedRating": 1092,
+      "ratingDelta": 92,
+      "settlements": 25
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "eHk6HAbHWg8k",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 291,
+      "expectedTickets": 219,
+      "walletChecks": 772,
+      "initialRating": 1000,
+      "expectedRating": 805,
+      "ratingDelta": -195,
+      "settlements": 28
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "NmNPghAqinXY",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 280,
+      "expectedTickets": 230,
+      "walletChecks": 781,
+      "initialRating": 1000,
+      "expectedRating": 1195,
+      "ratingDelta": 195,
+      "settlements": 28
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "5KvvPKD431AB",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 278,
+      "expectedTickets": 232,
+      "walletChecks": 771,
+      "initialRating": 1000,
+      "expectedRating": 1060,
+      "ratingDelta": 60,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "QDr8-rCrnwKf",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 289,
+      "expectedTickets": 221,
+      "walletChecks": 772,
+      "initialRating": 1000,
+      "expectedRating": 940,
+      "ratingDelta": -60,
+      "settlements": 23
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "4ffrGxSHQZjw",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 292,
+      "expectedTickets": 218,
+      "walletChecks": 785,
+      "initialRating": 1000,
+      "expectedRating": 1092,
+      "ratingDelta": 92,
+      "settlements": 34
+    },
+    {
+      "runId": "dd8eaca5-65a1-455c-9c78-b202fb21f4e7",
+      "id": "nbtUq8kbkfNl",
+      "initialTickets": 10,
+      "awarded": 500,
+      "spent": 299,
+      "expectedTickets": 211,
+      "walletChecks": 774,
+      "initialRating": 1000,
+      "expectedRating": 908,
+      "ratingDelta": -92,
+      "settlements": 34
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "HKfoYLJIN2dX",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 1,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "rHWV8rgsFOE8",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 1,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "BD8WO3YBupOj",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "-xfRJ49-lU4z",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "vykZ27TNpLTi",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "4XMUDVmwtn6Q",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "01ntsA8ApPjc",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "umbNm0xcR_IE",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "ejXj8yV6scfZ",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "J3g3kAQfc4Sp",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "jRP73WmoxFVz",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "3dup1Vkqdf8N",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "ZNSGqqbigScA",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "7nFJeeyAGILb",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "8SWvad0shXNQ",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "rvS7b0KBqirJ",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "RLlhLOU47F5L",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "o01e6ihTw3oG",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "RByJK7tr4xG0",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "lNjOmRAm2489",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "02M3Vqu2cdrA",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "mjpahskinGE_",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "E9VYsxTsjvs8",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "da8oZ_1w7Z9u",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "eHk6HAbHWg8k",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "NmNPghAqinXY",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "5KvvPKD431AB",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "QDr8-rCrnwKf",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "4ffrGxSHQZjw",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    },
+    {
+      "runId": "3e7c311d-b2d3-4e02-baa4-a3a51726de6b",
+      "id": "nbtUq8kbkfNl",
+      "initialTickets": 10,
+      "awarded": 0,
+      "spent": 0,
+      "expectedTickets": 10,
+      "walletChecks": 0,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 0
+    }
+  ],
+  "observedWallMs": 988403.2065999999,
+  "ackObserved": {
+    "n": 23265,
+    "p95": 263.5594999999739,
+    "max": 1262.1487000000052
+  },
+  "eventLoopObserved": {
+    "p95": 44.662783,
+    "max": 497.549311
+  },
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 53,
+    "sha256": "29b8252f3a80f37604458827d1d0720a5a57bcc722607f2e9d54f441ee30f3a2"
+  },
+  "sourceStable": true
+}

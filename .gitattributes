@@ -3,7 +3,9 @@
 *.jpg binary
 *.webp binary
 *.ttf binary
+*.gz binary
 public/assets/Barlow-LICENSE.txt -whitespace
 docs/evidence-v2.3/** linguist-generated=true
 docs/evidence-v2.4/** linguist-generated=true
+docs/evidence-v2.5/** linguist-generated=true
 docs/v2.3-content.json linguist-generated=true

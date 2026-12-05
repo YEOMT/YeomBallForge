@@ -1,0 +1,3025 @@
+{
+  "status": "PASS",
+  "version": "2.4.0",
+  "generatedAt": "2026-12-05T04:01:29.397Z",
+  "combatTuning": {
+    "duelSeconds": 40,
+    "radius": 15,
+    "burningStartSeconds": null,
+    "pressureDamageEnabled": true
+  },
+  "preparation": "Baseline direct ACTIVE, all-peer barrier, then the same paused assigned-duel fixture/resume.",
+  "scope": "One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.",
+  "environment": {
+    "node": "v24.22.3",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.57
+  },
+  "audit": [
+    {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 30567.38,
+      "requestedWindowMs": 30000,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "count": 3877,
+        "p50": 0,
+        "p95": 5.01,
+        "max": 143.42
+      },
+      "ackMs": {
+        "count": 2461,
+        "p50": 86.71,
+        "p95": 182.97,
+        "max": 256.17
+      },
+      "nonemptyTickBatchMs": {
+        "count": 1497,
+        "p50": 2.85,
+        "p95": 6.87,
+        "max": 143.42
+      },
+      "simulationWork": {
+        "calls": 3877,
+        "zeroArenaStepCalls": 2380,
+        "nonemptyCalls": 1497,
+        "arenaSteps": 27375,
+        "roomSteps": 1825,
+        "sharedProcessCpuMicrosecondsPerArenaTick": 1004.57,
+        "scope": "CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time."
+      },
+      "eventLoopMs": {
+        "p95": 29.34,
+        "max": 61.93
+      },
+      "frameGapMs": {
+        "count": 9660,
+        "p95": 237.55,
+        "max": 335.02
+      },
+      "cpuOneCorePercent": 89.97,
+      "heapStartMiB": 21.34,
+      "heapPeakMiB": 94.38,
+      "rssPeakMiB": 287.72,
+      "maxPacketBytes": 24843,
+      "totalFrames": 9690,
+      "totalStates": 5671,
+      "studentBytes": 142190402,
+      "teacherBytes": 3899645,
+      "privacyErrors": 0,
+      "startingTicks": [
+        {
+          "seed": 210126,
+          "tick": 3
+        },
+        {
+          "seed": 210127,
+          "tick": 3
+        },
+        {
+          "seed": 210128,
+          "tick": 3
+        },
+        {
+          "seed": 210129,
+          "tick": 3
+        },
+        {
+          "seed": 210130,
+          "tick": 3
+        },
+        {
+          "seed": 210131,
+          "tick": 2
+        },
+        {
+          "seed": 210132,
+          "tick": 2
+        },
+        {
+          "seed": 210133,
+          "tick": 2
+        },
+        {
+          "seed": 210134,
+          "tick": 2
+        },
+        {
+          "seed": 210135,
+          "tick": 2
+        },
+        {
+          "seed": 210136,
+          "tick": 1
+        },
+        {
+          "seed": 210137,
+          "tick": 1
+        },
+        {
+          "seed": 210138,
+          "tick": 1
+        },
+        {
+          "seed": 210139,
+          "tick": 1
+        },
+        {
+          "seed": 210140,
+          "tick": 1
+        }
+      ],
+      "endingTicks": [
+        {
+          "seed": 210126,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210127,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210128,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210129,
+          "tick": 1828,
+          "done": true
+        },
+        {
+          "seed": 210130,
+          "tick": 1828,
+          "done": false
+        },
+        {
+          "seed": 210131,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210132,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210133,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210134,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210135,
+          "tick": 1827,
+          "done": false
+        },
+        {
+          "seed": 210136,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210137,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210138,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210139,
+          "tick": 1826,
+          "done": false
+        },
+        {
+          "seed": 210140,
+          "tick": 1826,
+          "done": false
+        }
+      ],
+      "simulatedDuelTicks": 27375,
+      "simulatedDuelSeconds": 456.25,
+      "completedDuringWindow": 1,
+      "activeDuelMs": 458508.05,
+      "averageActiveDuels": 15,
+      "activeSamples": [
+        {
+          "wallMs": 100.52,
+          "active": 15
+        },
+        {
+          "wallMs": 201.2,
+          "active": 15
+        },
+        {
+          "wallMs": 301,
+          "active": 15
+        },
+        {
+          "wallMs": 405.76,
+          "active": 15
+        },
+        {
+          "wallMs": 513.2,
+          "active": 15
+        },
+        {
+          "wallMs": 622.04,
+          "active": 15
+        },
+        {
+          "wallMs": 730.32,
+          "active": 15
+        },
+        {
+          "wallMs": 840.6,
+          "active": 15
+        },
+        {
+          "wallMs": 940.38,
+          "active": 15
+        },
+        {
+          "wallMs": 1040.54,
+          "active": 15
+        },
+        {
+          "wallMs": 1153.35,
+          "active": 15
+        },
+        {
+          "wallMs": 1259.06,
+          "active": 15
+        },
+        {
+          "wallMs": 1372.4,
+          "active": 15
+        },
+        {
+          "wallMs": 1472.25,
+          "active": 15
+        },
+        {
+          "wallMs": 1573.78,
+          "active": 15
+        },
+        {
+          "wallMs": 1682.82,
+          "active": 15
+        },
+        {
+          "wallMs": 1786.94,
+          "active": 15
+        },
+        {
+          "wallMs": 1906.62,
+          "active": 15
+        },
+        {
+          "wallMs": 2007.2,
+          "active": 15
+        },
+        {
+          "wallMs": 2112.48,
+          "active": 15
+        },
+        {
+          "wallMs": 2221.61,
+          "active": 15
+        },
+        {
+          "wallMs": 2352.52,
+          "active": 15
+        },
+        {
+          "wallMs": 2454.7,
+          "active": 15
+        },
+        {
+          "wallMs": 2554.72,
+          "active": 15
+        },
+        {
+          "wallMs": 2654.24,
+          "active": 15
+        },
+        {
+          "wallMs": 2754.95,
+          "active": 15
+        },
+        {
+          "wallMs": 2865.96,
+          "active": 15
+        },
+        {
+          "wallMs": 2967.47,
+          "active": 15
+        },
+        {
+          "wallMs": 3071.11,
+          "active": 15
+        },
+        {
+          "wallMs": 3188.5,
+          "active": 15
+        },
+        {
+          "wallMs": 3288.48,
+          "active": 15
+        },
+        {
+          "wallMs": 3390.55,
+          "active": 15
+        },
+        {
+          "wallMs": 3490.1,
+          "active": 15
+        },
+        {
+          "wallMs": 3591.16,
+          "active": 15
+        },
+        {
+          "wallMs": 3691.18,
+          "active": 15
+        },
+        {
+          "wallMs": 3795.46,
+          "active": 15
+        },
+        {
+          "wallMs": 3913.6,
+          "active": 15
+        },
+        {
+          "wallMs": 4016.04,
+          "active": 15
+        },
+        {
+          "wallMs": 4116.5,
+          "active": 15
+        },
+        {
+          "wallMs": 4229.48,
+          "active": 15
+        },
+        {
+          "wallMs": 4329.51,
+          "active": 15
+        },
+        {
+          "wallMs": 4449.93,
+          "active": 15
+        },
+        {
+          "wallMs": 4564.9,
+          "active": 15
+        },
+        {
+          "wallMs": 4668.34,
+          "active": 15
+        },
+        {
+          "wallMs": 4769.46,
+          "active": 15
+        },
+        {
+          "wallMs": 4877.42,
+          "active": 15
+        },
+        {
+          "wallMs": 4977.18,
+          "active": 15
+        },
+        {
+          "wallMs": 5076.97,
+          "active": 15
+        },
+        {
+          "wallMs": 5177.14,
+          "active": 15
+        },
+        {
+          "wallMs": 5296.83,
+          "active": 15
+        },
+        {
+          "wallMs": 5396.63,
+          "active": 15
+        },
+        {
+          "wallMs": 5496.03,
+          "active": 15
+        },
+        {
+          "wallMs": 5596.15,
+          "active": 15
+        },
+        {
+          "wallMs": 5699.48,
+          "active": 15
+        },
+        {
+          "wallMs": 5802.24,
+          "active": 15
+        },
+        {
+          "wallMs": 5903.52,
+          "active": 15
+        },
+        {
+          "wallMs": 6007.34,
+          "active": 15
+        },
+        {
+          "wallMs": 6107.57,
+          "active": 15
+        },
+        {
+          "wallMs": 6207.3,
+          "active": 15
+        },
+        {
+          "wallMs": 6313.14,
+          "active": 15
+        },
+        {
+          "wallMs": 6424.34,
+          "active": 15
+        },
+        {
+          "wallMs": 6530.84,
+          "active": 15
+        },
+        {
+          "wallMs": 6661.12,
+          "active": 15
+        },
+        {
+          "wallMs": 6763.76,
+          "active": 15
+        },
+        {
+          "wallMs": 6866.01,
+          "active": 15
+        },
+        {
+          "wallMs": 6966.67,
+          "active": 15
+        },
+        {
+          "wallMs": 7073.73,
+          "active": 15
+        },
+        {
+          "wallMs": 7192.15,
+          "active": 15
+        },
+        {
+          "wallMs": 7299.99,
+          "active": 15
+        },
+        {
+          "wallMs": 7417.02,
+          "active": 15
+        },
+        {
+          "wallMs": 7517.35,
+          "active": 15
+        },
+        {
+          "wallMs": 7617.13,
+          "active": 15
+        },
+        {
+          "wallMs": 7717.29,
+          "active": 15
+        },
+        {
+          "wallMs": 7824.25,
+          "active": 15
+        },
+        {
+          "wallMs": 7933.85,
+          "active": 15
+        },
+        {
+          "wallMs": 8047.35,
+          "active": 15
+        },
+        {
+          "wallMs": 8148.28,
+          "active": 15
+        },
+        {
+          "wallMs": 8248.37,
+          "active": 15
+        },
+        {
+          "wallMs": 8349.05,
+          "active": 15
+        },
+        {
+          "wallMs": 8463.11,
+          "active": 15
+        },
+        {
+          "wallMs": 8579.38,
+          "active": 15
+        },
+        {
+          "wallMs": 8704.27,
+          "active": 15
+        },
+        {
+          "wallMs": 8804.22,
+          "active": 15
+        },
+        {
+          "wallMs": 8905.55,
+          "active": 15
+        },
+        {
+          "wallMs": 9006.37,
+          "active": 15
+        },
+        {
+          "wallMs": 9116.33,
+          "active": 15
+        },
+        {
+          "wallMs": 9223.2,
+          "active": 15
+        },
+        {
+          "wallMs": 9343.74,
+          "active": 15
+        },
+        {
+          "wallMs": 9443.61,
+          "active": 15
+        },
+        {
+          "wallMs": 9543.43,
+          "active": 15
+        },
+        {
+          "wallMs": 9657.56,
+          "active": 15
+        },
+        {
+          "wallMs": 9765.8,
+          "active": 15
+        },
+        {
+          "wallMs": 9875.18,
+          "active": 15
+        },
+        {
+          "wallMs": 9996.06,
+          "active": 15
+        },
+        {
+          "wallMs": 10096.79,
+          "active": 15
+        },
+        {
+          "wallMs": 10197.08,
+          "active": 15
+        },
+        {
+          "wallMs": 10298.04,
+          "active": 15
+        },
+        {
+          "wallMs": 10410.3,
+          "active": 15
+        },
+        {
+          "wallMs": 10513.75,
+          "active": 15
+        },
+        {
+          "wallMs": 10650.51,
+          "active": 15
+        },
+        {
+          "wallMs": 10753.62,
+          "active": 15
+        },
+        {
+          "wallMs": 10854.85,
+          "active": 15
+        },
+        {
+          "wallMs": 10957.1,
+          "active": 15
+        },
+        {
+          "wallMs": 11060.62,
+          "active": 15
+        },
+        {
+          "wallMs": 11180.72,
+          "active": 15
+        },
+        {
+          "wallMs": 11296.93,
+          "active": 15
+        },
+        {
+          "wallMs": 11396.09,
+          "active": 15
+        },
+        {
+          "wallMs": 11496.69,
+          "active": 15
+        },
+        {
+          "wallMs": 11596.04,
+          "active": 15
+        },
+        {
+          "wallMs": 11696.81,
+          "active": 15
+        },
+        {
+          "wallMs": 11804.78,
+          "active": 15
+        },
+        {
+          "wallMs": 11904.81,
+          "active": 15
+        },
+        {
+          "wallMs": 12004.18,
+          "active": 15
+        },
+        {
+          "wallMs": 12104.94,
+          "active": 15
+        },
+        {
+          "wallMs": 12204.25,
+          "active": 15
+        },
+        {
+          "wallMs": 12319.41,
+          "active": 15
+        },
+        {
+          "wallMs": 12426.38,
+          "active": 15
+        },
+        {
+          "wallMs": 12571.85,
+          "active": 15
+        },
+        {
+          "wallMs": 12671.81,
+          "active": 15
+        },
+        {
+          "wallMs": 12771.55,
+          "active": 15
+        },
+        {
+          "wallMs": 12875.2,
+          "active": 15
+        },
+        {
+          "wallMs": 12984.88,
+          "active": 15
+        },
+        {
+          "wallMs": 13104.72,
+          "active": 15
+        },
+        {
+          "wallMs": 13230.63,
+          "active": 15
+        },
+        {
+          "wallMs": 13330.71,
+          "active": 15
+        },
+        {
+          "wallMs": 13430.45,
+          "active": 15
+        },
+        {
+          "wallMs": 13531.44,
+          "active": 15
+        },
+        {
+          "wallMs": 13639.93,
+          "active": 15
+        },
+        {
+          "wallMs": 13750.07,
+          "active": 15
+        },
+        {
+          "wallMs": 13871.36,
+          "active": 15
+        },
+        {
+          "wallMs": 13971.95,
+          "active": 15
+        },
+        {
+          "wallMs": 14075.51,
+          "active": 15
+        },
+        {
+          "wallMs": 14176.01,
+          "active": 15
+        },
+        {
+          "wallMs": 14278.77,
+          "active": 15
+        },
+        {
+          "wallMs": 14384.52,
+          "active": 15
+        },
+        {
+          "wallMs": 14491.98,
+          "active": 15
+        },
+        {
+          "wallMs": 14592.46,
+          "active": 15
+        },
+        {
+          "wallMs": 14692.26,
+          "active": 15
+        },
+        {
+          "wallMs": 14792.19,
+          "active": 15
+        },
+        {
+          "wallMs": 14905.54,
+          "active": 15
+        },
+        {
+          "wallMs": 15005.66,
+          "active": 15
+        },
+        {
+          "wallMs": 15120.73,
+          "active": 15
+        },
+        {
+          "wallMs": 15220.39,
+          "active": 15
+        },
+        {
+          "wallMs": 15320.04,
+          "active": 15
+        },
+        {
+          "wallMs": 15429.32,
+          "active": 15
+        },
+        {
+          "wallMs": 15537.39,
+          "active": 15
+        },
+        {
+          "wallMs": 15653.17,
+          "active": 15
+        },
+        {
+          "wallMs": 15769.74,
+          "active": 15
+        },
+        {
+          "wallMs": 15875.38,
+          "active": 15
+        },
+        {
+          "wallMs": 15975.14,
+          "active": 15
+        },
+        {
+          "wallMs": 16075.58,
+          "active": 15
+        },
+        {
+          "wallMs": 16192.55,
+          "active": 15
+        },
+        {
+          "wallMs": 16299.45,
+          "active": 15
+        },
+        {
+          "wallMs": 16423.65,
+          "active": 15
+        },
+        {
+          "wallMs": 16523.97,
+          "active": 15
+        },
+        {
+          "wallMs": 16625.61,
+          "active": 15
+        },
+        {
+          "wallMs": 16727.59,
+          "active": 15
+        },
+        {
+          "wallMs": 16827.3,
+          "active": 15
+        },
+        {
+          "wallMs": 16927.51,
+          "active": 15
+        },
+        {
+          "wallMs": 17042.92,
+          "active": 15
+        },
+        {
+          "wallMs": 17150.86,
+          "active": 15
+        },
+        {
+          "wallMs": 17250.3,
+          "active": 15
+        },
+        {
+          "wallMs": 17354.12,
+          "active": 15
+        },
+        {
+          "wallMs": 17458.24,
+          "active": 15
+        },
+        {
+          "wallMs": 17558.32,
+          "active": 15
+        },
+        {
+          "wallMs": 17657.98,
+          "active": 15
+        },
+        {
+          "wallMs": 17758.48,
+          "active": 15
+        },
+        {
+          "wallMs": 17904.74,
+          "active": 15
+        },
+        {
+          "wallMs": 18004.73,
+          "active": 15
+        },
+        {
+          "wallMs": 18105.05,
+          "active": 15
+        },
+        {
+          "wallMs": 18208.72,
+          "active": 15
+        },
+        {
+          "wallMs": 18310.51,
+          "active": 15
+        },
+        {
+          "wallMs": 18410.3,
+          "active": 15
+        },
+        {
+          "wallMs": 18510.67,
+          "active": 15
+        },
+        {
+          "wallMs": 18630.73,
+          "active": 15
+        },
+        {
+          "wallMs": 18730.1,
+          "active": 15
+        },
+        {
+          "wallMs": 18830.64,
+          "active": 15
+        },
+        {
+          "wallMs": 18931.83,
+          "active": 15
+        },
+        {
+          "wallMs": 19061.63,
+          "active": 15
+        },
+        {
+          "wallMs": 19166.13,
+          "active": 15
+        },
+        {
+          "wallMs": 19287.96,
+          "active": 15
+        },
+        {
+          "wallMs": 19396.21,
+          "active": 15
+        },
+        {
+          "wallMs": 19496.56,
+          "active": 15
+        },
+        {
+          "wallMs": 19597.45,
+          "active": 15
+        },
+        {
+          "wallMs": 19708.95,
+          "active": 15
+        },
+        {
+          "wallMs": 19813.27,
+          "active": 15
+        },
+        {
+          "wallMs": 19923.31,
+          "active": 15
+        },
+        {
+          "wallMs": 20025.5,
+          "active": 15
+        },
+        {
+          "wallMs": 20128.51,
+          "active": 15
+        },
+        {
+          "wallMs": 20229.86,
+          "active": 15
+        },
+        {
+          "wallMs": 20330.49,
+          "active": 15
+        },
+        {
+          "wallMs": 20449.96,
+          "active": 15
+        },
+        {
+          "wallMs": 20550.17,
+          "active": 15
+        },
+        {
+          "wallMs": 20664.03,
+          "active": 15
+        },
+        {
+          "wallMs": 20767.36,
+          "active": 15
+        },
+        {
+          "wallMs": 20867.08,
+          "active": 15
+        },
+        {
+          "wallMs": 20970.77,
+          "active": 15
+        },
+        {
+          "wallMs": 21107.44,
+          "active": 15
+        },
+        {
+          "wallMs": 21207.22,
+          "active": 15
+        },
+        {
+          "wallMs": 21334.88,
+          "active": 15
+        },
+        {
+          "wallMs": 21435.12,
+          "active": 15
+        },
+        {
+          "wallMs": 21546.1,
+          "active": 15
+        },
+        {
+          "wallMs": 21654.82,
+          "active": 15
+        },
+        {
+          "wallMs": 21763.75,
+          "active": 15
+        },
+        {
+          "wallMs": 21891.75,
+          "active": 15
+        },
+        {
+          "wallMs": 21992.94,
+          "active": 15
+        },
+        {
+          "wallMs": 22095.04,
+          "active": 15
+        },
+        {
+          "wallMs": 22198.61,
+          "active": 15
+        },
+        {
+          "wallMs": 22299.49,
+          "active": 15
+        },
+        {
+          "wallMs": 22408.14,
+          "active": 15
+        },
+        {
+          "wallMs": 22533.31,
+          "active": 15
+        },
+        {
+          "wallMs": 22633.58,
+          "active": 15
+        },
+        {
+          "wallMs": 22733.87,
+          "active": 15
+        },
+        {
+          "wallMs": 22834.02,
+          "active": 15
+        },
+        {
+          "wallMs": 22951.18,
+          "active": 15
+        },
+        {
+          "wallMs": 23061.6,
+          "active": 15
+        },
+        {
+          "wallMs": 23194.17,
+          "active": 15
+        },
+        {
+          "wallMs": 23294.34,
+          "active": 15
+        },
+        {
+          "wallMs": 23397.53,
+          "active": 15
+        },
+        {
+          "wallMs": 23498.05,
+          "active": 15
+        },
+        {
+          "wallMs": 23598.12,
+          "active": 15
+        },
+        {
+          "wallMs": 23698.44,
+          "active": 15
+        },
+        {
+          "wallMs": 23798.41,
+          "active": 15
+        },
+        {
+          "wallMs": 23917.14,
+          "active": 15
+        },
+        {
+          "wallMs": 24020.86,
+          "active": 15
+        },
+        {
+          "wallMs": 24120.32,
+          "active": 15
+        },
+        {
+          "wallMs": 24238.23,
+          "active": 15
+        },
+        {
+          "wallMs": 24349.66,
+          "active": 15
+        },
+        {
+          "wallMs": 24462.28,
+          "active": 15
+        },
+        {
+          "wallMs": 24572.07,
+          "active": 15
+        },
+        {
+          "wallMs": 24705.34,
+          "active": 15
+        },
+        {
+          "wallMs": 24805.46,
+          "active": 15
+        },
+        {
+          "wallMs": 24905.16,
+          "active": 15
+        },
+        {
+          "wallMs": 25022.66,
+          "active": 15
+        },
+        {
+          "wallMs": 25122.19,
+          "active": 15
+        },
+        {
+          "wallMs": 25221.98,
+          "active": 15
+        },
+        {
+          "wallMs": 25340.64,
+          "active": 15
+        },
+        {
+          "wallMs": 25441.77,
+          "active": 15
+        },
+        {
+          "wallMs": 25541.52,
+          "active": 15
+        },
+        {
+          "wallMs": 25652.2,
+          "active": 15
+        },
+        {
+          "wallMs": 25760.48,
+          "active": 15
+        },
+        {
+          "wallMs": 25869.03,
+          "active": 15
+        },
+        {
+          "wallMs": 26010.5,
+          "active": 15
+        },
+        {
+          "wallMs": 26110.57,
+          "active": 15
+        },
+        {
+          "wallMs": 26216.89,
+          "active": 15
+        },
+        {
+          "wallMs": 26319.8,
+          "active": 15
+        },
+        {
+          "wallMs": 26418.97,
+          "active": 15
+        },
+        {
+          "wallMs": 26519.29,
+          "active": 15
+        },
+        {
+          "wallMs": 26630.62,
+          "active": 15
+        },
+        {
+          "wallMs": 26738.62,
+          "active": 15
+        },
+        {
+          "wallMs": 26845.49,
+          "active": 15
+        },
+        {
+          "wallMs": 27000.06,
+          "active": 15
+        },
+        {
+          "wallMs": 27100.35,
+          "active": 15
+        },
+        {
+          "wallMs": 27200.08,
+          "active": 15
+        },
+        {
+          "wallMs": 27316.44,
+          "active": 15
+        },
+        {
+          "wallMs": 27416.01,
+          "active": 15
+        },
+        {
+          "wallMs": 27519.27,
+          "active": 15
+        },
+        {
+          "wallMs": 27625.7,
+          "active": 15
+        },
+        {
+          "wallMs": 27732.15,
+          "active": 15
+        },
+        {
+          "wallMs": 27838.56,
+          "active": 15
+        },
+        {
+          "wallMs": 27950.51,
+          "active": 15
+        },
+        {
+          "wallMs": 28050.72,
+          "active": 15
+        },
+        {
+          "wallMs": 28165.36,
+          "active": 15
+        },
+        {
+          "wallMs": 28285.67,
+          "active": 15
+        },
+        {
+          "wallMs": 28409.46,
+          "active": 15
+        },
+        {
+          "wallMs": 28509.26,
+          "active": 15
+        },
+        {
+          "wallMs": 28616.36,
+          "active": 15
+        },
+        {
+          "wallMs": 28722.85,
+          "active": 15
+        },
+        {
+          "wallMs": 28831.78,
+          "active": 15
+        },
+        {
+          "wallMs": 28985.68,
+          "active": 15
+        },
+        {
+          "wallMs": 29085.51,
+          "active": 15
+        },
+        {
+          "wallMs": 29186.29,
+          "active": 15
+        },
+        {
+          "wallMs": 29288.01,
+          "active": 15
+        },
+        {
+          "wallMs": 29388.55,
+          "active": 15
+        },
+        {
+          "wallMs": 29488.15,
+          "active": 15
+        },
+        {
+          "wallMs": 29588.06,
+          "active": 15
+        },
+        {
+          "wallMs": 29689.94,
+          "active": 15
+        },
+        {
+          "wallMs": 29804.8,
+          "active": 15
+        },
+        {
+          "wallMs": 29907.82,
+          "active": 15
+        },
+        {
+          "wallMs": 30008.91,
+          "active": 15
+        },
+        {
+          "wallMs": 30108.5,
+          "active": 15
+        },
+        {
+          "wallMs": 30210.79,
+          "active": 15
+        },
+        {
+          "wallMs": 30314.15,
+          "active": 15
+        },
+        {
+          "wallMs": 30567.2,
+          "active": 14
+        }
+      ],
+      "assigned": [
+        {
+          "id": "71b1ef70-86ad-4b20-acc1-058142f223ea",
+          "seed": 210126,
+          "builds": [
+            {
+              "id": "URdoJ_Ea33ln",
+              "name": "부하1",
+              "instanceId": "URdoJ_Ea33ln-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "one_punch",
+              "ballId": "common-1-one_punch",
+              "profileId": "one_punch",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "aYmjLAy6LGkM",
+              "name": "부하2",
+              "instanceId": "aYmjLAy6LGkM-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "sand_regent",
+              "ballId": "earth-1-sand_regent",
+              "profileId": "sand_regent",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "16ef1caa-2415-45df-8c7f-e94ceb4e9c33",
+          "seed": 210127,
+          "builds": [
+            {
+              "id": "xqjTfTPnnR5i",
+              "name": "부하3",
+              "instanceId": "xqjTfTPnnR5i-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "magnet_lord",
+              "ballId": "lightning-1-magnet_lord",
+              "profileId": "magnet_lord",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "02xgG8q-ixT9",
+              "name": "부하4",
+              "instanceId": "02xgG8q-ixT9-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "symbiote",
+              "ballId": "nature-1-symbiote",
+              "profileId": "symbiote",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "9f520368-e179-47af-99bb-793470481e97",
+          "seed": 210128,
+          "builds": [
+            {
+              "id": "_Y93mT0GGdAO",
+              "name": "부하5",
+              "instanceId": "_Y93mT0GGdAO-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "chronarch",
+              "ballId": "space-1-chronarch",
+              "profileId": "chronarch",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "lGGMalm3vJ85",
+              "name": "부하6",
+              "instanceId": "lGGMalm3vJ85-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "room_surgeon",
+              "ballId": "space-1-room_surgeon",
+              "profileId": "room_surgeon",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "f60f4a02-5109-4232-959b-0c47caab1403",
+          "seed": 210129,
+          "builds": [
+            {
+              "id": "fmbg4pAZoRjw",
+              "name": "부하7",
+              "instanceId": "fmbg4pAZoRjw-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "fuse_bomber",
+              "ballId": "fire-1-fuse_bomber",
+              "profileId": "fuse_bomber",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "residual_heat",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "hedmTqAqPZrT",
+              "name": "부하8",
+              "instanceId": "hedmTqAqPZrT-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "turret_engineer",
+              "ballId": "summon-1-turret_engineer",
+              "profileId": "turret_engineer",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "27bfc144-01c1-4b4d-ab2b-d42f1d61c263",
+          "seed": 210130,
+          "builds": [
+            {
+              "id": "5edfgOx5SL2j",
+              "name": "부하9",
+              "instanceId": "5edfgOx5SL2j-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "iceberg_sculptor",
+              "ballId": "water-1-iceberg_sculptor",
+              "profileId": "iceberg_sculptor",
+              "path": "water",
+              "element": "water",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "ivxqQcyOxuCJ",
+              "name": "부하10",
+              "instanceId": "ivxqQcyOxuCJ-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "thread_puppet",
+              "ballId": "summon-1-thread_puppet",
+              "profileId": "thread_puppet",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "0316bc76-9a2e-4c45-8f6c-d5bcfa108679",
+          "seed": 210131,
+          "builds": [
+            {
+              "id": "DjiJtUeM8GyT",
+              "name": "부하11",
+              "instanceId": "DjiJtUeM8GyT-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "photon_disc",
+              "ballId": "lightning-1-photon_disc",
+              "profileId": "photon_disc",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "quick_return",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "MI4oewQ2uevc",
+              "name": "부하12",
+              "instanceId": "MI4oewQ2uevc-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "gulper",
+              "ballId": "nature-1-gulper",
+              "profileId": "gulper",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "51b7b9c3-e795-4ffb-90c2-77fa65c3633b",
+          "seed": 210132,
+          "builds": [
+            {
+              "id": "hTb3KhXwhSRC",
+              "name": "부하13",
+              "instanceId": "hTb3KhXwhSRC-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "scrap_mech",
+              "ballId": "earth-1-scrap_mech",
+              "profileId": "scrap_mech",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "xl8eP0YPIDj6",
+              "name": "부하14",
+              "instanceId": "xl8eP0YPIDj6-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "duel_guard",
+              "ballId": "blade-1-duel_guard",
+              "profileId": "duel_guard",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "cb7e7b70-a2e3-4abc-ba9d-15e8d93e5eb4",
+          "seed": 210133,
+          "builds": [
+            {
+              "id": "YbH6nhx4YCAE",
+              "name": "부하15",
+              "instanceId": "YbH6nhx4YCAE-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "cue_master",
+              "ballId": "common-1-cue_master",
+              "profileId": "cue_master",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "0o02fnlCc9Hx",
+              "name": "부하16",
+              "instanceId": "0o02fnlCc9Hx-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "one_punch",
+              "ballId": "common-1-one_punch",
+              "profileId": "one_punch",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "66aca711-acec-4104-a229-99f0f63478c3",
+          "seed": 210134,
+          "builds": [
+            {
+              "id": "TxzsKTZmtLba",
+              "name": "부하17",
+              "instanceId": "TxzsKTZmtLba-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "sand_regent",
+              "ballId": "earth-1-sand_regent",
+              "profileId": "sand_regent",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "K-U2P3N6S5ho",
+              "name": "부하18",
+              "instanceId": "K-U2P3N6S5ho-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "magnet_lord",
+              "ballId": "lightning-1-magnet_lord",
+              "profileId": "magnet_lord",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "e64f84f5-99b5-448d-baa7-ce20e4855fe4",
+          "seed": 210135,
+          "builds": [
+            {
+              "id": "iMUXRJ-FO7av",
+              "name": "부하19",
+              "instanceId": "iMUXRJ-FO7av-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "symbiote",
+              "ballId": "nature-1-symbiote",
+              "profileId": "symbiote",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "jGtqqc_rjq87",
+              "name": "부하20",
+              "instanceId": "jGtqqc_rjq87-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "chronarch",
+              "ballId": "space-1-chronarch",
+              "profileId": "chronarch",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "ceeb17a4-abe5-4f6e-af05-ecd71ff14ad3",
+          "seed": 210136,
+          "builds": [
+            {
+              "id": "z2osheBHcHwX",
+              "name": "부하21",
+              "instanceId": "z2osheBHcHwX-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "room_surgeon",
+              "ballId": "space-1-room_surgeon",
+              "profileId": "room_surgeon",
+              "path": "space",
+              "element": "neutral",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "eVVeBs6lBOLG",
+              "name": "부하22",
+              "instanceId": "eVVeBs6lBOLG-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "fuse_bomber",
+              "ballId": "fire-1-fuse_bomber",
+              "profileId": "fuse_bomber",
+              "path": "fire",
+              "element": "fire",
+              "traitId": "residual_heat",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "990a4932-9bec-4548-8f5c-e7f373beb236",
+          "seed": 210137,
+          "builds": [
+            {
+              "id": "sh0LqhK-SiBZ",
+              "name": "부하23",
+              "instanceId": "sh0LqhK-SiBZ-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "turret_engineer",
+              "ballId": "summon-1-turret_engineer",
+              "profileId": "turret_engineer",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "4geKJGbT1Ff6",
+              "name": "부하24",
+              "instanceId": "4geKJGbT1Ff6-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "iceberg_sculptor",
+              "ballId": "water-1-iceberg_sculptor",
+              "profileId": "iceberg_sculptor",
+              "path": "water",
+              "element": "water",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "425f680a-f03c-4454-914a-795816dd97e7",
+          "seed": 210138,
+          "builds": [
+            {
+              "id": "FoMZIHNAUfaZ",
+              "name": "부하25",
+              "instanceId": "FoMZIHNAUfaZ-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "thread_puppet",
+              "ballId": "summon-1-thread_puppet",
+              "profileId": "thread_puppet",
+              "path": "summon",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "8By5mNXr1vS5",
+              "name": "부하26",
+              "instanceId": "8By5mNXr1vS5-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "photon_disc",
+              "ballId": "lightning-1-photon_disc",
+              "profileId": "photon_disc",
+              "path": "lightning",
+              "element": "lightning",
+              "traitId": "quick_return",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "1a2a6a69-562e-47f4-9518-afc6d64dae85",
+          "seed": 210139,
+          "builds": [
+            {
+              "id": "Ma5KcL0cmFeX",
+              "name": "부하27",
+              "instanceId": "Ma5KcL0cmFeX-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "gulper",
+              "ballId": "nature-1-gulper",
+              "profileId": "gulper",
+              "path": "nature",
+              "element": "nature",
+              "traitId": "pulse_focus",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "ICLpnEg2LnBq",
+              "name": "부하28",
+              "instanceId": "ICLpnEg2LnBq-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "scrap_mech",
+              "ballId": "earth-1-scrap_mech",
+              "profileId": "scrap_mech",
+              "path": "earth",
+              "element": "earth",
+              "traitId": "long_reach",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        },
+        {
+          "id": "24ee48f5-d827-46f9-be3e-c5843dba4095",
+          "seed": 210140,
+          "builds": [
+            {
+              "id": "CtoA_qTgaAYA",
+              "name": "부하29",
+              "instanceId": "CtoA_qTgaAYA-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "duel_guard",
+              "ballId": "blade-1-duel_guard",
+              "profileId": "duel_guard",
+              "path": "blade",
+              "element": "neutral",
+              "traitId": "guard_riposte",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            },
+            {
+              "id": "Sjvpgg-XAlQt",
+              "name": "부하30",
+              "instanceId": "Sjvpgg-XAlQt-0-0",
+              "slotId": 0,
+              "level": 19,
+              "tier": 1,
+              "classId": "cue_master",
+              "ballId": "common-1-cue_master",
+              "profileId": "cue_master",
+              "path": "fire",
+              "element": "neutral",
+              "traitId": "reinforced_parts",
+              "buildRevision": 0,
+              "buildVersion": "2.4.0"
+            }
+          ]
+        }
+      ],
+      "measurementScope": "Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.",
+      "replay": {
+        "records": 15,
+        "compressedBytes": 7924450,
+        "frames": 392,
+        "events": 1036,
+        "roundTrip": true,
+        "hashVerified": true
+      },
+      "retiredModesRejected": "Not applicable to preserved v2.4 baseline"
+    }
+  ],
+  "settlements": {
+    "total": 15,
+    "draws": 3,
+    "void": 0,
+    "events": 14521,
+    "missing": 0,
+    "duplicate": 0,
+    "outOfOrder": 0,
+    "tailMismatch": 0,
+    "errors": [],
+    "rows": [
+      {
+        "matchId": "f60f4a02-5109-4232-959b-0c47caab1403",
+        "seed": 210129,
+        "ticks": 1828,
+        "status": "complete",
+        "winnerId": "hedmTqAqPZrT",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "2a75a79815d57b1cd28ec2ef60be365fb30a5b00453f7a155ab4b04507873677",
+        "sequence": {
+          "events": 207,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 207,
+          "arenaSeq": 207
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1289278,
+          "encodedRecordBytes": 706905,
+          "workingSerializedBytes": 716281,
+          "maxDecodedFrameBytes": 4688
+        }
+      },
+      {
+        "matchId": "990a4932-9bec-4548-8f5c-e7f373beb236",
+        "seed": 210137,
+        "ticks": 1970,
+        "status": "complete",
+        "winnerId": "4geKJGbT1Ff6",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "f5a3efcbe51c83e98ce0acabdfbf6da1e9bd86c085e4e9b7a4f80251e067d721",
+        "sequence": {
+          "events": 289,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 289,
+          "arenaSeq": 289
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1429759,
+          "encodedRecordBytes": 804708,
+          "workingSerializedBytes": 814060,
+          "maxDecodedFrameBytes": 4676
+        }
+      },
+      {
+        "matchId": "51b7b9c3-e795-4ffb-90c2-77fa65c3633b",
+        "seed": 210132,
+        "ticks": 2245,
+        "status": "complete",
+        "winnerId": null,
+        "draw": true,
+        "reason": "동시 탈락 · 무승부",
+        "finalHash": "f11fb84f3391e3184f62b6060bcd026db293dabb9e4ce59ce39225d1c3088b22",
+        "sequence": {
+          "events": 836,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 836,
+          "arenaSeq": 836
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1847914,
+          "encodedRecordBytes": 1229375,
+          "workingSerializedBytes": 1237591,
+          "maxDecodedFrameBytes": 4108
+        }
+      },
+      {
+        "matchId": "ceeb17a4-abe5-4f6e-af05-ecd71ff14ad3",
+        "seed": 210136,
+        "ticks": 2268,
+        "status": "complete",
+        "winnerId": "z2osheBHcHwX",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "0d3dad910689ba0a282ac906377522056438274e583f7aacba04133bf893248b",
+        "sequence": {
+          "events": 909,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 909,
+          "arenaSeq": 909
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1916286,
+          "encodedRecordBytes": 1255097,
+          "workingSerializedBytes": 1263913,
+          "maxDecodedFrameBytes": 4408
+        }
+      },
+      {
+        "matchId": "1a2a6a69-562e-47f4-9518-afc6d64dae85",
+        "seed": 210139,
+        "ticks": 2281,
+        "status": "complete",
+        "winnerId": null,
+        "draw": true,
+        "reason": "동시 탈락 · 무승부",
+        "finalHash": "b186e93b47321797dd6358298333d150950fcd640e983697626d4d12cb0d5673",
+        "sequence": {
+          "events": 890,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 890,
+          "arenaSeq": 890
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1865908,
+          "encodedRecordBytes": 1253856,
+          "workingSerializedBytes": 1261910,
+          "maxDecodedFrameBytes": 4027
+        }
+      },
+      {
+        "matchId": "71b1ef70-86ad-4b20-acc1-058142f223ea",
+        "seed": 210126,
+        "ticks": 2341,
+        "status": "complete",
+        "winnerId": "aYmjLAy6LGkM",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "cdb60b7790d879f980e57fb7d87f2337550baf36f1a3a77ab6625a2a20005de2",
+        "sequence": {
+          "events": 1036,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1036,
+          "arenaSeq": 1036
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 1918972,
+          "encodedRecordBytes": 1359442,
+          "workingSerializedBytes": 1367034,
+          "maxDecodedFrameBytes": 3796
+        }
+      },
+      {
+        "matchId": "27bfc144-01c1-4b4d-ab2b-d42f1d61c263",
+        "seed": 210130,
+        "ticks": 2355,
+        "status": "complete",
+        "winnerId": "ivxqQcyOxuCJ",
+        "draw": false,
+        "reason": "마지막 생존",
+        "finalHash": "7199ec4b8979d14cc9126334ad20673c9b450b8d461417937609a35d3ba373d7",
+        "sequence": {
+          "events": 1092,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1092,
+          "arenaSeq": 1092
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2176346,
+          "encodedRecordBytes": 1455925,
+          "workingSerializedBytes": 1465227,
+          "maxDecodedFrameBytes": 4651
+        }
+      },
+      {
+        "matchId": "16ef1caa-2415-45df-8c7f-e94ceb4e9c33",
+        "seed": 210127,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "02xgG8q-ixT9",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "471a736ab9193e173842bc8b0c7bb6eb7c14df6f93fe0f6dbbf59f7aa5e349b6",
+        "sequence": {
+          "events": 1182,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1182,
+          "arenaSeq": 1182
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2465389,
+          "encodedRecordBytes": 1560251,
+          "workingSerializedBytes": 1570393,
+          "maxDecodedFrameBytes": 5071
+        }
+      },
+      {
+        "matchId": "9f520368-e179-47af-99bb-793470481e97",
+        "seed": 210128,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": null,
+        "draw": true,
+        "reason": "제한 시간 판정 · 무승부",
+        "finalHash": "7731319aee22f87cf6749feb32a0d06ee92f27349af16c1bbd2c08e1c0e81908",
+        "sequence": {
+          "events": 1112,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1112,
+          "arenaSeq": 1112
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2039232,
+          "encodedRecordBytes": 1359870,
+          "workingSerializedBytes": 1367918,
+          "maxDecodedFrameBytes": 4024
+        }
+      },
+      {
+        "matchId": "0316bc76-9a2e-4c45-8f6c-d5bcfa108679",
+        "seed": 210131,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "DjiJtUeM8GyT",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "60c480426455ee990ab8fe5a9463f0a11f01ceae3b86081e8af3bd1899058ac8",
+        "sequence": {
+          "events": 1146,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1146,
+          "arenaSeq": 1146
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2082626,
+          "encodedRecordBytes": 1441891,
+          "workingSerializedBytes": 1449743,
+          "maxDecodedFrameBytes": 3926
+        }
+      },
+      {
+        "matchId": "cb7e7b70-a2e3-4abc-ba9d-15e8d93e5eb4",
+        "seed": 210133,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "YbH6nhx4YCAE",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "167b63335034d2c8fd7247fe81e35e3f63a7a3be7b0cb3bdcee8ecfbf3b1973e",
+        "sequence": {
+          "events": 1125,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1125,
+          "arenaSeq": 1125
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2068655,
+          "encodedRecordBytes": 1445381,
+          "workingSerializedBytes": 1453763,
+          "maxDecodedFrameBytes": 4191
+        }
+      },
+      {
+        "matchId": "66aca711-acec-4104-a229-99f0f63478c3",
+        "seed": 210134,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "TxzsKTZmtLba",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "16500e7ccd9c37234b4e6c219c47d9b1ffdfb00d9cc461b48c65e33fd6925a5a",
+        "sequence": {
+          "events": 1224,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1224,
+          "arenaSeq": 1224
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2120395,
+          "encodedRecordBytes": 1481114,
+          "workingSerializedBytes": 1489724,
+          "maxDecodedFrameBytes": 4305
+        }
+      },
+      {
+        "matchId": "e64f84f5-99b5-448d-baa7-ce20e4855fe4",
+        "seed": 210135,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "iMUXRJ-FO7av",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "0d375bc52a8dc50c4d502c8fd104c85e57212cc4e2c092387d08382ef8aa1ef0",
+        "sequence": {
+          "events": 1158,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1158,
+          "arenaSeq": 1158
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2435133,
+          "encodedRecordBytes": 1548138,
+          "workingSerializedBytes": 1558242,
+          "maxDecodedFrameBytes": 5052
+        }
+      },
+      {
+        "matchId": "425f680a-f03c-4454-914a-795816dd97e7",
+        "seed": 210138,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "FoMZIHNAUfaZ",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "297b76a0d51f3699a18fd8e151235c1a5dd3fcb74858630e61d931572d0a7d21",
+        "sequence": {
+          "events": 1178,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1178,
+          "arenaSeq": 1178
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2208849,
+          "encodedRecordBytes": 1502559,
+          "workingSerializedBytes": 1512135,
+          "maxDecodedFrameBytes": 4788
+        }
+      },
+      {
+        "matchId": "24ee48f5-d827-46f9-be3e-c5843dba4095",
+        "seed": 210140,
+        "ticks": 2400,
+        "status": "complete",
+        "winnerId": "Sjvpgg-XAlQt",
+        "draw": false,
+        "reason": "제한 시간 판정 · 잔여 체력 비율",
+        "finalHash": "855d7337c1caa252eb365a62d60059c695b6a7a598d28edd01f80b05d6b9d979",
+        "sequence": {
+          "events": 1137,
+          "missing": 0,
+          "duplicate": 0,
+          "outOfOrder": 0,
+          "tailMismatch": false,
+          "lastSeq": 1137,
+          "arenaSeq": 1137
+        },
+        "recordMetrics": {
+          "expandedSourceBytes": 2107045,
+          "encodedRecordBytes": 1455707,
+          "workingSerializedBytes": 1464025,
+          "maxDecodedFrameBytes": 4159
+        }
+      }
+    ]
+  },
+  "ledger": [
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "URdoJ_Ea33ln",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 24,
+      "expectedTickets": 66,
+      "walletChecks": 89,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "aYmjLAy6LGkM",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 29,
+      "expectedTickets": 61,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "xqjTfTPnnR5i",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "02xgG8q-ixT9",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 22,
+      "expectedTickets": 68,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "_Y93mT0GGdAO",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 85,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "lGGMalm3vJ85",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 86,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "fmbg4pAZoRjw",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 22,
+      "expectedTickets": 68,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "hedmTqAqPZrT",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 22,
+      "expectedTickets": 68,
+      "walletChecks": 83,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "5edfgOx5SL2j",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 26,
+      "expectedTickets": 64,
+      "walletChecks": 87,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "ivxqQcyOxuCJ",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 24,
+      "expectedTickets": 66,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "DjiJtUeM8GyT",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 86,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "MI4oewQ2uevc",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 85,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "hTb3KhXwhSRC",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "xl8eP0YPIDj6",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 28,
+      "expectedTickets": 62,
+      "walletChecks": 86,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "YbH6nhx4YCAE",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 23,
+      "expectedTickets": 67,
+      "walletChecks": 84,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "0o02fnlCc9Hx",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 87,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "TxzsKTZmtLba",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 26,
+      "expectedTickets": 64,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "K-U2P3N6S5ho",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 26,
+      "expectedTickets": 64,
+      "walletChecks": 84,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "iMUXRJ-FO7av",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 26,
+      "expectedTickets": 64,
+      "walletChecks": 85,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "jGtqqc_rjq87",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 27,
+      "expectedTickets": 63,
+      "walletChecks": 87,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "z2osheBHcHwX",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 25,
+      "expectedTickets": 65,
+      "walletChecks": 88,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "eVVeBs6lBOLG",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 17,
+      "expectedTickets": 73,
+      "walletChecks": 83,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "sh0LqhK-SiBZ",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 26,
+      "expectedTickets": 64,
+      "walletChecks": 84,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "4geKJGbT1Ff6",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 27,
+      "expectedTickets": 63,
+      "walletChecks": 85,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "FoMZIHNAUfaZ",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 21,
+      "expectedTickets": 69,
+      "walletChecks": 83,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "8By5mNXr1vS5",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 22,
+      "expectedTickets": 68,
+      "walletChecks": 84,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "Ma5KcL0cmFeX",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 23,
+      "expectedTickets": 67,
+      "walletChecks": 84,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "ICLpnEg2LnBq",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 20,
+      "expectedTickets": 70,
+      "walletChecks": 84,
+      "initialRating": 1000,
+      "expectedRating": 1000,
+      "ratingDelta": 0,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "CtoA_qTgaAYA",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 23,
+      "expectedTickets": 67,
+      "walletChecks": 83,
+      "initialRating": 1000,
+      "expectedRating": 984,
+      "ratingDelta": -16,
+      "settlements": 1
+    },
+    {
+      "runId": "46df2cbe-1bd1-4a16-a372-317da4cb7acd",
+      "id": "Sjvpgg-XAlQt",
+      "initialTickets": 10,
+      "awarded": 80,
+      "spent": 23,
+      "expectedTickets": 67,
+      "walletChecks": 83,
+      "initialRating": 1000,
+      "expectedRating": 1016,
+      "ratingDelta": 16,
+      "settlements": 1
+    }
+  ],
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 51,
+    "sha256": "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+  },
+  "roster": [
+    "one_punch",
+    "sand_regent",
+    "magnet_lord",
+    "symbiote",
+    "chronarch",
+    "room_surgeon",
+    "fuse_bomber",
+    "turret_engineer",
+    "iceberg_sculptor",
+    "thread_puppet",
+    "photon_disc",
+    "gulper",
+    "scrap_mech",
+    "duel_guard",
+    "cue_master"
+  ],
+  "economyVersion": "forge-economy-2.4.0",
+  "fixtureLevel": 20,
+  "sceneSignature": [
+    {
+      "seed": 210126,
+      "builds": [
+        {
+          "classId": "one_punch",
+          "ballId": "common-1-one_punch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "sand_regent",
+          "ballId": "earth-1-sand_regent",
+          "level": 19,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210127,
+      "builds": [
+        {
+          "classId": "magnet_lord",
+          "ballId": "lightning-1-magnet_lord",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "symbiote",
+          "ballId": "nature-1-symbiote",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210128,
+      "builds": [
+        {
+          "classId": "chronarch",
+          "ballId": "space-1-chronarch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "room_surgeon",
+          "ballId": "space-1-room_surgeon",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210129,
+      "builds": [
+        {
+          "classId": "fuse_bomber",
+          "ballId": "fire-1-fuse_bomber",
+          "level": 19,
+          "traitId": "residual_heat"
+        },
+        {
+          "classId": "turret_engineer",
+          "ballId": "summon-1-turret_engineer",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210130,
+      "builds": [
+        {
+          "classId": "iceberg_sculptor",
+          "ballId": "water-1-iceberg_sculptor",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210131,
+      "builds": [
+        {
+          "classId": "photon_disc",
+          "ballId": "lightning-1-photon_disc",
+          "level": 19,
+          "traitId": "quick_return"
+        },
+        {
+          "classId": "gulper",
+          "ballId": "nature-1-gulper",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210132,
+      "builds": [
+        {
+          "classId": "scrap_mech",
+          "ballId": "earth-1-scrap_mech",
+          "level": 19,
+          "traitId": "long_reach"
+        },
+        {
+          "classId": "duel_guard",
+          "ballId": "blade-1-duel_guard",
+          "level": 19,
+          "traitId": "guard_riposte"
+        }
+      ]
+    },
+    {
+      "seed": 210133,
+      "builds": [
+        {
+          "classId": "cue_master",
+          "ballId": "common-1-cue_master",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "one_punch",
+          "ballId": "common-1-one_punch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210134,
+      "builds": [
+        {
+          "classId": "sand_regent",
+          "ballId": "earth-1-sand_regent",
+          "level": 19,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "magnet_lord",
+          "ballId": "lightning-1-magnet_lord",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210135,
+      "builds": [
+        {
+          "classId": "symbiote",
+          "ballId": "nature-1-symbiote",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "chronarch",
+          "ballId": "space-1-chronarch",
+          "level": 19,
+          "traitId": "pulse_focus"
+        }
+      ]
+    },
+    {
+      "seed": 210136,
+      "builds": [
+        {
+          "classId": "room_surgeon",
+          "ballId": "space-1-room_surgeon",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "fuse_bomber",
+          "ballId": "fire-1-fuse_bomber",
+          "level": 19,
+          "traitId": "residual_heat"
+        }
+      ]
+    },
+    {
+      "seed": 210137,
+      "builds": [
+        {
+          "classId": "turret_engineer",
+          "ballId": "summon-1-turret_engineer",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "iceberg_sculptor",
+          "ballId": "water-1-iceberg_sculptor",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    },
+    {
+      "seed": 210138,
+      "builds": [
+        {
+          "classId": "thread_puppet",
+          "ballId": "summon-1-thread_puppet",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        },
+        {
+          "classId": "photon_disc",
+          "ballId": "lightning-1-photon_disc",
+          "level": 19,
+          "traitId": "quick_return"
+        }
+      ]
+    },
+    {
+      "seed": 210139,
+      "builds": [
+        {
+          "classId": "gulper",
+          "ballId": "nature-1-gulper",
+          "level": 19,
+          "traitId": "pulse_focus"
+        },
+        {
+          "classId": "scrap_mech",
+          "ballId": "earth-1-scrap_mech",
+          "level": 19,
+          "traitId": "long_reach"
+        }
+      ]
+    },
+    {
+      "seed": 210140,
+      "builds": [
+        {
+          "classId": "duel_guard",
+          "ballId": "blade-1-duel_guard",
+          "level": 19,
+          "traitId": "guard_riposte"
+        },
+        {
+          "classId": "cue_master",
+          "ballId": "common-1-cue_master",
+          "level": 19,
+          "traitId": "reinforced_parts"
+        }
+      ]
+    }
+  ],
+  "bank": {
+    "count": 40,
+    "sha256": "07a90565c3efd3bf37b48c54b09f946fefd3095f438f93eedd1de16be80c764e",
+    "setup": "Same 40-question text uploaded through authenticated LOBBY bank command on both versions."
+  },
+  "executionCondition": "No parallel project CPU tests; OS background activity uncontrolled.",
+  "comparisonWindowAtLeast30Seconds": true,
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 51,
+    "sha256": "dae0ce074afc4986eef7980778cb5654f08b06e52be6994f2ea99e8132ce4608"
+  },
+  "sourceStable": true
+}

@@ -19,6 +19,6 @@ for(const r of mismatches){
  rows.push({profile:r.profile,seed:r.seed,swapped:r.swapped,before:a,renamed:b});
 }
 const after=await sourceFingerprint('.',{directories:['packages'],excludeDirectories:['packages/replay']});assert.equal(before.sha256,after.sha256);
-const result={source:before,sourceAfter:after,sourceStable:true,status:'PASS',audited:rows.length,method:'Rerun every ID-only outcome mismatch from the full 2400 paired tests; require both outcomes to reach the final pre-seeded tie criterion. The ID lottery is deliberately independent of unchanged physical processing order.',rows};
+const result={source:before,sourceAfter:after,sourceStable:true,status:'PASS',audited:rows.length,method:'Rerun every ID-only outcome mismatch from the input paired tests; require both outcomes to reach the final pre-seeded tie criterion. The ID lottery is deliberately independent of unchanged physical processing order.',rows};
 await fs.writeFile('artifacts/v25-fairness-decisions.json',JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({...result,rows:undefined}));

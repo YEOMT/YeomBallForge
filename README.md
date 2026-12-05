@@ -71,7 +71,7 @@ npm run build
 node tools/economy-v24.mjs
 python tools/enhancement_balance_dp.py
 node tools/validation-matrix-v25.mjs
-node --expose-gc tools/soak-v25.mjs
+node tools/soak-v25.mjs
 ```
 
-브라우저 검사는 설치된 Playwright를 지정합니다. 재현 방법·실제 실행 결과·NOT RUN 범위는 [v2.5 검증 보고서](docs/v2.5-validation.md), 라이선스는 [자산 고지](THIRD_PARTY_NOTICES.md)를 참고하세요. 이전 버전 문서와 도구는 해당 버전의 기록으로 보존하며 Python 경제 계산도 이전 v2.1 기준선 전용입니다.
+브라우저 검사는 설치된 Playwright를 지정합니다. 전투 분석과 성능 검사는 동시에 실행하지 않습니다. 30인 지속 검사는 실제 90초 준비와 15분 자유시간, 경기 마감·새 run까지 기다립니다. 재현 방법·실제 실행 결과·NOT RUN 범위는 [v2.5 검증 보고서](docs/v2.5-validation.md), 라이선스는 [자산 고지](THIRD_PARTY_NOTICES.md)를 참고하세요. 이전 버전 문서와 도구는 해당 버전의 기록으로 보존하며 Python 경제 계산도 이전 v2.1 기준선 전용입니다.

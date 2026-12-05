@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-05T03:56:52.207Z",
+  "reason": "Initial diagnostic pair revealed different raw tick-batch sample populations: v2.5 receive-time dispatch adds more zero-arena-step checks. Preserve both results; add actual arena-step audit before the three formal pairs.",
+  "runs": [
+    "baseline-lv20-heroes-1.json",
+    "current-lv20-heroes-1.json"
+  ],
+  "toolHashes": {
+    "tools/socket-load-v25.mjs": "f2c3e8c1df38c19f9251f34b3d3d488c1a8ee074c1f7ea764bdd061be459a209",
+    "tools/soak-v25.mjs": "f30a711b918e759f66883247e0e3c43eed466c7f234f4e0c01e723e276084660",
+    "tools/load-audit-v25.mjs": "eec88e84197a7feed4bf64bff48c84a05099e48a01e48953ba152142a42725f8"
+  }
+}

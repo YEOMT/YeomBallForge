@@ -34,6 +34,23 @@ export function eventSequenceAudit(match){
   return {events:match.events.length,missing,duplicate,outOfOrder,tailMismatch,lastSeq:previous,arenaSeq:match.arena.seq};
 }
 
+export class ActiveTickAudit{
+  constructor(){this.raw=[];this.worked=[];this.calls=0;this.zeroArenaStepCalls=0;this.arenaSteps=0;this.roomSteps=0;}
+  observe(ranking,invoke){
+    if(ranking.room.paused||!['ACTIVE','DRAINING'].includes(ranking.room.phase))return invoke();
+    // Retain arena references across settle(), which removes completed matches
+    // from active. A room-clock step with no arena advancement is not sim work.
+    const before=[...ranking.active.values()].map(m=>[m.arena,m.arena.tick]),roomTick=ranking.metrics.ticks;
+    const result=invoke(),batch=ranking.metrics.tickMs.at(-1);
+    const steps=before.reduce((n,[arena,tick])=>n+arena.tick-tick,0);
+    assert.ok(Number.isFinite(batch)&&Number.isInteger(steps)&&steps>=0);
+    this.calls++;this.raw.push(batch);this.roomSteps+=ranking.metrics.ticks-roomTick;this.arenaSteps+=steps;
+    if(steps>0)this.worked.push(batch);else this.zeroArenaStepCalls++;
+    return result;
+  }
+  summary(){return {calls:this.calls,zeroArenaStepCalls:this.zeroArenaStepCalls,nonemptyCalls:this.worked.length,arenaSteps:this.arenaSteps,roomSteps:this.roomSteps};}
+}
+
 export class LoadLedgerAudit{
   constructor({minimumWinnerPoint=1}={}){this.rows=new Map();this.minimumWinnerPoint=minimumWinnerPoint;}
   key(runId,id){return runId+':'+id;}

@@ -11,7 +11,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {sourceFingerprint} from './source-fingerprint.mjs';
 import {createReplayFrameReader} from '../packages/replay/frame-codec.js';
-import {studentPacketIssues,eventSequenceAudit,LoadLedgerAudit} from './load-audit-v25.mjs';
+import {studentPacketIssues,eventSequenceAudit,LoadLedgerAudit,ActiveTickAudit} from './load-audit-v25.mjs';
 import {DEFAULT_BANK_TEXT} from '../packages/content/default-quiz.js';
 const target=path.resolve(process.env.V25_TARGET_ROOT??'.'),load=p=>import(pathToFileURL(path.join(target,p)));
 const source=await sourceFingerprint(target,{includePublic:false});
@@ -21,7 +21,8 @@ const v25=PROTOCOL_VERSION>=6,windowMs=Number(process.env.LOAD_MS??30000);
 assert.ok(Number.isFinite(windowMs)&&windowMs>=1000&&windowMs<=120000);
 const app=createGameServer({password:'v25-load-only',production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
-const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],audit=[],latencies=[],tickSamples=[],frameGaps=[],states=[];
+const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],audit=[],latencies=[],frameGaps=[],states=[];
+const tickAudit=new ActiveTickAudit(),tickSamples=tickAudit.raw;
 const ledger=new LoadLedgerAudit({minimumWinnerPoint:v25?1:0}),settledIds=new Set();
 const settlements={total:0,draws:0,void:0,events:0,missing:0,duplicate:0,outOfOrder:0,tailMismatch:0,errors:[],rows:[]};
 const round=n=>Math.round(n*100)/100,pct=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.min(xs.length-1,Math.floor(xs.length*p))]??0,max=xs=>xs.reduce((n,x)=>Math.max(n,x),0);
@@ -94,7 +95,7 @@ try{
  const assigned=[...room.ranking.active.values()].map(m=>({id:m.id,seed:m.seed,builds:m.builds}));
  const sceneSignature=assigned.map(m=>({seed:m.seed,builds:m.builds.map(b=>({classId:b.classId,ballId:b.ballId,level:b.level,traitId:b.traitId}))}));
  const startingTicks=[...room.ranking.active.values()].map(m=>({seed:m.seed,tick:m.arena.tick}));
- const tick=room.ranking.tick.bind(room.ranking);room.ranking.tick=(...args)=>{const capture=measuring&&!room.paused&&['ACTIVE','DRAINING'].includes(room.phase);const r=tick(...args);if(capture)tickSamples.push(room.ranking.metrics.tickMs.at(-1));return r;};
+ const tick=room.ranking.tick.bind(room.ranking);room.ranking.tick=(...args)=>measuring?tickAudit.observe(room.ranking,()=>tick(...args)):tick(...args);
  const lag=monitorEventLoopDelay({resolution:10});lagMonitor=lag;lag.enable();const cpuStart=process.cpuUsage(),wallStart=performance.now(),heapStart=process.memoryUsage().heapUsed,teacherBytesAt=teacher.bytes;
  let peakHeap=heapStart,peakRss=process.memoryUsage().rss,activeDuelMs=0,lastSample=wallStart,lastActive=room.ranking.active.size;const activeSamples=[];
  const sample=()=>{const at=performance.now(),m=process.memoryUsage();peakHeap=Math.max(peakHeap,m.heapUsed);peakRss=Math.max(peakRss,m.rss);activeDuelMs+=(at-lastSample)*lastActive;lastSample=at;lastActive=room.ranking.active.size;activeSamples.push({wallMs:round(at-wallStart),active:lastActive});};
@@ -115,8 +116,10 @@ try{
  const endingTicks=startingTicks.map(start=>{const live=[...room.ranking.active.values()].find(m=>m.seed===start.seed),ended=settlements.rows.find(m=>m.seed===start.seed);return {seed:start.seed,tick:live?.arena.tick??ended?.ticks,done:!live};});
  assert.ok(endingTicks.every(x=>Number.isInteger(x.tick)));
  const simulatedDuelTicks=endingTicks.reduce((n,x,i)=>n+x.tick-startingTicks[i].tick,0);
+ assert.equal(tickAudit.arenaSteps,simulatedDuelTicks,'per-call arena steps must equal exact start/end ticks including settled matches');
  audit.push({mode:'ranking',clients:31,normalClockMs:round(elapsed),requestedWindowMs:windowMs,maxSimultaneous:room.ranking.metrics.maxActive,
   serverTickBatchMs:{count:tickSamples.length,p50:round(pct(tickSamples,.5)),p95:round(pct(tickSamples,.95)),max:round(max(tickSamples))},ackMs:{count:latencies.length,p50:round(pct(latencies,.5)),p95:round(pct(latencies,.95)),max:round(max(latencies))},
+  nonemptyTickBatchMs:{count:tickAudit.worked.length,p50:round(pct(tickAudit.worked,.5)),p95:round(pct(tickAudit.worked,.95)),max:round(max(tickAudit.worked))},simulationWork:{...tickAudit.summary(),sharedProcessCpuMicrosecondsPerArenaTick:round((cpu.user+cpu.system)/Math.max(1,simulatedDuelTicks)),scope:'CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time.'},
   eventLoopMs:{p95:round(lag.percentile(95)/1e6),max:round(lag.max/1e6)},frameGapMs:{count:frameGaps.length,p95:round(pct(frameGaps,.95)),max:round(max(frameGaps))},cpuOneCorePercent:round((cpu.user+cpu.system)/(elapsed*1000)*100),
   heapStartMiB:round(heapStart/2**20),heapPeakMiB:round(peakHeap/2**20),rssPeakMiB:round(peakRss/2**20),maxPacketBytes:max(states.map(s=>s.maxPacket)),totalFrames:states.reduce((n,s)=>n+s.frames,0),totalStates:states.reduce((n,s)=>n+s.states,0),studentBytes:states.reduce((n,s)=>n+s.bytes,0),teacherBytes:teacher.bytes-teacherBytesAt,
   privacyErrors:states.reduce((n,s)=>n+s.wrong,0),startingTicks,endingTicks,simulatedDuelTicks,simulatedDuelSeconds:round(simulatedDuelTicks/60),completedDuringWindow:endingTicks.filter(x=>x.done).length,activeDuelMs:round(activeDuelMs),averageActiveDuels:round(activeDuelMs/elapsed),activeSamples,assigned,measurementScope:'Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.'});
