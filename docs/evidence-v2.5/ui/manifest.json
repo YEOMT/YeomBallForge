@@ -19,62 +19,62 @@
     {
       "source": "artifacts\\v2.5-ui\\quiz-360x800.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\quiz-360x800.png",
-      "bytes": 26654
+      "bytes": 27009
     },
     {
       "source": "artifacts\\v2.5-ui\\forge-390x844.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\forge-390x844.png",
-      "bytes": 40644
+      "bytes": 40750
     },
     {
       "source": "artifacts\\v2.5-ui\\candidates-390x844.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\candidates-390x844.png",
-      "bytes": 65457
+      "bytes": 65560
     },
     {
       "source": "artifacts\\v2.5-ui\\advanced-forge-1280x720.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\advanced-forge-1280x720.png",
-      "bytes": 118118
+      "bytes": 118180
     },
     {
       "source": "artifacts\\v2.5-ui\\advanced-forge-full-390x844.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\advanced-forge-full-390x844.png",
-      "bytes": 50598
+      "bytes": 50697
     },
     {
       "source": "artifacts\\v2.5-ui\\host-forge-1024x768.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\host-forge-1024x768.png",
-      "bytes": 42259
+      "bytes": 42371
     },
     {
       "source": "artifacts\\v2.5-ui\\live-844x390.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\live-844x390.png",
-      "bytes": 31256
+      "bytes": 31636
     },
     {
       "source": "artifacts\\v2.5-ui\\live-1280x720.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\live-1280x720.png",
-      "bytes": 57871
+      "bytes": 64556
     },
     {
       "source": "artifacts\\v2.5-ui\\initial-ranking-1920x1080.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\initial-ranking-1920x1080.png",
-      "bytes": 59683
+      "bytes": 59792
     },
     {
       "source": "artifacts\\v2.5-ui\\initial-record-390x844.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\initial-record-390x844.png",
-      "bytes": 28258
+      "bytes": 28351
     },
     {
       "source": "artifacts\\v2.5-ui\\tournament-live-390x844.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\tournament-live-390x844.png",
-      "bytes": 36974
+      "bytes": 36892
     },
     {
       "source": "artifacts\\v2.5-ui\\tournament-result-1280x720.png",
       "path": "docs\\evidence-v2.5\\ui\\v2.5-ui\\tournament-result-1280x720.png",
-      "bytes": 28246
+      "bytes": 27924
     },
     {
       "source": "artifacts\\v2.5-pages\\pages-practice-390x844.png",
@@ -262,5 +262,5 @@
       "sourceStable": true
     }
   },
-  "bytes": 2249186
+  "bytes": 2256886
 }
