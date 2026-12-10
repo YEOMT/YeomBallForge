@@ -1,0 +1,1171 @@
+{
+  "phase": "before",
+  "baselineCommit": "996a6cdcb1750e3cd563b6192e35be06b5d3998a",
+  "generatedAt": "2026-12-10T14:35:19.674Z",
+  "node": "v24.22.3",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 190,
+    "sha256": "11a3d9a8cc949874161d6101ff91c7ebbbb5c187ed2af1da31199f563a5c73a3"
+  },
+  "scope": "Natural legal catalog builds with fixed seeds; recorded authoritative snapshots rendered locally. A separately labeled contact-recipe atlas changes presentation tier only and is not a legal low-level mace match. CPU/RAF observations are headless-host measurements, not physical-device FPS.",
+  "matches": [
+    {
+      "definition": [
+        "cannon",
+        4,
+        "ring",
+        4
+      ],
+      "seed": 261210,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "물방울 포수",
+          "ballId": "common-17-cannon",
+          "classId": "cannon",
+          "level": 3,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "불꽃 고리",
+          "ballId": "common-17-ring",
+          "classId": "ring",
+          "level": 3,
+          "path": null,
+          "element": "neutral",
+          "traitId": "long_reach"
+        }
+      ],
+      "finalTick": 1869,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 49.2,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 0,
+          "alive": false
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p0",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 313,
+      "snapshotHash": "5c9121ad4a3afb8a335a95fe2161ad5b7cc7c208b92c54fdf807c340e69a3540",
+      "eventHash": "795acee09f52b291ae03ba3043e285a48305e37f192398cf119f8a80f3144476",
+      "events": 157,
+      "domainStarts": 0,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "hit": {
+          "tick": 173,
+          "event": {
+            "seq": 15,
+            "matchId": "levels-0",
+            "eventId": "levels-0:15",
+            "rootAttackId": "levels-0:p0:161:wave",
+            "tick": 173,
+            "type": "hit",
+            "kind": "wave",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 192.2,
+            "y": 192.1,
+            "damage": 22.7,
+            "blocked": 0,
+            "impulse": 36,
+            "element": "neutral",
+            "reasonTags": [
+              "direct",
+              "evolved"
+            ],
+            "procDepth": 0,
+            "nx": -1,
+            "ny": -0.1,
+            "attackId": "levels-0:p0:161:wave",
+            "burningMultiplier": 1,
+            "initialMaxHp": 213.64,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "creatorId": "p0",
+            "evolutionId": "evo-cannon",
+            "impactKind": "body",
+            "impactGrade": 2,
+            "impactEnergy": 14446.7,
+            "impactStrength": 0.61,
+            "flinchTicks": 2,
+            "recoil": 0
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "thorn",
+        5,
+        "tide",
+        5
+      ],
+      "seed": 261211,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "장미 가시",
+          "ballId": "common-16-thorn",
+          "classId": "thorn",
+          "level": 4,
+          "path": null,
+          "element": "neutral",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "물방패 기사",
+          "ballId": "common-16-tide",
+          "classId": "tide",
+          "level": 4,
+          "path": null,
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        }
+      ],
+      "finalTick": 2400,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 58.5,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 41.8,
+          "alive": true
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p0",
+        "reason": "decision_time",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 401,
+      "snapshotHash": "f844aec0938e77031a05b93790af71b0725d1037b216eb0c39bed98f1765b757",
+      "eventHash": "a866048002b83f0f8f535f0ceedfd32156b2b111428c8a7bea2e5dfe5b53fff1",
+      "events": 154,
+      "domainStarts": 0,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "hit": {
+          "tick": 1105,
+          "event": {
+            "seq": 63,
+            "matchId": "levels-1",
+            "eventId": "levels-1:63",
+            "rootAttackId": "levels-1:p0:1105:thorn",
+            "tick": 1105,
+            "type": "hit",
+            "kind": "thorn",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 184.9,
+            "y": 87.8,
+            "damage": 6.1,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": 0.4,
+            "ny": -0.9,
+            "attackId": "levels-1:p0:1105:thorn",
+            "weaponAngle": 4.842830705485616,
+            "burningMultiplier": 1,
+            "initialMaxHp": 230.72,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "impactKind": "cut",
+            "impactGrade": 1,
+            "impactEnergy": 1699,
+            "impactStrength": 0.21,
+            "flinchTicks": 0,
+            "recoil": 0
+          }
+        },
+        "guard": {
+          "tick": 557,
+          "event": {
+            "seq": 26,
+            "matchId": "levels-1",
+            "eventId": "levels-1:26",
+            "rootAttackId": "levels-1:p0:557:thorn",
+            "tick": 557,
+            "type": "block",
+            "kind": "tide",
+            "sourceId": "p1",
+            "targetId": "p0",
+            "source": "p1",
+            "target": "p0",
+            "x": 77.4,
+            "y": 112,
+            "damage": 0,
+            "blocked": 2.3868000000000005,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [],
+            "procDepth": 0
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "crystal",
+        10,
+        "idol",
+        10
+      ],
+      "seed": 261212,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "결정 기사",
+          "ballId": "common-11-crystal",
+          "classId": "crystal",
+          "level": 9,
+          "path": null,
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "p1",
+          "name": "리듬 메이커",
+          "ballId": "common-11-idol",
+          "classId": "idol",
+          "level": 9,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "finalTick": 2001,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 94.3,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 0,
+          "alive": false
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p0",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 335,
+      "snapshotHash": "6785138b5d5605271bb2abebd76744f87879c31cfb166877c42ceb468999a760",
+      "eventHash": "99ce282d60256f64bf556e4ea43af16c3d33d80765f29fe7584b7458d11365ed",
+      "events": 213,
+      "domainStarts": 0,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "guard": {
+          "tick": 185,
+          "event": {
+            "seq": 12,
+            "matchId": "levels-2",
+            "eventId": "levels-2:12",
+            "rootAttackId": "levels-2:p1:185:body",
+            "tick": 185,
+            "type": "block",
+            "kind": "crystal",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 200.5,
+            "y": 177.2,
+            "damage": 0,
+            "blocked": 5.278551,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [],
+            "procDepth": 0
+          }
+        },
+        "hit": {
+          "tick": 1871,
+          "event": {
+            "seq": 200,
+            "matchId": "levels-2",
+            "eventId": "levels-2:200",
+            "rootAttackId": "levels-2:p1:1870:body",
+            "tick": 1871,
+            "type": "hit",
+            "kind": "shard",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 131.4,
+            "y": 126.7,
+            "damage": 15,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [
+              "reflect",
+              "derived",
+              "evolved"
+            ],
+            "procDepth": 1,
+            "nx": -1,
+            "ny": 0,
+            "attackId": "levels-2:p1:1870:body",
+            "burningMultiplier": 1.3795833333333334,
+            "initialMaxHp": 248.92,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": true,
+            "creatorId": "p0",
+            "evolutionId": "evo-crystal",
+            "impactKind": "body",
+            "impactGrade": 1,
+            "impactEnergy": 2131.6,
+            "impactStrength": 0.23,
+            "flinchTicks": 0,
+            "recoil": 0
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "mace",
+        15,
+        "blade",
+        15
+      ],
+      "seed": 261213,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "지각 분쇄자",
+          "ballId": "earth-6-mace",
+          "classId": "mace",
+          "level": 14,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "흑월 검사",
+          "ballId": "blade-6-blade",
+          "classId": "blade",
+          "level": 14,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "finalTick": 1512,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 0,
+          "alive": false
+        },
+        {
+          "id": "p1",
+          "hp": 32.6,
+          "alive": true
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p1",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 253,
+      "snapshotHash": "61eb7dd9503b4e5de619c1526a7c4c3816efa3ea83773ebc5dbd54ac57bdb30e",
+      "eventHash": "8f1a972aaeaadf1f01d114411de68291e494d71d7ac4f9e2ed84b720b00c2b67",
+      "events": 143,
+      "domainStarts": 0,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "hit": {
+          "tick": 435,
+          "event": {
+            "seq": 45,
+            "matchId": "levels-3",
+            "eventId": "levels-3:45",
+            "rootAttackId": "levels-3:p0:435:mace",
+            "tick": 435,
+            "type": "hit",
+            "kind": "mace",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 245.6,
+            "y": 176.6,
+            "damage": 31.3,
+            "blocked": 0,
+            "impulse": 386.8925,
+            "element": "earth",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": 0,
+            "ny": 1,
+            "attackId": "levels-3:p0:435:mace",
+            "weaponAngle": 0.08227204089913119,
+            "burningMultiplier": 1,
+            "initialMaxHp": 292.52,
+            "wallContact": false,
+            "wallCharged": true,
+            "wallFullyCharged": true,
+            "reflected": false,
+            "impactKind": "heavy",
+            "impactGrade": 3,
+            "impactEnergy": 31621.1,
+            "impactStrength": 0.9,
+            "flinchTicks": 4,
+            "recoil": 15.2
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "mace",
+        20,
+        "blade",
+        20
+      ],
+      "seed": 261214,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "세계의 망치",
+          "ballId": "earth-1-mace",
+          "classId": "mace",
+          "level": 19,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "하늘을 가르는 검",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "finalTick": 2103,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 60.7,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 0,
+          "alive": false
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p0",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 352,
+      "snapshotHash": "df21501739921a1fe272df992c2c9208dadaa794d16123f607822ccaac33fcea",
+      "eventHash": "2d8d0bb29f6e5313a72582dd4fb097e886774fa88766452271d771e92bfadafb",
+      "events": 172,
+      "domainStarts": 2,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "hit": {
+          "tick": 2080,
+          "event": {
+            "seq": 167,
+            "matchId": "levels-4",
+            "eventId": "levels-4:167",
+            "rootAttackId": "levels-4:p0:2080:mace",
+            "tick": 2080,
+            "type": "hit",
+            "kind": "mace",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 70,
+            "y": 143.8,
+            "damage": 52.7,
+            "blocked": 0,
+            "impulse": 472.00885,
+            "element": "earth",
+            "reasonTags": [
+              "direct",
+              "evolved"
+            ],
+            "procDepth": 0,
+            "nx": -0.8,
+            "ny": 0.6,
+            "attackId": "levels-4:p0:2080:mace",
+            "weaponAngle": 0.9499652459148951,
+            "burningMultiplier": 1.4666666666666668,
+            "initialMaxHp": 323.42,
+            "wallContact": false,
+            "wallCharged": true,
+            "wallFullyCharged": true,
+            "reflected": false,
+            "evolutionId": "evo-mace",
+            "impactKind": "heavy",
+            "impactGrade": 3,
+            "impactEnergy": 47064.9,
+            "impactStrength": 1,
+            "flinchTicks": 4,
+            "recoil": 18.6
+          }
+        },
+        "domain": {
+          "tick": 978,
+          "event": {
+            "seq": 80,
+            "matchId": "levels-4",
+            "eventId": "levels-4:80",
+            "rootAttackId": "levels-4:p0:domain",
+            "tick": 978,
+            "type": "domain-start",
+            "kind": "domain-mace",
+            "sourceId": "p0",
+            "targetId": null,
+            "source": "p0",
+            "target": null,
+            "x": 117.7,
+            "y": 26.3,
+            "damage": 0,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "earth",
+            "reasonTags": [],
+            "procDepth": 0,
+            "domainId": "domain-mace",
+            "awakeningId": "mythic-mace",
+            "duration": 480,
+            "grade": 20,
+            "anchor": {
+              "x": 117.67989818304974,
+              "y": 26.296895085392283
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "beam",
+        15,
+        "tide",
+        15
+      ],
+      "seed": 261215,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "초월 파동수련자",
+          "ballId": "common-6-beam",
+          "classId": "beam",
+          "level": 14,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "p1",
+          "name": "용궁의 파수꾼",
+          "ballId": "water-6-tide",
+          "classId": "tide",
+          "level": 14,
+          "path": "water",
+          "element": "water",
+          "traitId": "guard_riposte"
+        }
+      ],
+      "finalTick": 2145,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 0,
+          "alive": false
+        },
+        {
+          "id": "p1",
+          "hp": 51.7,
+          "alive": true
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p1",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 359,
+      "snapshotHash": "da9c96e554bda132c3fdd94a2e88206b4cc9f3725f9f0bb3c5596814f1f427f4",
+      "eventHash": "5458125140518fcb6a9f1f5a44b4a99d963ccf8bc678e3533498dc5a1fab5d98",
+      "events": 185,
+      "domainStarts": 0,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "guard": {
+          "tick": 333,
+          "event": {
+            "seq": 19,
+            "matchId": "levels-5",
+            "eventId": "levels-5:19",
+            "rootAttackId": "levels-5:p0:333:body",
+            "tick": 333,
+            "type": "block",
+            "kind": "tide",
+            "sourceId": "p1",
+            "targetId": "p0",
+            "source": "p1",
+            "target": "p0",
+            "x": 200.6,
+            "y": 186.8,
+            "damage": 0,
+            "blocked": 4.023747,
+            "impulse": 0,
+            "element": "water",
+            "reasonTags": [],
+            "procDepth": 0
+          }
+        },
+        "hit": {
+          "tick": 1863,
+          "event": {
+            "seq": 152,
+            "matchId": "levels-5",
+            "eventId": "levels-5:152",
+            "rootAttackId": "levels-5:p0:1863:beam",
+            "tick": 1863,
+            "type": "hit",
+            "kind": "beam",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 116.9,
+            "y": 160.4,
+            "damage": 43.3,
+            "blocked": 0,
+            "impulse": 75,
+            "element": "neutral",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": 0.9,
+            "ny": 0.4,
+            "attackId": "levels-5:p0:1863:beam",
+            "burningMultiplier": 1.3762500000000002,
+            "initialMaxHp": 292.52,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "impactKind": "energy",
+            "impactGrade": 2,
+            "impactEnergy": 2812.5,
+            "impactStrength": 0.27,
+            "flinchTicks": 0,
+            "recoil": 0,
+            "fromX": 86.8,
+            "fromY": 147
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "cannon",
+        4,
+        "blade",
+        20
+      ],
+      "seed": 261216,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "물방울 포수",
+          "ballId": "common-17-cannon",
+          "classId": "cannon",
+          "level": 3,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "하늘을 가르는 검",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "finalTick": 2400,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 41,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 208.7,
+          "alive": true
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p1",
+        "reason": "decision_time",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 401,
+      "snapshotHash": "a52faccacbbb6a10609572b28e4fe6e5e3c2271bc167b2f91ff7fed8d53059c3",
+      "eventHash": "d3a47289995028b7c06bf753d148ab18a0436911f70ff85334d3a1272aebd531",
+      "events": 250,
+      "domainStarts": 1,
+      "finisherWarnings": 0,
+      "finisherResolves": 0,
+      "shots": {
+        "hit": {
+          "tick": 544,
+          "event": {
+            "seq": 56,
+            "matchId": "levels-6",
+            "eventId": "levels-6:56",
+            "rootAttackId": "levels-6:p0:522:wave",
+            "tick": 544,
+            "type": "hit",
+            "kind": "wave",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 170.4,
+            "y": 112.8,
+            "damage": 22.7,
+            "blocked": 0,
+            "impulse": 36,
+            "element": "neutral",
+            "reasonTags": [
+              "direct",
+              "evolved"
+            ],
+            "procDepth": 0,
+            "nx": -0.1,
+            "ny": 1,
+            "attackId": "levels-6:p0:522:wave",
+            "burningMultiplier": 1,
+            "initialMaxHp": 323.42,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "creatorId": "p0",
+            "evolutionId": "evo-cannon",
+            "impactKind": "body",
+            "impactGrade": 1,
+            "impactEnergy": 13614.8,
+            "impactStrength": 0.59,
+            "flinchTicks": 0,
+            "recoil": 0
+          }
+        }
+      }
+    },
+    {
+      "definition": [
+        "thread_puppet",
+        20,
+        "titan",
+        20
+      ],
+      "seed": 261217,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "근원 실매듭인형사",
+          "ballId": "summon-1-thread_puppet",
+          "classId": "thread_puppet",
+          "level": 19,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "p1",
+          "name": "근원 축소거인",
+          "ballId": "earth-1-titan",
+          "classId": "titan",
+          "level": 19,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "stability"
+        }
+      ],
+      "finalTick": 1790,
+      "final": [
+        {
+          "id": "p0",
+          "hp": 178.8,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 0,
+          "alive": false
+        }
+      ],
+      "outcome": {
+        "draw": false,
+        "winnerId": "p0",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      },
+      "snapshotCount": 300,
+      "snapshotHash": "72aacdfee4c51de736128bc97b3093d87bda4f86e274c1388916392ff6e05e04",
+      "eventHash": "8090c70d5428aa2d3ee41b499688aa0b3cdb99e48891a8e8efc0beb048d4efcf",
+      "events": 248,
+      "domainStarts": 2,
+      "finisherWarnings": 1,
+      "finisherResolves": 0,
+      "shots": {
+        "hit": {
+          "tick": 158,
+          "event": {
+            "seq": 27,
+            "matchId": "levels-7",
+            "eventId": "levels-7:27",
+            "rootAttackId": "levels-7:p0:hero:2",
+            "tick": 158,
+            "type": "hit",
+            "kind": "hero-puppet",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 167,
+            "y": 103.2,
+            "damage": 11.7,
+            "blocked": 0,
+            "impulse": 50,
+            "element": "neutral",
+            "reasonTags": [
+              "summon"
+            ],
+            "procDepth": 1,
+            "nx": 0.1,
+            "ny": -1,
+            "attackId": "levels-7:p0:hero:2",
+            "burningMultiplier": 1,
+            "initialMaxHp": 307.71999999999997,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "impactKind": "body",
+            "impactGrade": 1,
+            "impactEnergy": 310.7,
+            "impactStrength": 0.09,
+            "flinchTicks": 0,
+            "recoil": 0
+          }
+        },
+        "domain": {
+          "tick": 978,
+          "event": {
+            "seq": 140,
+            "matchId": "levels-7",
+            "eventId": "levels-7:140",
+            "rootAttackId": "levels-7:p0:domain",
+            "tick": 978,
+            "type": "domain-start",
+            "kind": "domain-thread_puppet",
+            "sourceId": "p0",
+            "targetId": null,
+            "source": "p0",
+            "target": null,
+            "x": 200.3,
+            "y": 89.1,
+            "damage": 0,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [],
+            "procDepth": 0,
+            "domainId": "domain-thread_puppet",
+            "awakeningId": "mythic-thread_puppet",
+            "duration": 480,
+            "grade": 20,
+            "anchor": {
+              "x": 200.29051136582092,
+              "y": 89.14941904185298
+            }
+          }
+        },
+        "finisher": {
+          "tick": 1390,
+          "event": {
+            "seq": 194,
+            "matchId": "levels-7",
+            "eventId": "levels-7:194",
+            "rootAttackId": "levels-7:p0:hero:15:domain-cross",
+            "tick": 1390,
+            "type": "domain-finisher-warning",
+            "kind": "puppet-cross",
+            "sourceId": "p0",
+            "targetId": null,
+            "source": "p0",
+            "target": null,
+            "x": 204.5,
+            "y": 44.4,
+            "damage": 0,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [],
+            "procDepth": 0,
+            "domainId": "domain-thread_puppet",
+            "awakeningId": "mythic-thread_puppet",
+            "objectId": "o16",
+            "segments": [
+              {
+                "x": 225.29729556136624,
+                "y": 27.333470862755924,
+                "x2": 259.61627614494716,
+                "y2": 64.93942214315564,
+                "r": 10
+              },
+              {
+                "x": 223.65381021295684,
+                "y": 63.29593679474623,
+                "x2": 261.25976149335656,
+                "y2": 28.976956211165323,
+                "r": 10
+              }
+            ],
+            "duration": 18
+          }
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "legal-milestone-natural-atlas",
+      "status": "PASS",
+      "evidence": [
+        {
+          "label": "Lv.4 cannon · tick 173",
+          "tick": 173,
+          "eventId": "levels-0:15",
+          "source": "p0",
+          "target": "p1",
+          "tier": null,
+          "assetDecodes": [],
+          "canvas": [
+            465,
+            390
+          ]
+        },
+        {
+          "label": "Lv.5 thorn · tick 1105",
+          "tick": 1105,
+          "eventId": "levels-1:63",
+          "source": "p0",
+          "target": "p1",
+          "tier": null,
+          "assetDecodes": [],
+          "canvas": [
+            465,
+            390
+          ]
+        },
+        {
+          "label": "Lv.10 crystal · tick 1871",
+          "tick": 1871,
+          "eventId": "levels-2:200",
+          "source": "p0",
+          "target": "p1",
+          "tier": null,
+          "assetDecodes": [],
+          "canvas": [
+            465,
+            390
+          ]
+        },
+        {
+          "label": "Lv.15 mace · tick 435",
+          "tick": 435,
+          "eventId": "levels-3:45",
+          "source": "p0",
+          "target": "p1",
+          "tier": null,
+          "assetDecodes": [],
+          "canvas": [
+            465,
+            390
+          ]
+        },
+        {
+          "label": "Lv.20 mace · tick 2080",
+          "tick": 2080,
+          "eventId": "levels-4:167",
+          "source": "p0",
+          "target": "p1",
+          "tier": null,
+          "assetDecodes": [],
+          "canvas": [
+            465,
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mobile-quality-captures-and-bounded-render-time",
+      "status": "PASS",
+      "evidence": {
+        "cases": 1,
+        "secondsPerCase": 6
+      }
+    }
+  ],
+  "images": [
+    "natural-milestones.png",
+    "mobile-normal.png"
+  ],
+  "performance": [
+    {
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "tickRange": [
+        1752,
+        2103
+      ],
+      "snapshotHash": "cf740d2f4ce99a82d8b78d337e00fb5a3eb9a171245081c2d8334bb3063e86bc",
+      "sampledFrames": 364,
+      "renderP95Ms": 2.2000000029802322,
+      "rafP95Ms": 16.799999999999727,
+      "longFramesOver50ms": 0,
+      "maxEffects": 6,
+      "maxTrails": 4,
+      "maxPulse": 1,
+      "maxHold": 80,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "notRun": [
+    "Physical mobile GPU/FPS/touch",
+    "Human audio and visual comfort",
+    "Public/AWS deployment",
+    "Natural classroom UI session"
+  ],
+  "browser": "134.0.6998.35",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 190,
+    "sha256": "11a3d9a8cc949874161d6101ff91c7ebbbb5c187ed2af1da31199f563a5c73a3"
+  },
+  "sourceStable": true
+}

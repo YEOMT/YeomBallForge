@@ -1,0 +1,46 @@
+{
+  "author": "Kenney Vleugels",
+  "assetPack": "Kenney Particle Pack 1.1",
+  "license": "CC0-1.0",
+  "homepage": "https://kenney.nl/assets/particle-pack",
+  "sourceCommit": "https://github.com/Calinou/kenney-particle-pack/tree/ab7086639ee73be31abd87feb21bf1402d4e8144/addons/kenney_particle_pack",
+  "transform": "Unmodified PNG files. Local Canvas tint and sampling only.",
+  "files": [
+    {
+      "file": "spark_05.png",
+      "use": "전기 스파크",
+      "bytes": 61925,
+      "sha256": "31a0138d1c26c8110eff74fbfcd308439a82ca1e53ccd8fc002528e24fd32c36"
+    },
+    {
+      "file": "slash_01.png",
+      "use": "베기 잔궤적",
+      "bytes": 23710,
+      "sha256": "ebe034d985eff38bcc5191317aa117997eb0e2ebf5a2988395dea056e0d84a5f"
+    },
+    {
+      "file": "flare_01.png",
+      "use": "충돌·KO 코어",
+      "bytes": 39143,
+      "sha256": "7ec33b6648f555b958eee8b3c799d44e76ff0e7516a06525d37911e208373d5b"
+    },
+    {
+      "file": "twirl_02.png",
+      "use": "공간·에너지 회전파",
+      "bytes": 70196,
+      "sha256": "70ec8ca0dac74ae75e435ec237d80aed74cfd762a0b02e50512fbf0a7a1adc0f"
+    },
+    {
+      "file": "scorch_02.png",
+      "use": "벽 충돌 흔적",
+      "bytes": 70510,
+      "sha256": "7408707eb3cd1aacb86bd008a99696b71df21df233227002bb9ba6ddc6b4da02"
+    },
+    {
+      "file": "star_06.png",
+      "use": "방어·고레벨 압축 섬광",
+      "bytes": 33593,
+      "sha256": "1eeea29f7a006be4a9682412fefc37087d158b100f60abde99933766870dcba0"
+    }
+  ]
+}

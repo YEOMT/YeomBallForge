@@ -1,0 +1,213 @@
+{
+  "scope": "Native 48kHz offline Web Audio, four recorded natural events auditioned with five presentation ranks each; no speaker or human listening test.",
+  "rows": [
+    {
+      "kind": "mace",
+      "seq": 5,
+      "type": "hit",
+      "versions": [
+        {
+          "tier": 0,
+          "hash": "8a68480b186338f1",
+          "peak": 0.02121,
+          "rms": 0.00433,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 1,
+          "hash": "9e93efd4dbf31f0a",
+          "peak": 0.02199,
+          "rms": 0.00455,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 2,
+          "hash": "bd65183d254dbff1",
+          "peak": 0.02309,
+          "rms": 0.00478,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 3,
+          "hash": "aaf160884bc9c263",
+          "peak": 0.02417,
+          "rms": 0.00502,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 4,
+          "hash": "4a01c0989dd74a3e",
+          "peak": 0.02489,
+          "rms": 0.00526,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        }
+      ]
+    },
+    {
+      "kind": "prism",
+      "seq": 3,
+      "type": "shot",
+      "versions": [
+        {
+          "tier": 0,
+          "hash": "f50965e8ae041fcd",
+          "peak": 0.00528,
+          "rms": 0.00069,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 1,
+          "hash": "d65ae2707d4320c8",
+          "peak": 0.00544,
+          "rms": 0.00073,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 2,
+          "hash": "d373f2cbf91f16f6",
+          "peak": 0.00555,
+          "rms": 0.00082,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 3,
+          "hash": "cff964631401b5b7",
+          "peak": 0.00567,
+          "rms": 0.00091,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 4,
+          "hash": "d33e7826eb4e49ba",
+          "peak": 0.00586,
+          "rms": 0.00101,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        }
+      ]
+    },
+    {
+      "kind": "beamcharge",
+      "seq": 3,
+      "type": "skill",
+      "versions": [
+        {
+          "tier": 0,
+          "hash": "282aef745a4d616f",
+          "peak": 0.00742,
+          "rms": 0.00143,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 1,
+          "hash": "f5d52ffa8cc073bd",
+          "peak": 0.00743,
+          "rms": 0.0015,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 2,
+          "hash": "a91ed7ad976cf9cc",
+          "peak": 0.00816,
+          "rms": 0.00158,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 3,
+          "hash": "f702dd5f2a4dfaf1",
+          "peak": 0.00848,
+          "rms": 0.00166,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 4,
+          "hash": "e0b639c836a766a8",
+          "peak": 0.00876,
+          "rms": 0.00174,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        }
+      ]
+    },
+    {
+      "kind": "portal",
+      "seq": 5,
+      "type": "skill",
+      "versions": [
+        {
+          "tier": 0,
+          "hash": "a923231cf028caa2",
+          "peak": 0.00438,
+          "rms": 0.00062,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 1,
+          "hash": "0efacdbdf1a76944",
+          "peak": 0.00459,
+          "rms": 0.00068,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 2,
+          "hash": "71c8290602705792",
+          "peak": 0.00491,
+          "rms": 0.00073,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 3,
+          "hash": "4c057a1eb60e7384",
+          "peak": 0.00512,
+          "rms": 0.00079,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        },
+        {
+          "tier": 4,
+          "hash": "1a96df4e7e9df0ad",
+          "peak": 0.00519,
+          "rms": 0.00084,
+          "voices": 1,
+          "sources": 2,
+          "retained": 0
+        }
+      ]
+    }
+  ]
+}

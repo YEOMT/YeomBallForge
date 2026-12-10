@@ -1,6 +1,8 @@
 import {DOMAINS} from './packages/content/domains.js';
 import {domainPolygon} from './packages/content/domain-geometry.js';
 import {CLASSES} from './packages/content/classes.js';
+import {effectTier} from './effect-tiers.js';
+import {drawParticle} from './particle-sprites.js';
 const TAU=Math.PI*2;
 function path(c,points){c.beginPath();points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();}
 function stroke(c,x,y,x2,y2){c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();}
@@ -38,11 +40,20 @@ export class DomainPaint{
       }
       // The entrance moves only a pale decorative sweep inside its territory.
       const age=frame.tick-region.startedAt;
-      if(age>=0&&age<36&&!reduced&&!low){c.strokeStyle=color+'38';c.lineWidth=2;ring(c,a.x,a.y,8+age*5);}
+      if(age>=0&&age<44&&!reduced&&!low){
+        const fade=1-age/44,ultimate=region.grade>=20||frame.balls.some(b=>b.id===region.ownerId&&effectTier(b.level)===4);
+        const radius=11+age*4.2;
+        c.save();c.globalAlpha=fade*.58;c.strokeStyle=color;c.lineWidth=2.2;
+        ring(c,a.x,a.y,radius);
+        c.strokeStyle=ultimate?'#cd9332':color;c.lineWidth=1.15;
+        ring(c,a.x,a.y,radius*.84);
+        if(ultimate)drawParticle(c,'twirl',color,a.x,a.y,radius*1.6,radius*1.6,.55);
+        c.restore();
+      }
       c.restore();path(c,region.points);c.strokeStyle=color+'88';c.lineWidth=.7;c.stroke();
       const live=frame.domain.regions.find(r=>r.ownerId===region.ownerId),guide=live?.guide;
-      if(guide)drawDomainHazard(c,{...guide,ownerId:region.ownerId},frame,this);
-      if(live?.palm?.r)drawDomainHazard(c,{...live.palm,shape:'sector',ownerId:region.ownerId},frame,this);
+      if(guide)drawDomainHazard(c,{...guide,ownerId:region.ownerId},frame,this,{low,reduced});
+      if(live?.palm?.r)drawDomainHazard(c,{...live.palm,shape:'sector',ownerId:region.ownerId},frame,this,{low,reduced});
       if(live?.storage?.length){c.save();path(c,region.points);c.clip();c.strokeStyle=color;c.lineWidth=.8;for(const point of live.storage)ring(c,point.x,point.y,3.5);c.restore();}
     }
     // A narrow stable boundary, never a damaging wall or flashing full screen.
@@ -60,10 +71,23 @@ function hazardPath(c,o){
   }else if(o.shape==='sector'){c.moveTo(o.x,o.y);c.arc(o.x,o.y,o.r,o.angle-o.halfAngle,o.angle+o.halfAngle);c.closePath();}
   else {c.arc(o.x,o.y,o.r,0,TAU);if(o.shape==='ring'){c.moveTo(o.x+o.innerR,o.y);c.arc(o.x,o.y,o.innerR,0,TAU,true);}}
 }
-export function drawDomainHazard(c,o,frame,paint,{resolved=false}={}){
+export function drawDomainHazard(c,o,frame,paint,{resolved=false,reduced=false,low=false}={}){
   const ownerId=o.ownerId??o.sourceId,owner=frame.balls.find(b=>b.id===ownerId),color=CLASSES[owner?.classId]?.color||'#475569';
   c.save();if(!paint.clip(c,frame,ownerId)){c.restore();return;}
-  for(const segment of o.segments?.length?o.segments:[o]){hazardPath(c,{...o,...segment,segments:undefined});c.fillStyle=color+(resolved?'35':'10');c.fill('evenodd');c.strokeStyle=color;c.lineWidth=resolved?1.8:1;c.setLineDash(resolved?[]:[3,2]);c.stroke();}c.restore();
+  for(const segment of o.segments?.length?o.segments:[o]){
+    const shape={...o,...segment,segments:undefined};
+    const ultimate=effectTier(owner?.level)===4;
+    hazardPath(c,shape);
+    c.fillStyle=color+(resolved?'3d':ultimate?'25':'1a');c.fill('evenodd');
+    c.strokeStyle=color;c.lineWidth=resolved?2.3:1.65;c.setLineDash(resolved?[]:[4,2]);c.stroke();
+    if(ultimate&&!low&&!reduced&&resolved){
+      c.save();c.clip('evenodd');
+      const size=Math.min(80,Math.max(12,(shape.lineR??shape.r)*2.4));
+      drawParticle(c,'flare',color,shape.x,shape.y,size,size,.74);
+      c.restore();
+    }
+  }
+  c.restore();
 }
 
 export function drawDomainMorph(c,b,tick,{reduced=false}={}){
