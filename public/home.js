@@ -74,11 +74,12 @@ async function practice() {
 // Classroom entry never opens a preview or lab; home practice starts real duels.
 function codex() { if(mount.hidden)practice(); }
 function settings(){
-  const p={sound:false,music:false,announcements:true,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'hybrid',low:false,shake:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
+  const p={sound:false,music:false,haptics:false,announcements:true,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'hybrid',low:false,shake:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
   overlay('환경 설정','<div class="prefs"></div>');
   const wrapper=body.querySelector('.prefs');
   const save=()=>{try{localStorage.setItem('ballforge-prefs',JSON.stringify(p));}catch{}window.dispatchEvent(new Event('forge-settings'));};
-  for(const [key,label] of Object.entries({sound:'효과음 재생',music:'음악 재생',announcements:'Lv.20·히든 수업 소식',shake:'강한 타격 시 화면 흔들림',reduced:'모션 줄이기',low:'저사양 모드'})){
+  for(const [key,label] of Object.entries({sound:'효과음 재생',music:'음악 재생',haptics:'전투 진동',announcements:'Lv.20·히든 수업 소식',shake:'강한 타격 시 화면 흔들림',reduced:'모션 줄이기',low:'저사양 모드'})){
+    if(key==='haptics' && typeof navigator.vibrate!=='function') continue;
     const item=document.createElement('label'), input=document.createElement('input');input.type='checkbox';input.checked=p[key];item.append(input,label);wrapper.append(item);
     input.onchange=()=>{p[key]=input.checked;if(['sound','music'].includes(key)&&input.checked)unlockAudio();save();};
   }

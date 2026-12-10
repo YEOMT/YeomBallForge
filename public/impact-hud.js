@@ -1,0 +1,129 @@
+import {impactCategory} from './combat-feedback.js';
+
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+const TRAIL_FLASH_MS = 270;
+
+export function healthImpact(events, target, now) {
+  if (!target) return 0;
+  let strength = 0;
+  for (const event of events) {
+    const age = now - event.at;
+    if (event.type !== 'hit' || event.targetId !== target.id || !(event.damage > 0) ||
+        !(age >= 0 && age < TRAIL_FLASH_MS) || impactCategory(event) === 'dot') continue;
+    const ratio = event.damage / Math.max(1, event.initialMaxHp || target.maxHp);
+    const magnitude = clamp(Math.max(ratio * 5, (event.impactStrength || 0) * .84), 0, 1);
+    strength = Math.max(strength, magnitude * (1 - age / TRAIL_FLASH_MS) ** 2);
+  }
+  return strength;
+}
+
+// Keep the blue edge at actual HP. The delayed red segment and contact highlight
+// sit on the lost side of that edge, including on a right-to-left opponent bar.
+export function drawHealthImpact(c, {x, y, width, height, hp, maxHp, geometry, right, impact, reduced, low}) {
+  const critical = hp > 0 && hp / maxHp <= .20;
+  c.save();
+  if (width > 96) {
+    c.fillStyle = '#0a263842';
+    for (let n = 1; n < 4; n++) c.fillRect(x + width * n / 4, y + height - 5, 1, 5);
+  }
+  if (critical) {
+    c.strokeStyle = '#ffd87a';
+    c.lineWidth = 1.5;
+    c.strokeRect(x + .75, y + .75, width - 1.5, height - 1.5);
+    c.font = 'bold 12px sans-serif';
+    c.textAlign = right ? 'right' : 'left';
+    c.fillStyle = '#ffdf8d';
+    c.fillText('!', right ? x + width - 3 : x + 3, y + 1);
+  }
+  if (impact > .018 && !reduced) {
+    const edge = geometry.blueX + (right ? 0 : geometry.blueWidth);
+    const lost = Math.max(0, geometry.redWidth - geometry.blueWidth);
+    const burst = Math.min(lost, 2 + 22 * impact);
+    const start = right ? edge - burst : edge;
+    c.globalAlpha = Math.min(.72, impact + .08);
+    c.fillStyle = '#ffe1be';
+    c.fillRect(start, y + 2, burst, height - 3);
+    if (!low && burst > 5) {
+      c.fillStyle = '#fff6e8';
+      c.fillRect(right ? edge - 2 : edge, y + 1, 2, height - 2);
+    }
+  }
+  c.restore();
+}
+
+export function battleVerdict(frame) {
+  if (!frame?.done || frame.mode === 'rumble') return null;
+  const result = frame.outcome;
+  const winner = result && frame.balls.find(b => b.id === result.winnerId);
+  if (!winner || !['ko','decision_double_ko','decision_time'].includes(result.reason)) return null;
+  const title = frame.balls.length === 1 ? '부전승' :
+    result.reason === 'ko' ? 'K.O.' : result.reason === 'decision_double_ko' ? '동시 KO 판정승' : '판정승';
+  return {title, name: String(winner.name || winner.ballName || '출전 공'), knockout: title === 'K.O.'};
+}
+
+function drawEdge(c, x, top, totalWidth, height, right, strength, critical, compact) {
+  if ((!critical && strength <= .035) || totalWidth < 100 || height < 54) return;
+  const reach = Math.min(105, totalWidth * (.075 + .055 * strength));
+  const from = right ? x + totalWidth : x;
+  c.save();
+  c.globalAlpha = Math.min(.21, (critical ? .10 : 0) + strength * .22);
+  if (compact) {
+    c.fillStyle = '#c94834';
+    c.fillRect(right ? from - 3 : from, top, 3, height);
+  } else {
+    const gradient = c.createLinearGradient(from, 0, from + (right ? -reach : reach), 0);
+    gradient.addColorStop(0,'#c33828');
+    gradient.addColorStop(1,'rgba(195,56,40,0)');
+    c.fillStyle = gradient;
+    c.fillRect(right ? from - reach : from, top, reach, height);
+  }
+  c.restore();
+}
+
+function drawVerdict(c, result, width, height, top, now, frame, reduced) {
+  const usable = height - top;
+  if (width < 100 || usable < 48) return;
+  const age = clamp(now - frame.tick * (1000 / 60), 0, 1500);
+  const font = result.knockout ? clamp(width * .095, 20, 65) : clamp(width * .055, 16, 38);
+  const size = Math.min(font, usable * .20);
+  const subSize = clamp(size * .43, 10, 17);
+  const pop = reduced ? 1 : 1 + .09 * (1 - Math.min(age / 155, 1)) ** 2;
+  const y = top + clamp(usable * .10, 6, 28);
+  c.save();
+  c.translate(width / 2, y);
+  c.scale(pop, pop);
+  c.textAlign = 'center';
+  c.textBaseline = 'top';
+  c.font = '900 ' + size + 'px system-ui, "Malgun Gothic", sans-serif';
+  const titleWidth = c.measureText(result.title).width;
+  const cardWidth = Math.min(width - 12, Math.max(titleWidth + 40, width * .26, 132));
+  const cardHeight = size * 1.18 + subSize + 13;
+  const x = -cardWidth / 2;
+  c.fillStyle = '#152334ed';
+  c.fillRect(x, 0, cardWidth, cardHeight);
+  c.fillStyle = result.knockout ? '#ffb75f' : '#86c6fa';
+  c.fillRect(x, 0, 3, cardHeight);
+  c.fillRect(-x - 3, 0, 3, cardHeight);
+  c.fillStyle = result.knockout ? '#ffda9c' : '#d6efff';
+  c.fillText(result.title, 0, 2, cardWidth - 14);
+  c.fillStyle = '#fff';
+  c.font = '700 ' + subSize + 'px system-ui, "Malgun Gothic", sans-serif';
+  c.fillText(result.name + ' 승리', 0, size * 1.14 + 4, cardWidth - 16);
+  c.restore();
+}
+
+// Called in screen space after the world and its labels. This deliberately uses
+// the committed display clock so pause, replay, and seeking cannot invent a hit.
+export function drawBattleOverlay(c, frame, {width, height, hudHeight}, now, events = [], options = {}) {
+  const result = battleVerdict(frame);
+  if (result) {
+    drawVerdict(c, result, width, height, hudHeight, now, frame, options.reduced);
+    return;
+  }
+  if (frame.mode === 'rumble' || frame.balls.length !== 2) return;
+  for (const [i, target] of frame.balls.entries()) {
+    const impact = options.reduced || options.shake === false ? 0 : healthImpact(events, target, now);
+    const critical = target.hp > 0 && target.maxHp > 0 && target.hp / target.maxHp <= .20;
+    drawEdge(c, 0, hudHeight, width, height - hudHeight, i === 1, impact, critical, options.low || options.reduced);
+  }
+}

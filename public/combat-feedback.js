@@ -48,8 +48,22 @@ export function feedbackFor(e){
   const category=impactCategory(e),r=RECIPES[category]||RECIPES.skill;
   const impulse=typeof e.impulse==='number'?e.impulse:Math.hypot(e.impulse?.x||0,e.impulse?.y||0);
   const actual=Number(e.damage||e.blocked||0),grade=Number.isFinite(e.impactGrade)?clamp(e.impactGrade,0,3):clamp(Math.max(actual/25,impulse/170),.35,2);
-  const scale=clamp(.7+grade*.25,.7,1.2),damageEvent=(e.type==='hit'&&actual>0)||e.type==='block'||e.type==='ko';
-  return {category,grade,stopMs:damageEvent?Math.min(90,r[0]*scale):0,shake:damageEvent?r[1]*scale:0,squash:r[2],stretch:r[3],duration:r[4],weight:Math.min(1,actual/45),direction:Math.atan2(e.ny||0,e.nx||1)};
+  const ratio=actual/Math.max(1,e.initialMaxHp||300);
+  const normalized=Number.isFinite(e.impactStrength)?clamp(e.impactStrength,0,1):clamp(impulse/320,0,1);
+  const damageEvent=e.type==='hit'&&actual>0;
+  const contact=(damageEvent&&category!=='dot')||e.type==='block';
+  const decisive=e.type==='ko';
+  const heavy=damageEvent&&category!=='dot'&&(category==='wallslam'||grade>=2&&(normalized>=.5||ratio>=.065));
+  const scale=clamp(.65+grade*.16+normalized*.25,.7,1.25);
+  const stopMs=decisive?86:contact?Math.min(80,r[0]*scale):0;
+  const direction=Math.atan2(e.ny??0,e.nx??1);
+  return {
+    category,grade,heavy,normalized,stopMs,slowMs:decisive?125:heavy?105:0,
+    slowRate:decisive?.38:.54,shake:decisive?5.8:contact?r[1]*scale:0,
+    squash:r[2]*scale,stretch:r[3]*scale,duration:r[4],
+    weight:clamp(ratio*6+normalized*.45,0,1),direction,
+    priority:decisive?10:contact?(heavy?5:1)+grade+normalized:0,
+  };
 }
 
 // Screen-space labels use applied damage, never attack power or a cosmetic crit.

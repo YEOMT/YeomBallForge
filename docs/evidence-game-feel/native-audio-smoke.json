@@ -1,0 +1,67 @@
+{
+  "state": "running",
+  "rate": 48000,
+  "contacts": [
+    {
+      "kind": "mace",
+      "seq": 17,
+      "x": 67.7,
+      "pan": -0.298537939786911,
+      "voices": 1,
+      "sources": 2,
+      "played": 1,
+      "peak": [
+        0.020440638065338135,
+        0.012558349408209324
+      ],
+      "rms": [
+        0.004591024851439316,
+        0.002820640346480282
+      ],
+      "vibrationRequested": true
+    },
+    {
+      "kind": "mace",
+      "seq": 91,
+      "x": 221.5,
+      "pan": 0.29544827342033386,
+      "voices": 1,
+      "sources": 2,
+      "played": 1,
+      "peak": [
+        0.0431312657892704,
+        0.06982231140136719
+      ],
+      "rms": [
+        0.00665918341545054,
+        0.010466676750556987
+      ],
+      "vibrationRequested": true
+    }
+  ],
+  "hapticRequests": [
+    [
+      36
+    ],
+    [
+      36
+    ]
+  ],
+  "cleanup": {
+    "owners": 0,
+    "nodes": 0,
+    "graphNodes": 1,
+    "sfxNodes": 0,
+    "voices": 0,
+    "peakNodes": 2,
+    "peakVoices": 1,
+    "played": 2,
+    "dropped": 0,
+    "limits": {
+      "sfxNodes": 8,
+      "voices": 4,
+      "musicNodes": 2
+    }
+  },
+  "scope": "Headless system Edge. Native Web Audio signal, contact panning and cleanup. Real settings toggles; haptic requests intercepted because there is no physical motor."
+}

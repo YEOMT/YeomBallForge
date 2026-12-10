@@ -29,6 +29,94 @@ const unit = (x, y) => {
   return length > 1e-8 ? [x / length, y / length] : [1, 0];
 };
 
+// All speeds use world units/second. Incoming normal energy discards the
+// tangent, so a scrape cannot feel like a head-on collision at the same speed.
+const kineticEnergy = (mass, speed) => .5 * mass * Math.max(0, speed) ** 2;
+const reducedMass = (m, n) => m * n / (m + n);
+const strengthOf = energy => Math.min(1, Math.sqrt(2 * energy) / 280);
+const roundedStrength = energy => Math.round(strengthOf(energy) * 100) / 100;
+const BODY_RESTITUTION = .985;
+const DRIVE_WALL_RESTITUTION = .99;
+const KICK_WALL_RESTITUTION = .50;
+const FLINCH_IMMUNITY = 15;
+
+function kickScale(x,y) {
+  const cap = rules.speedCap * .8;
+  return Math.min(1, cap / (Math.hypot(x,y) || 1));
+}
+
+// Measure the impulse tail the movement integrator can actually consume.
+// Additional hits along an already saturated direction contribute no energy.
+function addKick(target,nx,ny,kick) {
+  if (!kick) return 0;
+  const oldX=target.kx, oldY=target.ky, before=kickScale(oldX,oldY);
+  target.kx += nx * kick; target.ky += ny * kick;
+  const after=kickScale(target.kx,target.ky);
+  return (target.kx*after - oldX*before)*nx + (target.ky*after - oldY*before)*ny;
+}
+
+// A wall only reverses the component pointed into it. The motor and the
+// transient kick share that impulse in proportion to their outward motion.
+// Opposing components therefore can't leave a ball travelling into the wall.
+function bounceAxis(b, drive, kick, normal) {
+  const motor = b[drive] * normal, external = b[kick] * normal;
+  const closing = motor + external;
+  const motorOut = Math.max(0, motor), kickOut = Math.max(0, external);
+  const fraction = motorOut / (motorOut + kickOut);
+  const restitution = fraction * DRIVE_WALL_RESTITUTION + (1 - fraction) * KICK_WALL_RESTITUTION;
+  const impulse = (1 + restitution) * closing * normal;
+  b[drive] -= impulse * fraction;
+  b[kick] -= impulse * (1 - fraction);
+}
+
+function movingHitEnergy(origin, h) {
+  let vx, vy, mass;
+  const target = h.target;
+  if (h.projectile && Number.isFinite(h.projectile.vx) && Number.isFinite(h.projectile.vy)) {
+    vx = h.projectile.vx;
+    vy = h.projectile.vy;
+    mass = clamp(((h.projectile.r ?? 5) / target.r) ** 2, .04, .60);
+  } else if (origin.ownerId && Number.isFinite(origin.px) && Number.isFinite(origin.py)) {
+    // A rotating head's contact velocity includes its owner's translation.
+    vx = (origin.x - origin.px) * rules.hz;
+    vy = (origin.y - origin.py) * rules.hz;
+    mass = h.source.cl.mass * clamp((origin.r / target.r) ** 2, .15, .65);
+  } else return;
+  const targetVx = (target.x - target.px) * rules.hz;
+  const targetVy = (target.y - target.py) * rules.hz;
+  return kineticEnergy(reducedMass(mass, target.cl.mass), (vx - targetVx) * h.nx + (vy - targetVy) * h.ny);
+}
+
+function respondToImpact(a, h, amount, appliedKick) {
+  const {source, target} = h;
+  const solidStrike = HEAVY_HITS.has(h.kind) && !h.reactive && !h.field && !h.projectile && source !== target;
+  if (h.contactEnergy == null && !solidStrike && !appliedKick) return;
+  // J transfers J²/(2m) of kinetic energy to a stationary target. A weapon
+  // can deliver both an authored strike and a moving contact; use the greater
+  // signal once. Pulls affect motion but do not generate impact recoil/stun.
+  const kickEnergy = kineticEnergy(target.cl.mass, appliedKick);
+  const energy = Math.max(h.contactEnergy ?? 0, kickEnergy);
+  const strength = strengthOf(energy);
+  let flinchTicks = 0, recoil = 0;
+  if (amount > 0 && source && source !== target && strength >= .59 && !isMotionFrozen(a,target) &&
+      a.tick > (target.flinchUntil ?? -FLINCH_IMMUNITY) + FLINCH_IMMUNITY) {
+    flinchTicks = Math.min(4, Math.max(1, Math.round(strength * 4)));
+    target.flinchUntil = a.tick + flinchTicks;
+  }
+  if (solidStrike && source && appliedKick > 0 && amount > 0) {
+    // Melee mounts absorb most of the kick; the visible reaction is opposite
+    // the contact normal. Proxies/remote attacks must not recoil their owner.
+    const close = dist2(source,target) <= (source.r + target.r + 30) ** 2;
+    if (close && !h.heroEntity) {
+      if (source.recoilTick !== a.tick) { source.recoilTick = a.tick; source.recoilSpent = 0; }
+      recoil = Math.min(22 - source.recoilSpent, appliedKick * target.cl.mass * .075 / source.cl.mass);
+      source.recoilSpent += recoil;
+      source.kx -= h.nx * recoil; source.ky -= h.ny * recoil;
+    }
+  }
+  return {impactEnergy:round(energy), impactStrength:roundedStrength(energy), flinchTicks, recoil:round(recoil)};
+}
+
 // Relative swept-circle test. The target moves between its previous and current positions too.
 function swept(x0, y0, x1, y1, target, radius) {
   const x = x0 - target.px, y = y0 - target.py;
@@ -135,6 +223,7 @@ function hit(a, source, target, kind, power, origin = source, options = {}) {
   const [nx, ny] = unit(target.x - origin.x, target.y - origin.y);
   const h={ source, target, kind, power, nx, ny, x: target.x - nx * target.r,
     y: target.y - ny * target.r, ...(origin.ownerId&&Number.isFinite(origin.angle)?{weaponAngle:origin.angle}:{}),...options,attackId:options.attackId??`${a.id}:${source?.id??'world'}:${a.tick}:${kind}` };
+  h.contactEnergy ??= movingHitEnergy(origin, h);
   if(source){action(a,source,kind,{target,rootAttackId:h.attackId,heroBudgetIds:h.heroBudgetIds??h.projectile?.budgetIds??[]});h._basePush=h.push;evolutionHit(a,h,mechanics);if(h.slowTicks&&!h.domainId&&!h.awakeningId&&!h.projectile?.awakeningId&&!kind.startsWith('mythic-'))h.domainOrdinarySlow={ticks:h.slowTicks,factor:h.slowFactor??.62};awakeningHit(a,h,mechanics);}
   domainPrepareHit(a,h,origin);
   if(h.cancelled&&(h.projectile?.domainBase||h.projectile?.domainOriginal))h.projectile.hit?.delete(target.id);
@@ -402,29 +491,35 @@ function move(a, b) {
   if(isMotionFrozen(a,b)){b.px=b.x;b.py=b.y;return;}
   // Close-range identities need a reachable contact window against autonomous
   // ranged fire. This is bounded turning, never a positional snap or a hit.
-  const approach=ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase);
+  const flinching = a.tick <= (b.flinchUntil ?? -1);
+  const approach=ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!flinching&&(!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase));
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
   const factor = (b.slowUntil >= a.tick ? b.slowFactor : 1) * (b.rageUntil >= a.tick ? 1.18 : 1);
   const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed) * factor;
-  const nextSpeed = clamp(speed + (desired - speed) * .075, cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
+  // During the brief local flinch the motor coasts. Earned momentum still
+  // integrates and active ability clocks advance at their normal tick rate.
+  const nextSpeed = flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
+    clamp(speed + (desired - speed) * .075, cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
   const [nx, ny] = unit(b.vx, b.vy);
   b.vx = nx * nextSpeed; b.vy = ny * nextSpeed;
   b.heading = Math.atan2(b.vy, b.vx); b.px = b.x; b.py = b.y;
-  const impulseSpeed=Math.hypot(b.kx,b.ky),impulseCap=rules.speedCap*.8;
-  if(impulseSpeed>impulseCap){b.kx*=impulseCap/impulseSpeed;b.ky*=impulseCap/impulseSpeed;}
+  const capScale=kickScale(b.kx,b.ky);
+  b.kx*=capScale;b.ky*=capScale;
   const totalSpeed=Math.hypot(b.vx+b.kx,b.vy+b.ky),motionScale=Math.min(1,rules.speedCap/Math.max(1,totalSpeed));
   if(!heroMove(a,b,mechanics)&&!newMove(a,b,mechanics)){b.x+=(b.vx+b.kx)*motionScale/rules.hz;b.y+=(b.vy+b.ky)*motionScale/rules.hz;}
   b.kx*=b.trait?.id==='stability'?b.trait.params.decay:.955;b.ky*=b.trait?.id==='stability'?b.trait.params.decay:.955;
   const lo = a.inset + b.r, right = a.width - lo, bottom = a.height - lo;
   let wall = false, wallNx=0, wallNy=0;
   const impactKx=b.kx,impactKy=b.ky;
-  if ((b.x < lo && b.vx+b.kx < 0) || (b.x > right && b.vx+b.kx > 0)) { wallNx=b.x<lo?-1:1;b.vx *= -1; b.kx*=-.5;wall = true; }
-  if ((b.y < lo && b.vy+b.ky < 0) || (b.y > bottom && b.vy+b.ky > 0)) { wallNy=b.y<lo?-1:1;b.vy *= -1; b.ky*=-.5;wall = true; }
+  const incomingX=(b.x-b.px)*rules.hz, incomingY=(b.y-b.py)*rules.hz;
+  if ((b.x < lo && b.vx+b.kx < 0) || (b.x > right && b.vx+b.kx > 0)) { wallNx=b.x<lo?-1:1;bounceAxis(b,'vx','kx',wallNx);wall=true; }
+  if ((b.y < lo && b.vy+b.ky < 0) || (b.y > bottom && b.vy+b.ky > 0)) { wallNy=b.y<lo?-1:1;bounceAxis(b,'vy','ky',wallNy);wall=true; }
   b.x = clamp(b.x, lo, right); b.y = clamp(b.y, lo, bottom);
   b.previousAngle=b.angle;
   if(!(b.classId==='saw'&&(b.state.overheatUntil??-1)>=a.tick))b.angle = (b.angle + (cl.spin || .032)*combatScale(b,'spin')) % TAU;
   if (!wall) return;
+  const wallEnergy = kineticEnergy(cl.mass, Math.max(0,incomingX*wallNx)) + kineticEnergy(cl.mass, Math.max(0,incomingY*wallNy));
   b.heading = Math.atan2(b.vy, b.vx);
   const impact = b.wallHit;
   // An actual outward impact, rather than ordinary movement or corner correction,
@@ -433,10 +528,11 @@ function move(a, b) {
       impact.nx*wallNx+impact.ny*wallNy>.25 && impactKx*wallNx+impactKy*wallNy>35) {
     (b.wallRoots??=new Set()).add(impact.attackId);
     hit(a, impact.source, b, 'wallslam', impact.power??impact.source.cl.wallPower, impact.source, { reactive: true, attackId: impact.attackId,awakeningId:impact.awakeningId,evolutionId:impact.evolutionId,
-      nx:wallNx,ny:wallNy,x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,impactOriginTick:impact.at,wallContact:true,wallFullyCharged:impact.wallFullyCharged,domainId:impact.domainId,heroBudgetIds:impact.heroBudgetIds,heroAttackCap:impact.heroAttackCap });
+      nx:wallNx,ny:wallNy,x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,impactOriginTick:impact.at,wallContact:true,contactEnergy:wallEnergy,wallFullyCharged:impact.wallFullyCharged,domainId:impact.domainId,heroBudgetIds:impact.heroBudgetIds,heroAttackCap:impact.heroAttackCap });
   }
   b.wallHit = null;
-  emit(a, 'wall', 'bounce', b, null, b.x, b.y, { vx: round(b.vx), vy: round(b.vy),wallX:round(b.x+wallNx*b.r),wallY:round(b.y+wallNy*b.r),nx:wallNx,ny:wallNy });
+  emit(a, 'wall', 'bounce', b, null, b.x, b.y, { vx: round(b.vx), vy: round(b.vy),wallX:round(b.x+wallNx*b.r),wallY:round(b.y+wallNy*b.r),nx:wallNx,ny:wallNy,
+    impactEnergy:round(wallEnergy), impactStrength:roundedStrength(wallEnergy) });
   tacticWall(a,b,emit);
   if(b.classId==='mace')b.state.wallCharge=Math.min(3,(b.state.wallCharge??0)+1);
   if (b.classId === 'crimson') b.charge = 1;
@@ -474,6 +570,9 @@ function collide(a, b, c) {
   if (!swept(b.px, b.py, b.x, b.y, c, min)) return;
   const length = Math.hypot(dx, dy);
   const [nx, ny] = length ? [dx / length, dy / length] : unit(c.px - b.px, c.py - b.py);
+  // Measure before overlap correction; stored velocity alone would credit a
+  // frozen or scripted body for travel it never made this tick.
+  const measuredClosing = ((b.x-b.px-c.x+c.px)*nx + (b.y-b.py-c.y+c.py)*ny) * rules.hz;
   const overlap = Math.max(0, min - length);
   const totalInverse = 1 / b.cl.mass + 1 / c.cl.mass;
   b.x -= nx * overlap / (b.cl.mass * totalInverse); b.y -= ny * overlap / (b.cl.mass * totalInverse);
@@ -481,15 +580,22 @@ function collide(a, b, c) {
   const approach = (b.vx+b.kx-c.vx-c.kx)*nx+(b.vy+b.ky-c.vy-c.ky)*ny;
   if (approach > 0) {
     const inflated=b.hero?.phase==='inflate'||c.hero?.phase==='inflate';
-    const impulse = (inflated?2.08:2) * approach / totalInverse;
+    const impulse = (1 + (inflated ? 1.08 : BODY_RESTITUTION)) * approach / totalInverse;
     b.vx -= impulse * nx / b.cl.mass; b.vy -= impulse * ny / b.cl.mass;
     c.vx += impulse * nx / c.cl.mass; c.vy += impulse * ny / c.cl.mass;
     if(inflated)for(const orb of [b,c]){const ratio=Math.min(1,rules.speedCap/Math.max(1,Math.hypot(orb.vx+orb.kx,orb.vy+orb.ky)));orb.vx*=ratio;orb.vy*=ratio;orb.kx*=ratio;orb.ky*=ratio;}
   }
   // A new dash is one attack root; an earlier ordinary body contact cannot consume its entire short window.
+  const pendingStart = a.pending.length;
   const heroB=b.hero&&heroContact(a,b,c,mechanics),heroC=c.hero&&heroContact(a,c,b,mechanics);
   if (ready(b, 'body/' + c.id, a.tick, rules.bodyCooldown)) {
     if(!heroB)contact(a, b, c);if(!heroC)contact(a, c, b);
+  }
+  const energy = kineticEnergy(1 / totalInverse, measuredClosing);
+  for (let i = pendingStart; i < a.pending.length; i++) {
+    const h = a.pending[i];
+    if (!h.reactive && !h.field && !h.projectile &&
+        ((h.source === b && h.target === c) || (h.source === c && h.target === b))) h.contactEnergy = energy;
   }
 }
 
@@ -686,7 +792,9 @@ function applyDamage(a) {
       const amount = h.value * fraction;
       const heavy=HEAVY_HITS.has(h.kind);
       const actualPush=amount>0?(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
-      if(actualPush){const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;target.kx+=h.nx*actualPush/target.cl.mass*resistance;target.ky+=h.ny*actualPush/target.cl.mass*resistance;}
+      const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
+      const kick = addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
+      const reaction = respondToImpact(a,h,amount,kick);
       const wallEligible=h.wall||!h.reactive&&['hero-fist','greatslash','hero-anvil'].includes(h.kind);
       if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*(h.source.classId==='mace'?1.4:1),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
       if (h.source && h.source!==target && amount > 0) {
@@ -699,7 +807,7 @@ function applyDamage(a) {
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         nx: round(h.nx), ny: round(h.ny), damage: round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:Boolean(h.projectile?.reflected),creatorId:h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
-        ...impactOf(h,amount,target),
+        ...impactOf(h,amount,target), ...reaction,
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });
     }
@@ -826,6 +934,7 @@ export function arenaSnapshot(a) {
       resource:heroResource(a,b)??newResource(a,b),hero:heroSnapshot(b),tacticResource:tacticResource(a,b),evolution:evolutionSnapshot(a,b),awakeningState:awakeningSnapshot(a,b),renderMode:b.cl.renderMode??'hybrid',awakening:b.awakeningUntil>=a.tick,
       x: round(b.x), y: round(b.y), vx: round(b.vx), vy: round(b.vy),kx:round(b.kx),ky:round(b.ky),r: b.r, hp: round(b.hp), maxHp: b.maxHp,
       alive: b.alive, angle: round(b.angle), charge: b.charge, lastHit: b.lastHit,
+      ...(b.flinchUntil>=a.tick?{flinchUntil:b.flinchUntil}:{}),
       rank: b.rank, kills: b.kills, killedById: b.killedById, killedByName: b.killedByName, cause: b.cause,
       teleportedAt: b.teleportedAt, aim: b.aim, rage: round(b.rage),
       status: [...new Set([...b.dots.values()].map(d => d.kind)), ...(b.slowUntil >= a.tick ? ['frost'] : []),
