@@ -24,7 +24,7 @@ function formatClock(ms) {
 
 function readOptions() {
   const motion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const defaults = {sound:false,music:false,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'hybrid',low:false, shake:!motion, reduced:motion};
+  const defaults = {sound:false,music:false,haptics:false,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'hybrid',low:false, shake:!motion, reduced:motion};
   try { return {...defaults,...JSON.parse(localStorage.getItem("ballforge-prefs") || "{}")}; }
   catch { return defaults; }
 }

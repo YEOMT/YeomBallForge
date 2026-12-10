@@ -1,7 +1,9 @@
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
 import {TRAITS} from './packages/content/traits.js';
 import {healthGeometry} from './combat-feedback.js';
+import {drawHealthImpact,healthImpact} from './impact-hud.js';
 export {healthGeometry} from './combat-feedback.js';
+export {drawBattleOverlay,battleVerdict} from './impact-hud.js';
 const statusNames={frost:'감속',poison:'중독',burn:'화상',rage:'분노','time-stop':'시간 정지',burrow:'잠행',exposed:'빈틈'};
 const stateNames={locked:'Lv.18 해금',charging:'충전 중',ready:'발동 준비',warning:'영역 전개',active:'발동 중',spent:'사용 완료',cancelled:'발동 취소'};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -9,7 +11,7 @@ export const hudHeight=(w,frame)=>frame?.mode==='rumble'?(w<540?152:156):(w<540?
 const textCache=new Map();
 function fit(c,text,width){const key=c.font+'/'+width+'/'+text;if(textCache.has(key))return textCache.get(key);let shown=String(text);if(c.measureText(shown).width>width){while(shown.length&&c.measureText(shown+'…').width>width)shown=shown.slice(0,-1);shown+='…';}if(textCache.size>600)textCache.clear();textCache.set(key,shown);return shown;}
 function label(c,text,x,y,width){c.fillText(fit(c,text,width),x,y);}
-export function drawCombatHud(c,f,w,h,now,trail,selected){
+export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
   const duel=f.mode!=='rumble'&&f.balls.length===2,small=w<540,pad=small?9:14,gap=duel?(small?32:64):0;
   c.fillStyle='#101c28';c.fillRect(0,0,w,h);c.fillStyle='#263c4b';c.fillRect(0,h-2,w,2);c.textBaseline='top';
   const focus=f.balls.find(b=>b.id===selected)||f.balls.find(b=>b.alive)||f.balls[0],list=duel?f.balls:[focus];
@@ -20,6 +22,8 @@ export function drawCombatHud(c,f,w,h,now,trail,selected){
     const y=small?45:49,barH=small?20:24,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);
     c.fillStyle='#39414b';c.fillRect(x,y,width,barH);c.fillStyle='#ef4444';c.fillRect(g.redX,y,g.redWidth,barH);c.fillStyle='#2563eb';c.fillRect(g.blueX,y,g.blueWidth,barH);
     c.fillStyle='#73b8ff';c.fillRect(g.blueX,y,g.blueWidth,2);c.strokeStyle='#97bbcd66';c.lineWidth=1;c.strokeRect(x+.5,y+.5,width-1,barH-1);
+    drawHealthImpact(c,{x,y,width,height:barH,hp:b.hp,maxHp:b.maxHp,geometry:g,right,
+      impact:options.reduced?0:healthImpact(options.events||[],b,now),reduced:options.reduced,low:options.low});
     c.font=`700 ${small?11:13}px Consolas,monospace`;c.textAlign='center';c.lineWidth=3;c.strokeStyle='#12263b';const hpText=`${Math.ceil(Math.max(0,b.hp))} / ${Math.ceil(b.maxHp)}`;c.strokeText(hpText,x+width/2,y+4);c.fillStyle='#fff';c.fillText(hpText,x+width/2,y+4);c.textAlign='left';
     const evo=b.evolution,resource=b.resource||(b.hero&&Number.isFinite(b.hero.resource)?{name:b.hero.resourceName||'고유 자원',value:b.hero.resource,max:b.hero.resourceMax}:null),core=resource?`${resource.name||resource.kind||'고유 기믹'} ${Math.round(resource.value??resource.current??0)}/${resource.max??resource.cap??1}${resource.ready?' · 준비':''}`:b.charge?'차지 · 조준 고정':'기본 전투';
     c.font=`${small?10:11}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle=resource?.ready?'#c4eea2':'#bbccd2';label(c,core,x,y+barH+7,width);

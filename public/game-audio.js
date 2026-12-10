@@ -2,7 +2,7 @@ import {impactCategory,effectPriority,FEEDBACK_LIMITS} from './combat-feedback.j
 let context,compressor,musicTimer,musicNotes=0;
 const owners=new Map(),nodes=new Set(),voices=new Set();
 let peakNodes=0,peakVoices=0,played=0,dropped=0;
-const defaults={sound:false,music:false,volume:.6,sfxVolume:.7,musicVolume:.2};
+const defaults={sound:false,music:false,haptics:false,volume:.6,sfxVolume:.7,musicVolume:.2};
 // Two different layers per material: low/body envelope plus contact/air/noise.
 // Values are original synthesis recipes, not sampled commercial audio.
 export const SOUND_RECIPES=Object.freeze({
@@ -41,38 +41,130 @@ export const SOUND_RECIPES=Object.freeze({
   domain:[[110,220,.30,'sine',.043],[660,990,.24,'triangle',.018]],
   'domain-end':[[440,220,.19,'sine',.020],[660,330,.15,'triangle',.012]],
   ko:[[180,35,.34,'triangle',.07],[610,90,.18,'sine',.038]],
+  burning:[[136,272,.22,'triangle',.034],[408,612,.19,'sine',.021]],
+  finisher:[[152,42,.26,'triangle',.076],[790,210,.17,'noise',.027]],
 });
 const hidden=()=>typeof document!=='undefined'&&document.hidden;
 function currentOwner(){return [...owners.keys()].at(-1);}
 export function unlockAudio(){try{const Constructor=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Constructor)return;if(!context){context=new Constructor();compressor=context.createDynamicsCompressor();compressor.threshold.value=-12;compressor.knee.value=12;compressor.ratio.value=8;compressor.attack.value=.003;compressor.release.value=.12;compressor.connect(context.destination);}context.resume().catch(()=>{});}catch{}}
-export function audioOptions(owner,options){if(!owners.has(owner))for(const previous of owners.keys())silenceAudio(previous);const state=owners.get(owner)||{options:{...defaults},roots:new Map(),intervals:new Map()};Object.assign(state.options,options);owners.set(owner,state);for(const node of [...nodes])if(node.owner===owner&&!(node.music?state.options.music:state.options.sound))node.stop();if([...owners.values()].some(s=>s.options.music)){musicTimer??=setInterval(musicStep,550);}else{clearInterval(musicTimer);musicTimer=null;}}
-export function silenceAudio(owner){const state=owners.get(owner);state?.roots.clear();state?.intervals.clear();for(const n of [...nodes])if(n.owner===owner)n.stop();for(const v of [...voices])if(v.owner===owner)voices.delete(v);}
+export function audioOptions(owner,options){
+  if(!owners.has(owner)){
+    for(const previous of owners.keys())silenceAudio(previous);
+  }
+  const state=owners.get(owner)||{
+    options:{...defaults}, roots:new Map(), intervals:new Map(),
+    hapticRoots:new Set(), lastHaptic:-Infinity, pulseUntil:0,
+  };
+  Object.assign(state.options,options);
+  owners.set(owner,state);
+  if(state.options.haptics!==true||state.options.reduced)stopVibration(state);
+  for(const node of [...nodes]){
+    if(node.owner===owner&&!(node.music?state.options.music:state.options.sound))node.stop();
+  }
+  if([...owners.values()].some(s=>s.options.music))musicTimer??=setInterval(musicStep,550);
+  else{clearInterval(musicTimer);musicTimer=null;}
+}
+export function silenceAudio(owner){
+  const state=owners.get(owner);
+  if(state){
+    stopVibration(state);
+    state.hapticRoots.clear();
+    state.lastHaptic=-Infinity;
+    state.roots.clear();
+    state.intervals.clear();
+  }
+  for(const node of [...nodes])if(node.owner===owner)node.stop();
+  for(const voice of [...voices])if(voice.owner===owner)voices.delete(voice);
+}
 export function releaseAudio(owner){silenceAudio(owner);owners.delete(owner);if(!owners.size){clearInterval(musicTimer);musicTimer=null;}}
-export function audioDiagnostics(){return {owners:owners.size,nodes:nodes.size,graphNodes:[...nodes].reduce((sum,n)=>sum+n.graphNodes,compressor?1:0),sfxNodes:[...nodes].filter(n=>!n.music).length,voices:voices.size,peakNodes,peakVoices,played,dropped,limits:{sfxNodes:8,voices:4,musicNodes:2}};}
+export function audioDiagnostics(){return {owners:owners.size,nodes:nodes.size,graphNodes:[...nodes].reduce((sum,n)=>sum+n.graphNodes,compressor?1:0)+[...voices].filter(v=>v.panNode).length,sfxNodes:[...nodes].filter(n=>!n.music).length,voices:voices.size,peakNodes,peakVoices,played,dropped,limits:{sfxNodes:8,voices:4,musicNodes:2}};}
 let noiseBuffer;
 function noise(){if(noiseBuffer)return noiseBuffer;noiseBuffer=context.createBuffer(1,Math.ceil(context.sampleRate*.4),context.sampleRate);const values=noiseBuffer.getChannelData(0);let seed=1013904223;for(let i=0;i<values.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;values[i]=seed/0xffffffff*2-1;}return noiseBuffer;}
-function synth(owner,tone,gainScale,variation=1,music=false,onDone=()=>{}){
+function synth(owner,tone,gainScale,variation=1,music=false,onDone=()=>{},destination=compressor){
   const [freq,end,duration,type,gain]=tone,now=context.currentTime,env=context.createGain();let source,filter;
   if(type==='noise'){source=context.createBufferSource();source.buffer=noise();filter=context.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(freq,now);filter.frequency.exponentialRampToValueAtTime(Math.max(30,end),now+duration);filter.Q.value=.9;source.connect(filter).connect(env);}else{source=context.createOscillator();source.type=type;source.frequency.setValueAtTime(freq*variation,now);source.frequency.exponentialRampToValueAtTime(Math.max(20,end*variation),now+duration);source.connect(env);}
-  const peak=Math.min(.12,gain*gainScale);env.gain.setValueAtTime(.0001,now);env.gain.linearRampToValueAtTime(Math.max(.0001,peak),now+.004);env.gain.exponentialRampToValueAtTime(.0001,now+duration);env.connect(compressor);
+  const peak=Math.min(.12,gain*gainScale);env.gain.setValueAtTime(.0001,now);env.gain.linearRampToValueAtTime(Math.max(.0001,peak),now+.004);env.gain.exponentialRampToValueAtTime(.0001,now+duration);env.connect(destination);
   let ended=false;const node={owner,music,graphNodes:filter?3:2,stop(){if(ended)return;try{source.stop();}catch{}cleanup();}};
   function cleanup(){if(ended)return;ended=true;source.disconnect();filter?.disconnect();env.disconnect();nodes.delete(node);onDone();}
   source.onended=cleanup;nodes.add(node);peakNodes=Math.max(peakNodes,nodes.size);source.start(now);source.stop(now+duration+.012);return node;
 }
 function musicStep(){const owner=currentOwner(),s=owners.get(owner);if(!s?.options.music||hidden()||context?.state!=='running'||[...nodes].filter(n=>n.music).length>=2)return;const p=s.options,note=[130.81,164.81,196,164.81,146.83,174.61,220,174.61][musicNotes++%8];synth(owner,[note,note,.9,'sine',.035],p.volume*p.musicVolume,1,true);}
 export function soundCategory(e){if(e.type==='charge'||/charge$/.test(e.kind))return 'charge';if(e.type==='return-complete')return 'return';if(e.type==='part-break')return 'part';if(e.type==='control-start'||e.type==='control-end')return 'time';if(e.type==='swap')return 'space';if(e.kind==='hero-fist'||e.kind==='one_punch')return 'heavy';if(e.type==='shot')return e.summon?'summon-shot':'flight';if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';if(impactCategory(e)==='dot')return 'dot';if(/shard|prism|cardshot/.test(e.kind))return 'glass';if(/bloom|web-cross|seed/.test(e.kind))return 'organic';if(/collapse|gravity/.test(e.kind))return 'void';if(/punch|stretch/.test(e.kind))return 'rubber';if(/blaze|phoenixfire|reform|ember_pact/.test(e.kind))return 'flame';if(/echo|rewind/.test(e.kind))return 'echo';if(/curse/.test(e.kind))return 'mark';if(/sonic|^beat$/.test(e.kind))return 'sonic';return impactCategory(e);}
-export function playCombatSound(e,owner=currentOwner()){
-  const state=owners.get(owner),p=state?.options;if(owner!==currentOwner()||!p?.sound||hidden()||context?.state!=='running'||e.kind==='pressure'||!['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete'].includes(e.type))return;
+const audibleEvents=new Set(['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
+const importantMaterials=new Set(['heavy','wallslam','domain','finisher','awakening','burning']);
+const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100};
+const cueOverride={'burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge','domain-finisher-resolve':'finisher'};
+const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
+
+export function contactWeight(e){
+  if(e.type!=='hit'&&e.type!=='part-hit')return 0;
+  if(!(e.damage>0)||impactCategory(e)==='dot')return 0;
+  if(Number.isFinite(e.impactStrength))return clamp(e.impactStrength,0,1);
+  const impulse=Number.isFinite(e.impulse)?e.impulse:Math.hypot(e.impulse?.x||0,e.impulse?.y||0);
+  return clamp(Math.max(e.damage/(e.initialMaxHp||300)*5,impulse/320),0,1);
+}
+
+export function playCombatSound(e,owner=currentOwner(),arenaWidth){
+  const state=owners.get(owner),p=state?.options;
+  if(owner!==currentOwner()||!p?.sound||!(p.volume*p.sfxVolume>0)||hidden()||context?.state!=='running'||e.kind==='pressure'||!audibleEvents.has(e.type))return;
   if((e.type==='hit'||e.type==='part-hit')&&!(e.damage>0))return;
-  const material=e.type==='domain-start'?'domain':['domain-end','domain-cancel'].includes(e.type)?'domain-end':soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
+  const material=cueOverride[e.type]||soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
-  if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<(material==='slash'?40:65))return;
-  const priority=effectPriority(e);
+  if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<(quietIntervals[material]||65))return;
+  const priority=Math.max(effectPriority(e),importantMaterials.has(material)?5:0);
   while(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){
     const victim=[...voices].filter(v=>v.priority<priority).sort((a,b)=>a.priority-b.priority)[0];
     if(!victim){dropped++;return;}for(const node of victim.nodes)node.stop();voices.delete(victim);
   }
   state.roots.set(key,now);if(state.roots.size>256)state.roots.delete(state.roots.keys().next().value);state.intervals.set(material,now);
-  const voice={owner,priority,nodes:[]},variation=1+((e.seq||0)%5-2)*.011;let remaining=recipe.length;voices.add(voice);peakVoices=Math.max(peakVoices,voices.size);played++;
-  for(const layer of recipe)voice.nodes.push(synth(owner,layer,Math.max(0,Math.min(1,p.volume))*Math.max(0,Math.min(1,p.sfxVolume)),variation,false,()=>{if(--remaining===0)voices.delete(voice);}));
+  const weight=contactWeight(e),heavy=material==='heavy'||material==='wallslam'||material==='blast';
+  const variation=(1+((e.seq||0)%5-2)*.011)*(heavy?1-.16*weight:1);
+  const strength=e.type==='hit'?.72+.45*weight:1;
+  const gain=clamp(p.volume,0,1)*clamp(p.sfxVolume,0,1)*strength;
+  let panNode=null;
+  if(arenaWidth>0&&Number.isFinite(e.x)&&context.createStereoPanner){
+    panNode=context.createStereoPanner();
+    panNode.pan.value=clamp((2*e.x/arenaWidth-1)*.56,-.56,.56);
+    panNode.connect(compressor);
+  }
+  const voice={owner,priority,nodes:[],panNode};
+  let remaining=recipe.length;
+  voices.add(voice);peakVoices=Math.max(peakVoices,voices.size);played++;
+  const completed=()=>{if(--remaining===0){panNode?.disconnect();voices.delete(voice);}};
+  for(const layer of recipe)voice.nodes.push(synth(owner,layer,gain,variation,false,completed,panNode||compressor));
+}
+
+// Vibration is a separate opt-in and works when sound is muted. It follows the
+// one foreground arena, with no pulses for attrition, decorative FX, or misses.
+export function hapticPattern(event){
+  if(event.type==='ko')return [27,26,40];
+  if(event.type==='block'&&event.blocked>0)return [11];
+  if(event.type!=='hit'||!(event.damage>0)||impactCategory(event)==='dot')return null;
+  const weight=contactWeight(event),material=soundCategory(event);
+  if(material==='wallslam')return [16,20,Math.round(15+17*weight)];
+  if(material==='heavy'||weight>=.66)return [Math.round(17+27*weight)];
+  return weight>=.25?[Math.round(7+9*weight)]:null;
+}
+function stopVibration(state){
+  if(state.pulseUntil>performance.now()){
+    try{globalThis.navigator?.vibrate?.(0);}catch{}
+  }
+  state.pulseUntil=0;
+}
+export function playCombatHaptics(event,owner=currentOwner()){
+  const state=owners.get(owner),nav=globalThis.navigator;
+  if(!state||owner!==currentOwner()||state.options.haptics!==true||state.options.reduced||hidden()||
+    typeof nav?.vibrate!=='function'||nav.userActivation?.hasBeenActive!==true)return false;
+  if(typeof document!=='undefined'&&typeof document.hasFocus==='function'&&!document.hasFocus())return false;
+  const pattern=hapticPattern(event);
+  if(!pattern)return false;
+  const key=[event.matchId||'',event.type,event.rootAttackId??event.eventId??event.seq,event.targetId??''].join('/');
+  const now=performance.now();
+  if(state.hapticRoots.has(key)||now-state.lastHaptic<(event.type==='ko'?120:220))return false;
+  try{if(!nav.vibrate(pattern))return false;}catch{return false;}
+  state.hapticRoots.add(key);
+  if(state.hapticRoots.size>128)state.hapticRoots.delete(state.hapticRoots.values().next().value);
+  state.lastHaptic=now;
+  state.pulseUntil=now+pattern.reduce((sum,ms)=>sum+ms,0);
+  return true;
 }

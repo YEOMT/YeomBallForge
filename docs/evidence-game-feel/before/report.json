@@ -1,0 +1,1114 @@
+{
+  "phase": "before",
+  "generatedAt": "2026-12-10T14:12:03.506Z",
+  "baselineCommit": "bb03472f3681060b23ad15fcad2cd88a30429fb2",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "scope": "Local headless Chromium: legal natural full simulations, identical recorded snapshots through live/replay Canvas paths, desktop/mobile emulation and bounded renderer measurements. No forced HP, damage, positions, gauge, hits or outcomes. Presentation captures use a frozen natural moment, not a fabricated event. CPU/RAF metrics describe this host only.",
+  "matches": [
+    {
+      "profiles": [
+        "mace",
+        "blade"
+      ],
+      "builds": [
+        {
+          "id": "p0",
+          "name": "mace",
+          "ballId": "earth-1-mace",
+          "classId": "mace",
+          "level": 19,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "blade",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "seed": 251210,
+      "finalTick": 1567,
+      "done": true,
+      "snapshotCount": 263,
+      "snapshotHash": "4f8e2affa597be0dd07e7e05a8f551d206846389d10419726fb809e3cb01a971",
+      "events": 143,
+      "heavyHits": 5,
+      "wallSlams": 0,
+      "kos": 1,
+      "finalHp": [
+        {
+          "id": "p0",
+          "hp": 96.2,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 0,
+          "alive": false
+        }
+      ],
+      "shots": {
+        "impact": {
+          "tick": 651,
+          "event": {
+            "seq": 45,
+            "matchId": "feel-0",
+            "eventId": "feel-0:45",
+            "rootAttackId": "feel-0:p0:651:mace",
+            "tick": 651,
+            "type": "hit",
+            "kind": "mace",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 207.8,
+            "y": 13.4,
+            "damage": 36,
+            "blocked": 0,
+            "impulse": 386.8925,
+            "element": "earth",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": -0.2,
+            "ny": 1,
+            "attackId": "feel-0:p0:651:mace",
+            "weaponAngle": 5.993137717739551,
+            "burningMultiplier": 1,
+            "initialMaxHp": 323.42,
+            "wallContact": false,
+            "wallCharged": true,
+            "wallFullyCharged": true,
+            "reflected": false,
+            "impactKind": "heavy",
+            "impactGrade": 3
+          }
+        },
+        "lowHp": {
+          "tick": 1121,
+          "event": null
+        },
+        "finish": {
+          "tick": 1567,
+          "event": {
+            "seq": 142,
+            "matchId": "feel-0",
+            "eventId": "feel-0:142",
+            "rootAttackId": "feel-0:event:142",
+            "tick": 1567,
+            "type": "ko",
+            "kind": "ko",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 99.7,
+            "y": 126.6,
+            "damage": 0,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "earth",
+            "reasonTags": [],
+            "procDepth": 0,
+            "killedById": "p0",
+            "killedByName": "mace",
+            "cause": "body"
+          }
+        }
+      }
+    },
+    {
+      "profiles": [
+        "elastic",
+        "blade"
+      ],
+      "builds": [
+        {
+          "id": "p0",
+          "name": "elastic",
+          "ballId": "common-1-elastic",
+          "classId": "elastic",
+          "level": 19,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "blade",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "seed": 251211,
+      "finalTick": 2400,
+      "done": true,
+      "snapshotCount": 401,
+      "snapshotHash": "4a3c3f5173242c11bb3d8f31a80b49727afa524bdf9fbd02671adf12cb7d7a82",
+      "events": 213,
+      "heavyHits": 4,
+      "wallSlams": 0,
+      "kos": 0,
+      "finalHp": [
+        {
+          "id": "p0",
+          "hp": 36.9,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 249.4,
+          "alive": true
+        }
+      ],
+      "shots": {
+        "impact": {
+          "tick": 2337,
+          "event": {
+            "seq": 209,
+            "matchId": "feel-1",
+            "eventId": "feel-1:209",
+            "rootAttackId": "feel-1:p1:2312:crescent",
+            "tick": 2337,
+            "type": "hit",
+            "kind": "crescent",
+            "sourceId": "p1",
+            "targetId": "p0",
+            "source": "p1",
+            "target": "p0",
+            "x": 51,
+            "y": 166.4,
+            "damage": 35.3,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": -0.7,
+            "ny": 0.7,
+            "attackId": "feel-1:p1:2312:crescent",
+            "burningMultiplier": 1.57375,
+            "initialMaxHp": 326.56,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "creatorId": "p1",
+            "impactKind": "cut",
+            "impactGrade": 2
+          }
+        },
+        "lowHp": {
+          "tick": 2337,
+          "event": null
+        },
+        "finish": {
+          "tick": 2400,
+          "event": null
+        }
+      }
+    },
+    {
+      "profiles": [
+        "one_punch",
+        "blade"
+      ],
+      "builds": [
+        {
+          "id": "p0",
+          "name": "one_punch",
+          "ballId": "common-1-one_punch",
+          "classId": "one_punch",
+          "level": 19,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "p1",
+          "name": "blade",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "seed": 251212,
+      "finalTick": 2400,
+      "done": true,
+      "snapshotCount": 401,
+      "snapshotHash": "ec14c6fc28675f7f774fb2803b9296c27f91553e6dd24cb93e85c328b9be2216",
+      "events": 221,
+      "heavyHits": 3,
+      "wallSlams": 1,
+      "kos": 0,
+      "finalHp": [
+        {
+          "id": "p0",
+          "hp": 56.7,
+          "alive": true
+        },
+        {
+          "id": "p1",
+          "hp": 107.2,
+          "alive": true
+        }
+      ],
+      "shots": {
+        "impact": {
+          "tick": 318,
+          "event": {
+            "seq": 29,
+            "matchId": "feel-2",
+            "eventId": "feel-2:29",
+            "rootAttackId": "feel-2:p0:hero:2",
+            "tick": 318,
+            "type": "hit",
+            "kind": "hero-fist",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 166,
+            "y": 25.7,
+            "damage": 38.6,
+            "blocked": 0,
+            "impulse": 345.504,
+            "element": "neutral",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": -0.9,
+            "ny": -0.4,
+            "attackId": "feel-2:p0:hero:2",
+            "burningMultiplier": 1,
+            "initialMaxHp": 323.42,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "impactKind": "heavy",
+            "impactGrade": 3
+          }
+        },
+        "lowHp": {
+          "tick": 1732,
+          "event": null
+        },
+        "finish": {
+          "tick": 2400,
+          "event": null
+        }
+      }
+    },
+    {
+      "profiles": [
+        "cannon",
+        "blade"
+      ],
+      "builds": [
+        {
+          "id": "p0",
+          "name": "cannon",
+          "ballId": "common-1-cannon",
+          "classId": "cannon",
+          "level": 19,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "blade",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "seed": 251213,
+      "finalTick": 2155,
+      "done": true,
+      "snapshotCount": 361,
+      "snapshotHash": "344f3d762a4ab39a7a7197942a05a478f86d4596683a49a7de8cf96a789dcca9",
+      "events": 264,
+      "heavyHits": 4,
+      "wallSlams": 0,
+      "kos": 1,
+      "finalHp": [
+        {
+          "id": "p0",
+          "hp": 0,
+          "alive": false
+        },
+        {
+          "id": "p1",
+          "hp": 19.5,
+          "alive": true
+        }
+      ],
+      "shots": {
+        "impact": {
+          "tick": 2148,
+          "event": {
+            "seq": 259,
+            "matchId": "feel-3",
+            "eventId": "feel-3:259",
+            "rootAttackId": "feel-3:p0:2132:wave",
+            "tick": 2148,
+            "type": "hit",
+            "kind": "wave",
+            "sourceId": "p0",
+            "targetId": "p1",
+            "source": "p0",
+            "target": "p1",
+            "x": 211.8,
+            "y": 108.7,
+            "damage": 58.7,
+            "blocked": 0,
+            "impulse": 36,
+            "element": "neutral",
+            "reasonTags": [
+              "direct"
+            ],
+            "procDepth": 0,
+            "nx": 0.9,
+            "ny": -0.4,
+            "attackId": "feel-3:p0:2132:wave",
+            "burningMultiplier": 1.495,
+            "initialMaxHp": 323.42,
+            "wallContact": false,
+            "wallCharged": false,
+            "wallFullyCharged": false,
+            "reflected": false,
+            "creatorId": "p0",
+            "impactKind": "body",
+            "impactGrade": 3
+          }
+        },
+        "lowHp": {
+          "tick": 1530,
+          "event": null
+        },
+        "finish": {
+          "tick": 2155,
+          "event": {
+            "seq": 264,
+            "matchId": "feel-3",
+            "eventId": "feel-3:264",
+            "rootAttackId": "feel-3:event:264",
+            "tick": 2155,
+            "type": "ko",
+            "kind": "ko",
+            "sourceId": "p1",
+            "targetId": "p0",
+            "source": "p1",
+            "target": "p0",
+            "x": 201.5,
+            "y": 137.7,
+            "damage": 0,
+            "blocked": 0,
+            "impulse": 0,
+            "element": "neutral",
+            "reasonTags": [],
+            "procDepth": 0,
+            "killedById": "p1",
+            "killedByName": "blade",
+            "cause": "body"
+          }
+        }
+      }
+    }
+  ],
+  "captures": [
+    "impact-1280x720.png",
+    "lowHp-1280x720.png",
+    "finish-1280x720.png",
+    "impact-390x844.png",
+    "lowHp-390x844.png",
+    "finish-390x844.png"
+  ],
+  "checks": [
+    {
+      "name": "natural-impact-low-hp-and-ko-captures",
+      "status": "PASS",
+      "evidence": [
+        {
+          "name": "impact",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "tick": 651,
+          "expectedTick": 651,
+          "hp": [
+            {
+              "id": "p0",
+              "hp": 253,
+              "alive": true
+            },
+            {
+              "id": "p1",
+              "hp": 236,
+              "alive": true
+            }
+          ],
+          "fx": 2,
+          "impactPulse": null,
+          "trailPlayers": null,
+          "canvas": [
+            1264,
+            704
+          ],
+          "overflow": false,
+          "phase": "before"
+        },
+        {
+          "name": "lowHp",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "tick": 1121,
+          "expectedTick": 1121,
+          "hp": [
+            {
+              "id": "p0",
+              "hp": 144.2,
+              "alive": true
+            },
+            {
+              "id": "p1",
+              "hp": 45.1,
+              "alive": true
+            }
+          ],
+          "fx": 3,
+          "impactPulse": null,
+          "trailPlayers": null,
+          "canvas": [
+            1264,
+            704
+          ],
+          "overflow": false,
+          "phase": "before"
+        },
+        {
+          "name": "finish",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "tick": 1567,
+          "expectedTick": 1567,
+          "hp": [
+            {
+              "id": "p0",
+              "hp": 96.2,
+              "alive": true
+            },
+            {
+              "id": "p1",
+              "hp": 0,
+              "alive": false
+            }
+          ],
+          "fx": 3,
+          "impactPulse": null,
+          "trailPlayers": null,
+          "canvas": [
+            1264,
+            704
+          ],
+          "overflow": false,
+          "phase": "before"
+        },
+        {
+          "name": "impact",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "tick": 651,
+          "expectedTick": 651,
+          "hp": [
+            {
+              "id": "p0",
+              "hp": 253,
+              "alive": true
+            },
+            {
+              "id": "p1",
+              "hp": 236,
+              "alive": true
+            }
+          ],
+          "fx": 2,
+          "impactPulse": null,
+          "trailPlayers": null,
+          "canvas": [
+            374,
+            828
+          ],
+          "overflow": false,
+          "phase": "before"
+        },
+        {
+          "name": "lowHp",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "tick": 1121,
+          "expectedTick": 1121,
+          "hp": [
+            {
+              "id": "p0",
+              "hp": 144.2,
+              "alive": true
+            },
+            {
+              "id": "p1",
+              "hp": 45.1,
+              "alive": true
+            }
+          ],
+          "fx": 3,
+          "impactPulse": null,
+          "trailPlayers": null,
+          "canvas": [
+            374,
+            828
+          ],
+          "overflow": false,
+          "phase": "before"
+        },
+        {
+          "name": "finish",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "tick": 1567,
+          "expectedTick": 1567,
+          "hp": [
+            {
+              "id": "p0",
+              "hp": 96.2,
+              "alive": true
+            },
+            {
+              "id": "p1",
+              "hp": 0,
+              "alive": false
+            }
+          ],
+          "fx": 3,
+          "impactPulse": null,
+          "trailPlayers": null,
+          "canvas": [
+            374,
+            828
+          ],
+          "overflow": false,
+          "phase": "before"
+        }
+      ]
+    },
+    {
+      "name": "recorded-replay-authority-and-cleanup",
+      "status": "PASS",
+      "evidence": {
+        "unchanged": true,
+        "results": [
+          {
+            "reduced": false,
+            "replay": false,
+            "final": {
+              "tick": 1567,
+              "hp": [
+                96.2,
+                0
+              ],
+              "done": true,
+              "seq": 143
+            },
+            "maxEffects": 11,
+            "maxTrails": 0,
+            "pulses": 0,
+            "maxHold": 85.80000000000001,
+            "cleanup": {
+              "frames": 0,
+              "fx": 0,
+              "hits": 0,
+              "audio": {
+                "owners": 0,
+                "nodes": 0,
+                "graphNodes": 0,
+                "sfxNodes": 0,
+                "voices": 0,
+                "peakNodes": 0,
+                "peakVoices": 0,
+                "played": 0,
+                "dropped": 0,
+                "limits": {
+                  "sfxNodes": 8,
+                  "voices": 4,
+                  "musicNodes": 2
+                }
+              }
+            },
+            "commits": 263,
+            "commitHash": "ccbc5930381fa9e9995b7f88595afd981e6189a9f473569fbd806237514a8512"
+          },
+          {
+            "reduced": false,
+            "replay": true,
+            "final": {
+              "tick": 1567,
+              "hp": [
+                96.2,
+                0
+              ],
+              "done": true,
+              "seq": 143
+            },
+            "maxEffects": 11,
+            "maxTrails": 0,
+            "pulses": 0,
+            "maxHold": 102,
+            "cleanup": {
+              "frames": 0,
+              "fx": 0,
+              "hits": 0,
+              "audio": {
+                "owners": 0,
+                "nodes": 0,
+                "graphNodes": 0,
+                "sfxNodes": 0,
+                "voices": 0,
+                "peakNodes": 0,
+                "peakVoices": 0,
+                "played": 0,
+                "dropped": 0,
+                "limits": {
+                  "sfxNodes": 8,
+                  "voices": 4,
+                  "musicNodes": 2
+                }
+              }
+            },
+            "commits": 263,
+            "commitHash": "ccbc5930381fa9e9995b7f88595afd981e6189a9f473569fbd806237514a8512"
+          },
+          {
+            "reduced": true,
+            "replay": false,
+            "final": {
+              "tick": 1567,
+              "hp": [
+                96.2,
+                0
+              ],
+              "done": true,
+              "seq": 143
+            },
+            "maxEffects": 11,
+            "maxTrails": 0,
+            "pulses": 0,
+            "maxHold": 0,
+            "cleanup": {
+              "frames": 0,
+              "fx": 0,
+              "hits": 0,
+              "audio": {
+                "owners": 0,
+                "nodes": 0,
+                "graphNodes": 0,
+                "sfxNodes": 0,
+                "voices": 0,
+                "peakNodes": 0,
+                "peakVoices": 0,
+                "played": 0,
+                "dropped": 0,
+                "limits": {
+                  "sfxNodes": 8,
+                  "voices": 4,
+                  "musicNodes": 2
+                }
+              }
+            },
+            "commits": 263,
+            "commitHash": "ccbc5930381fa9e9995b7f88595afd981e6189a9f473569fbd806237514a8512"
+          },
+          {
+            "reduced": true,
+            "replay": true,
+            "final": {
+              "tick": 1567,
+              "hp": [
+                96.2,
+                0
+              ],
+              "done": true,
+              "seq": 143
+            },
+            "maxEffects": 11,
+            "maxTrails": 0,
+            "pulses": 0,
+            "maxHold": 0,
+            "cleanup": {
+              "frames": 0,
+              "fx": 0,
+              "hits": 0,
+              "audio": {
+                "owners": 0,
+                "nodes": 0,
+                "graphNodes": 0,
+                "sfxNodes": 0,
+                "voices": 0,
+                "peakNodes": 0,
+                "peakVoices": 0,
+                "played": 0,
+                "dropped": 0,
+                "limits": {
+                  "sfxNodes": 8,
+                  "voices": 4,
+                  "musicNodes": 2
+                }
+              }
+            },
+            "commits": 263,
+            "commitHash": "ccbc5930381fa9e9995b7f88595afd981e6189a9f473569fbd806237514a8512"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bounded-realtime-renderer-budget",
+      "status": "PASS",
+      "evidence": {
+        "cases": 6,
+        "windowSeconds": 6,
+        "samplesPerCase": 60
+      }
+    }
+  ],
+  "performance": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "snapshotHash": "d52d1dd7a6a6c68c5911c6ba6940bdb1be790ab38498c544f4a9e457e9f6ae70",
+      "tickRange": [
+        594,
+        948
+      ],
+      "sampledFrames": 364,
+      "renderCpuMedianMs": 0.9000000059604645,
+      "renderCpuP95Ms": 1.5,
+      "renderCpuMaxMs": 3.2000000029802322,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000728,
+      "longFramesOver50ms": 0,
+      "updateP95Ms": 0.10000000894069672,
+      "maxEffects": 8,
+      "maxTrails": 0,
+      "pulses": 0,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "snapshotHash": "d52d1dd7a6a6c68c5911c6ba6940bdb1be790ab38498c544f4a9e457e9f6ae70",
+      "tickRange": [
+        594,
+        948
+      ],
+      "sampledFrames": 366,
+      "renderCpuMedianMs": 0.9000000059604645,
+      "renderCpuP95Ms": 1.5,
+      "renderCpuMaxMs": 2.9000000059604645,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000728,
+      "longFramesOver50ms": 0,
+      "updateP95Ms": 0.09999999403953552,
+      "maxEffects": 8,
+      "maxTrails": 0,
+      "pulses": 0,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "snapshotHash": "d52d1dd7a6a6c68c5911c6ba6940bdb1be790ab38498c544f4a9e457e9f6ae70",
+      "tickRange": [
+        594,
+        948
+      ],
+      "sampledFrames": 370,
+      "renderCpuMedianMs": 1.2999999970197678,
+      "renderCpuP95Ms": 2.5999999940395355,
+      "renderCpuMaxMs": 4,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000728,
+      "longFramesOver50ms": 0,
+      "updateP95Ms": 0.10000000894069672,
+      "maxEffects": 8,
+      "maxTrails": 0,
+      "pulses": 0,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "normal",
+        "low": false,
+        "reduced": false
+      },
+      "snapshotHash": "d52d1dd7a6a6c68c5911c6ba6940bdb1be790ab38498c544f4a9e457e9f6ae70",
+      "tickRange": [
+        594,
+        948
+      ],
+      "sampledFrames": 379,
+      "renderCpuMedianMs": 1.2999999970197678,
+      "renderCpuP95Ms": 2.7999999970197678,
+      "renderCpuMaxMs": 6.9000000059604645,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.799999999999727,
+      "longFramesOver50ms": 0,
+      "updateP95Ms": 0.10000000894069672,
+      "maxEffects": 8,
+      "maxTrails": 0,
+      "pulses": 0,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "low",
+        "low": true,
+        "reduced": false
+      },
+      "snapshotHash": "d52d1dd7a6a6c68c5911c6ba6940bdb1be790ab38498c544f4a9e457e9f6ae70",
+      "tickRange": [
+        594,
+        948
+      ],
+      "sampledFrames": 376,
+      "renderCpuMedianMs": 1.2999999970197678,
+      "renderCpuP95Ms": 2.3999999910593033,
+      "renderCpuMaxMs": 5,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000728,
+      "longFramesOver50ms": 0,
+      "updateP95Ms": 0.10000000894069672,
+      "maxEffects": 8,
+      "maxTrails": 0,
+      "pulses": 0,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "config": {
+        "name": "reduced",
+        "low": false,
+        "reduced": true
+      },
+      "snapshotHash": "d52d1dd7a6a6c68c5911c6ba6940bdb1be790ab38498c544f4a9e457e9f6ae70",
+      "tickRange": [
+        594,
+        948
+      ],
+      "sampledFrames": 376,
+      "renderCpuMedianMs": 1.2000000029802322,
+      "renderCpuP95Ms": 2.2999999970197678,
+      "renderCpuMaxMs": 3.5999999940395355,
+      "rafMedianMs": 16.699999999999818,
+      "rafP95Ms": 16.700000000000728,
+      "longFramesOver50ms": 0,
+      "updateP95Ms": 0.10000000894069672,
+      "maxEffects": 8,
+      "maxTrails": 0,
+      "pulses": 0,
+      "rafStopped": true,
+      "audio": {
+        "owners": 0,
+        "nodes": 0,
+        "graphNodes": 0,
+        "sfxNodes": 0,
+        "voices": 0,
+        "peakNodes": 0,
+        "peakVoices": 0,
+        "played": 0,
+        "dropped": 0,
+        "limits": {
+          "sfxNodes": 8,
+          "voices": 4,
+          "musicNodes": 2
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "notRun": [
+    "Public/AWS connection",
+    "Physical mobile GPU/FPS or touch",
+    "Human audio listening and perceived game feel",
+    "Natural classroom UI session"
+  ],
+  "browser": "134.0.6998.35",
+  "sourceAfter": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 188,
+    "sha256": "0992d0c5e064ae047492949bfe0769179a1a9646c100fe8e0032963c5ce20dd6"
+  },
+  "sourceStable": true
+}
