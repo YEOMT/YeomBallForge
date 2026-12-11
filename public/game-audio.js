@@ -1,4 +1,5 @@
 import {impactCategory,effectPriority,FEEDBACK_LIMITS} from './combat-feedback.js';
+import {sanitizeTier} from './effect-tiers.js';
 let context,compressor,musicTimer,musicNotes=0;
 const owners=new Map(),nodes=new Set(),voices=new Set();
 let peakNodes=0,peakVoices=0,played=0,dropped=0;
@@ -43,6 +44,17 @@ export const SOUND_RECIPES=Object.freeze({
   ko:[[180,35,.34,'triangle',.07],[610,90,.18,'sine',.038]],
   burning:[[136,272,.22,'triangle',.034],[408,612,.19,'sine',.021]],
   finisher:[[152,42,.26,'triangle',.076],[790,210,.17,'noise',.027]],
+  'beam-charge':[[170,710,.21,'sine',.033],[470,1540,.18,'triangle',.011]],
+  'beam-fire':[[810,360,.11,'sine',.030],[1670,750,.11,'sawtooth',.014]],
+  beam:[[1440,170,.16,'sawtooth',.031],[740,110,.12,'sine',.039]],
+  ricochet:[[880,610,.095,'triangle',.034],[1920,1180,.075,'sine',.020]],
+  'wave-shot':[[170,360,.09,'sine',.038],[740,290,.12,'noise',.020]],
+  'prism-shot':[[920,1470,.10,'sine',.027],[1460,2330,.13,'triangle',.016]],
+  'missile-launch':[[115,260,.12,'triangle',.033],[880,1780,.10,'noise',.018]],
+  teleport:[[340,1060,.07,'sine',.029],[1140,225,.15,'sine',.025]],
+  'bubble-finish':[[132,48,.23,'sine',.076],[780,1980,.075,'triangle',.023]],
+  'pact-finish':[[178,46,.24,'triangle',.064],[430,1550,.21,'noise',.038]],
+  'puppet-finish':[[1420,260,.12,'triangle',.036],[420,180,.16,'sine',.041]],
 });
 const hidden=()=>typeof document!=='undefined'&&document.hidden;
 function currentOwner(){return [...owners.keys()].at(-1);}
@@ -81,20 +93,80 @@ export function audioDiagnostics(){return {owners:owners.size,nodes:nodes.size,g
 let noiseBuffer;
 function noise(){if(noiseBuffer)return noiseBuffer;noiseBuffer=context.createBuffer(1,Math.ceil(context.sampleRate*.4),context.sampleRate);const values=noiseBuffer.getChannelData(0);let seed=1013904223;for(let i=0;i<values.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;values[i]=seed/0xffffffff*2-1;}return noiseBuffer;}
 function synth(owner,tone,gainScale,variation=1,music=false,onDone=()=>{},destination=compressor){
-  const [freq,end,duration,type,gain]=tone,now=context.currentTime,env=context.createGain();let source,filter;
+  const [freq,end,duration,type,gain,accent]=tone,now=context.currentTime,env=context.createGain();let source,filter;
   if(type==='noise'){source=context.createBufferSource();source.buffer=noise();filter=context.createBiquadFilter();filter.type='bandpass';filter.frequency.setValueAtTime(freq,now);filter.frequency.exponentialRampToValueAtTime(Math.max(30,end),now+duration);filter.Q.value=.9;source.connect(filter).connect(env);}else{source=context.createOscillator();source.type=type;source.frequency.setValueAtTime(freq*variation,now);source.frequency.exponentialRampToValueAtTime(Math.max(20,end*variation),now+duration);source.connect(env);}
-  const peak=Math.min(.12,gain*gainScale);env.gain.setValueAtTime(.0001,now);env.gain.linearRampToValueAtTime(Math.max(.0001,peak),now+.004);env.gain.exponentialRampToValueAtTime(.0001,now+duration);env.connect(destination);
+  const peak=clamp(gain*gainScale,.0001,.12);
+  env.gain.setValueAtTime(.0001,now);
+  env.gain.linearRampToValueAtTime(peak,now+.004);
+  if(accent){
+    // Articulate a second tick on the same resonant source instead of allocating
+    // more voices. It never exceeds the initial attack's peak.
+    env.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*.13),now+duration*.29);
+    env.gain.linearRampToValueAtTime(Math.max(.0001,peak*accent),now+duration*.44);
+  }
+  env.gain.exponentialRampToValueAtTime(.0001,now+duration);env.connect(destination);
   let ended=false;const node={owner,music,graphNodes:filter?3:2,stop(){if(ended)return;try{source.stop();}catch{}cleanup();}};
   function cleanup(){if(ended)return;ended=true;source.disconnect();filter?.disconnect();env.disconnect();nodes.delete(node);onDone();}
   source.onended=cleanup;nodes.add(node);peakNodes=Math.max(peakNodes,nodes.size);source.start(now);source.stop(now+duration+.012);return node;
 }
 function musicStep(){const owner=currentOwner(),s=owners.get(owner);if(!s?.options.music||hidden()||context?.state!=='running'||[...nodes].filter(n=>n.music).length>=2)return;const p=s.options,note=[130.81,164.81,196,164.81,146.83,174.61,220,174.61][musicNotes++%8];synth(owner,[note,note,.9,'sine',.035],p.volume*p.musicVolume,1,true);}
-export function soundCategory(e){if(e.type==='charge'||/charge$/.test(e.kind))return 'charge';if(e.type==='return-complete')return 'return';if(e.type==='part-break')return 'part';if(e.type==='control-start'||e.type==='control-end')return 'time';if(e.type==='swap')return 'space';if(e.kind==='hero-fist'||e.kind==='one_punch')return 'heavy';if(e.type==='shot')return e.summon?'summon-shot':'flight';if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';if(impactCategory(e)==='dot')return 'dot';if(/shard|prism|cardshot/.test(e.kind))return 'glass';if(/bloom|web-cross|seed/.test(e.kind))return 'organic';if(/collapse|gravity/.test(e.kind))return 'void';if(/punch|stretch/.test(e.kind))return 'rubber';if(/blaze|phoenixfire|reform|ember_pact/.test(e.kind))return 'flame';if(/echo|rewind/.test(e.kind))return 'echo';if(/curse/.test(e.kind))return 'mark';if(/sonic|^beat$/.test(e.kind))return 'sonic';return impactCategory(e);}
+const shots={
+  wave:'wave-shot', prism:'prism-shot', shard:'prism-shot', missile:'missile-launch',
+  'hero-disc':'ricochet', returnshield:'ricochet', 'hero-spark':'electric',
+  'hero-needle':'time','hero-spit':'organic',
+};
+const finishers={'bubble-pop':'bubble-finish','pact-release':'pact-finish','puppet-cross':'puppet-finish'};
+export function soundCategory(e){
+  if(e.type==='domain-finisher-resolve')return finishers[e.kind]||'finisher';
+  if(e.type==='block')return impactCategory(e);
+  if(e.type==='return-complete')return 'return';
+  if(e.type==='part-break')return 'part';
+  if(e.type==='control-start'||e.type==='control-end')return 'time';
+  if(e.type==='swap')return 'space';
+  if(e.kind==='beamcharge')return 'beam-charge';
+  if(e.type==='charge'||/charge$/.test(e.kind))return 'charge';
+  if(e.type==='shot')return e.summon?'summon-shot':(shots[e.kind]||'flight');
+  const base=impactCategory(e);
+  if(base==='dot'||e.type==='ko'||e.type==='wall')return base;
+  if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';
+  if(e.kind==='beam')return e.type==='skill'?'beam-fire':'beam';
+  if(e.kind==='portal'||e.kind==='portalstrike'||e.kind==='portal-warning')return 'teleport';
+  if(e.kind==='hero-disc'||e.kind==='returnshield')return 'ricochet';
+  if(e.kind==='hero-fist'||e.kind==='one_punch')return 'heavy';
+  if(/shard|prism|cardshot/.test(e.kind))return 'glass';
+  if(/bloom|web-cross|seed/.test(e.kind))return 'organic';
+  if(/collapse|gravity/.test(e.kind))return 'void';
+  if(/punch|stretch/.test(e.kind))return 'rubber';
+  if(/blaze|phoenixfire|reform|ember_pact/.test(e.kind))return 'flame';
+  if(/echo|rewind/.test(e.kind))return 'echo';
+  if(/curse/.test(e.kind))return 'mark';
+  if(/sonic|^beat$/.test(e.kind))return 'sonic';
+  return base;
+}
 const audibleEvents=new Set(['hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
-const importantMaterials=new Set(['heavy','wallslam','domain','finisher','awakening','burning']);
+const importantMaterials=new Set(['heavy','wallslam','domain','awakening','burning']);
 const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100};
-const cueOverride={'burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge','domain-finisher-resolve':'finisher'};
+const cueOverride={'burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge'};
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
+
+const lowBodyMaterials=new Set(['body','heavy','wallslam','blast','ko','void','flame','finisher','pact-finish','bubble-finish']);
+const brightMaterials=new Set(['beam','beam-fire','beam-charge','electric','ice','glass','prism-shot','ricochet','time','teleport','sonic','puppet-finish']);
+const articulatedMaterials=new Set(['electric','time','ricochet','prism-shot','glass','puppet-finish']);
+export function shapeSoundLayer(event,material,index){
+  const tone=SOUND_RECIPES[material][index];
+  const tier=sanitizeTier(event.presentationTier);
+  if(!tier||event.type==='wall')return tone;
+  const [start,end,duration,type,gain]=tone;
+  const body=index===0;
+  // An identical hit retains its material. Weight increases in the low register,
+  // while ringing/glassy layers open into a higher interval at each milestone.
+  let pitch=1+tier*(body?-.025:.045);
+  if(body&&lowBodyMaterials.has(material))pitch=1-tier*.06;
+  if(!body&&brightMaterials.has(material))pitch=[1,1.12,1.25,1.40,1.50][tier];
+  const tail=Math.min(.36,duration*(1+tier*(body ? .034 : .065)));
+  const accent=!body&&tier>=2&&articulatedMaterials.has(material) ? .35+tier*.065 : 0;
+  return [start*pitch,end*pitch,tail,type,gain*(1+tier*(body ? .021 : .033)),accent];
+}
 
 export function contactWeight(e){
   if(e.type!=='hit'&&e.type!=='part-hit')return 0;
@@ -110,8 +182,9 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   if((e.type==='hit'||e.type==='part-hit')&&!(e.damage>0))return;
   const material=cueOverride[e.type]||soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
-  if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<(quietIntervals[material]||65))return;
-  const priority=Math.max(effectPriority(e),importantMaterials.has(material)?5:0);
+  const interval=e.type==='shot'?(quietIntervals[material]||110):(quietIntervals[material]||65);
+  if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<interval)return;
+  const priority=Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
   while(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){
     const victim=[...voices].filter(v=>v.priority<priority).sort((a,b)=>a.priority-b.priority)[0];
     if(!victim){dropped++;return;}for(const node of victim.nodes)node.stop();voices.delete(victim);
@@ -131,18 +204,25 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   let remaining=recipe.length;
   voices.add(voice);peakVoices=Math.max(peakVoices,voices.size);played++;
   const completed=()=>{if(--remaining===0){panNode?.disconnect();voices.delete(voice);}};
-  for(const layer of recipe)voice.nodes.push(synth(owner,layer,gain,variation,false,completed,panNode||compressor));
+  for(let i=0;i<recipe.length;i++){
+    const layer=shapeSoundLayer(e,material,i);
+    voice.nodes.push(synth(owner,layer,gain,variation,false,completed,panNode||compressor));
+  }
 }
 
 // Vibration is a separate opt-in and works when sound is muted. It follows the
 // one foreground arena, with no pulses for attrition, decorative FX, or misses.
 export function hapticPattern(event){
-  if(event.type==='ko')return [27,26,40];
+  const tier=sanitizeTier(event.presentationTier);
+  if(event.type==='ko')return [27+tier,26-tier*2,40+tier];
   if(event.type==='block'&&event.blocked>0)return [11];
   if(event.type!=='hit'||!(event.damage>0)||impactCategory(event)==='dot')return null;
   const weight=contactWeight(event),material=soundCategory(event);
-  if(material==='wallslam')return [16,20,Math.round(15+17*weight)];
-  if(material==='heavy'||weight>=.66)return [Math.round(17+27*weight)];
+  if(material==='wallslam')return [16+tier,20,Math.round(15+17*weight+tier)];
+  if(material==='heavy')return [Math.min(44,Math.round(17+27*weight+tier))];
+  if(weight>=.25&&['electric','beam','ricochet'].includes(material))return [8+tier,11,Math.round(7+13*weight)];
+  if(weight>=.25&&material==='slash')return [Math.round(9+13*weight+tier)];
+  if(weight>=.66)return [Math.round(17+27*weight)];
   return weight>=.25?[Math.round(7+9*weight)]:null;
 }
 function stopVibration(state){

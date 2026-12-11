@@ -1,25 +1,34 @@
 import {impactCategory} from './combat-feedback.js';
+import {effectTier, sanitizeTier} from './effect-tiers.js';
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const TRAIL_FLASH_MS = 270;
 
-export function healthImpact(events, target, now) {
-  if (!target) return 0;
-  let strength = 0;
+export function strongestHealthCue(events, target, now) {
+  let strongest = null;
+  if (!target) return strongest;
   for (const event of events) {
     const age = now - event.at;
     if (event.type !== 'hit' || event.targetId !== target.id || !(event.damage > 0) ||
         !(age >= 0 && age < TRAIL_FLASH_MS) || impactCategory(event) === 'dot') continue;
     const ratio = event.damage / Math.max(1, event.initialMaxHp || target.maxHp);
-    const magnitude = clamp(Math.max(ratio * 5, (event.impactStrength || 0) * .84), 0, 1);
-    strength = Math.max(strength, magnitude * (1 - age / TRAIL_FLASH_MS) ** 2);
+    const tier = sanitizeTier(event.presentationTier);
+    // A stronger impulse brightens a real wound, but a low-damage shove must
+    // never read as an enormous loss of HP.
+    const magnitude = clamp(ratio * 5.3 * (1 + .16 * clamp(event.impactStrength || 0, 0, 1)), 0, 1);
+    const strength = magnitude * (1 - age / TRAIL_FLASH_MS) ** (1.65 - .10 * tier);
+    if (!strongest || strength > strongest.strength) strongest = {strength, ratio, tier};
   }
-  return strength;
+  return strongest;
+}
+
+export function healthImpact(events, target, now) {
+  return strongestHealthCue(events, target, now)?.strength || 0;
 }
 
 // Keep the blue edge at actual HP. The delayed red segment and contact highlight
 // sit on the lost side of that edge, including on a right-to-left opponent bar.
-export function drawHealthImpact(c, {x, y, width, height, hp, maxHp, geometry, right, impact, reduced, low}) {
+export function drawHealthImpact(c, {x, y, width, height, hp, maxHp, geometry, right, impact, tier = 0, reduced, low}) {
   const critical = hp > 0 && hp / maxHp <= .20;
   c.save();
   if (width > 96) {
@@ -38,14 +47,20 @@ export function drawHealthImpact(c, {x, y, width, height, hp, maxHp, geometry, r
   if (impact > .018 && !reduced) {
     const edge = geometry.blueX + (right ? 0 : geometry.blueWidth);
     const lost = Math.max(0, geometry.redWidth - geometry.blueWidth);
-    const burst = Math.min(lost, 2 + 22 * impact);
+    const burst = Math.min(lost, 2 + width * (.16 + .012 * tier) * impact);
     const start = right ? edge - burst : edge;
-    c.globalAlpha = Math.min(.72, impact + .08);
-    c.fillStyle = '#ffe1be';
+    c.globalAlpha = Math.min(.8, impact + .07);
+    c.fillStyle = tier >= 3 ? '#ffeaa5' : '#ffe1be';
     c.fillRect(start, y + 2, burst, height - 3);
     if (!low && burst > 5) {
       c.fillStyle = '#fff6e8';
       c.fillRect(right ? edge - 2 : edge, y + 1, 2, height - 2);
+      for (let i = 1; i <= tier; i++) {
+        const distance = 3 + i * 4;
+        if (distance + 2 > burst) break;
+        const marker = right ? edge - distance - 2 : edge + distance;
+        c.fillRect(marker, y + 2, 2, Math.max(2, (height - 4) * (1 - i / 6)));
+      }
     }
   }
   c.restore();
@@ -58,7 +73,8 @@ export function battleVerdict(frame) {
   if (!winner || !['ko','decision_double_ko','decision_time'].includes(result.reason)) return null;
   const title = frame.balls.length === 1 ? '부전승' :
     result.reason === 'ko' ? 'K.O.' : result.reason === 'decision_double_ko' ? '동시 KO 판정승' : '판정승';
-  return {title, name: String(winner.name || winner.ballName || '출전 공'), knockout: title === 'K.O.'};
+  return {title, name: String(winner.name || winner.ballName || '출전 공'), knockout: title === 'K.O.',
+    tier: effectTier(winner.level)};
 }
 
 function drawEdge(c, x, top, totalWidth, height, right, strength, critical, compact) {
@@ -80,14 +96,16 @@ function drawEdge(c, x, top, totalWidth, height, right, strength, critical, comp
   c.restore();
 }
 
-function drawVerdict(c, result, width, height, top, now, frame, reduced) {
+function drawVerdict(c, result, width, height, top, now, frame, options) {
   const usable = height - top;
   if (width < 100 || usable < 48) return;
   const age = clamp(now - frame.tick * (1000 / 60), 0, 1500);
   const font = result.knockout ? clamp(width * .095, 20, 65) : clamp(width * .055, 16, 38);
   const size = Math.min(font, usable * .20);
   const subSize = clamp(size * .43, 10, 17);
-  const pop = reduced ? 1 : 1 + .09 * (1 - Math.min(age / 155, 1)) ** 2;
+  const rank = result.knockout ? result.tier : 0;
+  const movement = !options.reduced && !options.low;
+  const pop = movement ? 1 + (.10 + .02 * rank) * (1 - Math.min(age / 175, 1)) ** 2 : 1;
   const y = top + clamp(usable * .10, 6, 28);
   c.save();
   c.translate(width / 2, y);
@@ -104,6 +122,17 @@ function drawVerdict(c, result, width, height, top, now, frame, reduced) {
   c.fillStyle = result.knockout ? '#ffb75f' : '#86c6fa';
   c.fillRect(x, 0, 3, cardHeight);
   c.fillRect(-x - 3, 0, 3, cardHeight);
+  // Small rank cuts frame the real winner. They stay still in low/reduced modes.
+  if (rank) {
+    const opening = movement ? clamp(age / 185, 0, 1) : 1;
+    const spacing = Math.min(9, cardWidth * .045);
+    for (let n = 0; n < rank; n++) {
+      const offset = (n + 1) * spacing;
+      const length = Math.max(2, (spacing - 2) * opening);
+      c.fillRect(x + offset, 0, length, 3);
+      c.fillRect(-x - offset - length, cardHeight - 3, length, 3);
+    }
+  }
   c.fillStyle = result.knockout ? '#ffda9c' : '#d6efff';
   c.fillText(result.title, 0, 2, cardWidth - 14);
   c.fillStyle = '#fff';
@@ -117,7 +146,7 @@ function drawVerdict(c, result, width, height, top, now, frame, reduced) {
 export function drawBattleOverlay(c, frame, {width, height, hudHeight}, now, events = [], options = {}) {
   const result = battleVerdict(frame);
   if (result) {
-    drawVerdict(c, result, width, height, hudHeight, now, frame, options.reduced);
+    drawVerdict(c, result, width, height, hudHeight, now, frame, options);
     return;
   }
   if (frame.mode === 'rumble' || frame.balls.length !== 2) return;

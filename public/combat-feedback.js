@@ -1,7 +1,9 @@
+import {sanitizeTier} from './effect-tiers.js';
+
 // Presentation recipes consume authoritative event categories only. No combat RNG.
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const FEEDBACK_LIMITS=Object.freeze({maxStopMs:90,stopPerSecondMs:120,normalEffects:96,lowEffects:24,sfxVoices:4,sfxNodes:8});
-export function effectPriority(e){return e.type==='ko'?6:['domain-start','domain-end','domain-partition'].includes(e.type)?5:['awakening-start','awakening-path','domain-warning','domain-action','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:(e.damage>0&&e.damage/(e.initialMaxHp||300)>=.08?5:3)):e.type==='shot'||e.type==='wall'?0:2;}
+export function effectPriority(e){return e.type==='ko'?6:['domain-start','domain-end','domain-partition','domain-finisher-warning','domain-finisher-resolve'].includes(e.type)?5:['awakening-start','awakening-path','domain-warning','domain-action','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:(e.damage>0&&e.damage/(e.initialMaxHp||300)>=.08?5:3)):e.type==='shot'||e.type==='wall'?0:2;}
 function lowestEffect(effects){let lowest=0;for(let i=1;i<effects.length;i++)if(effectPriority(effects[i])<effectPriority(effects[lowest]))lowest=i;return lowest;}
 export function trimEffects(effects,limit){while(effects.length>limit)effects.splice(lowestEffect(effects),1);}
 export function retainEffect(effects,event,limit){trimEffects(effects,limit);if(effects.length>=limit){const lowest=lowestEffect(effects);if(effectPriority(effects[lowest])>effectPriority(event))return false;effects.splice(lowest,1);}effects.push(event);return true;}
@@ -51,16 +53,17 @@ export function feedbackFor(e){
   const ratio=actual/Math.max(1,e.initialMaxHp||300);
   const normalized=Number.isFinite(e.impactStrength)?clamp(e.impactStrength,0,1):clamp(impulse/320,0,1);
   const damageEvent=e.type==='hit'&&actual>0;
-  const contact=(damageEvent&&category!=='dot')||e.type==='block';
+  const contact=(damageEvent&&category!=='dot')||e.type==='block'&&(actual>0||e.captured);
   const decisive=e.type==='ko';
   const heavy=damageEvent&&category!=='dot'&&(category==='wallslam'||grade>=2&&(normalized>=.5||ratio>=.065));
   const scale=clamp(.65+grade*.16+normalized*.25,.7,1.25);
-  const stopMs=decisive?86:contact?Math.min(80,r[0]*scale):0;
+  const tier=sanitizeTier(e.presentationTier),accent=decisive||heavy?tier/4:0;
+  const stopMs=decisive?86+accent*4:contact?Math.min(FEEDBACK_LIMITS.maxStopMs,r[0]*scale+(heavy?6:0)+accent*12):0;
   const direction=Math.atan2(e.ny??0,e.nx??1);
   return {
-    category,grade,heavy,normalized,stopMs,slowMs:decisive?125:heavy?105:0,
-    slowRate:decisive?.38:.54,shake:decisive?5.8:contact?r[1]*scale:0,
-    squash:r[2]*scale,stretch:r[3]*scale,duration:r[4],
+    category,grade,heavy,normalized,tier,stopMs,slowMs:decisive?130+15*accent:heavy?105+32*accent:0,
+    slowRate:decisive?.38:.54-.10*accent,shake:decisive?6+1.2*accent:contact?r[1]*scale*(1+.22*accent):0,
+    squash:r[2]*scale*(1+.25*accent),stretch:r[3]*scale*(1+.28*accent),duration:r[4]+accent*35,
     weight:clamp(ratio*6+normalized*.45,0,1),direction,
     priority:decisive?10:contact?(heavy?5:1)+grade+normalized:0,
   };
@@ -73,10 +76,12 @@ export function damageNumber(e,{width=960,initialMaxHp=300}={}){
   if(!blocked&&amount<=0)return null;
   const ratio=amount/Math.max(1,e.initialMaxHp||initialMaxHp),dot=impactCategory(e)==='dot';
   const critical=e.critical===true&&typeof e.criticalReason==='string'&&e.criticalReason.length>0;
-  const size=blocked||healing?18:dot?15:critical||ratio>=.12?40:ratio>=.08?33:ratio>=.03?23:19;
+  const tier=sanitizeTier(e.presentationTier);
+  const large=!dot&&!healing&&!blocked&&(critical||ratio>=.08);
+  const size=(blocked||healing?18:dot?15:critical||ratio>=.12?40:ratio>=.08?33:ratio>=.03?23:19)+(large?tier:0);
   const number=amount>=1?String(Math.round(amount)):String(Number(amount.toFixed(amount<.1?2:1)));
   const text=healing?'+'+number:blocked?e.kind==='absorb'?'흡수':e.kind==='evade'?'회피':'방어 '+number:(part?'부품 −':'−')+number;
-  return {text,amount,ratio,critical,size:Math.min(size,width<540?32:42),large:!dot&&!healing&&!blocked&&(critical||ratio>=.08),
+  return {text,amount,ratio,critical,tier,size:Math.min(size,width<540?32:44),large,
     color:healing?'#287d4a':blocked||part?'#0369a1':dot?'#64748b':ratio>=.08?'#a61920':'#8c2923'};
 }
 

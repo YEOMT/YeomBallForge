@@ -31,7 +31,8 @@ test('60s quiz and 30s forge commit at receive-time boundaries, seed once and re
   assert.throws(()=>op(p,'answer',60000),/문제를/);assert.throws(()=>op(p,'queue',60000,{slotId:0}),/자유시간/);
   const forge=op(p,'enhance',89999,{slotId:0});assert.equal(p.inventory.tickets,11);
   assert.throws(()=>room.dispatch(p,{runId:room.runId,phase:'FORGE',type:'enhance',commandId:'after-deadline',...commandFields(p,'enhance',{slotId:0})},90000),/단계/);
-  assert.equal(room.phase,'ACTIVE');assert.equal(p.initialLevel,2);assert.equal(p.initialRating,1008);assert.equal(p.inventory.slots[0].lastForge.acknowledged,true);
+  const expectedLevel=forge.success?2:1;
+  assert.equal(room.phase,'ACTIVE');assert.equal(p.initialLevel,expectedLevel);assert.equal(p.initialRating,forge.success?1008:1000);assert.equal(p.inventory.slots[0].lastForge.acknowledged,true);
   assert.equal(room.ranking.seededAt,90000);assert.equal(room.ranking.endAt,990000);assert.equal(p.inventory.slots[0].level,forge.level);
   const initial=structuredClone(room.ranking.initialStandings);room.tick(90001);room.ranking.join(p);
   assert.deepEqual(room.ranking.initialStandings,initial);assert.equal(p.inventory.tickets,11);

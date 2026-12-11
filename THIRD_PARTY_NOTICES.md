@@ -38,3 +38,5 @@ v2.3의 거품·시간·공간·부품 파괴·실제 귀환 음향도 직접 �
 v2.4는 위 고정 Lucide 아이콘·78개 원본 초상화·기존 글꼴을 그대로 사용합니다. 영역의 타일·시계·격자·궤적과 실제 몸체 안의 변형은 `public/domain-render.js`에 작성한 Canvas 도형입니다. 추가 외부 이미지·음원·엔진 패키지는 도입하지 않았습니다. `ws`는 [공식 보안 공지 GHSA-37g9-w4hg-h9qr](https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr)의 자동 pong 버퍼 문제 수정판을 포함하는 8.23.1로 고정했습니다.
 
 v2.5는 고정된 Lucide의 책·망치·검 등 UI 도형과 동봉 ISC/MIT 고지, Barlow Condensed의 OFL 고지, 기존 78개 초상화를 유지합니다. 세 활동 탭·전투 HUD·버닝·피해 숫자는 기존 Canvas/CSS/Web Audio 구현을 확장했습니다. 추가 외부 이미지·음원·런타임 패키지는 가져오지 않았습니다. 기본 영단어 뜻 맞추기 40문항은 이번 패치에서 직접 작성한 데이터이며, 별도로 제공된 원본 TXT는 작업 환경에서 발견되지 않았습니다. 공개 기본 문항과 교사가 비공개로 업로드한 문항은 구분합니다.
+
+레벨별 전투 연출은 Kenney Vleugels의 [Particle Pack](https://kenney.nl/assets/particle-pack)에서 가져온 PNG 6종을 사용합니다. CC0 1.0 자산으로, [공개 GitHub 배포본](https://github.com/Calinou/kenney-particle-pack/tree/ab7086639ee73be31abd87feb21bf1402d4e8144/addons/kenney_particle_pack)의 고정 커밋에서 원본 파일을 가져왔습니다. [라이선스](public/assets/vfx/kenney/LICENSE.txt)와 [파일 용도·SHA-256](public/assets/vfx/kenney/manifest.json)을 동봉합니다. 클라이언트가 로컬 텍스처를 96px 색상 마스크로 변환해 타격·KO·영역에 합성합니다.
