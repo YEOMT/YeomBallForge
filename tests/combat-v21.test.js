@@ -14,7 +14,7 @@ const step=(a,n=1)=>{for(let i=0;i<n&&!a.done;i++)stepArena(a);};
 const shot=(a,owner,x,y,kind='test')=>{const o={id:'manual-'+a.serial++,kind,owner,field:false,x,y,vx:200,vy:0,r:5,power:1,born:-1,expires:a.tick+200,maxTargets:1,hit:new Set(),reflected:0,tags:['physical','small','capturable','reflectable','absorbable']};a.objects.push(o);return o;};
 
 test('v2.3 preserves the legacy 24 additions, 508 forms and three valid traits per legacy profile',()=>{
-  assert.equal(RULESET_VERSION,'2.5.0');assert.equal(NEW_PROFILES.length,24);assert.equal(Object.values(CLASSES).filter(p=>!p.hero).length,50);assert.equal(BALL_CATALOG.filter(f=>!CLASSES[f.classId].hero).length,508);
+  assert.equal(RULESET_VERSION,'2.6.0');assert.equal(NEW_PROFILES.length,24);assert.equal(Object.values(CLASSES).filter(p=>!p.hero).length,50);assert.equal(BALL_CATALOG.filter(f=>!CLASSES[f.classId].hero).length,508);
   assert.equal(Object.keys(TRAITS).filter(id=>id!=='reinforced_parts').length,10);
   for(const p of Object.values(CLASSES).filter(p=>!p.hero)){
     const ts=compatibleTraits(p.id);assert.equal(ts.length,3);assert.equal(new Set(ts.map(t=>t.id)).size,3);

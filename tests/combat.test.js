@@ -66,7 +66,7 @@ test('per-pair body cooldown survives sustained contacts, walls and overlap', ()
 
 test('mace sweep tags one subsequent wall impact and expires the attribution', () => {
   const a = makeDuel('mace', 'basic'), [m, t] = a.balls;
-  pose(m, 230, 90, 0, 160); pose(t, 268, 90, 150, 0);
+  pose(m, a.width - 60, 90, 0, 160); pose(t, a.width - 22, 90, 150, 0);
   m.angle = 0;
   stepArena(a);
   assert.ok(t.wallHit && t.wallHit.source === m);

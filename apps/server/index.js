@@ -84,6 +84,12 @@ export function output(ws, packet, frame = false, replay = false) {
   return true;
 }
 
+// State packets, unlike the high-frequency live stream, are not dropped when
+// the transport is moderately backed up. Deliver a result once per viewer.
+function sendState(room,p,now) {
+  if(output(p.socket,room.state(p,now)))room.ranking?.pendingEndings.delete(p.id);
+}
+
 // Rolling windows are allocated at connection time; the IP table is expired by the heartbeat.
 function take(table, key, now, max, duration) {
   let item = table.get(key);
@@ -242,7 +248,7 @@ export function createGameServer(options = {}) {
           output(ws, room.battlePacket(user), true);
           return;
         }
-        output(ws, room.state(user, now));
+        sendState(room,user,now);
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && msg.type === 'resume') output(ws, room.battlePacket(user), true);
         dirty.add(room);
       } catch (err) {
@@ -280,7 +286,7 @@ export function createGameServer(options = {}) {
       const cache = new Map();
       for (const p of room.members()) {
         if (!p.socket) continue;
-        if (stateDue) output(p.socket, room.state(p, now));
+        if (stateDue || room.ranking?.pendingEndings.has(p.id)) sendState(room,p,now);
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && (!room.paused || stateDue)) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;

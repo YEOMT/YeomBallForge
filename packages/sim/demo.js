@@ -27,12 +27,12 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false,domain
   const ranged=['star','captor','decoy'].includes(id);
   const enemyClass=id==='mimic'?'ring':ranged?'blade':id==='basic'?'basic':'elastic';
   const enemy=catalogBuild(enemyClass,enemyClass==='basic'?19:5);
-  const arena=createArena([{...build,id:'demo',name:CLASSES[id].name},{...enemy,id:'dummy',name:'시연 상대'}],{id:'demo-'+id+(awakening?'-awakening':''),seed,limitTicks:360});
+  const arena=createArena([{...build,id:'demo',name:CLASSES[id].name},{...enemy,id:'dummy',name:'시연 상대'}],{id:'demo-'+id+(awakening?'-awakening':''),seed,limitTicks:360,combatTuning:signatureFixture?{classicLayout:true}:undefined});
   const [b,q]=arena.balls;Object.assign(b,{x:95,y:108,px:95,py:108,vx:80,vy:10,next:1,heading:0});
   Object.assign(q,{x:185,y:108,px:185,py:108,vx:-80,vy:8,next:360,heading:Math.PI});
   const setup=['상대의 첫 준비 기술은 시연 후로 지연'];
   if(['ring','trinity','mace','thorn','saw'].includes(id)){q.x=q.px=b.x+b.cl.orbit+9;b.angle=-b.cl.spin;setup.push('무기 사거리 안의 상대');}
-  if(id==='mace'){b.x=b.px=230;q.x=q.px=268;b.state.wallCharge=3;setup.push('벽 반사 충전 3회');}
+  if(id==='mace'){b.x=b.px=arena.width-60;q.x=q.px=arena.width-22;b.state.wallCharge=3;setup.push('벽 반사 충전 3회');}
   if(id==='tide'){b.charge=1;q.x=q.px=121;setup.push('전면 방어 1회 누적');}
   if(['crystal','hourglass','crimson','vampire'].includes(id)){q.x=q.px=121;setup.push('정면의 근접 상대');}
   if(id==='crimson'){b.charge=1;setup.push('벽 반사 충전 1회');}
@@ -58,6 +58,7 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false,domain
     }
     if(id==='elastic'){b.vx=q.vx=80;b.vy=q.vy=0;q.x=q.px=b.x+50;setup.push('고정 조준의 전면 주먹 사거리');}
     if(['frost','thermal','sniper','greatsword','mimic','gravity'].includes(id)){b.vx=q.vx=80;b.vy=q.vy=0;q.x=q.px=b.x+45;setup.push('조준·범위 변화 확인을 위한 나란한 이동');}
+    if(id==='beam'){b.vx=b.vy=q.vx=q.vy=b.cl.speed=q.cl.speed=0;setup.push('고정된 직선상에서 예고와 발사, 반동을 확인하는 정지 표적');}
     if(id==='frost'){q.x=q.px=b.x-45;setup.push('고정된 파쇄 고리 안으로 이동하는 상대');}
     if(['portal','idol'].includes(id)){q.slowUntil=100;q.slowFactor=.4;setup.push('첫 100틱 동안 기존 감속 상태인 상대');}
     if(id==='portal'){b.x=b.px=45;b.vx=-80;b.vy=0;q.x=q.px=220;q.vx=q.vy=0;q.cl.speed=0;q.next=360;setup.push('고정 출구의 실제 절단을 보여 주는 정지 훈련 표적');}
@@ -73,7 +74,7 @@ export function createDemoArena(buildOrClassId,{seed=2101,awakening=false,domain
     if(id==='mycelium'){arena.objects.push({id:'demo-node',kind:'mycelium',owner:b,field:true,x:215,y:112,r:5,born:-1,expires:220});setup.push('이미 설치한 균사 노드 1개');}
     if(['curse','fracture','combo'].includes(id)){q.vx=q.vy=0;b.vx=b.vy=0;q.x=q.px=b.x+35;setup.push('표식 소비 직접타 사거리 배치');}
   }
-  if(isHero(id)){b.hero.next=24;b.hero.aim=0;b.heading=0;b.vx=b.vy=q.vx=q.vy=0;b.cl.speed=q.cl.speed=0;b.x=b.px=90;b.y=b.py=108;q.x=q.px=140;q.y=q.py=108;q.next=9999;setup.push('고유 동작 비교를 위한 정지 훈련 상대와 고정 거리');if(id==='wall_runner'){b.x=b.px=14;b.hero.wallReady=true;b.vy=80;b.cl.speed=172;q.x=q.px=75;}if(id==='duel_guard'){b.hero.phase='guard';b.hero.parried=true;b.hero.until=25;}if(id==='fuse_bomber'){q.x=q.px=245;}if(id==='infinity_adept'){b.hero.demoExhaust=true;}if(id==='turret_engineer')b.hero.demoTurret=awakening;if(id==='scrap_mech'&&!awakening){q.next=1;q.x=q.px=115;q.cl.speed=30;setup.push('장갑이 실제 피격되어 분리되도록 상대 공격 허용');}}
+  if(isHero(id)){b.hero.next=24;b.hero.aim=0;b.heading=0;b.vx=b.vy=q.vx=q.vy=0;b.cl.speed=q.cl.speed=0;b.x=b.px=90;b.y=b.py=108;q.x=q.px=140;q.y=q.py=108;q.next=9999;setup.push('고유 동작 비교를 위한 정지 훈련 상대와 고정 거리');if(id==='wall_runner'){b.x=b.px=14;b.hero.wallReady=true;b.vy=80;b.cl.speed=172;q.x=q.px=75;}if(id==='duel_guard'){b.hero.phase='guard';b.hero.parried=true;b.hero.until=25;}if(id==='fuse_bomber'){q.x=q.px=Math.min(245,arena.width-q.r);}if(id==='infinity_adept'){b.hero.demoExhaust=true;}if(id==='turret_engineer')b.hero.demoTurret=awakening;if(id==='scrap_mech'&&!awakening){q.next=1;q.x=q.px=115;q.cl.speed=30;setup.push('장갑이 실제 피격되어 분리되도록 상대 공격 허용');}}
   arena.demo={kind:awakening?'prepared-awakening':'assigned-scenario',awakening,durationSeconds:6,profileId:id,ballId:build.ballId,setup:setup.length?setup:['가까운 상대와 빠른 최초 준비'],notice:'상황을 배치한 '+(awakening?'각성':'능력')+' 시연 · 실제 발동 시간과 승률 예측이 아닙니다.'};
   return arena;
 }

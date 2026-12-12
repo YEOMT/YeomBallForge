@@ -25,7 +25,7 @@ test('authoritative deadline boundary, duplicate handling and frozen tournament 
   assert.throws(()=>op(p,'buyShield','e',60003));assert.equal(p.inventory.shields,undefined);
   op(r.teacher,'pause','f',60005);r.tick(999999);
   assert.equal(r.phase,'FORGE');assert.throws(()=>op(p,'enhance','g',1000000));
-  op(r.teacher,'resumeGame','h',1000000);assert.equal(r.deadline,1029995);
+  op(r.teacher,'resumeGame','h',1000000);assert.equal(r.deadline,1059995);
   op(p,'ackForge','confirm',1000409,{slotId:0,resultId:before.resultId});
   r.tick(r.deadline);assert.equal(p.build.level,before.level);assert.equal(r.phase,'LOCKED');assert.equal(p.build.locked,true);
   assert.throws(()=>op(p,'enhance','j',r.lastTickAt));

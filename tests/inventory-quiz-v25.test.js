@@ -51,7 +51,7 @@ test('one UTF-8 English 40-question bank serves the server, practice and downloa
   for(const q of assignQuestions(bank.items)){const visible=publicQuestion(q);assert.deepEqual(Object.keys(visible).sort(),['answers','attemptId','id','text']);assert.equal(visible.answers.length,4);assert.equal(q.correctAnswer.text,bank.items.find(x=>x.id===q.id).answers[0].text);}
 });
 
-test('practice shares 60/30 preparation, 90 tickets at forty correct, no early forge and exactly-once seed',()=>{
+test('practice shares 60/60 preparation, 90 tickets at forty correct, no early forge and exactly-once seed',()=>{
   const lesson=createPracticeLesson(DEFAULT_PRACTICE_QUESTIONS,'v25',{now:0,draw:()=>.25});
   assert.equal(lesson.phase,'QUIZ');assert.equal(lesson.inventory.tickets,10);
   assert.throws(()=>practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},0,()=>0));
@@ -63,13 +63,13 @@ test('practice shares 60/30 preparation, 90 tickets at forty correct, no early f
   }
   assert.equal(new Set(indexes).size,40);assert.notDeepEqual(indexes,Array.from({length:40},(_,i)=>i));
   assert.equal(lesson.inventory.tickets,90);assert.equal(lesson.initialCorrect,40);assert.equal(lesson.phase,'FORGE');
-  assert.equal(lesson.deadline,33900);assert.equal(practiceQuestion(lesson,4000,true),null);
-  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},33899,()=>0);
-  assert.equal(tickPracticeLesson(lesson,33900),'ACTIVE');assert.equal(lesson.initialLevel,2);assert.equal(lesson.initialRating,1008);
+  assert.equal(lesson.deadline,63900);assert.equal(practiceQuestion(lesson,4000,true),null);
+  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},63899,()=>0);
+  assert.equal(tickPracticeLesson(lesson,63900),'ACTIVE');assert.equal(lesson.initialLevel,2);assert.equal(lesson.initialRating,1008);
   assert.equal(lesson.inventory.slots[0].lastForge.automatic,true);assert.equal(lesson.inventory.tickets,89);
   const initial=structuredClone(lesson.initialSnapshot);
-  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},33901,()=>0);
-  tickPracticeLesson(lesson,34000);assert.deepEqual(lesson.initialSnapshot,initial);assert.equal(lesson.initialRating,1008);
+  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},63901,()=>0);
+  tickPracticeLesson(lesson,64000);assert.deepEqual(lesson.initialSnapshot,initial);assert.equal(lesson.initialRating,1008);
   assert.equal(practiceEligibility(lesson,indexes[0],89999).eligible,false);
   assert.equal(practiceEligibility(lesson,indexes[0],90000).eligible,true);
 });
@@ -78,27 +78,27 @@ test('practice late timer catches stage deadlines and rejects stale rewards with
   const lesson=createPracticeLesson(DEFAULT_PRACTICE_QUESTIONS,'late',{now:1000,draw:()=>.999});
   const q=practiceQuestion(lesson,1000);
   assert.throws(()=>practiceAnswer(lesson,q.attemptId,0,61000),/문제 풀이/);assert.equal(lesson.inventory.tickets,10);
-  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},90999,()=>0);
-  assert.equal(tickPracticeLesson(lesson,91000),'ACTIVE');assert.equal(lesson.inventory.slots[0].level,1);
-  assert.equal(lesson.initialRating,1008);assert.equal(lesson.deadline,991000);
-  const bank=practiceQuestion(lesson,91001);assert.equal(bank.index,q.index);practiceAnswer(lesson,bank.attemptId,0,91002);
-  const funds=lesson.inventory.tickets;tickPracticeLesson(lesson,991000);assert.equal(lesson.phase,'DRAINING');
-  assert.throws(()=>practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},991001,()=>0));assert.equal(lesson.inventory.tickets,funds);
+  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},120999,()=>0);
+  assert.equal(tickPracticeLesson(lesson,121000),'ACTIVE');assert.equal(lesson.inventory.slots[0].level,1);
+  assert.equal(lesson.initialRating,1008);assert.equal(lesson.deadline,1021000);
+  const bank=practiceQuestion(lesson,121001);assert.equal(bank.index,q.index);practiceAnswer(lesson,bank.attemptId,0,121002);
+  const funds=lesson.inventory.tickets;tickPracticeLesson(lesson,1021000);assert.equal(lesson.phase,'DRAINING');
+  assert.throws(()=>practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},1021001,()=>0));assert.equal(lesson.inventory.tickets,funds);
 });
 
 test('practice draining completes only outstanding approved selections, never edits a completed trait',()=>{
-  const lesson=createPracticeLesson(DEFAULT_PRACTICE_QUESTIONS,'drain',{now:0});tickPracticeLesson(lesson,90000);
+  const lesson=createPracticeLesson(DEFAULT_PRACTICE_QUESTIONS,'drain',{now:0});tickPracticeLesson(lesson,120000);
   const b=lesson.inventory.slots[0],form=getBall('common-11-crystal');
   Object.assign(b,{level:9,ballId:form.id,formId:form.id,classId:form.classId,path:form.path,element:form.element,awakeningRolled:true});
   lesson.inventory.tickets=20;
-  const receipt=practiceForge(lesson,0,'enhance',{quote:forgeQuote(b)},90001,()=>0);
+  const receipt=practiceForge(lesson,0,'enhance',{quote:forgeQuote(b)},120001,()=>0);
   receipt.acknowledged=true;lesson.inventory.slots[0].lastForge.acknowledged=true;lesson.phase='DRAINING';
-  practiceForge(lesson,0,'choosePath','earth',91000);
-  practiceForge(lesson,0,'chooseBall','earth-10-mace',91000);
-  practiceForge(lesson,0,'chooseTrait','long_reach',91001);
+  practiceForge(lesson,0,'choosePath','earth',121000);
+  practiceForge(lesson,0,'chooseBall','earth-10-mace',121000);
+  practiceForge(lesson,0,'chooseTrait','long_reach',121001);
   const before=structuredClone(lesson.inventory);
-  assert.throws(()=>practiceForge(lesson,0,'chooseTrait','stability',91002),/남은 선택/);
+  assert.throws(()=>practiceForge(lesson,0,'chooseTrait','stability',121002),/남은 선택/);
   assert.deepEqual(lesson.inventory,before);
   lesson.inventory.slots[0].pendingTrait=true;lesson.receipts[0]={...receipt,instanceId:'foreign-instance'};
-  assert.throws(()=>practiceForge(lesson,0,'chooseTrait','stability',91003),/승인된 공/);
+  assert.throws(()=>practiceForge(lesson,0,'chooseTrait','stability',121003),/승인된 공/);
 });

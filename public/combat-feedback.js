@@ -111,3 +111,57 @@ export function placeDamageLabel({x,y,width,height,bounds},placed){
   }
   return null;
 }
+
+// Dark inks remain legible over white. Accent colors are for decoration only.
+const paint={
+  fire:['#b53216','#fb782b'],water:['#08528b','#2eabd5'],
+  lightning:['#865200','#f4ae16'],earth:['#903817','#dc8042'],
+  nature:['#00604f','#23b487'],slash:['#44428d','#9e85fe'],
+  space:['#69298e','#be79ed'],summon:['#962474','#e978af'],
+  crystal:['#065968','#31bdca'],energy:['#995008','#ffa02a'],bounce:['#982453','#ff76aa'],
+  neutral:['#8c2923','#dc6268']
+};
+const concept={
+  crimson:'fire',ring:'fire',tide:'water',frost:'water',bolt:'lightning',magnet:'lightning',
+  mace:'earth',seed:'nature',thorn:'nature',blade:'slash',trinity:'slash',crystal:'crystal',
+  summoner:'summon',portal:'space',gravity:'space',hourglass:'space',prism:'crystal',
+  beam:'energy',ninja:'slash',idol:'summon',star:'space',saw:'slash',
+  chain:'earth',berserk:'fire',one_punch:'earth',cue_master:'energy',
+  wall_runner:'lightning',balloon_brawler:'bounce',elastic:'bounce'
+};
+export function damageStyle(event,source={}){
+  const theme=concept[source.classId]||(
+    source.path==='blade'?'slash':source.path==='space'?'space':source.path==='summon'?'summon':
+    Object.hasOwn(paint,source.element)?source.element:
+    Object.hasOwn(paint,event.element)?event.element:'neutral');
+  const [color,accent]=paint[theme]||paint.neutral;
+  return {theme,color,accent};
+}
+
+export function damageLettering(label,source,event,u,reduced){
+  const simple=event.type!=='hit'||impactCategory(event)==='dot';
+  const {theme,color}=simple?{theme:'neutral',color:label.color}:damageStyle(event,source);
+  const slant=theme==='lightning'||theme==='slash'||theme==='fire';
+  const font=theme==='earth'||theme==='crystal'?'"Arial Black", "Segoe UI"':
+    theme==='nature'||theme==='summon'?'"Trebuchet MS", "Segoe UI"':'"Segoe UI"';
+  const rise=reduced?0:1-(1-u)**2;
+  const pulse=reduced?0:Math.sin(Math.PI*clamp(5*u,0,1));
+  let dx=0,dy=-rise*(label.large?38:25);
+  switch(theme){
+    case 'earth':dy+=8*pulse-4*rise;break;
+    case 'water':dy*=smoothRise(u,.13);break;
+    case 'slash':dx=16*rise;break;
+    case 'lightning':dx=8*pulse;dy-=5*pulse;break;
+    case 'fire':dy-=15*rise;break;
+    case 'nature':dx=-6*pulse;dy-=6*rise;break;
+    case 'summon':dy+=5*pulse;break;
+    case 'bounce':dy-=12*Math.abs(Math.sin(2*Math.PI*rise))*(1-rise);break;
+    case 'energy':dy-=9*pulse;break;
+    case 'space':dx=7*Math.sin(TAU*rise);break;
+    case 'crystal':dy-=4*pulse;break;
+  }
+  return {color:theme==='neutral'?label.color:color,dx,dy,
+    font:size=>(slant?'italic ':'')+'900 '+size+'px '+font+', "Malgun Gothic", sans-serif'};
+}
+const TAU=Math.PI*2;
+const smoothRise=(u,wait)=>clamp((u-wait)*4,0,1);

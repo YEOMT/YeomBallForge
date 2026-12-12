@@ -14,10 +14,12 @@ import { forgeAction, FORGE_COMMANDS, CHOICE_COMMANDS, publicBuild } from './for
 import {packFrame,recordedFrames} from './replay-record.js';
 import {REPLAY_FRAME_ENCODING,validateReplayRecord,REPLAY_CODEC_LIMITS} from '../../packages/replay/frame-codec.js';
 
-export const RANKING_RULES=Object.freeze({version:'2.5.0',initialRating:1000,k:32,quizRepeatMs:90000,drainMs:45000,
+export const RANKING_RULES=Object.freeze({version:'2.6.0',initialRating:1000,k:32,quizRepeatMs:90000,drainMs:45000,
   maxMatches:15,frameEveryTicks:6,recentMatches:3,recordMaxTicks:2400,recordMaxEvents:40000,
   maxRecordBytes:2*1024*1024,maxArchiveBytes:64*1024*1024,maxCommands:8192});
 const clone=v=>structuredClone(v);
+const finiteBody=b=>Number.isFinite(b.x)&&Number.isFinite(b.y)&&Number.isFinite(b.hp)&&
+  Number.isFinite(b.vx)&&Number.isFinite(b.vy)&&Number.isFinite(b.kx)&&Number.isFinite(b.ky);
 // A read-only history projection. Keep the complete frozen source on the
 // participant; these identifiers never replace current inventory revisions.
 const initialBuildSummary=b=>b?{slotId:b.slotId,instanceId:b.instanceId,level:b.level,
@@ -33,6 +35,9 @@ export class RankingSession {
     this.seeded=false;this.seededAt=null;this.initialStandings=[];this.initialParticipants=room.active().map(p=>p.id);
     this.seed=randomInt(0x100000000);this.initialOrder=[];this.nextInitialRank=1;
     this.accumulator=0;this.active=new Map();this.records=new Map();this.completed=new Set();this.version=0;this.recordBytes=0;
+    // One immutable final snapshot, shared only by the two participants and
+    // the current broadcaster until their next reliable state delivery.
+    this.pendingEndings=new Map();
     this.metrics={ticks:0,tickMs:[],maxActive:0,maxEvents:0,maxFrameBytes:0};
     this.economyRules=ECONOMY_RULES;
     this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
@@ -214,6 +219,7 @@ export class RankingSession {
     }
   }
   startMatch(a,b) {
+    this.pendingEndings.delete(a.id);this.pendingEndings.delete(b.id);
     const id=randomUUID(),seed=randomInt(0x100000000),builds=[clone(a.queue.build),clone(b.queue.build)];
     const arena=createArena(builds,{id,seed,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
     const match={id,seed,arena,builds,ratings:[a.rating,b.rating],slotIds:[a.queue.slotId,b.queue.slotId],startedAt:this.clockMs,
@@ -248,14 +254,35 @@ export class RankingSession {
   }
   settle(m,voided=false,reason='') {
     if(this.completed.has(m.id))return;
-    this.recordFrame(m);
+    ensure(voided||m.arena.done,'완료된 서버 경기만 정산할 수 있습니다.');
+    try{this.commitMatch(m,voided,reason);}
+    catch(error){
+      // Never award points for an unreadable recording. Do not re-enter a
+      // settlement that has already committed.
+      if(this.completed.has(m.id))throw error;
+      this.voidCorruptMatch(m);
+    }
+  }
+  voidCorruptMatch(m) {
+    if(this.completed.has(m.id))return;
+    this.metrics.invalidDuels=(this.metrics.invalidDuels??0)+1;
+    this.metrics.lastInvalid={seed:m.seed,tick:m.arena.tick,classes:m.builds.map(b=>b.classId)};
+    // Keep only an authentic, decodable prefix; a failed event must not be
+    // fed back through the codec a second time, even inside a void record.
+    m.recordLimited=true;m.recordFailure='전투 또는 기록 데이터 오류';
+    m.events=[];m.frames=m.frames.slice(0,1);
+    try{recordedFrames(m.frames).at(0);}catch{m.frames=[];}
+    this.commitMatch(m,true,m.recordFailure+': 무효 경기',true);
+  }
+  commitMatch(m,voided,reason,corrupt=false) {
+    if(!corrupt)this.recordFrame(m);
     if(m.recordLimited){voided=true;reason=(m.recordFailure??'경기 기록 상한 초과')+': 무효 경기';}
     const players=m.builds.map(b=>this.room.students.get(b.id));
     ensure(players.every(Boolean),'경기 참가자를 찾을 수 없습니다.');
-    const outcome=m.arena.outcome;
+    const outcome=corrupt?null:m.arena.outcome;
     const draw=Boolean(outcome?.draw||m.arena.draw||(!outcome&&m.arena.results.length>1&&m.arena.results[0].rank===m.arena.results[1].rank));
     const winnerId=draw?null:(outcome?.winnerId??m.arena.results[0]?.id);
-    if(!voided){ensure(m.arena.done,'완료된 서버 경기만 정산할 수 있습니다.');if(draw||!players.some(p=>p.id===winnerId)){voided=true;reason='단독 승자 판정 오류: 무효 경기';}}
+    if(!voided&&(draw||!players.some(p=>p.id===winnerId))){voided=true;reason='단독 승자 판정 오류: 무효 경기';}
     const score=draw ? 0.5 : winnerId===players[0].id?1:0;
     let delta=voided?0:eloDelta(m.ratings[0],m.ratings[1],score);
     const rankBefore=new Map(this.standings().map(p=>[p.id,p.rank]));
@@ -267,7 +294,7 @@ export class RankingSession {
     m.status=voided?'void':'complete';
     m.summary={matchId:m.id,status:m.status,winnerId:voided?null:winnerId,draw:false,reason:reason||m.arena.reason,
       reasonCode:voided?'technical_void':outcome?.reason??'ko',tieRule:voided?null:outcome?.tieRule??null,
-      durationTicks:m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
+      durationTicks:corrupt?(finalFrame?.tick??0):m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
       highlights:voided?[]:buildHighlights(m.id,frames,m.events),
       players:players.map((p,i)=>({id:p.id,slotId:m.builds[i].slotId,instanceId:m.builds[i].instanceId,buildRevision:m.builds[i].buildRevision,
         ballId:m.builds[i].ballId,level:m.builds[i].level,traitId:m.builds[i].traitId,path:m.builds[i].path,
@@ -278,13 +305,13 @@ export class RankingSession {
       ...(m.recordLimited?{unavailableReason:(m.recordFailure??'기록 상한 초과')+'로 무효 처리된 경기입니다. 완전한 원본 재생을 지원하지 않습니다.'}:{})};
     };
     let record=assemble(),recordBudget;
-    try{recordBudget=validateReplayRecord(record);}catch(error){
+    try{recordBudget=corrupt&&!finalFrame?{bytes:0,workingBytes:0}:validateReplayRecord(record);}catch(error){
       // Include the actual final metadata/summary before awarding any Elo.
       // The incomplete prefix is explicitly unavailable, never a normal win.
       m.recordLimited=true;m.recordFailure='기록 상한 또는 형식 오류';voided=true;delta=0;reason=m.recordFailure+': 무효 경기';record=assemble();recordBudget=validateReplayRecord(record);
     }
     m.recordMetrics={expandedSourceBytes:m.rawBytes,encodedRecordBytes:recordBudget.bytes,workingSerializedBytes:recordBudget.workingBytes,maxDecodedFrameBytes:m.maxDecodedFrameBytes};
-    const bytes=deflateSync(JSON.stringify(record),{level:1});
+    const bytes=corrupt&&!finalFrame?Buffer.alloc(0):deflateSync(JSON.stringify(record),{level:1});
     ensure(bytes.length<=RANKING_RULES.maxRecordBytes,'경기 기록 압축 상한을 초과했습니다.');
     this.completed.add(m.id);this.version++;
     this.records.set(m.id,{bytes,summary:m.summary,endedAt:this.clockMs});this.recordBytes+=bytes.length;
@@ -306,6 +333,12 @@ export class RankingSession {
           m.events.some(hit=>hit.type==='hit'&&hit.sourceId===p.id&&hit.rootAttackId===e.rootAttackId&&hit.damage>0));}
     }
     this.active.delete(m.id);this.pruneRecords();
+    // The replay remains unchanged (its compressed frames intentionally carry
+    // no events). Only this short-lived presentation copy gets the live tail.
+    const frame=!voided && finalFrame?.done && finalFrame.outcome?.winnerId===winnerId
+      ? {...finalFrame,events:m.events.filter(e=>e.tick>=finalFrame.tick-12).slice(-96)} : null;
+    const viewers=this.room.teacher.focus===m.id?[...players,this.room.teacher]:players;
+    for(const p of viewers)this.pendingEndings.set(p.id,{id:m.id,epoch:p.epoch,frame});
   }
   pruneRecords() {
     const retained=new Set(this.room.active().flatMap(p=>p.recentMatches));
@@ -315,6 +348,7 @@ export class RankingSession {
   replay(p,id) {
     ensure(p.role==='teacher'||p.recentMatches?.includes(id),'내 최근 경기만 재생할 수 있습니다.');
     const r=this.records.get(id);ensure(r,'현재 세션의 보존된 경기 기록이 없습니다.');
+    ensure(r.bytes.length,'기록 오류로 원본 경기를 재생할 수 없습니다.');
     return JSON.parse(inflateSync(r.bytes,{maxOutputLength:REPLAY_CODEC_LIMITS.responseBytes}).toString());
   }
   end(now=this.lastAt,boundary=null) {
@@ -353,9 +387,16 @@ export class RankingSession {
     const started=performance.now();
     while(this.accumulator>=1000) {
       for(const m of [...this.active.values()]) {
-        stepArena(m.arena);this.recordEvents(m);
-        if(!this.active.has(m.id))continue;
-        if(m.arena.tick%6===0)this.recordFrame(m);
+        try{
+          stepArena(m.arena);
+          if(!m.arena.balls.every(finiteBody)){this.voidCorruptMatch(m);continue;}
+          this.recordEvents(m);
+          if(!this.active.has(m.id))continue;
+          if(m.arena.tick%6===0)this.recordFrame(m);
+        }catch(error){
+          if(this.completed.has(m.id))throw error;
+          this.voidCorruptMatch(m);continue;
+        }
         if(m.recordLimited)this.settle(m,true,'경기 기록 상한 초과: 무효 경기');
         else if(m.arena.done)this.settle(m);
         else if(m.arena.tick>=RANKING_RULES.recordMaxTicks)this.settle(m,true,'경기 시간 상한 초과: 무효 경기');
@@ -371,11 +412,14 @@ export class RankingSession {
     return previous!==this.room.phase;
   }
   focus(p) {return p.role==='teacher'?p.focus:p.currentMatch;}
-  frame(p) {
+  frame(p,includeEnding=true) {
     const selected=this.active.get(this.focus(p));
+    const pending=includeEnding&&!selected&&this.pendingEndings.get(p.id);
+    const finalArena=pending?.frame && pending.epoch===p.epoch &&
+      pending.id===(p.role==='teacher'?p.focus:p.recentMatches?.[0]) ? pending.frame:null;
     return {battleId:this.room.runId,mode:'ranking',stage:'ranking',round:0,roundSize:2,tick:Math.floor(this.clockMs*60/1000),
       waitTicks:0,done:this.room.phase==='RESULTS',matches:p.role==='teacher'?this.matchList():selected?[this.matchInfo(selected)]:[],
-      arenas:selected?[arenaSnapshot(selected.arena)]:[],bracket:[],results:{tournament:[],rumble:[]},
+      arenas:selected?[arenaSnapshot(selected.arena)]:[],...(finalArena?{finalArena}:{}),bracket:[],results:{tournament:[],rumble:[]},
       selectedResult:p.role==='teacher'?this.records.get(p.focus)?.summary??null:null};
   }
   matchInfo(m){return {id:m.id,ids:m.builds.map(b=>b.id),names:m.builds.map(b=>b.name),done:false};}

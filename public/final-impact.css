@@ -1,0 +1,39 @@
+/* One square battlefield below the two health bars. CSS controls only
+   presentation size. Replays still use their own authoritative geometry. */
+.rank-live .rank-canvas[hidden]{display:none}
+.sf-arena[data-duel=true]>header{display:none}
+.sf-stages:fullscreen .sf-arena[data-duel=true]{grid-template-rows:minmax(0,1fr)}
+.sf-stages:not(:fullscreen) .sf-arena[data-duel=true]>canvas,
+.rank-live .rank-canvas:not([hidden]),.practice-app .rank-canvas:not([hidden]){
+  display:block; width:100%; height:clamp(315px,calc(100dvh - 184px),940px);
+  aspect-ratio:auto; min-height:0; max-height:none; margin:0 auto; object-fit:fill;
+}
+.practice-broadcast .sf-broad-title>div:first-child,.practice-broadcast .sf-match-tabs,
+.practice-broadcast .sf-cheer,.practice-app:has(.practice-broadcast) .practice-label{display:none}
+.practice-app:has(.practice-broadcast) .practice-live-toolbar{margin:0;padding-block:4px}
+.practice-broadcast .sf-broad-title{justify-content:center;margin-block:6px}
+.practice-broadcast .sf-broad-title .sf-actions{margin:0;flex-wrap:wrap}
+.sf-shell:has(.sf-arena[data-duel=true],.rank-live canvas:not([hidden])) .sf-status-inner{padding-block:5px}
+.sf-shell:has(.sf-arena[data-duel=true],.rank-live canvas:not([hidden])) .sf-top{padding-block:4px;min-height:40px;height:auto}
+.sf-wrap:has(.rank-live canvas:not([hidden]),.sf-arena[data-duel=true]){padding-top:5px}
+.ranking-app:has(.rank-live canvas:not([hidden])) .rank-overview,
+.rank-live:has(canvas:not([hidden])) [data-live-title]{display:none}
+.rank-layout .sf-panel.rank-live:has(canvas:not([hidden])){padding:5px}
+.rank-live:has(canvas:not([hidden])) .sf-match-tabs{
+  flex-wrap:nowrap;overflow-x:auto;margin:0 0 4px;display:flex
+}
+.rank-live:has(canvas:not([hidden])) .sf-match-tabs button{flex-shrink:0}
+.ranking-app:has(.rank-live canvas:not([hidden])) .rank-tabs{margin-bottom:5px;padding:3px}
+.ranking-app:has(.rank-live canvas:not([hidden])) .rank-tabs button{min-height:40px}
+.sf-replay canvas{aspect-ratio:auto;height:clamp(280px,68dvh,880px);max-height:none}
+@media(max-width:760px){
+  .sf-stages:not(:fullscreen) .sf-arena[data-duel=true]>canvas,
+  .rank-live .rank-canvas:not([hidden]),.practice-app .rank-canvas:not([hidden]){
+    height:min(calc(100vw + 82px),max(320px,100dvh - 168px))
+  }
+  .sf-shell:has(.rank-live canvas:not([hidden])) .sf-context span+span{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .sf-stages:not(:fullscreen) .sf-arena[data-duel=true]>canvas,
+  .rank-live .rank-canvas:not([hidden]),.practice-app .rank-canvas:not([hidden]){height:max(288px,90dvh)}
+}

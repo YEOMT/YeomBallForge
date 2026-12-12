@@ -39,6 +39,48 @@ const BODY_RESTITUTION = .985;
 const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
+const DUEL_SIDE = 232;
+const ENGAGE_AFTER_TICKS = 150;
+
+// Predict only at the start of a windup or an eligible wall rebound. A later
+// collision, dodge or speed change can still take a player out of the line.
+function projectedPoint(a, b, seconds) {
+  const lo = a.inset + b.r;
+  function fold(position, velocity, size) {
+    const span = size - 2 * lo;
+    if (span <= 0) return size / 2;
+    const n = (position + velocity * seconds - lo) % (span * 2);
+    const offset = n < 0 ? n + span * 2 : n;
+    return lo + Math.min(offset, 2 * span - offset);
+  }
+  return {
+    x: fold(b.x, b.vx + b.kx * .5, a.width),
+    y: fold(b.y, b.vy + b.ky * .5, a.height),
+  };
+}
+
+// Only adjust a natural bounce after an idle interval. Preserve speed, inward
+// travel and the original impact energy. No steering while travelling freely.
+function engageOnBounce(a, b, nx, ny) {
+  const s = b.state;
+  if (a.mode === 'rumble' || a.balls.length !== 2 || a.tick - a.lastDuelDamage < ENGAGE_AFTER_TICKS ||
+      b.wallHit || b.dashUntil >= a.tick || b.teleportedAt === a.tick || b.flinchUntil >= a.tick ||
+      Math.hypot(b.kx, b.ky) > 1 || b.tether || s.swing || s.aiming || s.sweeping ||
+      s.bladeAim || s.punchAim || s.portalExit || b.hero && b.hero.phase !== 'idle' ||
+      b.charge && ['beam','bolt','ninja'].includes(b.classId)) return;
+  const target = a.balls[0] === b ? a.balls[1] : a.balls[0];
+  if (!target.alive || target.hero?.phase === 'burrow') return;
+  const point = projectedPoint(a, target, Math.min(.30, Math.sqrt(dist2(target, b)) / 360));
+  const current = Math.atan2(b.vy, b.vx);
+  const delta = Math.atan2(point.y - b.y, point.x - b.x) - current;
+  const limit = (a.burning ? 12 : 10) * Math.PI / 180;
+  const direction = current + clamp(Math.atan2(Math.sin(delta), Math.cos(delta)), -limit, limit);
+  const ux = Math.cos(direction), uy = Math.sin(direction);
+  if (nx * ux > 0 || ny * uy > 0) return;
+  const speed = Math.hypot(b.vx, b.vy);
+  b.vx = ux * speed;
+  b.vy = uy * speed;
+}
 
 function kickScale(x,y) {
   const cap = rules.speedCap * .8;
@@ -133,8 +175,11 @@ export function createArena(builds, options = {}) {
   const rumble = mode === 'rumble';
   const columns = Math.ceil(Math.sqrt(builds.length * 1.32));
   const rows = Math.ceil(builds.length / columns);
-  const width = rumble ? Math.max(304, columns * 89) : 290;
-  const height = rumble ? Math.max(226, rows * 85) : 218;
+  // Pre-authored signature scenarios place actors and borders in the old
+  // coordinate space. Network builds never forward combatTuning.
+  const classic = options.combatTuning?.classicLayout === true;
+  const width = rumble ? Math.max(304, columns * 89) : classic ? 290 : DUEL_SIDE;
+  const height = rumble ? Math.max(226, rows * 85) : classic ? 218 : DUEL_SIDE;
   const random = randomStream(seed);
   const positions = shuffled(Array.from({ length: rows * columns }, (_, i) => i), random);
   const balls = builds.map((build, i) => {
@@ -172,7 +217,7 @@ export function createArena(builds, options = {}) {
     random, objects: [], events: [], tickEvents:[],eventOverflow:false, seq: 0, serial: 0, pending: [], done: false, reason: '', results: [],
     limitTicks: rules.hz * (rumble ? rules.rumbleSeconds : final ? rules.finalSeconds : rules.duelSeconds),
     pressureTick: rumble?rules.hz*rules.rumblePressure:Infinity,
-    combatVersion:COMBAT_VERSION,burningStartTick:BURNING_START_TICK,burning:false,
+    combatVersion:COMBAT_VERSION,burningStartTick:BURNING_START_TICK,burning:false,lastDuelDamage:0,
     // Local analysis fixtures only; network room builds never forward these.
     combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
@@ -237,6 +282,9 @@ function ready(owner, key, tick, interval) {
 }
 
 function spawn(a, owner, kind, props, field = false) {
+  // Predictive attacks treat a mirror as a target. Unlike a moving orb it
+  // has no motor or recoil, so all four components must explicitly be zero.
+  if (kind === 'decoy') props = {...props, vx:0, vy:0, kx:0, ky:0};
   props={...props,field,_baseAwakening:{...props}};evolutionObject(a,owner,kind,props,mechanics);awakeningObject(a,owner,kind,props,mechanics);if(props.skipSpawn)return;
   if (a.objects.filter(o => o.field === field).length >= (field ? rules.fieldLimit : rules.projectileLimit)) return;
   const mine = a.objects.filter(o => o.field === field && o.owner === owner);
@@ -383,7 +431,9 @@ function onTimer(a, b) {
       if (!b.charge) {
         const target = nearby(a, b, Infinity, b, 1)[0];
         if (!target) break;
-        b.aim = Math.atan2(target.y - b.y, target.x - b.x);
+        const lead = (cl.windup ?? 36) * .75 / rules.hz;
+        const start = projectedPoint(a, b, lead), end = projectedPoint(a, target, lead);
+        b.aim = Math.atan2(end.y - start.y, end.x - start.x);
         b.charge = 1; b.next = t + (cl.windup ?? 36);
         emit(a, 'skill', 'beamcharge', b, null, b.x, b.y, { angle: b.aim, r: cl.range ?? 310,beamR:(cl.beamR??9)*combatScale(b,'beamR')*(b.trait?.id==='pulse_focus'?b.trait.params.width:1) });
       } else {
@@ -405,6 +455,12 @@ function onTimer(a, b) {
       break;
     }
     case 'frost': {
+      // A missed opportunity is a short wait, not a cast. Keep the ordinary
+      // cooldown and all earned evolutions until a target is actually near.
+      if (!nearby(a, b, (cl.range ?? 80) * combatScale(b, 'range'), b, 1).length) {
+        b.next = t + 38;
+        break;
+      }
       action(a,b,'icewave');const range = (cl.range ?? 80)*combatScale(b,'range');
       emit(a, 'skill', 'icewave', b, null, b.x, b.y, { r: range });
       for (const target of nearby(a, b, range, b, cl.maxTargets ?? 4)) {
@@ -519,6 +575,7 @@ function move(a, b) {
   b.previousAngle=b.angle;
   if(!(b.classId==='saw'&&(b.state.overheatUntil??-1)>=a.tick))b.angle = (b.angle + (cl.spin || .032)*combatScale(b,'spin')) % TAU;
   if (!wall) return;
+  engageOnBounce(a, b, wallNx, wallNy);
   const wallEnergy = kineticEnergy(cl.mass, Math.max(0,incomingX*wallNx)) + kineticEnergy(cl.mass, Math.max(0,incomingY*wallNy));
   b.heading = Math.atan2(b.vy, b.vx);
   const impact = b.wallHit;
@@ -557,7 +614,7 @@ function contact(a, b, other) {
     b.charge = 0;
   } else if (['bolt', 'ninja'].includes(b.classId) && b.dashUntil >= a.tick) {
     hit(a, b, other, b.classId === 'ninja' ? 'shadowdash' : 'dash', cl.power, from);
-  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.rageUntil >= a.tick ? 1.35 : 1), from);
+  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.rageUntil >= a.tick ? 1.19 : 1), from);
 }
 
 function collide(a, b, c) {
@@ -798,6 +855,7 @@ function applyDamage(a) {
       const wallEligible=h.wall||!h.reactive&&['hero-fist','greatslash','hero-anvil'].includes(h.kind);
       if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*(h.source.classId==='mace'?1.4:1),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
       if (h.source && h.source!==target && amount > 0) {
+        a.lastDuelDamage = a.tick;
         h.source.damage += amount;
         h.source.effective += amount / target.maxHp;
         recordEffectiveHostile(a,h,amount);

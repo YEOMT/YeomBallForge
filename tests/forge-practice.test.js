@@ -5,7 +5,7 @@ import {createPracticeLesson,tickPracticeLesson,practiceQuestion,practiceAnswer,
 import {createBall,freezeBattleBuild,releaseBattleBuild} from '../packages/content/inventory.js';
 
 const bank=Array.from({length:5},(_,i)=>['문항'+i,['답','오답'],0,'해설'+i]);
-const activeLesson=(questions=bank)=>{const lesson=createPracticeLesson(questions,'practice',{now:-90000,draw:()=>.999999,freeMs:1800000});tickPracticeLesson(lesson,0);return lesson;};
+const activeLesson=(questions=bank)=>{const lesson=createPracticeLesson(questions,'practice',{now:-120000,draw:()=>.999999,freeMs:1800000});tickPracticeLesson(lesson,0);return lesson;};
 test('practice uses once-only starting funds and unbounded valid quiz attempts with 90s/distinct repeat gates',()=>{
   const lesson=activeLesson();assert.equal(lesson.inventory.tickets,10);
   for(let i=0;i<5;i++){

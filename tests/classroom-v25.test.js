@@ -19,7 +19,7 @@ function fixture(count=2,{mode='ranking',bank}={}){
 }
 function setLevel(p,slot,publicLevel){if(!p.inventory.slots[slot])createBall(p.inventory,slot);const b=p.inventory.slots[slot];b.level=publicLevel-1;b.pendingChoice=true;finalizeBuild(b);b.locked=false;return b;}
 
-test('60s quiz and 30s forge commit at receive-time boundaries, seed once and reject stale mutations',()=>{
+test('60s quiz and 60s forge commit at receive-time boundaries, seed once and reject stale mutations',()=>{
   const {room,students:[p],op,answer}=fixture();
   assert.equal(room.phase,'QUIZ');assert.equal(room.state(p,0).room.remainingMs,60000);assert.equal(room.state(p,0).me.rank,null);
   assert.deepEqual(room.state(p,0).room.ranking.top10,[]);assert.equal(p.inventory.tickets,10);
@@ -29,12 +29,12 @@ test('60s quiz and 30s forge commit at receive-time boundaries, seed once and re
   assert.equal(room.phase,'FORGE');assert.equal(p.inventory.tickets,12);assert.equal(room.ranking.clockMs,60000);
   assert.deepEqual(room.dispatch(p,{runId:room.runId,phase:'QUIZ',type:'answer',commandId:'last-answer'},60000),receipt);
   assert.throws(()=>op(p,'answer',60000),/문제를/);assert.throws(()=>op(p,'queue',60000,{slotId:0}),/자유시간/);
-  const forge=op(p,'enhance',89999,{slotId:0});assert.equal(p.inventory.tickets,11);
-  assert.throws(()=>room.dispatch(p,{runId:room.runId,phase:'FORGE',type:'enhance',commandId:'after-deadline',...commandFields(p,'enhance',{slotId:0})},90000),/단계/);
+  const forge=op(p,'enhance',119999,{slotId:0});assert.equal(p.inventory.tickets,11);
+  assert.throws(()=>room.dispatch(p,{runId:room.runId,phase:'FORGE',type:'enhance',commandId:'after-deadline',...commandFields(p,'enhance',{slotId:0})},120000),/단계/);
   const expectedLevel=forge.success?2:1;
   assert.equal(room.phase,'ACTIVE');assert.equal(p.initialLevel,expectedLevel);assert.equal(p.initialRating,forge.success?1008:1000);assert.equal(p.inventory.slots[0].lastForge.acknowledged,true);
-  assert.equal(room.ranking.seededAt,90000);assert.equal(room.ranking.endAt,990000);assert.equal(p.inventory.slots[0].level,forge.level);
-  const initial=structuredClone(room.ranking.initialStandings);room.tick(90001);room.ranking.join(p);
+  assert.equal(room.ranking.seededAt,120000);assert.equal(room.ranking.endAt,1020000);assert.equal(p.inventory.slots[0].level,forge.level);
+  const initial=structuredClone(room.ranking.initialStandings);room.tick(120001);room.ranking.join(p);
   assert.deepEqual(room.ranking.initialStandings,initial);assert.equal(p.inventory.tickets,11);
 });
 
@@ -45,9 +45,9 @@ test('one completed pupil waits; disconnected pupils do not count as completed; 
   assert.equal(room.state(a,40).me.initialQuizComplete,true);assert.equal(room.state(room.teacher,40).room.ranking.initialQuiz.complete,1);
   b.socket=null;room.tick(1000);assert.equal(room.phase,'QUIZ');assert.throws(()=>op(a,'createBall',1000,{slotId:1}));
   for(let i=0;i<40;i++)answer(b,1001+i);
-  assert.equal(room.phase,'FORGE');assert.equal(room.ranking.phaseEndAt,31040);assert.equal(b.inventory.tickets,90);
+  assert.equal(room.phase,'FORGE');assert.equal(room.ranking.phaseEndAt,61040);assert.equal(b.inventory.tickets,90);
   op(a,'createBall',1041,{slotId:1});assert.equal(a.inventory.tickets,90);
-  room.tick(31040);assert.equal(room.phase,'ACTIVE');assert.equal(a.rankingQuestion,null);
+  room.tick(61040);assert.equal(room.phase,'ACTIVE');assert.equal(a.rankingQuestion,null);
   room.tick(89999);assert.equal(a.rankingQuestion,null);room.tick(90000);assert.ok(a.rankingQuestion);answer(a,90000);assert.equal(a.inventory.tickets,92);
 });
 
@@ -56,18 +56,18 @@ test('pause preserves prep deadlines and every clock, teacher advance/end requir
   assert.throws(()=>op(room.teacher,'advance',1000),/확인/);op(room.teacher,'pause',10000);room.tick(100000);
   assert.equal(room.ranking.clockMs,10000);assert.equal(room.state(p,100000).room.remainingMs,50000);assert.throws(()=>op(p,'answer',100001),/일시정지/);
   op(room.teacher,'resumeGame',100000);room.tick(149999);assert.equal(room.phase,'QUIZ');room.tick(150000);assert.equal(room.phase,'FORGE');
-  op(room.teacher,'pause',160000);room.tick(250000);assert.equal(room.state(p,250000).room.remainingMs,20000);
-  op(room.teacher,'resumeGame',250000);room.tick(270000);assert.equal(room.phase,'ACTIVE');assert.equal(room.ranking.seededAt,90000);
-  assert.throws(()=>op(room.teacher,'endSession',270000),/확인/);op(room.teacher,'endSession',270001,{confirm:true});room.tick(270002);assert.equal(room.phase,'RESULTS');
+  op(room.teacher,'pause',160000);room.tick(250000);assert.equal(room.state(p,250000).room.remainingMs,50000);
+  op(room.teacher,'resumeGame',250000);room.tick(300000);assert.equal(room.phase,'ACTIVE');assert.equal(room.ranking.seededAt,120000);
+  assert.throws(()=>op(room.teacher,'endSession',300000),/확인/);op(room.teacher,'endSession',300001,{confirm:true});room.tick(300002);assert.equal(room.phase,'RESULTS');
 });
 
 test('fixed initial rankings use owned Lv12/Lv12/Lv9/Lv1, correct count, and seed order; history/growth never reseeds',()=>{
   const {room,students:[a,b,c,d],op}=fixture(4);room.tick(60000);
   for(const [p,level] of [[a,12],[b,12],[c,9],[d,1]])setLevel(p,0,level);
   a.initialCorrect=2;b.initialCorrect=4;d.inventory.highestBuild={...c.inventory.slots[0],level:17};d.inventory.slots[0].best=17;
-  room.tick(90000);assert.deepEqual(room.ranking.initialStandings.map(x=>x.id),[b.id,a.id,c.id,d.id]);
+  room.tick(120000);assert.deepEqual(room.ranking.initialStandings.map(x=>x.id),[b.id,a.id,c.id,d.id]);
   assert.deepEqual([a.initialRating,b.initialRating,c.initialRating,d.initialRating],[1088,1088,1064,1000]);
-  const fixed=room.ranking.initialStandings;setLevel(d,0,20);op(d,'resetBall',90001,{slotId:0});assert.equal(d.rating,1000);assert.equal(d.initialLevel,1);
+  const fixed=room.ranking.initialStandings;setLevel(d,0,20);op(d,'resetBall',120001,{slotId:0});assert.equal(d.rating,1000);assert.equal(d.initialLevel,1);
   a.rating=b.rating=1200;assert.deepEqual(room.ranking.standings().slice(0,2).map(x=>x.id),[b.id,a.id]);assert.equal(room.ranking.initialStandings,fixed);
   const late=room.add('나중');assert.equal(late.rating,1000);assert.equal(late.initialRank,5);room.ranking.join(late);assert.equal(late.inventory.tickets,10);
   assert.deepEqual(room.ranking.standings().slice(-2).map(x=>x.id),[d.id,late.id]);
@@ -76,32 +76,32 @@ test('fixed initial rankings use owned Lv12/Lv12/Lv9/Lv1, correct count, and see
 test('equal seeded students retain seed-derived tie order independent of names and current slot selection',()=>{
   const {room,students,op}=fixture(8);room.tick(60000);
   students.forEach((p,i)=>p.name='이름'+(8-i));const expected=[...students].sort((a,b)=>room.ranking.seedOrder(a.id).localeCompare(room.ranking.seedOrder(b.id))).map(p=>p.id);
-  room.tick(90000);assert.deepEqual(room.ranking.initialStandings.map(x=>x.id),expected);
-  for(const p of students)op(p,'selectSlot',90001,{slotId:0});assert.deepEqual(room.ranking.standings().map(x=>x.id),expected);
+  room.tick(120000);assert.deepEqual(room.ranking.initialStandings.map(x=>x.id),expected);
+  for(const p of students)op(p,'selectSlot',120001,{slotId:0});assert.deepEqual(room.ranking.standings().map(x=>x.id),expected);
 });
 
 test('late ranking preparation joins share remaining time, active joins start fresh and empty inventory recovers without funds',()=>{
   const {room,students:[p],op}=fixture();room.tick(50000);const q=room.add('늦은 문제');assert.equal(q.inventory.tickets,10);assert.equal(room.state(q,50000).room.remainingMs,10000);
   room.tick(60000);const f=room.add('늦은 강화');assert.equal(f.rankingQuestion,null);assert.equal(f.inventory.tickets,10);
-  op(p,'deleteBall',60001,{slotId:0});assert.equal(p.inventory.slots.filter(Boolean).length,0);room.tick(90000);
+  op(p,'deleteBall',60001,{slotId:0});assert.equal(p.inventory.slots.filter(Boolean).length,0);room.tick(120000);
   assert.equal(p.inventory.slots.filter(Boolean).length,1);assert.equal(p.inventory.tickets,10);assert.equal(p.initialLevel,1);
-  assert.equal(q.initialRank!==null,true);assert.equal(f.initialRank!==null,true);assert.equal(room.state(q,90000).me.question!==null,true);
+  assert.equal(q.initialRank!==null,true);assert.equal(f.initialRank!==null,true);assert.equal(room.state(q,120000).me.question!==null,true);
 });
 
 test('tournament freezes explicitly selected owned ball, invalidated selection falls back to highest current owned ball',()=>{
   const {room,students:[a,b,c],op}=fixture(3,{mode:'tournament'});room.tick(60000);
   for(const p of [a,b,c]){setLevel(p,0,9);setLevel(p,1,12);}
   op(a,'selectBattleSlot',60001,{slotId:0});op(b,'selectBattleSlot',60001,{slotId:0});op(b,'resetBall',60002,{slotId:0});
-  room.tick(90000);assert.equal(room.phase,'LOCKED');assert.equal(room.ranking.endAt,null);
+  room.tick(120000);assert.equal(room.phase,'LOCKED');assert.equal(room.ranking.endAt,null);
   assert.equal(a.build.level,8);assert.equal(a.tournamentSelection.automatic,false);
   assert.equal(b.build.level,11);assert.equal(b.tournamentSelection.automatic,true);assert.equal(c.build.level,11);
   assert.equal(room.competition.bracket.filter(x=>x.bye).length,1);assert.equal(room.add('다음 판').waiting,true);
-  room.tick(95000);assert.equal(room.phase,'BATTLE');assert.ok(room.competition.active.every(a=>a.limitTicks===2400));
+  room.tick(125000);assert.equal(room.phase,'BATTLE');assert.ok(room.competition.active.every(a=>a.limitTicks===2400));
 });
 
 test('one-student tournament terminates as a single entrant without a phantom duel',()=>{
-  const {room,students:[p]}=fixture(1,{mode:'tournament'});room.tick(90000);assert.equal(room.phase,'LOCKED');assert.equal(room.competition.active.length,0);
-  room.tick(95000);assert.equal(room.phase,'RESULTS');assert.equal(room.state(p,95000).room.results.tournament[0].id,p.id);
+  const {room,students:[p]}=fixture(1,{mode:'tournament'});room.tick(120000);assert.equal(room.phase,'LOCKED');assert.equal(room.competition.active.length,0);
+  room.tick(125000);assert.equal(room.phase,'RESULTS');assert.equal(room.state(p,125000).room.results.tournament[0].id,p.id);
 });
 
 test('retired settings/start, malformed upload and out-of-range inventory slots cannot mutate a new run',()=>{
