@@ -229,7 +229,8 @@ export class Room {
     for(const [slotId,b] of (p.inventory?.slots??[p.build]).entries()){
       if(!b||!buildReady(b)||(b.lastForge&&!b.lastForge.acknowledged))continue;
       const form=signatureBuild(b)?{name:signatureName(b.classId,b.level),classId:b.classId,tier:tierOf(b.level)}:getBall(b.ballId);if(!form||form.classId!==b.classId||form.tier!==tierOf(b.level))continue;
-      for(const kind of [b.level===19?'t1':null,CLASSES[b.classId]?.hidden?'hidden':null].filter(Boolean)){
+      const hidden=signatureBuild(b)?b.hidden:CLASSES[b.classId]?.hidden;
+      for(const kind of [b.level===19?'t1':null,hidden?'hidden':null].filter(Boolean)){
         const key=p.id+':'+slotId+':'+kind;if(this.announced.has(key))continue;
         this.announced.add(key);this.announcements.push({id:this.runId+':'+key,name:p.name,ballName:form.name,tier:tierOf(b.level),kind,at:now});
       }

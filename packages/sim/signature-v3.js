@@ -3,6 +3,7 @@ import {runAugment} from './signature-augments.js';
 import {makeContext,advanceSignatures,rememberLink} from './signature-primitives.js';
 import {updateZones,runDomain,closeDomain} from './signature-domains.js';
 import {runFinisher} from './signature-finishers.js';
+import {hiddenBase,runHiddenBase} from './signature-hidden.js';
 
 export function configureSignature(a,builds){
   if(!builds.some(b=>b.rulesetId===SIGNATURE_RULESET))return;
@@ -17,7 +18,7 @@ export function configureSignature(a,builds){
       (build.abilityRevision!=null&&build.abilityRevision!==SIGNATURE_META.abilityRevision))
       throw Error('미완성 시그니처 빌드');
     b.ballName=signatureName(b.classId,b.level);
-    b.sig={enemy:a.balls[1-i],picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
+    b.sig={enemy:a.balls[1-i],base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
       public:{picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
         awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,
@@ -64,6 +65,7 @@ export function signatureStep(a,m){
     }
     if(s.ultimate)runFinisher(ctx.select(s.ultimate),s.ultimate,s,events);
     if(s.zone)runDomain(ctx.select(s.domain),s.domain,s,events);
+    if(s.base)runHiddenBase(ctx.select(s.base),events);
     for(const event of events){
       for(const pick of s.picks){
         if(pick.level===18&&!s.zone)continue;
@@ -80,7 +82,7 @@ export function signatureStep(a,m){
 export function signatureSnapshot(b){
   const s=b.sig;
   return {...s.public,status:s.status,zone:s.zone?{...s.zone}:null,
-    shield:Math.round(s.guard*10)/10,ultimateAt:s.ultimateAt,castUntil:s.castUntil};
+    shield:Math.round(s.guard*10)/10,ultimateAt:s.ultimateAt,castUntil:s.castUntil,releasedAt:s.releasedAt};
 }
 export function finishSignatures(a,m){
   for(const b of a.balls)closeDomain(a,b,m,'match-ended');

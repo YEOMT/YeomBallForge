@@ -4,7 +4,7 @@ import {SIGNATURE_CLASSES,SIGNATURE_AUGMENTS,SIGNATURE_DOMAINS,AUGMENT_LEVELS,si
 import {augmentTrigger,signatureCooldown} from '../packages/sim/signature-augments.js';
 import {DOMAIN_TIMING} from '../packages/sim/signature-domains.js';
 import {ULTIMATE_RULES} from '../packages/sim/signature-finishers.js';
-import {roster} from '../public/visual-map.js';
+import {roster} from '../public/visual-map-v32.js';
 
 const read=file=>readFile('spec/data/signature-v3-'+file,'utf8');
 const source=JSON.parse(await read('classes.json'));
@@ -25,20 +25,20 @@ function splitRow(line){
 }
 const [header,...rows]=(await read('cards.csv')).trim().split(/\r?\n/).map(splitRow);
 assert.equal(header.length,19);
-assert.equal(rows.length,105);
-assert.equal(source.length,15);
-assert.equal(Object.keys(SIGNATURE_CLASSES).length,15);
+assert.equal(rows.length,119);
+assert.equal(source.length,17);
+assert.equal(Object.keys(SIGNATURE_CLASSES).length,17);
 const hidden=source.filter(s=>SIGNATURE_CLASSES[s.id].hidden);
-assert.equal(hidden.length,3);
+assert.equal(hidden.length,5);
 const ids=new Set();
 for(const cl of source){
   const {hidden,visualId,...record}=SIGNATURE_CLASSES[cl.id];
   assert.deepEqual(record,cl);
   const art=roster.find(r=>r.classId===cl.id);
-  assert.equal(art.hidden,hidden);
+  assert.ok(art,cl.id);
   assert.equal(art.visualId,visualId);
-  for(const path of [art.core,art.icon]){
-    const png=await readFile('public/assets/ball-v27/'+path);
+  for(const path of [...Object.values(art.images),...Object.values(art.effects),...Object.values(art.parts)]){
+    const png=await readFile('public/assets/ball-v32/'+path);
     assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   }
   assert.deepEqual([2,5,10,16,20].map(n=>signatureName(cl.id,n-1)),cl.n);
@@ -63,10 +63,10 @@ for(const p of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     assert.ok(level===20&&ULTIMATE_RULES.windup>0&&ULTIMATE_RULES.damageScale>0&&ULTIMATE_RULES.interval>0);
   }
 }
-assert.equal(ids.size,345);
+assert.equal(ids.size,391);
 const stats={classes:source.length,normal:source.length-hidden.length,hidden:hidden.length,rows:rows.length,names:source.flatMap(c=>c.n).length,
   augments:SIGNATURE_AUGMENTS.length,domains:SIGNATURE_DOMAINS.length,finishers:SIGNATURE_AUGMENTS.filter(p=>p.level===20).length};
-assert.deepEqual(stats,{classes:15,normal:12,hidden:3,rows:105,names:75,augments:315,domains:30,finishers:45});
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/content.json',JSON.stringify(stats,null,2)+'\n');
+assert.deepEqual(stats,{classes:17,normal:12,hidden:5,rows:119,names:85,augments:357,domains:34,finishers:51});
+await mkdir('docs/evidence-v3.2',{recursive:true});
+await writeFile('docs/evidence-v3.2/content.json',JSON.stringify(stats,null,2)+'\n');
 console.log(stats);

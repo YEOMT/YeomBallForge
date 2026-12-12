@@ -466,7 +466,15 @@ export class RankingSession {
   state(p) {
     const preparation=['QUIZ','FORGE'].includes(this.room.phase),end=preparation?this.phaseEndAt:this.room.phase==='DRAINING'?this.drainAt:this.endAt;
     const standings=this.standings(),ranking={version:this.version,phase:this.room.phase,preparation,seeded:this.seeded,seededAt:this.seededAt,
-      ...(p.role==='teacher'?{initialStandings:this.initialStandings}:{}),top10:this.seeded?standings.slice(0,10):[],matches:p.role==='teacher'?this.matchList():[],
+      ...(p.role==='teacher'?{initialStandings:this.initialStandings}:{}),top10:this.seeded?standings.slice(0,10).map(row=>{
+        // Only an official completed match can supply the portrait. Never
+        // publish a pending offer, a private inventory or a replay token.
+        if(!this.signature)return row;
+        const id=this.room.students.get(row.id)?.recentMatches?.[0];
+        const result=id&&this.records.get(id)?.summary;
+        const ball=result?.status!=='void'&&result?.players?.find(x=>x.id===row.id);
+        return ball?{...row,lastBall:{classId:ball.classId,level:ball.level}}:row;
+      }):[],matches:p.role==='teacher'?this.matchList():[],
       initialQuiz:{total:this.initialParticipants.length,complete:this.initialParticipants.filter(id=>{const s=this.room.students.get(id);return s?.initialAnswered===s?.initialQuestionCount;}).length},
       queued:this.room.active().filter(p=>p.queue).length,clockMs:this.clockMs,draining:this.room.phase==='DRAINING',
       remainingMs:end===null||['RESULTS','BATTLE','LOCKED'].includes(this.room.phase)?0:Math.max(0,end-this.clockMs),

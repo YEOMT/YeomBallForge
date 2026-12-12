@@ -1,0 +1,1455 @@
+{
+  "errors": [],
+  "samples": [
+    {
+      "pair": [
+        "crimson",
+        "blade"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 35200,
+      "level": 3,
+      "tick": 54,
+      "firstAugment": 44,
+      "final": 1883,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "summoner",
+        "prism"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 35201,
+      "level": 9,
+      "tick": 144,
+      "firstAugment": 18,
+      "final": 1175,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 35202,
+      "level": 16,
+      "tick": 240,
+      "firstAugment": 21,
+      "final": 1613,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "bolt",
+        "summoner"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31020,
+      "level": 20,
+      "tick": 78,
+      "firstAugment": 1,
+      "final": 449,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "gomu_pirate",
+        "muhahan"
+      ],
+      "picks": [
+        "a",
+        "b"
+      ],
+      "zones": [
+        "a",
+        "b"
+      ],
+      "seed": 32508,
+      "level": 20,
+      "tick": 78,
+      "firstAugment": 26,
+      "final": 547,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "crimson",
+        "blade"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31000,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 13,
+      "final": 570,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "frost",
+        "portal"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31010,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 11,
+      "final": 482,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "bolt",
+        "summoner"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31020,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 1,
+      "final": 449,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31030,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 21,
+      "final": 648,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "seed",
+        "beam"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31040,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 14,
+      "final": 547,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "blade",
+        "cue_master"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31050,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 5,
+      "final": 1065,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "portal",
+        "scrap_mech"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31060,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 20,
+      "final": 548,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "summoner",
+        "prism"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31070,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 18,
+      "final": 456,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "crystal",
+        "gravity"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31080,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 7,
+      "final": 518,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "beam",
+        "hourglass"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31090,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 12,
+      "final": 521,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "cue_master",
+        "gomu_pirate"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31100,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 32,
+      "final": 759,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "scrap_mech",
+        "muhahan"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31110,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 13,
+      "final": 511,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "prism",
+        "crimson"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31120,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 21,
+      "final": 538,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "gravity",
+        "frost"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31130,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 4,
+      "final": 518,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "hourglass",
+        "bolt"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31140,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 59,
+      "final": 519,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "gomu_pirate",
+        "muhahan"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31150,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 13,
+      "final": 509,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "muhahan",
+        "seed"
+      ],
+      "picks": [
+        "a",
+        "bca"
+      ],
+      "zones": [
+        "b",
+        "a"
+      ],
+      "seed": 31160,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 15,
+      "final": 592,
+      "reason": "ko",
+      "winner": "A"
+    }
+  ],
+  "benchmarks": [
+    {
+      "mode": "normal",
+      "width": 640,
+      "height": 720,
+      "resumed": false,
+      "finishMs": 4607,
+      "frames": 613,
+      "peak": 33,
+      "fps": 45.35,
+      "p95draw": 5.6,
+      "p95interval": 33.4,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "low",
+      "width": 390,
+      "height": 484,
+      "resumed": true,
+      "finishMs": 0,
+      "frames": 268,
+      "peak": 24,
+      "fps": 59.78,
+      "p95draw": 1.8,
+      "p95interval": 16.7,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "reduced",
+      "width": 360,
+      "height": 458,
+      "resumed": true,
+      "finishMs": 0,
+      "frames": 262,
+      "peak": 25,
+      "fps": 60,
+      "p95draw": 2.3,
+      "p95interval": 16.7,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "browser": "134.0.6998.35",
+  "parity": [
+    {
+      "tick": 547,
+      "hp": [
+        24.4,
+        0
+      ],
+      "winner": "A",
+      "ledger": 104,
+      "mode": "normal",
+      "assets": {
+        "loaded": 14,
+        "failed": 0,
+        "decodedBytes": 3670016,
+        "decodeMs": 1662.5,
+        "requests": 14,
+        "cacheSize": 14,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    },
+    {
+      "tick": 547,
+      "hp": [
+        24.4,
+        0
+      ],
+      "winner": "A",
+      "ledger": 104,
+      "mode": "low",
+      "assets": {
+        "loaded": 14,
+        "failed": 0,
+        "decodedBytes": 3670016,
+        "decodeMs": 1405.8,
+        "requests": 14,
+        "cacheSize": 14,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    },
+    {
+      "tick": 547,
+      "hp": [
+        24.4,
+        0
+      ],
+      "winner": "A",
+      "ledger": 104,
+      "mode": "reduced",
+      "assets": {
+        "loaded": 14,
+        "failed": 0,
+        "decodedBytes": 3670016,
+        "decodeMs": 1417.1,
+        "requests": 14,
+        "cacheSize": 14,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    },
+    {
+      "tick": 547,
+      "hp": [
+        24.4,
+        0
+      ],
+      "winner": "A",
+      "ledger": 104,
+      "mode": "off",
+      "assets": {
+        "loaded": 14,
+        "failed": 0,
+        "decodedBytes": 3670016,
+        "decodeMs": 1185.7,
+        "requests": 14,
+        "cacheSize": 14,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    },
+    {
+      "tick": 547,
+      "hp": [
+        24.4,
+        0
+      ],
+      "winner": "A",
+      "ledger": 104,
+      "mode": "missing",
+      "assets": {
+        "loaded": 0,
+        "failed": 24,
+        "decodedBytes": 0,
+        "decodeMs": 1131.8,
+        "requests": 24,
+        "cacheSize": 24,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    }
+  ],
+  "damageLedger": [
+    [
+      36,
+      "B",
+      "A",
+      "v3:muhahan:12:b",
+      6
+    ],
+    [
+      36,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      43,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      48,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      4.7
+    ],
+    [
+      53,
+      "A",
+      "B",
+      "v3:gomu_pirate:12:a",
+      6
+    ],
+    [
+      55,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      4.9
+    ],
+    [
+      55,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      60,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      62,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      2.4
+    ],
+    [
+      63,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      66,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      75,
+      "A",
+      "B",
+      "v3:gomu_pirate:3:a",
+      3
+    ],
+    [
+      77,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      77,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      87,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      89,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      97,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      98,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      107,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      108,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      108,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      2
+    ],
+    [
+      117,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      118,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      119,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      5.5
+    ],
+    [
+      127,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      20.2
+    ],
+    [
+      128,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      143,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      148,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      4.9
+    ],
+    [
+      150,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      153,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      155,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      2.4
+    ],
+    [
+      155,
+      "A",
+      "B",
+      "v3:gomu_pirate:15:a",
+      5
+    ],
+    [
+      159,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      167,
+      "B",
+      "A",
+      "v3:muhahan:12:b",
+      6
+    ],
+    [
+      168,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      169,
+      "A",
+      "B",
+      "v3:gomu_pirate:12:a",
+      6
+    ],
+    [
+      176,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      176,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      4.7
+    ],
+    [
+      206,
+      "A",
+      "B",
+      "v3:gomu_pirate:domain:a",
+      10
+    ],
+    [
+      211,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      223,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      241,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      4.9
+    ],
+    [
+      246,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      246,
+      "A",
+      "B",
+      "v3:gomu_pirate:3:a",
+      3
+    ],
+    [
+      247,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      5.5
+    ],
+    [
+      248,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      2.9
+    ],
+    [
+      250,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      252,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      257,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      265,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      281,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      289,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      299,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      304,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      4.7
+    ],
+    [
+      306,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      307,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      308,
+      "A",
+      "B",
+      "v3:gomu_pirate:12:a",
+      6
+    ],
+    [
+      317,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      327,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      328,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      337,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      338,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      341,
+      "B",
+      "A",
+      "v3:muhahan:12:b",
+      6
+    ],
+    [
+      345,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      347,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      20.2
+    ],
+    [
+      348,
+      "B",
+      "A",
+      "v3:muhahan:20:b",
+      14.3
+    ],
+    [
+      350,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      4.9
+    ],
+    [
+      351,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      355,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      357,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      357,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      2.9
+    ],
+    [
+      357,
+      "A",
+      "B",
+      "v3:gomu_pirate:15:a",
+      5
+    ],
+    [
+      357,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      361,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      363,
+      "A",
+      "B",
+      "v3:gomu_pirate:15:a",
+      8
+    ],
+    [
+      367,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      394,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      402,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      411,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      422,
+      "A",
+      "B",
+      "v3:gomu_pirate:12:a",
+      6
+    ],
+    [
+      428,
+      "A",
+      "B",
+      "v3:gomu_pirate:3:a",
+      3
+    ],
+    [
+      431,
+      "B",
+      "A",
+      "v3:muhahan:3:b",
+      4.5
+    ],
+    [
+      432,
+      "B",
+      "A",
+      "v3:muhahan:base:a",
+      4.7
+    ],
+    [
+      438,
+      "A",
+      "B",
+      null,
+      15.6
+    ],
+    [
+      438,
+      "B",
+      "A",
+      null,
+      15.8
+    ],
+    [
+      443,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      4.9
+    ],
+    [
+      444,
+      "B",
+      "A",
+      "v3:muhahan:6:b",
+      6
+    ],
+    [
+      448,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      450,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      2.9
+    ],
+    [
+      455,
+      "B",
+      "A",
+      "v3:muhahan:domain:b",
+      4
+    ],
+    [
+      464,
+      "A",
+      "B",
+      "v3:gomu_pirate:6:a",
+      2
+    ],
+    [
+      479,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      484,
+      "B",
+      "A",
+      "v3:muhahan:12:b",
+      6
+    ],
+    [
+      491,
+      "B",
+      "A",
+      "v3:muhahan:15:b",
+      5
+    ],
+    [
+      507,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      515,
+      "B",
+      "A",
+      "v3:muhahan:9:b",
+      3.5
+    ],
+    [
+      527,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      533,
+      "A",
+      "B",
+      "v3:gomu_pirate:3:a",
+      3
+    ],
+    [
+      536,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      4.9
+    ],
+    [
+      536,
+      "B",
+      "A",
+      "v3:muhahan:3:b",
+      4.5
+    ],
+    [
+      537,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      8.4
+    ],
+    [
+      541,
+      "A",
+      "B",
+      "v3:gomu_pirate:9:a",
+      3.8
+    ],
+    [
+      543,
+      "A",
+      "B",
+      "v3:gomu_pirate:base:a",
+      2.9
+    ],
+    [
+      547,
+      "A",
+      "B",
+      "v3:gomu_pirate:20:a",
+      2
+    ]
+  ],
+  "simultaneous": {
+    "assets": {
+      "loaded": 14,
+      "failed": 0,
+      "decodedBytes": 3670016,
+      "decodeMs": 2604,
+      "requests": 14,
+      "cacheSize": 14,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0
+    },
+    "ticks": [
+      168,
+      72
+    ]
+  },
+  "progression": {
+    "assets": {
+      "loaded": 28,
+      "failed": 0,
+      "decodedBytes": 7340032,
+      "decodeMs": 5364.6,
+      "requests": 28,
+      "cacheSize": 28,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0
+    },
+    "ticks": [
+      54,
+      144,
+      240,
+      78
+    ]
+  },
+  "fighters": {
+    "assets": {
+      "loaded": 98,
+      "failed": 0,
+      "decodedBytes": 25690112,
+      "decodeMs": 58772.8,
+      "requests": 98,
+      "cacheSize": 98,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0
+    },
+    "ticks": [
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198
+    ]
+  },
+  "finish": {
+    "assets": {
+      "loaded": 14,
+      "failed": 0,
+      "decodedBytes": 3670016,
+      "decodeMs": 2337.6,
+      "requests": 14,
+      "cacheSize": 14,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0
+    },
+    "ticks": [
+      547,
+      547,
+      547
+    ]
+  },
+  "video": {
+    "seed": 32508,
+    "bytes": 1477226,
+    "muted": true
+  }
+}

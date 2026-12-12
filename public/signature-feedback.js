@@ -1,6 +1,8 @@
 // v3.1 reads only recorded IDs and confirmed events. Labels for Lv.9, 15
 // and 20 are short display aliases, never new ability or damage sources.
 const moves={
+  gomu_pirate:['교차 난타','이중 팽창','반동 돌진','쐐기 연타','거대 낙하','접힘 강타','폭풍 난타','초거대 철권','반동 유성'],
+  muhahan:['접힘 절단','엇갈린 파동','반전 장막','이중 수렴','사출 회랑','접근 봉쇄','푸른 접힘','자색 해일','무한 경계'],
   mace:['벽 파편','회전 돌풍','내리치기','반동 올려치기','쌍철퇴 소용돌이','균열 추적','사방 압착','거신의 쌍추','천공 낙하'],
   seed:['덩굴 연결','세 갈래 꽃잎','가시 갑옷','가시 발아','연쇄 꽃폭죽','거대 열매','세계수 포위','나선 개화','정원 재생'],
   cue_master:['두 번째 쿠션','흰 공 가속','정조준','세 벽 폭발','더블 히트','귀환 사격','네 벽 결정타','브레이크 샷','관통 직격'],
@@ -20,6 +22,8 @@ const moves={
 // Short names for secondary steps in order 3ABC, 6ABC, 12ABC, 18ABC.
 // Used on confirmed actions only. Selection cards retain their full copy.
 const supporting={
+  gomu_pirate:['짧은 잽','풍선 방어','벽 차기','쌍주먹','압축 포탄','맞반동','엇박자 훅','충돌 팽창','회수 주먹','갑판 협공','대폭발','마지막 반동'],
+  muhahan:['청색 매듭','밀어내기','간격 방어','끌림 선','역류','잔류 장막','회수 고리','측면 사출','차단 반격','접힘 격자','경계 방출','중앙 결계'],
   mace:['끝 밀기','회전 가속','중량 타격','반동 납추','보조 철구','인양 관절','벽 연타','반경 확장','벽 균열','벽 충격 저장','회전축 전진','추가 낙하'],
   seed:['씨앗 심기','개화 유도','씨앗 회수','뿌리 갈고리','꽃가루 주머니','씨앗 바구니','덩굴 감속','새싹 생성','갑옷 씨앗','추가 덩굴','꽃 재발사','열매 수확'],
   cue_master:['첫 쿠션','보조 공','조준선','경로 띠','넓은 큐','각도 조준','충전 보존','보조 공 복귀','조준 연장','경계 쿠션','추가 보조 공','중심 재조준'],
@@ -37,6 +41,7 @@ const supporting={
   hourglass:['피격 기록','발자취','귀환점','기록 구슬','추적 시침','모래 고리','방향 기록','잔상 조정','모래 폭발','기록 복제','궤적 역재생','귀환점 재사용']
 };
 const contacts={
+  gomu_pirate:'stretch',muhahan:'refraction',
   mace:'rubble',seed:'organic',cue_master:'ricochet',scrap_mech:'part',crimson:'flame',
   frost:'ice',bolt:'electric',blade:'slash',portal:'teleport',summoner:'summon-hit',
   crystal:'glass',beam:'beam',prism:'prism-shot',gravity:'void',hourglass:'time'
@@ -49,6 +54,10 @@ export function signatureStyle(id){
   if(cache.has(id))return cache.get(id);
   const fields=id.split(':'),[prefix,job,stage,side]=fields;
   if(prefix!=='v3'||fields.length!==4||!Object.hasOwn(moves,job))return;
+  if(stage==='base'&&side==='a'&&(job==='gomu_pirate'||job==='muhahan')){
+    const style={job,level:2,lane:0,side,contactLabel:job==='gomu_pirate'?'탄성 주먹':'간격 조율',sound:contacts[job]};
+    cache.set(id,style);return style;
+  }
   const domain=stage==='domain',level=domain?16:Number(stage),lane='abc'.indexOf(side);
   if(!domain&&(![3,6,9,12,15,18,20].includes(level)||stage!==String(level))||side.length!==1||lane<0||lane>(domain?1:2))return;
   const move=moves[job][offsets[level]+lane];

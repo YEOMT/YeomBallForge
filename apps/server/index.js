@@ -28,7 +28,7 @@ export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRec
 const outputStates = new WeakMap();
 const contentPaths = new Set([
   '/packages/content/signature-v3.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
-  '/packages/sim/signature-v3.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
+  '/packages/sim/signature-v3.js','/packages/sim/signature-hidden.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
   '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',

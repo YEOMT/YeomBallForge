@@ -17,6 +17,8 @@ export const SOUND_RECIPES=Object.freeze({
   relock:[[960,375,.06,'noise',.032],[162,287,.105,'triangle',.04]],
   coda:[[118,27,.29,'sine',.1],[2080,140,.16,'noise',.048]],
   crack:[[350,92,.17,'triangle',.037],[2350,620,.19,'noise',.024]],
+  stretch:[[95,278,.064,'triangle',.038],[182,51,.118,'sine',.046]],
+  refraction:[[411,206,.151,'sine',.024],[822,520,.10,'triangle',.011]],
   rubble:[[164,44,.24,'sine',.072],[800,170,.25,'noise',.048,.62]],
   'victory-low':[[392,392,.32,'triangle',.048],[784,784,.22,'sine',.012]],
   'victory-mid':[[493.88,493.88,.34,'triangle',.045],[987.76,987.76,.26,'sine',.011]],

@@ -1,0 +1,909 @@
+{
+  "browser": "134.0.6998.35",
+  "scope": "Loopback + headless viewport simulation. Injected successful draws, forced hidden offer, 90 tickets after prep, preset opponent at Lv.19, injected second successful draw at Lv.20. No production rooms or real devices.",
+  "geometry": [
+    {
+      "mode": "class",
+      "width": 360,
+      "height": 800,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "class",
+      "width": 390,
+      "height": 844,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "class",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "class",
+      "width": 1920,
+      "height": 1080,
+      "columns": 4,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "class",
+      "width": 1280,
+      "height": 720,
+      "columns": 4,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment",
+      "width": 360,
+      "height": 800,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment",
+      "width": 390,
+      "height": 844,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment",
+      "width": 1920,
+      "height": 1080,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment",
+      "width": 1280,
+      "height": 720,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-9",
+      "width": 360,
+      "height": 800,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-9",
+      "width": 390,
+      "height": 844,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-9",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-9",
+      "width": 1920,
+      "height": 1080,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-9",
+      "width": 1280,
+      "height": 720,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-15",
+      "width": 360,
+      "height": 800,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-15",
+      "width": 390,
+      "height": 844,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-15",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-15",
+      "width": 1920,
+      "height": 1080,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "augment-15",
+      "width": 1280,
+      "height": 720,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "awakening",
+      "width": 360,
+      "height": 800,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "awakening",
+      "width": 390,
+      "height": 844,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "awakening",
+      "width": 844,
+      "height": 390,
+      "columns": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "awakening",
+      "width": 1920,
+      "height": 1080,
+      "columns": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "awakening",
+      "width": 1280,
+      "height": 720,
+      "columns": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "hidden-offer",
+      "width": 360,
+      "height": 800,
+      "columns": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "hidden-offer",
+      "width": 390,
+      "height": 844,
+      "columns": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "hidden-offer",
+      "width": 844,
+      "height": 390,
+      "columns": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "hidden-offer",
+      "width": 1920,
+      "height": 1080,
+      "columns": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "hidden-offer",
+      "width": 1280,
+      "height": 720,
+      "columns": 0,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "finisher",
+      "width": 360,
+      "height": 800,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "finisher",
+      "width": 390,
+      "height": 844,
+      "columns": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "finisher",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "finisher",
+      "width": 1920,
+      "height": 1080,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    },
+    {
+      "mode": "finisher",
+      "width": 1280,
+      "height": 720,
+      "columns": 3,
+      "overflow": 0,
+      "clipped": 0,
+      "overlap": 0,
+      "minTarget": 46,
+      "failed": 0
+    }
+  ],
+  "scenes": [
+    "guide",
+    "practice",
+    "tournament-lineup",
+    "tournament-host",
+    "class-390",
+    "class-1280",
+    "preview",
+    "augment-390",
+    "augment-1280",
+    "augment-9-390",
+    "augment-9-1280",
+    "safeguard",
+    "augment-15-390",
+    "augment-15-1280",
+    "awakening-390",
+    "awakening-1280",
+    "hidden-offer-390",
+    "hidden-offer-1280",
+    "finisher-390",
+    "finisher-1280",
+    "second-offer",
+    "teacher",
+    "student",
+    "history",
+    "replay",
+    "compare"
+  ],
+  "errors": [],
+  "levels": [
+    {
+      "level": 2,
+      "classId": "mace",
+      "name": "철퇴볼",
+      "picks": {},
+      "awakening": null
+    },
+    {
+      "level": 3,
+      "classId": "mace",
+      "name": "철퇴볼",
+      "picks": {
+        "3": "a"
+      },
+      "awakening": null
+    },
+    {
+      "level": 4,
+      "classId": "mace",
+      "name": "철퇴볼",
+      "picks": {
+        "3": "a"
+      },
+      "awakening": null
+    },
+    {
+      "level": 5,
+      "classId": "mace",
+      "name": "강철 추",
+      "picks": {
+        "3": "a"
+      },
+      "awakening": null
+    },
+    {
+      "level": 6,
+      "classId": "mace",
+      "name": "강철 추",
+      "picks": {
+        "3": "a",
+        "6": "b"
+      },
+      "awakening": null
+    },
+    {
+      "level": 7,
+      "classId": "mace",
+      "name": "강철 추",
+      "picks": {
+        "3": "a",
+        "6": "b"
+      },
+      "awakening": null
+    },
+    {
+      "level": 8,
+      "classId": "mace",
+      "name": "강철 추",
+      "picks": {
+        "3": "a",
+        "6": "b"
+      },
+      "awakening": null
+    },
+    {
+      "level": 9,
+      "classId": "mace",
+      "name": "강철 추",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c"
+      },
+      "awakening": null
+    },
+    {
+      "level": 10,
+      "classId": "mace",
+      "name": "거암철퇴구",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c"
+      },
+      "awakening": null
+    },
+    {
+      "level": 11,
+      "classId": "mace",
+      "name": "거암철퇴구",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c"
+      },
+      "awakening": null
+    },
+    {
+      "level": 12,
+      "classId": "mace",
+      "name": "거암철퇴구",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a"
+      },
+      "awakening": null
+    },
+    {
+      "level": 13,
+      "classId": "mace",
+      "name": "거암철퇴구",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a"
+      },
+      "awakening": null
+    },
+    {
+      "level": 14,
+      "classId": "mace",
+      "name": "거암철퇴구",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a"
+      },
+      "awakening": null
+    },
+    {
+      "level": 15,
+      "classId": "mace",
+      "name": "거암철퇴구",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a",
+        "15": "b"
+      },
+      "awakening": null
+    },
+    {
+      "level": 16,
+      "classId": "mace",
+      "name": "대지분쇄자",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a",
+        "15": "b"
+      },
+      "awakening": "b"
+    },
+    {
+      "level": 17,
+      "classId": "gomu_pirate",
+      "name": "파도를 튕기는 제독",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a",
+        "15": "b"
+      },
+      "awakening": "b"
+    },
+    {
+      "level": 18,
+      "classId": "gomu_pirate",
+      "name": "파도를 튕기는 제독",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a",
+        "15": "b",
+        "18": "c"
+      },
+      "awakening": "b"
+    },
+    {
+      "level": 19,
+      "classId": "gomu_pirate",
+      "name": "파도를 튕기는 제독",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a",
+        "15": "b",
+        "18": "c"
+      },
+      "awakening": "b"
+    },
+    {
+      "level": 20,
+      "classId": "gomu_pirate",
+      "name": "하늘을 두드리는 거인",
+      "picks": {
+        "3": "a",
+        "6": "b",
+        "9": "c",
+        "12": "a",
+        "15": "b",
+        "18": "c",
+        "20": "a"
+      },
+      "awakening": "b"
+    }
+  ],
+  "lifecycle": {
+    "cycles": 30,
+    "hiddenResume": 30,
+    "frames": 47,
+    "rows": [
+      {
+        "mode": "normal",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "low",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "reduced",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "normal",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "low",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "reduced",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "normal",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "low",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "reduced",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "normal",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "low",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "reduced",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "normal",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "low",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "reduced",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "normal",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "low",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "reduced",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "normal",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "low",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "reduced",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "normal",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "low",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "reduced",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "normal",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "low",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "reduced",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "normal",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      },
+      {
+        "mode": "low",
+        "sound": false,
+        "played": 0,
+        "peak": 0
+      },
+      {
+        "mode": "reduced",
+        "sound": true,
+        "played": 10,
+        "peak": 8
+      }
+    ],
+    "residual": {
+      "eventListeners": 0,
+      "observers": 0,
+      "raf": 0,
+      "intervals": 0,
+      "timeouts": 0
+    },
+    "audio": {
+      "owners": 0,
+      "nodes": 0,
+      "graphNodes": 1,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 8,
+      "peakVoices": 4,
+      "played": 150,
+      "dropped": 30,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    }
+  },
+  "guide": {
+    "classes": 17,
+    "levels": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      20,
+      16
+    ],
+    "descriptions": 357,
+    "domains": 34
+  },
+  "practice": {
+    "growth": true,
+    "lockedDuringBattle": true,
+    "mixedLab": true
+  },
+  "tournament": {
+    "pendingPreserved": true,
+    "basicFallback": true,
+    "pausedReconnect": true,
+    "live": true
+  },
+  "transfers": [
+    {
+      "classId": "gomu_pirate",
+      "level": 20,
+      "domain": "b",
+      "finisher": "a"
+    },
+    {
+      "classId": "muhahan",
+      "level": 20,
+      "domain": "a",
+      "finisher": "b"
+    }
+  ],
+  "observer": {
+    "students": 2,
+    "browserStudents": 2,
+    "socketStudents": 0,
+    "teacher": 1,
+    "liveMatches": 1
+  },
+  "results": {
+    "transcendedOpponent": true,
+    "rankedImages": 2
+  },
+  "replayLabels": [
+    "고무해적볼 15B 영역B 초월A",
+    "무하한볼 15C 영역A 초월B"
+  ],
+  "rank": {
+    "reconnected": true,
+    "transfer": true,
+    "noReplayRewards": true,
+    "secondSlotUnaffected": true
+  },
+  "status": "PASS"
+}

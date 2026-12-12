@@ -11,7 +11,7 @@ const build=(id,cls,pattern)=>({...signaturePreset(cls,18,pattern,pattern==='b'?
 let matches=0;
 for(let r=0;r<3;r++)for(const [ix,c] of ids.entries())for(const d of 'abc'){
   const other=ids[(ix+r*2+5)%ids.length];
-  const seed=3300+r*15+ix;
+  const seed=3300+r*ids.length+ix;
   const duel=createArena([build('a',c,d),build('b',other,d)],{seed,id:'signature-coverage',outcomePolicy:'ranking'});
   matches++;
   for(const p of duel.balls)for(const active of p.sig.picks)traces.get(active.id).equipped++;
@@ -31,11 +31,11 @@ for(let r=0;r<3;r++)for(const [ix,c] of ids.entries())for(const d of 'abc'){
   for(const trace of seen)trace.activeMatches++;
 }
 const rows=[...traces.values()];
-assert.equal(rows.length,270);
+assert.equal(rows.length,306);
 assert.ok(rows.every(r=>r.equipped===6));
 const missing=rows.filter(row=>!row.activations).map(row=>row.id);
 const report={matches,level:19,patterns:['a','b','c'],observed:rows.length-missing.length,missing,
   scope:'Three opponents per side and fixed direction. No forced events or RNG overrides. hits counts positive direct signature hits. Movement, shielding and changes to a base object need not create a separate hit.',rows};
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/augment-natural.json',JSON.stringify(report,null,2)+'\n');
+await mkdir('docs/evidence-v3.2',{recursive:true});
+await writeFile('docs/evidence-v3.2/augment-natural.json',JSON.stringify(report,null,2)+'\n');
 console.log('matches',matches,'activated',report.observed,'not observed',missing);

@@ -13,7 +13,7 @@ import {SIGNATURE_HANDSHAKE} from '../packages/protocol/index.js';
 import {signatureStyle} from '../public/signature-feedback.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3.1/classroom';
+const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3.2/classroom';
 await mkdir(out,{recursive:true});
 const app=createGameServer({password:'local-only-ui-fixture',production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
@@ -21,7 +21,7 @@ await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;
 const browser=await chromium.launch();
 const sizes=[[360,800],[390,844],[844,390],[1920,1080],[1280,720]];
-const report={browser:browser.version(),scope:'Loopback + headless viewport simulation. Injected successful draws, forced hidden offer, 90 tickets after prep, legal Lv.20 opponent. No production rooms or real devices.',geometry:[],scenes:[],errors:[],levels:[]};
+const report={browser:browser.version(),scope:'Loopback + headless viewport simulation. Injected successful draws, forced hidden offer, 90 tickets after prep, preset opponent at Lv.19, injected second successful draw at Lv.20. No production rooms or real devices.',geometry:[],scenes:[],errors:[],levels:[]};
 const act=(p,name,value)=>p.locator('[data-action="'+name+'"]'+(value===undefined?'':'[data-value="'+value+'"]')).first();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(test,label,timeout=9000){
@@ -184,10 +184,18 @@ async function testLifecycle(){
 }
 async function testPractice(){
   const guide=await page();
+  await guide.setViewportSize({width:1280,height:1080});
   await guide.locator('[data-open="art"]').click();
+  for(const stage of [9,15,19]){
+    await guide.locator('[data-stage="'+stage+'"]').click();
+    const cards=guide.locator('.art-grid img');
+    assert.equal(await cards.count(),17);
+    await cards.evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+    await guide.locator('.art-shelf').screenshot({path:out+'/roster-'+(stage+1)+'.png',animations:'disabled'});
+  }
   await guide.locator('.sig-guide summary').click();
   const job=guide.locator('[aria-label="도감 직업"]'),level=guide.locator('[aria-label="도감 단계"]');
-  assert.equal(await job.locator('option').count(),15);
+  assert.equal(await job.locator('option').count(),17);
   for(const c of Object.values(SIGNATURE_CLASSES)){
     await job.selectOption(c.id);
     for(const n of AUGMENT_LEVELS){
@@ -207,7 +215,7 @@ async function testPractice(){
   }
   await guide.setViewportSize({width:390,height:844});
   await guide.locator('.sig-guide').screenshot({path:out+'/guide.png',animations:'disabled'});report.scenes.push('guide');
-  report.guide={classes:15,levels:[...AUGMENT_LEVELS,16],descriptions:315,domains:30};
+  report.guide={classes:17,levels:[...AUGMENT_LEVELS,16],descriptions:357,domains:34};
   await guide.close();
   const local=await page();
   await local.clock.install();
@@ -315,13 +323,14 @@ try{
   const peer=await join(code,'지후');
   const players=[...room.students.values()];
   student=players[0];const other=players[1];
-  for(let i=1;i<=28;i++){
+  const extra=Number(process.env.SIGNATURE_SPECTATORS||0);
+  for(let i=1;i<=extra;i++){
     const spectator=await TestPeer.connect(origin.replace('http','ws')+'/ws');
     spectators.push(spectator);
     await spectator.send('join',{...SIGNATURE_HANDSHAKE,code,name:'수강'+i});
     await spectator.until(p=>p.state);
   }
-  assert.equal(room.students.size,30);
+  assert.equal(room.students.size,2+extra);
   await act(host,'start').click();
   await act(pupil,'rankAnswer').waitFor();
   await act(pupil,'rankAnswer',student.rankingQuestion.correctAnswer.id).click();
@@ -339,7 +348,7 @@ try{
       await bench.screenshot({path:out+'/safeguard.png',animations:'disabled'});report.scenes.push('safeguard');
     }
     if(lv===17){
-      const rng=[.1,0,.01];room.signatureDraw=()=>rng.shift()??.01;
+      const rng=[.1,0,.61];room.signatureDraw=()=>rng.shift()??.01;
     }
     await act(pupil,'enhance').click();
     await until(()=>slot().level===lv-1,'Lv.'+lv);
@@ -361,7 +370,7 @@ try{
     }else if(lv===17){
       await capture(pupil,'hidden-offer',0);
       const offer=slot().hiddenOffer;
-      assert.ok(SIGNATURE_CLASSES[offer.classId].hidden);
+      assert.equal(offer.classId,'gomu_pirate');
       await pupil.reload();
       await pupil.locator('.rank-tabs').waitFor();
       await act(pupil,'rankTab','forge').click();
@@ -399,10 +408,25 @@ try{
   await until(()=>student.inventory.growSlotId===1,'second slot');
   const two=student.inventory.slots[1];
   assert.equal(two.classId,'basic');assert.equal(student.inventory.battleSlotId,0);
-  Object.assign(other.inventory.slots[0],signaturePreset('blade',19,'bca','a'));
+  Object.assign(other.inventory.slots[0],signaturePreset('blade',18,'bca','a'));
   other.inventory.slots[0].revision++;
+  other.inventory.tickets=50;
   room.ranking.version++;
-  await until(()=>peer.state?.me?.inventory?.slots[0]?.level===19,'opponent preset');
+  await until(()=>peer.state?.me?.inventory?.slots[0]?.level===18,'opponent preset');
+  await act(peer,'rankTab','forge').click();
+  const opponent=()=>other.inventory.slots[0],draws=[0,0,.9];
+  room.signatureDraw=()=>draws.shift()??.1;
+  await act(peer,'enhance').click();
+  await act(peer,'hidden','yes').waitFor();
+  assert.equal(opponent().hiddenOffer.classId,'muhahan');
+  await snap(peer,'second-offer');
+  await act(peer,'hidden','yes').click();
+  await act(peer,'sigPreview','b').click();
+  await act(peer,'sigConfirm').click();
+  await until(()=>opponent().classId==='muhahan'&&!opponent().pendingChoice,'second hidden transfer');
+  assert.equal(opponent().augmentPicks[20],'b');
+  assert.equal(opponent().awakeningPick,'a');
+  report.transfers=[slot(),opponent()].map(b=>({classId:b.classId,level:b.level+1,domain:b.awakeningPick,finisher:b.augmentPicks[20]}));
   for(const p of [pupil,peer]){await act(p,'rankTab','live').click();await act(p,'queue').click();}
   await until(()=>student.currentMatch,'live');
   await act(host,'rankWatch').click();
@@ -410,7 +434,7 @@ try{
   await pupil.locator('.rank-canvas:visible').waitFor();
   await pupil.waitForTimeout(1250);
   report.observer={students:room.students.size,browserStudents:2,socketStudents:spectators.length,teacher:1,liveMatches:1};
-  assert.equal(report.observer.students,30);
+  assert.equal(report.observer.students,2+extra);
   await snap(host,'teacher');
   await pupil.setViewportSize({width:390,height:844});await snap(pupil,'student');
   await pupil.reload();
@@ -419,12 +443,18 @@ try{
   assert.equal(student.inventory.changePasses,1);assert.equal(other.inventory.changePasses,1);
   const before={tickets:student.inventory.tickets,rating:student.rating};
   await act(pupil,'rankTab','history').click();
-  await act(pupil,'replay').waitFor();await snap(pupil,'history');
+  await act(pupil,'replay').waitFor();
+  const result=await pupil.locator('.rank-history img').first().getAttribute('src');
+  assert.match(result,/transcend_icon/);
+  const top=await host.locator('.rank-board .rank-badge img').evaluateAll(imgs=>imgs.map(i=>i.src));
+  assert.equal(new Set(top.filter(path=>path.includes('transcend_icon'))).size,2);
+  report.results={transcendedOpponent:true,rankedImages:2};
+  await snap(pupil,'history');
   await pupil.evaluate(()=>{
     const draw=CanvasRenderingContext2D.prototype.fillText;
     const labels=window.replayLabels=new Set();
     CanvasRenderingContext2D.prototype.fillText=function(value,...args){
-      if(this.canvas.closest('dialog')&&/^(프리즘볼|달빛볼) 15[ABC] /.test(value))labels.add(value);
+      if(this.canvas.closest('dialog')&&/^(고무해적볼|무하한볼) 15[ABC] /.test(value))labels.add(value);
       return draw.call(this,value,...args);
     };
     window.restoreDraw=()=>{CanvasRenderingContext2D.prototype.fillText=draw;};
@@ -434,8 +464,8 @@ try{
   await pupil.waitForTimeout(1400);
   await snap(pupil,'replay');
   report.replayLabels=await pupil.evaluate(()=>{window.restoreDraw();return [...window.replayLabels];});
-  assert.ok(report.replayLabels.some(s=>/^프리즘볼 15B 영역B 초월A$/.test(s)));
-  assert.ok(report.replayLabels.some(s=>/^달빛볼 15[ABC] 영역A 초월B$/.test(s)));
+  assert.ok(report.replayLabels.some(s=>/^고무해적볼 15B 영역B 초월A$/.test(s)));
+  assert.ok(report.replayLabels.some(s=>/^무하한볼 15[ABC] 영역A 초월B$/.test(s)));
   await pupil.locator('dialog[open] [value=close]').click();
   assert.deepEqual({tickets:student.inventory.tickets,rating:student.rating},before);
   await act(pupil,'rankTab','forge').click();await act(pupil,'selectSlot','0').click();
@@ -457,7 +487,7 @@ try{
   console.log('PASS',report.geometry.length,'viewports, ranking, replay & class change');
 }catch(error){
   report.status='FAIL';
-  await pupil?.screenshot({path:'artifacts/v31-ui-error.png'}).catch(()=>{});
+  await pupil?.screenshot({path:'artifacts/v32-ui-error.png'}).catch(()=>{});
   console.error('State:',room?.phase,student?.inventory?.slots?.[0]?.pendingChoice,report.errors,report.geometry.at(-1));
   throw error;
 }finally{

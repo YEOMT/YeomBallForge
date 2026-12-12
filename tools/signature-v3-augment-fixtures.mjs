@@ -39,6 +39,16 @@ function fixture(pick){
   }
   const key=classId+'-'+level+direction;
   switch(key){
+    case 'gomu_pirate-9a':
+    case 'gomu_pirate-15a':
+      b.sig.state.knuckle={...point(e.x,e.y),tick:T};
+      b.sig.state.prevKnuckle={...point(100,109),tick:T-92};
+      break;
+    case 'gomu_pirate-12c':b.sig.state.knuckle={...point(e.x,e.y),tick:T-9};break;
+    case 'muhahan-9a':
+    case 'muhahan-15a':b.sig.state.fold={...point(75,73),tick:T-(level===9?14:28)};break;
+    case 'muhahan-9c':
+    case 'muhahan-12c':b.sig.state.intercept={...point(42,87),tick:T-(level===9?0:10)};break;
     case 'mace-15a':m.slam={side:1,x:216,y:84,tick:T-28,opposite:false};break;
     case 'mace-9b':m.fullTurn=T;break;
     case 'mace-15b':m.secondHead=T-2;break;
@@ -156,8 +166,8 @@ export function verifyAugments(){
     try{rows.push(one(pick));}catch(e){errors.push(pick.id+' '+e.message.slice(0,140));}
   }
   assert.deepEqual(errors,[]);
-  assert.equal(rows.length,270);
-  assert.equal(new Set(rows.map(row=>row.id)).size,270);
+  assert.equal(rows.length,306);
+  assert.equal(new Set(rows.map(row=>row.id)).size,306);
   return {seed,tick:T,count:rows.length,scope:'Isolated event fixtures. Every card is run alone, then below its gate, then enabled again using the same setup. Actual physical state/geometry is compared before and after. No timing or activation rate claims.',
     changedIndex:'0..13 owner, 14..27 target, followed by pairs of object velocity components',
     fields:'x y vx vy kx ky angle next hp slowUntil slowFactor guard exitX exitY',
@@ -165,7 +175,7 @@ export function verifyAugments(){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const report=verifyAugments();
-  await mkdir('docs/evidence-v3.1',{recursive:true});
-  await writeFile('docs/evidence-v3.1/augments.json',JSON.stringify(report,null,2)+'\n');
+  await mkdir('docs/evidence-v3.2',{recursive:true});
+  await writeFile('docs/evidence-v3.2/augments.json',JSON.stringify(report,null,2)+'\n');
   console.log('PASS',report.count,'isolated card fixtures');
 }

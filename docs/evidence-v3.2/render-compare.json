@@ -1,0 +1,202 @@
+{
+  "scope": "DPR 1, muted 640x720. Same seed, Lv.20, A vs BCA. Warm synchronous Canvas dispatch at simulated 60 Hz, snapshot indices 3–44. No screen capture, audio, network or GPU completion wait during timing.",
+  "seed": 31030,
+  "browser": "134.0.6998.35",
+  "cases": {
+    "v31": {
+      "hash": "7f2959a8df4c8b35378944ab08e53bba5d8a247a233fa71abac206ef1dbc6e92",
+      "revision": 2,
+      "frames": 109,
+      "outcome": {
+        "finalTick": 648,
+        "hp": [
+          0,
+          135.8
+        ],
+        "winner": "s1",
+        "reason": "ko",
+        "seq": 219
+      },
+      "seen": [
+        "/assets/ball-v27/core/ball_crystal_core.png",
+        "/assets/ball-v27/core/ball_mace_core.png"
+      ],
+      "assets": {
+        "loaded": 4,
+        "failed": 0,
+        "decodedBytes": 1048576,
+        "decodeMs": 23370.8,
+        "requests": 4,
+        "cacheSize": 4,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      },
+      "samples": [
+        {
+          "n": 252,
+          "p95ms": 2.4,
+          "meanMs": 3.959
+        },
+        {
+          "n": 252,
+          "p95ms": 2,
+          "meanMs": 3.171
+        },
+        {
+          "n": 252,
+          "p95ms": 1.5,
+          "meanMs": 2.417
+        }
+      ],
+      "p95MedianMs": 2
+    },
+    "v31ReplayOn32": {
+      "hash": "7f2959a8df4c8b35378944ab08e53bba5d8a247a233fa71abac206ef1dbc6e92",
+      "revision": 2,
+      "frames": 109,
+      "outcome": {
+        "finalTick": 648,
+        "hp": [
+          0,
+          135.8
+        ],
+        "winner": "s1",
+        "reason": "ko",
+        "seq": 219
+      },
+      "seen": [
+        "/assets/ball-v27/core/ball_crystal_core.png",
+        "/assets/ball-v27/core/ball_mace_core.png"
+      ],
+      "assets": {
+        "loaded": 4,
+        "failed": 0,
+        "decodedBytes": 1048576,
+        "decodeMs": 21372.1,
+        "requests": 4,
+        "cacheSize": 4,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      },
+      "samples": [
+        {
+          "n": 252,
+          "p95ms": 2.9,
+          "meanMs": 4.05
+        },
+        {
+          "n": 252,
+          "p95ms": 1.8,
+          "meanMs": 2.91
+        },
+        {
+          "n": 252,
+          "p95ms": 1.9,
+          "meanMs": 2.969
+        }
+      ],
+      "p95MedianMs": 1.9
+    },
+    "v32": {
+      "hash": "a27063a82477d11861eea72862b416533ae48c0123b08e40500cd6ba72116853",
+      "revision": 3,
+      "frames": 109,
+      "outcome": {
+        "finalTick": 648,
+        "hp": [
+          0,
+          135.8
+        ],
+        "winner": "s1",
+        "reason": "ko",
+        "seq": 219
+      },
+      "seen": [
+        "/assets/ball-v32/classes/crystal/ball_crystal_transcend_core.png",
+        "/assets/ball-v32/classes/mace/ball_mace_transcend_core.png"
+      ],
+      "assets": {
+        "loaded": 13,
+        "failed": 0,
+        "decodedBytes": 3407872,
+        "decodeMs": 945.3,
+        "requests": 13,
+        "cacheSize": 13,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      },
+      "samples": [
+        {
+          "n": 252,
+          "p95ms": 3.5,
+          "meanMs": 8.737
+        },
+        {
+          "n": 252,
+          "p95ms": 1.6,
+          "meanMs": 6.877
+        },
+        {
+          "n": 252,
+          "p95ms": 1.8,
+          "meanMs": 7.455
+        }
+      ],
+      "p95MedianMs": 1.8
+    },
+    "hidden32": {
+      "hash": "9d7cc449559839d0c02b67bd5347b79a3ba113c59726514f75ea63fd82b8a8b6",
+      "revision": 3,
+      "frames": 94,
+      "outcome": {
+        "finalTick": 557,
+        "hp": [
+          51.6,
+          0
+        ],
+        "winner": "s0",
+        "reason": "ko",
+        "seq": 311
+      },
+      "seen": [
+        "/assets/ball-v32/classes/gomu_pirate/ball_gomu_pirate_transcend_core.png",
+        "/assets/ball-v32/classes/muhahan/ball_muhahan_transcend_core.png"
+      ],
+      "assets": {
+        "loaded": 14,
+        "failed": 0,
+        "decodedBytes": 3670016,
+        "decodeMs": 840.4,
+        "requests": 14,
+        "cacheSize": 14,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      },
+      "samples": [
+        {
+          "n": 252,
+          "p95ms": 2.3,
+          "meanMs": 4.756
+        },
+        {
+          "n": 252,
+          "p95ms": 2.1,
+          "meanMs": 4.258
+        },
+        {
+          "n": 252,
+          "p95ms": 2.2,
+          "meanMs": 4.43
+        }
+      ],
+      "p95MedianMs": 2.2
+    }
+  },
+  "errors": [],
+  "sameFrameGrowthPct": -5,
+  "currentCombatGrowthPct": -10
+}

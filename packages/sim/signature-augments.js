@@ -406,7 +406,138 @@ function eject(z){
     z.active=false;
   }
 }
+// These helpers carry the actual telegraphed segment or disk, including
+// which end of a line is the hand. Domain lines are also clipped by the
+// contact test in advanceSignatures when both players awaken.
+function fist(z,from,to,r,d,delay,force){
+  const p=z.domain?{x:clamp(to.x,z.zone.left+2,z.zone.right-2),y:to.y}:to;
+  return z.line('knuckle',from,p,r,d,delay,{part:'fist',knockback:force,life:6});
+}
+const inflate=(z,p,r,d,delay,force,opts={})=>z.burst('inflate',p,r,d,delay,
+  {part:'burst',knockback:force,angle:z.aim,...opts});
+const fold=(z,p,r,d,delay,opts={})=>z.burst('fold',p,r,d,delay,
+  {part:'pull',pull:11,life:15,knockback:-56,...opts});
+const repel=(z,p,r,d,delay,opts={})=>z.burst('repel',p,r,d,delay,
+  {part:'push',knockback:142,...opts});
+const ward=(z,p,r,d,life,follow=false)=>z.burst('ward',p,r,d,6,
+  {part:'barrier',barrier:true,life,knockback:55,pierce:true,follow});
 const recipes={
+  gomu_pirate:{
+    a:[
+      near(83,91,z=>fist(z,z.b,offset(z.b,z.aim,90),8,3,3,32)),
+      every(31,107,z=>{
+        for(const side of [-1,1])fist(z,offset(z.b,z.aim+PI/2,side*18),z.target,8,2,side>0?12:5,38);
+      }),
+      every(1,85,z=>{
+        const p=z.ctx.state.knuckle;
+        for(const side of [-1,1])fist(z,offset(p,z.aim+PI/2,side*40),offset(p,z.aim+PI/2,-side*40),
+          10,3.8,side>0?10:4,55);
+      },z=>z.ctx.state.knuckle?.tick===z.t),
+      wall(112,z=>fist(z,offset(z.target,z.aim+PI/2,54),z.target,12,6,11,116)),
+      every(1,137,z=>{
+        const {prevKnuckle,knuckle}=z.ctx.state;
+        fist(z,prevKnuckle,knuckle,13,5,6,62);
+        fist(z,z.b,offset(knuckle,z.aim,46),18,8,12,199);
+      },z=>z.ctx.state.knuckle?.tick===z.t&&z.t-z.ctx.state.prevKnuckle?.tick<=200),
+      zone(z=>{
+        for(const x of [z.zone.left+3,z.zone.right-3])fist(z,{x,y:z.e.y},z.e,15,7,9,107);
+      })
+    ],
+    b:[
+      hurt(121,z=>{z.guard(3,55);inflate(z,z.b,36,3,6,75,{follow:true});}),
+      every(18,128,z=>z.shot('air-shot',z.b,z.target,8,
+        {part:'burst',speed:265,r:15,bounces:1,delay:6,knockback:94})),
+      near(87,112,z=>{
+        inflate(z,z.b,34,3,4,25,{follow:true});
+        inflate(z,z.b,62,5,14,136,{follow:true});
+      }),
+      hit(103,z=>inflate(z,z.m.lastHit,45,8,8,143,{slow:16})),
+      every(72,152,z=>{
+        const p=z.target;
+        fist(z,{x:p.x,y:0},p,18,6,15,104);
+        inflate(z,p,51,7,21,184);
+      }),
+      zone(z=>inflate(z,z.center,87,14,12,210,{life:19}))
+    ],
+    c:[
+      wall(81,z=>{z.shove(z.b,z.aim,95);inflate(z,z.wall(),32,5,2,97);}),
+      hurt(87,z=>{z.shove(z.b,z.aim+PI,139);fist(z,z.b,z.target,11,6,5,112);}),
+      wall(118,z=>{
+        z.launch(z.b,z.target,361);
+        inflate(z,z.b,24,8,3,108,{follow:true,life:16});
+      }),
+      every(1,101,z=>fist(z,offset(z.e,z.aim,52),z.b,11,8,7,87),z=>z.t-z.ctx.state.knuckle?.tick===9),
+      every(1,124,z=>{
+        const p=z.m.wall;
+        fist(z,z.b,p,13,5,6,111);
+        fist(z,p,z.target,16,9,12,162);
+        z.shove(z.b,angle(z.b,p),108);
+      },z=>z.t-z.m.wallAt===10),
+      zone(z=>{
+        const p=z.wall(z.farEdge,z.e);
+        fist(z,p,z.center,21,12,6,194);
+        inflate(z,z.center,55,5,13,103);
+      },true)
+    ]
+  },
+  muhahan:{
+    a:[
+      every(17,110,z=>fold(z,z.target,29,3,9)),
+      every(45,108,z=>z.line('tension',z.b,z.target,9,5,7,{part:'pull',knockback:-101,slow:17})),
+      every(1,99,z=>{
+        const p=z.ctx.state.fold,a=angle(p,z.e)+PI/2;
+        z.line('shear',offset(p,a,-59),offset(p,a,59),14,6,6,{part:'pull',slow:22});
+      },z=>z.t-z.ctx.state.fold?.tick===14),
+      wall(113,z=>fold(z,z.past,48,7,6,{life:44,pull:8})),
+      every(1,118,z=>{
+        const p=z.ctx.state.fold;
+        fold(z,p,42,3,5,{pull:15});
+        fold(z,z.target,33,3,8,{pull:18});
+        z.line('crease',p,z.target,13,5,16,{part:'pull',knockback:-99,slow:18});
+      },z=>z.t-z.ctx.state.fold?.tick===28),
+      zone(z=>{
+        const {left,right,x,y}=z.zone;
+        z.line('lattice',{x:left,y},{x:right-2,y},14,7,6,{part:'pull',knockback:-95,life:45});
+        z.line('lattice',{x,y:0},{x,y:z.h},14,7,12,{part:'pull',knockback:-95,life:39});
+      })
+    ],
+    b:[
+      near(78,104,z=>repel(z,z.b,63,4.5,5)),
+      hurt(105,z=>repel(z,z.m.wound,52,6,5,{pull:-13,life:13})),
+      every(49,113,z=>{
+        const p=z.target;
+        for(const side of [-1,1])repel(z,offset(p,z.aim+PI/2,side*26),38,3.5,side>0?14:6);
+      }),
+      wall(118,z=>{
+        const a=z.aim+PI/2;
+        z.line('side-eject',offset(z.target,a,-66),offset(z.target,a,66),10,6,10,{part:'push',knockback:167});
+      }),
+      every(71,144,z=>{
+        const p=z.target;
+        z.line('launch-lane',z.b,p,16,5,6,{part:'push',knockback:201});
+        repel(z,offset(p,z.aim,45),42,5,18,{knockback:159});
+      }),
+      zone(z=>{for(const x of [z.zone.left+4,z.zone.right-4])repel(z,{x,y:z.e.y},54,8,8);})
+    ],
+    c:[
+      near(92,106,z=>ward(z,z.b,35,6,23,true)),
+      wall(124,z=>ward(z,z.b,41,8,72)),
+      every(1,110,z=>{
+        const p=z.ctx.state.intercept;
+        repel(z,p,37,9,5,{knockback:168});
+        z.guard(4,54);
+      },z=>z.ctx.state.intercept?.tick===z.t),
+      every(1,127,z=>{
+        z.line('riposte',z.b,z.target,12,9,7,{part:'push',slow:21,knockback:123});
+      },z=>z.t-z.ctx.state.intercept?.tick===10),
+      every(57,136,z=>{
+        const p=middle(z.e,z.b);
+        ward(z,p,45,8,44);
+        fold(z,p,68,5,13,{pull:13,life:17});
+      }),
+      zone(z=>ward(z,z.center,61,14,143))
+    ]
+  },
   crimson:{
     a:[
       hit(once,z=>z.burst('kindle',z.e,24,6,15,{life:34})),

@@ -1,29 +1,58 @@
 import {roster,legacyKeys} from './visual-map.js';
+import {roster as signatureArt,displayLevels} from './visual-map-v32.js';
 
-// Only shipped class IDs can select artwork. Never accept a path, level, hidden
-// status or skin from a saved replay as authority to select a different class.
+// Only shipped class IDs can select artwork. Neither a replay nor a server
+// message supplies URLs, and upgrading never substitutes a different class.
 const url=path=>new URL('./assets/ball-v27/'+path,import.meta.url).href;
 const mapped=new Map(roster.map(row=>[row.classId,row]));
-const byClass=new Map(),byVisual=new Map();
+const byClass=new Map();
 for(const classId of legacyKeys){
   const art=mapped.get(classId);
   const record=Object.freeze({
     classId,visualId:art?.visualId??null,accent:art?.accent??null,
     coreUrl:art?url(art.core):null,cardUrl:art?url(art.card):null,iconUrl:art?url(art.icon):null,
     fallbackPortraitUrl:new URL('./assets/balls/'+classId+'.svg',import.meta.url).href,
-    parts:Object.freeze(Object.fromEntries(Object.entries(art?.parts??{}).map(([k,path])=>[k,url(path)])))
+    parts:Object.freeze(Object.fromEntries(Object.entries(art?.parts??{}).map(([k,path])=>[k,url(path)]))),
+    stage:'legacy',effects:Object.freeze({})
   });
   byClass.set(classId,record);
-  if(art)byVisual.set(art.visualId,record);
+}
+const url32=path=>new URL('./assets/ball-v32/'+path,import.meta.url).href;
+const urls=paths=>Object.freeze(Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,url32(path)])));
+const stages=new Map(),visualClasses=new Map();
+for(const {classId,visualId,accent,images,effects,parts} of signatureArt){
+  const legacy=byClass.get(classId),src=urls(images);
+  const art={classId,visualId,accent,effects:urls(effects),parts:urls(parts),
+    fallbackPortraitUrl:legacy?.fallbackPortraitUrl??null};
+  const variants=new Map();
+  for(const [stage,prefix] of [['base',''],['awaken','awaken_'],['transcend','transcend_']]){
+    const coreUrl=src[prefix+'core'],cardUrl=src[prefix+'card'],iconUrl=src[prefix+'icon'];
+    const chain=(...order)=>Object.freeze([...new Set([...order,legacy?.coreUrl,legacy?.iconUrl,art.fallbackPortraitUrl].filter(Boolean))]);
+    variants.set(stage,Object.freeze({...art,stage,coreUrl,cardUrl,iconUrl,
+      coreSources:chain(coreUrl,cardUrl,iconUrl,src.core,src.card,src.icon),
+      cardSources:chain(cardUrl,iconUrl,coreUrl,src.card,src.icon,src.core),
+      iconSources:chain(iconUrl,cardUrl,coreUrl,src.icon,src.card,src.core)
+    }));
+  }
+  stages.set(classId,variants);
+  visualClasses.set(visualId,classId);
 }
 export function resolveBallVisual(ball){
-  return byClass.get(ball?.classId??ball?.portraitKey)??byClass.get('basic');
+  const classId=ball?.classId??ball?.portraitKey,variants=stages.get(classId);
+  const legacy=byClass.get(classId)??byClass.get('basic');
+  if(!variants)return legacy;
+  // Old catalogs and snapshots have renderMode. V3.2's renderer copies the
+  // frame revision onto its presentation-only ball records.
+  if(ball.abilityRevision!=null?ball.abilityRevision<3:ball.signature||ball.renderMode)return legacy;
+  if(ball.level==null&&ball.targetDisplayLevel==null)
+    return byClass.get(classId)??variants.get('base');
+  const level=ball.targetDisplayLevel??displayLevels[Math.max(0,Math.min(displayLevels.length-1,Math.trunc(ball.level)||0))];
+  if(level<2)return byClass.get('basic');
+  return variants.get(level>=20?'transcend':level>=16?'awaken':'base');
 }
-
-// A-2 can supply per-path variants here without changing saved builds.
-const variants=new Map();
-export function getCoreVariant(visualId,{form='base',awakeningPath=null}={}){
-  return variants.get(visualId)?.get(form)?.get(awakeningPath)??byVisual.get(visualId)?.coreUrl??null;
+export function getCoreVariant(visualId,options={}){
+  const classId=visualClasses.get(visualId);
+  return classId?resolveBallVisual({...options,classId}).coreUrl:null;
 }
 
 const cache=new Map();
@@ -62,21 +91,47 @@ export function assetLoadStats(){
     cacheSize:cache.size,pending,listeners:pending*2,
     portraits:[...cache.keys()].filter(k=>k.endsWith('.svg')).length};
 }
+// Do not fetch the entire fallback chain or a higher stage on a successful load.
+function firstAvailable(sources){
+  for(const src of sources){
+    const entry=request(src);
+    if(entry?.pending||entry?.image)return entry;
+  }
+  return null;
+}
+async function loadFirst(sources){
+  for(const src of sources){
+    const image=await request(src)?.ready;
+    if(image)return image;
+  }
+  return null;
+}
 export function preloadVisuals(balls){
-  return Promise.all(balls.map(ball=>{
+  return Promise.all(balls.flatMap(ball=>{
     const v=resolveBallVisual(ball);
-    return request(v.coreUrl||v.fallbackPortraitUrl)?.ready;
+    if(!v.coreSources)return [request(v.coreUrl||v.fallbackPortraitUrl)?.ready];
+    const extra=Object.values(v.parts);
+    if(v.stage!=='base')extra.push(v.effects.aura,v.effects.domain_symbol);
+    if(v.stage==='transcend')extra.push(v.effects.ultimate_overlay);
+    return [loadFirst(v.coreSources),...extra.map(path=>request(path)?.ready)];
   }));
 }
 export function coreImage(ball){
-  return request(resolveBallVisual(ball).coreUrl)?.image??null;
+  const v=resolveBallVisual(ball);
+  return (v.coreSources?firstAvailable(v.coreSources):request(v.coreUrl))?.image??null;
+}
+export function effectImage(ball,key){
+  const {effects,stage}=resolveBallVisual(ball);
+  if(stage==='base'||(key==='ultimate_overlay'&&stage!=='transcend'))return null;
+  return Object.hasOwn(effects,key)?request(effects[key])?.image??null:null;
 }
 export function partImage(owner,key){
   const {parts}=resolveBallVisual(owner);
   return Object.hasOwn(parts,key)?request(parts[key])?.image??null:null;
 }
 export function legacyImage(ball){
-  return request(resolveBallVisual(ball).fallbackPortraitUrl)?.image??null;
+  const v=resolveBallVisual(ball);
+  return v.coreSources?firstAvailable(v.coreSources)?.image??null:request(v.fallbackPortraitUrl)?.image??null;
 }
 
 // One-shot UI canvases get one completion per URL. An old decode must never
@@ -85,25 +140,17 @@ const subscriptions=new WeakMap();
 export function refreshEmblem(canvas,ball,draw){
   const v=resolveBallVisual(ball);
   const key=v.coreUrl||v.fallbackPortraitUrl;
-  if(subscriptions.get(canvas)===key)return;
-  subscriptions.set(canvas,key);
-  const entry=request(key);
-  if(!entry)return;
+  const current=subscriptions.get(canvas);
+  if(current?.key===key){current.ball=ball;current.draw=draw;return;}
+  const token={key,ball,draw};
+  subscriptions.set(canvas,token);
+  const sources=v.coreSources??[v.coreUrl,v.fallbackPortraitUrl].filter(Boolean);
+  if(!firstAvailable(sources)?.pending)return;
   const weak=new WeakRef(canvas);
-  const update=()=>{
+  loadFirst(sources).then(image=>{
     const el=weak.deref();
-    if(el?.isConnected&&subscriptions.get(el)===key)draw(el,ball);
-  };
-  const refresh=img=>{
-    if(!img&&v.coreUrl){
-      const legacy=request(v.fallbackPortraitUrl);
-      if(legacy?.pending)legacy.ready.then(update);
-    }
-    update();
-  };
-  if(entry.pending)entry.ready.then(refresh);
-  else if(!entry.image&&v.coreUrl&&request(v.fallbackPortraitUrl)?.pending)
-    request(v.fallbackPortraitUrl).ready.then(update);
+    if(image&&el?.isConnected&&subscriptions.get(el)===token)token.draw(el,token.ball);
+  });
 }
 
 // HTML uses native loading="lazy". One capture listener covers replaced
@@ -111,7 +158,13 @@ export function refreshEmblem(canvas,ball,draw){
 globalThis.document?.addEventListener?.('error',e=>{
   const img=e.target;
   if(img?.tagName!=='IMG'||!img.hasAttribute('data-ball-fallback'))return;
-  const fallback=resolveBallVisual({classId:img.dataset.ballFallback}).fallbackPortraitUrl;
+  const {ballFallback,ballStage,ballKind}=img.dataset;
+  const v=stages.get(ballFallback)?.get(ballStage)??byClass.get(ballFallback);
+  if(!v||img.currentSrc&&img.currentSrc!==img.src)return;
+  const chain=(ballKind==='card'?v.cardSources:v.iconSources)??[ballKind==='card'?v.cardUrl:v.iconUrl,v.fallbackPortraitUrl];
+  const i=chain.indexOf(img.src);
+  if(i<0)return;
+  if(chain[i+1]){img.src=chain[i+1];return;}
   img.removeAttribute('data-ball-fallback');
-  if(img.src!==fallback)img.src=fallback;
+  img.hidden=true;
 },true);

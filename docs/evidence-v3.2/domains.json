@@ -1,0 +1,2112 @@
+{
+  "scope": "Full-size solo domains, first hitting seed. Control disables only the domain. Not a hit-rate sample.",
+  "rows": [
+    {
+      "id": "v3:crimson:domain:a",
+      "opponent": "mace",
+      "seed": 50001,
+      "attempts": 2,
+      "ok": true,
+      "damage": 32,
+      "shapes": [
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          107.21,
+          30.74,
+          146.12,
+          -169.05,
+          71.88
+        ],
+        [
+          45.94,
+          118.22,
+          180.62,
+          -145.07,
+          53.49
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            92.25,
+            147.19,
+            188.72,
+            7.63,
+            -178.73
+          ],
+          [
+            51.47,
+            114.31,
+            67.66,
+            37.82,
+            141.13
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crimson:domain:b",
+      "opponent": "mace",
+      "seed": 50050,
+      "attempts": 1,
+      "ok": true,
+      "damage": 30,
+      "shapes": [
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          32.33,
+          133.33,
+          54.02,
+          258.35,
+          126.35
+        ],
+        [
+          1.34,
+          168.83,
+          72.39,
+          153.96,
+          78.07
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            119.28,
+            182.3,
+            84,
+            -109.1,
+            -151.65
+          ],
+          [
+            95.61,
+            106.36,
+            81.84,
+            151.49,
+            -32.72
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:domain:a",
+      "opponent": "mace",
+      "seed": 50100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 35,
+      "shapes": [
+        "ice-wall",
+        "ice-wall",
+        "ice-break",
+        "ice-wall",
+        "ice-wall",
+        "ice-break",
+        "ice-wall",
+        "ice-wall",
+        "ice-break",
+        "ice-wall",
+        "ice-wall"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          220,
+          111.15,
+          135.86,
+          -168.01,
+          -35.27
+        ],
+        [
+          121.46,
+          65.16,
+          205.72,
+          37.93,
+          133.27
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            242.97,
+            175.2,
+            34.69,
+            161.16,
+            -60.05
+          ],
+          [
+            165.51,
+            107.83,
+            75.48,
+            75.34,
+            -60.03
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:domain:b",
+      "opponent": "mace",
+      "seed": 50150,
+      "attempts": 1,
+      "ok": true,
+      "damage": 60,
+      "shapes": [
+        "winter-wave",
+        "winter-wave",
+        "winter-shatter",
+        "winter-wave",
+        "winter-wave",
+        "winter-shatter",
+        "winter-wave",
+        "winter-wave",
+        "winter-shatter",
+        "winter-wave",
+        "winter-wave",
+        "winter-shatter",
+        "winter-wave",
+        "winter-wave",
+        "winter-shatter",
+        "winter-wave"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          257.08,
+          34.58,
+          134.78,
+          -82.62,
+          -150.73
+        ],
+        [
+          27.9,
+          87.48,
+          133.79,
+          96.22,
+          5.25
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            275.04,
+            153.84,
+            31.68,
+            -147.24,
+            88.15
+          ],
+          [
+            101.95,
+            74.24,
+            36.76,
+            90.46,
+            -77.04
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:domain:a",
+      "opponent": "mace",
+      "seed": 50200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 65.8,
+      "shapes": [
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          57.95,
+          158.03,
+          153.31,
+          187.94,
+          363.82
+        ],
+        [
+          92.01,
+          104.45,
+          173.08,
+          -127.95,
+          -87.09
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            57.95,
+            158.03,
+            153.31,
+            187.94,
+            363.82
+          ],
+          [
+            157.46,
+            104.45,
+            173.08,
+            -127.95,
+            -87.09
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:domain:b",
+      "opponent": "mace",
+      "seed": 50250,
+      "attempts": 1,
+      "ok": true,
+      "damage": 84.6,
+      "shapes": [
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          171.25,
+          182.65,
+          75.08,
+          -101.59,
+          139.94
+        ],
+        [
+          117.12,
+          34.45,
+          84.12,
+          -167.36,
+          -18.63
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            96.44,
+            108.52,
+            194.45,
+            162.66,
+            61.4
+          ],
+          [
+            191.59,
+            158.72,
+            187.38,
+            -153.21,
+            20.94
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:domain:a",
+      "opponent": "mace",
+      "seed": 50300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 14,
+      "shapes": [
+        "return-wall"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          110.7,
+          122.18,
+          123.87,
+          139.19,
+          67.31
+        ],
+        [
+          150.52,
+          142.5,
+          86.87,
+          -121.83,
+          95.68
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            94.59,
+            91.38,
+            103.76,
+            125.73,
+            -86.98
+          ],
+          [
+            87.68,
+            169.74,
+            44.37,
+            -124.37,
+            -88.31
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:domain:b",
+      "opponent": "mace",
+      "seed": 50350,
+      "attempts": 1,
+      "ok": true,
+      "damage": 45,
+      "shapes": [
+        "fault",
+        "uplift",
+        "fault",
+        "uplift",
+        "fault"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          128.63,
+          56.15,
+          109.74,
+          142.69,
+          32.77
+        ],
+        [
+          67.07,
+          133.06,
+          40.84,
+          74.48,
+          -81.44
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            128.63,
+            40.71,
+            190.9,
+            -130.53,
+            74.47
+          ],
+          [
+            106.07,
+            168.3,
+            56.99,
+            128.82,
+            -77.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:domain:a",
+      "opponent": "mace",
+      "seed": 50400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 48,
+      "shapes": [
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          160.28,
+          165.9,
+          211.52,
+          16,
+          -154.68
+        ],
+        [
+          108.25,
+          148.8,
+          149.07,
+          -11.26,
+          -129.53
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            99.02,
+            180.78,
+            211.61,
+            146.82,
+            -68.99
+          ],
+          [
+            113.74,
+            44.37,
+            210.35,
+            148.53,
+            -22.47
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:domain:b",
+      "opponent": "mace",
+      "seed": 50450,
+      "attempts": 1,
+      "ok": true,
+      "damage": 27.6,
+      "shapes": [
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "garden-bud",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "garden-bud",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          260.63,
+          79.29,
+          95.31,
+          -101.42,
+          -138.23
+        ],
+        [
+          79.22,
+          163.95,
+          54.29,
+          19.33,
+          -144.91
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            260.63,
+            79.29,
+            95.31,
+            -101.42,
+            -138.23
+          ],
+          [
+            106.82,
+            163.95,
+            54.29,
+            19.33,
+            -144.91
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:domain:a",
+      "opponent": "mace",
+      "seed": 50500,
+      "attempts": 1,
+      "ok": true,
+      "damage": 26.8,
+      "shapes": [
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance"
+      ],
+      "activeTicks": 389,
+      "warning": 120,
+      "start": 165,
+      "end": 554,
+      "state": [
+        [
+          114.55,
+          38.48,
+          66.12,
+          -180.14,
+          71.93
+        ],
+        [
+          0,
+          211.93,
+          38.56,
+          -126.65,
+          34.37
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            145.13,
+            74.67,
+            77.24,
+            163.21,
+            23.22
+          ],
+          [
+            20.1,
+            88.12,
+            28.9,
+            153.6,
+            17.46
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:domain:b",
+      "opponent": "mace",
+      "seed": 50550,
+      "attempts": 1,
+      "ok": true,
+      "damage": 11,
+      "shapes": [
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-mark",
+        "eclipse-mark",
+        "eclipse-slash",
+        "eclipse-slash"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          152.51,
+          136.23,
+          38.29,
+          -148,
+          -87.43
+        ],
+        [
+          47.75,
+          186.15,
+          108.6,
+          -84.17,
+          -130.09
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            145.13,
+            206.11,
+            209.32,
+            -4.84,
+            171.76
+          ],
+          [
+            47.23,
+            130.64,
+            41.98,
+            133.44,
+            -78.85
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:domain:a",
+      "opponent": "mace",
+      "seed": 50600,
+      "attempts": 1,
+      "ok": true,
+      "damage": 9,
+      "shapes": [
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          112.74,
+          70.43,
+          130.52,
+          112.88,
+          129.78
+        ],
+        [
+          117.92,
+          110.67,
+          157.47,
+          139.79,
+          64.52
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            80.71,
+            193.72,
+            161.37,
+            -58.46,
+            135.3
+          ],
+          [
+            125.92,
+            206.66,
+            194.43,
+            102.88,
+            -107.04
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:domain:b",
+      "opponent": "mace",
+      "seed": 50650,
+      "attempts": 1,
+      "ok": true,
+      "damage": 48,
+      "shapes": [
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          71.6,
+          163.7,
+          119.16,
+          118.97,
+          124.22
+        ],
+        [
+          53.4,
+          93.94,
+          190.2,
+          82.19,
+          131.24
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            58.64,
+            96.06,
+            92.29,
+            33.3,
+            154
+          ],
+          [
+            102.87,
+            164.42,
+            41.96,
+            -41.65,
+            106.32
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:domain:a",
+      "opponent": "mace",
+      "seed": 50700,
+      "attempts": 1,
+      "ok": true,
+      "damage": 18,
+      "shapes": [
+        "mirror-shadow",
+        "mirror-shadow",
+        "mirror-shadow",
+        "mirror-shadow"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          192.78,
+          203.84,
+          140.56,
+          161.68,
+          57.93
+        ],
+        [
+          43.08,
+          26.31,
+          188.44,
+          -152.55,
+          27.36
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            192.78,
+            203.84,
+            140.56,
+            161.68,
+            57.93
+          ],
+          [
+            61.08,
+            26.31,
+            188.44,
+            -152.55,
+            27.36
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:domain:b",
+      "opponent": "mace",
+      "seed": 50750,
+      "attempts": 1,
+      "ok": true,
+      "damage": 28,
+      "shapes": [
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          124.17,
+          170.45,
+          119.81,
+          14.06,
+          170.84
+        ],
+        [
+          19.12,
+          110.33,
+          158.33,
+          52.59,
+          -143.8
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            124.17,
+            170.45,
+            119.81,
+            14.06,
+            170.84
+          ],
+          [
+            33.12,
+            110.33,
+            158.33,
+            52.59,
+            -143.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:domain:a",
+      "opponent": "blade",
+      "seed": 50802,
+      "attempts": 3,
+      "ok": true,
+      "damage": 18,
+      "shapes": [
+        "castle-wall",
+        "castle-wall",
+        "castle-mirror"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          202.79,
+          49.11,
+          198.74,
+          -20.14,
+          170.77
+        ],
+        [
+          154.75,
+          158.63,
+          195.28,
+          -23.89,
+          -169.34
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            192.79,
+            49.11,
+            198.74,
+            -20.14,
+            170.77
+          ],
+          [
+            172.75,
+            158.63,
+            195.28,
+            -23.89,
+            -169.34
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:domain:b",
+      "opponent": "mace",
+      "seed": 50850,
+      "attempts": 1,
+      "ok": true,
+      "damage": 70,
+      "shapes": [
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          162.24,
+          188.02,
+          120.46,
+          126.26,
+          116.41
+        ],
+        [
+          49.63,
+          171.6,
+          188.61,
+          -41.1,
+          149.32
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            162.24,
+            188.02,
+            120.46,
+            126.26,
+            116.41
+          ],
+          [
+            119.63,
+            171.6,
+            188.61,
+            -41.1,
+            149.32
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:domain:a",
+      "opponent": "mace",
+      "seed": 50900,
+      "attempts": 1,
+      "ok": true,
+      "damage": 14,
+      "shapes": [
+        "beam-trace",
+        "beam-trace",
+        "beam-trace"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          153.47,
+          128.06,
+          61.18,
+          123.9,
+          -142.33
+        ],
+        [
+          64.81,
+          94.83,
+          155.01,
+          -62.96,
+          114.57
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            153.47,
+            128.06,
+            61.18,
+            123.9,
+            -142.33
+          ],
+          [
+            78.81,
+            94.83,
+            155.01,
+            -62.96,
+            114.57
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:domain:b",
+      "opponent": "mace",
+      "seed": 50950,
+      "attempts": 1,
+      "ok": true,
+      "damage": 42,
+      "shapes": [
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          173.2,
+          150.67,
+          200.99,
+          177.78,
+          18.8
+        ],
+        [
+          46.56,
+          71.8,
+          207.94,
+          50.66,
+          136.37
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            173.2,
+            150.67,
+            200.99,
+            177.78,
+            18.8
+          ],
+          [
+            88.56,
+            71.8,
+            207.94,
+            50.66,
+            136.37
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:domain:a",
+      "opponent": "mace",
+      "seed": 51001,
+      "attempts": 2,
+      "ok": true,
+      "damage": 12,
+      "shapes": [
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          192.43,
+          188.4,
+          82.53,
+          38.5,
+          -167.48
+        ],
+        [
+          112.5,
+          69.9,
+          19.46,
+          70.67,
+          108.08
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            169.47,
+            164.16,
+            188.24,
+            -70.71,
+            153.83
+          ],
+          [
+            105,
+            194.19,
+            102.03,
+            -49.54,
+            142.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:domain:b",
+      "opponent": "mace",
+      "seed": 51050,
+      "attempts": 1,
+      "ok": true,
+      "damage": 4,
+      "shapes": [
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket-return",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket-return",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket-return",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          109.55,
+          104.69,
+          138.85,
+          170.56,
+          -1.27
+        ],
+        [
+          34.5,
+          96.88,
+          23.73,
+          -36.86,
+          150.31
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            124.51,
+            215,
+            127.07,
+            -110.77,
+            -110
+          ],
+          [
+            107,
+            52.31,
+            154.13,
+            5.05,
+            -150.69
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:domain:a",
+      "opponent": "mace",
+      "seed": 51100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 81,
+      "shapes": [
+        "magnet-rail",
+        "magnet-dive",
+        "magnet-rail",
+        "magnet-dive",
+        "magnet-rail",
+        "magnet-dive",
+        "magnet-rail",
+        "magnet-dive",
+        "magnet-rail",
+        "magnet-dive",
+        "magnet-rail",
+        "magnet-dive",
+        "magnet-rail"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          174.93,
+          19.18,
+          116.24,
+          -116.8,
+          -126.23
+        ],
+        [
+          6.91,
+          78.39,
+          165.1,
+          -154.49,
+          -11.37
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            174.93,
+            19.18,
+            116.24,
+            -116.8,
+            -126.23
+          ],
+          [
+            87.91,
+            78.39,
+            165.1,
+            -154.49,
+            -11.37
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:domain:b",
+      "opponent": "mace",
+      "seed": 51150,
+      "attempts": 1,
+      "ok": true,
+      "damage": 33,
+      "shapes": [
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "hangar",
+        "recall-armor",
+        "reassembly"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          195.59,
+          200.12,
+          28.92,
+          124.03,
+          -104.56
+        ],
+        [
+          88.56,
+          142.69,
+          190.64,
+          -145.02,
+          75.45
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            240.7,
+            134.36,
+            140.46,
+            -134.7,
+            -106.82
+          ],
+          [
+            193.13,
+            165.29,
+            176.58,
+            67.28,
+            -137.26
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:domain:a",
+      "opponent": "mace",
+      "seed": 51200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 48,
+      "shapes": [
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow"
+      ],
+      "activeTicks": 467,
+      "warning": 120,
+      "start": 165,
+      "end": 632,
+      "state": [
+        [
+          102.17,
+          126.66,
+          90.76,
+          -139.55,
+          -100.43
+        ],
+        [
+          0,
+          82.06,
+          184.54,
+          15.58,
+          154.21
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            84.68,
+            46.76,
+            198.01,
+            139.64,
+            -93.08
+          ],
+          [
+            26.09,
+            176.9,
+            135.53,
+            63.36,
+            -136.7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:domain:b",
+      "opponent": "mace",
+      "seed": 51250,
+      "attempts": 1,
+      "ok": true,
+      "damage": 68,
+      "shapes": [
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night",
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night",
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night",
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night"
+      ],
+      "activeTicks": 376,
+      "warning": 120,
+      "start": 165,
+      "end": 541,
+      "state": [
+        [
+          193.12,
+          95.78,
+          201.41,
+          22.49,
+          170.51
+        ],
+        [
+          0,
+          86.48,
+          125.79,
+          18.95,
+          153.79
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            163.2,
+            214.96,
+            45.05,
+            64.66,
+            163.42
+          ],
+          [
+            6.29,
+            147.82,
+            84.32,
+            35.24,
+            138.05
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:domain:a",
+      "opponent": "mace",
+      "seed": 51300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 44,
+      "shapes": [
+        "well",
+        "well",
+        "well",
+        "well"
+      ],
+      "activeTicks": 452,
+      "warning": 120,
+      "start": 165,
+      "end": 617,
+      "state": [
+        [
+          193.2,
+          31.27,
+          185.61,
+          -51.6,
+          -159.93
+        ],
+        [
+          0,
+          76.91,
+          154.71,
+          -259.18,
+          62.89
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            20.76,
+            28.16,
+            34.11,
+            185.02,
+            168.99
+          ],
+          [
+            0,
+            67.13,
+            34.99,
+            114.15,
+            21.99
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:domain:b",
+      "opponent": "mace",
+      "seed": 51350,
+      "attempts": 1,
+      "ok": true,
+      "damage": 49,
+      "shapes": [
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          144.13,
+          18.5,
+          212.54,
+          33.79,
+          -124.49
+        ],
+        [
+          27.76,
+          48.06,
+          127.7,
+          -127.62,
+          -85.22
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            43.17,
+            33.08,
+            27.99,
+            -190.58,
+            -22.84
+          ],
+          [
+            35.47,
+            155.18,
+            50.07,
+            120.46,
+            128.6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:domain:a",
+      "opponent": "mace",
+      "seed": 51400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 35,
+      "shapes": [
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          270.25,
+          168.68,
+          50.73,
+          -115.96,
+          -126.87
+        ],
+        [
+          151.8,
+          172.71,
+          115.86,
+          62.42,
+          -141.86
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            270.25,
+            168.68,
+            50.73,
+            -115.96,
+            -126.87
+          ],
+          [
+            186.8,
+            172.71,
+            115.86,
+            62.42,
+            -141.86
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:domain:b",
+      "opponent": "mace",
+      "seed": 51450,
+      "attempts": 1,
+      "ok": true,
+      "damage": 41,
+      "shapes": [
+        "noon",
+        "time-return",
+        "time-return",
+        "time-return",
+        "noon",
+        "time-return",
+        "noon",
+        "noon",
+        "time-return",
+        "noon",
+        "time-return"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          183.77,
+          93.6,
+          168.75,
+          -106.89,
+          134.71
+        ],
+        [
+          60.3,
+          56.4,
+          27.68,
+          98.77,
+          -117.95
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            73.81,
+            74.33,
+            167.56,
+            102.04,
+            140.15
+          ],
+          [
+            35,
+            30,
+            67.58,
+            60.52,
+            136.49
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gomu_pirate:domain:a",
+      "opponent": "mace",
+      "seed": 51500,
+      "attempts": 1,
+      "ok": true,
+      "damage": 60,
+      "shapes": [
+        "spring-deck",
+        "spring-deck",
+        "spring-deck",
+        "spring-deck",
+        "spring-deck",
+        "spring-deck"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          244.08,
+          119,
+          41.82,
+          -101.88,
+          221.59
+        ],
+        [
+          54.25,
+          56.48,
+          158.04,
+          8.29,
+          -151.96
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            98.37,
+            175.94,
+            159.9,
+            -176.73,
+            -23.81
+          ],
+          [
+            58.15,
+            26.1,
+            173.35,
+            -104.54,
+            114.42
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gomu_pirate:domain:b",
+      "opponent": "mace",
+      "seed": 51550,
+      "attempts": 1,
+      "ok": true,
+      "damage": 56,
+      "shapes": [
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo",
+        "deck-salvo"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          140.09,
+          135.26,
+          87.31,
+          -156.02,
+          -88.82
+        ],
+        [
+          30.15,
+          100.9,
+          171.73,
+          70.3,
+          -132.25
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            63.67,
+            197.51,
+            210.86,
+            -127.25,
+            130.9
+          ],
+          [
+            52.4,
+            40.39,
+            170.01,
+            -100.47,
+            -117.94
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:muhahan:domain:a",
+      "opponent": "mace",
+      "seed": 51600,
+      "attempts": 1,
+      "ok": true,
+      "damage": 28,
+      "shapes": [
+        "seam-entry",
+        "seam-exit",
+        "seam-entry",
+        "seam-exit",
+        "seam-entry",
+        "seam-exit",
+        "seam-entry",
+        "seam-exit",
+        "seam-entry",
+        "seam-exit",
+        "seam-entry",
+        "seam-exit"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          166.7,
+          141.2,
+          160.32,
+          -158.24,
+          20.09
+        ],
+        [
+          101.47,
+          44.53,
+          190.57,
+          -18.03,
+          -149.85
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            141.66,
+            135.69,
+            21.61,
+            -131.06,
+            90.94
+          ],
+          [
+            154.88,
+            41.96,
+            138.32,
+            -105.68,
+            -105.09
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:muhahan:domain:b",
+      "opponent": "mace",
+      "seed": 51650,
+      "attempts": 1,
+      "ok": true,
+      "damage": 8,
+      "shapes": [
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap",
+        "absolute-gap"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          203.27,
+          131.56,
+          88.63,
+          97.08,
+          -130.92
+        ],
+        [
+          128.93,
+          165.54,
+          82.81,
+          10.35,
+          7.91
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            97.25,
+            170.22,
+            17,
+            104.7,
+            122.38
+          ],
+          [
+            94.52,
+            82.79,
+            204.53,
+            115.84,
+            100.34
+          ]
+        ]
+      }
+    }
+  ]
+}

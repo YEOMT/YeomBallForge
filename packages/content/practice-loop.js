@@ -1,4 +1,4 @@
-import {signatureAction,signatureRef,signatureBuild,expireSignatureOffer} from './signature-build.js';
+import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
 import {ensure,PREPARATION} from '../protocol/index.js';
@@ -139,7 +139,12 @@ export function practiceForge(lesson,slotId,action,value,now,draw=lesson.draw) {
   return result;
 }
 export function practiceForgeView(lesson,slotId=lesson.inventory.selectedSlotId) {
-  return {...inventoryBuild(lesson.inventory,slotId),correct:lesson.correct,pendingForge:practiceReceipt(lesson,slotId)};
+  const b=inventoryBuild(lesson.inventory,slotId);
+  if(signatureBuild(b)){
+    const view=signatureOwnerView(b);
+    return {...view,correct:lesson.correct,pendingForge:view.lastForge};
+  }
+  return {...b,correct:lesson.correct,pendingForge:practiceReceipt(lesson,slotId)};
 }
 export function finishPracticeLesson(lesson) {
   finalizePracticeInventory(lesson);

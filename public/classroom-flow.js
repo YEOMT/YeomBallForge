@@ -16,7 +16,7 @@ export function forgeChoiceAllowed(room, build, serverNow = Date.now()) {
 
 export function forgeDisplayMs(receipt, reduced = false) {
   // Visible reading time remains intact even when motion is reduced.
-  if(receipt?.version==='signature-economy-v3')return Math.max(400,receipt.readyAt-receipt.createdAt);
+  if(typeof receipt?.version==='string'&&receipt.version.startsWith('signature-economy-'))return Math.max(400,receipt.readyAt-receipt.createdAt);
   return receipt?.success && [10, 5, 3, 1].includes(receipt.tier) ? 750 : 400;
 }
 

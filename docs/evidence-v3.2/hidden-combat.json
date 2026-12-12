@@ -1,0 +1,599 @@
+{
+  "stats": {
+    "gomu_pirate": {
+      "5": {
+        "wins": 57,
+        "n": 96,
+        "avgTime": 31.99,
+        "ko": 84,
+        "byPattern": {
+          "a": 13,
+          "b": 9,
+          "c": 7,
+          "abc": 13,
+          "bca": 9,
+          "cab": 6
+        },
+        "maxEvents": 9,
+        "maxObjects": 7,
+        "capacityMiss": 0
+      },
+      "9": {
+        "wins": 68,
+        "n": 96,
+        "avgTime": 21.43,
+        "ko": 90,
+        "byPattern": {
+          "a": 15,
+          "b": 12,
+          "c": 7,
+          "abc": 8,
+          "bca": 14,
+          "cab": 12
+        },
+        "maxEvents": 14,
+        "maxObjects": 10,
+        "capacityMiss": 0
+      },
+      "15": {
+        "wins": 69,
+        "n": 96,
+        "avgTime": 15.28,
+        "ko": 96,
+        "byPattern": {
+          "a": 14,
+          "b": 12,
+          "c": 8,
+          "abc": 11,
+          "bca": 13,
+          "cab": 11
+        },
+        "maxEvents": 21,
+        "maxObjects": 13,
+        "capacityMiss": 39
+      },
+      "16": {
+        "wins": 58,
+        "n": 96,
+        "avgTime": 14.69,
+        "ko": 95,
+        "byPattern": {
+          "a": 13,
+          "b": 14,
+          "c": 5,
+          "abc": 9,
+          "bca": 8,
+          "cab": 9
+        },
+        "maxEvents": 19,
+        "maxObjects": 14,
+        "capacityMiss": 73
+      },
+      "18": {
+        "wins": 59,
+        "n": 96,
+        "avgTime": 14.99,
+        "ko": 95,
+        "byPattern": {
+          "a": 14,
+          "b": 11,
+          "c": 3,
+          "abc": 8,
+          "bca": 11,
+          "cab": 12
+        },
+        "maxEvents": 19,
+        "maxObjects": 15,
+        "capacityMiss": 91
+      },
+      "20": {
+        "wins": 44,
+        "n": 96,
+        "avgTime": 9,
+        "ko": 93,
+        "byPattern": {
+          "a": 14,
+          "b": 5,
+          "c": 3,
+          "abc": 9,
+          "bca": 5,
+          "cab": 8
+        },
+        "maxEvents": 18,
+        "maxObjects": 14,
+        "capacityMiss": 75
+      }
+    },
+    "muhahan": {
+      "5": {
+        "wins": 48,
+        "n": 96,
+        "avgTime": 33.78,
+        "ko": 78,
+        "byPattern": {
+          "a": 9,
+          "b": 8,
+          "c": 7,
+          "abc": 8,
+          "bca": 11,
+          "cab": 5
+        },
+        "maxEvents": 9,
+        "maxObjects": 8,
+        "capacityMiss": 0
+      },
+      "9": {
+        "wins": 57,
+        "n": 96,
+        "avgTime": 22.92,
+        "ko": 92,
+        "byPattern": {
+          "a": 12,
+          "b": 12,
+          "c": 5,
+          "abc": 4,
+          "bca": 9,
+          "cab": 15
+        },
+        "maxEvents": 13,
+        "maxObjects": 12,
+        "capacityMiss": 0
+      },
+      "15": {
+        "wins": 70,
+        "n": 96,
+        "avgTime": 16.81,
+        "ko": 96,
+        "byPattern": {
+          "a": 14,
+          "b": 14,
+          "c": 9,
+          "abc": 9,
+          "bca": 9,
+          "cab": 15
+        },
+        "maxEvents": 13,
+        "maxObjects": 13,
+        "capacityMiss": 3
+      },
+      "16": {
+        "wins": 70,
+        "n": 96,
+        "avgTime": 15.77,
+        "ko": 94,
+        "byPattern": {
+          "a": 14,
+          "b": 14,
+          "c": 9,
+          "abc": 7,
+          "bca": 10,
+          "cab": 16
+        },
+        "maxEvents": 14,
+        "maxObjects": 16,
+        "capacityMiss": 35
+      },
+      "18": {
+        "wins": 61,
+        "n": 96,
+        "avgTime": 15.54,
+        "ko": 95,
+        "byPattern": {
+          "a": 9,
+          "b": 12,
+          "c": 8,
+          "abc": 8,
+          "bca": 10,
+          "cab": 14
+        },
+        "maxEvents": 13,
+        "maxObjects": 16,
+        "capacityMiss": 20
+      },
+      "20": {
+        "wins": 41,
+        "n": 96,
+        "avgTime": 10.53,
+        "ko": 96,
+        "byPattern": {
+          "a": 11,
+          "b": 5,
+          "c": 6,
+          "abc": 5,
+          "bca": 3,
+          "cab": 11
+        },
+        "maxEvents": 17,
+        "maxObjects": 18,
+        "capacityMiss": 49
+      }
+    }
+  },
+  "firstHits": {
+    "v3:gomu_pirate:base:a": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "a",
+      "seed": 325000,
+      "tick": 36,
+      "damage": 3.4
+    },
+    "v3:gomu_pirate:3:a": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "a",
+      "seed": 325000,
+      "tick": 40,
+      "damage": 3
+    },
+    "v3:gomu_pirate:3:c": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "c",
+      "seed": 325002,
+      "tick": 586,
+      "damage": 5
+    },
+    "v3:gomu_pirate:3:b": {
+      "lv": 5,
+      "other": "frost",
+      "p": "b",
+      "seed": 325011,
+      "tick": 974,
+      "damage": 3
+    },
+    "v3:gomu_pirate:6:a": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "a",
+      "seed": 329000,
+      "tick": 36,
+      "damage": 2
+    },
+    "v3:gomu_pirate:9:a": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "a",
+      "seed": 329000,
+      "tick": 71,
+      "damage": 3.8
+    },
+    "v3:gomu_pirate:6:b": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "b",
+      "seed": 329001,
+      "tick": 26,
+      "damage": 8
+    },
+    "v3:gomu_pirate:9:b": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "b",
+      "seed": 329001,
+      "tick": 27,
+      "damage": 5
+    },
+    "v3:gomu_pirate:9:c": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "c",
+      "seed": 329002,
+      "tick": 36,
+      "damage": 8
+    },
+    "v3:gomu_pirate:6:c": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "c",
+      "seed": 329002,
+      "tick": 43,
+      "damage": 6
+    },
+    "v3:gomu_pirate:12:a": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "a",
+      "seed": 335000,
+      "tick": 65,
+      "damage": 6
+    },
+    "v3:gomu_pirate:15:a": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "a",
+      "seed": 335000,
+      "tick": 376,
+      "damage": 5
+    },
+    "v3:gomu_pirate:15:b": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "b",
+      "seed": 335001,
+      "tick": 87,
+      "damage": 6
+    },
+    "v3:gomu_pirate:12:b": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "b",
+      "seed": 335001,
+      "tick": 103,
+      "damage": 8
+    },
+    "v3:gomu_pirate:15:c": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "c",
+      "seed": 335002,
+      "tick": 58,
+      "damage": 9
+    },
+    "v3:gomu_pirate:12:c": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "c",
+      "seed": 335002,
+      "tick": 60,
+      "damage": 8
+    },
+    "v3:gomu_pirate:domain:b": {
+      "lv": 16,
+      "other": "crimson",
+      "p": "a",
+      "seed": 336000,
+      "tick": 282,
+      "damage": 7
+    },
+    "v3:gomu_pirate:domain:a": {
+      "lv": 16,
+      "other": "crimson",
+      "p": "b",
+      "seed": 336001,
+      "tick": 467,
+      "damage": 10
+    },
+    "v3:gomu_pirate:18:b": {
+      "lv": 18,
+      "other": "crimson",
+      "p": "b",
+      "seed": 338001,
+      "tick": 177,
+      "damage": 14
+    },
+    "v3:gomu_pirate:18:c": {
+      "lv": 18,
+      "other": "frost",
+      "p": "c",
+      "seed": 338012,
+      "tick": 631,
+      "damage": 12
+    },
+    "v3:gomu_pirate:18:a": {
+      "lv": 18,
+      "other": "frost",
+      "p": "bca",
+      "seed": 338014,
+      "tick": 174,
+      "damage": 7
+    },
+    "v3:gomu_pirate:20:a": {
+      "lv": 20,
+      "other": "crimson",
+      "p": "a",
+      "seed": 340000,
+      "tick": 77,
+      "damage": 8.4
+    },
+    "v3:gomu_pirate:20:b": {
+      "lv": 20,
+      "other": "crimson",
+      "p": "b",
+      "seed": 340001,
+      "tick": 87,
+      "damage": 44.5
+    },
+    "v3:gomu_pirate:20:c": {
+      "lv": 20,
+      "other": "crimson",
+      "p": "c",
+      "seed": 340002,
+      "tick": 98,
+      "damage": 26.9
+    },
+    "v3:muhahan:3:a": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "a",
+      "seed": 325000,
+      "tick": 26,
+      "damage": 3
+    },
+    "v3:muhahan:base:a": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "a",
+      "seed": 325000,
+      "tick": 40,
+      "damage": 3.5
+    },
+    "v3:muhahan:3:b": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "b",
+      "seed": 325001,
+      "tick": 43,
+      "damage": 4.5
+    },
+    "v3:muhahan:3:c": {
+      "lv": 5,
+      "other": "crimson",
+      "p": "c",
+      "seed": 325002,
+      "tick": 61,
+      "damage": 6
+    },
+    "v3:muhahan:6:a": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "a",
+      "seed": 329000,
+      "tick": 52,
+      "damage": 5
+    },
+    "v3:muhahan:9:a": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "a",
+      "seed": 329000,
+      "tick": 80,
+      "damage": 6
+    },
+    "v3:muhahan:9:b": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "b",
+      "seed": 329001,
+      "tick": 55,
+      "damage": 3.5
+    },
+    "v3:muhahan:6:b": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "b",
+      "seed": 329001,
+      "tick": 71,
+      "damage": 6
+    },
+    "v3:muhahan:9:c": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "c",
+      "seed": 329002,
+      "tick": 133,
+      "damage": 9
+    },
+    "v3:muhahan:6:c": {
+      "lv": 9,
+      "other": "crimson",
+      "p": "c",
+      "seed": 329002,
+      "tick": 279,
+      "damage": 8
+    },
+    "v3:muhahan:15:a": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "a",
+      "seed": 335000,
+      "tick": 67,
+      "damage": 3
+    },
+    "v3:muhahan:12:a": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "a",
+      "seed": 335000,
+      "tick": 398,
+      "damage": 7
+    },
+    "v3:muhahan:12:b": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "b",
+      "seed": 335001,
+      "tick": 51,
+      "damage": 6
+    },
+    "v3:muhahan:15:b": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "b",
+      "seed": 335001,
+      "tick": 77,
+      "damage": 5
+    },
+    "v3:muhahan:15:c": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "c",
+      "seed": 335002,
+      "tick": 70,
+      "damage": 5
+    },
+    "v3:muhahan:12:c": {
+      "lv": 15,
+      "other": "crimson",
+      "p": "c",
+      "seed": 335002,
+      "tick": 135,
+      "damage": 9
+    },
+    "v3:muhahan:domain:b": {
+      "lv": 16,
+      "other": "crimson",
+      "p": "a",
+      "seed": 336000,
+      "tick": 192,
+      "damage": 4
+    },
+    "v3:muhahan:domain:a": {
+      "lv": 16,
+      "other": "crimson",
+      "p": "b",
+      "seed": 336001,
+      "tick": 185,
+      "damage": 3
+    },
+    "v3:muhahan:18:c": {
+      "lv": 18,
+      "other": "crimson",
+      "p": "abc",
+      "seed": 338003,
+      "tick": 290,
+      "damage": 14
+    },
+    "v3:muhahan:18:a": {
+      "lv": 18,
+      "other": "crimson",
+      "p": "bca",
+      "seed": 338004,
+      "tick": 211,
+      "damage": 7
+    },
+    "v3:muhahan:18:b": {
+      "lv": 18,
+      "other": "crimson",
+      "p": "cab",
+      "seed": 338005,
+      "tick": 173,
+      "damage": 8
+    },
+    "v3:muhahan:20:a": {
+      "lv": 20,
+      "other": "crimson",
+      "p": "a",
+      "seed": 340000,
+      "tick": 86,
+      "damage": 6.7
+    },
+    "v3:muhahan:20:b": {
+      "lv": 20,
+      "other": "crimson",
+      "p": "b",
+      "seed": 340001,
+      "tick": 318,
+      "damage": 14.3
+    },
+    "v3:muhahan:20:c": {
+      "lv": 20,
+      "other": "crimson",
+      "p": "c",
+      "seed": 340002,
+      "tick": 92,
+      "damage": 12.6
+    }
+  },
+  "missing": []
+}

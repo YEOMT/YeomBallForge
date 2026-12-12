@@ -4,6 +4,8 @@
 import {SIGNATURE_AUGMENTS,SIGNATURE_DOMAINS} from './signature-v3.js';
 
 const lanes={
+  gomu_pirate:['늘어난 팔의 끝|두 번째 주먹 전에 측면 이동','부푸는 코어와 낙하점|큰 주먹이 떨어질 곳에서 이탈','벽 반사와 회수선|되감기는 직선에서 이탈','튀어 오를 벽과 거리 유지','난사하는 갑판의 가로줄 이탈'],
+  muhahan:['수렴하는 매듭|접힘 선에 수직으로 이동','확산하는 파동|두 파동의 교차점에서 이탈','접근을 막는 원|장막 바깥에서 원거리 공격','교대로 접히는 선 밖으로 이동','장막 사이의 빈 공간으로 우회'],
   mace:['철퇴 접촉|반동벽을 벗어나는 이동','반대쪽 철구의 회전|두 철구 사이 거리 유지','낙하 지점|균열이 솟기 전에 횡이동','반동벽에서 이탈','다음 지진 전에 균열 바깥으로 이동'],
   seed:['씨앗과 새싹 위치|덩굴 두 줄의 교차 피하기','개화 지점|개화 예고 밖에서 원거리 공격','회수물과 본체 접촉|열매 투하 전 위치 바꾸기','덩굴선 바깥에서 유지','앞선 개화가 끝난 자리로 회피'],
   cue_master:['흰 공과 벽 접촉|쿠션 뒤 진로를 바꾸는 밀기','보조공의 충돌|두 공의 예상 교점 이탈','큐의 조준|발사 후 반사각 벗어나기','벽 반사 전 궤도 변경','코너의 대각선 출구 이탈'],
@@ -21,6 +23,10 @@ const lanes={
   hourglass:['피격 기록|지연 반격선 바깥으로 이동','직전 경로|잔상과 본체 사이 이탈','저장된 귀환점|이전 위치에 장판 설치','과거 이동선 피하기','시차 표식 이탈']
 };
 const mechanics={
+  'gomu_pirate:9:a':'piston-contact','gomu_pirate:15:a':'two-piston-contacts',
+  'gomu_pirate:12:c':'piston-return','gomu_pirate:15:c':'wall-release',
+  'muhahan:9:a':'fold-window','muhahan:15:a':'fold-return',
+  'muhahan:9:c':'ward-intercept','muhahan:12:c':'ward-riposte',
   'mace:9:a':'wall-contact','mace:15:a':'rebound','mace:15:b':'paired-heads',
   'seed:15:c':'three-pickups','seed:9:b':'bloom','cue_master:9:b':'cue-contact',
   'cue_master:9:a':'second-bank','scrap_mech:9:b':'armor-recovery'

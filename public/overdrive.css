@@ -3,14 +3,20 @@
 .art-open:hover{color:#c5fa59}
 .art-shelf{--diameter:64px;--field:#151e2f;--label:#f4f7ff;--secondary:#b4c2da;margin-top:18px}
 .art-shelf.paper{--field:#e6edf7;--label:#141f33;--secondary:#48566f}
-.art-toolbar,.art-toolbar>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.art-stage,.art-toolbar,.art-toolbar>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 .art-toolbar{justify-content:space-between;gap:10px}
-.art-toolbar button{border-radius:8px;padding:0 12px;min-height:40px;border:1px solid #465354;background:#202928;font-size:13px;color:#dce6e7;font-weight:700}
-.art-toolbar [aria-pressed="true"]{background:#c5fa59;color:#17230d;border-color:#c5fa59}
+.art-stage{margin-top:10px}
+.art-stage button{flex:1}
+.art-stage button,.art-toolbar button{border-radius:8px;padding:0 12px;min-height:40px;border:1px solid #465354;background:#202928;font-size:13px;color:#dce6e7;font-weight:700}
+.art-stage [aria-pressed="true"],.art-toolbar [aria-pressed="true"]{background:#c5fa59;color:#17230d;border-color:#c5fa59}
 .art-shelf h3{margin:16px 0 9px;font-size:16px}
 .art-shelf h3 small{color:#c5fa59;margin-left:4px;font:700 14px monospace}
 .art-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.art-rare{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:611px){
+  .art-rare{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .art-rare figure{flex-direction:column;text-align:center;padding:10px 4px}
+}
+.rank-badge{width:26px;height:26px;vertical-align:middle;margin-right:5px}
 .art-grid figure{margin:0;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:88px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:13px;background:radial-gradient(circle at 42px 50%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 79px),var(--field)}
 .art-shelf .art-card{width:var(--diameter);height:var(--diameter);border:0;box-shadow:none;background:none;overflow:visible;margin-inline:calc((64px - var(--diameter)) / 2)}
 .art-grid figcaption{font-size:15px;font-weight:800;color:var(--label);word-break:keep-all}

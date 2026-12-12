@@ -5,6 +5,7 @@ import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
 import {signatureStyle} from './signature-feedback.js';
 import {drawCrest,ray,disc} from './signature-ink.js';
+import {auraArt,zoneArt,hiddenPart} from './awakened-visuals.js';
 
 const turn=Math.PI*2;
 const ink=b=>SIGNATURE_CLASSES[b.classId]?.c||'#385379';
@@ -77,6 +78,7 @@ export function drawSignatureGround(c,f,options){
     c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
     c.translate(z.x,z.y);
     if(f.abilityRevision>=2){
+      if(options.effects!==false)zoneArt(c,b,width,z.bottom,clock,options);
       drawCrest(c,b,width,z.bottom,col);
     }else if(!options.low){
       c.rotate(clock*.002);
@@ -103,7 +105,9 @@ export function drawSignatureAura(c,b,tick,options,refined=false){
   const s=b.signature;
   if(!s||b.level<4)return;
   const r=b.r,bright=glow(b),col=ink(b),angle=options.reduced?0:tick*.023;
+  if(options.effects===false)return;
   c.save();
+  auraArt(c,b,tick,options);
   if(refined&&s.status==='warning'){
     // During warmup the arena ownership can still change. Mark the caster,
     // not a predicted zone.
@@ -161,10 +165,11 @@ export function drawSignatureObject(c,o,b,tick,options,refined=false){
   const style=refined&&signatureStyle(o.abilityId);
   if(style){
     const cheap=options.low||options.reduced;
+    const expanded=b.abilityRevision===3&&['muhahan','gomu_pirate'].includes(b.classId);
     if(Number.isFinite(o.x2)&&Number.isFinite(o.y2))ray(c,o,style,col,!warning,motion,cheap);
     else{
       disc(c,o,style,col,!warning,motion,cheap);
-      const img=o.part&&partImage(b,o.part);
+      const img=!expanded&&o.part&&partImage(b,o.part);
       if(img&&(!warning||o.kind==='drop'||o.kind==='sky-hammer'||o.kind==='fruit')){
         c.rotate(['crescent','shard','ember','spark','hook','armor'].includes(o.part)?o.angle||0:0);
         const size=Math.min(r,final?32:19);
@@ -175,6 +180,7 @@ export function drawSignatureObject(c,o,b,tick,options,refined=false){
         ring(c,r*.38,'#ffffffdb',.85);
       }
     }
+    if(expanded&&!warning)hiddenPart(c,o,b,tick,options);
     c.restore();return;
   }
   if(Number.isFinite(o.x2)&&Number.isFinite(o.y2)){

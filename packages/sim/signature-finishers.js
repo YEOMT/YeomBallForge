@@ -23,7 +23,10 @@ export function runFinisher(ctx,pick,s,events){
   if(age<0||age%spacing!==0||age>=waves*spacing)return;
   ctx.select(pick,cast.root);
   const n=age/spacing,P=cast.pos,S=cast.initial,C=point(w/2,h/2),theta=cast.heading;
-  if(n===0)ctx.note('signature','transcend',{...P});
+  if(n===0){
+    s.releasedAt=t;
+    ctx.note('signature','transcend',{...P});
+  }
   const clip=p=>point(Math.max(0,Math.min(w,p.x)),Math.max(0,Math.min(h,p.y)));
   const edge=(i,p=P)=>[point(1,p.y),point(w-1,p.y),point(p.x,1),point(p.x,h-1)][i%4];
   const around=(i,count,r=94)=>clip(radial(P,TAU*i/count,r));
@@ -47,6 +50,51 @@ export function runFinisher(ctx,pick,s,events){
   const dash=(p,q,v=390)=>{ctx.launch(b,q.x,q.y,v);ctx.impulse(b,(q.x-p.x)*.75,(q.y-p.y)*.75);};
 
   switch(b.classId){
+    case 'gomu_pirate':
+      if(A){
+        // Six committed jabs. The wind-up records the first target, then
+        // alternate fists reacquire a point only at the start of each wave.
+        const mark=n?point(e.x,e.y):P;
+        const shoulder=clip(radial(b,towards(b,mark)+(n%2?1:-1)*Math.PI/2,16));
+        line('tempest-fist',shoulder,mark,n===5?24:11,n===5?24:10,
+          {part:'fist',delay:7,life:6,knockback:n===5?212:38});
+      }else if(B){
+        if(!n)cast.heavy=line('titan-fist',S,P,38,53,{part:'fist',delay:17,life:10,knockback:266});
+        if(n===3&&cast.heavy?.contactTick){
+          burst('titan-rupture',point(cast.heavy.contactX,cast.heavy.contactY),80,26,{part:'burst',knockback:155});
+          ctx.impulse(b,-Math.cos(theta)*188,-Math.sin(theta)*188);
+        }
+      }else{
+        if(!n){
+          cast.kick=edge(Math.abs(Math.cos(theta))>Math.abs(Math.sin(theta))?(P.x>S.x?0:1):(P.y>S.y?2:3),S);
+          dash(b,cast.kick,350);
+          line('coil-load',S,cast.kick,15,11,{part:'fist'});
+        }
+        if(n===2){
+          dash(b,e);
+          lance('meteor-fist',b,e,21,32,{part:'fist',knockback:183});
+        }
+        if(n===4)burst('meteor-crash',b,59,32,{part:'burst',life:14,follow:true,knockback:218});
+      }
+      break;
+    case 'muhahan':
+      if(A){
+        // Close the two parallel seams on the recorded x-axis.
+        if(n<3)for(const side of [-1,1]){
+          const x=clip(point(P.x+side*(63-n*24),P.y)).x;
+          line('fold-seam',point(x,0),point(x,h),10,8,{part:'pull',life:10,
+            angle:side===1?Math.PI:0,knockback:105,delay:6});
+        }
+        if(n===4)line('fold-cut',point(P.x,0),point(P.x,h),28,40,{part:'pull',slow:22});
+      }else if(B){
+        const center=clip(radial(S,theta,n*44));
+        burst('violet-tide',center,32+n*6,17,{part:'push',knockback:154,pull:-12,life:9});
+      }else{
+        if(!n)burst('infinite-gap',S,77,17,{part:'barrier',barrier:true,pierce:true,life:50,interval:20,knockback:32});
+        if(n===1)burst('gap-lure',P,61,15,{part:'pull',pull:16,life:19});
+        if(n===4)line('gap-split',S,P,31,43,{part:'push',knockback:250,life:19});
+      }
+      break;
     case 'mace':
       if(A&&!n){
         for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,21,'head',20,{r:28,knockback:175});

@@ -4,6 +4,8 @@ import {signatureStyle} from './signature-feedback.js';
 
 // Match-up notes describe observable conditions. The balls move automatically.
 const notes={
+  gomu_pirate:'주먹이 뻗은 뒤 반동으로 돌아와요. 연타와 큰 주먹은 궤도가 정해진 뒤 옆으로 빠지는 상대에게 빗나가기 쉬워요.',
+  muhahan:'푸른 소용돌이는 끌어당기고 보라색 파동은 밀어내요. 장막이 닫히기 전과 사라진 직후에는 거리를 좁힐 수 있어요.',
   crimson:'벽을 여러 번 찍고 돌아오는 궤도에서 강해요. 돌진 전에 감속시키는 빌드가 연속 충돌을 줄여요.',
   frost:'빙벽으로 진로를 좁히거나 한겨울의 눈에서 냉기를 쌓아요. 먼 거리에서 쏘는 투사체는 본체가 느려져도 날아가요.',
   bolt:'한 줄을 따라 돌진하거나 직전 위치에 표적을 남겨요. 표식이 떨어지기 전에 방향을 바꾸는 이동기가 유리해요.',
@@ -40,7 +42,7 @@ export function bindGuide(shelf){
     });
     const panel=guide.querySelector('.sg-info');
     panel.style.setProperty('--job',c.c);
-    panel.innerHTML='<div>'+portrait({classId:c.id})+'<div><b>'+esc(c.n[n===16?3:n===20?4:n>9?2:n>4?1:0])+
+    panel.innerHTML='<div>'+portrait({classId:c.id,level:n-1})+'<div><b>'+esc(c.n[n===16?3:n===20?4:n>9?2:n>4?1:0])+
       '</b><p>'+esc(notes[c.id])+'</p></div></div><ol>'+lines.map(([name,summary],i)=>
         '<li><b>'+'ABC'[i]+' · '+esc(name)+'</b><p>'+esc(summary)+'</p></li>').join('')+'</ol>';
   };

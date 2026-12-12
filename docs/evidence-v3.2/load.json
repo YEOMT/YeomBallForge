@@ -1,0 +1,956 @@
+{
+  "status": "PASS",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 64,
+    "sha256": "26e7bca585e55ce700b54eba6c48c5259e83029d742cfe7695e6c81af8fe8f04"
+  },
+  "sourceStable": true,
+  "environment": {
+    "node": "v24.24.0",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 15.57
+  },
+  "scope": "One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.",
+  "executionCondition": "Parallel activity not excluded.",
+  "setup": "Teacher-advanced preparation. 30 authenticated students with assigned slot 1 builds. Slot 2 uses normal paid forging alongside actual quiz commands and duels. Replay chunks measured in addition to live frames.",
+  "version": "3.2.0",
+  "level": 20,
+  "metrics": {
+    "mode": "ranking",
+    "clients": 31,
+    "normalClockMs": 30008.33,
+    "requestedWindowMs": 30000,
+    "maxSimultaneous": 15,
+    "serverTickBatchMs": {
+      "count": 6807,
+      "p50": 0,
+      "p95": 2.4,
+      "max": 140.78
+    },
+    "ackMs": {
+      "count": 2730,
+      "p50": 57.99,
+      "p95": 197.56,
+      "max": 550.58
+    },
+    "nonemptyTickBatchMs": {
+      "count": 689,
+      "p50": 2.37,
+      "p95": 8.91,
+      "max": 140.78
+    },
+    "simulationWork": {
+      "calls": 6807,
+      "zeroArenaStepCalls": 6118,
+      "nonemptyCalls": 689,
+      "arenaSteps": 8599,
+      "roomSteps": 1800,
+      "sharedProcessCpuMicrosecondsPerArenaTick": 2416.79,
+      "scope": "CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time."
+    },
+    "eventLoopMs": {
+      "p95": 28.98,
+      "max": 155.32
+    },
+    "frameGapMs": {
+      "count": 9540,
+      "p95": 206.97,
+      "max": 525.96
+    },
+    "cpuOneCorePercent": 69.25,
+    "heapStartMiB": 17.85,
+    "heapPeakMiB": 96.83,
+    "rssPeakMiB": 272.55,
+    "maxPacketBytes": 39775,
+    "totalFrames": 9570,
+    "totalStates": 5724,
+    "studentBytes": 169048596,
+    "teacherBytes": 5306932,
+    "privacyErrors": 0,
+    "simulatedDuelTicks": 8599,
+    "simulatedDuelSeconds": 143.32,
+    "completedDuringWindow": 15,
+    "activeDuelMs": 145198.1,
+    "averageActiveDuels": 4.84,
+    "measurementScope": "Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.",
+    "signature": {
+      "maxBytes": {
+        "student": 39775,
+        "teacher": 41979,
+        "studentBattle": 25284,
+        "teacherBattle": 23820,
+        "replayPacket": 23378,
+        "replayPackets": 17,
+        "request": 2368
+      },
+      "reassembledRecordBytes": 345639,
+      "liveLimit": 131072,
+      "pupilsWithOnePass": 30,
+      "verifiedSettlements": 30,
+      "verifiedWalletCommands": 2810,
+      "verifiedReplayVersions": true
+    },
+    "replay": {
+      "records": 15,
+      "compressedBytes": 2877828,
+      "frames": 88,
+      "events": 233,
+      "roundTrip": true,
+      "hashVerified": true
+    },
+    "retiredModesRejected": true
+  },
+  "settlements": {
+    "total": 15,
+    "draws": 0,
+    "void": 0,
+    "events": 4147,
+    "missing": 0,
+    "duplicate": 0,
+    "outOfOrder": 0,
+    "tailMismatch": 0,
+    "errors": []
+  },
+  "comparisons": {
+    "cpuOneCorePercent": {
+      "v31": 84.08,
+      "v32": 69.25
+    },
+    "rssPeakMiB": {
+      "v31": 310.94,
+      "v32": 272.55
+    },
+    "heapPeakMiB": {
+      "v31": 122.1,
+      "v32": 96.83
+    },
+    "maxPacketBytes": {
+      "v31": 38767,
+      "v32": 39775
+    }
+  },
+  "comparisonScope": "Reference is the archived v3.1 load test at the same level. Different abilities and time to KO constrain comparisons. Neither process measures a dedicated production server.",
+  "records": [
+    {
+      "seed": 210139,
+      "ticks": 382,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 187,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 187,
+        "arenaSeq": 187
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 468898,
+        "encodedRecordBytes": 276888,
+        "workingSerializedBytes": 291158,
+        "maxDecodedFrameBytes": 7135
+      }
+    },
+    {
+      "seed": 210129,
+      "ticks": 420,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 238,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 238,
+        "arenaSeq": 238
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 547662,
+        "encodedRecordBytes": 320599,
+        "workingSerializedBytes": 336027,
+        "maxDecodedFrameBytes": 7714
+      }
+    },
+    {
+      "seed": 210127,
+      "ticks": 456,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 172,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 172,
+        "arenaSeq": 172
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 462566,
+        "encodedRecordBytes": 276238,
+        "workingSerializedBytes": 289070,
+        "maxDecodedFrameBytes": 6416
+      }
+    },
+    {
+      "seed": 210132,
+      "ticks": 513,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 246,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 246,
+        "arenaSeq": 246
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 604850,
+        "encodedRecordBytes": 349046,
+        "workingSerializedBytes": 363690,
+        "maxDecodedFrameBytes": 7322
+      }
+    },
+    {
+      "seed": 210126,
+      "ticks": 517,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 233,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 233,
+        "arenaSeq": 233
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 594139,
+        "encodedRecordBytes": 345639,
+        "workingSerializedBytes": 358779,
+        "maxDecodedFrameBytes": 6570
+      }
+    },
+    {
+      "seed": 210138,
+      "ticks": 544,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 295,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 295,
+        "arenaSeq": 295
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 737140,
+        "encodedRecordBytes": 409655,
+        "workingSerializedBytes": 426463,
+        "maxDecodedFrameBytes": 8404
+      }
+    },
+    {
+      "seed": 210131,
+      "ticks": 550,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 270,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 270,
+        "arenaSeq": 270
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 733384,
+        "encodedRecordBytes": 392920,
+        "workingSerializedBytes": 409528,
+        "maxDecodedFrameBytes": 8304
+      }
+    },
+    {
+      "seed": 210140,
+      "ticks": 548,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 326,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 326,
+        "arenaSeq": 326
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 761300,
+        "encodedRecordBytes": 432464,
+        "workingSerializedBytes": 450412,
+        "maxDecodedFrameBytes": 8974
+      }
+    },
+    {
+      "seed": 210134,
+      "ticks": 558,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 262,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 262,
+        "arenaSeq": 262
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 655453,
+        "encodedRecordBytes": 377839,
+        "workingSerializedBytes": 391803,
+        "maxDecodedFrameBytes": 6982
+      }
+    },
+    {
+      "seed": 210135,
+      "ticks": 562,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 292,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 292,
+        "arenaSeq": 292
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 652925,
+        "encodedRecordBytes": 397140,
+        "workingSerializedBytes": 411568,
+        "maxDecodedFrameBytes": 7214
+      }
+    },
+    {
+      "seed": 210137,
+      "ticks": 584,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 251,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 251,
+        "arenaSeq": 251
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 663685,
+        "encodedRecordBytes": 378350,
+        "workingSerializedBytes": 392734,
+        "maxDecodedFrameBytes": 7192
+      }
+    },
+    {
+      "seed": 210133,
+      "ticks": 623,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 334,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 334,
+        "arenaSeq": 334
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 738951,
+        "encodedRecordBytes": 446327,
+        "workingSerializedBytes": 461291,
+        "maxDecodedFrameBytes": 7482
+      }
+    },
+    {
+      "seed": 210128,
+      "ticks": 720,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 383,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 383,
+        "arenaSeq": 383
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 950335,
+        "encodedRecordBytes": 523383,
+        "workingSerializedBytes": 539133,
+        "maxDecodedFrameBytes": 7875
+      }
+    },
+    {
+      "seed": 210130,
+      "ticks": 769,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 306,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 306,
+        "arenaSeq": 306
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 845240,
+        "encodedRecordBytes": 478482,
+        "workingSerializedBytes": 493256,
+        "maxDecodedFrameBytes": 7387
+      }
+    },
+    {
+      "seed": 210136,
+      "ticks": 877,
+      "status": "complete",
+      "reason": "마지막 생존",
+      "sequence": {
+        "events": 352,
+        "missing": 0,
+        "duplicate": 0,
+        "outOfOrder": 0,
+        "tailMismatch": false,
+        "lastSeq": 352,
+        "arenaSeq": 352
+      },
+      "recordMetrics": {
+        "expandedSourceBytes": 993415,
+        "encodedRecordBytes": 561446,
+        "workingSerializedBytes": 575778,
+        "maxDecodedFrameBytes": 7166
+      }
+    }
+  ],
+  "matches": [
+    {
+      "seed": 210126,
+      "builds": [
+        {
+          "classId": "crimson",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "frost",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210127,
+      "builds": [
+        {
+          "classId": "bolt",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "mace",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210128,
+      "builds": [
+        {
+          "classId": "seed",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "blade",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210129,
+      "builds": [
+        {
+          "classId": "portal",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "summoner",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210130,
+      "builds": [
+        {
+          "classId": "crystal",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "beam",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210131,
+      "builds": [
+        {
+          "classId": "cue_master",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "scrap_mech",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210132,
+      "builds": [
+        {
+          "classId": "prism",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "gravity",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210133,
+      "builds": [
+        {
+          "classId": "hourglass",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "gomu_pirate",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210134,
+      "builds": [
+        {
+          "classId": "muhahan",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "crimson",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210135,
+      "builds": [
+        {
+          "classId": "frost",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "bolt",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210136,
+      "builds": [
+        {
+          "classId": "mace",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "seed",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210137,
+      "builds": [
+        {
+          "classId": "blade",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "portal",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210138,
+      "builds": [
+        {
+          "classId": "summoner",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "crystal",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210139,
+      "builds": [
+        {
+          "classId": "beam",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "cue_master",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "b",
+            "9": "c",
+            "12": "a",
+            "15": "b",
+            "18": "c",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    {
+      "seed": 210140,
+      "builds": [
+        {
+          "classId": "scrap_mech",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "c",
+            "9": "a",
+            "12": "b",
+            "15": "c",
+            "18": "a",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "prism",
+          "level": 19,
+          "augmentPicks": {
+            "3": "c",
+            "6": "a",
+            "9": "b",
+            "12": "c",
+            "15": "a",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    }
+  ]
+}

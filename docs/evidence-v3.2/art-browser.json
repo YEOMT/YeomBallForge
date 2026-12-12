@@ -1,0 +1,55 @@
+{
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "comparison": [
+    {
+      "abilityRevision": 2,
+      "iconCount": 30,
+      "uniqueIcons": 15,
+      "iconBytes": 983040,
+      "loaded": 2,
+      "failed": 0,
+      "decodedBytes": 524288,
+      "decodeMs": 363.8,
+      "requests": 2,
+      "cacheSize": 2,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0,
+      "elapsedMs": 209,
+      "rafSamples": 13,
+      "maxGapMs": 17
+    },
+    {
+      "abilityRevision": 3,
+      "iconCount": 30,
+      "uniqueIcons": 15,
+      "iconBytes": 983040,
+      "loaded": 10,
+      "failed": 0,
+      "decodedBytes": 2621440,
+      "decodeMs": 1813.7,
+      "requests": 10,
+      "cacheSize": 10,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0,
+      "elapsedMs": 224,
+      "rafSamples": 14,
+      "maxGapMs": 33
+    }
+  ],
+  "pngCount": 234,
+  "variants": 51,
+  "fallback": {
+    "cards": [
+      "ball_muhahan_transcend_icon.png",
+      "ball_gomu_pirate_card.png"
+    ],
+    "bodies": [
+      "ball_muhahan_transcend_icon.png",
+      "ball_gomu_pirate_core.png"
+    ],
+    "pending": 0
+  }
+}
