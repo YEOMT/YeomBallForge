@@ -1,3 +1,4 @@
+import {signatureAction,signatureRef,signatureBuild,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
 import {ensure,PREPARATION} from '../protocol/index.js';
@@ -9,11 +10,11 @@ const shuffled=(values,draw)=>{
   for(let i=result.length-1;i>0;i--){const value=draw();ensure(Number.isFinite(value)&&value>=0&&value<1,'연습 난수를 확인하세요.');const j=Math.floor(value*(i+1));[result[i],result[j]]=[result[j],result[i]];}
   return result;
 };
-export function createPracticeLesson(questions,prefix='practice',{now=0,draw=Math.random,freeMs=900000}={}) {
+export function createPracticeLesson(questions,prefix='practice',{now=0,draw=Math.random,freeMs=900000,rulesetId='legacy-v2'}={}) {
   ensure(Array.isArray(questions)&&questions.length>0,'연습 문항이 필요합니다.');
   ensure(Number.isFinite(now)&&Number.isFinite(freeMs)&&freeMs>=300000&&freeMs<=1800000,'연습 시간을 확인하세요.');
   ensure(questions.every(q=>typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length),'연습 문항 형식을 확인하세요.');
-  const inventory=createInventory(prefix);fundInventory(inventory);
+  const inventory=createInventory(prefix,rulesetId);fundInventory(inventory);
   return {phase:'QUIZ',phaseStartedAt:now,deadline:now+PREPARATION.quizMs,freeMs,clockAt:now,draw,
     questionOrder:shuffled(questions.map((_,i)=>i),draw),inventory,questions,correct:0,answered:0,serial:0,forgeSerial:0,
     initialAnswered:0,initialCorrect:0,initialCount:questions.length,seeded:false,
@@ -22,6 +23,8 @@ export function createPracticeLesson(questions,prefix='practice',{now=0,draw=Mat
 function startPracticeForge(lesson,at){lesson.phase='FORGE';lesson.phaseStartedAt=at;lesson.deadline=at+PREPARATION.forgeMs;}
 function finalizePracticeInventory(lesson){
   ensureInventoryCore(lesson.inventory);
+  // V3 never picks a class on behalf of a student at a phase boundary.
+  if(signatureBuild(lesson.inventory))return;
   for(let slotId=0;slotId<INVENTORY_SLOTS;slotId++){
     const ball=lesson.inventory.slots[slotId];
     if(!ball||ball.locked)continue;
@@ -31,6 +34,8 @@ function finalizePracticeInventory(lesson){
 }
 export function tickPracticeLesson(lesson,now){
   ensure(Number.isFinite(now)&&now>=lesson.clockAt,'연습 시계를 확인하세요.');lesson.clockAt=now;
+  for(const b of lesson.inventory.slots)if(signatureBuild(b)&&b.hiddenOffer&&now>=b.hiddenOffer.expiresAt)
+    mutateBall(lesson.inventory,b.slotId,copy=>expireSignatureOffer(copy,now));
   if(lesson.phase==='QUIZ'&&now>=lesson.deadline)startPracticeForge(lesson,lesson.deadline);
   if(lesson.phase==='FORGE'&&now>=lesson.deadline){
     finalizePracticeInventory(lesson);
@@ -77,16 +82,33 @@ export function practiceAnswer(lesson,attemptId,answer,now) {
   if(lesson.phase==='QUIZ'){lesson.initialAnswered++;if(correct)lesson.initialCorrect++;if(lesson.initialAnswered===lesson.initialCount)startPracticeForge(lesson,now);}
   return result;
 }
-export function practiceReceipt(lesson,slotId=lesson.inventory.selectedSlotId) {return lesson.receipts[slotId]||null;}
+export function practiceReceipt(lesson,slotId=lesson.inventory.selectedSlotId) {
+  return signatureBuild(lesson.inventory)?lesson.inventory.slots[slotId]?.lastForge||null:lesson.receipts[slotId]||null;
+}
+function applyLocal(lesson,slotId,msg,now,draw=lesson.draw){
+  ensure(['FORGE','ACTIVE','DRAINING'].includes(lesson.phase),'지금은 연습 강화 시간이 아닙니다.');
+  return mutateBall(lesson.inventory,slotId,b=>signatureAction(b,{
+    ...signatureRef(b),resultId:b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
+  },now,{draw,allowNew:lesson.phase!=='DRAINING'}));
+}
 export function acknowledgePracticeForge(lesson,slotId,resultId,now) {
   tickPracticeLesson(lesson,now);
   const receipt=practiceReceipt(lesson,slotId);
   ensure(receipt&&receipt.resultId===resultId,'강화 결과를 확인하세요.');
   ensure(receipt.acknowledged||now>=receipt.readyAt,'강화 결과가 표시된 뒤 확인하세요.');
+  if(signatureBuild(lesson.inventory)){
+    if(!receipt.acknowledged)applyLocal(lesson,slotId,{type:'ackForge',resultId},now);
+    return practiceReceipt(lesson,slotId);
+  }
   receipt.acknowledged=true;return receipt;
 }
-export function practiceForge(lesson,slotId,action,value,now,draw=Math.random) {
+export function practiceForge(lesson,slotId,action,value,now,draw=lesson.draw) {
   tickPracticeLesson(lesson,now);
+  if(signatureBuild(lesson.inventory)){
+    const enhance=action==='enhance'||action==='protectedEnhance';
+    const msg=enhance?{type:'enhance',protect:action==='protectedEnhance',quote:value.quote}:{...value,type:action};
+    return applyLocal(lesson,slotId,msg,now,draw);
+  }
   const previous=practiceReceipt(lesson,slotId);
   const selection=['choosePath','chooseBall','hidden','chooseTrait'].includes(action);
   ensure(['FORGE','ACTIVE'].includes(lesson.phase)||(lesson.phase==='DRAINING'&&selection&&previous),'지금은 신규 강화를 할 수 없습니다.');

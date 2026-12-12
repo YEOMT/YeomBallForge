@@ -1,0 +1,270 @@
+{
+  "scope": "Single-pick controlled contacts, seeded arena, forced pre-contact poses/clock and prerequisite history. Normal stepArena and hit ledger, identical armed rerun and no-pick control. Not natural hit rates.",
+  "hits": 10,
+  "rows": [
+    {
+      "id": "v3:crimson:6:c",
+      "shape": "jet",
+      "fixture": {
+        "tick": 33,
+        "x": 112,
+        "ex": 71,
+        "evx": 155
+      },
+      "events": 3,
+      "contact": {
+        "tick": 33,
+        "spawn": 33,
+        "activeFrom": 33,
+        "rootAttackId": "contact:sig:0:1",
+        "x": 93.7,
+        "y": 116,
+        "targetX": 73.6,
+        "targetY": 116,
+        "distance": 20.1,
+        "sumRadii": 30,
+        "damage": 4,
+        "totalHpLostOnTick": 4
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:frost:18:c",
+      "shape": "coronet",
+      "fixture": {
+        "tick": 165,
+        "x": 85,
+        "ex": 126,
+        "evx": 160,
+        "angle": -0.099
+      },
+      "events": 3,
+      "contact": {
+        "tick": 165,
+        "spawn": 165,
+        "activeFrom": 165,
+        "rootAttackId": "contact:sig:0:4",
+        "x": 121.68,
+        "y": 116,
+        "targetX": 128.68,
+        "targetY": 116,
+        "distance": 7,
+        "sumRadii": 23,
+        "damage": 6,
+        "totalHpLostOnTick": 6
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:bolt:18:a",
+      "shape": "charge",
+      "fixture": {
+        "tick": 165,
+        "x": 85,
+        "ex": 127,
+        "evx": 160
+      },
+      "events": 3,
+      "contact": {
+        "tick": 167,
+        "spawn": 165,
+        "activeFrom": 167,
+        "rootAttackId": "contact:sig:0:3",
+        "x": 87.69,
+        "y": 116,
+        "targetX": 135.09,
+        "targetY": 116,
+        "distance": 47.4,
+        "sumRadii": 58,
+        "damage": 6,
+        "totalHpLostOnTick": 6
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:mace:3:b",
+      "shape": "spin",
+      "fixture": {
+        "tick": 1,
+        "x": 86,
+        "ex": 127,
+        "evx": 160,
+        "angle": -0.606
+      },
+      "events": 3,
+      "contact": {
+        "tick": 1,
+        "spawn": 1,
+        "activeFrom": 1,
+        "rootAttackId": "contact:sig:0:1",
+        "x": 120.66,
+        "y": 116,
+        "targetX": 129.68,
+        "targetY": 116,
+        "distance": 9.02,
+        "sumRadii": 23,
+        "damage": 6,
+        "totalHpLostOnTick": 22.22
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:seed:18:c",
+      "shape": "harvest",
+      "fixture": {
+        "tick": 625,
+        "x": 184,
+        "ex": 140,
+        "evx": -155
+      },
+      "events": 4,
+      "contact": {
+        "tick": 625,
+        "spawn": 625,
+        "activeFrom": 625,
+        "rootAttackId": "contact:sig:0:1",
+        "x": 120.13,
+        "y": 116,
+        "targetX": 137.4,
+        "targetY": 116,
+        "distance": 17.26,
+        "sumRadii": 30,
+        "damage": 8,
+        "totalHpLostOnTick": 8
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:portal:18:a",
+      "shape": "gate",
+      "fixture": {
+        "tick": 165,
+        "x": 125,
+        "ex": 39,
+        "evx": -156
+      },
+      "events": 4,
+      "contact": {
+        "tick": 172,
+        "spawn": 165,
+        "activeFrom": 172,
+        "rootAttackId": "contact:sig:0:1",
+        "x": 8.13,
+        "y": 116,
+        "targetX": 17.59,
+        "targetY": 116,
+        "distance": 9.46,
+        "sumRadii": 28,
+        "damage": 8,
+        "totalHpLostOnTick": 8
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:summoner:18:a",
+      "shape": "oldest",
+      "fixture": {
+        "tick": 165,
+        "x": 170,
+        "ex": 81,
+        "evx": -155
+      },
+      "events": 3,
+      "contact": {
+        "tick": 165,
+        "spawn": 165,
+        "activeFrom": 165,
+        "rootAttackId": "contact:sig:0:3",
+        "x": 62.13,
+        "y": 116,
+        "targetX": 78.4,
+        "targetY": 116,
+        "distance": 16.26,
+        "sumRadii": 29,
+        "damage": 13,
+        "totalHpLostOnTick": 22
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:crystal:18:b",
+      "shape": "lastshard",
+      "fixture": {
+        "tick": 625,
+        "x": 85,
+        "ex": 127,
+        "evx": 160
+      },
+      "events": 3,
+      "contact": {
+        "tick": 625,
+        "spawn": 625,
+        "activeFrom": 625,
+        "rootAttackId": "contact:sig:0:1",
+        "x": 124.51,
+        "y": 128.82,
+        "targetX": 129.68,
+        "targetY": 116,
+        "distance": 2.98,
+        "sumRadii": 29,
+        "damage": 12,
+        "totalHpLostOnTick": 12
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:cue_master:18:a",
+      "shape": "rail",
+      "fixture": {
+        "tick": 165,
+        "x": 125,
+        "ex": 50,
+        "evx": -295
+      },
+      "events": 3,
+      "contact": {
+        "tick": 168,
+        "spawn": 165,
+        "activeFrom": 168,
+        "rootAttackId": "contact:sig:0:3",
+        "x": 10.33,
+        "y": 116,
+        "targetX": 46.19,
+        "targetY": 116,
+        "distance": 35.86,
+        "sumRadii": 39,
+        "damage": 5,
+        "totalHpLostOnTick": 5
+      },
+      "controlEvents": 0
+    },
+    {
+      "id": "v3:scrap_mech:18:b",
+      "shape": "weld",
+      "fixture": {
+        "tick": 165,
+        "x": 170,
+        "ex": 87,
+        "evx": 155
+      },
+      "events": 3,
+      "contact": {
+        "tick": 170,
+        "spawn": 165,
+        "activeFrom": 170,
+        "rootAttackId": "contact:sig:0:3",
+        "x": 39,
+        "y": 116,
+        "x2": 172.68166666666667,
+        "y2": 116,
+        "targetX": 102.89,
+        "targetY": 116,
+        "distance": 0,
+        "sumRadii": 30,
+        "damage": 8,
+        "totalHpLostOnTick": 8
+      },
+      "controlEvents": 0
+    }
+  ]
+}

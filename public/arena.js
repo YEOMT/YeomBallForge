@@ -1,3 +1,4 @@
+import {drawSignatureAura,drawSignatureGround,drawSignatureObject} from './signature-battle.js';
 import {CLASSES, ELEMENTS} from './packages/content/classes.js';
 import {PresentationClock,HpTrail} from './presentation.js';
 import {drawOrb} from './orb-materials.js';
@@ -213,6 +214,7 @@ export class ArenaView{
       if(e.seq<=this.seq)continue;this.seq=e.seq;
       if(!same||next.skipEndAnimation||
         (next.done&&e.type==='ko'&&e.targetId===next.outcome?.winnerId))continue;
+      if(e.type==='signature-spawn'||(e.type==='signature'&&e.kind==='augment'))continue;
       const previousHit=this.hits.get(e.targetId);
       const direction=e.type==='ko'?previousHit?.direction:undefined;
       const fx={...e,at:displayTime,sourceClassId:next.balls.find(b=>b.id===e.sourceId)?.classId,presentationTier:eventEffectTier(e,levels)};
@@ -316,6 +318,16 @@ export class ArenaView{
       });
     }else{
       this.domainPaint.draw(c,f,this.options);
+      if(f.rulesetId==='signature-v3'){
+        drawSignatureGround(c,f,this.options);
+        const later=setupObjects(sample.next);
+        for(const o of f.objects){
+          if(!o.signature)continue;
+          const n=later.get(o.id);
+          const pos=n&&!o.warning&&n.teleportedAt==null?mix(o,n,t):o;
+          drawSignatureObject(c,{...o,x:pos.x,y:pos.y},byId.get(o.ownerId),sample.tick,this.options);
+        }
+      }
     }
     for(const b of final?[]:players){
       const hit=this.hits.get(b.id),pose=hitPose(hit,this.recoils.get(b.id),now,this.options.reduced);
@@ -335,6 +347,7 @@ export class ArenaView{
       if(pose.sx!==1||pose.sy!==1){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
       }
+      if(b.signature)drawSignatureAura(c,b,sample.tick,this.options);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       const flinching=!this.options.reduced&&Number.isFinite(b.flinchUntil)&&sample.tick<=b.flinchUntil;
       if(pose.flash>.025||flinching){
@@ -364,6 +377,7 @@ export class ArenaView{
     const nextObjects=sample.next.objects.length>=8?setupObjects(sample.next):null;
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick};
     for(const obj of final?[]:f.objects){
+      if(obj.signature)continue;
       if(['domain-hazard','domain-crystal'].includes(obj.kind)){drawDomainHazard(c,obj,f,this.domainPaint,quality);continue;}
       // Ultimate warnings use the authority's fixed geometry. The living part
       // keeps its real body/HP; only its additional attack is territory-clipped.
@@ -392,6 +406,7 @@ export class ArenaView{
       if(final&&(!['ko','hit','wall','part-hit'].includes(e.type)||
           (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
+      if(e.type==='signature'||e.type==='signature-warning')continue;
       if(e.type?.startsWith('domain-')){if(e.type==='domain-action'&&e.action==='resolve'&&age<240)drawDomainHazard(c,e,f,this.domainPaint,{...quality,resolved:true});continue;}
       if(!final&&e.type==='ko'&&age<210&&!this.options.reduced){
         const down=f.balls.find(b=>b.id===e.targetId&&!b.alive);

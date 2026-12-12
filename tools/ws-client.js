@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import WebSocket from 'ws';
-import {PROTOCOL_VERSION} from '../packages/protocol/index.js';
+import {PROTOCOL_VERSION,readReplayChunk} from '../packages/protocol/index.js';
 import {CONTENT_VERSION} from '../packages/content/balls.js';
 import {RULESET_VERSION} from '../packages/sim/index.js';
 
@@ -19,7 +19,13 @@ export class TestPeer {
   }
   receive(raw) {
     this.bytes += raw.length;
-    const msg = JSON.parse(raw);
+    let msg = JSON.parse(raw);
+    if(msg.type==='replayChunk'){
+      const entry=this.pending.get(msg.commandId);
+      if(!entry)return;
+      msg=readReplayChunk(entry,msg);
+      if(!msg)return;
+    }
     if (msg.type === 'state') this.state = msg;
     if (msg.type === 'battle') {
       this.frames++;
@@ -39,7 +45,7 @@ export class TestPeer {
   send(type, fields = {}, commandId = randomUUID()) {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { this.pending.delete(commandId); reject(new Error('ack timeout: ' + type)); }, 3500);
-      this.pending.set(commandId, { resolve, reject, timer });
+      this.pending.set(commandId, { resolve, reject, timer, payload:{type,commandId} });
       this.ws.send(JSON.stringify({ version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,runId:this.state?.room.runId,phase:this.state?.room.phase,...fields,type,commandId }));
     });
   }

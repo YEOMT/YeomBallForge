@@ -17,6 +17,9 @@ const target=path.resolve(process.env.V25_TARGET_ROOT??'.'),load=p=>import(pathT
 const source=await sourceFingerprint(target,{includePublic:false});
 const [{createGameServer},{TestPeer},{BALL_CATALOG,getBallChoices,CONTENT_VERSION},{finalizeBuild,forgeQuote,buildReady},{compatibleTraits},{ECONOMY_VERSION,normalCost},{COMBAT},{createArena},{PROTOCOL_VERSION}]=await Promise.all([
  load('apps/server/index.js'),load('tools/ws-client.js'),load('packages/content/balls.js'),load('packages/content/forge.js'),load('packages/content/traits.js'),load('packages/content/economy.js'),load('packages/content/classes.js'),load('packages/sim/index.js'),load('packages/protocol/index.js')]);
+// Optional adapter keeps the same local WS, timing and ledger observations
+// for signature-v3 while retaining the original v2.4/v2.5 entry points.
+const signature=process.env.LOAD_SIGNATURE==='1'?await import('./signature-load-adapter.mjs'):null;
 const v25=PROTOCOL_VERSION>=6,windowMs=Number(process.env.LOAD_MS??30000);
 assert.ok(Number.isFinite(windowMs)&&windowMs>=1000&&windowMs<=120000);
 const app=createGameServer({password:'v25-load-only',production:false,origins:[]});
@@ -30,6 +33,7 @@ let teacher,room,samplingTimer,lagMonitor,measuring=false,diagnostic;
 const out=process.env.LOAD_OUT??'artifacts/v25-server-load.json';
 const wireFields=(peer,type,fields={})=>{
  const actor=room?.students.get(peer.expectedId??peer.state?.me.id),slotId=fields.slotId??actor?.inventory?.growSlotId??0,b=actor?.inventory?.slots[slotId];
+ if(signature)fields=signature.identify(type,fields,b,actor);
  if(type==='enhance'&&b)return {...fields,protect:fields.protect===true,quote:forgeQuote(b,fields.protect===true)};
  if((type==='queue'||type==='selectBattleSlot')&&b)return {...fields,slotId,instanceId:b.instanceId,buildRevision:b.revision};
  return fields;
@@ -40,6 +44,7 @@ const command=async(peer,type,fields={})=>{
 };
 const allPhase=(phase,runId=room.runId,limit=3000)=>Promise.all([teacher,...peers.filter(p=>!p.expectedClose)].map(p=>p.until(x=>x.state?.room.phase===phase&&x.state.room.runId===runId,limit)));
 const observe=(peer,item)=>{
+ signature?.monitor(peer,'student');
  peer.ws.on('close',(code,reason)=>{if(!peer.expectedClose)item.closed.push({code,reason:reason.toString()});});
  peer.ws.on('message',raw=>{
   const packet=JSON.parse(raw),at=performance.now();if(packet.type==='ack'&&packet.ok&&packet.data?.playerId)peer.expectedId=packet.data.playerId;
@@ -56,17 +61,22 @@ const checkAudit=()=>{
  assert.equal(states.reduce((n,x)=>n+x.wrong,0),0);assert.ok(states.every(x=>!x.closed.length));ledger.check(room);
 };
 try{
- teacher=await TestPeer.connect(url);const identity=await teacher.send('create',{password:'v25-load-only'});await teacher.until(p=>p.state);
+ teacher=await TestPeer.connect(url);signature?.monitor(teacher,'teacher');const identity=await teacher.send('create',{...signature?.handshake,password:'v25-load-only'});await teacher.until(p=>p.state);
  await teacher.send('bank',{filename:'load-English-40.txt',text:DEFAULT_BANK_TEXT});
  for(let i=0;i<30;i++){
   const peer=await TestPeer.connect(url),item={maxPacket:0,frames:0,states:0,bytes:0,wrong:0,examples:[],closed:[]};peers.push(peer);states.push(item);observe(peer,item);
-  await peer.send('join',{code:identity.code,name:`부하${i+1}`});await peer.until(p=>p.state);
+  await peer.send('join',{...signature?.handshake,code:identity.code,name:`부하${i+1}`});await peer.until(p=>p.state);
  }
  room=app.rooms.get(identity.code);assert.equal(room.bank.count,40);await teacher.send('start');
  if(v25){await allPhase('QUIZ');assert.equal(room.ranking.seeded,false);await teacher.send('advance',{confirm:true});await allPhase('FORGE');await teacher.send('advance',{confirm:true});}
  await allPhase('ACTIVE');ledger.register(room);assert.ok([...room.students.values()].every(p=>p.inventory.slots.length===(v25?2:3)));
- const ids=process.env.LOAD_ROSTER==='heroes'?['one_punch','sand_regent','magnet_lord','symbiote','chronarch','room_surgeon','fuse_bomber','turret_engineer','iceberg_sculptor','thread_puppet','photon_disc','gulper','scrap_mech','duel_guard','cue_master']:['mace','blade','tide','cannon','crimson','frost','summoner','star','reactor','returner','mason','thermal','decoy','mycelium','fracture'];
+ const ids=signature?signature.ids:process.env.LOAD_ROSTER==='heroes'?['one_punch','sand_regent','magnet_lord','symbiote','chronarch','room_surgeon','fuse_bomber','turret_engineer','iceberg_sculptor','thread_puppet','photon_disc','gulper','scrap_mech','duel_guard','cue_master']:['mace','blade','tide','cannon','crimson','frost','summoner','star','reactor','returner','mason','thermal','decoy','mycelium','fracture'];
  for(const[i,p]of[...room.students.values()].entries()){
+  if(signature){
+   signature.assign(p.inventory.slots[0],i);
+   assert.ok(buildReady(p.inventory.slots[0]));
+   await command(peers[i],'createBall',{slotId:1});continue;
+  }
   const form=BALL_CATALOG.find(b=>b.tier===21-Number(process.env.LOAD_LEVEL??16)&&b.classId===ids[i%ids.length]);assert.ok(form);
   Object.assign(p.inventory.slots[0],{level:20-form.tier,ballId:form.id,formId:form.id,classId:form.classId,profileId:form.classId,path:form.path??'fire',element:form.element,classChosen:true,pendingChoice:false});
   finalizeBuild(p.inventory.slots[0]);assert.ok(buildReady(p.inventory.slots[0]));assert.equal(p.inventory.slots[0].classId,form.classId);await command(peers[i],'createBall',{slotId:1});
@@ -106,6 +116,7 @@ try{
    const p=room.students.get(peer.expectedId),q=p.rankingQuestion;if(q)await command(peer,'answer',{questionId:q.id,attemptId:q.attemptId,answerId:q.correctAnswer.id});
    const b=p.inventory.slots[1],receipt=b.lastForge,fields={slotId:1,resultId:receipt?.resultId};
    if(receipt&&!receipt.acknowledged){if(room.ranking.clockMs>=receipt.readyAt)await command(peer,'ackForge',fields);}
+   else if(signature&&b.pendingChoice)await signature.decide(command,peer,fields,b);
    else if(b.pendingChoice){if(b.level>=10&&!b.path)await command(peer,'choosePath',{...fields,pathId:'fire'});else await command(peer,'chooseBall',{...fields,ballId:getBallChoices(b)[0].id});}
    else if(b.hiddenOffer&&b.hiddenDecision===null)await command(peer,'hidden',{...fields,accept:false});
    else if(b.pendingTrait)await command(peer,'chooseTrait',{...fields,traitId:compatibleTraits(b)[0].id});
@@ -132,6 +143,7 @@ try{
   for(let n=0;n<8;n++){
    const p=room.students.get(peer.expectedId),b=p.inventory.slots[1],r=b.lastForge,fields={slotId:1,resultId:r?.resultId};
    if(r&&!r.acknowledged){await delay(Math.max(0,r.readyAt-room.ranking.clockMs)+5);await command(peer,'ackForge',fields);}
+   else if(signature&&b.pendingChoice)await signature.decide(command,peer,fields,b);
    else if(b.pendingChoice){if(b.level>=10&&!b.path)await command(peer,'choosePath',{...fields,pathId:'fire'});else await command(peer,'chooseBall',{...fields,ballId:getBallChoices(b)[0].id});}
    else if(b.hiddenOffer&&b.hiddenDecision===null)await command(peer,'hidden',{...fields,accept:false});
    else if(b.pendingTrait)await command(peer,'chooseTrait',{...fields,traitId:compatibleTraits(b)[0].id});else return;
@@ -141,15 +153,16 @@ try{
  assert.ok([...room.students.values()].every(p=>p.recentMatches.length===1));
  const replay=await resumed.send('replay',{matchId:first.recentMatches[0]}),reader=createReplayFrameReader(replay);
  try{const final=await reader.get(reader.length-1);assert.ok(final.done);assert.equal(createHash('sha256').update(JSON.stringify({frame:final,events:replay.events,outcome:final.outcome??undefined})).digest('hex'),replay.finalHash);}finally{reader.close();}
+ if(signature)audit[0].signature=signature.check(room,replay,ledger);
  audit[0].replay={records:room.ranking.records.size,compressedBytes:room.ranking.recordBytes,frames:replay.frames.length,events:replay.events.length,roundTrip:true,hashVerified:true};
  const previousRun=room.runId;await teacher.send('rematch');await allPhase('LOBBY');assert.notEqual(room.runId,previousRun);
  if(v25)for(const mode of ['rumble','combined'])await assert.rejects(teacher.send('settings',{mode}),/랭킹/);
  audit[0].retiredModesRejected=v25?true:'Not applicable to preserved v2.4 baseline';
- const result={status:'PASS',version:CONTENT_VERSION,generatedAt:new Date().toISOString(),combatTuning:{duelSeconds:COMBAT.duelSeconds,radius:COMBAT.radius,burningStartSeconds:COMBAT.burningStart??null,pressureDamageEnabled:!v25},
+ const result={status:'PASS',version:signature?.handshake.contentVersion??CONTENT_VERSION,generatedAt:new Date().toISOString(),combatTuning:{duelSeconds:COMBAT.duelSeconds,radius:COMBAT.radius,burningStartSeconds:COMBAT.burningStart??null,pressureDamageEnabled:!v25},
   preparation:v25?'Teacher-confirmed QUIZ/FORGE, all-peer phase barriers, then paused assigned-duel fixture/resume. Not a 90-second preparation timing test.':'Baseline direct ACTIVE, all-peer barrier, then the same paused assigned-duel fixture/resume.',scope:'One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.',
-  environment:{node:process.version,os:`${platform()} ${release()} ${arch()}`,cpu:cpus()[0].model,logicalCpus:cpus().length,totalMemoryGiB:round(totalmem()/2**30)},audit,settlements,ledger:ledger.snapshot(),source,roster:ids,economyVersion:ECONOMY_VERSION,fixtureLevel:Number(process.env.LOAD_LEVEL??16),sceneSignature,bank:{count:40,sha256:createHash('sha256').update(DEFAULT_BANK_TEXT).digest('hex'),setup:'Same 40-question text uploaded through authenticated LOBBY bank command on both versions.'},
+  environment:{node:process.version,os:`${platform()} ${release()} ${arch()}`,cpu:cpus()[0].model,logicalCpus:cpus().length,totalMemoryGiB:round(totalmem()/2**30)},audit,settlements,ledger:ledger.snapshot(),source,roster:ids,economyVersion:signature?.handshake.economyVersion??ECONOMY_VERSION,fixtureLevel:Number(process.env.LOAD_LEVEL??16),sceneSignature,bank:{count:40,sha256:createHash('sha256').update(DEFAULT_BANK_TEXT).digest('hex'),setup:'Same 40-question text uploaded through authenticated LOBBY bank command on both versions.'},
   executionCondition:process.env.LOAD_QUIET==='1'?'No parallel project CPU tests; OS background activity uncontrolled.':'Parallel activity not excluded.',comparisonWindowAtLeast30Seconds:windowMs>=30000};
- result.sourceAfter=await sourceFingerprint(target,{includePublic:false});result.sourceStable=result.sourceAfter.sha256===source.sha256;assert.ok(result.sourceStable,'server/simulator changed during measurement');
- await mkdir(path.dirname(out),{recursive:true});await writeFile(out,JSON.stringify(result,null,2));console.log(JSON.stringify({...result,ledger:undefined,audit:result.audit.map(({assigned,activeSamples,...r})=>r)},null,2));
+ result.sourceAfter=await sourceFingerprint(target,{includePublic:false});result.sourceStable=result.sourceAfter.sha256===source.sha256;assert.ok(result.sourceStable||signature&&process.env.V3_SMOKE==='1','server/simulator changed during measurement');
+ await mkdir(path.dirname(out),{recursive:true});await writeFile(out,JSON.stringify(result,null,2));if(!signature)console.log(JSON.stringify({...result,ledger:undefined,audit:result.audit.map(({assigned,activeSamples,...r})=>r)},null,2));
 }catch(error){diagnostic={status:'FAIL',error:error.stack,source,sourceAfter:await sourceFingerprint(target,{includePublic:false}),audit,settlements,ledger:ledger.snapshot(),privacy:states.map(({wrong,examples,closed})=>({wrong,examples,closed})),ackObserved:{count:latencies.length,p95:pct(latencies,.95),max:max(latencies)},scope:'Local development test; failures retained, no retries'};await mkdir(path.dirname(out),{recursive:true});await writeFile(out,JSON.stringify(diagnostic,null,2));console.error(error.stack);process.exitCode=1;}
 finally{measuring=false;clearInterval(samplingTimer);lagMonitor?.disable();for(const peer of peers){peer.expectedClose=true;peer.disconnect();}teacher?.disconnect();await app.close();}

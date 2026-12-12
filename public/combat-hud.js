@@ -1,3 +1,4 @@
+import {signatureLabel} from './signature-battle.js';
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
 import {TRAITS} from './packages/content/traits.js';
 import {healthGeometry} from './combat-feedback.js';
@@ -18,7 +19,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
   list.forEach((b,i)=>{
     if(!b)return;const width=duel?(w-pad*2-gap)/2:w-pad*2-(small?80:146),x=pad+i*(width+gap),right=duel&&i===1;
     c.textAlign='left';c.fillStyle='#edf5fa';c.font=`700 ${small?11:15}px "Segoe UI","Malgun Gothic",sans-serif`;label(c,`${b.name} · Lv.${Math.max(1,Math.min(20,Number(b.level)+1))}`,x,9,width);
-    const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#adbeca';label(c,`${element.icon} ${element.name} · ${b.ballName||CLASSES[b.classId]?.name||b.classId}`,x,small?27:30,width);
+    const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#adbeca';label(c,b.signature?b.ballName:`${element.icon} ${element.name} · ${b.ballName||CLASSES[b.classId]?.name||b.classId}`,x,small?27:30,width);
     const y=small?43:49,barH=small?19:22,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);
     c.fillStyle='#39414b';c.fillRect(x,y,width,barH);c.fillStyle='#ef4444';c.fillRect(g.redX,y,g.redWidth,barH);c.fillStyle='#2563eb';c.fillRect(g.blueX,y,g.blueWidth,barH);
     c.fillStyle='#73b8ff';c.fillRect(g.blueX,y,g.blueWidth,2);c.strokeStyle='#97bbcd66';c.lineWidth=1;c.strokeRect(x+.5,y+.5,width-1,barH-1);
@@ -29,12 +30,12 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const evo=b.evolution,resource=b.resource||(b.hero&&Number.isFinite(b.hero.resource)?{name:b.hero.resourceName||'고유 자원',value:b.hero.resource,max:b.hero.resourceMax}:null),core=resource?`${resource.name||resource.kind||'고유 기믹'} ${Math.round(resource.value??resource.current??0)}/${resource.max??resource.cap??1}${resource.ready?' · 준비':''}`:b.charge?'차지 · 조준 고정':'기본 전투';
     const awakening=b.awakeningState,trait=TRAITS[b.traitId]?.name||'특성 없음';
     const remaining=awakening?.status==='active'?`${Math.max(0,((awakening.endsAt??awakening.endTick??0)-f.tick)/60).toFixed(1)}초`:awakening?.status==='charging'?`${Math.min(100,Math.round((awakening.gauge??0)*100))}%`:'';
-    const awText=awakening&&b.level>=17?`${stateNames[awakening.status]||'각성'}${remaining?' '+remaining:''} · ${awakening.name||'영역 각성'}`:null;
+    const awText=b.signature?signatureLabel(b,f.tick):awakening&&b.level>=17?`${stateNames[awakening.status]||'각성'}${remaining?' '+remaining:''} · ${awakening.name||'영역 각성'}`:null;
     const states=(b.status||[]).map(key=>statusNames[key]||key);
-    const shield=b.shield?.value??b.shieldHp??null;
+    const shield=b.signature?.shield??b.shield?.value??b.shieldHp??null;
     const tactical=b.tacticResource;
     const status=states[0]||(shield>0?'방패 '+Math.ceil(shield):null);
-    const action=(awakening?.status==='active'||awakening?.status==='warning')?awText:
+    const action=b.signature&&awText?awText:(awakening?.status==='active'||awakening?.status==='warning')?awText:
       resource?.ready?core:evo?.active?'발동 · '+evo.name:evo?.ready?'준비 · '+evo.name:null;
     const identity=CLASSES[b.classId]?.name||b.ballName||'기본 공';
     const secondary=awText||((resource||b.charge)?core:tactical?

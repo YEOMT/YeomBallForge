@@ -1,3 +1,7 @@
+import {SIGNATURE_META,SIGNATURE_RULESET,SIGNATURE_CLASSES} from './packages/content/signature-v3.js';
+import {signaturePreset} from './packages/content/signature-build.js';
+import {signatureCommand,signatureDraft,refreshOfferClock,pending} from './signature-forge.js';
+import {signatureSide,labBuild} from './signature-lab.js';
 import {ForegroundReceipt,forgeDisplayMs} from './classroom-flow.js';
 import {PREPARATION} from './packages/protocol/index.js';
 import {publicLevel} from './packages/content/economy.js';
@@ -39,7 +43,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
   },c=>{if(state.phase==='growth')acknowledgePracticeForge(state.lesson,c.slotId,c.resultId,Date.now());else if(state.receipt?.resultId===c.resultId){state.receipt.acknowledged=true;state.fx=null;}render();});
   function reset() {
     stopBattle(); closeLab(labDialog); clearTimeout(fxTimer);practiceArena=null;
-    state = {runId:Date.now(),phase:'intro',mode:'tournament',count:8,correct:0,index:0,answer:null,build:initialBuild(),notice:'',lab:false,labTier:10,left:'blade-10-blade',right:'common-10-elastic',receipt:null,editTrait:false};
+    state = {runId:Date.now(),phase:'intro',mode:'tournament',count:8,correct:0,index:0,answer:null,build:initialBuild(),notice:'',lab:false,leftLevel:17,rightLevel:17,left:'mace',right:'blade',receipt:null,editTrait:false};
     render();
   }
   function stopBattle() {
@@ -67,10 +71,10 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     root.innerHTML=header()+'<section class="practice-intro"><h3>문제를 풀고, 나만의 공을 키워요</h3><p>문제 60초 → 강화 60초 → 자유 연습</p><div class="practice-steps"><span>01 문제</span><i>→</i><span>02 강화</span><i>→</i><span>03 1:1 대결</span></div><div class="sf-actions">'+button('beginGrowth','수업 순서 연습','sf-primary')+'</div><p class="sf-note">영단어 40문항 · 두 슬롯 · 기본 10장 + 정답마다 2장</p><p class="sf-note">CPU 연습은 실제 수업의 순위나 강화권에 반영되지 않습니다.</p></section><section class="practice-lab-teaser"><div><h4>자유 대결</h4><p>두 공을 골라 실제 전투로 만나보세요.</p></div>'+button('openLab','원하는 공으로 1:1 대결')+'</section>';
   }
   function beginGrowth(){
-    stopBattle();state.phase='growth';state.growthTab='quiz';state.lesson=createPracticeLesson(QUESTIONS,'local-'+Date.now(),{now:Date.now()});
+    stopBattle();state.phase='growth';state.growthTab='quiz';state.lesson=createPracticeLesson(QUESTIONS,'local-'+Date.now(),{now:Date.now(),rulesetId:SIGNATURE_RULESET});
     state.deadline=state.lesson.deadline;state.history=[];state.notice='기본 강화권 10장 지급 · 이 연습에서는 실제 레이팅을 지급하지 않습니다.';state.editTrait=false;render();
   }
-  function growthStatus(){return practiceArena&&!practiceArena.done?'CPU와 내 경기가 진행 중입니다. 다른 공 육성과 퀴즈를 계속할 수 있습니다.':state.lesson.phase==='RESULTS'?'연습 수업 종료 · 남은 선택을 합법적 기본값으로 확정했습니다.':state.lesson.phase==='DRAINING'?'종료 정리 · 이미 승인한 선택과 진행 중 경기만 마칩니다.':state.history.length?'최근 CPU 연습 결과가 있습니다. 다시 출전하거나 다른 공을 시험해 보세요.':'준비된 공으로 CPU 대전에 참가해 보세요.';}
+  function growthStatus(){return practiceArena&&!practiceArena.done?'CPU와 내 경기가 진행 중입니다. 다른 공 육성과 퀴즈를 계속할 수 있습니다.':state.lesson.phase==='RESULTS'?'연습 수업 종료 · 최근 경기 기록을 다시 볼 수 있어요.':state.lesson.phase==='DRAINING'?'종료 정리 · 이미 승인한 선택과 진행 중 경기만 마칩니다.':state.history.length?'최근 CPU 연습 결과가 있습니다. 다시 출전하거나 다른 공을 시험해 보세요.':'준비된 공으로 CPU 대전에 참가해 보세요.';}
   function growthQuiz(){
     const lesson=state.lesson,q=practiceQuestion(lesson,Date.now());
     if(!q){
@@ -88,7 +92,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
   }
   function growthBattleEntry(){
     const inv=state.lesson.inventory,id=inv.battleSlotId,b=Number.isInteger(id)?inv.slots[id]:null,active=state.lesson.phase==='ACTIVE',receipt=b?practiceReceipt(state.lesson,id):null;
-    return '<section class="sf-panel rank-entry"><h3>출전 공</h3>'+(b?portrait(ballOf(b))+'<h4>슬롯 '+(id+1)+' · Lv.'+publicLevel(b.level)+' '+esc(ballOf(b).name)+'</h4>':'<p>출전할 공을 골라주세요.</p>')+button('growthBattle',state.history.length?'한 번 더':'CPU와 대결','sf-primary',!active||!b||b.locked||!buildReady(b)||Boolean(receipt&&!receipt.acknowledged))+'<div class="rank-battle-picks">'+inv.slots.map((x,i)=>x?button('growthBattleSlot',portrait(ballOf(x))+'<strong>'+esc(ballOf(x).profileName||ballOf(x).name)+'</strong><small>Lv.'+publicLevel(x.level)+'</small><span>'+(i===id?'출전 선택됨':'이 공으로 출전')+'</span>',i===id?'sf-selected':'',!active||x.locked||!buildReady(x)||Boolean(practiceReceipt(state.lesson,i)&&!practiceReceipt(state.lesson,i).acknowledged),i):'<div class="rank-empty">빈 슬롯 '+(i+1)+'</div>').join('')+'</div></section>';
+    return '<section class="sf-panel rank-entry"><h3>출전 공</h3>'+(b?portrait(ballOf(b))+'<h4>슬롯 '+(id+1)+' · Lv.'+publicLevel(b.level)+' '+esc(ballOf(b).name)+'</h4>':'<p>출전할 공을 골라주세요.</p>')+(b&&pending(b)?button('growthSlot','다음 선택 완료','sf-primary',!active,id):button('growthBattle',state.history.length?'한 번 더':'CPU와 대결','sf-primary',!active||!b||b.locked||!buildReady(b)||Boolean(receipt&&!receipt.acknowledged)))+'<div class="rank-battle-picks">'+inv.slots.map((x,i)=>x?button('growthBattleSlot',portrait(ballOf(x))+'<strong>'+esc(ballOf(x).profileName||ballOf(x).name)+'</strong><small>Lv.'+publicLevel(x.level)+'</small><span>'+(i===id?'출전 선택됨':'이 공으로 출전')+'</span>',i===id?'sf-selected':'',!active||x.locked||!buildReady(x)||Boolean(practiceReceipt(state.lesson,i)&&!practiceReceipt(state.lesson,i).acknowledged),i):'<div class="rank-empty">빈 슬롯 '+(i+1)+'</div>').join('')+'</div></section>';
   }
   function growthResults(){
     const record=state.history[0];if(!record)return '';
@@ -112,10 +116,10 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     else if(state.growthTab==='battle')body=practiceArena&&!practiceArena.done?'<div class="practice-broadcast"></div>':growthBattleEntry()+growthResults();
     else if(selected){
       const me=practiceForgeView(lesson),receipt=me.pendingForge;
-      body=growthInventory()+renderForge({me,room:{paused:false,phase:lesson.phase},busy:false,receiptReady:!receipt||Date.now()>=receipt.readyAt,editTrait:state.editTrait,allCandidates:state.allCandidates},{ranking:true});
+      body=renderForge({me,draft:state.draft,options,room:{paused:false,phase:lesson.phase,remainingMs:lesson.phase==='DRAINING'?state.deadline-Date.now():null},busy:false,receiptReady:!receipt||Date.now()>=receipt.readyAt},{ranking:true})+growthInventory();
     }else body=growthInventory();
     root.innerHTML=header()+'<section class="sf-panel"><nav class="rank-tabs" aria-label="연습 활동">'+[['quiz','✎ 문제'],['forge','⚒ 강화'],['battle','⚔ 랭킹']].map(([id,name])=>button('growthTab',name,'rank-tab-'+id+(state.growthTab===id?' sf-selected':''),['QUIZ','FORGE'].includes(lesson.phase)&&state.growthTab!==id,id)).join('')+'</nav><div class="rank-overview"><strong>강화권 '+inv.tickets+'장</strong><span>'+(lesson.seeded?'첫 강화 Lv.'+lesson.initialLevel+' · '+lesson.initialRating+'점':'첫 강화 중')+'</span></div><p data-growth-status role="status">'+esc(growthStatus())+'</p></section>'+body+'<p class="practice-notice" role="status">'+esc(state.notice)+'</p><div class="sf-actions">'+button('restartPractice','새 연습 수업')+'</div>';
-    if(state.growthTab==='forge'&&selected){const canvas=root.querySelector('[data-emblem]');if(canvas)drawEmblem(canvas,selected);}
+    if(state.growthTab==='forge'&&selected){refreshOfferClock(root,Date.now());const canvas=root.querySelector('[data-emblem]');if(canvas)drawEmblem(canvas,selected);}
     if(state.growthTab==='battle'&&practiceArena&&!practiceArena.done){broadcast=new Broadcast(root.querySelector('.practice-broadcast'),state.session);updateGrowthBattle();}
   }
   function syncLessonPhase(){
@@ -142,13 +146,13 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     if(receipt&&!receipt.acknowledged)throw Error('강화 결과부터 확인하세요.');
     if(!Number.isInteger(id)||!inv.slots[id])throw Error('출전 공을 먼저 선택하세요.');
     const own={...freezeBattleBuild(inv,id),id:'practice-me',name:'나의 공'};
-    const pool=candidates(tierOf(own.level)).filter(b=>!b.hidden),ball=pool[Math.floor(Math.random()*pool.length)];
-    const opponent=buildFrom(ball,'practice-cpu-1','CPU 연습 상대');
+    const pool=Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden),choice=pool[Math.floor(Math.random()*pool.length)];
+    const opponent={...signaturePreset(choice.id,own.level,'bca',Math.random()<.5?'a':'b'),id:'practice-cpu-1',name:'CPU 연습 상대'};
     const seed=Math.floor(Math.random()*0xffffffff),builds=[own,opponent];
     practiceArena=createArena(builds,{id:'cpu-'+(++lesson.serial),seed,outcomePolicy:'ranking',limitTicks:2400});
     state.builds=builds;state.battleSlot=id;state.battleInstance=own.instanceId;
     state.session={teacher:true,me:own,options,room:{players:builds,paused:false,cheers:[]},serverOffset:0};
-    state.record={matchId:practiceArena.id,practice:true,frames:[arenaSnapshot(practiceArena)],events:[],snapshot:{seed,rulesetVersion:RULESET_VERSION,contentVersion:'2.5.0',frozenBuilds:structuredClone(builds)}};
+    state.record={matchId:practiceArena.id,practice:true,frames:[arenaSnapshot(practiceArena)],events:[],snapshot:{...SIGNATURE_META,seed,rulesetVersion:SIGNATURE_META.combatVersion,frozenBuilds:structuredClone(builds)}};
     state.recordSeq=0;state.growthTab='battle';state.notice='CPU 연습 경기 · 다른 화면에서도 판정은 계속됩니다.';closeLab(labDialog);
     last=performance.now();debt=0;render();frame=requestAnimationFrame(growthLoop);
   }
@@ -181,18 +185,10 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     render();
   }
   function candidates(tier) { return BALL_CATALOG.filter(ball => ball.tier === tier); }
-  function labOptions(selected,tier) {
-    return candidates(tier).map(ball => '<option value="'+ball.id+'"'+(ball.id===selected?' selected':'')+'>'+esc(ball.name)+'</option>').join('');
-  }
   function renderLab() {
-    for(const side of ['left','right']){
-      state[side+'Tier']??=state.labTier;const list=candidates(state[side+'Tier']);
-      if(!list.some(ball=>ball.id===state[side]))state[side]=list[side==='right'?1:0]?.id||list[0].id;
-      const traits=state[side+'Tier']<=10?compatibleTraits(getBall(state[side]).classId):[];
-      if(!traits.some(t=>t.id===state[side+'Trait']))state[side+'Trait']=null;
-    }
-    const sideMarkup=side=>'<div class="lab-side"><h4>'+(side==='left'?'내 연습 공':'상대 공')+' <small class="sf-lab-badge">연습</small></h4><label>레벨<select data-practice-setting="'+side+'Tier">'+Array.from({length:20},(_,i)=>20-i).map(t=>'<option value="'+t+'"'+(t===state[side+'Tier']?' selected':'')+'>Lv.'+(21-t)+'</option>').join('')+'</select></label><label>공<select data-practice-setting="'+side+'">'+labOptions(state[side],state[side+'Tier'])+'</select></label><label>전술 특성<select data-practice-setting="'+side+'Trait"><option value="">특성 없음</option>'+(state[side+'Tier']<=10?compatibleTraits(getBall(state[side]).classId):[]).map(t=>'<option value="'+t.id+'"'+(state[side+'Trait']===t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label>'+ballCard(getBall(state[side]),{compact:true,discovery:true})+'</div>';
-    root.innerHTML=header()+'<section class="practice-lab"><h3>볼 연구실</h3><p>두 공의 레벨과 특성을 골라 비교해요.</p><div class="practice-lab-grid practice-config">'+sideMarkup('left')+sideMarkup('right')+'</div><label>재현 시드<input type="number" min="0" max="4294967295" step="1" data-practice-setting="labSeed" value="'+(state.labSeed??230001)+'"></label><div class="sf-actions">'+button('labBattle','대결 시작','sf-primary')+button('restartPractice','퀴즈 연습으로')+'</div><p class="sf-note">체험한 공은 보관함·강화권·랭킹을 바꾸지 않아요. </p></section>';
+    root.innerHTML=header()+'<section class="practice-lab sig-lab"><h3>볼 연구실</h3><div class="practice-lab-grid practice-config">'+
+      signatureSide(state,'left')+signatureSide(state,'right')+'</div><label>재현 시드<input type="number" min="0" max="4294967295" step="1" data-practice-setting="labSeed" value="'+(state.labSeed??230001)+'"></label><div class="sf-actions">'+
+      button('labBattle','대결 시작','sf-primary')+button('restartPractice','퀴즈 연습으로')+'</div><p class="sf-note">체험한 공은 보관함·강화권·랭킹을 바꾸지 않아요.</p></section>';
   }
   function buildFrom(ball,id,name) { return {id,name,ballId:ball.id,level:levelOf(ball.tier),tier:ball.tier,classId:ball.classId,element:ball.element,path:ball.path,traitId:ball.tier<=10?compatibleTraits(ball.classId)[0].id:null}; }
   function startBattle(lab = false) {
@@ -200,7 +196,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     state.lab = lab;
     let builds;
     if (lab) {
-      builds = [{...buildFrom(getBall(state.left),'practice-me','내 공'),traitId:state.leftTrait||null},{...buildFrom(getBall(state.right),'practice-cpu-1','상대 공'),traitId:state.rightTrait||null}];
+      builds = [{...labBuild(state,'left'),id:'practice-me',name:'내 공'},{...labBuild(state,'right'),id:'practice-cpu-1',name:'상대 공'}];
     } else {
       lockBuild(state.build);
       const own = {...state.build,id:'practice-me',name:'나의 공'};
@@ -273,8 +269,14 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
         else if(action==='growthQuestion'){practiceQuestion(lesson,Date.now(),true);state.growthTab='quiz';}
         else if(action==='rankTab'){if(['QUIZ','FORGE'].includes(lesson.phase))return;state.growthTab=value==='live'?'battle':value;}
         else if(action==='growthBattleSlot'){const x=inv.slots[Number(value)];selectBattleBall(inv,Number(value),x.instanceId,x.revision);state.growthTab='battle';}
-        else if(action==='growthSlot'){selectBall(inv,Number(value));state.growthTab='forge';state.editTrait=false;}
-        else if(action==='growthCreate'){
+        else if(action==='growthSlot'){state.draft=null;selectBall(inv,Number(value));state.growthTab='forge';state.editTrait=false;}
+        else if(action==='sigPreview'){
+          state.draft=signatureDraft(inv.slots[slotId],action,value,state.draft);
+        }else if(action==='sigConfirm'){
+          const command=signatureCommand(inv.slots[slotId],state.draft);
+          if(command)practiceForge(lesson,slotId,...command,Date.now());
+          state.draft=null;state.notice='';
+        }else if(action==='growthCreate'){
           if(!['FORGE','ACTIVE'].includes(lesson.phase))throw Error('지금은 공을 관리할 수 없습니다.');
           createBall(inv,Number(value));selectBall(inv,Number(value));state.growthTab='forge';
         }else if(action==='growthStore'){
@@ -291,15 +293,16 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
         else if(action==='growthCompare'){
           if(!state.history[0]||!inv.slots[slotId])throw Error('보관 공과 최근 CPU 경기 기록이 필요합니다.');
           openComparison(labDialog,state.history[0],inventoryBuild(inv,slotId),'practice-me',options);return;
-        }else if(action==='ackForge'){acknowledgePracticeForge(lesson,slotId,value,Date.now());}
+        }else if(action==='ackForge'){acknowledgePracticeForge(lesson,slotId,value,Date.now());state.notice='';}
+        else if(action==='hidden'){
+          practiceForge(lesson,slotId,'hidden',{accept:value==='yes',offerId:inv.slots[slotId].hiddenOffer?.offerId},Date.now());
+          state.notice='';state.draft=null;
+        }
         else if(action==='editTrait'){state.editTrait=true;state.growthTab='forge';}
-        else if(['enhance','protectedEnhance','choosePath','chooseBall','chooseTrait','hidden'].includes(action)){
-          const result=practiceForge(lesson,slotId,action,['enhance','protectedEnhance'].includes(action)?{quote:JSON.parse(control.dataset.quote||'null')}:value,Date.now());
-          if(action==='enhance'||action==='protectedEnhance'){
-            state.notice=result.success?'강화 성공을 확인하고 다음 선택으로 이동하세요.':result.protected?'보호 강화로 현재 공을 지켰습니다.':'실패 결과를 확인하고 보관 공이나 퀴즈로 이동할 수 있습니다.';
-            clearTimeout(fxTimer);fxTimer=setTimeout(()=>{if(!destroyed&&state.phase==='growth'&&state.growthTab==='forge')render();},forgeDisplayMs(result,options.reduced)+10);
-          }
-          if(action==='chooseTrait')state.editTrait=false;
+        else if(['enhance','protectedEnhance'].includes(action)){
+          const result=practiceForge(lesson,slotId,action,{quote:JSON.parse(control.dataset.quote||'null')},Date.now());
+          state.notice='';
+          clearTimeout(fxTimer);fxTimer=setTimeout(()=>{if(!destroyed&&state.phase==='growth'&&state.growthTab==='forge')render();},forgeDisplayMs(result,options.reduced)+10);
         }else if(action==='fullscreen'){await root.querySelector('[data-stages]')?.requestFullscreen();return;}
         else if(action==='fullscreenExit'&&document.fullscreenElement){await document.exitFullscreen();return;}
         else if(action==='audio'){options.sound=!options.sound;if(options.sound)await unlockAudio();}
@@ -344,10 +347,16 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     state[key]=['count','labTier','leftTier','rightTier','labSeed'].includes(key) ? Number(event.target.value) : event.target.value;
     if(key === 'mode')state.mode='tournament';
     render();
+    if(state.phase==='lab')root.querySelector('[data-practice-setting="'+key+'"]')?.focus({preventScroll:true});
   }
   const timer=setInterval(()=>{
     if(!state?.deadline || destroyed)return;
     if(state.phase==='growth'&&syncLessonPhase()){render();return;}
+    if(state.phase==='growth'){
+      refreshOfferClock(root,Date.now());
+      const b=state.lesson.inventory.slots[state.lesson.inventory.growSlotId];
+      if(state.growthTab==='forge'&&root.querySelector('[data-offer-end]')&&!b?.hiddenOffer)render();
+    }
     const remaining=state.deadline-Date.now(), node=root.querySelector('[data-practice-clock]');
     if(node)node.textContent=clock(remaining);
     const review=root.querySelector('[data-practice-review-clock]');if(review)review.textContent=reviewClock();

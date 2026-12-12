@@ -1,3 +1,4 @@
+import {signatureBuild,signatureCombatFields} from '../content/signature-build.js';
 import { COMBAT } from '../content/classes.js';
 import { createArena, stepArena, arenaSnapshot } from './arena.js';
 import { randomStream, shuffled } from './random.js';
@@ -77,7 +78,9 @@ export function createCompetition(builds, mode = 'tournament', seed = 1, battleI
   if (!builds.length || builds.length > 30 || new Set(builds.map(b => b.id)).size !== builds.length)
     throw new RangeError('서로 다른 참가자 1~30명이 필요합니다.');
   if (!['tournament', 'rumble', 'combined'].includes(mode)) throw new RangeError('알 수 없는 경기 모드입니다.');
-  const frozen = builds.map(b => ({ id: b.id, name: b.name, level: b.level, classId: b.classId, element: b.element,
+  if(builds.some(signatureBuild)&&(!builds.every(signatureBuild)||mode!=='tournament'))
+    throw new RangeError('시그니처와 이전 버전의 빌드를 한 경기에 섞을 수 없습니다.');
+  const frozen = builds.map(b => ({ ...signatureCombatFields(b),id: b.id, name: b.name, level: b.level, classId: b.classId, element: b.element,
     ballId: b.ballId ?? null, path: b.path ?? null,traitId:b.traitId??null, tier: 20 - Math.max(0, Math.min(19, Number(b.level) || 0)) }));
   const c = {
     baseId: battleId, battleId: battleId + '/tournament', mode, stage: 'tournament', builds: frozen,

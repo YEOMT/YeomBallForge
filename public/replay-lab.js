@@ -1,3 +1,4 @@
+import {SIGNATURE_META,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {createArena,stepArena,arenaSnapshot} from './packages/sim/arena.js';
 import {createDemoArena} from './packages/sim/demo.js';
 import {getBall,BALL_CATALOG} from './packages/content/balls.js';
@@ -117,7 +118,7 @@ export function simulateRecord(builds,{seed=261126,ticks=2400,prepareState}={}){
   while(!arena.done&&arena.tick<ticks){stepArena(arena);for(const e of arena.events)if(e.seq>seq){events.push(structuredClone(e));seq=e.seq;}if(arena.tick%3===0)frames.push(arenaSnapshot(arena));}
   if(frames.at(-1).tick!==arena.tick)frames.push(arenaSnapshot(arena));
   for(const f of frames)f.events=[];
-  return {frames,events,snapshot:{frozenBuilds:structuredClone(builds),seed},summary:{reason:arena.reason,results:arena.results},practice:true};
+  return {frames,events,snapshot:{...(builds[0]?.rulesetId===SIGNATURE_RULESET?SIGNATURE_META:{}),frozenBuilds:structuredClone(builds),seed},summary:{reason:arena.reason,results:arena.results},practice:true};
 }
 export async function openDemo(dialog,ballId,options={}){
   const ball=getBall(ballId);if(!ball)return;
@@ -137,12 +138,12 @@ export function openComparison(dialog,record,build,playerId,options={}){
   const opponent=record.snapshot?.frozenBuilds?.find(p=>p.id!==playerId);
   if(!opponent)throw new Error('마지막 상대의 출전 스냅샷이 없습니다.');
   begin(dialog);
-  const original=structuredClone(build),choices=original.level>=10?compatibleTraits(original):[];
-  const root=prepare(dialog,'비경쟁 · 마지막 상대 비교 연습','상대는 지난 경기의 저장 빌드입니다. 같은 시드라도 빌드 변경은 전투를 바꾸며 다음 경기 승률을 예측하지 않습니다.',`<div class="lab-config"><label>연습 전용 특성<select data-lab-trait><option value="">특성 없음</option>${choices.map(t=>`<option value="${esc(t.id)}" ${t.id===original.traitId?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label><label>재현 시드<input type="number" data-lab-seed min="0" max="4294967295" value="${record.snapshot.seed}" step="1"></label><button type="button" class="sf-button sf-primary" data-lab-run>이 조합으로 연습</button></div>`);
+  const original=structuredClone(build),signature=original.rulesetId===SIGNATURE_RULESET,choices=!signature&&original.level>=10?compatibleTraits(original):[];
+  const root=prepare(dialog,'비경쟁 · 마지막 상대 비교 연습','상대는 지난 경기의 저장 빌드입니다. 같은 시드라도 빌드 변경은 전투를 바꾸며 다음 경기 승률을 예측하지 않습니다.',`<div class="lab-config">${signature?'':`<label>연습 전용 특성<select data-lab-trait><option value="">특성 없음</option>${choices.map(t=>`<option value="${esc(t.id)}" ${t.id===original.traitId?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label>`}<label>재현 시드<input type="number" data-lab-seed min="0" max="4294967295" value="${record.snapshot.seed}" step="1"></label><button type="button" class="sf-button sf-primary" data-lab-run>이 조합으로 연습</button></div>`);
   let stop;
   function run(){
     const seed=Number(root.querySelector('[data-lab-seed]').value);if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)return;
-    stop?.();const copy={...structuredClone(original),id:playerId,traitId:root.querySelector('[data-lab-trait]').value||null};
+    stop?.();const copy={...structuredClone(original),id:playerId,traitId:root.querySelector('[data-lab-trait]')?.value||null};
     const trial=simulateRecord([copy,structuredClone(opponent)],{seed});
     stop=playback(dialog,root,trial,{...options,allowLocalPractice:true});
     root.querySelector('[data-replay-status]').textContent='연습 결과 · '+(trial.summary.results?.map(x=>`${x.name||x.id} ${x.rank}위`).join(' / ')||trial.summary.reason||'종료')+' · 실제 보관 공과 레이팅은 변경되지 않았습니다.';

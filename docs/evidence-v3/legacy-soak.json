@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "durationRequestedMs": 70000,
+  "sourceStable": true,
+  "logicalWindow": {
+    "startedAt": 120112,
+    "endedAt": 190500,
+    "measuredMs": 70388,
+    "seededAt": 120000,
+    "endAt": 1020000,
+    "configuredActiveMs": 900000
+  },
+  "wallMs": 72538.4084,
+  "ack": {
+    "count": 1869,
+    "p50": 96.48480000000563,
+    "p95": 265.5485000000044,
+    "max": 389.01540000000386
+  },
+  "rematch": true,
+  "sequence": {
+    "events": 7244,
+    "missing": 0,
+    "duplicate": 0,
+    "outOfOrder": 0,
+    "tailMismatch": 0
+  },
+  "settlements": {
+    "total": 39,
+    "complete": 39,
+    "draws": 0,
+    "void": 0,
+    "invalid": 0,
+    "unexpectedOutcome": 0,
+    "examples": []
+  },
+  "pauses": 1,
+  "replays": 1,
+  "reconnects": 1,
+  "privacy": 0
+}

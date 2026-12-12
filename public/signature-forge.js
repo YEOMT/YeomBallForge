@@ -1,0 +1,125 @@
+import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
+import {signatureRef} from './packages/content/signature-build.js';
+import {forgeQuote} from './packages/content/forge.js';
+import {forgeChoiceAllowed} from './classroom-flow.js';
+import {htmlEsc as esc,portrait} from './ball-ui.js';
+
+const normal=Object.values(classes).filter(row=>!row.hidden);
+const indexOf=letter=>'abc'.indexOf(letter);
+const btn=(action,label,off=false,value='',style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
+export const isSignature=b=>b?.rulesetId===SIGNATURE_RULESET;
+export const reference=b=>isSignature(b)?signatureRef(b):{};
+export const pending=b=>!!(b?.pendingChoice||b?.lastForge&&!b.lastForge.acknowledged);
+const key=b=>[b.instanceId,b.generation,b.revision,b.lastForge?.resultId,b.pendingChoice].join('/');
+const type=b=>b.pendingChoice==='augment'&&b.level===19?'finisher':b.pendingChoice;
+const directions=['a','b','c'];
+const label={class:'나의 공 선택',augment:'증강 선택',awakening:'영역 각성',finisher:'초월 선택',change:'직업 변경'};
+const ok={class:'이 공으로 확정',augment:'이 증강으로 확정',awakening:'이 영역으로 각성',finisher:'이 기술로 초월',change:'변경권 1장 사용 · 확정'};
+const pickIndex=(c,level,d)=>c.u[indexOf(d)][AUGMENT_LEVELS.indexOf(level)+1];
+const tile=(action,value,current,content,color,off)=>`<button type="button" class="sig-card" style="--accent:${esc(color)}" data-action="${action}" data-value="${esc(value)}" aria-pressed="${value===current}" ${off?'disabled':''}>${content}</button>`;
+
+export function signatureDraft(b,action,value,previous){
+  const changing=action==='sigChange'||(previous?.key===key(b)&&previous.kind==='change');
+  return {key:key(b),kind:changing?'change':type(b),value:action==='sigPreview'?value:null};
+}
+
+// A draft is client-only. Bind it to the exact receipt and revision which
+// generated the controls, so a refresh/replacement can never confirm a stale choice.
+export function signatureCommand(b,draft){
+  if(!draft?.value||draft.key!==key(b))return null;
+  const fields={...signatureRef(b),resultId:b.lastForge?.resultId};
+  if(draft.kind==='change'&&!pending(b))return ['changeClass',{...signatureRef(b),classId:draft.value,confirm:true}];
+  if(draft.kind!==type(b))return null;
+  if(b.pendingChoice==='class')return ['chooseClass',{...fields,classId:draft.value}];
+  if(b.pendingChoice==='awakening'||b.pendingChoice==='augment')return [b.pendingChoice==='awakening'?'chooseAwakening':'chooseAugment',{...fields,pick:draft.value}];
+  return null;
+}
+
+function buildList(b,other){
+  const c=classes[b.classId];
+  if(!c)return '';
+  const rows=[];
+  const add=(lv,title,first,second)=>{
+    rows.push(`<li class="${lv>b.level+1?'sig-dormant':''}"><strong>Lv.${lv} ${esc(title)}${lv>b.level+1?' · 대기':''}</strong><span>${esc(first)}</span>${other?`<span>→ ${esc(second)}</span>`:''}</li>`);
+  };
+  for(const lv of [...AUGMENT_LEVELS,16].sort((a,b)=>a-b)){
+    const pick=lv===16?b.awakeningPick:b.augmentPicks?.[lv];
+    if(!pick)continue;
+    const description=row=>lv===16?row.a[indexOf(pick)].join(' · '):pickIndex(row,lv,pick);
+    add(lv,pick.toUpperCase(),description(c),other&&description(other));
+  }
+  return rows.length?`<ul class="sig-path">${rows.join('')}</ul>`:'';
+}
+export function buildDetails(b){
+  if(!isSignature(b))return '';
+  const list=buildList(b);
+  return list?`<details class="sig-details"><summary>나의 성장 기록</summary>${list}</details>`:'';
+}
+
+function choicePanel(b,draft,off,canChange,mode){
+  const c=classes[b.classId],selected=draft?.value;
+  if(mode==='hidden-offer'){
+    const offer=b.hiddenOffer,rare=classes[offer?.classId];
+    if(!rare)return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
+    return `<section class="sig-pane sig-rare" data-decision="hidden-offer" style="--accent:${esc(rare.c)}"><div class="sig-kicker">히든 전직 · <time data-offer-end="${offer.expiresAt}"></time></div>
+      ${portrait({classId:rare.id},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
+      <p>${esc(rare.desc)}</p><p>레벨과 선택 방향은 그대로 이어져요.</p>
+      <div class="sig-actions">${btn('hidden','현재 공 유지',off,'no')}${btn('hidden','히든 전직',off,'yes','sf-primary')}</div>
+      <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
+  }
+  const grid=mode==='class'||mode==='change',change=mode==='change',other=change&&classes[selected];
+  const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
+    portrait({classId:row.id},'sig-icon')+`<strong>${esc(row.n[0])}</strong><span>${esc(row.desc)}</span>`,row.c,off||change&&row.id===b.classId)):
+    directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
+      const [name,desc]=mode==='awakening'?c.a[i]:[c.u[i][0],pickIndex(c,b.level+1,pick)];
+      return tile('sigPreview',pick,selected,
+        `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span>${esc(desc)}</span>`,
+        ['#ffb260','#6fdcff','#bfadff'][i],off);
+    });
+  const comparison=other?`<div class="sig-compare"><strong>${esc(signatureName(b.classId,b.level))} → ${esc(signatureName(other.id,b.level))}</strong>
+    <p>레벨과 증강·각성 방향을 유지해요.</p>${buildList(b,other)}</div>`:'';
+  return `<section class="sig-pane" data-decision="${mode}">
+    <div class="sig-heading"><h3>${label[mode]}</h3><span>Lv.${b.level+1}${grid?'':' · '+esc(c.n[0])}</span></div>
+    <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${label[mode]}">${list.join('')}</div>
+    ${comparison}
+    <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>
+  </section>`;
+}
+
+export function signatureForge(s){
+  const b=s.me,lv=b.level+1,c=classes[b.classId],receipt=b.lastForge;
+  const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));
+  const blocked=off||s.room.phase==='DRAINING',canChange=!!(c&&s.changePasses&&!pending(b)&&!blocked);
+  const draft=s.draft?.key===key(b)?s.draft:null;
+  const mode=draft?.kind==='change'&&!pending(b)?'change':type(b);
+  const name=esc(signatureName(b.classId,b.level));
+  const wrap=html=>`<div class="sig-forge ${s.options?.reduced?'sig-reduced':''}" style="--accent:${esc(c?.c||'#caef70')}">${html}</div>`;
+  if(receipt&&!receipt.acknowledged){
+    const success=receipt.success;
+    const title=success?lv===20?'초월 달성!':lv===16?'영역 각성 해금':lv===5||lv===10?'이름 진화!':'강화 성공!':receipt.protected?'보호 강화 · 유지':receipt.quote?.safeguard?'안전장치 발동':'강화 실패';
+    return wrap(`<section data-result-id="${esc(receipt.resultId)}" class="sig-pane sig-receipt ${success?'sig-up':''}" role="status">
+      <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}</strong>
+      <p>${lv===2&&!c?'나의 공을 선택할 차례예요.':name} · 강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
+      ${btn('ackForge','계속하기',off||!s.receiptReady,receipt.resultId,'sf-primary')}</section>`);
+  }
+  if(mode&&!b.storageLocked&&!b.locked)return wrap(choicePanel(b,draft,off,canChange,mode));
+  const choice=(quote,protect)=>`<div><button type="button" class="sf-button ${protect?'sf-protected-enhance':'sf-primary'}"
+    data-action="${protect?'protectedEnhance':'enhance'}" data-quote="${esc(JSON.stringify(quote))}" ${blocked||b.tickets<quote.totalCost?'disabled':''}>
+    ${protect?'보호':'일반'} 강화 · ${quote.totalCost}장</button>
+    <small>${protect?'실패해도 유지':`실패 시 Lv.${quote.failureDisplayLevel}${quote.safeguard?' · 안전장치':''}`}</small></div>`;
+  const normal=lv<20&&forgeQuote(b,false);
+  const options=lv===20?'<p>Lv.20 초월 완료</p>':`<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
+    <div class="sig-attempt">${choice(normal,false)}${lv>1?choice(forgeQuote(b,true),true):''}</div>
+    ${s.room.phase==='ACTIVE'&&b.tickets<normal.totalCost?btn('rankTab','문제 풀기',off,'quiz'):''}`;
+  return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
+    <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
+    <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}</small><h3>${name}</h3>
+    ${b.awakeningPick&&lv>=16?`<small>영역 · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
+    ${c&&s.changePasses?btn('sigChange','직업 변경 · 1장',!canChange):''}</div>
+    ${b.locked?'<p>출전 중 · 다른 공을 육성할 수 있어요.</p>':b.storageLocked?'<p>보관 잠금을 해제하면 육성할 수 있어요.</p>':options}
+    ${buildDetails(b)}</section>`);
+}
+export function refreshOfferClock(root,clock){
+  const node=root.querySelector('[data-offer-end]');
+  if(node)node.textContent=Math.max(0,Math.ceil((Number(node.dataset.offerEnd)-clock)/1000))+'초';
+}

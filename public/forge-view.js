@@ -1,3 +1,4 @@
+import {isSignature,signatureForge} from './signature-forge.js';
 import {CLASSES, ELEMENTS} from './packages/content/classes.js';
 import {tierOf, publicLevel, MAX_LEVEL} from './packages/content/economy.js';
 import {forgeQuote} from './packages/content/forge.js';
@@ -9,7 +10,7 @@ import {forgeChoiceAllowed, recommendChoices} from './classroom-flow.js';
 
 const button=(action,label,off=false,value='',style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
 const unresolvedHidden=b=>b.hiddenOffer && b.hiddenDecision==null;
-export function forgeNeedsChoice(b){return !!(b.pendingChoice || b.pendingTrait || (b.level>=10&&!b.path) || unresolvedHidden(b) || (b.level>=10&&!b.traitId));}
+export function forgeNeedsChoice(b){if(isSignature(b))return Boolean(b.pendingChoice);return !!(b.pendingChoice || b.pendingTrait || (b.level>=10&&!b.path) || unresolvedHidden(b) || (b.level>=10&&!b.traitId));}
 export function forgeReceipt(s){return s.me.pendingForge || s.me.lastForge || null;}
 // Preview only legal next-tier forms; no RNG, hidden offer or build mutation.
 export function nextTierCandidates(build){
@@ -39,6 +40,7 @@ export function renderChoices(s){
   return '';
 }
 export function renderForge(s,{ranking=false}={}){
+  if(isSignature(s.me))return signatureForge(s);
   const b=s.me,tier=tierOf(b.level),ball=ballOf(b),cl=CLASSES[b.classId]||CLASSES.basic;
   const receipt=forgeReceipt(s),pendingReceipt=receipt&&!receipt.acknowledged;
   const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));

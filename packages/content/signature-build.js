@@ -1,0 +1,192 @@
+import {ensure} from '../protocol/index.js';
+import {publicLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
+import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName} from './signature-v3.js';
+import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass} from './signature-economy.js';
+
+export const signatureBuild=b=>b?.rulesetId===SIGNATURE_RULESET;
+export const signatureRef=b=>({slotId:b.slotId,instanceId:b.instanceId,generation:b.generation,buildRevision:b.revision});
+export function validateSignatureRef(b,msg){
+  ensure(signatureBuild(b)&&Object.keys(SIGNATURE_META).every(k=>b[k]===SIGNATURE_META[k]),'성장 버전이 다릅니다.');
+  const ref=signatureRef(b);
+  ensure(Object.keys(ref).every(k=>ref[k]===msg[k]),'공이 변경되었습니다. 현재 슬롯을 다시 확인하세요.');
+}
+const validClass=id=>typeof id==='string'&&Object.hasOwn(SIGNATURE_CLASSES,id);
+const normalClass=id=>validClass(id)&&!SIGNATURE_CLASSES[id].hidden;
+const classCandidates=Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden).map(c=>c.id);
+const validPick=p=>p==='a'||p==='b'||p==='c';
+const validArea=p=>p==='a'||p==='b';
+
+function pending(b) {
+  if(b.hiddenOffer)return 'hidden-offer';
+  if(b.level>0&&!b.classLocked)return 'class';
+  const lv=publicLevel(b.level);
+  if(AUGMENT_LEVELS.includes(lv)&&!b.augmentPicks[lv])return 'augment';
+  if(lv===16&&!b.awakeningPick)return 'awakening';
+  return null;
+}
+function refresh(b) {
+  b.profileId=b.classId;
+  b.hidden=Boolean(SIGNATURE_CLASSES[b.classId]?.hidden);
+  b.hiddenClass=b.hidden?b.classId:null;
+  b.element=NORMAL_ELEMENTS[b.classId]??(b.classId==='scrap_mech'?'earth':'neutral');
+  b.ballId=b.formId='v3:'+b.classId+':'+publicLevel(b.level);
+  b.ballName=signatureName(b.classId,b.level);
+  b.pendingChoice=pending(b);
+  return b;
+}
+
+export function initialSignature(){
+  return refresh({...SIGNATURE_META,level:0,best:0,revision:0,classId:'basic',classLocked:false,
+    augmentPicks:{},awakeningPick:null,hiddenOffer:null,lastForge:null,
+    path:null,traitId:null,locked:false,storageLocked:false,safeguardUsed:false});
+}
+export function signatureReady(b){
+  if(!signatureBuild(b)||!Number.isInteger(b.level)||b.level<0||b.level>MAX_LEVEL||
+    b.pendingChoice||b.hiddenOffer||b.lastForge&&!b.lastForge.acknowledged)return false;
+  if(!b.level)return b.classId==='basic'&&!b.classLocked;
+  return b.classLocked&&validClass(b.classId)&&b.hidden===SIGNATURE_CLASSES[b.classId].hidden&&
+    AUGMENT_LEVELS.every(lv=>lv>b.level+1||validPick(b.augmentPicks?.[lv]))&&
+    (b.level<15||validArea(b.awakeningPick));
+}
+
+// Local opponents and tests only. No server command accepts a preset or build.
+export function signaturePreset(classId,level,pattern='abc',awakeningPick='a'){
+  ensure(Number.isInteger(level)&&level>=0&&level<=MAX_LEVEL,'레벨을 확인하세요.');
+  const b=initialSignature();
+  if(!level)return b;
+  ensure(validClass(classId)&&pattern.length&&validArea(awakeningPick),'직업과 방향을 확인하세요.');
+  b.level=b.best=level;b.classId=classId;b.classLocked=true;
+  AUGMENT_LEVELS.forEach((lv,i)=>{
+    if(lv<=level+1){
+      const pick=pattern[i%pattern.length];
+      ensure(validPick(pick),'증강 방향을 확인하세요.');b.augmentPicks[lv]=pick;
+    }
+  });
+  if(level>=15)b.awakeningPick=awakeningPick;
+  return refresh(b);
+}
+
+// Explicit allow-list shared by queue snapshots and tournament competitors.
+// Dormant choices and forge receipts never enter a public duel or its replay.
+export function signatureCombatFields(b){
+  if(!signatureBuild(b))return {};
+  const augmentPicks={};
+  for(const lv of AUGMENT_LEVELS)if(lv<=b.level+1)augmentPicks[lv]=b.augmentPicks[lv];
+  return {...SIGNATURE_META,augmentPicks,awakeningPick:b.level>=15?b.awakeningPick:null,
+    hidden:b.hidden,classLocked:b.classLocked,ballName:signatureName(b.classId,b.level)};
+}
+
+export function resetSignature(b) {
+  const keep={};
+  for(const key of ['instanceId','slotId','generation','revision','tickets','funded','best','packId','safeguardUsed','changePasses']){
+    if(Object.hasOwn(b,key))keep[key]=b[key];
+  }
+  for(const key of Object.keys(b))delete b[key];
+  return Object.assign(b,initialSignature(),keep);
+}
+
+function chooseClass(b,classId){
+  ensure(validClass(classId)&&classId!==b.classId,'다른 공을 선택하세요.');
+  b.classLocked=true;b.classId=classId;
+  // Old and new classes share exactly seven direction slots and two domains.
+  refresh(b);
+}
+
+function closeOffer(b,now,decision) {
+  const offer=b.hiddenOffer;
+  b.lastForge.resolvedOffer={...offer,decision,resolvedAt:now};
+  b.hiddenOffer=null;
+  if(decision==='accepted')chooseClass(b,offer.classId);
+  else refresh(b);
+}
+export function expireSignatureOffer(b,now) {
+  if(!signatureBuild(b)||!b.hiddenOffer||now<b.hiddenOffer.expiresAt)return false;
+  closeOffer(b,now,'expired');
+  return true;
+}
+
+function snapshot(b){
+  const {level,classId,ballId,element,ballName}=b;
+  return {level,tier:tierOf(level),classId,ballId,element,ballName};
+}
+function receiptId(){
+  // Browser practice can run from an insecure LAN origin without randomUUID.
+  return Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
+}
+function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
+  ensure(signatureReady(b),'먼저 결과 확인과 공 선택을 마치세요.');
+  ensure(typeof msg.protect==='boolean'&&msg.buyMissing===undefined,'강화 방식을 확인하세요.');
+  const q=signatureQuote(b,msg.protect);
+  ensure(q.available,'현재 레벨에서 사용할 수 없는 강화입니다.');
+  ensure(q.version===b.economyVersion&&msg.quote&&Object.keys(q).every(k=>msg.quote[k]===q[k]),'최신 강화 견적을 확인하세요.');
+  ensure(Number.isSafeInteger(b.tickets)&&b.tickets>=q.totalCost,'강화권이 부족합니다.');
+  const success=unitDraw(draw)<q.chance/100;
+  const offered=success&&q.targetDisplayLevel>=3&&!b.hidden?drawHiddenClass(hiddenDraw):null;
+  const before=snapshot(b),resultId=unique();
+  const level=success?q.targetLevel:q.failureLevel;
+  const readyAt=now+(success&&[15,19].includes(level)?750:400);
+  const offer=offered?{offerId:unique(),classId:offered,createdAt:now,expiresAt:readyAt+SIGNATURE_ECONOMY.hiddenOfferMs}:null;
+  b.tickets-=q.totalCost;b.level=level;b.best=Math.max(b.best,level);
+  b.safeguardUsed ||= !success&&q.safeguard;
+  b.hiddenOffer=offer;
+  refresh(b);
+  const record={version:q.version,commandId:msg.commandId,resultId,before,after:snapshot(b),
+    previous:q.sourceLevel,level,previousTier:tierOf(q.sourceLevel),tier:tierOf(level),
+    success,protect:q.protect,protected:!success&&q.protect,reset:false,safeguard:!success&&q.safeguard,
+    chanceApplied:q.chance,sourceDisplayLevel:q.sourceDisplayLevel,displayLevel:publicLevel(level),
+    quote:q,ticketCost:q.totalCost,walletAfter:{tickets:b.tickets},createdAt:now,readyAt,acknowledged:false,
+    pendingChoice:b.pendingChoice,immutableCandidates:signatureCandidates(b)};
+  b.lastForge=structuredClone(record);
+  return record;
+}
+
+export function signatureCandidates(b){
+  if(b.pendingChoice==='class')return {classes:[...classCandidates]};
+  if(b.pendingChoice==='augment')return {picks:['a','b','c']};
+  if(b.pendingChoice==='awakening')return {picks:['a','b']};
+  // The hidden identity belongs only to this student's acknowledged offer.
+  return {};
+}
+
+// Called inside mutateBall, which validates and commits one isolated copy.
+// RNG, time and identifiers are injected by the authority, never by packets.
+export function signatureAction(b,msg,now,options={}){
+  validateSignatureRef(b,msg);
+  ensure((['chooseClass','changeClass'].includes(msg.type)||msg.classId===undefined)&&
+    ['level','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick']
+      .every(k=>msg[k]===undefined),'강화 결과와 공 정보는 서버에서 결정합니다.');
+  ensure(!b.locked&&!b.storageLocked,'출전·보관 잠금을 먼저 해제하세요.');
+  const receipt=b.lastForge;
+  if(msg.type==='enhance'||msg.type==='changeClass'){
+    ensure(options.allowNew!==false,'정리 시간에는 새 강화나 전직이 불가능합니다.');
+    if(msg.type==='enhance')return forge(b,msg,now,options);
+    ensure(msg.confirm===true&&normalClass(msg.classId)&&b.level>0&&signatureReady(b)&&b.changePasses===1,'직업 변경 조건을 확인하세요.');
+    chooseClass(b,msg.classId);
+    b.changePasses=0;
+    return {ready:true,classId:b.classId};
+  }
+  ensure(receipt&&receipt.resultId===msg.resultId&&receipt.level===b.level,'해당 강화 결과가 없습니다.');
+  if(msg.type==='ackForge'){
+    ensure(!receipt.acknowledged&&now>=receipt.readyAt,'강화 결과를 확인하세요.');
+    receipt.acknowledged=true;
+    return {resultId:receipt.resultId,acknowledged:true};
+  }
+  ensure(receipt.acknowledged&&receipt.success&&pending(b)===b.pendingChoice,'강화 결과부터 확인하세요.');
+  switch(b.pendingChoice){
+    case 'class':
+      ensure(msg.type==='chooseClass'&&normalClass(msg.classId)&&b.level===1,'일반 공을 선택하세요.');
+      chooseClass(b,msg.classId);break;
+    case 'hidden-offer':
+      ensure(msg.type==='hidden'&&msg.offerId===b.hiddenOffer.offerId&&typeof msg.accept==='boolean'&&
+        now<b.hiddenOffer.expiresAt&&!b.hidden&&msg.classId===undefined,'유효한 히든 제안이 없습니다.');
+      closeOffer(b,now,msg.accept?'accepted':'declined');break;
+    case 'augment':
+      ensure(msg.type==='chooseAugment'&&validPick(msg.pick),'증강 방향 하나를 선택하세요.');
+      b.augmentPicks[publicLevel(b.level)]=msg.pick;refresh(b);break;
+    case 'awakening':
+      ensure(msg.type==='chooseAwakening'&&validArea(msg.pick),'영역 하나를 선택하세요.');
+      b.awakeningPick=msg.pick;refresh(b);break;
+    default:ensure(false,'결정할 항목이 없습니다.');
+  }
+  return {resultId:receipt.resultId,ready:signatureReady(b),walletAfter:{tickets:b.tickets}};
+}

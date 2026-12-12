@@ -1,3 +1,6 @@
+import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
+import {signatureObjects,absorbSignature,reserveLegacy} from './signature-primitives.js';
+import {SIGNATURE_META} from '../content/signature-v3.js';
 import {attackTags} from '../content/interactions.js';
 import {configureHero,heroTimer,heroMove,heroContact,heroDefend,heroAfterHit,heroObject,heroWeapons,heroResource,heroSnapshot,heroDamageBudget,heroProjectilePart,heroCutWeapon,primeHero} from './heroes.js';
 import {flushHeroSpawns,flushAtomicSwaps,isMotionFrozen,heroContractMetrics,interactionAllowed} from './hero-contracts.js';
@@ -222,6 +225,7 @@ export function createArena(builds, options = {}) {
     combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
   configureDomains(a);
+  configureSignature(a,builds);
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
   if (balls.length === 1) finish(a, '단독 출전');
   return a;
@@ -235,6 +239,8 @@ function emit(a, type, kind, owner, target, x, y, extra = {}) {
   a.events.push(event);
   if(a.tickEvents.length<AUTHORITATIVE_EVENTS_PER_TICK)a.tickEvents.push(event);else a.eventOverflow=true;
   if (a.events.length > rules.eventBuffer) a.events.shift();
+  if(a.sig)signatureSignal(a,event,owner,target);
+  if(event.abilityId)return;
   if(owner&&['hit','wall','block','skill','heal'].includes(type))evolutionSignal(a,owner,'event',event,mechanics);
   if(owner&&(type==='evo-ready'||type==='evo-activate'||type==='heal'&&['mythic-lifesteal','domain-lifesteal'].includes(kind)))awakeningSignal(a,owner,'event',event,mechanics);
   if(type==='hit'&&target)evolutionSignal(a,target,'taken',event,mechanics);
@@ -269,8 +275,8 @@ function hit(a, source, target, kind, power, origin = source, options = {}) {
   const h={ source, target, kind, power, nx, ny, x: target.x - nx * target.r,
     y: target.y - ny * target.r, ...(origin.ownerId&&Number.isFinite(origin.angle)?{weaponAngle:origin.angle}:{}),...options,attackId:options.attackId??`${a.id}:${source?.id??'world'}:${a.tick}:${kind}` };
   h.contactEnergy ??= movingHitEnergy(origin, h);
-  if(source){action(a,source,kind,{target,rootAttackId:h.attackId,heroBudgetIds:h.heroBudgetIds??h.projectile?.budgetIds??[]});h._basePush=h.push;evolutionHit(a,h,mechanics);if(h.slowTicks&&!h.domainId&&!h.awakeningId&&!h.projectile?.awakeningId&&!kind.startsWith('mythic-'))h.domainOrdinarySlow={ticks:h.slowTicks,factor:h.slowFactor??.62};awakeningHit(a,h,mechanics);}
-  domainPrepareHit(a,h,origin);
+  if(source&&!options.abilityId){action(a,source,kind,{target,rootAttackId:h.attackId,heroBudgetIds:h.heroBudgetIds??h.projectile?.budgetIds??[]});h._basePush=h.push;evolutionHit(a,h,mechanics);if(h.slowTicks&&!h.domainId&&!h.awakeningId&&!h.projectile?.awakeningId&&!kind.startsWith('mythic-'))h.domainOrdinarySlow={ticks:h.slowTicks,factor:h.slowFactor??.62};awakeningHit(a,h,mechanics);}
+  if(!options.abilityId)domainPrepareHit(a,h,origin);
   if(h.cancelled&&(h.projectile?.domainBase||h.projectile?.domainOriginal))h.projectile.hit?.delete(target.id);
   if(!h.cancelled)a.pending.push(h);
 }
@@ -291,6 +297,7 @@ function spawn(a, owner, kind, props, field = false) {
   if (mine.length >= (field ? rules.fieldsPerOwner : rules.projectilesPerOwner)) {
     a.objects.splice(a.objects.indexOf(mine[0]), 1);
   }
+  if(a.sig)reserveLegacy(a,owner,field);
   const tags=attackTags(kind);
   const object={ tags,creatorId:owner.id,damageOwnerId:owner.id,id: 'o' + (++a.serial), owner, kind, field, x: owner.x, y: owner.y, born: a.tick, ...props };a.objects.push(object);
   emit(a,field?'field':'shot',kind,owner,null,object.x,object.y,{objectId:object.id,rootAttackId:object.rootAttackId??object.id,r:object.r,angle:Math.atan2(object.vy??0,object.vx??1),expires:object.expires,summon:!!object.summon,evolutionId:object.evolutionId,awakeningId:object.awakeningId,reasonTags:[object.summon||kind==='familiar'||kind==='decoy'?'summon':field?'field':'projectile']});
@@ -830,8 +837,13 @@ function applyDamage(a) {
     const { target, source } = h;
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
-    const raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(source.element, target.element) : h.power)*hostileDamageMultiplier(a,h)));
-    h.value = source ? defend(a, h, raw) : raw;h.blocked=Math.max(0,raw-h.value);
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(source.element, target.element) : h.power)*hostileDamageMultiplier(a,h)));
+    if(h.signatureRoot){
+      raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));
+      h.signatureRoot.used+=raw;
+    }
+    const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
+    h.value = source ? defend(a, h, guarded) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
     if (h.status && h.value > 0) dot(target, source, h.status, a.tick, h.attackId);
     if (h.slowTicks && h.value > 0) {
@@ -865,6 +877,7 @@ function applyDamage(a) {
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         nx: round(h.nx), ny: round(h.ny), damage: round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:Boolean(h.projectile?.reflected),creatorId:h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
+        ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1}:{}),
         ...impactOf(h,amount,target), ...reaction,
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });
@@ -901,6 +914,7 @@ function compare(b, c) {
 
 function finish(a, reason) {
   a.done = true;
+  if(a.sig)finishSignatures(a,mechanics);
   domainFinish(a,mechanics);
   flushHeroSpawns(a);
   a.reason = reason;
@@ -956,6 +970,7 @@ export function stepArena(a) {
     const amount = 1+(a.tick-a.pressureTick)/70;
     for (const b of live) hit(a, null, b, 'pressure', amount, b, { reactive: true });
   }
+  if(a.sig)signatureStep(a,mechanics);
   applyDamage(a);
   const left = live.filter(b => b.hp > 0).length;
   for (const b of live) if (b.hp === 0) { b.alive = false; b.rank = left + 1; }
@@ -967,6 +982,7 @@ export function stepArena(a) {
 export function arenaSnapshot(a) {
   const objects = [...a.objects,...(a.heroProxies??[]).filter(p=>p.active)].map(o => ({ id: o.id, kind: o.kind, ownerId: o.owner.id, x: round(o.x), y: round(o.y), r: o.r,dangerR:o.kind==='gravity'?(o.mythicRange??o.owner.cl.coreRange*(o.coreScale??1)):o.kind==='seed'?(o.mythicRange??o.owner.cl.range*(o.evoRange??1)):undefined,
     angle: round(o.angle ?? Math.atan2(o.vy ?? 0, o.vx ?? 1)),x2:o.x2,y2:o.y2,ready:o.ready,hp:o.hp,maxHp:o.maxHp,returning:o.returning,warning:o.warning??false,upgraded:o.upgraded??false,greaterUntil:o.greaterUntil,currentPower:o.currentPower,mythicFinal:o.mythicFinal,evolutionId:o.evolutionId,awakeningId:o.awakeningId,hero:o.hero,phase:o.phase,expires:o.expires,halfAngle:o.halfAngle,innerR:o.innerR,lineR:o.lineR??(o.kind==='mycelium'||o.kind==='lighttrail'?2:undefined),domainId:o.domainId??o.domainPop?.domainId??o.domainCross?.domainId,domainSeedFinisher:o.domainSeedFinisher&&domainSourceAllowed(a,o.owner,o)?{...o.domainSeedFinisher}:undefined,shape:o.shape,segments:o.segments,readyAt:o.readyAt,creatorId:o.creatorId,damageOwnerId:o.damageOwnerId,teleportedAt:o.teleportedAt,energy:o.energy,bounces:o.bounces,polarity:o.polarity,growth:o.growth,chargeAt:o.chargeAt,fireAt:o.fireAt,waypoints:o.waypoints,waypoint:o.waypoint,tipReach:o.tipReach }));
+  if(a.sig)objects.push(...signatureObjects(a));
   const balls = a.balls.map(b => {
     if (b.alive) {
       // Presentation-only projection of the current firing origin and locked
@@ -989,6 +1005,7 @@ export function arenaSnapshot(a) {
     }
     return { id: b.id, name: b.name, level: b.level, tier: 20 - b.level, element: b.element, classId: b.classId,
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
+      ...(b.sig?{signature:signatureSnapshot(b)}:{}),
       resource:heroResource(a,b)??newResource(a,b),hero:heroSnapshot(b),tacticResource:tacticResource(a,b),evolution:evolutionSnapshot(a,b),awakeningState:awakeningSnapshot(a,b),renderMode:b.cl.renderMode??'hybrid',awakening:b.awakeningUntil>=a.tick,
       x: round(b.x), y: round(b.y), vx: round(b.vx), vy: round(b.vy),kx:round(b.kx),ky:round(b.ky),r: b.r, hp: round(b.hp), maxHp: b.maxHp,
       alive: b.alive, angle: round(b.angle), charge: b.charge, lastHit: b.lastHit,
@@ -999,7 +1016,7 @@ export function arenaSnapshot(a) {
         ...(b.rageUntil >= a.tick ? ['rage'] : [])], dash: b.dashUntil >= a.tick,
     };
   });
-  return { id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:domainSnapshot(a),
+  return { ...(a.sig?SIGNATURE_META:{}),id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:domainSnapshot(a),
     limitTicks: a.limitTicks,combatVersion:a.combatVersion,burningStartTick:a.burningStartTick,burning:burningMultiplier(a)>1,burningMultiplier:burningMultiplier(a),
     ...(a.mode==='rumble'?{pressureTick:a.pressureTick,pressure:a.tick>=a.pressureTick}:{}), balls, objects, events: a.events.filter(e => e.tick >= a.tick - 12),
     done: a.done, reason: a.reason,outcome:a.outcome??null };

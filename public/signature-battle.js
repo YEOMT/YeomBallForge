@@ -1,0 +1,155 @@
+// Canvas projections of the public frame only. This module never schedules
+// spawns, predicts hits, or consults the student's current inventory.
+import {SIGNATURE_CLASSES,signaturePick} from './packages/content/signature-v3.js';
+import {partImage,resolveBallVisual} from './visual-assets.js';
+import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
+
+const turn=Math.PI*2;
+const ink=b=>SIGNATURE_CLASSES[b.classId]?.c||'#385379';
+const glow=b=>resolveBallVisual(b).accent||'#b0daf8';
+function ring(c,r,color,width=1){
+  c.beginPath();c.arc(0,0,r,0,turn);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+}
+function path(c,x,y,x2,y2,color,width=1){
+  c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+}
+function clip(c,z){
+  c.beginPath();c.rect(z.left,0,z.right-z.left,z.bottom);c.clip();
+}
+export function signatureLabel(b,tick){
+  const s=b.signature;
+  if(!s)return '';
+  const domain=signaturePick(b.classId,'domain',s.awakeningPick);
+  const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
+  if(final&&s.ultimateAt!=null&&tick<=s.castUntil){
+    const preparing=tick<s.ultimateAt+ULTIMATE_RULES.windup;
+    return (preparing?'초월 준비 · ':'초월 발동 · ')+final.name;
+  }
+  if(domain&&s.status==='warning')return '각성 준비 · '+domain.name;
+  if(domain&&s.zone)return domain.name+' · '+((s.zone.until-tick)/60).toFixed(1)+'초';
+  const levels=Object.keys(s.augmentPicks||{}),last=levels.at(-1);
+  const pick=signaturePick(b.classId,last,s.augmentPicks?.[last]);
+  return final?'초월 · '+final.name:pick?pick.name+' · '+pick.summary:'';
+}
+export function drawSignatureGround(c,f,options){
+  for(const b of f.balls){
+    const s=b.signature,z=s?.zone;
+    if(!z)continue;
+    const col=ink(b),width=z.right-z.left,clock=options.reduced?0:f.tick;
+    c.save();clip(c,z);
+    const grad=c.createLinearGradient(z.left,0,z.right,0);
+    grad.addColorStop(0,col+'29');grad.addColorStop(.5,col+'0a');grad.addColorStop(1,col+'29');
+    c.fillStyle=grad;c.fillRect(z.left,0,width,z.bottom);
+    c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
+    c.translate(z.x,z.y);
+    if(!options.low){
+      c.rotate(clock*.002);
+      if(s.awakeningPick==='a'){
+        c.setLineDash([8,4,1,4]);ring(c,width*.36,col+'38',1.5);
+        for(let i=0;i<6;i++){c.rotate(turn/6);path(c,-9,-width*.32,9,-width*.32,col+'40',1);}
+      }else{
+        for(let i=0;i<4;i++){
+          c.rotate(turn/4);
+          path(c,0,-width*.37,width*.37,0,col+'40');
+          path(c,0,-width*.28,width*.28,0,col+'24',2);
+        }
+      }
+    }
+    c.restore();
+    if(z.left>0){
+      path(c,z.left,0,z.left,z.bottom,'#ffffff',3.2);
+      c.save();c.setLineDash([5,3]);path(c,z.left,0,z.left,z.bottom,'#243658a3',1.2);c.restore();
+    }
+  }
+}
+
+export function drawSignatureAura(c,b,tick,options){
+  const s=b.signature;
+  if(!s||b.level<4)return;
+  const r=b.r,bright=glow(b),col=ink(b),angle=options.reduced?0:tick*.023;
+  c.save();
+  if(s.shield>.1)ring(c,r+4,'#097da6',1.1);
+  if(s.status==='active'||b.level===19){
+    const wide=b.level===19?10:6;
+    const g=c.createRadialGradient(0,0,r,0,0,r+wide);
+    g.addColorStop(0,bright+'af');g.addColorStop(1,col+'00');
+    c.fillStyle=g;c.fillRect(-r-wide,-r-wide,(r+wide)*2,(r+wide)*2);
+  }
+  c.rotate(angle);
+  c.setLineDash(b.level<9?[4,8]:[10,2,2,2]);
+  ring(c,r+1.35,b.level===19?'#975613':col,1);
+  if(b.level>=15){
+    c.setLineDash([]);
+    const count=b.level===19?6:s.awakeningPick==='a'?3:4;
+    for(let i=0;i<count;i++){
+      c.rotate(turn/count);
+      c.beginPath();c.moveTo(0,-r-5);c.lineTo(1.65,-r-2);c.lineTo(-1.65,-r-2);c.closePath();
+      c.fillStyle=b.level===19?'#ffca53':bright;c.fill();c.strokeStyle='#152340';c.lineWidth=.48;c.stroke();
+    }
+  }
+  // Charge belongs to the caster. Target geometry is rendered separately
+  // only for objects that actually exist on the server.
+  const elapsed=tick-s.ultimateAt;
+  if(s.ultimateId&&elapsed>=0&&elapsed<ULTIMATE_RULES.windup){
+    const k=options.reduced?1:elapsed/ULTIMATE_RULES.windup;
+    const reach=r+7+8*(1-k);
+    c.setLineDash([]);
+    ring(c,reach,'#482854',1.9);ring(c,reach,'#ffe898',1.05);
+    c.rotate(-angle-1.57);
+    c.beginPath();c.arc(0,0,r+5,0,turn*k);
+    c.strokeStyle=col;c.lineWidth=2.4;c.stroke();
+    for(let i=0;i<4;i++){
+      c.rotate(turn/4);
+      path(c,reach+1,0,reach+5,0,'#743b17',1.5);
+    }
+  }
+  c.restore();
+}
+export function drawSignatureObject(c,o,b,tick,options){
+  if(!b||tick>=o.expires||o.domainId&&!b.signature?.zone)return;
+  const col=ink(b),light=glow(b),warning=tick<o.readyAt,final=o.priority===3;
+  const motion=options.low||options.reduced?0:tick;
+  c.save();
+  if(o.domainId)clip(c,b.signature.zone);
+  c.translate(o.x,o.y);
+  const r=o.r;
+  if(Number.isFinite(o.x2)&&Number.isFinite(o.y2)){
+    const dx=o.x2-o.x,dy=o.y2-o.y;
+    c.lineCap='round';
+    path(c,0,0,dx,dy,col+(warning?'16':final?'50':'33'),r*2);
+    if(warning)c.setLineDash([5,3]);
+    path(c,0,0,dx,dy,warning?col:col+'d4',warning?1.2:final?4.2:2.2);
+    if(!warning)path(c,0,0,dx,dy,'#fffde7',final?1.7:.8);
+    if(!options.low){
+      const phase=motion?motion%24/24:.5;
+      c.translate(dx*phase,dy*phase);
+      c.rotate(Math.atan2(dy,dx));
+      path(c,-3,-3,1,0,col,1.2);path(c,-3,3,1,0,col,1.2);
+    }
+  }else{
+    if(warning)c.setLineDash([4,2]);
+    c.beginPath();c.arc(0,0,r,0,turn);
+    c.fillStyle=col+(warning?'13':r>22?'26':'64');c.fill();
+    c.strokeStyle=col+(warning?'d0':'bb');c.lineWidth=final?1.55:.95;c.stroke();
+    c.setLineDash([]);
+    if(!warning&&r>16&&!options.low){
+      c.rotate(motion*.035);
+      c.setLineDash([r*.5,3]);ring(c,r*.78,light+'c0',1.1);c.setLineDash([]);
+      c.rotate(-motion*.035);
+    }
+    if(warning){
+      ring(c,Math.min(4,r*.35),col,.84);
+      if(!options.reduced)ring(c,r+Math.min(o.readyAt-tick,12)*.5,col+'52',.75);
+    }else{
+      const img=o.part&&partImage(b,o.part);
+      if(img){
+        const size=Math.min(r*1.08,17);
+        if(['crescent','shard','ember','spark','hook','armor'].includes(o.part))c.rotate(o.angle);
+        c.drawImage(img,-size,-size,size*2,size*2);
+      }else if(r<=22){
+        c.beginPath();c.arc(0,0,r*.66,0,turn);c.fillStyle=col;c.fill();ring(c,r*.46,'#ffffffdb',.9);
+      }
+    }
+  }
+  c.restore();
+}

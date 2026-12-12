@@ -1,6 +1,4 @@
-import {PROTOCOL_VERSION} from './packages/protocol/index.js';
-import {CONTENT_VERSION} from './packages/content/balls.js';
-import {RULESET_VERSION} from './packages/sim/index.js';
+import {PROTOCOL_VERSION,SIGNATURE_HANDSHAKE,readReplayChunk} from './packages/protocol/index.js';
 
 const STORAGE_KEY = "ds-ball-forge-session-v1";
 const terminalMessages = {
@@ -52,7 +50,7 @@ export class GameConnection {
     }
     const commandId = requestId();
     const payload = { ...fields, type, commandId, version:PROTOCOL_VERSION };
-    if(handshake)Object.assign(payload,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
+    if(handshake)Object.assign(payload,SIGNATURE_HANDSHAKE);
     if (!handshake) { payload.runId = this.runId; payload.phase = fields.phase ?? this.phase; }
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -90,6 +88,13 @@ export class GameConnection {
       ws.onmessage = event => {
         let msg;
         try { msg = JSON.parse(event.data); } catch { return; }
+        if(msg.type==="replayChunk"){
+          const entry=this.requests.get(msg.commandId);
+          if(!entry||ws!==this.ws)return;
+          try { msg=readReplayChunk(entry,msg); }
+          catch { this.reject(msg.commandId,"리플레이를 다시 열어 주세요.");return; }
+          if(!msg)return;
+        }
         if (msg.type === "ack") {
           const entry = this.requests.get(msg.commandId);
           if (!entry) return;
@@ -119,6 +124,7 @@ export class GameConnection {
         if (this.closed || this.ws !== ws) return;
         this.ready = false;
         for (const [id, entry] of this.requests) {
+          delete entry.parts; // resumed requests start from chunk zero
           if (entry.handshake) this.reject(id, "서버 연결이 종료되었습니다.");
         }
         if (terminalMessages[event.code]) {

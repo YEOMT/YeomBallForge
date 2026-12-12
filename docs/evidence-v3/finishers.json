@@ -1,0 +1,2433 @@
+{
+  "scope": "First cast, first hitting seed in a bounded search. Control disables only the ultimate. Not a hit-rate sample.",
+  "rows": [
+    {
+      "id": "v3:crimson:20:a",
+      "summary": "태양 한 점으로 모아 대폭발",
+      "seed": 41000,
+      "attempts": 1,
+      "ok": true,
+      "damage": 63,
+      "shapes": [
+        "solar-core",
+        "sunburst"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          224.02,
+          148.3,
+          30.43,
+          111.45,
+          -152.16
+        ],
+        [
+          169.06,
+          188.86,
+          95.08,
+          -145.74,
+          49.21
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            282.28,
+            151.07,
+            103.03,
+            126.98,
+            -89.49
+          ],
+          [
+            259.46,
+            191.58,
+            105.9,
+            228.08,
+            -42.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crimson:20:b",
+      "summary": "전장을 가로지르는 일식의 불길",
+      "seed": 41000,
+      "attempts": 1,
+      "ok": true,
+      "damage": 81.4,
+      "shapes": [
+        "eclipse",
+        "eclipse",
+        "eclipse",
+        "corona"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          297.28,
+          25.43,
+          151.91,
+          -167.41,
+          63.73
+        ],
+        [
+          179.93,
+          111.34,
+          98.35,
+          109.15,
+          -78.26
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            282.28,
+            151.07,
+            103.03,
+            126.98,
+            -89.49
+          ],
+          [
+            259.46,
+            191.58,
+            105.9,
+            228.08,
+            -42.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crimson:20:c",
+      "summary": "불사조가 세 번 전장을 관통",
+      "seed": 41000,
+      "attempts": 1,
+      "ok": true,
+      "damage": 73.2,
+      "shapes": [
+        "phoenix-flight",
+        "phoenix-flight",
+        "phoenix-flight"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          174.78,
+          151.71,
+          198.43,
+          131.29,
+          125.65
+        ],
+        [
+          133.44,
+          26.19,
+          60.47,
+          -150.98,
+          -53.84
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            282.28,
+            151.07,
+            103.03,
+            126.98,
+            -89.49
+          ],
+          [
+            259.46,
+            191.58,
+            105.9,
+            228.08,
+            -42.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:20:a",
+      "summary": "빙하 전체를 일시에 파쇄",
+      "seed": 41100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 53.7,
+      "shapes": [
+        "glacier",
+        "glacier",
+        "glacier",
+        "glacier",
+        "glacial-shatter"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          312.24,
+          40.16,
+          141.94,
+          -143.66,
+          94.57
+        ],
+        [
+          212.4,
+          117.3,
+          22.56,
+          131.02,
+          -33.1
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            310.28,
+            183,
+            21.03,
+            120.44,
+            107.49
+          ],
+          [
+            222.54,
+            24.18,
+            129.49,
+            -93.83,
+            27.58
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:20:b",
+      "summary": "눈사태가 벽 끝까지 휩쓸기",
+      "seed": 41100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 40.4,
+      "shapes": [
+        "avalanche",
+        "avalanche",
+        "avalanche",
+        "avalanche",
+        "avalanche"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          303.28,
+          177.24,
+          47.7,
+          -159.64,
+          36.36
+        ],
+        [
+          194.22,
+          60.23,
+          105.65,
+          -12.39,
+          98.96
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            310.28,
+            183,
+            21.03,
+            120.44,
+            107.49
+          ],
+          [
+            222.54,
+            24.18,
+            129.49,
+            -93.83,
+            27.58
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:20:c",
+      "summary": "수정 궁전이 닫히며 연속 반격",
+      "seed": 41100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 50.4,
+      "shapes": [
+        "ice-riposte",
+        "ice-riposte",
+        "ice-riposte"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          291.28,
+          102.54,
+          119.11,
+          41.23,
+          218.63
+        ],
+        [
+          169.14,
+          161.04,
+          153.04,
+          86.8,
+          37.11
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            310.28,
+            183,
+            21.03,
+            120.44,
+            107.49
+          ],
+          [
+            222.54,
+            24.18,
+            129.49,
+            -93.83,
+            27.58
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:20:a",
+      "summary": "한 줄로 관통하는 백색 섬광",
+      "seed": 41200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 50,
+      "shapes": [
+        "white-flash"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          132.45,
+          209.57,
+          47.4,
+          108.49,
+          127.13
+        ],
+        [
+          214.64,
+          151.51,
+          35.45,
+          150.15,
+          30.7
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            210.27,
+            59.11,
+            200.29,
+            -152.41,
+            -83.48
+          ],
+          [
+            238.11,
+            57.49,
+            130.31,
+            106.75,
+            -112.07
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:20:b",
+      "summary": "전도망 전체에 연속 낙뢰",
+      "seed": 41200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 57,
+      "shapes": [
+        "conduction",
+        "conduction",
+        "conduction",
+        "conduction",
+        "conduction"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          228.27,
+          31.65,
+          75.1,
+          119.69,
+          116.14
+        ],
+        [
+          205.77,
+          101.36,
+          151.23,
+          83.91,
+          133.27
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            210.27,
+            59.11,
+            200.29,
+            -152.41,
+            -83.48
+          ],
+          [
+            238.11,
+            57.49,
+            130.31,
+            106.75,
+            -112.07
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:20:c",
+      "summary": "먹구름 전체를 한 점에 방전",
+      "seed": 41200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 5.7,
+      "shapes": [
+        "thundercloud",
+        "discharge"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          217.81,
+          175.72,
+          101.35,
+          -77.58,
+          -162.12
+        ],
+        [
+          191.57,
+          119.9,
+          190.11,
+          -152.88,
+          -54.35
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            210.27,
+            59.11,
+            200.29,
+            -152.41,
+            -83.48
+          ],
+          [
+            238.11,
+            57.49,
+            130.31,
+            106.75,
+            -112.07
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:20:a",
+      "summary": "네 벽이 일제히 안쪽으로 강타",
+      "seed": 41300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 50.4,
+      "shapes": [
+        "wall-crush",
+        "wall-crush",
+        "wall-crush",
+        "wall-crush"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          192.23,
+          21.69,
+          111.64,
+          -137.44,
+          72.36
+        ],
+        [
+          200.68,
+          204.8,
+          143.26,
+          33.2,
+          151.39
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            160.51,
+            115.34,
+            122.53,
+            -133.57,
+            -76.86
+          ],
+          [
+            227.92,
+            157.16,
+            111.13,
+            -136.91,
+            60.41
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:20:b",
+      "summary": "거대 철퇴의 궤도가 전장을 훑기",
+      "seed": 41300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 77.2,
+      "shapes": [
+        "titan-mace",
+        "titan-mace"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          233.26,
+          106.6,
+          204.18,
+          99.43,
+          109.41
+        ],
+        [
+          178.8,
+          30.25,
+          141.9,
+          108.09,
+          -97.94
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            160.51,
+            115.34,
+            122.53,
+            -133.57,
+            -76.86
+          ],
+          [
+            227.92,
+            157.16,
+            111.13,
+            -136.91,
+            60.41
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:20:c",
+      "summary": "거신의 일격으로 대지 붕괴",
+      "seed": 41300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 73.9,
+      "shapes": [
+        "sky-hammer",
+        "quake",
+        "fissure"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          182,
+          91.03,
+          198.11,
+          127.79,
+          -90.9
+        ],
+        [
+          145,
+          34.29,
+          181.66,
+          89.74,
+          61.83
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            160.51,
+            115.34,
+            122.53,
+            -133.57,
+            -76.86
+          ],
+          [
+            227.92,
+            157.16,
+            111.13,
+            -136.91,
+            60.41
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:20:a",
+      "summary": "세계수의 뿌리가 한 점을 포위",
+      "seed": 41400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 78.6,
+      "shapes": [
+        "root-cage",
+        "root-cage",
+        "root-cage",
+        "root-cage",
+        "root-cage",
+        "root-cage"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          211.93,
+          53.76,
+          178.69,
+          135.97,
+          105.59
+        ],
+        [
+          160.15,
+          82.5,
+          81.22,
+          59.57,
+          95.25
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            205.13,
+            25.19,
+            27.09,
+            -174.96,
+            5.66
+          ],
+          [
+            238.77,
+            37.98,
+            126.73,
+            96.56,
+            120.77
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:20:b",
+      "summary": "수백 송이가 나선으로 만개",
+      "seed": 41401,
+      "attempts": 2,
+      "ok": true,
+      "damage": 55.5,
+      "shapes": [
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom",
+        "spiral-bloom"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          287.63,
+          191.41,
+          162.18,
+          141.67,
+          -131.12
+        ],
+        [
+          219.33,
+          76.33,
+          211.36,
+          -88.93,
+          -106.9
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            212.54,
+            112.83,
+            189.02,
+            -41.66,
+            -227.22
+          ],
+          [
+            259.32,
+            108.37,
+            90.27,
+            153.88,
+            -17.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:20:c",
+      "summary": "거대 열매가 터지며 정원 재생",
+      "seed": 41400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 48.4,
+      "shapes": [
+        "fruit",
+        "rebirth",
+        "rebirth",
+        "rebirth"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          209.9,
+          161.87,
+          187.11,
+          -80.02,
+          149.23
+        ],
+        [
+          196.39,
+          100.16,
+          57.62,
+          137.71,
+          73.64
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            205.13,
+            25.19,
+            27.09,
+            -174.96,
+            5.66
+          ],
+          [
+            238.77,
+            37.98,
+            126.73,
+            96.56,
+            120.77
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:20:a",
+      "summary": "열두 달이 원을 그리며 검무",
+      "seed": 41500,
+      "attempts": 1,
+      "ok": true,
+      "damage": 15.2,
+      "shapes": [
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons",
+        "twelve-moons"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          192.09,
+          215,
+          75.31,
+          -132.48,
+          -145.21
+        ],
+        [
+          91.64,
+          179.64,
+          75.46,
+          3.11,
+          116.21
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            232.12,
+            166.9,
+            36.11,
+            136.13,
+            -22.45
+          ],
+          [
+            124.19,
+            120.15,
+            92.68,
+            -13.23,
+            203.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:20:b",
+      "summary": "보름달이 전장을 가로지르기",
+      "seed": 41500,
+      "attempts": 1,
+      "ok": true,
+      "damage": 65.4,
+      "shapes": [
+        "full-moon"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          135.55,
+          155.88,
+          203.38,
+          -76.48,
+          148.15
+        ],
+        [
+          73.67,
+          134.57,
+          176.89,
+          95.21,
+          -54.33
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            232.12,
+            166.9,
+            36.11,
+            136.13,
+            -22.45
+          ],
+          [
+            124.19,
+            120.15,
+            92.68,
+            -13.23,
+            203.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:20:c",
+      "summary": "달빛 한 줄 뒤 모든 잔상 개방",
+      "seed": 41500,
+      "attempts": 1,
+      "ok": true,
+      "damage": 71.3,
+      "shapes": [
+        "draw",
+        "shadow-cut",
+        "shadow-cut",
+        "shadow-cut",
+        "shadow-cut",
+        "shadow-cut"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          266.56,
+          100.87,
+          21.73,
+          155.93,
+          70.86
+        ],
+        [
+          137.62,
+          72.65,
+          96.19,
+          -69.93,
+          -138.41
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            232.12,
+            166.9,
+            36.11,
+            136.13,
+            -22.45
+          ],
+          [
+            124.19,
+            120.15,
+            92.68,
+            -13.23,
+            203.9
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:20:a",
+      "summary": "열린 모든 문에서 동시 기습",
+      "seed": 41600,
+      "attempts": 1,
+      "ok": true,
+      "damage": 67.2,
+      "shapes": [
+        "ambush",
+        "ambush",
+        "ambush",
+        "ambush"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          193.3,
+          29.23,
+          84.06,
+          168.53,
+          -34.38
+        ],
+        [
+          107.29,
+          57.34,
+          47.75,
+          149.25,
+          -25.68
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            161.99,
+            64.08,
+            27.05,
+            95.58,
+            125.59
+          ],
+          [
+            214.68,
+            30.25,
+            105.57,
+            -45.11,
+            128.23
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:20:b",
+      "summary": "문들이 차례로 접히며 연쇄 파열",
+      "seed": 41600,
+      "attempts": 1,
+      "ok": true,
+      "damage": 67.2,
+      "shapes": [
+        "collapse",
+        "collapse",
+        "collapse",
+        "collapse",
+        "collapse"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          143.76,
+          59.53,
+          22.49,
+          17.28,
+          156.88
+        ],
+        [
+          117.29,
+          42.42,
+          60.88,
+          -56.15,
+          141.51
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            161.99,
+            64.08,
+            27.05,
+            95.58,
+            125.59
+          ],
+          [
+            214.68,
+            30.25,
+            105.57,
+            -45.11,
+            128.23
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:20:c",
+      "summary": "차원 너머에서 집중 포화",
+      "seed": 41600,
+      "attempts": 1,
+      "ok": true,
+      "damage": 75.6,
+      "shapes": [
+        "rift-salvo",
+        "rift-salvo",
+        "rift-salvo",
+        "rift-salvo",
+        "rift-salvo",
+        "rift-salvo"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          200.3,
+          157.2,
+          153.82,
+          130.38,
+          -112.18
+        ],
+        [
+          127.89,
+          195.05,
+          125.95,
+          110.55,
+          -104.58
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            161.99,
+            64.08,
+            27.05,
+            95.58,
+            125.59
+          ],
+          [
+            214.68,
+            30.25,
+            105.57,
+            -45.11,
+            128.23
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:20:a",
+      "summary": "군단이 내 마지막 돌진을 복제",
+      "seed": 41700,
+      "attempts": 1,
+      "ok": true,
+      "damage": 77.2,
+      "shapes": [
+        "legion-dash",
+        "legion-dash",
+        "legion-dash",
+        "legion-dash"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          210.53,
+          149.51,
+          164.57,
+          161.94,
+          -55.15
+        ],
+        [
+          136.44,
+          43.2,
+          62.14,
+          -36.99,
+          -151.68
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            203.53,
+            79.41,
+            84.47,
+            118.48,
+            -155.07
+          ],
+          [
+            216.47,
+            78.46,
+            23.92,
+            -132.62,
+            -79.02
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:20:b",
+      "summary": "수많은 그림자가 한 점으로 돌진",
+      "seed": 41700,
+      "attempts": 1,
+      "ok": true,
+      "damage": 47.2,
+      "shapes": [
+        "swarm",
+        "swarm",
+        "swarm",
+        "swarm"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          233.25,
+          180.67,
+          174.34,
+          165.41,
+          -47.07
+        ],
+        [
+          190.7,
+          64.94,
+          180.8,
+          144.29,
+          52.26
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            203.53,
+            79.41,
+            84.47,
+            118.48,
+            -155.07
+          ],
+          [
+            216.47,
+            78.46,
+            23.92,
+            -132.62,
+            -79.02
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:20:c",
+      "summary": "밤의 군단이 하나의 거인으로 합체",
+      "seed": 41700,
+      "attempts": 1,
+      "ok": true,
+      "damage": 55.4,
+      "shapes": [
+        "fuse-shadow",
+        "fuse-shadow",
+        "fuse-shadow",
+        "giant"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          258.56,
+          89.67,
+          207.18,
+          -170.49,
+          -21.18
+        ],
+        [
+          160.28,
+          205.12,
+          79.11,
+          -40.97,
+          149.04
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            203.53,
+            79.41,
+            84.47,
+            118.48,
+            -155.07
+          ],
+          [
+            216.47,
+            78.46,
+            23.92,
+            -132.62,
+            -79.02
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:20:a",
+      "summary": "모든 거울에 빛이 모여 역류",
+      "seed": 41800,
+      "attempts": 1,
+      "ok": true,
+      "damage": 12.6,
+      "shapes": [
+        "backflow",
+        "backflow",
+        "backflow",
+        "backflow"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          247.03,
+          46.81,
+          85.46,
+          -88.41,
+          140.36
+        ],
+        [
+          184.57,
+          115.19,
+          157.99,
+          48.01,
+          -146.17
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            256.79,
+            159.55,
+            206.06,
+            101.97,
+            138.44
+          ],
+          [
+            236.78,
+            174.53,
+            121.04,
+            -102.03,
+            114.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:20:b",
+      "summary": "수정 폭풍이 중심에서 폭발",
+      "seed": 41800,
+      "attempts": 1,
+      "ok": true,
+      "damage": 70.8,
+      "shapes": [
+        "shard-storm",
+        "shard-storm",
+        "shard-storm",
+        "shard-storm",
+        "shard-storm",
+        "shard-storm"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          276.75,
+          73.38,
+          179.33,
+          145.79,
+          90.53
+        ],
+        [
+          157.62,
+          164.27,
+          131.15,
+          -135.89,
+          70.88
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            256.79,
+            159.55,
+            206.06,
+            101.97,
+            138.44
+          ],
+          [
+            236.78,
+            174.53,
+            121.04,
+            -102.03,
+            114.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:20:c",
+      "summary": "거대한 성문이 닫히며 압착",
+      "seed": 41800,
+      "attempts": 1,
+      "ok": true,
+      "damage": 70.4,
+      "shapes": [
+        "crush-gate",
+        "crush-gate",
+        "crush-gate",
+        "crush-gate",
+        "crush-gate",
+        "crush-gate",
+        "crush-gate",
+        "crush-gate"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          242.31,
+          159.04,
+          96.32,
+          -118.42,
+          105.57
+        ],
+        [
+          185.84,
+          152.94,
+          54.33,
+          136.86,
+          41.34
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            256.79,
+            159.55,
+            206.06,
+            101.97,
+            138.44
+          ],
+          [
+            236.78,
+            174.53,
+            121.04,
+            -102.03,
+            114.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:20:a",
+      "summary": "별의 핵을 꿰뚫는 단 한 줄",
+      "seed": 41900,
+      "attempts": 1,
+      "ok": true,
+      "damage": 62.2,
+      "shapes": [
+        "star-core"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          236.54,
+          162.54,
+          17,
+          -243.97,
+          267.44
+        ],
+        [
+          192.54,
+          62.66,
+          153.31,
+          -119.33,
+          -94.22
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            185.72,
+            109.01,
+            192.59,
+            167.99,
+            33.9
+          ],
+          [
+            180.01,
+            125.11,
+            101.87,
+            154.99,
+            2.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:20:b",
+      "summary": "수평선 전체를 덮는 빛의 파도",
+      "seed": 41900,
+      "attempts": 1,
+      "ok": true,
+      "damage": 86.2,
+      "shapes": [
+        "horizon",
+        "horizon",
+        "horizon",
+        "horizon",
+        "horizon"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          222.81,
+          148.9,
+          164.54,
+          161.34,
+          70.03
+        ],
+        [
+          130.05,
+          110.16,
+          40.06,
+          149.95,
+          -14.4
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            185.72,
+            109.01,
+            192.59,
+            167.99,
+            33.9
+          ],
+          [
+            180.01,
+            125.11,
+            101.87,
+            154.99,
+            2.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:20:c",
+      "summary": "하늘에서 쏟아지는 빛의 소나기",
+      "seed": 41900,
+      "attempts": 1,
+      "ok": true,
+      "damage": 80.4,
+      "shapes": [
+        "light-rain",
+        "light-rain",
+        "light-rain",
+        "light-rain",
+        "light-rain",
+        "light-rain"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          164.41,
+          126.69,
+          27.24,
+          157.67,
+          65.47
+        ],
+        [
+          150.37,
+          75.23,
+          55.37,
+          -121.41,
+          -71.58
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            185.72,
+            109.01,
+            192.59,
+            167.99,
+            33.9
+          ],
+          [
+            180.01,
+            125.11,
+            101.87,
+            154.99,
+            2.38
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:20:a",
+      "summary": "네 벽을 번개처럼 돈 뒤 결정타",
+      "seed": 42000,
+      "attempts": 1,
+      "ok": true,
+      "damage": 67.3,
+      "shapes": [
+        "four-cushion",
+        "four-cushion",
+        "four-cushion",
+        "four-cushion",
+        "gold-cue"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          249.25,
+          52.31,
+          131.64,
+          157.25,
+          58.88
+        ],
+        [
+          127,
+          105.63,
+          207.92,
+          -91.31,
+          -121.73
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            262.25,
+            46.16,
+            177.72,
+            157.43,
+            -56.73
+          ],
+          [
+            189.2,
+            154.15,
+            181.17,
+            -115.37,
+            -90.14
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:20:b",
+      "summary": "열다섯 공의 브레이크 샷",
+      "seed": 42000,
+      "attempts": 1,
+      "ok": true,
+      "damage": 50.4,
+      "shapes": [
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break",
+        "break"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          262.25,
+          37.64,
+          191.07,
+          149.49,
+          -57.96
+        ],
+        [
+          173.1,
+          96.48,
+          160.09,
+          -136.92,
+          72.12
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            262.25,
+            46.16,
+            177.72,
+            157.43,
+            -56.73
+          ],
+          [
+            189.2,
+            154.15,
+            181.17,
+            -115.37,
+            -90.14
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:20:c",
+      "summary": "마지막 흰 공 하나가 전장을 관통",
+      "seed": 42000,
+      "attempts": 1,
+      "ok": true,
+      "damage": 60.5,
+      "shapes": [
+        "final-cue"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          247.25,
+          38.63,
+          174.96,
+          -161.27,
+          59.77
+        ],
+        [
+          163.02,
+          201.75,
+          183,
+          -33.47,
+          151.34
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            262.25,
+            46.16,
+            177.72,
+            157.43,
+            -56.73
+          ],
+          [
+            189.2,
+            154.15,
+            181.17,
+            -115.37,
+            -90.14
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:20:a",
+      "summary": "파츠 편대가 하늘에서 일제 강하",
+      "seed": 42100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 77.2,
+      "shapes": [
+        "airborne",
+        "airborne",
+        "airborne",
+        "airborne"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          160.95,
+          76.73,
+          174.37,
+          -279.75,
+          -119.67
+        ],
+        [
+          141.88,
+          17,
+          146.73,
+          0.03,
+          -148.55
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            167.49,
+            159.27,
+            195.91,
+            -36.55,
+            -146.29
+          ],
+          [
+            237.31,
+            121.49,
+            214.7,
+            154.64,
+            -10.53
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:20:b",
+      "summary": "모든 부품이 모여 거신의 일격",
+      "seed": 42100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 52.9,
+      "shapes": [
+        "assemble",
+        "assemble",
+        "assemble",
+        "colossus"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          210.47,
+          69.91,
+          60.87,
+          -2.27,
+          -57.66
+        ],
+        [
+          159.58,
+          84.37,
+          30.09,
+          240.03,
+          -201.71
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            167.49,
+            159.27,
+            195.91,
+            -36.55,
+            -146.29
+          ],
+          [
+            237.31,
+            121.49,
+            214.7,
+            154.64,
+            -10.53
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:20:c",
+      "summary": "장갑을 전부 날리며 대기권 돌파",
+      "seed": 42100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 68.9,
+      "shapes": [
+        "eject",
+        "eject",
+        "eject",
+        "eject",
+        "orbital-break"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          291.76,
+          25.88,
+          209.02,
+          230.54,
+          -198.58
+        ],
+        [
+          175.12,
+          205.98,
+          50.52,
+          -88.62,
+          -126.44
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            167.49,
+            159.27,
+            195.91,
+            -36.55,
+            -146.29
+          ],
+          [
+            237.31,
+            121.49,
+            214.7,
+            154.64,
+            -10.53
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:20:a",
+      "summary": "일곱 색이 부채처럼 하늘을 덮음",
+      "seed": 42200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 67,
+      "shapes": [
+        "spectrum",
+        "spectrum",
+        "spectrum",
+        "spectrum",
+        "spectrum",
+        "spectrum"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          169.71,
+          118.91,
+          192.97,
+          -125.15,
+          95.83
+        ],
+        [
+          124.41,
+          86.07,
+          140.93,
+          148.08,
+          43.24
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            258.56,
+            120.69,
+            200.79,
+            169.21,
+            32.15
+          ],
+          [
+            152.13,
+            112.34,
+            89.42,
+            -152.1,
+            -32.85
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:20:b",
+      "summary": "모든 색이 하나의 백색 별로 수렴",
+      "seed": 42200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 50.3,
+      "shapes": [
+        "converge",
+        "converge",
+        "converge",
+        "converge",
+        "white-star"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          227.25,
+          50.19,
+          33.53,
+          -171.27,
+          14.94
+        ],
+        [
+          140.15,
+          110.26,
+          150.31,
+          -70.91,
+          -137.63
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            258.56,
+            120.69,
+            200.79,
+            169.21,
+            32.15
+          ],
+          [
+            152.13,
+            112.34,
+            89.42,
+            -152.1,
+            -32.85
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:20:c",
+      "summary": "일곱 겹의 무지개 감옥",
+      "seed": 42200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 40.2,
+      "shapes": [
+        "chroma-cage",
+        "chroma-cage",
+        "chroma-cage",
+        "chroma-cage",
+        "chroma-cage",
+        "chroma-cage",
+        "chroma-cage"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          275.28,
+          115.31,
+          39.5,
+          -142.55,
+          95.52
+        ],
+        [
+          149.23,
+          57.35,
+          72.58,
+          11.4,
+          -154.51
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            258.56,
+            120.69,
+            200.79,
+            169.21,
+            32.15
+          ],
+          [
+            152.13,
+            112.34,
+            89.42,
+            -152.1,
+            -32.85
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:20:a",
+      "summary": "모든 궤도가 한 점으로 수렴",
+      "seed": 42300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 55.4,
+      "shapes": [
+        "singularity",
+        "implosion"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          248.26,
+          176.95,
+          27.49,
+          -39.04,
+          -166.71
+        ],
+        [
+          162.66,
+          19.31,
+          115.8,
+          -131.68,
+          78.19
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            247.25,
+            35.17,
+            18.86,
+            330.01,
+            109.65
+          ],
+          [
+            202.1,
+            173.46,
+            93.8,
+            -115.09,
+            205.39
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:20:b",
+      "summary": "공간 자체를 밀어내는 초신성",
+      "seed": 42300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 86,
+      "shapes": [
+        "supernova"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          306,
+          51.64,
+          46.61,
+          -138.21,
+          -102.37
+        ],
+        [
+          161,
+          209.69,
+          152.54,
+          155.55,
+          160.94
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            247.25,
+            35.17,
+            18.86,
+            330.01,
+            109.65
+          ],
+          [
+            202.1,
+            173.46,
+            93.8,
+            -115.09,
+            205.39
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:20:c",
+      "summary": "성단 전체가 나선으로 추락",
+      "seed": 42300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 75.6,
+      "shapes": [
+        "cluster-fall",
+        "cluster-fall",
+        "cluster-fall",
+        "cluster-fall",
+        "cluster-fall",
+        "cluster-fall"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          239.74,
+          21.88,
+          131.3,
+          -163.77,
+          -51.65
+        ],
+        [
+          142.5,
+          58.18,
+          40.81,
+          -153.28,
+          -48.89
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            247.25,
+            35.17,
+            18.86,
+            330.01,
+            109.65
+          ],
+          [
+            202.1,
+            173.46,
+            93.8,
+            -115.09,
+            205.39
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:20:a",
+      "summary": "기록된 모든 일격을 동시에 반환",
+      "seed": 42400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 52.1,
+      "shapes": [
+        "return-time"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          292.66,
+          174.81,
+          165.84,
+          -84.61,
+          -143.54
+        ],
+        [
+          197.18,
+          208.94,
+          40.38,
+          -119.52,
+          -81.19
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            256.09,
+            131.64,
+            206.12,
+            -172.54,
+            -7.28
+          ],
+          [
+            256.26,
+            89.09,
+            95.36,
+            -147.41,
+            4.01
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:20:b",
+      "summary": "열두 시각의 나를 한 번에 소환",
+      "seed": 42400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 18.4,
+      "shapes": [
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo",
+        "clock-echo"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          309.38,
+          130.34,
+          106.88,
+          -97.97,
+          -141.32
+        ],
+        [
+          277.52,
+          179.68,
+          113.64,
+          36.27,
+          150.68
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            256.09,
+            131.64,
+            206.12,
+            -172.54,
+            -7.28
+          ],
+          [
+            256.26,
+            89.09,
+            95.36,
+            -147.41,
+            4.01
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:20:c",
+      "summary": "열두 개의 길이 시간의 끝으로 회귀",
+      "seed": 42400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 58.8,
+      "shapes": [
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind",
+        "rewind"
+      ],
+      "casts": 1,
+      "warning": 42,
+      "state": [
+        [
+          252.15,
+          203.56,
+          207.98,
+          -40,
+          -148.06
+        ],
+        [
+          155.46,
+          68.79,
+          192.1,
+          19.51,
+          -132.81
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "casts": 0,
+        "state": [
+          [
+            256.09,
+            131.64,
+            206.12,
+            -172.54,
+            -7.28
+          ],
+          [
+            256.26,
+            89.09,
+            95.36,
+            -147.41,
+            4.01
+          ]
+        ]
+      }
+    }
+  ]
+}
