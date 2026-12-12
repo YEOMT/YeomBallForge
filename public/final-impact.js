@@ -1,6 +1,7 @@
 // Presentation only. The server frame, its winner and all replay data are immutable.
 import {battleVerdict} from './impact-hud.js';
-import {damageStyle} from './combat-feedback.js';
+import {classMaterial,damageStyle} from './combat-feedback.js';
+import {drawMaterialChip} from './impact-render.js';
 import {hasDuelResult, FINISH_MS as VICTORY_AT, VICTORY_MS as VICTORY_HOLD} from './end-presentation.js';
 export {VICTORY_AT, VICTORY_HOLD};
 
@@ -51,12 +52,12 @@ export function startFinish(frame,previous,now){
   const loser=frame.balls.find(b=>b.id!==frame.outcome.winnerId);
   if(!winner||!loser)return null;
   const shatter=frame.outcome.reason!=='decision_time'&&loser.hp===0;
-  const style=damageStyle({},loser);
+  const style=damageStyle({},loser),material=classMaterial(loser.classId);
   return {
-    id:frame.id,tick:frame.tick,start:now,verdict,winner,loser,shatter,style,
+    id:frame.id,tick:frame.tick,start:now,verdict,winner,loser,shatter,style,material,
     winnerParts:mounts(frame,previous,winner),loserParts:mounts(frame,previous,loser),
     fragments:shatter?fragmentPlan(frame,loser):[],
-    cues:[...(shatter?[[345,response[style.theme]||'crack']]:[]),
+    cues:[...(shatter?[[345,material?.cue??response[style.theme]??'crack']]:[]),
       [1350,'victory-low'],[1485,'victory-mid'],[1620,'victory-high']],nextCue:0
   };
 }
@@ -80,19 +81,27 @@ function circle(c,r,fill,stroke,width=1){
   if(fill){c.fillStyle=fill;c.fill();}
   if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}
 }
-function cracks(c,r,progress){
-  c.save();c.scale(r*progress,r*progress);c.lineJoin='round';c.beginPath();
-  for(let i=0;i<7;i++){
-    c.moveTo(0,0);c.lineTo(.22,-.09);c.lineTo(.47,.11);c.lineTo(.72,-.05);c.lineTo(1,.02);
-    if(i%2===0){c.moveTo(.47,.11);c.lineTo(.53,.23);c.lineTo(.82,.31);}
-    c.rotate(TAU/7);
+// An edge is traced outwards on one shard, then in reverse on its neighbour.
+// The same path appears in the pre-split crack frame, with no missing wedges.
+function seam(c,r,index,n,reverse=false){
+  const i=index%n,a=i*TAU/n,bend=r*(i%2?-.065:.072);
+  c.rotate(a);
+  if(reverse){
+    c.lineTo(.78*r,bend);c.lineTo(.53*r,-bend);c.lineTo(.33*r,bend*.55);c.lineTo(0,0);
+  }else{
+    c.lineTo(.33*r,bend*.55);c.lineTo(.53*r,-bend);c.lineTo(.78*r,bend);c.lineTo(r,0);
   }
-  c.strokeStyle='#17273e';c.lineWidth=.116;c.stroke();
-  c.strokeStyle='#fff6d4';c.lineWidth=.055;c.stroke();c.restore();
+  c.rotate(-a);
+}
+function cracks(c,r,progress,count){
+  c.save();c.scale(r*progress,r*progress);c.lineJoin='round';c.beginPath();
+  for(let i=0;i<count;i++){c.moveTo(0,0);seam(c,1,i,count);}
+  c.strokeStyle='#17273e';c.lineWidth=.082;c.stroke();
+  c.strokeStyle='#fff6d4';c.lineWidth=.038;c.stroke();c.restore();
 }
 
 function drawLoser(c,fin,time,options,render){
-  const {loser:b,shatter,style,fragments,loserParts}=fin;
+  const {loser:b,shatter,style,material,fragments,loserParts}=fin;
   const {age}=time;
   if(age>=1100)return;
   c.save();c.translate(b.x,b.y);
@@ -106,10 +115,10 @@ function drawLoser(c,fin,time,options,render){
     c.restore();return;
   }
   // Freeze, split, then travel. All distances below are relative to the victim.
-  const growth=smooth((age-120)/225);
+  const growth=smooth((age-120)/225),count=options.low?6:11;
   if(age<345){
     render.ball(b);
-    if(growth>0)cracks(c,r,growth);
+    if(growth>0)cracks(c,r,growth,count);
   }
   const dt=unit((age-345)/755);
   if(dt<.72){
@@ -125,8 +134,7 @@ function drawLoser(c,fin,time,options,render){
   }
   if(age>=345){
     // Real sprite fragments, each one cut from a sector of the defeated ball.
-    const count=options.low?6:11;
-    const sink=style.theme==='space';
+    const sink=material?.chip==='orbit'||style.theme==='space';
     for(let i=0;i<count&&dt<.71;i++){
       const p=fragments[i],a=i*TAU/count,dir=a+Math.PI/count,u=unit(dt/.71);
       const travel=(sink?-1:1)*r*ease(u)*(.53+p.size*6);
@@ -135,21 +143,23 @@ function drawLoser(c,fin,time,options,render){
       c.save();
       c.translate(Math.cos(dir)*travel+r*p.x*u*.4,Math.sin(dir)*travel+r*(p.y*u*.49+u*u*.89));
       c.rotate(p.spin*u*.63);c.scale(size,size);
-      c.beginPath();c.moveTo(0,0);c.arc(0,0,r*1.11,a,a+TAU/count);c.closePath();
+      c.beginPath();c.moveTo(0,0);seam(c,r,i,count);
+      c.arc(0,0,r,a,a+TAU/count);seam(c,r,i+1,count,true);c.closePath();
       c.clip();render.orb(b);c.restore();
     }
     // Distinct material tails: leaf flakes, embers, crystal slivers and grit.
-    const ink=style.color,particles=options.low?20:fragments.length;
+    const ink=material?.ink??style.color,particles=options.low?20:fragments.length;
     for(let i=0;i<particles;i++){
       const p=fragments[i],u=unit((dt-p.delay)/(1-p.delay));
       if(!u)continue;
       const s=r*p.size*(1-u*u);
-      const flame=style.theme==='fire',leaf=style.theme==='nature';
+      const flame=material?.chip==='ember'||style.theme==='fire',leaf=style.theme==='nature';
       const reach=sink?1.35*(1-u):.22+ease(u);
       const dx=r*p.x*reach,dy=r*(p.y*reach+(flame?-1.5:1.3)*u*u);
       c.save();c.translate(dx,dy);c.rotate(p.angle+p.spin*u);c.globalAlpha=1-smooth((u-.42)/.58);
-      c.fillStyle=i%4===0?'#253750':i%4===1?ink:style.accent;
-      if(options.low||i>24)c.fillRect(-s*.5,-s*.5,s,s);
+      c.fillStyle=i%4===0?'#253750':i%4===1?ink:(material?.accent??style.accent);
+      if(material&&i<(options.low?4:18))drawMaterialChip(c,material,i,s);
+      else if(options.low||i>24)c.fillRect(-s*.5,-s*.5,s,s);
       else{
         c.beginPath();c.moveTo(-s*1.7,0);
         if(leaf){c.quadraticCurveTo(0,-2*s,2*s,0);c.quadraticCurveTo(0,2*s,-1.7*s,0);}
@@ -168,15 +178,23 @@ export function drawFinishWorld(c,frame,fin,time,options,render){
   const t=Math.max(0,age-VICTORY_AT)*.001;
   const float=options.reduced?0:Math.sin(t*3.4)*frame.height*.009;
   const x=mix(b.x,frame.width*.5,move),y=mix(b.y,frame.height*.61+float,move);
-  const zoom=mix(1,Math.min(1.52,frame.height*.112/b.r),move);
-  const r=b.r*zoom,accent=damageStyle({},b).accent;
+  const zoom=mix(1,Math.min(1.65,frame.height*.12/b.r),move);
+  const r=b.r*zoom,accent=classMaterial(b.classId)?.accent??damageStyle({},b).accent;
   c.save();c.translate(x,y);
   if(move>0){
     c.save();c.globalAlpha=move;
-    circle(c,r*1.66,accent+'16',accent,.55);
-    circle(c,r*1.83,null,accent+'98',.37);
+    // Backlight only. The winner's artwork is composited afterwards at
+    // full contrast, without additive light over the eyes or centre emblem.
+    circle(c,r*1.66,accent+'13',accent,.55);
+    circle(c,r*1.32,accent+'19');
+    circle(c,r*1.83,null,accent+'88',.37);
     c.save();c.translate(0,r*1.49);c.scale(1,.17);circle(c,r*.88,'#13264025');c.restore();
     if(!options.low&&!options.reduced){
+      for(let i=0;i<3;i++){
+        const a=i*TAU/3+t*.44;
+        c.beginPath();c.arc(0,0,r*1.66,a,a+.54);
+        c.lineWidth=1.28;c.strokeStyle=i===0?'#eba429':accent;c.stroke();
+      }
       for(let i=0;i<13;i++){
         const a=TAU*i/13+t*.10,p=.55+Math.sin(i*2.5+t*4)*.41;
         c.save();c.translate(Math.cos(a)*r*2.08,Math.sin(a)*r*1.69);

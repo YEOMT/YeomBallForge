@@ -134,7 +134,9 @@ export function results(s) {
     const leaders = list.filter(p => p.rank === 1);
     const winners = leaders.map(p => p.name || who(room,p.id)).join(", ");
     const reason = leaders[0]?.reason;
-    return '<section class="sf-panel sf-results"><h3>' + label + '</h3><p class="sf-champion">✦ ' + esc(winners) + '</p>' + (reason ? '<p class="sf-verdict">' + esc(reason) + '</p>' : '') + '<div class="sf-table-wrap"><table><caption class="sf-sr">' + label +
+    const champion=leaders.length===1&&room.players?.find(p=>p.id===leaders[0].id);
+    const trophy=champion?.ballId||champion?.classId?portrait(ballOf(champion),'ball-portrait-small result-icon'):'✦ ';
+    return '<section class="sf-panel sf-results"><h3>' + label + '</h3><p class="sf-champion">' + trophy + esc(winners) + '</p>' + (reason ? '<p class="sf-verdict">' + esc(reason) + '</p>' : '') + '<div class="sf-table-wrap"><table><caption class="sf-sr">' + label +
       ' 순위표</caption><thead><tr><th>순위</th><th>참가자</th><th>유효 피해</th><th>처치</th>' + (kind === 'rumble' ? '<th>탈락 기록</th>' : '') + '</tr></thead><tbody>' +
       list.map(p => '<tr' + (p.id === me.id ? ' class="sf-own"' : '') + '><td>' + p.rank + '위</td><td>' + esc(p.name || who(room,p.id)) +
         (p.id === me.id ? ' · 나' : '') + '</td><td>' + Math.round(p.damage || 0) + '</td><td>' + (p.kills || 0) + '</td>' + (kind === 'rumble' ? '<td>' + esc(eliminationText(p,room)) + '</td>' : '') + '</tr>').join('') + '</tbody></table></div></section>';

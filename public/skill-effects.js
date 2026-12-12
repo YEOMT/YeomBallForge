@@ -36,7 +36,7 @@ function filled(c,points,fill,border){
   if(border){c.strokeStyle=border;c.lineWidth=.75;c.stroke();}
 }
 
-function flight(c,o,family,color,{tier,low,reduced,from}) {
+function flight(c,o,family,color,{tier,low,reduced,from,painted}) {
   const r=o.r, maxTail=r*(1+tier*.55);
   // Interpolate only between two supplied samples of this projectile. Heading
   // sets its nose, but never supplies missing trajectory or attack distance.
@@ -50,6 +50,7 @@ function flight(c,o,family,color,{tier,low,reduced,from}) {
       c.restore();
     }
   }
+  if(painted)return; // Keep the measured taper, leave the part artwork unobscured.
   c.translate(o.x,o.y);c.rotate(o.angle||0);
   // The base renderer keeps the collision boundary and its icon. Interior
   // marks encode projectile shape, including in reduced-motion mode.
@@ -159,9 +160,10 @@ export function drawSkillTelegraph(c,o,owner,options={}) {
     c.restore();return true;
   }
   if(family&&!o.warning&&!Number.isFinite(o.x2)&&!Number.isFinite(o.halfAngle)){
-    c.save();flight(c,o,family,color,{tier,low,reduced,from:options.from});c.restore();return true;
+    c.save();flight(c,o,family,color,{tier,low,reduced,from:options.from,painted:options.painted});c.restore();return true;
   }
   if(field&&!Number.isFinite(o.halfAngle)&&!Number.isFinite(o.innerR)&&!Number.isFinite(o.x2)){
+    if(field==='sprout'&&options.painted)return false;
     c.save();inscribeField(c,o,field,color,tier,low,phase);c.restore();return true;
   }
   return false;
@@ -169,15 +171,17 @@ export function drawSkillTelegraph(c,o,owner,options={}) {
 
 const beamKinds=new Set(['beam','thermal','snipe']);
 const windups=new Set(['charge','beamcharge','punchcharge','snipercharge']);
-export function drawSkillSignature(c,e,age,{color='#426c84',low=false,reduced=false}={}) {
+export function drawSkillSignature(c,e,age,{color='#426c84',low=false,reduced=false,painted:hasPart=false}={}) {
   if(!e||!validPoint(e)||!Number.isFinite(age)||age<0||age>=260||e.domainId||e.type?.startsWith('domain-'))return false;
-  const beam=e.type==='skill'&&beamKinds.has(e.kind)&&Number.isFinite(e.endX)&&Number.isFinite(e.endY)&&e.r>0;
-  const arc=e.type==='hit'&&e.damage>0&&e.kind==='arc'&&Number.isFinite(e.fromX)&&Number.isFinite(e.fromY);
+  const beam=e.type==='skill'&&beamKinds.has(e.kind)&&Number.isFinite(e.endX)&&Number.isFinite(e.endY)&&e.r>0&&age<120;
+  const arc=e.type==='hit'&&e.damage>0&&e.kind==='arc'&&Number.isFinite(e.fromX)&&Number.isFinite(e.fromY)&&age<150;
   const block=e.type==='block'&&e.blocked>0;
+  const reflect=e.type==='hit'&&e.damage>0&&e.reflected===true&&age<145&&
+    Number.isFinite(e.nx)&&Number.isFinite(e.ny)&&Math.hypot(e.nx,e.ny)>.01;
   const finisher=e.type==='hit'&&e.damage>0&&(finishers.has(e.kind)||e.wallFullyCharged);
   const windup=e.type==='skill'&&windups.has(e.kind)&&Number.isFinite(e.angle)&&age<135;
-  if(!beam&&!arc&&!block&&!finisher&&!windup)return false;
-  const tier=tierOf(e.presentationTier), fade=1-age/260;
+  if(!beam&&!arc&&!block&&!finisher&&!windup&&!reflect)return false;
+  const tier=tierOf(e.presentationTier), fade=1-age/(windup?135:beam?120:arc?150:reflect?145:260);
   const accent=tier===4?gold:light;
   let painted=false;
   c.save();c.globalAlpha*=fade;
@@ -187,11 +191,16 @@ export function drawSkillSignature(c,e,age,{color='#426c84',low=false,reduced=fa
     c.translate(e.x,e.y);c.rotate(e.angle);
     const size=3.6+tier*.6,offset=reduced?1:2.8*(1-age/135);
     for(const side of [-1,1])stroke(c,[-size*1.4,side*(size+offset),-size*.55,side*(size*.38+offset),0,side*(size*.38+offset)],color,1.25+tier*.1);
-    if(tier>=1)filled(c,[-size*.65,0,-size*.25,-size*.25,size*.32,0,-size*.25,size*.25],accent);
+    if(!hasPart&&tier>=1)filled(c,[-size*.65,0,-size*.25,-size*.25,size*.32,0,-size*.25,size*.25],accent);
     if(tier>=3&&!low)stroke(c,[-size*1.85,-size*.45,-size*1.2,0,-size*1.85,size*.45],color,.8);
     painted=true;
   }else if(beam){
     painted=markLane(c,e.x,e.y,e.endX,e.endY,e.r,tier,accent,low,reduced?0:1-fade);
+    if(painted&&!reduced&&!low){
+      // A narrow core with butt caps. No rays beyond the recorded segment.
+      c.lineCap='butt';
+      stroke(c,[e.x,e.y,e.endX,e.endY],light,Math.min(e.r*.62,1.2+tier*.2)*fade);
+    }
   }else if(arc){
     // Draw the discharge only between these two recorded contact points.
     const dx=e.x-e.fromX,dy=e.y-e.fromY,l=Math.hypot(dx,dy);
@@ -200,12 +209,23 @@ export function drawSkillSignature(c,e,age,{color='#426c84',low=false,reduced=fa
       const n=low?2:2+tier,amplitude=Math.min(2.3,l*.035);
       const points=[0,0];for(let i=1;i<=n;i++)points.push(l*i/(n+1),(i%2?1:-1)*amplitude);points.push(l,0);
       stroke(c,points,color,1.7);stroke(c,points,accent,.7);painted=true;
+      if(!low&&!reduced&&l>=16){
+        const x=points[2],y=points[3],d=Math.min(l*.12,6);
+        stroke(c,[x,y,x+d*.48,y+amplitude,x+d,y+amplitude*.68,x+d*1.4,y+amplitude*1.7],color,.85);
+      }
     }
   }else if(block){
     c.translate(e.x,e.y);
     const s=2.4+tier*.5;
     filled(c,[-s,-s*.7,0,-s,s,-s*.7,s*.8,s*.2,0,s,-s*.8,s*.2],color,light);
     if(tier>=2)stroke(c,[-s*.5,-s*.1,-s*.1,s*.25,s*.5,-s*.4],accent,1);
+    if(!low&&!reduced)ring(c,0,0,s*(1.3+.48*(1-fade)),-2.38,-.76,'#56e5dc',1.3*fade);
+    painted=true;
+  }else if(reflect){
+    c.translate(e.x,e.y);c.rotate(Math.atan2(e.ny,e.nx));
+    const s=3+tier*.35,dx=reduced?0:(1-fade)*5;
+    stroke(c,[dx-s,-s,dx,0,dx-s,s],'#0a6d82',2);
+    if(!low)stroke(c,[dx,-s,dx+s,0,dx,s],'#62edd8',1.4);
     painted=true;
   }else if(finisher){
     c.translate(e.x,e.y);c.rotate(Math.atan2(e.ny||0,e.nx??1));

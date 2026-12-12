@@ -1,3 +1,4 @@
+import {resolveBallVisual} from './visual-assets.js';
 import {publicLevel} from './packages/content/economy.js';
 import { CLASSES, ELEMENTS, COMBAT } from './packages/content/classes.js';
 import { getBall, PATHS, tierOf } from './packages/content/balls.js';
@@ -8,10 +9,15 @@ export const htmlEsc = value => String(value ?? '').replace(/[&<>"']/g, x => ({'
 export const tierLabel = build => 'Lv.' + publicLevel(Number(build?.level) || 0);
 export const ballOf = build => getBall(build?.ballId) || { ...(CLASSES[build?.classId] || CLASSES.basic), classId:build?.classId || 'basic', tier:tierOf(build?.level || 0) };
 export const pathLabel = path => PATHS[path]?.name || '공용';
-export const portraitUrl = ball => new URL('./assets/balls/' + (ball?.portraitKey || ball?.classId || 'basic') + '.svg', import.meta.url).href;
+export function portraitUrl(ball,large=false){
+  const v=resolveBallVisual(ball);
+  return (large?v.cardUrl:v.iconUrl)||v.fallbackPortraitUrl;
+}
 
 export function portrait(ball, className = '') {
-  return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || '#a3b7ce') + '"><img src="' + htmlEsc(portraitUrl(ball)) + '" alt="" loading="lazy"></span>';
+  const v=resolveBallVisual(ball),large=className.includes('hero')||className.includes('art-card');
+  const backup=v.visualId?' data-ball-fallback="'+v.classId+'"':'';
+  return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(portraitUrl(ball,large)) + '" alt="" decoding="async" loading="lazy"></span>';
 }
 
 export function ballStats(ball, level = 20 - (ball?.tier || 20)) {

@@ -7,9 +7,14 @@ import {sourceFingerprint} from './source-fingerprint.mjs';
 
 const phase=process.env.LEVEL_PHASE||'after';
 const only=process.env.LEVEL_CHECK||null;
+// Keep the historical suite reproducible. v2.6 changed combat timing, so its
+// comparison uses the actual main tree and one extra natural finisher match.
+const v26=process.env.LEVEL_V26==='1';
+const baseDir=process.env.LEVEL_BASELINE_ROOT||(v26?'artifacts/v27-base':'artifacts/level-milestone-baseline');
+const reports=v26?'artifacts/v27-level':'docs/evidence-level-milestones';
 assert.ok(['before','after'].includes(phase));
-const root=path.resolve(phase==='before'?(process.env.LEVEL_BASELINE_ROOT||'artifacts/level-milestone-baseline'):'.');
-const out=path.resolve(process.env.LEVEL_OUT||`docs/evidence-level-milestones/${phase}`);
+const root=path.resolve(phase==='before'?baseDir:'.');
+const out=path.resolve(process.env.LEVEL_OUT||path.join(reports,phase));
 const load=p=>import(pathToFileURL(path.join(root,p)).href),hash=v=>createHash('sha256').update(typeof v==='string'?v:JSON.stringify(v)).digest('hex');
 const [{createGameServer},{createArena,stepArena,arenaSnapshot},{BALL_CATALOG},{compatibleTraits},{chromium}]=await Promise.all([
   load('apps/server/index.js'),load('packages/sim/arena.js'),load('packages/content/balls.js'),load('packages/content/traits.js'),
@@ -17,11 +22,13 @@ const [{createGameServer},{createArena,stepArena,arenaSnapshot},{BALL_CATALOG},{
 ]);
 const definitions=[['cannon',4,'ring',4],['thorn',5,'tide',5],['crystal',10,'idol',10],['mace',15,'blade',15],['mace',20,'blade',20],['beam',15,'tide',15],['cannon',4,'blade',20],['thread_puppet',20,'titan',20]];
 await fs.mkdir(out,{recursive:true});
-const report={phase,baselineCommit:'996a6cdcb1750e3cd563b6192e35be06b5d3998a',generatedAt:new Date().toISOString(),node:process.version,source:await sourceFingerprint(root),scope:'Natural legal catalog builds with fixed seeds; recorded authoritative snapshots rendered locally. A separately labeled contact-recipe atlas changes presentation tier only and is not a legal low-level mace match. CPU/RAF observations are headless-host measurements, not physical-device FPS.',matches:[],checks:[],images:[],performance:[],errors:[],notRun:['Physical mobile GPU/FPS/touch','Human audio and visual comfort','Public/AWS deployment','Natural classroom UI session']};
+const report={phase,baselineCommit:v26?'0fd08668fa01ae0c4a8340c85a3b08ac4be4d8cd':'996a6cdcb1750e3cd563b6192e35be06b5d3998a',generatedAt:new Date().toISOString(),node:process.version,source:await sourceFingerprint(root),scope:'Natural legal catalog builds with fixed seeds; recorded authoritative snapshots rendered locally. A separately labeled contact-recipe atlas changes presentation tier only and is not a legal low-level mace match. CPU/RAF observations are headless-host measurements, not physical-device FPS.',matches:[],checks:[],images:[],performance:[],errors:[],notRun:['Physical mobile GPU/FPS/touch','Human audio and visual comfort','Public/AWS deployment','Natural classroom UI session']};
+if(v26)definitions.push(['thread_puppet',20,'titan',20]);
 const scenes=[];
 for(const [index,def] of definitions.entries()){
   const builds=[def.slice(0,2),def.slice(2)].map(([classId,level],i)=>{const f=BALL_CATALOG.find(b=>b.classId===classId&&b.level===level-1);assert.ok(f,'Illegal build '+classId+level);return {id:'p'+i,name:f.name,ballId:f.id,classId,level:f.level,path:f.path,element:f.element,traitId:compatibleTraits(classId)[0]?.id??null};});
-  const arena=createArena(builds,{id:'levels-'+index,seed:261210+index,limitTicks:2400,outcomePolicy:'ranking'});
+  const seed=index===8?261219:261210+index;
+  const arena=createArena(builds,{id:'levels-'+index,seed,limitTicks:2400,outcomePolicy:'ranking'});
   const snapshots=[arenaSnapshot(arena)],events=[],shots={};let previous=snapshots[0],largest=0;
   while(!arena.done){
     const seq=arena.seq;stepArena(arena);const current=arenaSnapshot(arena),fresh=arena.events.filter(e=>e.seq>seq);events.push(...fresh);
@@ -32,7 +39,7 @@ for(const [index,def] of definitions.entries()){
     if(arena.tick%6===0||arena.done)snapshots.push(current);previous=current;
   }
   assert.ok(shots.hit,'No natural source skill hit '+def);
-  const stats={definition:def,seed:261210+index,builds,finalTick:arena.tick,final:previous.balls.map(b=>({id:b.id,hp:b.hp,alive:b.alive})),outcome:previous.outcome,snapshotCount:snapshots.length,snapshotHash:hash(snapshots),eventHash:hash(events),events:events.length,domainStarts:events.filter(e=>e.type==='domain-start').length,finisherWarnings:events.filter(e=>e.type==='domain-finisher-warning').length,finisherResolves:events.filter(e=>e.type==='domain-finisher-resolve').length,shots:Object.fromEntries(Object.entries(shots).map(([name,s])=>[name,{tick:s.current.tick,event:s.event}]))};
+  const stats={definition:def,seed,builds,finalTick:arena.tick,final:previous.balls.map(b=>({id:b.id,hp:b.hp,alive:b.alive})),outcome:previous.outcome,snapshotCount:snapshots.length,snapshotHash:hash(snapshots),eventHash:hash(events),events:events.length,domainStarts:events.filter(e=>e.type==='domain-start').length,finisherWarnings:events.filter(e=>e.type==='domain-finisher-warning').length,finisherResolves:events.filter(e=>e.type==='domain-finisher-resolve').length,shots:Object.fromEntries(Object.entries(shots).map(([name,s])=>[name,{tick:s.current.tick,event:s.event}]))};
   report.matches.push(stats);scenes.push({shots,snapshots,stats});
 }
 let browser,app;
@@ -65,10 +72,12 @@ try{
     if(phase==='after')assert.deepEqual(rows.slice(0,5).map(r=>r.tier),[0,1,2,3,4]);return rows;
   });
   if(phase==='after'){
-    await check('unchanged-natural-outcomes-and-authority',async()=>{const before=JSON.parse(await fs.readFile('docs/evidence-level-milestones/before/report.json','utf8'));assert.equal(before.matches.length,report.matches.length);for(const [i,m] of report.matches.entries()){assert.equal(m.snapshotHash,before.matches[i].snapshotHash,'Changed authoritative snapshots '+m.definition);assert.equal(m.eventHash,before.matches[i].eventHash,'Changed authoritative events '+m.definition);}return {matches:report.matches.length,snapshotHashesUnchanged:true,eventHashesUnchanged:true};});
+    await check('unchanged-natural-outcomes-and-authority',async()=>{const before=JSON.parse(await fs.readFile(path.join(reports,'before/report.json'),'utf8'));
+      if(v26)assert.equal(before.source.sha256,(await sourceFingerprint(path.resolve(baseDir))).sha256);
+      assert.equal(before.matches.length,report.matches.length);for(const [i,m] of report.matches.entries()){assert.equal(m.snapshotHash,before.matches[i].snapshotHash,'Changed authoritative snapshots '+m.definition);assert.equal(m.eventHash,before.matches[i].eventHash,'Changed authoritative events '+m.definition);}return {matches:report.matches.length,snapshotHashesUnchanged:true,eventHashesUnchanged:true};});
     await check('beam-guard-domain-finisher-natural-atlas',async()=>{
-      assert.ok(scenes[2].shots.guard);assert.ok(scenes[4].shots.domain);assert.ok(scenes[7].shots.finisher);
-      return atlas([{label:'Beam · Lv.15 actual hit',shot:scenes[5].shots.hit},{label:'Guard · Lv.10 actual block',shot:scenes[2].shots.guard},{label:'Domain · Lv.20 natural activation',shot:scenes[4].shots.domain},{label:'Finisher · Lv.20 natural warning (resolve not observed)',shot:scenes[7].shots.finisher}],'natural-special-families.png',{columns:2,width:1280});
+      assert.ok(scenes[2].shots.guard);assert.ok(scenes[4].shots.domain);assert.ok(scenes.at(-1).shots.finisher);
+      return atlas([{label:'Beam · Lv.15 actual hit',shot:scenes[5].shots.hit},{label:'Guard · Lv.10 actual block',shot:scenes[2].shots.guard},{label:'Domain · Lv.20 natural activation',shot:scenes[4].shots.domain},{label:'Finisher · Lv.20 natural warning',shot:scenes.at(-1).shots.finisher}],'natural-special-families.png',{columns:2,width:1280});
     });
     await check('source-level-not-target-and-legacy-payload',async()=>{
       const page=await pageFor({width:1280,height:720}),scene=scenes[6];

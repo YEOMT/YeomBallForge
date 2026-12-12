@@ -1,0 +1,60 @@
+{
+  "baseline": "0fd08668fa01ae0c4a8340c85a3b08ac4be4d8cd",
+  "sameRankingAndRewards": true,
+  "ranking": {
+    "seed": 27027,
+    "before": [
+      {
+        "id": "p0",
+        "name": "하늘",
+        "rating": 1000,
+        "delta": 0,
+        "initialRank": 1,
+        "connected": false,
+        "rank": 1
+      },
+      {
+        "id": "p1",
+        "name": "유진",
+        "rating": 1000,
+        "delta": 0,
+        "initialRank": 2,
+        "connected": false,
+        "rank": 2
+      }
+    ],
+    "after": [
+      {
+        "id": "p0",
+        "name": "하늘",
+        "rating": 1016,
+        "delta": 16,
+        "initialRank": 1,
+        "connected": false,
+        "rank": 1
+      },
+      {
+        "id": "p1",
+        "name": "유진",
+        "rating": 984,
+        "delta": -16,
+        "initialRank": 2,
+        "connected": false,
+        "rank": 2
+      }
+    ],
+    "reasonCode": "decision_time",
+    "winnerId": "p0",
+    "durationTicks": 2400,
+    "tickets": [
+      12,
+      10
+    ]
+  },
+  "sameBuildsFramesEventsAndOutcomes": true,
+  "matches": 17,
+  "snapshots": 4867,
+  "events": 2968,
+  "before": "58c802fa3fa9374f509a6c9859c907bc1a077710103b16afa82af817cda97266",
+  "after": "58c802fa3fa9374f509a6c9859c907bc1a077710103b16afa82af817cda97266"
+}

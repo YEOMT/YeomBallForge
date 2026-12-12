@@ -1,0 +1,1561 @@
+{
+  "phase": "before",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 204,
+    "sha256": "dcd64851630d57494b8a05bb773ac3a6ebe29c1796d31b2ef12668e67f84f398"
+  },
+  "node": "v24.24.0",
+  "errors": [],
+  "matches": [
+    {
+      "seed": 2700,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "fire-5-crimson",
+          "classId": "crimson",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "blade-5-blade",
+          "classId": "blade",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 304,
+      "eventCount": 232,
+      "frameHash": "bc351210147dfece3715ead78ae042ff12b9cd683a2544cbec47dc9b0763aaf0",
+      "eventHash": "6927c2121c74525fb54c2c50e827e07f1eff11cf30b34485c25c08a4622c5506",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1816,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        35.1,
+        0
+      ]
+    },
+    {
+      "seed": 2701,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "water-5-frost",
+          "classId": "frost",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "frost_fracture"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "space-5-portal",
+          "classId": "portal",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 278,
+      "eventCount": 159,
+      "frameHash": "08d9633e97212cf501406e0030c7de83b4494af0cf6abb8b81f989b5584ea146",
+      "eventHash": "57da072b30e514b173d2006dfab60b6ca6d7ef0ede6733a7983f70144e93daf8",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1660,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        80,
+        0
+      ]
+    },
+    {
+      "seed": 2702,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "lightning-5-bolt",
+          "classId": "bolt",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "summon-5-summoner",
+          "classId": "summoner",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        }
+      ],
+      "frameCount": 270,
+      "eventCount": 211,
+      "frameHash": "16beb1bc199cba2fe32d0c8f954babe874e7fdd9eca15ebfc0f1d901bb0a261c",
+      "eventHash": "1a33aff1f3d11ab4d7d830811e176269eddf5d1b0bad76d48801fa7ebc9a49d2",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1611,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        6.4,
+        0
+      ]
+    },
+    {
+      "seed": 2703,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "earth-5-mace",
+          "classId": "mace",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "earth-5-crystal",
+          "classId": "crystal",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "guard_riposte"
+        }
+      ],
+      "frameCount": 321,
+      "eventCount": 149,
+      "frameHash": "2d09ba084ac3c54b7444e6f65926bc9284b1307a7dacfa9434b6b22d5300e951",
+      "eventHash": "daa04dca0b9a566128382499efbd0796532354ce8f00116492aa8d9a956059a2",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1918,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        41.6,
+        0
+      ]
+    },
+    {
+      "seed": 2704,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "nature-5-seed",
+          "classId": "seed",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "common-5-beam",
+          "classId": "beam",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        }
+      ],
+      "frameCount": 316,
+      "eventCount": 183,
+      "frameHash": "37ab6bca9dba3afbeb04ccad54bf6fcf01b4c1ee2b704919b2392fd10c90de50",
+      "eventHash": "852b4368a532ea08b2947f0a97965a5b2d754c8a526432ef6b6e13f25eecbf9d",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 1885,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        59.8
+      ]
+    },
+    {
+      "seed": 2705,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "blade-5-blade",
+          "classId": "blade",
+          "level": 15,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "common-5-cue_master",
+          "classId": "cue_master",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "reinforced_parts"
+        }
+      ],
+      "frameCount": 212,
+      "eventCount": 120,
+      "frameHash": "f61e0e3ad2c45455d1e3419bc810ef6fbf926ede39ed06d26e649a076707d33e",
+      "eventHash": "f744fc33956b0db80bfc4875b0bec4c6601f8397e74ee6045fb3a035a036e1de",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 1263,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        140.6
+      ]
+    },
+    {
+      "seed": 2706,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "space-5-portal",
+          "classId": "portal",
+          "level": 15,
+          "path": "space",
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "earth-5-scrap_mech",
+          "classId": "scrap_mech",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        }
+      ],
+      "frameCount": 199,
+      "eventCount": 110,
+      "frameHash": "81664caa8be47ca66310e668f88fd6ee8637322f20c12ce8d39342a8754c0129",
+      "eventHash": "e354bc9b2604c618498e420c81999036af160422a8e16a10d392319dda148b53",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 1183,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        60.6
+      ]
+    },
+    {
+      "seed": 2707,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "summon-5-summoner",
+          "classId": "summoner",
+          "level": 15,
+          "path": "summon",
+          "element": "neutral",
+          "traitId": "squad_focus"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "hidden-5-prism",
+          "classId": "prism",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 309,
+      "eventCount": 264,
+      "frameHash": "f031aa81e1020229adcbf6bf66222d212b4d7d70a789149aade5300f1cf2f924",
+      "eventHash": "bc294be00de959dee60c11dc03ec6fdf417f2813de458b3946103085edfc46ed",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 1848,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        60.2
+      ]
+    },
+    {
+      "seed": 2708,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "earth-5-crystal",
+          "classId": "crystal",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "hidden-5-gravity",
+          "classId": "gravity",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 376,
+      "eventCount": 222,
+      "frameHash": "c723f95c25bc2a7984f769b7304be4b8b8718d0c757ad05c726a18e117e4ce36",
+      "eventHash": "78ffd41df7350cf5234ce000d4db2e69599b895c0ea1e7624844b7d23d2bba4f",
+      "outcomeHash": "ddda488c6e1c77d2e111ba87a03356eab1940a0b7aee917f1ef54ff691f54c69",
+      "tick": 2246,
+      "winnerId": "p0",
+      "reason": "decision_double_ko",
+      "finalHp": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2709,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "common-5-beam",
+          "classId": "beam",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "pulse_focus"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "hidden-5-hourglass",
+          "classId": "hourglass",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        }
+      ],
+      "frameCount": 327,
+      "eventCount": 206,
+      "frameHash": "9a6b45455354201a7dbbde9259cbbe02df1daa745f197a0c843df91d4104e80f",
+      "eventHash": "528574207571c114ede3a3fd67b1a25fa88b718cb6645aaed5ed9c1d9639a8ea",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1955,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        35.2,
+        0
+      ]
+    },
+    {
+      "seed": 2710,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "common-5-cue_master",
+          "classId": "cue_master",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "reinforced_parts"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "fire-5-crimson",
+          "classId": "crimson",
+          "level": 15,
+          "path": "fire",
+          "element": "fire",
+          "traitId": "residual_heat"
+        }
+      ],
+      "frameCount": 325,
+      "eventCount": 184,
+      "frameHash": "b9b8fa853118c1bfcbd43931b62de99d54c259a819be12ed7fb41276fc27cf41",
+      "eventHash": "135f512f84c9d07ddfa85197299df46bd06bf100a7fb66dc2696f295373319e9",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1944,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        30.4,
+        0
+      ]
+    },
+    {
+      "seed": 2711,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "earth-5-scrap_mech",
+          "classId": "scrap_mech",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "water-5-frost",
+          "classId": "frost",
+          "level": 15,
+          "path": "water",
+          "element": "water",
+          "traitId": "frost_fracture"
+        }
+      ],
+      "frameCount": 326,
+      "eventCount": 139,
+      "frameHash": "bd24a5015b562ff4b5de4a97193fd5be04a6fe8b32faa9a8a1765ec18aee3a63",
+      "eventHash": "75a8b58ce3496027567a1a3707a1d848170dab549f44981908b3c8a9e575d33c",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 1945,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        16.3,
+        0
+      ]
+    },
+    {
+      "seed": 2712,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "hidden-5-prism",
+          "classId": "prism",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "lightning-5-bolt",
+          "classId": "bolt",
+          "level": 15,
+          "path": "lightning",
+          "element": "lightning",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 181,
+      "eventCount": 142,
+      "frameHash": "20f196adb7f081d56c0eece1709016db0d0e1bec865b8a4e9a0dd39933a63486",
+      "eventHash": "6a8e2dfa395bcaf9c0b7263ad6980b7e431ca857fc5af9cf2c0210324e883a97",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 1078,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        98.1
+      ]
+    },
+    {
+      "seed": 2713,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "hidden-5-gravity",
+          "classId": "gravity",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "stability"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "earth-5-mace",
+          "classId": "mace",
+          "level": 15,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        }
+      ],
+      "frameCount": 206,
+      "eventCount": 111,
+      "frameHash": "dd3bf91b2cf3dae9891c16fe727f0509e0b494aead50694a1e59cfa513df89d6",
+      "eventHash": "56c1341773beaf9fe0aae3360b386a253b39afddec5bd670ed2532f9412f55dd",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 1227,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        27.9
+      ]
+    },
+    {
+      "seed": 2714,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "hidden-5-hourglass",
+          "classId": "hourglass",
+          "level": 15,
+          "path": null,
+          "element": "neutral",
+          "traitId": "guard_riposte"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "nature-5-seed",
+          "classId": "seed",
+          "level": 15,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 348,
+      "eventCount": 234,
+      "frameHash": "6c4782169c9e5e39f50a7571a2c5a89e629e5825b3a93d4b298902f403dbfb32",
+      "eventHash": "f610959a5d303f01e80101202dd050bf7056dfa1b956a89a2331ccfbafbf3fe8",
+      "outcomeHash": "f4413cfd6fe193f55c95080ed9f92172195a9d3efa558a0886053dee184795cf",
+      "tick": 2082,
+      "winnerId": "p0",
+      "reason": "ko",
+      "finalHp": [
+        34,
+        0
+      ]
+    },
+    {
+      "seed": 2721,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "earth-1-mace",
+          "classId": "mace",
+          "level": 19,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "nature-1-seed",
+          "classId": "seed",
+          "level": 19,
+          "path": "nature",
+          "element": "nature",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 168,
+      "eventCount": 118,
+      "frameHash": "3bccae7425613763fede8dca9ed6b0bd58debfeb2c877c95e5936b122527a461",
+      "eventHash": "ce09f42c5932bedbfd7095cf6a2c8cbb27cea6b30b6e2cd0cb040f8b500cef17",
+      "outcomeHash": "cb999c874dde98efa458a1f44b3770f9dce69b63f7a75dcbb259989205aa800d",
+      "tick": 999,
+      "winnerId": "p1",
+      "reason": "ko",
+      "finalHp": [
+        0,
+        32.3
+      ]
+    },
+    {
+      "seed": 2745,
+      "builds": [
+        {
+          "id": "p0",
+          "name": "하늘",
+          "ballId": "earth-1-scrap_mech",
+          "classId": "scrap_mech",
+          "level": 19,
+          "path": "earth",
+          "element": "earth",
+          "traitId": "long_reach"
+        },
+        {
+          "id": "p1",
+          "name": "유진",
+          "ballId": "blade-1-blade",
+          "classId": "blade",
+          "level": 19,
+          "path": "blade",
+          "element": "neutral",
+          "traitId": "stability"
+        }
+      ],
+      "frameCount": 401,
+      "eventCount": 184,
+      "frameHash": "b746b3f2e82d055835569bedc626cf0744c0742a32d9a149a13653dee7a5950c",
+      "eventHash": "ecb00f4c37b80c765176a848f88181d91347cfc092edafe4f1765e9d40885140",
+      "outcomeHash": "9269111c2dfb46d36e1066eb3c8326edb5f08416ea2b9ae6521a922ad1262651",
+      "tick": 2400,
+      "winnerId": "p0",
+      "reason": "decision_time",
+      "finalHp": [
+        153.6,
+        96.9
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "name": "fighters",
+      "rows": [
+        {
+          "label": "crimson",
+          "seed": 2700,
+          "tick": 396,
+          "art": {}
+        },
+        {
+          "label": "frost",
+          "seed": 2701,
+          "tick": 738,
+          "art": {}
+        },
+        {
+          "label": "bolt",
+          "seed": 2702,
+          "tick": 1182,
+          "art": {}
+        },
+        {
+          "label": "mace",
+          "seed": 2703,
+          "tick": 144,
+          "art": {}
+        },
+        {
+          "label": "seed",
+          "seed": 2704,
+          "tick": 546,
+          "art": {}
+        },
+        {
+          "label": "blade",
+          "seed": 2705,
+          "tick": 900,
+          "art": {}
+        },
+        {
+          "label": "portal",
+          "seed": 2706,
+          "tick": 774,
+          "art": {}
+        },
+        {
+          "label": "summoner",
+          "seed": 2707,
+          "tick": 1506,
+          "art": {}
+        },
+        {
+          "label": "crystal",
+          "seed": 2708,
+          "tick": 1284,
+          "art": {}
+        },
+        {
+          "label": "beam",
+          "seed": 2709,
+          "tick": 594,
+          "art": {}
+        },
+        {
+          "label": "cue_master",
+          "seed": 2710,
+          "tick": 1602,
+          "art": {}
+        },
+        {
+          "label": "scrap_mech",
+          "seed": 2711,
+          "tick": 1614,
+          "art": {}
+        },
+        {
+          "label": "prism",
+          "seed": 2712,
+          "tick": 402,
+          "art": {}
+        },
+        {
+          "label": "gravity",
+          "seed": 2713,
+          "tick": 288,
+          "art": {}
+        },
+        {
+          "label": "hourglass",
+          "seed": 2714,
+          "tick": 1812,
+          "art": {}
+        }
+      ]
+    },
+    {
+      "name": "parts",
+      "rows": [
+        {
+          "label": "mace",
+          "seed": 2703,
+          "tick": 144,
+          "art": {}
+        },
+        {
+          "label": "seed",
+          "seed": 2704,
+          "tick": 336,
+          "art": {}
+        },
+        {
+          "label": "hero-cue",
+          "seed": 2710,
+          "tick": 1608,
+          "art": {}
+        },
+        {
+          "label": "hero-scrap-blade",
+          "seed": 2711,
+          "tick": 1614,
+          "art": {}
+        }
+      ]
+    },
+    {
+      "name": "contacts",
+      "rows": [
+        {
+          "label": "mace",
+          "seed": 2721,
+          "tick": 204,
+          "art": {}
+        },
+        {
+          "label": "wallslam",
+          "seed": 2721,
+          "tick": 210,
+          "art": {}
+        },
+        {
+          "label": "dash",
+          "seed": 2702,
+          "tick": 90,
+          "art": {}
+        },
+        {
+          "label": "crescent",
+          "seed": 2705,
+          "tick": 96,
+          "art": {}
+        },
+        {
+          "label": "crystal",
+          "seed": 2708,
+          "tick": 294,
+          "art": {}
+        },
+        {
+          "label": "beam",
+          "seed": 2709,
+          "tick": 288,
+          "art": {}
+        }
+      ]
+    },
+    {
+      "name": "finish",
+      "rows": [
+        {
+          "label": "불꽃 · 200ms",
+          "seed": 2710,
+          "tick": 1944,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "불꽃 · 475ms",
+          "seed": 2710,
+          "tick": 1944,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "불꽃 · 2250ms",
+          "seed": 2710,
+          "tick": 1944,
+          "art": {},
+          "shatter": true,
+          "titles": [
+            "하늘 승리"
+          ]
+        },
+        {
+          "label": "금속 · 200ms",
+          "seed": 2721,
+          "tick": 999,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "금속 · 475ms",
+          "seed": 2721,
+          "tick": 999,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "금속 · 2250ms",
+          "seed": 2721,
+          "tick": 999,
+          "art": {},
+          "shatter": true,
+          "titles": [
+            "유진 승리"
+          ]
+        },
+        {
+          "label": "유리 · 200ms",
+          "seed": 2703,
+          "tick": 1918,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "유리 · 475ms",
+          "seed": 2703,
+          "tick": 1918,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "유리 · 2250ms",
+          "seed": 2703,
+          "tick": 1918,
+          "art": {},
+          "shatter": true,
+          "titles": [
+            "하늘 승리"
+          ]
+        },
+        {
+          "label": "자연 · 200ms",
+          "seed": 2704,
+          "tick": 1885,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "자연 · 475ms",
+          "seed": 2704,
+          "tick": 1885,
+          "art": {},
+          "shatter": true,
+          "titles": []
+        },
+        {
+          "label": "자연 · 2250ms",
+          "seed": 2704,
+          "tick": 1885,
+          "art": {},
+          "shatter": true,
+          "titles": [
+            "유진 승리"
+          ]
+        },
+        {
+          "label": "시간 판정 · 200ms",
+          "seed": 2745,
+          "tick": 2400,
+          "art": {},
+          "shatter": false,
+          "titles": []
+        },
+        {
+          "label": "시간 판정 · 475ms",
+          "seed": 2745,
+          "tick": 2400,
+          "art": {},
+          "shatter": false,
+          "titles": []
+        },
+        {
+          "label": "시간 판정 · 2250ms",
+          "seed": 2745,
+          "tick": 2400,
+          "art": {},
+          "shatter": false,
+          "titles": [
+            "하늘 판정승"
+          ]
+        }
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "normal",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 290,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.4,
+      "over50ms": 0,
+      "transferBytes": 545075,
+      "assetBytes": 300868,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1861520,
+        "nodes": 53,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2463696,
+        "nodes": 58,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2478624,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2479628,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2479628,
+          "nodes": 58,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "low",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 290,
+      "fps": 60.002,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.3,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 14,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1850860,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2448856,
+        "nodes": 61,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2463636,
+          "nodes": 61,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2464724,
+          "nodes": 61,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2464724,
+          "nodes": 61,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 14,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "reduced",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 284,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.7,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 0,
+      "maxTrails": 0,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1849260,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2409816,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2424424,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2424448,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2424448,
+          "nodes": 47,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "normal",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 290,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.3,
+      "over50ms": 0,
+      "transferBytes": 545075,
+      "assetBytes": 300868,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1861312,
+        "nodes": 53,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2464052,
+        "nodes": 58,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2478892,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2479896,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2479896,
+          "nodes": 58,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "low",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 290,
+      "fps": 60.004,
+      "rafP95Ms": 16.8,
+      "drawCpuP95Ms": 2.8,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 9,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1850464,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2450504,
+        "nodes": 56,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2465180,
+          "nodes": 56,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2466184,
+          "nodes": 56,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2466184,
+          "nodes": 56,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 9,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "reduced",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 284,
+      "fps": 60.002,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.9,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 0,
+      "maxTrails": 0,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1848984,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2409652,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2424156,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2424180,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2424180,
+          "nodes": 47,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    }
+  ],
+  "ranking": {
+    "seed": 27027,
+    "before": [
+      {
+        "id": "p0",
+        "name": "하늘",
+        "rating": 1000,
+        "delta": 0,
+        "initialRank": 1,
+        "connected": false,
+        "rank": 1
+      },
+      {
+        "id": "p1",
+        "name": "유진",
+        "rating": 1000,
+        "delta": 0,
+        "initialRank": 2,
+        "connected": false,
+        "rank": 2
+      }
+    ],
+    "after": [
+      {
+        "id": "p0",
+        "name": "하늘",
+        "rating": 1016,
+        "delta": 16,
+        "initialRank": 1,
+        "connected": false,
+        "rank": 1
+      },
+      {
+        "id": "p1",
+        "name": "유진",
+        "rating": 984,
+        "delta": -16,
+        "initialRank": 2,
+        "connected": false,
+        "rank": 2
+      }
+    ],
+    "reasonCode": "decision_time",
+    "winnerId": "p0",
+    "durationTicks": 2400,
+    "tickets": [
+      12,
+      10
+    ]
+  },
+  "browser": "134.0.6998.35",
+  "playback": {
+    "live": {
+      "ticks": [
+        96,
+        102,
+        108,
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        246,
+        252,
+        258,
+        264,
+        270,
+        276,
+        282,
+        288,
+        294,
+        300,
+        306,
+        312,
+        318,
+        324,
+        330,
+        336,
+        342,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384
+      ],
+      "events": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "art": [],
+      "framesDrawn": 302
+    },
+    "half": {
+      "ticks": [
+        96,
+        102,
+        108,
+        114,
+        120,
+        126,
+        132,
+        138,
+        144,
+        150,
+        156,
+        162,
+        168,
+        174,
+        180,
+        186,
+        192,
+        198,
+        204,
+        210,
+        216,
+        222,
+        228,
+        234,
+        240,
+        246,
+        252,
+        258,
+        264,
+        270,
+        276,
+        282,
+        288,
+        294,
+        300,
+        306,
+        312,
+        318,
+        324,
+        330,
+        336,
+        342,
+        348,
+        354,
+        360,
+        366,
+        372,
+        378,
+        384
+      ],
+      "events": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "art": [],
+      "framesDrawn": 590
+    },
+    "resume": {
+      "hiddenTick": 96,
+      "visibleTick": 384,
+      "fx": 0,
+      "pulse": false
+    },
+    "audio": {
+      "owners": 0,
+      "nodes": 0,
+      "voices": 0
+    },
+    "immutable": true
+  }
+}

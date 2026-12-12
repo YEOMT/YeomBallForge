@@ -1,0 +1,1434 @@
+{
+  "status": "PASS",
+  "source": "BALL_FORGE_A_v3.0.zip",
+  "sha256": "775a0262c58c6fa12e99cfc3ef0bd4b9252b25daced5ad56e6129499b0b6f459",
+  "fileCount": 86,
+  "tree": [
+    "README.md",
+    "SHA256SUMS.txt",
+    "classes/billiard/ball_billiard_card.png",
+    "classes/billiard/ball_billiard_core.png",
+    "classes/billiard/ball_billiard_icon.png",
+    "classes/billiard/parts/ball_billiard_part_cue_ball.png",
+    "classes/crystal/ball_crystal_card.png",
+    "classes/crystal/ball_crystal_core.png",
+    "classes/crystal/ball_crystal_icon.png",
+    "classes/crystal/parts/ball_crystal_part_reflector.png",
+    "classes/dimension/ball_dimension_card.png",
+    "classes/dimension/ball_dimension_core.png",
+    "classes/dimension/ball_dimension_icon.png",
+    "classes/dimension/parts/ball_dimension_part_portal.png",
+    "classes/fire/ball_fire_card.png",
+    "classes/fire/ball_fire_core.png",
+    "classes/fire/ball_fire_icon.png",
+    "classes/fire/parts/ball_fire_projectile_ember.png",
+    "classes/gravity/ball_gravity_card.png",
+    "classes/gravity/ball_gravity_core.png",
+    "classes/gravity/ball_gravity_icon.png",
+    "classes/gravity/parts/ball_gravity_part_satellite.png",
+    "classes/hourglass/ball_hourglass_card.png",
+    "classes/hourglass/ball_hourglass_core.png",
+    "classes/hourglass/ball_hourglass_icon.png",
+    "classes/hourglass/parts/ball_hourglass_part_gear.png",
+    "classes/ice/ball_ice_card.png",
+    "classes/ice/ball_ice_core.png",
+    "classes/ice/ball_ice_icon.png",
+    "classes/ice/parts/ball_ice_projectile_shard.png",
+    "classes/lightning/ball_lightning_card.png",
+    "classes/lightning/ball_lightning_core.png",
+    "classes/lightning/ball_lightning_icon.png",
+    "classes/lightning/parts/ball_lightning_projectile_spark.png",
+    "classes/mace/ball_mace_card.png",
+    "classes/mace/ball_mace_core.png",
+    "classes/mace/ball_mace_icon.png",
+    "classes/mace/parts/ball_mace_part_chain.png",
+    "classes/mace/parts/ball_mace_part_head.png",
+    "classes/mace/parts/ball_mace_part_joint.png",
+    "classes/mace/parts/ball_mace_part_weight.png",
+    "classes/moon/ball_moon_card.png",
+    "classes/moon/ball_moon_core.png",
+    "classes/moon/ball_moon_icon.png",
+    "classes/moon/parts/ball_moon_projectile_crescent.png",
+    "classes/prism/ball_prism_card.png",
+    "classes/prism/ball_prism_core.png",
+    "classes/prism/ball_prism_icon.png",
+    "classes/prism/parts/ball_prism_projectile_shard.png",
+    "classes/robot/ball_robot_card.png",
+    "classes/robot/ball_robot_core.png",
+    "classes/robot/ball_robot_icon.png",
+    "classes/robot/parts/ball_robot_part_armor.png",
+    "classes/robot/parts/ball_robot_part_drone.png",
+    "classes/seed/ball_seed_card.png",
+    "classes/seed/ball_seed_core.png",
+    "classes/seed/ball_seed_icon.png",
+    "classes/seed/parts/ball_seed_part_basket.png",
+    "classes/seed/parts/ball_seed_part_bloom.png",
+    "classes/seed/parts/ball_seed_part_bud.png",
+    "classes/seed/parts/ball_seed_part_hook.png",
+    "classes/seed/parts/ball_seed_part_pollen.png",
+    "classes/seed/parts/ball_seed_projectile_seed.png",
+    "classes/summon/ball_summon_card.png",
+    "classes/summon/ball_summon_core.png",
+    "classes/summon/ball_summon_icon.png",
+    "classes/summon/parts/ball_summon_summon_wisp.png",
+    "classes/wave/ball_wave_card.png",
+    "classes/wave/ball_wave_core.png",
+    "classes/wave/ball_wave_icon.png",
+    "classes/wave/parts/ball_wave_projectile_pulse.png",
+    "docs/a2_handoff.md",
+    "docs/art_direction.md",
+    "docs/asset_manifest.md",
+    "docs/crop_and_export_guide.md",
+    "docs/prompts.md",
+    "docs/qa.md",
+    "docs/sources.md",
+    "docs/vfx_handoff.md",
+    "index.html",
+    "manifest.json",
+    "previews/combat_small_scale.png",
+    "previews/hidden_3_comparison.png",
+    "previews/parts_overview.png",
+    "previews/selection_12_grid.png",
+    "shared/ui/circle_mask.png"
+  ],
+  "verifiedChecksums": 85,
+  "decodedPNGs": 74,
+  "verifiedManifest": 70,
+  "declaredColorSpace": "sRGB",
+  "images": {
+    "classes/billiard/ball_billiard_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 206285,
+      "mode": "RGBA",
+      "sha256": "43e55dc73d46f1169d04f4ccce330653e551ba81a42b8501dd21abf57de03cdd",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/billiard/ball_billiard_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 709139,
+      "mode": "RGBA",
+      "sha256": "472b43f099924253373b112c62baa3fb0b14bf854dcaead838b91da94e2447bb",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        63,
+        896,
+        898
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 453.39
+    },
+    "classes/billiard/ball_billiard_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 23979,
+      "mode": "RGBA",
+      "sha256": "c01b3c7fce3af296b62b95fc81e5f431c77f64f9c13f303500cdb918b5a9d9ca",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        4,
+        120,
+        121
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/billiard/parts/ball_billiard_part_cue_ball.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 55955,
+      "mode": "RGBA",
+      "sha256": "f69e7c597ec2d457a22060980249b8329e0fec1da7553fb355c21a596bcfeb19",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        18,
+        15,
+        220,
+        226
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/crystal/ball_crystal_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 236091,
+      "mode": "RGBA",
+      "sha256": "8cd841f285dc542b299cd4fa77633a5a2a4ad6b683205d1e3b27fe063d879914",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/crystal/ball_crystal_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 788339,
+      "mode": "RGBA",
+      "sha256": "795d1bd588625c5edc4303c9f928341168f512f9dc30250e6479ecc8687570ca",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 451.5
+    },
+    "classes/crystal/ball_crystal_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 27788,
+      "mode": "RGBA",
+      "sha256": "f44a1838319512546ce613742a0be8d0dfd873c19afe9932d177f0b23234f1b2",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        3,
+        4,
+        122,
+        121
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/crystal/parts/ball_crystal_part_reflector.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 55926,
+      "mode": "RGBA",
+      "sha256": "16cbc76282bdf8f1315b1844855c6f8ccb8621e236bed096bb9772db2899b949",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        39,
+        16,
+        178,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/dimension/ball_dimension_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 218424,
+      "mode": "RGBA",
+      "sha256": "53f12949cf702c878bf035cbe9ea4df2360782b5eac43032168c60af483facc9",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/dimension/ball_dimension_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 740308,
+      "mode": "RGBA",
+      "sha256": "a203d117573ea660af8c641f10adb1c077cfd393650d101e8fc7f034f5eb550d",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 451.86
+    },
+    "classes/dimension/ball_dimension_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 26471,
+      "mode": "RGBA",
+      "sha256": "24b85f256c26911d2e4dd86716342b165ea5d673603927de8a53822de8820d3d",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        3,
+        3,
+        122,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/dimension/parts/ball_dimension_part_portal.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 64197,
+      "mode": "RGBA",
+      "sha256": "faba6295d0ac45a93047c09432051113a19f395a464cfef73e5b03a29d386580",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        21,
+        224,
+        214
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/fire/ball_fire_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 218766,
+      "mode": "RGBA",
+      "sha256": "513c460bbf67b5f4c64623cd80f690a308440ed4707383d4303b009eea36de62",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/fire/ball_fire_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 725407,
+      "mode": "RGBA",
+      "sha256": "3bb924d2c6111f3c328bb2d1d6fcd837388d1316580f92e09236690a2a2a3514",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        63,
+        896,
+        898
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 453.22
+    },
+    "classes/fire/ball_fire_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 25440,
+      "mode": "RGBA",
+      "sha256": "67c606e0fd18dc42d3eb438a20187f99f2cfcbe4bbdb760cae7f1c30997c33c9",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        3,
+        120,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/fire/parts/ball_fire_projectile_ember.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 45746,
+      "mode": "RGBA",
+      "sha256": "fbf4d00571bcaf848419c81ce1c5890abbb471dfad7f6442dcfe118ce8c9c480",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        49,
+        224,
+        158
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/gravity/ball_gravity_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 225741,
+      "mode": "RGBA",
+      "sha256": "0a5ccd0122d4405ba3a4caba0aaec717b77ca03f7db54c378d3b9d8cd2cd3357",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/gravity/ball_gravity_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 766941,
+      "mode": "RGBA",
+      "sha256": "f4ecfcdb3682f21131cc7ce8a2cf03956d26bd559c5af82790cb70eb11d012cf",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        897,
+        895
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 452.24
+    },
+    "classes/gravity/ball_gravity_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 26239,
+      "mode": "RGBA",
+      "sha256": "afaf153da5a330c463c8cf1668a1e0832eee1286c5077a00b67a02ba9d02bb57",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/gravity/parts/ball_gravity_part_satellite.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 60946,
+      "mode": "RGBA",
+      "sha256": "a94a833499b0374c306f3bba908a517fd393f65f7876ca0eff03f5e701110858",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        21,
+        224,
+        214
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/hourglass/ball_hourglass_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 263684,
+      "mode": "RGBA",
+      "sha256": "460949168b17d71a5f73d9147edb27a6a1bc41205c47623ac02c6af873426d6c",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/hourglass/ball_hourglass_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 887306,
+      "mode": "RGBA",
+      "sha256": "a8952998be50165fddfc9e9974ebfac1d3bcdac23fd773c3ccf5f250176485be",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        63,
+        64,
+        897,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 452.73
+    },
+    "classes/hourglass/ball_hourglass_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 29999,
+      "mode": "RGBA",
+      "sha256": "d0581e9f96fed836cb6014888c76f9dc5c86b0373733cc63ba2521c3ce013444",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        3,
+        4,
+        121,
+        120
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/hourglass/parts/ball_hourglass_part_gear.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 77681,
+      "mode": "RGBA",
+      "sha256": "4959e26db4d6a4b63939c21af48374b5afa8e7612b6ac948e41faca26d77673e",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        18,
+        224,
+        220
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/ice/ball_ice_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 248296,
+      "mode": "RGBA",
+      "sha256": "f26625434103933af2e25455f212a50a4b0392d80322b12be7dbe4e8f3721dca",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/ice/ball_ice_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 837601,
+      "mode": "RGBA",
+      "sha256": "6fc2f2eb0869337be1324cbe4e99155eac267fca047969cea33262f5846dd888",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 452.63
+    },
+    "classes/ice/ball_ice_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 29172,
+      "mode": "RGBA",
+      "sha256": "b4a52c4333f3f5944726b685b8ed7322a16af4ffadc77b4f2777873e869c4c21",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        3,
+        3,
+        122,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/ice/parts/ball_ice_projectile_shard.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 34484,
+      "mode": "RGBA",
+      "sha256": "46843e24fb4cab4269accd12dbd748a4ffd72fc52ffba6e9858a0b782cdcac2b",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        62,
+        224,
+        132
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/lightning/ball_lightning_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 222273,
+      "mode": "RGBA",
+      "sha256": "b8d5af422fe7c8902e49d1366c7ab906c49fac797e52deddda8c184c97a7e14d",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/lightning/ball_lightning_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 771361,
+      "mode": "RGBA",
+      "sha256": "f1bce1c35cc22140f67356701cc5d57c370c165c774bcb69b9974e75a3833404",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        63,
+        64,
+        897,
+        897
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 454.44
+    },
+    "classes/lightning/ball_lightning_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 26331,
+      "mode": "RGBA",
+      "sha256": "39048c58fede6ed684254cff702e0306d1deb0ea481ec202162038e40b5153e8",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        4,
+        120,
+        121
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/lightning/parts/ball_lightning_projectile_spark.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 74293,
+      "mode": "RGBA",
+      "sha256": "1e806ee4eac13a520b28f2f89844a74146718337ff4f45ec407c0be0834a100d",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        19,
+        16,
+        218,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/mace/ball_mace_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 230750,
+      "mode": "RGBA",
+      "sha256": "58cf13013e029f96a5756005bbf074a6307e41136e4a410809f78197add724e0",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/mace/ball_mace_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 811306,
+      "mode": "RGBA",
+      "sha256": "4c1675f9f3f8e0aa3b0ee4046f56600b50d2df6d96ca9fec31121e8a3f4ba9c6",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 451.97
+    },
+    "classes/mace/ball_mace_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 26761,
+      "mode": "RGBA",
+      "sha256": "7b98abeb69e0d5ea6ab476fdfbeb8c444f75c4bc4881b98a82811c512cabbc76",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        3,
+        120,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/mace/parts/ball_mace_part_chain.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 42997,
+      "mode": "RGBA",
+      "sha256": "35e611f502a393c3c095aecd157e6d7ee67470cab943fdeaddf7c435c658bc24",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        15,
+        51,
+        226,
+        154
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/mace/parts/ball_mace_part_head.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 58099,
+      "mode": "RGBA",
+      "sha256": "2135a95f1c093e8bb90038047ba89a4fc47331484093063b1ad9ac6c423f16ae",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        18,
+        224,
+        220
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/mace/parts/ball_mace_part_joint.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 39230,
+      "mode": "RGBA",
+      "sha256": "7bb7b0686b1c13810280b030d7fb9f12db0e0a4980d75cdf728e9b1d293ae993",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        57,
+        224,
+        142
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/mace/parts/ball_mace_part_weight.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 52807,
+      "mode": "RGBA",
+      "sha256": "e31cbe2eab9f7c01e26ae4d963b0cb471313331ff568b63a25d4f1168b852908",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        36,
+        224,
+        184
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/moon/ball_moon_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 210588,
+      "mode": "RGBA",
+      "sha256": "71858df6a92d9808dba03a216bf34cf9bf5759867fee847caa9db43d17ed139d",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/moon/ball_moon_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 743144,
+      "mode": "RGBA",
+      "sha256": "1888815488f14ea76710330e32b2bb740c9254812a43da2388930ab9cfc87182",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        63,
+        897,
+        898
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 451.86
+    },
+    "classes/moon/ball_moon_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 24773,
+      "mode": "RGBA",
+      "sha256": "f9a411eee28cb1f6b6fb5bd4e19c4d2fa3629f3503b6b169d9e3f81ad364a58b",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        3,
+        121,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/moon/parts/ball_moon_projectile_crescent.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 54333,
+      "mode": "RGBA",
+      "sha256": "a3fa0e16018d04656d0d00eeb65e4175179f7d85249bd694140dff7f2c7d542f",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        27,
+        16,
+        202,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/prism/ball_prism_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 226438,
+      "mode": "RGBA",
+      "sha256": "841ee0b6d707c453241e9b31972f915a9af4783ddc5e07f2cf12bc2914c9fbeb",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/prism/ball_prism_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 785984,
+      "mode": "RGBA",
+      "sha256": "2a0431732cc8536cfea80216aa3aa6643b83dae4c7f6cb24777c33f49e84d725",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 450.88
+    },
+    "classes/prism/ball_prism_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 26640,
+      "mode": "RGBA",
+      "sha256": "01aa9ed106f75755037d52d28e848e854d145d850885d21e47e3b456c641b27e",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        3,
+        4,
+        122,
+        121
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/prism/parts/ball_prism_projectile_shard.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 55040,
+      "mode": "RGBA",
+      "sha256": "d48cc8a1c326047600c8843309891645a9b7676df61cba04e220bd02630ff6e1",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        28,
+        225,
+        201
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/robot/ball_robot_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 212438,
+      "mode": "RGBA",
+      "sha256": "edc0b58710043b8b52ac71feeb2c92a1f162b629e7001f3697d0936c3aa75681",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/robot/ball_robot_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 720615,
+      "mode": "RGBA",
+      "sha256": "5d717f2718cc537298d9716051c005b925ab03192f31ab72178d2d9791902863",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        63,
+        64,
+        898,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 453.11
+    },
+    "classes/robot/ball_robot_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 24895,
+      "mode": "RGBA",
+      "sha256": "7efd660c5949d12fc852d8c49f3402096f42590f75749a8de229cc3c0d675e84",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        3,
+        120,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/robot/parts/ball_robot_part_armor.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 55344,
+      "mode": "RGBA",
+      "sha256": "16bbb3f9df2bdbb168a6fcb1954d85f1806d2acc64513a8d1c050288e4a73e95",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        35,
+        224,
+        186
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/robot/parts/ball_robot_part_drone.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 57335,
+      "mode": "RGBA",
+      "sha256": "1a46e706e93f9a5f59ce64c3695df70a3fc90041cb7d9c9906fe595f569dea9f",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        45,
+        224,
+        166
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/ball_seed_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 282824,
+      "mode": "RGBA",
+      "sha256": "0072708e2172d24793b2789b286feb1ab190ab9e1c78fd47fffc1a188f101a64",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        31,
+        32,
+        450,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/ball_seed_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 926480,
+      "mode": "RGBA",
+      "sha256": "c45996ecdee5f29de5d7ba5afc143e0205b02f4c0efdea1fba1e2b038245e58b",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        897
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 452.14
+    },
+    "classes/seed/ball_seed_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 31748,
+      "mode": "RGBA",
+      "sha256": "358f7b49652180e26d6622884b3b5c007b93b2219699dc91143469ab37e7e103",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        4,
+        120,
+        120
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/parts/ball_seed_part_basket.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 60996,
+      "mode": "RGBA",
+      "sha256": "02eae7c0cc70d9232b095e8da01d50ccb8ac8da8bfc3d9de2c4c2eeebe1f6d3c",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        43,
+        224,
+        170
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/parts/ball_seed_part_bloom.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 68143,
+      "mode": "RGBA",
+      "sha256": "de612b654d4a388f849309cc39539ef2738811b7dd433d2cd076df839530e770",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        23,
+        224,
+        210
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/parts/ball_seed_part_bud.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 64566,
+      "mode": "RGBA",
+      "sha256": "81f2da153102589afa3aa191e56e53dc3b57fd1b8f736a8fbaef0088795c01f0",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        23,
+        16,
+        210,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/parts/ball_seed_part_hook.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 54445,
+      "mode": "RGBA",
+      "sha256": "42b4421cfc60b56bf45d73c1c507f208a7074fe2a872ffc2a28a5ba5bd927738",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        25,
+        16,
+        205,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/parts/ball_seed_part_pollen.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 54862,
+      "mode": "RGBA",
+      "sha256": "ec46590e7ea8adb1f6f0032511505a2416d1d3af51396f1c1c87d63a6b024946",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        25,
+        16,
+        206,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/seed/parts/ball_seed_projectile_seed.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 44253,
+      "mode": "RGBA",
+      "sha256": "9d7c99641d8bf1f5e91a67cd2fff29856aacd92074a3c68c1350cd74f2b63d95",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        45,
+        16,
+        166,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/summon/ball_summon_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 218656,
+      "mode": "RGBA",
+      "sha256": "f639bfae73f0b536fdce3b89c934721be03f6b277c544413a3134332836b2202",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/summon/ball_summon_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 743617,
+      "mode": "RGBA",
+      "sha256": "aab351d0b294fa6376d58972c3bdd25042adb1324f1ccfe30dc54e49937a3e16",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 452.14
+    },
+    "classes/summon/ball_summon_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 26614,
+      "mode": "RGBA",
+      "sha256": "2313ccb4fae04a75673d4c765706ccf8460162f4cb44af7bd629b3e39599857c",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        4,
+        3,
+        121,
+        121
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/summon/parts/ball_summon_summon_wisp.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 54301,
+      "mode": "RGBA",
+      "sha256": "85c15415c2411f0641be31d2a8b0118c13e68a9087d4214710b69532d82c5221",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        36,
+        16,
+        184,
+        224
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/wave/ball_wave_card.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 199970,
+      "mode": "RGBA",
+      "sha256": "d1c60abdf9ef8a2b1e634072892ee4ed2bec0a702bf6dfc2b4cd935d39323ef0",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        32,
+        32,
+        448,
+        448
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/wave/ball_wave_core.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 709187,
+      "mode": "RGBA",
+      "sha256": "ce1de437cee73936bc889dcf532336f01f494373cf810f5d0c411becca4a6211",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        64,
+        64,
+        896,
+        896
+      ],
+      "matchesAlphaBox": true,
+      "outsideMask": 0,
+      "maxRadius": 452.14
+    },
+    "classes/wave/ball_wave_icon.png": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 24180,
+      "mode": "RGBA",
+      "sha256": "2c87da50ffb631af04c32cc91f0979987ac1800744627d3e6485362e6ddcd926",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        3,
+        3,
+        121,
+        122
+      ],
+      "matchesAlphaBox": true
+    },
+    "classes/wave/parts/ball_wave_projectile_pulse.png": {
+      "size": [
+        256,
+        256
+      ],
+      "bytes": 50790,
+      "mode": "RGBA",
+      "sha256": "0f20d2da58a71570c55adf4576a8ca4e44cf4ce13489623b9927f3ae7ea06d8a",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        16,
+        47,
+        224,
+        162
+      ],
+      "matchesAlphaBox": true
+    },
+    "previews/combat_small_scale.png": {
+      "size": [
+        1620,
+        1240
+      ],
+      "bytes": 768257,
+      "mode": "RGBA",
+      "sha256": "7d39b716c513b6f8fe78619801dd0261572785fac953fb90def855b5902fbb1f",
+      "iccBytes": 0,
+      "sRGBChunk": 0
+    },
+    "previews/hidden_3_comparison.png": {
+      "size": [
+        1620,
+        808
+      ],
+      "bytes": 831488,
+      "mode": "RGBA",
+      "sha256": "58c2d5bd31ac291ac408f182299c7aabb9f3910c3a2624b22b0216c95fae8075",
+      "iccBytes": 0,
+      "sRGBChunk": 0
+    },
+    "previews/parts_overview.png": {
+      "size": [
+        1620,
+        1446
+      ],
+      "bytes": 689259,
+      "mode": "RGBA",
+      "sha256": "0b2b216ce942ba9ba11c4e03063eb5613ac27edfcbcadd4fdf5e6c80544dcf4c",
+      "iccBytes": 0,
+      "sRGBChunk": 0
+    },
+    "previews/selection_12_grid.png": {
+      "size": [
+        1620,
+        1370
+      ],
+      "bytes": 1415898,
+      "mode": "RGBA",
+      "sha256": "7522b8f109762e369028f2579afad3afd423c4912d9488400f72f649bf61309b",
+      "iccBytes": 0,
+      "sRGBChunk": 0
+    },
+    "shared/ui/circle_mask.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 17230,
+      "mode": "RGBA",
+      "sha256": "fd77c43113f5317e5d18190f334649e89bb8778cb869dc586569bf48ca6ce38a",
+      "iccBytes": 0,
+      "sRGBChunk": null,
+      "alphaBox": [
+        48,
+        48,
+        928,
+        928
+      ],
+      "matchesAlphaBox": true
+    }
+  }
+}

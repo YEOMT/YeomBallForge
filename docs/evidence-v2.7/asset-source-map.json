@@ -1,0 +1,534 @@
+{
+  "roster": [
+    {
+      "classId": "crimson",
+      "visualId": "fire",
+      "name": "불꽃볼",
+      "accent": "#ff694c",
+      "hidden": false,
+      "core": "core/ball_fire_core.png",
+      "card": "core/ball_fire_core.png",
+      "icon": "icon/ball_fire_icon.png",
+      "parts": {
+        "ember": "parts/ball_fire_projectile_ember.png"
+      }
+    },
+    {
+      "classId": "frost",
+      "visualId": "ice",
+      "name": "얼음볼",
+      "accent": "#86dcff",
+      "hidden": false,
+      "core": "core/ball_ice_core.png",
+      "card": "core/ball_ice_core.png",
+      "icon": "icon/ball_ice_icon.png",
+      "parts": {
+        "shard": "parts/ball_ice_projectile_shard.png"
+      }
+    },
+    {
+      "classId": "bolt",
+      "visualId": "lightning",
+      "name": "번개볼",
+      "accent": "#ffe13a",
+      "hidden": false,
+      "core": "core/ball_lightning_core.png",
+      "card": "core/ball_lightning_core.png",
+      "icon": "icon/ball_lightning_icon.png",
+      "parts": {
+        "spark": "parts/ball_lightning_projectile_spark.png"
+      }
+    },
+    {
+      "classId": "mace",
+      "visualId": "mace",
+      "name": "철퇴볼",
+      "accent": "#ffa65e",
+      "hidden": false,
+      "core": "core/ball_mace_core.png",
+      "card": "core/ball_mace_core.png",
+      "icon": "icon/ball_mace_icon.png",
+      "parts": {
+        "head": "parts/ball_mace_part_head.png",
+        "chain": "parts/ball_mace_part_chain.png",
+        "weight": "parts/ball_mace_part_weight.png",
+        "joint": "parts/ball_mace_part_joint.png"
+      }
+    },
+    {
+      "classId": "seed",
+      "visualId": "seed",
+      "name": "씨앗볼",
+      "accent": "#95ed4a",
+      "hidden": false,
+      "core": "core/ball_seed_core.png",
+      "card": "core/ball_seed_core.png",
+      "icon": "icon/ball_seed_icon.png",
+      "parts": {
+        "seed": "parts/ball_seed_projectile_seed.png",
+        "bud": "parts/ball_seed_part_bud.png",
+        "bloom": "parts/ball_seed_part_bloom.png",
+        "hook": "parts/ball_seed_part_hook.png",
+        "pollen": "parts/ball_seed_part_pollen.png",
+        "basket": "parts/ball_seed_part_basket.png"
+      }
+    },
+    {
+      "classId": "blade",
+      "visualId": "moon",
+      "name": "달빛볼",
+      "accent": "#b6bdff",
+      "hidden": false,
+      "core": "core/ball_moon_core.png",
+      "card": "core/ball_moon_core.png",
+      "icon": "icon/ball_moon_icon.png",
+      "parts": {
+        "crescent": "parts/ball_moon_projectile_crescent.png"
+      }
+    },
+    {
+      "classId": "portal",
+      "visualId": "dimension",
+      "name": "차원볼",
+      "accent": "#db80ff",
+      "hidden": false,
+      "core": "core/ball_dimension_core.png",
+      "card": "core/ball_dimension_core.png",
+      "icon": "icon/ball_dimension_icon.png",
+      "parts": {
+        "portal": "parts/ball_dimension_part_portal.png"
+      }
+    },
+    {
+      "classId": "summoner",
+      "visualId": "summon",
+      "name": "소환볼",
+      "accent": "#74f9c7",
+      "hidden": false,
+      "core": "core/ball_summon_core.png",
+      "card": "core/ball_summon_core.png",
+      "icon": "icon/ball_summon_icon.png",
+      "parts": {
+        "wisp": "parts/ball_summon_summon_wisp.png"
+      }
+    },
+    {
+      "classId": "crystal",
+      "visualId": "crystal",
+      "name": "수정볼",
+      "accent": "#ff81ba",
+      "hidden": false,
+      "core": "core/ball_crystal_core.png",
+      "card": "core/ball_crystal_core.png",
+      "icon": "icon/ball_crystal_icon.png",
+      "parts": {
+        "reflector": "parts/ball_crystal_part_reflector.png"
+      }
+    },
+    {
+      "classId": "beam",
+      "visualId": "wave",
+      "name": "파동볼",
+      "accent": "#42ebf6",
+      "hidden": false,
+      "core": "core/ball_wave_core.png",
+      "card": "core/ball_wave_core.png",
+      "icon": "icon/ball_wave_icon.png",
+      "parts": {
+        "pulse": "parts/ball_wave_projectile_pulse.png"
+      }
+    },
+    {
+      "classId": "cue_master",
+      "visualId": "billiard",
+      "name": "당구볼",
+      "accent": "#ff8977",
+      "hidden": false,
+      "core": "core/ball_billiard_core.png",
+      "card": "core/ball_billiard_core.png",
+      "icon": "icon/ball_billiard_icon.png",
+      "parts": {
+        "cue_ball": "parts/ball_billiard_part_cue_ball.png"
+      }
+    },
+    {
+      "classId": "scrap_mech",
+      "visualId": "robot",
+      "name": "로봇볼",
+      "accent": "#ffb25a",
+      "hidden": false,
+      "core": "core/ball_robot_core.png",
+      "card": "core/ball_robot_core.png",
+      "icon": "icon/ball_robot_icon.png",
+      "parts": {
+        "drone": "parts/ball_robot_part_drone.png",
+        "armor": "parts/ball_robot_part_armor.png"
+      }
+    },
+    {
+      "classId": "prism",
+      "visualId": "prism",
+      "name": "프리즘볼",
+      "accent": "#b9dcff",
+      "hidden": true,
+      "core": "core/ball_prism_core.png",
+      "card": "core/ball_prism_core.png",
+      "icon": "icon/ball_prism_icon.png",
+      "parts": {
+        "shard": "parts/ball_prism_projectile_shard.png"
+      }
+    },
+    {
+      "classId": "gravity",
+      "visualId": "gravity",
+      "name": "중력볼",
+      "accent": "#ff924a",
+      "hidden": true,
+      "core": "core/ball_gravity_core.png",
+      "card": "core/ball_gravity_core.png",
+      "icon": "icon/ball_gravity_icon.png",
+      "parts": {
+        "satellite": "parts/ball_gravity_part_satellite.png"
+      }
+    },
+    {
+      "classId": "hourglass",
+      "visualId": "hourglass",
+      "name": "모래시계볼",
+      "accent": "#ffda68",
+      "hidden": true,
+      "core": "core/ball_hourglass_core.png",
+      "card": "core/ball_hourglass_core.png",
+      "icon": "icon/ball_hourglass_icon.png",
+      "parts": {
+        "gear": "parts/ball_hourglass_part_gear.png"
+      }
+    }
+  ],
+  "files": [
+    {
+      "source": "classes/fire/ball_fire_core.png",
+      "path": "core/ball_fire_core.png",
+      "bytes": 69314,
+      "sha256": "cddd628d7c7d44475e606fe9d24a4adf7e15e57b97d7b0cbe4b24e4a0a80c0b5"
+    },
+    {
+      "source": "classes/fire/ball_fire_icon.png",
+      "path": "icon/ball_fire_icon.png",
+      "bytes": 25440,
+      "sha256": "67c606e0fd18dc42d3eb438a20187f99f2cfcbe4bbdb760cae7f1c30997c33c9"
+    },
+    {
+      "source": "classes/fire/parts/ball_fire_projectile_ember.png",
+      "path": "parts/ball_fire_projectile_ember.png",
+      "bytes": 45746,
+      "sha256": "fbf4d00571bcaf848419c81ce1c5890abbb471dfad7f6442dcfe118ce8c9c480"
+    },
+    {
+      "source": "classes/ice/ball_ice_core.png",
+      "path": "core/ball_ice_core.png",
+      "bytes": 77987,
+      "sha256": "669993ec00c46a7badbf006a85023414ca6913c89cd74342374396ebb807ff34"
+    },
+    {
+      "source": "classes/ice/ball_ice_icon.png",
+      "path": "icon/ball_ice_icon.png",
+      "bytes": 29172,
+      "sha256": "b4a52c4333f3f5944726b685b8ed7322a16af4ffadc77b4f2777873e869c4c21"
+    },
+    {
+      "source": "classes/ice/parts/ball_ice_projectile_shard.png",
+      "path": "parts/ball_ice_projectile_shard.png",
+      "bytes": 34484,
+      "sha256": "46843e24fb4cab4269accd12dbd748a4ffd72fc52ffba6e9858a0b782cdcac2b"
+    },
+    {
+      "source": "classes/lightning/ball_lightning_core.png",
+      "path": "core/ball_lightning_core.png",
+      "bytes": 67577,
+      "sha256": "696887ba82adccfc3283cfe3153853ccd783ed18a9bc5d9fc7bdc7650c0cf1f6"
+    },
+    {
+      "source": "classes/lightning/ball_lightning_icon.png",
+      "path": "icon/ball_lightning_icon.png",
+      "bytes": 26331,
+      "sha256": "39048c58fede6ed684254cff702e0306d1deb0ea481ec202162038e40b5153e8"
+    },
+    {
+      "source": "classes/lightning/parts/ball_lightning_projectile_spark.png",
+      "path": "parts/ball_lightning_projectile_spark.png",
+      "bytes": 74293,
+      "sha256": "1e806ee4eac13a520b28f2f89844a74146718337ff4f45ec407c0be0834a100d"
+    },
+    {
+      "source": "classes/mace/ball_mace_core.png",
+      "path": "core/ball_mace_core.png",
+      "bytes": 73136,
+      "sha256": "4f7427bceae2686722e2cb32a4c444b6c16bb0fa185968d5943ee1b9406df4f0"
+    },
+    {
+      "source": "classes/mace/ball_mace_icon.png",
+      "path": "icon/ball_mace_icon.png",
+      "bytes": 26761,
+      "sha256": "7b98abeb69e0d5ea6ab476fdfbeb8c444f75c4bc4881b98a82811c512cabbc76"
+    },
+    {
+      "source": "classes/mace/parts/ball_mace_part_head.png",
+      "path": "parts/ball_mace_part_head.png",
+      "bytes": 58099,
+      "sha256": "2135a95f1c093e8bb90038047ba89a4fc47331484093063b1ad9ac6c423f16ae"
+    },
+    {
+      "source": "classes/mace/parts/ball_mace_part_chain.png",
+      "path": "parts/ball_mace_part_chain.png",
+      "bytes": 42997,
+      "sha256": "35e611f502a393c3c095aecd157e6d7ee67470cab943fdeaddf7c435c658bc24"
+    },
+    {
+      "source": "classes/mace/parts/ball_mace_part_weight.png",
+      "path": "parts/ball_mace_part_weight.png",
+      "bytes": 52807,
+      "sha256": "e31cbe2eab9f7c01e26ae4d963b0cb471313331ff568b63a25d4f1168b852908"
+    },
+    {
+      "source": "classes/mace/parts/ball_mace_part_joint.png",
+      "path": "parts/ball_mace_part_joint.png",
+      "bytes": 39230,
+      "sha256": "7bb7b0686b1c13810280b030d7fb9f12db0e0a4980d75cdf728e9b1d293ae993"
+    },
+    {
+      "source": "classes/seed/ball_seed_core.png",
+      "path": "core/ball_seed_core.png",
+      "bytes": 88854,
+      "sha256": "32b8ce3830fb65366fae3cf5ec8a032e0e7b027c2b3a054bb7ab6937ca9e0cb4"
+    },
+    {
+      "source": "classes/seed/ball_seed_icon.png",
+      "path": "icon/ball_seed_icon.png",
+      "bytes": 31748,
+      "sha256": "358f7b49652180e26d6622884b3b5c007b93b2219699dc91143469ab37e7e103"
+    },
+    {
+      "source": "classes/seed/parts/ball_seed_projectile_seed.png",
+      "path": "parts/ball_seed_projectile_seed.png",
+      "bytes": 44253,
+      "sha256": "9d7c99641d8bf1f5e91a67cd2fff29856aacd92074a3c68c1350cd74f2b63d95"
+    },
+    {
+      "source": "classes/seed/parts/ball_seed_part_bud.png",
+      "path": "parts/ball_seed_part_bud.png",
+      "bytes": 64566,
+      "sha256": "81f2da153102589afa3aa191e56e53dc3b57fd1b8f736a8fbaef0088795c01f0"
+    },
+    {
+      "source": "classes/seed/parts/ball_seed_part_bloom.png",
+      "path": "parts/ball_seed_part_bloom.png",
+      "bytes": 68143,
+      "sha256": "de612b654d4a388f849309cc39539ef2738811b7dd433d2cd076df839530e770"
+    },
+    {
+      "source": "classes/seed/parts/ball_seed_part_hook.png",
+      "path": "parts/ball_seed_part_hook.png",
+      "bytes": 54445,
+      "sha256": "42b4421cfc60b56bf45d73c1c507f208a7074fe2a872ffc2a28a5ba5bd927738"
+    },
+    {
+      "source": "classes/seed/parts/ball_seed_part_pollen.png",
+      "path": "parts/ball_seed_part_pollen.png",
+      "bytes": 54862,
+      "sha256": "ec46590e7ea8adb1f6f0032511505a2416d1d3af51396f1c1c87d63a6b024946"
+    },
+    {
+      "source": "classes/seed/parts/ball_seed_part_basket.png",
+      "path": "parts/ball_seed_part_basket.png",
+      "bytes": 60996,
+      "sha256": "02eae7c0cc70d9232b095e8da01d50ccb8ac8da8bfc3d9de2c4c2eeebe1f6d3c"
+    },
+    {
+      "source": "classes/moon/ball_moon_core.png",
+      "path": "core/ball_moon_core.png",
+      "bytes": 67430,
+      "sha256": "4b4aed1941dea66cf4c7445cb986679312425623fc4438cc21e76bedd7325322"
+    },
+    {
+      "source": "classes/moon/ball_moon_icon.png",
+      "path": "icon/ball_moon_icon.png",
+      "bytes": 24773,
+      "sha256": "f9a411eee28cb1f6b6fb5bd4e19c4d2fa3629f3503b6b169d9e3f81ad364a58b"
+    },
+    {
+      "source": "classes/moon/parts/ball_moon_projectile_crescent.png",
+      "path": "parts/ball_moon_projectile_crescent.png",
+      "bytes": 54333,
+      "sha256": "a3fa0e16018d04656d0d00eeb65e4175179f7d85249bd694140dff7f2c7d542f"
+    },
+    {
+      "source": "classes/dimension/ball_dimension_core.png",
+      "path": "core/ball_dimension_core.png",
+      "bytes": 70811,
+      "sha256": "cf3f41b36e630a87f09fdfc7dd25ff646030598f03bad0e30d71a7616455a0a1"
+    },
+    {
+      "source": "classes/dimension/ball_dimension_icon.png",
+      "path": "icon/ball_dimension_icon.png",
+      "bytes": 26471,
+      "sha256": "24b85f256c26911d2e4dd86716342b165ea5d673603927de8a53822de8820d3d"
+    },
+    {
+      "source": "classes/dimension/parts/ball_dimension_part_portal.png",
+      "path": "parts/ball_dimension_part_portal.png",
+      "bytes": 64197,
+      "sha256": "faba6295d0ac45a93047c09432051113a19f395a464cfef73e5b03a29d386580"
+    },
+    {
+      "source": "classes/summon/ball_summon_core.png",
+      "path": "core/ball_summon_core.png",
+      "bytes": 70685,
+      "sha256": "552ec499bb009cc6a7a4f614e7d3d1ab7f29b8c5bbdab10d7f65c743842ba48c"
+    },
+    {
+      "source": "classes/summon/ball_summon_icon.png",
+      "path": "icon/ball_summon_icon.png",
+      "bytes": 26614,
+      "sha256": "2313ccb4fae04a75673d4c765706ccf8460162f4cb44af7bd629b3e39599857c"
+    },
+    {
+      "source": "classes/summon/parts/ball_summon_summon_wisp.png",
+      "path": "parts/ball_summon_summon_wisp.png",
+      "bytes": 54301,
+      "sha256": "85c15415c2411f0641be31d2a8b0118c13e68a9087d4214710b69532d82c5221"
+    },
+    {
+      "source": "classes/crystal/ball_crystal_core.png",
+      "path": "core/ball_crystal_core.png",
+      "bytes": 76244,
+      "sha256": "20048814319c95552b614f777968806e9ba99e5a2f14c8f57d1979190af1d81e"
+    },
+    {
+      "source": "classes/crystal/ball_crystal_icon.png",
+      "path": "icon/ball_crystal_icon.png",
+      "bytes": 27788,
+      "sha256": "f44a1838319512546ce613742a0be8d0dfd873c19afe9932d177f0b23234f1b2"
+    },
+    {
+      "source": "classes/crystal/parts/ball_crystal_part_reflector.png",
+      "path": "parts/ball_crystal_part_reflector.png",
+      "bytes": 55926,
+      "sha256": "16cbc76282bdf8f1315b1844855c6f8ccb8621e236bed096bb9772db2899b949"
+    },
+    {
+      "source": "classes/wave/ball_wave_core.png",
+      "path": "core/ball_wave_core.png",
+      "bytes": 68243,
+      "sha256": "7122eee07fe2d42dc510cd4c54d09c0aebf34b743f88db757542f53269274334"
+    },
+    {
+      "source": "classes/wave/ball_wave_icon.png",
+      "path": "icon/ball_wave_icon.png",
+      "bytes": 24180,
+      "sha256": "2c87da50ffb631af04c32cc91f0979987ac1800744627d3e6485362e6ddcd926"
+    },
+    {
+      "source": "classes/wave/parts/ball_wave_projectile_pulse.png",
+      "path": "parts/ball_wave_projectile_pulse.png",
+      "bytes": 50790,
+      "sha256": "0f20d2da58a71570c55adf4576a8ca4e44cf4ce13489623b9927f3ae7ea06d8a"
+    },
+    {
+      "source": "classes/billiard/ball_billiard_core.png",
+      "path": "core/ball_billiard_core.png",
+      "bytes": 63588,
+      "sha256": "5d13b2e7d43676c20e149acd6d564856ddaf2a56206035bfb4eb5ba5ab079d5c"
+    },
+    {
+      "source": "classes/billiard/ball_billiard_icon.png",
+      "path": "icon/ball_billiard_icon.png",
+      "bytes": 23979,
+      "sha256": "c01b3c7fce3af296b62b95fc81e5f431c77f64f9c13f303500cdb918b5a9d9ca"
+    },
+    {
+      "source": "classes/billiard/parts/ball_billiard_part_cue_ball.png",
+      "path": "parts/ball_billiard_part_cue_ball.png",
+      "bytes": 55955,
+      "sha256": "f69e7c597ec2d457a22060980249b8329e0fec1da7553fb355c21a596bcfeb19"
+    },
+    {
+      "source": "classes/robot/ball_robot_core.png",
+      "path": "core/ball_robot_core.png",
+      "bytes": 68136,
+      "sha256": "6890ced191dd9a7b5237d0fb671e8137cc853786a2918e880ea5da9717785eab"
+    },
+    {
+      "source": "classes/robot/ball_robot_icon.png",
+      "path": "icon/ball_robot_icon.png",
+      "bytes": 24895,
+      "sha256": "7efd660c5949d12fc852d8c49f3402096f42590f75749a8de229cc3c0d675e84"
+    },
+    {
+      "source": "classes/robot/parts/ball_robot_part_drone.png",
+      "path": "parts/ball_robot_part_drone.png",
+      "bytes": 57335,
+      "sha256": "1a46e706e93f9a5f59ce64c3695df70a3fc90041cb7d9c9906fe595f569dea9f"
+    },
+    {
+      "source": "classes/robot/parts/ball_robot_part_armor.png",
+      "path": "parts/ball_robot_part_armor.png",
+      "bytes": 55344,
+      "sha256": "16bbb3f9df2bdbb168a6fcb1954d85f1806d2acc64513a8d1c050288e4a73e95"
+    },
+    {
+      "source": "classes/prism/ball_prism_core.png",
+      "path": "core/ball_prism_core.png",
+      "bytes": 75706,
+      "sha256": "2fe0fe1872c37703a8ba4d219559438d7c2e9490774c8db833451febd1bd0069"
+    },
+    {
+      "source": "classes/prism/ball_prism_icon.png",
+      "path": "icon/ball_prism_icon.png",
+      "bytes": 26640,
+      "sha256": "01aa9ed106f75755037d52d28e848e854d145d850885d21e47e3b456c641b27e"
+    },
+    {
+      "source": "classes/prism/parts/ball_prism_projectile_shard.png",
+      "path": "parts/ball_prism_projectile_shard.png",
+      "bytes": 55040,
+      "sha256": "d48cc8a1c326047600c8843309891645a9b7676df61cba04e220bd02630ff6e1"
+    },
+    {
+      "source": "classes/gravity/ball_gravity_core.png",
+      "path": "core/ball_gravity_core.png",
+      "bytes": 72650,
+      "sha256": "8feabc21c8f7ea9e3ff1fd7e7437ba7df3fe0e3f8ae9ff16e8a21839b9f42e68"
+    },
+    {
+      "source": "classes/gravity/ball_gravity_icon.png",
+      "path": "icon/ball_gravity_icon.png",
+      "bytes": 26239,
+      "sha256": "afaf153da5a330c463c8cf1668a1e0832eee1286c5077a00b67a02ba9d02bb57"
+    },
+    {
+      "source": "classes/gravity/parts/ball_gravity_part_satellite.png",
+      "path": "parts/ball_gravity_part_satellite.png",
+      "bytes": 60946,
+      "sha256": "a94a833499b0374c306f3bba908a517fd393f65f7876ca0eff03f5e701110858"
+    },
+    {
+      "source": "classes/hourglass/ball_hourglass_core.png",
+      "path": "core/ball_hourglass_core.png",
+      "bytes": 86658,
+      "sha256": "170d50ca475195f73818d6c499ca8924c79b3d0039792d8e69bce9fe3b0edeea"
+    },
+    {
+      "source": "classes/hourglass/ball_hourglass_icon.png",
+      "path": "icon/ball_hourglass_icon.png",
+      "bytes": 29999,
+      "sha256": "d0581e9f96fed836cb6014888c76f9dc5c86b0373733cc63ba2521c3ce013444"
+    },
+    {
+      "source": "classes/hourglass/parts/ball_hourglass_part_gear.png",
+      "path": "parts/ball_hourglass_part_gear.png",
+      "bytes": 77681,
+      "sha256": "4959e26db4d6a4b63939c21af48374b5afa8e7612b6ac948e41faca26d77673e"
+    }
+  ]
+}
