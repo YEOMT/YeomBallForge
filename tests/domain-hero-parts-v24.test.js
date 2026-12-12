@@ -6,7 +6,7 @@ import {domainTick,domainPrepareHit} from '../packages/sim/domains.js';
 import {domainHeroCue,domainGulperBody,domainSandStrike,domainHeroPartAfterHit,domainHeroWeapon,domainHeroProxyOptions,domainTurretShot} from '../packages/sim/domain-hero-parts.js';
 function scene(id,level=18){
   const form=BALL_CATALOG.find(x=>x.classId===id&&x.level===level),other=BALL_CATALOG.find(x=>x.classId==='blade'&&x.level===level);
-  const a=createArena([{...form,id:'owner',ballId:form.id},{...other,id:'enemy',ballId:other.id}],{mode:'duel',seed:203}),[b,q]=a.balls,events=[];
+  const a=createArena([{...form,id:'owner',ballId:form.id},{...other,id:'enemy',ballId:other.id}],{mode:'duel',combatTuning:{classicLayout:true},seed:203}),[b,q]=a.balls,events=[];
   for(const [i,p]of a.balls.entries()){Object.assign(p,{x:55+i*150,y:100,px:55+i*150,py:100,vx:0,vy:0,kx:0,ky:0,heading:0,next:1e6});p.cl.speed=0;if(p.hero){p.hero.next=1e6;p.hero.baseSpeed=0;}}
   const c={emit:(a,type,kind,source,target,x,y,extra)=>events.push({type,kind,x,y,...extra})};a.tick=100;q.domainState.status='locked';b.domainState.status='warning';b.domainState.warningAt=82;domainTick(a,c);return {a,b,q,c,events};
 }

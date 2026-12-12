@@ -1,4 +1,5 @@
 import {ForegroundReceipt,forgeDisplayMs} from './classroom-flow.js';
+import {PREPARATION} from './packages/protocol/index.js';
 import {publicLevel} from './packages/content/economy.js';
 import { BALL_CATALOG, PATHS, getBall, levelOf, tierOf } from './packages/content/balls.js';
 import { initialBuild, fundBuild, enhance, choosePath, chooseBall, chooseTrait, resolveHidden, lockBuild, buildReady } from './packages/content/forge.js';
@@ -7,9 +8,10 @@ import {createPracticeLesson,tickPracticeLesson,practiceEligibility,practiceQues
 import {compatibleTraits} from './packages/content/traits.js';
 import {createArena,stepArena,arenaSnapshot} from './packages/sim/arena.js';
 import {summarizeEvents} from './packages/sim/replay.js';
-import { createCompetition, stepCompetition, competitionSnapshot } from './packages/sim/index.js';
+import { RULESET_VERSION, createCompetition, stepCompetition, competitionSnapshot } from './packages/sim/index.js';
 import { drawEmblem, unlockAudio } from './arena.js';
 import { Broadcast } from './session-battle.js';
+import { EndPresentation } from './end-presentation.js';
 import { forge, button, esc } from './session-screens.js';
 import { ballOf, ballCard, portrait, eliminationText } from './ball-ui.js';
 import {renderForge} from './forge-view.js';
@@ -24,6 +26,11 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
   let speed = 1, last = 0, debt = 0, lastSnapshot = -10;
   let options = {sound:false,shake:!matchMedia('(prefers-reduced-motion: reduce)').matches,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
   root.classList.add('sf-session','practice-app');
+  const ending=new EndPresentation(()=>{
+    if(destroyed)return;
+    if(state.phase==='battle'){state.phase='results';stopBattle();}
+    render();
+  });
 
   const ack=new ForegroundReceipt(()=>{
     const growth=state?.phase==='growth',slotId=growth?state.lesson.inventory.growSlotId:0;
@@ -36,6 +43,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     render();
   }
   function stopBattle() {
+    ending.cancel();
     cancelAnimationFrame(frame); broadcast?.destroy(); broadcast = null;
   }
   function header() {
@@ -56,7 +64,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     else if (state.phase === 'results') renderResults();
   }
   function renderIntro() {
-    root.innerHTML=header()+'<section class="practice-intro"><h3>문제를 풀고, 나만의 공을 키워요</h3><p>문제 60초 → 강화 30초 → 자유 연습</p><div class="practice-steps"><span>01 문제</span><i>→</i><span>02 강화</span><i>→</i><span>03 1:1 대결</span></div><div class="sf-actions">'+button('beginGrowth','수업 순서 연습','sf-primary')+'</div><p class="sf-note">영단어 40문항 · 두 슬롯 · 기본 10장 + 정답마다 2장</p><p class="sf-note">CPU 연습은 실제 수업의 순위나 강화권에 반영되지 않습니다.</p></section><section class="practice-lab-teaser"><div><h4>자유 대결</h4><p>두 공을 골라 실제 전투로 만나보세요.</p></div>'+button('openLab','원하는 공으로 1:1 대결')+'</section>';
+    root.innerHTML=header()+'<section class="practice-intro"><h3>문제를 풀고, 나만의 공을 키워요</h3><p>문제 60초 → 강화 60초 → 자유 연습</p><div class="practice-steps"><span>01 문제</span><i>→</i><span>02 강화</span><i>→</i><span>03 1:1 대결</span></div><div class="sf-actions">'+button('beginGrowth','수업 순서 연습','sf-primary')+'</div><p class="sf-note">영단어 40문항 · 두 슬롯 · 기본 10장 + 정답마다 2장</p><p class="sf-note">CPU 연습은 실제 수업의 순위나 강화권에 반영되지 않습니다.</p></section><section class="practice-lab-teaser"><div><h4>자유 대결</h4><p>두 공을 골라 실제 전투로 만나보세요.</p></div>'+button('openLab','원하는 공으로 1:1 대결')+'</section>';
   }
   function beginGrowth(){
     stopBattle();state.phase='growth';state.growthTab='quiz';state.lesson=createPracticeLesson(QUESTIONS,'local-'+Date.now(),{now:Date.now()});
@@ -89,6 +97,12 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     return '<section class="sf-panel"><h3>'+esc(summary.reason||'경기 종료')+'</h3><p>내 공 '+(own?.rank||'—')+'위 · 실제 학생 경기/승점/강화 보상 없음</p>'+detail+'<div class="sf-actions">'+button('growthTab','공 육성','',false,'forge')+button('growthTab','문제 풀기','',false,'quiz')+button('growthCompare','마지막 상대와 비교 연습')+'</div></section><section class="sf-panel"><h3>최근 CPU 연습 3경기</h3>'+state.history.map((r,i)=>'<div class="sf-actions"><span>'+esc(r.matchId)+' · '+esc(r.summary.reason||'종료')+'</span>'+button('growthReplay','기록 재생','',false,i)+'</div>').join('')+'</section>';
   }
   function renderGrowth(){
+    // Keep the existing canvas through a settings refresh or lesson timer
+    // boundary. Deliberately leaving the battle tab dismisses this ending.
+    if(ending.frame){
+      if(state.growthTab==='battle'){updateGrowthBattle();return;}
+      ending.cancel();
+    }
     broadcast?.destroy();broadcast=null;
     const lesson=state.lesson,inv=lesson.inventory,selected=inv.slots[inv.selectedSlotId];
     syncLessonPhase();
@@ -111,7 +125,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     if(previous===lesson.phase)return false;
     state.lessonPhase=lesson.phase;
     if(lesson.phase==='QUIZ')state.growthTab='quiz';
-    if(lesson.phase==='FORGE'){state.growthTab='forge';state.notice='30초 동안 공을 강화하세요.';}
+    if(lesson.phase==='FORGE'){state.growthTab='forge';state.notice='60초 동안 공을 강화하세요.';}
     if(lesson.phase==='ACTIVE'){state.growthTab='battle';state.notice='첫 강화 Lv.'+lesson.initialLevel+' · 이제 문제·강화·대결을 자유롭게 오가세요.';}
     if(lesson.phase==='DRAINING')state.notice='진행 중인 경기와 남은 선택을 마쳐요.';
     return true;
@@ -134,7 +148,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     practiceArena=createArena(builds,{id:'cpu-'+(++lesson.serial),seed,outcomePolicy:'ranking',limitTicks:2400});
     state.builds=builds;state.battleSlot=id;state.battleInstance=own.instanceId;
     state.session={teacher:true,me:own,options,room:{players:builds,paused:false,cheers:[]},serverOffset:0};
-    state.record={matchId:practiceArena.id,practice:true,frames:[arenaSnapshot(practiceArena)],events:[],snapshot:{seed,rulesetVersion:'2.5.0',contentVersion:'2.5.0',frozenBuilds:structuredClone(builds)}};
+    state.record={matchId:practiceArena.id,practice:true,frames:[arenaSnapshot(practiceArena)],events:[],snapshot:{seed,rulesetVersion:RULESET_VERSION,contentVersion:'2.5.0',frozenBuilds:structuredClone(builds)}};
     state.recordSeq=0;state.growthTab='battle';state.notice='CPU 연습 경기 · 다른 화면에서도 판정은 계속됩니다.';closeLab(labDialog);
     last=performance.now();debt=0;render();frame=requestAnimationFrame(growthLoop);
   }
@@ -151,7 +165,9 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
       state.record.summary={reason:practiceArena.reason,results:structuredClone(practiceArena.results),events:summarizeEvents(state.record.events,'practice-me')};
       state.history.unshift(state.record);state.history.length=Math.min(3,state.history.length);
       releaseBattleBuild(state.lesson.inventory,state.battleSlot,state.battleInstance);
-      if(state.growthTab==='battle')render();else{const node=root.querySelector('[data-growth-status]');if(node)node.textContent=growthStatus();}
+      if(state.growthTab==='battle'){
+        if(!ending.start(broadcast?.finalFrame,broadcast?.watchedId))render();
+      }else{const node=root.querySelector('[data-growth-status]');if(node)node.textContent=growthStatus();}
     }else frame=requestAnimationFrame(growthLoop);
   }
   function renderQuiz() {
@@ -160,7 +176,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
       (state.answer != null ? '<p class="sf-feedback" role="status"><b>' + (state.answer === correct ? '정답! 강화권 +2장' : '정답은 ' + esc(answers[correct])) + '</b><br>' + esc(explanation) + '</p><div class="sf-actions">' + button('nextQuestion',state.index === QUESTIONS.length - 1 ? '강화 시작' : '다음 문제','sf-primary') + '</div>' : '<p class="sf-note">문항마다 한 번만 제출할 수 있습니다.</p>') + '</section><div class="practice-quiz-skip">' + button('beginForge','현재 정답 수로 강화 시작','sf-link') + '</div>';
   }
   function beginForge() {
-    state.phase = 'forge'; state.deadline = Date.now() + 90000;
+    state.phase = 'forge'; state.deadline = Date.now() + PREPARATION.forgeMs;
     fundBuild(state.build,state.correct); state.notice = '기본 10장 + 정답 ' + state.correct + '개 × 2장 = ' + state.build.tickets + '장 지급';
     render();
   }
@@ -176,7 +192,7 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
       if(!traits.some(t=>t.id===state[side+'Trait']))state[side+'Trait']=null;
     }
     const sideMarkup=side=>'<div class="lab-side"><h4>'+(side==='left'?'내 연습 공':'상대 공')+' <small class="sf-lab-badge">연습</small></h4><label>레벨<select data-practice-setting="'+side+'Tier">'+Array.from({length:20},(_,i)=>20-i).map(t=>'<option value="'+t+'"'+(t===state[side+'Tier']?' selected':'')+'>Lv.'+(21-t)+'</option>').join('')+'</select></label><label>공<select data-practice-setting="'+side+'">'+labOptions(state[side],state[side+'Tier'])+'</select></label><label>전술 특성<select data-practice-setting="'+side+'Trait"><option value="">특성 없음</option>'+(state[side+'Tier']<=10?compatibleTraits(getBall(state[side]).classId):[]).map(t=>'<option value="'+t.id+'"'+(state[side+'Trait']===t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label>'+ballCard(getBall(state[side]),{compact:true,discovery:true})+'</div>';
-    root.innerHTML=header()+'<section class="practice-lab"><h3>볼 연구실</h3><p>두 공의 레벨와 특성을 골라 비교해요.</p><div class="practice-lab-grid practice-config">'+sideMarkup('left')+sideMarkup('right')+'</div><label>재현 시드<input type="number" min="0" max="4294967295" step="1" data-practice-setting="labSeed" value="'+(state.labSeed??230001)+'"></label><div class="sf-actions">'+button('labBattle','자연 시작 대결','sf-primary')+button('restartPractice','퀴즈 연습으로')+'</div><p class="sf-note">체험한 공은 보관함·강화권·랭킹을 바꾸지 않아요. </p></section>';
+    root.innerHTML=header()+'<section class="practice-lab"><h3>볼 연구실</h3><p>두 공의 레벨과 특성을 골라 비교해요.</p><div class="practice-lab-grid practice-config">'+sideMarkup('left')+sideMarkup('right')+'</div><label>재현 시드<input type="number" min="0" max="4294967295" step="1" data-practice-setting="labSeed" value="'+(state.labSeed??230001)+'"></label><div class="sf-actions">'+button('labBattle','대결 시작','sf-primary')+button('restartPractice','퀴즈 연습으로')+'</div><p class="sf-note">체험한 공은 보관함·강화권·랭킹을 바꾸지 않아요. </p></section>';
   }
   function buildFrom(ball,id,name) { return {id,name,ballId:ball.id,level:levelOf(ball.tier),tier:ball.tier,classId:ball.classId,element:ball.element,path:ball.path,traitId:ball.tier<=10?compatibleTraits(ball.classId)[0].id:null}; }
   function startBattle(lab = false) {
@@ -200,8 +216,10 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     const seed = lab ? Math.max(0,Math.min(0xffffffff,Number(state.labSeed??230001))) : Math.floor(Math.random()*0x7fffffff);
     competition = createCompetition(builds,'tournament',seed,'practice-' + seed);
     state.session = {teacher:true,me:builds[0],options,room:{players:builds,paused:false,cheers:[]},serverOffset:0};
-    root.innerHTML = header() + '<div class="practice-live-toolbar"><p>연습 중계 · 교사 화면 체험<br><small>자연 시작한 1:1 전투입니다.</small></p><label>재생 속도<select data-practice-setting="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><div class="practice-broadcast"></div><div class="sf-actions practice-battle-actions">' + button('restartPractice','연습 처음으로') + '</div>';
+    root.innerHTML = header() + '<div class="practice-live-toolbar"><p>1:1 연습 대결</p><label>재생 속도<select data-practice-setting="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><div class="practice-broadcast"></div><div class="sf-actions practice-battle-actions">' + button('restartPractice','연습 처음으로') + '</div>';
     speed = 1;
+    // The launch button may have been below the fold in the setup form.
+    root.closest('dialog')?.scrollTo?.(0,0);
     broadcast = new Broadcast(root.querySelector('.practice-broadcast'),state.session);
     if(options.sound)unlockAudio();
     last = performance.now(); debt = 0; lastSnapshot = -10;
@@ -219,7 +237,10 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     while(debt >= 1000/60 && !competition.done) { stepCompetition(competition); debt -= 1000/60; }
     if(competition.tick - lastSnapshot >= 6 || competition.done) { updateBattle(); lastSnapshot = competition.tick; }
     if(competition.done) {
-      state.scores = competition.results; state.phase = 'results'; stopBattle(); render();
+      state.scores = competition.results;
+      if(!ending.start(broadcast.finalFrame,broadcast.watchedId)){
+        state.phase='results';stopBattle();render();
+      }
     } else frame = requestAnimationFrame(loop);
   }
   function renderResults() {

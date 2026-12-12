@@ -7,7 +7,7 @@ import {trackDomainObjectUpgrade} from '../packages/sim/domain-restoration.js';
 const profile={wallsegment:'mason',lighttrail:'trail',mycelium:'mycelium',watercurrent:'current',decoy:'decoy'};
 function scene(kind,{tagged=true,ended=false,extraOnly=false}={}){
  const build=(classId,id)=>{const f=BALL_CATALOG.find(f=>f.classId===classId&&f.level===19);return {...f,ballId:f.id,id};};
- const a=createArena([build(profile[kind],'owner'),build('elastic','target')],{seed:2477,limitTicks:700}),[b,q]=a.balls;
+ const a=createArena([build(profile[kind],'owner'),build('elastic','target')],{combatTuning:{classicLayout:true},seed:2477,limitTicks:700}),[b,q]=a.balls;
  for(const [i,p]of a.balls.entries()){Object.assign(p,{x:50+i*150,px:50+i*150,y:110,py:110,vx:0,vy:0,kx:0,ky:0,next:1e6});p.cl.speed=0;}
  prepareDomainDemo(a);for(let i=0;i<19;i++)stepArena(a);a.objects=[];
  const base={x:100,y:110,x2:180,y2:110,r:2,power:kind==='lighttrail'?.7:undefined,expires:650,budgetIds:[],awakeningId:undefined,awakeningRoot:undefined};

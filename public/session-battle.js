@@ -75,6 +75,7 @@ export class Broadcast {
     const selectedArena = ownArena || focusArena || arenaList[0];
     const visible = selectedArena ? [selectedArena] : [];
     this.syncArenas(visible);
+    if(selectedArena?.done && b.done)this.upnext.textContent='대결 종료';
     if (!visible.length) {
       if (!this.stages.querySelector('.sf-between')) {
         this.stages.insertAdjacentHTML('beforeend','<div class="sf-panel sf-between"></div>');
@@ -82,7 +83,7 @@ export class Broadcast {
       this.stages.querySelector('.sf-between').textContent = b.waitTicks > 0
         ? "다음 경기 준비 중 · " + Math.ceil(b.waitTicks / 60) + "초" : !s.teacher&&lost?"내 경기가 끝났어요 · 호스트 화면을 봐 주세요.":"다음 경기 준비 중";
     } else this.stages.querySelector('.sf-between')?.remove();
-    const cheerOff = !!s.room.paused || Date.now() < (s.cheerUntil || 0);
+    const cheerOff = !!b.done || !!s.room.paused || Date.now() < (s.cheerUntil || 0);
     insertIfChanged(this.react, ["🔥","👏","⚡","💫"].map(e => button("cheer",e,"sf-emoji",cheerOff,e)).join(''));
     this.react.querySelectorAll("button").forEach(b => b.setAttribute("aria-label", b.textContent + " 응원"));
     const now = Date.now() + (s.serverOffset || 0);
@@ -144,6 +145,8 @@ export class Broadcast {
 
   syncArenas(list) {
     const s = this.s;
+    this.finalFrame=null;
+    if(!list.length)this.watchedId=null;
     for (const [id, entry] of this.views) {
       if (!list.some(a => a.id === id)) {
         entry.view.destroy();
@@ -165,13 +168,21 @@ export class Broadcast {
         this.views.set(a.id,entry);
       }
       entry.view.setOptions({...s.options,playerId:s.me.id});
-      entry.view.update(a);
+      // A finished non-final arena may be sent repeatedly during the five
+      // second intermission. Never restart its effects on those snapshots.
+      if(!entry.final){
+        const skip=a.done && (this.watchedId!==a.id || document.hidden);
+        entry.view.update(skip?{...a,skipEndAnimation:true}:a);
+        if(a.done)entry.final=a;
+        else this.watchedId=a.id;
+      }
+      this.finalFrame=entry.final??null;
       const balls = a.balls || [];
       entry.card.dataset.duel=String(balls.length===2);
       const alive = balls.filter(x => x.alive).length;
       const battleTitle = a.mode === "rumble" || balls.length > 2 ? "생존 " + alive + " / " + balls.length + "명" : balls.map(p => p.name).join(' vs ');
       if (entry.title.textContent !== battleTitle) entry.title.textContent = battleTitle;
-      entry.clock.textContent = (s.room.paused ? "일시정지 · " : "") + timeLeft(a) + "초";
+      entry.clock.textContent = a.done?'종료':(s.room.paused ? "일시정지 · " : "") + timeLeft(a) + "초";
       for (const e of a.events || []) {
         if (e.seq <= entry.seen) continue;
         entry.seen = e.seq;

@@ -66,7 +66,7 @@ export class Room {
     ensure(this.bank.count>0,'문제은행에 유효한 문항이 필요합니다.');
     const pack=validatePack(this.settings.packId,BALL_CATALOG);
     ensure(pack.ok,pack.errors.join(' · '));
-    this.settings=Object.freeze({...this.settings,questionCount:this.bank.count,quizSeconds:60,forgeSeconds:30});
+    this.settings=Object.freeze({...this.settings,questionCount:this.bank.count,quizSeconds:DEFAULTS.quizSeconds,forgeSeconds:DEFAULTS.forgeSeconds});
     for(const p of this.active())p.build.packId=this.settings.packId;
     this.setPhase('QUIZ', now, this.settings.quizSeconds);
     this.ranking=new RankingSession(this,now);
@@ -225,7 +225,7 @@ export class Room {
         const next = { ...this.settings };
         for (const key of Object.keys(next)) if (msg[key] !== undefined) next[key] = msg[key];
         ensure(modes.has(next.mode) && intIn(next.questionCount, 1, 1500) &&
-          next.quizSeconds===60 && next.forgeSeconds===30 && intIn(next.sessionMinutes,5,30) && getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 30초와 자유시간(5~30분)을 확인하세요.');
+          next.quizSeconds===DEFAULTS.quizSeconds && next.forgeSeconds===DEFAULTS.forgeSeconds && intIn(next.sessionMinutes,5,30) && getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 60초와 자유시간(5~30분)을 확인하세요.');
         next.questionCount=this.bank.count;
         this.settings = next;
         break;
@@ -311,8 +311,8 @@ export class Room {
       killedByName: result?.killedByName ?? ball.killedByName ?? null,
       cause: result?.cause ?? ball.cause ?? null };
   }
-  frame(p) {
-    if(this.ranking&&this.settings.mode==='ranking')return this.ranking.frame(p);
+  frame(p,includeEnding=true) {
+    if(this.ranking&&this.settings.mode==='ranking')return this.ranking.frame(p,includeEnding);
     const c = this.competition;
     if (!c) return null;
     if (this.isPrivateRumble(p)) {
@@ -331,7 +331,7 @@ export class Room {
     return frame;
   }
   stateOrder(){return {stateSeq:++this.stateSeq,phaseRevision:this.phaseRevision,runGeneration:this.runGeneration};}
-  battlePacket(p){return {type:'battle',runId:this.runId,...this.stateOrder(),battle:this.frame(p)};}
+  battlePacket(p){return {type:'battle',runId:this.runId,...this.stateOrder(),battle:this.frame(p,false)};}
   state(p, now) {
     const order=this.stateOrder();
     if(this.ranking) {

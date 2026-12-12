@@ -1,0 +1,390 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 204,
+    "sha256": "dcd64851630d57494b8a05bb773ac3a6ebe29c1796d31b2ef12668e67f84f398"
+  },
+  "node": "v24.24.0",
+  "tests": {
+    "total": 909,
+    "passed": 909,
+    "failed": 0,
+    "skipped": 0
+  },
+  "classroom": {
+    "status": "PASS",
+    "sourceStable": true,
+    "checks": [
+      {
+        "name": "home, lobby, two available modes and real QR join",
+        "status": "PASS"
+      },
+      {
+        "name": "server-forced initial quiz and stable answer UI",
+        "status": "PASS"
+      },
+      {
+        "name": "two slots, independent battle choice and guarded short forge receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "discovery-only legal candidates, protected price and active tab stability",
+        "status": "PASS"
+      },
+      {
+        "name": "two real sessions play, reconnect and retain their original replay",
+        "status": "PASS"
+      },
+      {
+        "name": "tournament shares two-slot preparation and enters its own bracket",
+        "status": "PASS"
+      },
+      {
+        "name": "local practice uses English 40-question prep and natural duel only",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "screenshotCount": 122,
+    "stageBounds": [
+      {
+        "name": "live",
+        "width": 324,
+        "height": 442,
+        "x": 18,
+        "y": 162
+      },
+      {
+        "name": "live",
+        "width": 354,
+        "height": 472,
+        "x": 18,
+        "y": 162
+      },
+      {
+        "name": "live",
+        "width": 640.96875,
+        "height": 307,
+        "x": 173.03125,
+        "y": 72
+      },
+      {
+        "name": "live",
+        "width": 964,
+        "height": 590,
+        "x": 30,
+        "y": 165
+      },
+      {
+        "name": "live",
+        "width": 950,
+        "height": 542,
+        "x": 30,
+        "y": 165
+      },
+      {
+        "name": "live",
+        "width": 1078,
+        "height": 902,
+        "x": 286,
+        "y": 165
+      },
+      {
+        "name": "host-live",
+        "width": 324,
+        "height": 442,
+        "x": 18,
+        "y": 251
+      },
+      {
+        "name": "host-live",
+        "width": 354,
+        "height": 472,
+        "x": 18,
+        "y": 251
+      },
+      {
+        "name": "host-live",
+        "width": 640.96875,
+        "height": 266,
+        "x": 173.03125,
+        "y": 113
+      },
+      {
+        "name": "host-live",
+        "width": 704,
+        "height": 485,
+        "x": 30,
+        "y": 254
+      },
+      {
+        "name": "host-live",
+        "width": 960,
+        "height": 437,
+        "x": 30,
+        "y": 254
+      },
+      {
+        "name": "host-live",
+        "width": 1088,
+        "height": 797,
+        "x": 286,
+        "y": 254
+      },
+      {
+        "name": "tournament-live",
+        "width": 326,
+        "height": 442,
+        "x": 17,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 356,
+        "height": 472,
+        "x": 17,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 774.46875,
+        "height": 274,
+        "x": 34.765625,
+        "y": 105
+      },
+      {
+        "name": "tournament-live",
+        "width": 940.078125,
+        "height": 613,
+        "x": 41.953125,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 1175.59375,
+        "height": 565,
+        "x": 52.203125,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 1218,
+        "height": 925,
+        "x": 351,
+        "y": 148
+      },
+      {
+        "name": "tournament-host",
+        "width": 326,
+        "height": 442,
+        "x": 17,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 356,
+        "height": 472,
+        "x": 17,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 774.46875,
+        "height": 274,
+        "x": 34.765625,
+        "y": 105
+      },
+      {
+        "name": "tournament-host",
+        "width": 940.078125,
+        "height": 549,
+        "x": 41.953125,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 1175.59375,
+        "height": 501,
+        "x": 52.203125,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 1218,
+        "height": 861,
+        "x": 351,
+        "y": 192
+      }
+    ]
+  },
+  "clock": {
+    "phases": [
+      {
+        "phase": "QUIZ",
+        "observedMs": 118,
+        "deadline": 60000,
+        "seededAt": null
+      },
+      {
+        "phase": "FORGE",
+        "observedMs": 60046,
+        "deadline": 120000,
+        "seededAt": null
+      },
+      {
+        "phase": "ACTIVE",
+        "observedMs": 120068,
+        "deadline": null,
+        "seededAt": 120000
+      }
+    ],
+    "errors": [],
+    "checks": [
+      "2.5.0 rejected with refresh prompt",
+      "60s quiz + 60s forge, 10 + 2 - 1 tickets, 30 unique initial ranks",
+      "live server duel, immediate settlement, single ending, other pupil stays on quiz, rankings retained"
+    ],
+    "packets": 19072,
+    "match": {
+      "reason": "decision_time",
+      "ticks": 2400,
+      "releaseMs": 4554
+    },
+    "pass": true
+  },
+  "freeDuel": {
+    "errors": [],
+    "scenes": [
+      {
+        "reason": "ko",
+        "tick": 942,
+        "winner": "내 공",
+        "shatter": true,
+        "reduced": false,
+        "titleAt": 1285,
+        "releaseMs": 4511
+      },
+      {
+        "reason": "ko",
+        "tick": 942,
+        "winner": "내 공",
+        "shatter": true,
+        "reduced": true,
+        "titleAt": 1129,
+        "releaseMs": 4518
+      }
+    ],
+    "pass": true,
+    "seed": 230001,
+    "speed": 4,
+    "viewports": [
+      [
+        360,
+        800
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1280,
+        900
+      ]
+    ]
+  },
+  "simultaneous": {
+    "status": "PASS",
+    "sourceStable": true,
+    "scope": "Loopback, 1 host + 30 WS pupils, assigned legal builds after teacher advance. Process metrics include clients, server and audits.",
+    "stats": {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 30263.64,
+      "requestedWindowMs": 30000,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "count": 6535,
+        "p50": 0,
+        "p95": 3.42,
+        "max": 95.7
+      },
+      "ackMs": {
+        "count": 2564,
+        "p50": 96.41,
+        "p95": 204.4,
+        "max": 254.64
+      },
+      "nonemptyTickBatchMs": {
+        "count": 1496,
+        "p50": 2.19,
+        "p95": 6.37,
+        "max": 95.7
+      },
+      "simulationWork": {
+        "calls": 6535,
+        "zeroArenaStepCalls": 5039,
+        "nonemptyCalls": 1496,
+        "arenaSteps": 23714,
+        "roomSteps": 1815,
+        "sharedProcessCpuMicrosecondsPerArenaTick": 1052.88,
+        "scope": "CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time."
+      },
+      "eventLoopMs": {
+        "p95": 30.69,
+        "max": 121.24
+      },
+      "frameGapMs": {
+        "count": 9660,
+        "p95": 259.06,
+        "max": 480.4
+      },
+      "cpuOneCorePercent": 82.5,
+      "heapStartMiB": 28,
+      "heapPeakMiB": 84.3,
+      "rssPeakMiB": 261.88,
+      "maxPacketBytes": 33815,
+      "totalFrames": 9690,
+      "totalStates": 5734,
+      "studentBytes": 137697445,
+      "teacherBytes": 4168026,
+      "privacyErrors": 0,
+      "simulatedDuelTicks": 23714,
+      "simulatedDuelSeconds": 395.23,
+      "completedDuringWindow": 10,
+      "activeDuelMs": 396402.83,
+      "averageActiveDuels": 13.1,
+      "measurementScope": "Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.",
+      "replay": {
+        "records": 15,
+        "compressedBytes": 4872194,
+        "frames": 318,
+        "events": 147,
+        "roundTrip": true,
+        "hashVerified": true
+      },
+      "retiredModesRejected": true
+    },
+    "settlement": {
+      "total": 15,
+      "draws": 0,
+      "void": 0,
+      "events": 2825,
+      "missing": 0,
+      "duplicate": 0,
+      "outOfOrder": 0,
+      "tailMismatch": 0,
+      "errors": []
+    }
+  }
+}

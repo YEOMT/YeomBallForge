@@ -27,9 +27,9 @@ test('static widened wall endpoints restore exactly, preserving the existing con
  const ordinary={x:80,y:50,x2:80,y2:100,r:3,expires:700},o={...ordinary,y:40,y2:110,expires:715,struck:new Set(['old'])};trackDomainObjectUpgrade(o,ordinary,'wallsegment');restoreDomainObject(o);assert.equal(o.y,50);assert.equal(o.y2,100);assert.equal(o.expires,700);assert.deepEqual([...o.struck],['old']);
 });
 test('an active gravity core applies only ordinary pull across the opponent half and keeps an ordinary collapse there',()=>{
- const {a,b,q}=fixture('gravity');b.domainState.side='left';q.domainState.side='right';q.domainState.status='warning';q.domainState.warningAt=1;domainTick(a,c);b.x=80;b.y=100;q.x=155;q.y=100;
- const o={owner:b,kind:'gravity',x:140,y:100,r:44.8,mythicPull:1.22,mythicRange:56.4,domainBase:{r:40,power:.7},domainRestoreKeys:['mythicPull','mythicRange'],awakeningId:b.awakeningState.id,awakeningRoot:b.awakeningState.root};
- assert.equal(domainFieldValue(a,o,q,'mythicPull',1),1);q.x=130;assert.equal(domainFieldValue(a,o,q,'mythicPull',1),1.22);q.x=155;
+ const {a,b,q}=fixture('gravity');b.domainState.side='left';q.domainState.side='right';q.domainState.status='warning';q.domainState.warningAt=1;domainTick(a,c);b.x=80;b.y=100;q.x=a.width/2+10;q.y=100;
+ const o={owner:b,kind:'gravity',x:a.width/2-5,y:100,r:44.8,mythicPull:1.22,mythicRange:56.4,domainBase:{r:40,power:.7},domainRestoreKeys:['mythicPull','mythicRange'],awakeningId:b.awakeningState.id,awakeningRoot:b.awakeningState.root};
+ assert.equal(domainFieldValue(a,o,q,'mythicPull',1),1);q.x=a.width/2-15;assert.equal(domainFieldValue(a,o,q,'mythicPull',1),1.22);q.x=a.width/2+10;
  const h={source:b,target:q,kind:'collapse',power:.9,awakeningId:o.awakeningId,awakeningRoot:o.awakeningRoot,...ordinaryDomainFieldHit(o,56.4,.7)};
  domainPrepareHit(a,h,o);assert.notEqual(h.cancelled,true);assert.equal(h.power,.7);assert.equal(h.domainFallback,true);
  q.x=210;const outside={...h,power:.9,awakeningRoot:o.awakeningRoot,domainFallback:false};domainPrepareHit(a,outside,o);assert.equal(outside.cancelled,true);

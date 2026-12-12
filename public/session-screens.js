@@ -42,7 +42,7 @@ function settings(s) {
   const numeric = (key, label, min, max) => '<label>' + label + '<input type="number" name="' + key + '" value="' + esc(cfg[key]) + '" min="' + min + '" max="' + max + '" required></label>';
   return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings"><label>경기 방식<select name="mode">' +
     Object.entries(modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
-    '</select></label>'+numeric("sessionMinutes","자유시간 (분)",5,30)+'<details class="sf-advanced"><summary>고급 설정 · 공 구성</summary><label>수업 공 구성<select name="packId">'+PACK_LIST.map(p=>'<option value="'+p.id+'"'+(p.id===cfg.packId?' selected':'')+'>'+p.name+'</option>').join('')+'</select></label><div class="sf-fields">' + '<p>문제 60초 → 강화 30초 → 대결</p>' +
+    '</select></label>'+numeric("sessionMinutes","자유시간 (분)",5,30)+'<details class="sf-advanced"><summary>고급 설정 · 공 구성</summary><label>수업 공 구성<select name="packId">'+PACK_LIST.map(p=>'<option value="'+p.id+'"'+(p.id===cfg.packId?' selected':'')+'>'+p.name+'</option>').join('')+'</select></label><div class="sf-fields">' + '<p>문제 60초 → 강화 60초 → 대결</p>' +
     '</div></details><button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
     '<div class="sf-rule"></div><h4>문제은행</h4><p class="sf-note">' + esc(bank.filename || "기본 문제은행") + ' · 정상 ' + Number(bank.count || 0) + '문항 · 오류 ' + (bank.errors?.length || 0) + '건</p>' +
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
@@ -70,7 +70,7 @@ export function lobby(s) {
     '<div class="sf-grid"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code">' +
     esc(String(room.code).slice(0,3)) + ' ' + esc(String(room.code).slice(3)) + '</strong><p>학생 기기에서 QR을 스캔하거나 참가 코드를 입력하세요.</p>' +
     button("copy","참가 링크 복사","","", url.toString()) + '</div><img alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="160" height="160"></section>' +
-    roster(s,true) + '</div>' + '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3><p>'+esc('문제 60초 · 강화 30초'+(room.settings.mode==='ranking'?' · 자유시간 '+room.settings.sessionMinutes+'분':''))+' · '+esc(room.bank?.filename||'기본 문제은행')+' · '+Number(room.bank?.count||0)+'문항</p><details><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>';
+    roster(s,true) + '</div>' + '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3><p>'+esc('문제 60초 · 강화 60초'+(room.settings.mode==='ranking'?' · 자유시간 '+room.settings.sessionMinutes+'분':''))+' · '+esc(room.bank?.filename||'기본 문제은행')+' · '+Number(room.bank?.count||0)+'문항</p><details><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>';
 }
 
 function escPlainName(s) { return s.room.players.find(p => p.id === s.me.id)?.name || s.identity?.name || "학생"; }

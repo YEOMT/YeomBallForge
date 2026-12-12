@@ -109,15 +109,15 @@ try{
   await command(host,'settings',{sessionMinutes:15});
   for(let i=0;i<30;i++){const p=await TestPeer.connect(url);peers.push(p);observe(p);await command(p,'join',{code:identity.code,name:'장기검사'+(i+1)});await p.until(x=>x.state);}
   room=app.rooms.get(identity.code);const preparationAt=performance.now();await command(host,'start');await allPhase('QUIZ');ledger.register(room);
-  audit.preparation={startedPhase:room.phase,quizMs:60000,forgeMs:30000,initialWallet:peers.map(p=>p.state.me.inventory.tickets)};
+  audit.preparation={startedPhase:room.phase,quizMs:60000,forgeMs:60000,initialWallet:peers.map(p=>p.state.me.inventory.tickets)};
   assert.ok(audit.preparation.initialWallet.every(x=>x===10));
   for(const peer of peers){const p=room.students.get(peer.state.me.id),q=p.rankingQuestion;await command(peer,'answer',{questionId:q.id,attemptId:q.attemptId,answerId:q.correctAnswer.id});}
   await host.until(p=>p.state.room.phase==='FORGE',65000);audit.preparation.forgeWallMs=performance.now()-preparationAt;
   await allPhase('FORGE');
   assert.ok(audit.preparation.forgeWallMs>=59900,'actual 60-second initial quiz, without manual advancement');
   for(const peer of peers)await command(peer,'createBall',{slotId:1});
-  await allPhase('ACTIVE',room.runId,35000);audit.preparation.activeWallMs=performance.now()-preparationAt;
-  assert.ok(audit.preparation.activeWallMs>=89900,'actual 30-second forge phase');
+  await allPhase('ACTIVE',room.runId,65000);audit.preparation.activeWallMs=performance.now()-preparationAt;
+  assert.ok(audit.preparation.activeWallMs>=119900,'actual 60-second forge phase');
   assert.ok(room.ranking.seeded);assert.equal(room.ranking.initialStandings.length,30);
   audit.preparation.seededAt=room.ranking.seededAt;audit.preparation.initialStandings=room.ranking.initialStandings;
   watchSettlements(room.ranking,room.runId);

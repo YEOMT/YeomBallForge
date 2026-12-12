@@ -1,6 +1,6 @@
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
-import {ensure} from '../protocol/index.js';
+import {ensure,PREPARATION} from '../protocol/index.js';
 
 // Explicitly noncompetitive, in-memory practice. Answer keys are deliberately
 // local here; this module never submits wins, rewards or Elo to the real room.
@@ -14,12 +14,12 @@ export function createPracticeLesson(questions,prefix='practice',{now=0,draw=Mat
   ensure(Number.isFinite(now)&&Number.isFinite(freeMs)&&freeMs>=300000&&freeMs<=1800000,'연습 시간을 확인하세요.');
   ensure(questions.every(q=>typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length),'연습 문항 형식을 확인하세요.');
   const inventory=createInventory(prefix);fundInventory(inventory);
-  return {phase:'QUIZ',phaseStartedAt:now,deadline:now+60000,freeMs,clockAt:now,draw,
+  return {phase:'QUIZ',phaseStartedAt:now,deadline:now+PREPARATION.quizMs,freeMs,clockAt:now,draw,
     questionOrder:shuffled(questions.map((_,i)=>i),draw),inventory,questions,correct:0,answered:0,serial:0,forgeSerial:0,
     initialAnswered:0,initialCorrect:0,initialCount:questions.length,seeded:false,
     current:null,answers:{},history:[],ledger:questions.map(()=>({lastAt:null,lastOrdinal:-1})),receipts:{}};
 }
-function startPracticeForge(lesson,at){lesson.phase='FORGE';lesson.phaseStartedAt=at;lesson.deadline=at+30000;}
+function startPracticeForge(lesson,at){lesson.phase='FORGE';lesson.phaseStartedAt=at;lesson.deadline=at+PREPARATION.forgeMs;}
 function finalizePracticeInventory(lesson){
   ensureInventoryCore(lesson.inventory);
   for(let slotId=0;slotId<INVENTORY_SLOTS;slotId++){

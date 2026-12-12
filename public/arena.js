@@ -2,9 +2,10 @@ import {CLASSES, ELEMENTS} from './packages/content/classes.js';
 import {PresentationClock,HpTrail} from './presentation.js';
 import {drawOrb} from './orb-materials.js';
 import {drawCombatHud,hudHeight as getHudHeight} from './combat-hud.js';
+import {startFinish,advanceFinish,drawFinishWorld,drawFinishTitle,VICTORY_AT,VICTORY_HOLD} from './final-impact.js';
 import {drawBattleOverlay} from './impact-hud.js';
 import {unlockAudio,audioOptions,releaseAudio,silenceAudio,playCombatSound,playCombatHaptics} from './game-audio.js';
-import {feedbackFor,retainEffect,trimEffects,FEEDBACK_LIMITS,damageNumber,damageGroups,placeDamageLabel} from './combat-feedback.js';
+import {feedbackFor,retainEffect,trimEffects,FEEDBACK_LIMITS,damageNumber,damageGroups,placeDamageLabel,damageLettering} from './combat-feedback.js';
 import {drawContact,drawWake,hitPose} from './impact-render.js';
 import {effectTier,eventEffectTier} from './effect-tiers.js';
 import {drawSkillSignature,drawSkillTelegraph} from './skill-effects.js';
@@ -30,12 +31,12 @@ const portraits=new Map();
 const damageLabels=new Map();
 // Low mode uses DPR 1. Reuse a bounded text sprite instead of shaping and
 // stroking every retained damage number on every display frame.
-function lowDamageLabel(c,text,x,y,size,color){
-  const font='900 '+size+'px "Segoe UI", "Malgun Gothic",sans-serif',key=font+'/'+color+'/'+text;
+function lowDamageLabel(c,text,x,y,size,color,font){
+  const key=font+'/'+color+'/'+text;
   let label=damageLabels.get(key);
   if(!label){
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d');g.font=font;
-    canvas.width=Math.ceil(g.measureText(text).width)+10;canvas.height=Math.ceil(size*1.7)+8;
+    canvas.width=Math.ceil(g.measureText(text).width)+Math.max(10,size*.6);canvas.height=Math.ceil(size*1.7)+8;
     const baseline=Math.ceil(size*1.3)+3;g.font=font;g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3.5;g.strokeStyle='#ffffff';g.strokeText(text,canvas.width/2,baseline);g.fillStyle=color;g.fillText(text,canvas.width/2,baseline);
     label={canvas,baseline};if(damageLabels.size>=96)damageLabels.delete(damageLabels.keys().next().value);damageLabels.set(key,label);
   }
@@ -181,6 +182,20 @@ export class ArenaView{
   update(next){
     if(!next)return;
     if(!this.options.reduced&&!this.options.low&&next.balls.some(b=>effectTier(b.level)>0))void milestoneAssetsReady();
+    if(!next.done)this.finish=null;
+    if(!this.options.replay&&next.done&&next.outcome?.winnerId!=null){
+      // The scene's 4.5 s belongs to the last snapshot. Drain presentation lag
+      // before this frame. Repeated network frames must not restart the scene.
+      if(this.finish?.id===next.id&&this.finish.tick===next.tick){
+        if(next.skipEndAnimation)this.finish.start=performance.now()-VICTORY_AT-VICTORY_HOLD;
+        return;
+      }
+      this.finish=startFinish(next,this.latest,performance.now());
+      if(this.finish){
+        if(next.skipEndAnimation||document.hidden)this.finish.start-=VICTORY_AT+VICTORY_HOLD;
+        this.latest=next;this.timeline.reset(next);return;
+      }
+    }
     this.latest=next;this.timeline.push(next);
   }
   releaseReplayFrames(){
@@ -190,7 +205,7 @@ export class ArenaView{
   }
   accept(next,displayTime){
     const same=this.current?.id===next.id && next.tick>=this.current.tick;
-    if(same&&next.tick===this.current.tick)return;
+    if(same&&next.tick===this.current.tick&&next.done===this.current.done)return;
     this.previous=same?this.current:null;this.current=next;this.received=displayTime;
     this.oldBalls=new Map((this.previous?.balls||[]).map(b=>[b.id,b]));
     this.oldObjects=setupObjects(this.previous);this.walls=new Map();
@@ -203,7 +218,8 @@ export class ArenaView{
     for(const e of next.events||[]){
       if(e.type==='wall'){let arr=this.walls.get(e.sourceId);if(!arr)this.walls.set(e.sourceId,arr=[]);arr.push(e);}
       if(e.seq<=this.seq)continue;this.seq=e.seq;
-      if(!same)continue;
+      if(!same||next.skipEndAnimation||
+        (next.done&&e.type==='ko'&&e.targetId===next.outcome?.winnerId))continue;
       const previousHit=this.hits.get(e.targetId);
       const direction=e.type==='ko'?previousHit?.direction:undefined;
       const fx={...e,at:displayTime,presentationTier:eventEffectTier(e,levels)};
@@ -225,11 +241,14 @@ export class ArenaView{
     }
     return {strongest,personalImpact};
   }
-  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
+  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.finish=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
   frame(realNow){
     this.frameId=requestAnimationFrame(t=>this.frame(t));
     if(document.hidden){if(!this.wasHidden)silenceAudio(this);this.wasHidden=true;return;}
-    if(this.wasHidden){this.wasHidden=false;this.timeline.reset(this.latest);this.current=null;}
+    if(this.wasHidden){
+      this.wasHidden=false;this.timeline.reset(this.latest);this.current=null;
+      if(this.finish)this.finish.start=realNow-VICTORY_AT-VICTORY_HOLD;
+    }
     const sample=this.timeline.sample(realNow,this.options);if(!sample)return;
     const now=sample.effectTime;
     let strongest=null,personalImpact=null;
@@ -254,8 +273,14 @@ export class ArenaView{
     const w=this.bounds.width,h=this.bounds.height;if(!f||w<1||h<1)return;
     if(this.canvas.width!==Math.round(w*d)||this.canvas.height!==Math.round(h*d)){this.canvas.width=Math.round(w*d);this.canvas.height=Math.round(h*d);}
     c.setTransform(d,0,0,d,0,0);c.fillStyle='#f1f5f9';c.fillRect(0,0,w,h);
+    if(this.options.replay&&f.done&&(!this.finish||this.finish.tick!==f.tick||this.finish.id!==f.id)){
+      this.finish=startFinish(f,this.previous,realNow);
+    }
+    const final=this.finish?.id===f.id&&this.finish?.tick===f.tick&&f.done?this.finish:null;
+    const end=final&&advanceFinish(final,realNow,this.options,event=>playCombatSound(event,this,f.width));
+    if(final&&end.age>=760){this.fx.length=0;this.impactPulse=null;}
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
-    const players=f.balls.filter(b=>b.alive).map(b=>{const next=nextBalls.get(b.id)||b;return {...b,...pointAt(next.teleportedAt>prevTick?null:b,next,t,prevTick,sample.next.tick,sample.next.events?.filter(e=>e.type==='wall'&&e.sourceId===b.id)),color:colorOf(b)};});
+    const players=f.balls.filter(b=>final?(b.id===final.winner.id||end.age<345):b.alive).map(b=>{const next=nextBalls.get(b.id)||b;return {...b,...pointAt(next.teleportedAt>prevTick?null:b,next,t,prevTick,sample.next.tick,sample.next.events?.filter(e=>e.type==='wall'&&e.sourceId===b.id)),color:colorOf(b)};});
     const byId=new Map(players.map(p=>[p.id,p]));
     const colors=new Map(f.balls.map(b=>[b.id,colorOf(b)]));
     let target={x:f.width/2,y:f.height/2,w:f.width+6,h:f.height+6};
@@ -284,8 +309,21 @@ export class ArenaView{
     c.translate(ox,oy);c.scale(scale,scale);
     const s=f.inset, cw=f.width-s*2,ch=f.height-s*2;
     c.fillStyle='#ffffff';c.fillRect(s,s,cw,ch);c.save();c.beginPath();c.rect(s,s,cw,ch);c.clip();
-    this.domainPaint.draw(c,f,this.options);
-    for(const b of players){
+    let winnerPosition;
+    if(final){
+      const orb=b=>sprite(c,b,0,0,b.r,this.options.skin||b.renderMode||'hybrid');
+      winnerPosition=drawFinishWorld(c,f,final,end,this.options,{
+        orb,
+        ball:b=>{
+          const painted={...b,color:colorOf(b)};
+          orb(b);drawHeroState(c,painted);drawDomainMorph(c,painted,f.tick,this.options);
+        },
+        part:(o,b,detached)=>drawObject(c,o,detached?undefined:{...b,x:0,y:0,color:colorOf(b)},f.tick)
+      });
+    }else{
+      this.domainPaint.draw(c,f,this.options);
+    }
+    for(const b of final?[]:players){
       const hit=this.hits.get(b.id),pose=hitPose(hit,this.recoils.get(b.id),now,this.options.reduced);
       const knocked=hit?.heavy&&pose.power>0,speed=Math.hypot(b.vx,b.vy);
       const wake=b.dash||knocked?1:clamp((speed-250)/230,0,.7);
@@ -331,7 +369,7 @@ export class ArenaView{
     }
     const nextObjects=sample.next.objects.length>=8?setupObjects(sample.next):null;
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick};
-    for(const obj of f.objects){
+    for(const obj of final?[]:f.objects){
       if(['domain-hazard','domain-crystal'].includes(obj.kind)){drawDomainHazard(c,obj,f,this.domainPaint,quality);continue;}
       // Ultimate warnings use the authority's fixed geometry. The living part
       // keeps its real body/HP; only its additional attack is territory-clipped.
@@ -356,9 +394,11 @@ export class ArenaView{
     for(const e of this.fx){
       const age=Math.max(0,now-e.at);
       if(age>440||e.kind==='pressure')continue;
+      if(final&&(!['ko','hit','wall','part-hit'].includes(e.type)||
+          (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
       if(e.type?.startsWith('domain-')){if(e.type==='domain-action'&&e.action==='resolve'&&age<240)drawDomainHazard(c,e,f,this.domainPaint,{...quality,resolved:true});continue;}
-      if(e.type==='ko'&&age<210&&!this.options.reduced){
+      if(!final&&e.type==='ko'&&age<210&&!this.options.reduced){
         const down=f.balls.find(b=>b.id===e.targetId&&!b.alive);
         if(down){
           c.save();c.globalAlpha=.8*(1-age/210);
@@ -408,11 +448,12 @@ export class ArenaView{
       c.save();c.textAlign='center';c.textBaseline='middle';c.font=`900 ${size}px "Segoe UI","Malgun Gothic",sans-serif`;c.lineWidth=5;c.strokeStyle='#381c16';c.strokeText('버닝타임',w/2,centerY);c.fillStyle='#ffd8a5';c.fillText('버닝타임',w/2,centerY);c.restore();
     }
     const priority=b=>b.id===this.options.playerId?2:b.id===this.selected?1:0;
-    const sorted=players.sort((a,b)=>priority(b)-priority(a));
+    const sorted=players.map(b=>b.id===final?.winner.id?{...b,...winnerPosition}:b).sort((a,b)=>priority(b)-priority(a));
     this.targets=sorted.map(b=>({id:b.id,x:ox+b.x*scale,y:oy+b.y*scale,r:b.r*scale}));
     c.font='700 11px "Segoe UI","Malgun Gothic",sans-serif';c.textAlign='center';c.textBaseline='alphabetic';
     const labels=[];
     for(const b of sorted){
+      if(final&&end.age>=1030)continue;
       const x=clamp(ox+b.x*scale,38,w-38),y=clamp(oy+(b.y+b.r)*scale+15,hudHeight+12,h-5);
       const label=String(b.name).slice(0,16),length=c.measureText(label).width+8;
       if(!priority(b)&&labels.some(p=>Math.abs(p.y-y)<15&&Math.abs(p.x-x)<(p.length+length)/2))continue;
@@ -422,19 +463,23 @@ export class ArenaView{
     for(const p of labels)damageBoxes.push({left:p.x-p.length/2,right:p.x+p.length/2,top:p.y-12,bottom:p.y+3});
     for(const e of damageGroups(this.fx).sort((a,b)=>(b.damage||0)-(a.damage||0)||b.seq-a.seq)){
       const label=damageNumber(e,{width:w,initialMaxHp:byId.get(e.targetId)?.maxHp});if(!label)continue;
-      const u=clamp((now-e.at)/760,0,1),{text,color}=label;
+      const u=clamp((now-e.at)/760,0,1),{text}=label;
+      const source=byId.get(e.sourceId)||f.balls.find(ball=>ball.id===e.sourceId);
+      const lettering=damageLettering(label,source,e,u,this.options.reduced);
+      const {color}=lettering;
       const movement=this.options.reduced?0:1-(1-u)**2;
       const pop=label.large&&!this.options.reduced?1+(.26+label.tier*.028)*Math.max(0,1-u*6)**2:1;
       const size=Math.min(w<540?37:58,Math.round(label.size*pop));
       const margin=Math.max(size,Math.min(w*.3,text.length*size*.32));
       const targetRadius=byId.get(e.targetId)?.r??15;
-      const wantedX=clamp(ox+e.x*scale+((e.seq%3)-1)*9+(label.large?(e.nx||0)*movement*18:0),margin,w-margin),wantedY=clamp(oy+(e.y-targetRadius)*scale-6-movement*(label.large?38:25),hudHeight+size,h-8);
-      c.font='900 '+size+'px "Segoe UI", "Malgun Gothic",sans-serif';
+      const wantedX=clamp(ox+e.x*scale+lettering.dx+((e.seq%3)-1)*9+(label.large?(e.nx||0)*movement*18:0),margin,w-margin),wantedY=clamp(oy+(e.y-targetRadius)*scale-6+lettering.dy,hudHeight+size,h-8);
+      c.font=lettering.font(size);
       const placed=placeDamageLabel({x:wantedX,y:wantedY,width:Math.min(w-12,c.measureText(text).width+7),height:size+4,bounds:{left:6,right:w-6,top:hudHeight+4,bottom:h-8}},damageBoxes);if(!placed)continue;const {x,y}=placed;
       c.save();c.globalAlpha=Math.min(1,(1-u)*2);
-      if(this.options.low)lowDamageLabel(c,text,x,y,size,color);
-      else{c.font='900 '+size+'px "Segoe UI", "Malgun Gothic",sans-serif';c.lineWidth=3.5;c.strokeStyle='#ffffff';c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y);}c.restore();
+      if(this.options.low)lowDamageLabel(c,text,x,y,size,color,c.font);
+      else{c.lineWidth=3.5;c.strokeStyle='#ffffff';c.strokeText(text,x,y);c.fillStyle=color;c.fillText(text,x,y);}c.restore();
     }
-    drawBattleOverlay(c,f,{width:w,height:h,hudHeight},now,this.fx,{...this.options,selected:this.selected});
+    if(final)drawFinishTitle(c,final,end,{x:ox,y:oy,width:f.width*scale,height:f.height*scale});
+    else drawBattleOverlay(c,f,{width:w,height:h,hudHeight},now,this.fx,{...this.options,selected:this.selected});
   }
 }

@@ -19,15 +19,31 @@ export function forgeDisplayMs(receipt, reduced = false) {
   return receipt?.success && [10, 5, 3, 1].includes(receipt.tier) ? 750 : 400;
 }
 
-export function recommendChoices(choices, currentClassId) {
+// Rotate *visible* legal candidates only. An immutable receipt seed survives
+// reconnects and toggling the full list. This consumes no forge or battle RNG.
+export function recommendChoices(choices, currentClassId, offerKey = '') {
   if (choices.length <= 3) return choices;
-  const keep = choices.find(x => x.classId === currentClassId && !x.hidden)
-    || choices.find(x => !x.common && !x.hidden) || choices.find(x => !x.hidden);
-  const alternate = choices.find(x => !x.common && !x.hidden && x.id !== keep?.id);
-  const common = choices.find(x => x.common && !x.hidden && x.id !== keep?.id);
-  const found = [keep, alternate, common].filter(Boolean);
-  for (const item of choices) if (!item.hidden && found.length < 3 && !found.includes(item)) found.push(item);
-  return found;
+  const ordinary = choices.filter(x => !x.hidden);
+  const offered = [];
+  function take(pool, role) {
+    const options = pool.filter(x => !offered.includes(x));
+    if (!options.length) return;
+    let value = 0;
+    if (offerKey) {
+      value = 2166136261;
+      for (const ch of offerKey + '/' + role) value = Math.imul(value ^ ch.charCodeAt(0), 16777619);
+      value ^= value >>> 16;
+    }
+    offered.push(options[(value >>> 0) % options.length]);
+  }
+  const current = choices.find(x => x.classId === currentClassId);
+  const family = ordinary.filter(x => !x.common);
+  if (current) offered.push(current);
+  else take(family, 'start');
+  take(family, 'family');
+  take(ordinary.filter(x => x.common), 'common');
+  while (offered.length < 3 && ordinary.some(x => !offered.includes(x))) take(ordinary, 'extra'+offered.length);
+  return offered;
 }
 
 export function classroomClock(room, battle, serverNow = Date.now()) {

@@ -10,6 +10,7 @@ import {RankingView} from './ranking-view.js';
 import {closeLab} from './replay-lab.js';
 import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from './classroom-flow.js';
 import {fillIcons} from './icons.js';
+import {EndPresentation} from './end-presentation.js';
 
 export { getSavedSession };
 
@@ -69,6 +70,7 @@ export async function startSession(args) {
 
 class SessionUI {
   constructor(args) {
+    this.tournamentEnding = new EndPresentation(() => this.render());
     this.args = args;
     this.root = args.mount;
     this.options = readOptions();
@@ -108,6 +110,7 @@ class SessionUI {
 
   receive(message) {
     if (message.type === "battle") {
+      if(message.runId && this.room?.runId !== message.runId) return;
       this.lastFrame = message.battle;
       if (this.room?.phase === "BATTLE") this.broadcast?.update(this.lastFrame);
       this.ranking?.updateFrame(this.lastFrame);
@@ -116,19 +119,36 @@ class SessionUI {
     if (message.type !== "state") return;
     const old = this.room;
     this.room = message.room;
-    if (old?.battle?.stage !== this.room.battle?.stage) this.lastFrame = null;
+    // The transport orders both packet types by stateSeq. A full state can
+    // carry the only terminal arena, including when the last duel drains.
+    this.lastFrame = this.room.battle ?? null;
     const priorMatch=this.me?.currentMatch;
     this.me = message.me;
     if(old?.runId!==this.room.runId)window.forgeSeenProfiles=new Set();
     window.forgeSeenProfiles??=new Set();
     for(const b of this.me.inventory?.slots||[this.me])if(b?.classId)window.forgeSeenProfiles.add(b.classId);
     if(this.me.currentMatch&&this.me.currentMatch!==priorMatch&&this.attached){
-      if(!this.firstMatchNotice){this.firstMatchNotice=true;this.notify('내 경기가 시작됐어요. 대결에서 볼 수 있어요.');}
+      // A restored match opens directly on the live tab. Don't cover it with
+      // the reminder intended for players who stayed in quiz or forge.
+      if(this.ranking && this.ranking.tab!=='live')this.notify('경기가 시작됐어요. 랭킹에서 볼 수 있어요.');
     }
     const receipt=this.me.pendingForge;
     if(receipt&&!receipt.acknowledged&&receipt.resultId!==this.shownReceipt){this.shownReceipt=receipt.resultId;this.receiptReady=false;clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>{this.receiptReady=true;this.render();},forgeDisplayMs(receipt,this.options?.reduced));}
     this.teacher = this.me.role === "teacher";
     this.serverOffset = this.room.serverTime - Date.now();
+    if(old?.runId!==this.room.runId || this.room.phase!=='RESULTS')this.tournamentEnding.cancel();
+    if(old?.runId===this.room.runId && old?.phase==='BATTLE' && this.room.phase==='RESULTS' &&
+       this.broadcast && !this.broadcast.finalFrame){
+      const id=this.broadcast.watchedId;
+      // A teacher who kept an earlier round on screen must not replay that
+      // stale victory when the championship in another arena ends.
+      const final=this.room.battle?.matches?.some(m=>m.id===id)
+        ? this.room.battle.arenas?.find(a=>a.id===id) : null;
+      if(this.tournamentEnding.start(final,id)){
+        this.broadcast.update(this.room.battle);
+        nodeWith(this.root,'[data-ops]','');
+      }
+    }
     if (this.room.phase === "LOBBY") {
       // A repeated join broadcast must not replace a form while a teacher is typing.
       const formState = JSON.stringify([this.room.runId,this.room.settings,this.room.players,this.room.bank,this.me]);
@@ -142,7 +162,6 @@ class SessionUI {
       clearTimeout(this.answerTimer);
       this.settingsDraft = null;
       this.root.querySelector("dialog[open]")?.close();
-      if (this.room.phase !== "BATTLE") this.lastFrame = null;
       if (old.runId !== this.room.runId) {
         this.ranking?.destroy();this.ranking=null;
         this.chosenElement = "fire";
@@ -150,7 +169,7 @@ class SessionUI {
         this.cheerUntil = 0;
       }
       this.feedback = "";
-      if (this.attached) window.scrollTo({top:0,behavior:"instant"});
+      if (this.attached && !this.tournamentEnding.frame && !this.room.battle?.finalArena && !this.ranking?.ending.frame) window.scrollTo({top:0,behavior:"instant"});
     }
     this.render();
   }
@@ -163,6 +182,7 @@ class SessionUI {
     nodeWith(this.root,"[data-banner]",banner ? '<div class="sf-banner">' + esc(banner) + '</div>' : '');
     nodeWith(this.root,"[data-feedback]",this.feedback ? '<div class="sf-toast">' + esc(this.feedback) + '</div>' : '');
     if (this.ended) {
+      this.tournamentEnding.cancel();
       this.ranking?.destroy();this.ranking=null;
       this.broadcast?.destroy();
       this.broadcast = null;
@@ -172,6 +192,7 @@ class SessionUI {
       nodeWith(this.root,"[data-ops]","");
       return;
     }
+    if(this.tournamentEnding.frame)return;
     if (!room) {
       nodeWith(this.root,"[data-body]",'<div class="sf-panel sf-wait">방 정보를 불러오고 있습니다.</div>');
       return;
@@ -429,6 +450,7 @@ class SessionUI {
 
   dispose(forget = false) {
     this.destroyed = true;
+    this.tournamentEnding.cancel();
     this.connection.end(forget);
     clearInterval(this.timer);
     for (const timer of [this.fxTimer,this.toastTimer,this.answerTimer,this.cheerTimer]) clearTimeout(timer);

@@ -11,7 +11,7 @@ import {evolutionTick} from '../packages/sim/evolution.js';
 import {domainShapeContains} from '../packages/content/domain-geometry.js';
 import {createDomainProfileFixture} from '../tools/domain-v24-fixtures.mjs';
 const build=(id,level,pid)=>{const f=BALL_CATALOG.find(f=>f.classId===id&&f.level===level-1);return {...f,id:pid,ballId:f.id};};
-function scene(id,level=19){const a=createArena([build(id,level,'owner'),build('blade',level,'target')],{seed:203});for(const [i,b]of a.balls.entries()){Object.assign(b,{x:100+i*30,px:100+i*30,y:109,py:109,vx:0,vy:0,kx:0,ky:0,next:1e6});b.cl.speed=0;if(b.hero){b.hero.next=1e6;b.hero.baseSpeed=0;}}a.balls[0].domainState.side='left';a.balls[1].domainState.side='right';a.tick=100;for(const b of a.balls){b.domainState.status='warning';b.domainState.warningAt=82;}domainTick(a,{emit:()=>{}});return a;}
+function scene(id,level=19){const a=createArena([build(id,level,'owner'),build('blade',level,'target')],{combatTuning:{classicLayout:true},seed:203});for(const [i,b]of a.balls.entries()){Object.assign(b,{x:100+i*30,px:100+i*30,y:109,py:109,vx:0,vy:0,kx:0,ky:0,next:1e6});b.cl.speed=0;if(b.hero){b.hero.next=1e6;b.hero.baseSpeed=0;}}a.balls[0].domainState.side='left';a.balls[1].domainState.side='right';a.tick=100;for(const b of a.balls){b.domainState.status='warning';b.domainState.warningAt=82;}domainTick(a,{emit:()=>{}});return a;}
 const pose=(b,x)=>Object.assign(b,{x,px:x,vx:0,vy:0,kx:0,ky:0});
 test('Lv19 vampire earns one wider real melee only from applied lifesteal; Lv18 and outside/end retain normal body reach',()=>{
   const run=(level,outside=false,end=false,noHeal=false)=>{

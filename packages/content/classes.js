@@ -19,7 +19,7 @@ function ball(id, name, element, icon, description, trigger, weakness, stats, hi
 
 export const CLASSES = {
   basic: ball('basic', '원형 코어', 'neutral', '●', '반사 운동으로 몸체를 부딪쳐 피해를 준다.', '몸체 접촉', '원거리 공격이 없다.', { bodyPower: 1.12 }),
-  crimson: ball('crimson', '홍련돌격구', 'fire', '▲', '벽에서 코어를 충전한 뒤 몸체 충돌로 밀어내고 화상을 남긴다.', '벽 반사 후 첫 충돌', '충전된 코어를 직접 부딪쳐야 한다.', { speed: 187, power: 1.20, burnTicks: 120, burnPower: .12, push: 180, bodyPower: .86 }),
+  crimson: ball('crimson', '홍련돌격구', 'fire', '▲', '벽에서 코어를 충전한 뒤 몸체 충돌로 밀어내고 화상을 남긴다.', '벽 반사 후 첫 충돌', '충전된 코어를 직접 부딪쳐야 한다.', { speed: 187, power: 1.05, burnTicks: 96, burnPower: .10, push: 180, bodyPower: .86 }),
   ring: ball('ring', '화염륜구', 'fire', '✹', '두 개의 회전 화염 날이 각각 근접한 상대를 벤다.', '날 끝 접촉', '화염 날보다 멀리 있는 적을 공격할 수 없다.', { bodyPower: .93, orbit: 25, weaponR: 6, spin: .070, cooldown: 40, power: .69 }),
   tide: ball('tide', '해일수호구', 'water', '≈', '진행 방향의 방패가 피해를 줄이고 두 번 막으면 반격 파동을 낸다.', '전면 방어 두 번', '뒤에서 맞거나 방어 간격 중에 맞으면 피해를 받는다.', { speed: 164, bodyPower: .91, block: .39, blockCooldown: 29, range: 76, power: .88, maxTargets: 3, push: 92 }),
   cannon: ball('cannon', '파동포구', 'water', '◉', '반사 때 압력을 모아 진행 방향으로 두 상대까지 관통하는 탄환을 쏜다.', '벽 반사 두 번', '발사 후 탄환 방향은 바뀌지 않는다.', { bodyPower: 1.09, power: 1.58, shotSpeed: 290, shotLife: 76, shotR: 8, maxTargets: 2, cooldown: 50, push: 36 }),
@@ -43,7 +43,7 @@ export const CLASSES = {
   chain: ball('chain', '사슬사냥꾼', 'neutral', '⛓', '사슬을 맞힌 상대를 잠깐 당겨 다음 충돌 기회를 만든다.', '사슬 사거리 진입', '당기는 힘은 짧고 벽을 통과하지 못한다.', { cooldown: 110, range: 110, power: .60, pull: 140, bodyPower: .90, color: '#536b81' }),
   idol: ball('idol', '공명아이돌', 'neutral', '♪', '음표가 모이면 동심원 음파로 가까운 적들을 두드린다.', '공명 박자 도달', '음파 사거리 밖의 적은 맞지 않는다.', { cooldown: 105, range: 95, power: .65, maxTargets: 3, bodyPower: .83, color: '#b84885' }),
   star: ball('star', '별먹이', 'neutral', '★', '가까운 탄환의 힘을 받아 별빛 반격으로 되돌린다.', '별 코어 충전', '별빛 반격에는 재사용 시간이 있다.', { cooldown: 115, power: .90, shotSpeed: 260, shotLife: 60, shotR: 6, maxTargets: 2, bodyPower: .87, color: '#a96e17' }),
-  berserk: ball('berserk', '한계돌파자', 'neutral', '闘', '주기적으로 힘을 폭발시켜 강한 충돌을 노리는 맨손 격투 공이다.', '투지 폭발', '강한 순간이 끝나면 다시 충전해야 한다.', { cooldown: 120, power: 1.3, bodyPower: 1.02, speed: 182, color: '#b44048' }),
+  berserk: ball('berserk', '한계돌파자', 'neutral', '闘', '주기적으로 힘을 폭발시켜 강한 충돌을 노리는 맨손 격투 공이다.', '투지 폭발', '강한 순간이 끝나면 다시 충전해야 한다.', { cooldown: 120, power: .95, bodyPower: .95, speed: 182, color: '#b44048' }),
 };
 
 for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = profile;

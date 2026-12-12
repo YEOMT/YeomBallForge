@@ -1,0 +1,139 @@
+{
+  "method": "Seed ballforge-26-paired-20261212. Sort nonhidden tier 5 class IDs, shuffle once and play 24 circle-method rounds of 37 distinct pairings. Each pairing runs both build orders under the same 32-bit seed. 74 ordinary classes each face 24 distinct opponents twice (Lv.16, first compatible trait). Ranking duel 60 Hz, 2400 ticks. Only pairs valid in both versions included in paired comparison.",
+  "definitions": {
+    "first_damage": "First tick with a positive hostile hit. No-hit matches omitted only from this metric.",
+    "contact_windows": "Number of body-contact gate renewals, counted once per pair per eligible tick (36-tick cooldown). Not all physical contacts. Rates pooled over simulation seconds.",
+    "idle": "Positive hostile hit to next positive hostile hit including start and end segments. Dot ticks count as damage. 3s means >=180 ticks.",
+    "invalid": "Nonfinite position, drive/recoil velocity, HP or aim, exception, or no winner by tick 2400."
+  },
+  "attempts_per_engine": 1776,
+  "invalid": {
+    "2.5.0": [
+      {
+        "classes": [
+          "one_punch",
+          "decoy"
+        ],
+        "seed": "347136552",
+        "side": "0",
+        "error": "nonfinite",
+        "tick": "273"
+      },
+      {
+        "classes": [
+          "decoy",
+          "flash_draw"
+        ],
+        "seed": "2894134558",
+        "side": "0",
+        "error": "nonfinite",
+        "tick": "49"
+      },
+      {
+        "classes": [
+          "decoy",
+          "burrower"
+        ],
+        "seed": "3007909749",
+        "side": "0",
+        "error": "nonfinite",
+        "tick": "52"
+      },
+      {
+        "classes": [
+          "one_punch",
+          "decoy"
+        ],
+        "seed": "347136552",
+        "side": "1",
+        "error": "nonfinite",
+        "tick": "918"
+      },
+      {
+        "classes": [
+          "decoy",
+          "flash_draw"
+        ],
+        "seed": "2894134558",
+        "side": "1",
+        "error": "nonfinite",
+        "tick": "328"
+      },
+      {
+        "classes": [
+          "decoy",
+          "burrower"
+        ],
+        "seed": "3007909749",
+        "side": "1",
+        "error": "nonfinite",
+        "tick": "667"
+      }
+    ],
+    "2.6.0": []
+  },
+  "paired": {
+    "2.5.0": {
+      "n": 1770,
+      "ko": 1124,
+      "ko_pct": 63.502824858757066,
+      "first_damage_n": 1770,
+      "first_damage_mean_sec": 2.2957062146892655,
+      "first_damage_median_sec": 1.625,
+      "duration_mean_sec": 33.90133709981168,
+      "duration_median_sec": 35.43333333333333,
+      "damage_ticks_per_sec": 0.5950467763716689,
+      "contact_windows_per_sec": 0.2738088426535182,
+      "gap_max_mean_sec": 6.632777777777777,
+      "at_least_one_gap_3_sec_pct": 92.65536723163842,
+      "gaps_3_sec_per_sim_minute": 5.9814649911869
+    },
+    "2.6.0": {
+      "n": 1770,
+      "ko": 1440,
+      "ko_pct": 81.35593220338984,
+      "first_damage_n": 1770,
+      "first_damage_mean_sec": 1.846346516007533,
+      "first_damage_median_sec": 1.35,
+      "duration_mean_sec": 30.910564971751413,
+      "duration_median_sec": 31.508333333333333,
+      "damage_ticks_per_sec": 0.7047669876827077,
+      "contact_windows_per_sec": 0.3333839014324176,
+      "gap_max_mean_sec": 5.086873822975518,
+      "at_least_one_gap_3_sec_pct": 88.24858757062147,
+      "gaps_3_sec_per_sim_minute": 5.497544400923386
+    }
+  },
+  "all_valid": {
+    "2.5.0": {
+      "n": 1770,
+      "ko": 1124,
+      "ko_pct": 63.502824858757066,
+      "first_damage_n": 1770,
+      "first_damage_mean_sec": 2.2957062146892655,
+      "first_damage_median_sec": 1.625,
+      "duration_mean_sec": 33.90133709981168,
+      "duration_median_sec": 35.43333333333333,
+      "damage_ticks_per_sec": 0.5950467763716689,
+      "contact_windows_per_sec": 0.2738088426535182,
+      "gap_max_mean_sec": 6.632777777777777,
+      "at_least_one_gap_3_sec_pct": 92.65536723163842,
+      "gaps_3_sec_per_sim_minute": 5.9814649911869
+    },
+    "2.6.0": {
+      "n": 1776,
+      "ko": 1446,
+      "ko_pct": 81.41891891891892,
+      "first_damage_n": 1776,
+      "first_damage_mean_sec": 1.8429898648648648,
+      "first_damage_median_sec": 1.35,
+      "duration_mean_sec": 30.893881381381384,
+      "duration_median_sec": 31.491666666666667,
+      "damage_ticks_per_sec": 0.7048066069430252,
+      "contact_windows_per_sec": 0.3338221874988609,
+      "gap_max_mean_sec": 5.083671171171171,
+      "at_least_one_gap_3_sec_pct": 88.28828828828829,
+      "gaps_3_sec_per_sim_minute": 5.493959390677912
+    }
+  }
+}

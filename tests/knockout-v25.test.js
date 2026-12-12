@@ -16,7 +16,7 @@ test('a non-contact duel lasts exactly 2400 ticks with no pressure, HP drain, sh
  assert.equal(events.filter(e=>e.type==='burning-start').length,1);assert.equal(events.find(e=>e.type==='burning-start').tick,1800);
  assert.ok(!events.some(e=>e.kind==='pressure'||e.type==='hit'));assert.equal(a.outcome.draw,false);assert.equal(a.outcome.reason,'decision_time');
  assert.deepEqual(a.results.map(r=>r.rank),[1,2]);assert.equal(a.outcome.tieRule,'seeded_order');
- const s=arenaSnapshot(a);assert.equal(s.combatVersion,'2.5.0');assert.equal(s.burning,true);assert.equal(s.burningMultiplier,1.6);assert.ok(!('pressure' in s));assert.ok(!('pressureTick' in s));
+ const s=arenaSnapshot(a);assert.equal(s.combatVersion,'2.6.0');assert.equal(s.burning,true);assert.equal(s.burningMultiplier,1.6);assert.ok(!('pressure' in s));assert.ok(!('pressureTick' in s));
  const frozen=structuredClone(s);step(a,20);assert.deepEqual(arenaSnapshot(a),frozen,'no damage, revive, or second settlement after the last legal tick');
 });
 

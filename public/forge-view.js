@@ -27,7 +27,7 @@ export function renderChoices(s){
     const receipt=forgeReceipt(s),fixed=receipt?.immutableCandidates;
     const pool=fixed?(fixed.byPath?.[b.path]||fixed.balls):receipt?.candidates;
     const choices=getBallChoices(b).filter(ball=>!Array.isArray(pool)||!pool.length||pool.some(p=>(p.id||p)===ball.id));
-    const current=receipt?.before?.classId||b.classId,recommended=tier<=10?recommendChoices(choices,current):choices;
+    const current=receipt?.before?.classId||b.classId,recommended=tier<=10?recommendChoices(choices,current,[b.instanceId,b.path,b.level,receipt?.resultId].join('/')):choices;
     const all=Boolean(s.allCandidates),shown=all?choices:recommended;
     return `<section class="sf-panel sf-ball-selection"><header class="sf-section-heading"><h3>Lv.${publicLevel(b.level)} · 공 선택</h3>${choices.length>recommended.length?button('allCandidates',all?'접기':`모두 보기 · ${choices.length}종`,false,'','sf-candidate-toggle'):''}</header><div class="ball-choice-grid">${shown.map(ball=>ballCard(ball,{action:'chooseBall',disabled:off,compact:true,discovery:true,selected:ball.classId===current})).join('')}</div></section>`;
   }

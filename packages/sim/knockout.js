@@ -1,5 +1,5 @@
-// Rules for newly simulated v2.5 duels. Recorded v2.4 frames are never migrated.
-export const COMBAT_VERSION='2.5.0';
+// Rules for newly simulated v2.6 duels. Recorded v2.4 frames are never migrated.
+export const COMBAT_VERSION='2.6.0';
 export const DECISION_EPSILON=1e-10;
 export const BURNING_START_TICK=1800;
 export const HEAVY_HITS=new Set(['mace','punch','greatslash','combo-finish','swingdash','hero-fist','hero-anvil','hero-horn','hero-ice']);

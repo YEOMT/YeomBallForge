@@ -6,8 +6,8 @@ export function setupMotionFixture(a,id,level){
   b.next=24;q.next=600;b.heading=0;
   const descriptions=['고유 행동의 준비 상태를 둔 비교 실험 · 이벤트와 성공 타격은 생성하지 않음'];
   if(id==='beam'){
-    pose(b,70,80);pose(q,170,80,0,48);b.cl.speed=0;q.cl.speed=48;b.charge=0;
-    descriptions.push('v2.5 반경17 경계 표적: 24틱부터 실제 광축 차지 · 48unit/s 횡이동 · 고정 예고 뒤 재조준하지 않음. 사전48/50/52/55 격자의 첫 유효 배치');
+    pose(b,70,165);pose(q,170,18,0,186);b.cl.speed=0;q.cl.speed=186;b.charge=0;
+    descriptions.push('v2.6 반경17 경계 표적 · 24틱부터 실제 광축 차지 · 186unit/s 횡이동 · 선행 조준을 예고한 뒤 재조준하지 않음');
   }
   if(id==='chain'){
     pose(b,85,110);pose(q,140,110);b.cl.speed=q.cl.speed=0;

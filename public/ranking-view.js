@@ -10,6 +10,7 @@ import {compatibleTraits} from './packages/content/traits.js';
 import {openReplay,reserveLab} from './replay-lab.js';
 import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,rankChangeText} from './classroom-flow.js';
 import {fillIcons} from './icons.js';
+import {EndPresentation} from './end-presentation.js';
 
 const btn=(action,label,value='',off=false,style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
 function patch(node,html){if(node._html!==html){const opened=[...node.querySelectorAll('details')].map((d,i)=>d.open?i:-1),focus=document.activeElement?.closest('[data-action]'),action=focus?.dataset.action,value=focus?.dataset.value;node.innerHTML=html;node._html=html;for(const i of opened)if(i>=0&&node.querySelectorAll('details')[i])node.querySelectorAll('details')[i].open=true;if(action&&focus&&!focus.isConnected)[...node.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.value===value)?.focus({preventScroll:true});}}
@@ -19,6 +20,7 @@ const resultVictory=result=>String(result?.reasonCode||result?.outcome?.reason||
 const initialRecordMarkup=m=>m.initialRank==null?'':`<section class="rank-initial-record"><h4>첫 강화 기록</h4><p>${m.initialRank}위 · Lv.${m.initialLevel??1} · ${m.initialRating??1000}점</p><p>첫 문제 정답 ${m.initialCorrect??0} / ${m.initialQuestionCount??0}</p><ul>${(m.initialBuilds||[]).map((b,i)=>`<li>슬롯 ${i+1} · ${b?`Lv.${publicLevel(b.level)} ${esc(ballOf(b).profileName||ballOf(b).name)}`:'빈 슬롯'}</li>`).join('')}</ul></section>`;
 export class RankingView{
   constructor(root,session){
+    this.ending=new EndPresentation(()=>this.renderLive());
     this.root=root;this.s=session;this.tab=session.teacher?'live':'quiz';this.answer=null;this.protect=false;this.localSlot=null;this.allCandidates=false;this.receiptSeen=new Map();
     root.innerHTML='<section class="ranking-app"><div class="rank-overview" data-rank-overview></div><nav class="rank-tabs" aria-label="수업 활동" data-rank-tabs></nav><div class="rank-layout"><aside class="rank-inventory" data-rank-inventory></aside><main class="rank-main" data-rank-main></main><aside class="rank-standings" data-rank-standings></aside></div><button class="sf-button rank-mobile-board" data-action="standings">학급 TOP 10 · 내 순위</button></section>';
     this.nodes=Object.fromEntries(['overview','tabs','inventory','main','standings'].map(k=>[k,root.querySelector(`[data-rank-${k}]`)]));
@@ -37,7 +39,7 @@ export class RankingView{
       this.phase=r.phase;
     }
     this.root.querySelector('.ranking-app').dataset.activity=this.tab;
-    patch(this.nodes.overview,`<div><h2>${r.phase==='QUIZ'?'문제를 풀어요':r.phase==='FORGE'?'공을 강화해요':r.phase==='DRAINING'?'대결 마무리 중':r.phase==='RESULTS'?'수업 결과':s.teacher?'우리 반 랭킹':'우리 반 수업'}</h2>${r.phase==='DRAINING'?'<p>남은 선택과 진행 경기를 마쳐요.</p>':''}${Date.now()<(this.initialAnnouncementUntil||0)?`<p class="rank-seed-notice" role="status">첫 순위 발표${s.teacher?'':` · ${m.initialRank??'—'}위 · ${m.initialRating??1000}점`}</p>`:''}</div>${s.teacher?`<div class="rank-wallet"><strong>${r.players.length}/30명</strong><span>${preparing?'함께 준비 중':`대기 ${rank.queued??0}명 · 경기 ${(rank.matches||[]).filter(x=>!x.done).length}개`}</span></div>`:`<div class="rank-wallet"><strong>강화권 ${inv?.tickets??0}장</strong><span>${rank.seeded?`내 순위 ${m.rank||'—'}위 · ${m.rating??1000}점`:'첫 강화 중'}</span></div>`}`);
+    patch(this.nodes.overview,`<div><h2>${r.phase==='QUIZ'?'문제를 풀어요':r.phase==='FORGE'?'공을 강화해요':r.phase==='DRAINING'?'대결 마무리 중':r.phase==='RESULTS'?'수업 결과':s.teacher?'우리 반 랭킹':'우리 반 수업'}</h2>${r.phase==='DRAINING'?'<p>남은 선택과 진행 경기를 마쳐요.</p>':''}${Date.now()<(this.initialAnnouncementUntil||0)?`<p class="rank-seed-notice" role="status">첫 순위 발표${s.teacher?'':` · ${m.initialRank??'—'}위 · ${m.initialRating??1000}점`}</p>`:''}</div>${s.teacher?`<div class="rank-wallet"><strong>${r.players.length}/30명</strong><span>${preparing?'함께 준비 중':`대기 ${rank.queued??0}명 · 경기 ${(rank.matches||[]).filter(x=>!x.done).length}개`}</span></div>`:`<div class="rank-wallet"><strong>강화권 ${inv?.tickets??0}장</strong><span>${rank.seeded?`내 순위 ${m.rank||'—'}위 · ${m.rating??1000}점`:r.phase==='QUIZ'?'문제 풀이 중':'첫 강화 중'}</span></div>`}`);
     const tabs=s.teacher&&!preparing?[['live','선택 경기'],['roster','운영']]:[['quiz','문제'],['forge','강화'],['live','랭킹']];
     patch(this.nodes.tabs,tabs.map(([id,label])=>btn('rankTab',`<i data-icon="${{quiz:'book',forge:'hammer',live:'swords',roster:'users'}[id]}"></i>${label}`,id,preparing&&id!==this.tab,`rank-tab-${id} ${(this.tab===id||this.tab==='history'&&id==='live')?'sf-selected':''}`)).join(''));fillIcons();
     this.renderInventory(own,forgeOpen);
@@ -53,7 +55,7 @@ export class RankingView{
     this.root.querySelector('.rank-mobile-board').hidden=preparing;
     if(s.teacher&&preparing){this.renderPreparation();return;}
     if(this.tab==='live'){this.ack.refresh();this.renderLive();return;}
-    this.view?.destroy();this.view=null;this.liveId=null;
+    this.ending.cancel();this.view?.destroy();this.view=null;this.liveId=null;
     if(this.tab==='quiz')this.renderQuiz((active||r.phase==='QUIZ')&&!r.paused);
     if(this.tab==='forge'){
       if(!own){patch(this.nodes.main,'<section class="sf-panel sf-wait"><h3>빈 보관 슬롯입니다</h3><p>왼쪽에서 Lv.1 공을 무료로 생성하세요. 강화권은 재지급되지 않습니다.</p></section>');return;}
@@ -101,13 +103,16 @@ export class RankingView{
     patch(root.querySelector('[data-answer-feedback]'),feedback);
   }
   renderLive(){
-    const s=this.s,m=s.me,matches=s.room.ranking?.matches||[],focus=s.teacher?m.focus:m.currentMatch;
-    let b=this.frame||s.lastFrame||s.room.battle;
-    if((b?.arenas?.[0]?.id||b?.selectedResult?.matchId||null)!==(focus||null))b=s.room.battle;
-    const arena=b?.arenas?.[0];
+    const s=this.s,m=s.me,matches=s.room.ranking?.matches||[];
+    // A watch command can deliver a focused packet before the next full state.
+    // Both carry only this viewer's authorized arena.
+    const b=s.lastFrame||s.room.battle,live=b?.arenas?.[0];
+    if(live || (b?.selectedResult && b.selectedResult.matchId!==this.ending.frame?.id)) this.ending.cancel();
+    const started=!live && !this.ending.frame && this.ending.start(b?.finalArena,this.liveId);
+    this.liveId=live?.id??null;
+    const arena=live||this.ending.frame;
     if(!this.nodes.main.querySelector('[data-rank-live]')){
       this.nodes.main.innerHTML='<section class="sf-panel rank-live" data-rank-live><div data-live-selector></div><div class="rank-live-title" data-live-title></div><div data-live-entry></div><canvas class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas><div data-live-status></div><div data-live-featured></div><div data-live-history></div></section>';this.nodes.main._html=null;
-      this.view=new ArenaView(this.nodes.main.querySelector('canvas'),{...s.options,playerId:s.teacher?null:m.id});
     }
     const root=this.nodes.main;
     patch(root.querySelector('[data-live-featured]'),s.teacher?featuredMarkup(s.room.ranking?.featured):'');
@@ -117,10 +122,16 @@ export class RankingView{
     patch(root.querySelector('[data-live-entry]'),s.teacher||arena?'':`<div class="rank-entry">${own?'<small>출전 공 · 슬롯 '+(own.slotId+1)+'</small>'+portrait(ballOf(own))+`<h4>Lv.${publicLevel(own.level)} ${esc(ballOf(own).name)}</h4>`:''}${m.queue?btn('cancelQueue','대기 취소','',s.busy||!active):own?btn('queue',latest?'한 번 더':'랭킹 도전',own.slotId,s.busy||!active||!!m.currentMatch||forgeNeedsChoice(own)||(own.lastForge&&!own.lastForge.acknowledged),'sf-primary'):btn('battlePicker','출전 공 선택','',false,'sf-primary')}${this.pickBattle||!own?this.battlePickerMarkup():''}${latest?`<p>${esc(({win:resultVictory(latest),loss:'패배',void:'무효 경기'})[latest.result]||'경기 종료')} · ${esc(deltaText(latest.ratingDelta))} · 내 순위 ${m.rank||'—'}위</p><p data-result-rank>${esc(rankChangeText(latest.summary))}</p><p class="rank-result-moment">${esc(moment?.label||summaryLines(latest.summary)[0]||'')}${Number.isFinite(moment?.damage)?' · 실제 피해 '+Number(moment.damage.toFixed(1)):''}</p>${moment?'<div class="sf-actions">'+highlightButtons(latest.matchId,[moment])+'</div>':''}`:''}<div class="sf-actions">${btn('battlePicker','출전 공 바꾸기')}${btn('rankTab','문제 풀기','quiz')}</div></div><section class="rank-inline-board"><h4>학급 TOP 10</h4>${this.boardMarkup(s.room.ranking||{},m)}</section>`);
     patch(root.querySelector('[data-live-history]'),s.teacher?'':`<div class="sf-actions">${btn('rankTab','최근 경기','history')}</div>`);
     patch(root.querySelector('[data-live-status]'),b?.selectedResult?`<p>확정 결과 · ${esc(b.selectedResult.status==='void'?'무효 경기':(b.selectedResult.participants?.find(p=>p.id===b.selectedResult.winnerId)?.name||'승자')+' · '+resultVictory(b.selectedResult))}</p>${b.selectedResult.status==='void'?`<p>${esc(b.selectedResult.reason||'승점 변동이 없는 경기입니다.')}</p>`:''}<div class="sf-actions">${btn('replay','이 경기 원본 재생',b.selectedResult.matchId)}${highlightButtons(b.selectedResult.matchId,b.selectedResult.highlights)}</div>`:arena?.done?'<p>경기 종료 · 최근 경기에서 결과와 원본 재생을 볼 수 있습니다.</p>':`<p class="sf-note">${esc(s.room.ranking?.queueNotice||(s.teacher?'원하는 경기를 선택해 송출하세요.':m.currentMatch?'문제 풀기 탭으로 이동해도 경기는 계속됩니다.':'준비된 상대가 없으면 기다리거나 퀴즈를 풀 수 있습니다.'))}</p>`);
-    root.querySelector('canvas').hidden=!arena;
-    this.view?.setOptions(s.options);if(arena)this.view?.update(arena);
+    const canvas=root.querySelector('canvas');
+    canvas.hidden=!arena;
+    root.querySelector('[data-live-status]').hidden=!!this.ending.frame;
+    if(arena){
+      this.view??=new ArenaView(canvas,{...s.options,playerId:s.teacher?null:m.id});
+      this.view.setOptions(s.options);
+      if(live||started)this.view.update(arena);
+    }else{this.view?.destroy();this.view=null;}
   }
-  updateFrame(frame){this.frame=frame;if(this.tab==='live')this.renderLive();}
+  updateFrame(frame){this.s.lastFrame=frame;if(this.tab==='live')this.renderLive();}
   renderHistory(){
     const list=this.s.me.recentMatches||[];
     patch(this.nodes.main,`<section class="sf-panel"><h3>최근 경기에서 다음 선택을 찾으세요</h3><p>현재 수업의 서버 기록입니다. 리플레이와 연습은 점수·강화권을 지급하지 않습니다.</p>${list.map(x=>`<article class="rank-history"><header><h4>${esc(typeof x.opponent==='string'?x.opponent:x.opponent?.name||'최근 상대')} · ${esc(({win:resultVictory(x),loss:'패배',void:'무효'})[x.result]||'경기 종료')}</h4><strong>${esc(deltaText(x.ratingDelta))}</strong></header><p data-result-rank>${esc(rankChangeText(x.summary))}</p>${summaryLines(x.summary).slice(0,3).map(line=>`<p>${esc(line)}</p>`).join('')}<div class="sf-actions">${btn('retryMatch','같은 공 재도전',x.matchId,this.s.busy||this.s.room.paused||this.s.room.phase!=='ACTIVE'||!!this.s.me.queue||!!this.s.me.currentMatch,'sf-primary')}${btn('replay','원본 재생',x.matchId)}${highlightButtons(x.matchId,x.highlights)}${btn('rankTab','보관 공 선택','forge')}${btn('rankTab','문제 풀기','quiz')}</div></article>`).join('')||'<div class="sf-empty">완료한 정식 경기 기록이 여기에 남습니다.</div>'}</section>`);
@@ -192,7 +203,7 @@ export class RankingView{
     }
     return false;
   }
-  destroy(){clearTimeout(this.receiptTimer);clearTimeout(this.seedTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
+  destroy(){this.ending.cancel();clearTimeout(this.receiptTimer);clearTimeout(this.seedTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
 }
 export function summaryLines(summary){
   if(!summary)return [];

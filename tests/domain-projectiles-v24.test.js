@@ -8,7 +8,7 @@ import {domainProjectileBefore,domainProjectileSignal,domainProjectileTick,domai
 
 function fixture(profile,level=18){
   const form=BALL_CATALOG.find(x=>x.classId===profile&&x.level===level),enemy=BALL_CATALOG.find(x=>x.classId==='blade'&&x.level===level);
-  const a=createArena([{...form,id:'owner',ballId:form.id},{...enemy,id:'enemy',ballId:enemy.id}],{mode:'duel',seed:410});
+  const a=createArena([{...form,id:'owner',ballId:form.id},{...enemy,id:'enemy',ballId:enemy.id}],{mode:'duel',combatTuning:{classicLayout:true},seed:410});
   const [b,q]=a.balls;Object.assign(b,{x:55,y:100,heading:0});Object.assign(q,{x:235,y:100,heading:Math.PI});b.domainState.side='left';q.domainState.side='right';q.domainState.status='locked';
   const events=[],hits=[],c={emit:(a,type,kind,source,target,x,y,extra)=>events.push({type,kind,sourceId:source?.id,targetId:target?.id,x,y,...extra}),hit:(...args)=>hits.push(args)};
   a.tick=100;b.domainState.status='warning';b.domainState.warningAt=82;domainTick(a,c);domainProjectileTick(a,c);

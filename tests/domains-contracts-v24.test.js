@@ -6,7 +6,7 @@ import {createArena,stepArena} from '../packages/sim/arena.js';
 import {domainTick,domainPrepareHit,advanceDomainObject,domainSnapshot} from '../packages/sim/domains.js';
 import {flushHealing} from '../packages/sim/mechanics.js';
 const build=(id,level,pid)=>{const f=BALL_CATALOG.find(f=>f.classId===id&&f.level===level-1);return {...f,id:pid,ballId:f.id};};
-function scene(id,level=18){const a=createArena([build(id,level,'owner'),build('blade',level,'target')],{seed:24077});for(const [i,b]of a.balls.entries()){Object.assign(b,{x:50+i*190,px:50+i*190,y:109,py:109,vx:0,vy:0,kx:0,ky:0,next:1e6});b.cl.speed=0;if(b.hero){b.hero.next=1e6;b.hero.baseSpeed=0;}}a.balls[0].domainState.side='left';a.balls[1].domainState.side='right';return a;}
+function scene(id,level=18){const a=createArena([build(id,level,'owner'),build('blade',level,'target')],{seed:24077});for(const [i,b]of a.balls.entries()){Object.assign(b,{x:50+i*(a.width-100),px:50+i*(a.width-100),y:109,py:109,vx:0,vy:0,kx:0,ky:0,next:1e6});b.cl.speed=0;if(b.hero){b.hero.next=1e6;b.hero.baseSpeed=0;}}a.balls[0].domainState.side='left';a.balls[1].domainState.side='right';return a;}
 const context={emit:()=>{},nearby:()=>[]};
 function activate(a){a.tick=100;for(const b of a.balls){b.domainState.status='warning';b.domainState.warningAt=82;}domainTick(a,context);}
 
@@ -15,13 +15,13 @@ for(const id of Object.keys(DOMAINS))test(`${id}: legal Lv18/19/20 natural clock
     const a=scene(id,level),b=a.balls[0];let starts=0,ends=0;
     for(let i=0;i<1458;i++){stepArena(a);starts+=a.tickEvents.filter(e=>e.type==='domain-start'&&e.sourceId===b.id).length;ends+=a.tickEvents.filter(e=>e.type==='domain-end'&&e.sourceId===b.id).length;}
     assert.equal(b.domainState.startTick,978);assert.equal(b.domainState.endsAt,1458);assert.equal(starts,1);assert.equal(ends,1);assert.equal(b.domainState.status,'spent');assert.ok(b.awakeningState.actionCount<=1,'passive orbit may attempt a missed finisher, never repeat it');
-    const p=scene(id,level);activate(p);const [owner,target]=p.balls;owner.x=90;target.x=120;
+    const p=scene(id,level);activate(p);const [owner,target]=p.balls;owner.x=90;target.x=p.width/2-15;
     const extra=()=>({source:owner,target,kind:'domain-test',domainId:owner.domainState.id,heroBudgetIds:[owner.awakeningState.root],power:.3});
     let h=extra();domainPrepareHit(p,h,{x:100,y:109});assert.notEqual(h.cancelled,true);
     h=extra();domainPrepareHit(p,h,{x:150,y:109});assert.equal(h.cancelled,true,'actual source outside');
     target.x=150;h=extra();domainPrepareHit(p,h,{x:100,y:109});assert.equal(h.cancelled,true,'target center outside');
     const ordinary={source:owner,target,kind:'body',power:1};domainPrepareHit(p,ordinary,{x:100,y:109});assert.equal(ordinary.power,1);assert.notEqual(ordinary.cancelled,true);
-    p.tick=owner.domainState.endsAt;domainTick(p,context);target.x=120;h=extra();domainPrepareHit(p,h,{x:100,y:109});assert.equal(h.cancelled,true);assert.equal(domainSnapshot(p).regions.length,0);
+    p.tick=owner.domainState.endsAt;domainTick(p,context);target.x=p.width/2-15;h=extra();domainPrepareHit(p,h,{x:100,y:109});assert.equal(h.cancelled,true);assert.equal(domainSnapshot(p).regions.length,0);
     const fresh=scene(id,level).balls[0];assert.equal(fresh.domainState.status,'charging');assert.equal(fresh.domainState.bonus,0);assert.equal(fresh.domainState.actions,0);assert.equal(fresh.domainState.signatureUsed,false);assert.equal(fresh.awakeningState.used,false);
   }
 });
