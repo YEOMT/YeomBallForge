@@ -218,6 +218,8 @@ export function startPractice(root, {preferences = () => ({})} = {}) {
     state.session = {teacher:true,me:builds[0],options,room:{players:builds,paused:false,cheers:[]},serverOffset:0};
     root.innerHTML = header() + '<div class="practice-live-toolbar"><p>1:1 연습 대결</p><label>재생 속도<select data-practice-setting="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><div class="practice-broadcast"></div><div class="sf-actions practice-battle-actions">' + button('restartPractice','연습 처음으로') + '</div>';
     speed = 1;
+    // The launch button may have been below the fold in the setup form.
+    root.closest('dialog')?.scrollTo?.(0,0);
     broadcast = new Broadcast(root.querySelector('.practice-broadcast'),state.session);
     if(options.sound)unlockAudio();
     last = performance.now(); debt = 0; lastSnapshot = -10;

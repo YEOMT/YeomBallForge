@@ -128,7 +128,9 @@ class SessionUI {
     window.forgeSeenProfiles??=new Set();
     for(const b of this.me.inventory?.slots||[this.me])if(b?.classId)window.forgeSeenProfiles.add(b.classId);
     if(this.me.currentMatch&&this.me.currentMatch!==priorMatch&&this.attached){
-      if(this.ranking?.tab!=='live')this.notify('경기가 시작됐어요. 랭킹에서 볼 수 있어요.');
+      // A restored match opens directly on the live tab. Don't cover it with
+      // the reminder intended for players who stayed in quiz or forge.
+      if(this.ranking && this.ranking.tab!=='live')this.notify('경기가 시작됐어요. 랭킹에서 볼 수 있어요.');
     }
     const receipt=this.me.pendingForge;
     if(receipt&&!receipt.acknowledged&&receipt.resultId!==this.shownReceipt){this.shownReceipt=receipt.resultId;this.receiptReady=false;clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>{this.receiptReady=true;this.render();},forgeDisplayMs(receipt,this.options?.reduced));}
