@@ -232,6 +232,15 @@ export function drawFinishTitle(c,fin,time,geometry){
   c.font='900 '+size+'px system-ui, "Malgun Gothic",sans-serif';
   c.fillStyle='#14263e';
   const title=fin.verdict.knockout?'승리':'판정승';
-  c.fillText(fin.verdict.name+' '+title,0,h*.115,w*.92);
+  const player=fin.verdict.player;
+  if(player){
+    const text=fin.verdict.name+' '+title+'!';
+    const heading=Math.max(12,Math.min(size,size*w*.92/Math.max(1,c.measureText(text).width)));
+    c.font='900 '+heading+'px system-ui, "Malgun Gothic",sans-serif';
+    c.fillText(text,0,h*.105,w*.92);
+    c.fillStyle='#344c66';
+    c.font='700 '+Math.max(10,Math.min(24,h*.048))+'px system-ui, "Malgun Gothic",sans-serif';
+    c.fillText('플레이어 · '+player,0,h*.187,w*.88);
+  }else c.fillText(fin.verdict.name+' '+title,0,h*.115,w*.92);
   c.restore();
 }

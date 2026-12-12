@@ -1,0 +1,1816 @@
+{
+  "pairs": [
+    {
+      "p": "crimson",
+      "q": "crimson",
+      "seed": 30000,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 807,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9603,
+      "hash": "a5befbefa9483df6c864abf5518a11bc704c2a89c8b35f20d1726044d01a2671"
+    },
+    {
+      "p": "crimson",
+      "q": "blade",
+      "seed": 31000,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 564,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 399,
+      "split": 399,
+      "peak": 10020,
+      "hash": "6901d8988bde2abbe1e65aeb07242e3edd37f193615aee9b71f36a86ea4bcb32"
+    },
+    {
+      "p": "crimson",
+      "q": "portal",
+      "seed": 31001,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 430,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 265,
+      "split": 265,
+      "peak": 11834,
+      "hash": "e24c820d88197b3def0cdc3845e6f51ab21c9445f01f84ffc3359aedf1880211"
+    },
+    {
+      "p": "crimson",
+      "q": "summoner",
+      "seed": 31002,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 436,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 271,
+      "split": 271,
+      "peak": 9612,
+      "hash": "1616a73b5b1d6889b02e911508bd6bcfdbd852e6856a811794382bef441f6c32"
+    },
+    {
+      "p": "frost",
+      "q": "frost",
+      "seed": 30001,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 855,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 7409,
+      "hash": "1249546f1f47ef20261698f294e222f739a850cb9ec5e32b4143cb4bd0ac83a1"
+    },
+    {
+      "p": "frost",
+      "q": "portal",
+      "seed": 31010,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 481,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 316,
+      "split": 316,
+      "peak": 9962,
+      "hash": "b09120d239770b8113e0bef4d3d44704e5e2f7b4f4cb7fd6912bec69915f063c"
+    },
+    {
+      "p": "frost",
+      "q": "summoner",
+      "seed": 31011,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 554,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 389,
+      "split": 389,
+      "peak": 9259,
+      "hash": "ff39a0e7123119f26acde40a8deb15a2db436255ba74e0c57835a714b8f07f09"
+    },
+    {
+      "p": "frost",
+      "q": "crystal",
+      "seed": 31012,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 757,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 10375,
+      "hash": "bef37aaa08bc1f23434ba19f06be66e94fea781c2acc0e6721ca36424b5ff81f"
+    },
+    {
+      "p": "bolt",
+      "q": "bolt",
+      "seed": 30002,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 652,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 6582,
+      "hash": "0d8b08028ab7eb19a3d79b450423f0ce68c248c42f0bd287bbe7514952d180f0"
+    },
+    {
+      "p": "bolt",
+      "q": "summoner",
+      "seed": 31020,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 449,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 284,
+      "split": 284,
+      "peak": 8815,
+      "hash": "e005b5602082707727d50020bf0d962630be05a33d4ab7876d94344218ce224a"
+    },
+    {
+      "p": "bolt",
+      "q": "crystal",
+      "seed": 31021,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 483,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 318,
+      "split": 318,
+      "peak": 10820,
+      "hash": "bbe4fa667ff5d17f5953cdc277ef008e2d76c4b01548e0cbd003a64451f990f6"
+    },
+    {
+      "p": "bolt",
+      "q": "beam",
+      "seed": 31022,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 535,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 370,
+      "split": 370,
+      "peak": 6816,
+      "hash": "ff9c2c62e37071bfd6cfdab826945e891d29991ca909f1e06805ad018c44f703"
+    },
+    {
+      "p": "mace",
+      "q": "mace",
+      "seed": 30003,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 630,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 465,
+      "split": 465,
+      "peak": 7262,
+      "hash": "f31d87e14955a19f5f24b0d0f12e0bd7de0d1edc274bf43f1086ef954337ec61"
+    },
+    {
+      "p": "mace",
+      "q": "crystal",
+      "seed": 31030,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 613,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 448,
+      "split": 448,
+      "peak": 11808,
+      "hash": "ef7a904fdaf569c13b41ff2a496a6ec35e0bccac3a5aeafd189bb9ec2047193d"
+    },
+    {
+      "p": "mace",
+      "q": "beam",
+      "seed": 31031,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 545,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 380,
+      "split": 380,
+      "peak": 8547,
+      "hash": "b0c5164ed42c4feb790b275f46e802ebe6063c79c4e2dffc2c1dca1091c13a54"
+    },
+    {
+      "p": "mace",
+      "q": "cue_master",
+      "seed": 31032,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 696,
+      "winner": "A",
+      "reason": "decision_double_ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9302,
+      "hash": "c4a5730c17676401ffcb2311e6a60ec101ccd0a7c28c3507ecc6b9dd54f8e439"
+    },
+    {
+      "p": "seed",
+      "q": "seed",
+      "seed": 30004,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1030,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 10964,
+      "hash": "43af05785f2a6d963083bb24f4da0a452f1ea14e32ebe5e25eaabc4a21f6a011"
+    },
+    {
+      "p": "seed",
+      "q": "beam",
+      "seed": 31040,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 547,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 382,
+      "split": 382,
+      "peak": 11328,
+      "hash": "164d524c0a18a6c70d0aad96d9384643f3819e8e230266525d5e1107b484dae7"
+    },
+    {
+      "p": "seed",
+      "q": "cue_master",
+      "seed": 31041,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 812,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 10530,
+      "hash": "897e023040a6cce7c088498c5595e0084c87b48652e2f54f823977d69ff802ae"
+    },
+    {
+      "p": "seed",
+      "q": "scrap_mech",
+      "seed": 31042,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 654,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 10524,
+      "hash": "7839c5fef61b521e480a97683a047599085239b691b27ddadcafcf00286a2a43"
+    },
+    {
+      "p": "blade",
+      "q": "blade",
+      "seed": 30005,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 957,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 7508,
+      "hash": "891eaf2dee71f623a589d889c5eea8905a93fc699a6f60c99edfe2031e8d1ee2"
+    },
+    {
+      "p": "blade",
+      "q": "cue_master",
+      "seed": 31050,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 912,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 10173,
+      "hash": "714ea5b48c5946eb4325cf20018ffa42aac000d2b0d69aa0b606248f9d33d974"
+    },
+    {
+      "p": "blade",
+      "q": "scrap_mech",
+      "seed": 31051,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 472,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 307,
+      "split": 307,
+      "peak": 10139,
+      "hash": "4b2c5be17bf59688ab89c167cb37b7ca4fa2d425c8a4bd4f5c6b9c350098fbc0"
+    },
+    {
+      "p": "blade",
+      "q": "prism",
+      "seed": 31052,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 548,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 383,
+      "split": 383,
+      "peak": 10519,
+      "hash": "d5d93c02c2d7169b9ea99d9af4758e1f93bb1913f1e15e1cf5c463b963a1b14f"
+    },
+    {
+      "p": "portal",
+      "q": "portal",
+      "seed": 30006,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 999,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9971,
+      "hash": "389a0bf870afa52e946526f1dc3c6ff8ea8be8ba328a391bb1d64ba425e330c4"
+    },
+    {
+      "p": "portal",
+      "q": "scrap_mech",
+      "seed": 31060,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 548,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 383,
+      "split": 383,
+      "peak": 10824,
+      "hash": "feebbcec51edff11364ecde738c1e7707c5d89d54069a3991ab0164815679d52"
+    },
+    {
+      "p": "portal",
+      "q": "prism",
+      "seed": 31061,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 330,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 165,
+      "split": 165,
+      "peak": 9198,
+      "hash": "4dccab1c555203e5d7e1a1e7c849d9ffae106b67be9171af4b9b2ed63f55fdac"
+    },
+    {
+      "p": "portal",
+      "q": "gravity",
+      "seed": 31062,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 348,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 183,
+      "split": 183,
+      "peak": 8616,
+      "hash": "9a9305a06a95b25a1c10d71e1c9ccf17d1a32bf752a7893af4676ae346227bbb"
+    },
+    {
+      "p": "summoner",
+      "q": "summoner",
+      "seed": 30007,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 780,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9128,
+      "hash": "1cb18425007a7c723f726dc5c43c8a6c6e600f0854800b15d17ebae7ddafefdf"
+    },
+    {
+      "p": "summoner",
+      "q": "prism",
+      "seed": 31070,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 441,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 276,
+      "split": 276,
+      "peak": 10194,
+      "hash": "3b8f1293345978e1949fa57004c55da327725c36ed74ae8a4676ea03cbf117c0"
+    },
+    {
+      "p": "summoner",
+      "q": "gravity",
+      "seed": 31071,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 505,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 340,
+      "split": 340,
+      "peak": 8502,
+      "hash": "396efc3246324e036d639c3ad7e7fae2a6c8f7162a248d11be412dde38c8ae94"
+    },
+    {
+      "p": "summoner",
+      "q": "hourglass",
+      "seed": 31072,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 562,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 397,
+      "split": 397,
+      "peak": 10647,
+      "hash": "37d6fc61a2a78b670eeeb93079fe7179c908a409f3671a23774843ce8cb0767f"
+    },
+    {
+      "p": "crystal",
+      "q": "crystal",
+      "seed": 30008,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1957,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 13050,
+      "hash": "fa411de4d0ae734798001693f0c1c59acd6a69c4ddc3399d8c44c2aaf3eb6b5a"
+    },
+    {
+      "p": "crystal",
+      "q": "gravity",
+      "seed": 31080,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 500,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 335,
+      "split": 335,
+      "peak": 11290,
+      "hash": "a6cbcdf9f3794797b68c22d4fe0ae745e6742b7925bf389c1b3ea541818bce59"
+    },
+    {
+      "p": "crystal",
+      "q": "hourglass",
+      "seed": 31081,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 691,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 11828,
+      "hash": "ce7761ab099ff377108b5949e96ff1d84cb22ad11966d4b3e8daba9dd0358313"
+    },
+    {
+      "p": "crystal",
+      "q": "gomu_pirate",
+      "seed": 31082,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 528,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 363,
+      "split": 363,
+      "peak": 10516,
+      "hash": "539644aa47404ac050d778410b7fd4bc928ffca5ccbd6f1ab03ec3acbf5fb48b"
+    },
+    {
+      "p": "beam",
+      "q": "beam",
+      "seed": 30009,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1347,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 8439,
+      "hash": "cc70a772cf0daba070b73d4b7b735e8ea89af9584df068d9ddbc794e94f217a5"
+    },
+    {
+      "p": "beam",
+      "q": "hourglass",
+      "seed": 31090,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 521,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 356,
+      "split": 356,
+      "peak": 11900,
+      "hash": "eb3ed031e555fec81bc12dac883451a8952d6e5c23b54bdfdd12ae8857cfbcb6"
+    },
+    {
+      "p": "beam",
+      "q": "gomu_pirate",
+      "seed": 31091,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 366,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 201,
+      "split": 201,
+      "peak": 11173,
+      "hash": "83e86551b48b683fc6e8bbebc68f8203f66b87766162ab1c196c980a994b2c70"
+    },
+    {
+      "p": "beam",
+      "q": "muhahan",
+      "seed": 31092,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 393,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 228,
+      "split": 228,
+      "peak": 8675,
+      "hash": "46963526fe377490e83c2d772af0ef8a79c7ae3545356879e753260213c465d5"
+    },
+    {
+      "p": "cue_master",
+      "q": "cue_master",
+      "seed": 30010,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1005,
+      "winner": "A",
+      "reason": "decision_double_ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 8551,
+      "hash": "68a8c38e5a7fba6808ebcc05940fb94eeb55bd1ced0b52b686cb98455307a7e7"
+    },
+    {
+      "p": "cue_master",
+      "q": "gomu_pirate",
+      "seed": 31100,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 755,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9035,
+      "hash": "bf6f6fcf7230a571f8a9d7f0d55c9aded8a821d7c5774e9446adf4a5c277889e"
+    },
+    {
+      "p": "cue_master",
+      "q": "muhahan",
+      "seed": 31101,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 884,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 11117,
+      "hash": "ebacf5f17404274323535f171bc3f3ebb30ee77de51459a7580b2c47f787b96c"
+    },
+    {
+      "p": "cue_master",
+      "q": "crimson",
+      "seed": 31102,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 542,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 377,
+      "split": 377,
+      "peak": 10206,
+      "hash": "66c0a57a6eb946d7dd3f460649eaf6c22c82bad8d8359af10ec6653feec81ef7"
+    },
+    {
+      "p": "scrap_mech",
+      "q": "scrap_mech",
+      "seed": 30011,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1374,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 8842,
+      "hash": "656d3fa2489a8d523f96a28ee22cbd387efb264128fea516c82dd0153bded3b7"
+    },
+    {
+      "p": "scrap_mech",
+      "q": "muhahan",
+      "seed": 31110,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 508,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 343,
+      "split": 343,
+      "peak": 9697,
+      "hash": "61ef7e58eb69dfd5aa1d4dc063415102a720521d1373ad75c553cede465564c9"
+    },
+    {
+      "p": "scrap_mech",
+      "q": "crimson",
+      "seed": 31111,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 518,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 353,
+      "split": 353,
+      "peak": 9861,
+      "hash": "6dac376a1a9e80dc14a14936eae8b8044fb9fc30361a966395ccff8399cb677a"
+    },
+    {
+      "p": "scrap_mech",
+      "q": "frost",
+      "seed": 31112,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 421,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 256,
+      "split": 256,
+      "peak": 11584,
+      "hash": "2d173afd77c2169afb596edaecf5242511ca72e9f1626861257cafc17417054c"
+    },
+    {
+      "p": "prism",
+      "q": "prism",
+      "seed": 30012,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 616,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 451,
+      "split": 451,
+      "peak": 8794,
+      "hash": "d68006462f4a162a1470f02d3b22e4405eb95b58efcf950fffcc12c1c9c39d0c"
+    },
+    {
+      "p": "prism",
+      "q": "crimson",
+      "seed": 31120,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 535,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 370,
+      "split": 370,
+      "peak": 10964,
+      "hash": "27027f4ef2372afb2a67668720f660ffe4d2b450d71206557c5e010185d76733"
+    },
+    {
+      "p": "prism",
+      "q": "frost",
+      "seed": 31121,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 337,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 172,
+      "split": 172,
+      "peak": 8305,
+      "hash": "ea2b6ff0266fa9136ebbdeb2dd2db3453ba7eb1fbd4c9e28e7106524cdfd968d"
+    },
+    {
+      "p": "prism",
+      "q": "bolt",
+      "seed": 31122,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 530,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 365,
+      "split": 365,
+      "peak": 10279,
+      "hash": "4a941d6687d3ece66d3140e639ae693981521dfe801f87d99da06a504844eeb2"
+    },
+    {
+      "p": "gravity",
+      "q": "gravity",
+      "seed": 30013,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 798,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 8767,
+      "hash": "00ebc4d6bbda7520a373238a2a62cfedbf465f8e3981041fdfecbf2075237b59"
+    },
+    {
+      "p": "gravity",
+      "q": "frost",
+      "seed": 31130,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 379,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 214,
+      "split": 214,
+      "peak": 8357,
+      "hash": "22cf820c60d31fb2a598c2939fc3b9c67c0906922c5f1f3430ab0108bf806a36"
+    },
+    {
+      "p": "gravity",
+      "q": "bolt",
+      "seed": 31131,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 365,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 200,
+      "split": 200,
+      "peak": 8139,
+      "hash": "7eff5c65d3279408bc72d7310ead6c5138d59bed18cb64f2347820a1a313e525"
+    },
+    {
+      "p": "gravity",
+      "q": "mace",
+      "seed": 31132,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 322,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 157,
+      "split": 157,
+      "peak": 8905,
+      "hash": "08e14739330db48d4f20b75bc1e308afef7bef95a9d1980a761c91a6224c581d"
+    },
+    {
+      "p": "hourglass",
+      "q": "hourglass",
+      "seed": 30014,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1483,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 10962,
+      "hash": "1638faf1fa095a9bcb0a84986f5c47b15326ef147c8764b1b3a065913ddb20e8"
+    },
+    {
+      "p": "hourglass",
+      "q": "bolt",
+      "seed": 31140,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 519,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 354,
+      "split": 354,
+      "peak": 11071,
+      "hash": "64f775f2fb4377b083018f1f990fb5808874ffecfddb6e9c618321f6e5c2c8b4"
+    },
+    {
+      "p": "hourglass",
+      "q": "mace",
+      "seed": 31141,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 575,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 410,
+      "split": 410,
+      "peak": 9886,
+      "hash": "9f6aa1f31534889ba27e9dde49a3cd3dd9633069c2369a6d4ab81b1bc725f548"
+    },
+    {
+      "p": "hourglass",
+      "q": "seed",
+      "seed": 31142,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 747,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 11126,
+      "hash": "362369a616201f71c09447c977902e6f337ebde27237b2e4dbc03ddc9135f48d"
+    },
+    {
+      "p": "gomu_pirate",
+      "q": "gomu_pirate",
+      "seed": 30015,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 847,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9138,
+      "hash": "e50c273c7443753b4ff5b0fce213ba8ad209f726127c14b9a6f013f0c653c04a"
+    },
+    {
+      "p": "gomu_pirate",
+      "q": "mace",
+      "seed": 31150,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 397,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 232,
+      "split": 232,
+      "peak": 8904,
+      "hash": "3578d0e2ef5eb4de7ba2e3ea946d01dc864890e7737ffeb625011d3e42996e02"
+    },
+    {
+      "p": "gomu_pirate",
+      "q": "seed",
+      "seed": 31151,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 747,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 8474,
+      "hash": "34a150d8391cf5a243aa10127141d82c547a857ba9e707bc2badee29dd57c31d"
+    },
+    {
+      "p": "gomu_pirate",
+      "q": "blade",
+      "seed": 31152,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 558,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 393,
+      "split": 393,
+      "peak": 9314,
+      "hash": "1845b6dfacfc893ad410b3fd1e8052708911c0f2df2810f49b18084655133554"
+    },
+    {
+      "p": "muhahan",
+      "q": "muhahan",
+      "seed": 30016,
+      "lv": 16,
+      "side": "a",
+      "pattern": "abcab",
+      "ticks": 1028,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 7584,
+      "hash": "52a241077bfd30b036a153980135812beffc093b8b6cccb7371263cee430e296"
+    },
+    {
+      "p": "muhahan",
+      "q": "seed",
+      "seed": 31160,
+      "lv": 20,
+      "side": "b",
+      "pattern": "aaaaaaa",
+      "ticks": 558,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 393,
+      "split": 393,
+      "peak": 9619,
+      "hash": "322772d2b857492c4c817ade2014c3714a4df597af39b1a9a48040639c76224d"
+    },
+    {
+      "p": "muhahan",
+      "q": "blade",
+      "seed": 31161,
+      "lv": 20,
+      "side": "a",
+      "pattern": "bbbbbbb",
+      "ticks": 838,
+      "winner": "A",
+      "reason": "ko",
+      "activeTicks": 480,
+      "split": 480,
+      "peak": 9663,
+      "hash": "f5c4c58e651cf6737aefa804fd235d5f3f6e998a09b5327ab051a0d7d1cd85c0"
+    },
+    {
+      "p": "muhahan",
+      "q": "portal",
+      "seed": 31162,
+      "lv": 20,
+      "side": "b",
+      "pattern": "ccccccc",
+      "ticks": 558,
+      "winner": "B",
+      "reason": "ko",
+      "activeTicks": 393,
+      "split": 393,
+      "peak": 11221,
+      "hash": "690540f6905f850c4e655b469717d93407313f34c935c04c7b506413485e67f7"
+    }
+  ],
+  "everyTick": 44979,
+  "firstMismatch": null,
+  "peakSnapshot": 13050,
+  "domains": {
+    "v3:crimson:domain:a": {
+      "kinds": [
+        "crater"
+      ],
+      "damage": 12.7,
+      "warning": 120,
+      "start": 165,
+      "end": 535,
+      "seed": 31120
+    },
+    "v3:crimson:domain:b": {
+      "kinds": [
+        "fire-road"
+      ],
+      "damage": 36,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30000
+    },
+    "v3:blade:domain:a": {
+      "kinds": [
+        "lunar-dance"
+      ],
+      "damage": 61,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30005
+    },
+    "v3:portal:domain:b": {
+      "kinds": [
+        "rift-lock"
+      ],
+      "damage": 75.2,
+      "warning": 120,
+      "start": 165,
+      "end": 548,
+      "seed": 31060
+    },
+    "v3:summoner:domain:a": {
+      "kinds": [
+        "mirror-shadow"
+      ],
+      "damage": 28.6,
+      "warning": 120,
+      "start": 165,
+      "end": 436,
+      "seed": 31002
+    },
+    "v3:frost:domain:a": {
+      "kinds": [
+        "ice-wall",
+        "ice-break"
+      ],
+      "damage": 75,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30001
+    },
+    "v3:frost:domain:b": {
+      "kinds": [
+        "winter-wave",
+        "winter-shatter"
+      ],
+      "damage": 64.5,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30001
+    },
+    "v3:portal:domain:a": {
+      "kinds": [
+        "mirror-gate"
+      ],
+      "damage": 0,
+      "warning": 120,
+      "start": 165,
+      "end": 481,
+      "seed": 31010
+    },
+    "v3:summoner:domain:b": {
+      "kinds": [
+        "night-hunt"
+      ],
+      "damage": 66.6,
+      "warning": 120,
+      "start": 165,
+      "end": 441,
+      "seed": 31070
+    },
+    "v3:crystal:domain:a": {
+      "kinds": [
+        "castle-wall"
+      ],
+      "damage": 0,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31012
+    },
+    "v3:bolt:domain:a": {
+      "kinds": [
+        "storm-wire"
+      ],
+      "damage": 79,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30002
+    },
+    "v3:bolt:domain:b": {
+      "kinds": [
+        "lightning-mark"
+      ],
+      "damage": 52.5,
+      "warning": 120,
+      "start": 165,
+      "end": 449,
+      "seed": 31020
+    },
+    "v3:crystal:domain:b": {
+      "kinds": [
+        "glass-gale"
+      ],
+      "damage": 33.3,
+      "warning": 120,
+      "start": 165,
+      "end": 500,
+      "seed": 31080
+    },
+    "v3:beam:domain:a": {
+      "kinds": [
+        "beam-trace"
+      ],
+      "damage": 40.4,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30009
+    },
+    "v3:mace:domain:a": {
+      "kinds": [
+        "return-wall"
+      ],
+      "damage": 22.3,
+      "warning": 120,
+      "start": 165,
+      "end": 545,
+      "seed": 31031
+    },
+    "v3:mace:domain:b": {
+      "kinds": [
+        "fault",
+        "uplift"
+      ],
+      "damage": 39.6,
+      "warning": 120,
+      "start": 165,
+      "end": 575,
+      "seed": 31141
+    },
+    "v3:beam:domain:b": {
+      "kinds": [
+        "lens"
+      ],
+      "damage": 34.4,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30009
+    },
+    "v3:cue_master:domain:a": {
+      "kinds": [
+        "rail-charge"
+      ],
+      "damage": 4.8,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31050
+    },
+    "v3:seed:domain:a": {
+      "kinds": [
+        "thorn-maze",
+        "garden-bud"
+      ],
+      "damage": 63.5,
+      "warning": 120,
+      "start": 165,
+      "end": 558,
+      "seed": 31160
+    },
+    "v3:seed:domain:b": {
+      "kinds": [
+        "garden-bud",
+        "bloom-chain"
+      ],
+      "damage": 21,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31042
+    },
+    "v3:cue_master:domain:b": {
+      "kinds": [
+        "pocket",
+        "pocket-return"
+      ],
+      "damage": 16,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31100
+    },
+    "v3:scrap_mech:domain:a": {
+      "kinds": [
+        "magnet-rail",
+        "magnet-dive"
+      ],
+      "damage": 31.9,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30011
+    },
+    "v3:blade:domain:b": {
+      "kinds": [
+        "eclipse-mark",
+        "eclipse-slash"
+      ],
+      "damage": 15.8,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30005
+    },
+    "v3:scrap_mech:domain:b": {
+      "kinds": [
+        "hangar",
+        "recall-armor",
+        "reassembly"
+      ],
+      "damage": 17.5,
+      "warning": 120,
+      "start": 165,
+      "end": 472,
+      "seed": 31051
+    },
+    "v3:prism:domain:a": {
+      "kinds": [
+        "rainbow"
+      ],
+      "damage": 57,
+      "warning": 120,
+      "start": 165,
+      "end": 337,
+      "seed": 31121
+    },
+    "v3:prism:domain:b": {
+      "kinds": [
+        "bleach",
+        "white-night"
+      ],
+      "damage": 60.4,
+      "warning": 120,
+      "start": 165,
+      "end": 530,
+      "seed": 31122
+    },
+    "v3:gravity:domain:a": {
+      "kinds": [
+        "well"
+      ],
+      "damage": 69.6,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30013
+    },
+    "v3:gravity:domain:b": {
+      "kinds": [
+        "reverse-well"
+      ],
+      "damage": 70.7,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30013
+    },
+    "v3:hourglass:domain:a": {
+      "kinds": [
+        "yesterday"
+      ],
+      "damage": 22.2,
+      "warning": 120,
+      "start": 165,
+      "end": 521,
+      "seed": 31090
+    },
+    "v3:hourglass:domain:b": {
+      "kinds": [
+        "noon",
+        "time-return"
+      ],
+      "damage": 41.3,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31142
+    },
+    "v3:gomu_pirate:domain:a": {
+      "kinds": [
+        "spring-deck"
+      ],
+      "damage": 14.4,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 30015
+    },
+    "v3:gomu_pirate:domain:b": {
+      "kinds": [
+        "deck-salvo"
+      ],
+      "damage": 40.4,
+      "warning": 120,
+      "start": 165,
+      "end": 558,
+      "seed": 31152
+    },
+    "v3:muhahan:domain:a": {
+      "kinds": [
+        "seam-entry",
+        "seam-exit"
+      ],
+      "damage": 36,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31161
+    },
+    "v3:muhahan:domain:b": {
+      "kinds": [
+        "absolute-gap"
+      ],
+      "damage": 51.2,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "seed": 31101
+    }
+  },
+  "finishers": {
+    "v3:crimson:20:a": {
+      "kinds": [
+        "solar-core",
+        "sunburst"
+      ],
+      "damage": 296.3,
+      "warning": 42,
+      "seed": 31000
+    },
+    "v3:blade:20:b": {
+      "kinds": [
+        "full-moon"
+      ],
+      "damage": 221.7,
+      "warning": 42,
+      "seed": 31051
+    },
+    "v3:crimson:20:b": {
+      "kinds": [
+        "eclipse",
+        "corona"
+      ],
+      "damage": 308.5,
+      "warning": 42,
+      "seed": 31120
+    },
+    "v3:portal:20:b": {
+      "kinds": [
+        "collapse"
+      ],
+      "damage": 213.6,
+      "warning": 42,
+      "seed": 31010
+    },
+    "v3:crimson:20:c": {
+      "kinds": [
+        "phoenix-flight"
+      ],
+      "damage": 232.2,
+      "warning": 42,
+      "seed": 31002
+    },
+    "v3:summoner:20:b": {
+      "kinds": [
+        "swarm"
+      ],
+      "damage": 60,
+      "warning": 42,
+      "seed": 31011
+    },
+    "v3:frost:20:a": {
+      "kinds": [
+        "glacier",
+        "glacial-shatter"
+      ],
+      "damage": 176.2,
+      "warning": 42,
+      "seed": 31010
+    },
+    "v3:frost:20:b": {
+      "kinds": [
+        "avalanche"
+      ],
+      "damage": 187,
+      "warning": 42,
+      "seed": 31011
+    },
+    "v3:frost:20:c": {
+      "kinds": [
+        "ice-riposte"
+      ],
+      "damage": 192.6,
+      "warning": 42,
+      "seed": 31012
+    },
+    "v3:crystal:20:b": {
+      "kinds": [
+        "shard-storm"
+      ],
+      "damage": 280.5,
+      "warning": 42,
+      "seed": 31030
+    },
+    "v3:bolt:20:a": {
+      "kinds": [
+        "white-flash"
+      ],
+      "damage": 187,
+      "warning": 42,
+      "seed": 31020
+    },
+    "v3:bolt:20:b": {
+      "kinds": [
+        "conduction"
+      ],
+      "damage": 117.4,
+      "warning": 42,
+      "seed": 31021
+    },
+    "v3:bolt:20:c": {
+      "kinds": [
+        "thundercloud",
+        "discharge"
+      ],
+      "damage": 113.6,
+      "warning": 42,
+      "seed": 31022
+    },
+    "v3:beam:20:b": {
+      "kinds": [
+        "horizon"
+      ],
+      "damage": 292.7,
+      "warning": 42,
+      "seed": 31031
+    },
+    "v3:mace:20:a": {
+      "kinds": [
+        "wall-crush"
+      ],
+      "damage": 148.1,
+      "warning": 42,
+      "seed": 31030
+    },
+    "v3:mace:20:b": {
+      "kinds": [
+        "titan-mace"
+      ],
+      "damage": 259.5,
+      "warning": 42,
+      "seed": 31150
+    },
+    "v3:mace:20:c": {
+      "kinds": [
+        "sky-hammer",
+        "quake",
+        "fissure"
+      ],
+      "damage": 213.6,
+      "warning": 42,
+      "seed": 31032
+    },
+    "v3:cue_master:20:b": {
+      "kinds": [
+        "break"
+      ],
+      "damage": 128,
+      "warning": 42,
+      "seed": 31101
+    },
+    "v3:seed:20:a": {
+      "kinds": [
+        "root-cage"
+      ],
+      "damage": 112.2,
+      "warning": 42,
+      "seed": 31040
+    },
+    "v3:seed:20:b": {
+      "kinds": [
+        "spiral-bloom"
+      ],
+      "damage": 184.4,
+      "warning": 42,
+      "seed": 31142
+    },
+    "v3:seed:20:c": {
+      "kinds": [
+        "fruit",
+        "rebirth"
+      ],
+      "damage": 171,
+      "warning": 42,
+      "seed": 31042
+    },
+    "v3:scrap_mech:20:b": {
+      "kinds": [
+        "assemble",
+        "colossus"
+      ],
+      "damage": 204.3,
+      "warning": 42,
+      "seed": 31060
+    },
+    "v3:blade:20:a": {
+      "kinds": [
+        "twelve-moons"
+      ],
+      "damage": 80.4,
+      "warning": 42,
+      "seed": 31050
+    },
+    "v3:blade:20:c": {
+      "kinds": [
+        "draw",
+        "shadow-cut"
+      ],
+      "damage": 222.5,
+      "warning": 42,
+      "seed": 31052
+    },
+    "v3:prism:20:b": {
+      "kinds": [
+        "converge",
+        "white-star"
+      ],
+      "damage": 134.2,
+      "warning": 42,
+      "seed": 31052
+    },
+    "v3:portal:20:a": {
+      "kinds": [
+        "ambush"
+      ],
+      "damage": 186.4,
+      "warning": 42,
+      "seed": 31060
+    },
+    "v3:portal:20:c": {
+      "kinds": [
+        "rift-salvo"
+      ],
+      "damage": 180,
+      "warning": 42,
+      "seed": 31062
+    },
+    "v3:gravity:20:b": {
+      "kinds": [
+        "supernova"
+      ],
+      "damage": 273.4,
+      "warning": 42,
+      "seed": 31062
+    },
+    "v3:summoner:20:a": {
+      "kinds": [
+        "legion-dash"
+      ],
+      "damage": 245.6,
+      "warning": 42,
+      "seed": 31070
+    },
+    "v3:summoner:20:c": {
+      "kinds": [
+        "fuse-shadow",
+        "giant"
+      ],
+      "damage": 248.3,
+      "warning": 42,
+      "seed": 31072
+    },
+    "v3:hourglass:20:b": {
+      "kinds": [
+        "clock-echo"
+      ],
+      "damage": 228.9,
+      "warning": 42,
+      "seed": 31081
+    },
+    "v3:crystal:20:a": {
+      "kinds": [
+        "backflow"
+      ],
+      "damage": 107,
+      "warning": 42,
+      "seed": 31080
+    },
+    "v3:crystal:20:c": {
+      "kinds": [
+        "crush-gate"
+      ],
+      "damage": 222,
+      "warning": 42,
+      "seed": 31082
+    },
+    "v3:gomu_pirate:20:b": {
+      "kinds": [
+        "titan-fist",
+        "titan-rupture"
+      ],
+      "damage": 211,
+      "warning": 42,
+      "seed": 31091
+    },
+    "v3:beam:20:a": {
+      "kinds": [
+        "star-core"
+      ],
+      "damage": 219.2,
+      "warning": 42,
+      "seed": 31090
+    },
+    "v3:beam:20:c": {
+      "kinds": [
+        "light-rain"
+      ],
+      "damage": 256.8,
+      "warning": 42,
+      "seed": 31092
+    },
+    "v3:muhahan:20:b": {
+      "kinds": [
+        "violet-tide"
+      ],
+      "damage": 181.6,
+      "warning": 42,
+      "seed": 31092
+    },
+    "v3:cue_master:20:a": {
+      "kinds": [
+        "four-cushion",
+        "gold-cue"
+      ],
+      "damage": 281.4,
+      "warning": 42,
+      "seed": 31100
+    },
+    "v3:cue_master:20:c": {
+      "kinds": [
+        "final-cue"
+      ],
+      "damage": 240.8,
+      "warning": 42,
+      "seed": 31102
+    },
+    "v3:scrap_mech:20:a": {
+      "kinds": [
+        "airborne"
+      ],
+      "damage": 245.6,
+      "warning": 42,
+      "seed": 31110
+    },
+    "v3:scrap_mech:20:c": {
+      "kinds": [
+        "eject",
+        "orbital-break"
+      ],
+      "damage": 154.8,
+      "warning": 42,
+      "seed": 31112
+    },
+    "v3:prism:20:a": {
+      "kinds": [
+        "spectrum"
+      ],
+      "damage": 171.2,
+      "warning": 42,
+      "seed": 31120
+    },
+    "v3:prism:20:c": {
+      "kinds": [
+        "chroma-cage"
+      ],
+      "damage": 64.2,
+      "warning": 42,
+      "seed": 31122
+    },
+    "v3:gravity:20:a": {
+      "kinds": [
+        "singularity",
+        "implosion"
+      ],
+      "damage": 176.2,
+      "warning": 42,
+      "seed": 31130
+    },
+    "v3:gravity:20:c": {
+      "kinds": [
+        "cluster-fall"
+      ],
+      "damage": 120,
+      "warning": 42,
+      "seed": 31132
+    },
+    "v3:hourglass:20:a": {
+      "kinds": [
+        "return-time"
+      ],
+      "damage": 199.2,
+      "warning": 42,
+      "seed": 31140
+    },
+    "v3:hourglass:20:c": {
+      "kinds": [
+        "rewind"
+      ],
+      "damage": 49.6,
+      "warning": 42,
+      "seed": 31142
+    },
+    "v3:gomu_pirate:20:a": {
+      "kinds": [
+        "tempest-fist"
+      ],
+      "damage": 171.2,
+      "warning": 42,
+      "seed": 31150
+    },
+    "v3:gomu_pirate:20:c": {
+      "kinds": [
+        "coil-load",
+        "meteor-fist",
+        "meteor-crash"
+      ],
+      "damage": 128.2,
+      "warning": 42,
+      "seed": 31152
+    },
+    "v3:muhahan:20:a": {
+      "kinds": [
+        "fold-seam",
+        "fold-cut"
+      ],
+      "damage": 225.8,
+      "warning": 42,
+      "seed": 31160
+    },
+    "v3:muhahan:20:c": {
+      "kinds": [
+        "infinite-gap",
+        "gap-lure",
+        "gap-split"
+      ],
+      "damage": 62.7,
+      "warning": 42,
+      "seed": 31162
+    }
+  },
+  "maxProc": 1,
+  "maxSumRoundedDamagePerRoot": 136.70000000000002,
+  "missingDomains": [],
+  "missingFinishers": []
+}

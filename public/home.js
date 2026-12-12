@@ -1,4 +1,3 @@
-import {roster as artRoster} from './visual-map-v32.js';
 import {bindGuide,guideMarkup} from './signature-guide.js';
 import {fillIcons} from './icons.js';
 import {unlockAudio} from './arena.js';
@@ -63,29 +62,8 @@ function guide() {
 }
 function art(){
   if(!mount.hidden)return;
-  const grid=(hidden,level=9)=>artRoster.filter(row=>classes[row.classId].hidden===hidden).map(row=>
-    '<figure style="--accent:'+row.accent+'">'+portrait({classId:row.classId,level},'art-card')+
-    '<figcaption>'+htmlEsc(row.name)+'<small>'+'Lv.'+(level+1)+' · '+htmlEsc(classes[row.classId].n[level===19?4:level===15?3:2])+'</small></figcaption></figure>').join('');
-  overlay('볼 아트 갤러리','<section class="art-shelf">'+
-    '<div class="art-toolbar"><div role="group" aria-label="이미지 크기">'+[32,40,48,64].map(n=>
-      '<button data-size="'+n+'" aria-pressed="'+(n===64)+'">'+n+' px</button>').join('')+
-    '</div><button data-paper aria-pressed="false">밝은 배경</button></div>'+
-    '<div class="art-stage" role="group" aria-label="진화 단계">'+['기본','각성','초월'].map((name,i)=>'<button data-stage="'+[9,15,19][i]+'" aria-pressed="'+(i===0)+'">'+name+'</button>').join('')+'</div>'+
-    guideMarkup()+'<h3>일반 <small>12</small></h3><div class="art-grid">'+grid(false)+'</div>'+
-    '<h3>히든 <small>05</small></h3><div class="art-grid art-rare">'+grid(true)+'</div></section>',true);
-  const shelf=body.querySelector('.art-shelf');
-  bindGuide(shelf);
-  for(const stage of shelf.querySelectorAll('[data-stage]'))stage.onclick=()=>{
-    for(const b of shelf.querySelectorAll('[data-stage]'))b.setAttribute('aria-pressed',String(b===stage));
-    for(const target of shelf.querySelectorAll('.art-grid'))
-      target.innerHTML=grid(target.classList.contains('art-rare'),Number(stage.dataset.stage));
-  };
-  for(const size of shelf.querySelectorAll('[data-size]'))size.onclick=()=>{
-    shelf.style.setProperty('--diameter',size.dataset.size+'px');
-    for(const b of shelf.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',String(b===size));
-  };
-  const paper=shelf.querySelector('[data-paper]');
-  paper.onclick=()=>paper.setAttribute('aria-pressed',String(shelf.classList.toggle('paper')));
+  overlay('볼 도감',guideMarkup(),true);
+  bindGuide(body);
 }
 async function practice() {
   if(!mount.hidden)return;

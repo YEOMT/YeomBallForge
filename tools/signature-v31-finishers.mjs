@@ -27,7 +27,7 @@ function run(pick,seed,pattern){
     assert.ok(total.length<=LIMITS.maxActiveObjectsPerOwner&&!a.eventOverflow&&a.tick<=2400);
     if(b.sig.cast){
       const used=b.sig.cast.root.used;
-      assert.ok(Number.isFinite(used)&&used<=LIMITS.finisherDamage+1e-6);
+      assert.ok(Number.isFinite(used)&&used<=LIMITS.finisherDamage*b.sig.damageScale+1e-6);
       row.peakRoot=Math.max(row.peakRoot,used);
     }
     for(const ev of a.tickEvents){
@@ -84,7 +84,8 @@ for(const [i,pick] of list.entries()){
   assert.notEqual(same.motionAndHp,mixed.motionAndHp,pick.id);
   rows.push({same,mixed});
 }
-const result={scope:'45 paired Lv20 duels. Fixed opponent, seed, A domain and ultimate. Only earlier directions change. Track sampled HP, motion and ultimate geometry at six-tick intervals.',rows};
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/ultimate-pairs.json',JSON.stringify(result,null,2)+'\n');
+assert.equal(rows.length,51);
+const result={scope:'51 paired Lv20 duels. Fixed opponent, seed, A domain and ultimate. Only earlier directions change. Track sampled HP, motion and ultimate geometry at six-tick intervals.',rows};
+await mkdir('docs/evidence-v3.3',{recursive:true});
+await writeFile('docs/evidence-v3.3/ultimate-pairs.json',JSON.stringify(result,null,2)+'\n');
 console.log('PASS',rows.length,'paired Lv20 scenarios',rows.flatMap(r=>[r.same,r.mixed]).filter(r=>!r.hits).length,'with no direct ultimate damage');

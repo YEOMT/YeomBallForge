@@ -13,13 +13,13 @@ const make=(level=19)=>createArena(['mace','crystal'].map((c,i)=>({
   ...signaturePreset(c,level,i?'bca':'a',i?'a':'b'),id:i?'r':'l',name:i?'R':'L'
 })),{id:'trace',seed:31030,outcomePolicy:'ranking'});
 
-test('v3.2 handshake isolates old clients and preserves signature choice IDs',()=>{
-  assert.equal(SIGNATURE_HANDSHAKE.economyVersion,'signature-economy-v3.2');
-  assert.equal(SIGNATURE_HANDSHAKE.abilityRevision,3);
-  for(const field of ['combatVersion','contentVersion','buildVersion'])assert.equal(SIGNATURE_HANDSHAKE[field],'3.2.0');
+test('v3.3 handshake isolates old clients and preserves signature choice IDs',()=>{
+  assert.equal(SIGNATURE_HANDSHAKE.economyVersion,'signature-economy-v3.3');
+  assert.equal(SIGNATURE_HANDSHAKE.abilityRevision,4);
+  for(const field of ['combatVersion','contentVersion','buildVersion'])assert.equal(SIGNATURE_HANDSHAKE[field],'3.3.0');
   assert.equal(checkCompatibility(SIGNATURE_HANDSHAKE,{}),'signature-v3');
-  for(const override of [{abilityRevision:1},{abilityRevision:2},{economyVersion:'signature-economy-v3'},
-    ...['3.0.0','3.1.0'].flatMap(version=>[{combatVersion:version},{contentVersion:version},{buildVersion:version}])])
+  for(const override of [{abilityRevision:1},{abilityRevision:2},{abilityRevision:3},{economyVersion:'signature-economy-v3.2'},{economyVersion:'signature-economy-v3'},
+    ...['3.0.0','3.1.0','3.2.0'].flatMap(version=>[{combatVersion:version},{contentVersion:version},{buildVersion:version}])])
     assert.throws(()=>checkCompatibility({...SIGNATURE_HANDSHAKE,...override},{}),e=>e.code==='VERSION_MISMATCH');
   for(const p of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const row=contractFor(p.id);

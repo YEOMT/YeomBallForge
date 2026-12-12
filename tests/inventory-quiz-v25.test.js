@@ -40,36 +40,36 @@ test('deadline finalization preserves a legal previous profile and does not chan
   assert.equal(forgeResultDelay({success:true,level:17}),750);assert.equal(forgeResultDelay({success:true,level:1}),400);
 });
 
-test('one UTF-8 English 40-question bank serves the server, practice and downloadable TXT',async()=>{
-  assert.equal(await fs.readFile(new URL('../examples/BALLFORGE_English_Vocabulary_40.txt',import.meta.url),'utf8'),DEFAULT_BANK_TEXT+'\n');
+test('one UTF-8 English 50-question bank serves the server, practice and downloadable TXT',async()=>{
+  assert.equal(await fs.readFile(new URL('../examples/BALLFORGE_English_Vocabulary_50.txt',import.meta.url),'utf8'),DEFAULT_BANK_TEXT+'\n');
   assert.equal(await fs.readFile(new URL('../public/sample-quiz.txt',import.meta.url),'utf8'),DEFAULT_BANK_TEXT+'\n');
-  const bank=defaultBank();assert.equal(bank.count,40);assert.equal(bank.filename,DEFAULT_BANK_NAME);assert.deepEqual(bank.errors,[]);
-  assert.equal(new Set(bank.items.map(q=>q.text)).size,40);assert.equal(DEFAULT_PRACTICE_QUESTIONS.length,40);
-  for(let i=0;i<40;i++){const q=bank.items[i],p=DEFAULT_PRACTICE_QUESTIONS[i];assert.equal(q.text,p[0]);assert.match(q.text,/^[a-z]+$/);assert.deepEqual(q.answers.map(a=>a.text),p[1]);assert.equal(p[2],0);assert.equal(new Set(p[1]).size,4);assert.equal(q.explanation,p[3]);}
-  assert.equal(parseBank('\uFEFF'+DEFAULT_BANK_TEXT.replaceAll('\n','\r\n')).count,40);
+  const bank=defaultBank();assert.equal(bank.count,50);assert.equal(bank.filename,DEFAULT_BANK_NAME);assert.deepEqual(bank.errors,[]);
+  assert.equal(new Set(bank.items.map(q=>q.text)).size,50);assert.equal(DEFAULT_PRACTICE_QUESTIONS.length,50);
+  for(let i=0;i<50;i++){const q=bank.items[i],p=DEFAULT_PRACTICE_QUESTIONS[i];assert.equal(q.text,p[0]);assert.match(q.text,/^[a-z]+$/);assert.deepEqual(q.answers.map(a=>a.text),p[1]);assert.equal(p[2],0);assert.equal(new Set(p[1]).size,4);assert.equal(q.explanation,p[3]);}
+  assert.equal(parseBank('\uFEFF'+DEFAULT_BANK_TEXT.replaceAll('\n','\r\n')).count,50);
   assert.ok(parseBank(DEFAULT_BANK_TEXT+'\n'+DEFAULT_BANK_TEXT.split('\n')[0]).errors.length);
   for(const q of assignQuestions(bank.items)){const visible=publicQuestion(q);assert.deepEqual(Object.keys(visible).sort(),['answers','attemptId','id','text']);assert.equal(visible.answers.length,4);assert.equal(q.correctAnswer.text,bank.items.find(x=>x.id===q.id).answers[0].text);}
 });
 
-test('practice shares 60/60 preparation, 90 tickets at forty correct, no early forge and exactly-once seed',()=>{
+test('practice shares 60/60 preparation, 110 tickets at fifty correct, no early forge and exactly-once seed',()=>{
   const lesson=createPracticeLesson(DEFAULT_PRACTICE_QUESTIONS,'v25',{now:0,draw:()=>.25});
   assert.equal(lesson.phase,'QUIZ');assert.equal(lesson.inventory.tickets,10);
   assert.throws(()=>practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},0,()=>0));
   const indexes=[];
-  for(let i=0;i<40;i++){
+  for(let i=0;i<50;i++){
     const q=practiceQuestion(lesson,i*100,true);indexes.push(q.index);const answer=q.answerOrder.indexOf(0);
     const r=practiceAnswer(lesson,q.attemptId,answer,i*100);assert.equal(r.correct,true);
     assert.equal(practiceAnswer(lesson,q.attemptId,answer,i*100),r);
   }
-  assert.equal(new Set(indexes).size,40);assert.notDeepEqual(indexes,Array.from({length:40},(_,i)=>i));
-  assert.equal(lesson.inventory.tickets,90);assert.equal(lesson.initialCorrect,40);assert.equal(lesson.phase,'FORGE');
-  assert.equal(lesson.deadline,63900);assert.equal(practiceQuestion(lesson,4000,true),null);
-  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},63899,()=>0);
-  assert.equal(tickPracticeLesson(lesson,63900),'ACTIVE');assert.equal(lesson.initialLevel,2);assert.equal(lesson.initialRating,1008);
-  assert.equal(lesson.inventory.slots[0].lastForge.automatic,true);assert.equal(lesson.inventory.tickets,89);
+  assert.equal(new Set(indexes).size,50);assert.notDeepEqual(indexes,Array.from({length:50},(_,i)=>i));
+  assert.equal(lesson.inventory.tickets,110);assert.equal(lesson.initialCorrect,50);assert.equal(lesson.phase,'FORGE');
+  assert.equal(lesson.deadline,64900);assert.equal(practiceQuestion(lesson,5000,true),null);
+  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},64899,()=>0);
+  assert.equal(tickPracticeLesson(lesson,64900),'ACTIVE');assert.equal(lesson.initialLevel,2);assert.equal(lesson.initialRating,1008);
+  assert.equal(lesson.inventory.slots[0].lastForge.automatic,true);assert.equal(lesson.inventory.tickets,109);
   const initial=structuredClone(lesson.initialSnapshot);
-  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},63901,()=>0);
-  tickPracticeLesson(lesson,64000);assert.deepEqual(lesson.initialSnapshot,initial);assert.equal(lesson.initialRating,1008);
+  practiceForge(lesson,0,'enhance',{quote:forgeQuote(lesson.inventory.slots[0])},64901,()=>0);
+  tickPracticeLesson(lesson,65000);assert.deepEqual(lesson.initialSnapshot,initial);assert.equal(lesson.initialRating,1008);
   assert.equal(practiceEligibility(lesson,indexes[0],89999).eligible,false);
   assert.equal(practiceEligibility(lesson,indexes[0],90000).eligible,true);
 });

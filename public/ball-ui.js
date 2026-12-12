@@ -1,3 +1,4 @@
+import {signatureStats} from './packages/content/signature-stats.js';
 import {SIGNATURE_CLASSES,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {resolveBallVisual} from './visual-assets.js';
 import {publicLevel} from './packages/content/economy.js';
@@ -12,7 +13,7 @@ export function ballOf(build){
   if(build?.rulesetId===SIGNATURE_RULESET||build?.ballId?.startsWith('v3:')){
     const [,id,lv]=build.ballId?.split(':')||[],level=build.level??Number(lv)-1;
     const classId=build.classId||id||'basic',row=SIGNATURE_CLASSES[classId];
-    const name=signatureName(classId,level);
+    const name=build.ballName||signatureName(classId,level);
     return {id:build.ballId,classId,level,tier:tierOf(level),color:row?.c,name,profileName:name,hidden:!!row?.hidden,rulesetId:SIGNATURE_RULESET,
       abilityRevision:build.abilityRevision,targetDisplayLevel:build.targetDisplayLevel};
   }
@@ -31,7 +32,19 @@ export function portrait(ball, className = '') {
   return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(src) + '" alt="" decoding="async" loading="lazy"></span>';
 }
 
+export function weightLine(ball,{compact=false}={}){
+  const {maxHp,bodyDamage}=signatureStats(ball.classId,ball.level,ball.modifiers);
+  // Round as the server does before formatting fractional contact damage.
+  const hp=Math.round(maxHp*10)/10,contact=Math.round(bodyDamage*10)/10;
+  if(compact)return '<small>HP '+hp+' · 기본 충돌 '+contact+'</small>';
+  return '<span class="sf-weight"><span>최대 HP <b>'+hp+'</b></span><span>기본 충돌 <b>'+contact.toFixed(1)+'</b></span></span>';
+}
 export function ballStats(ball, level = 20 - (ball?.tier || 20)) {
+  if(ball?.rulesetId===SIGNATURE_RULESET){
+    const stats=signatureStats(ball.classId,level,ball.modifiers);
+    const cl=SIGNATURE_PROFILES[ball.classId]||CLASSES[ball.classId]||CLASSES.basic;
+    return {hp:stats.maxHp,attack:stats.baseAttack,speed:Math.round((cl.speed||1)*(ball.modifiers?.speed||1)*100)/100};
+  }
   const cl = SIGNATURE_PROFILES[ball?.classId] || CLASSES[ball?.classId] || CLASSES.basic;
   return {
     hp:Math.ceil((COMBAT.hpBase + level * COMBAT.hpPerLevel) * (cl.hpScale || 1) * (ball?.modifiers?.hp || 1)),

@@ -1,6 +1,6 @@
-import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS} from './packages/content/signature-v3.js';
-import {htmlEsc as esc,portrait} from './ball-ui.js';
-import {signatureStyle} from './signature-feedback.js';
+import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName} from './packages/content/signature-v3.js';
+import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
+import {choiceInfo} from './signature-choice.js';
 
 // Match-up notes describe observable conditions. The balls move automatically.
 const notes={
@@ -23,29 +23,88 @@ const notes={
   hourglass:'기록한 위치와 경로를 다시 사용해요. 같은 자리에 오래 남는 장판은 귀환 뒤에도 위험해요.'
 };
 
-export function guideMarkup(){
-  const jobs=Object.values(classes).map(c=>'<option value="'+c.id+'">'+esc(c.n[0])+'</option>');
+// Resolve discovery before creating markup. An anonymous gallery has no
+// participant and never receives the session's private list of discoveries.
+const stages=[2,5,10,16,20];
+function catalog(discovered){
+  const approved=new Set(discovered);
+  return Object.values(classes).map(c=>c.hidden&&!approved.has(c.id)
+    ?{id:c.id,hidden:true,locked:true,name:c.n[0]}
+    :{id:c.id,hidden:c.hidden,name:c.n[0],profile:c});
+}
+const unknown='<span class="sg-mystery" aria-label="미발견">???</span>';
+function cards(rows,level){
+  return rows.map(row=>{
+    const image=row.locked?unknown:portrait({classId:row.id,level:level-1},'art-card');
+    const caption=row.locked?'???':'Lv.'+level+' · '+esc(signatureName(row.id,level-1));
+    return `<button type="button" class="sg-card${row.locked?' is-secret':''}" data-guide-job="${row.id}"
+      style="--accent:${row.locked?'#818da5':row.profile.c}">${image}
+      <span>${esc(row.name)}<small>${caption}</small></span></button>`;
+  }).join('');
+}
+function detail(row,n){
+  if(!row||row.locked)return unknown+'<strong>'+esc(row?.name||'???')+'</strong>'+
+    '<p>기술 ??? · 능력 ??? · 각성 ??? · 초월 ???</p>';
+  const c=row.profile;
+  const lines=Array.from(n===16?'ab':'abc',d=>choiceInfo(c,n,d));
+  const trail=stages.map(lv=>'<span><small>Lv.'+lv+'</small>'+esc(signatureName(row.id,lv-1))+'</span>').join('');
+  return '<div>'+portrait({classId:row.id,level:n-1})+'<div><b>'+esc(signatureName(row.id,n-1))+
+    '</b>'+weightLine({classId:row.id,level:n-1})+'<p>'+esc(notes[row.id])+'</p></div></div>'+
+    '<div class="sg-evolution">'+trail+'</div><ol>'+lines.map(({name,description,trigger},i)=>
+      '<li><b>'+'ABC'[i]+' · '+esc(name)+'</b><p>'+esc(trigger)+' · '+esc(description)+'</p></li>').join('')+'</ol>';
+}
+
+export function guideMarkup(discovered=[]){
+  const rows=catalog(discovered);
+  const jobs=rows.map(c=>'<option value="'+c.id+'">'+(c.hidden?'히든 · ':'')+esc(c.name)+'</option>');
   const levels=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b).map(n=>
     '<option value="'+n+'"'+(n===16?' selected':'')+'>Lv.'+n+({9:' 새 기술',15:' 연계 완성',16:' 영역 각성',20:' 초월'}[n]||' 증강')+'</option>');
-  return '<details class="sig-guide"><summary>전투 도감 · 기술과 상성</summary>'+
-    '<div class="sg-pick"><select aria-label="도감 직업">'+jobs.join('')+'</select>'+
-    '<select aria-label="도감 단계">'+levels.join('')+'</select></div><div class="sg-info"></div></details>';
+  return `<section class="art-shelf">
+    <div class="art-toolbar"><div role="group" aria-label="이미지 크기">${[32,40,48,64].map(n=>
+      '<button type="button" data-size="'+n+'" aria-pressed="'+(n===64)+'">'+n+' px</button>').join('')}</div>
+      <button type="button" data-paper aria-pressed="false">밝은 배경</button></div>
+    <div class="art-stage" role="group" aria-label="진화 단계">${stages.map(n=>
+      '<button type="button" data-stage="'+n+'" aria-pressed="'+(n===2)+'">Lv.'+n+'</button>').join('')}</div>
+    <details class="sig-guide"><summary>전투 도감 · 기술과 상성</summary>
+      <div class="sg-pick"><select aria-label="도감 직업">${jobs.join('')}</select>
+      <select aria-label="도감 단계">${levels.join('')}</select></div><div class="sg-info" aria-live="polite"></div></details>
+    <h3>일반 <small>12</small></h3><div class="art-grid">${cards(rows.filter(r=>!r.hidden),2)}</div>
+    <h3>히든 <small>발견 ${rows.filter(r=>r.hidden&&!r.locked).length} / 5</small></h3>
+    <div class="art-grid art-rare">${cards(rows.filter(r=>r.hidden),2)}</div>
+  </section>`;
 }
-export function bindGuide(shelf){
+export function bindGuide(root,discovered=[]){
+  const rows=catalog(discovered),shelf=root.querySelector('.art-shelf');
   const guide=shelf.querySelector('.sig-guide');
   const [job,level]=guide.querySelectorAll('select');
   const render=()=>{
-    const c=classes[job.value],n=Number(level.value);
-    const lines=n===16?c.a:c.u.map((u,i)=>{
-      const move=signatureStyle('v3:'+c.id+':'+n+':'+'abc'[i])?.move;
-      return [move?u[0]+' · '+move:u[0],u[1+AUGMENT_LEVELS.indexOf(n)]];
-    });
+    const row=rows.find(c=>c.id===job.value);
     const panel=guide.querySelector('.sg-info');
-    panel.style.setProperty('--job',c.c);
-    panel.innerHTML='<div>'+portrait({classId:c.id,level:n-1})+'<div><b>'+esc(c.n[n===16?3:n===20?4:n>9?2:n>4?1:0])+
-      '</b><p>'+esc(notes[c.id])+'</p></div></div><ol>'+lines.map(([name,summary],i)=>
-        '<li><b>'+'ABC'[i]+' · '+esc(name)+'</b><p>'+esc(summary)+'</p></li>').join('')+'</ol>';
+    panel.style.setProperty('--job',row?.profile?.c||'#818da5');
+    level.disabled=!row||row.locked;
+    panel.classList.toggle('is-secret',level.disabled);
+    panel.innerHTML=detail(row,Number(level.value));
   };
   guide.ontoggle=()=>{if(guide.open)render();};
   job.onchange=level.onchange=render;
+  shelf.onclick=e=>{
+    const button=e.target.closest('button');
+    if(!button||!shelf.contains(button))return;
+    const {guideJob,stage,size}=button.dataset;
+    if(guideJob){
+      job.value=guideJob;
+      guide.open=true;render();
+      job.focus({preventScroll:true});guide.scrollIntoView({block:'start'});
+      return;
+    }
+    if(stage||size){
+      for(const b of button.parentElement.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      if(size)shelf.style.setProperty('--diameter',size+'px');
+      if(stage)for(const grid of shelf.querySelectorAll('.art-grid')){
+        grid.innerHTML=cards(rows.filter(r=>r.hidden===grid.classList.contains('art-rare')),Number(stage));
+      }
+    }else if(button.hasAttribute('data-paper')){
+      button.setAttribute('aria-pressed',String(shelf.classList.toggle('paper')));
+    }
+  };
 }
