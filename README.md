@@ -1,8 +1,12 @@
-# YeomBallForge v3.0.0 · MY SIGNATURE
+# YeomBallForge v3.1.0 · SIGNATURE REFINEMENT
 
 영어 문제를 풀어 두 공을 Lv.1에서 Lv.20까지 키우는 1대1 자동 전투 게임입니다. 교사 1명과 학생 최대 30명이 참여합니다. 새 수업과 연습은 12개의 일반 직업과 3개의 히든 직업을 사용합니다. Lv.2에서 직업을 정하고 일곱 번의 증강과 한 번의 영역 선택으로 전투 방식을 만듭니다.
 
-**검토용 브랜치**입니다. [실전 영상](docs/evidence-v3/combat.webm), [증강별 검사와 밸런스](docs/evidence-v3/README.md), [강화 정책 및 소켓 측정](docs/evidence-v3/growth.md)을 확인하세요. 운영 배포는 진행하지 않았습니다.
+Lv.9에서는 앞선 선택과 이어지는 콤보가 열리고 Lv.15에서 빌드별 연계가 완성됩니다. Lv.16에 두 영역 중 하나를 고르고 Lv.20에 초월을 선택합니다. 기술의 발동, 실제 적중, 방어와 회수는 서버에서 구분해 전투 화면과 리플레이에 전달합니다.
+
+**v3.1 검토 자료** · [연계 비교 영상](docs/evidence-v3.1/combos.webm) · [전투와 KO](docs/evidence-v3.1/combat.webm) · [테스트 결과와 한계](docs/evidence-v3.1/README.md) · [구현 명세](spec/v3.1-signature-refinement.md)
+
+- [v3.0 증강별 검사와 밸런스](docs/evidence-v3/README.md), [강화 정책 및 소켓 측정](docs/evidence-v3/growth.md)
 
 - [v2.7 전투 이미지·KO 비교](docs/evidence-v2.7/README.md)
 - [공식 플레이 주소](https://yeomt.github.io/YeomBallForge/)

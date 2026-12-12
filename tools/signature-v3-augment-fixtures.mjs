@@ -39,23 +39,43 @@ function fixture(pick){
   }
   const key=classId+'-'+level+direction;
   switch(key){
+    case 'mace-15a':m.slam={side:1,x:216,y:84,tick:T-28,opposite:false};break;
+    case 'mace-9b':m.fullTurn=T;break;
+    case 'mace-15b':m.secondHead=T-2;break;
+    case 'cue_master-15b':m.auxHit=T-1;m.cueHit=T-7;break;
     case 'mace-12c':
     case 'gravity-12c': e.x=178;break;
     case 'mace-12b':m.mace=T-120;break;
-    case 'crimson-9a':e.x=215;break;
+    case 'crimson-9a':
+    case 'prism-9a':m.flight={lastWallTick:T-1,wallX:0,wallY:82};break;
+    case 'prism-15a':m.spectrum=[1,2,3].map(i=>({contactTick:T-i}));break;
+    case 'gravity-9c':a.objects.push({id:'sat',kind:'star',owner:b,x:58,y:84,r:7,
+      vx:0,vy:0,contactTick:T-1,contactX:e.x,contactY:e.y});break;
+    case 'frost-9c':b.sig.lastGuardBreak={tick:T-1};break;
+    case 'bolt-15c':m.dash=T-24;break;
+    case 'blade-15a':m.turns=3;m.fullTurn=T;break;
+    case 'portal-9b':a.objects.push({id:'trap',kind:'trapdoor',owner:b,x:e.x,y:e.y,r:22,vx:0,vy:0});break;
+    case 'summoner-3c':
+    case 'summoner-9c':m.souls=1;a.objects.push({id:'soul',kind:'soul',owner:b,x:b.x,y:b.y,r:7,vx:0,vy:0});break;
     case 'mace-9a':
     case 'mace-12a': e.x=215;m.slamSide=2;attack='wallslam';break;
     case 'crimson-15c':e.x=215;m.blaze=T-6;attack='bounce';break;
     case 'crimson-9c':m.hit=T-20;break;
     case 'frost-9a':m.layers=2;break;
+    case 'gravity-15b':m.touch=T-7;break;
     case 'frost-18a':
     case 'frost-12b':
-    case 'gravity-15b':
     case 'crystal-12c':e.x=18;m.wallCount=[1,0,0,0];break;
     case 'bolt-9a':
     case 'bolt-9c':m.dash=T-31;break;
     case 'bolt-12a':m.dash=T-37;break;
     case 'seed-12b':m.hits=1;break;
+    case 'seed-15a':m.crossLine='first';m.crossAt=T-11;
+      a.objects.push({id:'second',kind:'bramble',owner:b,x:66,y:84,r:7,vx:0,vy:0,contactTick:T-1,contactX:e.x,contactY:e.y});
+      break;
+    case 'seed-15b':m.blooms=[point(22,68),point(63,128)];break;
+    case 'seed-3c':
+    case 'seed-9c':
     case 'seed-15c':
       m.harvested=2;
       a.objects.push({id:'seed3',kind:'seed',owner:b,x:35,y:84,r:7,vx:0,vy:0});
@@ -73,16 +93,17 @@ function fixture(pick){
       b.hero.resource=1;
       a.objects.push({id:'detached',kind:'plate',owner:b,x:38,y:84,r:7,vx:0,vy:0});
       break;
-    case 'scrap_mech-15b':
+    case 'scrap_mech-15b':m.losses=1;b.hero.resource=0;break;
     case 'scrap_mech-9c':b.hero.resource=0;break;
     default:if(b.hero&&classId==='scrap_mech')b.hero.resource=1;
   }
   if(classId==='cue_master'){
-    const o={id:'cue1',kind:'hero-cue',owner:b,x:key==='cue_master-18a'?111:92,y:110,r:10,vx:-200,vy:63,bounces:level===3?1:3};
+    const o={id:'cue1',kind:'hero-cue',owner:b,x:key==='cue_master-18a'?111:92,y:110,r:10,vx:-200,vy:63,bounces:level===3?1:level===9?2:3};
     a.objects.push(o);m.cueId=o.id;m.rail=3;m.cueHits=type(pick)==='tick'?0:o.bounces;
     if(key==='cue_master-9b')a.objects.push({id:'cue2',kind:'cue',owner:b,x:107,y:110,r:7,vx:166,vy:0});
   }
   if(type(pick)==='hurt')attack='body';
+  if(classId==='crystal'&&[9,15].includes(level))attack='block';
   if(type(pick)==='wall')attack='bounce';
   const event={kind:type(pick),attack,tick:T,damage:15,x:e.x,y:e.y};
   const ctx=makeContext(a,b,e,{emit(){}}).select(pick);
@@ -96,7 +117,7 @@ function mechanics({a,b,e}){
   assert.ok(attrs.every(Number.isFinite));
   const shapes=a.sig.objects.map(o=>{
     assert.ok([o.x,o.y,o.vx,o.vy,o.r,o.from,o.expires,o.damage].every(Number.isFinite));
-    assert.ok(o.from<o.expires&&o.damage>0&&o.owner===b);
+    assert.ok(o.from<o.expires&&(o.damage>0||['vine-bud','concentrate','hourmark','corepull'].includes(o.kind))&&o.owner===b);
     return [o.x,o.y,o.x2,o.y2,o.vx,o.vy,o.r,o.from,o.expires,o.damage,o.orbit,o.spin,
       o.knockback,o.pull,o.slow,o.interval,o.bounces,o.homing,o.pierce,o.follow];
   });
@@ -144,7 +165,7 @@ export function verifyAugments(){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const report=verifyAugments();
-  await mkdir('docs/evidence-v3',{recursive:true});
-  await writeFile('docs/evidence-v3/augments.json',JSON.stringify(report,null,2)+'\n');
+  await mkdir('docs/evidence-v3.1',{recursive:true});
+  await writeFile('docs/evidence-v3.1/augments.json',JSON.stringify(report,null,2)+'\n');
   console.log('PASS',report.count,'isolated card fixtures');
 }

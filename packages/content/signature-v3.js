@@ -1,8 +1,8 @@
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.0.0';
+export const SIGNATURE_VERSION='3.1.0';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=1;
+export const ABILITY_REVISION=2;
 export const AUGMENT_LEVELS=Object.freeze([3,6,9,12,15,18,20]);
 export const SIGNATURE_META=Object.freeze({rulesetId:SIGNATURE_RULESET,buildVersion:SIGNATURE_VERSION,
   contentVersion:SIGNATURE_VERSION,combatVersion:SIGNATURE_VERSION,economyVersion:'signature-economy-v3',abilityRevision:ABILITY_REVISION});

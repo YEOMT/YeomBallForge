@@ -36,6 +36,6 @@ assert.ok(rows.every(r=>r.equipped===6));
 const missing=rows.filter(row=>!row.activations).map(row=>row.id);
 const report={matches,level:19,patterns:['a','b','c'],observed:rows.length-missing.length,missing,
   scope:'Three opponents per side and fixed direction. No forced events or RNG overrides. hits counts positive direct signature hits. Movement, shielding and changes to a base object need not create a separate hit.',rows};
-await mkdir('docs/evidence-v3',{recursive:true});
-await writeFile('docs/evidence-v3/augment-natural.json',JSON.stringify(report,null,2)+'\n');
+await mkdir('docs/evidence-v3.1',{recursive:true});
+await writeFile('docs/evidence-v3.1/augment-natural.json',JSON.stringify(report,null,2)+'\n');
 console.log('matches',matches,'activated',report.observed,'not observed',missing);

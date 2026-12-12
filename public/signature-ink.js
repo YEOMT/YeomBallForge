@@ -1,0 +1,170 @@
+// Stamps are unfilled, faint heraldry on the floor. Only the server shapes
+// below use strong outlines. No paint function creates an object or a hit.
+const crests={
+  mace:['M-28 -24V24 M-23 -18V18 M28 -24V24 M23 -18V18 M-16 -10L-5 0 -16 10 M16 -10L5 0 16 10',
+    'M-29 0H-12L0 -28 -5 -3 10 -8 1 22 15 0H29 M-17 14L-9 11 -13 26 M20 -23L16 -13 8 -14'],
+  seed:['M-27 -23Q-26 28 21 22 M27 -22Q19 31 -26 23 M-8 -5Q-20 -9 -18 -19Q-8 -18 -8 -5 M6 6Q26 3 21 -9Q9 -6 6 6',
+    'M0 -4Q-18 -32 0 -29Q18 -32 0 -4 M4 0Q32 -18 29 0Q32 18 4 0 M0 4Q18 32 0 29Q-18 32 0 4 M-4 0Q-32 18 -29 0Q-32 -18 -4 0'],
+  cue_master:['M-27 -13V-27H27V-13 M-27 13V27H27V13 M-27 0L0 -23 27 0 0 23Z M-10 2L0 -7 10 2',
+    'M-29 -13Q-12 -12 -12 -29 M29 -13Q12 -12 12 -29 M-29 13Q-12 12 -12 29 M29 13Q12 12 12 29 M-10 -10L10 10 M10 -10L-10 10'],
+  scrap_mech:['M-24 -24V5A24 24 0 0 0 24 5V-24H10V5A10 10 0 0 1 -10 5V-24Z M-23 -14H-10 M23 -14H10',
+    'M-24 -14L0 -28 24 -14V14L0 28 -24 14Z M-24 -14L0 0 24 -14 M0 0V28 M-13 -8L0 -16 13 -8V8L0 16 -13 8Z'],
+  crimson:['M-28 21L-11 -7 -3 -1 12 -8 28 21Z M-6 -13L-15 -27 M4 -14L9 -27 M-22 -8L-29 -13',
+    'M0 24L-28 -7 -27 -22 -6 -4 0 -12 6 -4 27 -22 28 -7Z M-18 11L0 28 18 11'],
+  frost:['M-26 21V-12L-17 -25 -11 -8 -2 -14 5 -7 16 -27 26 -9V21Z M-12 -7V16 M5 -6V16',
+    'M0 -29V29 M-25 -14L25 14 M25 -14L-25 14 M-8 -23L0 -16 8 -23 M-8 23L0 16 8 23 M-20 -20V-10L-28 -5 M20 20V10L28 5'],
+  bolt:['M-25 -23V23 M25 -23V23 M-24 -4H-10L-3 -14 -1 13 10 0H25',
+    'M-10 -27H-27V-10 M10 27H27V10 M3 -26L-14 5H1L-5 26 15 -6H0Z'],
+  blade:['M20 -24A29 29 0 1 0 20 24Q-21 0 20 -24Z M14 -12L17 -3 25 0 17 3 14 12',
+    'M-27 -15L27 15 M-27 15L27 -15 M-12 -25A28 28 0 0 0 -12 25 M12 25A28 28 0 0 0 12 -25'],
+  portal:['M-6 -26H-24V26H-6 M6 26H24V-26H6 M-18 -6H14L7 -13 M18 6H-14L-7 13',
+    'M-21 -21Q-4 -36 21 -21T21 21 -21 21 -21 -21 M-16 0H-5L0 -5 5 0H16 M0 -16V16'],
+  summoner:['M-5 -26L-15 -15 -27 -21Q-26 18 -6 25Z M5 -26L15 -15 27 -21Q26 18 6 25Z M-20 -5L-12 2 M20 -5L12 2',
+    'M-25 19L0 -27 25 19Z M-12 10L0 -11 12 10Z M-24 -17L-13 -11 M24 -17L13 -11 M0 16V28'],
+  crystal:['M0 -28L25 -17 20 10 0 28 -20 10 -25 -17Z M0 -28V27 M-20 10L0 -9 20 10',
+    'M-14 -24L-5 4 -26 -6Z M14 -24L5 4 26 -6Z M0 7L-11 15 0 28 11 15Z'],
+  beam:['M-27 -20H27 M-27 20H27 M-20 -8H20V8H-20Z M-28 0H28',
+    'M-28 -20L0 0 28 -20 M-28 20L0 0 28 20 M-28 0H28 M0 -23V23'],
+  prism:['M0 -27L28 19H-28Z M-29 3L0 -6 29 -12 M0 -6L29 -3 M0 -6L29 8',
+    'M0 -28L5 -7 27 0 5 7 0 28 -5 7 -27 0 -5 -7Z M-15 -15L15 15 M-15 15L15 -15'],
+  gravity:['M-24 -15Q0 -36 19 -14T4 22 -19 4 1 -10 M-9 0Q0 17 12 2',
+    'M-8 0H-26L-19 -7 M8 0H26L19 7 M0 8V26L7 19 M0 -8V-26L-7 -19'],
+  hourglass:['M-17 -24H17Q18 -4 0 0Q-18 4 -17 24H17Q18 4 0 0Q-18 -4 -17 -24 M-12 -16H12 M-12 19H12',
+    'M0 -29V-2L13 9 M-21 0H-28 M21 0H28 M0 21V28 M20 -20L15 -15 M-20 20L-15 15 M-20 -20L-15 -15 M20 20L15 15']
+};
+const stamps=new Map(),turn=Math.PI*2;
+const spectrum=['#d84068','#e56809','#b78d07','#179e57','#168fa5','#6253ce','#9d31bd'];
+export function drawCrest(c,b,width,height,col){
+  const path=crests[b.classId]?.[b.signature.awakeningPick==='a'?0:1];
+  if(!path||typeof Path2D==='undefined')return;
+  if(!stamps.has(path))stamps.set(path,new Path2D(path));
+  const k=Math.min(width,height)/104;
+  c.save();c.scale(k,k);c.strokeStyle=col+'21';c.lineWidth=1.75;
+  c.lineJoin='round';c.lineCap='round';c.stroke(stamps.get(path));c.restore();
+}
+
+// Rays occupy the authoritative capsule, including its circular endpoints.
+// All decorations sit inside that shape. Warnings never draw a hit.
+export function ray(c,o,style,col,ready,t,cheap){
+  const dx=o.x2-o.x,dy=o.y2-o.y,r=o.r,L=Math.hypot(dx,dy);
+  c.rotate(Math.atan2(dy,dx));c.lineCap='round';c.lineJoin='round';
+  const lane=(a,b,y,ink,w)=>{
+    c.beginPath();c.moveTo(a,y);c.lineTo(b,y);c.strokeStyle=ink;c.lineWidth=w;c.stroke();
+  };
+  const ink=style.job==='prism'?spectrum[(o.wave??style.lane)%7]:col;
+  lane(0,L,0,ink+(ready?o.priority===3?'51':'31':'19'),r*2);
+  if(!ready){
+    c.setLineDash([5,3]);lane(0,L,0,ink,1.1);
+    lane(0,L,-r+.52,ink+'aa',.9);lane(0,L,r-.52,ink+'aa',.9);
+    return;
+  }
+  const strong=o.priority===3;
+  const cut=Math.min(r*1.3,strong?6:3);
+  const phase=t?((t+7*(o.wave??0))%26)/26:.5;
+  if(!cheap&&['seed','bolt','mace','crimson','frost'].includes(style.job)&&L>8){
+    // Thorns, a narrow electric ribbon or a fault line.
+    const n=Math.min(16,Math.max(4,Math.floor(L/19)));
+    c.beginPath();c.moveTo(0,0);
+    for(let i=1;i<n;i++){
+      const x=L*i/n,h=r*(i%2?-.68:.68);
+      if(style.job==='seed'){c.lineTo(x,0);c.lineTo(x+2,h);c.lineTo(x+4,0);}
+      else if(style.job==='mace'){c.lineTo(x-3,h);c.lineTo(x+2,h*.35);}
+      else c.lineTo(x,h*(i%3?.55:1));
+    }
+    c.lineTo(L,0);c.lineWidth=Math.min(cut,2.3);c.strokeStyle=ink;c.stroke();
+    c.lineWidth=.65;c.strokeStyle='#fff9d9';c.stroke();
+    return;
+  }
+  if(style.job==='cue_master'&&!strong)c.setLineDash([3,2]);
+  lane(0,L,0,ink,cut);lane(0,L,0,'#fffef2',Math.min(cut*.48,1.8));
+  if(cheap)return;
+  if(strong||style.job==='beam'||style.job==='crystal'){
+    for(const side of [-1,1])lane(0,L,side*r*.68,ink+'c4',.9);
+  }
+  if(style.job==='hourglass'){
+    c.setLineDash([1,6]);lane(0,L,-r*.5,ink,1.9);
+  }else if(style.job==='prism'){
+    lane(0,L,-r*.41,'#e23b79',1.5);lane(0,L,r*.41,'#22afb4',1.5);
+  }else if(style.job==='blade'&&L>20){
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(L*.64,-r*1.45,L,0);c.fillStyle=ink+'94';c.fill();
+  }
+  if(t)lane(L*phase,L*Math.min(1,phase+.09),0,'#fff',Math.min(2.5,r));
+}
+
+export function disc(c,o,style,col,ready,t,cheap){
+  const r=o.r,job=style.job,angle=o.angle||0;
+  const ink=job==='prism'?spectrum[(o.wave??style.lane)%7]:col;
+  c.fillStyle=ink+(ready?r>22?'23':'4a':'12');
+  const stroke=Math.min(r*.2,o.priority===3?1.65:1);
+  c.beginPath();c.arc(0,0,r-stroke/2,0,turn);
+  c.fill();c.strokeStyle=ink;c.lineWidth=stroke;
+  if(!ready)c.setLineDash([3,2]);
+  c.stroke();c.setLineDash([]);
+  if(!ready){
+    // Aim chevrons use recorded velocity, not a guessed intercept.
+    c.save();
+    if(o.vx||o.vy){
+      c.rotate(Math.atan2(o.vy,o.vx));c.beginPath();
+      c.moveTo(-r*.3,-r*.52);c.lineTo(r*.45,0);c.lineTo(-r*.3,r*.52);
+      c.strokeStyle=ink;c.stroke();
+    }else{
+      const k=t?Math.min(1,Math.max(0,1-(o.readyAt-t)/18)):.62;
+      c.beginPath();c.arc(0,0,r*.72,-Math.PI/2,turn*k-Math.PI/2);c.strokeStyle=ink+'af';c.stroke();
+    }
+    c.restore();return;
+  }
+  if(cheap||r<9)return;
+  c.save();c.rotate(angle+(t?t*.025:0));c.strokeStyle=ink+'ac';c.lineWidth=Math.min(2,r*.08);
+  c.beginPath();
+  if(job==='seed'&&r>=17){
+    for(let i=0;i<6;i++){
+      c.moveTo(0,-r*.23);c.quadraticCurveTo(-r*.37,-r,0,-r*.89);
+      c.quadraticCurveTo(r*.37,-r,0,-r*.23);c.rotate(turn/6);
+    }
+    c.fillStyle=style.side==='b'?'#ff638a4c':'#80c95445';c.fill();
+  }else if(['gravity','portal','summoner','blade'].includes(job)){
+    for(let i=0;i<3;i++){
+      const pull=job==='gravity'&&style.side==='b';
+      c.moveTo(0,-r*.9);c.quadraticCurveTo(r*(pull?-.7:.7),-r*.7,r*.42,0);c.rotate(turn/3);
+    }
+  }else if(job==='hourglass'||job==='cue_master'){
+    const n=job==='hourglass'?12:4;
+    for(let i=0;i<n;i++){c.moveTo(0,-r*.92);c.lineTo(0,-r*(i%3?.78:.57));c.rotate(turn/n);}
+  }else if(['frost','crystal','prism','scrap_mech'].includes(job)){
+    const n=job==='prism'?3:job==='crystal'?4:6;
+    for(let i=0;i<n;i++){c.lineTo(0,-r*.87);c.rotate(turn/n);}
+    c.closePath();
+  }else if(job==='mace'||job==='bolt'){
+    for(let i=0;i<5;i++){
+      c.moveTo(0,-r*.25);c.lineTo(r*.15,-r*.63);c.lineTo(0,-r*.56);
+      c.lineTo(r*.12,-r*.91);c.rotate(turn/5);
+    }
+  }else{
+    c.arc(0,0,r*.76,0,turn);c.setLineDash([r*.35,3]);
+  }
+  c.stroke();c.restore();
+}
+
+// Compact confirmation marks live at the recorded point only. These have no
+// damage numbers or blast footprint, and cannot be confused with hostile AoE.
+export function drawLink(c,e,age,options){
+  if(age>=285||!e.signal||!Number.isFinite(e.x+e.y))return;
+  const ink=e.signal.style.job==='seed'?'#17673c':e.signal.style.job==='scrap_mech'?'#b14413':'#263656';
+  const idle=options.low||options.reduced;
+  const n=Math.max(1,Math.min(3,e.count||1)),phase=idle?0:age/285;
+  c.save();c.translate(e.x,e.y);c.globalAlpha=idle?.88:1-phase*.8;
+  if(['cushion','rail-charge'].includes(e.kind)){
+    c.beginPath();c.arc(0,0,3+n+phase*5,0,turn);c.strokeStyle=ink;c.lineWidth=.8+n*.6;c.stroke();
+    c.strokeStyle='#ffd35d';c.lineWidth=.75;c.stroke();
+  }else if(['harvest','reassemble','reassembly'].includes(e.kind)){
+    for(let i=0;i<n;i++){
+      c.fillStyle=ink;c.fillRect((i-n/2)*5,-7+phase*4,4,4);
+      c.fillStyle='#dfffaf';c.fillRect((i-n/2)*5+1,-6+phase*4,2,2);
+    }
+  }else{
+    for(let i=0;i<4;i++){
+      c.fillStyle=ink;c.fillRect(-.6,-7+phase*3,1.2,3);c.rotate(turn/4);
+    }
+  }
+  c.restore();
+}

@@ -1,5 +1,6 @@
 import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS} from './packages/content/signature-v3.js';
 import {htmlEsc as esc,portrait} from './ball-ui.js';
+import {signatureStyle} from './signature-feedback.js';
 
 // Match-up notes describe observable conditions. The balls move automatically.
 const notes={
@@ -23,7 +24,7 @@ const notes={
 export function guideMarkup(){
   const jobs=Object.values(classes).map(c=>'<option value="'+c.id+'">'+esc(c.n[0])+'</option>');
   const levels=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b).map(n=>
-    '<option value="'+n+'"'+(n===16?' selected':'')+'>Lv.'+n+(n===16?' 각성':n===20?' 초월':' 증강')+'</option>');
+    '<option value="'+n+'"'+(n===16?' selected':'')+'>Lv.'+n+({9:' 새 기술',15:' 연계 완성',16:' 영역 각성',20:' 초월'}[n]||' 증강')+'</option>');
   return '<details class="sig-guide"><summary>전투 도감 · 기술과 상성</summary>'+
     '<div class="sg-pick"><select aria-label="도감 직업">'+jobs.join('')+'</select>'+
     '<select aria-label="도감 단계">'+levels.join('')+'</select></div><div class="sg-info"></div></details>';
@@ -33,7 +34,10 @@ export function bindGuide(shelf){
   const [job,level]=guide.querySelectorAll('select');
   const render=()=>{
     const c=classes[job.value],n=Number(level.value);
-    const lines=n===16?c.a:c.u.map(u=>[u[0],u[1+AUGMENT_LEVELS.indexOf(n)]]);
+    const lines=n===16?c.a:c.u.map((u,i)=>{
+      const move=signatureStyle('v3:'+c.id+':'+n+':'+'abc'[i])?.move;
+      return [move?u[0]+' · '+move:u[0],u[1+AUGMENT_LEVELS.indexOf(n)]];
+    });
     const panel=guide.querySelector('.sg-info');
     panel.style.setProperty('--job',c.c);
     panel.innerHTML='<div>'+portrait({classId:c.id})+'<div><b>'+esc(c.n[n===16?3:n===20?4:n>9?2:n>4?1:0])+

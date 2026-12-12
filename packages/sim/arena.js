@@ -877,7 +877,10 @@ function applyDamage(a) {
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         nx: round(h.nx), ny: round(h.ny), damage: round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:Boolean(h.projectile?.reflected),creatorId:h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
-        ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1}:{}),
+        ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
+          phase:amount>0?'impact':'resolve',
+          strike:amount>0&&h.signatureRoot?++h.signatureRoot.strikes:undefined,
+          decisive:amount>0&&(total>=target.hp||h.signatureRoot?.used>=h.signatureLimit)}:{}),
         ...impactOf(h,amount,target), ...reaction,
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });

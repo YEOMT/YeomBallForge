@@ -14,6 +14,36 @@ export function pointDistance(o,t,x0=o.x,y0=o.y){
   return dist(t.x-x0-u*dx,t.y-y0-u*dy);
 }
 function familyLimit(field){return field?rules.fieldsPerOwner:rules.projectilesPerOwner;}
+
+// Two different lower milestones must actually have fired. Ingredients
+// expire, and one cast cannot feed back into itself. No extra attack or RNG.
+function links(s,pick,tick){
+  if((pick.level!==9&&pick.level!==15)||!s.links)return null;
+  const recent=s.links.filter(x=>x.level<pick.level&&tick-x.tick<=240).slice(-2);
+  if(recent.length<2)return null;
+  const dirs=recent.map(x=>x.direction);
+  return {push:dirs.includes('a'),sustain:dirs.includes('b'),returning:dirs.includes('c'),
+    aligned:dirs.every(d=>d===pick.direction),sources:recent.map(x=>x.level)};
+}
+export function rememberLink(ctx,pick){
+  const s=ctx.self.sig;
+  const pair=ctx.rootFor().links;
+  if(pick.level<=12){
+    s.links=s.links.filter(x=>x.level!==pick.level);
+    s.links.push({level:pick.level,direction:pick.direction,tick:ctx.tick});
+  }
+  if(!pair)return undefined;
+  // Repeated directions refresh their own rhythm. In a mixed link one
+  // ingredient gets the next opportunity earlier, never a free activation.
+  const ready=s.state.augments?.ready;
+  const refresh=pair.aligned?pick:s.picks.find(p=>p.level===pair.sources[0]);
+  if(ready&&refresh&&ready[refresh.id]>ctx.tick+1&&ready[refresh.id]-ctx.tick<240){
+    const saved=Math.min(pair.aligned?10:18,ready[refresh.id]-ctx.tick-1);
+    ready[refresh.id]-=saved;ctx.audit('cooldownSaved',saved);
+  }
+  ctx.audit('linked');
+  return pair.sources.length+1;
+}
 function reserve(a,b,field,priority){
   const pool=a.sig.objects;
   const used=a.objects.filter(o=>o.owner===b&&!!o.field===field).length;
@@ -30,6 +60,9 @@ export function makeContext(a,self,enemy,m){
   const sig=self.sig;
   const ctx={self,enemy,width:a.width,height:a.height,tick:a.tick,state:sig.state,zone:sig.zone,
     get shieldHP(){return sig.guard;},
+    audit(metric,n=1){
+      a.sig.monitor?.(self.id,ctx.pick.id,metric,n,a.tick);
+    },
     get objects(){return [...a.objects,...a.sig.objects,...(a.heroProxies||[]).filter(o=>o.active)];},
     // An activation group shares its budget even when its children arrive
     // on different frames. Only the authoritative server constructs roots.
@@ -37,13 +70,18 @@ export function makeContext(a,self,enemy,m){
       ctx.pick=pick;ctx.root=root;ctx.effects=0;return ctx;
     },
     rootFor(){
-      if(!ctx.root)ctx.root={id:a.id+':sig:'+self.tie+':'+(++a.sig.serial),used:0};
+      if(!ctx.root)ctx.root={id:a.id+':sig:'+self.tie+':'+(++a.sig.serial),used:0,strikes:0,
+        links:links(sig,ctx.pick,a.tick)};
       return ctx.root;
+    },
+    cue(kind,extra={}){
+      ctx.note('signature-cue',kind,{phase:'link',...extra});
     },
     note(type,kind,extra={}){
       const root=ctx.rootFor();
       m.emit(a,type,kind,self,null,extra.x??self.x,extra.y??self.y,
-        {abilityId:ctx.pick.id,rootAttackId:root.id,procDepth:1,...extra});
+        {abilityId:ctx.pick.id,rootAttackId:root.id,procDepth:1,
+          phase:type==='signature-warning'?'setup':type==='heal'?'impact':type==='signature'?'link':undefined,...extra});
     },
     spawn(spec){
       const {x=self.x,y=self.y,x2,y2,kind='flare',part,damage=0,life=15,delay=0,r=7,vx=0,vy=0}=spec;
@@ -54,51 +92,66 @@ export function makeContext(a,self,enemy,m){
       const px=clamp(x,zone?.left??0,(zone?.right??a.width)-(zone&&!zone.rightClosed ? .001 : 0));
       const py=clamp(y,0,a.height);
       const from=a.tick+clamp(Math.trunc(delay),0,120);
-      const until=Math.min(from+clamp(Math.trunc(life),1,LIMITS.durationTicks),zone?.until??Infinity);
+      const chain=ctx.rootFor().links;
+      // A prior sweep keeps the same shape in play longer. A returning
+      // shot gets one extra bank only when that shot can already bounce.
+      const extension=chain?.sustain?Math.min(12,Math.ceil(life*.25)):0;
+      const until=Math.min(from+clamp(Math.trunc(life)+extension,1,LIMITS.durationTicks),zone?.until??Infinity);
       if(from>=until)return null;
       const priority=ctx.pick.level===20?3:zone?2:1;
       let field=!!(spec.field??(!vx&&!vy&&!spec.orbit&&life>24));
       if(!reserve(a,self,field,priority)){
-        if(!field||!reserve(a,self,false,priority))return null;
+        if(!field||!reserve(a,self,false,priority)){ctx.audit('capacityMiss');return null;}
         field=false;
       }
       const root=ctx.rootFor();
       const o={id:'s'+(++a.sig.serial),kind,signature:true,abilityId:ctx.pick.id,owner:self,ownerId:self.id,root,
         domainId:zone?.id,field,priority,part,x:px,y:py,x2,y2,r:clamp(r,1,150),vx,vy,born:a.tick,from,expires:until,
         angle:spec.angle??Math.atan2(vy,vx),spin:spec.spin??.08,orbit:spec.orbit,follow:spec.follow,mirror:spec.mirror,
-        bounces:clamp(spec.bounces??0,0,10),pierce:!!spec.pierce,homing:clamp(spec.homing??0,0,1),
+        wave:spec.wave,bounces:clamp((spec.bounces??0)+(chain?.returning&&spec.bounces>0?1:0),0,10),
+        pierce:!!spec.pierce,homing:clamp(spec.homing??0,0,1),
         pull:clamp(spec.pull??0,-25,25),interval:Math.max(8,spec.interval??Infinity),
-        knockback:clamp(spec.knockback??0,-240,300),slow:clamp(spec.slow??0,0,90),
+        knockback:clamp((spec.knockback??0)*(chain?.push?1.18:1),-240,300),slow:clamp(spec.slow??0,0,90),
         damage:clamp(damage,0,priority===3?74:28),next:from};
       a.sig.objects.push(o);ctx.effects++;
+      ctx.audit('spawns');if(field)ctx.audit('activeFields');
       ctx.note('signature-spawn',kind,{objectId:o.id,x:round(px),y:round(py),r:o.r,from,expires:until,domainId:o.domainId});
       return o;
     },
     impulse(b,vx,vy){
       if(![vx,vy].every(Number.isFinite))throw Error('invalid impulse');
+      const oldX=b.kx,oldY=b.ky;
       b.kx=clamp(b.kx+vx,-320,320);b.ky=clamp(b.ky+vy,-320,320);ctx.effects++;
+      if(a.sig.monitor)ctx.audit(b===self?'velocityChange':'knockback',dist(b.kx-oldX,b.ky-oldY));
     },
     launch(b,x,y,speed){
       const angle=Math.atan2(y-b.y,x-b.x),v=clamp(speed,30,rules.speedCap);
+      if(a.sig.monitor)ctx.audit('velocityChange',dist(Math.cos(angle)*v-b.vx,Math.sin(angle)*v-b.vy));
       b.vx=Math.cos(angle)*v;b.vy=Math.sin(angle)*v;b.heading=angle;ctx.effects++;
     },
     teleport(b,x,y){
+      if(a.sig.monitor)ctx.audit('effectiveDistance',dist(clamp(x,b.r,a.width-b.r)-b.x,clamp(y,b.r,a.height-b.r)-b.y));
       b.x=b.px=clamp(x,b.r,a.width-b.r);b.y=b.py=clamp(y,b.r,a.height-b.r);b.teleportedAt=a.tick;ctx.effects++;
     },
     slow(b,duration,factor=.65){
+      const previous=Math.max(a.tick,b.slowUntil||0);
       b.slowUntil=Math.max(b.slowUntil,a.tick+clamp(duration,1,80));
+      ctx.audit('slowTicks',Math.max(0,b.slowUntil-previous));
       b.slowFactor=Math.min(b.slowFactor,clamp(factor,.4,1));ctx.effects++;
     },
     shield(amount,duration=70){
       const gain=clamp(amount,0,Math.min(27-sig.guard,LIMITS.maxShielded-sig.absorbed-sig.guard));
       if(gain<=0)return 0;
       sig.guard+=gain;sig.guardUntil=Math.max(sig.guardUntil,a.tick+clamp(duration,1,180));ctx.effects++;
+      (sig.guards??=[]).push({id:ctx.pick.id,root:ctx.rootFor().id,hp:gain});
+      ctx.audit('shielded',gain);
       return gain;
     },
     heal(amount){
       const gain=clamp(amount,0,Math.min(self.maxHp-self.hp,LIMITS.maxHealed-sig.healed));
       if(!gain)return 0;
       self.hp+=gain;sig.healed+=gain;ctx.effects++;
+      ctx.audit('healed',gain);
       ctx.note('heal','signature-heal',{healing:round(gain)});return gain;
     }
   };
@@ -110,7 +163,17 @@ export function absorbSignature(a,h,damage,m){
   if(!s||!s.guard||damage<=0||s.guardUntil<=a.tick)return damage;
   const blocked=Math.min(damage*.78,s.guard);
   s.guard-=blocked;s.absorbed+=blocked;b.blocked+=blocked;
-  m.emit(a,'block','signature-guard',b,h.source,h.x,h.y,{blocked:round(blocked),rootAttackId:h.attackId,procDepth:1});
+  const first=s.guards?.[0];
+  for(let left=blocked;left>1e-8&&s.guards?.length;){
+    const layer=s.guards[0],n=Math.min(left,layer.hp);
+    a.sig.monitor?.(b.id,layer.id,'blocked',n,a.tick);
+    layer.hp-=n;left-=n;
+    if(layer.hp<1e-8)s.guards.shift();
+  }
+  s.lastAbsorb={tick:a.tick,x:h.x,y:h.y,amount:blocked,sourceId:h.source?.id};
+  if(s.guard<1e-8)s.lastGuardBreak=s.lastAbsorb;
+  m.emit(a,'block','signature-guard',b,h.source,h.x,h.y,{blocked:round(blocked),
+    rootAttackId:first?.root??h.attackId,abilityId:first?.id,phase:'impact',procDepth:1});
   return damage-blocked;
 }
 
@@ -144,6 +207,8 @@ export function advanceSignatures(a,m){
       }
       o.x+=o.vx/60;o.y+=o.vy/60;o.angle=Math.atan2(o.vy,o.vx);
       if(o.x<0||o.y<0||o.x>a.width||o.y>a.height){
+        o.lastWallTick=a.tick;
+        o.wallX=clamp(o.x,0,a.width);o.wallY=clamp(o.y,0,a.height);
         if(o.bounces--<=0)return false;
         if(o.x<0||o.x>a.width)o.vx*=-1;
         if(o.y<0||o.y>a.height)o.vy*=-1;
@@ -157,6 +222,8 @@ export function advanceSignatures(a,m){
       t.kx+=Math.cos(angle)*o.pull;t.ky+=Math.sin(angle)*o.pull;
     }
     if(o.next>a.tick)return true;
+    o.contactTick=a.tick;o.contactX=t.x;o.contactY=t.y;
+    a.sig.monitor?.(b.id,o.abilityId,'contacts',1,a.tick);
     o.next=a.tick+o.interval;
     const amount=Math.min(o.damage,(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)-o.root.used);
     if(amount<=0)return true;
@@ -175,7 +242,8 @@ export function advanceSignatures(a,m){
 export function signatureObjects(a){
   return a.sig.objects.map(o=>({
     signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
-    part:o.part,x:round(o.x),y:round(o.y),r:round(o.r),x2:o.x2,y2:o.y2,angle:round(o.angle),
+    part:o.part,x:round(o.x),y:round(o.y),r:round(o.r),x2:o.x2,y2:o.y2,angle:round(o.angle),wave:o.wave,
+    ...(o.from>a.tick&&(o.vx||o.vy)?{vx:round(o.vx),vy:round(o.vy)}:{}),
     warning:o.from>a.tick,readyAt:o.from,expires:o.expires,priority:o.priority
   }));
 }

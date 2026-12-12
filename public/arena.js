@@ -1,4 +1,6 @@
 import {drawSignatureAura,drawSignatureGround,drawSignatureObject} from './signature-battle.js';
+import {signatureSignal,noticeFor} from './signature-feedback.js';
+import {drawLink} from './signature-ink.js';
 import {CLASSES, ELEMENTS} from './packages/content/classes.js';
 import {PresentationClock,HpTrail} from './presentation.js';
 import {drawOrb} from './orb-materials.js';
@@ -214,10 +216,12 @@ export class ArenaView{
       if(e.seq<=this.seq)continue;this.seq=e.seq;
       if(!same||next.skipEndAnimation||
         (next.done&&e.type==='ko'&&e.targetId===next.outcome?.winnerId))continue;
-      if(e.type==='signature-spawn'||(e.type==='signature'&&e.kind==='augment'))continue;
+      const signal=next.abilityRevision>=2&&e.abilityId?signatureSignal(e):null;
+      if(e.type==='signature-spawn'||(e.type==='signature'&&e.kind==='augment'&&(!signal||signal.phase==='setup')))continue;
       const previousHit=this.hits.get(e.targetId);
       const direction=e.type==='ko'?previousHit?.direction:undefined;
       const fx={...e,at:displayTime,sourceClassId:next.balls.find(b=>b.id===e.sourceId)?.classId,presentationTier:eventEffectTier(e,levels)};
+      if(signal){fx.signal=signal;fx.notice=noticeFor(fx);}
       if(direction!=null){fx.nx=Math.cos(direction);fx.ny=Math.sin(direction);}
       const feedback=fx.feedback=feedbackFor(fx);
       if(e.type==='hit'&&e.damage>0&&feedback.category!=='dot'){
@@ -273,6 +277,9 @@ export class ArenaView{
       this.finish=startFinish(f,this.previous,realNow);
     }
     const final=this.finish?.id===f.id&&this.finish?.tick===f.tick&&f.done?this.finish:null;
+    // Share one interpolation lookup between v3 objects and original parts.
+    const nextObjects=!final&&(f.rulesetId==='signature-v3'||sample.next.objects.length>=8)
+      ?setupObjects(sample.next):null;
     const end=final&&advanceFinish(final,realNow,this.options,event=>playCombatSound(event,this,f.width));
     if(final&&end.age>=760){this.fx.length=0;this.impactPulse=null;}
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
@@ -289,7 +296,7 @@ export class ArenaView{
     let scale=Math.min(w/this.view.w,(h-hudHeight)/this.view.h);
     let focusX=this.view.x,focusY=this.view.y,shakeX=0,shakeY=0;
     const impact=this.impactPulse;
-    if(this.options.shake&&!this.options.reduced&&impact&&f.mode!=='rumble'){
+    if(this.options.shake&&!this.options.reduced&&!(f.abilityRevision>=2&&this.options.low)&&impact&&f.mode!=='rumble'){
       const age=Math.max(0,now-impact.at),falloff=clamp(1-age/220,0,1)**2;
       const {direction,shake,heavy}=impact.feedback,amplitude=shake*Math.min(1,w/720)*falloff*(this.options.low?.45:1);
       const recoil=Math.cos(age*.095)*amplitude;
@@ -320,12 +327,11 @@ export class ArenaView{
       this.domainPaint.draw(c,f,this.options);
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
-        const later=setupObjects(sample.next);
         for(const o of f.objects){
           if(!o.signature)continue;
-          const n=later.get(o.id);
+          const n=nextObjects.get(o.id);
           const pos=n&&!o.warning&&n.teleportedAt==null?mix(o,n,t):o;
-          drawSignatureObject(c,{...o,x:pos.x,y:pos.y},byId.get(o.ownerId),sample.tick,this.options);
+          drawSignatureObject(c,pos===o?o:{...o,x:pos.x,y:pos.y},byId.get(o.ownerId),sample.tick,this.options,f.abilityRevision>=2);
         }
       }
     }
@@ -347,7 +353,7 @@ export class ArenaView{
       if(pose.sx!==1||pose.sy!==1){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
       }
-      if(b.signature)drawSignatureAura(c,b,sample.tick,this.options);
+      if(b.signature)drawSignatureAura(c,b,sample.tick,this.options,f.abilityRevision>=2);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       const flinching=!this.options.reduced&&Number.isFinite(b.flinchUntil)&&sample.tick<=b.flinchUntil;
       if(pose.flash>.025||flinching){
@@ -374,7 +380,6 @@ export class ArenaView{
         c.save();c.setLineDash([5,4]);line(c,b.x,b.y,b.x+Math.cos(b.aim||0)*310,b.y+Math.sin(b.aim||0)*310,b.color+'88',.8);c.restore();
       }
     }
-    const nextObjects=sample.next.objects.length>=8?setupObjects(sample.next):null;
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick};
     for(const obj of final?[]:f.objects){
       if(obj.signature)continue;
@@ -406,7 +411,9 @@ export class ArenaView{
       if(final&&(!['ko','hit','wall','part-hit'].includes(e.type)||
           (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
+      if(e.type==='signature-cue'){drawLink(c,e,age,this.options);continue;}
       if(e.type==='signature'||e.type==='signature-warning')continue;
+      if(e.type==='hit'&&!(e.damage>0))continue;
       if(e.type?.startsWith('domain-')){if(e.type==='domain-action'&&e.action==='resolve'&&age<240)drawDomainHazard(c,e,f,this.domainPaint,{...quality,resolved:true});continue;}
       if(!final&&e.type==='ko'&&age<210&&!this.options.reduced){
         const down=f.balls.find(b=>b.id===e.targetId&&!b.alive);

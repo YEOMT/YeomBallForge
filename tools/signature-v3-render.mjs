@@ -7,7 +7,8 @@ import {SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const out='docs/evidence-v3/';
+const out='docs/evidence-v3.1/';
+const gallery=process.argv.includes('--gallery');
 await mkdir(out,{recursive:true});
 const ids=Object.keys(SIGNATURE_CLASSES);
 const report={errors:[],samples:[],benchmarks:[]};
@@ -155,6 +156,10 @@ async function live(mode,width,height){
   assert.deepEqual(stats.remaining,[0,0,0,0,0]);
 }
 try{
+  if(gallery){
+    const {showcase}=await import('./signature-v31-showcase.mjs');
+    await showcase(page,capture);
+  }else{
   await capture('progression',sheet.map(tile),2,502,553);
   await capture('fighters',all.map(tile),3,390,450);
   await capture('finish',[475,1500,4400].map((age,i)=>({age,prior:movie.frames.at(-2),frame:movie.frames.at(-1),
@@ -162,8 +167,9 @@ try{
   await live('normal',640,720);
   await live('low',390,484);
   await live('reduced',360,458);
+  }
   assert.deepEqual(report.errors,[]);
 }finally{
-  await writeFile(out+'render.json',JSON.stringify(report,null,2)+'\n');
+  await writeFile(out+(gallery?'gallery-render.json':'render.json'),JSON.stringify(report,null,2)+'\n');
   await browser.close();await app.close();
 }

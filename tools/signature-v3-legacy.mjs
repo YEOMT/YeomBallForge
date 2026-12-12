@@ -26,6 +26,6 @@ for(const {seed,builds,frameHash,eventHash,outcomeHash} of matches){
   result.rows.push({seed,frameHash,eventHash,outcomeHash});
 }
 assert.equal(result.rows.length,17);
-await mkdir('docs/evidence-v3',{recursive:true});
-await writeFile('docs/evidence-v3/legacy.json',JSON.stringify(result,null,2)+'\n');
+await mkdir('docs/evidence-v3.1',{recursive:true});
+await writeFile('docs/evidence-v3.1/legacy.json',JSON.stringify(result,null,2)+'\n');
 console.log('PASS',result.rows.length,'v2.7 matches',result.frames,'frames',result.events,'events');

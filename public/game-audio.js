@@ -1,5 +1,6 @@
 import {impactCategory,effectPriority,FEEDBACK_LIMITS} from './combat-feedback.js';
 import {sanitizeTier} from './effect-tiers.js';
+import {signatureSound} from './signature-feedback.js';
 let context,compressor,musicTimer,musicNotes=0;
 const owners=new Map(),nodes=new Set(),voices=new Set();
 let peakNodes=0,peakVoices=0,played=0,dropped=0;
@@ -7,6 +8,14 @@ const defaults={sound:false,music:false,haptics:false,volume:.6,sfxVolume:.7,mus
 // Two different layers per material: low/body envelope plus contact/air/noise.
 // Values are original synthesis recipes, not sampled commercial audio.
 export const SOUND_RECIPES=Object.freeze({
+  // All v3.1 envelopes use the same compressor and voice/node budget.
+  windup:[[171,634,.34,'sine',.025],[392,784,.26,'triangle',.017]],
+  release:[[384,140,.13,'triangle',.038],[670,1960,.10,'noise',.017]],
+  link:[[352,528,.085,'sine',.019]],
+  blossom:[[349,698,.145,'triangle',.043],[1070,1875,.15,'sine',.024,.53]],
+  parry:[[1850,830,.16,'sine',.032],[490,1460,.075,'triangle',.023]],
+  relock:[[960,375,.06,'noise',.032],[162,287,.105,'triangle',.04]],
+  coda:[[118,27,.29,'sine',.1],[2080,140,.16,'noise',.048]],
   crack:[[350,92,.17,'triangle',.037],[2350,620,.19,'noise',.024]],
   rubble:[[164,44,.24,'sine',.072],[800,170,.25,'noise',.048,.62]],
   'victory-low':[[392,392,.32,'triangle',.048],[784,784,.22,'sine',.012]],
@@ -153,9 +162,9 @@ export function soundCategory(e){
   if(/sonic|^beat$/.test(e.kind))return 'sonic';
   return base;
 }
-const audibleEvents=new Set(['signature-warning','signature','finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
+const audibleEvents=new Set(['signature-cue','signature-warning','signature','finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
 const importantMaterials=new Set(['heavy','wallslam','domain','awakening','burning']);
-const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100};
+const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100,link:160,blossom:90,windup:160,release:110};
 const cueOverride={'signature-warning':'charge',signature:'finisher','burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge'};
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
 
@@ -188,13 +197,13 @@ export function contactWeight(e){
 
 export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   const state=owners.get(owner),p=state?.options;
-  if(owner!==currentOwner()||!p?.sound||!(p.volume*p.sfxVolume>0)||hidden()||context?.state!=='running'||e.kind==='pressure'||!audibleEvents.has(e.type))return;
+  if(owner!==currentOwner()||!p?.sound||!(p.volume*p.sfxVolume>0)||hidden()||context?.state!=='running'||e.kind==='pressure'||(!audibleEvents.has(e.type)&&!(e.type==='heal'&&e.signal)))return;
   if((e.type==='hit'||e.type==='part-hit')&&!(e.damage>0))return;
-  const material=e.type==='finish-cue'?e.kind:cueOverride[e.type]||soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
+  const material=e.signal?signatureSound(e):e.type==='finish-cue'?e.kind:cueOverride[e.type]||soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
   const interval=e.type==='shot'?(quietIntervals[material]||110):(quietIntervals[material]||65);
   if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<interval)return;
-  const priority=e.type==='finish-cue'?6:Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
+  const priority=e.type==='finish-cue'?6:e.signal?.end?5:Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
   while(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){
     const victim=[...voices].filter(v=>v.priority<priority).sort((a,b)=>a.priority-b.priority)[0];
     if(!victim){dropped++;return;}for(const node of victim.nodes)node.stop();voices.delete(victim);

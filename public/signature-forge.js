@@ -3,6 +3,7 @@ import {signatureRef} from './packages/content/signature-build.js';
 import {forgeQuote} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
 import {htmlEsc as esc,portrait} from './ball-ui.js';
+import {signatureStyle} from './signature-feedback.js';
 
 const normal=Object.values(classes).filter(row=>!row.hidden);
 const indexOf=letter=>'abc'.indexOf(letter);
@@ -14,6 +15,7 @@ const key=b=>[b.instanceId,b.generation,b.revision,b.lastForge?.resultId,b.pendi
 const type=b=>b.pendingChoice==='augment'&&b.level===19?'finisher':b.pendingChoice;
 const directions=['a','b','c'];
 const label={class:'나의 공 선택',augment:'증강 선택',awakening:'영역 각성',finisher:'초월 선택',change:'직업 변경'};
+const milestone={3:'첫 증강',6:'보조 기술',9:'새 기술',12:'대응 기술',15:'연계 완성',16:'영역 각성',18:'영역 강화',20:'초월'};
 const ok={class:'이 공으로 확정',augment:'이 증강으로 확정',awakening:'이 영역으로 각성',finisher:'이 기술로 초월',change:'변경권 1장 사용 · 확정'};
 const pickIndex=(c,level,d)=>c.u[indexOf(d)][AUGMENT_LEVELS.indexOf(level)+1];
 const tile=(action,value,current,content,color,off)=>`<button type="button" class="sig-card" style="--accent:${esc(color)}" data-action="${action}" data-value="${esc(value)}" aria-pressed="${value===current}" ${off?'disabled':''}>${content}</button>`;
@@ -71,15 +73,20 @@ function choicePanel(b,draft,off,canChange,mode){
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     portrait({classId:row.id},'sig-icon')+`<strong>${esc(row.n[0])}</strong><span>${esc(row.desc)}</span>`,row.c,off||change&&row.id===b.classId)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
-      const [name,desc]=mode==='awakening'?c.a[i]:[c.u[i][0],pickIndex(c,b.level+1,pick)];
+      const move=signatureStyle('v3:'+c.id+':'+(b.level+1)+':'+pick)?.move;
+      const [name,desc]=mode==='awakening'?c.a[i]:[move?c.u[i][0]+' · '+move:c.u[i][0],pickIndex(c,b.level+1,pick)];
       return tile('sigPreview',pick,selected,
         `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span>${esc(desc)}</span>`,
         ['#ffb260','#6fdcff','#bfadff'][i],off);
     });
   const comparison=other?`<div class="sig-compare"><strong>${esc(signatureName(b.classId,b.level))} → ${esc(signatureName(other.id,b.level))}</strong>
     <p>레벨과 증강·각성 방향을 유지해요.</p>${buildList(b,other)}</div>`:'';
+  const lv=b.level+1;
+  const heading=grid?label[mode]:'Lv.'+lv+' '+milestone[lv];
+  const links=!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
-    <div class="sig-heading"><h3>${label[mode]}</h3><span>Lv.${b.level+1}${grid?'':' · '+esc(c.n[0])}</span></div>
+    <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(c.n[0])}</span></div>
+    ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${label[mode]}">${list.join('')}</div>
     ${comparison}
     <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>

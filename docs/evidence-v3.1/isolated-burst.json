@@ -1,0 +1,39 @@
+{
+  "scope": "Loopback, separate server process. 1 teacher, 30 students, 15 seeded level 20 duels, accelerated preparation. Server samples from pause until settlement. No practice clients, telemetry inspector or browser in server RSS.",
+  "queue": "simultaneous",
+  "warmupDuels": 0,
+  "before": {
+    "elapsedMs": 13010.56,
+    "peak": 15,
+    "meanActive": 11.09,
+    "completed": 15,
+    "CPUoneCorePct": 84.78,
+    "cpuMs": 11030,
+    "maxRssMiB": 261.04,
+    "maxHeapMiB": 94.71,
+    "version": "3.0.0",
+    "uniqueSettlements": 30,
+    "passes": 30,
+    "peakPacket": 37362,
+    "battlePackets": 4118,
+    "meanBattleBytes": 6837,
+    "queueAckP95": 278.98
+  },
+  "after": {
+    "elapsedMs": 20564.51,
+    "peak": 15,
+    "meanActive": 7.76,
+    "completed": 15,
+    "CPUoneCorePct": 61.54,
+    "cpuMs": 12656,
+    "maxRssMiB": 278.38,
+    "maxHeapMiB": 101.58,
+    "version": "3.1.0",
+    "uniqueSettlements": 30,
+    "passes": 30,
+    "peakPacket": 36332,
+    "battlePackets": 6292,
+    "meanBattleBytes": 4910,
+    "queueAckP95": 168.11
+  }
+}

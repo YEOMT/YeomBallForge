@@ -1,9 +1,9 @@
-// Contact fixtures for damage shapes with zero attributed hits in the natural
+// Contact fixtures for damage shapes with zero attributed hits in the v3.0
 // Lv.19 sample. This isolates eligibility and collision, not hit probability.
 import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {signaturePreset} from '../packages/content/signature-build.js';
-import {signaturePick} from '../packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,signaturePick} from '../packages/content/signature-v3.js';
 import {createArena,stepArena} from '../packages/sim/arena.js';
 import {DOMAIN_TIMING} from '../packages/sim/signature-domains.js';
 import {pointDistance} from '../packages/sim/signature-primitives.js';
@@ -90,9 +90,33 @@ const rows=fixtures.map(f=>{
 });
 const hits=rows.filter(row=>row.contact).length;
 assert.equal(hits,10);
-await mkdir('docs/evidence-v3',{recursive:true});
-await writeFile('docs/evidence-v3/contacts.json',JSON.stringify({
+// The v3.1 fixed sample gave Crystal 18B zero direct hits. Keep this
+// separate from that sample. Use one legal, unmodified duel per other class.
+const rivals=Object.keys(SIGNATURE_CLASSES).filter(id=>id!=='crystal');
+const supplemental=[];
+for(const [i,cls] of rivals.entries()){
+  const seed=31700+i;
+  const left={...signaturePreset('crystal',18,'b','b'),id:'a',name:'a'};
+  const right={...signaturePreset(cls,18,'abc','a'),id:'b',name:'b'};
+  const a=createArena([left,right],{seed,id:'lastshard',outcomePolicy:'ranking'});
+  const row={seed,cls,hits:0};
+  while(!a.done){
+    stepArena(a);
+    for(const e of a.tickEvents)if(e.abilityId==='v3:crystal:18:b'&&e.sourceId==='a'){
+      if(e.type==='signature')row.cast=e.tick;
+      if(e.type==='hit'&&e.damage>0){row.hits++;row.tick=e.tick;row.damage=e.damage;}
+    }
+  }
+  supplemental.push(row);
+}
+
+console.log('Additional Crystal 18B hits:',supplemental.reduce((n,row)=>n+row.hits,0));
+await mkdir('docs/evidence-v3.1',{recursive:true});
+await writeFile('docs/evidence-v3.1/contacts.json',JSON.stringify({
   scope:'Single-pick controlled contacts, seeded arena, forced pre-contact poses/clock and prerequisite history. Normal stepArena and hit ledger, identical armed rerun and no-pick control. Not natural hit rates.',
-  hits,rows
+  hits,rows,crystalCheck:{
+    scope:'Supplement only. Crystal Lv.19 B/B against each other class Lv.19 ABC/A. No forced position, clock or prerequisite history.',
+    rows:supplemental
+  }
 },null,2)+'\n');
 console.log('Confirmed contacts:',hits);

@@ -78,23 +78,29 @@ export function feedbackFor(e){
   const decisive=e.type==='ko';
   // A sharp cut with little physical impulse reads as a short snap even
   // when the damage is high. Spend the longer hold on forceful contacts.
-  const heavy=damageEvent&&category!=='dot'&&
-    (category==='wallslam'||grade>=2&&(normalized>=.5||category!=='slash'&&ratio>=.065));
+  const signature=damageEvent&&e.signal?.phase==='impact'?e.signal:null;
+  const heavy=damageEvent&&category!=='dot'&&(signature?
+    signature.end||signature.first&&signature.style.level>=15&&(grade>=2||ratio>=.06):
+    category==='wallslam'||grade>=2&&(normalized>=.5||category!=='slash'&&ratio>=.065));
   const scale=clamp(.65+grade*.16+normalized*.25,.7,1.25);
   const tier=sanitizeTier(e.presentationTier),accent=decisive||heavy?tier/4:0;
   const profile=classMaterial(e.sourceClassId);
   const material=damageEvent&&category!=='dot'&&profile&&(!e.reflected||profile.chip==='glass')&&
-    (profile.kind===e.kind||e.kind==='ice-fracture'&&profile.chip==='ice')?profile:null;
-  const stopMs=decisive?86+accent*4:!contact?0:heavy?
+    (signature||profile.kind===e.kind||e.kind==='ice-fracture'&&profile.chip==='ice')?profile:null;
+  const stopMs=signature?
+    signature.end?(signature.style.level===20?60:42):
+    !signature.first?0:signature.style.level>=9?Math.round(25+normalized*10):10:
+    decisive?86+accent*4:!contact?0:heavy?
     Math.min(50,25+normalized*11+Math.min(ratio*45,7)+accent*4+(category==='heavy'||category==='wallslam'?4:0)):
     Math.min(18,r[0]*scale);
   const direction=Math.atan2(e.ny??0,e.nx??1);
   return {
     category,grade,heavy,normalized,tier,material,stopMs,slowMs:decisive?130+15*accent:heavy?105+32*accent:0,
-    slowRate:decisive?.38:.54-.10*accent,shake:decisive?6+1.2*accent:contact?r[1]*scale*(1+.22*accent):0,
+    slowRate:decisive?.38:.54-.10*accent,shake:decisive?6+1.2*accent:
+      signature?signature.end?4.6:signature.first?1+normalized*1.6:0:contact?r[1]*scale*(1+.22*accent):0,
     squash:r[2]*scale*(1+.25*accent),stretch:r[3]*scale*(1+.28*accent),duration:r[4]+accent*35,
     weight:clamp(ratio*6+normalized*.45,0,1),direction,
-    priority:decisive?10:contact?(heavy?5:1)+grade+normalized:0,
+    priority:decisive?10:signature?.end?9:signature&&!signature.first ? .5 : contact?(heavy?5:1)+grade+normalized:0,
   };
 }
 

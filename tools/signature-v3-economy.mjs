@@ -76,6 +76,6 @@ const report={seed,scope:'Simulation only. One slot, all tickets available, no t
     failureDisplayed:signatureFailure(r.sourceLevel,true,false).failureLevel+1,
     unusedSafetyDisplayed:signatureFailure(r.sourceLevel,false,false).failureLevel+1})),
   stratifiedPaidSuccesses:offers(true),seededPaidSuccesses:offers(false),scenarios};
-await mkdir('docs/evidence-v3',{recursive:true});
-await writeFile('docs/evidence-v3/economy.json',JSON.stringify(report,null,2)+'\n');
+await mkdir('docs/evidence-v3.1',{recursive:true});
+await writeFile('docs/evidence-v3.1/economy.json',JSON.stringify(report,null,2)+'\n');
 console.log(report.stratifiedPaidSuccesses,report.seededPaidSuccesses,scenarios.filter(x=>x.tickets===90&&x.policy==='signature'));

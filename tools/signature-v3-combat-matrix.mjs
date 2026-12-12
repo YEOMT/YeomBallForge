@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const ids=Object.keys(SIGNATURE_CLASSES),normal=ids.filter(k=>!SIGNATURE_CLASSES[k].hidden),hidden=ids.filter(k=>!normal.includes(k));
 const builds=['a','b','c','abc','bca','cab'];
 const repeats=Number(process.env.V3_REPEATS||5);
-const out=process.env.V3_MATRIX_OUT||'docs/evidence-v3/matrix.json';
+const out=process.env.V3_MATRIX_OUT||'docs/evidence-v3.1/matrix.json';
 const report={repeats,groups:{},matches:[]};
 const build=(id,cls,lv,pattern,zone)=>({...signaturePreset(cls,lv-1,pattern,zone),id,name:id});
 for(const [key,l,r] of [['20v19',20,19],['20v20',20,20],['15v19',15,19],['normalHidden',16,16],['early',9,9]]){
@@ -47,5 +47,5 @@ for(const [key,l,r] of [['20v19',20,19],['20v20',20,20],['15v19',15,19],['normal
   }
   console.log(key,stats.leftWins,'/',stats.matches,'KO',stats.ko,'peak',stats.peakObjects,'class wins',Object.values(stats.byClass).map(s=>s.wins).join(','));
 }
-await mkdir('docs/evidence-v3',{recursive:true});
+await mkdir('docs/evidence-v3.1',{recursive:true});
 await writeFile(out,JSON.stringify(report)+'\n');
