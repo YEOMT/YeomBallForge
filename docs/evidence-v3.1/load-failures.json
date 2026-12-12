@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "status": "FAIL",
+    "error": "Error: ack timeout: answer",
+    "ackObserved": {
+      "count": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "settled": 11
+  },
+  "lv20": {
+    "status": "FAIL",
+    "error": "Error: ack timeout: queue",
+    "ackObserved": {
+      "count": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "settled": 6
+  },
+  "lv16": {
+    "status": "FAIL",
+    "error": "Error: ack timeout: answer",
+    "ackObserved": {
+      "count": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "settled": 8
+  }
+}

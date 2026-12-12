@@ -1,0 +1,7980 @@
+{
+  "seed": 300731,
+  "tick": 320,
+  "count": 270,
+  "scope": "Isolated event fixtures. Every card is run alone, then below its gate, then enabled again using the same setup. Actual physical state/geometry is compared before and after. No timing or activation rate claims.",
+  "changedIndex": "0..13 owner, 14..27 target, followed by pairs of object velocity components",
+  "fields": "x y vx vy kx ky angle next hp slowUntil slowFactor guard exitX exitY",
+  "spawnedFields": "kind radius flatDamage delayTicks activeTicks",
+  "rows": [
+    {
+      "id": "v3:crimson:3:a",
+      "summary": "첫 충돌에 불씨 심기",
+      "trigger": "hit",
+      "attack": "blaze",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "kindle",
+          24,
+          6,
+          15,
+          34
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:3:b",
+      "summary": "스친 자리에 열기 남기기",
+      "trigger": "tick",
+      "cooldownTicks": 48,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "heat",
+          17,
+          4,
+          0,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:3:c",
+      "summary": "벽을 차면 다음 몸통 공격 가속",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 65,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 274
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 0
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:crimson:6:a",
+      "summary": "벽에 불씨를 터뜨릴 화약 고리",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 84,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "powder",
+          30,
+          7,
+          8,
+          66
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:6:b",
+      "summary": "바닥을 긁는 불꽃 꼬리",
+      "trigger": "tick",
+      "cooldownTicks": 42,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "tail",
+          9,
+          4,
+          1,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:6:c",
+      "summary": "등에 작은 분사구 장착",
+      "trigger": "tick",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": 74.8264137698667
+        },
+        {
+          "i": 5,
+          "from": 0,
+          "to": 35.91667860953602
+        }
+      ],
+      "spawned": [
+        [
+          "jet",
+          17,
+          4,
+          0,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:9:a",
+      "summary": "불씨가 벽에 닿으면 폭발",
+      "trigger": "tick",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "wallfire",
+          38,
+          8,
+          5,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:9:b",
+      "summary": "길 위에 머물면 화상 누적",
+      "trigger": "tick",
+      "cooldownTicks": 72,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "scorch",
+          17,
+          2,
+          1,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:9:c",
+      "summary": "충돌 직후 반대 벽을 딛고 재돌진",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 80,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 332.9322808256877
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 37.16310514751679
+        }
+      ],
+      "spawned": [
+        [
+          "kick-fire",
+          27,
+          5,
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:12:a",
+      "summary": "빗나가면 다음 충돌에 불씨 둘",
+      "trigger": "hit",
+      "attack": "blaze",
+      "cooldownTicks": 82,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "embers",
+          6,
+          4,
+          3,
+          60
+        ],
+        [
+          "embers",
+          6,
+          4,
+          3,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:12:b",
+      "summary": "화상 중인 적의 첫 충돌에 점화",
+      "trigger": "hit",
+      "attack": "blaze",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "ignite",
+          30,
+          6,
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:12:c",
+      "summary": "체력 절반부터 첫 방향 전환 허용",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 402.5002201026971
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 44.92853010371432
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:crimson:15:a",
+      "summary": "폭발 중심에서 다시 한 번 폭발",
+      "trigger": "hit",
+      "attack": "blaze",
+      "cooldownTicks": 100,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "flashfire",
+          24,
+          4,
+          4,
+          8
+        ],
+        [
+          "aftershock",
+          42,
+          7,
+          16,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:15:b",
+      "summary": "세 번째 잔불이 앞선 길까지 재점화",
+      "trigger": "tick",
+      "cooldownTicks": 120,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rekindle",
+          25,
+          4,
+          6,
+          8
+        ],
+        [
+          "rekindle",
+          25,
+          4,
+          13,
+          8
+        ],
+        [
+          "rekindle",
+          25,
+          4,
+          20,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:15:c",
+      "summary": "돌진으로 벽꿍 시 불새가 따라감",
+      "trigger": "enemy-wall",
+      "attack": "bounce",
+      "cooldownTicks": 60,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        215,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "firebird",
+          10,
+          11,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:18:a",
+      "summary": "영역 중심에 폭탄 꽃 피우기",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sunflower",
+          43,
+          9,
+          18,
+          8
+        ],
+        [
+          "petals",
+          6,
+          4,
+          0,
+          60
+        ],
+        [
+          "petals",
+          6,
+          4,
+          0,
+          60
+        ],
+        [
+          "petals",
+          6,
+          4,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:18:b",
+      "summary": "영역에 남은 불길 한 번 되살리기",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "wildfire",
+          16,
+          7,
+          5,
+          65
+        ],
+        [
+          "returnfire",
+          40,
+          8,
+          16,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crimson:18:c",
+      "summary": "영역의 경계를 발판으로 쓰기",
+      "trigger": "tick",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": 145
+        }
+      ],
+      "spawned": [
+        [
+          "takeoff",
+          22,
+          5,
+          1,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:3:a",
+      "summary": "근접 파동에 서리 한 겹",
+      "trigger": "tick",
+      "cooldownTicks": 87,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 23,
+          "from": -1,
+          "to": 351
+        },
+        {
+          "i": 24,
+          "from": 1,
+          "to": 0.74
+        }
+      ],
+      "spawned": [
+        [
+          "rime",
+          70,
+          3,
+          1,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:3:b",
+      "summary": "반사한 벽에 얇은 서리",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "frostprint",
+          26,
+          5,
+          0,
+          69
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:3:c",
+      "summary": "첫 피격 때 얇은 얼음막",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 10
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:frost:6:a",
+      "summary": "몸체에 얼음 송곳 장착",
+      "trigger": "tick",
+      "cooldownTicks": 106,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "icicle",
+          8,
+          6,
+          0,
+          88
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:6:b",
+      "summary": "얼음 자국을 늘리는 스케이트",
+      "trigger": "tick",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "skate",
+          8,
+          4,
+          1,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:6:c",
+      "summary": "깨질 수 있는 왕관 장착",
+      "trigger": "tick",
+      "cooldownTicks": 145,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "crown",
+          6,
+          4,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:9:a",
+      "summary": "서리 세 겹을 깨뜨려 큰 피해",
+      "trigger": "tick",
+      "cooldownTicks": 107,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "shatter",
+          35,
+          12,
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:9:b",
+      "summary": "자국을 밟은 상대는 회전이 둔해짐",
+      "trigger": "tick",
+      "cooldownTicks": 93,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "icepath",
+          13,
+          5,
+          1,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:9:c",
+      "summary": "막이 깨지면 원형 냉기 방출",
+      "trigger": "tick",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "thaw",
+          54,
+          7,
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:12:a",
+      "summary": "얼음이 깨지면 빈자리에 냉기 한 겹",
+      "trigger": "hit",
+      "attack": "icewave",
+      "cooldownTicks": 83,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "chill",
+          24,
+          4,
+          14,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:12:b",
+      "summary": "같은 벽에서 두 번 미끄러지면 고드름 낙하",
+      "trigger": "tick",
+      "cooldownTicks": 100,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        18,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "hail",
+          32,
+          10,
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:12:c",
+      "summary": "파동이 맞으면 막 한 조각 복원",
+      "trigger": "hit",
+      "attack": "icewave",
+      "cooldownTicks": 70,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 6
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:frost:15:a",
+      "summary": "파쇄 조각이 다시 모여 한 번 더 파쇄",
+      "trigger": "hit",
+      "attack": "icewave",
+      "cooldownTicks": 110,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "splinter",
+          6,
+          3,
+          4,
+          16
+        ],
+        [
+          "splinter",
+          6,
+          3,
+          4,
+          16
+        ],
+        [
+          "refreeze",
+          43,
+          8,
+          20,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:15:b",
+      "summary": "자국 끝에서 빙벽이 튀어나옴",
+      "trigger": "tick",
+      "cooldownTicks": 111,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "icewall",
+          13,
+          9,
+          8,
+          54
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:15:c",
+      "summary": "마지막 조각이 큰 얼음꽃으로 피어남",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 110,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "spawned": [
+        [
+          "iceflower",
+          64,
+          10,
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:18:a",
+      "summary": "영역 경계에서 파쇄 조건 한 겹 감소",
+      "trigger": "tick",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        18,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "fracture",
+          9,
+          6,
+          9,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:18:b",
+      "summary": "영역 양쪽에 얼음 통로 생성",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "glacier",
+          21,
+          8,
+          6,
+          123
+        ],
+        [
+          "glacier",
+          21,
+          8,
+          6,
+          123
+        ]
+      ]
+    },
+    {
+      "id": "v3:frost:18:c",
+      "summary": "영역 시작 시 왕관 재결정",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 13
+        }
+      ],
+      "spawned": [
+        [
+          "coronet",
+          9,
+          6,
+          0,
+          214
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:3:a",
+      "summary": "첫 조준을 짧게 시작",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 356
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:bolt:3:b",
+      "summary": "명중한 적에 전하 남기기",
+      "trigger": "hit",
+      "attack": "dash",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "spark",
+          24,
+          6,
+          9,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:3:c",
+      "summary": "기다릴수록 코일에 전력 저장",
+      "trigger": "skill",
+      "attack": "dash",
+      "cooldownTicks": 80,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "stored",
+          8,
+          7,
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:6:a",
+      "summary": "두 번째 점화 코일",
+      "trigger": "tick",
+      "cooldownTicks": 129,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 363
+        }
+      ],
+      "spawned": [
+        [
+          "coil",
+          6,
+          4,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:6:b",
+      "summary": "벽에 박히는 전도 핀",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 81,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "pin",
+          23,
+          5,
+          2,
+          79
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:6:c",
+      "summary": "넓은 낙뢰 고리",
+      "trigger": "tick",
+      "cooldownTicks": 97,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "thunder",
+          42,
+          6,
+          17,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:9:a",
+      "summary": "첫 돌진 뒤 짧은 추가 질주",
+      "trigger": "tick",
+      "cooldownTicks": 129,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 372
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 0
+        }
+      ],
+      "spawned": [
+        [
+          "streak",
+          7,
+          4,
+          2,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:9:b",
+      "summary": "핀과 전하 사이에 전류 연결",
+      "trigger": "tick",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "arc",
+          9,
+          7,
+          6,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:9:c",
+      "summary": "완충 시 돌진 종점에 번개",
+      "trigger": "tick",
+      "cooldownTicks": 133,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "strike",
+          54,
+          9,
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:12:a",
+      "summary": "빗나간 돌진은 다음 준비 단축",
+      "trigger": "tick",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 337
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:bolt:12:b",
+      "summary": "다른 벽에 닿으면 핀 하나 더",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 97,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "pin",
+          24,
+          5,
+          4,
+          73
+        ],
+        [
+          "pin",
+          21,
+          5,
+          3,
+          66
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:12:c",
+      "summary": "충돌로 끊기면 전력 일부 보존",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 353
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:bolt:15:a",
+      "summary": "벽을 찬 뒤 지그재그 재돌진",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 110,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 326.3139934794904
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": -165.756380448739
+        }
+      ],
+      "spawned": [
+        [
+          "zigzag",
+          8,
+          4,
+          5,
+          8
+        ],
+        [
+          "zag",
+          10,
+          7,
+          15,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:15:b",
+      "summary": "두 핀 사이로 번개가 왕복",
+      "trigger": "tick",
+      "cooldownTicks": 98,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "current",
+          9,
+          6,
+          4,
+          39
+        ],
+        [
+          "current",
+          9,
+          6,
+          43,
+          39
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:15:c",
+      "summary": "초과 전력을 큰 원형 방전으로 전환",
+      "trigger": "tick",
+      "cooldownTicks": 131,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "capacitor",
+          75,
+          9,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:18:a",
+      "summary": "영역 첫 진입에 즉시 충전",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 321
+        }
+      ],
+      "spawned": [
+        [
+          "charge",
+          49,
+          6,
+          2,
+          33
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:18:b",
+      "summary": "영역 모서리에 임시 핀 넷",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "pin",
+          5,
+          4,
+          9,
+          60
+        ],
+        [
+          "pin",
+          5,
+          4,
+          9,
+          60
+        ],
+        [
+          "pin",
+          5,
+          4,
+          9,
+          60
+        ],
+        [
+          "pin",
+          5,
+          4,
+          9,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:bolt:18:c",
+      "summary": "영역 끝날 때 남은 전력 방출",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "discharge",
+          76,
+          15,
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:3:a",
+      "summary": "철퇴 끝에 맞으면 더 멀리 밀기",
+      "trigger": "hit",
+      "attack": "mace",
+      "cooldownTicks": 35,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 18,
+          "from": 0,
+          "to": 116
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:mace:3:b",
+      "summary": "첫 회전 속도 높이기",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 6,
+          "from": 4.71238898038469,
+          "to": 5.17238898038469
+        }
+      ],
+      "spawned": [
+        [
+          "spin",
+          8,
+          6,
+          0,
+          122
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:3:c",
+      "summary": "느린 대신 끝 타격이 묵직해짐",
+      "trigger": "hit",
+      "attack": "mace",
+      "cooldownTicks": 78,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": -34.257876183794394
+        },
+        {
+          "i": 5,
+          "from": 0,
+          "to": -16.44378056822131
+        }
+      ],
+      "spawned": [
+        [
+          "plummet",
+          22,
+          7,
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:6:a",
+      "summary": "반동을 키우는 납추",
+      "trigger": "hit",
+      "attack": "mace",
+      "cooldownTicks": 60,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": -61
+        },
+        {
+          "i": 18,
+          "from": 0,
+          "to": 81
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:mace:6:b",
+      "summary": "반대편에 보조 철구 장착",
+      "trigger": "tick",
+      "cooldownTicks": 130,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "submace",
+          8,
+          6,
+          0,
+          130
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:6:c",
+      "summary": "위로 들어 올리는 관절",
+      "trigger": "hit",
+      "attack": "mace",
+      "cooldownTicks": 66,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 18,
+          "from": 0,
+          "to": 7.041719095097281e-15
+        },
+        {
+          "i": 19,
+          "from": 0,
+          "to": -115
+        }
+      ],
+      "spawned": [
+        [
+          "joint",
+          6,
+          4,
+          0,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:9:a",
+      "summary": "벽 충돌에 돌 파편 분출",
+      "trigger": "slam",
+      "attack": "wallslam",
+      "cooldownTicks": 61,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        215,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "grit",
+          5,
+          3,
+          5,
+          45
+        ],
+        [
+          "grit",
+          5,
+          3,
+          5,
+          45
+        ],
+        [
+          "grit",
+          5,
+          3,
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:9:b",
+      "summary": "한 바퀴마다 궤적에 돌풍",
+      "trigger": "tick",
+      "cooldownTicks": 66,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "whirl",
+          32,
+          6,
+          4,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:9:c",
+      "summary": "최고점에서 지면 내리치기",
+      "trigger": "tick",
+      "cooldownTicks": 115,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "drop",
+          13,
+          5,
+          12,
+          14
+        ],
+        [
+          "crater",
+          39,
+          9,
+          24,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:12:a",
+      "summary": "다른 벽으로 밀면 충격 한 번 더",
+      "trigger": "slam",
+      "attack": "wallslam",
+      "cooldownTicks": 70,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        215,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "ricochet",
+          29,
+          7,
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:12:b",
+      "summary": "빗나간 회전 후 반경 확대",
+      "trigger": "tick",
+      "cooldownTicks": 116,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "longarm",
+          6,
+          8,
+          0,
+          94
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:12:c",
+      "summary": "적과 멀면 가장 가까운 벽에 균열",
+      "trigger": "tick",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        178,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rift",
+          19,
+          8,
+          15,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:15:a",
+      "summary": "벽에서 돌아온 적을 올려치기",
+      "trigger": "tick",
+      "cooldownTicks": 90,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "uppercut",
+          24,
+          7,
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:15:b",
+      "summary": "두 철구가 같은 적을 치면 망치 소용돌이",
+      "trigger": "tick",
+      "cooldownTicks": 96,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "maelstrom",
+          36,
+          6,
+          6,
+          24
+        ],
+        [
+          "maelstrom-head",
+          6,
+          5,
+          8,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:15:c",
+      "summary": "균열을 따라 충격파가 추적",
+      "trigger": "tick",
+      "cooldownTicks": 113,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "crack",
+          5,
+          2,
+          6,
+          52
+        ],
+        [
+          "quake",
+          15,
+          10,
+          12,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:18:a",
+      "summary": "영역 벽에 충격을 한 번 저장",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "anvil",
+          43,
+          13,
+          20,
+          96
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:18:b",
+      "summary": "영역에서 회전 중심이 앞으로 이동",
+      "trigger": "tick",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "foreswing",
+          15,
+          8,
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:mace:18:c",
+      "summary": "영역 종료 직전 추가 내리치기",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "landfall",
+          54,
+          17,
+          13,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:3:a",
+      "summary": "벽을 칠 때 씨앗 심기",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 82,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sprout",
+          23,
+          6,
+          17,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:3:b",
+      "summary": "씨앗 근처에서 개화 유도",
+      "trigger": "tick",
+      "cooldownTicks": 94,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "blossom",
+          42,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:3:c",
+      "summary": "지나간 씨앗을 스스로 회수",
+      "trigger": "tick",
+      "cooldownTicks": 91,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 8,
+          "from": 84.80000000000001,
+          "to": 88.80000000000001
+        }
+      ],
+      "spawned": [
+        [
+          "gather",
+          29,
+          3,
+          3,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:6:a",
+      "summary": "뿌리를 늘리는 갈고리",
+      "trigger": "tick",
+      "cooldownTicks": 98,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "root",
+          6,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:6:b",
+      "summary": "꽃가루 주머니 장착",
+      "trigger": "tick",
+      "cooldownTicks": 122,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "pollen",
+          6,
+          6,
+          0,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:6:c",
+      "summary": "씨앗을 담는 바구니",
+      "trigger": "tick",
+      "cooldownTicks": 115,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "spawned": [
+        [
+          "basket",
+          6,
+          4,
+          0,
+          95
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:9:a",
+      "summary": "두 새싹 사이에 덩굴 연결",
+      "trigger": "tick",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "vine-bud",
+          6,
+          0,
+          0,
+          69
+        ],
+        [
+          "vine-bud",
+          6,
+          0,
+          0,
+          69
+        ],
+        [
+          "vine",
+          7,
+          7,
+          7,
+          66
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:9:b",
+      "summary": "개화할 때 꽃잎을 세 갈래로 발사",
+      "trigger": "skill",
+      "attack": "bloom",
+      "cooldownTicks": 73,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "petal",
+          6,
+          4,
+          5,
+          53
+        ],
+        [
+          "petal",
+          6,
+          4,
+          5,
+          53
+        ],
+        [
+          "petal",
+          6,
+          4,
+          5,
+          53
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:9:c",
+      "summary": "회수할 때 가시 갑옷 생성",
+      "trigger": "tick",
+      "cooldownTicks": 108,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "thorns",
+          28,
+          5,
+          3,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:12:a",
+      "summary": "줄을 넘는 적을 잠깐 늦춤",
+      "trigger": "tick",
+      "cooldownTicks": 102,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "nettle",
+          9,
+          6,
+          5,
+          76
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:12:b",
+      "summary": "같은 적이 두 번 맞으면 새싹 생성",
+      "trigger": "hit",
+      "attack": "bloom",
+      "cooldownTicks": 79,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "seedling",
+          25,
+          7,
+          13,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:12:c",
+      "summary": "갑옷이 깨진 자리에 새 씨앗",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 100,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "husk",
+          31,
+          8,
+          14,
+          81
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:15:a",
+      "summary": "연속 두 줄을 넘으면 가시가 솟음",
+      "trigger": "tick",
+      "cooldownTicks": 123,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "thorn-rise",
+          31,
+          9,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:15:b",
+      "summary": "첫 꽃에서 마지막 꽃까지 연쇄 폭죽",
+      "trigger": "skill",
+      "attack": "bloom",
+      "cooldownTicks": 118,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "firework",
+          35,
+          4,
+          6,
+          8
+        ],
+        [
+          "firework",
+          39,
+          5,
+          15,
+          8
+        ],
+        [
+          "firework",
+          43,
+          6,
+          24,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:15:c",
+      "summary": "세 알 모아 거대 열매 투하",
+      "trigger": "tick",
+      "cooldownTicks": 164,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "fruit",
+          49,
+          14,
+          18,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:18:a",
+      "summary": "영역에서 덩굴 한 줄 더 연결",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "hedge",
+          12,
+          9,
+          7,
+          144
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:18:b",
+      "summary": "영역의 꽃이 한 번 더 발사",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "flower",
+          6,
+          7,
+          0,
+          60
+        ],
+        [
+          "flower",
+          6,
+          8,
+          14,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:seed:18:c",
+      "summary": "영역 끝에서 모든 열매 수확",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 8,
+          "from": 120.80000000000001,
+          "to": 124.80000000000001
+        }
+      ],
+      "spawned": [
+        [
+          "harvest",
+          14,
+          8,
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:3:a",
+      "summary": "근접하면 첫 휘두르기 준비",
+      "trigger": "tick",
+      "cooldownTicks": 83,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 367
+        }
+      ],
+      "spawned": [
+        [
+          "swing",
+          6,
+          5,
+          0,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:3:b",
+      "summary": "초승달 사거리 늘리기",
+      "trigger": "tick",
+      "cooldownTicks": 115,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "longmoon",
+          8,
+          7,
+          0,
+          81
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:3:c",
+      "summary": "잠시 비접촉 시 칼집에 충전",
+      "trigger": "tick",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sheath",
+          6,
+          6,
+          12,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:6:a",
+      "summary": "반대편에 작은 달 장착",
+      "trigger": "tick",
+      "cooldownTicks": 112,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "moonlet",
+          6,
+          5,
+          0,
+          96
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:6:b",
+      "summary": "검기 끝에 갈라진 날",
+      "trigger": "tick",
+      "cooldownTicks": 97,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "fork",
+          7,
+          4,
+          0,
+          60
+        ],
+        [
+          "fork",
+          7,
+          4,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:6:c",
+      "summary": "달빛을 모으는 칼집",
+      "trigger": "tick",
+      "cooldownTicks": 122,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 366
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:blade:9:a",
+      "summary": "두 번째 참격이 반대로 회전",
+      "trigger": "tick",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sabre",
+          7,
+          3,
+          0,
+          16
+        ],
+        [
+          "backswing",
+          9,
+          7,
+          14,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:9:b",
+      "summary": "끝에서 초승달이 두 갈래로 분리",
+      "trigger": "tick",
+      "cooldownTicks": 106,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "moon-edge",
+          6,
+          3,
+          0,
+          5
+        ],
+        [
+          "split",
+          6,
+          6,
+          5,
+          60
+        ],
+        [
+          "split",
+          6,
+          6,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:9:c",
+      "summary": "접근 순간 모은 기운을 일격에 방출",
+      "trigger": "tick",
+      "cooldownTicks": 102,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "draw",
+          11,
+          9,
+          3,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:12:a",
+      "summary": "스쳐도 다음 검무 연결",
+      "trigger": "tick",
+      "cooldownTicks": 74,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": 78
+        },
+        {
+          "i": 7,
+          "from": 379,
+          "to": 359
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:blade:12:b",
+      "summary": "최대 거리 명중 시 초승달 재생",
+      "trigger": "hit",
+      "attack": "crescent",
+      "cooldownTicks": 88,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "renew",
+          6,
+          8,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:12:c",
+      "summary": "맞기 직전 발도하면 잔상 회피",
+      "trigger": "tick",
+      "cooldownTicks": 133,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 1,
+          "from": 84,
+          "to": 112
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:blade:15:a",
+      "summary": "세 번째 회전에서 원형 베기",
+      "trigger": "tick",
+      "cooldownTicks": 127,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "whirlblade",
+          17,
+          9,
+          0,
+          29
+        ],
+        [
+          "third-moon",
+          45,
+          4,
+          9,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:15:b",
+      "summary": "양쪽에서 돌아오는 쌍월",
+      "trigger": "tick",
+      "cooldownTicks": 112,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "twinmoon",
+          8,
+          7,
+          63,
+          60
+        ],
+        [
+          "twinmoon",
+          8,
+          7,
+          43,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:15:c",
+      "summary": "발도선이 잠시 뒤 다시 베기",
+      "trigger": "tick",
+      "cooldownTicks": 127,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "slash",
+          8,
+          4,
+          5,
+          8
+        ],
+        [
+          "echo",
+          12,
+          7,
+          20,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:18:a",
+      "summary": "영역에서 회전마다 작은 달 추가",
+      "trigger": "tick",
+      "cooldownTicks": 94,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "luna",
+          6,
+          8,
+          0,
+          61
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:18:b",
+      "summary": "영역 경계에서 검기 반사",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "halfmoon",
+          6,
+          8,
+          0,
+          106
+        ],
+        [
+          "halfmoon",
+          6,
+          8,
+          0,
+          106
+        ]
+      ]
+    },
+    {
+      "id": "v3:blade:18:c",
+      "summary": "영역 진입 시 즉시 완충",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 321
+        }
+      ],
+      "spawned": [
+        [
+          "fullmoon",
+          6,
+          6,
+          0,
+          60
+        ],
+        [
+          "fullmoon",
+          6,
+          6,
+          0,
+          60
+        ],
+        [
+          "fullmoon",
+          6,
+          6,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:3:a",
+      "summary": "출구를 상대 뒤쪽에 두기",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 96,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 0,
+          "from": 19,
+          "to": 20.001147792651494
+        },
+        {
+          "i": 1,
+          "from": 84,
+          "to": 65.6671927382986
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:portal:3:b",
+      "summary": "입구를 잠시 남겨 두기",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "entrance",
+          31,
+          6,
+          3,
+          101
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:3:c",
+      "summary": "문을 지나도 이동 방향 유지",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 100,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 228.0853335394732
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 109.48096009894714
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:portal:6:a",
+      "summary": "출구에 가속 링 장착",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 82,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": 99
+        }
+      ],
+      "spawned": [
+        [
+          "exit",
+          27,
+          4,
+          1,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:6:b",
+      "summary": "문에 접촉 감지 테두리",
+      "trigger": "tick",
+      "cooldownTicks": 108,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sensor",
+          42,
+          5,
+          12,
+          73
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:6:c",
+      "summary": "입구를 넓히는 보조 링",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 116,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "widegate",
+          53,
+          6,
+          1,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:9:a",
+      "summary": "나오면서 짧은 공간 충격",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 90,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "breach",
+          47,
+          7,
+          5,
+          8
+        ],
+        [
+          "warp-wake",
+          5,
+          3,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:9:b",
+      "summary": "적이 입구를 밟으면 다른 벽으로 이동",
+      "trigger": "tick",
+      "cooldownTicks": 130,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 14,
+          "from": 60,
+          "to": 215
+        },
+        {
+          "i": 23,
+          "from": -1,
+          "to": 331
+        },
+        {
+          "i": 24,
+          "from": 1,
+          "to": 0.65
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:portal:9:c",
+      "summary": "첫 상대 투사체를 문에 보관",
+      "trigger": "tick",
+      "cooldownTicks": 96,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "spawned": [
+        [
+          "stored",
+          6,
+          6,
+          27,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:12:a",
+      "summary": "상대와 멀수록 출구를 앞으로 보정",
+      "trigger": "skill",
+      "attack": "portal-warning",
+      "cooldownTicks": 103,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 12,
+          "from": 116,
+          "to": 67.08161497034648
+        },
+        {
+          "i": 13,
+          "from": 53,
+          "to": 87.24574019474214
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:portal:12:b",
+      "summary": "같은 적의 재진입에는 이동 대신 파열",
+      "trigger": "tick",
+      "cooldownTicks": 103,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rupture",
+          30,
+          8,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:12:c",
+      "summary": "보관할 탄이 없으면 공간탄 생성",
+      "trigger": "tick",
+      "cooldownTicks": 131,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "voidball",
+          9,
+          8,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:15:a",
+      "summary": "돌파 뒤 원래 자리에서 한 번 더 출현",
+      "trigger": "tick",
+      "cooldownTicks": 133,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 0,
+          "from": 19,
+          "to": 120
+        },
+        {
+          "i": 1,
+          "from": 84,
+          "to": 22
+        }
+      ],
+      "spawned": [
+        [
+          "aftergate",
+          22,
+          4,
+          7,
+          8
+        ],
+        [
+          "reentry",
+          6,
+          7,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:15:b",
+      "summary": "닫힌 문 자리에 지연 폭발",
+      "trigger": "skill",
+      "attack": "portal",
+      "cooldownTicks": 131,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "collapse",
+          49,
+          10,
+          33,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:15:c",
+      "summary": "상대 쪽 출구로 저장한 탄 복사 발사",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "copied",
+          6,
+          6,
+          11,
+          60
+        ],
+        [
+          "copied",
+          6,
+          6,
+          11,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:18:a",
+      "summary": "영역에서 출구를 양쪽에 열기",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "gate",
+          13,
+          8,
+          7,
+          100
+        ],
+        [
+          "gate",
+          13,
+          8,
+          7,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:18:b",
+      "summary": "영역 경계가 임시 입구로 변함",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "partition",
+          19,
+          8,
+          13,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "v3:portal:18:c",
+      "summary": "영역 내 모든 출구가 발사대가 됨",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "salvo",
+          6,
+          6,
+          13,
+          60
+        ],
+        [
+          "salvo",
+          6,
+          6,
+          13,
+          60
+        ],
+        [
+          "salvo",
+          6,
+          6,
+          13,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:3:a",
+      "summary": "첫 충돌 자리에 잔상 남기기",
+      "trigger": "hit",
+      "attack": "shadow",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "imprint",
+          22,
+          7,
+          11,
+          86
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:3:b",
+      "summary": "가까이 스친 적에게 표식",
+      "trigger": "tick",
+      "cooldownTicks": 92,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "scent",
+          23,
+          5,
+          11,
+          38
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:3:c",
+      "summary": "소환 종료 때 그림자 회수",
+      "trigger": "tick",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 8,
+          "from": 84.80000000000001,
+          "to": 86.80000000000001
+        }
+      ],
+      "spawned": [
+        [
+          "collect",
+          24,
+          4,
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:6:a",
+      "summary": "뒤따르는 그림자 리본",
+      "trigger": "tick",
+      "cooldownTicks": 88,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "ribbon",
+          11,
+          5,
+          1,
+          39
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:6:b",
+      "summary": "소환수에 추적 발톱",
+      "trigger": "tick",
+      "cooldownTicks": 125,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "claw",
+          6,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:6:c",
+      "summary": "기운을 담는 검은 망토",
+      "trigger": "tick",
+      "cooldownTicks": 124,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "cloak",
+          6,
+          4,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:9:a",
+      "summary": "잔상이 방금 전 돌진을 따라 함",
+      "trigger": "tick",
+      "cooldownTicks": 91,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "double",
+          9,
+          7,
+          5,
+          60
+        ],
+        [
+          "phantom-trace",
+          6,
+          3,
+          12,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:9:b",
+      "summary": "표식을 향해 짧게 뛰어들기",
+      "trigger": "tick",
+      "cooldownTicks": 127,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "claw-mark",
+          18,
+          3,
+          9,
+          8
+        ],
+        [
+          "pounce",
+          10,
+          7,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:9:c",
+      "summary": "두 번 회수하면 몸집 확대",
+      "trigger": "tick",
+      "cooldownTicks": 142,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "giant",
+          42,
+          8,
+          8,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:12:a",
+      "summary": "내가 빗나가면 잔상은 방향 재조정",
+      "trigger": "tick",
+      "cooldownTicks": 139,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "correct",
+          6,
+          7,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:12:b",
+      "summary": "표식이 끝날 때 주변에 쌍둥이 소환",
+      "trigger": "tick",
+      "cooldownTicks": 152,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "twins",
+          6,
+          4,
+          16,
+          60
+        ],
+        [
+          "twins",
+          6,
+          4,
+          16,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:12:c",
+      "summary": "확대 중 첫 피격에 그림자 분리",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 112,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "spawned": [
+        [
+          "shed",
+          8,
+          7,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:15:a",
+      "summary": "두 잔상이 직전 경로를 교차",
+      "trigger": "tick",
+      "cooldownTicks": 136,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "cross",
+          7,
+          6,
+          8,
+          8
+        ],
+        [
+          "cross",
+          7,
+          6,
+          15,
+          8
+        ],
+        [
+          "echo-fork",
+          8,
+          4,
+          10,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:15:b",
+      "summary": "양쪽에서 동시에 덮치기",
+      "trigger": "tick",
+      "cooldownTicks": 166,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "flank",
+          8,
+          7,
+          9,
+          60
+        ],
+        [
+          "flank",
+          8,
+          7,
+          9,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:15:c",
+      "summary": "분리한 그림자가 다시 본체로 돌격",
+      "trigger": "tick",
+      "cooldownTicks": 111,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rejoin",
+          13,
+          10,
+          6,
+          60
+        ],
+        [
+          "tether",
+          6,
+          3,
+          14,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:18:a",
+      "summary": "영역에서 가장 오래된 잔상을 재생",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "oldest",
+          14,
+          13,
+          0,
+          132
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:18:b",
+      "summary": "영역에서 표식 자동 이전",
+      "trigger": "tick",
+      "cooldownTicks": 118,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "transfer",
+          26,
+          8,
+          13,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:summoner:18:c",
+      "summary": "영역 끝에서 그림자를 즉시 결집",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 8
+        }
+      ],
+      "spawned": [
+        [
+          "fusion",
+          62,
+          9,
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:3:a",
+      "summary": "정면으로 막는 각도 확대",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 82,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": -41
+        },
+        {
+          "i": 5,
+          "from": 0,
+          "to": 5.021051876504148e-15
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:crystal:3:b",
+      "summary": "방어하면 조각 하나 남기기",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 77,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "residue",
+          16,
+          5,
+          5,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:3:c",
+      "summary": "첫 몸통 공격에 방패 생성",
+      "trigger": "hit",
+      "attack": "shard",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 12
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:crystal:6:a",
+      "summary": "가슴에 반사경 장착",
+      "trigger": "tick",
+      "cooldownTicks": 137,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "mirror",
+          6,
+          4,
+          0,
+          88
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:6:b",
+      "summary": "파편을 모으는 위성 고리",
+      "trigger": "tick",
+      "cooldownTicks": 122,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "lens",
+          6,
+          6,
+          0,
+          115
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:6:c",
+      "summary": "넓은 방패 날개 둘",
+      "trigger": "tick",
+      "cooldownTicks": 144,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "wing",
+          6,
+          3,
+          0,
+          86
+        ],
+        [
+          "wing",
+          6,
+          3,
+          0,
+          86
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:9:a",
+      "summary": "막은 투사체를 상대 방향으로 되돌리기",
+      "trigger": "hurt",
+      "attack": "block",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "reflect",
+          6,
+          7,
+          3,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:9:b",
+      "summary": "피격 때 저장한 조각 발사",
+      "trigger": "hurt",
+      "attack": "block",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "release",
+          8,
+          8,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:9:c",
+      "summary": "막을 때 한 걸음 밀어내기",
+      "trigger": "hurt",
+      "attack": "block",
+      "cooldownTicks": 72,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": -43
+        },
+        {
+          "i": 18,
+          "from": 0,
+          "to": 146
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:crystal:12:a",
+      "summary": "근접을 막으면 작은 결정탄 발사",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 65,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "chip",
+          5,
+          6,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:12:b",
+      "summary": "빗나간 파편이 벽에 꽂힘",
+      "trigger": "tick",
+      "cooldownTicks": 120,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "embed",
+          28,
+          7,
+          12,
+          84
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:12:c",
+      "summary": "밀려난 적이 벽에 닿으면 방패 수리",
+      "trigger": "tick",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        18,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 9
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:crystal:15:a",
+      "summary": "반사한 탄 뒤에 거울상이 따라감",
+      "trigger": "hurt",
+      "attack": "block",
+      "cooldownTicks": 117,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "mirror",
+          6,
+          5,
+          0,
+          60
+        ],
+        [
+          "image",
+          6,
+          6,
+          11,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:15:b",
+      "summary": "벽의 파편을 회수하며 다시 타격",
+      "trigger": "tick",
+      "cooldownTicks": 142,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "retrieve",
+          10,
+          11,
+          5,
+          60
+        ],
+        [
+          "reflected-ray",
+          5,
+          3,
+          15,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:15:c",
+      "summary": "완성된 방패를 앞세워 돌진",
+      "trigger": "tick",
+      "cooldownTicks": 132,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 322.0001760821577
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 35.942824082971455
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "ram",
+          27,
+          6,
+          4,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:18:a",
+      "summary": "영역에서 첫 반사탄 두 갈래 분리",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "splitglass",
+          6,
+          9,
+          0,
+          60
+        ],
+        [
+          "splitglass",
+          6,
+          9,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:18:b",
+      "summary": "영역 끝에서 조각 한 번 더 순환",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "lastshard",
+          16,
+          12,
+          0,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "v3:crystal:18:c",
+      "summary": "영역에서 양옆에 보조 방벽",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "outpost",
+          31,
+          7,
+          5,
+          125
+        ],
+        [
+          "outpost",
+          31,
+          7,
+          5,
+          125
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:3:a",
+      "summary": "첫 충전을 조금 더 오래 저장",
+      "trigger": "skill",
+      "attack": "beamcharge",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 388
+        }
+      ],
+      "spawned": [
+        [
+          "focus",
+          5,
+          10,
+          18,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:3:b",
+      "summary": "짧고 넓은 파동으로 시작",
+      "trigger": "tick",
+      "cooldownTicks": 112,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "wide",
+          20,
+          6,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:3:c",
+      "summary": "짧은 충전으로 첫 탄 발사",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "quick",
+          6,
+          7,
+          3,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:6:a",
+      "summary": "가느다란 집속 렌즈",
+      "trigger": "tick",
+      "cooldownTicks": 116,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "lens",
+          4,
+          7,
+          11,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:6:b",
+      "summary": "보조 렌즈 둘 장착",
+      "trigger": "tick",
+      "cooldownTicks": 125,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sidelens",
+          6,
+          5,
+          0,
+          60
+        ],
+        [
+          "sidelens",
+          6,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:6:c",
+      "summary": "기운을 담는 보조 전지",
+      "trigger": "tick",
+      "cooldownTicks": 117,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 366
+        }
+      ],
+      "spawned": [
+        [
+          "battery",
+          6,
+          5,
+          8,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:9:a",
+      "summary": "정중앙에 맞으면 관통파 추가",
+      "trigger": "hit",
+      "attack": "beam",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "through",
+          6,
+          8,
+          3,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:9:b",
+      "summary": "파동 끝에서 부채꼴로 분리",
+      "trigger": "skill",
+      "attack": "beam",
+      "cooldownTicks": 103,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "fan",
+          6,
+          4,
+          5,
+          60
+        ],
+        [
+          "fan",
+          6,
+          4,
+          5,
+          60
+        ],
+        [
+          "fan",
+          6,
+          4,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:9:c",
+      "summary": "두 번째 탄은 새로 조준",
+      "trigger": "tick",
+      "cooldownTicks": 106,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "retarget",
+          6,
+          8,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:12:a",
+      "summary": "피격으로 끊겨도 반만 소모",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 360
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:beam:12:b",
+      "summary": "멀리 맞히면 양쪽에 작은 파동",
+      "trigger": "hit",
+      "attack": "beam",
+      "cooldownTicks": 90,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        181,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "outward",
+          8,
+          5,
+          0,
+          60
+        ],
+        [
+          "outward",
+          8,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:12:c",
+      "summary": "첫 탄이 빗나가면 세 번째 탄 예약",
+      "trigger": "tick",
+      "cooldownTicks": 110,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "reserve",
+          6,
+          10,
+          10,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:15:a",
+      "summary": "완충한 중심선이 벽까지 적을 밀기",
+      "trigger": "skill",
+      "attack": "beam",
+      "cooldownTicks": 87,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "pushray",
+          10,
+          8,
+          1,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:15:b",
+      "summary": "갈라진 두 줄이 뒤에서 다시 합류",
+      "trigger": "tick",
+      "cooldownTicks": 148,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "converge",
+          8,
+          4,
+          7,
+          8
+        ],
+        [
+          "converge",
+          8,
+          4,
+          7,
+          8
+        ],
+        [
+          "pincer",
+          6,
+          5,
+          17,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:15:c",
+      "summary": "연속 명중하면 큰 마무리탄",
+      "trigger": "hit",
+      "attack": "beam",
+      "cooldownTicks": 113,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "finale",
+          13,
+          11,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:18:a",
+      "summary": "영역 중심을 지나면 두 번째 파동",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "axis",
+          12,
+          7,
+          6,
+          8
+        ],
+        [
+          "repeat",
+          16,
+          8,
+          17,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:18:b",
+      "summary": "영역 경계에서 부채꼴 반사",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "refraction",
+          6,
+          6,
+          0,
+          86
+        ],
+        [
+          "refraction",
+          6,
+          6,
+          0,
+          86
+        ],
+        [
+          "refraction",
+          6,
+          6,
+          0,
+          86
+        ]
+      ]
+    },
+    {
+      "id": "v3:beam:18:c",
+      "summary": "영역에서 남는 전력으로 추가 사격",
+      "trigger": "tick",
+      "cooldownTicks": 111,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "spare",
+          8,
+          9,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:3:a",
+      "summary": "첫 벽 반사에 힘 더하기",
+      "trigger": "tick",
+      "cooldownTicks": 115,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -352.9054989082498
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": 111.16523215609867
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:cue_master:3:b",
+      "summary": "첫 타격에 작은 보조 공 생성",
+      "trigger": "hit",
+      "attack": "hero-cue",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "cue",
+          7,
+          7,
+          0,
+          158
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:3:c",
+      "summary": "첫 타격 때 짧은 조준선",
+      "trigger": "hit",
+      "attack": "hero-cue",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sight",
+          5,
+          7,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:6:a",
+      "summary": "벽 경로를 새기는 띠",
+      "trigger": "tick",
+      "cooldownTicks": 60,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "chalk",
+          6,
+          5,
+          1,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:6:b",
+      "summary": "두 공을 미는 넓은 큐",
+      "trigger": "tick",
+      "cooldownTicks": 120,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "cue",
+          6,
+          4,
+          0,
+          100
+        ],
+        [
+          "cue",
+          6,
+          4,
+          0,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:6:c",
+      "summary": "각도를 잡는 큐 끝",
+      "trigger": "tick",
+      "cooldownTicks": 112,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -239.35108423082553
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": -253.9922409789879
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:cue_master:9:a",
+      "summary": "두 번째 쿠션에 흰 공이 빛남",
+      "trigger": "tick",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -359.5820894281356
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": 113.2683581698627
+        }
+      ],
+      "spawned": [
+        [
+          "doublebank",
+          33,
+          7,
+          3,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:9:b",
+      "summary": "흰 공끼리 닿으면 서로 가속",
+      "trigger": "tick",
+      "cooldownTicks": 115,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -305.916071814069
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": 3.7463913815483144e-14
+        },
+        {
+          "i": 30,
+          "from": 166,
+          "to": 252.18
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:cue_master:9:c",
+      "summary": "가까운 흰 공을 상대 쪽으로 치기",
+      "trigger": "tick",
+      "cooldownTicks": 90,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -284.05772404255316
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": -230.7969007845745
+        }
+      ],
+      "spawned": [
+        [
+          "cue-tip",
+          4,
+          2,
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:12:a",
+      "summary": "다른 벽으로 돌아오면 충전 보존",
+      "trigger": "tick",
+      "cooldownTicks": 85,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -301.40037204055926
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": 94.94111719277616
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:cue_master:12:b",
+      "summary": "사라진 보조 공을 반대 벽에서 복귀",
+      "trigger": "tick",
+      "cooldownTicks": 130,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "cue",
+          6,
+          8,
+          0,
+          112
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:12:c",
+      "summary": "헛친 뒤에는 조준선을 길게 유지",
+      "trigger": "tick",
+      "cooldownTicks": 100,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "aim",
+          8,
+          9,
+          18,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:15:a",
+      "summary": "세 벽을 거친 공은 폭발하며 명중",
+      "trigger": "hit",
+      "attack": "hero-cue",
+      "cooldownTicks": 105,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "threebank",
+          39,
+          11,
+          3,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:15:b",
+      "summary": "두 공이 동시에 맞으면 중앙에 폭발",
+      "trigger": "tick",
+      "cooldownTicks": 125,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "break",
+          35,
+          11,
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:15:c",
+      "summary": "직격한 흰 공이 내게 돌아와 재장전",
+      "trigger": "hit",
+      "attack": "hero-cue",
+      "cooldownTicks": 87,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 7,
+          "from": 379,
+          "to": 361
+        },
+        {
+          "i": 28,
+          "from": -200,
+          "to": -285.4361551516851
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": -101.66219224580563
+        }
+      ],
+      "spawned": [
+        [
+          "return",
+          6,
+          4,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:18:a",
+      "summary": "영역의 경계도 쿠션으로 인정",
+      "trigger": "tick",
+      "cooldownTicks": 80,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -308.65027874359237
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": -162.8987582257849
+        }
+      ],
+      "spawned": [
+        [
+          "rail",
+          29,
+          5,
+          3,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:18:b",
+      "summary": "영역에서 보조 공 하나 더 허용",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "cue",
+          8,
+          10,
+          0,
+          171
+        ]
+      ]
+    },
+    {
+      "id": "v3:cue_master:18:c",
+      "summary": "영역 중심을 통과할 때 한 번 재조준",
+      "trigger": "tick",
+      "cooldownTicks": 79,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 28,
+          "from": -200,
+          "to": -294.92332004418085
+        },
+        {
+          "i": 29,
+          "from": 63,
+          "to": -239.625197535897
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:scrap_mech:3:a",
+      "summary": "첫 피격 시 장갑 하나 분리",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "plate",
+          9,
+          6,
+          0,
+          101
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:3:b",
+      "summary": "떨어진 장갑을 지나가며 회수",
+      "trigger": "tick",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": 48
+        },
+        {
+          "i": 8,
+          "from": 84.80000000000001,
+          "to": 88.80000000000001
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:scrap_mech:3:c",
+      "summary": "장갑이 적을수록 빠르게 이동",
+      "trigger": "tick",
+      "cooldownTicks": 38,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": 54.091383448096416
+        },
+        {
+          "i": 5,
+          "from": 0,
+          "to": 25.96386405508628
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:scrap_mech:6:a",
+      "summary": "추진 장치가 달린 어깨 장갑",
+      "trigger": "tick",
+      "cooldownTicks": 113,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "booster",
+          9,
+          6,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:6:b",
+      "summary": "파츠를 당기는 자석 팔",
+      "trigger": "tick",
+      "cooldownTicks": 113,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "magnet",
+          6,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:6:c",
+      "summary": "코어를 식히는 방열판",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 92,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": -57
+        },
+        {
+          "i": 5,
+          "from": 0,
+          "to": 6.980486755139913e-15
+        }
+      ],
+      "spawned": [
+        [
+          "vent",
+          36,
+          5,
+          3,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:9:a",
+      "summary": "떨어진 파츠가 가장 가까운 적 추적",
+      "trigger": "tick",
+      "cooldownTicks": 92,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "hunter",
+          6,
+          6,
+          8,
+          93
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:9:b",
+      "summary": "회수한 장갑으로 다음 타격 방어",
+      "trigger": "tick",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 7
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:scrap_mech:9:c",
+      "summary": "마지막 장갑 분리 시 긴 가속",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 384.61132143146614
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 42.93170654354924
+        },
+        {
+          "i": 4,
+          "from": 0,
+          "to": 95
+        }
+      ],
+      "spawned": [
+        [
+          "afterburn",
+          9,
+          5,
+          4,
+          48
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:12:a",
+      "summary": "본체가 벽을 치면 파츠도 방향 전환",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 75,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "reverse",
+          6,
+          6,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:12:b",
+      "summary": "완전히 조립하면 밀어내기",
+      "trigger": "tick",
+      "cooldownTicks": 124,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "assemble",
+          63,
+          6,
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:12:c",
+      "summary": "저체력에서 첫 돌진 직후 재가속",
+      "trigger": "tick",
+      "cooldownTicks": 85,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 353
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 0
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:scrap_mech:15:a",
+      "summary": "양쪽에서 분리 파츠가 적을 협공",
+      "trigger": "tick",
+      "cooldownTicks": 131,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "pincer",
+          9,
+          6,
+          5,
+          60
+        ],
+        [
+          "pincer",
+          9,
+          6,
+          10,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:15:b",
+      "summary": "재분리 때 전방으로 로켓 주먹",
+      "trigger": "tick",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 4,
+          "from": 0,
+          "to": -52
+        },
+        {
+          "i": 5,
+          "from": 0,
+          "to": 6.368163355566236e-15
+        }
+      ],
+      "spawned": [
+        [
+          "punch",
+          12,
+          10,
+          7,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:15:c",
+      "summary": "지나간 경로에 뜨거운 배기 흔적",
+      "trigger": "tick",
+      "cooldownTicks": 54,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "exhaust",
+          14,
+          5,
+          0,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:18:a",
+      "summary": "영역 안에서 분리 파츠 재점화",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "relight",
+          10,
+          9,
+          0,
+          60
+        ],
+        [
+          "relay",
+          6,
+          6,
+          0,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:18:b",
+      "summary": "영역 시작 시 먼 파츠까지 회수",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "magnet",
+          7,
+          3,
+          0,
+          60
+        ],
+        [
+          "weld",
+          16,
+          8,
+          5,
+          36
+        ]
+      ]
+    },
+    {
+      "id": "v3:scrap_mech:18:c",
+      "summary": "영역 시간 동안 노출된 코어 과충전",
+      "trigger": "tick",
+      "cooldownTicks": 104,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 2,
+          "from": 100,
+          "to": 337.9014193454741
+        },
+        {
+          "i": 3,
+          "from": 48,
+          "to": 37.717778358673755
+        }
+      ],
+      "spawned": [
+        [
+          "overdrive",
+          43,
+          8,
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:3:a",
+      "summary": "첫 광선을 세 갈래로 분리",
+      "trigger": "tick",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "spectrum",
+          5,
+          5,
+          0,
+          60
+        ],
+        [
+          "spectrum",
+          5,
+          5,
+          0,
+          60
+        ],
+        [
+          "spectrum",
+          5,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:3:b",
+      "summary": "중앙 빛에 에너지 집중",
+      "trigger": "tick",
+      "cooldownTicks": 101,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "core",
+          4,
+          7,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:3:c",
+      "summary": "첫 벽에 빛의 자국 남기기",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 93,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "facet",
+          19,
+          6,
+          2,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:6:a",
+      "summary": "보조 프리즘 장착",
+      "trigger": "tick",
+      "cooldownTicks": 112,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "satellite",
+          6,
+          6,
+          0,
+          97
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:6:b",
+      "summary": "빛을 되받는 오목 렌즈",
+      "trigger": "tick",
+      "cooldownTicks": 119,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "concave",
+          8,
+          7,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:6:c",
+      "summary": "회전하는 유리 조각",
+      "trigger": "tick",
+      "cooldownTicks": 94,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "glass",
+          7,
+          5,
+          0,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:9:a",
+      "summary": "한 갈래가 벽에 닿으면 두 갈래로",
+      "trigger": "tick",
+      "cooldownTicks": 108,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "split",
+          6,
+          5,
+          4,
+          60
+        ],
+        [
+          "split",
+          6,
+          5,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:9:b",
+      "summary": "옆으로 샌 빛을 다시 모음",
+      "trigger": "tick",
+      "cooldownTicks": 130,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "gather",
+          6,
+          6,
+          5,
+          60
+        ],
+        [
+          "gather",
+          6,
+          6,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:9:c",
+      "summary": "빛이 자국에서 방향을 꺾음",
+      "trigger": "tick",
+      "cooldownTicks": 111,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "incident",
+          5,
+          2,
+          2,
+          8
+        ],
+        [
+          "refract",
+          9,
+          7,
+          9,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:12:a",
+      "summary": "중심선을 피한 적에게 바깥 빛이 휘어짐",
+      "trigger": "tick",
+      "cooldownTicks": 121,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "bend",
+          6,
+          5,
+          0,
+          60
+        ],
+        [
+          "bend",
+          6,
+          5,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:12:b",
+      "summary": "여러 빛이 만나는 지점에서 폭발",
+      "trigger": "tick",
+      "cooldownTicks": 123,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "intersect",
+          32,
+          9,
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:12:c",
+      "summary": "빗나간 광선을 한 번 더 굴절",
+      "trigger": "tick",
+      "cooldownTicks": 128,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rebound",
+          6,
+          8,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:15:a",
+      "summary": "서로 다른 세 색이 닿으면 작은 섬광",
+      "trigger": "tick",
+      "cooldownTicks": 111,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "flash",
+          37,
+          10,
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:15:b",
+      "summary": "집광한 점에서 백색탄 발사",
+      "trigger": "tick",
+      "cooldownTicks": 136,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "concentrate",
+          23,
+          0,
+          1,
+          10
+        ],
+        [
+          "white",
+          10,
+          10,
+          11,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:15:c",
+      "summary": "굴절선이 서로 만나면 고리 형성",
+      "trigger": "tick",
+      "cooldownTicks": 119,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "cross",
+          6,
+          2,
+          4,
+          8
+        ],
+        [
+          "cross",
+          6,
+          2,
+          4,
+          8
+        ],
+        [
+          "halo",
+          48,
+          7,
+          14,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:18:a",
+      "summary": "영역에서 갈래마다 색 하나 추가",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rainbow",
+          6,
+          5,
+          0,
+          84
+        ],
+        [
+          "rainbow",
+          6,
+          5,
+          0,
+          84
+        ],
+        [
+          "rainbow",
+          6,
+          5,
+          0,
+          84
+        ],
+        [
+          "rainbow",
+          6,
+          5,
+          0,
+          84
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:18:b",
+      "summary": "영역의 마지막 빛을 중심으로 회수",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "rewind",
+          11,
+          7,
+          4,
+          8
+        ],
+        [
+          "rewind",
+          11,
+          7,
+          4,
+          8
+        ],
+        [
+          "focus",
+          48,
+          8,
+          14,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "v3:prism:18:c",
+      "summary": "영역 경계마다 임시 굴절면 생성",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "glasswall",
+          16,
+          8,
+          4,
+          125
+        ],
+        [
+          "glasswall",
+          16,
+          8,
+          4,
+          125
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:3:a",
+      "summary": "가까이 오면 중심으로 당기기",
+      "trigger": "tick",
+      "cooldownTicks": 67,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 18,
+          "from": 0,
+          "to": -117
+        },
+        {
+          "i": 19,
+          "from": 0,
+          "to": 1.432836755002403e-14
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:gravity:3:b",
+      "summary": "맞을 때 주변을 잠깐 밀어냄",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 73,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "dispel",
+          58,
+          4,
+          1,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:3:c",
+      "summary": "내 주변을 도는 작은 별",
+      "trigger": "tick",
+      "cooldownTicks": 121,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "star",
+          6,
+          6,
+          0,
+          105
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:6:a",
+      "summary": "안쪽으로 도는 무거운 고리",
+      "trigger": "tick",
+      "cooldownTicks": 126,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "inward",
+          6,
+          5,
+          0,
+          97
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:6:b",
+      "summary": "바깥으로 도는 반발 링",
+      "trigger": "tick",
+      "cooldownTicks": 114,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "outward",
+          6,
+          6,
+          0,
+          96
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:6:c",
+      "summary": "두 번째 궤도 위성",
+      "trigger": "tick",
+      "cooldownTicks": 138,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "planet",
+          8,
+          8,
+          0,
+          125
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:9:a",
+      "summary": "중심 통과 시 작은 충격",
+      "trigger": "tick",
+      "cooldownTicks": 91,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "corepull",
+          45,
+          0,
+          1,
+          9
+        ],
+        [
+          "corequake",
+          35,
+          7,
+          9,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:9:b",
+      "summary": "벽에 닿으면 반대 방향 충격파",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "repulsion",
+          42,
+          2,
+          1,
+          8
+        ],
+        [
+          "antigravity",
+          13,
+          6,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:9:c",
+      "summary": "위성이 닿으면 바깥 궤도로 이탈",
+      "trigger": "tick",
+      "cooldownTicks": 86,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "eject",
+          8,
+          7,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:12:a",
+      "summary": "빗나가면 뒤에 작은 중력 우물",
+      "trigger": "tick",
+      "cooldownTicks": 117,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "well",
+          42,
+          6,
+          6,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:12:b",
+      "summary": "가까운 적일수록 더 멀리 반발",
+      "trigger": "tick",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 18,
+          "from": 0,
+          "to": 171
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:gravity:12:c",
+      "summary": "적이 멀면 타원 궤도로 확장",
+      "trigger": "tick",
+      "cooldownTicks": 117,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        178,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "ellipse",
+          6,
+          8,
+          0,
+          87
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:15:a",
+      "summary": "두 우물이 겹치며 붕괴",
+      "trigger": "tick",
+      "cooldownTicks": 133,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "binary",
+          33,
+          2,
+          4,
+          19
+        ],
+        [
+          "binary",
+          33,
+          2,
+          4,
+          19
+        ],
+        [
+          "collapse",
+          41,
+          7,
+          17,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:15:b",
+      "summary": "벽을 치고 돌아온 적에게 역방향 파동",
+      "trigger": "tick",
+      "cooldownTicks": 96,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "reverse",
+          14,
+          10,
+          5,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:15:c",
+      "summary": "이탈한 별이 돌아오며 별똥별 궤적",
+      "trigger": "tick",
+      "cooldownTicks": 123,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "meteor",
+          11,
+          9,
+          9,
+          8
+        ],
+        [
+          "recall",
+          6,
+          3,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:18:a",
+      "summary": "영역 중심에 한 번 더 인력 발생",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "singularity",
+          67,
+          12,
+          6,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:18:b",
+      "summary": "영역 안에서 척력 고리 한 번 확장",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "outburst",
+          82,
+          14,
+          13,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:gravity:18:c",
+      "summary": "영역 안에서 공전 중심을 적에게 옮김",
+      "trigger": "tick",
+      "cooldownTicks": 118,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "eclipse",
+          6,
+          7,
+          0,
+          60
+        ],
+        [
+          "eclipse",
+          6,
+          7,
+          0,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:3:a",
+      "summary": "첫 직접 피격 위치 기록",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 106,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "trace",
+          35,
+          6,
+          17,
+          40
+        ],
+        [
+          "reprise",
+          6,
+          6,
+          13,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:3:b",
+      "summary": "지나간 길에 옅은 흔적",
+      "trigger": "tick",
+      "cooldownTicks": 79,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "trace",
+          11,
+          7,
+          8,
+          53
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:3:c",
+      "summary": "첫 벽에 귀환점 새기기",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "bookmark",
+          29,
+          7,
+          5,
+          86
+        ],
+        [
+          "recall",
+          11,
+          5,
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:6:a",
+      "summary": "기록을 저장하는 유리 구슬",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 100,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 11,
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "spawned": [
+        [
+          "memory",
+          6,
+          6,
+          0,
+          94
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:6:b",
+      "summary": "뒤를 따르는 시침",
+      "trigger": "tick",
+      "cooldownTicks": 124,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "hand",
+          6,
+          7,
+          0,
+          119
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:6:c",
+      "summary": "귀환점을 표시하는 모래 고리",
+      "trigger": "wall",
+      "attack": "bounce",
+      "cooldownTicks": 99,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "sandring",
+          45,
+          9,
+          9,
+          91
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:9:a",
+      "summary": "잠시 뒤 공격자에게 모래탄 발사",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 74,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "hourmark",
+          16,
+          0,
+          1,
+          17
+        ],
+        [
+          "sand",
+          6,
+          9,
+          18,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:9:b",
+      "summary": "직전 돌진을 잔상이 재현",
+      "trigger": "tick",
+      "cooldownTicks": 95,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "aftertrack",
+          8,
+          3,
+          4,
+          11
+        ],
+        [
+          "playback",
+          6,
+          6,
+          4,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:9:c",
+      "summary": "큰 피격 뒤 이전 위치로 복귀",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 123,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 0,
+          "from": 19,
+          "to": 37
+        },
+        {
+          "i": 1,
+          "from": 84,
+          "to": 136
+        },
+        {
+          "i": 11,
+          "from": 0,
+          "to": 6
+        }
+      ],
+      "spawned": []
+    },
+    {
+      "id": "v3:hourglass:12:a",
+      "summary": "연속으로 맞으면 마지막 방향도 저장",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 103,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "lastrecord",
+          9,
+          8,
+          14,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:12:b",
+      "summary": "본체가 빗나가면 잔상이 경로 조정",
+      "trigger": "tick",
+      "cooldownTicks": 111,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "amend",
+          6,
+          8,
+          9,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:12:c",
+      "summary": "귀환 직후 원래 자리에 모래 폭발",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 128,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 0,
+          "from": 19,
+          "to": 37
+        },
+        {
+          "i": 1,
+          "from": 84,
+          "to": 136
+        }
+      ],
+      "spawned": [
+        [
+          "sandburst",
+          41,
+          8,
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:15:a",
+      "summary": "두 기록을 이어 긴 반격선 생성",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 115,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "chronicle",
+          13,
+          8,
+          9,
+          16
+        ],
+        [
+          "rebuttal",
+          6,
+          4,
+          16,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:15:b",
+      "summary": "앞뒤의 잔상이 동시에 협공",
+      "trigger": "tick",
+      "cooldownTicks": 145,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "future",
+          6,
+          6,
+          8,
+          60
+        ],
+        [
+          "past",
+          6,
+          6,
+          8,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:15:c",
+      "summary": "복귀 경로에 상대가 있으면 관통",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 139,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 0,
+          "from": 19,
+          "to": 166
+        },
+        {
+          "i": 1,
+          "from": 84,
+          "to": 17
+        }
+      ],
+      "spawned": [
+        [
+          "path",
+          12,
+          10,
+          1,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:18:a",
+      "summary": "영역에서 첫 기록 한 번 복제",
+      "trigger": "hurt",
+      "attack": "body",
+      "cooldownTicks": 3000,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "duplicate",
+          6,
+          7,
+          10,
+          60
+        ],
+        [
+          "duplicate",
+          6,
+          7,
+          23,
+          60
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:18:b",
+      "summary": "영역 안에서 직전 궤적을 거꾸로 재생",
+      "trigger": "domain",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [],
+      "spawned": [
+        [
+          "reverse",
+          16,
+          12,
+          5,
+          44
+        ]
+      ]
+    },
+    {
+      "id": "v3:hourglass:18:c",
+      "summary": "영역 끝에서 마지막 귀환점 재사용",
+      "trigger": "domain-end",
+      "cooldownTicks": 240,
+      "ok": true,
+      "owner": [
+        19,
+        84
+      ],
+      "target": [
+        60,
+        84
+      ],
+      "changed": [
+        {
+          "i": 0,
+          "from": 19,
+          "to": 166
+        },
+        {
+          "i": 1,
+          "from": 84,
+          "to": 17
+        }
+      ],
+      "spawned": [
+        [
+          "return",
+          19,
+          13,
+          6,
+          8
+        ]
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
     "start": "node --env-file-if-exists=.env apps/server/index.js",
     "dev": "node --watch --env-file-if-exists=.env apps/server/index.js",
     "build": "node tools/build-client.js",
-    "test": "node --test"
+    "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
     "qrcode": "1.5.4",

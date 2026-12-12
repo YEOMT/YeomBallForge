@@ -1,0 +1,18 @@
+[
+  {
+    "file": "combat.webm",
+    "bytes": 2062423,
+    "width": 640,
+    "height": 720,
+    "seconds": 15.2,
+    "frames": 243
+  },
+  {
+    "file": "combos.webm",
+    "bytes": 5136579,
+    "width": 1140,
+    "height": 514,
+    "seconds": 24.2,
+    "frames": 319
+  }
+]

@@ -1,0 +1,3416 @@
+[
+  {
+    "job": "mace",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 613030,
+    "focus": 121,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 121,
+    "frame": 126,
+    "visibleObjects": []
+  },
+  {
+    "job": "mace",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 613030,
+    "focus": 1,
+    "kind": "spin",
+    "type": "signature-spawn",
+    "firstAction": 1,
+    "frame": 12,
+    "visibleObjects": [
+      "spin"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 613030,
+    "focus": 125,
+    "kind": "signature-plummet",
+    "type": "hit",
+    "firstAction": 121,
+    "frame": 126,
+    "visibleObjects": []
+  },
+  {
+    "job": "seed",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 613040,
+    "focus": 55,
+    "kind": "sprout",
+    "type": "signature-spawn",
+    "firstAction": 55,
+    "frame": 60,
+    "visibleObjects": [
+      "sprout"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 613040,
+    "focus": 48,
+    "kind": "blossom",
+    "type": "signature-spawn",
+    "firstAction": 48,
+    "frame": 48,
+    "visibleObjects": [
+      "blossom"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 613040,
+    "focus": 34,
+    "kind": "gather",
+    "type": "signature-spawn",
+    "firstAction": 34,
+    "frame": 36,
+    "visibleObjects": [
+      "gather"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 613100,
+    "focus": 221,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 221,
+    "frame": 222,
+    "visibleObjects": []
+  },
+  {
+    "job": "cue_master",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 613100,
+    "focus": 72,
+    "kind": "cue",
+    "type": "signature-spawn",
+    "firstAction": 72,
+    "frame": 72,
+    "visibleObjects": [
+      "cue"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 613100,
+    "focus": 82,
+    "kind": "signature-sight",
+    "type": "hit",
+    "firstAction": 72,
+    "frame": 78,
+    "visibleObjects": [
+      "sight"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 613110,
+    "focus": 78,
+    "kind": "plate",
+    "type": "signature-spawn",
+    "firstAction": 78,
+    "frame": 78,
+    "visibleObjects": [
+      "plate"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 613110,
+    "focus": 560,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 560,
+    "frame": 564,
+    "visibleObjects": []
+  },
+  {
+    "job": "scrap_mech",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 613110,
+    "focus": 552,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 552,
+    "frame": 552,
+    "visibleObjects": []
+  },
+  {
+    "job": "crimson",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 613000,
+    "focus": 513,
+    "kind": "signature-kindle",
+    "type": "hit",
+    "firstAction": 498,
+    "frame": 510,
+    "visibleObjects": [
+      "kindle"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 613000,
+    "focus": 200,
+    "kind": "signature-heat",
+    "type": "hit",
+    "firstAction": 200,
+    "frame": 204,
+    "visibleObjects": []
+  },
+  {
+    "job": "crimson",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 613000,
+    "focus": 26,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 26,
+    "frame": 30,
+    "visibleObjects": []
+  },
+  {
+    "job": "frost",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 613010,
+    "focus": 32,
+    "kind": "signature-rime",
+    "type": "hit",
+    "firstAction": 31,
+    "frame": 36,
+    "visibleObjects": []
+  },
+  {
+    "job": "frost",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 613010,
+    "focus": 62,
+    "kind": "frostprint",
+    "type": "signature-spawn",
+    "firstAction": 62,
+    "frame": 66,
+    "visibleObjects": [
+      "frostprint"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 613010,
+    "focus": 45,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 45,
+    "frame": 48,
+    "visibleObjects": []
+  },
+  {
+    "job": "bolt",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 613020,
+    "focus": 1,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 1,
+    "frame": 12,
+    "visibleObjects": []
+  },
+  {
+    "job": "bolt",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 613020,
+    "focus": 103,
+    "kind": "spark",
+    "type": "signature-spawn",
+    "firstAction": 103,
+    "frame": 108,
+    "visibleObjects": [
+      "spark"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 613020,
+    "focus": 74,
+    "kind": "stored",
+    "type": "signature-spawn",
+    "firstAction": 74,
+    "frame": 78,
+    "visibleObjects": [
+      "stored"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 613050,
+    "focus": 87,
+    "kind": "swing",
+    "type": "signature-spawn",
+    "firstAction": 87,
+    "frame": 90,
+    "visibleObjects": [
+      "swing"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 613050,
+    "focus": 70,
+    "kind": "signature-longmoon",
+    "type": "hit",
+    "firstAction": 44,
+    "frame": 72,
+    "visibleObjects": [
+      "longmoon"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 613050,
+    "focus": 76,
+    "kind": "signature-sheath",
+    "type": "hit",
+    "firstAction": 40,
+    "frame": 72,
+    "visibleObjects": [
+      "sheath"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 613060,
+    "focus": 77,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 77,
+    "frame": 78,
+    "visibleObjects": []
+  },
+  {
+    "job": "portal",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 613060,
+    "focus": 80,
+    "kind": "signature-entrance",
+    "type": "hit",
+    "firstAction": 77,
+    "frame": 78,
+    "visibleObjects": [
+      "entrance"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 613060,
+    "focus": 77,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 77,
+    "frame": 78,
+    "visibleObjects": []
+  },
+  {
+    "job": "summoner",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 613070,
+    "focus": 51,
+    "kind": "imprint",
+    "type": "signature-spawn",
+    "firstAction": 51,
+    "frame": 54,
+    "visibleObjects": [
+      "imprint"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 613070,
+    "focus": 55,
+    "kind": "signature-scent",
+    "type": "hit",
+    "firstAction": 44,
+    "frame": 54,
+    "visibleObjects": [
+      "scent"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 613070,
+    "focus": 84,
+    "kind": "collect",
+    "type": "signature-spawn",
+    "firstAction": 84,
+    "frame": 84,
+    "visibleObjects": [
+      "collect"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 613080,
+    "focus": 21,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 21,
+    "frame": 24,
+    "visibleObjects": []
+  },
+  {
+    "job": "crystal",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 613080,
+    "focus": 21,
+    "kind": "residue",
+    "type": "signature-spawn",
+    "firstAction": 21,
+    "frame": 24,
+    "visibleObjects": [
+      "residue"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 613080,
+    "focus": 21,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 21,
+    "frame": 24,
+    "visibleObjects": []
+  },
+  {
+    "job": "beam",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 613090,
+    "focus": 51,
+    "kind": "signature-focus",
+    "type": "hit",
+    "firstAction": 32,
+    "frame": 48,
+    "visibleObjects": [
+      "focus"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 613090,
+    "focus": 14,
+    "kind": "wide",
+    "type": "signature-spawn",
+    "firstAction": 14,
+    "frame": 18,
+    "visibleObjects": [
+      "wide"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 613090,
+    "focus": 10,
+    "kind": "quick",
+    "type": "signature-spawn",
+    "firstAction": 10,
+    "frame": 12,
+    "visibleObjects": [
+      "quick"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 613120,
+    "focus": 35,
+    "kind": "signature-spectrum",
+    "type": "hit",
+    "firstAction": 25,
+    "frame": 30,
+    "visibleObjects": [
+      "spectrum",
+      "spectrum",
+      "spectrum"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 613120,
+    "focus": 55,
+    "kind": "signature-core",
+    "type": "hit",
+    "firstAction": 44,
+    "frame": 54,
+    "visibleObjects": [
+      "core"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 613120,
+    "focus": 34,
+    "kind": "facet",
+    "type": "signature-spawn",
+    "firstAction": 34,
+    "frame": 36,
+    "visibleObjects": [
+      "facet"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 613130,
+    "focus": 58,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 58,
+    "frame": 60,
+    "visibleObjects": []
+  },
+  {
+    "job": "gravity",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 613130,
+    "focus": 76,
+    "kind": "signature-dispel",
+    "type": "hit",
+    "firstAction": 75,
+    "frame": 78,
+    "visibleObjects": []
+  },
+  {
+    "job": "gravity",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 613130,
+    "focus": 1,
+    "kind": "star",
+    "type": "signature-spawn",
+    "firstAction": 1,
+    "frame": 12,
+    "visibleObjects": [
+      "star"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 613140,
+    "focus": 98,
+    "kind": "signature-reprise",
+    "type": "hit",
+    "firstAction": 52,
+    "frame": 96,
+    "visibleObjects": [
+      "trace",
+      "reprise"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 613140,
+    "focus": 24,
+    "kind": "trace",
+    "type": "signature-spawn",
+    "firstAction": 24,
+    "frame": 24,
+    "visibleObjects": [
+      "trace"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 613140,
+    "focus": 62,
+    "kind": "bookmark",
+    "type": "signature-spawn",
+    "firstAction": 62,
+    "frame": 66,
+    "visibleObjects": [
+      "bookmark",
+      "recall"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 2,
+    "found": true,
+    "seed": 619031,
+    "focus": 177,
+    "kind": "signature-grit",
+    "type": "hit",
+    "firstAction": 171,
+    "frame": 174,
+    "visibleObjects": [
+      "grit",
+      "grit",
+      "grit"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 619030,
+    "focus": 51,
+    "kind": "whirl",
+    "type": "signature-spawn",
+    "firstAction": 51,
+    "frame": 54,
+    "visibleObjects": [
+      "whirl"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 619030,
+    "focus": 21,
+    "kind": "drop",
+    "type": "signature-spawn",
+    "firstAction": 21,
+    "frame": 24,
+    "visibleObjects": [
+      "drop",
+      "crater"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 619040,
+    "focus": 71,
+    "kind": "signature-vine",
+    "type": "hit",
+    "firstAction": 47,
+    "frame": 66,
+    "visibleObjects": [
+      "vine-bud",
+      "vine"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 619040,
+    "focus": 222,
+    "kind": "petal",
+    "type": "signature-spawn",
+    "firstAction": 222,
+    "frame": 222,
+    "visibleObjects": [
+      "petal",
+      "petal",
+      "petal"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 619040,
+    "focus": 37,
+    "kind": "thorns",
+    "type": "signature-spawn",
+    "firstAction": 37,
+    "frame": 42,
+    "visibleObjects": [
+      "thorns"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 619100,
+    "focus": 139,
+    "kind": "doublebank",
+    "type": "signature-spawn",
+    "firstAction": 139,
+    "frame": 144,
+    "visibleObjects": [
+      "doublebank"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 619100,
+    "focus": 91,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 91,
+    "frame": 96,
+    "visibleObjects": []
+  },
+  {
+    "job": "cue_master",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 619100,
+    "focus": 63,
+    "kind": "cue-tip",
+    "type": "signature-spawn",
+    "firstAction": 63,
+    "frame": 66,
+    "visibleObjects": [
+      "cue-tip"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 619110,
+    "focus": 44,
+    "kind": "hunter",
+    "type": "signature-spawn",
+    "firstAction": 44,
+    "frame": 48,
+    "visibleObjects": [
+      "hunter"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 619110,
+    "focus": 63,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 63,
+    "frame": 66,
+    "visibleObjects": []
+  },
+  {
+    "job": "scrap_mech",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 619110,
+    "focus": 587,
+    "kind": "afterburn",
+    "type": "signature-spawn",
+    "firstAction": 587,
+    "frame": 588,
+    "visibleObjects": [
+      "afterburn"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 619000,
+    "focus": 20,
+    "kind": "wallfire",
+    "type": "signature-spawn",
+    "firstAction": 20,
+    "frame": 24,
+    "visibleObjects": [
+      "wallfire"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 619000,
+    "focus": 75,
+    "kind": "signature-scorch",
+    "type": "hit",
+    "firstAction": 30,
+    "frame": 78,
+    "visibleObjects": [
+      "scorch"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 619000,
+    "focus": 306,
+    "kind": "kick-fire",
+    "type": "signature-spawn",
+    "firstAction": 306,
+    "frame": 306,
+    "visibleObjects": [
+      "kick-fire"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 619010,
+    "focus": 77,
+    "kind": "signature-shatter",
+    "type": "hit",
+    "firstAction": 72,
+    "frame": 72,
+    "visibleObjects": [
+      "shatter"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 619010,
+    "focus": 48,
+    "kind": "signature-icepath",
+    "type": "hit",
+    "firstAction": 35,
+    "frame": 48,
+    "visibleObjects": [
+      "icepath"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 619010,
+    "focus": 24,
+    "kind": "signature-thaw",
+    "type": "hit",
+    "firstAction": 19,
+    "frame": 24,
+    "visibleObjects": [
+      "thaw"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 619020,
+    "focus": 78,
+    "kind": "streak",
+    "type": "signature-spawn",
+    "firstAction": 78,
+    "frame": 78,
+    "visibleObjects": [
+      "streak"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 619020,
+    "focus": 63,
+    "kind": "arc",
+    "type": "signature-spawn",
+    "firstAction": 63,
+    "frame": 66,
+    "visibleObjects": [
+      "arc"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 619020,
+    "focus": 100,
+    "kind": "strike",
+    "type": "signature-spawn",
+    "firstAction": 100,
+    "frame": 102,
+    "visibleObjects": [
+      "strike"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 619050,
+    "focus": 46,
+    "kind": "sabre",
+    "type": "signature-spawn",
+    "firstAction": 46,
+    "frame": 48,
+    "visibleObjects": [
+      "sabre",
+      "backswing"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 619050,
+    "focus": 64,
+    "kind": "moon-edge",
+    "type": "signature-spawn",
+    "firstAction": 64,
+    "frame": 66,
+    "visibleObjects": [
+      "moon-edge",
+      "split"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 619050,
+    "focus": 23,
+    "kind": "signature-draw",
+    "type": "hit",
+    "firstAction": 20,
+    "frame": 24,
+    "visibleObjects": []
+  },
+  {
+    "job": "portal",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 619060,
+    "focus": 62,
+    "kind": "breach",
+    "type": "signature-spawn",
+    "firstAction": 62,
+    "frame": 66,
+    "visibleObjects": [
+      "breach",
+      "warp-wake"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 619060,
+    "focus": 129,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 129,
+    "frame": 132,
+    "visibleObjects": []
+  },
+  {
+    "job": "portal",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 619060,
+    "focus": 439,
+    "kind": "stored",
+    "type": "signature-spawn",
+    "firstAction": 439,
+    "frame": 444,
+    "visibleObjects": [
+      "stored"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 619070,
+    "focus": 51,
+    "kind": "signature-double",
+    "type": "hit",
+    "firstAction": 41,
+    "frame": 48,
+    "visibleObjects": [
+      "double",
+      "phantom-trace"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 619070,
+    "focus": 37,
+    "kind": "signature-claw-mark",
+    "type": "hit",
+    "firstAction": 28,
+    "frame": 36,
+    "visibleObjects": [
+      "claw-mark",
+      "pounce"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 619070,
+    "focus": 101,
+    "kind": "giant",
+    "type": "signature-spawn",
+    "firstAction": 101,
+    "frame": 102,
+    "visibleObjects": [
+      "giant"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 619080,
+    "focus": 250,
+    "kind": "signature-reflect",
+    "type": "hit",
+    "firstAction": 246,
+    "frame": 246,
+    "visibleObjects": [
+      "reflect"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 619080,
+    "focus": 256,
+    "kind": "signature-release",
+    "type": "hit",
+    "firstAction": 246,
+    "frame": 252,
+    "visibleObjects": [
+      "release"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 619080,
+    "focus": 246,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 246,
+    "frame": 246,
+    "visibleObjects": []
+  },
+  {
+    "job": "beam",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 619090,
+    "focus": 105,
+    "kind": "through",
+    "type": "signature-spawn",
+    "firstAction": 105,
+    "frame": 108,
+    "visibleObjects": [
+      "through"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 619090,
+    "focus": 115,
+    "kind": "signature-fan",
+    "type": "hit",
+    "firstAction": 95,
+    "frame": 114,
+    "visibleObjects": [
+      "fan",
+      "fan",
+      "fan"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 619090,
+    "focus": 124,
+    "kind": "signature-retarget",
+    "type": "hit",
+    "firstAction": 95,
+    "frame": 120,
+    "visibleObjects": [
+      "retarget"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 619120,
+    "focus": 77,
+    "kind": "signature-split",
+    "type": "hit",
+    "firstAction": 48,
+    "frame": 72,
+    "visibleObjects": [
+      "split",
+      "split"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 619120,
+    "focus": 43,
+    "kind": "gather",
+    "type": "signature-spawn",
+    "firstAction": 43,
+    "frame": 48,
+    "visibleObjects": [
+      "gather",
+      "gather"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 619120,
+    "focus": 63,
+    "kind": "signature-refract",
+    "type": "hit",
+    "firstAction": 54,
+    "frame": 60,
+    "visibleObjects": [
+      "incident",
+      "refract"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 619130,
+    "focus": 24,
+    "kind": "signature-corequake",
+    "type": "hit",
+    "firstAction": 15,
+    "frame": 24,
+    "visibleObjects": [
+      "corepull",
+      "corequake"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 619130,
+    "focus": 67,
+    "kind": "repulsion",
+    "type": "signature-spawn",
+    "firstAction": 67,
+    "frame": 72,
+    "visibleObjects": [
+      "repulsion",
+      "antigravity"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 619130,
+    "focus": 19,
+    "kind": "signature-eject",
+    "type": "hit",
+    "firstAction": 19,
+    "frame": 24,
+    "visibleObjects": [
+      "eject"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 619140,
+    "focus": 92,
+    "kind": "signature-sand",
+    "type": "hit",
+    "firstAction": 52,
+    "frame": 66,
+    "visibleObjects": [
+      "hourmark",
+      "sand"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 619140,
+    "focus": 46,
+    "kind": "aftertrack",
+    "type": "signature-spawn",
+    "firstAction": 46,
+    "frame": 48,
+    "visibleObjects": [
+      "aftertrack",
+      "playback"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 619140,
+    "focus": 348,
+    "kind": "augment",
+    "type": "signature",
+    "firstAction": 348,
+    "frame": 348,
+    "visibleObjects": []
+  },
+  {
+    "job": "mace",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 625030,
+    "focus": 870,
+    "kind": "signature-uppercut",
+    "type": "hit",
+    "firstAction": 866,
+    "frame": 870,
+    "visibleObjects": [
+      "uppercut"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 625030,
+    "focus": 678,
+    "kind": "signature-maelstrom",
+    "type": "hit",
+    "firstAction": 672,
+    "frame": 678,
+    "visibleObjects": [
+      "maelstrom",
+      "maelstrom-head"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 625030,
+    "focus": 64,
+    "kind": "crack",
+    "type": "signature-spawn",
+    "firstAction": 64,
+    "frame": 66,
+    "visibleObjects": [
+      "crack",
+      "quake"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 2,
+    "found": true,
+    "seed": 625041,
+    "focus": 219,
+    "kind": "signature-thorn-rise",
+    "type": "hit",
+    "firstAction": 212,
+    "frame": 216,
+    "visibleObjects": [
+      "bramble",
+      "thorn-rise"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 625040,
+    "focus": 318,
+    "kind": "firework",
+    "type": "signature-spawn",
+    "firstAction": 318,
+    "frame": 318,
+    "visibleObjects": [
+      "firework",
+      "firework"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 625040,
+    "focus": 116,
+    "kind": "signature-fruit",
+    "type": "hit",
+    "firstAction": 98,
+    "frame": 114,
+    "visibleObjects": [
+      "fruit"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 625100,
+    "focus": 346,
+    "kind": "signature-threebank",
+    "type": "hit",
+    "firstAction": 343,
+    "frame": 348,
+    "visibleObjects": []
+  },
+  {
+    "job": "cue_master",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 625100,
+    "focus": 272,
+    "kind": "signature-break",
+    "type": "hit",
+    "firstAction": 266,
+    "frame": 270,
+    "visibleObjects": [
+      "break"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 625100,
+    "focus": 58,
+    "kind": "signature-return",
+    "type": "hit",
+    "firstAction": 54,
+    "frame": 54,
+    "visibleObjects": [
+      "return"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 625110,
+    "focus": 322,
+    "kind": "signature-pincer",
+    "type": "hit",
+    "firstAction": 291,
+    "frame": 318,
+    "visibleObjects": [
+      "pincer",
+      "pincer"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 625110,
+    "focus": 202,
+    "kind": "punch",
+    "type": "signature-spawn",
+    "firstAction": 202,
+    "frame": 204,
+    "visibleObjects": [
+      "punch"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 625110,
+    "focus": 154,
+    "kind": "exhaust",
+    "type": "signature-spawn",
+    "firstAction": 154,
+    "frame": 156,
+    "visibleObjects": [
+      "exhaust"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 625000,
+    "focus": 145,
+    "kind": "flashfire",
+    "type": "signature-spawn",
+    "firstAction": 145,
+    "frame": 150,
+    "visibleObjects": [
+      "flashfire",
+      "aftershock"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 625000,
+    "focus": 90,
+    "kind": "rekindle",
+    "type": "signature-spawn",
+    "firstAction": 90,
+    "frame": 90,
+    "visibleObjects": [
+      "rekindle",
+      "rekindle",
+      "rekindle"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 625000,
+    "focus": 94,
+    "kind": "signature-firebird",
+    "type": "hit",
+    "firstAction": 78,
+    "frame": 90,
+    "visibleObjects": [
+      "firebird"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 625010,
+    "focus": 136,
+    "kind": "signature-splinter",
+    "type": "hit",
+    "firstAction": 132,
+    "frame": 132,
+    "visibleObjects": [
+      "splinter",
+      "splinter",
+      "refreeze"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 625010,
+    "focus": 57,
+    "kind": "signature-icewall",
+    "type": "hit",
+    "firstAction": 49,
+    "frame": 54,
+    "visibleObjects": [
+      "icewall"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 625010,
+    "focus": 253,
+    "kind": "signature-iceflower",
+    "type": "hit",
+    "firstAction": 245,
+    "frame": 252,
+    "visibleObjects": [
+      "iceflower"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 625020,
+    "focus": 42,
+    "kind": "signature-zigzag",
+    "type": "hit",
+    "firstAction": 36,
+    "frame": 42,
+    "visibleObjects": [
+      "zigzag",
+      "zag"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 625020,
+    "focus": 116,
+    "kind": "signature-current",
+    "type": "hit",
+    "firstAction": 55,
+    "frame": 96,
+    "visibleObjects": [
+      "current",
+      "current"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 625020,
+    "focus": 112,
+    "kind": "capacitor",
+    "type": "signature-spawn",
+    "firstAction": 112,
+    "frame": 114,
+    "visibleObjects": [
+      "capacitor"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 625050,
+    "focus": 426,
+    "kind": "signature-third-moon",
+    "type": "hit",
+    "firstAction": 411,
+    "frame": 426,
+    "visibleObjects": [
+      "whirlblade",
+      "third-moon"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 625050,
+    "focus": 54,
+    "kind": "twinmoon",
+    "type": "signature-spawn",
+    "firstAction": 54,
+    "frame": 54,
+    "visibleObjects": [
+      "twinmoon",
+      "twinmoon"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 625050,
+    "focus": 60,
+    "kind": "signature-echo",
+    "type": "hit",
+    "firstAction": 40,
+    "frame": 60,
+    "visibleObjects": [
+      "echo"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 625060,
+    "focus": 72,
+    "kind": "aftergate",
+    "type": "signature-spawn",
+    "firstAction": 72,
+    "frame": 72,
+    "visibleObjects": [
+      "aftergate",
+      "reentry"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 625060,
+    "focus": 47,
+    "kind": "collapse",
+    "type": "signature-spawn",
+    "firstAction": 47,
+    "frame": 48,
+    "visibleObjects": [
+      "collapse"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 625060,
+    "focus": 178,
+    "kind": "signature-copied",
+    "type": "hit",
+    "firstAction": 156,
+    "frame": 174,
+    "visibleObjects": [
+      "copied",
+      "copied"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 625070,
+    "focus": 71,
+    "kind": "signature-cross",
+    "type": "hit",
+    "firstAction": 63,
+    "frame": 66,
+    "visibleObjects": [
+      "cross",
+      "cross",
+      "echo-fork"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 625070,
+    "focus": 83,
+    "kind": "signature-flank",
+    "type": "hit",
+    "firstAction": 74,
+    "frame": 78,
+    "visibleObjects": [
+      "flank",
+      "flank"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 625070,
+    "focus": 65,
+    "kind": "rejoin",
+    "type": "signature-spawn",
+    "firstAction": 65,
+    "frame": 66,
+    "visibleObjects": [
+      "rejoin",
+      "tether"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 625080,
+    "focus": 306,
+    "kind": "image",
+    "type": "signature-spawn",
+    "firstAction": 306,
+    "frame": 306,
+    "visibleObjects": [
+      "image"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 625080,
+    "focus": 89,
+    "kind": "retrieve",
+    "type": "signature-spawn",
+    "firstAction": 89,
+    "frame": 90,
+    "visibleObjects": [
+      "retrieve",
+      "reflected-ray"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 625080,
+    "focus": 69,
+    "kind": "signature-ram",
+    "type": "hit",
+    "firstAction": 57,
+    "frame": 66,
+    "visibleObjects": [
+      "ram"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 625090,
+    "focus": 84,
+    "kind": "signature-pushray",
+    "type": "hit",
+    "firstAction": 83,
+    "frame": 84,
+    "visibleObjects": [
+      "pushray"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 625090,
+    "focus": 96,
+    "kind": "signature-converge",
+    "type": "hit",
+    "firstAction": 89,
+    "frame": 96,
+    "visibleObjects": [
+      "converge",
+      "converge",
+      "pincer"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 625090,
+    "focus": 247,
+    "kind": "signature-finale",
+    "type": "hit",
+    "firstAction": 235,
+    "frame": 246,
+    "visibleObjects": [
+      "finale"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 625120,
+    "focus": 122,
+    "kind": "signature-flash",
+    "type": "hit",
+    "firstAction": 116,
+    "frame": 120,
+    "visibleObjects": [
+      "flash"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 625120,
+    "focus": 121,
+    "kind": "signature-white",
+    "type": "hit",
+    "firstAction": 98,
+    "frame": 108,
+    "visibleObjects": [
+      "concentrate",
+      "white"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 625120,
+    "focus": 90,
+    "kind": "signature-cross",
+    "type": "hit",
+    "firstAction": 86,
+    "frame": 90,
+    "visibleObjects": [
+      "cross",
+      "cross",
+      "halo"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 625130,
+    "focus": 59,
+    "kind": "signature-binary",
+    "type": "hit",
+    "firstAction": 55,
+    "frame": 60,
+    "visibleObjects": [
+      "binary",
+      "binary",
+      "collapse"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 625130,
+    "focus": 70,
+    "kind": "signature-reverse",
+    "type": "hit",
+    "firstAction": 55,
+    "frame": 66,
+    "visibleObjects": [
+      "reverse"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 625130,
+    "focus": 53,
+    "kind": "meteor",
+    "type": "signature-spawn",
+    "firstAction": 53,
+    "frame": 54,
+    "visibleObjects": [
+      "meteor",
+      "recall"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 625140,
+    "focus": 68,
+    "kind": "chronicle",
+    "type": "signature-spawn",
+    "firstAction": 68,
+    "frame": 72,
+    "visibleObjects": [
+      "chronicle"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 625140,
+    "focus": 99,
+    "kind": "future",
+    "type": "signature-spawn",
+    "firstAction": 99,
+    "frame": 102,
+    "visibleObjects": [
+      "future",
+      "past"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 625140,
+    "focus": 68,
+    "kind": "path",
+    "type": "signature-spawn",
+    "firstAction": 68,
+    "frame": 72,
+    "visibleObjects": [
+      "path"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 630030,
+    "focus": 83,
+    "kind": "signature-wall-crush",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "wall-crush",
+      "wall-crush",
+      "wall-crush",
+      "wall-crush"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 630030,
+    "focus": 70,
+    "kind": "titan-mace",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 72,
+    "visibleObjects": [
+      "titan-mace",
+      "titan-mace"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 630030,
+    "focus": 81,
+    "kind": "signature-sky-hammer",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "sky-hammer",
+      "quake"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 630040,
+    "focus": 97,
+    "kind": "signature-root-cage",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 96,
+    "visibleObjects": [
+      "root-cage",
+      "root-cage",
+      "root-cage",
+      "root-cage",
+      "root-cage",
+      "root-cage"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 630040,
+    "focus": 77,
+    "kind": "signature-spiral-bloom",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "spiral-bloom",
+      "spiral-bloom",
+      "spiral-bloom",
+      "spiral-bloom"
+    ]
+  },
+  {
+    "job": "seed",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "beam",
+    "attempts": 1,
+    "found": true,
+    "seed": 630040,
+    "focus": 85,
+    "kind": "signature-fruit",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 102,
+    "visibleObjects": [
+      "fruit",
+      "rebirth",
+      "rebirth",
+      "rebirth"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 630100,
+    "focus": 87,
+    "kind": "signature-four-cushion",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "four-cushion",
+      "four-cushion"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 630100,
+    "focus": 70,
+    "kind": "break",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "break",
+      "break",
+      "break",
+      "break",
+      "break",
+      "break"
+    ]
+  },
+  {
+    "job": "cue_master",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "crimson",
+    "attempts": 1,
+    "found": true,
+    "seed": 630100,
+    "focus": 70,
+    "kind": "final-cue",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 72,
+    "visibleObjects": [
+      "final-cue"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 630110,
+    "focus": 102,
+    "kind": "signature-airborne",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 102,
+    "visibleObjects": [
+      "airborne",
+      "airborne",
+      "airborne",
+      "airborne"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 630110,
+    "focus": 77,
+    "kind": "signature-assemble",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "assemble",
+      "assemble",
+      "assemble"
+    ]
+  },
+  {
+    "job": "scrap_mech",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "frost",
+    "attempts": 1,
+    "found": true,
+    "seed": 630110,
+    "focus": 98,
+    "kind": "signature-orbital-break",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 96,
+    "visibleObjects": [
+      "eject",
+      "eject",
+      "eject",
+      "eject",
+      "orbital-break"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 630000,
+    "focus": 78,
+    "kind": "signature-solar-core",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "solar-core"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 630000,
+    "focus": 88,
+    "kind": "signature-eclipse",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "eclipse",
+      "eclipse",
+      "eclipse"
+    ]
+  },
+  {
+    "job": "crimson",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "blade",
+    "attempts": 1,
+    "found": true,
+    "seed": 630000,
+    "focus": 78,
+    "kind": "signature-phoenix-flight",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "phoenix-flight"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 630010,
+    "focus": 70,
+    "kind": "glacier",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 72,
+    "visibleObjects": [
+      "glacier",
+      "glacier",
+      "glacier",
+      "glacier"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 630010,
+    "focus": 97,
+    "kind": "signature-avalanche",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "avalanche",
+      "avalanche",
+      "avalanche"
+    ]
+  },
+  {
+    "job": "frost",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "portal",
+    "attempts": 1,
+    "found": true,
+    "seed": 630010,
+    "focus": 95,
+    "kind": "signature-ice-riposte",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "ice-riposte",
+      "ice-riposte",
+      "ice-riposte"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 630020,
+    "focus": 77,
+    "kind": "signature-white-flash",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 72,
+    "visibleObjects": [
+      "white-flash"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 630020,
+    "focus": 77,
+    "kind": "signature-conduction",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "conduction",
+      "conduction"
+    ]
+  },
+  {
+    "job": "bolt",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "summoner",
+    "attempts": 1,
+    "found": true,
+    "seed": 630020,
+    "focus": 78,
+    "kind": "signature-thundercloud",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "thundercloud"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 630050,
+    "focus": 77,
+    "kind": "signature-twelve-moons",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "twelve-moons",
+      "twelve-moons",
+      "twelve-moons",
+      "twelve-moons"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 630050,
+    "focus": 106,
+    "kind": "signature-full-moon",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 108,
+    "visibleObjects": [
+      "full-moon"
+    ]
+  },
+  {
+    "job": "blade",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "cue_master",
+    "attempts": 1,
+    "found": true,
+    "seed": 630050,
+    "focus": 108,
+    "kind": "signature-shadow-cut",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 108,
+    "visibleObjects": [
+      "shadow-cut",
+      "shadow-cut",
+      "shadow-cut",
+      "shadow-cut",
+      "shadow-cut"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 630060,
+    "focus": 83,
+    "kind": "signature-ambush",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "ambush",
+      "ambush",
+      "ambush",
+      "ambush"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 630060,
+    "focus": 83,
+    "kind": "signature-collapse",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 102,
+    "visibleObjects": [
+      "collapse",
+      "collapse",
+      "collapse"
+    ]
+  },
+  {
+    "job": "portal",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "scrap_mech",
+    "attempts": 1,
+    "found": true,
+    "seed": 630060,
+    "focus": 101,
+    "kind": "signature-rift-salvo",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 114,
+    "visibleObjects": [
+      "rift-salvo",
+      "rift-salvo",
+      "rift-salvo",
+      "rift-salvo"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 630070,
+    "focus": 98,
+    "kind": "signature-legion-dash",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 102,
+    "visibleObjects": [
+      "legion-dash",
+      "legion-dash"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 630070,
+    "focus": 70,
+    "kind": "swarm",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "swarm",
+      "swarm",
+      "swarm",
+      "swarm"
+    ]
+  },
+  {
+    "job": "summoner",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "prism",
+    "attempts": 1,
+    "found": true,
+    "seed": 630070,
+    "focus": 108,
+    "kind": "signature-giant",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 96,
+    "visibleObjects": [
+      "fuse-shadow",
+      "fuse-shadow",
+      "fuse-shadow"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 630080,
+    "focus": 81,
+    "kind": "signature-backflow",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "backflow",
+      "backflow",
+      "backflow",
+      "backflow"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 630080,
+    "focus": 98,
+    "kind": "signature-shard-storm",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 96,
+    "visibleObjects": [
+      "shard-storm",
+      "shard-storm",
+      "shard-storm",
+      "shard-storm",
+      "shard-storm",
+      "shard-storm"
+    ]
+  },
+  {
+    "job": "crystal",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gravity",
+    "attempts": 1,
+    "found": true,
+    "seed": 630080,
+    "focus": 78,
+    "kind": "signature-crush-gate",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "crush-gate",
+      "crush-gate",
+      "crush-gate",
+      "crush-gate"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 630090,
+    "focus": 81,
+    "kind": "signature-star-core",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "star-core"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 630090,
+    "focus": 107,
+    "kind": "signature-horizon",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 108,
+    "visibleObjects": [
+      "horizon",
+      "horizon",
+      "horizon"
+    ]
+  },
+  {
+    "job": "beam",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "hourglass",
+    "attempts": 1,
+    "found": true,
+    "seed": 630090,
+    "focus": 114,
+    "kind": "signature-light-rain",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 120,
+    "visibleObjects": [
+      "light-rain",
+      "light-rain",
+      "light-rain",
+      "light-rain",
+      "light-rain",
+      "light-rain"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 630120,
+    "focus": 78,
+    "kind": "signature-spectrum",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 114,
+    "visibleObjects": [
+      "spectrum",
+      "spectrum",
+      "spectrum",
+      "spectrum",
+      "spectrum"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 630120,
+    "focus": 77,
+    "kind": "signature-converge",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "converge",
+      "converge",
+      "converge",
+      "converge"
+    ]
+  },
+  {
+    "job": "prism",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "bolt",
+    "attempts": 1,
+    "found": true,
+    "seed": 630120,
+    "focus": 87,
+    "kind": "signature-chroma-cage",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 120,
+    "visibleObjects": [
+      "chroma-cage",
+      "chroma-cage",
+      "chroma-cage",
+      "chroma-cage",
+      "chroma-cage"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 630130,
+    "focus": 78,
+    "kind": "signature-singularity",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "singularity"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 630130,
+    "focus": 78,
+    "kind": "signature-supernova",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "supernova"
+    ]
+  },
+  {
+    "job": "gravity",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "mace",
+    "attempts": 1,
+    "found": true,
+    "seed": 630130,
+    "focus": 79,
+    "kind": "signature-cluster-fall",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 138,
+    "visibleObjects": [
+      "cluster-fall",
+      "cluster-fall",
+      "cluster-fall",
+      "cluster-fall"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 630140,
+    "focus": 79,
+    "kind": "signature-return-time",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 78,
+    "visibleObjects": [
+      "return-time"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 630140,
+    "focus": 70,
+    "kind": "clock-echo",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "clock-echo",
+      "clock-echo",
+      "clock-echo",
+      "clock-echo"
+    ]
+  },
+  {
+    "job": "hourglass",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "seed",
+    "attempts": 1,
+    "found": true,
+    "seed": 630140,
+    "focus": 70,
+    "kind": "rewind",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "rewind",
+      "rewind",
+      "rewind",
+      "rewind"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 16,
+    "dir": "a",
+    "mode": "solo",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 626030,
+    "focus": 165,
+    "kind": "v3:mace:domain:a",
+    "type": "domain-start",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": []
+  },
+  {
+    "job": "mace",
+    "level": 16,
+    "dir": "b",
+    "mode": "solo",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 626030,
+    "focus": 273,
+    "kind": "signature-fault",
+    "type": "hit",
+    "firstAction": 165,
+    "frame": 270,
+    "visibleObjects": [
+      "fault"
+    ]
+  },
+  {
+    "job": "mace",
+    "level": 16,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 626030,
+    "focus": 165,
+    "kind": "v3:mace:domain:a",
+    "type": "domain-start",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": []
+  },
+  {
+    "job": "mace",
+    "level": 16,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "crystal",
+    "attempts": 1,
+    "found": true,
+    "seed": 626030,
+    "focus": 165,
+    "kind": "v3:mace:domain:b",
+    "type": "domain-start",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": []
+  }
+]

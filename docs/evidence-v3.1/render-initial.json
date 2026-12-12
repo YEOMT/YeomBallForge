@@ -1,0 +1,73 @@
+{
+  "scope": "DPR1 muted 640x720, same machine/Chromium, seed 31030, Lv.20 mace A vs crystal BCA. Costs are synchronous Canvas dispatch times at simulated 60Hz; no screen capture or GPU completion wait during measurement.",
+  "browser": "134.0.6998.35",
+  "seed": 31030,
+  "beforeHash": "266563104b924d5ddc5e35b8560014d563e828b2f24c0b830e6422658f236a2e",
+  "afterHash": "7f2959a8df4c8b35378944ab08e53bba5d8a247a233fa71abac206ef1dbc6e92",
+  "samples": [
+    {
+      "before": {
+        "p95": 4.9,
+        "mean": 18.293,
+        "n": 756
+      },
+      "after": {
+        "p95": 5.6,
+        "mean": 16.75,
+        "n": 756
+      }
+    },
+    {
+      "after": {
+        "p95": 3.8,
+        "mean": 14.738,
+        "n": 756
+      },
+      "before": {
+        "p95": 4.5,
+        "mean": 18.612,
+        "n": 756
+      }
+    },
+    {
+      "before": {
+        "p95": 5.4,
+        "mean": 19.192,
+        "n": 756
+      },
+      "after": {
+        "p95": 5,
+        "mean": 16.803,
+        "n": 756
+      }
+    }
+  ],
+  "errors": [],
+  "v30Replay": {
+    "finalTick": 515,
+    "hp": [
+      0,
+      8.2
+    ],
+    "winner": "s1",
+    "seq": 265
+  },
+  "identicalFrames": [
+    {
+      "before": 4.9,
+      "after": 4.8
+    },
+    {
+      "after": 3.6,
+      "before": 3.5
+    },
+    {
+      "before": 3.2,
+      "after": 4.2
+    }
+  ],
+  "sameFrameGrowthPct": 20,
+  "before": 4.9,
+  "after": 5,
+  "growthPct": 2.04
+}

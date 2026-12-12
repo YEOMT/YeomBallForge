@@ -1,0 +1,646 @@
+{
+  "errors": [],
+  "samples": [
+    {
+      "pair": [
+        "crimson",
+        "blade"
+      ],
+      "seed": 35200,
+      "level": 3,
+      "tick": 54,
+      "firstAugment": 44,
+      "final": 1883,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "summoner",
+        "prism"
+      ],
+      "seed": 35201,
+      "level": 9,
+      "tick": 144,
+      "firstAugment": 18,
+      "final": 1175,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "seed": 35202,
+      "level": 16,
+      "tick": 240,
+      "firstAugment": 21,
+      "final": 1613,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "bolt",
+        "summoner"
+      ],
+      "seed": 31020,
+      "level": 20,
+      "tick": 78,
+      "firstAugment": 1,
+      "final": 449,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "seed": 31030,
+      "level": 20,
+      "tick": 216,
+      "firstAugment": 21,
+      "final": 648,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "crimson",
+        "blade"
+      ],
+      "seed": 31000,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 13,
+      "final": 570,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "frost",
+        "portal"
+      ],
+      "seed": 31010,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 11,
+      "final": 482,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "bolt",
+        "summoner"
+      ],
+      "seed": 31020,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 1,
+      "final": 449,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "seed": 31030,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 21,
+      "final": 648,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "seed",
+        "beam"
+      ],
+      "seed": 31040,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 14,
+      "final": 547,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "blade",
+        "cue_master"
+      ],
+      "seed": 31050,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 5,
+      "final": 1065,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "portal",
+        "scrap_mech"
+      ],
+      "seed": 31060,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 20,
+      "final": 548,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "summoner",
+        "prism"
+      ],
+      "seed": 31070,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 18,
+      "final": 456,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "crystal",
+        "gravity"
+      ],
+      "seed": 31080,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 7,
+      "final": 518,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "beam",
+        "hourglass"
+      ],
+      "seed": 31090,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 12,
+      "final": 521,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "cue_master",
+        "crimson"
+      ],
+      "seed": 31100,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 21,
+      "final": 768,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "scrap_mech",
+        "frost"
+      ],
+      "seed": 31110,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 4,
+      "final": 477,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "prism",
+        "bolt"
+      ],
+      "seed": 31120,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 24,
+      "final": 609,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "gravity",
+        "mace"
+      ],
+      "seed": 31130,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 1,
+      "final": 550,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "hourglass",
+        "seed"
+      ],
+      "seed": 31140,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 19,
+      "final": 583,
+      "reason": "ko",
+      "winner": "A"
+    }
+  ],
+  "benchmarks": [],
+  "browser": "134.0.6998.35",
+  "gallery/lv3-1": {
+    "assets": {
+      "loaded": 27,
+      "failed": 0,
+      "decodedBytes": 5528592,
+      "decodeMs": 23335.8,
+      "requests": 27,
+      "cacheSize": 27,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 9
+    },
+    "ticks": [
+      126,
+      12,
+      126,
+      60,
+      48,
+      36,
+      222,
+      72,
+      78,
+      78,
+      564,
+      552,
+      510,
+      204,
+      30
+    ]
+  },
+  "gallery/lv3-2": {
+    "assets": {
+      "loaded": 21,
+      "failed": 0,
+      "decodedBytes": 4127872,
+      "decodeMs": 8705,
+      "requests": 21,
+      "cacheSize": 21,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      36,
+      66,
+      48,
+      12,
+      108,
+      78,
+      90,
+      72,
+      72,
+      78,
+      78,
+      78,
+      54,
+      54,
+      84
+    ]
+  },
+  "gallery/lv3-3": {
+    "assets": {
+      "loaded": 24,
+      "failed": 0,
+      "decodedBytes": 4914304,
+      "decodeMs": 10091.5,
+      "requests": 24,
+      "cacheSize": 24,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      24,
+      24,
+      24,
+      48,
+      18,
+      12,
+      30,
+      54,
+      36,
+      60,
+      78,
+      12,
+      96,
+      24,
+      66
+    ]
+  },
+  "gallery/lv9-1": {
+    "assets": {
+      "loaded": 35,
+      "failed": 0,
+      "decodedBytes": 7625744,
+      "decodeMs": 51785.7,
+      "requests": 35,
+      "cacheSize": 35,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 9
+    },
+    "ticks": [
+      174,
+      54,
+      24,
+      66,
+      222,
+      42,
+      144,
+      96,
+      66,
+      48,
+      66,
+      588,
+      24,
+      78,
+      306
+    ]
+  },
+  "gallery/lv9-2": {
+    "assets": {
+      "loaded": 25,
+      "failed": 0,
+      "decodedBytes": 5176448,
+      "decodeMs": 12532.2,
+      "requests": 25,
+      "cacheSize": 25,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      72,
+      48,
+      24,
+      78,
+      66,
+      102,
+      48,
+      66,
+      24,
+      66,
+      132,
+      444,
+      48,
+      36,
+      102
+    ]
+  },
+  "gallery/lv9-3": {
+    "assets": {
+      "loaded": 27,
+      "failed": 0,
+      "decodedBytes": 5700736,
+      "decodeMs": 14998.1,
+      "requests": 27,
+      "cacheSize": 27,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      246,
+      252,
+      246,
+      108,
+      114,
+      120,
+      72,
+      48,
+      60,
+      24,
+      72,
+      24,
+      66,
+      48,
+      348
+    ]
+  },
+  "gallery/lv15-1": {
+    "assets": {
+      "loaded": 32,
+      "failed": 0,
+      "decodedBytes": 6839312,
+      "decodeMs": 17073.1,
+      "requests": 32,
+      "cacheSize": 32,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 9
+    },
+    "ticks": [
+      870,
+      678,
+      66,
+      216,
+      318,
+      114,
+      348,
+      270,
+      54,
+      318,
+      204,
+      156,
+      150,
+      90,
+      90
+    ]
+  },
+  "gallery/lv15-2": {
+    "assets": {
+      "loaded": 25,
+      "failed": 0,
+      "decodedBytes": 5176448,
+      "decodeMs": 13882.6,
+      "requests": 25,
+      "cacheSize": 25,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      132,
+      54,
+      252,
+      42,
+      96,
+      114,
+      426,
+      54,
+      60,
+      72,
+      48,
+      174,
+      66,
+      78,
+      66
+    ]
+  },
+  "gallery/lv15-3": {
+    "assets": {
+      "loaded": 27,
+      "failed": 0,
+      "decodedBytes": 5700736,
+      "decodeMs": 15276.4,
+      "requests": 27,
+      "cacheSize": 27,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      306,
+      90,
+      66,
+      84,
+      96,
+      246,
+      120,
+      108,
+      90,
+      60,
+      66,
+      54,
+      72,
+      102,
+      72
+    ]
+  },
+  "gallery/lv20-1": {
+    "assets": {
+      "loaded": 35,
+      "failed": 0,
+      "decodedBytes": 7625744,
+      "decodeMs": 22601.2,
+      "requests": 35,
+      "cacheSize": 35,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 9
+    },
+    "ticks": [
+      84,
+      72,
+      90,
+      96,
+      90,
+      102,
+      90,
+      84,
+      72,
+      102,
+      78,
+      96,
+      78,
+      90,
+      78
+    ]
+  },
+  "gallery/lv20-2": {
+    "assets": {
+      "loaded": 25,
+      "failed": 0,
+      "decodedBytes": 5176448,
+      "decodeMs": 16662.5,
+      "requests": 25,
+      "cacheSize": 25,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      72,
+      90,
+      90,
+      72,
+      90,
+      78,
+      84,
+      108,
+      108,
+      78,
+      102,
+      114,
+      102,
+      84,
+      96
+    ]
+  },
+  "gallery/lv20-3": {
+    "assets": {
+      "loaded": 29,
+      "failed": 0,
+      "decodedBytes": 6225024,
+      "decodeMs": 18158.4,
+      "requests": 29,
+      "cacheSize": 29,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 8
+    },
+    "ticks": [
+      78,
+      96,
+      90,
+      78,
+      108,
+      120,
+      114,
+      78,
+      120,
+      78,
+      78,
+      138,
+      78,
+      84,
+      84
+    ]
+  },
+  "gallery/domains": {
+    "assets": {
+      "loaded": 7,
+      "failed": 0,
+      "decodedBytes": 1490720,
+      "decodeMs": 1948.3,
+      "requests": 7,
+      "cacheSize": 7,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 2
+    },
+    "ticks": [
+      168,
+      270,
+      168,
+      168
+    ]
+  }
+}
