@@ -127,10 +127,10 @@ test('UTF-8 bank parsing reports original line numbers, unique answers and quest
   assert.equal(q.correctAnswer.text, '정답');
   assert.deepEqual(Object.keys(publicQuestion(q)).sort(), ['answers','attemptId','id','text']);
 });
-test('all 40 built-in English questions retain distinct private explanations after shuffling', () => {
+test('all 50 built-in English questions retain distinct private explanations after shuffling', () => {
   const selected = assignQuestions(defaultBank().items);
-  assert.equal(selected.length, 40);
-  assert.equal(new Set(selected.map(q => q.explanation)).size, 40);
+  assert.equal(selected.length, 50);
+  assert.equal(new Set(selected.map(q => q.explanation)).size, 50);
   for (const q of selected) {
     assert.ok(q.explanation.includes(q.text)&&q.explanation.includes(q.correctAnswer.text));
     assert.equal(publicQuestion(q).explanation, undefined);

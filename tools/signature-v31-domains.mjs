@@ -41,7 +41,7 @@ function match(pick,direction,seed,opponent,controlTick){
     for(const o of a.sig.objects)if(o.domainId){
       assert.equal(o.owner.sig.zone.id,o.domainId);
       assert.ok(o.expires<=end&&o.from>=start);
-      assert.ok(o.root.used<=LIMITS.domainDamage+1e-6);
+      assert.ok(o.root.used<=LIMITS.domainDamage*o.owner.sig.damageScale+1e-6);
     }
     for(const ev of a.tickEvents){
       if(ev.sourceId!=='p')continue;
@@ -101,8 +101,8 @@ for(const [i,pick] of SIGNATURE_DOMAINS.entries()){
 const checkedHits=rows.reduce((n,q)=>n+q.checkedHits,0);
 const splitTicks=rows.reduce((n,q)=>n+q.split,0);
 const result={scope:'Lv18 vs Lv16 split court. Compare the first changing tick to an otherwise identical build with only Lv18 removed. Bounded seed search, not natural probability.',checkedHits,splitTicks,misses,rows};
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/domain-compat.json',JSON.stringify(result,null,2)+'\n');
+await mkdir('docs/evidence-v3.3',{recursive:true});
+await writeFile('docs/evidence-v3.3/domain-compat.json',JSON.stringify(result,null,2)+'\n');
 assert.deepEqual(misses,[]);
-assert.equal(rows.length,90);
+assert.equal(rows.length,102);
 console.log('PASS',rows.length,'Lv.18 direction x domain controls',splitTicks,'split ticks',checkedHits,'in-zone hits');

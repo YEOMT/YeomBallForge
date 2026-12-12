@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
+import {guideAudit,verifyNames,receiptCapture} from './signature-v33-browser.mjs';
 import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
 import {SIGNATURE_CLASSES,AUGMENT_LEVELS} from '../packages/content/signature-v3.js';
@@ -13,7 +14,7 @@ import {SIGNATURE_HANDSHAKE} from '../packages/protocol/index.js';
 import {signatureStyle} from '../public/signature-feedback.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3.2/classroom';
+const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3.3/classroom';
 await mkdir(out,{recursive:true});
 const app=createGameServer({password:'local-only-ui-fixture',production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
@@ -63,7 +64,7 @@ async function capture(p,mode,count,scene=mode){
   assert.equal(await panel.locator('.sig-card').count(),count);
   for(const [width,height] of sizes){
     await p.setViewportSize({width,height});
-    await panel.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    await panel.evaluate(el=>el.scrollIntoView({block:'end',behavior:'instant'}));
     const geometry=await panel.evaluate(el=>{
       const cards=[...el.querySelectorAll('.sig-card')];
       const rects=cards.map(c=>c.getBoundingClientRect()),bounds=el.getBoundingClientRect();
@@ -82,7 +83,7 @@ async function capture(p,mode,count,scene=mode){
     assert.equal(geometry.overflow,0);assert.equal(geometry.clipped,0);assert.equal(geometry.failed,0);
     assert.ok(geometry.minTarget>=44);
     if(width>=1280&&count===12)assert.equal(geometry.columns,4);
-    if(width===1280||width===390){
+    if(width===1280||width===390||['class','awakening','finisher'].includes(mode)){
       const name=scene+'-'+width;
       await panel.screenshot({path:out+'/'+name+'.png',animations:'disabled'});
       report.scenes.push(name);
@@ -186,17 +187,17 @@ async function testPractice(){
   const guide=await page();
   await guide.setViewportSize({width:1280,height:1080});
   await guide.locator('[data-open="art"]').click();
-  for(const stage of [9,15,19]){
+  for(const stage of [2,5,10,16,20]){
     await guide.locator('[data-stage="'+stage+'"]').click();
     const cards=guide.locator('.art-grid img');
-    assert.equal(await cards.count(),17);
+    assert.equal(await cards.count(),12);
     await cards.evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
-    await guide.locator('.art-shelf').screenshot({path:out+'/roster-'+(stage+1)+'.png',animations:'disabled'});
+    await guide.locator('.art-shelf').screenshot({path:out+'/roster-'+stage+'.png',animations:'disabled'});
   }
   await guide.locator('.sig-guide summary').click();
   const job=guide.locator('[aria-label="도감 직업"]'),level=guide.locator('[aria-label="도감 단계"]');
   assert.equal(await job.locator('option').count(),17);
-  for(const c of Object.values(SIGNATURE_CLASSES)){
+  for(const c of Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden)){
     await job.selectOption(c.id);
     for(const n of AUGMENT_LEVELS){
       await level.selectOption(String(n));
@@ -213,9 +214,14 @@ async function testPractice(){
     await level.selectOption('20');
     assert.ok((await guide.locator('.sg-info').innerText()).includes(c.u[2][7]));
   }
+  await guideAudit(guide,[],report,'anonymous',out);
+  for(const [width,height] of sizes){
+    await guide.setViewportSize({width,height});
+    await guide.locator('.art-rare').screenshot({path:out+'/locked-'+width+'.png',animations:'disabled'});
+  }
   await guide.setViewportSize({width:390,height:844});
   await guide.locator('.sig-guide').screenshot({path:out+'/guide.png',animations:'disabled'});report.scenes.push('guide');
-  report.guide={classes:17,levels:[...AUGMENT_LEVELS,16],descriptions:357,domains:34};
+  report.guide={classes:17,unlocked:12,levels:[...AUGMENT_LEVELS,16],descriptions:252,domains:24};
   await guide.close();
   const local=await page();
   await local.clock.install();
@@ -309,6 +315,7 @@ async function testTournament(){
 let pupil,host,room,student;
 const spectators=[];
 try{
+  await verifyNames(page,report,out);
   await testLifecycle();
   await testPractice();
   await testTournament();
@@ -331,8 +338,19 @@ try{
     await spectator.until(p=>p.state);
   }
   assert.equal(room.students.size,2+extra);
+  await guideAudit(host,[],report,'teacher',out);
+  await guideAudit(pupil,[],report,'new',out);
   await act(host,'start').click();
   await act(pupil,'rankAnswer').waitFor();
+  for(const [width,height] of sizes){
+    await pupil.setViewportSize({width,height});
+    await snap(pupil,'quiz-'+width);
+    assert.match(await pupil.locator('.quiz-bank').innerText(),/50문항/);
+    const visibleAnswers=await pupil.locator('.sf-quiz .sf-answer').evaluateAll(buttons=>
+      buttons.map(b=>b.getBoundingClientRect()).filter(r=>r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&r.height>=44).length);
+    (report.quiz??=[]).push({width,height,visibleAnswers});
+    assert.equal(visibleAnswers,4,'answer visibility at '+width);
+  }
   await act(pupil,'rankAnswer',student.rankingQuestion.correctAnswer.id).click();
   await until(()=>student.inventory.tickets===12,'correct award');
   await advance(host);
@@ -347,11 +365,21 @@ try{
       await bench.getByText(/안전장치/).waitFor();
       await bench.screenshot({path:out+'/safeguard.png',animations:'disabled'});report.scenes.push('safeguard');
     }
-    if(lv===17){
-      const rng=[.1,0,.61];room.signatureDraw=()=>rng.shift()??.01;
+    if(lv===5||lv===17){
+      const rng=[.1,0,.61];room.signatureDraw=()=>rng.shift()??(lv===17 ? .01:.1);
+    }
+    const sizeIndex={5:0,9:4,10:2,16:3,20:1}[lv];
+    if(sizeIndex!==undefined){
+      const [width,height]=sizes[sizeIndex];
+      await pupil.setViewportSize({width,height});
     }
     await act(pupil,'enhance').click();
     await until(()=>slot().level===lv-1,'Lv.'+lv);
+    if(lv===9){
+      await pupil.locator('.sig-receipt').waitFor();
+      await snap(pupil,'receipt-9');
+    }
+    if([5,10,16,20].includes(lv))await receiptCapture(pupil,lv,slot(),report,out);
     await until(()=>slot().lastForge.acknowledged,'receipt '+lv);
     await settle();
     if(lv===2){
@@ -367,6 +395,10 @@ try{
       await pupil.locator('[data-decision=class]').screenshot({path:out+'/preview.png',animations:'disabled'});report.scenes.push('preview');
       await act(pupil,'sigConfirm').click();
       await until(()=>slot().classId==='mace','class confirm');
+    }else if(lv===5){
+      await act(pupil,'hidden','no').click();
+      await until(()=>!slot().hiddenOffer,'refusal');
+      await guideAudit(pupil,[],report,'declined',out);
     }else if(lv===17){
       await capture(pupil,'hidden-offer',0);
       const offer=slot().hiddenOffer;
@@ -380,6 +412,12 @@ try{
       await until(()=>slot().classId===offer.classId,'hidden transfer');
       assert.equal(slot().awakeningPick,'b');
       assert.equal(student.inventory.changePasses,0);
+      await until(()=>pupil.state.me.achievements?.discovered.includes('gomu_pirate'),'confirmed discovery');
+      await guideAudit(pupil,['gomu_pirate'],report,'accepted',out);
+      await guideAudit(peer,[],report,'other',out);
+      await pupil.reload();await pupil.locator('.rank-tabs').waitFor();
+      await guideAudit(pupil,['gomu_pirate'],report,'resume',out);
+      await act(pupil,'rankTab','forge').click();
     }else if(lv===16||AUGMENT_LEVELS.includes(lv)){
       if(lv===3){
         await capture(pupil,'augment',3);
@@ -442,6 +480,8 @@ try{
   await until(()=>!student.currentMatch,'settlement',46000);
   assert.equal(student.inventory.changePasses,1);assert.equal(other.inventory.changePasses,1);
   const before={tickets:student.inventory.tickets,rating:student.rating};
+  await guideAudit(pupil,['gomu_pirate'],report,'after-match',out);
+  await guideAudit(peer,['muhahan'],report,'second-owner',out);
   await act(pupil,'rankTab','history').click();
   await act(pupil,'replay').waitFor();
   const result=await pupil.locator('.rank-history img').first().getAttribute('src');
@@ -454,7 +494,7 @@ try{
     const draw=CanvasRenderingContext2D.prototype.fillText;
     const labels=window.replayLabels=new Set();
     CanvasRenderingContext2D.prototype.fillText=function(value,...args){
-      if(this.canvas.closest('dialog')&&/^(고무해적볼|무하한볼) 15[ABC] /.test(value))labels.add(value);
+      if(this.canvas.closest('dialog')&&/^(하늘을 두드리는 거인|경계 너머의 무한|15[ABC] )/.test(value))labels.add(value);
       return draw.call(this,value,...args);
     };
     window.restoreDraw=()=>{CanvasRenderingContext2D.prototype.fillText=draw;};
@@ -464,8 +504,9 @@ try{
   await pupil.waitForTimeout(1400);
   await snap(pupil,'replay');
   report.replayLabels=await pupil.evaluate(()=>{window.restoreDraw();return [...window.replayLabels];});
-  assert.ok(report.replayLabels.some(s=>/^고무해적볼 15B 영역B 초월A$/.test(s)));
-  assert.ok(report.replayLabels.some(s=>/^무하한볼 15[ABC] 영역A 초월B$/.test(s)));
+  for(const b of [slot(),opponent()])assert.ok(report.replayLabels.includes(b.ballName),JSON.stringify(report.replayLabels));
+  assert.ok(report.replayLabels.some(s=>/^15B 영역B 초월A$/.test(s)));
+  assert.ok(report.replayLabels.some(s=>/^15[ABC] 영역A 초월B$/.test(s)));
   await pupil.locator('dialog[open] [value=close]').click();
   assert.deepEqual({tickets:student.inventory.tickets,rating:student.rating},before);
   await act(pupil,'rankTab','forge').click();await act(pupil,'selectSlot','0').click();
@@ -482,12 +523,13 @@ try{
   assert.equal(student.inventory.tickets,before.tickets);
   report.rank={reconnected:true,transfer:true,noReplayRewards:true,secondSlotUnaffected:student.inventory.slots[1].classId==='basic'};
   assert.ok(report.rank.secondSlotUnaffected);
+  await guideAudit(pupil,['gomu_pirate'],report,'changed',out);
   assert.deepEqual(report.errors,[]);
   report.status='PASS';
   console.log('PASS',report.geometry.length,'viewports, ranking, replay & class change');
 }catch(error){
   report.status='FAIL';
-  await pupil?.screenshot({path:'artifacts/v32-ui-error.png'}).catch(()=>{});
+  await pupil?.screenshot({path:'artifacts/v33-ui-error.png'}).catch(()=>{});
   console.error('State:',room?.phase,student?.inventory?.slots?.[0]?.pendingChoice,report.errors,report.geometry.at(-1));
   throw error;
 }finally{

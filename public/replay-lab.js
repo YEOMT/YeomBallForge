@@ -104,7 +104,9 @@ export async function openReplay(dialog,record,options={}){
     if(!current())return;
     const clip=options.highlightId?record.summary?.highlights?.find(h=>h.id===options.highlightId):null;
     if(options.highlightId&&!clip)throw new Error('보존된 원본 하이라이트 구간이 없습니다.');
-    const ranks=(record.summary?.players||[]).filter(p=>rankChangeText(p)).map(p=>`<p data-record-rank>${esc(record.summary.participants?.find(x=>x.id===p.id)?.name||'참가자')} · ${esc(rankChangeText(p))}</p>`).join('');
+    const lineup=(record.snapshot?.frozenBuilds||[]).filter(b=>b.ballName)
+      .map(b=>'<span>'+esc(b.name)+' · Lv.'+(b.level+1)+' '+esc(b.ballName)+'</span>').join('');
+    const ranks=(lineup?'<div class="replay-lineup">'+lineup+'</div>':'')+(record.summary?.players||[]).filter(p=>rankChangeText(p)).map(p=>`<p data-record-rank>${esc(record.summary.participants?.find(x=>x.id===p.id)?.name||'참가자')} · ${esc(rankChangeText(p))}</p>`).join('');
     const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'CPU 연습 기록 · 이 기기에서 판정':'최근 경기 · 원본 기록 재생',record.practice?'이 기기에서 기록한 연습 상태와 사건입니다. 실제 학생 랭킹전이 아니며 재화·Elo를 지급하지 않습니다.':'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',ranks);
     root.querySelector('[data-replay-status]').textContent=record.summary?.draw?'무승부':record.summary?.reason||'확정 결과';
     pendingReaders.delete(dialog);const stop=playback(dialog,root,record,{...options,clip},reader);transferred=true;await stop.ready;

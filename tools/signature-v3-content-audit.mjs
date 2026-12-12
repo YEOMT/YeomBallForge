@@ -67,6 +67,6 @@ assert.equal(ids.size,391);
 const stats={classes:source.length,normal:source.length-hidden.length,hidden:hidden.length,rows:rows.length,names:source.flatMap(c=>c.n).length,
   augments:SIGNATURE_AUGMENTS.length,domains:SIGNATURE_DOMAINS.length,finishers:SIGNATURE_AUGMENTS.filter(p=>p.level===20).length};
 assert.deepEqual(stats,{classes:17,normal:12,hidden:5,rows:119,names:85,augments:357,domains:34,finishers:51});
-await mkdir('docs/evidence-v3.2',{recursive:true});
-await writeFile('docs/evidence-v3.2/content.json',JSON.stringify(stats,null,2)+'\n');
+await mkdir('docs/evidence-v3.3',{recursive:true});
+await writeFile('docs/evidence-v3.3/content.json',JSON.stringify(stats,null,2)+'\n');
 console.log(stats);

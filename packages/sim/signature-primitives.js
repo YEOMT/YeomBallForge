@@ -245,14 +245,18 @@ export function advanceSignatures(a,m){
     o.contactTick=a.tick;o.contactX=t.x;o.contactY=t.y;
     a.sig.monitor?.(b.id,o.abilityId,'contacts',1,a.tick);
     o.next=a.tick+o.interval;
-    const amount=Math.min(o.damage,(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)-o.root.used);
+    // Apply the attack curve exactly once. The queue enforces this budget
+    // again after matchup and burning, including siblings in the same tick.
+    const scale=b.sig.damageScale;
+    const limit=(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)*scale;
+    const amount=Math.min(o.damage*scale,limit-o.root.used);
     if(amount<=0)return true;
     const angle=o.vx||o.vy||(b.sig.base&&o.x2!=null)?o.angle:Math.atan2(t.y-o.y,t.x-o.x);
     const factor=o.knockback<0?-1:1;
     // Damage goes through the same authoritative queue, elemental multipliers,
     // burning, simultaneous KO and decision ledger as the rest of the arena.
     m.hit(a,b,t,'signature-'+o.kind,amount/b.atk,o,{attackId:o.root.id,abilityId:o.abilityId,
-      signatureRoot:o.root,signatureDomain:o.domainId,signatureLimit:o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot,
+      signatureRoot:o.root,signatureDomain:o.domainId,signatureLimit:limit,
       nx:factor*Math.cos(angle),ny:factor*Math.sin(angle),push:Math.abs(o.knockback),slowTicks:o.slow,
       derived:true,procDepth:1,reasonTags:['signature',o.kind]});
     if(!o.pierce&&o.interval===Infinity&&!o.pull)o.expires=Math.min(o.expires,a.tick+1);

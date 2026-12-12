@@ -10,7 +10,8 @@ const select=(label,key,current,items)=>`<label>${label}<select data-practice-se
 export function labBuild(state,side){
   const level=Number(state[side+'Level']);
   const pattern=AUGMENT_LEVELS.map(lv=>state[side+lv]||'a').join('');
-  return signaturePreset(state[side],level,pattern,state[side+16]||'a');
+  const job=normal.find(c=>c.id===state[side])??normal[0];
+  return signaturePreset(job.id,level,pattern,state[side+16]||'a');
 }
 
 export function signatureSide(state,side){

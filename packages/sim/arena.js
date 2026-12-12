@@ -1,6 +1,7 @@
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
 import {signatureObjects,absorbSignature,reserveLegacy} from './signature-primitives.js';
 import {SIGNATURE_META,SIGNATURE_RULESET} from '../content/signature-v3.js';
+import {signatureStats} from '../content/signature-stats.js';
 import {attackTags} from '../content/interactions.js';
 import {configureHero,heroTimer,heroMove,heroContact,heroDefend,heroAfterHit,heroObject,heroWeapons,heroResource,heroSnapshot,heroDamageBudget,heroProjectilePart,heroCutWeapon,primeHero} from './heroes.js';
 import {flushHeroSpawns,flushAtomicSwaps,isMotionFrozen,heroContractMetrics,interactionAllowed} from './hero-contracts.js';
@@ -196,13 +197,15 @@ export function createArena(builds, options = {}) {
     const x = ((cell % columns) + .35 + random() * .3) * width / columns;
     const y = (Math.floor(cell / columns) + .35 + random() * .3) * height / rows;
     const theta = random() * TAU;
-    const maxHp = (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
+    const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers) : null;
+    const maxHp = stats?.maxHp ?? (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
+    const atk = stats?.baseAttack ?? (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1);
     const ball = {
       id: build.id, name: build.name, classId: cl.id, level, element: build.element ?? cl.element, cl, traitId: build.traitId??null,
       ballId: build.ballId ?? null, path: build.path ?? null, ballName: variant?.name ?? cl.name,
       portraitKey: variant?.portraitKey ?? cl.id, glyph: variant?.glyph ?? cl.icon,
       x, y, px: x, py: y, r: options.combatTuning?.radius??rules.radius, vx: Math.cos(theta) * cl.speed, vy: Math.sin(theta) * cl.speed,
-      heading: theta, angle: random() * TAU, hp: maxHp, maxHp,initialMaxHp:maxHp, atk: (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1),
+      heading: theta, angle: random() * TAU, hp: maxHp, maxHp,initialMaxHp:maxHp, atk,
       alive: true, rank: 0, kills: 0, damage: 0, effective: 0, blocked: 0, tie: 0,decisionLedger:createDecisionLedger(),
       charge: 0, next: 30 + Math.floor(random() * 36), blockedAt: -999, rushAt: -999, dashUntil: -1,
       immunity: new Map(), dots: new Map(), delayed: null, wallHit: null, lastHit: -999, elimTick: null,

@@ -1,0 +1,133 @@
+{
+  "browser": "134.0.6998.35",
+  "content": "3.3.0",
+  "scope": "Loopback WebSockets, one teacher, two browser students and five socket students. Legal preset builds, manually advanced preparation. Headless emulated viewports.",
+  "views": [
+    {
+      "scene": "lobby",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "lobby",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "bracket",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "bracket",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "student",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "broadcast",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "award",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "award",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    }
+  ],
+  "errors": [],
+  "qr": {
+    "sameOrigin": true,
+    "codeMatches": true,
+    "size": 256
+  },
+  "bank": "custom 1 → default 50",
+  "battle": {
+    "resumed": true,
+    "simultaneous": 3,
+    "manualFocus": true,
+    "studentOnlyOwn": true
+  },
+  "champion": {
+    "player": "여울",
+    "ball": "최종합체 천공거신"
+  },
+  "rematch": true,
+  "status": "PASS"
+}

@@ -63,7 +63,7 @@ export class RankingSession {
     p.initialCorrect=0;p.initialAnswered=0;p.initialQuestionCount=this.bankOrder.length;p.initialRank=null;p.initialRating=null;p.initialLevel=null;p.initialBuilds=null;
     if(!this.initialOrder.includes(p.id)){this.initialOrder.push(p.id);if(!this.seeded)this.initialOrder.sort((a,b)=>this.seedOrder(a).localeCompare(this.seedOrder(b)));}
     if(this.seeded){p.initialRank=this.nextInitialRank++;p.initialRating=1000;p.initialLevel=1;p.initialBuilds=p.inventory.slots.map(publicBuild);}
-    p.achievements={profiles:[],discovered:['basic'],guardRiposte:false,matches:0};
+    p.achievements={profiles:[],discovered:['basic',...(p.discoveredHidden??[])],guardRiposte:false,matches:0};
     p.combatRecords={firstDomain:null,maxHit:null,wallSlams:0,usedProfiles:[]};p.growthRecovering=Array(INVENTORY_SLOTS).fill(false);this.nextQuestion(p);
   }
   awardChangePass(p){
@@ -238,7 +238,16 @@ export class RankingSession {
       const timing=this.learning.selectionMs;timing.count++;timing.total+=elapsed;timing.max=Math.max(timing.max,elapsed);
       timing[elapsed<1000?'under1000':elapsed<3000?'under3000':elapsed<10000?'under10000':'over10000']++;
     }
-    if(['chooseBall','hidden','chooseClass','changeClass'].includes(msg.type))p.achievements.discovered=[...new Set([...p.achievements.discovered,p.inventory.slots[slotId].classId])];
+    const current=p.inventory.slots[slotId];
+    if(this.signature&&msg.type==='hidden'&&lastForge?.resolvedOffer?.decision==='accepted'&&
+       lastForge.resolvedOffer.offerId===msg.offerId&&current.classId===lastForge.resolvedOffer.classId){
+      // Kept on this room's participant only, across rematches and reconnects.
+      p.discoveredHidden=[...new Set([...(p.discoveredHidden??[]),current.classId])];
+    }
+    if(['chooseBall','hidden','chooseClass','changeClass'].includes(msg.type)&&
+        (!this.signature||!current.hidden||p.discoveredHidden?.includes(current.classId))){
+      p.achievements.discovered=[...new Set([...p.achievements.discovered,current.classId])];
+    }
     return result;
   }
   matchWaiting() {
@@ -473,7 +482,7 @@ export class RankingSession {
         const id=this.room.students.get(row.id)?.recentMatches?.[0];
         const result=id&&this.records.get(id)?.summary;
         const ball=result?.status!=='void'&&result?.players?.find(x=>x.id===row.id);
-        return ball?{...row,lastBall:{classId:ball.classId,level:ball.level}}:row;
+        return ball?{...row,lastBall:{classId:ball.classId,level:ball.level,ballName:ball.ballName}}:row;
       }):[],matches:p.role==='teacher'?this.matchList():[],
       initialQuiz:{total:this.initialParticipants.length,complete:this.initialParticipants.filter(id=>{const s=this.room.students.get(id);return s?.initialAnswered===s?.initialQuestionCount;}).length},
       queued:this.room.active().filter(p=>p.queue).length,clockMs:this.clockMs,draining:this.room.phase==='DRAINING',

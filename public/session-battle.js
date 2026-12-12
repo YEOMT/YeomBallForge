@@ -1,16 +1,43 @@
 import {publicLevel} from './packages/content/economy.js';
 import { ArenaView } from "./arena.js";
 import {featuredMarkup} from './broadcast-ui.js';
-import { button, esc, who } from "./session-screens.js";
+import { button, esc, who, roundName } from "./session-screens.js";
 import { ballOf, portrait, statLine, pathLabel, eliminationText } from "./ball-ui.js";
-import { tierOf } from "./packages/content/economy.js";
 
-const roundName = n => n > 2 ? n + '강' : '결승';
 const reasonName = {
   ko:"KO", health:"잔여 체력 비율", hp:"잔여 체력 비율", damage:"유효 피해 비율",
   seed:"시드 추첨", bye:"부전승", timeout:"제한시간 판정", survivor:"최후 생존",
   hpRatio:"잔여 체력 비율", damageRatio:"유효 피해 비율", byes:"부전승",
 };
+// Winnings are always server facts. Future brackets can show the source
+// game for each seat without simulating a winner on the viewing device.
+function bracketMarkup(rows,round,room,viewerId){
+  const rounds=new Map();
+  for(const m of rows){
+    if(!rounds.has(m.round))rounds.set(m.round,[]);
+    rounds.get(m.round).push(m);
+  }
+  const section=([n,list])=>{
+    const previous=rounds.get(n-1);
+    const state=n===round?'현재':n===round+1?'다음':n<round?'종료':'예정';
+    const cards=list.map(m=>{
+      const pair=i=>{
+        const source=previous?.[m.pair*2+i];
+        const id=m.ids[i]||source?.winnerId;
+        if(!id)return '<span class="sf-empty-seat">'+(m.bye?'부전승':source?(source.pair+1)+'경기 승자':'대진 미정')+'</span>';
+        return '<span'+(id===viewerId?' class="sf-own"':'')+'>'+esc(who(room,id))+
+          (id===m.winnerId?'<b>'+(m.bye?'진출':'승')+'</b>':'')+'</span>';
+      };
+      const status=m.bye?'부전승':m.winnerId?(reasonName[m.reason]||m.reason||'종료'):m.state==='playing'?'진행 중':'대기';
+      return '<li data-status="'+(m.bye?'bye':m.winnerId?'won':m.state==='playing'?'live':'next')+
+        '" class="'+(m.ids.includes(viewerId)?'is-mine':'')+'"><div><em>'+(m.pair+1)+'경기</em><b>'+esc(status)+
+        '</b></div>'+pair(0)+(m.bye?'':pair(1))+'</li>';
+    });
+    return '<section><h4>'+roundName(list[0].roundSize)+' <small>'+state+'</small></h4><ul class="sf-matches">'+cards.join('')+'</ul></section>';
+  };
+  const order=[...rounds].sort(([a],[b])=>(a<round)-(b<round)||a-b);
+  return '<div class="sf-rounds">'+order.map(section).join('')+'</div>';
+}
 const timeLeft = arena => Math.max(0,Math.ceil((arena.limitTicks - arena.tick) / 60));
 
 function insertIfChanged(node, html) {
@@ -28,6 +55,10 @@ export class Broadcast {
       '<div class="sf-broadcast"><div class="sf-broad-title"><div><h2 data-round>자동 대전</h2><p data-upnext></p></div><div class="sf-actions" data-options></div></div>' +
       '<div data-featured></div><div class="sf-match-tabs" data-switch></div><div class="sf-stages" data-stages><button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button></div><div class="sf-panel sf-cheer"><div><h3>경기 응원</h3><span data-cheers aria-live="polite"></span></div><div class="sf-actions" data-react></div></div>' +
       '<details class="sf-panel sf-bracket"><summary>대진표와 경기 결과</summary><div data-bracket></div></details></div>';
+    if(session.teacher){
+      root.querySelector('.sf-broadcast').classList.add('sf-host-cast');
+      root.querySelector('.sf-bracket').open=true;
+    }
     for (const name of ["round","upnext","options","switch","stages","cheers","react","bracket"]) {
       this[name] = root.querySelector('[data-' + name + ']');
     }
@@ -50,22 +81,30 @@ export class Broadcast {
     const names = ids => (ids || []).map(id => who(s.room,id)).join(' vs ');
     this.round.textContent = rumble ? "전원 럼블" : "토너먼트 · " + roundName(b.roundSize || 2);
     const ownMatch = m => m.ids?.includes(s.me.id);
-    const current = matches.find(ownMatch);
+    const current = matches.find(m=>ownMatch(m)&&!m.done);
+    const recent = (b.bracket||[]).filter(m=>ownMatch(m)&&m.winnerId).at(-1);
+    const channel=arenaList[0];
+    const next=(b.bracket||[]).find(m=>m.round===b.round&&m.state==='waiting');
+    const pending=(b.bracket||[]).filter(m=>m.round===b.round&&!m.done).length;
+    const currentRound=b.roundSize||2;
+    const plan=next?'다음 · '+names(next.ids):currentRound>2?'다음 · '+roundName(currentRound/2):'최종 경기';
     const upcoming = (b.bracket || []).find(m => ownMatch(m) && !m.winnerId && !matches.some(a => a.id === m.id));
     const lost = (b.bracket || []).find(m => ownMatch(m) && m.winnerId && m.winnerId !== s.me.id);
     this.upnext.textContent = rumble ? "마지막까지 살아남은 공이 우승합니다." : s.teacher
-      ? "진행 중인 경기 하나를 선택해 학급 화면으로 중계하세요."
+      ? (channel?.done?'중계 종료 · ':'')+plan+' · 남은 경기 '+pending+'개'
       : s.me.waiting ? "관전 중 · 다음 판부터 참가합니다."
       : current ? "나의 경기 · " + names(current.ids)
       : upcoming ? "다음 출전 대기 · " + names(upcoming.ids)
-      : lost ? "내 경기가 끝났어요 · 호스트 화면을 봐 주세요." : "다음 경기 준비 중";
+      : lost ? roundName(lost.roundSize)+' 종료 · '+who(s.room,lost.winnerId)+'님이 승리했어요.'
+      : recent ? (recent.bye?'부전승':'내 경기 승리')+' · '+(recent.roundSize===2?'우승!':roundName(recent.roundSize/2)+' 진출')
+      : "다음 경기 준비 중";
     if (b.waitTicks > 0) this.upnext.textContent = "다음 경기까지 " + Math.ceil(b.waitTicks / 60) + "초 · " + this.upnext.textContent;
     insertIfChanged(this.options, (document.fullscreenEnabled ? button("fullscreen","중계 전체 화면") : "") + button("audio",s.options.sound ? "소리 켜짐" : "소리 꺼짐",s.options.sound ? "sf-selected" : "") +
       button("shake",s.options.shake ? "흔들림 켜짐" : "흔들림 꺼짐") + button("effects",s.options.reduced ? "간소 효과" : "기본 효과"));
     if (!s.teacher && this.focusId && !matches.some(m => m.id === this.focusId)) this.focusId = null;
     const active = matches.filter(m => !m.done);
     if (s.teacher) {
-      if (!this.focusId) this.focusId = arenaList[0]?.id || null;
+      if (channel) this.focusId=channel.id;
       if(b.selectedResult)this.upnext.textContent='선택 경기 종료 · 결과를 확인한 뒤 다음 중계 경기를 선택하세요.';
     }
     insertIfChanged(this.switch, active.length && s.teacher ?
@@ -80,8 +119,8 @@ export class Broadcast {
       if (!this.stages.querySelector('.sf-between')) {
         this.stages.insertAdjacentHTML('beforeend','<div class="sf-panel sf-between"></div>');
       }
-      this.stages.querySelector('.sf-between').textContent = b.waitTicks > 0
-        ? "다음 경기 준비 중 · " + Math.ceil(b.waitTicks / 60) + "초" : !s.teacher&&lost?"내 경기가 끝났어요 · 호스트 화면을 봐 주세요.":"다음 경기 준비 중";
+      this.stages.querySelector('.sf-between').textContent = lost?'교사 화면에서 결승까지 응원해 주세요.':
+        s.me.waiting?'대진표에서 진행 상황을 확인하세요.':upcoming?'앞 경기가 끝나면 자동으로 시작해요.':'다음 대진을 기다리고 있어요.';
     } else this.stages.querySelector('.sf-between')?.remove();
     const cheerOff = !!b.done || !!s.room.paused || Date.now() < (s.cheerUntil || 0);
     insertIfChanged(this.react, ["🔥","👏","⚡","💫"].map(e => button("cheer",e,"sf-emoji",cheerOff,e)).join(''));
@@ -93,20 +132,12 @@ export class Broadcast {
     const bracket = b.bracket || [];
     const bracketNode = this.bracket.parentElement;
     bracketNode.hidden = !bracket.length;
-    const bracketKey = JSON.stringify(bracket);
+    const bracketKey = JSON.stringify([b.round,bracket]);
     if (this.bracketKey !== bracketKey) {
       this.bracketKey = bracketKey;
-      const rounds = new Map();
-      for (const m of bracket) {
-        if (!rounds.has(m.roundSize)) rounds.set(m.roundSize,[]);
-        rounds.get(m.roundSize).push(m);
-      }
-      insertIfChanged(this.bracket,'<div class="sf-rounds">' + [...rounds].map(([size,rows]) =>
-        '<section><h4>' + roundName(size) + '</h4><ul class="sf-matches">' + rows.map(m => {
-          const result = m.winnerId ? who(s.room,m.winnerId) + ' 승' : m.state === "playing" ? '진행 중' : '대기';
-          const reason = m.reason && (reasonName[m.reason] || m.reason);
-          return '<li><span>' + esc(names(m.ids) || "대진 미정") + '</span><b>' + esc(result) + (reason ? ' · ' + esc(reason) : '') + '</b></li>';
-        }).join('') + '</ul></section>').join('') + '</div>');
+      insertIfChanged(this.bracket,bracketMarkup(bracket,b.round,s.room,s.me.id));
+      if(this.roundAt!=null&&this.roundAt!==b.round)this.bracket.scrollTop=0;
+      this.roundAt=b.round;
     }
   }
 
@@ -190,7 +221,7 @@ export class Broadcast {
       }
       const personal = balls.find(p => p.id === s.me.id);
       const selected = balls.length <= 2 ? balls : personal ? [personal] : [];
-      const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(p.name) + '</b> Lv.' + publicLevel(p.level) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
+      const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(p.name) + '</b> Lv.' + publicLevel(p.level) + ' ' + esc(p.ballName||ballOf(p).name) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
       insertIfChanged(entry.info,(hud ? '<span>' + hud + '</span>' : '') + '<span>' + esc(entry.log.join(' · ')) + '</span>');
     }
   }
