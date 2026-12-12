@@ -3,6 +3,7 @@
 영어 문제를 풀어 두 공을 Lv.1 → Lv.20으로 키우고, 1:1 자동 전투로 순위를 올리는 교실 게임입니다. 교사 1명과 학생 최대 30명이 참여합니다. v2.6은 60초 문제 → 60초 강화 → 자유 도전 흐름, 두 슬롯, 40초 전투와 마지막 10초 버닝타임을 적용합니다. 기존 78개 프로필·영역 각성·v2.4 강화 경제는 유지합니다. 이 브랜치의 구현과 검증은 공개 서비스 배포를 뜻하지 않습니다.
 
 - [공식 플레이 주소](https://yeomt.github.io/YeomBallForge/)
+- [v2.6 FINAL IMPACT 전투 비교·화면·로컬 수업 검증](docs/evidence-final-impact/README.md)
 - [v2.5 검증·전후 증거·남은 문제](docs/v2.5-validation.md), [공식 구현 명세](spec/v2.5-knockout-arena.md)
 - [v2.4 기준선·남은 문제](docs/v2.4-validation.md)
 - [정확한 강화 경제·DP](docs/v2.4-economy.md), [수업 UI](docs/v2.4-ui.md)
