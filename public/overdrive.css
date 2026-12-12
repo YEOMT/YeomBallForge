@@ -1,0 +1,28 @@
+.art-open{display:flex;align-items:center;gap:10px;padding:10px 3px;background:none;color:#e6f4d6;font-size:14px;font-weight:750;border:0}
+.art-open::before{content:"";width:5px;height:14px;transform:skew(-22deg);background:#88b037;box-shadow:8px 0 #c5fa59;margin-right:8px}
+.art-open:hover{color:#c5fa59}
+.art-shelf{--diameter:64px;--field:#151e2f;--label:#f4f7ff;--secondary:#b4c2da;margin-top:18px}
+.art-shelf.paper{--field:#e6edf7;--label:#141f33;--secondary:#48566f}
+.art-toolbar,.art-toolbar>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.art-toolbar{justify-content:space-between;gap:10px}
+.art-toolbar button{border-radius:8px;padding:0 12px;min-height:40px;border:1px solid #465354;background:#202928;font-size:13px;color:#dce6e7;font-weight:700}
+.art-toolbar [aria-pressed="true"]{background:#c5fa59;color:#17230d;border-color:#c5fa59}
+.art-shelf h3{margin:16px 0 9px;font-size:16px}
+.art-shelf h3 small{color:#c5fa59;margin-left:4px;font:700 14px monospace}
+.art-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.art-rare{grid-template-columns:repeat(3,minmax(0,1fr))}
+.art-grid figure{margin:0;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:88px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:13px;background:radial-gradient(circle at 42px 50%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 79px),var(--field)}
+.art-shelf .art-card{width:var(--diameter);height:var(--diameter);border:0;box-shadow:none;background:none;overflow:visible;margin-inline:calc((64px - var(--diameter)) / 2)}
+.art-grid figcaption{font-size:15px;font-weight:800;color:var(--label);word-break:keep-all}
+.art-grid figcaption small{display:block;margin-top:3px;font-size:12px;font-weight:550;color:var(--secondary)}
+.result-icon{vertical-align:middle;margin-right:6px}
+@media(max-width:900px){
+  .art-grid figure{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:8px 2px}
+  .art-shelf .art-card{margin:calc((64px - var(--diameter)) / 2) 0}
+}
+@media(max-width:610px){
+  .art-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .art-grid figcaption{font-size:13px}
+  .art-grid figcaption small{font-size:11px}
+  .art-toolbar button{padding:0 8px}
+}

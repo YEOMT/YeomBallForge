@@ -2,6 +2,27 @@ import {sanitizeTier} from './effect-tiers.js';
 
 // Presentation recipes consume authoritative event categories only. No combat RNG.
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+// Attack ink follows the recorded attacker. Fragments at defeat use the
+// defeated body instead. Generic contacts, reflected copies and fields do not
+// borrow a special move's signature just because their colours happen to match.
+const materials=new Map([
+  ['crimson',    'blaze',       'ember',   '#a62518','#ff9f27','flame'],
+  ['frost',      'icewave',     'ice',     '#135ba2','#72dafa','ice'],
+  ['bolt',       'dash',        'bolt',    '#74530c','#ffd42a','electric'],
+  ['mace',       'mace',        'copper',  '#353951','#f0903f','rubble'],
+  ['seed',       'bloom',       'petal',   '#19683d','#ff628f','organic'],
+  ['blade',      'crescent',    'moon',    '#443881','#b79bff','part'],
+  ['portal',     'portalstrike','portal',  '#6f268d','#37daca','void'],
+  ['summoner',   'shadow',      'wisp',    '#4d2777','#5ae1b5','echo'],
+  ['crystal',    'shard',       'glass',   '#086076','#55deda','glass'],
+  ['beam',       'beam',        'pulse',   '#0d749a','#ffd24d','glass'],
+  ['cue_master', 'hero-cue',    'cue',     '#202f4b','#f2bb79','ricochet'],
+  ['scrap_mech', 'scrap_mech',  'steel',   '#364862','#16ccea','part'],
+  ['prism',      'prism',       'prism',   '#5346a1','#26d9da','glass'],
+  ['gravity',    'collapse',    'orbit',   '#332562','#945adb','void'],
+  ['hourglass',  'echo',        'sand',    '#036558','#ffbc34','time'],
+].map(([id,kind,chip,ink,accent,cue])=>[id,Object.freeze({kind,chip,ink,accent,cue})]));
+export const classMaterial=classId=>materials.get(classId);
 export const FEEDBACK_LIMITS=Object.freeze({maxStopMs:90,stopPerSecondMs:120,normalEffects:96,lowEffects:24,sfxVoices:4,sfxNodes:8});
 export function effectPriority(e){return e.type==='ko'?6:['domain-start','domain-end','domain-partition','domain-finisher-warning','domain-finisher-resolve'].includes(e.type)?5:['awakening-start','awakening-path','domain-warning','domain-action','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:(e.damage>0&&e.damage/(e.initialMaxHp||300)>=.08?5:3)):e.type==='shot'||e.type==='wall'?0:2;}
 function lowestEffect(effects){let lowest=0;for(let i=1;i<effects.length;i++)if(effectPriority(effects[i])<effectPriority(effects[lowest]))lowest=i;return lowest;}
@@ -52,16 +73,24 @@ export function feedbackFor(e){
   const actual=Number(e.damage||e.blocked||0),grade=Number.isFinite(e.impactGrade)?clamp(e.impactGrade,0,3):clamp(Math.max(actual/25,impulse/170),.35,2);
   const ratio=actual/Math.max(1,e.initialMaxHp||300);
   const normalized=Number.isFinite(e.impactStrength)?clamp(e.impactStrength,0,1):clamp(impulse/320,0,1);
-  const damageEvent=e.type==='hit'&&actual>0;
+  const damageEvent=e.type==='hit'&&e.damage>0;
   const contact=(damageEvent&&category!=='dot')||e.type==='block'&&(actual>0||e.captured);
   const decisive=e.type==='ko';
-  const heavy=damageEvent&&category!=='dot'&&(category==='wallslam'||grade>=2&&(normalized>=.5||ratio>=.065));
+  // A sharp cut with little physical impulse reads as a short snap even
+  // when the damage is high. Spend the longer hold on forceful contacts.
+  const heavy=damageEvent&&category!=='dot'&&
+    (category==='wallslam'||grade>=2&&(normalized>=.5||category!=='slash'&&ratio>=.065));
   const scale=clamp(.65+grade*.16+normalized*.25,.7,1.25);
   const tier=sanitizeTier(e.presentationTier),accent=decisive||heavy?tier/4:0;
-  const stopMs=decisive?86+accent*4:contact?Math.min(FEEDBACK_LIMITS.maxStopMs,r[0]*scale+(heavy?6:0)+accent*12):0;
+  const profile=classMaterial(e.sourceClassId);
+  const material=damageEvent&&category!=='dot'&&profile&&(!e.reflected||profile.chip==='glass')&&
+    (profile.kind===e.kind||e.kind==='ice-fracture'&&profile.chip==='ice')?profile:null;
+  const stopMs=decisive?86+accent*4:!contact?0:heavy?
+    Math.min(50,25+normalized*11+Math.min(ratio*45,7)+accent*4+(category==='heavy'||category==='wallslam'?4:0)):
+    Math.min(18,r[0]*scale);
   const direction=Math.atan2(e.ny??0,e.nx??1);
   return {
-    category,grade,heavy,normalized,tier,stopMs,slowMs:decisive?130+15*accent:heavy?105+32*accent:0,
+    category,grade,heavy,normalized,tier,material,stopMs,slowMs:decisive?130+15*accent:heavy?105+32*accent:0,
     slowRate:decisive?.38:.54-.10*accent,shake:decisive?6+1.2*accent:contact?r[1]*scale*(1+.22*accent):0,
     squash:r[2]*scale*(1+.25*accent),stretch:r[3]*scale*(1+.28*accent),duration:r[4]+accent*35,
     weight:clamp(ratio*6+normalized*.45,0,1),direction,

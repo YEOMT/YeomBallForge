@@ -1,0 +1,210 @@
+{
+  "collection": "v3.0-A",
+  "version": 1,
+  "roster": [
+    {
+      "classId": "crimson",
+      "visualId": "fire",
+      "name": "불꽃볼",
+      "accent": "#ff694c",
+      "hidden": false,
+      "core": "core/ball_fire_core.png",
+      "card": "core/ball_fire_core.png",
+      "icon": "icon/ball_fire_icon.png",
+      "parts": {
+        "ember": "parts/ball_fire_projectile_ember.png"
+      }
+    },
+    {
+      "classId": "frost",
+      "visualId": "ice",
+      "name": "얼음볼",
+      "accent": "#86dcff",
+      "hidden": false,
+      "core": "core/ball_ice_core.png",
+      "card": "core/ball_ice_core.png",
+      "icon": "icon/ball_ice_icon.png",
+      "parts": {
+        "shard": "parts/ball_ice_projectile_shard.png"
+      }
+    },
+    {
+      "classId": "bolt",
+      "visualId": "lightning",
+      "name": "번개볼",
+      "accent": "#ffe13a",
+      "hidden": false,
+      "core": "core/ball_lightning_core.png",
+      "card": "core/ball_lightning_core.png",
+      "icon": "icon/ball_lightning_icon.png",
+      "parts": {
+        "spark": "parts/ball_lightning_projectile_spark.png"
+      }
+    },
+    {
+      "classId": "mace",
+      "visualId": "mace",
+      "name": "철퇴볼",
+      "accent": "#ffa65e",
+      "hidden": false,
+      "core": "core/ball_mace_core.png",
+      "card": "core/ball_mace_core.png",
+      "icon": "icon/ball_mace_icon.png",
+      "parts": {
+        "head": "parts/ball_mace_part_head.png",
+        "chain": "parts/ball_mace_part_chain.png",
+        "weight": "parts/ball_mace_part_weight.png",
+        "joint": "parts/ball_mace_part_joint.png"
+      }
+    },
+    {
+      "classId": "seed",
+      "visualId": "seed",
+      "name": "씨앗볼",
+      "accent": "#95ed4a",
+      "hidden": false,
+      "core": "core/ball_seed_core.png",
+      "card": "core/ball_seed_core.png",
+      "icon": "icon/ball_seed_icon.png",
+      "parts": {
+        "seed": "parts/ball_seed_projectile_seed.png",
+        "bud": "parts/ball_seed_part_bud.png",
+        "bloom": "parts/ball_seed_part_bloom.png",
+        "hook": "parts/ball_seed_part_hook.png",
+        "pollen": "parts/ball_seed_part_pollen.png",
+        "basket": "parts/ball_seed_part_basket.png"
+      }
+    },
+    {
+      "classId": "blade",
+      "visualId": "moon",
+      "name": "달빛볼",
+      "accent": "#b6bdff",
+      "hidden": false,
+      "core": "core/ball_moon_core.png",
+      "card": "core/ball_moon_core.png",
+      "icon": "icon/ball_moon_icon.png",
+      "parts": {
+        "crescent": "parts/ball_moon_projectile_crescent.png"
+      }
+    },
+    {
+      "classId": "portal",
+      "visualId": "dimension",
+      "name": "차원볼",
+      "accent": "#db80ff",
+      "hidden": false,
+      "core": "core/ball_dimension_core.png",
+      "card": "core/ball_dimension_core.png",
+      "icon": "icon/ball_dimension_icon.png",
+      "parts": {
+        "portal": "parts/ball_dimension_part_portal.png"
+      }
+    },
+    {
+      "classId": "summoner",
+      "visualId": "summon",
+      "name": "소환볼",
+      "accent": "#74f9c7",
+      "hidden": false,
+      "core": "core/ball_summon_core.png",
+      "card": "core/ball_summon_core.png",
+      "icon": "icon/ball_summon_icon.png",
+      "parts": {
+        "wisp": "parts/ball_summon_summon_wisp.png"
+      }
+    },
+    {
+      "classId": "crystal",
+      "visualId": "crystal",
+      "name": "수정볼",
+      "accent": "#ff81ba",
+      "hidden": false,
+      "core": "core/ball_crystal_core.png",
+      "card": "core/ball_crystal_core.png",
+      "icon": "icon/ball_crystal_icon.png",
+      "parts": {
+        "reflector": "parts/ball_crystal_part_reflector.png"
+      }
+    },
+    {
+      "classId": "beam",
+      "visualId": "wave",
+      "name": "파동볼",
+      "accent": "#42ebf6",
+      "hidden": false,
+      "core": "core/ball_wave_core.png",
+      "card": "core/ball_wave_core.png",
+      "icon": "icon/ball_wave_icon.png",
+      "parts": {
+        "pulse": "parts/ball_wave_projectile_pulse.png"
+      }
+    },
+    {
+      "classId": "cue_master",
+      "visualId": "billiard",
+      "name": "당구볼",
+      "accent": "#ff8977",
+      "hidden": false,
+      "core": "core/ball_billiard_core.png",
+      "card": "core/ball_billiard_core.png",
+      "icon": "icon/ball_billiard_icon.png",
+      "parts": {
+        "cue_ball": "parts/ball_billiard_part_cue_ball.png"
+      }
+    },
+    {
+      "classId": "scrap_mech",
+      "visualId": "robot",
+      "name": "로봇볼",
+      "accent": "#ffb25a",
+      "hidden": false,
+      "core": "core/ball_robot_core.png",
+      "card": "core/ball_robot_core.png",
+      "icon": "icon/ball_robot_icon.png",
+      "parts": {
+        "drone": "parts/ball_robot_part_drone.png",
+        "armor": "parts/ball_robot_part_armor.png"
+      }
+    },
+    {
+      "classId": "prism",
+      "visualId": "prism",
+      "name": "프리즘볼",
+      "accent": "#b9dcff",
+      "hidden": true,
+      "core": "core/ball_prism_core.png",
+      "card": "core/ball_prism_core.png",
+      "icon": "icon/ball_prism_icon.png",
+      "parts": {
+        "shard": "parts/ball_prism_projectile_shard.png"
+      }
+    },
+    {
+      "classId": "gravity",
+      "visualId": "gravity",
+      "name": "중력볼",
+      "accent": "#ff924a",
+      "hidden": true,
+      "core": "core/ball_gravity_core.png",
+      "card": "core/ball_gravity_core.png",
+      "icon": "icon/ball_gravity_icon.png",
+      "parts": {
+        "satellite": "parts/ball_gravity_part_satellite.png"
+      }
+    },
+    {
+      "classId": "hourglass",
+      "visualId": "hourglass",
+      "name": "모래시계볼",
+      "accent": "#ffda68",
+      "hidden": true,
+      "core": "core/ball_hourglass_core.png",
+      "card": "core/ball_hourglass_core.png",
+      "icon": "icon/ball_hourglass_icon.png",
+      "parts": {
+        "gear": "parts/ball_hourglass_part_gear.png"
+      }
+    }
+  ]
+}

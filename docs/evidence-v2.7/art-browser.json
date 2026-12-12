@@ -1,0 +1,127 @@
+{
+  "browser": "134.0.6998.35",
+  "base": "http://127.0.0.1/YeomBallForge/",
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1024,
+      768
+    ]
+  ],
+  "errors": [],
+  "practice": [
+    {
+      "result": {
+        "tick": 942,
+        "outcome": {
+          "draw": false,
+          "winnerId": "practice-me",
+          "reason": "ko",
+          "tieRule": "hp_ratio",
+          "tolerance": 1e-10
+        },
+        "hp": [
+          61.1,
+          0
+        ],
+        "hits": 31,
+        "hitHash": "00f6fac7982c2745b23b4930dfb0502fa348ea6ff3164f40f8419d2af496b0b3"
+      },
+      "drawn": [
+        "mace.svg",
+        "blade.svg",
+        "ball_mace_core.png",
+        "ball_moon_core.png",
+        "ball_mace_part_head.png",
+        "ball_mace_part_chain.png",
+        "ball_moon_projectile_crescent.png"
+      ],
+      "toKOms": 7779,
+      "titleMs": 1311,
+      "releaseMs": 4519,
+      "loader": {
+        "loaded": 7,
+        "failed": 0,
+        "decodedBytes": 1490720,
+        "decodeMs": 1142.9,
+        "requests": 7,
+        "cacheSize": 7,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "card": "ball_mace_core.png",
+      "cards": [
+        "ball_mace_icon.png",
+        "ball_moon_icon.png"
+      ],
+      "failure": false
+    },
+    {
+      "result": {
+        "tick": 942,
+        "outcome": {
+          "draw": false,
+          "winnerId": "practice-me",
+          "reason": "ko",
+          "tieRule": "hp_ratio",
+          "tolerance": 1e-10
+        },
+        "hp": [
+          61.1,
+          0
+        ],
+        "hits": 31,
+        "hitHash": "00f6fac7982c2745b23b4930dfb0502fa348ea6ff3164f40f8419d2af496b0b3"
+      },
+      "drawn": [
+        "mace.svg",
+        "blade.svg",
+        "ball_mace_part_head.png",
+        "ball_mace_part_chain.png",
+        "ball_moon_projectile_crescent.png"
+      ],
+      "toKOms": null,
+      "titleMs": 1311,
+      "releaseMs": 4510,
+      "loader": {
+        "loaded": 5,
+        "failed": 2,
+        "decodedBytes": 966432,
+        "decodeMs": 916.7,
+        "requests": 7,
+        "cacheSize": 7,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "card": "mace.svg",
+      "cards": [
+        "mace.svg",
+        "blade.svg"
+      ],
+      "failure": true
+    }
+  ],
+  "decoded": 54,
+  "status": "PASS"
+}

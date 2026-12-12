@@ -1,0 +1,209 @@
+{
+  "tool": "tools/classroom-v25-browser.mjs",
+  "mode": "BROWSER_QUICK=1 + BROWSER_LIVE_EVIDENCE",
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 264,
+    "sha256": "4883377068115da047aaa2bc729f795c597e0128376ff034a2035cc01e6611a5"
+  },
+  "finalSource": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 264,
+    "sha256": "4883377068115da047aaa2bc729f795c597e0128376ff034a2035cc01e6611a5"
+  },
+  "sourceStable": true,
+  "scope": "Real local Chromium sessions and WebSocket authority; advanced balls explicitly assigned as legal UI fixtures. Viewport emulation is not physical-device or classroom usability evidence.",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "home, lobby, two available modes and real QR join",
+      "status": "PASS"
+    },
+    {
+      "name": "server-forced initial quiz and stable answer UI",
+      "status": "PASS"
+    },
+    {
+      "name": "two slots, independent battle choice and guarded short forge receipt",
+      "status": "PASS"
+    },
+    {
+      "name": "discovery-only legal candidates, protected price and active tab stability",
+      "status": "PASS"
+    },
+    {
+      "name": "two real sessions play, reconnect and retain their original replay",
+      "status": "PASS"
+    },
+    {
+      "name": "tournament shares two-slot preparation and enters its own bracket",
+      "status": "PASS"
+    },
+    {
+      "name": "local practice uses English 40-question prep and natural duel only",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "notRun": [
+    "AWS/public deployment",
+    "physical phones/tablets",
+    "human classroom usability",
+    "physical audio listening"
+  ],
+  "liveVisuals": {
+    "observations": [
+      {
+        "stage": "teacher",
+        "draws": {
+          "ball_mace_core.png": 5,
+          "ball_moon_core.png": 5,
+          "ball_mace_part_head.png": 4,
+          "ball_mace_part_chain.png": 4
+        },
+        "navigation": "navigate",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          354,
+          472
+        ]
+      },
+      {
+        "stage": "student-one",
+        "draws": {
+          "ball_mace_core.png": 5,
+          "ball_moon_core.png": 5,
+          "ball_mace_part_head.png": 4,
+          "ball_mace_part_chain.png": 4
+        },
+        "navigation": "navigate",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          354,
+          472
+        ]
+      },
+      {
+        "stage": "student-two",
+        "draws": {
+          "ball_mace_core.png": 5,
+          "ball_moon_core.png": 5,
+          "ball_mace_part_head.png": 4,
+          "ball_mace_part_chain.png": 4
+        },
+        "navigation": "navigate",
+        "viewport": [
+          1280,
+          720
+        ],
+        "canvas": [
+          950,
+          542
+        ]
+      },
+      {
+        "stage": "reconnected",
+        "draws": {
+          "ball_mace_core.png": 18,
+          "ball_moon_core.png": 18,
+          "ball_mace_part_head.png": 17,
+          "ball_mace_part_chain.png": 56
+        },
+        "navigation": "reload",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          354,
+          472
+        ]
+      },
+      {
+        "stage": "replay",
+        "draws": {
+          "ball_mace_core.png": 13,
+          "ball_moon_core.png": 13,
+          "ball_mace_part_head.png": 13,
+          "ball_mace_part_chain.png": 52
+        },
+        "navigation": "reload",
+        "viewport": [
+          390,
+          844
+        ],
+        "canvas": [
+          322,
+          574
+        ]
+      }
+    ],
+    "screenshots": [
+      "teacher.png",
+      "reconnected.png",
+      "replay.png"
+    ],
+    "before": [
+      {
+        "rating": 1008,
+        "tickets": 50
+      },
+      {
+        "rating": 1001,
+        "tickets": 10
+      }
+    ],
+    "healthyAfterReconnect": true,
+    "result": {
+      "status": "complete",
+      "reason": "ko",
+      "ticks": 1213,
+      "unchangedInitialRanks": true,
+      "matchedOriginalResult": true,
+      "unlockedAfterMatch": true
+    },
+    "settled": [
+      {
+        "rating": 1024,
+        "tickets": 50
+      },
+      {
+        "rating": 985,
+        "tickets": 10
+      }
+    ],
+    "replayEventsInOrder": 122,
+    "healthyAfterReplay": true,
+    "afterReplay": [
+      {
+        "rating": 1024,
+        "tickets": 50
+      },
+      {
+        "rating": 985,
+        "tickets": 10
+      }
+    ],
+    "replayDidNotChangeRatingsOrTickets": true
+  }
+}

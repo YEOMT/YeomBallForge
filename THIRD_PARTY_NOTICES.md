@@ -40,3 +40,9 @@ v2.4는 위 고정 Lucide 아이콘·78개 원본 초상화·기존 글꼴을 �
 v2.5는 고정된 Lucide의 책·망치·검 등 UI 도형과 동봉 ISC/MIT 고지, Barlow Condensed의 OFL 고지, 기존 78개 초상화를 유지합니다. 세 활동 탭·전투 HUD·버닝·피해 숫자는 기존 Canvas/CSS/Web Audio 구현을 확장했습니다. 추가 외부 이미지·음원·런타임 패키지는 가져오지 않았습니다. 기본 영단어 뜻 맞추기 40문항은 이번 패치에서 직접 작성한 데이터이며, 별도로 제공된 원본 TXT는 작업 환경에서 발견되지 않았습니다. 공개 기본 문항과 교사가 비공개로 업로드한 문항은 구분합니다.
 
 레벨별 전투 연출은 Kenney Vleugels의 [Particle Pack](https://kenney.nl/assets/particle-pack)에서 가져온 PNG 6종을 사용합니다. CC0 1.0 자산으로, [공개 GitHub 배포본](https://github.com/Calinou/kenney-particle-pack/tree/ab7086639ee73be31abd87feb21bf1402d4e8144/addons/kenney_particle_pack)의 고정 커밋에서 원본 파일을 가져왔습니다. [라이선스](public/assets/vfx/kenney/LICENSE.txt)와 [파일 용도·SHA-256](public/assets/vfx/kenney/manifest.json)을 동봉합니다. 클라이언트가 로컬 텍스처를 96px 색상 마스크로 변환해 타격·KO·영역에 합성합니다.
+
+## v2.7 VISUAL OVERDRIVE
+
+`public/assets/ball-v27/`는 프로젝트 소유자가 제공한 `BALL_FORGE_A_v3.0.zip`의 BALL FORGE 전용 그림을 사용합니다. 원본의 `docs/sources.md`에는 OpenAI 이미지 생성과 후처리로 제작한 것으로 기록되어 있습니다. 별도 공개 라이선스 표기가 없어 Kenney CC0 자산과 구분합니다. 15개 본체를 256px PNG로 축소해 큰 카드와 공유하며, 아이콘 15개와 독립 파츠 24개는 제공된 PNG를 그대로 사용합니다. [원본 감사](docs/evidence-v2.7/asset-audit.json)와 [변환 경로 및 SHA-256](docs/evidence-v2.7/asset-source-map.json)을 참조하세요.
+
+전투 효과는 위의 Kenney CC0 마스크, 직접 작성한 Canvas 2D 도형 및 Web Audio 합성을 사용합니다. 새 외부 런타임 패키지나 상용 영상·음원은 포함하지 않습니다. 검토 자료의 v2.6 영상 컷은 프로젝트에서 제공한 비교 자료입니다.

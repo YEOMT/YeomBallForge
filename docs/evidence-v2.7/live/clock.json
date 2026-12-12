@@ -1,0 +1,48 @@
+{
+  "phases": [
+    {
+      "phase": "QUIZ",
+      "observedMs": 113,
+      "deadline": 60000,
+      "seededAt": null
+    },
+    {
+      "phase": "FORGE",
+      "observedMs": 60101,
+      "deadline": 120000,
+      "seededAt": null
+    },
+    {
+      "phase": "ACTIVE",
+      "observedMs": 120084,
+      "deadline": null,
+      "seededAt": 120000
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "2.5.0 rejected with refresh prompt",
+    "60s quiz + 60s forge, 10 + 2 - 1 tickets, 30 unique initial ranks",
+    "live server duel, immediate settlement, single ending, other pupil stays on quiz, rankings retained"
+  ],
+  "screenshots": [
+    "quiz-phone.png",
+    "forge-tablet.png",
+    "forge-phone.png",
+    "forge-host.png",
+    "seed-host.png",
+    "live-phone.png",
+    "live-host.png",
+    "finish-host.png",
+    "quiz-undisturbed.png",
+    "winner-phone.png",
+    "winner-host.png"
+  ],
+  "packets": 17809,
+  "match": {
+    "reason": "ko",
+    "ticks": 2164,
+    "releaseMs": 4595
+  },
+  "pass": true
+}

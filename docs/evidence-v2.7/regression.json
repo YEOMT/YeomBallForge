@@ -1,0 +1,1320 @@
+{
+  "classroom": {
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "apps",
+        "packages",
+        "public",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 264,
+      "sha256": "4883377068115da047aaa2bc729f795c597e0128376ff034a2035cc01e6611a5"
+    },
+    "sourceStable": true,
+    "checks": [
+      {
+        "name": "home, lobby, two available modes and real QR join",
+        "status": "PASS"
+      },
+      {
+        "name": "server-forced initial quiz and stable answer UI",
+        "status": "PASS"
+      },
+      {
+        "name": "two slots, independent battle choice and guarded short forge receipt",
+        "status": "PASS"
+      },
+      {
+        "name": "discovery-only legal candidates, protected price and active tab stability",
+        "status": "PASS"
+      },
+      {
+        "name": "two real sessions play, reconnect and retain their original replay",
+        "status": "PASS"
+      },
+      {
+        "name": "tournament shares two-slot preparation and enters its own bracket",
+        "status": "PASS"
+      },
+      {
+        "name": "local practice uses English 40-question prep and natural duel only",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "captures": 122,
+    "stages": [
+      {
+        "name": "live",
+        "width": 324,
+        "height": 442,
+        "x": 18,
+        "y": 162
+      },
+      {
+        "name": "live",
+        "width": 354,
+        "height": 472,
+        "x": 18,
+        "y": 162
+      },
+      {
+        "name": "live",
+        "width": 640.96875,
+        "height": 307,
+        "x": 173.03125,
+        "y": 72
+      },
+      {
+        "name": "live",
+        "width": 964,
+        "height": 590,
+        "x": 30,
+        "y": 165
+      },
+      {
+        "name": "live",
+        "width": 950,
+        "height": 542,
+        "x": 30,
+        "y": 165
+      },
+      {
+        "name": "live",
+        "width": 1078,
+        "height": 902,
+        "x": 286,
+        "y": 165
+      },
+      {
+        "name": "host-live",
+        "width": 324,
+        "height": 442,
+        "x": 18,
+        "y": 251
+      },
+      {
+        "name": "host-live",
+        "width": 354,
+        "height": 472,
+        "x": 18,
+        "y": 251
+      },
+      {
+        "name": "host-live",
+        "width": 640.96875,
+        "height": 266,
+        "x": 173.03125,
+        "y": 113
+      },
+      {
+        "name": "host-live",
+        "width": 704,
+        "height": 485,
+        "x": 30,
+        "y": 254
+      },
+      {
+        "name": "host-live",
+        "width": 960,
+        "height": 437,
+        "x": 30,
+        "y": 254
+      },
+      {
+        "name": "host-live",
+        "width": 1088,
+        "height": 797,
+        "x": 286,
+        "y": 254
+      },
+      {
+        "name": "tournament-live",
+        "width": 326,
+        "height": 442,
+        "x": 17,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 356,
+        "height": 472,
+        "x": 17,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 774.46875,
+        "height": 274,
+        "x": 34.765625,
+        "y": 105
+      },
+      {
+        "name": "tournament-live",
+        "width": 940.078125,
+        "height": 613,
+        "x": 41.953125,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 1175.59375,
+        "height": 565,
+        "x": 52.203125,
+        "y": 148
+      },
+      {
+        "name": "tournament-live",
+        "width": 1218,
+        "height": 925,
+        "x": 351,
+        "y": 148
+      },
+      {
+        "name": "tournament-host",
+        "width": 326,
+        "height": 442,
+        "x": 17,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 356,
+        "height": 472,
+        "x": 17,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 774.46875,
+        "height": 274,
+        "x": 34.765625,
+        "y": 105
+      },
+      {
+        "name": "tournament-host",
+        "width": 940.078125,
+        "height": 549,
+        "x": 41.953125,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 1175.59375,
+        "height": 501,
+        "x": 52.203125,
+        "y": 192
+      },
+      {
+        "name": "tournament-host",
+        "width": 1218,
+        "height": 861,
+        "x": 351,
+        "y": 192
+      }
+    ],
+    "geometry": [
+      {
+        "name": "home",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "home",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "home",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 511
+      },
+      {
+        "name": "home",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768
+      },
+      {
+        "name": "home",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 720
+      },
+      {
+        "name": "home",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "host-lobby",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1127
+      },
+      {
+        "name": "host-lobby",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1127
+      },
+      {
+        "name": "host-lobby",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 786
+      },
+      {
+        "name": "host-lobby",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 801
+      },
+      {
+        "name": "host-lobby",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 865
+      },
+      {
+        "name": "host-lobby",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "student-lobby",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "student-lobby",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "student-lobby",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 514
+      },
+      {
+        "name": "student-lobby",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768
+      },
+      {
+        "name": "student-lobby",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 720
+      },
+      {
+        "name": "student-lobby",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "quiz",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "quiz",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "quiz",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 616
+      },
+      {
+        "name": "quiz",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768
+      },
+      {
+        "name": "quiz",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 720
+      },
+      {
+        "name": "quiz",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "host-quiz",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 839
+      },
+      {
+        "name": "host-quiz",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "host-quiz",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 777
+      },
+      {
+        "name": "host-quiz",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 845
+      },
+      {
+        "name": "host-quiz",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 877
+      },
+      {
+        "name": "host-quiz",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "forge",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1041
+      },
+      {
+        "name": "forge",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1041
+      },
+      {
+        "name": "forge",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1040
+      },
+      {
+        "name": "forge",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1066
+      },
+      {
+        "name": "forge",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 1071
+      },
+      {
+        "name": "forge",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "host-forge",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 884
+      },
+      {
+        "name": "host-forge",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 862
+      },
+      {
+        "name": "host-forge",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 799
+      },
+      {
+        "name": "host-forge",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 867
+      },
+      {
+        "name": "host-forge",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 900
+      },
+      {
+        "name": "host-forge",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "initial-ranking",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1072
+      },
+      {
+        "name": "initial-ranking",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1072
+      },
+      {
+        "name": "initial-ranking",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1137
+      },
+      {
+        "name": "initial-ranking",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1166
+      },
+      {
+        "name": "initial-ranking",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 890
+      },
+      {
+        "name": "initial-ranking",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "advanced-forge",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 867
+      },
+      {
+        "name": "advanced-forge",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 867
+      },
+      {
+        "name": "advanced-forge",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1145
+      },
+      {
+        "name": "advanced-forge",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1174
+      },
+      {
+        "name": "advanced-forge",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 864
+      },
+      {
+        "name": "advanced-forge",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "candidates",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1409
+      },
+      {
+        "name": "candidates",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1409
+      },
+      {
+        "name": "candidates",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1592
+      },
+      {
+        "name": "candidates",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1618
+      },
+      {
+        "name": "candidates",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 1301
+      },
+      {
+        "name": "candidates",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1303
+      },
+      {
+        "name": "initial-record",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1072
+      },
+      {
+        "name": "initial-record",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1072
+      },
+      {
+        "name": "initial-record",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1125
+      },
+      {
+        "name": "initial-record",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1151
+      },
+      {
+        "name": "initial-record",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 869
+      },
+      {
+        "name": "initial-record",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "live",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "live",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "live",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 796
+      },
+      {
+        "name": "live",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1172
+      },
+      {
+        "name": "live",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 842
+      },
+      {
+        "name": "live",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1202
+      },
+      {
+        "name": "host-live",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1153
+      },
+      {
+        "name": "host-live",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1183
+      },
+      {
+        "name": "host-live",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 906
+      },
+      {
+        "name": "host-live",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1206
+      },
+      {
+        "name": "host-live",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 1148
+      },
+      {
+        "name": "host-live",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1510
+      },
+      {
+        "name": "result",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1239
+      },
+      {
+        "name": "result",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1239
+      },
+      {
+        "name": "result",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1292
+      },
+      {
+        "name": "result",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1318
+      },
+      {
+        "name": "result",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 1036
+      },
+      {
+        "name": "result",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "replay",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1042
+      },
+      {
+        "name": "replay",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1042
+      },
+      {
+        "name": "replay",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 1078
+      },
+      {
+        "name": "replay",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1052
+      },
+      {
+        "name": "replay",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 775
+      },
+      {
+        "name": "replay",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "tournament-lineup",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "tournament-lineup",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "tournament-lineup",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 554
+      },
+      {
+        "name": "tournament-lineup",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768
+      },
+      {
+        "name": "tournament-lineup",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 720
+      },
+      {
+        "name": "tournament-lineup",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "tournament-live",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1028
+      },
+      {
+        "name": "tournament-live",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1058
+      },
+      {
+        "name": "tournament-live",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 663
+      },
+      {
+        "name": "tournament-live",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1063
+      },
+      {
+        "name": "tournament-live",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 1047
+      },
+      {
+        "name": "tournament-live",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1414
+      },
+      {
+        "name": "tournament-host",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 1316
+      },
+      {
+        "name": "tournament-host",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 1346
+      },
+      {
+        "name": "tournament-host",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 999
+      },
+      {
+        "name": "tournament-host",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 1278
+      },
+      {
+        "name": "tournament-host",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 1263
+      },
+      {
+        "name": "tournament-host",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1629
+      },
+      {
+        "name": "tournament-result",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "tournament-result",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "tournament-result",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 694
+      },
+      {
+        "name": "tournament-result",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768
+      },
+      {
+        "name": "tournament-result",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 796
+      },
+      {
+        "name": "tournament-result",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      },
+      {
+        "name": "practice-quiz",
+        "width": 360,
+        "height": 800,
+        "documentWidth": 360,
+        "documentHeight": 800
+      },
+      {
+        "name": "practice-quiz",
+        "width": 390,
+        "height": 844,
+        "documentWidth": 390,
+        "documentHeight": 844
+      },
+      {
+        "name": "practice-quiz",
+        "width": 844,
+        "height": 390,
+        "documentWidth": 844,
+        "documentHeight": 511
+      },
+      {
+        "name": "practice-quiz",
+        "width": 1024,
+        "height": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768
+      },
+      {
+        "name": "practice-quiz",
+        "width": 1280,
+        "height": 720,
+        "documentWidth": 1280,
+        "documentHeight": 720
+      },
+      {
+        "name": "practice-quiz",
+        "width": 1920,
+        "height": 1080,
+        "documentWidth": 1920,
+        "documentHeight": 1080
+      }
+    ]
+  },
+  "practice": {
+    "errors": [],
+    "scenes": [
+      {
+        "start": 4889,
+        "reason": "ko",
+        "tick": 942,
+        "winner": "내 공",
+        "shatter": true,
+        "reduced": false,
+        "titleAt": 1278,
+        "releaseMs": 4514
+      },
+      {
+        "start": 4993.4000000059605,
+        "reason": "ko",
+        "tick": 942,
+        "winner": "내 공",
+        "shatter": true,
+        "reduced": true,
+        "titleAt": 1170,
+        "releaseMs": 4514
+      }
+    ],
+    "pass": true
+  },
+  "feedback": {
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "apps",
+        "packages",
+        "public",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 264,
+      "sha256": "4883377068115da047aaa2bc729f795c597e0128376ff034a2035cc01e6611a5"
+    },
+    "sourceStable": true,
+    "checks": [
+      {
+        "name": "natural-impact-low-hp-and-ko-captures",
+        "status": "PASS"
+      },
+      {
+        "name": "recorded-replay-authority-and-cleanup",
+        "status": "PASS"
+      },
+      {
+        "name": "crossed-frames-and-live-reduced-option",
+        "status": "PASS"
+      },
+      {
+        "name": "bounded-realtime-renderer-budget",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "captures": 6
+  },
+  "levels": {
+    "before": {
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "apps",
+          "packages",
+          "public",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 204,
+        "sha256": "dcd64851630d57494b8a05bb773ac3a6ebe29c1796d31b2ef12668e67f84f398"
+      },
+      "sourceStable": true,
+      "checks": [
+        {
+          "name": "legal-milestone-natural-atlas",
+          "status": "PASS"
+        },
+        {
+          "name": "mobile-quality-captures-and-bounded-render-time",
+          "status": "PASS"
+        }
+      ],
+      "errors": []
+    },
+    "after": {
+      "source": {
+        "algorithm": "SHA-256 of sorted runtime paths and bytes",
+        "scope": [
+          "apps",
+          "packages",
+          "public",
+          "package.json",
+          "package-lock.json"
+        ],
+        "files": 264,
+        "sha256": "4883377068115da047aaa2bc729f795c597e0128376ff034a2035cc01e6611a5"
+      },
+      "sourceStable": true,
+      "checks": [
+        {
+          "name": "legal-milestone-natural-atlas",
+          "status": "PASS"
+        },
+        {
+          "name": "unchanged-natural-outcomes-and-authority",
+          "status": "PASS"
+        },
+        {
+          "name": "beam-guard-domain-finisher-natural-atlas",
+          "status": "PASS"
+        },
+        {
+          "name": "source-level-not-target-and-legacy-payload",
+          "status": "PASS"
+        },
+        {
+          "name": "isolated-recipe-determinism-and-progression",
+          "status": "PASS"
+        },
+        {
+          "name": "mobile-quality-captures-and-bounded-render-time",
+          "status": "PASS"
+        }
+      ],
+      "errors": []
+    },
+    "matches": [
+      {
+        "definition": [
+          "cannon",
+          4,
+          "ring",
+          4
+        ],
+        "seed": 261210,
+        "snapshotHash": "36232d8a498cbc2838cf44f59d4be49f4c0cf3ac41b824c18ddbf31454b74106",
+        "eventHash": "6b57dc9da5d2b40cd5392a2767e2cc72f51fe6e33bc9980c90fb517ac9f49466",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "thorn",
+          5,
+          "tide",
+          5
+        ],
+        "seed": 261211,
+        "snapshotHash": "5eaf61343320fc47b1877354c95cda0ed5cd83cb61c5b5ab10fd453856b4cac8",
+        "eventHash": "63d030525a4c875a0c13e56b541b0e574f6f7d6c9a19c66448c72e0107d7a5f0",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "crystal",
+          10,
+          "idol",
+          10
+        ],
+        "seed": 261212,
+        "snapshotHash": "6279faa6158248d40e54cb071462c063d7b069ecaf1fe65bb3f074373c9de3e8",
+        "eventHash": "7f2beb5b637da08fc4af8a1b593d2ea0d869e97c697cfe674ef38e709bae9610",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "mace",
+          15,
+          "blade",
+          15
+        ],
+        "seed": 261213,
+        "snapshotHash": "c07d49aa7e820752bf95cbc3f3683178d26dcf29b31fbe95d24711899be5e601",
+        "eventHash": "e4e48829b1f4848ccbfc72f943f20c308dcb6d768ea5cc46c443c6ebaaaba9a8",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "mace",
+          20,
+          "blade",
+          20
+        ],
+        "seed": 261214,
+        "snapshotHash": "f3e7f29d8abfcaa13b092daac6be62269d992d53a1ca850fbaf1e794c91fbe5e",
+        "eventHash": "2dbaa0bdb8388acace4c74060d3f0a4ddd0c1e9d5d69d19c8c0ffe85129cf881",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "beam",
+          15,
+          "tide",
+          15
+        ],
+        "seed": 261215,
+        "snapshotHash": "606c0e7a322c2a2a199851160daff05c04748b97053e51e12c852a1ba2c0539b",
+        "eventHash": "3f4c78701e90c90258344c33c8e574fccd13d537791d008aa3c0d86517bfdab2",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "cannon",
+          4,
+          "blade",
+          20
+        ],
+        "seed": 261216,
+        "snapshotHash": "7bb42c4e0d57e8bfcfa1c97c1f895923cfff94907dc9972d3527054e1d1536be",
+        "eventHash": "c0a8acaccf740a03f7b1400aaf8114ed319cdf32af5e8bcaceb8a9213e54e745",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "thread_puppet",
+          20,
+          "titan",
+          20
+        ],
+        "seed": 261217,
+        "snapshotHash": "e408715db969d19063daa52221c9dd2afcc49fc9323bfc81a2071f407afeed70",
+        "eventHash": "719692988d917c659154b0176ea96b425434c02dbfea9cf46f27e63888e00195",
+        "finisherWarnings": 0,
+        "finisherResolves": 0,
+        "identical": true
+      },
+      {
+        "definition": [
+          "thread_puppet",
+          20,
+          "titan",
+          20
+        ],
+        "seed": 261219,
+        "snapshotHash": "fe44a014afd82523338b4aa91a827a448ba58bdcd0a0991e9f8494f4b9b490a9",
+        "eventHash": "a3018dfcb9b7aeb2aef321f5394644393c3f473a075a7ab1f4019b8226b90761",
+        "finisherWarnings": 1,
+        "finisherResolves": 0,
+        "identical": true
+      }
+    ]
+  }
+}

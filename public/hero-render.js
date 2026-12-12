@@ -1,5 +1,7 @@
 // Canvas representation of authoritative HERO objects. All attack outlines
 // use the snapshot's radius/segment; decorative marks never create geometry.
+import {drawCueBall} from './visual-parts.js';
+
 const TAU=Math.PI*2,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const HERO_INSIGNIA=Object.freeze({
 fuse_bomber:'M-.28-.1 A.29.29 0 1 0 .28-.1 L.13-.27 H-.13 Z M0-.27 Q.3-.45.35-.23 M.31-.41 L.38-.48',
@@ -85,6 +87,9 @@ export function drawHeroObject(c,o,b,tick=0){
     else if(kind==='powder'){for(let i=0;i<7;i++){const a=i*2.4,d=r*(.25+(i%3)*.19);circle(c,o.x+Math.cos(a)*d,o.y+Math.sin(a)*d,Math.min(1.4,r*.05),'#b69460');}}
     else{c.beginPath();c.arc(o.x,o.y,r*.86,angle-.9,angle+.9);c.strokeStyle='#aabacb';c.lineWidth=2;c.stroke();}
     c.restore();return true;
+  }
+  if(kind==='cue'&&drawCueBall(c,o,b)){
+    partHealth(c,o);c.restore();return true;
   }
   c.translate(o.x,o.y);c.rotate(angle);
   switch(kind){

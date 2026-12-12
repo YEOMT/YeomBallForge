@@ -1,0 +1,892 @@
+{
+  "browser": "134.0.6998.35",
+  "seed": 2721,
+  "ticks": [
+    96,
+    384
+  ],
+  "cadenceTicks": 6,
+  "hash": "30bb1181130a85ddfc71787cb1385bdace8ee1e21147ed7e15e8c507b1c23f36",
+  "before": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "normal",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 290,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.4,
+      "over50ms": 0,
+      "transferBytes": 545075,
+      "assetBytes": 300868,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1861520,
+        "nodes": 53,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2463696,
+        "nodes": 58,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2478624,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2479628,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2479628,
+          "nodes": 58,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "low",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 290,
+      "fps": 60.002,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.3,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 14,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1850860,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2448856,
+        "nodes": 61,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2463636,
+          "nodes": 61,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2464724,
+          "nodes": 61,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2464724,
+          "nodes": 61,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 14,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "reduced",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 284,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.7,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 0,
+      "maxTrails": 0,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1849260,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2409816,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2424424,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2424448,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2424448,
+          "nodes": 47,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "normal",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 290,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.3,
+      "over50ms": 0,
+      "transferBytes": 545075,
+      "assetBytes": 300868,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1861312,
+        "nodes": 53,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2464052,
+        "nodes": 58,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2478892,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2479896,
+          "nodes": 58,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2479896,
+          "nodes": 58,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "low",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 290,
+      "fps": 60.004,
+      "rafP95Ms": 16.8,
+      "drawCpuP95Ms": 2.8,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 90,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 9,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1850464,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2450504,
+        "nodes": 56,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2465180,
+          "nodes": 56,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2466184,
+          "nodes": 56,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2466184,
+          "nodes": 56,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 9,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "reduced",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 284,
+      "fps": 60.002,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.9,
+      "over50ms": 0,
+      "transferBytes": 244198,
+      "assetBytes": 1791,
+      "maxEffects": 9,
+      "maxHold": 0,
+      "maxTrails": 0,
+      "stopped": true,
+      "cache": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      },
+      "warm": {
+        "usedSize": 1848984,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "postMatch": {
+        "usedSize": 2409652,
+        "nodes": 47,
+        "jsEventListeners": 4
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2424156,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 20,
+          "usedSize": 2424180,
+          "nodes": 47,
+          "jsEventListeners": 4
+        },
+        {
+          "views": 30,
+          "usedSize": 2424180,
+          "nodes": 47,
+          "jsEventListeners": 4
+        }
+      ],
+      "cacheAfter": {
+        "portraits": 2,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    }
+  ],
+  "after": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "normal",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 290,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 3.1,
+      "over50ms": 0,
+      "transferBytes": 970386,
+      "assetBytes": 696663,
+      "maxEffects": 9,
+      "maxHold": 47.37484726374626,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 910.3,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "warm": {
+        "usedSize": 1921148,
+        "nodes": 57,
+        "jsEventListeners": 1
+      },
+      "postMatch": {
+        "usedSize": 2587380,
+        "nodes": 66,
+        "jsEventListeners": 1
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2603776,
+          "nodes": 66,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 20,
+          "usedSize": 2604804,
+          "nodes": 66,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 30,
+          "usedSize": 2604804,
+          "nodes": 66,
+          "jsEventListeners": 1
+        }
+      ],
+      "cacheAfter": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 910.3,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "low",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 287,
+      "fps": 60.002,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 4,
+      "over50ms": 0,
+      "transferBytes": 669509,
+      "assetBytes": 397586,
+      "maxEffects": 9,
+      "maxHold": 25,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 864.9,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "warm": {
+        "usedSize": 1910572,
+        "nodes": 51,
+        "jsEventListeners": 1
+      },
+      "postMatch": {
+        "usedSize": 2573132,
+        "nodes": 65,
+        "jsEventListeners": 1
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2589572,
+          "nodes": 65,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 20,
+          "usedSize": 2590600,
+          "nodes": 65,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 30,
+          "usedSize": 2590600,
+          "nodes": 65,
+          "jsEventListeners": 1
+        }
+      ],
+      "cacheAfter": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 864.9,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "reduced",
+      "canvasSize": [
+        1280,
+        720
+      ],
+      "samples": 284,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.7,
+      "over50ms": 0,
+      "transferBytes": 669509,
+      "assetBytes": 397586,
+      "maxEffects": 9,
+      "maxHold": 0,
+      "maxTrails": 0,
+      "stopped": true,
+      "cache": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 885.7,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "warm": {
+        "usedSize": 1908308,
+        "nodes": 51,
+        "jsEventListeners": 1
+      },
+      "postMatch": {
+        "usedSize": 2517540,
+        "nodes": 53,
+        "jsEventListeners": 1
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2533808,
+          "nodes": 53,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 20,
+          "usedSize": 2533808,
+          "nodes": 53,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 30,
+          "usedSize": 2533808,
+          "nodes": 53,
+          "jsEventListeners": 1
+        }
+      ],
+      "cacheAfter": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 885.7,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "normal",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 290,
+      "fps": 60.003,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.6,
+      "over50ms": 0,
+      "transferBytes": 970386,
+      "assetBytes": 696663,
+      "maxEffects": 9,
+      "maxHold": 47.37484726374626,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 845.2,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "warm": {
+        "usedSize": 1921128,
+        "nodes": 57,
+        "jsEventListeners": 1
+      },
+      "postMatch": {
+        "usedSize": 2587180,
+        "nodes": 66,
+        "jsEventListeners": 1
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2603576,
+          "nodes": 66,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 20,
+          "usedSize": 2604556,
+          "nodes": 66,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 30,
+          "usedSize": 2604556,
+          "nodes": 66,
+          "jsEventListeners": 1
+        }
+      ],
+      "cacheAfter": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 845.2,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "low",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 288,
+      "fps": 60.001,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.9,
+      "over50ms": 0,
+      "transferBytes": 669509,
+      "assetBytes": 397586,
+      "maxEffects": 9,
+      "maxHold": 25,
+      "maxTrails": 4,
+      "stopped": true,
+      "cache": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 751.9,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "warm": {
+        "usedSize": 1910552,
+        "nodes": 51,
+        "jsEventListeners": 1
+      },
+      "postMatch": {
+        "usedSize": 2572440,
+        "nodes": 62,
+        "jsEventListeners": 1
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2588880,
+          "nodes": 62,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 20,
+          "usedSize": 2589860,
+          "nodes": 62,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 30,
+          "usedSize": 2589860,
+          "nodes": 62,
+          "jsEventListeners": 1
+        }
+      ],
+      "cacheAfter": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 751.9,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "reduced",
+      "canvasSize": [
+        390,
+        490
+      ],
+      "samples": 284,
+      "fps": 60.002,
+      "rafP95Ms": 16.7,
+      "drawCpuP95Ms": 2.3,
+      "over50ms": 0,
+      "transferBytes": 669509,
+      "assetBytes": 397586,
+      "maxEffects": 9,
+      "maxHold": 0,
+      "maxTrails": 0,
+      "stopped": true,
+      "cache": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 745.8,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      },
+      "warm": {
+        "usedSize": 1908288,
+        "nodes": 51,
+        "jsEventListeners": 1
+      },
+      "postMatch": {
+        "usedSize": 2518164,
+        "nodes": 53,
+        "jsEventListeners": 1
+      },
+      "repeated": [
+        {
+          "views": 10,
+          "usedSize": 2534432,
+          "nodes": 53,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 20,
+          "usedSize": 2534432,
+          "nodes": 53,
+          "jsEventListeners": 1
+        },
+        {
+          "views": 30,
+          "usedSize": 2534432,
+          "nodes": 53,
+          "jsEventListeners": 1
+        }
+      ],
+      "cacheAfter": {
+        "loaded": 8,
+        "failed": 0,
+        "decodedBytes": 1752864,
+        "decodeMs": 745.8,
+        "requests": 8,
+        "cacheSize": 8,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 2
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "normal",
+      "rafP95ChangePct": 0,
+      "retainedHeapChangePct": 5.05,
+      "reviewRequired": false
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "low",
+      "rafP95ChangePct": 0,
+      "retainedHeapChangePct": 5.11,
+      "reviewRequired": false
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "quality": "reduced",
+      "rafP95ChangePct": 0,
+      "retainedHeapChangePct": 4.51,
+      "reviewRequired": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "normal",
+      "rafP95ChangePct": 0,
+      "retainedHeapChangePct": 5.03,
+      "reviewRequired": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "low",
+      "rafP95ChangePct": -0.6,
+      "retainedHeapChangePct": 5.01,
+      "reviewRequired": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "quality": "reduced",
+      "rafP95ChangePct": 0,
+      "retainedHeapChangePct": 4.55,
+      "reviewRequired": false
+    }
+  ]
+}

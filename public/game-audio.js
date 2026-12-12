@@ -133,6 +133,11 @@ export function soundCategory(e){
   if(e.type==='shot')return e.summon?'summon-shot':(shots[e.kind]||'flight');
   const base=impactCategory(e);
   if(base==='dot'||e.type==='ko'||e.type==='wall')return base;
+  if(e.type==='hit'){
+    if(e.kind==='hero-cue')return 'ricochet';
+    if(e.kind==='scrap_mech')return 'part';
+    if(e.kind==='echo'&&e.sourceClassId==='hourglass')return 'time';
+  }
   if(e.type==='hit'&&(e.kind==='familiar'||e.reasonTags?.includes('summon')))return 'summon-hit';
   if(e.kind==='beam')return e.type==='skill'?'beam-fire':'beam';
   if(e.kind==='portal'||e.kind==='portalstrike'||e.kind==='portal-warning')return 'teleport';
@@ -189,7 +194,7 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
   const interval=e.type==='shot'?(quietIntervals[material]||110):(quietIntervals[material]||65);
   if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<interval)return;
-  const priority=Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
+  const priority=e.type==='finish-cue'?6:Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
   while(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){
     const victim=[...voices].filter(v=>v.priority<priority).sort((a,b)=>a.priority-b.priority)[0];
     if(!victim){dropped++;return;}for(const node of victim.nodes)node.stop();voices.delete(victim);

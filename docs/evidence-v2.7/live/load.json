@@ -1,0 +1,212 @@
+[
+  {
+    "name": "load",
+    "status": "PASS",
+    "contentVersion": "2.5.0",
+    "scope": "One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.",
+    "environment": {
+      "node": "v24.24.0",
+      "os": "win32 10.0.26300 x64",
+      "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+      "logicalCpus": 16,
+      "totalMemoryGiB": 15.57
+    },
+    "preparation": "Teacher-confirmed QUIZ/FORGE, all-peer phase barriers, then paused assigned-duel fixture/resume. Not a 90-second preparation timing test.",
+    "metrics": {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 30290.27,
+      "requestedWindowMs": 30000,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "count": 6409,
+        "p50": 0,
+        "p95": 3.46,
+        "max": 113.75
+      },
+      "ackMs": {
+        "count": 2513,
+        "p50": 100.66,
+        "p95": 219.42,
+        "max": 559.4
+      },
+      "nonemptyTickBatchMs": {
+        "count": 1463,
+        "p50": 2.3,
+        "p95": 5.84,
+        "max": 113.75
+      },
+      "simulationWork": {
+        "calls": 6409,
+        "zeroArenaStepCalls": 4946,
+        "nonemptyCalls": 1463,
+        "arenaSteps": 23810,
+        "roomSteps": 1817,
+        "sharedProcessCpuMicrosecondsPerArenaTick": 1145.86,
+        "scope": "CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time."
+      },
+      "eventLoopMs": {
+        "p95": 29.7,
+        "max": 260.31
+      },
+      "frameGapMs": {
+        "count": 9510,
+        "p95": 257.7,
+        "max": 565.04
+      },
+      "cpuOneCorePercent": 90.07,
+      "heapStartMiB": 19.79,
+      "heapPeakMiB": 82.22,
+      "rssPeakMiB": 258.65,
+      "maxPacketBytes": 31205,
+      "totalFrames": 9549,
+      "totalStates": 5915,
+      "studentBytes": 139388752,
+      "teacherBytes": 4322514,
+      "privacyErrors": 0,
+      "simulatedDuelTicks": 23810,
+      "simulatedDuelSeconds": 396.83,
+      "completedDuringWindow": 10,
+      "activeDuelMs": 398279.89,
+      "averageActiveDuels": 13.15,
+      "measurementScope": "Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.",
+      "replay": {
+        "records": 15,
+        "compressedBytes": 4834382,
+        "frames": 318,
+        "events": 147,
+        "roundTrip": true,
+        "hashVerified": true
+      },
+      "retiredModesRejected": true
+    },
+    "settlements": {
+      "total": 15,
+      "draws": 0,
+      "void": 0,
+      "events": 2825,
+      "missing": 0,
+      "duplicate": 0,
+      "outOfOrder": 0,
+      "tailMismatch": 0,
+      "errors": []
+    },
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "apps",
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 53,
+      "sha256": "b109385e12c0fd66bc62e7cf76efe16fc7ad1d21b8d6475fa823f30ebfcbfcc9"
+    },
+    "sourceStable": true
+  },
+  {
+    "name": "alone",
+    "status": "PASS",
+    "contentVersion": "2.5.0",
+    "scope": "One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.",
+    "environment": {
+      "node": "v24.24.0",
+      "os": "win32 10.0.26300 x64",
+      "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+      "logicalCpus": 16,
+      "totalMemoryGiB": 15.57
+    },
+    "preparation": "Teacher-confirmed QUIZ/FORGE, all-peer phase barriers, then paused assigned-duel fixture/resume. Not a 90-second preparation timing test.",
+    "metrics": {
+      "mode": "ranking",
+      "clients": 31,
+      "normalClockMs": 30226.76,
+      "requestedWindowMs": 30000,
+      "maxSimultaneous": 15,
+      "serverTickBatchMs": {
+        "count": 6306,
+        "p50": 0,
+        "p95": 3.53,
+        "max": 120.02
+      },
+      "ackMs": {
+        "count": 2451,
+        "p50": 125.35,
+        "p95": 253.59,
+        "max": 395.92
+      },
+      "nonemptyTickBatchMs": {
+        "count": 1489,
+        "p50": 2.22,
+        "p95": 6.16,
+        "max": 120.02
+      },
+      "simulationWork": {
+        "calls": 6306,
+        "zeroArenaStepCalls": 4817,
+        "nonemptyCalls": 1489,
+        "arenaSteps": 23763,
+        "roomSteps": 1813,
+        "sharedProcessCpuMicrosecondsPerArenaTick": 1178.3,
+        "scope": "CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time."
+      },
+      "eventLoopMs": {
+        "p95": 31.59,
+        "max": 174.19
+      },
+      "frameGapMs": {
+        "count": 9660,
+        "p95": 275.64,
+        "max": 472.48
+      },
+      "cpuOneCorePercent": 92.63,
+      "heapStartMiB": 20.79,
+      "heapPeakMiB": 86.43,
+      "rssPeakMiB": 269.57,
+      "maxPacketBytes": 31898,
+      "totalFrames": 9720,
+      "totalStates": 5677,
+      "studentBytes": 136424503,
+      "teacherBytes": 4218472,
+      "privacyErrors": 0,
+      "simulatedDuelTicks": 23763,
+      "simulatedDuelSeconds": 396.05,
+      "completedDuringWindow": 10,
+      "activeDuelMs": 397272.27,
+      "averageActiveDuels": 13.14,
+      "measurementScope": "Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.",
+      "replay": {
+        "records": 15,
+        "compressedBytes": 4850625,
+        "frames": 318,
+        "events": 147,
+        "roundTrip": true,
+        "hashVerified": true
+      },
+      "retiredModesRejected": true
+    },
+    "settlements": {
+      "total": 15,
+      "draws": 0,
+      "void": 0,
+      "events": 2825,
+      "missing": 0,
+      "duplicate": 0,
+      "outOfOrder": 0,
+      "tailMismatch": 0,
+      "errors": []
+    },
+    "source": {
+      "algorithm": "SHA-256 of sorted runtime paths and bytes",
+      "scope": [
+        "apps",
+        "packages",
+        "package.json",
+        "package-lock.json"
+      ],
+      "files": 53,
+      "sha256": "b109385e12c0fd66bc62e7cf76efe16fc7ad1d21b8d6475fa823f30ebfcbfcc9"
+    },
+    "sourceStable": true
+  }
+]

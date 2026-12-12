@@ -1,0 +1,168 @@
+{
+  "source": {
+    "algorithm": "SHA-256 of sorted runtime paths and bytes",
+    "scope": [
+      "apps",
+      "packages",
+      "public",
+      "package.json",
+      "package-lock.json"
+    ],
+    "files": 264,
+    "sha256": "4883377068115da047aaa2bc729f795c597e0128376ff034a2035cc01e6611a5"
+  },
+  "browser": "134.0.6998.35",
+  "fromMs": 1500,
+  "toMs": 4500,
+  "intervalMs": 100,
+  "samples": [
+    {
+      "label": "normal · mace",
+      "seed": 2721,
+      "tick": 204,
+      "art": {
+        "ball_mace_core.png": 1,
+        "ball_seed_core.png": 1,
+        "ball_seed_part_bud.png": 2,
+        "ball_mace_part_head.png": 1,
+        "ball_mace_part_chain.png": 4
+      },
+      "hp": [
+        "290 / 324",
+        "248 / 308"
+      ]
+    },
+    {
+      "label": "normal · KO",
+      "seed": 2721,
+      "tick": 999,
+      "art": {
+        "ball_mace_part_head.png": 1,
+        "ball_mace_core.png": 11,
+        "ball_seed_core.png": 1
+      },
+      "shatter": true,
+      "titles": [],
+      "hp": [
+        "0 / 324",
+        "33 / 308"
+      ]
+    },
+    {
+      "label": "normal · 승리 4500ms",
+      "seed": 2721,
+      "tick": 999,
+      "art": {
+        "ball_seed_core.png": 1
+      },
+      "shatter": true,
+      "titles": [
+        "유진 승리"
+      ],
+      "hp": [
+        "0 / 324",
+        "33 / 308"
+      ],
+      "holdSamples": 31
+    },
+    {
+      "label": "low · mace",
+      "seed": 2721,
+      "tick": 204,
+      "art": {
+        "ball_mace_core.png": 1,
+        "ball_seed_core.png": 1,
+        "ball_seed_part_bud.png": 2,
+        "ball_mace_part_head.png": 1,
+        "ball_mace_part_chain.png": 4
+      },
+      "hp": [
+        "290 / 324",
+        "248 / 308"
+      ]
+    },
+    {
+      "label": "low · KO",
+      "seed": 2721,
+      "tick": 999,
+      "art": {
+        "ball_mace_part_head.png": 1,
+        "ball_mace_core.png": 6,
+        "ball_seed_core.png": 1
+      },
+      "shatter": true,
+      "titles": [],
+      "hp": [
+        "0 / 324",
+        "33 / 308"
+      ]
+    },
+    {
+      "label": "low · 승리 4500ms",
+      "seed": 2721,
+      "tick": 999,
+      "art": {
+        "ball_seed_core.png": 1
+      },
+      "shatter": true,
+      "titles": [
+        "유진 승리"
+      ],
+      "hp": [
+        "0 / 324",
+        "33 / 308"
+      ],
+      "holdSamples": 31
+    },
+    {
+      "label": "reduced · mace",
+      "seed": 2721,
+      "tick": 204,
+      "art": {
+        "ball_mace_core.png": 1,
+        "ball_seed_core.png": 1,
+        "ball_seed_part_bud.png": 2,
+        "ball_mace_part_head.png": 1,
+        "ball_mace_part_chain.png": 4
+      },
+      "hp": [
+        "290 / 324",
+        "248 / 308"
+      ]
+    },
+    {
+      "label": "reduced · KO",
+      "seed": 2721,
+      "tick": 999,
+      "art": {
+        "ball_mace_core.png": 1,
+        "ball_mace_part_head.png": 1,
+        "ball_mace_part_chain.png": 4,
+        "ball_seed_core.png": 1
+      },
+      "shatter": true,
+      "titles": [],
+      "hp": [
+        "0 / 324",
+        "33 / 308"
+      ]
+    },
+    {
+      "label": "reduced · 승리 4500ms",
+      "seed": 2721,
+      "tick": 999,
+      "art": {
+        "ball_seed_core.png": 1
+      },
+      "shatter": true,
+      "titles": [
+        "유진 승리"
+      ],
+      "hp": [
+        "0 / 324",
+        "33 / 308"
+      ],
+      "holdSamples": 31
+    }
+  ]
+}
