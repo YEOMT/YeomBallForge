@@ -29,7 +29,7 @@ if(!process.exitCode){
   console.log(report.status,report.sourceStable,metrics.maxSimultaneous,metrics.signature,settlements,comparisons);
   if(!smoke){
     assert.equal(data.sourceStable,true);
-    await mkdir('docs/evidence-v3',{recursive:true});
-    await writeFile('docs/evidence-v3/load'+suffix+'.json',JSON.stringify(report,null,2)+'\n');
+    await mkdir('docs/evidence-v3.1',{recursive:true});
+    await writeFile('docs/evidence-v3.1/load'+suffix+'.json',JSON.stringify(report,null,2)+'\n');
   }
 }

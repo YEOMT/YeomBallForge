@@ -104,8 +104,8 @@ for(const id of Object.keys(result.finishers)){
 result.missingDomains=Object.entries(result.domains).filter(([,v])=>!v.kinds.length||!v.end||!v.start||!v.warning);
 result.missingFinishers=Object.entries(result.finishers).filter(([,v])=>!v.kinds.length||!v.damage||!(v.warning<=90));
 console.log('matches',result.pairs.length,'ticks',result.everyTick,'peak',result.peakSnapshot,'missing',result.missingDomains,result.missingFinishers);
-await mkdir('docs/evidence-v3',{recursive:true});
-await writeFile('docs/evidence-v3/determinism.json',JSON.stringify(result,null,2)+'\n');
+await mkdir('docs/evidence-v3.1',{recursive:true});
+await writeFile('docs/evidence-v3.1/determinism.json',JSON.stringify(result,null,2)+'\n');
 assert.deepEqual(result.missingDomains,[]);
 assert.deepEqual(result.missingFinishers,[]);
 assert.equal(Object.keys(result.domains).length,30);

@@ -16,6 +16,12 @@
 .sig-heading,.sig-current,.sig-actions,.sig-attempt{display:flex;align-items:center;gap:10px}
 .sig-heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .sig-heading span,.sig-kicker{color:var(--lime);font-size:14px;font-weight:800}
+.sig-pane .sig-combination{margin:-4px 0 12px;color:#c4d7dd;font-size:13px;word-break:keep-all;line-height:1.5}
+.sig-combination b{display:inline-block;color:#baff8b;letter-spacing:.3px;margin-right:10px}
+.sig-options:not(.sig-classes) .sig-card{border-block-start:2px solid var(--accent)}
+.sig-options:not(.sig-classes) .sig-card[aria-pressed=true]{border-color:var(--lime)}
+.sig-options:not(.sig-classes) .sig-card strong{color:var(--accent)}
+.sig-options:not(.sig-classes) .sig-card[aria-pressed=true] strong{color:var(--lime)}
 .sig-options{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px}
 .sig-classes{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}
 .sig-card{font-family:inherit;text-align:center;border:1px solid #3c4a50;position:relative;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;min-height:168px;min-width:0;width:100%;padding:15px 11px;border-radius:13px;background:radial-gradient(ellipse at center top,color-mix(in srgb,var(--accent) 16%,transparent),transparent 76%),#1c252a;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;cursor:pointer}

@@ -17,11 +17,11 @@ function collector(id){
     arena.objects.push(item);
     return item;
   }
-  function run(tick,level,direction='b'){
+  function run(tick,level,direction='b',event={}){
     arena.tick=tick;
     const pick=signaturePick(id,level,direction);
     const ctx=makeContext(arena,owner,enemy,{emit(){}}).select(pick);
-    return runAugment(ctx,pick,{kind:'tick',tick});
+    return runAugment(ctx,pick,{kind:'tick',tick,...event});
   }
   return {arena,owner,object,run};
 }
@@ -92,6 +92,113 @@ test('ordinary contacts cannot trigger a false wall slam or a hidden domain effe
   assert.equal(runAugment(ctx,signaturePick('mace',18,'a'),{kind:'domain'}),false);
   assert.equal(runAugment(ctx,signaturePick('seed',3,'a'),{kind:'wall'}),false);
   assert.equal(runAugment(ctx,signaturePick('mace',20,'c'),{kind:'tick'}),false);
+});
+
+test('only two recent opposite wall slams unlock the heavy follow-up',()=>{
+  for(const [side,tick,heavy] of [[211,132,true],[17,132,false],[211,289,false]]){
+    const {arena,run}=collector('mace');
+    const rival=arena.balls[1];
+    Object.assign(rival,{x:16,y:119});
+    assert.equal(run(99,15,'a',{kind:'slam'}),false);
+    rival.x=side;
+    assert.equal(run(tick,15,'a',{kind:'slam'}),false);
+    rival.x=146;
+    assert.equal(run(tick+8,15,'a'),true);
+    const [swing]=arena.sig.objects.filter(o=>o.kind==='uppercut');
+    assert.equal(swing.damage,heavy?12:7);
+    assert.equal(arena.sig.objects.filter(o=>o.kind==='rubble').length,heavy?3:0);
+  }
+});
+
+test('an orbit is insufficient without the second head and primary hit in the same window',()=>{
+  const {arena,owner,object,run}=collector('mace');
+  const secondary=object('submace',78);
+  const rival=arena.balls[1];
+  Object.assign(rival,{x:148,y:119});
+  assert.equal(run(30,15,'b',{kind:'hit',attack:'mace'}),false);
+  assert.equal(run(31,15),false);
+  secondary.x=rival.x;
+  assert.equal(run(75,15),false);
+  assert.equal(run(76,15,'b',{kind:'hit',attack:'mace'}),false);
+  assert.equal(run(77,15),true);
+  assert.equal(arena.sig.objects.filter(o=>o.owner===owner&&o.kind==='maelstrom').length,1);
+});
+
+test('a wall runner must actually reach the boundary before it can split or ignite',()=>{
+  for(const [id,shape,count] of [['prism','split',2],['crimson','wallfire',1]]){
+    const {arena,owner,run}=collector(id);
+    assert.equal(run(90,9,'a'),false);
+    const flight=owner.sig.state.augments.flight;
+    assert.ok(flight&&flight.kind==='wall-runner'&&!flight.damage);
+    assert.equal(run(91,9,'a'),false);
+    assert.equal(arena.sig.objects.some(o=>o.kind===shape),false);
+    Object.assign(flight,{lastWallTick:91,wallX:0,wallY:119});
+    assert.equal(run(92,9,'a'),true);
+    const strikes=arena.sig.objects.filter(o=>o.kind===shape);
+    assert.equal(strikes.length,count);
+    assert.ok(strikes.every(o=>o.damage>0&&o.x===2&&o.y===119&&o.root===strikes[0].root));
+  }
+});
+
+test('the thorn finish needs contacts with different lines within one second',()=>{
+  const {arena,object,run}=collector('seed');
+  const first=object('bramble',99),second=object('bramble',114);
+  first.field=second.field=true;
+  Object.assign(first,{contactTick:85,contactX:85,contactY:86});
+  assert.equal(run(86,15,'a'),false);
+  first.contactTick=91;
+  assert.equal(run(92,15,'a'),false);
+  Object.assign(second,{contactTick:152,contactX:86,contactY:87});
+  assert.equal(run(153,15,'a'),false);
+  assert.equal(arena.sig.objects.filter(o=>o.kind==='vine-bud').length,0);
+  first.contactTick=154;
+  assert.equal(run(155,15,'a'),true);
+  const [thorn]=arena.sig.objects.filter(o=>o.kind==='thorn-rise');
+  assert.equal(thorn.x,85);assert.equal(thorn.y,86);
+});
+
+test('a temporary carrier cannot score a second white ball contact by itself',()=>{
+  const {arena,object,run}=collector('cue_master');
+  object('hero-cue',88,101);
+  const aux=object('cue',115,99);
+  aux.contactTick=78;
+  assert.equal(run(79,15,'b'),false);
+  assert.equal(run(80,15,'b',{kind:'hit',attack:'body'}),false);
+  assert.equal(run(81,15,'b'),false);
+  assert.equal(run(82,15,'b',{kind:'hit',attack:'hero-cue'}),false);
+  assert.equal(run(83,15,'b'),true);
+  assert.equal(arena.sig.objects.filter(o=>o.kind==='break').length,1);
+});
+
+test('guard breaks and blocked hits are distinct from generic damage',()=>{
+  const {owner,run}=collector('frost');
+  assert.equal(run(90,9,'c'),false);
+  assert.equal(run(91,9,'c',{kind:'hurt',damage:10}),false);
+  assert.equal(run(92,9,'c'),false);
+  owner.sig.lastGuardBreak={tick:92};
+  assert.equal(run(93,9,'c'),true);
+  for(const [lv,dir] of [[9,'a'],[15,'a'],[9,'c']]){
+    const crystal=collector('crystal');
+    assert.equal(crystal.run(91,lv,dir,{kind:'hurt',attack:'body'}),false);
+    assert.equal(crystal.run(92,lv,dir,{kind:'hurt',attack:'block'}),true);
+  }
+});
+
+test('a prismatic flash needs three recent strikes and a satellite must touch before it ejects',()=>{
+  const {owner,run}=collector('prism');
+  assert.equal(run(90,15,'a'),false);
+  const beams=owner.sig.state.augments.spectrum;
+  assert.equal(beams.length,3);
+  beams[0].contactTick=95;beams[1].contactTick=97;
+  assert.equal(run(99,15,'a'),false);
+  beams[2].contactTick=100;
+  assert.equal(run(101,15,'a'),true);
+  const g=collector('gravity'),satellite=g.object('star',91);
+  assert.equal(g.run(90,9,'c'),false);
+  Object.assign(satellite,{contactTick:90,contactX:90,contactY:111});
+  assert.equal(g.run(91,9,'c'),true);
+  assert.equal(satellite.retired,true);
+  assert.ok(g.owner.sig.state.augments.ejected);
 });
 
 test('pilot builds cross directions, attach effects to equipped picks, and bound primitive memory',()=>{

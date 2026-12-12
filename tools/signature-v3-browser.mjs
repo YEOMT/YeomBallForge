@@ -7,9 +7,13 @@ import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
 import {SIGNATURE_CLASSES,AUGMENT_LEVELS} from '../packages/content/signature-v3.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
+import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {TestPeer} from './ws-client.js';
+import {SIGNATURE_HANDSHAKE} from '../packages/protocol/index.js';
+import {signatureStyle} from '../public/signature-feedback.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3/classroom';
+const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3.1/classroom';
 await mkdir(out,{recursive:true});
 const app=createGameServer({password:'local-only-ui-fixture',production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
@@ -30,7 +34,9 @@ async function until(test,label,timeout=9000){
 async function page(path=''){
   const p=await browser.newPage({viewport:{width:1280,height:720},hasTouch:true});
   p.setDefaultTimeout(9500);
-  p.on('pageerror',e=>report.errors.push(e.message));
+  p.on('pageerror',e=>{
+    report.errors.push(e.message);console.error('Browser error',e.stack||e.message);
+  });
   p.on('response',response=>{if(response.status()>=400)report.errors.push([response.status(),new URL(response.url()).pathname]);});
   p.on('websocket',ws=>ws.on('framereceived',({payload})=>{
     if(typeof payload!=='string')return;
@@ -51,7 +57,7 @@ async function snap(p,name){
   await p.screenshot({path:out+'/'+name+'.png',animations:'disabled'});
   report.scenes.push(name);
 }
-async function capture(p,mode,count){
+async function capture(p,mode,count,scene=mode){
   const panel=p.locator('[data-decision="'+mode+'"]');
   await panel.waitFor();
   assert.equal(await panel.locator('.sig-card').count(),count);
@@ -66,16 +72,18 @@ async function capture(p,mode,count){
         columns:rects.filter(b=>b.top===rects[0]?.top).length,
         overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth,el.scrollWidth-el.clientWidth),
         clipped:rects.filter(b=>b.left<bounds.left-1||b.right>bounds.right+1).length,
+        overlap:rects.filter(b=>b.bottom>el.querySelector('.sig-actions').getBoundingClientRect().top+1).length,
         minTarget:Math.min(...buttons.flatMap(b=>[b.offsetWidth,b.offsetHeight])),
         failed:cards.filter(c=>c.querySelector('img').complete&&!c.querySelector('img').naturalWidth).length
       };
     });
-    report.geometry.push({mode,width,height,...geometry});
+    report.geometry.push({mode:scene,width,height,...geometry});
+    assert.equal(geometry.overlap,0);
     assert.equal(geometry.overflow,0);assert.equal(geometry.clipped,0);assert.equal(geometry.failed,0);
     assert.ok(geometry.minTarget>=44);
     if(width>=1280&&count===12)assert.equal(geometry.columns,4);
     if(width===1280||width===390){
-      const name=mode+'-'+width;
+      const name=scene+'-'+width;
       await panel.screenshot({path:out+'/'+name+'.png',animations:'disabled'});
       report.scenes.push(name);
     }
@@ -85,6 +93,95 @@ async function advance(host){
   await act(host,'advance').click();
   await host.locator('dialog[open] [value=ok]').click();
 }
+// Isolate instrumentation from the classroom tab. Replay real snapshots in
+// bursts to stress voice limits, then force hidden and return before closing.
+async function testLifecycle(){
+  const p=await page('/health');
+  const players=['seed','mace'].map((job,i)=>({...signaturePreset(job,19,i?'c':'b',i?'a':'b'),id:String(i),name:i?'새봄':'우주'}));
+  const arena=createArena(players,{id:'audio',seed:32108,outcomePolicy:'ranking'});
+  const frames=[arenaSnapshot(arena)];
+  let batch=[];
+  while(!arena.done&&arena.tick<276){
+    stepArena(arena);
+    batch.push(...arena.tickEvents);
+    if(arena.tick%6===0){
+      frames.push({...arenaSnapshot(arena),events:batch});batch=[];
+    }
+  }
+  assert.ok(frames.some(f=>f.events?.some(e=>e.abilityId&&e.type==='hit'&&e.damage>0)));
+  await p.evaluate(async()=>{
+    document.body.innerHTML='<button>소리 켜기</button>';
+    const [{ArenaView},audio]=await Promise.all([import('/arena.js'),import('/game-audio.js')]);
+    window.qa={ArenaView,audio};
+    document.querySelector('button').addEventListener('click',audio.unlockAudio,{once:true});
+  });
+  await p.locator('button').click();
+  await p.waitForTimeout(150);
+  report.lifecycle=await p.evaluate(frames=>{
+    const {ArenaView,audio}=window.qa;
+    const assert=(check,msg)=>{if(!check)throw Error(msg);};
+    const callbacks=new Set(),observers=new Set(),intervals=new Set(),timeouts=new Set(),rafs=new Set();
+    const {ResizeObserver:RO,setTimeout:after,clearTimeout:cancelAfter,setInterval:every,
+      clearInterval:clear,requestAnimationFrame:request,cancelAnimationFrame:cancel}=window;
+    const {addEventListener:add,removeEventListener:remove}=EventTarget.prototype;
+    const watched=(target,event)=>target===document&&event==='visibilitychange'||
+      target instanceof HTMLCanvasElement&&['keydown','pointerdown'].includes(event);
+    EventTarget.prototype.addEventListener=function(event,cb,...args){
+      if(watched(this,event))callbacks.add(cb);
+      return add.call(this,event,cb,...args);
+    };
+    EventTarget.prototype.removeEventListener=function(event,cb,...args){
+      if(watched(this,event))callbacks.delete(cb);
+      return remove.call(this,event,cb,...args);
+    };
+    window.ResizeObserver=class extends RO{
+      observe(...args){observers.add(this);return super.observe(...args);}
+      disconnect(){observers.delete(this);super.disconnect();}
+    };
+    window.setInterval=(...args)=>{const id=every(...args);intervals.add(id);return id;};
+    window.clearInterval=id=>{intervals.delete(id);clear(id);};
+    window.setTimeout=(...args)=>{const id=after(...args);timeouts.add(id);return id;};
+    window.clearTimeout=id=>{timeouts.delete(id);cancelAfter(id);};
+    window.requestAnimationFrame=fn=>{const id=request(fn);rafs.add(id);return id;};
+    window.cancelAnimationFrame=id=>{rafs.delete(id);cancel(id);};
+    const counts=()=>({eventListeners:callbacks.size,observers:observers.size,raf:rafs.size,
+      intervals:intervals.size,timeouts:timeouts.size});
+    const rows=[];
+    for(let i=0;i<30;i++){
+      const sound=!!(i%2),mode=['normal','low','reduced'][i%3],before=audio.audioDiagnostics();
+      const canvas=document.createElement('canvas');document.body.append(canvas);
+      const v=new ArenaView(canvas,{sound,volume:.1,sfxVolume:.2,music:sound,low:mode==='low',reduced:mode==='reduced'});
+      assert(callbacks.size===3&&observers.size===1&&rafs.size===1,'view instrumentation');
+      cancelAnimationFrame(v.frameId);
+      let peak=0;
+      for(const f of frames){
+        v.accept(f,f.tick*1000/60);
+        const m=audio.audioDiagnostics();
+        peak=Math.max(peak,m.sfxNodes);
+        assert(m.voices<=4&&m.sfxNodes<=8,'voice budget');
+        assert(!v.accept(f,f.tick*1000/60)&&audio.audioDiagnostics().played===m.played,'duplicate');
+      }
+      const played=audio.audioDiagnostics().played-before.played;
+      assert(sound?played>0&&peak>0:!played&&!peak,'mute mismatch');
+      v.update(frames.at(-1));
+      Object.defineProperty(document,'hidden',{value:true,configurable:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+      const asleep=audio.audioDiagnostics();
+      assert(!asleep.nodes&&!asleep.voices,'sound while hidden');
+      delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));
+      v.frame(performance.now());
+      assert(!v.fx.length&&audio.audioDiagnostics().played===asleep.played,'stale effects after resume');
+      v.destroy();canvas.remove();
+      const {nodes,voices,owners}=audio.audioDiagnostics();
+      const residual={...counts(),nodes,voices,owners};
+      assert(Object.values(residual).every(x=>x===0),'residual '+JSON.stringify(residual));
+      rows.push({mode,sound,played,peak});
+    }
+    return {cycles:rows.length,hiddenResume:rows.length,frames:frames.length,rows,residual:counts(),audio:audio.audioDiagnostics()};
+  },frames);
+  await p.close();
+  console.log('PASS 30 canvas closures, repeated snapshots, hidden resume, voice limits, mute');
+}
 async function testPractice(){
   const guide=await page();
   await guide.locator('[data-open="art"]').click();
@@ -93,14 +190,24 @@ async function testPractice(){
   assert.equal(await job.locator('option').count(),15);
   for(const c of Object.values(SIGNATURE_CLASSES)){
     await job.selectOption(c.id);
+    for(const n of AUGMENT_LEVELS){
+      await level.selectOption(String(n));
+      const lines=await guide.locator('.sg-info li').allInnerTexts();
+      for(const [i,d] of [...'abc'].entries()){
+        assert.ok(lines[i].includes(c.u[i][1+AUGMENT_LEVELS.indexOf(n)]));
+        const alias=signatureStyle('v3:'+c.id+':'+n+':'+d).move;
+        if(alias)assert.ok(lines[i].includes(alias));
+      }
+    }
     await level.selectOption('16');
-    assert.ok((await guide.locator('.sg-info').innerText()).includes(c.a[1][0]));
+    const domains=await guide.locator('.sg-info li').allInnerTexts();
+    c.a.forEach(([name,summary],i)=>assert.ok(domains[i].includes(name)&&domains[i].includes(summary)));
     await level.selectOption('20');
     assert.ok((await guide.locator('.sg-info').innerText()).includes(c.u[2][7]));
   }
   await guide.setViewportSize({width:390,height:844});
-  await snap(guide,'guide');
-  report.guide={classes:15,levels:[16,20]};
+  await guide.locator('.sig-guide').screenshot({path:out+'/guide.png',animations:'disabled'});report.scenes.push('guide');
+  report.guide={classes:15,levels:[...AUGMENT_LEVELS,16],descriptions:315,domains:30};
   await guide.close();
   const local=await page();
   await local.clock.install();
@@ -192,7 +299,9 @@ async function testTournament(){
   console.log('PASS tournament pause, reload, fallback and live');
 }
 let pupil,host,room,student;
+const spectators=[];
 try{
+  await testLifecycle();
   await testPractice();
   await testTournament();
   host=await page();
@@ -206,6 +315,13 @@ try{
   const peer=await join(code,'지후');
   const players=[...room.students.values()];
   student=players[0];const other=players[1];
+  for(let i=1;i<=28;i++){
+    const spectator=await TestPeer.connect(origin.replace('http','ws')+'/ws');
+    spectators.push(spectator);
+    await spectator.send('join',{...SIGNATURE_HANDSHAKE,code,name:'수강'+i});
+    await spectator.until(p=>p.state);
+  }
+  assert.equal(room.students.size,30);
   await act(host,'start').click();
   await act(pupil,'rankAnswer').waitFor();
   await act(pupil,'rankAnswer',student.rankingQuestion.correctAnswer.id).click();
@@ -263,6 +379,7 @@ try{
         await pupil.locator('[data-live-entry] [data-action=selectSlot]').click();
         student.inventory.tickets=90;room.ranking.version++;
       }
+      if(lv===9||lv===15)await capture(pupil,'augment',3,'augment-'+lv);
       if(lv===16)await capture(pupil,'awakening',2);
       if(lv===20)await capture(pupil,'finisher',3);
       const pick=lv===16?'b':'abc'[AUGMENT_LEVELS.indexOf(lv)%3];
@@ -292,6 +409,8 @@ try{
   await host.locator('.rank-canvas:visible').waitFor();
   await pupil.locator('.rank-canvas:visible').waitFor();
   await pupil.waitForTimeout(1250);
+  report.observer={students:room.students.size,browserStudents:2,socketStudents:spectators.length,teacher:1,liveMatches:1};
+  assert.equal(report.observer.students,30);
   await snap(host,'teacher');
   await pupil.setViewportSize({width:390,height:844});await snap(pupil,'student');
   await pupil.reload();
@@ -300,10 +419,23 @@ try{
   assert.equal(student.inventory.changePasses,1);assert.equal(other.inventory.changePasses,1);
   const before={tickets:student.inventory.tickets,rating:student.rating};
   await act(pupil,'rankTab','history').click();
+  await act(pupil,'replay').waitFor();await snap(pupil,'history');
+  await pupil.evaluate(()=>{
+    const draw=CanvasRenderingContext2D.prototype.fillText;
+    const labels=window.replayLabels=new Set();
+    CanvasRenderingContext2D.prototype.fillText=function(value,...args){
+      if(this.canvas.closest('dialog')&&/^(프리즘볼|달빛볼) 15[ABC] /.test(value))labels.add(value);
+      return draw.call(this,value,...args);
+    };
+    window.restoreDraw=()=>{CanvasRenderingContext2D.prototype.fillText=draw;};
+  });
   await act(pupil,'replay').click();
   await pupil.locator('dialog[open] canvas:visible').waitFor();
   await pupil.waitForTimeout(1400);
   await snap(pupil,'replay');
+  report.replayLabels=await pupil.evaluate(()=>{window.restoreDraw();return [...window.replayLabels];});
+  assert.ok(report.replayLabels.some(s=>/^프리즘볼 15B 영역B 초월A$/.test(s)));
+  assert.ok(report.replayLabels.some(s=>/^달빛볼 15[ABC] 영역A 초월B$/.test(s)));
   await pupil.locator('dialog[open] [value=close]').click();
   assert.deepEqual({tickets:student.inventory.tickets,rating:student.rating},before);
   await act(pupil,'rankTab','forge').click();await act(pupil,'selectSlot','0').click();
@@ -325,10 +457,11 @@ try{
   console.log('PASS',report.geometry.length,'viewports, ranking, replay & class change');
 }catch(error){
   report.status='FAIL';
-  await pupil?.screenshot({path:'artifacts/v30-ui-error.png'}).catch(()=>{});
+  await pupil?.screenshot({path:'artifacts/v31-ui-error.png'}).catch(()=>{});
   console.error('State:',room?.phase,student?.inventory?.slots?.[0]?.pendingChoice,report.errors,report.geometry.at(-1));
   throw error;
 }finally{
+  spectators.forEach(p=>p.disconnect());
   await browser.close();await app.close();
   await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n');
 }

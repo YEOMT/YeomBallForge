@@ -3,6 +3,8 @@
 import {SIGNATURE_CLASSES,signaturePick} from './packages/content/signature-v3.js';
 import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
+import {signatureStyle} from './signature-feedback.js';
+import {drawCrest,ray,disc} from './signature-ink.js';
 
 const turn=Math.PI*2;
 const ink=b=>SIGNATURE_CLASSES[b.classId]?.c||'#385379';
@@ -16,20 +18,37 @@ function path(c,x,y,x2,y2,color,width=1){
 function clip(c,z){
   c.beginPath();c.rect(z.left,0,z.right-z.left,z.bottom);c.clip();
 }
-export function signatureLabel(b,tick){
+export function signatureLabel(b,tick,refined=false){
   const s=b.signature;
   if(!s)return '';
   const domain=signaturePick(b.classId,'domain',s.awakeningPick);
   const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
   if(final&&s.ultimateAt!=null&&tick<=s.castUntil){
     const preparing=tick<s.ultimateAt+ULTIMATE_RULES.windup;
-    return (preparing?'초월 준비 · ':'초월 발동 · ')+final.name;
+    return (preparing?'초월 준비 · ':'초월 발동 · ')+(refined?signatureStyle(final.id)?.move:final.name);
   }
   if(domain&&s.status==='warning')return '각성 준비 · '+domain.name;
   if(domain&&s.zone)return domain.name+' · '+((s.zone.until-tick)/60).toFixed(1)+'초';
   const levels=Object.keys(s.augmentPicks||{}),last=levels.at(-1);
   const pick=signaturePick(b.classId,last,s.augmentPicks?.[last]);
+  if(refined&&pick)return (final?'초월 · ':pick.name+' · ')+(signatureStyle(pick.id)?.contactLabel||pick.summary);
   return final?'초월 · '+final.name:pick?pick.name+' · '+pick.summary:'';
+}
+export function loadoutLabel(b,width=Infinity){
+  const s=b.signature,c=SIGNATURE_CLASSES[b.classId];
+  if(!s||!c)return b.ballName;
+  const picks=s.augmentPicks||{};
+  const line=Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();
+  const zone=s.awakeningPick?.toUpperCase(),final=picks[20]?.toUpperCase();
+  if(width<195){
+    // An inset replay can be narrower than the student arena. Keep the
+    // core choice, domain and finisher visible even with the longest name.
+    const key=picks[15]?15:picks[9]?9:Object.keys(picks).filter(k=>k<20).at(-1);
+    const milestone=key?key+picks[key].toUpperCase():'';
+    const tiny=width<126;
+    return [c.n[0],milestone,zone?(tiny?'각':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
+  }
+  return [c.n[0],line,zone?'영역 '+zone:'',final?'초월 '+final:''].filter(Boolean).join(' · ');
 }
 export function drawSignatureGround(c,f,options){
   for(const b of f.balls){
@@ -42,7 +61,9 @@ export function drawSignatureGround(c,f,options){
     c.fillStyle=grad;c.fillRect(z.left,0,width,z.bottom);
     c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
     c.translate(z.x,z.y);
-    if(!options.low){
+    if(f.abilityRevision>=2){
+      drawCrest(c,b,width,z.bottom,col);
+    }else if(!options.low){
       c.rotate(clock*.002);
       if(s.awakeningPick==='a'){
         c.setLineDash([8,4,1,4]);ring(c,width*.36,col+'38',1.5);
@@ -63,11 +84,17 @@ export function drawSignatureGround(c,f,options){
   }
 }
 
-export function drawSignatureAura(c,b,tick,options){
+export function drawSignatureAura(c,b,tick,options,refined=false){
   const s=b.signature;
   if(!s||b.level<4)return;
   const r=b.r,bright=glow(b),col=ink(b),angle=options.reduced?0:tick*.023;
   c.save();
+  if(refined&&s.status==='warning'){
+    // During warmup the arena ownership can still change. Mark the caster,
+    // not a predicted zone.
+    c.setLineDash(s.awakeningPick==='a'?[6,3]:[1.5,2.5]);
+    ring(c,r+7,col,1.55);c.setLineDash([]);
+  }
   if(s.shield>.1)ring(c,r+4,'#097da6',1.1);
   if(s.status==='active'||b.level===19){
     const wide=b.level===19?10:6;
@@ -105,7 +132,7 @@ export function drawSignatureAura(c,b,tick,options){
   }
   c.restore();
 }
-export function drawSignatureObject(c,o,b,tick,options){
+export function drawSignatureObject(c,o,b,tick,options,refined=false){
   if(!b||tick>=o.expires||o.domainId&&!b.signature?.zone)return;
   const col=ink(b),light=glow(b),warning=tick<o.readyAt,final=o.priority===3;
   const motion=options.low||options.reduced?0:tick;
@@ -113,6 +140,25 @@ export function drawSignatureObject(c,o,b,tick,options){
   if(o.domainId)clip(c,b.signature.zone);
   c.translate(o.x,o.y);
   const r=o.r;
+  const style=refined&&signatureStyle(o.abilityId);
+  if(style){
+    const cheap=options.low||options.reduced;
+    if(Number.isFinite(o.x2)&&Number.isFinite(o.y2))ray(c,o,style,col,!warning,motion,cheap);
+    else{
+      disc(c,o,style,col,!warning,motion,cheap);
+      const img=o.part&&partImage(b,o.part);
+      if(img&&(!warning||o.kind==='drop'||o.kind==='sky-hammer'||o.kind==='fruit')){
+        c.rotate(['crescent','shard','ember','spark','hook','armor'].includes(o.part)?o.angle||0:0);
+        const size=Math.min(r,final?32:19);
+        if(warning)c.globalAlpha=.46;
+        c.drawImage(img,-size,-size,size*2,size*2);
+      }else if(!warning&&r<12){
+        c.beginPath();c.arc(0,0,r*.56,0,turn);c.fillStyle=col;c.fill();
+        ring(c,r*.38,'#ffffffdb',.85);
+      }
+    }
+    c.restore();return;
+  }
   if(Number.isFinite(o.x2)&&Number.isFinite(o.y2)){
     const dx=o.x2-o.x,dy=o.y2-o.y;
     c.lineCap='round';

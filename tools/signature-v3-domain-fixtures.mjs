@@ -7,7 +7,7 @@ import {DOMAIN_TIMING} from '../packages/sim/signature-domains.js';
 
 function play(pick,seed,control=false){
   const p={...signaturePreset(pick.classId,15,'abc',pick.direction),id:'p',name:'A'};
-  const q={...signaturePreset('mace',14,'cab'),id:'q',name:'B'};
+  const q={...signaturePreset(pick.id==='v3:crystal:domain:a'?'blade':'mace',14,'cab'),id:'q',name:'B'};
   const a=createArena([p,q],{seed,id:'domain',outcomePolicy:'ranking'});
   if(control)a.balls[0].sig.domain=null;
   const log={damage:0,shapes:[],activeTicks:0};
@@ -43,9 +43,9 @@ for(const [i,pick] of SIGNATURE_DOMAINS.entries()){
   const control=play(pick,seed,true);
   assert.equal(control.activeTicks+control.shapes.length+control.damage,0);
   assert.notDeepEqual(control.state,test.state);
-  rows.push({id:pick.id,seed,attempts:seed-base+1,ok:true,...test,control});
+  rows.push({id:pick.id,opponent:pick.id==='v3:crystal:domain:a'?'blade':'mace',seed,attempts:seed-base+1,ok:true,...test,control});
 }
 assert.equal(rows.length,30);
-await mkdir('docs/evidence-v3',{recursive:true});
-await writeFile('docs/evidence-v3/domains.json',JSON.stringify({scope:'Full-size solo domains, first hitting seed. Control disables only the domain. Not a hit-rate sample.',rows},null,2)+'\n');
+await mkdir('docs/evidence-v3.1',{recursive:true});
+await writeFile('docs/evidence-v3.1/domains.json',JSON.stringify({scope:'Full-size solo domains, first hitting seed. Control disables only the domain. Not a hit-rate sample.',rows},null,2)+'\n');
 console.log('PASS',rows.length,'sole-domain controls');

@@ -1,0 +1,135 @@
+// v3.1 reads only recorded IDs and confirmed events. Labels for Lv.9, 15
+// and 20 are short display aliases, never new ability or damage sources.
+const moves={
+  mace:['벽 파편','회전 돌풍','내리치기','반동 올려치기','쌍철퇴 소용돌이','균열 추적','사방 압착','거신의 쌍추','천공 낙하'],
+  seed:['덩굴 연결','세 갈래 꽃잎','가시 갑옷','가시 발아','연쇄 꽃폭죽','거대 열매','세계수 포위','나선 개화','정원 재생'],
+  cue_master:['두 번째 쿠션','흰 공 가속','정조준','세 벽 폭발','더블 히트','귀환 사격','네 벽 결정타','브레이크 샷','관통 직격'],
+  scrap_mech:['파츠 추적','장갑 복구','코어 가속','협공','로켓 주먹','배기 궤적','편대 강하','거신 합체','대기권 돌파'],
+  crimson:['벽 폭발','잔불 누적','재돌진','연쇄 폭발','재점화','불새 추격','태양 폭발','일식','불새 돌격'],
+  frost:['서리 파쇄','빙판 자국','냉기 반격','조각 재결집','빙벽 돌출','얼음꽃','빙하 파쇄','눈사태','빙결 반격'],
+  bolt:['추가 질주','전류 연결','종점 낙뢰','지그재그','핀 왕복','과충전 방전','백색 섬광','연쇄 전도','뇌운 방전'],
+  blade:['역회전','갈래 검기','발도','원형 베기','쌍월 귀환','재참격','열두 달','보름달','그림자 발도'],
+  portal:['공간 충격','입구 전이','탄환 보관','재출현','폐문 폭발','출구 사격','기습','균열 붕괴','차원 포화'],
+  summoner:['잔상 돌진','표적 도약','그림자 확대','교차 협공','쌍방 급습','재합류','군단 돌진','포위 사냥','거대 그림자'],
+  crystal:['반사','저장 파편','방패 밀치기','거울상','파편 회수','방벽 돌진','반사 역류','파편 폭풍','성문 압착'],
+  beam:['관통파','부채꼴','재조준','중심선','광선 합류','마무리탄','집중 관통','수평선','광탄 연사'],
+  prism:['벽 분광','빛 회수','굴절','세 색 섬광','백색탄','굴절 고리','일곱 빛','백색 별','무지개 감옥'],
+  gravity:['중심 충격','벽 충격파','위성 이탈','우물 붕괴','역방향 파동','별똥별','특이점','초신성','위성 낙하'],
+  hourglass:['모래탄','잔상 재현','위치 회귀','반격선','시간 협공','귀환 관통','기억 반격','열두 시각','열두 갈래']
+};
+// Short names for secondary steps in order 3ABC, 6ABC, 12ABC, 18ABC.
+// Used on confirmed actions only. Selection cards retain their full copy.
+const supporting={
+  mace:['끝 밀기','회전 가속','중량 타격','반동 납추','보조 철구','인양 관절','벽 연타','반경 확장','벽 균열','벽 충격 저장','회전축 전진','추가 낙하'],
+  seed:['씨앗 심기','개화 유도','씨앗 회수','뿌리 갈고리','꽃가루 주머니','씨앗 바구니','덩굴 감속','새싹 생성','갑옷 씨앗','추가 덩굴','꽃 재발사','열매 수확'],
+  cue_master:['첫 쿠션','보조 공','조준선','경로 띠','넓은 큐','각도 조준','충전 보존','보조 공 복귀','조준 연장','경계 쿠션','추가 보조 공','중심 재조준'],
+  scrap_mech:['장갑 분리','장갑 회수','경량 가속','추진 장갑','자석 팔','방열판','파츠 전환','조립 반발','저체력 가속','파츠 재점화','원거리 회수','코어 과충전'],
+  crimson:['불씨 심기','열기','벽 가속','화약 고리','불꽃 꼬리','분사구','쌍불씨','점화','방향 전환','폭탄 꽃','불길 재생','경계 도약'],
+  frost:['서리 파동','벽 서리','얼음막','얼음 송곳','스케이트','얼음 왕관','남은 냉기','고드름','얼음막 복원','경계 파쇄','얼음 통로','왕관 재결정'],
+  bolt:['신속 조준','전하','전력 저장','점화 코일','전도 핀','낙뢰 고리','준비 단축','추가 핀','전력 보존','즉시 충전','모서리 핀','잔여 전력'],
+  blade:['첫 휘두르기','초승달 연장','칼집 충전','작은 달','갈라진 날','달빛 칼집','검무 연결','초승달 재생','잔상 회피','추가 달','검기 반사','발도 완충'],
+  portal:['후방 출구','잔류 입구','방향 유지','가속 링','접촉 테두리','보조 링','출구 보정','재진입 파열','공간탄','양쪽 출구','경계 입구','출구 발사대'],
+  summoner:['충돌 잔상','표식','그림자 회수','그림자 리본','추적 발톱','검은 망토','잔상 조준','쌍둥이 소환','그림자 분리','잔상 재생','표식 이전','그림자 결집'],
+  crystal:['정면 방어','조각 생성','몸통 방패','반사경','위성 고리','방패 날개','결정탄','파편 고정','방패 수리','반사탄 분리','조각 순환','보조 방벽'],
+  beam:['충전 연장','넓은 파동','속사','집속 렌즈','보조 렌즈','보조 전지','충전 보존','양방향 파동','세 번째 탄','추가 파동','부채꼴 반사','추가 사격'],
+  prism:['세 갈래 광선','중심 집중','빛 자국','보조 프리즘','오목 렌즈','회전 유리','바깥 빛','집광 폭발','재굴절','색 추가','끝빛 회수','경계 굴절면'],
+  gravity:['중심 인력','반발','작은 별','중량 고리','반발 링','두 번째 위성','후방 우물','근접 반발','타원 궤도','추가 인력','척력 확장','공전축 이동'],
+  hourglass:['피격 기록','발자취','귀환점','기록 구슬','추적 시침','모래 고리','방향 기록','잔상 조정','모래 폭발','기록 복제','궤적 역재생','귀환점 재사용']
+};
+const contacts={
+  mace:'rubble',seed:'organic',cue_master:'ricochet',scrap_mech:'part',crimson:'flame',
+  frost:'ice',bolt:'electric',blade:'slash',portal:'teleport',summoner:'summon-hit',
+  crystal:'glass',beam:'beam',prism:'prism-shot',gravity:'void',hourglass:'time'
+};
+const offsets={9:0,15:3,20:6};
+const subOffsets={3:0,6:3,12:6,18:9};
+const cache=new Map();
+export function signatureStyle(id){
+  if(typeof id!=='string'||!id)return;
+  if(cache.has(id))return cache.get(id);
+  const fields=id.split(':'),[prefix,job,stage,side]=fields;
+  if(prefix!=='v3'||fields.length!==4||!Object.hasOwn(moves,job))return;
+  const domain=stage==='domain',level=domain?16:Number(stage),lane='abc'.indexOf(side);
+  if(!domain&&(![3,6,9,12,15,18,20].includes(level)||stage!==String(level))||side.length!==1||lane<0||lane>(domain?1:2))return;
+  const move=moves[job][offsets[level]+lane];
+  const contactLabel=move||supporting[job][subOffsets[level]+lane];
+  const style={job,level,lane,side,domain,move,contactLabel,sound:contacts[job]};
+  cache.set(id,style);
+  return style;
+}
+
+// The owner of a blocked hit is the defender. Never turn a charge,
+// a rejected spawn, a blocked shot or 0 damage into a hit or a finisher.
+export function signatureSignal(e){
+  const style=signatureStyle(e.abilityId);
+  if(!style)return;
+  if(e.type==='hit'){
+    if(!(e.damage>0))return;
+    const end=!!e.decisive,first=(e.strike??1)===1;
+    return {style,phase:'impact',end,first,weight:end?3:first?style.level>=9?2:1:0};
+  }
+  if(e.type==='block'&&e.blocked>0||e.type==='heal'&&e.healing>0)
+    return {style,phase:'resolve',weight:1};
+  if(e.type==='signature-cue'||e.type==='signature'||e.type==='signature-warning'){
+    const phase=e.phase==='link'||e.phase==='resolve'?e.phase:'setup';
+    return {style,phase,weight:phase==='setup'?0:1};
+  }
+}
+
+const cueWords={
+  harvest:'수확',cushion:'쿠션','rail-charge':'쿠션',reassemble:'장갑 회수',reassembly:'재조립',
+  'double-cue':'흰 공 가속',detach:'장갑 분리','seed-link':'덩굴 연결','vine-cross':'덩굴 접촉',
+  'mace-rebound':'철퇴 반동','twin-strike':'쌍철퇴',split:'분열','pocket-return':'포켓 귀환',
+  'return-wall':'벽 반동','mirror-gate':'거울 이동','castle-mirror':'성채 반사','fire-road':'불길 돌파',
+  'ice-break':'얼음막 파괴',soul:'그림자 회수',spectrum:'세 색 섬광',eject:'위성 이탈',shatter:'서리 파쇄',
+  discharge:'방전',trapdoor:'입구 전이',capture:'탄환 보관',deflect:'수정 반사',through:'관통파',
+  fan:'파동 분리',retarget:'재조준',finale:'마무리탄',pincer:'협공',rewind:'위치 회귀',recall:'귀환'
+};
+export function noticeFor(e){
+  const signal=e.signal;
+  if(!signal||signal.phase==='setup'||!signal.weight)return;
+  const {style,phase,first,end}=signal;
+  if(phase==='impact'&&!first&&!end)return;
+  if(e.type==='heal')return {priority:3,text:'회복 +'+e.healing};
+  if(e.type==='block')return {priority:3,text:'방어 '+e.blocked};
+  const title=(e.type==='signature-cue'&&(e.kind==='double-cue'&&phase==='resolve'?'더블 히트':cueWords[e.kind]))||style.contactLabel;
+  if(!title)return;
+  if(phase==='impact')return {priority:end?5:style.level>=15?4:2,text:title+(end?' · 결정타':' · 적중')};
+  if(e.type==='signature'&&e.chain>1)return {priority:3,text:title+' · '+e.chain+'단 연계'};
+  const n=Number.isInteger(e.count)&&e.count>0?e.count:0;
+  return {priority:phase==='resolve'||n>1?3:1,text:title+(n&&(n>1||e.kind==='cushion'||e.kind==='harvest')?' ×'+n:'')};
+}
+
+// One line per fighter, anchored to the existing HUD. Only the first paid
+// contact and the decisive hit of a root can take the line for damage.
+export function bestNotice(events,id,now){
+  let best=null;
+  for(let i=events.length-1;i>=0;i--){
+    const e=events[i];
+    if(!e.notice||e.sourceId!==id||now-e.at>=620||e.at>now)continue;
+    if(!best||best.priority<e.notice.priority)best=e.notice;
+  }
+  return best;
+}
+
+export function signatureSound(e){
+  const s=e.signal;
+  if(!s)return;
+  if(s.phase==='impact'){
+    if(!s.weight)return;
+    if(s.end&&s.style.level===20)return 'coda';
+    if(s.style.job==='seed'&&s.style.side==='b')return 'blossom';
+    if(s.style.job==='frost'&&s.style.side==='c'||s.style.job==='crystal'&&s.style.side==='a')return 'parry';
+    return s.style.sound;
+  }
+  if(e.type==='signature-warning')return 'windup';
+  if(e.type==='signature'&&e.kind==='transcend')return 'release';
+  if(e.type==='signature-cue'&&s.phase!=='setup'){
+    if(['reassemble','reassembly'].includes(e.kind)&&s.phase==='resolve')return 'relock';
+    if(e.kind==='harvest')return 'return';
+    if(['rail-charge','cushion','double-cue'].includes(e.kind))return 'ricochet';
+    return 'link';
+  }
+  if(e.type==='heal')return 'return';
+  if(e.type==='block')return 'guard';
+}
