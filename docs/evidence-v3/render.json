@@ -1,0 +1,397 @@
+{
+  "errors": [],
+  "samples": [
+    {
+      "pair": [
+        "crimson",
+        "blade"
+      ],
+      "seed": 35200,
+      "level": 3,
+      "tick": 54,
+      "firstAugment": 44,
+      "final": 1883,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "summoner",
+        "prism"
+      ],
+      "seed": 35201,
+      "level": 9,
+      "tick": 144,
+      "firstAugment": 18,
+      "final": 966,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "seed": 35202,
+      "level": 16,
+      "tick": 240,
+      "firstAugment": 21,
+      "final": 832,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "bolt",
+        "summoner"
+      ],
+      "seed": 31020,
+      "level": 20,
+      "tick": 78,
+      "firstAugment": 1,
+      "final": 356,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "seed": 31030,
+      "level": 20,
+      "tick": 216,
+      "firstAugment": 21,
+      "final": 515,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "crimson",
+        "blade"
+      ],
+      "seed": 31000,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 13,
+      "final": 366,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "frost",
+        "portal"
+      ],
+      "seed": 31010,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 11,
+      "final": 609,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "bolt",
+        "summoner"
+      ],
+      "seed": 31020,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 1,
+      "final": 356,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "mace",
+        "crystal"
+      ],
+      "seed": 31030,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 21,
+      "final": 515,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "seed",
+        "beam"
+      ],
+      "seed": 31040,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 14,
+      "final": 528,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "blade",
+        "cue_master"
+      ],
+      "seed": 31050,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 5,
+      "final": 544,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "portal",
+        "scrap_mech"
+      ],
+      "seed": 31060,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 18,
+      "final": 626,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "summoner",
+        "prism"
+      ],
+      "seed": 31070,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 18,
+      "final": 550,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "crystal",
+        "gravity"
+      ],
+      "seed": 31080,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 7,
+      "final": 431,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "beam",
+        "hourglass"
+      ],
+      "seed": 31090,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 12,
+      "final": 737,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "cue_master",
+        "crimson"
+      ],
+      "seed": 31100,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 12,
+      "final": 579,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "scrap_mech",
+        "frost"
+      ],
+      "seed": 31110,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 4,
+      "final": 466,
+      "reason": "decision_double_ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "prism",
+        "bolt"
+      ],
+      "seed": 31120,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 24,
+      "final": 464,
+      "reason": "ko",
+      "winner": "B"
+    },
+    {
+      "pair": [
+        "gravity",
+        "mace"
+      ],
+      "seed": 31130,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 1,
+      "final": 410,
+      "reason": "ko",
+      "winner": "A"
+    },
+    {
+      "pair": [
+        "hourglass",
+        "seed"
+      ],
+      "seed": 31140,
+      "level": 20,
+      "tick": 198,
+      "firstAugment": 19,
+      "final": 593,
+      "reason": "ko",
+      "winner": "A"
+    }
+  ],
+  "benchmarks": [
+    {
+      "mode": "normal",
+      "width": 640,
+      "height": 720,
+      "resumed": false,
+      "finishMs": 4616,
+      "frames": 778,
+      "peak": 27,
+      "fps": 60,
+      "p95draw": 1.5,
+      "p95interval": 16.8,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "low",
+      "width": 390,
+      "height": 484,
+      "resumed": true,
+      "finishMs": 0,
+      "frames": 270,
+      "peak": 23,
+      "fps": 60,
+      "p95draw": 2.6,
+      "p95interval": 16.7,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "reduced",
+      "width": 360,
+      "height": 458,
+      "resumed": true,
+      "finishMs": 0,
+      "frames": 263,
+      "peak": 23,
+      "fps": 60,
+      "p95draw": 2.3,
+      "p95interval": 16.8,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "browser": "134.0.6998.35",
+  "progression": {
+    "assets": {
+      "loaded": 21,
+      "failed": 0,
+      "decodedBytes": 4300016,
+      "decodeMs": 1509,
+      "requests": 21,
+      "cacheSize": 21,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 7
+    },
+    "ticks": [
+      54,
+      144,
+      240,
+      78
+    ]
+  },
+  "fighters": {
+    "assets": {
+      "loaded": 46,
+      "failed": 0,
+      "decodedBytes": 9476464,
+      "decodeMs": 6915.9,
+      "requests": 46,
+      "cacheSize": 46,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 15
+    },
+    "ticks": [
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198,
+      198
+    ]
+  },
+  "finish": {
+    "assets": {
+      "loaded": 6,
+      "failed": 0,
+      "decodedBytes": 1228576,
+      "decodeMs": 415.4,
+      "requests": 6,
+      "cacheSize": 6,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 2
+    },
+    "ticks": [
+      515,
+      515,
+      515
+    ]
+  },
+  "video": {
+    "seed": 31030,
+    "bytes": 1619335,
+    "muted": true
+  }
+}

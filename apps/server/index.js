@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 import QRCode from 'qrcode';
-import { checkEnvelope, checkCompatibility, ensure, MAX_PAYLOAD, PROTOCOL_VERSION } from '../../packages/protocol/index.js';
+import { replayChunks, SIGNATURE_HANDSHAKE, versionMismatch, checkEnvelope, checkCompatibility, ensure, MAX_PAYLOAD, PROTOCOL_VERSION } from '../../packages/protocol/index.js';
 import { CONTENT_VERSION } from '../../packages/content/balls.js';
 import { RULESET_VERSION } from '../../packages/sim/index.js';
 import { Room } from './room.js';
@@ -26,7 +26,10 @@ const STALE_BUFFER = 1024 * 1024;
 // covers JSON separators, frozen builds, summary/highlights and the ACK envelope.
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
 const outputStates = new WeakMap();
-const contentPaths = new Set(['/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
+const contentPaths = new Set([
+  '/packages/content/signature-v3.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
+  '/packages/sim/signature-v3.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
+  '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
   '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
@@ -46,7 +49,7 @@ function localJoinOrigin(req, listener) {
   }
 }
 
-export function output(ws, packet, frame = false, replay = false) {
+export function output(ws, packet, frame = false, replay = false, chunked = false) {
   if (!ws || ws.readyState !== WebSocket.OPEN) return false;
   let state=outputStates.get(ws);
   if(!state){
@@ -80,6 +83,17 @@ export function output(ws, packet, frame = false, replay = false) {
     else state.ordinaryBytes=Math.max(0,state.ordinaryBytes-bytes);
     if(error&&ws.readyState===WebSocket.OPEN)ws.close(1011,'send failed');
   };
+  if(replay&&chunked&&bytes>MAX_PAYLOAD){
+    const parts=replayChunks(text,packet.commandId);
+    const next=error=>{
+      if(error||ws.readyState!==WebSocket.OPEN)return finish(error);
+      const part=parts.next();
+      if(part.done)return finish();
+      try{ws.send(part.value,next);}catch(sendError){finish(sendError);}
+    };
+    next();
+    return true;
+  }
   try{ws.send(text,finish);}catch(error){finish(error);return false;}
   return true;
 }
@@ -194,7 +208,8 @@ export function createGameServer(options = {}) {
       clearTimeout(idle);
       if (old && old !== ws) old.close(4001, 'session replaced');
       return { code: r.code, role: p.role, playerId: p.id, token: p.token, connectionEpoch: p.epoch,
-        version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,
+        ...(r.rulesetId===SIGNATURE_HANDSHAKE.rulesetId?SIGNATURE_HANDSHAKE:
+          {version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION}),
         joinOrigin: p.role === 'teacher' && !prod ? localJoinOrigin(req, server.address()) : undefined };
     }
     ws.on('message', (raw, binary) => {
@@ -207,20 +222,21 @@ export function createGameServer(options = {}) {
         checkEnvelope(msg);
         let data;
         if (!user) {
-          checkCompatibility(msg,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
+          const rulesetId=checkCompatibility(msg,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
           if (msg.type === 'create') {
             ensure(take(authLimits, req.socket.remoteAddress, now, 20, 5 * 60_000), '방 생성 시도가 많습니다. 잠시 후 다시 시도하세요.');
             ensure(typeof msg.password === 'string' && msg.password.length <= 1024 && timingSafeEqual(hash(msg.password), passHash), '교사 비밀번호를 확인하세요.');
             ensure(rooms.size < 100, '현재 방이 모두 사용 중입니다.');
             let code;
             do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
-            const created = new Room(code, now);
+            const created = new Room(code, now, rulesetId);
             rooms.set(code, created);
             data = attach(created, created.teacher);
           } else {
             ensure(msg.type === 'join' || msg.type === 'resume', '먼저 방에 참가하세요.');
             const r = rooms.get(msg.code);
             ensure(r && !r.closed, '방을 찾을 수 없습니다. 코드가 다르거나 서버 재시작·만료로 종료되었습니다.');
+            if (r.rulesetId!==rulesetId)throw versionMismatch();
             if (msg.type === 'join') data = attach(r, r.add(msg.name));
             else {
               const p = typeof msg.token === 'string' && r.members().find(p => p.token === msg.token);
@@ -241,7 +257,7 @@ export function createGameServer(options = {}) {
           if (!user.seen.has(msg.commandId)) ensure(msg.phase === room.phase, '단계가 변경되었습니다. 현재 단계를 확인하세요.');
           data = room.dispatch(user, msg, now);
         }
-        output(ws, { type: 'ack', commandId: msg.commandId, ok: true, data },false,msg.type==='replay');
+        output(ws, { type: 'ack', commandId: msg.commandId, ok: true, data },false,msg.type==='replay',room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId);
         if (room.closed) return drop(room, 'room closed');
         if (msg.type === 'bankPreview' || msg.type === 'replay') return;
         if (msg.type === 'watch') {

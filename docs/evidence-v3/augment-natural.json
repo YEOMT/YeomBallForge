@@ -1,0 +1,3794 @@
+{
+  "matches": 135,
+  "level": 19,
+  "patterns": [
+    "a",
+    "b",
+    "c"
+  ],
+  "observed": 270,
+  "missing": [],
+  "scope": "Three opponents per side and fixed direction. No forced events or RNG overrides. hits counts positive direct signature hits. Movement, shielding and changes to a base object need not create a separate hit.",
+  "rows": [
+    {
+      "id": "v3:crimson:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 2,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 44
+      }
+    },
+    {
+      "id": "v3:crimson:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 40,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 42
+      }
+    },
+    {
+      "id": "v3:crimson:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 49,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 11
+      }
+    },
+    {
+      "id": "v3:crimson:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 62,
+      "hits": 6,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 11
+      }
+    },
+    {
+      "id": "v3:crimson:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 130,
+      "hits": 25,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 12
+      }
+    },
+    {
+      "id": "v3:crimson:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 59,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 33
+      }
+    },
+    {
+      "id": "v3:crimson:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 65,
+      "hits": 64,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 28
+      }
+    },
+    {
+      "id": "v3:crimson:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 76,
+      "hits": 47,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 30
+      }
+    },
+    {
+      "id": "v3:crimson:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 85
+      }
+    },
+    {
+      "id": "v3:crimson:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 24,
+      "hits": 10,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 234
+      }
+    },
+    {
+      "id": "v3:crimson:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 24,
+      "hits": 23,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 197
+      }
+    },
+    {
+      "id": "v3:crimson:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 305
+      }
+    },
+    {
+      "id": "v3:crimson:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 25,
+      "hits": 40,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 44
+      }
+    },
+    {
+      "id": "v3:crimson:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 9,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 90
+      }
+    },
+    {
+      "id": "v3:crimson:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 27,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 48
+      }
+    },
+    {
+      "id": "v3:crimson:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 6,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:crimson:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:crimson:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 26,
+      "hits": 2,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "a",
+        "tick": 260
+      }
+    },
+    {
+      "id": "v3:frost:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 44,
+      "hits": 42,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 41
+      }
+    },
+    {
+      "id": "v3:frost:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 46,
+      "hits": 7,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 36
+      }
+    },
+    {
+      "id": "v3:frost:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 68
+      }
+    },
+    {
+      "id": "v3:frost:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 11,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 11
+      }
+    },
+    {
+      "id": "v3:frost:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 76,
+      "hits": 23,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 22
+      }
+    },
+    {
+      "id": "v3:frost:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 54,
+      "hits": 4,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 4
+      }
+    },
+    {
+      "id": "v3:frost:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 29,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 87
+      }
+    },
+    {
+      "id": "v3:frost:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 61,
+      "hits": 14,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 35
+      }
+    },
+    {
+      "id": "v3:frost:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 41,
+      "hits": 32,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 68
+      }
+    },
+    {
+      "id": "v3:frost:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 23,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 72
+      }
+    },
+    {
+      "id": "v3:frost:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 32,
+      "hits": 31,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 183
+      }
+    },
+    {
+      "id": "v3:frost:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 15,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 72
+      }
+    },
+    {
+      "id": "v3:frost:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 25,
+      "hits": 68,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 72
+      }
+    },
+    {
+      "id": "v3:frost:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 52,
+      "hits": 17,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:frost:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 33,
+      "hits": 24,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 255
+      }
+    },
+    {
+      "id": "v3:frost:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 23,
+      "hits": 2,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 321
+      }
+    },
+    {
+      "id": "v3:frost:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:frost:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:bolt:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 1
+      }
+    },
+    {
+      "id": "v3:bolt:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 25,
+      "hits": 23,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 117
+      }
+    },
+    {
+      "id": "v3:bolt:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 15,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 82
+      }
+    },
+    {
+      "id": "v3:bolt:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 17,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 53
+      }
+    },
+    {
+      "id": "v3:bolt:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 51,
+      "hits": 7,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 12
+      }
+    },
+    {
+      "id": "v3:bolt:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 52,
+      "hits": 46,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 59
+      }
+    },
+    {
+      "id": "v3:bolt:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 21,
+      "hits": 0,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 83
+      }
+    },
+    {
+      "id": "v3:bolt:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 49,
+      "hits": 17,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 63
+      }
+    },
+    {
+      "id": "v3:bolt:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 7,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 110
+      }
+    },
+    {
+      "id": "v3:bolt:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 16,
+      "hits": 0,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 88
+      }
+    },
+    {
+      "id": "v3:bolt:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 42,
+      "hits": 23,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 111
+      }
+    },
+    {
+      "id": "v3:bolt:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 31,
+      "hits": 0,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 345
+      }
+    },
+    {
+      "id": "v3:bolt:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 9,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 12
+      }
+    },
+    {
+      "id": "v3:bolt:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 27,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 55
+      }
+    },
+    {
+      "id": "v3:bolt:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 20,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 112
+      }
+    },
+    {
+      "id": "v3:bolt:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 197
+      }
+    },
+    {
+      "id": "v3:bolt:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:bolt:18:c",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 5,
+      "hits": 2,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "a",
+        "tick": 625
+      }
+    },
+    {
+      "id": "v3:mace:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 10,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:mace:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 1
+      }
+    },
+    {
+      "id": "v3:mace:3:c",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 9,
+      "hits": 9,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 185
+      }
+    },
+    {
+      "id": "v3:mace:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:mace:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 14,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 7
+      }
+    },
+    {
+      "id": "v3:mace:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 5,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 145
+      }
+    },
+    {
+      "id": "v3:mace:9:a",
+      "equipped": 6,
+      "activeMatches": 4,
+      "activations": 5,
+      "hits": 15,
+      "first": {
+        "seed": 3313,
+        "left": "gravity",
+        "right": "mace",
+        "side": "b",
+        "tick": 150
+      }
+    },
+    {
+      "id": "v3:mace:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 12,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 125
+      }
+    },
+    {
+      "id": "v3:mace:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 10,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 10
+      }
+    },
+    {
+      "id": "v3:mace:12:a",
+      "equipped": 6,
+      "activeMatches": 4,
+      "activations": 5,
+      "hits": 5,
+      "first": {
+        "seed": 3313,
+        "left": "gravity",
+        "right": "mace",
+        "side": "b",
+        "tick": 150
+      }
+    },
+    {
+      "id": "v3:mace:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 19,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 122
+      }
+    },
+    {
+      "id": "v3:mace:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 6,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 117
+      }
+    },
+    {
+      "id": "v3:mace:15:a",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 7,
+      "hits": 7,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:mace:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 13,
+      "hits": 6,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 380
+      }
+    },
+    {
+      "id": "v3:mace:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 41,
+      "hits": 20,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 64
+      }
+    },
+    {
+      "id": "v3:mace:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 3,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:mace:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 12,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 203
+      }
+    },
+    {
+      "id": "v3:mace:18:c",
+      "equipped": 6,
+      "activeMatches": 4,
+      "activations": 4,
+      "hits": 3,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "a",
+        "tick": 625
+      }
+    },
+    {
+      "id": "v3:seed:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 44,
+      "hits": 4,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 46
+      }
+    },
+    {
+      "id": "v3:seed:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 20,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 78
+      }
+    },
+    {
+      "id": "v3:seed:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 70,
+      "hits": 8,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 50
+      }
+    },
+    {
+      "id": "v3:seed:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 33,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 44
+      }
+    },
+    {
+      "id": "v3:seed:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 47,
+      "hits": 10,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 11
+      }
+    },
+    {
+      "id": "v3:seed:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 58,
+      "hits": 9,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 19
+      }
+    },
+    {
+      "id": "v3:seed:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 52,
+      "hits": 13,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 47
+      }
+    },
+    {
+      "id": "v3:seed:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 32,
+      "hits": 39,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 100
+      }
+    },
+    {
+      "id": "v3:seed:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 60,
+      "hits": 5,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 65
+      }
+    },
+    {
+      "id": "v3:seed:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 20,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 24
+      }
+    },
+    {
+      "id": "v3:seed:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 10,
+      "hits": 8,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 244
+      }
+    },
+    {
+      "id": "v3:seed:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 12,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 79
+      }
+    },
+    {
+      "id": "v3:seed:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 46,
+      "hits": 34,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 55
+      }
+    },
+    {
+      "id": "v3:seed:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 18,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 84
+      }
+    },
+    {
+      "id": "v3:seed:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 26,
+      "hits": 25,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 105
+      }
+    },
+    {
+      "id": "v3:seed:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 6,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:seed:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 2,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:seed:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 2,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "a",
+        "tick": 625
+      }
+    },
+    {
+      "id": "v3:blade:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 27,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 35
+      }
+    },
+    {
+      "id": "v3:blade:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 32,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 44
+      }
+    },
+    {
+      "id": "v3:blade:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 52,
+      "hits": 20,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 40
+      }
+    },
+    {
+      "id": "v3:blade:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 54,
+      "hits": 6,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 5
+      }
+    },
+    {
+      "id": "v3:blade:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 49,
+      "hits": 65,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 53
+      }
+    },
+    {
+      "id": "v3:blade:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 49,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 13
+      }
+    },
+    {
+      "id": "v3:blade:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 9,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 46
+      }
+    },
+    {
+      "id": "v3:blade:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 45,
+      "hits": 62,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 64
+      }
+    },
+    {
+      "id": "v3:blade:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 39,
+      "hits": 37,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 33
+      }
+    },
+    {
+      "id": "v3:blade:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 38,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 37
+      }
+    },
+    {
+      "id": "v3:blade:12:b",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 12,
+      "hits": 12,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "a",
+        "tick": 154
+      }
+    },
+    {
+      "id": "v3:blade:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 28,
+      "hits": 0,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 35
+      }
+    },
+    {
+      "id": "v3:blade:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 12,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 123
+      }
+    },
+    {
+      "id": "v3:blade:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 42,
+      "hits": 37,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 54
+      }
+    },
+    {
+      "id": "v3:blade:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 46,
+      "hits": 53,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 40
+      }
+    },
+    {
+      "id": "v3:blade:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 6,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:blade:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 5,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:blade:18:c",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 5,
+      "hits": 5,
+      "first": {
+        "seed": 3300,
+        "left": "crimson",
+        "right": "blade",
+        "side": "b",
+        "tick": 310
+      }
+    },
+    {
+      "id": "v3:portal:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 25,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 28,
+      "hits": 6,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 25,
+      "hits": 3,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 47,
+      "hits": 19,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 28
+      }
+    },
+    {
+      "id": "v3:portal:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 6,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 25,
+      "hits": 25,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 24,
+      "hits": 6,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 180
+      }
+    },
+    {
+      "id": "v3:portal:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 7,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 73
+      }
+    },
+    {
+      "id": "v3:portal:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 26,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 55
+      }
+    },
+    {
+      "id": "v3:portal:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 22,
+      "hits": 21,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 254
+      }
+    },
+    {
+      "id": "v3:portal:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 25,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 63
+      }
+    },
+    {
+      "id": "v3:portal:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 23,
+      "hits": 8,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 92
+      }
+    },
+    {
+      "id": "v3:portal:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 28,
+      "hits": 3,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 67
+      }
+    },
+    {
+      "id": "v3:portal:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 28,
+      "hits": 14,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 72
+      }
+    },
+    {
+      "id": "v3:portal:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:portal:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 3,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:portal:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 7,
+      "first": {
+        "seed": 3301,
+        "left": "frost",
+        "right": "portal",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:summoner:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 3,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 160
+      }
+    },
+    {
+      "id": "v3:summoner:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 28,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 43
+      }
+    },
+    {
+      "id": "v3:summoner:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 5,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 125
+      }
+    },
+    {
+      "id": "v3:summoner:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 61,
+      "hits": 14,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 26
+      }
+    },
+    {
+      "id": "v3:summoner:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 24,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 47
+      }
+    },
+    {
+      "id": "v3:summoner:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 53,
+      "hits": 10,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 17
+      }
+    },
+    {
+      "id": "v3:summoner:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 58,
+      "hits": 3,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 41
+      }
+    },
+    {
+      "id": "v3:summoner:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 19,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 35
+      }
+    },
+    {
+      "id": "v3:summoner:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 16,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 154
+      }
+    },
+    {
+      "id": "v3:summoner:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 19,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 74
+      }
+    },
+    {
+      "id": "v3:summoner:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 28,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 31
+      }
+    },
+    {
+      "id": "v3:summoner:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 28,
+      "hits": 20,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 345
+      }
+    },
+    {
+      "id": "v3:summoner:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 48,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 63
+      }
+    },
+    {
+      "id": "v3:summoner:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 28,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 74
+      }
+    },
+    {
+      "id": "v3:summoner:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 33,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 65
+      }
+    },
+    {
+      "id": "v3:summoner:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:summoner:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 22,
+      "hits": 19,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 234
+      }
+    },
+    {
+      "id": "v3:summoner:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 2,
+      "first": {
+        "seed": 3302,
+        "left": "bolt",
+        "right": "summoner",
+        "side": "b",
+        "tick": 625
+      }
+    },
+    {
+      "id": "v3:crystal:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:crystal:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 44,
+      "hits": 17,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 117
+      }
+    },
+    {
+      "id": "v3:crystal:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 145
+      }
+    },
+    {
+      "id": "v3:crystal:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 56,
+      "hits": 12,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 7
+      }
+    },
+    {
+      "id": "v3:crystal:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 52,
+      "hits": 15,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 12
+      }
+    },
+    {
+      "id": "v3:crystal:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 45,
+      "hits": 22,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 21
+      }
+    },
+    {
+      "id": "v3:crystal:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 39,
+      "hits": 18,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:crystal:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 32,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 117
+      }
+    },
+    {
+      "id": "v3:crystal:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 46,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 77
+      }
+    },
+    {
+      "id": "v3:crystal:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 42,
+      "hits": 39,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:crystal:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 47,
+      "hits": 25,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 81
+      }
+    },
+    {
+      "id": "v3:crystal:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 12,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 173
+      }
+    },
+    {
+      "id": "v3:crystal:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 38,
+      "hits": 33,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:crystal:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 41,
+      "hits": 24,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 89
+      }
+    },
+    {
+      "id": "v3:crystal:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 49,
+      "hits": 21,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 57
+      }
+    },
+    {
+      "id": "v3:crystal:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 7,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 233
+      }
+    },
+    {
+      "id": "v3:crystal:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 625
+      }
+    },
+    {
+      "id": "v3:crystal:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 6,
+      "first": {
+        "seed": 3303,
+        "left": "mace",
+        "right": "crystal",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:beam:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 5,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 43
+      }
+    },
+    {
+      "id": "v3:beam:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 21,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 14
+      }
+    },
+    {
+      "id": "v3:beam:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 2,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 10
+      }
+    },
+    {
+      "id": "v3:beam:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 54,
+      "hits": 52,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 38
+      }
+    },
+    {
+      "id": "v3:beam:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 39,
+      "hits": 39,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 33
+      }
+    },
+    {
+      "id": "v3:beam:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 57,
+      "hits": 29,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 41
+      }
+    },
+    {
+      "id": "v3:beam:9:a",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 11,
+      "hits": 10,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 256
+      }
+    },
+    {
+      "id": "v3:beam:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 50,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 79
+      }
+    },
+    {
+      "id": "v3:beam:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 37,
+      "hits": 29,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 91
+      }
+    },
+    {
+      "id": "v3:beam:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 21,
+      "hits": 0,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 160
+      }
+    },
+    {
+      "id": "v3:beam:12:b",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 7,
+      "hits": 12,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 452
+      }
+    },
+    {
+      "id": "v3:beam:12:c",
+      "equipped": 6,
+      "activeMatches": 5,
+      "activations": 17,
+      "hits": 12,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 429
+      }
+    },
+    {
+      "id": "v3:beam:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 18,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 88
+      }
+    },
+    {
+      "id": "v3:beam:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 32,
+      "hits": 35,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 89
+      }
+    },
+    {
+      "id": "v3:beam:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 23,
+      "hits": 19,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 158
+      }
+    },
+    {
+      "id": "v3:beam:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 3,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:beam:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 6,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:beam:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 13,
+      "first": {
+        "seed": 3304,
+        "left": "seed",
+        "right": "beam",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:cue_master:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 13,
+      "hits": 0,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 115
+      }
+    },
+    {
+      "id": "v3:cue_master:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 70
+      }
+    },
+    {
+      "id": "v3:cue_master:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 3,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 70
+      }
+    },
+    {
+      "id": "v3:cue_master:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 59,
+      "hits": 29,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 12
+      }
+    },
+    {
+      "id": "v3:cue_master:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 50,
+      "hits": 48,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 35
+      }
+    },
+    {
+      "id": "v3:cue_master:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 50,
+      "hits": 0,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 16
+      }
+    },
+    {
+      "id": "v3:cue_master:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 33,
+      "hits": 6,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 157
+      }
+    },
+    {
+      "id": "v3:cue_master:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 12,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 70
+      }
+    },
+    {
+      "id": "v3:cue_master:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 61,
+      "hits": 10,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 1
+      }
+    },
+    {
+      "id": "v3:cue_master:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 0,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 157
+      }
+    },
+    {
+      "id": "v3:cue_master:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 18,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 99
+      }
+    },
+    {
+      "id": "v3:cue_master:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 11,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 249
+      }
+    },
+    {
+      "id": "v3:cue_master:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 17,
+      "hits": 17,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 327
+      }
+    },
+    {
+      "id": "v3:cue_master:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 21,
+      "hits": 36,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 70
+      }
+    },
+    {
+      "id": "v3:cue_master:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 42,
+      "hits": 42,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 70
+      }
+    },
+    {
+      "id": "v3:cue_master:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 21,
+      "hits": 0,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 171
+      }
+    },
+    {
+      "id": "v3:cue_master:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:cue_master:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 18,
+      "hits": 0,
+      "first": {
+        "seed": 3305,
+        "left": "blade",
+        "right": "cue_master",
+        "side": "b",
+        "tick": 269
+      }
+    },
+    {
+      "id": "v3:scrap_mech:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 46
+      }
+    },
+    {
+      "id": "v3:scrap_mech:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 18,
+      "hits": 0,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 181
+      }
+    },
+    {
+      "id": "v3:scrap_mech:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 89,
+      "hits": 0,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 97
+      }
+    },
+    {
+      "id": "v3:scrap_mech:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 44,
+      "hits": 30,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 20
+      }
+    },
+    {
+      "id": "v3:scrap_mech:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 58,
+      "hits": 9,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 36
+      }
+    },
+    {
+      "id": "v3:scrap_mech:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 31,
+      "hits": 21,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 46
+      }
+    },
+    {
+      "id": "v3:scrap_mech:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 45,
+      "hits": 40,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 171
+      }
+    },
+    {
+      "id": "v3:scrap_mech:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 22,
+      "hits": 0,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 181
+      }
+    },
+    {
+      "id": "v3:scrap_mech:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 233
+      }
+    },
+    {
+      "id": "v3:scrap_mech:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 38,
+      "hits": 7,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 186
+      }
+    },
+    {
+      "id": "v3:scrap_mech:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 33,
+      "hits": 14,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 20
+      }
+    },
+    {
+      "id": "v3:scrap_mech:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 17,
+      "hits": 0,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 459
+      }
+    },
+    {
+      "id": "v3:scrap_mech:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 27,
+      "hits": 28,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 233
+      }
+    },
+    {
+      "id": "v3:scrap_mech:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 12,
+      "hits": 10,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 264
+      }
+    },
+    {
+      "id": "v3:scrap_mech:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 81,
+      "hits": 31,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 18
+      }
+    },
+    {
+      "id": "v3:scrap_mech:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 5,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:scrap_mech:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 0,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:scrap_mech:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 21,
+      "hits": 3,
+      "first": {
+        "seed": 3306,
+        "left": "portal",
+        "right": "scrap_mech",
+        "side": "b",
+        "tick": 220
+      }
+    },
+    {
+      "id": "v3:prism:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 8,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 25
+      }
+    },
+    {
+      "id": "v3:prism:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 27,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 44
+      }
+    },
+    {
+      "id": "v3:prism:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 41,
+      "hits": 6,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 66
+      }
+    },
+    {
+      "id": "v3:prism:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 47,
+      "hits": 10,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 24
+      }
+    },
+    {
+      "id": "v3:prism:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 32,
+      "hits": 27,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 57
+      }
+    },
+    {
+      "id": "v3:prism:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 13,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 18
+      }
+    },
+    {
+      "id": "v3:prism:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 44,
+      "hits": 51,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 82
+      }
+    },
+    {
+      "id": "v3:prism:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 22,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 43
+      }
+    },
+    {
+      "id": "v3:prism:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 45,
+      "hits": 44,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 54
+      }
+    },
+    {
+      "id": "v3:prism:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 38,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 110
+      }
+    },
+    {
+      "id": "v3:prism:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 30,
+      "hits": 28,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 66
+      }
+    },
+    {
+      "id": "v3:prism:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 36,
+      "hits": 17,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 123
+      }
+    },
+    {
+      "id": "v3:prism:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 20,
+      "hits": 19,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 71
+      }
+    },
+    {
+      "id": "v3:prism:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 26,
+      "hits": 23,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 98
+      }
+    },
+    {
+      "id": "v3:prism:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 23,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 86
+      }
+    },
+    {
+      "id": "v3:prism:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:prism:18:b",
+      "equipped": 6,
+      "activeMatches": 2,
+      "activations": 2,
+      "hits": 1,
+      "first": {
+        "seed": 3312,
+        "left": "prism",
+        "right": "bolt",
+        "side": "a",
+        "tick": 625
+      }
+    },
+    {
+      "id": "v3:prism:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 9,
+      "first": {
+        "seed": 3307,
+        "left": "summoner",
+        "right": "prism",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:gravity:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 54,
+      "hits": 0,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 11
+      }
+    },
+    {
+      "id": "v3:gravity:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 24,
+      "hits": 24,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 286
+      }
+    },
+    {
+      "id": "v3:gravity:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 38,
+      "hits": 12,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 1
+      }
+    },
+    {
+      "id": "v3:gravity:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 40,
+      "hits": 21,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 12
+      }
+    },
+    {
+      "id": "v3:gravity:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 47,
+      "hits": 20,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 18
+      }
+    },
+    {
+      "id": "v3:gravity:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 32,
+      "hits": 19,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 9
+      }
+    },
+    {
+      "id": "v3:gravity:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 23,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 16
+      }
+    },
+    {
+      "id": "v3:gravity:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 41,
+      "hits": 20,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 60
+      }
+    },
+    {
+      "id": "v3:gravity:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 32,
+      "hits": 32,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 17
+      }
+    },
+    {
+      "id": "v3:gravity:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 13,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 69
+      }
+    },
+    {
+      "id": "v3:gravity:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 39,
+      "hits": 0,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 14
+      }
+    },
+    {
+      "id": "v3:gravity:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 33,
+      "hits": 18,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 54
+      }
+    },
+    {
+      "id": "v3:gravity:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 38,
+      "hits": 73,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 55
+      }
+    },
+    {
+      "id": "v3:gravity:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 39,
+      "hits": 17,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 48
+      }
+    },
+    {
+      "id": "v3:gravity:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 32,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 53
+      }
+    },
+    {
+      "id": "v3:gravity:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 5,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:gravity:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 4,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:gravity:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 23,
+      "hits": 43,
+      "first": {
+        "seed": 3308,
+        "left": "crystal",
+        "right": "gravity",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:hourglass:3:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 45,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:3:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 66,
+      "hits": 15,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 24
+      }
+    },
+    {
+      "id": "v3:hourglass:3:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 60,
+      "hits": 36,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 33
+      }
+    },
+    {
+      "id": "v3:hourglass:6:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 11,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:6:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 43,
+      "hits": 11,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 7
+      }
+    },
+    {
+      "id": "v3:hourglass:6:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 59,
+      "hits": 24,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 33
+      }
+    },
+    {
+      "id": "v3:hourglass:9:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 38,
+      "hits": 34,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:9:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 55,
+      "hits": 28,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 46
+      }
+    },
+    {
+      "id": "v3:hourglass:9:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 29,
+      "hits": 0,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 192
+      }
+    },
+    {
+      "id": "v3:hourglass:12:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 26,
+      "hits": 22,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:12:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 41,
+      "hits": 38,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 113
+      }
+    },
+    {
+      "id": "v3:hourglass:12:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 42,
+      "hits": 20,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:15:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 34,
+      "hits": 23,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:15:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 35,
+      "hits": 28,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 99
+      }
+    },
+    {
+      "id": "v3:hourglass:15:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 42,
+      "hits": 15,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 49
+      }
+    },
+    {
+      "id": "v3:hourglass:18:a",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 10,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 183
+      }
+    },
+    {
+      "id": "v3:hourglass:18:b",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 1,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 165
+      }
+    },
+    {
+      "id": "v3:hourglass:18:c",
+      "equipped": 6,
+      "activeMatches": 6,
+      "activations": 6,
+      "hits": 1,
+      "first": {
+        "seed": 3309,
+        "left": "beam",
+        "right": "hourglass",
+        "side": "b",
+        "tick": 625
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName} from './packages/content/signature-v3.js';
+import {signaturePreset} from './packages/content/signature-build.js';
+import {portrait,htmlEsc as esc} from './ball-ui.js';
+
+const normal=Object.values(classes).filter(c=>!c.hidden);
+const levels=Array.from({length:20},(_,i)=>[i,'Lv.'+(i+1)]);
+const choices=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b);
+const select=(label,key,current,items)=>`<label>${label}<select data-practice-setting="${key}">${items.map(([id,name,title])=>
+  `<option value="${esc(id)}" ${String(current)===String(id)?'selected':''} title="${esc(title||name)}">${esc(name)}</option>`).join('')}</select></label>`;
+export function labBuild(state,side){
+  const level=Number(state[side+'Level']);
+  const pattern=AUGMENT_LEVELS.map(lv=>state[side+lv]||'a').join('');
+  return signaturePreset(state[side],level,pattern,state[side+16]||'a');
+}
+
+export function signatureSide(state,side){
+  const b=labBuild(state,side),c=classes[b.classId],level=b.level+1;
+  const tune=choices.filter(lv=>lv<=level).map(lv=>{
+    const options=lv===16?c.a:c.u.map(d=>[d[0],d[AUGMENT_LEVELS.indexOf(lv)+1]]);
+    const pick=state[side+lv]||'a';
+    return select('Lv.'+lv+(lv===16?' 각성':lv===20?' 초월':' 증강'),side+lv,pick,
+      options.map(([name,desc],i)=>['abc'[i],'ABC'[i]+' · '+name,desc]));
+  }).join('');
+  const tag=side==='left'?'내 연습 공':'상대 공';
+  return `<div class="lab-side"><h4>${tag}</h4>
+    ${select('레벨',side+'Level',b.level,levels)}
+    ${c?select('직업',side,b.classId,normal.map(row=>[row.id,row.n[0]])):''}
+    <div class="sig-current">${portrait(b)}<div><strong>${esc(signatureName(b.classId,b.level))}</strong><p>${esc(c?.desc||'두 공이 부딪히며 싸워요.')}</p></div></div>
+    <div class="sig-tuning">${tune}</div></div>`;
+}

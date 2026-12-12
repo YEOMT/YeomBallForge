@@ -1,0 +1,1833 @@
+{
+  "scope": "Full-size solo domains, first hitting seed. Control disables only the domain. Not a hit-rate sample.",
+  "rows": [
+    {
+      "id": "v3:crimson:domain:a",
+      "seed": 50001,
+      "attempts": 2,
+      "ok": true,
+      "damage": 8,
+      "shapes": [
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater",
+        "crater"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          29.99,
+          61.3,
+          145.42,
+          265.1,
+          -25.45
+        ],
+        [
+          131.32,
+          165.11,
+          130.82,
+          137.01,
+          33.04
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            44.95,
+            74.32,
+            106.69,
+            74.5,
+            -171.41
+          ],
+          [
+            158.29,
+            175.53,
+            213.25,
+            -87.64,
+            127.84
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crimson:domain:b",
+      "seed": 50050,
+      "attempts": 1,
+      "ok": true,
+      "damage": 20,
+      "shapes": [
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road",
+        "fire-road"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          73.94,
+          169.2,
+          91.6,
+          -5.5,
+          186.48
+        ],
+        [
+          85.36,
+          130.44,
+          135.19,
+          99.45,
+          -118.85
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            101.82,
+            89.44,
+            183.94,
+            -77.02,
+            -169.64
+          ],
+          [
+            109.36,
+            98.13,
+            24.27,
+            49.17,
+            145.55
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:domain:a",
+      "seed": 50100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 56,
+      "shapes": [
+        "ice-wall",
+        "ice-wall",
+        "ice-break",
+        "ice-wall",
+        "ice-wall",
+        "ice-wall",
+        "ice-wall",
+        "ice-break",
+        "ice-wall",
+        "ice-wall",
+        "ice-break",
+        "ice-break"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          193.66,
+          158.16,
+          174.37,
+          -74.21,
+          155.14
+        ],
+        [
+          115.68,
+          96.85,
+          104.19,
+          137.21,
+          -2.52
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            89.94,
+            130.3,
+            132.69,
+            126.99,
+            121.13
+          ],
+          [
+            96.41,
+            103.29,
+            75.43,
+            -57.04,
+            69.25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:frost:domain:b",
+      "seed": 50150,
+      "attempts": 1,
+      "ok": true,
+      "damage": 69,
+      "shapes": [
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave",
+        "winter-wave"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          162.47,
+          190.2,
+          194.35,
+          143.33,
+          -81.42
+        ],
+        [
+          21.85,
+          213.16,
+          143.24,
+          -99.62,
+          -3.23
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            240.12,
+            147.3,
+            211.02,
+            -123.27,
+            -118.39
+          ],
+          [
+            91.85,
+            81.9,
+            55.09,
+            86.71,
+            -41.31
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:domain:a",
+      "seed": 50200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 56.4,
+      "shapes": [
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire",
+        "storm-wire"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          49.88,
+          197.54,
+          68.5,
+          153.9,
+          84.11
+        ],
+        [
+          57.59,
+          158.59,
+          168.43,
+          122.12,
+          -95.59
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            49.88,
+            197.54,
+            68.5,
+            153.9,
+            84.11
+          ],
+          [
+            113.69,
+            158.59,
+            168.43,
+            122.12,
+            -95.59
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:bolt:domain:b",
+      "seed": 50250,
+      "attempts": 1,
+      "ok": true,
+      "damage": 85,
+      "shapes": [
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark",
+        "lightning-mark"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          108.95,
+          200.49,
+          105.54,
+          -224.64,
+          116.85
+        ],
+        [
+          62.78,
+          146.36,
+          88.4,
+          -178.25,
+          -2.96
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            0,
+            31.31,
+            177.62,
+            146.25,
+            62
+          ],
+          [
+            132.34,
+            69.49,
+            139.03,
+            -112.26,
+            106.81
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:domain:a",
+      "seed": 50300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 14,
+      "shapes": [
+        "return-wall"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          55.72,
+          101.42,
+          178.01,
+          21.12,
+          152.07
+        ],
+        [
+          56.82,
+          132.84,
+          86.41,
+          -49.84,
+          142.15
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            170.47,
+            201.25,
+            83.54,
+            -129.09,
+            62.95
+          ],
+          [
+            104.51,
+            193.71,
+            194.58,
+            -124.38,
+            82.58
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:mace:domain:b",
+      "seed": 50350,
+      "attempts": 1,
+      "ok": true,
+      "damage": 30,
+      "shapes": [
+        "fault",
+        "uplift",
+        "fault",
+        "uplift",
+        "fault",
+        "uplift",
+        "fault",
+        "uplift",
+        "fault",
+        "uplift",
+        "fault",
+        "uplift"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          104.17,
+          194,
+          87.65,
+          0.65,
+          154.62
+        ],
+        [
+          76.66,
+          184.45,
+          134.07,
+          -119.66,
+          -79.53
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            32.56,
+            124.98,
+            63.11,
+            153.73,
+            -18.1
+          ],
+          [
+            93.22,
+            181.61,
+            149.35,
+            -10.55,
+            154.64
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:domain:a",
+      "seed": 50400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 84.8,
+      "shapes": [
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze",
+        "thorn-maze"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          221.36,
+          115.68,
+          24.12,
+          -94.79,
+          142.38
+        ],
+        [
+          15.53,
+          89.84,
+          113.95,
+          131.59,
+          81.34
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            207.14,
+            202.56,
+            46.1,
+            170.27,
+            23.56
+          ],
+          [
+            171.87,
+            101.86,
+            203.06,
+            146.36,
+            49.28
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:seed:domain:b",
+      "seed": 50450,
+      "attempts": 1,
+      "ok": true,
+      "damage": 55.2,
+      "shapes": [
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain",
+        "bloom-chain"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          216.59,
+          206.33,
+          207.89,
+          -43.3,
+          166.37
+        ],
+        [
+          59.02,
+          153.47,
+          96.39,
+          -8.93,
+          -138.27
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            275.33,
+            53.22,
+            188.26,
+            -59.28,
+            -160.71
+          ],
+          [
+            151.75,
+            180.53,
+            55.41,
+            -85.31,
+            -103.64
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:domain:a",
+      "seed": 50500,
+      "attempts": 1,
+      "ok": true,
+      "damage": 32,
+      "shapes": [
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance",
+        "lunar-dance"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          175.82,
+          155.08,
+          215,
+          -99.94,
+          -138.54
+        ],
+        [
+          30.35,
+          65.24,
+          32.66,
+          100.14,
+          117.58
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            175.82,
+            155.08,
+            215,
+            -99.94,
+            -138.54
+          ],
+          [
+            56.35,
+            65.24,
+            32.66,
+            100.14,
+            117.58
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:blade:domain:b",
+      "seed": 50551,
+      "attempts": 2,
+      "ok": true,
+      "damage": 31.7,
+      "shapes": [
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash",
+        "eclipse-slash"
+      ],
+      "activeTicks": 424,
+      "warning": 120,
+      "start": 165,
+      "end": 589,
+      "state": [
+        [
+          147.16,
+          205.11,
+          205.97,
+          132.93,
+          -108.4
+        ],
+        [
+          0,
+          98.07,
+          98.5,
+          109.34,
+          109.78
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            101.21,
+            213.18,
+            167.44,
+            -128.71,
+            -106.02
+          ],
+          [
+            0,
+            150.57,
+            135.41,
+            138.24,
+            70.1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:domain:a",
+      "seed": 50607,
+      "attempts": 8,
+      "ok": true,
+      "damage": 8,
+      "shapes": [
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate",
+        "mirror-gate"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          82.75,
+          147.69,
+          147.23,
+          -152.46,
+          -109.23
+        ],
+        [
+          64.35,
+          78.2,
+          97.82,
+          128.13,
+          91.65
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            128.01,
+            46.59,
+            104.08,
+            -33.88,
+            -168.63
+          ],
+          [
+            129.92,
+            158.99,
+            201.46,
+            141.03,
+            -47.25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:portal:domain:b",
+      "seed": 50650,
+      "attempts": 1,
+      "ok": true,
+      "damage": 72,
+      "shapes": [
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock",
+        "rift-lock"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          47.17,
+          130.11,
+          17.43,
+          165.43,
+          5.55
+        ],
+        [
+          18.35,
+          144.87,
+          49.23,
+          148.31,
+          62.88
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            155.39,
+            52.43,
+            90.51,
+            14.75,
+            169.79
+          ],
+          [
+            85.4,
+            17.94,
+            17,
+            8.85,
+            130.67
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:domain:a",
+      "seed": 50700,
+      "attempts": 1,
+      "ok": true,
+      "damage": 18,
+      "shapes": [
+        "mirror-shadow",
+        "mirror-shadow",
+        "mirror-shadow",
+        "mirror-shadow",
+        "mirror-shadow"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          115.55,
+          137,
+          204.16,
+          49.51,
+          170.44
+        ],
+        [
+          19.13,
+          129.89,
+          96.09,
+          16.94,
+          -133.31
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            130.51,
+            135.59,
+            180.8,
+            -140.17,
+            99.53
+          ],
+          [
+            24.85,
+            159.57,
+            125.54,
+            51.79,
+            145.92
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:summoner:domain:b",
+      "seed": 50750,
+      "attempts": 1,
+      "ok": true,
+      "damage": 90,
+      "shapes": [
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt",
+        "night-hunt"
+      ],
+      "activeTicks": 458,
+      "warning": 120,
+      "start": 165,
+      "end": 623,
+      "state": [
+        [
+          178.16,
+          84.05,
+          159.35,
+          -189.38,
+          -23.91
+        ],
+        [
+          0,
+          116.79,
+          168.52,
+          129.83,
+          34.06
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            178.16,
+            32.69,
+            146.38,
+            160.66,
+            -22.38
+          ],
+          [
+            69.07,
+            178.05,
+            194.76,
+            117.68,
+            90.68
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:domain:a",
+      "seed": 50800,
+      "attempts": 1,
+      "ok": true,
+      "damage": 18,
+      "shapes": [
+        "castle-mirror"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          164.92,
+          20.3,
+          201.85,
+          60.28,
+          157.99
+        ],
+        [
+          147.88,
+          21.4,
+          63.28,
+          80,
+          123.96
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            158.68,
+            20.3,
+            201.85,
+            60.28,
+            157.99
+          ],
+          [
+            165.88,
+            21.4,
+            63.28,
+            80,
+            123.96
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:crystal:domain:b",
+      "seed": 50850,
+      "attempts": 1,
+      "ok": true,
+      "damage": 66,
+      "shapes": [
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale",
+        "glass-gale"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          225.5,
+          43.54,
+          166.48,
+          86.02,
+          146.7
+        ],
+        [
+          39.63,
+          113.91,
+          97.03,
+          -138.64,
+          66.57
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            225.5,
+            43.54,
+            166.48,
+            86.02,
+            146.7
+          ],
+          [
+            105.63,
+            113.91,
+            97.03,
+            -138.64,
+            66.57
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:domain:a",
+      "seed": 50900,
+      "attempts": 1,
+      "ok": true,
+      "damage": 13,
+      "shapes": [
+        "beam-trace",
+        "beam-trace",
+        "beam-trace",
+        "beam-trace"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          193.43,
+          46.24,
+          175.8,
+          29.35,
+          -168.09
+        ],
+        [
+          119.53,
+          60.4,
+          57.22,
+          108.77,
+          110.04
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            193.43,
+            46.24,
+            175.8,
+            29.35,
+            -168.09
+          ],
+          [
+            132.53,
+            60.4,
+            57.22,
+            108.77,
+            110.04
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:beam:domain:b",
+      "seed": 50950,
+      "attempts": 1,
+      "ok": true,
+      "damage": 66,
+      "shapes": [
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens",
+        "lens"
+      ],
+      "activeTicks": 467,
+      "warning": 120,
+      "start": 165,
+      "end": 632,
+      "state": [
+        [
+          166.86,
+          64.4,
+          214.9,
+          190.86,
+          58.48
+        ],
+        [
+          0,
+          51.96,
+          181.87,
+          -14.71,
+          115.32
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            166.86,
+            97.97,
+            198.66,
+            175.42,
+            -39.74
+          ],
+          [
+            41.59,
+            46.03,
+            198.88,
+            -3.82,
+            141.94
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:domain:a",
+      "seed": 51002,
+      "attempts": 3,
+      "ok": true,
+      "damage": 30,
+      "shapes": [
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge",
+        "rail-charge"
+      ],
+      "activeTicks": 364,
+      "warning": 120,
+      "start": 165,
+      "end": 529,
+      "state": [
+        [
+          186.24,
+          182.28,
+          117.42,
+          149.87,
+          -87.59
+        ],
+        [
+          0,
+          83.9,
+          109.95,
+          134.82,
+          -72.65
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            156.86,
+            200.28,
+            99.89,
+            -162.67,
+            -67.3
+          ],
+          [
+            0,
+            180.13,
+            135.31,
+            -0.18,
+            -145.48
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:cue_master:domain:b",
+      "seed": 51050,
+      "attempts": 1,
+      "ok": true,
+      "damage": 2,
+      "shapes": [
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket-return",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket-return",
+        "pocket-return",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket",
+        "pocket"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          208.2,
+          65.57,
+          199.51,
+          161.35,
+          57.96
+        ],
+        [
+          22,
+          127.32,
+          41.5,
+          -22.46,
+          153.09
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            147.74,
+            174.53,
+            160.66,
+            -2.22,
+            171.93
+          ],
+          [
+            27.5,
+            195.04,
+            198.03,
+            -75.28,
+            -134.82
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:domain:a",
+      "seed": 51100,
+      "attempts": 1,
+      "ok": true,
+      "damage": 82.4,
+      "shapes": [
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive",
+        "magnet-dive"
+      ],
+      "activeTicks": 352,
+      "warning": 120,
+      "start": 165,
+      "end": 517,
+      "state": [
+        [
+          118.43,
+          59.95,
+          37.14,
+          168.2,
+          30.5
+        ],
+        [
+          0,
+          157.62,
+          18.31,
+          -128.3,
+          71.64
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            96.47,
+            70.03,
+            74.56,
+            65.74,
+            -158.88
+          ],
+          [
+            44.69,
+            191,
+            141.48,
+            -57.26,
+            -143.8
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:scrap_mech:domain:b",
+      "seed": 51150,
+      "attempts": 1,
+      "ok": true,
+      "damage": 32,
+      "shapes": [
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "hangar",
+        "recall-armor",
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "hangar",
+        "recall-armor",
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "hangar",
+        "recall-armor",
+        "hangar",
+        "recall-armor",
+        "reassembly",
+        "recall-armor",
+        "recall-armor"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          111.04,
+          149.95,
+          121.63,
+          259.58,
+          32.22
+        ],
+        [
+          42.13,
+          213.46,
+          137.96,
+          77.45,
+          124.55
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            228.64,
+            25.33,
+            70.2,
+            166.49,
+            37.14
+          ],
+          [
+            204.06,
+            45.47,
+            122.93,
+            -41.08,
+            -149.36
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:domain:a",
+      "seed": 51200,
+      "attempts": 1,
+      "ok": true,
+      "damage": 30,
+      "shapes": [
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow",
+        "rainbow"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          109.17,
+          52.1,
+          110.69,
+          -145.01,
+          -92.34
+        ],
+        [
+          0,
+          211.77,
+          149.27,
+          -94.77,
+          119.19
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            109.17,
+            49.8,
+            109.12,
+            -145.02,
+            -92.34
+          ],
+          [
+            2.09,
+            210.16,
+            151.26,
+            -94.89,
+            119.35
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:prism:domain:b",
+      "seed": 51250,
+      "attempts": 1,
+      "ok": true,
+      "damage": 39.3,
+      "shapes": [
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night",
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night",
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night",
+        "bleach",
+        "bleach",
+        "bleach",
+        "white-night"
+      ],
+      "activeTicks": 345,
+      "warning": 120,
+      "start": 165,
+      "end": 510,
+      "state": [
+        [
+          171.82,
+          118.7,
+          155.86,
+          170.81,
+          25.35
+        ],
+        [
+          0,
+          64.65,
+          83.19,
+          147.07,
+          44.98
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            125.51,
+            151.92,
+            77.79,
+            -43.94,
+            -166.51
+          ],
+          [
+            0,
+            174.37,
+            51.14,
+            -148.55,
+            -31.47
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:domain:a",
+      "seed": 51300,
+      "attempts": 1,
+      "ok": true,
+      "damage": 48,
+      "shapes": [
+        "well",
+        "well",
+        "well",
+        "well"
+      ],
+      "activeTicks": 450,
+      "warning": 120,
+      "start": 165,
+      "end": 615,
+      "state": [
+        [
+          125.28,
+          63.74,
+          145.84,
+          140.36,
+          -97.16
+        ],
+        [
+          0,
+          117.24,
+          117.37,
+          102.34,
+          116.42
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            96.51,
+            167.76,
+            18.15,
+            -166.08,
+            54.75
+          ],
+          [
+            0,
+            144.54,
+            43.61,
+            1.25,
+            147.98
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:gravity:domain:b",
+      "seed": 51350,
+      "attempts": 1,
+      "ok": true,
+      "damage": 60,
+      "shapes": [
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well",
+        "reverse-well"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          156.2,
+          204.92,
+          66.09,
+          162.07,
+          59.65
+        ],
+        [
+          40.73,
+          22.37,
+          47.29,
+          -164.88,
+          -113.57
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            116.17,
+            136.11,
+            129.6,
+            14.72,
+            171
+          ],
+          [
+            69.41,
+            26.72,
+            155.21,
+            68.42,
+            -133.48
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:domain:a",
+      "seed": 51400,
+      "attempts": 1,
+      "ok": true,
+      "damage": 12,
+      "shapes": [
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday",
+        "yesterday"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          223.36,
+          156.8,
+          69.57,
+          -97.21,
+          -134.54
+        ],
+        [
+          167.6,
+          70.78,
+          155.81,
+          129.3,
+          85.46
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            235.71,
+            215,
+            137.03,
+            -123.43,
+            -110.15
+          ],
+          [
+            156.5,
+            23.2,
+            154.82,
+            60.66,
+            139.75
+          ]
+        ]
+      }
+    },
+    {
+      "id": "v3:hourglass:domain:b",
+      "seed": 51450,
+      "attempts": 1,
+      "ok": true,
+      "damage": 53,
+      "shapes": [
+        "noon",
+        "noon",
+        "noon",
+        "noon",
+        "noon"
+      ],
+      "activeTicks": 480,
+      "warning": 120,
+      "start": 165,
+      "end": 645,
+      "state": [
+        [
+          146.04,
+          207.97,
+          97.95,
+          -140.21,
+          -97.64
+        ],
+        [
+          48.6,
+          127.04,
+          167.89,
+          117.14,
+          -98.76
+        ]
+      ],
+      "control": {
+        "damage": 0,
+        "shapes": [],
+        "activeTicks": 0,
+        "state": [
+          [
+            128.76,
+            188.24,
+            64.86,
+            -5.25,
+            -171.23
+          ],
+          [
+            108.4,
+            30.65,
+            176.94,
+            -106.9,
+            -109.48
+          ]
+        ]
+      }
+    }
+  ]
+}

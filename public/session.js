@@ -1,3 +1,4 @@
+import {refreshOfferClock} from './signature-forge.js';
 import {publicLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
 import { lobby, quiz, forge, locked, results, waiting, phases, modes, esc, button, who } from "./session-screens.js";
@@ -259,7 +260,8 @@ class SessionUI {
     const remaining=classroomClock(this.room,this.lastFrame||this.room.battle,Date.now()+(this.serverOffset||0));
     const time = remaining==null?'':formatClock(remaining);
     if (clock.textContent !== time) clock.textContent = time;
-    const prep=this.root.querySelector("[data-prep-clock]");if(prep)prep.textContent=time;
+    refreshOfferClock(this.root,(this.room.ranking?.clockMs??0)+(this.room.paused?0:Math.max(0,Date.now()+this.serverOffset-this.room.serverTime)));
+    const prep=this.root.querySelector('[data-prep-clock]');if(prep)prep.textContent=time;
   }
 
   notify(message) {

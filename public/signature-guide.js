@@ -1,0 +1,45 @@
+import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS} from './packages/content/signature-v3.js';
+import {htmlEsc as esc,portrait} from './ball-ui.js';
+
+// Match-up notes describe observable conditions. The balls move automatically.
+const notes={
+  crimson:'벽을 여러 번 찍고 돌아오는 궤도에서 강해요. 돌진 전에 감속시키는 빌드가 연속 충돌을 줄여요.',
+  frost:'빙벽으로 진로를 좁히거나 한겨울의 눈에서 냉기를 쌓아요. 먼 거리에서 쏘는 투사체는 본체가 느려져도 날아가요.',
+  bolt:'한 줄을 따라 돌진하거나 직전 위치에 표적을 남겨요. 표식이 떨어지기 전에 방향을 바꾸는 이동기가 유리해요.',
+  mace:'추의 회전 반경과 벽 사이에 상대를 가두면 강력해요. 회전 반경 밖에서도 닿는 광선에 빈틈이 있어요.',
+  seed:'씨앗이 남은 자리에 덩굴과 꽃이 이어져요. 자리를 자주 바꾸는 상대에게는 개화가 빗나갈 수 있어요.',
+  blade:'초승달이 돌아오거나 표식이 겹칠 때 연속으로 베어요. 궤도가 만들어진 뒤 빠져나오는 순간 이동에 약해요.',
+  portal:'벽에 닿을 때 이동하거나 양쪽에 시간차로 문을 열어요. 출구 근처에 남는 장판은 피하기 어려워요.',
+  summoner:'그림자가 따라오거나 여러 방향에서 협공해요. 포위망이 완성되기 전 빠르게 파고드는 상대가 위협적이에요.',
+  crystal:'들어오는 탄을 되돌리거나 여러 방향으로 파편을 날려요. 성채의 첫 반사가 끝나면 후속 공격이 통하기 쉬워요.',
+  beam:'조준이 끝난 직선을 강하게 관통해요. 발사 직전에 옆으로 이동하는 상대에게 빗나갈 수 있어요.',
+  cue_master:'흰 공이 다른 벽을 연달아 맞히면 강해져요. 쿠션 전에 궤도를 흔드는 밀기와 끌기가 변수를 만들어요.',
+  scrap_mech:'분리된 장갑이 공격하고 회수할 때 방어 기회가 생겨요. 부품과 멀어지는 방향으로 밀리면 수리가 늦어져요.',
+  prism:'빛을 나누거나 한 곳에 겹쳐요. 광선이 모인 지점을 빠르게 벗어나는 상대에게 집중 공격이 빗나가요.',
+  gravity:'한 지점으로 끌어당긴 뒤 폭발시켜요. 영역에 들어오기 전부터 닿는 원거리 공격이 유리할 수 있어요.',
+  hourglass:'기록한 위치와 경로를 다시 사용해요. 같은 자리에 오래 남는 장판은 귀환 뒤에도 위험해요.'
+};
+
+export function guideMarkup(){
+  const jobs=Object.values(classes).map(c=>'<option value="'+c.id+'">'+esc(c.n[0])+'</option>');
+  const levels=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b).map(n=>
+    '<option value="'+n+'"'+(n===16?' selected':'')+'>Lv.'+n+(n===16?' 각성':n===20?' 초월':' 증강')+'</option>');
+  return '<details class="sig-guide"><summary>전투 도감 · 기술과 상성</summary>'+
+    '<div class="sg-pick"><select aria-label="도감 직업">'+jobs.join('')+'</select>'+
+    '<select aria-label="도감 단계">'+levels.join('')+'</select></div><div class="sg-info"></div></details>';
+}
+export function bindGuide(shelf){
+  const guide=shelf.querySelector('.sig-guide');
+  const [job,level]=guide.querySelectorAll('select');
+  const render=()=>{
+    const c=classes[job.value],n=Number(level.value);
+    const lines=n===16?c.a:c.u.map(u=>[u[0],u[1+AUGMENT_LEVELS.indexOf(n)]]);
+    const panel=guide.querySelector('.sg-info');
+    panel.style.setProperty('--job',c.c);
+    panel.innerHTML='<div>'+portrait({classId:c.id})+'<div><b>'+esc(c.n[n===16?3:n===20?4:n>9?2:n>4?1:0])+
+      '</b><p>'+esc(notes[c.id])+'</p></div></div><ol>'+lines.map(([name,summary],i)=>
+        '<li><b>'+'ABC'[i]+' · '+esc(name)+'</b><p>'+esc(summary)+'</p></li>').join('')+'</ol>';
+  };
+  guide.ontoggle=()=>{if(guide.open)render();};
+  job.onchange=level.onchange=render;
+}

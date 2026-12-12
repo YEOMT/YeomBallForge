@@ -1,0 +1,86 @@
+import {activeSignature,signatureName,SIGNATURE_RULESET,SIGNATURE_META,SIGNATURE_CLASSES} from '../content/signature-v3.js';
+import {runAugment} from './signature-augments.js';
+import {makeContext,advanceSignatures} from './signature-primitives.js';
+import {updateZones,runDomain,closeDomain} from './signature-domains.js';
+import {runFinisher} from './signature-finishers.js';
+
+export function configureSignature(a,builds){
+  if(!builds.some(b=>b.rulesetId===SIGNATURE_RULESET))return;
+  if(builds.length>2||!builds.every(b=>b.rulesetId===SIGNATURE_RULESET))throw Error('혼합 규칙 대전 불가');
+  Object.assign(a,SIGNATURE_META);
+  a.sig={objects:[],serial:0};
+  for(const [i,b] of a.balls.entries()){
+    const build=builds[i];
+    const {picks,domain}=activeSignature(build);
+    if((b.level>0&&!Object.hasOwn(SIGNATURE_CLASSES,build.classId))||
+      (b.level===0&&b.classId!=='basic')||build.pendingChoice||
+      (build.abilityRevision!=null&&build.abilityRevision!==SIGNATURE_META.abilityRevision))
+      throw Error('미완성 시그니처 빌드');
+    b.ballName=signatureName(b.classId,b.level);
+    b.sig={enemy:a.balls[1-i],picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
+      public:{picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
+        awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
+      state:{},queue:[],history:[],wounds:[],field:{},status:domain?'charging':'locked',zone:null,
+      guard:0,guardUntil:0,absorbed:0,healed:0,left:b.domainState.side==='left'};
+  }
+}
+
+// Consume settled contacts at the next step, outside applyDamage. A spawned
+// child can deal damage, but never trigger another augment or reflection.
+export function signatureSignal(a,e,owner,target){
+  if(e.abilityId||e.kind?.startsWith('signature-'))return;
+  if(e.procDepth>0&&e.kind!=='wallslam')return;
+  function send(b,kind){
+    if(!b?.sig||b.sig.queue.length>=24)return;
+    b.sig.queue.push({kind,tick:e.tick,attack:e.type==='block'?'block':e.kind,
+      x:e.x,y:e.y,nx:e.nx??0,ny:e.ny??0,damage:e.damage,rootAttackId:e.rootAttackId});
+  }
+  if(e.type==='hit'&&e.damage>0){
+    send(owner,'hit');send(target,'hurt');
+    if(e.kind==='wallslam')send(owner,'slam');
+  }else if(e.type==='wall'){send(owner,'wall');send(owner?.sig?.enemy,'enemy-wall');}
+  else if(e.type==='block')send(owner,'hurt');
+  else if(e.type==='skill')send(owner,'skill');
+}
+export function signatureStep(a,m){
+  updateZones(a,m);
+  for(const b of a.balls){
+    const s=b.sig;
+    if(!s.enemy?.alive)continue;
+    if(s.guardUntil<=a.tick)s.guard=0;
+    if(a.tick%10===1){
+      if(s.history.length===16)s.history.shift();
+      s.history.push({x:b.x,y:b.y,vx:b.vx,vy:b.vy});
+    }
+    const ctx=makeContext(a,b,s.enemy,m);
+    const events=s.queue;s.queue=[];
+    events.push({kind:'tick',tick:a.tick});
+    for(const e of events){
+      if(e.kind==='hurt'&&e.damage){
+        s.wounds.push(e);if(s.wounds.length>6)s.wounds.shift();
+      }
+      if(e.kind==='hit'||e.kind==='skill')s.lastAttack=e;
+    }
+    if(s.ultimate)runFinisher(ctx.select(s.ultimate),s.ultimate,s,events);
+    if(s.zone)runDomain(ctx.select(s.domain),s.domain,s,events);
+    for(const event of events){
+      for(const pick of s.picks){
+        if(pick.level===18&&!s.zone)continue;
+        if(runAugment(ctx.select(pick),pick,event)){
+          ctx.note('signature','augment',{trigger:event.kind,parentAttackId:event.rootAttackId,
+            domainId:pick.level===18?s.zone.id:undefined});
+        }
+      }
+    }
+  }
+  advanceSignatures(a,m);
+}
+export function signatureSnapshot(b){
+  const s=b.sig;
+  return {...s.public,status:s.status,zone:s.zone?{...s.zone}:null,
+    shield:Math.round(s.guard*10)/10,ultimateAt:s.ultimateAt,castUntil:s.castUntil};
+}
+export function finishSignatures(a,m){
+  for(const b of a.balls)closeDomain(a,b,m,'match-ended');
+  a.sig.objects=[];
+}

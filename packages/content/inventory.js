@@ -1,5 +1,7 @@
 import {BASE_TICKETS,PATH_UNLOCK_LEVEL} from './economy.js';
 import {initialBuild, resetBuild, buildReady} from './forge.js';
+import {signatureBuild,initialSignature} from './signature-build.js';
+import {SIGNATURE_RULESET} from './signature-v3.js';
 import {ensure} from '../protocol/index.js';
 
 export const INVENTORY_SLOTS = 2;
@@ -16,17 +18,22 @@ function slot(inv, slotId) {
   return inv.slots[slotId];
 }
 function freshBall(inv, slotId) {
-  const ball = {...initialBuild(), instanceId:`${inv.prefix}-${slotId}-${inv.generations[slotId]}`,
+  const ball = {...(signatureBuild(inv)?initialSignature():initialBuild()), instanceId:`${inv.prefix}-${slotId}-${inv.generations[slotId]}`,
     slotId, generation:inv.generations[slotId], revision:0,
     awakeningRolled:inv.hiddenLedger[slotId] === true, packId:inv.packId || 'all', traitsEnabled:inv.traitsEnabled !== false};
   // Only the inventory owns spendable currency. Copies borrow the wallet when
   // entering the shared forge and return it atomically in mutateBall.
   delete ball.tickets; delete ball.shields; delete ball.funded;
+  if(signatureBuild(inv)) {
+    delete ball.awakeningRolled;delete ball.traitsEnabled;
+    ball.safeguardUsed=inv.safeguardUsed;
+  }
   return ball;
 }
-export function createInventory(prefix = 'ball') {
+export function createInventory(prefix = 'ball',rulesetId='legacy-v2') {
   const inv = {prefix:String(prefix), slots:Array(INVENTORY_SLOTS).fill(null), selectedSlotId:0,growSlotId:0,battleSlotId:0,
     tickets:0, funded:false, hiddenLedger:Array(INVENTORY_SLOTS).fill(false), generations:Array(INVENTORY_SLOTS).fill(0),highestBuild:null};
+  if(rulesetId===SIGNATURE_RULESET)Object.assign(inv,{rulesetId,safeguardUsed:false,changePasses:0});
   inv.slots[0] = freshBall(inv, 0);
   return inv;
 }
@@ -39,7 +46,8 @@ export function fundInventory(inv) {
 export function inventoryBuild(inv, slotId = inv.selectedSlotId) {
   const ball = slot(inv, slotId);
   return {...structuredClone(ball), tickets:inv.tickets, funded:inv.funded,
-    awakeningRolled:Boolean(ball.awakeningRolled || inv.hiddenLedger[slotId])};
+    ...(signatureBuild(inv)?{safeguardUsed:inv.safeguardUsed,changePasses:inv.changePasses}:
+      {awakeningRolled:Boolean(ball.awakeningRolled || inv.hiddenLedger[slotId])})};
 }
 export function mutateBall(inv, slotId, transition) {
   const current = slot(inv, slotId);
@@ -52,9 +60,20 @@ export function mutateBall(inv, slotId, transition) {
   const tickets = next.tickets;
   delete next.tickets; delete next.shields; delete next.funded;
   next.revision = current.revision + 1;
+  if(signatureBuild(inv)){
+    ensure(signatureBuild(next)&&next.generation===current.generation,'다른 규칙 또는 슬롯의 공입니다.');
+    ensure(next.changePasses===inv.changePasses||next.changePasses===0,'변경권 수를 확인하세요.');
+    inv.changePasses=next.changePasses;delete next.changePasses;
+    // The first safety floor is consumed across both slots. Any old quote
+    // on the other slot now carries a stale safeguardUsed bit and is rejected.
+    inv.safeguardUsed ||= next.safeguardUsed;
+    for(const b of inv.slots)if(b)b.safeguardUsed=inv.safeguardUsed;
+    next.safeguardUsed=inv.safeguardUsed;
+  }else{
+    inv.hiddenLedger[slotId] ||= Boolean(next.awakeningRolled);
+    next.awakeningRolled ||= inv.hiddenLedger[slotId];
+  }
   inv.tickets = tickets;delete inv.shields;
-  inv.hiddenLedger[slotId] ||= Boolean(next.awakeningRolled);
-  next.awakeningRolled ||= inv.hiddenLedger[slotId];
   inv.slots[slotId] = next;
   if(current.level>=PATH_UNLOCK_LEVEL&&next.level===0&&inv.battleSlotId===slotId)inv.battleSlotId=null;
   if(buildReady(next)&&(!inv.highestBuild||next.level>inv.highestBuild.level)){

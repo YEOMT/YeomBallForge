@@ -2,6 +2,8 @@ import { BASE_TICKETS, TICKETS_PER_CORRECT, MAX_LEVEL, PATH_UNLOCK_LEVEL, CHOICE
 import { PATHS, getBall, getBallChoices, classPath } from './balls.js';
 import { compatibleTraits, traitCompatible } from './traits.js';
 import {packPaths} from './packs.js';
+import {signatureBuild,signatureReady,resetSignature,signatureCandidates} from './signature-build.js';
+import {signatureQuote} from './signature-economy.js';
 import { ensure } from '../protocol/index.js';
 
 // Production supplies crypto draws. Practice uses these same transitions.
@@ -59,6 +61,7 @@ function restoreCurrentTier(build) {
 }
 export function resetBuild(build) {
   editable(build);
+  if(signatureBuild(build))return resetSignature(build);
   const keep = {};
   for (const key of ['instanceId','ownerId','slotId','generation','revision','tickets','funded','best','awakeningRolled','traitsEnabled','packId','discovered']) {
     if (Object.hasOwn(build, key)) keep[key] = build[key];
@@ -70,6 +73,7 @@ export function resetBuild(build) {
   return build;
 }
 export function forgeQuote(build, protect = false) {
+  if(signatureBuild(build))return signatureQuote(build,protect);
   const sourceLevel=build.level,targetLevel=Math.min(MAX_LEVEL,sourceLevel+1);
   const available=sourceLevel<MAX_LEVEL&&(!protect||protectedCost(sourceLevel)!==null);
   const failureLevel=protect?sourceLevel:failedLevel(sourceLevel);
@@ -93,6 +97,7 @@ function drawUnit(fn) {
   return value;
 }
 export function forgeCandidates(build) {
+  if(signatureBuild(build))return signatureCandidates(build);
   const paths = build.pendingChoice && build.level >= PATH_UNLOCK_LEVEL && !build.path ? packPaths(build.packId) : [];
   return { paths, balls: build.pendingChoice ? getBallChoices(build).map(b => b.id) : [],
     byPath: Object.fromEntries(paths.map(path => [path, getBallChoices({...build, path}).map(b => b.id)])),
@@ -197,11 +202,13 @@ export function chooseTrait(build, traitId) {
   build.traitId = traitId; build.traitPreference = traitId; build.pendingTrait = false;
 }
 export function buildReady(build) {
+  if(signatureBuild(build))return signatureReady(build);
   const ball = getBall(build.ballId);
   return Boolean(ball && ball.tier === tierOf(build.level) && !choicePending(build) &&
     (build.level < PATH_UNLOCK_LEVEL || (PATHS[build.path] && (build.traitsEnabled === false || traitCompatible(build, build.traitId)))));
 }
 export function finalizeBuild(build) {
+  if(signatureBuild(build))return build;
   // Only deadline/draining resolution chooses defaults. Queue admission uses
   // buildReady, so incomplete forms never silently enter a live match.
   if (build.locked) return build;

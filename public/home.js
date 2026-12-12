@@ -1,11 +1,10 @@
 import {roster as artRoster} from './visual-map.js';
+import {bindGuide,guideMarkup} from './signature-guide.js';
 import {fillIcons} from './icons.js';
 import {unlockAudio} from './arena.js';
-import {BALL_CATALOG, PATHS, getBall} from './packages/content/balls.js';
-import {ballCard, portrait, htmlEsc} from './ball-ui.js';
-import {CLASSES} from './packages/content/classes.js';
-import {nextChance} from './packages/content/economy.js';
-import {openDemo,openDomainDuel,closeLab} from './replay-lab.js';
+import {portrait, htmlEsc} from './ball-ui.js';
+import {SIGNATURE_CLASSES as classes} from './packages/content/signature-v3.js';
+import {closeLab} from './replay-lab.js';
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
 const queryCode = new URLSearchParams(location.search).get('code') || '';
@@ -59,21 +58,22 @@ function entry(mode) {
   };
 }
 function guide() {
-  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 문제 60초, 강화 60초를 진행하고 첫 순위를 발표합니다. 기본 10장과 정답마다 2장으로 공을 키우고, 자유시간에는 문제·강화·랭킹을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>공 2칸과 하나의 지갑</b><p>Lv.1 공은 빈 슬롯에 무료로 만들 수 있습니다. 좋은 공은 잠가 보관하고 다른 공을 육성하세요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.20, 비용과 위험을 확인하세요</b><p>목표 Lv.2~6은 1장, Lv.7~19는 2장, Lv.20은 3장입니다. 보호 강화는 정확히 두 배이며 성공·실패 모두 비용을 사용합니다. 일반 실패는 현재 Lv.2~10에서 한 단계 하락, Lv.11~19에서 해당 공만 Lv.1로 초기화합니다. Lv.1은 하락하지 않습니다.</p></li><li><b>경로·공·특성 선택</b><p>Lv.3부터 공을 선택하고 Lv.11부터 경로와 전술 특성 하나를 고릅니다. 무속성 공의 외형을 속성 보너스와 혼동하지 마세요. 방 전체에 같은 공 후보 풀이 적용됩니다.</p></li><li><b>완료된 정식 경기만 Elo 반영</b><p>학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생에는 재화·승점이 없습니다. 토너먼트에서도 두 공 중 하나를 골라 출전합니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
+  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 문제 60초, 강화 60초를 진행하고 첫 순위를 발표합니다. 기본 10장과 정답마다 2장으로 공을 키우고, 자유시간에는 문제·강화·랭킹을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>공 2칸과 하나의 지갑</b><p>Lv.1 공은 빈 슬롯에 무료로 만들 수 있습니다. 좋은 공은 잠가 보관하고 다른 공을 육성하세요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.20, 비용과 위험을 확인하세요</b><p>목표 Lv.2~6은 1장, Lv.7~19는 2장, Lv.20은 3장입니다. 보호 강화는 정확히 두 배이며 성공·실패 모두 비용을 사용합니다. 일반 강화는 버튼 아래에서 실패 시 도달할 레벨을 확인하세요. 레벨이 내려가도 직업과 선택은 남고 다시 올라가면 자동으로 활성화됩니다.</p></li><li><b>내 공의 성장</b><p>Lv.2에 12종 중 직업을 확정합니다. Lv.3·6·9·12·15·18에는 세 방향의 증강을 섞어 고르고, Lv.16에 두 영역 중 하나로 각성합니다. Lv.20에는 초월 기술을 고릅니다. 첫 정식 대전 후에는 직업을 한 번 바꿀 수 있어요.</p></li><li><b>완료된 정식 경기만 Elo 반영</b><p>학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생에는 재화·승점이 없습니다. 토너먼트에서도 두 공 중 하나를 골라 출전합니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
   document.querySelector('#practice').onclick=()=>practice();
 }
 function art(){
   if(!mount.hidden)return;
   const grid=hidden=>artRoster.filter(row=>row.hidden===hidden).map(row=>
     '<figure style="--accent:'+row.accent+'">'+portrait(row,'art-card')+
-    '<figcaption>'+htmlEsc(row.name)+'<small>'+htmlEsc(CLASSES[row.classId].name)+'</small></figcaption></figure>').join('');
+    '<figcaption>'+htmlEsc(row.name)+'<small>'+'Lv.10 · '+htmlEsc(classes[row.classId].n[2])+'</small></figcaption></figure>').join('');
   overlay('볼 아트 갤러리','<section class="art-shelf">'+
     '<div class="art-toolbar"><div role="group" aria-label="이미지 크기">'+[32,40,48,64].map(n=>
       '<button data-size="'+n+'" aria-pressed="'+(n===64)+'">'+n+' px</button>').join('')+
     '</div><button data-paper aria-pressed="false">밝은 배경</button></div>'+
-    '<h3>일반 <small>12</small></h3><div class="art-grid">'+grid(false)+'</div>'+
+    guideMarkup()+'<h3>일반 <small>12</small></h3><div class="art-grid">'+grid(false)+'</div>'+
     '<h3>히든 <small>03</small></h3><div class="art-grid art-rare">'+grid(true)+'</div></section>',true);
   const shelf=body.querySelector('.art-shelf');
+  bindGuide(shelf);
   for(const size of shelf.querySelectorAll('[data-size]'))size.onclick=()=>{
     shelf.style.setProperty('--diameter',size.dataset.size+'px');
     for(const b of shelf.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',String(b===size));
@@ -114,7 +114,7 @@ const connectionStatus=document.querySelector('[data-connection-status]');
 if(connectionStatus)connectionStatus.textContent=previewOnly?'수업 서버 연결 필요':'선생님의 방 코드로 참가하세요';
 if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
 const rosterPreview=document.querySelector('[data-roster-preview]');
-if(rosterPreview)rosterPreview.innerHTML=['fire-10-crimson','blade-10-blade','space-10-portal','summon-10-summoner'].map(id=>getBall(id)).filter(Boolean).map(ball=>'<button class="home-ball" data-open="codex">'+portrait(ball)+'<span>'+htmlEsc(ball.name)+'</span><small>'+htmlEsc(PATHS[ball.path].name)+'</small></button>').join('');
+if(rosterPreview)rosterPreview.innerHTML=['crimson','blade','portal','summoner'].map(classId=>'<button class="home-ball" data-open="codex">'+portrait({classId})+'<span>'+htmlEsc(classes[classId].n[0])+'</span><small>'+htmlEsc(classes[classId].desc)+'</small></button>').join('');
 for(const b of document.querySelectorAll('[data-open]')) b.onclick=()=>actions[b.dataset.open]();
 document.querySelector('#dismiss').onclick=()=>dialog.close();
 document.querySelector('#nav-lobby').onclick=()=>window.scrollTo(0,0);

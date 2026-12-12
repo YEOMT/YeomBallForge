@@ -1,0 +1,181 @@
+import {COMBAT as rules} from '../content/classes.js';
+
+// V3 objects are resolved separately so a legacy projectile cannot be
+// interpreted as a signature (or reflected into an unbounded proc chain).
+export const LIMITS=Object.freeze({maxProcDepth:1,maxActiveObjectsPerOwner:9,maxChainTargets:1,
+  durationTicks:240,maxDamagePerRoot:32,domainDamage:28,finisherDamage:86,maxHealed:42,maxShielded:58});
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const round=n=>Math.round(n*10)/10;
+const dist=(x,y)=>Math.hypot(x,y);
+export const inside=(zone,p)=>!!zone&&p.x>=zone.left&&(zone.rightClosed?p.x<=zone.right:p.x<zone.right)&&p.y>=0&&p.y<=zone.bottom;
+export function pointDistance(o,t,x0=o.x,y0=o.y){
+  const x1=o.x2??o.x,y1=o.y2??o.y,dx=x1-x0,dy=y1-y0;
+  const u=clamp(((t.x-x0)*dx+(t.y-y0)*dy)/(dx*dx+dy*dy||1),0,1);
+  return dist(t.x-x0-u*dx,t.y-y0-u*dy);
+}
+function familyLimit(field){return field?rules.fieldsPerOwner:rules.projectilesPerOwner;}
+function reserve(a,b,field,priority){
+  const pool=a.sig.objects;
+  const used=a.objects.filter(o=>o.owner===b&&!!o.field===field).length;
+  const mine=pool.filter(o=>o.owner===b&&o.field===field);
+  if(used+mine.length<familyLimit(field))return true;
+  // A major telegraph can replace an incidental trail. Never evict a
+  // legacy object or a pending telegraph of equal or greater priority.
+  const old=mine.find(o=>o.priority<priority&&(priority===Infinity||o.from<=a.tick));
+  if(!old||used+mine.length>familyLimit(field))return false;
+  pool.splice(pool.indexOf(old),1);
+  return true;
+}
+export function makeContext(a,self,enemy,m){
+  const sig=self.sig;
+  const ctx={self,enemy,width:a.width,height:a.height,tick:a.tick,state:sig.state,zone:sig.zone,
+    get shieldHP(){return sig.guard;},
+    get objects(){return [...a.objects,...a.sig.objects,...(a.heroProxies||[]).filter(o=>o.active)];},
+    // An activation group shares its budget even when its children arrive
+    // on different frames. Only the authoritative server constructs roots.
+    select(pick,root=null){
+      ctx.pick=pick;ctx.root=root;ctx.effects=0;return ctx;
+    },
+    rootFor(){
+      if(!ctx.root)ctx.root={id:a.id+':sig:'+self.tie+':'+(++a.sig.serial),used:0};
+      return ctx.root;
+    },
+    note(type,kind,extra={}){
+      const root=ctx.rootFor();
+      m.emit(a,type,kind,self,null,extra.x??self.x,extra.y??self.y,
+        {abilityId:ctx.pick.id,rootAttackId:root.id,procDepth:1,...extra});
+    },
+    spawn(spec){
+      const {x=self.x,y=self.y,x2,y2,kind='flare',part,damage=0,life=15,delay=0,r=7,vx=0,vy=0}=spec;
+      if(![x,y,r,damage,life,delay,vx,vy].every(Number.isFinite)||r<=0||
+        ((x2!=null||y2!=null)&&![x2,y2].every(Number.isFinite)))throw Error('invalid signature shape '+ctx.pick.id);
+      const zone=spec.domain||ctx.pick.effectType==='domain'||ctx.pick.level===18?sig.zone:null;
+      if((spec.domain||ctx.pick.effectType==='domain'||ctx.pick.level===18)&&!zone)return null;
+      const px=clamp(x,zone?.left??0,(zone?.right??a.width)-(zone&&!zone.rightClosed ? .001 : 0));
+      const py=clamp(y,0,a.height);
+      const from=a.tick+clamp(Math.trunc(delay),0,120);
+      const until=Math.min(from+clamp(Math.trunc(life),1,LIMITS.durationTicks),zone?.until??Infinity);
+      if(from>=until)return null;
+      const priority=ctx.pick.level===20?3:zone?2:1;
+      let field=!!(spec.field??(!vx&&!vy&&!spec.orbit&&life>24));
+      if(!reserve(a,self,field,priority)){
+        if(!field||!reserve(a,self,false,priority))return null;
+        field=false;
+      }
+      const root=ctx.rootFor();
+      const o={id:'s'+(++a.sig.serial),kind,signature:true,abilityId:ctx.pick.id,owner:self,ownerId:self.id,root,
+        domainId:zone?.id,field,priority,part,x:px,y:py,x2,y2,r:clamp(r,1,150),vx,vy,born:a.tick,from,expires:until,
+        angle:spec.angle??Math.atan2(vy,vx),spin:spec.spin??.08,orbit:spec.orbit,follow:spec.follow,mirror:spec.mirror,
+        bounces:clamp(spec.bounces??0,0,10),pierce:!!spec.pierce,homing:clamp(spec.homing??0,0,1),
+        pull:clamp(spec.pull??0,-25,25),interval:Math.max(8,spec.interval??Infinity),
+        knockback:clamp(spec.knockback??0,-240,300),slow:clamp(spec.slow??0,0,90),
+        damage:clamp(damage,0,priority===3?74:28),next:from};
+      a.sig.objects.push(o);ctx.effects++;
+      ctx.note('signature-spawn',kind,{objectId:o.id,x:round(px),y:round(py),r:o.r,from,expires:until,domainId:o.domainId});
+      return o;
+    },
+    impulse(b,vx,vy){
+      if(![vx,vy].every(Number.isFinite))throw Error('invalid impulse');
+      b.kx=clamp(b.kx+vx,-320,320);b.ky=clamp(b.ky+vy,-320,320);ctx.effects++;
+    },
+    launch(b,x,y,speed){
+      const angle=Math.atan2(y-b.y,x-b.x),v=clamp(speed,30,rules.speedCap);
+      b.vx=Math.cos(angle)*v;b.vy=Math.sin(angle)*v;b.heading=angle;ctx.effects++;
+    },
+    teleport(b,x,y){
+      b.x=b.px=clamp(x,b.r,a.width-b.r);b.y=b.py=clamp(y,b.r,a.height-b.r);b.teleportedAt=a.tick;ctx.effects++;
+    },
+    slow(b,duration,factor=.65){
+      b.slowUntil=Math.max(b.slowUntil,a.tick+clamp(duration,1,80));
+      b.slowFactor=Math.min(b.slowFactor,clamp(factor,.4,1));ctx.effects++;
+    },
+    shield(amount,duration=70){
+      const gain=clamp(amount,0,Math.min(27-sig.guard,LIMITS.maxShielded-sig.absorbed-sig.guard));
+      if(gain<=0)return 0;
+      sig.guard+=gain;sig.guardUntil=Math.max(sig.guardUntil,a.tick+clamp(duration,1,180));ctx.effects++;
+      return gain;
+    },
+    heal(amount){
+      const gain=clamp(amount,0,Math.min(self.maxHp-self.hp,LIMITS.maxHealed-sig.healed));
+      if(!gain)return 0;
+      self.hp+=gain;sig.healed+=gain;ctx.effects++;
+      ctx.note('heal','signature-heal',{healing:round(gain)});return gain;
+    }
+  };
+  return ctx;
+}
+
+export function absorbSignature(a,h,damage,m){
+  const b=h.target,s=b.sig;
+  if(!s||!s.guard||damage<=0||s.guardUntil<=a.tick)return damage;
+  const blocked=Math.min(damage*.78,s.guard);
+  s.guard-=blocked;s.absorbed+=blocked;b.blocked+=blocked;
+  m.emit(a,'block','signature-guard',b,h.source,h.x,h.y,{blocked:round(blocked),rootAttackId:h.attackId,procDepth:1});
+  return damage-blocked;
+}
+
+// A block can release a legacy shard during applyDamage, after movement.
+// Reserve that slot before insertion, including on the last tick of a replay.
+export function reserveLegacy(a,owner,field){
+  if(a.sig.objects.length)reserve(a,owner,field,Infinity);
+}
+export function advanceSignatures(a,m){
+  const slots=new Map();
+  a.sig.objects=a.sig.objects.filter(o=>{
+    const b=o.owner,t=b.sig.enemy,zone=o.domainId&&b.sig.zone;
+    if(!b.alive||!t.alive||a.tick>=o.expires||o.retired||o.cancelled||(o.domainId&&!zone))return false;
+    // Legacy summons have first claim on per-owner quotas.
+    const slot=b.tie*2+Number(o.field);
+    const left=slots.get(slot)??(familyLimit(o.field)-a.objects.filter(p=>p.owner===b&&!!p.field===o.field).length);
+    if(left<=0)return false;
+    slots.set(slot,left-1);
+    if(o.from>a.tick)return true;
+    let x=o.x,y=o.y;
+    if(o.orbit){
+      o.angle+=o.spin;o.x=b.x+o.orbit*Math.cos(o.angle);o.y=b.y+o.orbit*Math.sin(o.angle);
+    }else if(o.mirror){
+      o.x=clamp(a.width-b.x,zone?.left??0,zone?.right??a.width);o.y=b.y;
+    }else if(o.follow){o.x=b.x;o.y=b.y;}
+    else if(o.vx||o.vy){
+      if(o.homing){
+        const v=dist(o.vx,o.vy),target=Math.atan2(t.y-y,t.x-x),heading=Math.atan2(o.vy,o.vx);
+        const a1=heading+Math.atan2(Math.sin(target-heading),Math.cos(target-heading))*o.homing;
+        o.vx=Math.cos(a1)*v;o.vy=Math.sin(a1)*v;
+      }
+      o.x+=o.vx/60;o.y+=o.vy/60;o.angle=Math.atan2(o.vy,o.vx);
+      if(o.x<0||o.y<0||o.x>a.width||o.y>a.height){
+        if(o.bounces--<=0)return false;
+        if(o.x<0||o.x>a.width)o.vx*=-1;
+        if(o.y<0||o.y>a.height)o.vy*=-1;
+        o.x=clamp(o.x,0,a.width);o.y=clamp(o.y,0,a.height);
+      }
+    }
+    if(zone&&!inside(zone,t))return true;
+    if(pointDistance(o,t,x,y)>o.r+t.r)return true;
+    if(o.pull){
+      const angle=Math.atan2(o.y-t.y,o.x-t.x);
+      t.kx+=Math.cos(angle)*o.pull;t.ky+=Math.sin(angle)*o.pull;
+    }
+    if(o.next>a.tick)return true;
+    o.next=a.tick+o.interval;
+    const amount=Math.min(o.damage,(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)-o.root.used);
+    if(amount<=0)return true;
+    const angle=o.vx||o.vy?o.angle:Math.atan2(t.y-o.y,t.x-o.x);
+    const factor=o.knockback<0?-1:1;
+    // Damage goes through the same authoritative queue, elemental multipliers,
+    // burning, simultaneous KO and decision ledger as the rest of the arena.
+    m.hit(a,b,t,'signature-'+o.kind,amount/b.atk,o,{attackId:o.root.id,abilityId:o.abilityId,
+      signatureRoot:o.root,signatureDomain:o.domainId,signatureLimit:o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot,
+      nx:factor*Math.cos(angle),ny:factor*Math.sin(angle),push:Math.abs(o.knockback),slowTicks:o.slow,
+      derived:true,procDepth:1,reasonTags:['signature',o.kind]});
+    if(!o.pierce&&o.interval===Infinity&&!o.pull)o.expires=Math.min(o.expires,a.tick+1);
+    return true;
+  });
+}
+export function signatureObjects(a){
+  return a.sig.objects.map(o=>({
+    signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
+    part:o.part,x:round(o.x),y:round(o.y),r:round(o.r),x2:o.x2,y2:o.y2,angle:round(o.angle),
+    warning:o.from>a.tick,readyAt:o.from,expires:o.expires,priority:o.priority
+  }));
+}

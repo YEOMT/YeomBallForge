@@ -1,6 +1,5 @@
 import {publicLevel} from './packages/content/economy.js';
 import {renderForge} from './forge-view.js';
-import {PACK_LIST} from './packages/content/packs.js';
 import { CLASSES, ELEMENTS } from "./packages/content/classes.js";
 import { BASE_TICKETS, MAX_LEVEL, nextChance, tierOf } from "./packages/content/economy.js";
 import { getBallChoices } from "./packages/content/balls.js";
@@ -42,8 +41,8 @@ function settings(s) {
   const numeric = (key, label, min, max) => '<label>' + label + '<input type="number" name="' + key + '" value="' + esc(cfg[key]) + '" min="' + min + '" max="' + max + '" required></label>';
   return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings"><label>경기 방식<select name="mode">' +
     Object.entries(modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
-    '</select></label>'+numeric("sessionMinutes","자유시간 (분)",5,30)+'<details class="sf-advanced"><summary>고급 설정 · 공 구성</summary><label>수업 공 구성<select name="packId">'+PACK_LIST.map(p=>'<option value="'+p.id+'"'+(p.id===cfg.packId?' selected':'')+'>'+p.name+'</option>').join('')+'</select></label><div class="sf-fields">' + '<p>문제 60초 → 강화 60초 → 대결</p>' +
-    '</div></details><button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
+    '</select></label>'+numeric("sessionMinutes","자유시간 (분)",5,30)+'<p class="sf-note">문제 60초 → 강화 60초 → 대결</p>' +
+    '<button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
     '<div class="sf-rule"></div><h4>문제은행</h4><p class="sf-note">' + esc(bank.filename || "기본 문제은행") + ' · 정상 ' + Number(bank.count || 0) + '문항 · 오류 ' + (bank.errors?.length || 0) + '건</p>' +
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
     button("bankPreview","문제 미리보기","",!bank.preview?.length) + '<a class="sf-button" href="./sample-quiz.txt" download>예시 TXT 받기</a></div><p class="sf-note">UTF-8 · 한 줄에 문제|정답|오답1|오답2|오답3</p>' +

@@ -153,10 +153,10 @@ export function soundCategory(e){
   if(/sonic|^beat$/.test(e.kind))return 'sonic';
   return base;
 }
-const audibleEvents=new Set(['finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
+const audibleEvents=new Set(['signature-warning','signature','finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
 const importantMaterials=new Set(['heavy','wallslam','domain','awakening','burning']);
 const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100};
-const cueOverride={'burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge'};
+const cueOverride={'signature-warning':'charge',signature:'finisher','burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge'};
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
 
 const lowBodyMaterials=new Set(['body','heavy','wallslam','blast','ko','void','flame','finisher','pact-finish','bubble-finish']);

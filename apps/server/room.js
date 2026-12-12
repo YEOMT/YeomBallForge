@@ -2,6 +2,9 @@ import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
 import { tierOf, ECONOMY_VERSION, ECONOMY_RULES } from '../../packages/content/economy.js';
 import { createCompetition, stepCompetition, competitionSnapshot, arenaSnapshot } from '../../packages/sim/index.js';
+import {SIGNATURE_RULESET,SIGNATURE_META,signatureName} from '../../packages/content/signature-v3.js';
+import {SIGNATURE_ECONOMY} from '../../packages/content/signature-economy.js';
+import {initialSignature,signatureBuild,signatureCombatFields} from '../../packages/content/signature-build.js';
 import { initialBuild, buildReady } from './forge.js';
 import { forgeAction, FORGE_COMMANDS, publicBuild } from './forge-actions.js';
 import { RankingSession, RANKING_RULES } from './ranking.js';
@@ -15,13 +18,17 @@ const TEACHER_COMMANDS = new Set(['settings', 'bank', 'bankPreview', 'remove', '
 const modes = new Set(CLASSROOM_MODES);
 const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
-export function member(role, name) {
+export function member(role, name, rulesetId) {
   return { id: randomBytes(9).toString('base64url'), token: randomBytes(32).toString('base64url'), epoch: 0, socket: null, role, name,
-    waiting: false, build: {...initialBuild(),instanceId:randomUUID(),slotId:0}, questions: [], correct: 0, answered: 0,
+    waiting: false, build: {...(rulesetId===SIGNATURE_RULESET?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, questions: [], correct: 0, answered: 0,
     lastAnswer: null, seen: new Map(), focus: null, lastCheer: 0 };
 }
 export class Room {
-  constructor(code, now = Date.now()) {
+  constructor(code, now = Date.now(),rulesetId='legacy-v2') {
+    ensure(rulesetId===SIGNATURE_RULESET||rulesetId==='legacy-v2','지원되지 않는 수업 버전입니다.');
+    this.rulesetId=rulesetId;
+    this.versions=signatureBuild(this)?SIGNATURE_META:{};
+    this.completedDuels=new Set();
     this.code = code;
     this.runId = randomUUID();
     this.runGeneration = 1;
@@ -29,9 +36,9 @@ export class Room {
     this.phaseRevision = 0;
     this.phase = 'LOBBY';
     this.settings = { ...DEFAULTS };
-    this.economyRules=ECONOMY_RULES;
+    this.economyRules=signatureBuild(this)?SIGNATURE_ECONOMY:ECONOMY_RULES;
     this.bank = defaultBank();
-    this.teacher = member('teacher', '교사');
+    this.teacher = member('teacher', '교사',this.rulesetId);
     this.students = new Map();
     this.deadline = null;
     this.paused = false;
@@ -51,7 +58,7 @@ export class Room {
   add(name) {
     ensure(this.students.size < MAX_STUDENTS, '정원이 가득 찼습니다. 학생은 최대 30명까지 참가할 수 있습니다.');
     ensure(typeof name === 'string' && name.trim().length > 0 && [...name.trim()].length <= 18 && !/[\x00-\x1f\x7f]/.test(name), '이름을 1~18자로 입력하세요.');
-    const user = member('student', name.trim());
+    const user = member('student', name.trim(),this.rulesetId);
     while (user.id === this.teacher.id || this.students.has(user.id)) user.id = randomBytes(9).toString('base64url');
     user.waiting = this.phase !== 'LOBBY' && !(this.settings.mode==='ranking'&&['QUIZ','FORGE','ACTIVE'].includes(this.phase));
     this.students.set(user.id, user);
@@ -93,7 +100,7 @@ export class Room {
   }
   startTournament(now){
         ensure(this.settings.mode==='tournament','새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
-        const builds = this.active().map(p => ({ id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
+        const builds = this.active().map(p => ({ ...signatureCombatFields(p.build),id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
           classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: p.build.element, traitId:p.build.traitId }));
         this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'));
         this.teacher.focus=this.competition.active[0]?.id??null;
@@ -113,6 +120,11 @@ export class Room {
     this.cacheBroadcast();
     while (this.accumulator >= 1000 && !this.competition.done) {
       stepCompetition(this.competition);
+      if(signatureBuild(this))for(const a of this.competition.active){
+        if(!a.done||a.balls.length!==2||!a.results?.length||this.completedDuels.has(a.id))continue;
+        this.completedDuels.add(a.id);
+        for(const b of a.balls)this.ranking.awardChangePass(this.students.get(b.id));
+      }
       this.cacheBroadcast();
       this.accumulator -= 1000;
     }
@@ -126,12 +138,19 @@ export class Room {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
     this.runGeneration++;
+    this.completedDuels.clear();
     this.competition = null;
     this.ranking = null;
     this.lastBroadcast = null;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
     for (const p of this.members()) {
-      Object.assign(p, { build: {...initialBuild(),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
+      // Slot resets and a new run in the same room must not mint a second pass
+      // or restore a consumed safety floor. Unused passes remain with the pupil.
+      if(signatureBuild(this)&&p.inventory){
+        p.savedPasses=p.inventory.changePasses;
+        p.safeguardUsed=p.inventory.safeguardUsed;
+      }
+      Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
       p.seen.clear();
       for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','tournamentSelection'])delete p[key];
@@ -209,7 +228,7 @@ export class Room {
     if(p.role!=='student')return;
     for(const [slotId,b] of (p.inventory?.slots??[p.build]).entries()){
       if(!b||!buildReady(b)||(b.lastForge&&!b.lastForge.acknowledged))continue;
-      const form=getBall(b.ballId);if(!form||form.classId!==b.classId||form.tier!==tierOf(b.level))continue;
+      const form=signatureBuild(b)?{name:signatureName(b.classId,b.level),classId:b.classId,tier:tierOf(b.level)}:getBall(b.ballId);if(!form||form.classId!==b.classId||form.tier!==tierOf(b.level))continue;
       for(const kind of [b.level===19?'t1':null,CLASSES[b.classId]?.hidden?'hidden':null].filter(Boolean)){
         const key=p.id+':'+slotId+':'+kind;if(this.announced.has(key))continue;
         this.announced.add(key);this.announcements.push({id:this.runId+':'+key,name:p.name,ballName:form.name,tier:tierOf(b.level),kind,at:now});
@@ -337,13 +356,17 @@ export class Room {
     if(this.ranking) {
       const current=this.ranking.state(p),isTeacher=p.role==='teacher';
       return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
-        serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,
+        serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?(this.settings.mode==='ranking'?{ranking:this.ranking.standings()}:this.resultsFor(p)):null,cheers:[],announcements:this.announcementsAt(now),
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
-          rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,...(isTeacher?{correct:s.correct,answered:s.answered,
+          rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,
+          ...(isTeacher?{correct:s.correct,answered:s.answered,
             initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
             initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,
-            level:Math.max(0,...(s.inventory?.slots??[]).filter(Boolean).map(b=>b.level))}:{})})),
+            level:Math.max(0,...(s.inventory?.slots??[]).filter(Boolean).map(b=>b.level))}:{}),
+          // The frozen entrant (including temporary core) supersedes the teacher's training maximum.
+          ...(signatureBuild(this)&&this.competition&&!s.waiting?
+            {level:s.build.level,classId:s.build.classId,ballId:s.build.ballId,rulesetId:this.rulesetId}:{})})),
         ...(isTeacher?{bank:bankPreview(this.bank)}:{})},me:{id:p.id,name:p.name,role:p.role,waiting:p.waiting,...current.me}};
     }
     const isTeacher = p.role === 'teacher';
@@ -356,7 +379,7 @@ export class Room {
     const build=publicBuild(p.build);
     return { type: 'state', room: { code: this.code, runId: this.runId, ...order, phase: this.phase, paused: this.paused,
       deadline: this.deadline, remainingMs: this.paused ? this.left : Math.max(0, (this.deadline ?? now) - now),
-      serverTime: now, settings: this.settings, players, ...(isTeacher ? { bank: bankPreview(this.bank) } : {}),
+      serverTime: now, settings: this.settings, ...this.versions, players, ...(isTeacher ? { bank: bankPreview(this.bank) } : {}),
       battle: this.competition && this.frame(p), results: this.resultsFor(p),
       cheers: this.cheers.filter(c => now - c.at < 3500),announcements:this.announcementsAt(now) },
       me: { id: p.id, name: p.name, role: p.role, waiting: p.waiting, correct: p.correct, answered: p.answered,
