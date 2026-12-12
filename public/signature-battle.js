@@ -50,15 +50,30 @@ export function loadoutLabel(b,width=Infinity){
   }
   return [c.n[0],line,zone?'영역 '+zone:'',final?'초월 '+final:''].filter(Boolean).join(' · ');
 }
+// Gradients are defined in local drawing units. Keep only the last
+// gradient per half and caster, even when replaying many different builds.
+const paints=new WeakMap();
+function paint(c,slot,key,build){
+  let slots=paints.get(c);
+  if(!slots){slots=new Map();paints.set(c,slots);}
+  let cached=slots.get(slot);
+  if(cached?.key!==key){
+    cached={key,gradient:build()};slots.set(slot,cached);
+  }
+  return cached.gradient;
+}
 export function drawSignatureGround(c,f,options){
   for(const b of f.balls){
     const s=b.signature,z=s?.zone;
     if(!z)continue;
     const col=ink(b),width=z.right-z.left,clock=options.reduced?0:f.tick;
     c.save();clip(c,z);
-    const grad=c.createLinearGradient(z.left,0,z.right,0);
-    grad.addColorStop(0,col+'29');grad.addColorStop(.5,col+'0a');grad.addColorStop(1,col+'29');
-    c.fillStyle=grad;c.fillRect(z.left,0,width,z.bottom);
+    c.fillStyle=paint(c,z.left?'right':'left',col+'-'+z.left+'-'+z.right,()=>{
+      const grad=c.createLinearGradient(z.left,0,z.right,0);
+      grad.addColorStop(0,col+'29');grad.addColorStop(.5,col+'0a');grad.addColorStop(1,col+'29');
+      return grad;
+    });
+    c.fillRect(z.left,0,width,z.bottom);
     c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
     c.translate(z.x,z.y);
     if(f.abilityRevision>=2){
@@ -98,9 +113,11 @@ export function drawSignatureAura(c,b,tick,options,refined=false){
   if(s.shield>.1)ring(c,r+4,'#097da6',1.1);
   if(s.status==='active'||b.level===19){
     const wide=b.level===19?10:6;
-    const g=c.createRadialGradient(0,0,r,0,0,r+wide);
-    g.addColorStop(0,bright+'af');g.addColorStop(1,col+'00');
-    c.fillStyle=g;c.fillRect(-r-wide,-r-wide,(r+wide)*2,(r+wide)*2);
+    c.fillStyle=paint(c,b.classId,bright+col+r+'/'+wide,()=>{
+      const g=c.createRadialGradient(0,0,r,0,0,r+wide);
+      g.addColorStop(0,bright+'af');g.addColorStop(1,col+'00');return g;
+    });
+    c.fillRect(-r-wide,-r-wide,(r+wide)*2,(r+wide)*2);
   }
   c.rotate(angle);
   c.setLineDash(b.level<9?[4,8]:[10,2,2,2]);
@@ -108,11 +125,12 @@ export function drawSignatureAura(c,b,tick,options,refined=false){
   if(b.level>=15){
     c.setLineDash([]);
     const count=b.level===19?6:s.awakeningPick==='a'?3:4;
+    c.beginPath();
     for(let i=0;i<count;i++){
       c.rotate(turn/count);
-      c.beginPath();c.moveTo(0,-r-5);c.lineTo(1.65,-r-2);c.lineTo(-1.65,-r-2);c.closePath();
-      c.fillStyle=b.level===19?'#ffca53':bright;c.fill();c.strokeStyle='#152340';c.lineWidth=.48;c.stroke();
+      c.moveTo(0,-r-5);c.lineTo(1.65,-r-2);c.lineTo(-1.65,-r-2);c.closePath();
     }
+    c.fillStyle=b.level===19?'#ffca53':bright;c.fill();c.strokeStyle='#152340';c.lineWidth=.48;c.stroke();
   }
   // Charge belongs to the caster. Target geometry is rendered separately
   // only for objects that actually exist on the server.

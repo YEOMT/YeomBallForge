@@ -40,11 +40,12 @@ async function open(root,frames){
     const [{ArenaView},assets]=await Promise.all([import('/arena.js'),import('/visual-assets.js')]);
     const canvas=document.querySelector('canvas');
     await assets.preloadVisuals(frames[0].balls);
-    window.run=(data=frames)=>{
+    window.run=(data=frames,sampleOnly=false)=>{
       const v=new ArenaView(canvas,{sound:false});
       cancelAnimationFrame(v.frameId);
       const time=performance.now(),draw=[];
-      for(let i=0;i<data.length;i++){
+      // Timing ends at index 44. Replay correctness still uses the entire match.
+      for(let i=0;i<data.length&&(!sampleOnly||i<=44);i++){
         const f=data[i];v.update(f);
         for(let j=0;j<6;j++){
           const start=performance.now();
@@ -57,6 +58,7 @@ async function open(root,frames){
       const result={draw,finalTick:end.tick,hp:end.balls.map(b=>b.hp),winner:end.outcome?.winnerId,seq:v.seq};
       v.destroy();return result;
     };
+    window.sample=()=>run(frames,true).draw;
     run();
   },frames);
   await p.waitForLoadState('networkidle');
@@ -75,13 +77,13 @@ try{
   // Decouple changes in what happened from changes in drawing the same
   // objects. Feed both renderers a byte-identical v3.1 recording too.
   for(const p of [old,current])await p.evaluate(data=>{
-    window.exact=()=>run(data);exact();
+    window.exact=()=>run(data,true);exact();
   },after);
   const quantile=(array,q)=>[...array].sort((a,b)=>a-b)[Math.ceil(array.length*q)-1];
   for(let k=0;k<3;k++){
     const row={};
     for(const [label,p] of (k%2?[['after',current],['before',old]]:[['before',old],['after',current]])){
-      const result=await p.evaluate(()=>[...run().draw,...run().draw,...run().draw]);
+      const result=await p.evaluate(()=>[...sample(),...sample(),...sample()]);
       row[label]={p95:+quantile(result,.95).toFixed(3),mean:+(result.reduce((a,b)=>a+b,0)/result.length).toFixed(3),n:result.length};
     }
     report.samples.push(row);

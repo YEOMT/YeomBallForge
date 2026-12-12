@@ -277,6 +277,9 @@ export class ArenaView{
       this.finish=startFinish(f,this.previous,realNow);
     }
     const final=this.finish?.id===f.id&&this.finish?.tick===f.tick&&f.done?this.finish:null;
+    // Share one interpolation lookup between v3 objects and original parts.
+    const nextObjects=!final&&(f.rulesetId==='signature-v3'||sample.next.objects.length>=8)
+      ?setupObjects(sample.next):null;
     const end=final&&advanceFinish(final,realNow,this.options,event=>playCombatSound(event,this,f.width));
     if(final&&end.age>=760){this.fx.length=0;this.impactPulse=null;}
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
@@ -324,10 +327,9 @@ export class ArenaView{
       this.domainPaint.draw(c,f,this.options);
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
-        const later=setupObjects(sample.next);
         for(const o of f.objects){
           if(!o.signature)continue;
-          const n=later.get(o.id);
+          const n=nextObjects.get(o.id);
           const pos=n&&!o.warning&&n.teleportedAt==null?mix(o,n,t):o;
           drawSignatureObject(c,pos===o?o:{...o,x:pos.x,y:pos.y},byId.get(o.ownerId),sample.tick,this.options,f.abilityRevision>=2);
         }
@@ -378,7 +380,6 @@ export class ArenaView{
         c.save();c.setLineDash([5,4]);line(c,b.x,b.y,b.x+Math.cos(b.aim||0)*310,b.y+Math.sin(b.aim||0)*310,b.color+'88',.8);c.restore();
       }
     }
-    const nextObjects=sample.next.objects.length>=8?setupObjects(sample.next):null;
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick};
     for(const obj of final?[]:f.objects){
       if(obj.signature)continue;

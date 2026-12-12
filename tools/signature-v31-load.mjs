@@ -13,7 +13,7 @@ const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
 const password=process.env.FIXTURE_KEY||randomUUID();
 const round=n=>+n.toFixed(2);
 async function server(root){
-  const [{createGameServer},adapter,{createArena}]=await Promise.all([
+  const [{createGameServer},adapter,{createArena,stepArena}]=await Promise.all([
     load(root,'apps/server/index.js'),load(root,'tools/signature-load-adapter.mjs'),load(root,'packages/sim/arena.js')
   ]);
   const app=createGameServer({password,production:false,origins:[]});
@@ -29,6 +29,17 @@ async function server(root){
     if(type==='stop'){clearInterval(sampler);await app.close();process.disconnect();return;}
     if(type==='prepare'){
       room=app.rooms.get(code);
+      if(process.env.V31_WARM==='1'){
+        // Separate warmed profile. No live match is queued yet. Keep the
+        // same wall clock and socket timeout for the ensuing 30 requests.
+        for(let i=0;i<15;i++){
+          const builds=[0,1].map(j=>{
+            const b={id:String(j),name:String(j)};adapter.assign(b,2*i+j);return b;
+          });
+          const a=createArena(builds,{id:'warm',seed:11000+i,outcomePolicy:'ranking'});
+          while(!a.done)stepArena(a);
+        }
+      }
       const fields=[...room.students.values()].map((p,i)=>{
         const b=p.inventory.slots[0];adapter.assign(b,i);
         return {slotId:0,instanceId:b.instanceId,buildRevision:b.revision,generation:b.generation};
@@ -96,7 +107,10 @@ async function measure(root){
     await host.send('advance',{confirm:true});await phase('ACTIVE');
     const refs=await rpc('prepare',{code});
     const enqueue=async i=>{const start=performance.now();await peers[i+1].send('queue',refs[i]);latencies.push(performance.now()-start);};
-    for(let i=0;i<30;i+=2)await Promise.all([enqueue(i),enqueue(i+1)]);
+    // A simultaneous classroom launch is a separate profile from a
+    // staggered queue. Keep the same live clock, ack limit and assertions.
+    if(process.env.V31_BURST==='1')await Promise.all(refs.map((_,i)=>enqueue(i)));
+    else for(let i=0;i<30;i+=2)await Promise.all([enqueue(i),enqueue(i+1)]);
     await host.send('pause');await rpc('start');await host.send('resumeGame');
     const start=performance.now();
     for(;;){
@@ -116,9 +130,17 @@ async function measure(root){
 if(process.argv[2]==='serve')await server(process.argv[3]);
 else{
   const report={scope:'Loopback, separate server process. 1 teacher, 30 students, 15 seeded level 20 duels, accelerated preparation. Server samples from pause until settlement. No practice clients, telemetry inspector or browser in server RSS.'};
+  report.queue=process.env.V31_BURST==='1'?'simultaneous':'staggered pairs';
+  report.warmupDuels=process.env.V31_WARM==='1'?15:0;
   for(const [key,dir] of [['before',process.env.V31_BASE||'artifacts/v31-base'],['after','.']]){
-    report[key]=await measure(dir);console.log(key,report[key]);
+    try{report[key]=await measure(dir);}
+    catch(e){
+      report[key]={failed:true,reason:e.message};
+      process.exitCode=1;
+    }
+    console.log(key,report[key]);
   }
   await mkdir('docs/evidence-v3.1',{recursive:true});
-  await writeFile('docs/evidence-v3.1/isolated.json',JSON.stringify(report,null,2)+'\n');
+  const file='isolated'+(report.warmupDuels?'-warm':'')+(process.env.V31_BURST==='1'?'-burst':'');
+  await writeFile('docs/evidence-v3.1/'+file+'.json',JSON.stringify(report,null,2)+'\n');
 }
