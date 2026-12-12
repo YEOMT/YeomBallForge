@@ -1,7 +1,8 @@
+import {withArtRevision,confirmedBurst} from './awakened-visuals.js';
 import {drawSignatureAura,drawSignatureGround,drawSignatureObject} from './signature-battle.js';
 import {signatureSignal,noticeFor} from './signature-feedback.js';
 import {drawLink} from './signature-ink.js';
-import {CLASSES, ELEMENTS} from './packages/content/classes.js';
+import {CLASSES, SIGNATURE_PROFILES, ELEMENTS} from './packages/content/classes.js';
 import {PresentationClock,HpTrail} from './presentation.js';
 import {drawOrb} from './orb-materials.js';
 import {drawCombatHud,hudHeight as getHudHeight} from './combat-hud.js';
@@ -48,10 +49,10 @@ function lowDamageLabel(c,text,x,y,size,color,font){
   c.drawImage(label.canvas,x-label.canvas.width/2,y-label.baseline);
 }
 export function renderDiagnostics(){return {portraits:assetLoadStats().portraits,damageLabels:damageLabels.size,damageLabelLimit:96};}
-function colorOf(b){const cl=CLASSES[b.classId]||CLASSES.basic;return cl.hidden||b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;}
+function colorOf(b){const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;return cl.hidden||b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;}
 function sprite(ctx,b,x,y,r,mode='painted-core'){
   if(mode==='painted-core'&&paintCore(ctx,b,x,y,r))return;
-  const cl=CLASSES[b.classId]||CLASSES.basic,color=colorOf(b),img=mode==='orb'?null:legacyImage(b);
+  const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic,color=colorOf(b),img=mode==='orb'?null:legacyImage(b);
   if(mode!=='portrait'){
     drawOrb(ctx,b,x,y,r);
     if(mode==='orb')return;
@@ -71,7 +72,7 @@ function sprite(ctx,b,x,y,r,mode='painted-core'){
 export function drawEmblem(canvas,b){
   if(!canvas)return;
   const w=canvas.clientWidth||240,h=canvas.clientHeight||180,dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  const c=canvas.getContext('2d');c.scale(dpr,dpr);const r=Math.min(w,h)*.32,cl=CLASSES[b.classId]||CLASSES.basic;
+  const c=canvas.getContext('2d');c.scale(dpr,dpr);const r=Math.min(w,h)*.32,cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;
   const glow=c.createRadialGradient(w/2,h/2,r*.1,w/2,h/2,r*1.5);glow.addColorStop(0,cl.color+'70');glow.addColorStop(1,cl.color+'00');circle(c,w/2,h/2,r*1.5,glow);sprite(c,b,w/2,h/2,r);
   if(b.awakeningState?.status==='active'){c.save();c.translate(w/2,h/2);drawDomainMorph(c,{...b,r},b.previewTick||0,{reduced:true});c.restore();}
   const key=b.ballId||b.classId;canvas.dataset.emblem=key;
@@ -176,6 +177,7 @@ export class ArenaView{
   }
   update(next){
     if(!next)return;
+    next=withArtRevision(next);
     if(this.latest?.id!==next.id&&(!this.options.skin||this.options.skin==='painted-core'))void preloadVisuals(next.balls);
     if(!this.options.reduced&&!this.options.low&&next.balls.some(b=>effectTier(b.level)>0))void milestoneAssetsReady();
     if(!next.done)this.finish=null;
@@ -232,7 +234,7 @@ export class ArenaView{
           this.recoils.set(e.sourceId,{at:displayTime,direction:feedback.direction,amount:Math.min(4,e.recoil*.075)});
         }
       }
-      if(!['evo-charge','evo-consume','evo-expire','awakening-hit'].includes(e.type))retainEffect(this.fx,fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
+      if(this.options.effects!==false&&!['evo-charge','evo-consume','evo-expire','awakening-hit'].includes(e.type))retainEffect(this.fx,fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
       if(feedback.priority>(strongest?.feedback.priority??0))strongest=fx;
       const affectedId=e.type==='block'?e.sourceId:e.targetId;
       if(affectedId===this.options.playerId&&feedback.priority>(personalImpact?.feedback.priority??0))personalImpact=fx;
@@ -427,7 +429,10 @@ export class ArenaView{
       const r=e.r?Math.max(1,e.r*u):2+11*u;
       if(e.kind==='arc'&&e.type==='hit'&&e.damage>0&&age<150&&e.fromX!=null){line(c,e.fromX,e.fromY,e.x,e.y,'#9a6b00',2.4);line(c,e.fromX,e.fromY,e.x,e.y,'#ffdc5e',1.1);}
       if(e.kind==='stretch'&&e.fromX!=null){line(c,e.fromX,e.fromY,e.x,e.y,'#7c4426',5);line(c,e.fromX,e.fromY,e.x,e.y,'#f9bf81',3);circle(c,e.x,e.y,6,'#f9bf81','#7c4426',1.2);}
-      if(e.type==='hit')drawSkillSignature(c,e,age,{...quality,color});
+      if(e.type==='hit'){
+        confirmedBurst(c,e,byId.get(e.sourceId),age,this.options);
+        drawSkillSignature(c,e,age,{...quality,color});
+      }
       if(drawContact(c,e,age,{...quality,primary:primary===e,detail:detailed.has(e)})){c.restore();continue;}
       const pathWarning=e.type==='awakening-path',portalWarning=e.kind==='portal-warning',warning=pathWarning||portalWarning||e.warning||/charge$/.test(e.kind);
       if(warning&&(!e.duration||now-e.at<=e.duration*1000/60)){c.save();c.setLineDash([4,3]);const range=e.r||60;if(portalWarning||e.kind==='current-release-charge')circle(c,e.x,e.y,range,null,color+'aa',.9);else line(c,e.x,e.y,e.endX??e.x+Math.cos(e.angle||0)*range,e.endY??e.y+Math.sin(e.angle||0)*range,color+'88',.8);c.restore();}

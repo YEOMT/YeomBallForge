@@ -1,17 +1,20 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID, randomInt } from 'node:crypto';
 import { ensure } from '../../packages/protocol/index.js';
 import { tierOf, publicLevel,DOMAIN_UNLOCK_LEVEL } from '../../packages/content/economy.js';
-import {signatureAction,signatureBuild} from '../../packages/content/signature-build.js';
+import {signatureAction,signatureBuild,signatureOwnerView} from '../../packages/content/signature-build.js';
 import { randomUnit, enhance, validateForgeQuote, forgeResultDelay, chooseClass, choosePath, chooseBall, resolveHidden, chooseTrait, buildReady, lockBuild } from './forge.js';
 
 export const FORGE_COMMANDS = new Set(['enhance','chooseClass','choosePath','chooseBall','hidden','chooseTrait','ackForge','lock','chooseAugment','chooseAwakening','changeClass']);
 export const CHOICE_COMMANDS = new Set(['ackForge','chooseClass','choosePath','chooseBall','hidden','chooseTrait','chooseAugment','chooseAwakening']);
 const shape = b => ({level:b.level,tier:tierOf(b.level),ballId:b.ballId,classId:b.classId,path:b.path,element:b.element,traitId:b.traitId??null});
+// Multiples of both 20 and 5 give exact 5% and 20% buckets without touching
+// the battle seed or changing the existing enhancement success generator.
+const offerUnit=()=>randomInt(1_000_000)/1_000_000;
 
 // Runs on a cloned build (or the legacy room's synchronous transaction). A
 // receipt belongs to one command/result, not to a reconnect or animation.
-export function forgeAction(build, msg, now, {allowNew=true,draw=randomUnit} = {}) {
-  if(signatureBuild(build))return signatureAction(build,msg,now,{allowNew,draw,unique:randomUUID});
+export function forgeAction(build, msg, now, {allowNew=true,draw,hiddenDraw=draw??offerUnit} = {}) {
+  if(signatureBuild(build))return signatureAction(build,msg,now,{allowNew,draw:draw??randomUnit,hiddenDraw,unique:randomUUID});
   ensure(!build.locked && !build.storageLocked, '현재 공을 변경할 수 없습니다. 출전·보관 잠금을 확인하세요.');
   const receipt=build.lastForge;
   if (!allowNew) {
@@ -64,9 +67,7 @@ export function forgeAction(build, msg, now, {allowNew=true,draw=randomUnit} = {
 export function publicBuild(build) {
   if(!build)return null;
   if(signatureBuild(build)){
-    const visible=structuredClone(build);
-    if(!build.lastForge?.acknowledged)visible.hiddenOffer=null;
-    if(visible.lastForge)delete visible.lastForge.resolvedOffer;
+    const visible=signatureOwnerView(build);
     visible.tier=tierOf(build.level);visible.displayLevel=publicLevel(build.level);
     visible.domainUnlocked=build.level>=15&&buildReady(build);
     return visible;

@@ -7,14 +7,14 @@ import {SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const out='docs/evidence-v3.1/';
+const out='docs/evidence-v3.2/';
 const gallery=process.argv.includes('--gallery');
 await mkdir(out,{recursive:true});
 const ids=Object.keys(SIGNATURE_CLASSES);
 const report={errors:[],samples:[],benchmarks:[]};
-function match(level,i,seed,target){
-  const pair=[ids[i],ids[(i+5)%15]];
-  const players=pair.map((c,k)=>({...signaturePreset(c,level-1,k?'bca':'a',k?'a':'b'),id:k?'B':'A',name:k?'여울':'하늘'}));
+function match(level,i,seed,target,picks=['a','bca'],zones=['b','a']){
+  const pair=[ids[i],ids[i]==='gomu_pirate'?'muhahan':ids[(i+5)%ids.length]];
+  const players=pair.map((c,k)=>({...signaturePreset(c,level-1,picks[k],zones[k]),id:k?'B':'A',name:k?'여울':'하늘'}));
   const a=createArena(players,{id:'demo-'+seed,seed,outcomePolicy:'ranking'});
   const frames=[arenaSnapshot(a)];
   let batch=[],first;
@@ -26,11 +26,11 @@ function match(level,i,seed,target){
     }
   }
   const index=Math.min(frames.length-2,Math.ceil((target||first||120)/6)+1);
-  report.samples.push({pair,seed,level,tick:frames[index].tick,firstAugment:first,final:a.tick,reason:a.outcome.reason,winner:a.outcome.winnerId});
+  report.samples.push({pair,picks,zones,seed,level,tick:frames[index].tick,firstAugment:first,final:a.tick,reason:a.outcome.reason,winner:a.outcome.winnerId});
   return {frames,index,level,seed};
 }
 const sheet=[match(3,0,35200),match(9,7,35201,136),match(16,3,35202,229),match(20,2,31020,70)];
-const movie=match(20,3,31030,210);
+const movie=match(20,ids.indexOf('gomu_pirate'),32508,72,['a','b'],['a','b']);
 assert.equal(movie.frames.at(-1).outcome.reason,'ko');
 const all=ids.map((_,i)=>match(20,i,31000+i*10,192));
 const app=createGameServer({production:false,origins:[]});
@@ -94,7 +94,7 @@ async function live(mode,width,height){
     const v=qa.setup(width,height,mode);
     cancelAnimationFrame(v.frameId);
     v.update(frames[0]);v.frame(performance.now());cancelAnimationFrame(v.frameId);
-    await qa.assets.preloadVisuals(frames[0].balls);
+    await qa.assets.preloadVisuals(v.latest.balls);
     const chunks=[];
     let rec,done,stream;
     if(mode==='normal'){
@@ -125,7 +125,7 @@ async function live(mode,width,height){
           if(index===frames.length&&v.current?.tick===frames.at(-1).tick&&(!v.finish||now-v.finish.start>=4600)){
             cancelAnimationFrame(v.frameId);resolve();
           }
-          if(now-start>30000)throw Error('End presentation timeout');
+          if(now-start>50000)throw Error('End presentation timeout');
         }catch(e){reject(e);}
       };
       requestAnimationFrame(t=>v.frame(t));
@@ -155,11 +155,55 @@ async function live(mode,width,height){
   console.log(stats);report.benchmarks.push(stats);
   assert.deepEqual(stats.remaining,[0,0,0,0,0]);
 }
+async function parity(){
+  const frames=movie.frames, end=frames.at(-1);
+  const damage=frames=>frames.flatMap(f=>f.events||[]).filter(e=>e.type==='hit'&&e.damage>0)
+    .map(e=>[e.tick,e.sourceId,e.targetId,e.abilityId??null,e.damage]);
+  const ledger=damage(frames);
+  const target={tick:end.tick,hp:end.balls.map(b=>b.hp),winner:end.outcome.winnerId,ledger};
+  report.parity=[];
+  for(const mode of ['normal','low','reduced','off','missing']){
+    const p=await page(390,484);
+    if(mode==='missing')await p.route('**/assets/ball-v32/**/*.png',r=>r.abort('failed'));
+    const result=await p.evaluate(async ({frames,mode})=>{
+      const v=qa.setup(390,484,mode);
+      if(mode==='off')v.setOptions({effects:false,shake:false,reduced:true,low:true});
+      cancelAnimationFrame(v.frameId);
+      v.update(frames[0]);
+      await qa.assets.preloadVisuals(v.latest.balls);
+      const values=[];
+      const t=performance.now();
+      for(const f of frames){
+        if(f.tick)v.update(f);
+        v.frame(f.done?v.finish.start+200:t+f.tick*1000/60);
+        cancelAnimationFrame(v.frameId);
+        values.push(...(v.latest.events||[]).filter(e=>e.type==='hit'&&e.damage>0)
+          .map(e=>[e.tick,e.sourceId,e.targetId,e.abilityId??null,e.damage]));
+      }
+      const out={tick:v.current.tick,hp:v.current.balls.map(b=>b.hp),winner:v.current.outcome.winnerId,ledger:values};
+      v.destroy();
+      return out;
+    },{frames,mode});
+    assert.deepEqual(result,target);
+    await p.waitForFunction(()=>qa.assets.assetLoadStats().pending===0);
+    const assets=await p.evaluate(()=>qa.assets.assetLoadStats());
+    if(mode==='missing')assert.ok(assets.failed>0);
+    else assert.equal(assets.failed,0);
+    report.parity.push({...result,mode,ledger:result.ledger.length,assets});
+    await p.close();
+  }
+  report.damageLedger=ledger;
+}
 try{
   if(gallery){
-    const {showcase}=await import('./signature-v31-showcase.mjs');
+    const {showcase}=await import('./signature-v32-showcase.mjs');
     await showcase(page,capture);
   }else{
+  await parity();
+  const both=movie.frames.findIndex(frame=>frame.balls.every(b=>b.signature.zone));
+  const cast=movie.frames.findIndex(frame=>frame.balls.every(b=>b.signature.releasedAt>0&&frame.tick-b.signature.releasedAt<25));
+  assert.ok(both>0&&cast>0);
+  await capture('simultaneous',[both,cast].map(index=>tile({...movie,index})),2,502,553);
   await capture('progression',sheet.map(tile),2,502,553);
   await capture('fighters',all.map(tile),3,390,450);
   await capture('finish',[475,1500,4400].map((age,i)=>({age,prior:movie.frames.at(-2),frame:movie.frames.at(-1),

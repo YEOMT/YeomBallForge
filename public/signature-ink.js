@@ -1,6 +1,10 @@
 // Stamps are unfilled, faint heraldry on the floor. Only the server shapes
 // below use strong outlines. No paint function creates an object or a hit.
 const crests={
+  gomu_pirate:['M-31 18Q0 -42 31 18 M-26 21Q0 -31 26 21 M-14 -21L-6 -13M14 -21L6 -13',
+    'M-25 -27L-8 -10M25 -27L8 -10M-25 27L-8 10M25 27L8 10M-12 0L0 -12 12 0 0 12Z'],
+  muhahan:['M-26 0C-26 -27 -8 -13 0 0S26 27 26 0 8 -13 0 0 -26 27 -26 0',
+    'M-23 -25V25 M23 -25V25 M-13 -20V20 M13 -20V20 M-7 -4L0 -11 7 -4 0 3Z'],
   mace:['M-28 -24V24 M-23 -18V18 M28 -24V24 M23 -18V18 M-16 -10L-5 0 -16 10 M16 -10L5 0 16 10',
     'M-29 0H-12L0 -28 -5 -3 10 -8 1 22 15 0H29 M-17 14L-9 11 -13 26 M20 -23L16 -13 8 -14'],
   seed:['M-27 -23Q-26 28 21 22 M27 -22Q19 31 -26 23 M-8 -5Q-20 -9 -18 -19Q-8 -18 -8 -5 M6 6Q26 3 21 -9Q9 -6 6 6',

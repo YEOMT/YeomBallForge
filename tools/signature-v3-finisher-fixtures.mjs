@@ -42,7 +42,7 @@ for(const pick of SIGNATURE_AUGMENTS.filter(p=>p.level===20)){
   assert.notDeepEqual(control.state,test.state);
   rows.push({id:pick.id,summary:pick.summary,seed,attempts:seed-base+1,ok:true,...test,control});
 }
-assert.equal(rows.length,45);
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/finishers.json',JSON.stringify({scope:'First cast, first hitting seed in a bounded search. Control disables only the ultimate. Not a hit-rate sample.',rows},null,2)+'\n');
+assert.equal(rows.length,51);
+await mkdir('docs/evidence-v3.2',{recursive:true});
+await writeFile('docs/evidence-v3.2/finishers.json',JSON.stringify({scope:'First cast, first hitting seed in a bounded search. Control disables only the ultimate. Not a hit-rate sample.',rows},null,2)+'\n');
 console.log('PASS',rows.length,'first-cast controls');

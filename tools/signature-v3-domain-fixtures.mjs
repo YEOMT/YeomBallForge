@@ -45,7 +45,7 @@ for(const [i,pick] of SIGNATURE_DOMAINS.entries()){
   assert.notDeepEqual(control.state,test.state);
   rows.push({id:pick.id,opponent:pick.id==='v3:crystal:domain:a'?'blade':'mace',seed,attempts:seed-base+1,ok:true,...test,control});
 }
-assert.equal(rows.length,30);
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/domains.json',JSON.stringify({scope:'Full-size solo domains, first hitting seed. Control disables only the domain. Not a hit-rate sample.',rows},null,2)+'\n');
+assert.equal(rows.length,34);
+await mkdir('docs/evidence-v3.2',{recursive:true});
+await writeFile('docs/evidence-v3.2/domains.json',JSON.stringify({scope:'Full-size solo domains, first hitting seed. Control disables only the domain. Not a hit-rate sample.',rows},null,2)+'\n');
 console.log('PASS',rows.length,'sole-domain controls');

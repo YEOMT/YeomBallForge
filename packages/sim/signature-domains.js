@@ -84,6 +84,39 @@ export function runDomain(ctx,pick,s,events){
   const cue=(kind,phase,p,count,objectId)=>ctx.cue(kind,{phase,x:p.x,y:p.y,count,objectId});
   const tape=s.history;
   switch(b.classId){
+    case 'gomu_pirate':
+      if(A&&own&&wall&&inside(z,wallPoint(wall))&&(f.next??0)<=t){
+        f.next=t+54;
+        const p=wallPoint(wall);
+        line('spring-deck',p,target,14,10,{part:'fist',delay:7,knockback:109});
+        ctx.launch(b,target.x,target.y,282);
+        cue('deck-kick','link',p,1);
+      }
+      if(!A&&elapsed(96)){
+        const y=target.y;
+        for(const i of [0,1]){
+          const p={x:i?right:left,y};
+          line('deck-salvo',p,{x:i?left:right,y},12,7,{part:'fist',delay:9+i*17,wave:i,knockback:85});
+        }
+      }
+      break;
+    case 'muhahan':
+      if(A&&elapsed(86)){
+        // Alternate horizontal and vertical folds. Both endpoints stay
+        // inside this owner's current allocation of the arena.
+        const horizontal=elapsed(172);
+        const p=horizontal?{x:left,y:target.y}:{x:target.x,y:6};
+        const q=horizontal?{x:right,y:target.y}:{x:target.x,y:z.bottom-6};
+        line('seam-entry',p,q,17,3,{part:'pull',knockback:-98,delay:8,life:10});
+        line('seam-exit',q,p,10,5,{part:'push',knockback:-153,delay:23,life:11});
+      }
+      if(!A&&elapsed(112)){
+        for(const side of [-1,1]){
+          const p={x:z.x,y:z.y+side*51};
+          blob('absolute-gap',p,35,4,{part:'barrier',barrier:true,delay:7,life:92,interval:40,knockback:54,pierce:true});
+        }
+      }
+      break;
     case 'mace':
       if(A&&invading&&enemyWall&&!f.rebounded&&inside(z,wallPoint(enemyWall))){
         const head={x:b.x+Math.cos(b.angle)*b.cl.orbit,y:b.y+Math.sin(b.angle)*b.cl.orbit};

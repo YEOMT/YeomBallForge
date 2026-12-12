@@ -16,20 +16,20 @@ if(!process.exitCode){
   assert.equal(data.status,'PASS');
   const {assigned,activeSamples,startingTicks,endingTicks,...metrics}=data.audit[0];
   const {rows,...settlements}=data.settlements;
-  const baseline=JSON.parse(await readFile('docs/evidence-v2.7/live/load.json','utf8')).at(-1).metrics;
+  const baseline=JSON.parse(await readFile('docs/evidence-v3.1/load'+suffix+'.json','utf8')).metrics;
   const comparisons=Object.fromEntries(['cpuOneCorePercent','rssPeakMiB','heapPeakMiB','maxPacketBytes'].map(key=>
-    [key,{legacy:baseline[key],signature:metrics[key]}]));
+    [key,{v31:baseline[key],v32:metrics[key]}]));
   const report={status:smoke?'SMOKE ONLY':data.status,source:data.source,sourceStable:data.sourceStable,
     environment:data.environment,scope:data.scope,executionCondition:data.executionCondition,
     setup:'Teacher-advanced preparation. 30 authenticated students with assigned slot 1 builds. Slot 2 uses normal paid forging alongside actual quiz commands and duels. Replay chunks measured in addition to live frames.',
     version:data.version,level:data.fixtureLevel,metrics,settlements,comparisons,
-    comparisonScope:'Reference is v2.7 live/load.json last run, Lv.16 legacy roster. Different abilities and time to KO constrain comparisons. Neither process measures a dedicated production server.',
+    comparisonScope:'Reference is the archived v3.1 load test at the same level. Different abilities and time to KO constrain comparisons. Neither process measures a dedicated production server.',
     records:rows.map(({seed,ticks,status,reason,sequence,recordMetrics})=>({seed,ticks,status,reason,sequence,recordMetrics})),
     matches:assigned.map(({seed,builds})=>({seed,builds:builds.map(({classId,level,augmentPicks,awakeningPick})=>({classId,level,augmentPicks,awakeningPick}))}))};
   console.log(report.status,report.sourceStable,metrics.maxSimultaneous,metrics.signature,settlements,comparisons);
   if(!smoke){
     assert.equal(data.sourceStable,true);
-    await mkdir('docs/evidence-v3.1',{recursive:true});
-    await writeFile('docs/evidence-v3.1/load'+suffix+'.json',JSON.stringify(report,null,2)+'\n');
+    await mkdir('docs/evidence-v3.2',{recursive:true});
+    await writeFile('docs/evidence-v3.2/load'+suffix+'.json',JSON.stringify(report,null,2)+'\n');
   }
 }

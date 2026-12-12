@@ -1,7 +1,7 @@
 import {SIGNATURE_CLASSES,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {resolveBallVisual} from './visual-assets.js';
 import {publicLevel} from './packages/content/economy.js';
-import { CLASSES, ELEMENTS, COMBAT } from './packages/content/classes.js';
+import { CLASSES, SIGNATURE_PROFILES, ELEMENTS, COMBAT } from './packages/content/classes.js';
 import { getBall, PATHS, tierOf } from './packages/content/balls.js';
 import {evolutionDescription} from './packages/content/evolution.js';
 import {DOMAINS} from './packages/content/domains.js';
@@ -13,24 +13,26 @@ export function ballOf(build){
     const [,id,lv]=build.ballId?.split(':')||[],level=build.level??Number(lv)-1;
     const classId=build.classId||id||'basic',row=SIGNATURE_CLASSES[classId];
     const name=signatureName(classId,level);
-    return {id:build.ballId,classId,level,tier:tierOf(level),color:row?.c,name,profileName:name,hidden:!!row?.hidden,rulesetId:SIGNATURE_RULESET};
+    return {id:build.ballId,classId,level,tier:tierOf(level),color:row?.c,name,profileName:name,hidden:!!row?.hidden,rulesetId:SIGNATURE_RULESET,
+      abilityRevision:build.abilityRevision,targetDisplayLevel:build.targetDisplayLevel};
   }
   return getBall(build?.ballId) || { ...(CLASSES[build?.classId] || CLASSES.basic), classId:build?.classId || 'basic', tier:tierOf(build?.level || 0) };
 }
 export const pathLabel = path => PATHS[path]?.name || '공용';
+const portraitSource=(v,large)=>(large?v.cardUrl:v.iconUrl)||v.fallbackPortraitUrl;
 export function portraitUrl(ball,large=false){
-  const v=resolveBallVisual(ball);
-  return (large?v.cardUrl:v.iconUrl)||v.fallbackPortraitUrl;
+  return portraitSource(resolveBallVisual(ball),large);
 }
 
 export function portrait(ball, className = '') {
   const v=resolveBallVisual(ball),large=className.includes('hero')||className.includes('art-card');
-  const backup=v.visualId?' data-ball-fallback="'+v.classId+'"':'';
-  return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(portraitUrl(ball,large)) + '" alt="" decoding="async" loading="lazy"></span>';
+  const backup=v.visualId?' data-ball-fallback="'+v.classId+'" data-ball-stage="'+v.stage+'" data-ball-kind="'+(large?'card':'icon')+'"':'';
+  const src=portraitSource(v,large);
+  return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(src) + '" alt="" decoding="async" loading="lazy"></span>';
 }
 
 export function ballStats(ball, level = 20 - (ball?.tier || 20)) {
-  const cl = CLASSES[ball?.classId] || CLASSES.basic;
+  const cl = SIGNATURE_PROFILES[ball?.classId] || CLASSES[ball?.classId] || CLASSES.basic;
   return {
     hp:Math.ceil((COMBAT.hpBase + level * COMBAT.hpPerLevel) * (cl.hpScale || 1) * (ball?.modifiers?.hp || 1)),
     attack:Math.round((COMBAT.attackBase + level * COMBAT.attackPerLevel) * (ball?.modifiers?.attack || 1) * 10) / 10,

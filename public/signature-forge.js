@@ -63,15 +63,15 @@ function choicePanel(b,draft,off,canChange,mode){
   if(mode==='hidden-offer'){
     const offer=b.hiddenOffer,rare=classes[offer?.classId];
     if(!rare)return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
-    return `<section class="sig-pane sig-rare" data-decision="hidden-offer" style="--accent:${esc(rare.c)}"><div class="sig-kicker">히든 전직 · <time data-offer-end="${offer.expiresAt}"></time></div>
-      ${portrait({classId:rare.id},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
+    return `<section class="sig-pane sig-rare" data-decision="hidden-offer" style="--accent:${esc(rare.c)}"><div class="sig-kicker">히든 전직 찬스! · <time data-offer-end="${offer.expiresAt}"></time></div>
+      ${portrait({classId:rare.id,level:b.level},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
       <p>${esc(rare.desc)}</p><p>레벨과 선택 방향은 그대로 이어져요.</p>
       <div class="sig-actions">${btn('hidden','현재 공 유지',off,'no')}${btn('hidden','히든 전직',off,'yes','sf-primary')}</div>
       <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
   }
   const grid=mode==='class'||mode==='change',change=mode==='change',other=change&&classes[selected];
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
-    portrait({classId:row.id},'sig-icon')+`<strong>${esc(row.n[0])}</strong><span>${esc(row.desc)}</span>`,row.c,off||change&&row.id===b.classId)):
+    portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong><span>${esc(row.desc)}</span>`,row.c,off||change&&row.id===b.classId)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
       const move=signatureStyle('v3:'+c.id+':'+(b.level+1)+':'+pick)?.move;
       const [name,desc]=mode==='awakening'?c.a[i]:[move?c.u[i][0]+' · '+move:c.u[i][0],pickIndex(c,b.level+1,pick)];

@@ -70,7 +70,7 @@ test('armor loss alone cannot award a recovery, one plate can trigger both 3B an
 
 test('every Lv3..18 choice has an isolated mechanical effect and a gated replayable fixture',()=>{
   const r=verifyAugments();
-  assert.equal(r.count,270);
+  assert.equal(r.count,306);
   for(const row of r.rows)assert.ok(row.changed.length||row.spawned.length,row.id);
   for(const p of SIGNATURE_AUGMENTS){
     const args=[p.classId,p.level,p.direction];

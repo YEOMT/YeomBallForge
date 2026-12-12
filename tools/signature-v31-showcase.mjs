@@ -10,13 +10,12 @@ const order=[...first,...ids.filter(id=>!first.includes(id))];
 const framesPerShot=32;
 const out='docs/evidence-v3.1/';
 const log=[];
-function shot(job,level,dir,mode='duel'){
+export function shot(job,level,dir,mode='duel',opponent=ids[(ids.indexOf(job)+5)%ids.length],entries=log){
   const p=signaturePick(job,level===16?'domain':level,dir),profile=SIGNATURE_CLASSES[job];
   const i=ids.indexOf(job);
   const base=610000+level*1000+i*10;
   // The three paths share start conditions. If a conditional move never
   // fires, try a documented alternative seed. Never move or freeze a fighter.
-  const opponent=ids[(i+5)%15];
   const build=(id,c,lv,pick,zone)=>({...signaturePreset(c,lv-1,pick,zone),id,name:id==='A'?'하늘':'여울'});
   const players=[build('A',job,level,level===16?'abc':dir,level===16?dir:'a'),build('B',opponent,mode==='solo'?15:level,'bca','b')];
   let best,attempts=0,seed;
@@ -68,16 +67,17 @@ function shot(job,level,dir,mode='duel'){
   const frame=frames[frameIndex],prior=frames[frameIndex-1];
   const style=signatureStyle(p.id);
   const title=profile.n[0]+'   '+dir.toUpperCase()+'  ·  '+(style?.move||style?.contactLabel||p.name);
-  log.push({job,level,dir,mode,opponent,attempts,found,...best,frame:frame.tick,
+  entries.push({job,level,dir,mode,opponent,attempts,found,...best,frame:frame.tick,
     visibleObjects:frame.objects.filter(o=>o.abilityId===p.id).map(o=>o.kind)});
   return {frame,prior,label:title+'   /   '+frame.tick+'t',title,frames};
 }
-async function record(page,segments){
+export async function record(page,segments,output=out){
   const p=await page(1140,514);
   const clip=await p.evaluate(async segments=>{
     const dest=document.createElement('canvas');dest.width=1140;dest.height=514;
     const g=dest.getContext('2d');
-    for(const segment of segments)for(const tile of segment)await qa.assets.preloadVisuals(tile.frames[0].balls);
+    for(const segment of segments)for(const tile of segment)await qa.assets.preloadVisuals(
+      tile.frames[0].balls.map(b=>({...b,abilityRevision:tile.frames[0].abilityRevision})));
     const stream=dest.captureStream(30);
     const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:3200000});
     const blobs=[];rec.ondataavailable=e=>blobs.push(e.data);
@@ -100,7 +100,7 @@ async function record(page,segments){
               v.frame(now);cancelAnimationFrame(v.frameId);
               const x=12+i*376;
               g.font='bold 19px system-ui';g.fillStyle='#cefa65';g.fillText('Lv.'+item.level,x,36);
-              g.fillStyle='#f4f7ff';g.fillText(item.title,x+70,36);
+              g.fillStyle='#f4f7ff';g.fillText(item.title,x+70,36,292);
               if(v.canvas.width)g.drawImage(v.canvas,x,56,364,444);
             });
             if(elapsed>=3000)resolve();else requestAnimationFrame(draw);
@@ -116,7 +116,7 @@ async function record(page,segments){
       reader.readAsDataURL(new Blob(blobs,{type:'video/webm'}));
     });
   },segments);
-  await writeFile(out+'combos.webm',Buffer.from(clip,'base64'));
+  await writeFile(output+'combos.webm',Buffer.from(clip,'base64'));
   await p.close();
 }
 export async function showcase(page,capture){

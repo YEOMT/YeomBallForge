@@ -48,6 +48,19 @@ export const CLASSES = {
 
 for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = profile;
 
+// Keep the 78-profile pre-signature catalogue and its replay IDs unchanged.
+// These two profiles use the signature clock and its shared damage budgets.
+export const SIGNATURE_PROFILES = Object.freeze({
+  gomu_pirate: ball('gomu_pirate', '고무해적볼', 'neutral', '✪',
+    '팔을 늘여 주먹을 꽂고 적중 반동으로 물러난 뒤 부푼 주먹을 날린다.',
+    '사거리 진입 시 직선 주먹', '주먹이 뻗기 전에 옆으로 피하면 반동 연타가 끊긴다.',
+    {speed:180, mass:.97, bodyPower:.8, range:130, cooldown:93, color:'#e35739'}, true),
+  muhahan: ball('muhahan', '무하한볼', 'neutral', '◌',
+    '진로에 매듭을 만들어 끌어당기고 접근 장막과 척력으로 간격을 벌린다.',
+    '공간 접기와 장막을 번갈아 전개', '장막을 따라 옆으로 움직이거나 멀리서 쏘면 막을 수 없다.',
+    {speed:163, mass:1.04, bodyPower:.81, cooldown:64, color:'#675ad8'}, true),
+});
+
 export const COMBAT = Object.freeze({
   hz: 60, bodyCooldown: 36, radius: 17, speedCap: 425, hpBase: 200, hpPerLevel: 6,
   attackBase: 10, attackPerLevel: .5, projectileLimit: 120, fieldLimit: 30,

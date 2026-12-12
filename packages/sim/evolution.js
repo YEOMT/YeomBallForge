@@ -2,7 +2,8 @@ import {isHero} from '../content/heroes.js';
 import {evolutionFor,CURRENT_MIN_TURN_RADIANS} from '../content/evolution.js';
 const DIRECT_ONLY=new Set(['body','blade','dash','arc','mace-wall','thorn-poison','crescent','trinity','shadowdash','punch','beam','icewave','portalstrike','sonic','thermal','curse-touch','saw','snipe','frost-touch','jab','copy-hit','fire-hit','morph-success']);
 const hitKinds={body:['body','ragebody'],blade:['blade'],dash:['dash'],arc:['arc'],'mace-wall':['mace'],'thorn-poison':['thorn'],crescent:['crescent'],trinity:['trinity'],shadowdash:['shadowdash'],punch:['punch'],beam:['beam'],icewave:['icewave'],portalstrike:['portalstrike'],sonic:['sonic'],thermal:['thermal'],'curse-touch':['curse-touch'],saw:['saw'],snipe:['snipe'],'frost-touch':['frost-touch'],jab:['jab'],'copy-hit':['copy-cleave','copy-cold','copy-crescent','copybolt'],'fire-hit':['body','blaze','phoenixfire'],'morph-success':['body','morphshot'],'chain-pull':['chain'],bloom:['bloom'],collapse:['collapse'],prism:['prism'],lightningstrike:['lightningstrike'],'trail-cross':['trail-cross'],'web-cross':['web-cross']};
-export function configureEvolution(b){const d=evolutionFor(b);b.evolution={kind:d.id,name:d.name,value:0,max:d.count,stage:0,ready:false,activeUntil:-1,recoveryUntil:-1,last:-999,lastWall:-999,seen:[],activations:0,consumed:0,effects:{},readyAt:-1,expired:0,travel:0,lastX:b.x,lastY:b.y};}
+// Signature-only classes have no legacy charge meter or automatic evolution.
+export function configureEvolution(b){const d=evolutionFor(b);b.evolution={kind:d?.id??null,name:d?.name??'',value:0,max:d?.count??1,stage:0,ready:false,activeUntil:-1,recoveryUntil:-1,last:-999,lastWall:-999,seen:[],activations:0,consumed:0,effects:{},readyAt:-1,expired:0,travel:0,lastX:b.x,lastY:b.y};}
 function event(a,b,type,c,extra={}){c.emit(a,type,b.evolution.kind,b,null,b.x,b.y,{reasonTags:['evolution'],...extra});}
 function remember(s,key){if(s.seen.includes(key))return false;s.seen.push(key);if(s.seen.length>64)s.seen.shift();return true;}
 function formCharge(a,b,root,c){const s=b.evolution,form=b.state.form;if(![0,1,2].includes(form))return;if(a.tick-s.last>evolutionFor(b).window)s.formMask=0;if((s.formMask??0)&(1<<form))return;if(evolutionCharge(a,b,1,root,c))s.formMask=(s.formMask??0)|(1<<form);}
@@ -16,7 +17,7 @@ function thornCharge(a,b,e,root,c){
   if(evolutionCharge(a,b,1,root,c)){entry.value=s.value;entry.last=a.tick;if(s.ready)s.chargeTargetId=target.id;}
 }
 export function evolutionCharge(a,b,amount,root,c){
-  const s=b.evolution,d=evolutionFor(b);if(!s||!b.alive||amount<=0||s.ready||s.activeUntil>=a.tick||s.recoveryUntil>a.tick||!remember(s,root))return false;
+  const s=b.evolution,d=evolutionFor(b);if(!s||!d||!b.alive||amount<=0||s.ready||s.activeUntil>=a.tick||s.recoveryUntil>a.tick||!remember(s,root))return false;
   if(a.tick-s.last>d.window)s.value=0;const previousBand=Math.floor(s.value/s.max*10);s.last=a.tick;s.value=Math.min(s.max,s.value+amount);s.stage=Math.min(d.stages??1,Math.floor(s.value/s.max*(d.stages??1)));
   // Snapshots retain exact progress. Travel emits at most ten progress events per
   // cycle instead of one every simulation tick, preserving the archive budget.
@@ -62,7 +63,7 @@ export function evolutionSignal(a,b,signal,e,c){
 }
 export function evolutionTick(a,b,c){
   if(isHero(b))return;
-  const s=b.evolution,d=evolutionFor(b);if(!s)return;
+  const s=b.evolution,d=evolutionFor(b);if(!s||!d)return;
   for(const q of s.queue??[])if(q.at===a.tick&&q.target?.alive&&(q.kind!=='ice-fracture'||q.target.slowUntil>=a.tick)&&(q.kind!=='exit-cut'||Math.hypot(q.target.x-q.x,q.target.y-q.y)<=34+q.target.r))c.hit(a,b,q.target,q.kind,q.power,{x:q.x,y:q.y},{reactive:true,attackId:q.root,evolutionId:s.kind,push:q.push??0});
   if(s.queue)s.queue=s.queue.filter(q=>q.at>a.tick);
   if(s.activeUntil>=0&&a.tick>s.activeUntil){s.effects={};s.activeUntil=-1;s.stage=0;s.expired++;if(b.classId==='titan'&&b.state.large&&(b.domainState?!(b.domainState.signatureRunning&&b.domainState.owned):b.awakeningState?.status!=='active'))b.cl.mass=1.7;if(b.classId==='morph'&&s.activeForm===0&&b.state.form===0)b.cl.speed=218;event(a,b,'evo-expire',c);}

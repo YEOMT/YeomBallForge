@@ -1,10 +1,10 @@
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
 import {signatureObjects,absorbSignature,reserveLegacy} from './signature-primitives.js';
-import {SIGNATURE_META} from '../content/signature-v3.js';
+import {SIGNATURE_META,SIGNATURE_RULESET} from '../content/signature-v3.js';
 import {attackTags} from '../content/interactions.js';
 import {configureHero,heroTimer,heroMove,heroContact,heroDefend,heroAfterHit,heroObject,heroWeapons,heroResource,heroSnapshot,heroDamageBudget,heroProjectilePart,heroCutWeapon,primeHero} from './heroes.js';
 import {flushHeroSpawns,flushAtomicSwaps,isMotionFrozen,heroContractMetrics,interactionAllowed} from './hero-contracts.js';
-import { CLASSES, COMBAT as rules, advantage } from '../content/classes.js';
+import { CLASSES, SIGNATURE_PROFILES, COMBAT as rules, advantage } from '../content/classes.js';
 import { getBall } from '../content/balls.js';
 import { randomStream, shuffled } from './random.js';
 import {configureTactic,tacticBeforeHit,tacticAfterHit,tacticWall,tacticBlock,tacticResource} from './tactics.js';
@@ -186,7 +186,8 @@ export function createArena(builds, options = {}) {
   const random = randomStream(seed);
   const positions = shuffled(Array.from({ length: rows * columns }, (_, i) => i), random);
   const balls = builds.map((build, i) => {
-    const profile = CLASSES[build.classId] ?? CLASSES.basic;
+    const profile = (build.rulesetId===SIGNATURE_RULESET&&Object.hasOwn(SIGNATURE_PROFILES,build.classId)
+      ? SIGNATURE_PROFILES[build.classId] : CLASSES[build.classId]) ?? CLASSES.basic;
     const variant = build.ballId ? getBall(build.ballId) : null;
     const modifiers = variant?.classId === profile.id ? variant.modifiers ?? {} : {};
     const cl = { ...profile, speed: profile.speed * (modifiers.speed ?? 1) };

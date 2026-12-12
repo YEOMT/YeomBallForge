@@ -55,7 +55,7 @@ test('two active domains partition the arena and one expands without resetting i
   assert.equal(late.status,'spent');
   assert.equal(early.status,'spent');
 });
-test('all 45 finishers telegraph before the first wave and originate from the selected ID',()=>{
+test('all 51 finishers telegraph before the first wave and originate from the selected ID',()=>{
   for(const c of Object.keys(SIGNATURE_CLASSES))for(const dir of 'abc'){
     const a=pair(build('p',c,20,dir),build('q','seed',12));
     const order=[];

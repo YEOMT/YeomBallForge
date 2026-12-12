@@ -1,0 +1,923 @@
+[
+  {
+    "job": "gomu_pirate",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 613150,
+    "focus": 60,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 57,
+    "frame": 60,
+    "visibleObjects": [
+      "knuckle"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 613150,
+    "focus": 183,
+    "kind": "signature-inflate",
+    "type": "hit",
+    "firstAction": 177,
+    "frame": 180,
+    "visibleObjects": [
+      "inflate"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 613150,
+    "focus": 30,
+    "kind": "inflate",
+    "type": "signature-spawn",
+    "firstAction": 30,
+    "frame": 30,
+    "visibleObjects": [
+      "inflate"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 3,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 613160,
+    "focus": 26,
+    "kind": "signature-fold",
+    "type": "hit",
+    "firstAction": 17,
+    "frame": 30,
+    "visibleObjects": [
+      "fold"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 3,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 613160,
+    "focus": 117,
+    "kind": "signature-repel",
+    "type": "hit",
+    "firstAction": 112,
+    "frame": 114,
+    "visibleObjects": [
+      "repel"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 3,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 613160,
+    "focus": 107,
+    "kind": "ward",
+    "type": "signature-spawn",
+    "firstAction": 107,
+    "frame": 108,
+    "visibleObjects": [
+      "ward"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 6,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 616150,
+    "focus": 36,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 31,
+    "frame": 36,
+    "visibleObjects": [
+      "knuckle",
+      "knuckle"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 6,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 616150,
+    "focus": 18,
+    "kind": "air-shot",
+    "type": "signature-spawn",
+    "firstAction": 18,
+    "frame": 18,
+    "visibleObjects": [
+      "air-shot"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 6,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 616150,
+    "focus": 555,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 550,
+    "frame": 552,
+    "visibleObjects": [
+      "knuckle"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 6,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 616160,
+    "focus": 52,
+    "kind": "signature-tension",
+    "type": "hit",
+    "firstAction": 45,
+    "frame": 48,
+    "visibleObjects": [
+      "tension"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 6,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 616160,
+    "focus": 86,
+    "kind": "signature-repel",
+    "type": "hit",
+    "firstAction": 81,
+    "frame": 90,
+    "visibleObjects": [
+      "repel"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 6,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 616160,
+    "focus": 16,
+    "kind": "ward",
+    "type": "signature-spawn",
+    "firstAction": 16,
+    "frame": 18,
+    "visibleObjects": [
+      "ward"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 619150,
+    "focus": 49,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 45,
+    "frame": 48,
+    "visibleObjects": [
+      "knuckle",
+      "knuckle"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 619150,
+    "focus": 57,
+    "kind": "signature-inflate",
+    "type": "hit",
+    "firstAction": 43,
+    "frame": 54,
+    "visibleObjects": [
+      "inflate",
+      "inflate"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 619150,
+    "focus": 48,
+    "kind": "signature-inflate",
+    "type": "hit",
+    "firstAction": 41,
+    "frame": 48,
+    "visibleObjects": [
+      "inflate"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 9,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 619160,
+    "focus": 72,
+    "kind": "signature-shear",
+    "type": "hit",
+    "firstAction": 66,
+    "frame": 72,
+    "visibleObjects": [
+      "shear"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 9,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 619160,
+    "focus": 55,
+    "kind": "signature-repel",
+    "type": "hit",
+    "firstAction": 49,
+    "frame": 54,
+    "visibleObjects": [
+      "repel",
+      "repel"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 9,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 619160,
+    "focus": 267,
+    "kind": "signature-repel",
+    "type": "hit",
+    "firstAction": 262,
+    "frame": 264,
+    "visibleObjects": [
+      "repel"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 12,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 622150,
+    "focus": 28,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 17,
+    "frame": 24,
+    "visibleObjects": [
+      "knuckle"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 12,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 622150,
+    "focus": 324,
+    "kind": "signature-inflate",
+    "type": "hit",
+    "firstAction": 316,
+    "frame": 324,
+    "visibleObjects": [
+      "inflate"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 12,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 622150,
+    "focus": 53,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 46,
+    "frame": 48,
+    "visibleObjects": [
+      "knuckle"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 12,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 622160,
+    "focus": 59,
+    "kind": "fold",
+    "type": "signature-spawn",
+    "firstAction": 59,
+    "frame": 60,
+    "visibleObjects": [
+      "fold"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 12,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 622160,
+    "focus": 71,
+    "kind": "signature-side-eject",
+    "type": "hit",
+    "firstAction": 61,
+    "frame": 66,
+    "visibleObjects": [
+      "side-eject"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 12,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 622160,
+    "focus": 788,
+    "kind": "signature-riposte",
+    "type": "hit",
+    "firstAction": 781,
+    "frame": 786,
+    "visibleObjects": [
+      "riposte"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 625150,
+    "focus": 165,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 159,
+    "frame": 162,
+    "visibleObjects": [
+      "knuckle",
+      "knuckle"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 625150,
+    "focus": 87,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 72,
+    "frame": 84,
+    "visibleObjects": [
+      "knuckle",
+      "inflate"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 625150,
+    "focus": 110,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 98,
+    "frame": 108,
+    "visibleObjects": [
+      "knuckle",
+      "knuckle"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 15,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 625160,
+    "focus": 66,
+    "kind": "signature-fold",
+    "type": "hit",
+    "firstAction": 61,
+    "frame": 66,
+    "visibleObjects": [
+      "fold",
+      "fold",
+      "crease"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 15,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 625160,
+    "focus": 77,
+    "kind": "signature-launch-lane",
+    "type": "hit",
+    "firstAction": 71,
+    "frame": 72,
+    "visibleObjects": [
+      "launch-lane",
+      "repel"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 15,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 625160,
+    "focus": 63,
+    "kind": "signature-ward",
+    "type": "hit",
+    "firstAction": 57,
+    "frame": 66,
+    "visibleObjects": [
+      "ward",
+      "fold"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 18,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 628150,
+    "focus": 165,
+    "kind": "knuckle",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": [
+      "knuckle",
+      "knuckle"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 18,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 628150,
+    "focus": 165,
+    "kind": "inflate",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": [
+      "inflate"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 18,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 628150,
+    "focus": 631,
+    "kind": "signature-knuckle",
+    "type": "hit",
+    "firstAction": 625,
+    "frame": 630,
+    "visibleObjects": [
+      "knuckle",
+      "inflate"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 18,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 628160,
+    "focus": 177,
+    "kind": "signature-lattice",
+    "type": "hit",
+    "firstAction": 165,
+    "frame": 174,
+    "visibleObjects": [
+      "lattice",
+      "lattice"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 18,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 628160,
+    "focus": 165,
+    "kind": "repel",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": [
+      "repel",
+      "repel"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 18,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 628160,
+    "focus": 165,
+    "kind": "ward",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": [
+      "ward"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 630150,
+    "focus": 87,
+    "kind": "signature-tempest-fist",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "tempest-fist"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 630150,
+    "focus": 70,
+    "kind": "titan-fist",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 72,
+    "visibleObjects": [
+      "titan-fist"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 630150,
+    "focus": 98,
+    "kind": "signature-meteor-fist",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 96,
+    "visibleObjects": [
+      "meteor-fist"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 20,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 630160,
+    "focus": 76,
+    "kind": "signature-fold-seam",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "fold-seam",
+      "fold-seam",
+      "fold-seam"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 20,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 630160,
+    "focus": 70,
+    "kind": "violet-tide",
+    "type": "signature-spawn",
+    "firstAction": 70,
+    "frame": 84,
+    "visibleObjects": [
+      "violet-tide",
+      "violet-tide"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 20,
+    "dir": "c",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 630160,
+    "focus": 85,
+    "kind": "signature-infinite-gap",
+    "type": "hit",
+    "firstAction": 70,
+    "frame": 90,
+    "visibleObjects": [
+      "infinite-gap",
+      "gap-lure"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 16,
+    "dir": "a",
+    "mode": "solo",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 626150,
+    "focus": 165,
+    "kind": "v3:gomu_pirate:domain:a",
+    "type": "domain-start",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": []
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 16,
+    "dir": "b",
+    "mode": "solo",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 626150,
+    "focus": 186,
+    "kind": "signature-deck-salvo",
+    "type": "hit",
+    "firstAction": 165,
+    "frame": 186,
+    "visibleObjects": [
+      "deck-salvo",
+      "deck-salvo"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 16,
+    "dir": "a",
+    "mode": "solo",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 626160,
+    "focus": 185,
+    "kind": "signature-seam-entry",
+    "type": "hit",
+    "firstAction": 165,
+    "frame": 180,
+    "visibleObjects": [
+      "seam-entry",
+      "seam-exit"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 16,
+    "dir": "b",
+    "mode": "solo",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 626160,
+    "focus": 177,
+    "kind": "absolute-gap",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 180,
+    "visibleObjects": [
+      "absolute-gap",
+      "absolute-gap"
+    ]
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 16,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 626150,
+    "focus": 165,
+    "kind": "v3:gomu_pirate:domain:a",
+    "type": "domain-start",
+    "firstAction": 165,
+    "frame": 168,
+    "visibleObjects": []
+  },
+  {
+    "job": "gomu_pirate",
+    "level": 16,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "muhahan",
+    "attempts": 1,
+    "found": true,
+    "seed": 626150,
+    "focus": 186,
+    "kind": "signature-deck-salvo",
+    "type": "hit",
+    "firstAction": 165,
+    "frame": 186,
+    "visibleObjects": [
+      "deck-salvo",
+      "deck-salvo"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 16,
+    "dir": "a",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 626160,
+    "focus": 177,
+    "kind": "seam-entry",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 180,
+    "visibleObjects": [
+      "seam-entry",
+      "seam-exit"
+    ]
+  },
+  {
+    "job": "muhahan",
+    "level": 16,
+    "dir": "b",
+    "mode": "duel",
+    "opponent": "gomu_pirate",
+    "attempts": 1,
+    "found": true,
+    "seed": 626160,
+    "focus": 177,
+    "kind": "absolute-gap",
+    "type": "signature-spawn",
+    "firstAction": 165,
+    "frame": 180,
+    "visibleObjects": [
+      "absolute-gap",
+      "absolute-gap"
+    ]
+  }
+]

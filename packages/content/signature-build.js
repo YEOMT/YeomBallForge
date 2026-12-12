@@ -121,7 +121,9 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   ensure(q.version===b.economyVersion&&msg.quote&&Object.keys(q).every(k=>msg.quote[k]===q[k]),'최신 강화 견적을 확인하세요.');
   ensure(Number.isSafeInteger(b.tickets)&&b.tickets>=q.totalCost,'강화권이 부족합니다.');
   const success=unitDraw(draw)<q.chance/100;
-  const offered=success&&q.targetDisplayLevel>=3&&!b.hidden?drawHiddenClass(hiddenDraw):null;
+  const eligible=success&&q.totalCost>0&&q.targetDisplayLevel>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel&&
+    b.classLocked&&normalClass(b.classId);
+  const offered=eligible?drawHiddenClass(hiddenDraw):null;
   const before=snapshot(b),resultId=unique();
   const level=success?q.targetLevel:q.failureLevel;
   const readyAt=now+(success&&[15,19].includes(level)?750:400);
@@ -146,6 +148,15 @@ export function signatureCandidates(b){
   if(b.pendingChoice==='awakening')return {picks:['a','b']};
   // The hidden identity belongs only to this student's acknowledged offer.
   return {};
+}
+
+// The private offer is revealed to its owner only after the receipt is seen.
+// Keep the server-side decision record out of both live and practice views.
+export function signatureOwnerView(build){
+  const visible=structuredClone(build);
+  if(!visible.lastForge?.acknowledged)visible.hiddenOffer=null;
+  if(visible.lastForge)delete visible.lastForge.resolvedOffer;
+  return visible;
 }
 
 // Called inside mutateBall, which validates and commits one isolated copy.

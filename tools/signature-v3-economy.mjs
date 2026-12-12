@@ -1,9 +1,10 @@
 // Offline reproducible experiment. No classroom telemetry, wall clock or network.
 import assert from 'node:assert/strict';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {signaturePreset,signatureAction,signatureRef} from '../packages/content/signature-build.js';
 import {signatureQuote,signatureFailure,SIGNATURE_ECONOMY} from '../packages/content/signature-economy.js';
-import {HIDDEN_CLASSES,normalCost,protectedCost,nextChance,failedLevel,ENHANCEMENT_RULES} from '../packages/content/economy.js';
+import {normalCost,protectedCost,nextChance,failedLevel,ENHANCEMENT_RULES} from '../packages/content/economy.js';
+import {SIGNATURE_HIDDEN_CLASSES as jobs,SIGNATURE_META} from '../packages/content/signature-v3.js';
 
 const seed=300121;
 function random(seed){
@@ -11,23 +12,35 @@ function random(seed){
   return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;};
 }
 function offers(stratified){
-  const count=100000,draw=random(seed),jobs=Object.fromEntries(HIDDEN_CLASSES.map(id=>[id,0]));
-  const base={...signaturePreset('mace',1),instanceId:'test-0-1',slotId:0,generation:1,tickets:10};
+  const count=100000,draw=random(seed),byClass=Object.fromEntries(jobs.map(id=>[id,0]));
+  const base={...signaturePreset('mace',3),instanceId:'test-0-1',slotId:0,generation:1,tickets:10};
   const types={normal:0,protected:0};
+  let chanceDraws=0,candidateDraws=0;
   for(let i=0;i<count;i++){
     const b={...base},protect=i%2===0;
     let serial=0;
     const quote=signatureQuote(b,protect);
-    const input=stratified?[0,i/count,(i%3+.5)/3]:[0,draw(),draw()];
+    let calls=0;
+    const hiddenDraw=()=>{
+      if(++calls===1){chanceDraws++;return stratified?i/count:draw();}
+      assert.equal(calls,2);
+      candidateDraws++;return stratified?(i%jobs.length+.5)/jobs.length:draw();
+    };
     const response=signatureAction(b,{...signatureRef(b),type:'enhance',commandId:'e'+i,quote,protect},0,
-      {draw:()=>input.shift(),unique:()=>String(i)+'-'+(++serial)});
+      {draw:()=>0,hiddenDraw,unique:()=>String(i)+'-'+(++serial)});
     assert.equal(response.success,true);
+    assert.equal(response.displayLevel,5);
     assert.equal(b.tickets,10-(protect?2:1));
-    if(b.hiddenOffer){jobs[b.hiddenOffer.classId]++;types[protect?'protected':'normal']++;}
+    if(b.hiddenOffer){byClass[b.hiddenOffer.classId]++;types[protect?'protected':'normal']++;}
   }
-  const offered=Object.values(jobs).reduce((a,b)=>a+b,0);
-  if(stratified)assert.deepEqual(Object.values(jobs),[50,50,50]);
-  return {count,offered,percent:offered*100/count,byClass:jobs,byMethod:types};
+  const offered=Object.values(byClass).reduce((a,b)=>a+b,0);
+  assert.equal(chanceDraws,count);
+  assert.equal(candidateDraws,offered);
+  if(stratified){
+    assert.deepEqual(Object.values(byClass),[1000,1000,1000,1000,1000]);
+    assert.deepEqual(types,{normal:2500,protected:2500});
+  }
+  return {count,offered,percent:offered*100/count,chanceDraws,candidateDraws,byClass,byMethod:types};
 }
 function experiment(policy,tickets,protectAt){
   const sampleCount=10000,draw=random(seed);
@@ -43,7 +56,7 @@ function experiment(policy,tickets,protectAt){
       attempts++;balance-=cost;
       if(draw()<nextChance(level)/100){
         level++;best=Math.max(best,level);
-        if(level>=2){rolls++;if(seen.has(level))repeated++;seen.add(level);}
+        if(level+1>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel){rolls++;if(seen.has(level))repeated++;seen.add(level);}
       }else if(!protect){
         if(policy==='legacy'){level=failedLevel(level);continue;}
         const {failureLevel,safeguard}=signatureFailure(level,used||policy==='no-safety',false);
@@ -71,11 +84,19 @@ const scenarios=[];
 for(const tickets of [10,30,50,90,180])for(const protectAt of [Infinity,11]){
   for(const policy of ['legacy','no-safety','signature'])scenarios.push(experiment(policy,tickets,protectAt));
 }
-const report={seed,scope:'Simulation only. One slot, all tickets available, no time limit, fixed policy, no transfer, no hidden acceptance. Not measured student growth. Legacy rows omit hidden estimates.',
+const report={seed,...SIGNATURE_META,scope:'Simulation only. One slot, all tickets available, no time limit, fixed policy, no transfer, no hidden acceptance. Legacy rows omit hidden estimates. Offer samples force Lv.4 to Lv.5 success, alternating protected and normal.',
   proposals:SIGNATURE_ECONOMY,terms:ENHANCEMENT_RULES.map(r=>({...r,
     failureDisplayed:signatureFailure(r.sourceLevel,true,false).failureLevel+1,
     unusedSafetyDisplayed:signatureFailure(r.sourceLevel,false,false).failureLevel+1})),
   stratifiedPaidSuccesses:offers(true),seededPaidSuccesses:offers(false),scenarios};
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/economy.json',JSON.stringify(report,null,2)+'\n');
+// Keep the previous evidence immutable. With the same seed only offer
+// eligibility and its dependent probabilities may differ in this simulation.
+const baseline=JSON.parse(await readFile('docs/evidence-v3.1/economy.json','utf8'));
+const growthOnly=({meanEligible,meanRepeatedEligible,chanceAtLeastOneOffer,firstReachOnlyCounterfactual,...rest})=>rest;
+assert.equal(baseline.seed,seed);
+assert.deepEqual(report.terms,baseline.terms);
+assert.deepEqual(scenarios.map(growthOnly),baseline.scenarios.map(growthOnly));
+report.unchangedGrowth={baseline:'3.1',levels:report.terms.length,scenarios:scenarios.length};
+await mkdir('docs/evidence-v3.2',{recursive:true});
+await writeFile('docs/evidence-v3.2/economy.json',JSON.stringify(report,null,2)+'\n');
 console.log(report.stratifiedPaidSuccesses,report.seededPaidSuccesses,scenarios.filter(x=>x.tickets===90&&x.policy==='signature'));

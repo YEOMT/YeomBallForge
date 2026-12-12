@@ -1,13 +1,14 @@
-import {MAX_LEVEL, publicLevel, normalCost, protectedCost, nextChance, HIDDEN_CLASSES} from './economy.js';
+import {MAX_LEVEL, publicLevel, normalCost, protectedCost, nextChance} from './economy.js';
+import {SIGNATURE_HIDDEN_CLASSES, SIGNATURE_META} from './signature-v3.js';
 import {ensure} from '../protocol/index.js';
 
 // Candidate policies apply to signature-v3 only. Do not infer them from the
 // presence of a class or from a client-supplied percentage.
 export const SIGNATURE_ECONOMY = Object.freeze({
-  version:'signature-economy-v3',
+  version:SIGNATURE_META.economyVersion,
   failurePolicy:Object.freeze({holdThrough:2,dropOneThrough:8,dropTwoThrough:10,returnTo:2}),
   firstForgeSafeguard:Object.freeze({enabled:true,floor:9}),
-  hiddenChance:15/10000,hiddenOfferMs:30000,changePasses:1
+  hiddenFromDisplayLevel:5,hiddenChance:0.05,hiddenOfferMs:30000,changePasses:1
 });
 
 export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY) {
@@ -40,8 +41,8 @@ export function unitDraw(draw) {
 }
 
 // A second independent draw chooses the offered identity. The first draw
-// is consumed only after success on a paid upgrade to displayed Lv.3+.
+// is consumed only after success on an eligible paid upgrade.
 export function drawHiddenClass(draw) {
   if(unitDraw(draw)>=SIGNATURE_ECONOMY.hiddenChance)return null;
-  return HIDDEN_CLASSES[Math.floor(unitDraw(draw)*HIDDEN_CLASSES.length)];
+  return SIGNATURE_HIDDEN_CLASSES[Math.floor(unitDraw(draw)*SIGNATURE_HIDDEN_CLASSES.length)];
 }
