@@ -1,0 +1,151 @@
+{
+  "browser": "134.0.6998.35",
+  "sources": [
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 20,
+      "lane": "c",
+      "seed": 3601,
+      "from": -60,
+      "seconds": 8.5,
+      "rate": 0.25,
+      "before": {
+        "revision": 6,
+        "tick": 318,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          109.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-quake",
+            "damage": 45.9,
+            "targetId": "p1",
+            "seq": 142
+          },
+          {
+            "kind": "signature-meteor-fist",
+            "damage": 42.7,
+            "targetId": "p0",
+            "seq": 144
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 318,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          139.7,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-quake",
+            "damage": 27,
+            "targetId": "p1",
+            "seq": 143
+          },
+          {
+            "kind": "signature-meteor-fist",
+            "damage": 42.7,
+            "targetId": "p0",
+            "seq": 145
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "title": "불꽃 × 얼음",
+      "level": 15,
+      "lane": "b",
+      "seed": 3607,
+      "from": -60,
+      "seconds": 8.5,
+      "rate": 0.25,
+      "label": "장판 KO",
+      "before": {
+        "revision": 6,
+        "tick": 1002,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          95.5
+        ],
+        "hits": [
+          {
+            "kind": "blaze",
+            "damage": 35,
+            "targetId": "p1",
+            "seq": 355
+          },
+          {
+            "kind": "body",
+            "damage": 3.3,
+            "targetId": "p0",
+            "seq": 356
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 788,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          24.4,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-scorch",
+            "damage": 2.7,
+            "targetId": "p1",
+            "seq": 310
+          }
+        ]
+      }
+    }
+  ],
+  "capture": {
+    "decoded": [
+      1220,
+      764
+    ],
+    "scenes": [
+      {
+        "frames": 204,
+        "cues": 0
+      },
+      {
+        "frames": 204,
+        "cues": 0
+      }
+    ],
+    "peak": 0,
+    "stats": {
+      "owners": 0,
+      "nodes": 0,
+      "graphNodes": 0,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 0,
+      "peakVoices": 0,
+      "played": 0,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "fps": 24
+  },
+  "bytes": 4232768
+}

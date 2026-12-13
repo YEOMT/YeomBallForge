@@ -1,0 +1,1490 @@
+{
+  "browser": "134.0.6998.35",
+  "sources": [
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 9,
+      "lane": "a",
+      "seed": 3601,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1011,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          123.2
+        ],
+        "hits": [
+          {
+            "kind": "signature-piston",
+            "damage": 1.3,
+            "targetId": "p0",
+            "seq": 225
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1113,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          208.5
+        ],
+        "hits": [
+          {
+            "kind": "signature-knuckle",
+            "damage": 2.2,
+            "targetId": "p0",
+            "seq": 217
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "title": "불꽃 × 얼음",
+      "level": 9,
+      "lane": "b",
+      "seed": 3602,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1486,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          67
+        ],
+        "hits": [
+          {
+            "kind": "signature-icepath",
+            "damage": 1.4,
+            "targetId": "p0",
+            "seq": 376
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1447,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          26
+        ],
+        "hits": [
+          {
+            "kind": "blaze",
+            "damage": 24.6,
+            "targetId": "p1",
+            "seq": 388
+          },
+          {
+            "kind": "body",
+            "damage": 0.9,
+            "targetId": "p0",
+            "seq": 389
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "title": "당구 × 소환",
+      "level": 9,
+      "lane": "c",
+      "seed": 3603,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1677,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          30.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 11.7,
+            "targetId": "p1",
+            "seq": 448
+          },
+          {
+            "kind": "body",
+            "damage": 12.9,
+            "targetId": "p0",
+            "seq": 450
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1958,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          40,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "hero-cue",
+            "damage": 5.3,
+            "targetId": "p1",
+            "seq": 505
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "title": "중력 × 무하한",
+      "level": 9,
+      "lane": "a",
+      "seed": 3604,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1132,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          28.6
+        ],
+        "hits": [
+          {
+            "kind": "signature-tension",
+            "damage": 4.8,
+            "targetId": "p0",
+            "seq": 299
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1098,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          46.1
+        ],
+        "hits": [
+          {
+            "kind": "signature-blue-fold",
+            "damage": 0.3,
+            "targetId": "p0",
+            "seq": 255
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "title": "씨앗 × 로봇",
+      "level": 9,
+      "lane": "b",
+      "seed": 3605,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 2144,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          84.2,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-petal",
+            "damage": 8,
+            "targetId": "p1",
+            "seq": 365
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1171,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          125.6,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-blossom",
+            "damage": 8.6,
+            "targetId": "p1",
+            "seq": 255
+          }
+        ]
+      }
+    },
+    {
+      "pair": 5,
+      "title": "번개 × 차원",
+      "level": 9,
+      "lane": "c",
+      "seed": 3606,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1240,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          19.9,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-thunder",
+            "damage": 2.3,
+            "targetId": "p1",
+            "seq": 235
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 949,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          116.3,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-thunder",
+            "damage": 4,
+            "targetId": "p1",
+            "seq": 180
+          }
+        ]
+      }
+    },
+    {
+      "pair": 6,
+      "title": "파동 × 달빛",
+      "level": 9,
+      "lane": "a",
+      "seed": 3607,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1432,
+        "reason": "decision_double_ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 8.1,
+            "targetId": "p1",
+            "seq": 303
+          },
+          {
+            "kind": "body",
+            "damage": 6.6,
+            "targetId": "p0",
+            "seq": 305
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1162,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          99.4
+        ],
+        "hits": [
+          {
+            "kind": "crescent",
+            "damage": 7.8,
+            "targetId": "p0",
+            "seq": 235
+          }
+        ]
+      }
+    },
+    {
+      "pair": 7,
+      "title": "수정 × 프리즘",
+      "level": 9,
+      "lane": "b",
+      "seed": 3608,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 863,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          141.7
+        ],
+        "hits": [
+          {
+            "kind": "signature-core",
+            "damage": 2.2,
+            "targetId": "p0",
+            "seq": 244
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1151,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          143.4
+        ],
+        "hits": [
+          {
+            "kind": "prism",
+            "damage": 2.1,
+            "targetId": "p0",
+            "seq": 294
+          }
+        ]
+      }
+    },
+    {
+      "pair": 8,
+      "title": "모래시계 × 불꽃",
+      "level": 9,
+      "lane": "c",
+      "seed": 3609,
+      "from": 28,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1045,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          39.1
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 10.7,
+            "targetId": "p1",
+            "seq": 280
+          },
+          {
+            "kind": "blaze",
+            "damage": 7.9,
+            "targetId": "p0",
+            "seq": 281
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1274,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          39.9,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "echo",
+            "damage": 1.4,
+            "targetId": "p1",
+            "seq": 299
+          }
+        ]
+      }
+    },
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 16,
+      "lane": "a",
+      "seed": 3601,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 756,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          179.2
+        ],
+        "hits": [
+          {
+            "kind": "mace",
+            "damage": 61.3,
+            "targetId": "p1",
+            "seq": 218
+          },
+          {
+            "kind": "signature-knuckle",
+            "damage": 3.6,
+            "targetId": "p0",
+            "seq": 220
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 782,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          183.3
+        ],
+        "hits": [
+          {
+            "kind": "signature-knuckle",
+            "damage": 7.5,
+            "targetId": "p0",
+            "seq": 234
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "title": "불꽃 × 얼음",
+      "level": 16,
+      "lane": "b",
+      "seed": 3602,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 820,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          180.7
+        ],
+        "hits": [
+          {
+            "kind": "signature-icepath",
+            "damage": 1.7,
+            "targetId": "p0",
+            "seq": 303
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 748,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          248.1
+        ],
+        "hits": [
+          {
+            "kind": "signature-hail",
+            "damage": 13.9,
+            "targetId": "p0",
+            "seq": 270
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "title": "당구 × 소환",
+      "level": 16,
+      "lane": "c",
+      "seed": 3603,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1165,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          76.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "hero-cue",
+            "damage": 8,
+            "targetId": "p1",
+            "seq": 403
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1071,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          38.8,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "hero-cue",
+            "damage": 13.9,
+            "targetId": "p1",
+            "seq": 406
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "title": "중력 × 무하한",
+      "level": 16,
+      "lane": "a",
+      "seed": 3604,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 577,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          59,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-well",
+            "damage": 4,
+            "targetId": "p1",
+            "seq": 251
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 913,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          32.7
+        ],
+        "hits": [
+          {
+            "kind": "signature-gap-release",
+            "damage": 6.1,
+            "targetId": "p0",
+            "seq": 362
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "title": "씨앗 × 로봇",
+      "level": 16,
+      "lane": "b",
+      "seed": 3605,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 987,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          159.9,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-petal",
+            "damage": 6.6,
+            "targetId": "p1",
+            "seq": 261
+          },
+          {
+            "kind": "signature-petal",
+            "damage": 6.6,
+            "targetId": "p1",
+            "seq": 262
+          },
+          {
+            "kind": "signature-petal",
+            "damage": 6.6,
+            "targetId": "p1",
+            "seq": 263
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 908,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          159.9,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 11.2,
+            "targetId": "p1",
+            "seq": 251
+          },
+          {
+            "kind": "body",
+            "damage": 21.4,
+            "targetId": "p0",
+            "seq": 253
+          }
+        ]
+      }
+    },
+    {
+      "pair": 5,
+      "title": "번개 × 차원",
+      "level": 16,
+      "lane": "c",
+      "seed": 3606,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 852,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          139.2,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-thunder",
+            "damage": 4.7,
+            "targetId": "p1",
+            "seq": 239
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1203,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          49.3
+        ],
+        "hits": [
+          {
+            "kind": "signature-voidball",
+            "damage": 4.5,
+            "targetId": "p0",
+            "seq": 312
+          }
+        ]
+      }
+    },
+    {
+      "pair": 6,
+      "title": "파동 × 달빛",
+      "level": 16,
+      "lane": "a",
+      "seed": 3607,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 1536,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          102.9,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "beam",
+            "damage": 24.9,
+            "targetId": "p1",
+            "seq": 368
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1312,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          56.8
+        ],
+        "hits": [
+          {
+            "kind": "crescent",
+            "damage": 0.1,
+            "targetId": "p0",
+            "seq": 343
+          }
+        ]
+      }
+    },
+    {
+      "pair": 7,
+      "title": "수정 × 프리즘",
+      "level": 16,
+      "lane": "b",
+      "seed": 3608,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 779,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          162.2
+        ],
+        "hits": [
+          {
+            "kind": "signature-core",
+            "damage": 3.7,
+            "targetId": "p0",
+            "seq": 323
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 876,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          42.2
+        ],
+        "hits": [
+          {
+            "kind": "signature-core",
+            "damage": 5.3,
+            "targetId": "p0",
+            "seq": 333
+          },
+          {
+            "kind": "signature-white",
+            "damage": 7.6,
+            "targetId": "p0",
+            "seq": 334
+          }
+        ]
+      }
+    },
+    {
+      "pair": 8,
+      "title": "모래시계 × 불꽃",
+      "level": 16,
+      "lane": "c",
+      "seed": 3609,
+      "from": 128,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 992,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          82.7
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 16.1,
+            "targetId": "p1",
+            "seq": 286
+          },
+          {
+            "kind": "blaze",
+            "damage": 34.6,
+            "targetId": "p0",
+            "seq": 287
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1265,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          29.4
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 16.1,
+            "targetId": "p1",
+            "seq": 338
+          },
+          {
+            "kind": "blaze",
+            "damage": 6.8,
+            "targetId": "p0",
+            "seq": 339
+          }
+        ]
+      }
+    },
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 20,
+      "lane": "a",
+      "seed": 3601,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 527,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          192
+        ],
+        "hits": [
+          {
+            "kind": "signature-tempest-fist",
+            "damage": 5.7,
+            "targetId": "p0",
+            "seq": 199
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 464,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          282.7
+        ],
+        "hits": [
+          {
+            "kind": "signature-knuckle",
+            "damage": 2,
+            "targetId": "p0",
+            "seq": 177
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "title": "불꽃 × 얼음",
+      "level": 20,
+      "lane": "b",
+      "seed": 3602,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 492,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          236.1
+        ],
+        "hits": [
+          {
+            "kind": "blaze",
+            "damage": 45.7,
+            "targetId": "p1",
+            "seq": 217
+          },
+          {
+            "kind": "body",
+            "damage": 26.2,
+            "targetId": "p0",
+            "seq": 218
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 461,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          324.3
+        ],
+        "hits": [
+          {
+            "kind": "signature-icewall",
+            "damage": 14.7,
+            "targetId": "p0",
+            "seq": 207
+          }
+        ]
+      }
+    },
+    {
+      "pair": 2,
+      "title": "당구 × 소환",
+      "level": 20,
+      "lane": "c",
+      "seed": 3603,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 887,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          84.6
+        ],
+        "hits": [
+          {
+            "kind": "signature-shed",
+            "damage": 5.6,
+            "targetId": "p0",
+            "seq": 381
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 592,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          38.8
+        ],
+        "hits": [
+          {
+            "kind": "signature-giant",
+            "damage": 6.2,
+            "targetId": "p0",
+            "seq": 258
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "title": "중력 × 무하한",
+      "level": 20,
+      "lane": "a",
+      "seed": 3604,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 558,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          116,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-implosion",
+            "damage": 34.9,
+            "targetId": "p1",
+            "seq": 278
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 468,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          137.4,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 12.7,
+            "targetId": "p1",
+            "seq": 233
+          },
+          {
+            "kind": "signature-well",
+            "damage": 2.6,
+            "targetId": "p1",
+            "seq": 234
+          },
+          {
+            "kind": "body",
+            "damage": 25.1,
+            "targetId": "p0",
+            "seq": 236
+          }
+        ]
+      }
+    },
+    {
+      "pair": 4,
+      "title": "씨앗 × 로봇",
+      "level": 20,
+      "lane": "b",
+      "seed": 3605,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 594,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          96.5,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "bloom",
+            "damage": 20.4,
+            "targetId": "p1",
+            "seq": 274
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 429,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          232.5,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-firework",
+            "damage": 7,
+            "targetId": "p1",
+            "seq": 197
+          }
+        ]
+      }
+    },
+    {
+      "pair": 5,
+      "title": "번개 × 차원",
+      "level": 20,
+      "lane": "c",
+      "seed": 3606,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 614,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          6.7
+        ],
+        "hits": [
+          {
+            "kind": "portalstrike",
+            "damage": 29.9,
+            "targetId": "p0",
+            "seq": 240
+          },
+          {
+            "kind": "signature-capacitor",
+            "damage": 15.5,
+            "targetId": "p1",
+            "seq": 243
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 570,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          34
+        ],
+        "hits": [
+          {
+            "kind": "signature-rift-salvo",
+            "damage": 6.8,
+            "targetId": "p0",
+            "seq": 219
+          }
+        ]
+      }
+    },
+    {
+      "pair": 6,
+      "title": "파동 × 달빛",
+      "level": 20,
+      "lane": "a",
+      "seed": 3607,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 535,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          116.2
+        ],
+        "hits": [
+          {
+            "kind": "signature-twelve-moons",
+            "damage": 6.3,
+            "targetId": "p0",
+            "seq": 233
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 521,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          16.9
+        ],
+        "hits": [
+          {
+            "kind": "signature-lunar-dance",
+            "damage": 1,
+            "targetId": "p0",
+            "seq": 229
+          },
+          {
+            "kind": "signature-star-core",
+            "damage": 84,
+            "targetId": "p1",
+            "seq": 231
+          }
+        ]
+      }
+    },
+    {
+      "pair": 7,
+      "title": "수정 × 프리즘",
+      "level": 20,
+      "lane": "b",
+      "seed": 3608,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 532,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          109.8,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-shard-storm",
+            "damage": 1.7,
+            "targetId": "p1",
+            "seq": 261
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 478,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          112,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "shard",
+            "damage": 6.5,
+            "targetId": "p1",
+            "seq": 247
+          }
+        ]
+      }
+    },
+    {
+      "pair": 8,
+      "title": "모래시계 × 불꽃",
+      "level": 20,
+      "lane": "c",
+      "seed": 3609,
+      "from": 29,
+      "seconds": 1.5,
+      "rate": 1,
+      "before": {
+        "revision": 6,
+        "tick": 332,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          200
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 19.8,
+            "targetId": "p1",
+            "seq": 166
+          },
+          {
+            "kind": "blaze",
+            "damage": 33.7,
+            "targetId": "p0",
+            "seq": 167
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 418,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          178.9
+        ],
+        "hits": [
+          {
+            "kind": "echo",
+            "damage": 21.1,
+            "targetId": "p1",
+            "seq": 192
+          },
+          {
+            "kind": "signature-firebird",
+            "damage": 20.2,
+            "targetId": "p0",
+            "seq": 193
+          }
+        ]
+      }
+    }
+  ],
+  "capture": {
+    "decoded": [
+      1220,
+      764
+    ],
+    "scenes": [
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      },
+      {
+        "frames": 36,
+        "cues": 0
+      }
+    ],
+    "peak": 0,
+    "stats": {
+      "owners": 0,
+      "nodes": 0,
+      "graphNodes": 0,
+      "sfxNodes": 0,
+      "voices": 0,
+      "peakNodes": 0,
+      "peakVoices": 0,
+      "played": 0,
+      "dropped": 0,
+      "limits": {
+        "sfxNodes": 8,
+        "voices": 4,
+        "musicNodes": 2
+      }
+    },
+    "fps": 24
+  },
+  "bytes": 12111802
+}
