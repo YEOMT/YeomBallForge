@@ -1,0 +1,27 @@
+{
+  "build": "3.4.0",
+  "result": [
+    {
+      "version": "3.3.1",
+      "width": 232,
+      "revision": 4,
+      "frames": 120,
+      "peak": 2,
+      "workingBytes": 389317,
+      "events": 318,
+      "framesSHA256": "e64955358c3d817f4cf19431cde3d2f51144b4f70d88aeb16a57e8a68b196160",
+      "eventsSHA256": "0847c2169d6005224122daf0b50c2082b4f88d78abde6394d502b7aa04258016"
+    },
+    {
+      "version": "3.4.0",
+      "width": 240,
+      "revision": 5,
+      "frames": 149,
+      "peak": 2,
+      "workingBytes": 465031,
+      "events": 365,
+      "framesSHA256": "84e179e9b8ae1eeb2ffabdbe95f4b637bc9fec842efdecaf5f00677eaadecd86",
+      "eventsSHA256": "70e5df5a8128ba5677a9d9073814b5aad4819c9e9472f20874d40f5281c38b9b"
+    }
+  ]
+}

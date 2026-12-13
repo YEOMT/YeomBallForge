@@ -2,7 +2,10 @@ import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName} from './packa
 import {signaturePreset} from './packages/content/signature-build.js';
 import {portrait,htmlEsc as esc} from './ball-ui.js';
 
-const normal=Object.values(classes).filter(c=>!c.hidden);
+// Keep the home lab normal-only. Results can temporarily unlock accepted
+// classes from the current lesson, never public spectators' discoveries.
+export const reviewIds=ids=>Object.values(classes).filter(c=>c.hidden&&Array.isArray(ids)&&ids.includes(c.id)).map(c=>c.id);
+const available=state=>Object.values(classes).filter(c=>!c.hidden||state.acceptedHidden?.includes(c.id));
 const levels=Array.from({length:20},(_,i)=>[i,'Lv.'+(i+1)]);
 const choices=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b);
 const select=(label,key,current,items)=>`<label>${label}<select data-practice-setting="${key}">${items.map(([id,name,title])=>
@@ -10,7 +13,7 @@ const select=(label,key,current,items)=>`<label>${label}<select data-practice-se
 export function labBuild(state,side){
   const level=Number(state[side+'Level']);
   const pattern=AUGMENT_LEVELS.map(lv=>state[side+lv]||'a').join('');
-  const job=normal.find(c=>c.id===state[side])??normal[0];
+  const jobs=available(state),job=jobs.find(c=>c.id===state[side])??jobs[0];
   return signaturePreset(job.id,level,pattern,state[side+16]||'a');
 }
 
@@ -36,6 +39,6 @@ export function signatureSide(state,side){
   const tag=side==='left'?'내 연습 공':'상대 공';
   return `<div class="lab-side"><h4>${tag}</h4>
     ${select('레벨',side+'Level',b.level,levels)}
-    ${c?select('직업',side,b.classId,normal.map(row=>[row.id,row.n[0]])):''}
+    ${c?select('직업',side,b.classId,available(state).map(row=>[row.id,row.n[0]])):''}
     <div class="sig-tuning">${tune}</div></div>`;
 }

@@ -1,0 +1,134 @@
+[
+  {
+    "label": "base232",
+    "mode": "fixed",
+    "digest": "c2bc713ee4bd0819b9f83ec2033f1e1531e4a3281dbe7215121e4e911d02d7f5",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.3.1",
+    "contentVersion": "3.3.1",
+    "combatVersion": "3.3.1",
+    "economyVersion": "signature-economy-v3.3.1",
+    "abilityRevision": 4
+  },
+  {
+    "label": "size240",
+    "mode": "fixed",
+    "digest": "83dd84e5100939e4da994f2a171a7eec38db1cb628f998e2921c4486d2f93c25",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.3.1",
+    "contentVersion": "3.3.1",
+    "combatVersion": "3.3.1",
+    "economyVersion": "signature-economy-v3.3.1",
+    "abilityRevision": 4
+  },
+  {
+    "label": "six",
+    "mode": "fixed",
+    "digest": "a1e99dd0c42211d91ffb64e17ec2b09e526f48c01d66f57a6908bd553d248c0a",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "seven",
+    "mode": "fixed",
+    "digest": "08d44a82ee7c0da89ac1c1482c7f2f0ae0ed4c381966abe336f0d3f5cbe032c5",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "twin",
+    "mode": "fixed",
+    "digest": "21f10f46ba0f3f054d8b2dc2c3ac0ce2850b9459fc250b258759b2d36f7d4d20",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "aux",
+    "mode": "fixed",
+    "digest": "f87dc56123cd3d64e2a92c2ccfa4de7945dbab3ace859bfac0f6a981cafde47b",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "final",
+    "mode": "fixed",
+    "digest": "7dd6dffb7cd8954244cce87e76e0305a8adc107ce540ada30ff789c757cb2458",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "fresh",
+    "mode": "fresh",
+    "digest": "904ea6342fa5699b908b6d61e7936ca255a3e517d5f71fca4728c5ca646e0a1e",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "pre20",
+    "mode": "20",
+    "digest": "19cc1c3f41e77944570498c67a9ef65887932f0c16e44d5ee8082e499d6c2c78",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "trans",
+    "mode": "20",
+    "digest": "2276260bbda9637fc798bd900aed5d0352170c8dc774282664be4e0f316eae5b",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "up",
+    "mode": "20v19",
+    "digest": "c5639cb6792113e005d78996dc898d681fb96fdce24800d90b22ceb5d4d9558a",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  },
+  {
+    "label": "upset",
+    "mode": "15v19",
+    "digest": "1b6ea21f7e26eb58c9b8ca266341324b6d145987847b798e26742d5d311a2542",
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.4.0",
+    "contentVersion": "3.4.0",
+    "combatVersion": "3.4.0",
+    "economyVersion": "signature-economy-v3.4.0",
+    "abilityRevision": 5
+  }
+]

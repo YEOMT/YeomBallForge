@@ -2,6 +2,7 @@
 // choice. A missing satellite, mark or path gets a short-lived carrier,
 // never another direction's full upgrade. All damaging geometry goes back
 // through signature-v3's bounded spawn and the arena damage ledger.
+import {bankAngle} from './signature-primitives.js';
 const PI=Math.PI, TAU=PI*2;
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
 const pos=o=>({x:o.x,y:o.y});
@@ -265,8 +266,16 @@ function acceleratePair(z){
 
 function twinStrike(z){
   const secondary=owned(z,['submace','twin'])[0];
-  if(secondary&&dist(secondary,z.e)<=secondary.r+z.e.r)z.m.secondHead=z.t;
-  if(z.t-z.m.secondHead<=40&&z.t-z.m.mace<=40){
+  // After the primary connects let the partner swing out along a bounded
+  // arc. The collider still has to catch the rival. A retreat can evade it.
+  if(secondary?.orbit&&z.t-z.m.mace<14){
+    const delta=z.aim-secondary.angle;
+    secondary.angle+=clamp(Math.atan2(Math.sin(delta),Math.cos(delta)),-.37,.37)-secondary.spin;
+    secondary.orbit+=clamp(Math.min(59,z.range)-secondary.orbit,-4,4);
+  }else if(secondary?.orbit)secondary.orbit+=clamp(31-secondary.orbit,-4,4);
+  if(secondary&&(secondary.signature?secondary.contactTick===z.t-1:
+    dist(secondary,z.e)<=secondary.r+z.e.r))z.m.secondHead=z.t;
+  if(z.t-z.m.secondHead<=55&&z.t-z.m.mace<=55){
     const p=middle(z.b,z.e);
     z.mark('twin-strike',p,'resolve',2);
     z.burst('maelstrom',p,36,6,6,{life:24,pull:9});
@@ -393,18 +402,35 @@ function triad(z){
     7,0,4+2*i,{life:13})).filter(Boolean);
   z.active=false;
 }
-function eject(z){
-  const m=z.m;
-  const o=z.ctx.objects.find(p=>p.owner===z.b&&p.contactTick===z.t-1&&
-    ['star','planet','ellipse','satellite'].includes(p.kind));
-  if(o){
-    const p={x:o.contactX,y:o.contactY};
-    const launched=z.shot('eject',p,offset(p,angle(z.b,p),50),7,{r:8,speed:331,bounces:1,pierce:true});
-    if(launched){m.ejected=launched;o.retired=true;z.mark('eject',p,'link');}
-  }else if(!owned(z,['star','planet','ellipse','satellite']).length&&(m.orbitDue??0)<=z.t){
-    if(z.orbit('satellite',34,.15,0,83,z.aim-.8))m.orbitDue=z.t+95;
+const satellites=['star','planet','ellipse','satellite'];
+function satelliteContact(z){
+  return z.ctx.objects.find(p=>p.owner===z.b&&!p.retired&&!p.cancelled&&
+    p.contactTick===z.t-1&&satellites.includes(p.kind));
+}
+function deploySatellite(z){
+  if(!owned(z,satellites).length&&(z.m.orbitDue??0)<=z.t){
+    if(z.orbit('satellite',34,.15,0,83,z.aim-.8))z.m.orbitDue=z.t+95;
     z.active=false;
   }
+}
+function eject(z){
+  const o=satelliteContact(z);
+  if(!o)return deploySatellite(z);
+  const p={x:o.contactX,y:o.contactY};
+  const launched=z.shot('eject',p,offset(p,angle(z.b,p),50),7,{r:8,speed:331,bounces:1,pierce:true});
+  if(launched){z.m.ejected=launched;o.retired=true;z.mark('eject',p,'link');}
+}
+function recallSatellite(z){
+  // A mixed build without Lv.9 C still needs an actual satellite contact.
+  // An empty return path must never materialise behind the target.
+  const star=z.m.ejected;
+  const flying=star&&!star.cancelled&&!star.retired&&star.expires>z.t;
+  if(flying&&z.t-star.from<12)return;
+  const p=flying?star:satelliteContact(z);
+  if(!p)return deploySatellite(z);
+  z.line('meteor',p,z.b,11,9,9,{knockback:95});
+  z.shot('recall',p,z.b,3,{speed:318,pierce:true,delay:4});
+  if(z.active){p.retired=true;z.m.ejected=null;z.ctx.audit?.('returnedParts');}
 }
 // These helpers carry the actual telegraphed segment or disk, including
 // which end of a line is the hand. Domain lines are also clipped by the
@@ -503,7 +529,11 @@ const recipes={
     ],
     b:[
       near(78,104,z=>repel(z,z.b,63,4.5,5)),
-      hurt(105,z=>repel(z,z.m.wound,52,6,5,{pull:-13,life:13})),
+      hurt(105,z=>{
+        const incoming=z.event;
+        const a=incoming.nx||incoming.ny?Math.atan2(-incoming.ny,-incoming.nx):z.aim;
+        z.line('repel',z.m.wound,offset(z.m.wound,a,94),13,6,5,{part:'push',life:13,knockback:142});
+      },z=>z.event.damage>0),
       every(49,113,z=>{
         const p=z.target;
         for(const side of [-1,1])repel(z,offset(p,z.aim+PI/2,side*26),38,3.5,side>0?14:6);
@@ -1072,7 +1102,8 @@ const recipes={
       hurt(117,z=>{
         const shard=z.own('shard');
         if(!shard)z.shot('mirror',z.b,z.e,5);
-        z.shot('image',shard??z.b,z.target,6,{delay:11,turn:.19});
+        z.shot('image',shard??z.b,z.target,6,{delay:11,turn:.19,
+          reflected:shard?.reflected&&!shard.independentShard,creatorId:shard?.creatorId});
       },z=>z.event.attack==='block'),
       on('hurt',once,z=>z.fan('splitglass',z.b,z.e,2,.47,9,{bounces:1}))
     ],
@@ -1214,32 +1245,25 @@ const recipes={
       zone(z=>z.burst('singularity',z.center,67,12,6,{pull:15,life:74}))
     ],
     b:[
-      hurt(73,z=>z.burst('dispel',z.b,58,4,1,{knockback:127})),
+      hurt(73,z=>z.burst('dispel',z.b,58,4,1,{bank:true,knockback:127})),
       every(18,114,z=>z.orbit('outward',43,-.083,6,96,z.aim,{knockback:104})),
       wall(86,z=>{
         z.burst('repulsion',z.wall(),42,2,1,{knockback:92});
         z.shot('antigravity',z.wall(),z.e,6,{r:13,knockback:129,delay:4});
       }),
-      near(75,95,z=>z.shove(z.e,z.aim,253-z.range*2)),
+      near(75,95,z=>z.shove(z.e,bankAngle(z.e,z.aim,z.w,z.h),253-z.range*2)),
       every(1,96,z=>{
         z.shot('reverse',z.b,z.target,10,{knockback:-100,r:14,delay:5});
         z.mark('reverse',z.e,'resolve');
       },z=>z.t-z.m.touch===7&&z.m.edge===-1),
-      zone(z=>z.burst('outburst',z.center,82,14,13,{knockback:216}))
+      zone(z=>z.burst('outburst',z.center,82,14,13,{bank:true,knockback:216}))
     ],
     c:[
       every(1,121,z=>z.orbit('star',33,.079,6,105)),
       every(9,138,z=>z.orbit('planet',47,-.067,8,125,z.b.angle+PI,{r:8})),
       every(4,86,eject),
       every(54,117,z=>z.orbit('ellipse',clamp(z.range*.52,44,84),.121,8,87,z.aim-1.35),z=>z.range>85),
-      every(53,123,z=>{
-        const star=z.m.ejected;
-        if(star&&z.t<star.expires&&z.t-star.from<12)return;
-        const p=star&&star.expires>z.t?star:offset(z.e,z.aim,55);
-        z.line('meteor',p,z.b,11,9,9,{knockback:95});
-        z.shot('recall',p,z.b,3,{speed:318,pierce:true,delay:4});
-        if(star&&p===star){star.retired=true;z.m.ejected=null;z.ctx.audit?.('returnedParts');}
-      }),
+      every(53,123,recallSatellite),
       every(1,118,z=>{for(const i of [-1,1])z.shot('eclipse',offset(z.e,z.aim+i*PI/2,46),z.e,7,{homing:.16,speed:158});},
         z=>inZone(z,z.e))
     ]

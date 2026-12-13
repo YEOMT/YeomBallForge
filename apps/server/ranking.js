@@ -8,7 +8,7 @@ import {choiceSlots,entryPreview,forgetSlot,freezeEntry,needsChoice,rememberEntr
 import {SIGNATURE_ECONOMY} from '../../packages/content/signature-economy.js';
 import { buildReady, finalizeBuild } from '../../packages/content/forge.js';
 import { createArena, stepArena, arenaSnapshot, RULESET_VERSION } from '../../packages/sim/index.js';
-import {summarizeEvents} from '../../packages/sim/replay.js';
+import {summarizeEvents,claritySummary} from '../../packages/sim/replay.js';
 import {buildHighlights} from '../../packages/sim/highlights.js';
 import {CONTENT_VERSION} from '../../packages/content/balls.js';
 import {FeaturedMatches} from './broadcast.js';
@@ -70,6 +70,7 @@ export class RankingSession {
     p.initialCorrect=0;p.initialAnswered=0;p.initialQuestionCount=this.bankOrder.length;p.initialRank=null;p.initialRating=null;p.initialLevel=null;p.initialBuilds=null;
     if(!this.initialOrder.includes(p.id)){this.initialOrder.push(p.id);if(!this.seeded)this.initialOrder.sort((a,b)=>this.seedOrder(a).localeCompare(this.seedOrder(b)));}
     if(this.seeded){p.initialRank=this.nextInitialRank++;p.initialRating=1000;p.initialLevel=1;p.initialBuilds=p.inventory.slots.map(publicBuild);}
+    p.acceptedHidden=[];
     p.achievements={profiles:[],discovered:['basic',...(p.discoveredHidden??[])],guardRiposte:false,matches:0};
     p.combatRecords={firstDomain:null,maxHit:null,wallSlams:0,usedProfiles:[]};p.growthRecovering=Array(INVENTORY_SLOTS).fill(false);this.nextQuestion(p);
   }
@@ -299,6 +300,7 @@ export class RankingSession {
     if(this.signature&&msg.type==='hidden'&&lastForge?.resolvedOffer?.decision==='accepted'&&
        lastForge.resolvedOffer.offerId===msg.offerId&&current.classId===lastForge.resolvedOffer.classId){
       // Kept on this room's participant only, across rematches and reconnects.
+      if(!p.acceptedHidden.includes(current.classId))p.acceptedHidden.push(current.classId);
       p.discoveredHidden=[...new Set([...(p.discoveredHidden??[]),current.classId])];
     }
     if(['chooseBall','hidden','chooseClass','changeClass'].includes(msg.type)&&
@@ -400,6 +402,7 @@ export class RankingSession {
       reasonCode:voided?'technical_void':outcome?.reason??'ko',tieRule:voided?null:outcome?.tieRule??null,
       durationTicks:corrupt?(finalFrame?.tick??0):m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
       highlights:voided?[]:buildHighlights(m.id,frames,m.events),
+      ...(this.signature&&!voided?{clarity:claritySummary(m.events,m.builds,m.arena.tick)}:{}),
       players:players.map((p,i)=>({id:p.id,slotId:m.builds[i].slotId,instanceId:m.builds[i].instanceId,buildRevision:m.builds[i].buildRevision,
         ...(this.signature?{...signatureCombatFields(m.builds[i]),classId:m.builds[i].classId,generation:m.builds[i].generation,
           ...(!voided?{hp:Math.max(0,Math.round(m.arena.balls[i].hp*10)/10),maxHp:m.arena.balls[i].maxHp}:{})}:{}),
@@ -589,7 +592,7 @@ export class RankingSession {
       ...(this.signature?{
         choiceSlots:['FORGE','ACTIVE','DRAINING'].includes(this.room.phase)?choiceSlots(p,this.room.choiceOnly):[],
         ...(this.tournament&&(this.room.phase==='FORGE'||p.tournamentSelection)?{entryPreview:entryPreview(p)}:{}),
-        wins:p.wins,losses:p.losses,...(results?{wrongAnswers:this.wrongAnswers(p)}:{})
+        wins:p.wins,losses:p.losses,...(results?{wrongAnswers:this.wrongAnswers(p),acceptedHidden:[...p.acceptedHidden]}:{})
       }:{}),
       pendingForge:selected?.lastForge??null,question:['QUIZ','ACTIVE'].includes(this.room.phase)?publicQuestion(p.rankingQuestion):null,
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,

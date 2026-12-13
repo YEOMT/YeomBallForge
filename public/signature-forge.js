@@ -1,6 +1,6 @@
 import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {signatureRef} from './packages/content/signature-build.js';
-import {forgeQuote} from './packages/content/forge.js';
+import {forgeQuote,buildReady} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
 import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
 import {choiceInfo} from './signature-choice.js';
@@ -96,6 +96,18 @@ function choicePanel(b,draft,off,canChange,mode){
   </section>`;
 }
 
+export const eligibleEntry=b=>!!b&&!b.locked&&buildReady(b);
+
+// The wallet is shared. Another slot can change both it and the one-time
+// safeguard without changing the selected ball's own level.
+export function riskKey(b,quote){
+  if(!isSignature(b)||!eligibleEntry(b)||b.storageLocked)return null;
+  const q=forgeQuote(b,false);
+  if(!q.available||b.tickets<q.totalCost||!q.safeguardUsed||q.sourceDisplayLevel<11||q.failureDisplayLevel!==2)return null;
+  if(quote&&Object.keys(q).some(k=>q[k]!==quote[k]))return null;
+  return JSON.stringify([q,b.tickets]);
+}
+
 export function signatureForge(s){
   const b=s.me,lv=b.level+1,c=classes[b.classId],receipt=b.lastForge;
   const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));
@@ -120,26 +132,33 @@ export function signatureForge(s){
   if(s.room.choiceOnly&&!mode)return wrap('<section class="sig-pane"><h3>출전 준비 완료</h3></section>');
   if(mode&&!b.storageLocked&&!b.locked)return wrap(choicePanel(b,draft,off,canChange,mode));
   const normal=forgeQuote(b,false),safe=forgeQuote(b,true);
+  const risk=riskKey(b);
+  const confirming=!blocked&&risk&&risk===s.confirmRisk;
   const risky=safe.available&&lv-normal.failureDisplayLevel>=2;
   const choice=(quote,protect)=>{
     const selected=protect===risky;
     const cost=quote.totalCost;
     const outcome=protect?'실패해도 유지':quote.safeguard?'안전장치 사용 → Lv.9':quote.failureDisplayLevel===lv?'실패해도 유지':'실패하면 Lv.'+quote.failureDisplayLevel;
     return `<button type="button" class="sf-button sig-pay ${protect?'safe':'normal'} ${selected?'recommended':''}"
-      data-action="${protect?'protectedEnhance':'enhance'}" data-quote="${esc(JSON.stringify(quote))}"
+      data-action="${protect?'protectedEnhance':risk?'askRisk':'enhance'}" data-quote="${esc(JSON.stringify(quote))}"
       ${blocked||b.tickets<cost?'disabled':''}>
       <strong>${protect?'보호':'일반'} 강화 · ${cost}장${protect&&risky?' <em>권장</em>':''}</strong>
       <small>${outcome}</small></button>`;
   };
   const deficit=(safe.available?safe:normal).totalCost-b.tickets;
   const short=deficit>0?`<div class="sig-short"><span>${deficit}장 부족 · 정답 ${Math.ceil(deficit/2)}개면 ${safe.available?'보호':'강화'} 가능</span>
-    ${s.room.phase==='ACTIVE'?btn('rankTab','문제 풀기',blocked,'quiz'):s.room.settings?.mode==='ranking'?'<small>자유시간에 문제를 더 풀 수 있어요</small>':''}</div>`:'';
+    ${s.room.phase==='ACTIVE'?btn('rankTab','문제 풀기',blocked,'quiz'):s.room.phase==='FORGE'&&eligibleEntry(b)?'<small>현재 공으로 출전 가능</small>':''}</div>`:'';
+  const payment=confirming?`<div class="sig-risk">
+      <strong role="alert">실패하면 Lv.2</strong>
+      <div class="sig-attempt">${btn('cancelRisk','취소')}
+        <button type="button" class="sf-button" data-action="riskPay" data-quote="${esc(JSON.stringify(normal))}">일반 계속 · ${normal.totalCost}장</button>
+      </div></div>`:`<div class="sig-attempt">${choice(normal,false)}${safe.available?choice(safe,true):''}</div>`;
   const options=lv===20?'<p>Lv.20 초월 완료</p>':
     `<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
-    <div class="sig-attempt">${choice(normal,false)}${safe.available?choice(safe,true):''}</div>${short}`;
+    ${short}${payment}`;
   return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
-    <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}</small><h3>${name}</h3>
+    <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
     <small class="sig-wallet">강화권 ${b.tickets}장</small>
     ${b.awakeningPick&&lv>=16?`<small>영역 · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
     ${c&&s.changePasses?btn('sigChange','직업 변경 · 1장',!canChange):''}</div>

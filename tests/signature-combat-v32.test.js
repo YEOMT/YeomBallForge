@@ -55,7 +55,7 @@ test('compression follows real wall contacts, and a missed piston gets no recoil
 test('a ward only rejects inward velocity while armed and in its own half',()=>{
   const a=make(),[e,b]=a.balls,hits=[];
   const m={emit(){},hit(_a,_b,_e,kind){hits.push(kind);}};
-  b.sig.zone={id:'test',left:0,right:116,rightClosed:false,bottom:a.height,until:40};
+  b.sig.zone={id:'test',left:0,right:a.width/2,rightClosed:false,bottom:a.height,until:40};
   const ctx=makeContext(a,b,e,m).select(b.sig.base);
   ctx.spawn({kind:'ward',barrier:true,domain:true,x:90,y:60,r:28,delay:6,life:8,damage:4,pierce:true});
   const pass=(t,x,vx)=>{
@@ -66,11 +66,12 @@ test('a ward only rejects inward velocity while armed and in its own half',()=>{
     return e.vx;
   };
   assert.equal(pass(4,112,-110),-110);
-  assert.equal(pass(6,116,-110),-110);
+  assert.equal(pass(6,a.width/2,-110),-110);
   assert.equal(pass(7,112,90),90);
   assert.equal(pass(8,112,0),0);
   assert.equal(hits.length,0);
   assert.ok(pass(9,112,-110)>0);
+  assert.equal(pass(10,112,-110),-110); // broken wards cannot catch a second entry
   assert.equal(pass(14,112,-110),-110);
   assert.deepEqual(hits,['signature-ward']);
 });

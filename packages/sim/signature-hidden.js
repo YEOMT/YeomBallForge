@@ -43,17 +43,20 @@ function spacing(ctx){
     state.ward=null;
   }
   if(t<b.next)return;
-  // Place the fold just ahead of the opponent, never at the arena centre.
-  // Its fixed point is also the tell. The next cast protects a moving gap.
+  // A short segment, centred on the projected path and locked at cast.
+  // A lateral dodge escapes the same capsule seen in the warning.
   if(!state.wardNext){
     const x=clamp(e.x+e.vx*.13,width),y=clamp(e.y+e.vy*.13,height);
-    if(!ctx.spawn({kind:'blue-fold',part:'pull',x,y,r:38,pull:13,damage:3.2+b.level*.08,
+    const heading=Math.atan2(e.vy,e.vx),dx=Math.cos(heading)*24,dy=Math.sin(heading)*24;
+    if(!ctx.spawn({kind:'blue-fold',part:'pull',x:clamp(x-dx,width),y:clamp(y-dy,height),
+      x2:clamp(x+dx,width),y2:clamp(y+dy,height),r:10,pull:13,damage:3.2+b.level*.08,
       knockback:-50,delay:10,life:14}))return;
     state.fold={x,y,tick:t};
   }else{
     state.ward=ctx.spawn({kind:'gap-ward',part:'barrier',barrier:true,r:43,damage:2,
       delay:5,life:26,follow:true,knockback:36,pierce:true});
     if(!state.ward)return;
+    // Release is a timed attack in the same root, not evidence of a block.
     ctx.spawn({kind:'gap-release',part:'push',r:67,damage:3+b.level*.13,delay:17,life:10,
       follow:true,knockback:137});
   }

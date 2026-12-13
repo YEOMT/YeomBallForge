@@ -24,7 +24,7 @@ test('classroom and local practice agree on paid rolls, receipt, wallet and pend
     const live=student.inventory.slots[0],quote=forgeQuote(live,protect);
     assert.deepEqual(forgeQuote(practiceForgeView(lesson),protect),quote);
     if(!quote.available)continue;
-    const seq=[roll,.039,.8],seq2=[...seq];
+    const seq=[roll,.029,.8],seq2=[...seq];
     room.signatureDraw=()=>seq.shift();
     const dispatch=(type,now,fields={})=>{
       const b=student.inventory.slots[0];

@@ -69,12 +69,12 @@ export function signatureStyle(id){
 
 // The owner of a blocked hit is the defender. Never turn a charge,
 // a rejected spawn, a blocked shot or 0 damage into a hit or a finisher.
-export function signatureSignal(e){
+export function signatureSignal(e,revision=0){
   const style=signatureStyle(e.abilityId);
   if(!style)return;
   if(e.type==='hit'){
     if(!(e.damage>0))return;
-    const end=!!e.decisive,first=(e.strike??1)===1;
+    const end=revision<5&&!!e.decisive,first=(e.strike??1)===1;
     return {style,phase:'impact',end,first,weight:end?3:first?style.level>=9?2:1:0};
   }
   if(e.type==='block'&&e.blocked>0||e.type==='heal'&&e.healing>0)

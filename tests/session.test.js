@@ -87,8 +87,12 @@ test('real sockets restore roles, deny replay, protect teacher data, and keep th
     await teacher.send('advance',{confirm:true});await teacher.until(c=>c.state.room.phase==='LOCKED');await teacher.send('advance',{confirm:true});
     await student.until(c=>c.state.room.phase==='RESULTS');
     assert.equal(student.state.room.results.tournament[0].id, identity.playerId);
+    // Each socket observes its own phase. Don't send rematch or close from
+    // the student's RESULTS notification while the host still sees LOCKED.
+    await teacher.until(c=>c.state.room.runId===run&&c.state.room.phase==='RESULTS');
     if (n < 3) {
       await teacher.send('rematch');
+      await teacher.until(c=>c.state.room.phase==='LOBBY'&&c.state.room.runId!==run);
       await student.until(c=>c.state.room.phase==='LOBBY');
       assert.equal(student.state.me.tickets,0); assert.equal(student.state.me.level,0);
       await assert.rejects(student.send('enhance',{runId:run}),/이전 경기/);

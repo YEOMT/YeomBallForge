@@ -1,0 +1,30 @@
+.clarity-log {
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: #eaf4ff;
+  font-size: .89rem;
+  text-align: left;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.clarity-log > summary {
+  min-height: 44px;
+  line-height: 44px;
+  cursor: pointer;
+  font-weight: 750;
+  color: #a6eaff;
+}
+.clarity-log[open] {
+  background: #0a1629;
+  padding-inline: .7rem;
+  padding-bottom: .6rem;
+  border-radius: .7rem;
+}
+.clarity-log h4 { margin: .35rem 0; font-size: inherit; color: #d7ff84 }
+.clarity-log ol { padding: 0; list-style: none; margin: 0 }
+.clarity-log li { padding-block: .35rem; border-top: 1px solid #273751 }
+.clarity-log .clarity-feed { max-height: min(35dvh, 18rem); overflow: auto }
+.clarity-feed li { display: grid; grid-template-columns: auto 1fr auto; gap: .5em }
+.clarity-feed time { color: #acc0d7 }
+.clarity-feed b { color: #ffcf94 }

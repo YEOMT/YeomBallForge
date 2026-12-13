@@ -242,7 +242,7 @@ export function drawContact(c,e,age,options={}){
   c.restore();return true;
 }
 
-export function drawWake(c,points,b,tick,intensity,options){
+export function drawWake(c,points,b,tick,intensity,options,lifetime=10){
   if(!points?.length||options.reduced||intensity<=0)return;
   c.save();c.lineCap='round';
   const tail=options.low?points.slice(-1):points;
@@ -250,8 +250,8 @@ export function drawWake(c,points,b,tick,intensity,options){
   let previous=b;
   for(let i=tail.length-1;i>=0;i--){
     const p=tail[i],age=tick-p.tick;
-    if(age<=0||age>10)continue;
-    const fade=(1-age/10)*intensity;
+    if(age<=0||age>lifetime)continue;
+    const fade=(1-age/lifetime)*intensity;
     c.globalAlpha=fade*.32;
     stroke(c,p.x,p.y,previous.x,previous.y,b.color,b.r*(.34+fade*.45));
     if(b.dash&&!options.low){

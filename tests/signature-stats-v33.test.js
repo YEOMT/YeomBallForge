@@ -72,7 +72,8 @@ test('shared root caps bound same-tick hits and delayed siblings at all three ti
     near(e.initialMaxHp-e.hp,limit);
     const hits=a.tickEvents.filter(ev=>ev.type==='hit'&&ev.rootAttackId===root.id);
     assert.ok(hits.length>=1&&hits.every(hit=>hit.procDepth===1));
-    near(hits[0].damage,round((level===20?74:28)*signatureDamageScale(level-1)));
+    // C scales each beam packet by .85, never the root's overall budget.
+    near(hits[0].damage,round((level===20?74:28)*signatureDamageScale(level-1)*.85));
     stepArena(a);
     near(root.used,limit);
     assert.equal(a.tickEvents.some(ev=>ev.type==='hit'&&ev.rootAttackId===root.id),false);
@@ -101,7 +102,8 @@ test('healing and shield ceilings stay independent from attack growth and effect
 });
 
 test('the pre-signature v2 event stream still matches the v3.2 archive',()=>{
-  const a=createArena(['mace','crystal'].map((classId,i)=>({classId,name:classId,id:String(i),level:i?18:19})),{seed:33400,id:'v2'});
+  const a=createArena(['mace','crystal'].map((classId,i)=>({classId,name:classId,id:String(i),level:i?18:19})),{seed:33400,id:'v2',combatTuning:{archived232:true}});
+  assert.equal(a.width,232);
   assert.equal(a.balls[0].maxHp,314);assert.equal(a.balls[0].atk,19.5);
   const digest=createHash('sha256');
   while(!a.done){stepArena(a);digest.update(JSON.stringify(a.tickEvents));}

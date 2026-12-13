@@ -38,13 +38,103 @@ const crests={
 };
 const stamps=new Map(),turn=Math.PI*2;
 const spectrum=['#d84068','#e56809','#b78d07','#179e57','#168fa5','#6253ce','#9d31bd'];
-export function drawCrest(c,b,width,height,col){
+export function drawCrest(c,b,width,height,col,opening=false){
+  if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId)){
+    const r=Math.min(width,height)*.39;
+    c.save();c.globalAlpha*=opening ? .38:.19;
+    c.strokeStyle=col;c.lineWidth=1.25;
+    for(const i of [-1,1]){
+      c.beginPath();
+      if(b.classId==='gravity'){
+        c.ellipse(0,0,r,r*.36,i*.55,0,turn);
+      }else{
+        c.moveTo(i*r*.78,-r);c.lineTo(i*r*.4,-r*.25);
+        c.lineTo(i*r*.4,r*.25);c.lineTo(i*r*.78,r);
+      }
+      c.stroke();
+    }
+    c.restore();return;
+  }
   const path=crests[b.classId]?.[b.signature.awakeningPick==='a'?0:1];
   if(!path||typeof Path2D==='undefined')return;
   if(!stamps.has(path))stamps.set(path,new Path2D(path));
   const k=Math.min(width,height)/104;
-  c.save();c.scale(k,k);c.strokeStyle=col+'21';c.lineWidth=1.75;
+  c.save();c.scale(k,k);c.strokeStyle=col+(opening?'57':'29');c.lineWidth=1.75;
   c.lineJoin='round';c.lineCap='round';c.stroke(stamps.get(path));c.restore();
+}
+
+// Keep the server's round caps and disk boundaries visible during both
+// windup and contact. The cut and arrowheads entirely fit these footprints.
+export function foldBoundary(c,o,warning,t){
+  const r=o.r,line=Number.isFinite(o.x2),pull=o.part==='pull',ward=o.part==='barrier';
+  const dark='#102d62',ice='#48e7ff',length=line?Math.hypot(o.x2-o.x,o.y2-o.y):0;
+  const phase=t?((t-o.readyAt+120)%24)/24:.5;
+  if(line)c.rotate(Math.atan2(o.y2-o.y,o.x2-o.x));
+  c.beginPath();
+  if(line){
+    c.arc(0,0,r,Math.PI/2,Math.PI*1.5);
+    c.arc(length,0,r,-Math.PI/2,Math.PI/2);c.closePath();
+  }else c.arc(0,0,r,0,turn);
+  c.fillStyle=ice+(warning?'13':ward?'17':'27');c.fill();
+  if(warning)c.setLineDash([4,3]);
+  c.lineWidth=.85;c.strokeStyle=dark+(warning?'aa':'cb');c.stroke();
+  c.setLineDash([]);
+  c.lineCap='round';c.lineJoin='round';
+  if(line){
+    c.beginPath();c.moveTo(0,0);c.lineTo(length,0);
+    c.strokeStyle=dark;c.lineWidth=warning?1.3:3.1;c.stroke();
+    c.strokeStyle=warning?ice:'#f0feff';c.lineWidth=warning ? .6:1.7;c.stroke();
+  }
+  if(ward){
+    // A spent ward has already disappeared. A fracture is drawn only
+    // from the matching server cue, never on an arbitrary animation tick.
+    for(const i of [-1,1]){
+      const x=i*r*.72;
+      c.beginPath();c.moveTo(x*.7,-r*.7);c.lineTo(x,-r*.49);
+      c.lineTo(x,r*.49);c.lineTo(x*.7,r*.7);
+      c.strokeStyle=dark;c.lineWidth=2.8;c.stroke();
+      c.strokeStyle=ice;c.lineWidth=1.45;c.stroke();
+    }
+    return;
+  }
+  const span=line ? .5*length:r*.6;
+  const reach=warning?span*.65:span*(.25+.65*(pull?1-phase:phase));
+  const size=Math.min(5,r*.45);
+  for(const side of [-1,1]){
+    const x=length*.5+side*reach;
+    c.beginPath();
+    if(o.kind==='blue-fold'){
+      // The knot draws toward the nearest point of the lane, not its ends.
+      const y=side*r*(warning ? .75:.75-.3*phase);
+      c.moveTo(length*.5-size,y);c.lineTo(length*.5,y-side*size);c.lineTo(length*.5+size,y);
+    }else{
+      const tip=x+size*(line&&!pull?1:side*(pull?-1:1));
+      c.moveTo(x,-size);c.lineTo(tip,0);c.lineTo(x,size);
+    }
+    c.strokeStyle=dark;c.lineWidth=2.7;c.stroke();
+    c.strokeStyle=ice;c.lineWidth=1.5;c.stroke();
+  }
+}
+
+export function orbitField(c,o,warning,t){
+  const r=o.r;
+  c.save();c.beginPath();c.arc(0,0,r,0,turn);
+  c.fillStyle=warning?'#39204b12':'#39204b25';c.fill();
+  if(warning)c.setLineDash([3,2]);
+  c.lineWidth=.9;c.strokeStyle='#30204fd1';c.stroke();c.setLineDash([]);
+  if(r>=10){
+    const phase=t?(t-o.readyAt)*.073:0;
+    const a=.74*r,b=.36*r;
+    c.rotate(-.46);
+    c.beginPath();c.ellipse(0,0,a,b,0,0,turn);
+    c.lineWidth=2;c.strokeStyle='#30204f';c.stroke();
+    c.lineWidth=1.15;c.strokeStyle='#ffc866';c.stroke();
+    c.beginPath();c.arc(0,0,Math.min(8,.2*r),0,turn);
+    c.fillStyle='#170e2b';c.fill();
+    c.beginPath();c.arc(a*Math.cos(phase),b*Math.sin(phase),Math.min(3,.15*r),0,turn);
+    c.fillStyle='#ffdf7d';c.fill();c.strokeStyle='#30204f';c.lineWidth=.7;c.stroke();
+  }
+  c.restore();
 }
 
 // Rays occupy the authoritative capsule, including its circular endpoints.
@@ -157,7 +247,14 @@ export function drawLink(c,e,age,options){
   const idle=options.low||options.reduced;
   const n=Math.max(1,Math.min(3,e.count||1)),phase=idle?0:age/285;
   c.save();c.translate(e.x,e.y);c.globalAlpha=idle?.88:1-phase*.8;
-  if(['cushion','rail-charge'].includes(e.kind)){
+  if(e.kind==='gap-crack'){
+    c.rotate(Math.atan2(e.ny??0,e.nx??1));c.lineJoin='round';
+    c.beginPath();c.moveTo(2,-13);c.lineTo(-2,-6);c.lineTo(2,-3);
+    c.lineTo(-2,1);c.lineTo(1,5);c.lineTo(-3,13);
+    c.moveTo(-2,1);c.lineTo(-8,4);c.lineTo(-10,8);
+    c.strokeStyle='#102d62';c.lineWidth=2.7;c.stroke();
+    c.strokeStyle='#48e7ff';c.lineWidth=1.4;c.stroke();
+  }else if(['cushion','rail-charge'].includes(e.kind)){
     c.beginPath();c.arc(0,0,3+n+phase*5,0,turn);c.strokeStyle=ink;c.lineWidth=.8+n*.6;c.stroke();
     c.strokeStyle='#ffd35d';c.lineWidth=.75;c.stroke();
   }else if(['harvest','reassemble','reassembly'].includes(e.kind)){

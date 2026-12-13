@@ -1,15 +1,39 @@
-import {MAX_LEVEL, publicLevel, normalCost, protectedCost, nextChance} from './economy.js';
+import {MAX_LEVEL, publicLevel} from './economy.js';
 import {SIGNATURE_HIDDEN_CLASSES, SIGNATURE_META} from './signature-v3.js';
 import {ensure} from '../protocol/index.js';
 
-// Clear Play policies apply to signature-v3 only. Do not infer them from the
-// presence of a class or from a client-supplied percentage.
+// Keys refer to the public TARGET level. Protected total includes the normal
+// fee. The legacy (pre-Signature) schedule in economy.js is deliberately separate.
+export const SIGNATURE_LEVELS=Object.freeze([
+  // target, percent, normal, protected total
+  [ 2, 90, 1, null],
+  [ 3, 87, 1, null],
+  [ 4, 84, 1, 2],
+  [ 5, 81, 1, 2],
+  [ 6, 78, 1, 2],
+  [ 7, 75, 2, 4],
+  [ 8, 72, 2, 4],
+  [ 9, 69, 2, 4],
+  [10, 60, 2, 4],
+  [11, 55, 2, 4],
+  [12, 50, 2, 5],
+  [13, 45, 2, 5],
+  [14, 40, 2, 5],
+  [15, 35, 2, 5],
+  [16, 30, 2, 5],
+  [17, 20, 2, 6],
+  [18, 15, 2, 6],
+  [19, 10, 2, 7],
+  [20,  5, 3, 8]
+].map(([to,chancePct,normal,protectedTotal])=>Object.freeze({to,chancePct,normal,protectedTotal})));
+const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
+
 export const SIGNATURE_ECONOMY = Object.freeze({
   version:SIGNATURE_META.economyVersion,
-  targetChance:Object.freeze({17:25,18:20,19:10,20:4}),
+  targetChance:Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row.chancePct]))),
   failurePolicy:Object.freeze({holdThrough:2,dropOneThrough:8,dropTwoThrough:10,returnTo:2}),
   firstForgeSafeguard:Object.freeze({enabled:true,floor:9}),
-  hiddenFromDisplayLevel:5,hiddenChance:0.04,hiddenOfferMs:30000,changePasses:1
+  hiddenFromDisplayLevel:5,hiddenChance:0.03,hiddenOfferMs:30000,changePasses:1
 });
 
 export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY) {
@@ -21,18 +45,19 @@ export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY) {
   return {failureLevel:(safeguard?safety.floor:drop)-1,safeguard};
 }
 
-export const signatureChance=level=>SIGNATURE_ECONOMY.targetChance[publicLevel(level)+1]??nextChance(level);
+export const signatureChance=level=>SIGNATURE_ECONOMY.targetChance[publicLevel(level)+1]??0;
 
 export function signatureQuote(build,protect=false) {
   const sourceLevel=build.level,targetLevel=Math.min(MAX_LEVEL,sourceLevel+1);
-  const available=sourceLevel<MAX_LEVEL&&(!protect||sourceLevel>=2&&protectedCost(sourceLevel)!==null);
+  const row=byTarget[publicLevel(sourceLevel)+1];
+  const totalCost=(protect?row?.protectedTotal:row?.normal)??null;
+  const available=totalCost!==null;
   const {failureLevel,safeguard}=signatureFailure(sourceLevel,build.safeguardUsed,protect);
   return {
     version:SIGNATURE_ECONOMY.version,economyVersion:SIGNATURE_ECONOMY.version,
     sourceLevel,targetLevel,sourceDisplayLevel:publicLevel(sourceLevel),targetDisplayLevel:publicLevel(targetLevel),
     slotId:build.slotId??null,instanceId:build.instanceId??null,generation:build.generation,buildRevision:build.revision,
-    chance:signatureChance(sourceLevel),protect:Boolean(protect),available,attemptCost:normalCost(sourceLevel),
-    totalCost:available?(protect?protectedCost(sourceLevel):normalCost(sourceLevel)):null,
+    chance:signatureChance(sourceLevel),protect:Boolean(protect),available,attemptCost:row?.normal??0,totalCost,
     failureLevel,failureDisplayLevel:publicLevel(failureLevel),safeguard,safeguardUsed:Boolean(build.safeguardUsed)
   };
 }

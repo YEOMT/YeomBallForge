@@ -24,32 +24,32 @@ const fixtures=[
   ['scrap_mech',18,'b','weld',start,170,87,155]
 ];
 const round=n=>Math.round(n*100)/100;
-const pose=(b,x,vx,angle=0)=>Object.assign(b,{x,px:x,y:116,py:116,vx,vy:0,kx:0,ky:0,
+const pose=(b,x,y,vx,angle=0)=>Object.assign(b,{x,px:x,y,py:y,vx,vy:0,kx:0,ky:0,
   heading:Math.atan2(0,vx),angle,next:900,hp:b.maxHp*.73});
 function trial([id,level,d,shape,tick,x,ex,evx,angle],armed){
   const pick=signaturePick(id,level,d);
   const a=createArena([{...signaturePreset(id,level-1,d,'a'),id:'owner',name:'owner'},
     {rulesetId:'signature-v3',classId:'basic',level:0,id:'rival',name:'rival'}],
     {id:'contact',seed:30073,outcomePolicy:'ranking'});
-  const [b,e]=a.balls,s=b.sig;
+  const [b,e]=a.balls,s=b.sig,y=a.height/2;
   s.picks=armed?[pick]:[];
   if(shape==='rail'){
     // Use a real white ball created by the base skill, on a cushion.
     const cue=()=>a.objects.find(o=>o.owner===b&&o.kind==='hero-cue');
     while(!cue()&&a.tick<tick-1)stepArena(a);
     assert.ok(cue(),'white ball');
-    Object.assign(cue(),{x:10.3,y:116,vx:2,vy:0});
+    Object.assign(cue(),{x:10.3,y,vx:2,vy:0});
   }
   a.tick=tick-1;
   if(tick===closing)Object.assign(s,{status:'active',until:start+duration,startedAt:start});
-  pose(b,x,160,angle);pose(e,ex,evx);
+  pose(b,x,y,160,angle);pose(e,ex,y,evx);
   assert.ok(Math.abs(x-ex)>b.r+e.r);
   if(shape==='oldest'||shape==='weld'){
     s.state.augments={path:[],trail:[],ready:{},hits:0,hit:-999,hurt:-999};
-    if(shape==='oldest')s.state.augments.path.push({x:58,y:116});
+    if(shape==='oldest')s.state.augments.path.push({x:a.width/4,y});
     else {
       b.hero.resource=2;
-      Object.assign(s.state.augments,{piece:{x:39,y:116},armor:2});
+      Object.assign(s.state.augments,{piece:{x:39,y},armor:2});
     }
   }
   const events=[];
@@ -111,8 +111,8 @@ for(const [i,cls] of rivals.entries()){
 }
 
 console.log('Additional Crystal 18B hits:',supplemental.reduce((n,row)=>n+row.hits,0));
-await mkdir('docs/evidence-v3.1',{recursive:true});
-await writeFile('docs/evidence-v3.1/contacts.json',JSON.stringify({
+await mkdir('docs/evidence-v3.4',{recursive:true});
+await writeFile('docs/evidence-v3.4/contacts.json',JSON.stringify({
   scope:'Single-pick controlled contacts, seeded arena, forced pre-contact poses/clock and prerequisite history. Normal stepArena and hit ledger, identical armed rerun and no-pick control. Not natural hit rates.',
   hits,rows,crystalCheck:{
     scope:'Supplement only. Crystal Lv.19 B/B against each other class Lv.19 ABC/A. No forced position, clock or prerequisite history.',

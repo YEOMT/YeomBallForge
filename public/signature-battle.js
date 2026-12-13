@@ -4,12 +4,15 @@ import {SIGNATURE_CLASSES,signaturePick,signatureName} from './packages/content/
 import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
 import {signatureStyle} from './signature-feedback.js';
-import {drawCrest,ray,disc} from './signature-ink.js';
+import {drawCrest,ray,disc,foldBoundary,orbitField} from './signature-ink.js';
+import {DOMAIN_TIMING} from './packages/sim/signature-domains.js';
 import {auraArt,zoneArt,hiddenPart} from './awakened-visuals.js';
 
 const turn=Math.PI*2;
-const ink=b=>SIGNATURE_CLASSES[b.classId]?.c||'#385379';
-const glow=b=>resolveBallVisual(b).accent||'#b0daf8';
+const ink=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#13639a':
+  b.abilityRevision>=5&&b.classId==='gravity'?'#593a78':SIGNATURE_CLASSES[b.classId]?.c||'#385379';
+const glow=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#48e7ff':
+  b.abilityRevision>=5&&b.classId==='gravity'?'#ffc866':resolveBallVisual(b).accent||'#b0daf8';
 function ring(c,r,color,width=1){
   c.beginPath();c.arc(0,0,r,0,turn);c.strokeStyle=color;c.lineWidth=width;c.stroke();
 }
@@ -82,8 +85,10 @@ export function drawSignatureGround(c,f,options){
     c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
     c.translate(z.x,z.y);
     if(f.abilityRevision>=2){
-      if(options.effects!==false)zoneArt(c,b,width,z.bottom,clock,options);
-      drawCrest(c,b,width,z.bottom,col);
+      // The expansion into a vacated half keeps the original clock.
+      const opening=!options.reduced&&f.tick-(z.until-DOMAIN_TIMING.duration)<21;
+      if(options.effects!==false)zoneArt(c,b,width,z.bottom,clock,options,opening);
+      drawCrest(c,b,width,z.bottom,col,opening);
     }else if(!options.low){
       c.rotate(clock*.002);
       if(s.awakeningPick==='a'){
@@ -170,9 +175,15 @@ export function drawSignatureObject(c,o,b,tick,options,refined=false){
   if(style){
     const cheap=options.low||options.reduced;
     const expanded=b.abilityRevision>=3&&['muhahan','gomu_pirate'].includes(b.classId);
-    if(Number.isFinite(o.x2)&&Number.isFinite(o.y2))ray(c,o,style,col,!warning,motion,cheap);
-    else{
-      disc(c,o,style,col,!warning,motion,cheap);
+    if(b.abilityRevision>=5&&b.classId==='muhahan'){
+      foldBoundary(c,o,warning,motion);
+      c.restore();return;
+    }
+    if(Number.isFinite(o.x2)&&Number.isFinite(o.y2)){
+      c.save();ray(c,o,style,col,!warning,motion,cheap);c.restore();
+    }else{
+      if(b.abilityRevision>=5&&b.classId==='gravity')orbitField(c,o,warning,motion);
+      else disc(c,o,style,col,!warning,motion,cheap);
       const img=!expanded&&o.part&&partImage(b,o.part);
       if(img&&(!warning||o.kind==='drop'||o.kind==='sky-hammer'||o.kind==='fruit')){
         c.rotate(['crescent','shard','ember','spark','hook','armor'].includes(o.part)?o.angle||0:0);

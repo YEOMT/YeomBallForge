@@ -118,9 +118,9 @@ test('an orbit is insufficient without the second head and primary hit in the sa
   assert.equal(run(30,15,'b',{kind:'hit',attack:'mace'}),false);
   assert.equal(run(31,15),false);
   secondary.x=rival.x;
-  assert.equal(run(75,15),false);
-  assert.equal(run(76,15,'b',{kind:'hit',attack:'mace'}),false);
-  assert.equal(run(77,15),true);
+  assert.equal(run(86,15),false); // 56 ticks after the primary
+  assert.equal(run(87,15,'b',{kind:'hit',attack:'mace'}),false);
+  assert.equal(run(88,15),true);
   assert.equal(arena.sig.objects.filter(o=>o.owner===owner&&o.kind==='maelstrom').length,1);
 });
 

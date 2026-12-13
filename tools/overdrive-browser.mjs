@@ -84,7 +84,6 @@ async function rankingCheck(){
 }
 report.ranking=await rankingCheck();
 
-const margin=o=>Math.min(o.x,o.y,232-o.x,232-o.y);
 const dist=(x,y)=>Math.hypot(x.x-y.x,x.y-y.y);
 // Prefer uncluttered frames where both players and the live part are on screen.
 function inPlay(classId,part){
@@ -95,6 +94,7 @@ function inPlay(classId,part){
     const [a,b]=frame.balls;
     const objects=frame.objects.filter(o=>o.ownerId===a.id&&o.kind===part);
     if(part&&!objects.length)continue;
+    const margin=o=>Math.min(o.x,o.y,frame.width-o.x,frame.height-o.y);
     const clarity=Math.min(margin(a),margin(b),dist(a,b)/2,65)+
       objects.reduce((s,o)=>s+Math.min(margin(o),dist(a,o)-16,dist(o,b)-16,35),0);
     if(clarity>score){score=clarity;selected=frame;}

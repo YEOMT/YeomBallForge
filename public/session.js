@@ -13,6 +13,7 @@ import {closeLab,openReplay,reserveLab} from './replay-lab.js';
 import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from './classroom-flow.js';
 import {fillIcons} from './icons.js';
 import {teacherPrep,TeacherCast,teacherControls,affectedCount,nextAction} from './teacher-v331.js';
+import {reviewIds} from './signature-lab.js';
 import {classResults} from './results-v331.js';
 
 export { getSavedSession };
@@ -144,6 +145,7 @@ class SessionUI {
       this.formState = formState;
     } else this.formState = null;
     if (old && (old.runId !== this.room.runId || old.phase !== this.room.phase)) {
+      this.closeReview?.();this.closeReview=null;
       this.answerFeedback = null;this.ack?.cancel();this.allCandidates=false;
       this.forgeFx = null;
       clearTimeout(this.fxTimer);
@@ -171,6 +173,7 @@ class SessionUI {
     nodeWith(this.root,"[data-banner]",banner ? '<div class="sf-banner">' + esc(banner) + '</div>' : '');
     nodeWith(this.root,"[data-feedback]",this.feedback ? '<div class="sf-toast">' + esc(this.feedback) + '</div>' : '');
     if (this.ended) {
+      this.closeReview?.();this.closeReview=null;
       this.cast?.destroy();this.cast=null;
       this.ranking?.destroy();this.ranking=null;
       this.broadcast?.destroy();
@@ -330,6 +333,13 @@ class SessionUI {
     if (action === "prefs") { window.openForgeSettings?.(); return; }
     const m = this.me, r = this.room;
     if (!r || this.ended) return;
+    if(action==='reviewHidden'){
+      if(!this.teacher&&r.phase==='RESULTS'&&!m.waiting){
+        const ids=reviewIds(m.acceptedHidden);
+        if(ids.length)this.closeReview=this.args.reviewHidden(ids);
+      }
+      return;
+    }
     if(action==='fieldGuide'){
       const known=this.teacher?[]:m.achievements?.discovered??m.discoveredHidden??[];
       const closed=this.modal('볼 도감',guideMarkup(known));
@@ -491,6 +501,7 @@ class SessionUI {
   }
 
   dispose(forget = false) {
+    this.closeReview?.();this.closeReview=null;
     this.destroyed = true;
     this.cast?.destroy();
     this.connection.end(forget);

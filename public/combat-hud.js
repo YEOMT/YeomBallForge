@@ -1,5 +1,6 @@
 import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
+import {digits,themeFor} from './clarity-themes.js';
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
 import {TRAITS} from './packages/content/traits.js';
 import {healthGeometry} from './combat-feedback.js';
@@ -13,6 +14,27 @@ export const hudHeight=(w,frame)=>frame?.mode==='rumble'||frame?.balls?.length!=
 const textCache=new Map();
 function fit(c,text,width){const key=c.font+'/'+width+'/'+text;if(textCache.has(key))return textCache.get(key);let shown=String(text);if(c.measureText(shown).width>width){while(shown.length&&c.measureText(shown+'…').width>width)shown=shown.slice(0,-1);shown+='…';}if(textCache.size>600)textCache.clear();textCache.set(key,shown);return shown;}
 function label(c,text,x,y,width){c.fillText(fit(c,text,width),x,y);}
+function supportLine(c,clarity,id,x,y,width,small){
+  const shield=clarity.support.get(id+'/block'),heal=clarity.support.get(id+'/heal');
+  const size=small?10:12;
+  c.save();c.font='800 '+size+'px Consolas,monospace';
+  let used=0;
+  if(heal){
+    const text='+'+digits(heal.sum);
+    used=c.measureText(text).width+4;c.fillStyle='#62f2a4';
+    c.fillText(text,x+width-used,y);
+  }
+  if(shield){
+    const text=digits(shield.sum);
+    used+=c.measureText(text).width+size+6;
+    const left=x+width-used;
+    c.fillStyle='#8ce8ff';
+    c.beginPath();c.moveTo(left,y+1);c.lineTo(left+size-2,y+1);
+    c.lineTo(left+size-2,y+size*.56);c.lineTo(left+size*.42,y+size);
+    c.lineTo(left,y+size*.56);c.fill();c.fillText(text,left+size+1,y);
+  }
+  c.restore();return used;
+}
 export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
   const duel=f.mode!=='rumble'&&f.balls.length===2,small=w<540,pad=small?9:14,gap=duel?(small?32:64):0;
   c.fillStyle='#101c28';c.fillRect(0,0,w,h);c.fillStyle='#263c4b';c.fillRect(0,h-2,w,2);c.textBaseline='top';
@@ -24,9 +46,13 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const player=`${b.name} · Lv.${Math.max(1,Math.min(20,Number(b.level)+1))}`;
     c.textAlign='left';c.fillStyle='#edf5fa';c.font=`800 ${small?12:16}px "Segoe UI","Malgun Gothic",sans-serif`;
     // Canvas maxWidth preserves the full story name even inside a narrow replay.
-    c.fillText(b.signature?identity:player,x,small?5:7,width);
+    const clarity=options.clarity,marker=clarity?.markers.get(b.id),receipt=clarity?.receipts.get(b.id);
+    const fallback=clarity?.fallback.get(b.id);
+    if(clarity)c.fillStyle=themeFor(b.classId).color;
+    c.fillText((marker?marker+' ':'')+(b.signature?identity:player),x,small?5:7,width);
     const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#adbeca';
-    c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x,small?23:28,width);
+    const support=clarity?supportLine(c,clarity,b.id,x,small?23:28,width,small):0;
+    c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x,small?23:28,Math.max(32,width-support));
     const y=small?43:49,barH=small?19:22,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);
     c.fillStyle='#39414b';c.fillRect(x,y,width,barH);c.fillStyle='#ef4444';c.fillRect(g.redX,y,g.redWidth,barH);c.fillStyle='#2563eb';c.fillRect(g.blueX,y,g.blueWidth,barH);
     c.fillStyle='#73b8ff';c.fillRect(g.blueX,y,g.blueWidth,2);c.strokeStyle='#97bbcd66';c.lineWidth=1;c.strokeRect(x+.5,y+.5,width-1,barH-1);
@@ -37,7 +63,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const evo=b.evolution,resource=b.resource||(b.hero&&Number.isFinite(b.hero.resource)?{name:b.hero.resourceName||'고유 자원',value:b.hero.resource,max:b.hero.resourceMax}:null),core=resource?`${resource.name||resource.kind||'고유 기믹'} ${Math.round(resource.value??resource.current??0)}/${resource.max??resource.cap??1}${resource.ready?' · 준비':''}`:b.charge?'차지 · 조준 고정':'기본 전투';
     const awakening=b.awakeningState,trait=TRAITS[b.traitId]?.name||'특성 없음';
     const remaining=awakening?.status==='active'?`${Math.max(0,((awakening.endsAt??awakening.endTick??0)-f.tick)/60).toFixed(1)}초`:awakening?.status==='charging'?`${Math.min(100,Math.round((awakening.gauge??0)*100))}%`:'';
-    const notice=f.abilityRevision>=2&&b.signature&&!f.done&&bestNotice(options.events||[],b.id,now);
+    const notice=!clarity&&f.abilityRevision>=2&&b.signature&&!f.done&&bestNotice(options.events||[],b.id,now);
     const awText=b.signature?signatureLabel(b,f.tick,f.abilityRevision>=2):awakening&&b.level>=17?`${stateNames[awakening.status]||'각성'}${remaining?' '+remaining:''} · ${awakening.name||'영역 각성'}`:null;
     const states=(b.status||[]).map(key=>statusNames[key]||key);
     const shield=b.signature?.shield??b.shield?.value??b.shieldHp??null;
@@ -52,8 +78,15 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const info=(call?[call,status]:[status,action||secondary||identity]).filter(Boolean).join(' · ');
     c.font=`700 ${small?11:13}px "Segoe UI","Malgun Gothic",sans-serif`;
     c.fillStyle=call?notice.priority>=4?'#ffbf71':'#92f5d7':action?'#ffe397':status?'#ffc899':'#c9daed';
-    label(c,info,x,y+barH+4,width);
-    if(spectating&&b.signature){
+    if(receipt||fallback){
+      c.fillStyle=themeFor(b.classId).color;
+      c.font='800 '+(small?12:15)+'px "Malgun Gothic",system-ui,sans-serif';
+      c.fillText(receipt?.text??fallback,x,y+barH+3,width);
+    }else label(c,info,x,y+barH+4,width);
+    if(fallback&&receipt){
+      c.font='800 '+(small?10:12)+'px "Malgun Gothic",system-ui,sans-serif';
+      c.fillText(fallback,x,small?80:92,width);
+    }else if(spectating&&b.signature){
       c.fillStyle='#adc7dd';
       c.font=`600 ${small?10:11}px "Segoe UI","Malgun Gothic",sans-serif`;
       c.fillText(loadoutLabel(b,width),x,small?80:92,width);

@@ -1,4 +1,5 @@
 import {sanitizeTier} from './effect-tiers.js';
+import {themeFor,numberFont,digits,addDamage,readoutTiming} from './clarity-themes.js';
 
 // Presentation recipes consume authoritative event categories only. No combat RNG.
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -79,7 +80,8 @@ export function feedbackFor(e){
   // A sharp cut with little physical impulse reads as a short snap even
   // when the damage is high. Spend the longer hold on forceful contacts.
   const signature=damageEvent&&e.signal?.phase==='impact'?e.signal:null;
-  const heavy=damageEvent&&category!=='dot'&&(signature?
+  const heavy=damageEvent&&category!=='dot'&&(e.abilityRevision>=5?
+    (ratio>=.09||category==='wallslam'||normalized>=.6||confirmedCrit(e)):signature?
     signature.end||signature.first&&signature.style.level>=15&&(grade>=2||ratio>=.06):
     category==='wallslam'||grade>=2&&(normalized>=.5||category!=='slash'&&ratio>=.065));
   const scale=clamp(.65+grade*.16+normalized*.25,.7,1.25);
@@ -87,7 +89,9 @@ export function feedbackFor(e){
   const profile=classMaterial(e.sourceClassId);
   const material=damageEvent&&category!=='dot'&&profile&&(!e.reflected||profile.chip==='glass')&&
     (signature||profile.kind===e.kind||e.kind==='ice-fracture'&&profile.chip==='ice')?profile:null;
-  const stopMs=signature?
+  const stopMs=e.abilityRevision>=5?
+    decisive?80:heavy?Math.round(35+20*Math.max(normalized,Math.min(1,ratio*5))):contact?9:0:
+    signature?
     signature.end?(signature.style.level===20?60:42):
     !signature.first?0:signature.style.level>=9?Math.round(25+normalized*10):10:
     decisive?86+accent*4:!contact?0:heavy?
@@ -100,10 +104,12 @@ export function feedbackFor(e){
       signature?signature.end?4.6:signature.first?1+normalized*1.6:0:contact?r[1]*scale*(1+.22*accent):0,
     squash:r[2]*scale*(1+.25*accent),stretch:r[3]*scale*(1+.28*accent),duration:r[4]+accent*35,
     weight:clamp(ratio*6+normalized*.45,0,1),direction,
-    priority:decisive?10:signature?.end?9:signature&&!signature.first ? .5 : contact?(heavy?5:1)+grade+normalized:0,
+    priority:decisive?10:e.abilityRevision>=5?(contact?(heavy?5:1)+grade+normalized:0):
+      signature?.end?9:signature&&!signature.first ? .5 : contact?(heavy?5:1)+grade+normalized:0,
   };
 }
 
+const confirmedCrit=e=>e.critical===true&&typeof e.criticalReason==='string'&&!!e.criticalReason.trim();
 // Screen-space labels use applied damage, never attack power or a cosmetic crit.
 export function damageNumber(e,{width=960,initialMaxHp=300,abilityRevision=0}={}){
   const healing=e.type==='heal',part=e.type==='part-hit',blocked=e.type==='block';
@@ -112,6 +118,17 @@ export function damageNumber(e,{width=960,initialMaxHp=300,abilityRevision=0}={}
   const ratio=amount/Math.max(1,e.initialMaxHp||initialMaxHp),dot=impactCategory(e)==='dot';
   const critical=e.critical===true&&typeof e.criticalReason==='string'&&e.criticalReason.length>0;
   const tier=sanitizeTier(e.presentationTier);
+  if(abilityRevision>=5){
+    if(!(healing||part||blocked||e.type==='hit')||!amount||!Number.isFinite(amount))return null;
+    const support=healing||blocked||part,crit=!support&&confirmedCrit(e);
+    const base=dot||support||ratio<.015?0:ratio<.04?1:ratio<.09?2:ratio<.16?3:4;
+    const grade=e.finishing&&!support?4:Math.min(4,base+Number(crit));
+    const theme=themeFor(e.sourceClassId);
+    const size=(width<540?[13,17,23,31,40]:[17,23,32,44,56])[grade];
+    return {text:(healing?'+':blocked?'':'−')+digits(amount),amount,ratio,grade,theme,
+      icon:part?'gear':blocked?'shield':crit?'star':'',critical:crit,tier,dot,support,large:grade>=2,size,
+      color:healing?'#5cffa9':blocked||part?'#81e9ff':theme.color};
+  }
   if(abilityRevision>=4){
     if(!['hit','heal','block','part-hit'].includes(e.type)||!Number.isFinite(amount))return null;
     const support=healing||blocked||part;
@@ -137,8 +154,25 @@ export function damageNumber(e,{width=960,initialMaxHp=300,abilityRevision=0}={}
 
 // Only weak repeated damage shares a label. Original events remain untouched;
 // large attacks and different kinds/targets keep their own root and timing.
-export function damageGroups(events){
-  const result=[],groups=new Map();
+export function damageGroups(events,{abilityRevision=0,groups=new Map()}={}){
+  if(abilityRevision>=5){
+    const changed=new Set();
+    for(const e of events){
+      if(!['hit','part-hit'].includes(e.type)||!Number.isFinite(e.damage)||e.damage<=0)continue;
+      const key=JSON.stringify([e.matchId,e.sourceId,e.targetId,e.type,e.skillKey??e.abilityId??e.kind,
+        e.rootAttackId??e.attackId??e.objectId??e.seq,!!e.reflected,confirmedCrit(e),!!e.finishing,impactCategory(e)==='dot']);
+      const old=groups.get(key);
+      if(old&&e.tick>=old.tick&&e.tick-old.tick<=readoutTiming.burstMaxTickDelta){
+        old.damage=addDamage(old.damage,e.damage);old.lastTick=e.tick;
+        old.eventIds.push(e.eventId??e.seq);changed.add(old);
+      }else{
+        const group={...e,eventIds:[e.eventId??e.seq],lastTick:e.tick};
+        groups.set(key,group);changed.add(group);
+      }
+    }
+    return [...changed];
+  }
+  const result=[];
   for(const event of events){
     if(!['hit','part-hit','heal','block'].includes(event.type))continue;
     const weak=event.type==='hit'&&event.damage>0&&impactCategory(event)==='dot';
@@ -190,6 +224,14 @@ export function damageStyle(event,source={}){
 }
 
 export function damageLettering(label,source,event,u,reduced){
+  if(label.theme){
+    const {face,id}=label.theme;
+    const rise=reduced?0:1-(1-u)**2,pulse=reduced?0:Math.max(0,1-u*5);
+    const dx=face==='rush'?8*rise:id==='gravity'?5*Math.sin(rise*Math.PI):0;
+    const dy=reduced?0:-rise*(id==='crimson'?28:face==='heavy'?12:18);
+    const pop=1+(.055+.028*label.grade)*pulse*pulse;
+    return {color:label.color,accent:label.theme.outline,dx,dy,pop,font:size=>numberFont(face,size)};
+  }
   const simple=event.type!=='hit'||impactCategory(event)==='dot';
   const {theme,color}=simple?{theme:'neutral',color:label.color}:damageStyle(event,source);
   const slant=theme==='lightning'||theme==='slash'||theme==='fire';

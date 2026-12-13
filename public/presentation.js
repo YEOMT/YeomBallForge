@@ -5,14 +5,17 @@ export class PresentationClock{
   constructor({maxFrames=64}={}){this.maxFrames=maxFrames===2?2:64;this.reset();}
   reset(frame){
     this.frames=frame?[frame]:[];this.tick=frame?.tick||0;this.last=null;
-    this.hold=0;this.ramp=null;this.spent=0;this.windowStart=0;
+    this.hold=0;this.ramp=null;this.spent=0;this.windowStart=0;this.pulses=[];
     this.presentedTick=null;this.finishedKey=null;this.finishedAt=null;this.finishedPaused=0;
   }
   push(frame){const last=this.frames.at(-1);if(!last||last.id!==frame.id||frame.tick<last.tick||frame.tick-last.tick>120){this.reset(frame);return;}if(frame.tick===last.tick)return;this.frames.push(frame);if(this.frames.length>this.maxFrames)this.frames.shift();this.tick=Math.max(this.tick,this.frames[0].tick);}
   releaseReplayFrames(){if(this.maxFrames!==2)return false;const latest=this.frames.at(-1);if(latest&&this.tick<latest.tick)return false;this.frames=latest?[latest]:[];return true;}
   stop(ms,now){if(now-this.windowStart>=1000){this.windowStart=now;this.spent=0;}const used=Math.max(0,Math.min(100,ms,120-this.spent));this.spent+=used;this.hold+=used;return used;}
   pulse({stopMs,slowMs,slowRate},now){
-    const used=this.stop(stopMs,now);
+    this.pulses=this.pulses.filter(p=>now-p.at<1000);
+    const remaining=120-this.pulses.reduce((sum,p)=>sum+p.ms,0);
+    const used=this.stop(Math.min(90,remaining,stopMs),now);
+    if(used>0)this.pulses.push({at:now,ms:used});
     if(used>0&&slowMs>0)this.ramp={duration:Math.min(145,slowMs),elapsed:0,rate:clamp(slowRate,.35,1)};
     return used;
   }

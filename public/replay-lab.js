@@ -7,6 +7,8 @@ import {CLASSES} from './packages/content/classes.js';
 import {DOMAINS} from './packages/content/domains.js';
 import {prepareDomainDemo} from './packages/sim/domains.js';
 import {attackName,matchMoment} from './packages/sim/replay.js';
+import {resolveCast,castIdentity} from './packages/sim/attack-names.js';
+import {digits} from './clarity-themes.js';
 import {ArenaView} from './arena.js';
 import {htmlEsc as esc} from './ball-ui.js';
 import {rankChangeText} from './classroom-flow.js';
@@ -41,6 +43,7 @@ function playback(dialog,root,record,options={},reader=createReplayFrameReader(r
   if(options.clip)root.querySelector('[data-replay-speed]').value='0.5';
   const first=ticks[0],lastTick=ticks.at(-1),start=Math.max(first,options.clip?.fromTick??first),end=Math.min(lastTick,options.clip?.toTick??lastTick);if(end<=start){reader.close();throw new Error('기록의 재생 구간을 확인하세요.');}let tick=start,last=performance.now(),speed=Number(root.querySelector('[data-replay-speed]').value)||1,paused=false,index=-1,raf,view;
   const events=record.events||[];
+  let consumed=-1;
   let disposed=false,version=0,wanted=null,reading=false,started=false,settleReady,wakeRead;
   const ready=new Promise(resolve=>{settleReady=resolve;});
   function resetView(){version++;wanted=null;wakeRead?.();view?.destroy();reader.releaseExcept(-1);view=new ArenaView(canvas,{...options,replay:true,replayFrameLimit:2,playbackRate:speed});index=-1;}
@@ -57,8 +60,13 @@ function playback(dialog,root,record,options={},reader=createReplayFrameReader(r
         reader.releaseExcept(index);
         try{frame=await reader.get(request.index);}catch(error){if(disposed)return;if(request.version!==version)continue;throw error;}
         if(disposed)return;if(request.version!==version)continue;
-        const from=index>=0?ticks[index]:ticks[request.index];
-        view.update({...frame,events:events.filter(e=>e.tick>from&&e.tick<=frame.tick)});
+        // Seeking rebuilds the entire cast history without replaying old FX.
+        // Positions remain the last recorded frame; the event clock can land
+        // between two compressed snapshots.
+        const rebuild=index<0&&frame.abilityRevision>=5;
+        const from=index>=0?consumed:rebuild?-1:ticks[request.index];
+        consumed=rebuild?request.tick:frame.tick;
+        view.update({...frame,readoutTick:consumed,events:events.filter(e=>e.tick>from&&e.tick<=consumed)});
         index=request.index;if(wanted===request)wanted=null;started=true;settleReady(true);
       }
     }catch(error){
@@ -68,7 +76,7 @@ function playback(dialog,root,record,options={},reader=createReplayFrameReader(r
   }
   function show(){
     let lo=0,hi=ticks.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(ticks[mid]<=tick)lo=mid;else hi=mid-1;}
-    if(lo!==index&&(!wanted||wanted.index!==lo||wanted.version!==version)){wanted={index:lo,version};void readWanted();}
+    if(lo!==index&&(!wanted||wanted.index!==lo||wanted.version!==version)){wanted={index:lo,version,tick:Math.floor(tick)};void readWanted();}
     range.value=tick;clock.textContent=`${(tick/60).toFixed(1)} / ${(end/60).toFixed(1)}초`;
   }
   function loop(now){if(disposed)return;const delta=Math.min(100,now-last);last=now;if(started&&!paused)tick=Math.min(end,tick+delta*.06*speed);show();if(tick>=end){paused=true;toggle.textContent='다시 재생';}raf=requestAnimationFrame(loop);}
@@ -79,11 +87,25 @@ function playback(dialog,root,record,options={},reader=createReplayFrameReader(r
   const detail=root.querySelector('[data-replay-events]');
   const builds=record.snapshot?.frozenBuilds??[];
   const participant=id=>builds.find(b=>b.id===id)?.name||id||'전장';
-  detail.textContent=events.filter(e=>e.type==='hit'||e.type==='block'||e.type==='ko').slice(-160).map(e=>{
-    const amount=e.type==='block'?'방어 '+(e.blocked||0).toFixed(1):e.type==='ko'?'':'피해 '+(e.damage||0).toFixed(1);
-    return [(e.tick/60).toFixed(2)+'초',attackName(e,builds),
-      participant(e.sourceId||e.source)+' → '+participant(e.targetId||e.target),amount].filter(Boolean).join(' · ');
-  }).join('\n')||'피해·방어 사건 없음';
+  const seen=new Set(),ledger=[];
+  for(const e of events){
+    const time=(e.tick/60).toFixed(2)+'초',source=participant(e.sourceId||e.source);
+    const cast=resolveCast(e,builds);
+    if(cast){
+      const key=castIdentity(e,builds);
+      if(!seen.has(key))ledger.push([time,source,cast.name+'!'].join(' · '));
+      seen.add(key);
+    }
+    if(!['hit','part-hit','block','heal','ko'].includes(e.type))continue;
+    const block=e.type==='block',target=participant(e.targetId||e.target);
+    const title=block?({absorb:'흡수',evade:'회피'}[e.kind]||'방어'):
+      e.type==='heal'?'회복':e.type==='part-hit'?'부품':attackName(e,builds);
+    const amount=block?digits(e.blocked||0):e.type==='ko'?'':e.type==='heal'?'+'+digits(e.healing||0):
+      '피해 '+digits(e.damage||0);
+    const ids=e.type==='heal'?source:block?target+' → '+source:source+' → '+target;
+    ledger.push([time,title,ids,amount].filter(Boolean).join(' · '));
+  }
+  detail.textContent=ledger.join('\n')||'피해·방어 사건 없음';
   const onClose=()=>{if(!dialog.open)cleanup();};
   const cleanup=()=>{if(disposed)return;disposed=true;version++;wanted=null;wakeRead?.();reader.close();cancelAnimationFrame(raf);view.destroy();settleReady(false);dialog.removeEventListener('close',onClose);if(active.get(dialog)===cleanup)active.delete(dialog);};
   active.set(dialog,cleanup);dialog.addEventListener('close',onClose);show();raf=requestAnimationFrame(loop);

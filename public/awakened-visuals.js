@@ -18,18 +18,28 @@ function stamp(c,img,r,alpha,rotation=0){
 }
 
 // Called inside the authoritative ownership clip, translated to zone centre.
-export function zoneArt(c,b,width,height,tick,opts){
+export function zoneArt(c,b,width,height,tick,opts,opening=false){
   if(!(b.abilityRevision>=3)||!b.signature?.zone)return;
+  // Their moving targets are identified by the separate live silhouettes.
+  if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId))return;
   const side=b.signature.awakeningPick==='a'?1:-1;
   stamp(c,effectImage(b,'domain_symbol'),Math.min(width*.48,height*.42),
-    still(opts) ? .22:.31,still(opts)?0:side*tick*.0018);
+    still(opts) ? .15:opening ? .38:.20,still(opts)?0:side*tick*.0018);
 }
 
 export function auraArt(c,b,tick,opts){
   if(!(b.abilityRevision>=3)||b.level<15||!b.signature)return;
   const s=b.signature;
   const compact=still(opts),r=b.r*1024/896;
-  stamp(c,effectImage(b,'aura'),r*166/98,
+  if(b.abilityRevision>=5&&b.classId==='muhahan'){
+    c.save();c.strokeStyle='#47ddff';c.lineWidth=1.1;
+    for(const sign of [-1,1]){
+      const x=sign*(r+2);
+      c.beginPath();c.moveTo(x-sign*4,-10);c.lineTo(x,-7);
+      c.lineTo(x,7);c.lineTo(x-sign*4,10);c.stroke();
+    }
+    c.restore();
+  }else stamp(c,effectImage(b,'aura'),r*166/98,
     (s.zone ? .68:b.level===19 ? .45:.32)*(compact ? .7:1),compact?0:tick*.009);
   // The charge itself is not a cast. The server stores the most recent
   // release so a missed packet/seek resumes the same phase without stacking.
@@ -55,7 +65,7 @@ function fist(c,b,angle,dx,dy,r,compact){
   if(!glove)return;
   c.save();c.rotate(angle);
   if(!compact&&length>r*2){
-    c.save();c.translate(-r*.82,0);
+    c.save();c.translate(-r*.57,0);
     stamp(c,glove,r*.80,.18);c.restore();
   }
   stamp(c,glove,r*1.08,1);c.restore();

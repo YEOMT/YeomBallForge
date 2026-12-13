@@ -67,12 +67,12 @@ function skillName(id,event,owner){
   if(typeof id!=='string')return;
   const [prefix,job,step,dir]=id.split(':');
   if(prefix!=='v3'||!get(moves,job)||owner&&owner.classId!==job)return;
-  if(id==='v3:'+job+':base:a')return get(get(hiddenBase,job),event.kind);
+  if(id==='v3:'+job+':base:a')return get(get(hiddenBase,job),event.type==='signature-spawn'?'signature-'+event.kind:event.kind);
   const card=signaturePick(job,step,dir);
   if(!card||card.id!==id)return;
   if(owner){
     const pick=step==='domain'?owner.awakeningPick:owner.augmentPicks?.[step];
-    if(owner.level+1<card.level||pick&&pick!==dir)return;
+    if(owner.level+1<card.level||(pick!=null||owner.augmentPicks)&&pick!==dir)return;
   }
   if(step==='domain')return card.name;
   const i='abc'.indexOf(dir);
@@ -84,15 +84,79 @@ function skillName(id,event,owner){
 export function attackName(e,builds=[]){
   if(e.type==='block'||e.type==='ko')return common[e.type];
   if(e.kind==='wallslam'||e.kind==='largest-hit')return common[e.kind];
-  const owner=builds.find(b=>b.id===e.sourceId);
+  const owner=ownerOf(e,builds);
   const id=e.abilityId??e.domainId;
-  const skill=skillName(id,e,owner);
-  if(skill)return skill;
   if(e.reflected){
     const creator=builds.find(b=>b.id===e.creatorId);
     const original=get(get(attacks,creator?.classId),e.kind);
     return original?original+' 반사':'투사체 반사';
   }
-  return get(get(attacks,owner?.classId),e.kind)||get(common,e.kind)||
+  const skill=skillName(id,e,owner);
+  if(skill)return skill;
+  return get(get(attacks,owner?.classId),baseKind(e,owner))||get(common,e.kind)||
     (!owner||!owner.rulesetId?get(legacy,e.kind):null)||'기타 피해';
+}
+
+// One representative signal per base move. In particular, the field owns
+// the later pulse, and a volley of shards/prisms shares one attack root.
+const baseSignals={
+  gravity:['field/gravity','collapse'],seed:['field/seed','bloom'],
+  beam:['skill/beam','beam'],frost:['skill/icewave','icewave'],bolt:['skill/dash','dash'],
+  blade:['shot/crescent','crescent'],portal:['skill/portal','portalstrike'],
+  summoner:['shot/shadow','shadow'],crystal:['shot/shard','shard'],prism:['shot/prism','prism'],
+  cue_master:['field/hero-cue','hero-cue'],mace:['hit/mace','mace'],
+  crimson:['hit/blaze','blaze'],hourglass:['hit/echo','echo'],scrap_mech:['hit/scrap_mech','scrap_mech']
+};
+function baseKind(e,b){
+  const pair=get(baseSignals,b?.classId);
+  return pair&&pair[0]===e.type+'/'+e.kind?pair[1]:e.kind;
+}
+export function lockedBuilds(frame){
+  return frame.balls.map(b=>({id:b.id,classId:b.classId,level:b.level,rulesetId:frame.rulesetId,
+    augmentPicks:b.signature?.augmentPicks??b.augmentPicks,awakeningPick:b.signature?.awakeningPick??b.awakeningPick}));
+}
+function ownerOf(e,builds){
+  const b=builds.find(b=>b.id===e.sourceId);
+  return b?.signature?lockedBuilds({balls:[b],rulesetId:b.rulesetId})[0]:b;
+}
+export function attackKey(e,builds=[]){
+  if(e.kind==='wallslam')return e.kind;
+  const owner=ownerOf(e,builds);
+  const id=e.abilityId??e.domainId;
+  if(e.reflected)return 'reflect:'+(e.creatorId??'')+':'+e.kind;
+  if(id?.endsWith?.(':base:a'))return id+':'+e.kind.replace(/^signature-/,'');
+  return id??baseKind(e,owner);
+}
+export function knownAbility(e,builds=[]){
+  const id=e.abilityId??e.domainId;
+  return !id||!!skillName(id,e,ownerOf(e,builds));
+}
+export function castIdentity(e,builds=[]){
+  const root=e.rootAttackId??e.attackId??e.objectId??e.eventId??e.seq;
+  return JSON.stringify([e.matchId,e.sourceId,root,attackKey(e,builds)]);
+}
+
+export function resolveCast(e,builds=[]){
+  if(!e.sourceId||e.cancelled||e.rejected||e.failed||e.warning||e.active===false||e.phase==='setup'||e.phase==='route-warning')return null;
+  if(!['signature','signature-spawn','domain-start','field','shot','skill','hit'].includes(e.type))return null;
+  const b=ownerOf(e,builds);
+  if(!b)return null;
+  const id=e.abilityId??e.domainId;
+  let priority;
+  if(id){
+    if(!skillName(id,e,b))return null;
+    const step=id.split(':')[2];
+    if(e.type==='signature'&&e.kind==='transcend'&&step==='20')priority=5;
+    else if(e.type==='domain-start'&&step==='domain')priority=4;
+    // The Lv.15 build-defining move may interrupt an ordinary augment.
+    // Within either group preserve first appearance and then sequence.
+    else if(e.type==='signature'&&e.kind==='augment'&&/^(3|6|9|12|15|18)$/.test(step))priority=step==='15'?3:2.5;
+    else if(e.type==='signature-spawn'&&step==='base'&&['piston','blue-fold','gap-ward'].includes(e.kind))priority=2;
+    else return null;
+  }else{
+    if(get(baseSignals,b.classId)?.[0]!==e.type+'/'+e.kind)return null;
+    if(e.type==='hit'&&!(e.damage>0))return null;
+    priority=e.type==='hit'||b.classId==='crystal'?1:2;
+  }
+  return {name:attackName(e,builds),key:attackKey(e,builds),priority,duration:priority===5?960:priority===4?880:660};
 }

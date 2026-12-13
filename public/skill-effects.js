@@ -36,14 +36,14 @@ function filled(c,points,fill,border){
   if(border){c.strokeStyle=border;c.lineWidth=.75;c.stroke();}
 }
 
-function flight(c,o,family,color,{tier,low,reduced,from,painted}) {
+function flight(c,o,family,color,{tier,low,reduced,from,painted,trail=1}) {
   const r=o.r, maxTail=r*(1+tier*.55);
   // Interpolate only between two supplied samples of this projectile. Heading
   // sets its nose, but never supplies missing trajectory or attack distance.
   if(!reduced && validPoint(from) && (!from.id||from.id===o.id) && from.teleportedAt===o.teleportedAt){
     const dx=o.x-from.x,dy=o.y-from.y,len=Math.hypot(dx,dy);
     if(len>.6 && len<60){
-      const extent=Math.min(maxTail,len),nx=dx/len,ny=dy/len;
+      const extent=Math.min(maxTail,len)*trail,nx=dx/len,ny=dy/len;
       c.save();c.globalAlpha*=.38;
       filled(c,[o.x-ny*r*.46,o.y+nx*r*.46,o.x-nx*extent,o.y-ny*extent,o.x+ny*r*.46,o.y-nx*r*.46],color);
       if(tier>=2&&!low)stroke(c,[o.x-nx*extent*.84,o.y-ny*extent*.84,o.x,o.y],tier===4?gold:light,1.1);
@@ -160,7 +160,7 @@ export function drawSkillTelegraph(c,o,owner,options={}) {
     c.restore();return true;
   }
   if(family&&!o.warning&&!Number.isFinite(o.x2)&&!Number.isFinite(o.halfAngle)){
-    c.save();flight(c,o,family,color,{tier,low,reduced,from:options.from,painted:options.painted});c.restore();return true;
+    c.save();flight(c,o,family,color,{tier,low,reduced,from:options.from,painted:options.painted,trail:options.trail});c.restore();return true;
   }
   if(field&&!Number.isFinite(o.halfAngle)&&!Number.isFinite(o.innerR)&&!Number.isFinite(o.x2)){
     if(field==='sprout'&&options.painted)return false;
