@@ -53,6 +53,24 @@ function localJoinOrigin(req, listener) {
   }
 }
 
+// Keep the short physical-contact tail available to new viewers and dropped
+// frames. Advance an individual socket's cursor only after an accepted write.
+function liveArena(packet) {
+  const arenas=packet.battle?.arenas??packet.room?.battle?.arenas;
+  return arenas?.length===1 ? arenas[0] : null;
+}
+function liveWire(packet) {
+  return liveArena(packet)?.contacts?.length ? packet : JSON.stringify(packet);
+}
+function contactDelta(packet, arena, previous) {
+  if(previous?.id!==arena.id || previous.tick<arena.contacts[0].tick)return packet;
+  const next={...arena},fresh=arena.contacts.filter(c=>c.tick>previous.tick);
+  if(fresh.length)next.contacts=fresh;
+  else delete next.contacts;
+  const battle={...(packet.battle??packet.room.battle),arenas:[next]};
+  return packet.battle ? {...packet,battle} : {...packet,room:{...packet.room,battle}};
+}
+
 export function output(ws, packet, frame = false, replay = false, chunked = false) {
   if (!ws || ws.readyState !== WebSocket.OPEN) return false;
   let state=outputStates.get(ws);
@@ -66,6 +84,8 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   if(backlog>STALE_BUFFER){ws.close(1013,'slow connection');return false;}
   if(frame&&ws.bufferedAmount>MAX_BUFFER)return false;
   ensure(!replay||!state.replay,'리플레이를 전송 중입니다. 완료 후 다시 열어 주세요.');
+  const arena=typeof packet==='object'&&!replay ? liveArena(packet) : null;
+  if(arena?.contacts?.length)packet=contactDelta(packet,arena,state.contactCursor);
   const text=typeof packet==='string'?packet:JSON.stringify(packet),bytes=Buffer.byteLength(text);
   if(replay){
     const record=packet?.data;
@@ -99,6 +119,7 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     return true;
   }
   try{ws.send(text,finish);}catch(error){finish(error);return false;}
+  if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick};
   return true;
 }
 
@@ -350,7 +371,7 @@ export function createGameServer(options = {}) {
           if(tournament&&p.socket.bufferedAmount>64*1024)continue;
           const focus=tournament?'cup:'+room.focus(p):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
-          if (!cache.has(focus)) cache.set(focus, JSON.stringify(room.battlePacket(p)));
+          if (!cache.has(focus)) cache.set(focus, liveWire(room.battlePacket(p)));
           output(p.socket, cache.get(focus), true);
         }
       }

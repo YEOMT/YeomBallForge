@@ -454,8 +454,7 @@ export class RankingSession {
     // The replay remains unchanged (its compressed frames intentionally carry
     // no events). Only this short-lived presentation copy gets the live tail.
     const frame=!voided && finalFrame?.done && finalFrame.outcome?.winnerId===winnerId
-      ? {...finalFrame,...(m.arena.impact ? {contacts:m.arena.impact.contacts.filter(c=>c.tick>finalFrame.tick-12)} : {}),
-        events:m.events.filter(e=>e.tick>=finalFrame.tick-12).slice(-96)} : null;
+      ? {...finalFrame,events:m.events.filter(e=>e.tick>=finalFrame.tick-12).slice(-96)} : null;
     const viewers=this.room.teacher.focus===m.id?[...players,this.room.teacher]:players;
     for(const p of viewers)this.pendingEndings.set(p.id,{id:m.id,epoch:p.epoch,frame});
   }

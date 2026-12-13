@@ -101,6 +101,36 @@ async function make(width,height,path=base){
     };
   });
   await p.goto(path);
+  // Observe the real displayed frames, including the last HP change.
+  await p.evaluate(async url=>{
+    const {ArenaView}=await import(url);
+    const proto=ArenaView.prototype,update=proto.update,accept=proto.accept,destroy=proto.destroy;
+    const logs=window.impactLogs=[],records=new WeakMap();
+    proto.update=function(f){
+      if(!this.options.replay&&f?.done&&this.latest?.id===f.id&&!this.latest.done&&!f.skipEndAnimation){
+        const row={revision:f.abilityRevision,tick:f.tick,from:this.current?.tick,
+          expected:f.balls.map(b=>b.hp),elapsed:null,commits:0,seen:[]};
+        records.set(this,{row,at:performance.now(),id:f.id});logs.push(row);
+      }
+      return update.apply(this,arguments);
+    };
+    proto.accept=function(f){
+      const active=records.get(this),result=accept.apply(this,arguments);
+      if(active?.id===f.id){
+        const {row,at}=active;row.seen.push(f.tick);
+        if(f.done){
+          row.elapsed=Math.round(performance.now()-at);row.commits++;
+          row.displayed=this.current.balls.map(b=>b.hp);
+        }
+      }
+      return result;
+    };
+    proto.destroy=function(){
+      const active=records.get(this);
+      if(active)active.row.released=Math.round(performance.now()-active.at);
+      return destroy.apply(this,arguments);
+    };
+  },base+'arena.js');
   return p;
 }
 async function approve(h,action){
@@ -255,6 +285,15 @@ async function run(){
   await b.locator('.ct-records').first().waitFor();
   await a.locator('.ct-records').first().waitFor();
   mark('visibleAcrossThree');
+  report.impact=await Promise.all([a,b,h].map(p=>p.evaluate(()=>window.impactLogs)));
+  // Client A is deliberately disconnected at settlement in the cut run.
+  const watched=report.impact[1];
+  assert.ok(watched.length,'uninterrupted student saw the terminal update');
+  for(const item of watched){
+    assert.equal(item.revision,meta.abilityRevision);
+    assert.equal(item.commits,1);assert.deepEqual(item.displayed,item.expected);
+    assert.equal(item.seen.at(-1),item.tick);
+  }
   await shot(h,'awards');await shot(b,'result');
   if(!cup){
     assert.equal(room.ranking.finalStandings.length,room.students.size);
