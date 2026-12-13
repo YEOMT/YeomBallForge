@@ -418,7 +418,14 @@ async function main(){
   check(out,'output-required');
   const planned=[];
   for(const size of [20,25,30])for(const mode of ['ranking','tournament'])for(const round of (impact?[2]:[1,2,3]))planned.push([size,mode,round]);
-  if(impact)check(!staging&&!pilot,'impact-local-only');
+  if(impact){
+    check(!staging&&!pilot,'impact-local-only');
+    // Run an individual load case after a failed or interrupted local run.
+    if(process.env.IMPACT_CASE){
+      const item=planned.find(x=>x.join('-')===process.env.IMPACT_CASE);
+      check(item,'unknown-impact-case');planned.splice(0,planned.length,item);
+    }
+  }
   if(pilot){
     check(!staging&&/^[4-9]-(ranking|tournament)-[12]$/.test(pilot),'local-pilot-only');
     const [size,mode,round]=pilot.split('-');
@@ -433,7 +440,7 @@ async function main(){
       const old=await readFile(path,'utf8').catch(e=>{if(e.code!=='ENOENT')throw e;});
       if(old){
         const previous=JSON.parse(old);
-        check(resume&&previous.status==='PASS'&&previous.source===source&&previous.kind===kind,'existing-record');
+        check(resume&&previous.status==='PASS'&&!previous.exceeded?.length&&previous.source===source&&previous.kind===kind,'existing-record');
         items.push(previous);continue;
       }
       console.log('Running',key,new Date().toISOString());
@@ -446,7 +453,10 @@ async function main(){
       await writeFile(path,JSON.stringify(a)+'\n',{flag:'wx'});
       await saveCsv(out,items);
       console.log(a.status,key,a.failure??'',a.trace??'',a.exceeded,a.matches,'matches',a.commands,'commands');
-      if(a.status!=='PASS'||a.exceeded.length){process.exitCode=1;break;}
+      if(a.status!=='PASS'||a.exceeded.length){
+        process.exitCode=1;
+        if(!impact||a.status!=='PASS')break;
+      }
     }
   }finally{endpoint.child?.disconnect();}
 }

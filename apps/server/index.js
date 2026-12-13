@@ -334,15 +334,22 @@ export function createGameServer(options = {}) {
         if (!p.socket) continue;
         if (stateDue || room.ranking?.pendingEndings.has(p.id)) {
           const hasLiveArena=sendState(room,p,now);
-          // In ranked play a full state already contains this viewer's live
-          // arena at this exact tick. Avoid compressing that snapshot twice.
-          if(hasLiveArena&&room.ranking?.signature&&room.settings.mode==='ranking')continue;
+          // A full state already contains this viewer's live duel at this
+          // tick. Avoid submitting a duplicate job to the compression pool.
+          if(hasLiveArena&&room.ranking?.signature)continue;
         }
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && (!room.paused || stateDue)) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;
           // A personal summary must never share another student's cached packet.
-          const focus = privateRumble || room.ranking ? p.role + ':' + p.id + ':' + room.focus(p) : room.focus(p);
+          const tournament=room.ranking?.tournament&&p.role==='student';
+          // Tournament students with the same arena see identical public
+          // brackets. Never share a teacher, ranked or personal summary.
+          // Drop only replaceable deltas under backpressure. Full states
+          // (including settlement) always use sendState above.
+          if(tournament&&p.socket.bufferedAmount>64*1024)continue;
+          const focus=tournament?'cup:'+room.focus(p):
+            privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
           if (!cache.has(focus)) cache.set(focus, JSON.stringify(room.battlePacket(p)));
           output(p.socket, cache.get(focus), true);
         }
