@@ -47,6 +47,7 @@ const DUEL_SIDE = 240;
 // Independent v3.6 duel choices. The comparison runner overrides these
 // constants in isolated worker modules, never via a room or client option.
 const IMPACT_SIDE = 244;
+const IMPACT_WALL = true;
 export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
 
 // Only original, hostile class power is scaled. A status such as burn has
@@ -86,7 +87,10 @@ function projectedPoint(a, b, seconds) {
 // travel and the original impact energy. No steering while travelling freely.
 function engageOnBounce(a, b, nx, ny) {
   const s = b.state;
-  if (a.mode === 'rumble' || a.balls.length !== 2 || a.tick - a.lastDuelDamage < ENGAGE_AFTER_TICKS ||
+  const soft = IMPACT_WALL && a.impact;
+  const waiting = soft ? a.tick - soft.last < 300 || a.tick - soft.adjusted < 300 :
+    a.tick - a.lastDuelDamage < ENGAGE_AFTER_TICKS;
+  if (a.mode === 'rumble' || a.balls.length !== 2 || waiting ||
       b.wallHit || b.dashUntil >= a.tick || b.teleportedAt === a.tick || b.flinchUntil >= a.tick ||
       Math.hypot(b.kx, b.ky) > 1 || b.tether || s.swing || s.aiming || s.sweeping ||
       s.bladeAim || s.punchAim || s.portalExit || b.hero && b.hero.phase !== 'idle' ||
@@ -96,11 +100,12 @@ function engageOnBounce(a, b, nx, ny) {
   const point = projectedPoint(a, target, Math.min(.30, Math.sqrt(dist2(target, b)) / 360));
   const current = Math.atan2(b.vy, b.vx);
   const delta = Math.atan2(point.y - b.y, point.x - b.x) - current;
-  const limit = (a.burning ? 12 : 10) * Math.PI / 180;
+  const limit = (soft ? 5 : a.burning ? 12 : 10) * Math.PI / 180;
   const direction = current + clamp(Math.atan2(Math.sin(delta), Math.cos(delta)), -limit, limit);
   const ux = Math.cos(direction), uy = Math.sin(direction);
   if (nx * ux > 0 || ny * uy > 0) return;
   const speed = Math.hypot(b.vx, b.vy);
+  if (soft) soft.adjusted = a.tick;
   b.vx = ux * speed;
   b.vy = uy * speed;
 }
@@ -251,7 +256,7 @@ export function createArena(builds, options = {}) {
     // Local analysis fixtures only; network room builds never forward these.
     combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
-  if (impact) a.impact = {last:0,raw:-Infinity,contacts:[]};
+  if (impact) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,contacts:[]};
   configureDomains(a);
   configureSignature(a,builds);
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
