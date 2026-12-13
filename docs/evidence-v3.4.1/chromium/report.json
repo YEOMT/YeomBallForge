@@ -1,0 +1,463 @@
+{
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "buttons": [
+    {
+      "tag": "guide",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 13,
+      "scale": 1
+    },
+    {
+      "tag": "password",
+      "width": 1024,
+      "height": 768,
+      "touch": "auto",
+      "selection": "text",
+      "allowed": true,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "room code",
+      "width": 1024,
+      "height": 768,
+      "touch": "auto",
+      "selection": "text",
+      "allowed": true,
+      "font": 45.056,
+      "scale": 1
+    },
+    {
+      "tag": "mode",
+      "width": 1024,
+      "height": 768,
+      "touch": "auto",
+      "selection": "text",
+      "allowed": true,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "upload",
+      "width": 1024,
+      "height": 768,
+      "touch": "auto",
+      "selection": "text",
+      "allowed": true,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "name",
+      "width": 360,
+      "height": 640,
+      "touch": "auto",
+      "selection": "text",
+      "allowed": true,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "teacher",
+      "width": 1024,
+      "height": 768,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16.32,
+      "scale": 1
+    },
+    {
+      "tag": "quiz",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "host advance",
+      "width": 1366,
+      "height": 1024,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16.32,
+      "scale": 1
+    },
+    {
+      "tag": "normal",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 14,
+      "scale": 1
+    },
+    {
+      "tag": "job 0",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 1",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 2",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 3",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 4",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 5",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 6",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 7",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 8",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 9",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 10",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "job 11",
+      "width": 360,
+      "height": 640,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "augment a",
+      "width": 390,
+      "height": 844,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "augment b",
+      "width": 390,
+      "height": 844,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "augment c",
+      "width": 390,
+      "height": 844,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "protect",
+      "width": 1024,
+      "height": 768,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "slot",
+      "width": 1024,
+      "height": 768,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 13,
+      "scale": 1
+    },
+    {
+      "tag": "rank",
+      "width": 390,
+      "height": 844,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 19,
+      "scale": 1
+    },
+    {
+      "tag": "spectator",
+      "width": 1440,
+      "height": 900,
+      "touch": "none",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "battle",
+      "width": 390,
+      "height": 844,
+      "touch": "none",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "after double tap",
+      "width": 390,
+      "height": 844,
+      "touch": "none",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    },
+    {
+      "tag": "history",
+      "width": 390,
+      "height": 844,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 15.04,
+      "scale": 1
+    },
+    {
+      "tag": "replay",
+      "width": 390,
+      "height": 844,
+      "touch": "none",
+      "selection": "none",
+      "allowed": false,
+      "font": 16,
+      "scale": 1
+    }
+  ],
+  "gestures": [
+    {
+      "kind": "hold",
+      "before": {
+        "scale": 1,
+        "scroll": 0
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 0,
+        "text": ""
+      }
+    },
+    {
+      "kind": "swipe",
+      "before": {
+        "scale": 1,
+        "scroll": 0
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 0,
+        "text": ""
+      }
+    },
+    {
+      "kind": "hold",
+      "before": {
+        "scale": 1,
+        "scroll": 0
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 0,
+        "text": ""
+      }
+    },
+    {
+      "kind": "drag",
+      "before": {
+        "scale": 1,
+        "scroll": 0
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 0,
+        "text": ""
+      }
+    },
+    {
+      "kind": "pinch",
+      "before": {
+        "scale": 1,
+        "scroll": 0
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 0,
+        "text": ""
+      }
+    },
+    {
+      "kind": "hold",
+      "before": {
+        "scale": 1,
+        "scroll": 0
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 0,
+        "text": ""
+      }
+    }
+  ],
+  "firstDebit": 1,
+  "duplicate": {
+    "debit": 5,
+    "frames": 2
+  },
+  "replayScroll": [
+    {
+      "place": "boundary",
+      "before": 0,
+      "after": 0,
+      "scroller": {
+        "height": 776,
+        "scrollHeight": 861,
+        "overflow": "auto",
+        "target": "SECTION"
+      },
+      "target": "CANVAS"
+    },
+    {
+      "place": "side",
+      "before": 0,
+      "after": 84,
+      "scroller": {
+        "height": 776,
+        "scrollHeight": 861,
+        "overflow": "auto",
+        "target": "SECTION"
+      },
+      "target": "SECTION"
+    },
+    {
+      "place": "above",
+      "before": 0,
+      "after": 84,
+      "scroller": {
+        "height": 776,
+        "scrollHeight": 861,
+        "overflow": "auto",
+        "target": "P"
+      },
+      "target": "P"
+    }
+  ],
+  "sent": {
+    "answer": 3,
+    "enhance": 4,
+    "chooseClass": 1,
+    "chooseAugment": 2,
+    "selectBattleSlot": 2,
+    "queue": 1,
+    "replay": 1
+  },
+  "status": "PASS"
+}

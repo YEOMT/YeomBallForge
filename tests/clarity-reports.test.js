@@ -26,7 +26,7 @@ const events=rows.map(([tick,seq,key,sourceId,targetId,abilityId,rootAttackId,da
   return {matchId,tick,seq,type,kind,sourceId,targetId,abilityId,rootAttackId,damage};
 });
 
-test('BATTLE CLARITY · shared version contract and only the seven adopted multipliers',()=>{
+test('BATTLE CLARITY · shared version contract and adopted skill multipliers',()=>{
   const r=read('../spec/rules.json');
   assert.deepEqual(SKILL_MULTIPLIERS,r.initialSkillMultipliers);
   for(const key of ['economyVersion','abilityRevision','rulesetId'])assert.equal(SIGNATURE_META[key],r[key]);

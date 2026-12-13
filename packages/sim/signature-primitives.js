@@ -96,7 +96,7 @@ export function makeContext(a,self,enemy,m){
       // A prior sweep keeps the same shape in play longer. A returning
       // shot gets one extra bank only when that shot can already bounce.
       const extension=chain?.sustain?Math.min(12,Math.ceil(life*.25)):0;
-      const until=Math.min(from+clamp(Math.trunc(life)+extension,1,LIMITS.durationTicks),zone?.until??Infinity);
+      const until=spec.onClose&&from===zone?.until?from+1:Math.min(from+clamp(Math.trunc(life)+extension,1,LIMITS.durationTicks),zone?.until??Infinity);
       if(from>=until)return null;
       const priority=ctx.pick.level===20?3:zone?2:1;
       let field=!!(spec.field??(!vx&&!vy&&!spec.orbit&&life>24));
@@ -114,6 +114,7 @@ export function makeContext(a,self,enemy,m){
         pull:clamp(spec.pull??0,-25,25),interval:Math.max(8,spec.interval??Infinity),
         knockback:clamp((spec.knockback??0)*(chain?.push?1.18:1),-240,300),slow:clamp(spec.slow??0,0,90),
         damage:clamp(damage,0,priority===3?74:28),next:from};
+      if(spec.onClose)sig.closingStrike=o;
       a.sig.objects.push(o);ctx.effects++;
       ctx.audit('spawns');if(field)ctx.audit('activeFields');
       ctx.note('signature-spawn',kind,{objectId:o.id,x:round(px),y:round(py),r:o.r,from,expires:until,domainId:o.domainId});
@@ -228,7 +229,7 @@ export function interceptWard(a,m,shot,x,y,qx,qy){
 export function advanceSignatures(a,m){
   const slots=new Map();
   a.sig.objects=a.sig.objects.filter(o=>{
-    const b=o.owner,t=b.sig.enemy,zone=o.domainId&&b.sig.zone;
+    const b=o.owner,t=b.sig.enemy,zone=o.domainId&&(b.sig.zone??o.finalZone);
     if(!b.alive||!t.alive||a.tick>=o.expires||o.retired||o.cancelled||(o.domainId&&!zone))return false;
     // Legacy summons have first claim on per-owner quotas.
     const slot=b.tie*2+Number(o.field);

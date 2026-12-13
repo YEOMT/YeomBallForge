@@ -10,7 +10,7 @@ export const esc = value => String(value ?? "").replace(/[&<>"']/g, x => ({ "&":
 const disabled = value => value ? " disabled" : "";
 export const button = (action, label, style = "", off = false, value = "") =>
   '<button type="button" class="sf-button ' + style + '" data-action="' + action + '" data-value="' + esc(value) + '"' + disabled(off) + '>' + label + '</button>';
-const small = (title, value) => '<div class="sf-stat"><span>' + title + '</span><strong>' + esc(value) + '</strong></div>';
+const small = (title, value) => '<div class="sf-stat bf-touch-target"><span>' + title + '</span><strong>' + esc(value) + '</strong></div>';
 const numbered = n => String(n).padStart(2, "0");
 export const who = (room, id) => room.players.find(p => p.id === id)?.name || "참가자";
 export const title = (over, heading, description = "") =>
@@ -64,8 +64,8 @@ export function lobby(s) {
     (room.bank?.filename||'교사 문제은행')+' · '+Number(room.bank?.count||0)+'문항';
   if (!s.teacher) return title("", me.waiting ? "다음 판을 기다리고 있어요" : "참가 완료") +
     '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 문제가 나와요</p>'+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
-  return '<div class="sf-grid sf-host-lobby"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code">' +
-    esc(String(room.code).slice(0,3)) + ' ' + esc(String(room.code).slice(3)) + '</strong><p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
+  return '<div class="sf-grid sf-host-lobby"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code bf-copyable">' +
+    esc(String(room.code).slice(0,3)) + '<span>' + esc(String(room.code).slice(3)) + '</span>' + '</strong><p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
     button("copy","참가 링크 복사","",false,url.toString()) + '</div><img alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
     '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3>' +
     '<div class="sf-schedule"><span>문제 <b>60초</b></span><span>강화 <b>60초</b></span><span>'+

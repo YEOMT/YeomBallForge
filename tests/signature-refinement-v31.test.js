@@ -13,13 +13,13 @@ const make=(level=19)=>createArena(['mace','crystal'].map((c,i)=>({
   ...signaturePreset(c,level,i?'bca':'a',i?'a':'b'),id:i?'r':'l',name:i?'R':'L'
 })),{id:'trace',seed:31030,outcomePolicy:'ranking'});
 
-test('v3.4.0 handshake isolates old clients and preserves signature choice IDs',()=>{
+test('v3.4.1 handshake isolates old clients and preserves signature choice IDs',()=>{
   assert.equal(SIGNATURE_HANDSHAKE.economyVersion,'signature-economy-v3.4.0');
   assert.equal(SIGNATURE_HANDSHAKE.abilityRevision,5);
-  for(const field of ['combatVersion','contentVersion','buildVersion'])assert.equal(SIGNATURE_HANDSHAKE[field],'3.4.0');
+  for(const field of ['combatVersion','contentVersion','buildVersion'])assert.equal(SIGNATURE_HANDSHAKE[field],'3.4.1');
   assert.equal(checkCompatibility(SIGNATURE_HANDSHAKE,{}),'signature-v3');
   for(const override of [{economyVersion:'signature-economy-v3.3'},{abilityRevision:1},{abilityRevision:2},{abilityRevision:3},{abilityRevision:4},{economyVersion:'signature-economy-v3.3.1'},{economyVersion:'signature-economy-v3.2'},{economyVersion:'signature-economy-v3'},
-    ...['3.0.0','3.1.0','3.2.0','3.3.0','3.3.1'].flatMap(version=>[{combatVersion:version},{contentVersion:version},{buildVersion:version}])])
+    ...['3.0.0','3.1.0','3.2.0','3.3.0','3.3.1','3.4.0'].flatMap(version=>[{combatVersion:version},{contentVersion:version},{buildVersion:version}])])
     assert.throws(()=>checkCompatibility({...SIGNATURE_HANDSHAKE,...override},{}),e=>e.code==='VERSION_MISMATCH');
   for(const p of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const row=contractFor(p.id);

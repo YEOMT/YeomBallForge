@@ -7,10 +7,64 @@ import {SIGNATURE_CLASSES as classes} from './packages/content/signature-v3.js';
 import {closeLab} from './replay-lab.js';
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
+
+// Delegate only native menus/drag on play controls. Leave pointer/click,
+// form controls, links, selectable help and scrolling to the browser.
+const labDialog=document.createElement('dialog');
+labDialog.className='bf-lab';
+document.body.append(labDialog);
+// An ACK can unlock the same button before the matching state patch
+// arrives. Treat only repeated touch commits as one tap. Never consume a
+// new choice, a keyboard/AT click or a scroll gesture.
+const commits=new Set(['enhance','protectedEnhance','riskPay','sigConfirm','selectBattleSlot',
+  'selectSlot','createBall','start','advance','cheer','growthBattleSlot','growthSlot']);
+for(const root of [home,dialog,mount,labDialog]){
+  let pointer,last;
+  root.addEventListener('pointerdown',e=>{pointer=e.pointerType;},{capture:true,passive:true});
+  root.addEventListener('click',e=>{
+    const touch=(e.pointerType||pointer)==='touch';
+    pointer=null;
+    const button=e.target.closest?.('button[data-action]');
+    if(!touch||!e.detail||!button||button.disabled||!commits.has(button.dataset.action))return;
+    const key=button.dataset.action+'/'+(button.dataset.value??'');
+    const now=performance.now();
+    // A confirmation can be replaced by a paid action at the same point.
+    if(last&&now-last.at<330&&(last.key===key||Math.hypot(last.x-e.clientX,last.y-e.clientY)<22)){
+      last.at=now;
+      e.preventDefault();e.stopImmediatePropagation();
+      return;
+    }
+    last={key,at:now,x:e.clientX,y:e.clientY};
+  },true);
+  for(const type of ['contextmenu','dragstart','selectstart'])root.addEventListener(type,event=>{
+    const el=event.target;
+    if(!el.closest||el.closest('a,input,textarea,select,[contenteditable],.bf-copyable'))return;
+    if(el.closest('button,summary,[role=tab],.bf-touch-target,.bf-game-canvas,.ball-portrait,.entry-badge,.sig-wallet,[data-result-id]'))
+      event.preventDefault();
+  });
+}
+
+// Some mobile keyboards shrink only the visual viewport. Never reposition
+// during an accessibility pinch or keep the offset for the next dialog.
+function fitEntry(){
+  const v=window.visualViewport;
+  const keyboard=dialog.open&&dialog.querySelector('.entry-form')&&v?.scale===1&&innerHeight-v.height>100;
+  dialog.toggleAttribute('data-keyboard',!!keyboard);
+  if(keyboard){
+    dialog.style.setProperty('--entry-top',(v.offsetTop+6)+'px');
+    dialog.style.setProperty('--entry-height',Math.max(0,v.height-12)+'px');
+  }else{
+    dialog.style.removeProperty('--entry-top');
+    dialog.style.removeProperty('--entry-height');
+  }
+}
+window.visualViewport?.addEventListener('resize',fitEntry);
+window.visualViewport?.addEventListener('scroll',fitEntry);
+dialog.addEventListener('close',fitEntry);
 const queryCode = new URLSearchParams(location.search).get('code') || '';
 const previewOnly = window.BALLFORGE_CONFIG?.requiresBackend && !window.BALLFORGE_CONFIG?.wsUrl;
 let practiceCleanup, practiceEpoch = 0;
-const labDialog=document.createElement('dialog');document.body.append(labDialog);
+
 function preferences() {
   try {return JSON.parse(localStorage.getItem('ballforge-prefs')) || {};} catch { return {}; }
 }
@@ -43,7 +97,7 @@ function entry(mode) {
     document.querySelector('#try-practice').onclick=practice;return;
   }
   overlay(student?'학생으로 참가':'교사 방 만들기','<form class="entry-form">'+(student?
-    '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room">수업 '+htmlEsc(queryCode)+' <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label>':
+    '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room"><span class="bf-copyable">수업 '+htmlEsc(queryCode)+'</span> <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label>':
     '<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p>방을 만든 뒤 학생에게 QR 또는 6자리 방 코드를 공유하세요.</p>')+
     '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'참가하기':'새 방 만들기')+'</button></form>');
   const form=body.querySelector('form');

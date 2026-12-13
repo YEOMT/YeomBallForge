@@ -164,8 +164,10 @@ export class ArenaView{
     this.fx=[];this.hits=new Map();this.recoils=new Map();this.motionTrails=new Map();
     this.impactPulse=null;this.bounds=canvas.getBoundingClientRect();
     this.observer=new ResizeObserver(entries=>{this.bounds=entries[0].contentRect;});this.observer.observe(canvas);
+    canvas.classList?.add('bf-game-canvas');
     canvas.tabIndex=0;canvas.title='공을 누르거나 방향키로 선택하여 이름과 체력을 확인하세요.';
     this.pick=e=>{
+      if(e.isPrimary===false||e.button>0)return;
       const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
       const nearest=(this.targets||[]).map(p=>({...p,distance:Math.hypot(x-p.x,y-p.y)})).sort((a,b)=>a.distance-b.distance)[0];
       if(nearest && nearest.distance<Math.max(20,nearest.r+10))this.selected=nearest.id;
