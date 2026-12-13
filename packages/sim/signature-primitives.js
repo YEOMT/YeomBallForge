@@ -108,8 +108,8 @@ export function makeContext(a,self,enemy,m){
       const o={id:'s'+(++a.sig.serial),kind,signature:true,abilityId:ctx.pick.id,owner:self,ownerId:self.id,root,
         domainId:zone?.id,field,priority,part,x:px,y:py,x2,y2,r:clamp(r,1,150),vx,vy,born:a.tick,from,expires:until,
         angle:spec.angle??(self.sig.base&&x2!=null?Math.atan2(y2-py,x2-px):Math.atan2(vy,vx)),spin:spec.spin??.08,orbit:spec.orbit,follow:spec.follow,mirror:spec.mirror,
-        barrier:!!spec.barrier,
-        wave:spec.wave,bounces:clamp((spec.bounces??0)+(chain?.returning&&spec.bounces>0?1:0),0,10),
+        barrier:!!spec.barrier,bank:!!spec.bank,reflected:!!spec.reflected,creatorId:spec.creatorId,damageCopy:!!spec.damageCopy,
+        wave:spec.wave,burstWindow:spec.burstWindow,bounces:clamp((spec.bounces??0)+(chain?.returning&&spec.bounces>0?1:0),0,10),
         pierce:!!spec.pierce,homing:clamp(spec.homing??0,0,1),
         pull:clamp(spec.pull??0,-25,25),interval:Math.max(8,spec.interval??Infinity),
         knockback:clamp((spec.knockback??0)*(chain?.push?1.18:1),-240,300),slow:clamp(spec.slow??0,0,90),
@@ -183,6 +183,48 @@ export function absorbSignature(a,h,damage,m){
 export function reserveLegacy(a,owner,field){
   if(a.sig.objects.length)reserve(a,owner,field,Infinity);
 }
+// Keep the original force. Choose the nearer wall along the two
+// 4:3 radial/tangent exit vectors, without changing speed or damage.
+export function bankAngle(point,angle,w,h){
+  const offset=Math.atan2(3,4);
+  const reach=a=>{
+    const x=Math.cos(a),y=Math.sin(a);
+    return Math.min((x<0?-point.x:w-point.x)/x,(y<0?-point.y:h-point.y)/y);
+  };
+  return reach(angle+offset)<=reach(angle-offset)?angle+offset:angle-offset;
+}
+function crack(a,m,o,p,nx,ny){
+  const b=o.owner;
+  o.retired=true;o.expires=a.tick;
+  o.contactTick=a.tick;o.contactX=p.x;o.contactY=p.y;
+  m.emit(a,'signature-cue','gap-crack',b,null,o.x+nx*o.r,o.y+ny*o.r,{
+    abilityId:o.abilityId,rootAttackId:o.root.id,objectId:o.id,phase:'resolve',
+    domainId:o.domainId,procDepth:1,nx,ny
+  });
+}
+
+// Only a real, approaching damaging projectile can spend this charge.
+// Cancel that object instead of reflecting or synthesizing a second attack.
+export function interceptWard(a,m,shot,x,y,qx,qy){
+  const b=shot.owner.sig?.enemy;
+  if(b?.classId!=='muhahan'||shot.cancelled||shot.hit?.has(b.id)||
+    !(shot.damage>0||shot.power>0))return false;
+  for(const ward of a.sig.objects){
+    if(!ward.barrier||ward.owner!==b||ward.retired||ward.cancelled||
+      ward.from>a.tick||ward.expires<=a.tick)continue;
+    const pos=ward.follow?b:ward;
+    const dx=x-pos.x,dy=y-pos.y,r=dist(dx,dy);
+    if(!r||dx*(qx-x)+dy*(qy-y)>=0||dist(qx-pos.x,qy-pos.y)>ward.r+shot.r)continue;
+    if(ward.domainId&&!inside(b.sig.zone,{x:qx,y:qy}))continue;
+    if(ward.follow){ward.x=b.x;ward.y=b.y;}
+    shot.cancelled=true;
+    crack(a,m,ward,{x:qx,y:qy},dx/r,dy/r);
+    a.sig.monitor?.(b.id,ward.abilityId,'contacts',1,a.tick);
+    return true;
+  }
+  return false;
+}
+
 export function advanceSignatures(a,m){
   const slots=new Map();
   a.sig.objects=a.sig.objects.filter(o=>{
@@ -219,11 +261,12 @@ export function advanceSignatures(a,m){
         o.x=clamp(o.x,0,a.width);o.y=clamp(o.y,0,a.height);
       }
     }
+    if((o.vx||o.vy)&&(!zone||inside(zone,o))&&interceptWard(a,m,o,x,y,o.x,o.y))return false;
     if(zone&&!inside(zone,t))return true;
     if((o.barrier?dist(t.x-o.x,t.y-o.y):pointDistance(o,t,x,y))>o.r+t.r)return true;
     // A gap ward clips only the incoming component of the defender's
-    // motion. Leaving the ward, skimming across it and shooting through it
-    // remain possible. No clipping before the warning ends or outside a half.
+    // motion. Leaving or skimming costs no charge. No clipping before
+    // the warning ends or outside the active half.
     if(o.barrier){
       const radius=dist(t.x-o.x,t.y-o.y);
       if(!radius)return true;
@@ -235,9 +278,18 @@ export function advanceSignatures(a,m){
       const factor=1.12*closing/(motor+kick);
       t.vx+=nx*factor*motor;t.vy+=ny*factor*motor;
       t.kx+=nx*factor*kick;t.ky+=ny*factor*kick;
+      crack(a,m,o,t,nx,ny);
       a.sig.monitor?.(b.id,o.abilityId,'control',closing,a.tick);
     }
-    if(o.pull){
+    let radial=Math.atan2(t.y-o.y,t.x-o.x);
+    if(o.kind==='blue-fold'){
+      const dx=o.x2-o.x,dy=o.y2-o.y;
+      const u=clamp(((t.x-o.x)*dx+(t.y-o.y)*dy)/(dx*dx+dy*dy||1),0,1);
+      const rx=t.x-o.x-u*dx,ry=t.y-o.y-u*dy;
+      radial=Math.atan2(ry,rx);
+      const force=Math.min(o.pull,dist(rx,ry)*2);
+      t.kx-=Math.cos(radial)*force;t.ky-=Math.sin(radial)*force;
+    }else if(o.pull){
       const angle=Math.atan2(o.y-t.y,o.x-t.x);
       t.kx+=Math.cos(angle)*o.pull;t.ky+=Math.sin(angle)*o.pull;
     }
@@ -245,18 +297,24 @@ export function advanceSignatures(a,m){
     o.contactTick=a.tick;o.contactX=t.x;o.contactY=t.y;
     a.sig.monitor?.(b.id,o.abilityId,'contacts',1,a.tick);
     o.next=a.tick+o.interval;
+    if(o.burstWindow){
+      if(o.root.nextImpact>a.tick)return true;
+      o.root.nextImpact=a.tick+o.burstWindow;
+    }
     // Apply the attack curve exactly once. The queue enforces this budget
     // again after matchup and burning, including siblings in the same tick.
     const scale=b.sig.damageScale;
     const limit=(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)*scale;
     const amount=Math.min(o.damage*scale,limit-o.root.used);
     if(amount<=0)return true;
-    const angle=o.vx||o.vy||(b.sig.base&&o.x2!=null)?o.angle:Math.atan2(t.y-o.y,t.x-o.x);
+    const angle=o.bank?bankAngle(t,radial,a.width,a.height):o.kind==='blue-fold'?radial:
+      o.vx||o.vy||(b.sig.base&&o.x2!=null)?o.angle:radial;
     const factor=o.knockback<0?-1:1;
     // Damage goes through the same authoritative queue, elemental multipliers,
     // burning, simultaneous KO and decision ledger as the rest of the arena.
     m.hit(a,b,t,'signature-'+o.kind,amount/b.atk,o,{attackId:o.root.id,abilityId:o.abilityId,
       signatureRoot:o.root,signatureDomain:o.domainId,signatureLimit:limit,
+      reflected:o.reflected,creatorId:o.creatorId,damageCopy:o.damageCopy,
       nx:factor*Math.cos(angle),ny:factor*Math.sin(angle),push:Math.abs(o.knockback),slowTicks:o.slow,
       derived:true,procDepth:1,reasonTags:['signature',o.kind]});
     if(!o.pierce&&o.interval===Infinity&&!o.pull)o.expires=Math.min(o.expires,a.tick+1);
@@ -264,7 +322,7 @@ export function advanceSignatures(a,m){
   });
 }
 export function signatureObjects(a){
-  return a.sig.objects.map(o=>({
+  return a.sig.objects.filter(o=>!o.retired).map(o=>({
     signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
     part:o.part,x:round(o.x),y:round(o.y),r:round(o.r),x2:o.x2,y2:o.y2,angle:round(o.angle),wave:o.wave,
     ...(o.owner.sig.base||o.from>a.tick&&(o.vx||o.vy)?{vx:round(o.vx),vy:round(o.vy)}:{}),

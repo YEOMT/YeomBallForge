@@ -123,7 +123,7 @@ try{
   await act(a,'queue');await act(b,'queue');
   await until(()=>student.currentMatch,20000);
   const match=r.active.get(student.currentMatch);
-  assert.deepEqual([match.arena.width,match.arena.height,...match.arena.balls.map(x=>x.r)],[232,232,17,17]);
+  assert.deepEqual([match.arena.width,match.arena.height,...match.arena.balls.map(x=>x.r)],[240,240,17,17]);
   for(const p of [a,host,b])await p.locator('.rank-canvas:visible').waitFor();
   await tab(b,'quiz');
   await b.locator('.sf-quiz').waitFor();

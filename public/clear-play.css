@@ -50,7 +50,6 @@
 .sf-dialog:has([data-mobile-standings]) .sf-button{min-height:44px}
 .sf-dialog [data-mobile-standings] .rank-board>li{min-height:46px}
 @media(min-width:1201px){
-  .ranking-app .rank-open{display:none}
   .ranking-app .rank-standings{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto}
   .ranking-app .rank-main .sig-forge{max-width:940px;margin:auto}
 }
@@ -107,8 +106,21 @@
 .sig-pay:disabled small{color:#b2bfcc}
 .sig-attempt .sig-pay small{padding:0}
 .sig-short{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;font-size:14px;color:#ffcd99;word-break:keep-all}
+.guide-prices summary{padding:12px 0;cursor:pointer;color:#d5ff7a;min-height:44px}
+.guide-prices table{width:100%;text-align:center;font-size:14px;line-height:1.9;font-variant-numeric:tabular-nums}
+.guide-prices tbody tr:nth-child(odd){background:#ffffff0b}
+.ct-personal [data-action="reviewHidden"]{width:100%;min-height:48px;margin-top:12px}
+.sig-short small{color:#c5ee90}
+.entry-badge{display:inline-block;background:#d5ff7a;color:#192d0d;border-radius:5px;font-size:12px;padding:2px 6px;white-space:nowrap}
+.sig-risk{margin-top:10px;padding:10px 8px;border-radius:12px;border:1px solid #d18b69;background:#432830;color:#ffd1ad;text-align:center}
+.sig-risk .sig-attempt{grid-template-columns:2fr 3fr;gap:8px;margin-top:10px}
+.sig-risk .sig-attempt .sf-button{min-height:56px;padding:8px 4px;font-size:15px;white-space:normal}
+.sig-risk .sf-button[data-action="riskPay"]{color:#361314;background:#ffb382;border:0}
+.ranking-app .rank-entry>.sf-actions:has(>button:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.ranking-app .rank-entry>.sf-actions:has(>button:nth-child(3)) button{padding-inline:4px}
 .sig-short button{flex:none;min-height:44px}
 .sig-preview-line{font-size:14px;text-align:center;min-height:2.7em;margin:8px 0 0;line-height:1.35;color:#c6deec;word-break:keep-all}
+.ranking-app .rank-main .sig-forge .sig-classes,.practice-app .sig-forge .sig-pane .sig-classes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sig-forge .sig-classes .sig-card{min-height:88px;justify-content:center;padding:6px 3px}
 .sig-forge .sig-pane[data-decision] .sig-actions{position:static;margin:6px auto 0;padding:0;background:none}
 .sig-forge .sig-pane[data-decision] .sig-actions button{min-height:48px}
@@ -175,7 +187,18 @@
  .ranking-app .rank-entry .rank-battle-selection{margin:0}
  .ranking-app.cp-fighting .rank-canvas{max-height:calc(100dvh - 72px)}
  .ranking-app.cp-deciding .sig-pane[data-decision],.ranking-app.cp-deciding:has(.rank-tabs[hidden]) .sig-pane[data-decision=class]{max-height:calc(100dvh - 104px)}
- .ranking-app .rank-main .sig-forge .sig-classes{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ranking-app.cp-deciding .sig-pane[data-decision=class],.practice-app .sig-pane[data-decision=class]{
+   display:grid;grid-template-columns:2fr minmax(156px,1fr);grid-template-rows:auto 1fr auto;align-items:center;gap:6px 12px
+ }
+ .sig-pane[data-decision=class] .sig-classes{grid-area:1/1/4/2;align-self:stretch;gap:4px}
+ .sig-pane[data-decision=class] .sig-heading,.sig-pane[data-decision=class] .sig-actions{grid-column:2}
+ .sig-pane[data-decision=class] .sig-heading{flex-wrap:wrap}
+ .ranking-app .sig-forge .sig-classes .sig-card{
+   min-height:48px;display:flex;flex-direction:row;align-items:center;gap:4px;padding:3px 1px
+ }
+ .ranking-app .sig-forge .sig-classes .sig-card .sig-icon{width:34px;height:34px;flex:none}
+ .ranking-app .sig-forge .sig-classes .sig-card strong{font-size:14px}
+ .ranking-app .sig-forge .sig-classes .sig-card[aria-pressed=true]::after{top:1px;right:3px;width:14px;height:14px;font-size:10px;line-height:14px}
  .ranking-app .sig-preview-line{min-height:1.4em}
 }
 

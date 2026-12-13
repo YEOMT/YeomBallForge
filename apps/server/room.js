@@ -1,3 +1,4 @@
+import {resultLedger} from '../../packages/sim/replay.js';
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
 import { tierOf, ECONOMY_VERSION, ECONOMY_RULES } from '../../packages/content/economy.js';
@@ -46,6 +47,7 @@ export class Room {
     this.rulesetId=rulesetId;
     this.versions=signatureBuild(this)?SIGNATURE_META:{};
     this.completedDuels=new Set();
+    this.duelLedgers=new Map();this.duelReports=new Map();
     this.code = code;
     this.runId = randomUUID();
     this.runGeneration = 1;
@@ -158,8 +160,20 @@ export class Room {
     while (this.accumulator >= 1000 && !this.competition.done) {
       stepCompetition(this.competition);
       if(signatureBuild(this))for(const a of this.competition.active){
-        if(!a.done||a.balls.length!==2||!a.results?.length||this.completedDuels.has(a.id))continue;
+        if(a.balls.length!==2||this.completedDuels.has(a.id))continue;
+        let ledger=this.duelLedgers.get(a.id);
+        if(!ledger){
+          ledger=resultLedger(a.balls.map(b=>this.competition.byId.get(b.id)));
+          this.duelLedgers.set(a.id,ledger);
+        }
+        ledger.consume(a.tickEvents);
+        if(!a.done||!a.results?.length)continue;
+        this.duelLedgers.delete(a.id);
         this.completedDuels.add(a.id);
+        const report={matchId:a.id,status:'complete',reason:a.reason,reasonCode:a.outcome.reason,
+          winnerId:a.outcome.winnerId,tieRule:a.outcome.tieRule,durationTicks:a.tick,clarity:ledger.finish(a.tick),
+          players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};
+        this.duelReports.set(a.id,report);
         for(const b of a.balls)this.ranking.awardChangePass(this.students.get(b.id));
       }
       this.cacheBroadcast();
@@ -178,7 +192,7 @@ export class Room {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
     this.runGeneration++;
-    this.completedDuels.clear();
+    this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
     this.ranking = null;
     this.lastBroadcast = null;
@@ -194,7 +208,7 @@ export class Room {
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);
@@ -409,6 +423,9 @@ export class Room {
       frame.arenas=[this.lastBroadcast];frame.selectedResult={matchId:this.lastBroadcast.id,reason:this.lastBroadcast.reason,results:this.lastBroadcast.results};
     }
     if(p.role==='teacher'){
+      if(this.ranking?.tournament&&this.phase==='RESULTS'){
+        frame.selectedResult=this.duelReports.get(p.focus)??[...this.duelReports.values()].at(-1);
+      }
       // Recommendations have a 750 ms cache. Don't offer stale match buttons.
       frame.featured=this.featured.update(c.active,this.lastTickAt)
         .filter(row=>c.active.some(a=>a.id===row.matchId&&!a.done));
@@ -421,6 +438,10 @@ export class Room {
     const order=this.stateOrder();
     if(this.ranking) {
       const current=this.ranking.state(p),isTeacher=p.role==='teacher';
+      if(this.ranking.tournament&&!isTeacher&&this.phase==='RESULTS'){
+        current.me.recentMatches=[...this.duelReports.values()].filter(m=>m.players.some(x=>x.id===p.id)).slice(-3).reverse()
+          .map(m=>({...m,result:m.winnerId===p.id?'win':'loss',opponent:m.players.find(x=>x.id!==p.id)}));
+      }
       return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
         serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
         choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,

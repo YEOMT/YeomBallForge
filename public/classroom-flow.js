@@ -6,6 +6,16 @@ export function rankChangeText(summary) {
   return `이번 경기 순위 ${before}위 → ${after}위 · ${change===0?'유지':Math.abs(change)+'계단 '+(change>0?'상승':'하락')}`;
 }
 
+// A queue lock and release both increment revision. Compare the visible build
+// with the settled entry instead. Dormant choices and storage locks don't play.
+export function sameEntry(match,current){
+  const prev=match?.entryIdentity,b=match?.summary;
+  if(!prev||!b||!current||prev.slotId!==current.slotId||prev.instanceId!==current.instanceId||
+     prev.generation!==current.generation||b.classId!==current.classId||b.level!==current.level)return false;
+  if(b.level>=15&&b.awakeningPick!==current.awakeningPick)return false;
+  return Object.entries(b.augmentPicks||{}).every(([lv,pick])=>current.augmentPicks?.[lv]===pick);
+}
+
 export function forgeChoiceAllowed(room, build, serverNow = Date.now()) {
   if (!room || !build || room.paused || build.locked || build.storageLocked) return false;
   if (room.phase === 'ACTIVE') return room.ranking?.remainingMs !== 0;

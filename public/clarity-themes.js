@@ -1,0 +1,35 @@
+// The palette is shared by cast badges, damage ink and HP receipts.
+export const themes=Object.freeze(Object.fromEntries([
+  ['basic','#A0B1CA','#354359','round','정자'],
+  ['crimson','#FF6A32','#651D12','rush','위로 튀는 불씨'],
+  ['frost','#73E2FF','#133D6E','edge','얇은 서리 모서리'],
+  ['bolt','#FFE23C','#533414','rush','짧은 사선 섬광'],
+  ['mace','#FFA354','#502915','heavy','구리색 압인'],
+  ['seed','#91E756','#144A2C','round','새싹 끝점'],
+  ['blade','#C7B3FF','#3D285E','rush','은빛 초승달'],
+  ['portal','#F585FF','#54135F','edge','얇은 쌍괄호'],
+  ['summoner','#B5A2FF','#2D214F','round','그림자 받침'],
+  ['crystal','#54F1D9','#0F4854','edge','결정 윗면'],
+  ['beam','#58BAFF','#0C326B','rush','수평 빛살'],
+  ['cue_master','#36DC9B','#123B31','round','큐볼 점'],
+  ['scrap_mech','#FFAF6A','#213147','heavy','강철 골격'],
+  ['prism','#FF9CCB','#552554','edge','양쪽 분광선'],
+  ['gravity','#FFC866','#30204F','heavy','자흑색 궤도'],
+  ['hourglass','#EFD390','#574021','edge','모래 눈금'],
+  ['gomu_pirate','#FF766D','#551729','round','가로 탄성'],
+  ['muhahan','#48E7FF','#102D62','edge','얇은 경계선'],
+].map(([id,color,outline,face,motif])=>[id,Object.freeze({id,color,outline,face,motif})])));
+export const themeFor=id=>Object.hasOwn(themes,id)?themes[id]:themes.basic;
+export const readoutTiming=Object.freeze({"castMs":660,"domainMs":880,"transcendMs":960,"castGapMs":550,"burstMaxTickDelta":9,"receiptMs":850,"flightMs":560,"largeFlightMs":740,"infoMaxPerFighter":1,"damageMaxPerTarget":2});
+export const digits=n=>n>0&&n<.05?'<0.1':(Math.round((n+Number.EPSILON)*10)/10).toFixed(1);
+export function addDamage(a,b){
+  return Number.isSafeInteger(a*10)&&Number.isSafeInteger(b*10)?(a*10+b*10)/10:a+b;
+}
+export function numberFont(face,size){
+  switch(face){
+    case 'heavy':return '900 '+size+'px "Arial Black","Segoe UI",sans-serif';
+    case 'rush':return 'italic 800 '+size+'px "Barlow Condensed",Impact,sans-serif';
+    case 'edge':return 'bold '+size+'px Consolas,"Courier New",monospace';
+    default:return '400 '+size+'px "Lilita One","Arial Black",sans-serif';
+  }
+}

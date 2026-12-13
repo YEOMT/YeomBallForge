@@ -18,14 +18,14 @@ function place(b, x, y, vx=0, vy=0) {
 
 test('2.6 live duels give both awakened owners equal square halves', () => {
   const a = duel('beam', 'frost', 20);
-  assert.deepEqual([a.width, a.height, ...a.balls.map(b=>b.r)], [232,232,17,17]);
+  assert.deepEqual([a.width, a.height, ...a.balls.map(b=>b.r)], [240,240,17,17]);
   a.tick = 100;
   for (const [i,b] of a.balls.entries()) {
     Object.assign(b.domainState, {status:'warning', warningAt:82, side:i?'right':'left'});
   }
   domainTick(a, {emit:()=>{}, nearby:()=>[]});
-  assert.equal(domainOwnerAt(a.domain, {x:115.99, y:100}), 'p0');
-  assert.equal(domainOwnerAt(a.domain, {x:116, y:100}), 'p1');
+  assert.equal(domainOwnerAt(a.domain, {x:a.width/2-.01, y:100}), 'p0');
+  assert.equal(domainOwnerAt(a.domain, {x:a.width/2, y:100}), 'p1');
 });
 
 test('2.6 idle assistance is bounded and preserves bounce speed, never redirects a skill or knockback', () => {

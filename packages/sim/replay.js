@@ -1,5 +1,55 @@
-import {attackName} from './attack-names.js';
+import {attackName,attackKey,castIdentity,resolveCast} from './attack-names.js';
 export {attackName};
+
+// Track executed roots separately from hit events. Tournament duels have no
+// stored replays, so retain totals and only the last four seconds of entries.
+export function resultLedger(builds){
+  const moves=new Map(),recent=[],seen=new Set(),casts=new Set();
+  const trim=tick=>{while(recent.length&&recent[0].tick<tick-240)recent.shift();};
+  function consume(events){
+    for(const e of events){
+      const id=idOf(e);
+      if(id!=null&&seen.has(id))continue;
+      if(id!=null)seen.add(id);
+      const hit=e.type==='hit'&&e.damage>0,block=e.type==='block'&&e.blocked>0;
+      const cast=resolveCast(e,builds);
+      if(cast||hit){
+        const key=JSON.stringify([e.sourceId,attackKey(e,builds)]);
+        let move=moves.get(key);
+        if(!move){
+          move={sourceId:e.sourceId,name:attackName(e,builds),hits:0,casts:0,damage:0};
+          moves.set(key,move);
+        }
+        if(cast){
+          const root=castIdentity(e,builds);
+          if(!casts.has(root)){casts.add(root);move.casts++;}
+        }
+        if(hit){move.hits++;move.damage+=e.damage;}
+      }
+      if(!hit&&!block)continue;
+      // A block is emitted by the defender, in the opposite direction to a hit.
+      recent.push({tick:e.tick,sourceId:block?e.targetId:e.sourceId,targetId:block?e.sourceId:e.targetId,
+        name:block?({absorb:'흡수',evade:'회피'}[e.kind]||'방어'):attackName(e,builds),
+        ...(block?{blocked:rounded(e.blocked)}:{damage:rounded(e.damage)})});
+      trim(e.tick);
+    }
+  }
+  function finish(tick){
+    trim(tick);
+    const top=builds.flatMap(({id})=>[...moves.values()].filter(m=>m.sourceId===id&&m.hits)
+      .sort((a,b)=>b.damage-a.damage).slice(0,3).map(m=>({...m,damage:rounded(m.damage)})));
+    return {top,recent:recent.slice()};
+  }
+  return {consume,finish};
+}
+
+export function claritySummary(events,builds,tick){
+  const ledger=resultLedger(builds);
+  ledger.consume(events);
+  return ledger.finish(tick);
+}
+export const moveText=m=>m.name+' · '+(m.casts?'시전 '+m.casts+'회 · ':'')+m.hits+'타 · 피해 '+m.damage;
+
 
 const rounded=v=>Math.round(v*10)/10;
 const sum=(events,key)=>rounded(events.reduce((total,e)=>total+(Number(e[key])||0),0));
@@ -59,7 +109,8 @@ export function matchMoment(match,playerId){
   const name=match?.participants?.find(p=>p.id===match.winnerId)?.name||winner?.name||'승자';
   const me=players.find(p=>p.id===playerId)??match?.summary;
   const move=(me?.highlights??[]).find(x=>x.damage>0&&x.kind!=='largest-hit'&&(!x.sourceId||x.sourceId===playerId));
-  const attack=move?eventSummary(move):'';
+  const best=match?.clarity?.top.find(m=>m.sourceId===playerId);
+  const attack=best?moveText(best):move?eventSummary(move):'';
   const rule=tieRules[match?.tieRule];
   const method=match?.reasonCode==='ko'?'KO':match?.reasonCode==='decision_time'?'시간 판정':
     match?.reasonCode==='decision_double_ko'?'동시 타격 판정':'경기 종료';

@@ -12,9 +12,30 @@ export function toggleAuto(){
 // Only time spent looking at the same correct answer counts. A pause
 // or background tab must never silently advance the question behind it.
 export class QuizAdvance{
-  constructor(){
+  constructor(root){
+    this.root=root;
+    this.down=e=>{
+      this.press={key:e.target.closest('[data-question-key]')?.dataset.questionKey,id:e.pointerId};
+    };
+    this.guard=e=>{
+      if(!e.detail||!e.target.closest('.sf-answer'))return; // keyboard and assistive activation
+      const key=e.target.closest('[data-question-key]')?.dataset.questionKey;
+      const oldPress=this.press?.key&&this.press.id===e.pointerId&&this.press.key!==key;
+      const r=this.lastNext;
+      const late=r&&performance.now()<r.until&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+      if(oldPress||late){e.preventDefault();e.stopImmediatePropagation();}
+    };
+    root?.addEventListener('pointerdown',this.down,true);
+    root?.addEventListener('click',this.guard,true);
     this.resume=()=>this.schedule();
     document.addEventListener('visibilitychange',this.resume);
+  }
+  // Remember the retiring control's footprint before the quiz is patched.
+  // A delayed tap there must not choose an answer beneath it. Other answers
+  // are immediately available, even when a short screen causes reflow.
+  beforeAdvance(){
+    const r=this.root?.querySelector('.clear-quiz .sf-feedback button')?.getBoundingClientRect();
+    this.lastNext=r&&{left:r.left,top:r.top,right:r.right,bottom:r.bottom,until:performance.now()+350};
   }
   clear(){clearTimeout(this.timer);this.timer=null;this.key=null;this.callback=null;this.started=null;}
   sync(id,enabled,callback){
@@ -35,7 +56,11 @@ export class QuizAdvance{
       if(auto)done?.();
     },Math.max(0,this.left));
   }
-  destroy(){this.clear();document.removeEventListener('visibilitychange',this.resume);}
+  destroy(){
+    this.clear();document.removeEventListener('visibilitychange',this.resume);
+    this.root?.removeEventListener('pointerdown',this.down,true);
+    this.root?.removeEventListener('click',this.guard,true);
+  }
 }
 
 export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock}){

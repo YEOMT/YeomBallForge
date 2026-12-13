@@ -147,12 +147,14 @@ test('KO cuts use bounded jagged edges and material-specific paths, preserving t
 });
 
 test('four natural KO materials shatter once per render and a real time decision never breaks a body',()=>{
+  // Natural 240px duels. For each 232px seed advance to the first matching
+  // material and finish type; keep the four KO and decision assertions intact.
   for(const [seed,left,right,loserId,chip] of [
-    [270001,'seed','blade','seed','petal'],
+    [270003,'seed','blade','seed','petal'],
     [270004,'crimson','frost','crimson','ember'],
-    [270005,'summoner','crystal','crystal','glass'],
-    [270013,'gravity','mace','mace','copper'],
-    [270031,'seed','blade','blade',null],
+    [270006,'summoner','crystal','crystal','glass'],
+    [270014,'gravity','mace','mace','copper'],
+    [270041,'seed','blade','blade',null],
   ]){
     const arena=createArena([left,right].map(build),{id:'sample-27',mode:'duel',outcomePolicy:'ranking',seed});
     while(!arena.done)stepArena(arena);

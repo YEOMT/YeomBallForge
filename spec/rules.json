@@ -1,0 +1,358 @@
+{
+  "product": "DS BALL FORGE",
+  "version": "3.4.0",
+  "baseCommit": "0f65db43af98e7b0d7fac5c03a94eedf876f2168",
+  "rulesetId": "signature-v3",
+  "abilityRevision": 5,
+  "economyVersion": "signature-economy-v3.4.0",
+  "proposed": true,
+  "levelUnit": "displayTarget",
+  "levels": [
+    {
+      "to": 2,
+      "normal": 1,
+      "protectedTotal": null,
+      "chancePct": 90
+    },
+    {
+      "to": 3,
+      "normal": 1,
+      "protectedTotal": null,
+      "chancePct": 87
+    },
+    {
+      "to": 4,
+      "normal": 1,
+      "protectedTotal": 2,
+      "chancePct": 84
+    },
+    {
+      "to": 5,
+      "normal": 1,
+      "protectedTotal": 2,
+      "chancePct": 81
+    },
+    {
+      "to": 6,
+      "normal": 1,
+      "protectedTotal": 2,
+      "chancePct": 78
+    },
+    {
+      "to": 7,
+      "normal": 2,
+      "protectedTotal": 4,
+      "chancePct": 75
+    },
+    {
+      "to": 8,
+      "normal": 2,
+      "protectedTotal": 4,
+      "chancePct": 72
+    },
+    {
+      "to": 9,
+      "normal": 2,
+      "protectedTotal": 4,
+      "chancePct": 69
+    },
+    {
+      "to": 10,
+      "normal": 2,
+      "protectedTotal": 4,
+      "chancePct": 60
+    },
+    {
+      "to": 11,
+      "normal": 2,
+      "protectedTotal": 4,
+      "chancePct": 55
+    },
+    {
+      "to": 12,
+      "normal": 2,
+      "protectedTotal": 5,
+      "chancePct": 50
+    },
+    {
+      "to": 13,
+      "normal": 2,
+      "protectedTotal": 5,
+      "chancePct": 45
+    },
+    {
+      "to": 14,
+      "normal": 2,
+      "protectedTotal": 5,
+      "chancePct": 40
+    },
+    {
+      "to": 15,
+      "normal": 2,
+      "protectedTotal": 5,
+      "chancePct": 35
+    },
+    {
+      "to": 16,
+      "normal": 2,
+      "protectedTotal": 5,
+      "chancePct": 30
+    },
+    {
+      "to": 17,
+      "normal": 2,
+      "protectedTotal": 6,
+      "chancePct": 20
+    },
+    {
+      "to": 18,
+      "normal": 2,
+      "protectedTotal": 6,
+      "chancePct": 15
+    },
+    {
+      "to": 19,
+      "normal": 2,
+      "protectedTotal": 7,
+      "chancePct": 10
+    },
+    {
+      "to": 20,
+      "normal": 3,
+      "protectedTotal": 8,
+      "chancePct": 5
+    }
+  ],
+  "failure": {
+    "sourceUnit": "display",
+    "holdThrough": 2,
+    "dropOneThrough": 8,
+    "dropTwoThrough": 10,
+    "returnTo": 2,
+    "safeguardFloor": 9,
+    "sharedAcrossSlots": true
+  },
+  "hidden": {
+    "threshold": 0.03,
+    "fromDisplayLevel": 5,
+    "offerMs": 30000,
+    "uniform": [
+      "prism",
+      "gravity",
+      "hourglass",
+      "gomu_pirate",
+      "muhahan"
+    ],
+    "allowRepeatPaidSuccess": true
+  },
+  "room": {
+    "tickets": 10,
+    "reward": 2,
+    "slotCount": 2,
+    "quizSec": 60,
+    "firstForgeSec": 60,
+    "augments": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      20
+    ],
+    "awakening": 16,
+    "transcend": 20
+  },
+  "arena": {
+    "width": 240,
+    "height": 240,
+    "baseRadius": 17,
+    "tickRate": 60
+  },
+  "initialSkillMultipliers": {
+    "summoner": 0.78,
+    "beam": 0.85,
+    "crystal": 1.4,
+    "mace": 1.32,
+    "crimson": 1.32,
+    "portal": 1.46,
+    "scrap_mech": 1.18
+  },
+  "defaultMultiplier": 1,
+  "display": {
+    "castMs": 660,
+    "domainMs": 880,
+    "transcendMs": 960,
+    "castGapMs": 550,
+    "burstMaxTickDelta": 9,
+    "receiptMs": 850,
+    "flightMs": 560,
+    "largeFlightMs": 740,
+    "infoMaxPerFighter": 1,
+    "damageMaxPerTarget": 2
+  },
+  "themes": [
+    {
+      "id": "basic",
+      "name": "기본 공",
+      "color": "#A0B1CA",
+      "outline": "#354359",
+      "face": "round",
+      "motif": "정자",
+      "example": "몸체 충돌"
+    },
+    {
+      "id": "crimson",
+      "name": "불꽃볼",
+      "color": "#FF6A32",
+      "outline": "#651D12",
+      "face": "rush",
+      "motif": "위로 튀는 불씨",
+      "example": "연쇄 폭발"
+    },
+    {
+      "id": "frost",
+      "name": "얼음볼",
+      "color": "#73E2FF",
+      "outline": "#133D6E",
+      "face": "edge",
+      "motif": "얇은 서리 모서리",
+      "example": "서리 파쇄"
+    },
+    {
+      "id": "bolt",
+      "name": "번개볼",
+      "color": "#FFE23C",
+      "outline": "#533414",
+      "face": "rush",
+      "motif": "짧은 사선 섬광",
+      "example": "과충전 방전"
+    },
+    {
+      "id": "mace",
+      "name": "철퇴볼",
+      "color": "#FFA354",
+      "outline": "#502915",
+      "face": "heavy",
+      "motif": "구리색 압인",
+      "example": "쌍철퇴 소용돌이"
+    },
+    {
+      "id": "seed",
+      "name": "씨앗볼",
+      "color": "#91E756",
+      "outline": "#144A2C",
+      "face": "round",
+      "motif": "새싹 끝점",
+      "example": "가시 발아"
+    },
+    {
+      "id": "blade",
+      "name": "달빛볼",
+      "color": "#C7B3FF",
+      "outline": "#3D285E",
+      "face": "rush",
+      "motif": "은빛 초승달",
+      "example": "쌍월 귀환"
+    },
+    {
+      "id": "portal",
+      "name": "차원볼",
+      "color": "#F585FF",
+      "outline": "#54135F",
+      "face": "edge",
+      "motif": "얇은 쌍괄호",
+      "example": "폐문 폭발"
+    },
+    {
+      "id": "summoner",
+      "name": "소환볼",
+      "color": "#B5A2FF",
+      "outline": "#2D214F",
+      "face": "round",
+      "motif": "그림자 받침",
+      "example": "교차 협공"
+    },
+    {
+      "id": "crystal",
+      "name": "수정볼",
+      "color": "#54F1D9",
+      "outline": "#0F4854",
+      "face": "edge",
+      "motif": "결정 윗면",
+      "example": "거울상"
+    },
+    {
+      "id": "beam",
+      "name": "파동볼",
+      "color": "#58BAFF",
+      "outline": "#0C326B",
+      "face": "rush",
+      "motif": "수평 빛살",
+      "example": "집중 포격"
+    },
+    {
+      "id": "cue_master",
+      "name": "당구볼",
+      "color": "#36DC9B",
+      "outline": "#123B31",
+      "face": "round",
+      "motif": "큐볼 점",
+      "example": "더블 히트"
+    },
+    {
+      "id": "scrap_mech",
+      "name": "로봇볼",
+      "color": "#FFAF6A",
+      "outline": "#213147",
+      "face": "heavy",
+      "motif": "강철 골격",
+      "example": "로켓 주먹"
+    },
+    {
+      "id": "prism",
+      "name": "프리즘볼",
+      "color": "#FF9CCB",
+      "outline": "#552554",
+      "face": "edge",
+      "motif": "양쪽 분광선",
+      "example": "세 색 섬광"
+    },
+    {
+      "id": "gravity",
+      "name": "중력볼",
+      "color": "#FFC866",
+      "outline": "#30204F",
+      "face": "heavy",
+      "motif": "자흑색 궤도",
+      "example": "중력 붕괴"
+    },
+    {
+      "id": "hourglass",
+      "name": "모래시계볼",
+      "color": "#EFD390",
+      "outline": "#574021",
+      "face": "edge",
+      "motif": "모래 눈금",
+      "example": "시간 협공"
+    },
+    {
+      "id": "gomu_pirate",
+      "name": "고무해적볼",
+      "color": "#FF766D",
+      "outline": "#551729",
+      "face": "round",
+      "motif": "가로 탄성",
+      "example": "교차 난타"
+    },
+    {
+      "id": "muhahan",
+      "name": "무하한볼",
+      "color": "#48E7FF",
+      "outline": "#102D62",
+      "face": "edge",
+      "motif": "얇은 경계선",
+      "example": "이중 수렴"
+    }
+  ]
+}

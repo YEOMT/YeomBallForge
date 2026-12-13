@@ -56,8 +56,8 @@ export const SIGNATURE_PROFILES = Object.freeze({
     '사거리 진입 시 직선 주먹', '주먹이 뻗기 전에 옆으로 피하면 반동 연타가 끊긴다.',
     {speed:180, mass:.97, bodyPower:.8, range:130, cooldown:93, color:'#e35739'}, true),
   muhahan: ball('muhahan', '무하한볼', 'neutral', '◌',
-    '진로에 매듭을 만들어 끌어당기고 접근 장막과 척력으로 간격을 벌린다.',
-    '공간 접기와 장막을 번갈아 전개', '장막을 따라 옆으로 움직이거나 멀리서 쏘면 막을 수 없다.',
+    '예고한 선으로 끌어당기고 접근이나 투사체를 한 번 막는다.',
+    '공간 접기와 장막을 번갈아 전개', '장막이 깨지거나 사라진 뒤 접근하면 된다.',
     {speed:163, mass:1.04, bodyPower:.81, cooldown:64, color:'#675ad8'}, true),
 });
 

@@ -27,14 +27,15 @@ function setup(id,direction='a',split=false){
 test('split domains clip old beams at half-open centre and reject contact on the opposite side',()=>{
   const {a,b,e,m,hits,tick,objects}=setup('beam','a',true);
   const left=b.sig.zone.left===0;
-  tick(24,{kind:'skill',attack:'beam',x:1,y:116,endX:231,endY:116});
+  const mid=a.width/2;
+  tick(24,{kind:'skill',attack:'beam',x:1,y:a.height/2,endX:a.width-1,endY:a.height/2});
   const ray=objects()[0];
   assert.equal(ray.kind,'beam-trace');
-  assert.equal(left?ray.x2:ray.x,116);
-  e.x=left?117:115;e.y=116;
+  assert.equal(left?ray.x2:ray.x,mid);
+  e.x=left?mid+1:mid-1;e.y=a.height/2;
   a.tick=ray.from;advanceSignatures(a,m);
   assert.equal(hits.length,0);
-  e.x=left?115:117;
+  e.x=left?mid-1:mid+1;
   a.tick++;advanceSignatures(a,m);
   assert.deepEqual(hits,['signature-beam-trace']);
 });
@@ -87,9 +88,9 @@ test('cue charges only on distinct, observed cushion contacts',()=>{
   assert.equal(b.sig.field.energy,undefined);
   o.bounces++;tick(16);o.bounces++;tick(31);
   assert.equal(b.sig.field.energy,1);
-  o.x=222;o.bounces++;tick(60);
+  o.x=a.width-o.r;o.bounces++;tick(60);
   assert.equal(b.sig.field.energy,2);
-  assert.deepEqual(emitted.filter(v=>v.type==='signature-cue').map(v=>[v.count,v.x]),[[1,0],[2,232]]);
+  assert.deepEqual(emitted.filter(v=>v.type==='signature-cue').map(v=>[v.count,v.x]),[[1,0],[2,a.width]]);
 });
 
 test('robot hangar cannot give armour before the returning piece touches its owner',()=>{

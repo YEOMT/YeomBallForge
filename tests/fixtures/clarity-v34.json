@@ -1,0 +1,185 @@
+{
+  "version": "3.3.1",
+  "note": "시전·적중 단위 테스트용 발췌. 전체 전투나 실제 프레임 직렬화 형식이 아님. 새 물리 엔진으로 이 수치를 재생성하지 말 것.",
+  "seed": 11223,
+  "matchId": "sample",
+  "roster": [
+    {
+      "id": "l",
+      "job": "gravity",
+      "display": 18,
+      "picks": "aaaaaa",
+      "area": "a"
+    },
+    {
+      "id": "r",
+      "job": "muhahan",
+      "display": 18,
+      "picks": "aaaaaa",
+      "area": "a"
+    }
+  ],
+  "fields": [
+    "tick",
+    "seq",
+    "event",
+    "source",
+    "target",
+    "skillKey",
+    "group",
+    "damage",
+    "expectedName"
+  ],
+  "events": [
+    [
+      438,
+      188,
+      "field/gravity",
+      "l",
+      null,
+      null,
+      "o4",
+      null,
+      "중력 붕괴"
+    ],
+    [
+      465,
+      205,
+      "hit/signature-corequake",
+      "l",
+      "r",
+      "v3:gravity:9:a",
+      "other1",
+      10.6,
+      "중심 충격"
+    ],
+    [
+      466,
+      206,
+      "signature-spawn",
+      "r",
+      null,
+      "v3:muhahan:15:a",
+      "G",
+      null,
+      null
+    ],
+    [
+      466,
+      207,
+      "signature-spawn",
+      "r",
+      null,
+      "v3:muhahan:15:a",
+      "G",
+      null,
+      null
+    ],
+    [
+      466,
+      208,
+      "signature-spawn",
+      "r",
+      null,
+      "v3:muhahan:15:a",
+      "G",
+      null,
+      null
+    ],
+    [
+      466,
+      209,
+      "signature/augment",
+      "r",
+      null,
+      "v3:muhahan:15:a",
+      "G",
+      null,
+      "이중 수렴"
+    ],
+    [
+      466,
+      210,
+      "hit/signature-fold",
+      "r",
+      "l",
+      "v3:muhahan:3:a",
+      "other2",
+      4.5,
+      "청색 매듭"
+    ],
+    [
+      471,
+      212,
+      "hit/signature-fold",
+      "r",
+      "l",
+      "v3:muhahan:15:a",
+      "G",
+      4.5,
+      "이중 수렴"
+    ],
+    [
+      474,
+      213,
+      "hit/signature-fold",
+      "r",
+      "l",
+      "v3:muhahan:15:a",
+      "G",
+      4.5,
+      "이중 수렴"
+    ],
+    [
+      480,
+      217,
+      "hit/collapse",
+      "l",
+      "r",
+      null,
+      "o4",
+      36.8,
+      "중력 붕괴"
+    ],
+    [
+      482,
+      220,
+      "hit/signature-crease",
+      "r",
+      "l",
+      "v3:muhahan:15:a",
+      "G",
+      7.6,
+      "이중 수렴"
+    ]
+  ],
+  "expected": {
+    "G": {
+      "casts": 1,
+      "windows": [
+        [
+          471,
+          474,
+          9,
+          2
+        ],
+        [
+          482,
+          482,
+          7.6,
+          1
+        ]
+      ],
+      "total": 16.6,
+      "hits": 3
+    },
+    "seq217": {
+      "name": "중력 붕괴",
+      "amount": 36.8,
+      "owner": "l"
+    },
+    "seq210": {
+      "notIn": "G"
+    }
+  }
+}

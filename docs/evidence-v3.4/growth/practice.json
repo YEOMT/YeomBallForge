@@ -1,0 +1,45 @@
+{
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "buttons": [
+    {
+      "tag": "practice-slot2",
+      "width": 360,
+      "height": 740,
+      "top": 475,
+      "bottom": 612,
+      "min": 137,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "practice-slot1",
+      "width": 360,
+      "height": 740,
+      "top": 475,
+      "bottom": 612,
+      "min": 137,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    }
+  ],
+  "sends": [],
+  "practice": {
+    "wallet": "강화권 10장",
+    "growSlot": 1,
+    "entry": "슬롯 2 · Lv.1 기본 공"
+  },
+  "status": "PASS"
+}

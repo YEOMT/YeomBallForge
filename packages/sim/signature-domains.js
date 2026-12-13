@@ -324,6 +324,7 @@ export function runDomain(ctx,pick,s,events){
             18,'reflector',{homing:.052,delay:6});
           if(reflected){
             incoming.cancelled=true;reflected.reflected=true;f.reflected=true;
+            reflected.creatorId=incoming.creatorId??incoming.owner.id;
             for(const m of f.mirrors)if(m)m.retired=true;
             ctx.shield(10,85);
             cue('castle-mirror','link',incoming,1,reflected.id);
@@ -375,7 +376,7 @@ export function runDomain(ctx,pick,s,events){
         const sides=[e.x-left,right-e.x,e.y,z.bottom-e.y];
         const side=sides.indexOf(Math.min(...sides));
         if(side<2)p.x=side?right:left;else p.y=side===2?0:z.bottom;
-        blob('reverse-well',p,41,7,{life:15,delay:8,pull:-19,knockback:178});
+        blob('reverse-well',p,41,7,{life:15,delay:8,pull:-19,bank:true,knockback:178});
       }
       break;
     case 'hourglass':

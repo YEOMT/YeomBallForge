@@ -2,6 +2,12 @@
 // the point of aim. Every damaging shape has a real, non-damaging preview.
 const TAU=Math.PI*2;
 const point=(x,y)=>({x,y});
+// Closely overlapping projectiles in a single cast share one impact
+// window. Separate casts and the other fighter never share a lock.
+const burstWindows=Object.freeze({
+  ambush:8,'rift-salvo':8,'cluster-fall':8,airborne:12,assemble:6,eject:8,
+  eclipse:8,'clock-echo':7,rewind:7
+});
 const radial=(p,angle,r)=>point(p.x+Math.cos(angle)*r,p.y+Math.sin(angle)*r);
 const towards=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x);
 export const ULTIMATE_RULES=Object.freeze({first:42,windup:28,interval:220,waves:6,spacing:10,damageScale:.84,minLead:6});
@@ -23,15 +29,14 @@ export function runFinisher(ctx,pick,s,events){
   if(age<0||age%spacing!==0||age>=waves*spacing)return;
   ctx.select(pick,cast.root);
   const n=age/spacing,P=cast.pos,S=cast.initial,C=point(w/2,h/2),theta=cast.heading;
-  if(n===0){
-    s.releasedAt=t;
-    ctx.note('signature','transcend',{...P});
-  }
   const clip=p=>point(Math.max(0,Math.min(w,p.x)),Math.max(0,Math.min(h,p.y)));
   const edge=(i,p=P)=>[point(1,p.y),point(w-1,p.y),point(p.x,1),point(p.x,h-1)][i%4];
-  const around=(i,count,r=94)=>clip(radial(P,TAU*i/count,r));
+  const around=(i,count,r=94,origin=P)=>clip(radial(origin,TAU*i/count,r));
+  // Reacquire a point at the start of each new volley. Once its warning
+  // appears the line, contact destination and projectile velocity are fixed.
+  const lead=seconds=>clip(point(e.x+e.vx*seconds,e.y+e.vy*seconds));
   const burst=(kind,p,r,d,opts={})=>ctx.spawn({kind,x:p.x,y:p.y,r,damage:d*ULTIMATE_RULES.damageScale,life:12,knockback:95,
-    ...opts,wave:n,delay:Math.max(minLead,opts.delay??8)});
+    ...opts,wave:n,burstWindow:burstWindows[kind],delay:Math.max(minLead,opts.delay??8)});
   const line=(kind,p,q,r,d,opts)=>burst(kind,p,r,d,{x2:q.x,y2:q.y,...opts});
   const shot=(kind,p,q,d,part,opts={})=>{
     const a=towards(p,q);
@@ -87,7 +92,8 @@ export function runFinisher(ctx,pick,s,events){
         }
         if(n===4)line('fold-cut',point(P.x,0),point(P.x,h),28,40,{part:'pull',slow:22});
       }else if(B){
-        const center=clip(radial(S,theta,n*44));
+        if(n===2)cast.tide=towards(S,e);
+        const center=clip(radial(S,cast.tide??theta,n*44));
         burst('violet-tide',center,32+n*6,17,{part:'push',knockback:154,pull:-12,life:9});
       }else{
         if(!n)burst('infinite-gap',S,77,17,{part:'barrier',barrier:true,pierce:true,life:50,interval:20,knockback:32});
@@ -108,10 +114,12 @@ export function runFinisher(ctx,pick,s,events){
       }
       break;
     case 'seed':
-      if(A&&n<3)for(const i of [n,n+3])
-        converge('root-cage',around(i,6),P,14,'hook',22-4*n,{r:17,slow:47});
+      if(A&&n<3){
+        const center=lead(.2);
+        for(const i of [n,n+3])converge('root-cage',around(i,6,94,center),center,14,'hook',22-4*n,{r:17,slow:47});
+      }
       if(B)for(const i of [n,n+6])
-        burst('spiral-bloom',around(i,12,14+n*16),40,11,{part:'bloom',life:12,delay:7});
+        burst('spiral-bloom',around(i,12,14+n*16,n?e:P),40,11,{part:'bloom',life:12,delay:7});
       if(!A&&!B){
         if(!n)cast.fruit=burst('fruit',P,88,48,{part:'basket',delay:15,life:20,pull:5});
         if(n===3&&cast.fruit){
@@ -127,9 +135,11 @@ export function runFinisher(ctx,pick,s,events){
         if(n===4)shot('gold-cue',route[4],e,53,'cue_ball',{r:19,bounces:4,homing:.18});
       }else if(B&&n<5){
         // Five timed rows of three. Respect the shared projectile limit.
+        if(n===2)cast.cue=towards(S,e);
+        const heading=cast.cue??theta;
         for(let j=0;j<3;j++){
-          const p=clip(radial(S,theta+(3*n+j-7)*.11,26+n*18));
-          shot('break',p,radial(p,theta+(3*n+j-7)*.15,110),12,'cue_ball',{r:12,bounces:1,life:12,delay:6,homing:0});
+          const p=clip(radial(S,heading+(3*n+j-7)*.11,26+n*18));
+          shot('break',p,radial(p,heading+(3*n+j-7)*.15,110),12,'cue_ball',{r:12,bounces:1,life:12,delay:6,homing:0});
         }
       }else if(!A&&!B&&!n)shot('final-cue',S,P,72,'cue_ball',{r:24,homing:0,pierce:true,bounces:3,life:100,knockback:268});
       break;
@@ -175,7 +185,9 @@ export function runFinisher(ctx,pick,s,events){
         lance('white-flash',p,e,36,70,{life:18,delay:7,knockback:214});dash(b,e);
       }
       if(B&&n<5){
-        const pin=edge(n),to=n===4?P:edge(n+1);
+        if(n===2)cast.pin=point(e.x,e.y);
+        const target=cast.pin??P;
+        const pin=edge(n,target),to=n===4?target:edge(n+1,target);
         line('conduction',pin,to,13,19,{delay:7,life:13,knockback:53});
       }
       if(!A&&!B){
@@ -184,8 +196,11 @@ export function runFinisher(ctx,pick,s,events){
       }
       break;
     case 'blade':
-      if(A)for(let k=0;k<2;k++)converge('twelve-moons',around(n+k*6,12,74),P,10,'crescent',11,{r:14});
-      if(B&&!n)shot('full-moon',edge(0),edge(1),26,'crescent',{r:42,bounces:2,interval:17,pierce:true,life:94,homing:0});
+      if(A){
+        const center=n?lead(.12):P;
+        for(let k=0;k<2;k++)converge('twelve-moons',around(n+k*6,12,74,center),center,10,'crescent',11,{r:14});
+      }
+      if(B&&!n)shot('full-moon',edge(0,e),edge(1,e),26,'crescent',{r:42,bounces:2,interval:17,pierce:true,life:94,homing:0});
       if(!A&&!B){
         if(!n)lance('draw',S,P,14,20);
         if(n===3)for(const p of cast.history.slice(-5))lance('shadow-cut',p,e,8,13,{delay:8,life:13});
@@ -213,8 +228,10 @@ export function runFinisher(ctx,pick,s,events){
         const most=cast.history.reduce((v,q)=>Math.hypot(q.vx,q.vy)>Math.hypot(v.vx,v.vy)?q:v,S);
         shot('legion-dash',p,point(p.x+most.vx,p.y+most.vy),23,'wisp',{homing:.12,r:18});
       }
-      if(B&&n<2)for(let i=0;i<3;i++)
-        converge('swarm',around(i*2+n,6),P,15,'wisp',18,{delay:17-10*n,r:19});
+      if(B&&n<2){
+        const center=cast.swarm??=lead(.3);
+        for(let i=0;i<3;i++)converge('swarm',around(i*2+n,6,94,center),center,15,'wisp',18,{delay:17-10*n,r:19});
+      }
       if(!A&&!B){
         if(!n)for(let i=0;i<3;i++)converge('fuse-shadow',around(i,3),C,6,'wisp',22);
         if(n===3)shot('giant',C,e,60,'wisp',{homing:.16,r:39,knockback:230});
@@ -255,28 +272,40 @@ export function runFinisher(ctx,pick,s,events){
       if(A){
         if(!n)burst('singularity',C,143,6,{life:34,pull:24});
         if(n===4)burst('implosion',C,98,60,{knockback:-182});
-      }else if(B&&!n)burst('supernova',b,147,57,{pull:-21,knockback:295,life:24,interval:21});
+      }else if(B&&!n)burst('supernova',b,147,57,{pull:-21,bank:true,knockback:295,life:24});
       else if(!A&&!B)shot('cluster-fall',around(n,6,116-n*8),around(n+2,6,36),15,'satellite',{r:15,bounces:2,homing:.105});
       break;
     case 'hourglass':
       if(A&&!n){
         const last=cast.wounds.length?cast.wounds:[S];
-        for(const p of last)line('return-time',clip(p),e,16,Math.min(65,62/last.length+(p.damage??0)*.2),{life:18,delay:9});
+        for(const p of last)line('return-time',clip(p),e,16,Math.min(65,62/last.length+(p.damage??0)*.2),{life:18,delay:9,damageCopy:p.damage>0});
       }
-      if(B)for(const i of [n,n+6])
-        burst('clock-echo',around(i,12,43),34,11,{part:'gear',delay:6,life:12});
-      if(!A&&!B)for(const i of [n,n+6])line('rewind',around(i,12,135),P,12,10,{delay:7,life:12,slow:18});
+      if(!A){
+        // Rewind keeps two fixed imprints rather than chasing the victim.
+        if(n===3)cast.imprint=point(e.x,e.y);
+        const mark=cast.imprint??P;
+        for(const i of [n,n+6]){
+          if(B)burst('clock-echo',around(i,12,43,mark),34,11,{part:'gear',delay:6,life:12});
+          else line('rewind',around(i,12,135,mark),mark,12,10,{delay:7,life:12,slow:18});
+        }
+      }
       break;
     case 'crimson':
       if(A){
         if(!n)burst('solar-core',P,115,7,{pull:18,life:29});
         if(n===3)burst('sunburst',P,102,68,{knockback:242,delay:8});
       }else if(B){
-        if(n<3)line('eclipse',edge(n*2),edge(n*2+1),28,26,{life:26,interval:17});
+        if(n<3)line('eclipse',edge(n*2),edge(n*2+1),28,26,{life:26});
         if(n===4)line('corona',point(0,e.y),point(w,e.y),18,19);
       }else if(n%2===0){
         lance('phoenix-flight',b,e,25,29,{life:16,knockback:153});dash(b,e);
       }
       break;
+  }
+  // A warning can outlive a cancelled cast. Wait for the first committed
+  // action (including guard/movement) and never repeat it on a later wave.
+  if(!cast.released&&ctx.effects>0){
+    cast.released=true;s.releasedAt=t;
+    ctx.note('signature','transcend',{...P});
   }
 }

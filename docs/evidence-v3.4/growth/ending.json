@@ -1,0 +1,66 @@
+{
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "buttons": [
+    {
+      "tag": "rank-watch",
+      "width": 1280,
+      "height": 720,
+      "top": 212,
+      "bottom": 256,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "rank-watch",
+      "width": 1920,
+      "height": 1080,
+      "top": 282,
+      "bottom": 326,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    }
+  ],
+  "sends": [],
+  "broadcast": [
+    {
+      "width": 1280,
+      "height": 720,
+      "classes": [
+        "gravity",
+        "muhahan"
+      ],
+      "tick": 207
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "classes": [
+        "mace",
+        "blade"
+      ],
+      "tick": 277
+    }
+  ],
+  "decision": {
+    "seed": 1,
+    "title": "시간 판정 패배",
+    "scene": "상대 공 · 경기 전 시드 순서 우위",
+    "rule": "seeded_order"
+  },
+  "status": "PASS"
+}

@@ -1,5 +1,5 @@
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
-import {signatureObjects,absorbSignature,reserveLegacy} from './signature-primitives.js';
+import {signatureObjects,absorbSignature,reserveLegacy,interceptWard} from './signature-primitives.js';
 import {SIGNATURE_META,SIGNATURE_RULESET} from '../content/signature-v3.js';
 import {signatureStats} from '../content/signature-stats.js';
 import {attackTags} from '../content/interactions.js';
@@ -43,7 +43,22 @@ const BODY_RESTITUTION = .985;
 const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
-const DUEL_SIDE = 232;
+const DUEL_SIDE = 240;
+export const SKILL_MULTIPLIERS=Object.freeze({summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
+
+// Only original, hostile class power is scaled. A status such as burn has
+// its own power. A wall impact shares an attack ID but is common physics.
+// The legacy "reflected" flag also prevents a guard loop on a crystal
+// counter against melee. That counter creates its own direct shard.
+function reflectedPower(h){
+  return !!(h.reflected || h.projectile?.reflected&&!h.projectile.independentShard);
+}
+export function signatureSkillMultiplier(a,h){
+  if(!a.sig||!h.source||h.source===h.target||h.kind==='body'||h.kind==='wallslam'||
+    h.damageCopy||reflectedPower(h))return 1;
+  const job=h.source.classId;
+  return Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
+}
 const ENGAGE_AFTER_TICKS = 150;
 
 // Predict only at the start of a windup or an eligible wall rebound. A later
@@ -182,8 +197,11 @@ export function createArena(builds, options = {}) {
   // Pre-authored signature scenarios place actors and borders in the old
   // coordinate space. Network builds never forward combatTuning.
   const classic = options.combatTuning?.classicLayout === true;
-  const width = rumble ? Math.max(304, columns * 89) : classic ? 290 : DUEL_SIDE;
-  const height = rumble ? Math.max(226, rows * 85) : classic ? 218 : DUEL_SIDE;
+  // Offline archive regression fixture only. Network rooms do not pass tuning,
+  // and signature builds always play on the current court.
+  const side=options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
+  const width = rumble ? Math.max(304, columns * 89) : classic ? 290 : side;
+  const height = rumble ? Math.max(226, rows * 85) : classic ? 218 : side;
   const random = randomStream(seed);
   const positions = shuffled(Array.from({ length: rows * columns }, (_, i) => i), random);
   const balls = builds.map((build, i) => {
@@ -241,6 +259,15 @@ function emit(a, type, kind, owner, target, x, y, extra = {}) {
     sourceId:owner?.id??null,targetId:target?.id??null,source:owner?.id??null,target:target?.id??null,
     x:round(x),y:round(y),damage:0,blocked:0,impulse:0,element:owner?.element??'neutral',reasonTags:[],procDepth:0,...extra };
   a.events.push(event);
+  // Link the release and its contacts without changing the simulation's
+  // attack budgets. Projectile/field emissions already carry their own root.
+  if(a.abilityRevision>=5&&owner){
+    if(type==='skill'&&['beam','icewave','portal','dash'].includes(kind)){
+      event.rootAttackId=a.id+':'+owner.id+':'+a.tick+':'+(kind==='portal'?'portalstrike':kind);
+      if(kind==='dash')owner.state.dashCast=event.rootAttackId;
+    }
+    if(type==='hit'&&kind==='dash'&&owner.state.dashCast)event.rootAttackId=owner.state.dashCast;
+  }
   if(a.tickEvents.length<AUTHORITATIVE_EVENTS_PER_TICK)a.tickEvents.push(event);else a.eventOverflow=true;
   if (a.events.length > rules.eventBuffer) a.events.shift();
   if(a.sig)signatureSignal(a,event,owner,target);
@@ -304,7 +331,9 @@ function spawn(a, owner, kind, props, field = false) {
   if(a.sig)reserveLegacy(a,owner,field);
   const tags=attackTags(kind);
   const object={ tags,creatorId:owner.id,damageOwnerId:owner.id,id: 'o' + (++a.serial), owner, kind, field, x: owner.x, y: owner.y, born: a.tick, ...props };a.objects.push(object);
-  emit(a,field?'field':'shot',kind,owner,null,object.x,object.y,{objectId:object.id,rootAttackId:object.rootAttackId??object.id,r:object.r,angle:Math.atan2(object.vy??0,object.vx??1),expires:object.expires,summon:!!object.summon,evolutionId:object.evolutionId,awakeningId:object.awakeningId,reasonTags:[object.summon||kind==='familiar'||kind==='decoy'?'summon':field?'field':'projectile']});
+  emit(a,field?'field':'shot',kind,owner,null,object.x,object.y,{objectId:object.id,
+    ...(a.sig&&reflectedPower({projectile:object})?{reflected:true,creatorId:object.creatorId}:{}),
+    rootAttackId:object.rootAttackId??object.id,r:object.r,angle:Math.atan2(object.vy??0,object.vx??1),expires:object.expires,summon:!!object.summon,evolutionId:object.evolutionId,awakeningId:object.awakeningId,reasonTags:[object.summon||kind==='familiar'||kind==='decoy'?'summon':field?'field':'projectile']});
 }
 
 function shoot(a, b, kind, angle, spec = b.cl) {
@@ -769,7 +798,8 @@ function advanceObjects(a, live) {
       }
     }
     const x = o.x + o.vx / rules.hz, y = o.y + o.vy / rules.hz;
-    if(heroProjectilePart(a,o,x,y,mechanics)){expired.add(o);continue;}
+    if((a.sig&&interceptWard(a,mechanics,o,o.x,o.y,x,y))||
+       heroProjectilePart(a,o,x,y,mechanics)){expired.add(o);continue;}
     for (const target of live) {
       if (target === b || target.hero?.phase==='burrow' || o.hit.has(target.id) || !swept(o.x, o.y, x, y, target, o.r + target.r)) continue;
       o.hit.add(target.id);
@@ -829,7 +859,7 @@ function defend(a, h, damage) {
       a.objects = a.objects.filter(o => o !== shot);
       const angle = Math.atan2(-shot.vy, -shot.vx);
       shoot(a, b, 'shard', angle, { ...cl, power: shot.power, shotSpeed: Math.hypot(shot.vx, shot.vy),rootAttackId:h.attackId,projectile:{creatorId:shot.creatorId??shot.owner.id,damageOwnerId:b.id,budgetIds:shot.budgetIds??[],awakeningId:shot.awakeningId,lineageDepth:1,reflected:1} });
-    } else if(!shot)shoot(a, b, 'shard', Math.atan2(-h.ny, -h.nx),{...cl,rootAttackId:h.attackId});
+    } else if(!shot)shoot(a, b, 'shard', Math.atan2(-h.ny, -h.nx),{...cl,rootAttackId:h.attackId,projectile:{independentShard:true}});
   }
   return damage - reduction;
 }
@@ -841,7 +871,7 @@ function applyDamage(a) {
     const { target, source } = h;
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
-    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(source.element, target.element) : h.power)*hostileDamageMultiplier(a,h)));
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(source.element, target.element) * signatureSkillMultiplier(a,h) : h.power)*hostileDamageMultiplier(a,h)));
     if(h.signatureRoot){
       raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));
       h.signatureRoot.used+=raw;
@@ -880,7 +910,7 @@ function applyDamage(a) {
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         nx: round(h.nx), ny: round(h.ny), damage: round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
-        impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:Boolean(h.projectile?.reflected),creatorId:h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
+        impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
           phase:amount>0?'impact':'resolve',
           strike:amount>0&&h.signatureRoot?++h.signatureRoot.strikes:undefined,
@@ -902,10 +932,11 @@ function applyDamage(a) {
       target.elimTick = a.tick;awakeningSignal(a,target,'death',{},mechanics);
       target.killedById = killer===target?null:killer?.id ?? null;
       target.killedByName = killer===target?null:killer?.name ?? null;
-      target.cause = killer===target?'self':lethal?.projectile?.reflected ? 'reflected' :
+      target.cause = killer===target?'self':(a.sig?lethal&&reflectedPower(lethal):lethal?.projectile?.reflected) ? 'reflected' :
         ['poison', 'burn'].includes(lethal?.kind) ? 'status' : lethal?.kind ?? 'unknown';
       emit(a, 'ko', 'ko', killer, target, target.x, target.y,
-        { killedById: target.killedById, killedByName: target.killedByName, cause: target.cause });
+        { killedById: target.killedById, killedByName: target.killedByName, cause: target.cause,
+          ...(a.abilityRevision>=5?{lethalAttackId:lethal?.attackId,lethalKind:lethal?.kind}:{}) });
     }
   }
   a.pending.length = 0;

@@ -1,6 +1,8 @@
 import {button,esc,who,roundName} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
 import {highlightButtons} from './broadcast-ui.js';
+import {reviewIds} from './signature-lab.js';
+import {clarityReport} from './clarity-report.js';
 import {matchMoment} from './packages/sim/replay.js';
 
 const points=n=>Number(n).toLocaleString('ko-KR')+'점';
@@ -33,13 +35,14 @@ function records(room,me){
   const matches=me.recentMatches?.length?me.recentMatches:selected?[selected]:[];
   if(!matches.length)return '';
   const items=matches.map(match=>{
-    const valid=match.status!=='void';
+    const valid=match.status!=='void'&&match.result!=='void';
     const name=match.opponent?.name||match.participants?.map(p=>p.name).join(' vs ')||'경기 기록';
     const moment=matchMoment(match,me.role==='teacher'?match.winnerId:me.id);
     const outcome=me.role==='teacher'?'':match.result==='win'?'승리':match.result==='loss'?'패배':'';
     return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:'무효 경기 · 점수 변동 없음')+'</strong>'+
       (valid?'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+
-        '<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>':'')+'</article>';
+        clarityReport(match,me.role==='teacher'?match.winnerId:me.id)+
+        (room.settings.mode==='tournament'?'':'<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>'):'')+'</article>';
   }).join('');
   return '<details class="sf-panel ct-records"><summary>'+(me.role==='teacher'?'최근 경기 기록':'내 기록')+'</summary>'+items+'</details>';
 }
@@ -69,6 +72,7 @@ function personal(room,me,rows,tournament){
     '<strong>'+rank+'</strong>'+(tournament?'':'<b>'+points(me.rating)+'</b>')+
     '<dl><div><dt>'+(tournament?'진출 단계':'내 전적')+'</dt><dd>'+esc(line)+'</dd></div>'+
     '<div><dt>정답</dt><dd>'+(me.correct||0)+' / '+(me.answered||0)+'</dd></div></dl>'+
+    (reviewIds(me.acceptedHidden).length?button('reviewHidden','연습해 보기','sf-primary'):'')+
     (wrong.length?'<details class="ct-review"><summary>오답 '+wrong.length+'개 복습</summary><ol>'+
       wrong.map(q=>'<li><span>'+esc(q.text)+'</span><b>'+esc(q.correctText)+'</b></li>').join('')+'</ol></details>':'')+'</section>';
 }
@@ -82,5 +86,5 @@ export function classResults({room,me,teacher}){
     resultsList(room,me,rows,tournament,10)+'</section>':'';
   return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'"><div>'+
     (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+podium(room,rows,tournament)+
-    (teacher?learning(room):'')+(tournament?'':records(room,me))+'</div>'+table+'</div>';
+    (teacher?learning(room):'')+records(room,me)+'</div>'+table+'</div>';
 }
