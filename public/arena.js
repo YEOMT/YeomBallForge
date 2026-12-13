@@ -34,21 +34,20 @@ function polygon(ctx,r,sides,angle,inner=r){
 import {assetLoadStats,legacyImage,refreshEmblem,preloadVisuals} from './visual-assets.js';
 import {paintCore} from './painted-core.js';
 import {drawVisualPart,drawVisualEventPart} from './visual-parts.js';
-const damageLabels=new Map();
+import {drawDamageLayer,rememberLabel,labelCount,LABEL_LIMIT} from './damage-ink.js';
 // Low mode uses DPR 1. Reuse a bounded text sprite instead of shaping and
 // stroking every retained damage number on every display frame.
 function lowDamageLabel(c,text,x,y,size,color,font){
   const key=font+'/'+color+'/'+text;
-  let label=damageLabels.get(key);
-  if(!label){
+  const label=rememberLabel(key,()=>{
     const canvas=document.createElement('canvas'),g=canvas.getContext('2d');g.font=font;
     canvas.width=Math.ceil(g.measureText(text).width)+Math.max(10,size*.6);canvas.height=Math.ceil(size*1.7)+8;
     const baseline=Math.ceil(size*1.3)+3;g.font=font;g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3.5;g.strokeStyle='#ffffff';g.strokeText(text,canvas.width/2,baseline);g.fillStyle=color;g.fillText(text,canvas.width/2,baseline);
-    label={canvas,baseline};if(damageLabels.size>=96)damageLabels.delete(damageLabels.keys().next().value);damageLabels.set(key,label);
-  }
+    return {canvas,baseline};
+  });
   c.drawImage(label.canvas,x-label.canvas.width/2,y-label.baseline);
 }
-export function renderDiagnostics(){return {portraits:assetLoadStats().portraits,damageLabels:damageLabels.size,damageLabelLimit:96};}
+export function renderDiagnostics(){return {portraits:assetLoadStats().portraits,damageLabels:labelCount(),damageLabelLimit:LABEL_LIMIT};}
 function colorOf(b){const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;return cl.hidden||b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;}
 function sprite(ctx,b,x,y,r,mode='painted-core'){
   if(mode==='painted-core'&&paintCore(ctx,b,x,y,r))return;
@@ -486,7 +485,9 @@ export class ArenaView{
     }
     const damageBoxes=players.map(b=>({left:ox+(b.x-b.r)*scale-2,right:ox+(b.x+b.r)*scale+2,top:oy+(b.y-b.r)*scale-2,bottom:oy+(b.y+b.r)*scale+2}));
     for(const p of labels)damageBoxes.push({left:p.x-p.length/2,right:p.x+p.length/2,top:p.y-12,bottom:p.y+3});
-    for(const e of damageGroups(this.fx).sort((a,b)=>(b.damage||0)-(a.damage||0)||b.seq-a.seq)){
+    if(f.abilityRevision>=4){
+      drawDamageLayer(c,f,this.fx,damageBoxes,{now,w,h,hudHeight,ox,oy,scale},this.options);
+    }else for(const e of damageGroups(this.fx).sort((a,b)=>(b.damage||0)-(a.damage||0)||b.seq-a.seq)){
       const label=damageNumber(e,{width:w,initialMaxHp:byId.get(e.targetId)?.maxHp});if(!label)continue;
       const u=clamp((now-e.at)/760,0,1),{text}=label;
       const source=byId.get(e.sourceId)||f.balls.find(ball=>ball.id===e.sourceId);

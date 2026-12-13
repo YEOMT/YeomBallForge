@@ -19,14 +19,14 @@ function stamp(c,img,r,alpha,rotation=0){
 
 // Called inside the authoritative ownership clip, translated to zone centre.
 export function zoneArt(c,b,width,height,tick,opts){
-  if(b.abilityRevision!==3||!b.signature?.zone)return;
+  if(!(b.abilityRevision>=3)||!b.signature?.zone)return;
   const side=b.signature.awakeningPick==='a'?1:-1;
   stamp(c,effectImage(b,'domain_symbol'),Math.min(width*.48,height*.42),
     still(opts) ? .22:.31,still(opts)?0:side*tick*.0018);
 }
 
 export function auraArt(c,b,tick,opts){
-  if(b.abilityRevision!==3||b.level<15||!b.signature)return;
+  if(!(b.abilityRevision>=3)||b.level<15||!b.signature)return;
   const s=b.signature;
   const compact=still(opts),r=b.r*1024/896;
   stamp(c,effectImage(b,'aura'),r*166/98,
@@ -92,7 +92,7 @@ export function hiddenPart(c,o,b,tick,opts){
 }
 
 export function confirmedBurst(c,e,b,age,opts){
-  if(b?.abilityRevision!==3||b.classId!=='gomu_pirate'||e.type!=='hit'||
+  if(!(b?.abilityRevision>=3)||b.classId!=='gomu_pirate'||e.type!=='hit'||
     !(e.damage>0&&e.abilityId&&age>=0&&age<154)||!Number.isFinite(e.x+e.y))return;
   const img=partImage(b,'burst');
   if(!img)return;

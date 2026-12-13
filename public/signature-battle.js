@@ -1,6 +1,6 @@
 // Canvas projections of the public frame only. This module never schedules
 // spawns, predicts hits, or consults the student's current inventory.
-import {SIGNATURE_CLASSES,signaturePick} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,signaturePick,signatureName} from './packages/content/signature-v3.js';
 import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
 import {signatureStyle} from './signature-feedback.js';
@@ -35,9 +35,13 @@ export function signatureLabel(b,tick,refined=false){
   if(refined&&pick)return (final?'초월 · ':pick.name+' · ')+(signatureStyle(pick.id)?.contactLabel||pick.summary);
   return final?'초월 · '+final.name:pick?pick.name+' · '+pick.summary:'';
 }
+// Recorded names belong to the match, even after a new name table ships.
+export function combatName(b){
+  return b.ballName||(b.signature?signatureName(b.classId,b.level):null);
+}
 export function loadoutLabel(b,width=Infinity){
   const s=b.signature,c=SIGNATURE_CLASSES[b.classId];
-  if(!s||!c)return b.ballName;
+  if(!s||!c)return '';
   const picks=s.augmentPicks||{};
   const line=Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();
   const zone=s.awakeningPick?.toUpperCase(),final=picks[20]?.toUpperCase();
@@ -47,9 +51,9 @@ export function loadoutLabel(b,width=Infinity){
     const key=picks[15]?15:picks[9]?9:Object.keys(picks).filter(k=>k<20).at(-1);
     const milestone=key?key+picks[key].toUpperCase():'';
     const tiny=width<126;
-    return [c.n[0],milestone,zone?(tiny?'각':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
+    return [milestone,zone?(tiny?'각':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
   }
-  return [c.n[0],line,zone?'영역 '+zone:'',final?'초월 '+final:''].filter(Boolean).join(' · ');
+  return [line,zone?'영역 '+zone:'',final?'초월 '+final:''].filter(Boolean).join(' · ');
 }
 // Gradients are defined in local drawing units. Keep only the last
 // gradient per half and caster, even when replaying many different builds.
@@ -165,7 +169,7 @@ export function drawSignatureObject(c,o,b,tick,options,refined=false){
   const style=refined&&signatureStyle(o.abilityId);
   if(style){
     const cheap=options.low||options.reduced;
-    const expanded=b.abilityRevision===3&&['muhahan','gomu_pirate'].includes(b.classId);
+    const expanded=b.abilityRevision>=3&&['muhahan','gomu_pirate'].includes(b.classId);
     if(Number.isFinite(o.x2)&&Number.isFinite(o.y2))ray(c,o,style,col,!warning,motion,cheap);
     else{
       disc(c,o,style,col,!warning,motion,cheap);

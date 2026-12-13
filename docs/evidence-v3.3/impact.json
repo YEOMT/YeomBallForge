@@ -1,0 +1,1121 @@
+{
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "modes": [
+    {
+      "mode": "normal",
+      "finalTick": 626,
+      "visible": 506,
+      "outside": 0,
+      "peak": 34,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 21,
+        "damageLabelLimit": 96
+      },
+      "winner": "A",
+      "reason": "ko",
+      "tick": 626,
+      "hp": [
+        26,
+        0
+      ],
+      "events": 286,
+      "hits": 60,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 96.1,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 477,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 106,
+      "frameHash": "ab1dc77690a3d58dc058d9d5b55bbb6b3846c22aa723b6666a12112bd41e67f4",
+      "eventHash": "a469ae190ad8e51d7f619471451127dcbc1352a8fe02ee483a2379cbf36005ed",
+      "ledgerHash": "76df51e244aab9b862ade0069cee22646e0317e5c28e68297dc6186b507039a0"
+    },
+    {
+      "mode": "low",
+      "finalTick": 626,
+      "visible": 484,
+      "outside": 0,
+      "peak": 24,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 21,
+        "damageLabelLimit": 96
+      },
+      "winner": "A",
+      "reason": "ko",
+      "tick": 626,
+      "hp": [
+        26,
+        0
+      ],
+      "events": 286,
+      "hits": 60,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 96.1,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 477,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 106,
+      "frameHash": "ab1dc77690a3d58dc058d9d5b55bbb6b3846c22aa723b6666a12112bd41e67f4",
+      "eventHash": "a469ae190ad8e51d7f619471451127dcbc1352a8fe02ee483a2379cbf36005ed",
+      "ledgerHash": "76df51e244aab9b862ade0069cee22646e0317e5c28e68297dc6186b507039a0"
+    },
+    {
+      "mode": "reduced",
+      "finalTick": 626,
+      "visible": 410,
+      "outside": 0,
+      "peak": 34,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 21,
+        "damageLabelLimit": 96
+      },
+      "winner": "A",
+      "reason": "ko",
+      "tick": 626,
+      "hp": [
+        26,
+        0
+      ],
+      "events": 286,
+      "hits": 60,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 96.1,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 477,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 106,
+      "frameHash": "ab1dc77690a3d58dc058d9d5b55bbb6b3846c22aa723b6666a12112bd41e67f4",
+      "eventHash": "a469ae190ad8e51d7f619471451127dcbc1352a8fe02ee483a2379cbf36005ed",
+      "ledgerHash": "76df51e244aab9b862ade0069cee22646e0317e5c28e68297dc6186b507039a0"
+    },
+    {
+      "mode": "mute",
+      "finalTick": 626,
+      "visible": 506,
+      "outside": 0,
+      "peak": 34,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 21,
+        "damageLabelLimit": 96
+      },
+      "winner": "A",
+      "reason": "ko",
+      "tick": 626,
+      "hp": [
+        26,
+        0
+      ],
+      "events": 286,
+      "hits": 60,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 96.1,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 477,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 106,
+      "frameHash": "ab1dc77690a3d58dc058d9d5b55bbb6b3846c22aa723b6666a12112bd41e67f4",
+      "eventHash": "a469ae190ad8e51d7f619471451127dcbc1352a8fe02ee483a2379cbf36005ed",
+      "ledgerHash": "76df51e244aab9b862ade0069cee22646e0317e5c28e68297dc6186b507039a0"
+    },
+    {
+      "mode": "missing",
+      "finalTick": 626,
+      "visible": 481,
+      "outside": 0,
+      "peak": 34,
+      "remaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 21,
+        "damageLabelLimit": 96
+      },
+      "winner": "A",
+      "reason": "ko",
+      "tick": 626,
+      "hp": [
+        26,
+        0
+      ],
+      "events": 286,
+      "hits": 60,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 96.1,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 477,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 106,
+      "frameHash": "ab1dc77690a3d58dc058d9d5b55bbb6b3846c22aa723b6666a12112bd41e67f4",
+      "eventHash": "a469ae190ad8e51d7f619471451127dcbc1352a8fe02ee483a2379cbf36005ed",
+      "ledgerHash": "76df51e244aab9b862ade0069cee22646e0317e5c28e68297dc6186b507039a0"
+    }
+  ],
+  "captures": [
+    {
+      "name": "before",
+      "scene": "hit",
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 318,
+      "names": [
+        "하늘 · Lv.20",
+        "당구볼 15C 영역B 초월C",
+        "148 / 314",
+        "관통 직격 · 적중",
+        "여울 · Lv.20",
+        "고무해적볼 15B 영역A 초월A",
+        "143 / 314",
+        "탄성 주먹 ×3",
+        "35",
+        "하늘",
+        "여울",
+        "−61",
+        "−5"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "before",
+      "scene": "winner",
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 631,
+      "names": [
+        "하늘 · Lv.20",
+        "당구볼 15C 영역B 초월C",
+        "!",
+        "16 / 314",
+        "초월 · 관통 직격",
+        "여울 · Lv.20",
+        "고무해적볼 15B 영역A 초월A",
+        "0 / 314",
+        "초월 · 폭풍 난타",
+        "KO",
+        "하늘 승리"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "before",
+      "scene": "ko",
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 631,
+      "names": [
+        "하늘 · Lv.20",
+        "당구볼 15C 영역B 초월C",
+        "!",
+        "16 / 314",
+        "초월 · 관통 직격",
+        "여울 · Lv.20",
+        "고무해적볼 15B 영역A 초월A",
+        "0 / 314",
+        "초월 · 폭풍 난타",
+        "KO",
+        "하늘",
+        "−12",
+        "−2"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "360",
+      "scene": "hit",
+      "width": 360,
+      "height": 800,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 318,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "213 / 477",
+        "관통 직격 · 적중",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "205 / 477",
+        "탄성 주먹 ×3",
+        "15B 영역A 초월A",
+        "35",
+        "하늘",
+        "여울"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "360",
+      "scene": "winner",
+      "width": 360,
+      "height": 800,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "15B 영역A 초월A",
+        "KO",
+        "세상을 돌리는 마지막 한 수 승리!",
+        "플레이어 · 하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "390",
+      "scene": "hit",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "low": false,
+      "reduced": false,
+      "tick": 318,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "213 / 477",
+        "관통 직격 · 적중",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "205 / 477",
+        "탄성 주먹 ×3",
+        "15B 영역A 초월A",
+        "35",
+        "하늘",
+        "여울"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "390",
+      "scene": "winner",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "low": false,
+      "reduced": false,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "15B 영역A 초월A",
+        "KO",
+        "세상을 돌리는 마지막 한 수 승리!",
+        "플레이어 · 하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "390",
+      "scene": "ko",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "low": false,
+      "reduced": false,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "15B 영역A 초월A",
+        "KO",
+        "하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 3,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "844",
+      "scene": "hit",
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 318,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "213 / 477",
+        "관통 직격 · 적중",
+        "CCCCCC · 영역 B · 초월 C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "205 / 477",
+        "탄성 주먹 ×3",
+        "ABCABC · 영역 A · 초월 A",
+        "35",
+        "남은 초",
+        "하늘",
+        "여울"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "844",
+      "scene": "winner",
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "CCCCCC · 영역 B · 초월 C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "ABCABC · 영역 A · 초월 A",
+        "KO",
+        "세상을 돌리는 마지막 한 수 승리!",
+        "플레이어 · 하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "1280",
+      "scene": "hit",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 318,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "213 / 477",
+        "관통 직격 · 적중",
+        "CCCCCC · 영역 B · 초월 C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "205 / 477",
+        "탄성 주먹 ×3",
+        "ABCABC · 영역 A · 초월 A",
+        "35",
+        "남은 초",
+        "하늘",
+        "여울"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "1280",
+      "scene": "winner",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "CCCCCC · 영역 B · 초월 C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "ABCABC · 영역 A · 초월 A",
+        "KO",
+        "세상을 돌리는 마지막 한 수 승리!",
+        "플레이어 · 하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "1920",
+      "scene": "hit",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 318,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "213 / 477",
+        "관통 직격 · 적중",
+        "CCCCCC · 영역 B · 초월 C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "205 / 477",
+        "탄성 주먹 ×3",
+        "ABCABC · 영역 A · 초월 A",
+        "35",
+        "남은 초",
+        "하늘",
+        "여울"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "1920",
+      "scene": "winner",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "low": false,
+      "reduced": false,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "CCCCCC · 영역 B · 초월 C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "ABCABC · 영역 A · 초월 A",
+        "KO",
+        "세상을 돌리는 마지막 한 수 승리!",
+        "플레이어 · 하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "fallback",
+      "scene": "hit",
+      "width": 360,
+      "height": 800,
+      "dpr": 1,
+      "low": true,
+      "reduced": true,
+      "tick": 318,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "213 / 477",
+        "관통 직격 · 적중",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "205 / 477",
+        "탄성 주먹 ×3",
+        "15B 영역A 초월A",
+        "35",
+        "하늘",
+        "여울"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "name": "fallback",
+      "scene": "winner",
+      "width": 360,
+      "height": 800,
+      "dpr": 1,
+      "low": true,
+      "reduced": true,
+      "tick": 626,
+      "names": [
+        "세상을 돌리는 마지막 한 수",
+        "하늘 · Lv.20",
+        "!",
+        "26 / 477",
+        "초월 · 관통 직격",
+        "15C 영역B 초월C",
+        "하늘을 두드리는 거인",
+        "여울 · Lv.20",
+        "0 / 477",
+        "초월 · 폭풍 난타",
+        "15B 영역A 초월A",
+        "KO",
+        "세상을 돌리는 마지막 한 수 승리!",
+        "플레이어 · 하늘"
+      ],
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 2,
+        "damageLabelLimit": 96
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Lilita One",
+      "rects": [
+        {
+          "n": 4,
+          "size": 17,
+          "width": 27,
+          "height": 19
+        },
+        {
+          "n": 10,
+          "size": 24,
+          "width": 48,
+          "height": 28
+        },
+        {
+          "n": 28,
+          "size": 34,
+          "width": 66,
+          "height": 36
+        },
+        {
+          "n": 48,
+          "size": 49,
+          "width": 98,
+          "height": 51
+        },
+        {
+          "n": 78,
+          "size": 65,
+          "width": 122,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "name": "Barlow Condensed",
+      "rects": [
+        {
+          "n": 4,
+          "size": 17,
+          "width": 23,
+          "height": 19
+        },
+        {
+          "n": 10,
+          "size": 24,
+          "width": 38,
+          "height": 27
+        },
+        {
+          "n": 28,
+          "size": 34,
+          "width": 54,
+          "height": 34
+        },
+        {
+          "n": 48,
+          "size": 49,
+          "width": 80,
+          "height": 50
+        },
+        {
+          "n": 78,
+          "size": 65,
+          "width": 99,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "name": "글꼴 로드 실패 시",
+      "rects": [
+        {
+          "n": 4,
+          "size": 17,
+          "width": 30,
+          "height": 19
+        },
+        {
+          "n": 10,
+          "size": 24,
+          "width": 56,
+          "height": 27
+        },
+        {
+          "n": 28,
+          "size": 34,
+          "width": 76,
+          "height": 35
+        },
+        {
+          "n": 48,
+          "size": 49,
+          "width": 109,
+          "height": 52
+        },
+        {
+          "n": 78,
+          "size": 65,
+          "width": 142,
+          "height": 67
+        }
+      ]
+    }
+  ],
+  "match": {
+    "seed": 33002,
+    "builds": [
+      [
+        "cue_master",
+        "c",
+        "b"
+      ],
+      [
+        "gomu_pirate",
+        "abc",
+        "a"
+      ]
+    ],
+    "prior": {
+      "winner": "A",
+      "reason": "ko",
+      "tick": 631,
+      "hp": [
+        15.9,
+        0
+      ],
+      "events": 293,
+      "hits": 63,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 60.5,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 314,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 107,
+      "frameHash": "e7574cd1ce5116b4f65c1ab7aff3f5dcbc9c30b647090e5430770109a1ff986a",
+      "eventHash": "9292eff0a2be145dd41cf06a69f2ed83fe0cc17cc24f93f0853d018f1ed81a85",
+      "ledgerHash": "397b7a167eba22f37302b87e4d08576a1cd6b640f182466f11fd632fe154c3b3"
+    },
+    "current": {
+      "winner": "A",
+      "reason": "ko",
+      "tick": 626,
+      "hp": [
+        26,
+        0
+      ],
+      "events": 286,
+      "hits": 60,
+      "strongest": {
+        "seq": 148,
+        "matchId": "impact",
+        "eventId": "impact:148",
+        "rootAttackId": "impact:sig:1:66",
+        "tick": 313,
+        "type": "hit",
+        "kind": "signature-final-cue",
+        "sourceId": "A",
+        "targetId": "B",
+        "source": "A",
+        "target": "B",
+        "x": 131.4,
+        "y": 72.8,
+        "damage": 96.1,
+        "blocked": 0,
+        "impulse": 268,
+        "element": "neutral",
+        "reasonTags": [
+          "direct"
+        ],
+        "procDepth": 1,
+        "nx": 1,
+        "ny": 0.3,
+        "attackId": "impact:sig:1:66",
+        "weaponAngle": 0.2879150274237122,
+        "burningMultiplier": 1,
+        "initialMaxHp": 477,
+        "wallContact": false,
+        "wallCharged": false,
+        "wallFullyCharged": false,
+        "reflected": false,
+        "abilityId": "v3:cue_master:20:c",
+        "phase": "impact",
+        "strike": 1,
+        "decisive": false,
+        "impactKind": "body",
+        "impactGrade": 3,
+        "impactEnergy": 37022.7,
+        "impactStrength": 0.97,
+        "flinchTicks": 4,
+        "recoil": 0
+      },
+      "frames": 106,
+      "frameHash": "ab1dc77690a3d58dc058d9d5b55bbb6b3846c22aa723b6666a12112bd41e67f4",
+      "eventHash": "a469ae190ad8e51d7f619471451127dcbc1352a8fe02ee483a2379cbf36005ed",
+      "ledgerHash": "76df51e244aab9b862ade0069cee22646e0317e5c28e68297dc6186b507039a0"
+    }
+  },
+  "video": {
+    "finalTick": 626,
+    "finishMs": 4569,
+    "width": 640,
+    "height": 720,
+    "muted": true,
+    "frames": 252,
+    "seconds": 14.9,
+    "p95DispatchMs": 32,
+    "p95IntervalMs": 83.3,
+    "fps": 32.46,
+    "bytes": 2452699
+  }
+}

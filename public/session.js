@@ -1,3 +1,4 @@
+import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
 import {publicLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
@@ -97,7 +98,7 @@ class SessionUI {
   attach() {
     this.attached = true;
     this.root.classList.add("sf-session");
-    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
+    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
       '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
     this.root.addEventListener("click",this.click);
     this.root.addEventListener("input",this.input);
@@ -231,8 +232,10 @@ class SessionUI {
         const focused = body.contains(document.activeElement) ? document.activeElement : null;
         const field = focused?.name;
         const prevDetail = body.querySelector(".sf-learning")?.open;
+        const setupOpen = body.querySelector(".sf-lobby-setup")?.open;
         if (nodeWith(this.root,"[data-body]", screen(this))) {
           if (field && ["questionCount","quizSeconds","forgeSeconds","mode"].includes(field)) body.querySelector('[name="' + field + '"]')?.focus({preventScroll:true});
+          if(setupOpen)body.querySelector('.sf-lobby-setup')?.setAttribute('open','');
           if (prevDetail && body.querySelector(".sf-learning")) body.querySelector(".sf-learning").open = true;
           const canvas = body.querySelector("canvas[data-emblem]");
           if (canvas) drawEmblem(canvas,{ballId:me.ballId,classId:me.classId || "basic", element:me.element || "neutral", level:me.level || 0});
@@ -322,6 +325,12 @@ class SessionUI {
     if (action === "prefs") { window.openForgeSettings?.(); return; }
     const m = this.me, r = this.room;
     if (!r || this.ended) return;
+    if(action==='fieldGuide'){
+      const known=this.teacher?[]:m.achievements?.discovered??m.discoveredHidden??[];
+      const closed=this.modal('볼 도감',guideMarkup(known));
+      bindGuide(this.root.querySelector('dialog'),known);
+      return closed;
+    }
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
     switch (action) {
       case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
@@ -333,6 +342,10 @@ class SessionUI {
       case "copy":
         try { await navigator.clipboard.writeText(value); this.notify("학생 참가 링크를 복사했습니다."); }
         catch { this.modal("학생 참가 링크",'<input aria-label="학생 참가 링크" readonly value="' + esc(value) + '">'); }
+        break;
+      case "bankReset":
+        if(this.teacher&&r.phase==='LOBBY'&&await this.modal('기본 문제은행으로 교체할까요?','<p>업로드한 문항 대신 영단어 50문항을 사용합니다.</p>','기본 문제로 교체'))
+          await this.cmd('bank',{reset:true},()=>this.notify('기본 영단어 50문항을 불러왔어요.'));
         break;
       case "bankPreview": case "bankPage": await this.previewBank(Number(value) || 0); break;
       case "start":

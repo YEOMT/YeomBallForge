@@ -40,11 +40,11 @@ test('continuous quiz gives +2 once, unseen first, 90 seconds AND distinct-inter
   assert.equal(f.op(p,'answer',fields,0,'answer-one').awarded,2);assert.equal(p.inventory.tickets,12);
   assert.throws(()=>f.op(p,'answer',fields),/첫 제출/);
   const seen=new Set([first.id]);
-  for(let i=1;i<40;i++){assert.ok(!seen.has(p.rankingQuestion.id));seen.add(p.rankingQuestion.id);answer(f,p,0);}
-  assert.equal(p.correct,40);assert.equal(p.inventory.tickets,90);assert.equal(p.rankingQuestion,null);
+  for(let i=1;i<50;i++){assert.ok(!seen.has(p.rankingQuestion.id));seen.add(p.rankingQuestion.id);answer(f,p,0);}
+  assert.equal(p.correct,50);assert.equal(p.inventory.tickets,110);assert.equal(p.rankingQuestion,null);
   assert.equal(f.room.state(p,0).me.quizWaitMs,90000);
   f.room.tick(89999);assert.equal(p.rankingQuestion,null);f.room.tick(90000);assert.ok(p.rankingQuestion);
-  answer(f,p,90000);assert.equal(p.correct,41);assert.equal(p.inventory.tickets,92);
+  answer(f,p,90000);assert.equal(p.correct,51);assert.equal(p.inventory.tickets,112);
   const publicState=JSON.stringify(f.room.state(p,90000));assert.ok(!publicState.includes('correctAnswer'));assert.ok(!publicState.includes('quizLedger'));assert.ok(!publicState.includes(p.token));
 });
 test('one-question bank offers timed review and pause freezes quiz cooldown and session clock',()=>{

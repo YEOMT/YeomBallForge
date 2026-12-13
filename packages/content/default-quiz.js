@@ -1,6 +1,6 @@
 // Original default vocabulary bank. This public copy is for local practice;
 // uploaded classroom banks and their answer keys remain server-only.
-export const DEFAULT_BANK_NAME='기본 영단어 40문항';
+export const DEFAULT_BANK_NAME='중3~고1 영단어 · 50문항 문제은행';
 export const DEFAULT_BANK_TEXT=`achieve|성취하다|망설이다|빌리다|숨기다
 adapt|적응하다|초대하다|거절하다|측정하다
 avoid|피하다|수리하다|축하하다|비교하다
@@ -40,7 +40,17 @@ responsible|책임이 있는|재미있는|비어 있는|목마른
 similar|비슷한|유명한|위험한|친절한
 solution|해결책|질문|이웃|습관
 valuable|가치 있는|졸린|거친|엄격한
-confident|자신감 있는|외로운|불편한|정직한`;
+confident|자신감 있는|외로운|불편한|정직한
+analyze|분석하다|예측하다|허락하다|견디다
+benefit|이점|방향|한계|표면
+concentrate|집중하다|포함하다|연기하다|합의하다
+consequence|결과|도전|방향|배경
+determine|결정하다|초대하다|빌리다|보존하다
+efficient|효율적인|귀중한|다양한|느린
+maintain|유지하다|인정하다|계산하다|확장하다
+significant|중요한|가벼운|평범한|세심한
+temporary|일시적인|영구적인|빈번한|조용한
+variety|다양성|책임|허가|결심`;
 
 export const DEFAULT_PRACTICE_QUESTIONS=Object.freeze(DEFAULT_BANK_TEXT.split('\n').map(line=>{
   const [word,...answers]=line.split('|');

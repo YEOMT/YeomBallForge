@@ -4,6 +4,7 @@ import {makeContext,advanceSignatures,rememberLink} from './signature-primitives
 import {updateZones,runDomain,closeDomain} from './signature-domains.js';
 import {runFinisher} from './signature-finishers.js';
 import {hiddenBase,runHiddenBase} from './signature-hidden.js';
+import {signatureDamageScale} from '../content/signature-stats.js';
 
 export function configureSignature(a,builds){
   if(!builds.some(b=>b.rulesetId===SIGNATURE_RULESET))return;
@@ -21,6 +22,7 @@ export function configureSignature(a,builds){
     b.sig={enemy:a.balls[1-i],base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
       public:{picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
         awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
+      damageScale:signatureDamageScale(b.level),
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,
       guard:0,guardUntil:0,absorbed:0,healed:0,left:b.domainState.side==='left'};
   }

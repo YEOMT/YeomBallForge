@@ -24,7 +24,7 @@ const v25=PROTOCOL_VERSION>=6,windowMs=Number(process.env.LOAD_MS??30000);
 assert.ok(Number.isFinite(windowMs)&&windowMs>=1000&&windowMs<=120000);
 const app=createGameServer({password:'v25-load-only',production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
-const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],audit=[],latencies=[],frameGaps=[],states=[];
+const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],audit=[],latencies=[],frameGaps=[],liveViewGaps=[],states=[];
 const tickAudit=new ActiveTickAudit(),tickSamples=tickAudit.raw;
 const ledger=new LoadLedgerAudit({minimumWinnerPoint:v25?1:0}),settledIds=new Set();
 const settlements={total:0,draws:0,void:0,events:0,missing:0,duplicate:0,outOfOrder:0,tailMismatch:0,errors:[],rows:[]};
@@ -52,6 +52,12 @@ const observe=(peer,item)=>{
   if(packet.type==='state'&&packet.room.paused)peer.lastMeasuredFrame=null;
   if(!measuring)return;item.bytes+=raw.length;item.maxPacket=Math.max(item.maxPacket,raw.length);
   if(packet.type==='state')item.states++;
+  const battle=packet.type==='state'?packet.room?.battle:packet.type==='battle'?packet.battle:null;
+  const view=battle?.arenas?.[0];
+  if(view&&!peer.state?.room.paused){
+    if(peer.lastView?.id===view.id&&view.tick>peer.lastView.tick)liveViewGaps.push(at-peer.lastView.at);
+    if(peer.lastView?.id!==view.id||peer.lastView.tick!==view.tick)peer.lastView={id:view.id,tick:view.tick,at};
+  }
   if(packet.type==='battle'){item.frames++;if(!peer.state?.room.paused){if(peer.lastMeasuredFrame!=null)frameGaps.push(at-peer.lastMeasuredFrame);peer.lastMeasuredFrame=at;}}
  });
 };
@@ -62,12 +68,12 @@ const checkAudit=()=>{
 };
 try{
  teacher=await TestPeer.connect(url);signature?.monitor(teacher,'teacher');const identity=await teacher.send('create',{...signature?.handshake,password:'v25-load-only'});await teacher.until(p=>p.state);
- await teacher.send('bank',{filename:'load-English-40.txt',text:DEFAULT_BANK_TEXT});
+ await teacher.send('bank',{filename:'load-English-50.txt',text:DEFAULT_BANK_TEXT});
  for(let i=0;i<30;i++){
   const peer=await TestPeer.connect(url),item={maxPacket:0,frames:0,states:0,bytes:0,wrong:0,examples:[],closed:[]};peers.push(peer);states.push(item);observe(peer,item);
   await peer.send('join',{...signature?.handshake,code:identity.code,name:`부하${i+1}`});await peer.until(p=>p.state);
  }
- room=app.rooms.get(identity.code);assert.equal(room.bank.count,40);await teacher.send('start');
+ room=app.rooms.get(identity.code);assert.equal(room.bank.count,50);await teacher.send('start');
  if(v25){await allPhase('QUIZ');assert.equal(room.ranking.seeded,false);await teacher.send('advance',{confirm:true});await allPhase('FORGE');await teacher.send('advance',{confirm:true});}
  await allPhase('ACTIVE');ledger.register(room);assert.ok([...room.students.values()].every(p=>p.inventory.slots.length===(v25?2:3)));
  const ids=signature?signature.ids:process.env.LOAD_ROSTER==='heroes'?['one_punch','sand_regent','magnet_lord','symbiote','chronarch','room_surgeon','fuse_bomber','turret_engineer','iceberg_sculptor','thread_puppet','photon_disc','gulper','scrap_mech','duel_guard','cue_master']:['mace','blade','tide','cannon','crimson','frost','summoner','star','reactor','returner','mason','thermal','decoy','mycelium','fracture'];
@@ -131,6 +137,7 @@ try{
  audit.push({mode:'ranking',clients:31,normalClockMs:round(elapsed),requestedWindowMs:windowMs,maxSimultaneous:room.ranking.metrics.maxActive,
   serverTickBatchMs:{count:tickSamples.length,p50:round(pct(tickSamples,.5)),p95:round(pct(tickSamples,.95)),max:round(max(tickSamples))},ackMs:{count:latencies.length,p50:round(pct(latencies,.5)),p95:round(pct(latencies,.95)),max:round(max(latencies))},
   nonemptyTickBatchMs:{count:tickAudit.worked.length,p50:round(pct(tickAudit.worked,.5)),p95:round(pct(tickAudit.worked,.95)),max:round(max(tickAudit.worked))},simulationWork:{...tickAudit.summary(),sharedProcessCpuMicrosecondsPerArenaTick:round((cpu.user+cpu.system)/Math.max(1,simulatedDuelTicks)),scope:'CPU includes server, all clients, audits and idle costs; this ratio is not isolated simulator kernel time.'},
+  liveViewGapMs:{count:liveViewGaps.length,p95:round(pct(liveViewGaps,.95)),max:round(max(liveViewGaps))},
   eventLoopMs:{p95:round(lag.percentile(95)/1e6),max:round(lag.max/1e6)},frameGapMs:{count:frameGaps.length,p95:round(pct(frameGaps,.95)),max:round(max(frameGaps))},cpuOneCorePercent:round((cpu.user+cpu.system)/(elapsed*1000)*100),
   heapStartMiB:round(heapStart/2**20),heapPeakMiB:round(peakHeap/2**20),rssPeakMiB:round(peakRss/2**20),maxPacketBytes:max(states.map(s=>s.maxPacket)),totalFrames:states.reduce((n,s)=>n+s.frames,0),totalStates:states.reduce((n,s)=>n+s.states,0),studentBytes:states.reduce((n,s)=>n+s.bytes,0),teacherBytes:teacher.bytes-teacherBytesAt,
   privacyErrors:states.reduce((n,s)=>n+s.wrong,0),startingTicks,endingTicks,simulatedDuelTicks,simulatedDuelSeconds:round(simulatedDuelTicks/60),completedDuringWindow:endingTicks.filter(x=>x.done).length,activeDuelMs:round(activeDuelMs),averageActiveDuels:round(activeDuelMs/elapsed),activeSamples,assigned,measurementScope:'Only counters collected between paused-fixture resume and window end. Same initial pairs/seeds; setup tick skew and different KO completion times are retained and reported. Active-duel wall time is sampled at 100ms; exact simulated duel ticks are also reported.'});
@@ -159,8 +166,8 @@ try{
  if(v25)for(const mode of ['rumble','combined'])await assert.rejects(teacher.send('settings',{mode}),/랭킹/);
  audit[0].retiredModesRejected=v25?true:'Not applicable to preserved v2.4 baseline';
  const result={status:'PASS',version:signature?.handshake.contentVersion??CONTENT_VERSION,generatedAt:new Date().toISOString(),combatTuning:{duelSeconds:COMBAT.duelSeconds,radius:COMBAT.radius,burningStartSeconds:COMBAT.burningStart??null,pressureDamageEnabled:!v25},
-  preparation:v25?'Teacher-confirmed QUIZ/FORGE, all-peer phase barriers, then paused assigned-duel fixture/resume. Not a 90-second preparation timing test.':'Baseline direct ACTIVE, all-peer barrier, then the same paused assigned-duel fixture/resume.',scope:'One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.',
-  environment:{node:process.version,os:`${platform()} ${release()} ${arch()}`,cpu:cpus()[0].model,logicalCpus:cpus().length,totalMemoryGiB:round(totalmem()/2**30)},audit,settlements,ledger:ledger.snapshot(),source,roster:ids,economyVersion:signature?.handshake.economyVersion??ECONOMY_VERSION,fixtureLevel:Number(process.env.LOAD_LEVEL??16),sceneSignature,bank:{count:40,sha256:createHash('sha256').update(DEFAULT_BANK_TEXT).digest('hex'),setup:'Same 40-question text uploaded through authenticated LOBBY bank command on both versions.'},
+  preparation:v25?'Teacher-confirmed QUIZ/FORGE, all-peer phase barriers, then paused assigned-duel fixture/resume. Preparation boundary timing is tested separately.':'Baseline direct ACTIVE, all-peer barrier, then the same paused assigned-duel fixture/resume.',scope:'One Windows PC, loopback, assigned builds, shared Node server/client/audit process. Not AWS/classroom devices. Different active-duel time from actual KO is reported, not normalized away.',
+  environment:{node:process.version,os:`${platform()} ${release()} ${arch()}`,cpu:cpus()[0].model,logicalCpus:cpus().length,totalMemoryGiB:round(totalmem()/2**30)},audit,settlements,ledger:ledger.snapshot(),source,roster:ids,economyVersion:signature?.handshake.economyVersion??ECONOMY_VERSION,fixtureLevel:Number(process.env.LOAD_LEVEL??16),sceneSignature,bank:{count:50,sha256:createHash('sha256').update(DEFAULT_BANK_TEXT).digest('hex'),setup:'50-question text uploaded through the authenticated LOBBY bank command.'},
   executionCondition:process.env.LOAD_QUIET==='1'?'No parallel project CPU tests; OS background activity uncontrolled.':'Parallel activity not excluded.',comparisonWindowAtLeast30Seconds:windowMs>=30000};
  result.sourceAfter=await sourceFingerprint(target,{includePublic:false});result.sourceStable=result.sourceAfter.sha256===source.sha256;assert.ok(result.sourceStable||signature&&process.env.V3_SMOKE==='1','server/simulator changed during measurement');
  await mkdir(path.dirname(out),{recursive:true});await writeFile(out,JSON.stringify(result,null,2));if(!signature)console.log(JSON.stringify({...result,ledger:undefined,audit:result.audit.map(({assigned,activeSamples,...r})=>r)},null,2));

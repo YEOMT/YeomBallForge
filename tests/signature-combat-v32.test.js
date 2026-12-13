@@ -101,7 +101,7 @@ test('both new classes preserve releasedAt, root budgets and geometry on determi
         assert.equal(e.procDepth,1);
         const total=(totals.get(e.rootAttackId)??0)+e.damage;
         const limit=e.abilityId.includes(':20:')?LIMITS.finisherDamage:e.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot;
-        assert.ok(total<=limit+.5,e.abilityId); // damages are displayed to one decimal place
+        assert.ok(total<=limit*a.index.get(e.sourceId).sig.damageScale+.5,e.abilityId); // displayed to one decimal place
         totals.set(e.rootAttackId,total);
       }
       hash.update(JSON.stringify(f));

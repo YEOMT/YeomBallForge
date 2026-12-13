@@ -22,12 +22,16 @@ const hash = value => createHash('sha256').update(value).digest();
 const clock = () => Date.now();
 const MAX_BUFFER = 256 * 1024;
 const STALE_BUFFER = 1024 * 1024;
+// A private command during free play leaves peers' views unchanged. The
+// teacher's progress counters are refreshed on the regular one-second summary.
+const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','chooseClass',
+  'chooseAugment','chooseAwakening','hidden','changeClass']);
 // A recorded match is bounded separately from live packets. The extra 128 KiB
 // covers JSON separators, frozen builds, summary/highlights and the ACK envelope.
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
 const outputStates = new WeakMap();
 const contentPaths = new Set([
-  '/packages/content/signature-v3.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
+  '/packages/content/signature-v3.js','/packages/content/signature-stats.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
   '/packages/sim/signature-v3.js','/packages/sim/signature-hidden.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
   '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
@@ -101,7 +105,10 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
 // State packets, unlike the high-frequency live stream, are not dropped when
 // the transport is moderately backed up. Deliver a result once per viewer.
 function sendState(room,p,now) {
-  if(output(p.socket,room.state(p,now)))room.ranking?.pendingEndings.delete(p.id);
+  const snapshot=room.state(p,now);
+  if(!output(p.socket,snapshot))return false;
+  room.ranking?.pendingEndings.delete(p.id);
+  return !!snapshot.room.battle?.arenas?.length;
 }
 
 // Rolling windows are allocated at connection time; the IP table is expired by the heartbeat.
@@ -221,6 +228,10 @@ export function createGameServer(options = {}) {
         msg = JSON.parse(raw.toString());
         checkEnvelope(msg);
         let data;
+        const progressOnly=user?.role==='student'&&room.phase==='ACTIVE'&&
+          room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId&&PRIVATE_PROGRESS.has(msg.type);
+        const previousNews=progressOnly?room.announcements.at(-1):null;
+        const previousRanking=progressOnly?room.ranking?.version:null;
         if (!user) {
           const rulesetId=checkCompatibility(msg,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
           if (msg.type === 'create') {
@@ -266,7 +277,12 @@ export function createGameServer(options = {}) {
         }
         sendState(room,user,now);
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && msg.type === 'resume') output(ws, room.battlePacket(user), true);
-        dirty.add(room);
+        // Always acknowledge and send the actor's authoritative state above.
+        // Avoid queuing another 30 full snapshots for every private answer.
+        // Phase transitions, new headlines, matching and final frames retain
+        // their immediate delivery paths.
+        if(!progressOnly||room.phase!=='ACTIVE'||previousNews!==room.announcements.at(-1)||
+          previousRanking!==room.ranking?.version)dirty.add(room);
       } catch (err) {
         output(ws, { type: 'ack', commandId: typeof msg?.commandId === 'string' ? msg.commandId.slice(0, 96) : null, ok: false,
           error: err instanceof SyntaxError ? '올바른 JSON 요청이 아닙니다.' : err.message, ...(err.code==='VERSION_MISMATCH'?{code:err.code,recovery:'refresh'}:{}) });
@@ -302,7 +318,12 @@ export function createGameServer(options = {}) {
       const cache = new Map();
       for (const p of room.members()) {
         if (!p.socket) continue;
-        if (stateDue || room.ranking?.pendingEndings.has(p.id)) sendState(room,p,now);
+        if (stateDue || room.ranking?.pendingEndings.has(p.id)) {
+          const hasLiveArena=sendState(room,p,now);
+          // In ranked play a full state already contains this viewer's live
+          // arena at this exact tick. Avoid compressing that snapshot twice.
+          if(hasLiveArena&&room.ranking?.signature&&room.settings.mode==='ranking')continue;
+        }
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && (!room.paused || stateDue)) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;

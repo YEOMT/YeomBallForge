@@ -13,6 +13,8 @@
 
 라틴 제목 글꼴 Barlow Condensed ExtraBold Italic은 SIL Open Font License 1.1에 따라 원본을 배포합니다. 원본 Git blob은 `fbb716a1922dcc8c5a939394609c1d55a6d5d292`입니다. [공식 글꼴](https://github.com/google/fonts/tree/main/ofl/barlowcondensed) · [동봉 라이선스](public/assets/Barlow-LICENSE.txt)
 
+v3.3 전투 숫자에는 Juan Montoreano의 [Lilita One](https://github.com/google/fonts/tree/main/ofl/lilitaone)을 사용합니다. [원본 TTF](https://raw.githubusercontent.com/google/fonts/main/ofl/lilitaone/LilitaOne-Regular.ttf)를 변형 없이 오프라인 배포합니다. Git blob은 `fdec368cbd478e437f0476a538c3868723aed296`입니다. [원본 SIL OFL 1.1](https://github.com/google/fonts/blob/main/ofl/lilitaone/OFL.txt) · [저작권 및 라이선스 전문](public/assets/LilitaOne-LICENSE.txt)
+
 대표 이미지는 내장 이미지 생성 도구로 이 게임용으로 제작한 [arena-keyart.jpg](public/assets/arena-keyart.jpg)입니다. 제작 지시는 어두운 경기장 오른쪽에서 연두색 룬을 새긴 흑연 금속 공과 작은 화염 공이 맞붙는 와이드 3D 장면, 왼쪽은 제목을 위한 여백, 이미지 안의 텍스트 없음이었습니다. 로고·경기 도형은 프로젝트에서 작성했고 음향은 실시간 합성합니다. v2.3의 수업 UI 아이콘은 아래 Lucide 공개 에셋을 사용합니다.
 
 `public/assets/balls/`의 26개 캐릭터 초상화는 이 프로젝트에서 직접 그린 원본 SVG입니다. `node tools/generate-portraits.mjs`로 재생성합니다. 검객·닌자·탄성 격투가·빙결 술사·소환사 등 만화적인 전투 유형을 표현하며 외부 캐릭터 스크린샷이나 초상화를 포함하지 않습니다.

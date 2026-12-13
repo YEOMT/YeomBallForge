@@ -1,4 +1,4 @@
-import {signatureLabel,loadoutLabel} from './signature-battle.js';
+import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
 import {TRAITS} from './packages/content/traits.js';
@@ -20,10 +20,13 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
   const spectating=f.abilityRevision>=2&&!list.some(b=>b?.id===options.playerId);
   list.forEach((b,i)=>{
     if(!b)return;const width=duel?(w-pad*2-gap)/2:w-pad*2-(small?80:146),x=pad+i*(width+gap),right=duel&&i===1;
-    c.textAlign='left';c.fillStyle='#edf5fa';c.font=`700 ${small?11:15}px "Segoe UI","Malgun Gothic",sans-serif`;label(c,`${b.name} · Lv.${Math.max(1,Math.min(20,Number(b.level)+1))}`,x,9,width);
-    const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#adbeca';
-    const subtitle=b.signature?spectating?loadoutLabel(b,width):b.ballName:`${element.icon} ${element.name} · ${b.ballName||CLASSES[b.classId]?.name||b.classId}`;
-    label(c,subtitle,x,small?27:30,width);
+    const identity=combatName(b)||CLASSES[b.classId]?.name||'기본 공';
+    const player=`${b.name} · Lv.${Math.max(1,Math.min(20,Number(b.level)+1))}`;
+    c.textAlign='left';c.fillStyle='#edf5fa';c.font=`800 ${small?12:16}px "Segoe UI","Malgun Gothic",sans-serif`;
+    // Canvas maxWidth preserves the full story name even inside a narrow replay.
+    c.fillText(b.signature?identity:player,x,small?5:7,width);
+    const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#adbeca';
+    c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x,small?23:28,width);
     const y=small?43:49,barH=small?19:22,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);
     c.fillStyle='#39414b';c.fillRect(x,y,width,barH);c.fillStyle='#ef4444';c.fillRect(g.redX,y,g.redWidth,barH);c.fillStyle='#2563eb';c.fillRect(g.blueX,y,g.blueWidth,barH);
     c.fillStyle='#73b8ff';c.fillRect(g.blueX,y,g.blueWidth,2);c.strokeStyle='#97bbcd66';c.lineWidth=1;c.strokeRect(x+.5,y+.5,width-1,barH-1);
@@ -42,7 +45,6 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const status=states[0]||(shield>0?'방패 '+Math.ceil(shield):null);
     const action=b.signature&&awText?awText:(awakening?.status==='active'||awakening?.status==='warning')?awText:
       resource?.ready?core:evo?.active?'발동 · '+evo.name:evo?.ready?'준비 · '+evo.name:null;
-    const identity=CLASSES[b.classId]?.name||b.ballName||'기본 공';
     const secondary=awText||((resource||b.charge)?core:tactical?
       (tactical.name||trait)+' '+Math.round(tactical.value??tactical.current??0)+'/'+(tactical.max??tactical.cap??1):
       b.traitId?trait:null);
@@ -50,10 +52,15 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const info=(call?[call,status]:[status,action||secondary||identity]).filter(Boolean).join(' · ');
     c.font=`700 ${small?11:13}px "Segoe UI","Malgun Gothic",sans-serif`;
     c.fillStyle=call?notice.priority>=4?'#ffbf71':'#92f5d7':action?'#ffe397':status?'#ffc899':'#c9daed';
-    label(c,info,x,y+barH+6,width);
+    label(c,info,x,y+barH+4,width);
+    if(spectating&&b.signature){
+      c.fillStyle='#adc7dd';
+      c.font=`600 ${small?10:11}px "Segoe UI","Malgun Gothic",sans-serif`;
+      c.fillText(loadoutLabel(b,width),x,small?80:92,width);
+    }
     const progress=resource?clamp((resource.value??resource.current??0)/(resource.max||resource.cap||1),0,1):
       evo?.max?clamp(evo.value/evo.max,0,1):0;
-    if(progress>0){
+    if(progress>0&&!(spectating&&b.signature)){
       c.fillStyle='#334155';c.fillRect(x,y+barH+24,width,3);
       c.fillStyle=action?'#ffdc73':'#66d3c8';c.fillRect(x+(right?1-progress:0)*width,y+barH+24,width*progress,3);
     }

@@ -18,6 +18,21 @@ const TEACHER_COMMANDS = new Set(['settings', 'bank', 'bankPreview', 'remove', '
 const modes = new Set(CLASSROOM_MODES);
 const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
+// Only the host needs readiness counts. An unaccepted offer and the
+// contents of a student's other slot never become a public preview.
+function forgeProgress(p) {
+  const inv=p.inventory, owned=(inv?.slots??[]).filter(Boolean);
+  const ready=owned.filter(buildReady);
+  const b=inv?.slots[inv.battleSlotId];
+  const selected=p.battleSelectionMade&&b?.instanceId===p.battleSelectionInstanceId&&ready.includes(b);
+  return {
+    readySlots:ready.length,pendingSlots:owned.length-ready.length,
+    selectedSlot:selected?inv.battleSlotId:null,
+    entry:!selected?null:b.hidden?{level:b.level,hidden:true,ballName:signatureName(b.classId,1)}:
+      {level:b.level,classId:b.classId,ballName:signatureName(b.classId,b.level)}
+  };
+}
+
 export function member(role, name, rulesetId) {
   return { id: randomBytes(9).toString('base64url'), token: randomBytes(32).toString('base64url'), epoch: 0, socket: null, role, name,
     waiting: false, build: {...(rulesetId===SIGNATURE_RULESET?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, questions: [], correct: 0, answered: 0,
@@ -79,6 +94,17 @@ export class Room {
     this.ranking=new RankingSession(this,now);
   }
   setPhase(phase, now, seconds = 0) {
+    if(phase==='RESULTS'&&this.competition?.done&&signatureBuild(this)){
+      // Keep the frozen tournament build intact. The mutable inventory slot
+      // (if this was not the temporary core) no longer belongs to a match.
+      for(const p of this.active()){
+        const slot=p.inventory?.slots[p.tournamentSelection?.slotId];
+        if(slot?.locked&&slot.instanceId===p.build.instanceId){
+          slot.locked=false;
+          slot.revision++;
+        }
+      }
+    }
     this.phaseRevision++;
     this.phase = phase;
     this.paused = false;
@@ -145,7 +171,8 @@ export class Room {
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
     for (const p of this.members()) {
       // Slot resets and a new run in the same room must not mint a second pass
-      // or restore a consumed safety floor. Unused passes remain with the pupil.
+      // or restore a consumed safety floor. Unused passes and discoveredHidden
+      // remain with the same pupil in this room.
       if(signatureBuild(this)&&p.inventory){
         p.savedPasses=p.inventory.changePasses;
         p.safeguardUsed=p.inventory.safeguardUsed;
@@ -232,7 +259,8 @@ export class Room {
       const hidden=signatureBuild(b)?b.hidden:CLASSES[b.classId]?.hidden;
       for(const kind of [b.level===19?'t1':null,hidden?'hidden':null].filter(Boolean)){
         const key=p.id+':'+slotId+':'+kind;if(this.announced.has(key))continue;
-        this.announced.add(key);this.announcements.push({id:this.runId+':'+key,name:p.name,ballName:form.name,tier:tierOf(b.level),kind,at:now});
+        const ballName=hidden&&signatureBuild(b)?signatureName(b.classId,1):form.name;
+        this.announced.add(key);this.announcements.push({id:this.runId+':'+key,name:p.name,ballName,tier:tierOf(b.level),kind,at:now});
       }
     }
     this.announcements=this.announcements.filter(x=>now-x.at<6500).slice(-8);
@@ -299,7 +327,6 @@ export class Room {
   focus(p) {
     if(this.ranking&&this.settings.mode==='ranking')return this.ranking.focus(p);
     const active = this.competition?.active ?? [];
-    const chosen = active.find(a => a.id === p.focus);
     if (p.role === 'teacher') return p.focus ?? active[0]?.id ?? null;
     const includes = (a, id) => a.balls.some(b => b.id === id);
     const own = active.find(a => includes(a, p.id));
@@ -310,6 +337,12 @@ export class Room {
   }
   cacheBroadcast() {
     const selected=this.competition?.active.find(a=>a.id===this.teacher.focus);
+    if(signatureBuild(this)&&!selected&&this.competition?.stage==='tournament'){
+      // A manual choice owns its entire wave, including the intermission.
+      // Once those arenas retire, start the next wave on a real live match.
+      this.teacher.focus=this.competition.active.find(a=>!a.done)?.id??null;
+      this.lastBroadcast=null;
+    }
     if(selected?.done && (this.lastBroadcast?.id!==selected.id||this.lastBroadcast?.tick!==selected.tick))this.lastBroadcast=arenaSnapshot(selected);
   }
   resultsFor(p) {
@@ -347,7 +380,11 @@ export class Room {
     if(p.role==='teacher'&&!frame.arenas.length&&this.lastBroadcast?.id===p.focus) {
       frame.arenas=[this.lastBroadcast];frame.selectedResult={matchId:this.lastBroadcast.id,reason:this.lastBroadcast.reason,results:this.lastBroadcast.results};
     }
-    if(p.role==='teacher')frame.featured=this.featured.update(c.active,this.lastTickAt);
+    if(p.role==='teacher'){
+      // Recommendations have a 750 ms cache. Don't offer stale match buttons.
+      frame.featured=this.featured.update(c.active,this.lastTickAt)
+        .filter(row=>c.active.some(a=>a.id===row.matchId&&!a.done));
+    }
     return frame;
   }
   stateOrder(){return {stateSeq:++this.stateSeq,phaseRevision:this.phaseRevision,runGeneration:this.runGeneration};}
@@ -359,15 +396,18 @@ export class Room {
       return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
         serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?(this.settings.mode==='ranking'?{ranking:this.ranking.standings()}:this.resultsFor(p)):null,cheers:[],announcements:this.announcementsAt(now),
+        bankIsDefault:!!this.bank.isDefault,
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
           rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,
           ...(isTeacher?{correct:s.correct,answered:s.answered,
             initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
             initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,
+            ...(this.phase==='FORGE'&&signatureBuild(this)&&!s.waiting?forgeProgress(s):{}),
             level:Math.max(0,...(s.inventory?.slots??[]).filter(Boolean).map(b=>b.level))}:{}),
           // The frozen entrant (including temporary core) supersedes the teacher's training maximum.
           ...(signatureBuild(this)&&this.competition&&!s.waiting?
-            {level:s.build.level,classId:s.build.classId,ballId:s.build.ballId,rulesetId:this.rulesetId}:{})})),
+            {level:s.build.level,classId:s.build.classId,ballId:s.build.ballId,rulesetId:this.rulesetId,
+              ballName:this.competition.byId.get(s.id)?.ballName}:{})})),
         ...(isTeacher?{bank:bankPreview(this.bank)}:{})},me:{id:p.id,name:p.name,role:p.role,waiting:p.waiting,...current.me}};
     }
     const isTeacher = p.role === 'teacher';
@@ -380,11 +420,12 @@ export class Room {
     const build=publicBuild(p.build);
     return { type: 'state', room: { code: this.code, runId: this.runId, ...order, phase: this.phase, paused: this.paused,
       deadline: this.deadline, remainingMs: this.paused ? this.left : Math.max(0, (this.deadline ?? now) - now),
-      serverTime: now, settings: this.settings, ...this.versions, players, ...(isTeacher ? { bank: bankPreview(this.bank) } : {}),
+      serverTime: now, settings: this.settings, bankIsDefault:!!this.bank.isDefault, ...this.versions, players, ...(isTeacher ? { bank: bankPreview(this.bank) } : {}),
       battle: this.competition && this.frame(p), results: this.resultsFor(p),
       cheers: this.cheers.filter(c => now - c.at < 3500),announcements:this.announcementsAt(now) },
       me: { id: p.id, name: p.name, role: p.role, waiting: p.waiting, correct: p.correct, answered: p.answered,
         ...build, tier: tierOf(build.level), pendingForge:build.lastForge??null,
+        ...(signatureBuild(this)&&!isTeacher?{achievements:{discovered:['basic',...(p.discoveredHidden??[])]}}:{}),
         question: this.phase === 'QUIZ' ? publicQuestion(p.questions[p.answered]) : null, lastAnswer: p.lastAnswer } };
   }
 }

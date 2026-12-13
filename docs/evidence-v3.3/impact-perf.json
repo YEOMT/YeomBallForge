@@ -1,0 +1,91 @@
+{
+  "browser": "134.0.6998.35",
+  "seed": 33002,
+  "builds": [
+    [
+      "cue_master",
+      "c",
+      "b"
+    ],
+    [
+      "gomu_pirate",
+      "abc",
+      "a"
+    ]
+  ],
+  "scope": "Muted Chromium, local files and preloaded cores, DPR 1, no capture, 0.5s warmup + 6s, one run per configuration. Each version uses its own authoritative recording.",
+  "samples": [
+    {
+      "version": "3.2",
+      "width": 640,
+      "height": 720,
+      "low": false,
+      "fps": 53.87,
+      "n": 325,
+      "p95IntervalMs": 33.4,
+      "p95DispatchMs": 3.5,
+      "peakFrames": 6,
+      "peakRgbaBytes": null,
+      "limitRgbaBytes": null,
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 0,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "version": "3.3",
+      "width": 640,
+      "height": 720,
+      "low": false,
+      "fps": 53.06,
+      "n": 321,
+      "p95IntervalMs": 33.3,
+      "p95DispatchMs": 3.6,
+      "peakFrames": 6,
+      "peakRgbaBytes": 147000,
+      "limitRgbaBytes": 8388608,
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 17,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "version": "3.3",
+      "width": 390,
+      "height": 484,
+      "low": false,
+      "fps": 59.84,
+      "n": 360,
+      "p95IntervalMs": 16.7,
+      "p95DispatchMs": 3.7,
+      "peakFrames": 6,
+      "peakRgbaBytes": 91164,
+      "limitRgbaBytes": 8388608,
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 17,
+        "damageLabelLimit": 96
+      }
+    },
+    {
+      "version": "3.3",
+      "width": 390,
+      "height": 484,
+      "low": true,
+      "fps": 60,
+      "n": 362,
+      "p95IntervalMs": 16.7,
+      "p95DispatchMs": 3.6,
+      "peakFrames": 6,
+      "peakRgbaBytes": 91164,
+      "limitRgbaBytes": 8388608,
+      "diagnostics": {
+        "portraits": 0,
+        "damageLabels": 17,
+        "damageLabelLimit": 96
+      }
+    }
+  ]
+}

@@ -37,6 +37,7 @@ export function parseBank(text, filename = '예시 문제은행') {
 const explanations = DEFAULT_PRACTICE_QUESTIONS.map(q=>q[3]);
 export function defaultBank() {
   const bank = parseBank(sample, DEFAULT_BANK_NAME);
+  bank.isDefault = true;
   bank.items.forEach((q, i) => { q.explanation = explanations[i]; });
   return bank;
 }

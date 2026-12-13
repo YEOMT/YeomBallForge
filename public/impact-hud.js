@@ -73,7 +73,9 @@ export function battleVerdict(frame) {
   if (!winner || !['ko','decision_double_ko','decision_time'].includes(result.reason)) return null;
   const title = frame.balls.length === 1 ? '부전승' :
     result.reason === 'ko' ? 'K.O.' : result.reason === 'decision_double_ko' ? '동시 KO 판정승' : '판정승';
-  return {title, name: String(winner.name || winner.ballName || '출전 공'), knockout: title === 'K.O.',
+  const showBall = (frame.rulesetId === 'signature-v3' || winner.signature) && winner.ballName;
+  return {title, name: String(showBall || winner.name || winner.ballName || '출전 공'),
+    player: showBall && winner.name ? String(winner.name) : '', knockout: title === 'K.O.',
     tier: effectTier(winner.level)};
 }
 
@@ -114,8 +116,8 @@ function drawVerdict(c, result, width, height, top, now, frame, options) {
   c.textBaseline = 'top';
   c.font = '900 ' + size + 'px system-ui, "Malgun Gothic", sans-serif';
   const titleWidth = c.measureText(result.title).width;
-  const cardWidth = Math.min(width - 12, Math.max(titleWidth + 40, width * .26, 132));
-  const cardHeight = size * 1.18 + subSize + 13;
+  const cardWidth = Math.min((width - 12)/pop, Math.max(titleWidth + 40, width * .26, result.player?subSize*18:132));
+  const cardHeight = size * 1.18 + subSize * (result.player?2.35:1) + 13;
   const x = -cardWidth / 2;
   c.fillStyle = '#152334ed';
   c.fillRect(x, 0, cardWidth, cardHeight);
@@ -138,6 +140,10 @@ function drawVerdict(c, result, width, height, top, now, frame, options) {
   c.fillStyle = '#fff';
   c.font = '700 ' + subSize + 'px system-ui, "Malgun Gothic", sans-serif';
   c.fillText(result.name + ' 승리', 0, size * 1.14 + 4, cardWidth - 16);
+  if(result.player){
+    c.fillStyle='#b3cfdf';
+    c.fillText('플레이어 · '+result.player,0,size*1.14+subSize*1.35+4,cardWidth-16);
+  }
   c.restore();
 }
 

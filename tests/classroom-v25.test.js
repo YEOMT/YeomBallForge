@@ -38,17 +38,17 @@ test('60s quiz and 60s forge commit at receive-time boundaries, seed once and re
   assert.deepEqual(room.ranking.initialStandings,initial);assert.equal(p.inventory.tickets,11);
 });
 
-test('one completed pupil waits; disconnected pupils do not count as completed; all initial answers award 90 tickets',()=>{
+test('one completed pupil waits; disconnected pupils do not count as completed; all initial answers award 110 tickets',()=>{
   const {room,students:[a,b],answer,op}=fixture();
-  for(let i=0;i<40;i++)answer(a,i);
-  assert.equal(a.inventory.tickets,90);assert.equal(room.phase,'QUIZ');assert.equal(a.rankingQuestion,null);
-  assert.equal(room.state(a,40).me.initialQuizComplete,true);assert.equal(room.state(room.teacher,40).room.ranking.initialQuiz.complete,1);
+  for(let i=0;i<50;i++)answer(a,i);
+  assert.equal(a.inventory.tickets,110);assert.equal(room.phase,'QUIZ');assert.equal(a.rankingQuestion,null);
+  assert.equal(room.state(a,50).me.initialQuizComplete,true);assert.equal(room.state(room.teacher,50).room.ranking.initialQuiz.complete,1);
   b.socket=null;room.tick(1000);assert.equal(room.phase,'QUIZ');assert.throws(()=>op(a,'createBall',1000,{slotId:1}));
-  for(let i=0;i<40;i++)answer(b,1001+i);
-  assert.equal(room.phase,'FORGE');assert.equal(room.ranking.phaseEndAt,61040);assert.equal(b.inventory.tickets,90);
-  op(a,'createBall',1041,{slotId:1});assert.equal(a.inventory.tickets,90);
-  room.tick(61040);assert.equal(room.phase,'ACTIVE');assert.equal(a.rankingQuestion,null);
-  room.tick(89999);assert.equal(a.rankingQuestion,null);room.tick(90000);assert.ok(a.rankingQuestion);answer(a,90000);assert.equal(a.inventory.tickets,92);
+  for(let i=0;i<50;i++)answer(b,1001+i);
+  assert.equal(room.phase,'FORGE');assert.equal(room.ranking.phaseEndAt,61050);assert.equal(b.inventory.tickets,110);
+  op(a,'createBall',1051,{slotId:1});assert.equal(a.inventory.tickets,110);
+  room.tick(61050);assert.equal(room.phase,'ACTIVE');assert.equal(a.rankingQuestion,null);
+  room.tick(89999);assert.equal(a.rankingQuestion,null);room.tick(90000);assert.ok(a.rankingQuestion);answer(a,90000);assert.equal(a.inventory.tickets,112);
 });
 
 test('pause preserves prep deadlines and every clock, teacher advance/end require explicit confirmation',()=>{

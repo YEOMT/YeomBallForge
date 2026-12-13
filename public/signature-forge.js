@@ -2,8 +2,8 @@ import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName,SIGNATURE_RULE
 import {signatureRef} from './packages/content/signature-build.js';
 import {forgeQuote} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
-import {htmlEsc as esc,portrait} from './ball-ui.js';
-import {signatureStyle} from './signature-feedback.js';
+import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
+import {choiceInfo} from './signature-choice.js';
 
 const normal=Object.values(classes).filter(row=>!row.hidden);
 const indexOf=letter=>'abc'.indexOf(letter);
@@ -17,7 +17,6 @@ const directions=['a','b','c'];
 const label={class:'나의 공 선택',augment:'증강 선택',awakening:'영역 각성',finisher:'초월 선택',change:'직업 변경'};
 const milestone={3:'첫 증강',6:'보조 기술',9:'새 기술',12:'대응 기술',15:'연계 완성',16:'영역 각성',18:'영역 강화',20:'초월'};
 const ok={class:'이 공으로 확정',augment:'이 증강으로 확정',awakening:'이 영역으로 각성',finisher:'이 기술로 초월',change:'변경권 1장 사용 · 확정'};
-const pickIndex=(c,level,d)=>c.u[indexOf(d)][AUGMENT_LEVELS.indexOf(level)+1];
 const tile=(action,value,current,content,color,off)=>`<button type="button" class="sig-card" style="--accent:${esc(color)}" data-action="${action}" data-value="${esc(value)}" aria-pressed="${value===current}" ${off?'disabled':''}>${content}</button>`;
 
 export function signatureDraft(b,action,value,previous){
@@ -42,12 +41,15 @@ function buildList(b,other){
   if(!c)return '';
   const rows=[];
   const add=(lv,title,first,second)=>{
-    rows.push(`<li class="${lv>b.level+1?'sig-dormant':''}"><strong>Lv.${lv} ${esc(title)}${lv>b.level+1?' · 대기':''}</strong><span>${esc(first)}</span>${other?`<span>→ ${esc(second)}</span>`:''}</li>`);
+    rows.push(`<li class="${lv>b.level+1?'sig-dormant':''}"><strong>Lv.${lv} ${esc(title)}${lv>b.level+1?' · 보유 · 현재 비활성':''}</strong><span>${esc(first)}</span>${other?`<span>→ ${esc(second)}</span>`:''}</li>`);
   };
   for(const lv of [...AUGMENT_LEVELS,16].sort((a,b)=>a-b)){
     const pick=lv===16?b.awakeningPick:b.augmentPicks?.[lv];
     if(!pick)continue;
-    const description=row=>lv===16?row.a[indexOf(pick)].join(' · '):pickIndex(row,lv,pick);
+    const description=row=>{
+      const info=choiceInfo(row,lv,pick);
+      return [info.name,info.trigger,info.description].join(' · ');
+    };
     add(lv,pick.toUpperCase(),description(c),other&&description(other));
   }
   return rows.length?`<ul class="sig-path">${rows.join('')}</ul>`:'';
@@ -55,7 +57,8 @@ function buildList(b,other){
 export function buildDetails(b){
   if(!isSignature(b))return '';
   const list=buildList(b);
-  return list?`<details class="sig-details"><summary>나의 성장 기록</summary>${list}</details>`:'';
+  return `<details class="sig-details"><summary>능력치와 나의 성장 기록</summary>${weightLine(b)}
+    ${list||'<p>Lv.3에서 첫 증강을 선택해요.</p>'}</details>`;
 }
 
 function choicePanel(b,draft,off,canChange,mode){
@@ -65,7 +68,7 @@ function choicePanel(b,draft,off,canChange,mode){
     if(!rare)return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
     return `<section class="sig-pane sig-rare" data-decision="hidden-offer" style="--accent:${esc(rare.c)}"><div class="sig-kicker">히든 전직 찬스! · <time data-offer-end="${offer.expiresAt}"></time></div>
       ${portrait({classId:rare.id,level:b.level},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
-      <p>${esc(rare.desc)}</p><p>레벨과 선택 방향은 그대로 이어져요.</p>
+      <p>Lv.${b.level+1} · ${esc(signatureName(rare.id,b.level))}</p><p>전직하면 이 방의 내 도감에 등록돼요.<br>레벨과 선택 방향은 그대로 이어져요.</p>
       <div class="sig-actions">${btn('hidden','현재 공 유지',off,'no')}${btn('hidden','히든 전직',off,'yes','sf-primary')}</div>
       <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
   }
@@ -73,10 +76,9 @@ function choicePanel(b,draft,off,canChange,mode){
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong><span>${esc(row.desc)}</span>`,row.c,off||change&&row.id===b.classId)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
-      const move=signatureStyle('v3:'+c.id+':'+(b.level+1)+':'+pick)?.move;
-      const [name,desc]=mode==='awakening'?c.a[i]:[move?c.u[i][0]+' · '+move:c.u[i][0],pickIndex(c,b.level+1,pick)];
+      const {name,description,trigger}=choiceInfo(c,b.level+1,pick);
       return tile('sigPreview',pick,selected,
-        `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span>${esc(desc)}</span>`,
+        `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span><em>${esc(trigger)}</em> ${esc(description)}</span>`,
         ['#ffb260','#6fdcff','#bfadff'][i],off);
     });
   const comparison=other?`<div class="sig-compare"><strong>${esc(signatureName(b.classId,b.level))} → ${esc(signatureName(other.id,b.level))}</strong>
@@ -85,7 +87,7 @@ function choicePanel(b,draft,off,canChange,mode){
   const heading=grid?label[mode]:'Lv.'+lv+' '+milestone[lv];
   const links=!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
-    <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(c.n[0])}</span></div>
+    <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${label[mode]}">${list.join('')}</div>
     ${comparison}
@@ -103,10 +105,13 @@ export function signatureForge(s){
   const wrap=html=>`<div class="sig-forge ${s.options?.reduced?'sig-reduced':''}" style="--accent:${esc(c?.c||'#caef70')}">${html}</div>`;
   if(receipt&&!receipt.acknowledged){
     const success=receipt.success;
+    const from=receipt.before?.ballName,to=receipt.after?.ballName;
+    const evolved=success&&[5,10,16,20].includes(lv)&&from&&to&&from!==to;
     const title=success?lv===20?'초월 달성!':lv===16?'영역 각성 해금':lv===5||lv===10?'이름 진화!':'강화 성공!':receipt.protected?'보호 강화 · 유지':receipt.quote?.safeguard?'안전장치 발동':'강화 실패';
     return wrap(`<section data-result-id="${esc(receipt.resultId)}" class="sig-pane sig-receipt ${success?'sig-up':''}" role="status">
       <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}</strong>
-      <p>${lv===2&&!c?'나의 공을 선택할 차례예요.':name} · 강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
+      ${evolved?`<div class="sig-evolved"><span>${esc(from)}</span> → <strong>${esc(to)}</strong></div>`:''}
+      <p>${evolved?'':lv===2&&!c?'나의 공을 선택할 차례예요. · ':name+' · '}강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
       ${btn('ackForge','계속하기',off||!s.receiptReady,receipt.resultId,'sf-primary')}</section>`);
   }
   if(mode&&!b.storageLocked&&!b.locked)return wrap(choicePanel(b,draft,off,canChange,mode));
@@ -117,10 +122,12 @@ export function signatureForge(s){
   const normal=lv<20&&forgeQuote(b,false);
   const options=lv===20?'<p>Lv.20 초월 완료</p>':`<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
     <div class="sig-attempt">${choice(normal,false)}${lv>1?choice(forgeQuote(b,true),true):''}</div>
+    ${b.tickets<normal.totalCost?'<p class="sig-cost-hint">일반 강화에 '+(normal.totalCost-b.tickets)+'장이 더 필요해요.</p>':''}
     ${s.room.phase==='ACTIVE'&&b.tickets<normal.totalCost?btn('rankTab','문제 풀기',off,'quiz'):''}`;
   return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
     <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}</small><h3>${name}</h3>
+    <small class="sig-wallet">강화권 ${b.tickets}장</small>
     ${b.awakeningPick&&lv>=16?`<small>영역 · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
     ${c&&s.changePasses?btn('sigChange','직업 변경 · 1장',!canChange):''}</div>
     ${b.locked?'<p>출전 중 · 다른 공을 육성할 수 있어요.</p>':b.storageLocked?'<p>보관 잠금을 해제하면 육성할 수 있어요.</p>':options}

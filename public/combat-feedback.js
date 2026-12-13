@@ -105,13 +105,28 @@ export function feedbackFor(e){
 }
 
 // Screen-space labels use applied damage, never attack power or a cosmetic crit.
-export function damageNumber(e,{width=960,initialMaxHp=300}={}){
+export function damageNumber(e,{width=960,initialMaxHp=300,abilityRevision=0}={}){
   const healing=e.type==='heal',part=e.type==='part-hit',blocked=e.type==='block';
   const amount=Math.max(0,Number(healing?e.healing:blocked?e.blocked:e.damage)||0);
   if(!blocked&&amount<=0)return null;
   const ratio=amount/Math.max(1,e.initialMaxHp||initialMaxHp),dot=impactCategory(e)==='dot';
   const critical=e.critical===true&&typeof e.criticalReason==='string'&&e.criticalReason.length>0;
   const tier=sanitizeTier(e.presentationTier);
+  if(abilityRevision>=4){
+    if(!['hit','heal','block','part-hit'].includes(e.type)||!Number.isFinite(amount))return null;
+    const support=healing||blocked||part;
+    const grade=dot||support||ratio<.015?0:ratio<.04?1:ratio<.09?2:ratio<.16?3:4;
+    const size=support?20:[17,24,34,49,65][grade];
+    const scale=width<=390 ? .76 : width<540 ? .86 : 1;
+    // Server hit values have one decimal place. Never promote e.g. 4.6 to 5.
+    const digits=String(Number(amount.toFixed(amount<.1?2:1)));
+    const crit=!support&&!dot&&critical;
+    const prefix=healing?'+':blocked?e.kind==='absorb'?'흡수 ':e.kind==='evade'?'회피 ':e.captured?'포획 ':'방어 ':
+      part?'부품 −':crit?'치명 −':'−';
+    return {text:amount?prefix+digits:prefix.trimEnd(),amount,ratio,grade,
+      critical:crit,tier,dot,support,large:grade>=2,size:Math.round(size*scale),
+      color:healing?'#5cffa9':blocked||part?'#81e9ff':dot?'#d1dbea':['#f1f5ff','#fff5d5','#ffce61','#ff9145','#ff6053'][grade]};
+  }
   const large=!dot&&!healing&&!blocked&&(critical||ratio>=.08);
   const size=(blocked||healing?18:dot?15:critical||ratio>=.12?40:ratio>=.08?33:ratio>=.03?23:19)+(large?tier:0);
   const number=amount>=1?String(Math.round(amount)):String(Number(amount.toFixed(amount<.1?2:1)));
@@ -138,6 +153,7 @@ export function damageGroups(events){
 // Screen-space placement prevents adjacent applied values reading as one number.
 // The event ledger stays intact even when a crowded frame cannot fit a label.
 export function placeDamageLabel({x,y,width,height,bounds},placed){
+  if(!Number.isFinite(x+y+width+height)||width>bounds.right-bounds.left||height>bounds.bottom-bounds.top)return null;
   const offsets=[[0,0],[0,-height-5],[0,height+5],[-width-8,0],[width+8,0],[0,-2*(height+5)],[0,2*(height+5)],[-width-8,-height-5],[width+8,-height-5]];
   for(const [dx,dy] of offsets){
     const px=clamp(x+dx,bounds.left+width/2,bounds.right-width/2),py=clamp(y+dy,bounds.top+height,bounds.bottom);
@@ -194,6 +210,12 @@ export function damageLettering(label,source,event,u,reduced){
     case 'energy':dy-=9*pulse;break;
     case 'space':dx=7*Math.sin(TAU*rise);break;
     case 'crystal':dy-=4*pulse;break;
+  }
+  if(label.grade!=null){
+    const recoil=label.large&&!reduced?Math.sin(30*u)*Math.max(0,1-5*u)*label.grade*1.65:0;
+    const pop=reduced?1:1+[0,.065,.115,.155,.22][label.grade]*Math.max(0,1-u*5)**2;
+    return {color:label.color,accent:damageStyle(event,source).accent,pop,
+      dx:reduced?0:dx+recoil,dy:reduced?0:label.dot?-rise*14:dy};
   }
   return {color:theme==='neutral'?label.color:color,dx,dy,
     font:size=>(slant?'italic ':'')+'900 '+size+'px '+font+', "Malgun Gothic", sans-serif'};
