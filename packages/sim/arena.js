@@ -48,7 +48,8 @@ const DUEL_SIDE = 240;
 // constants in isolated worker modules, never via a room or client option.
 const IMPACT_SIDE = 244;
 const IMPACT_WALL = true;
-const IMPACT_MACE = .018;
+// The .018 candidate repeatedly reduced mace wins on the paired schedules.
+const IMPACT_MACE = .020;
 const IMPACT_REBOUND = .08;
 export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
 
