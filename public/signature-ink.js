@@ -38,10 +38,11 @@ const crests={
 };
 const stamps=new Map(),turn=Math.PI*2;
 const spectrum=['#d84068','#e56809','#b78d07','#179e57','#168fa5','#6253ce','#9d31bd'];
-export function drawCrest(c,b,width,height,col,opening=false){
+export function drawCrest(c,b,width,height,col,opening=false,adornment=1){
+  const fade=opening?1:Math.min(.85,adornment),scale=opening?1:.92;
   if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId)){
-    const r=Math.min(width,height)*.39;
-    c.save();c.globalAlpha*=opening ? .38:.19;
+    const r=Math.min(width,height)*.39*scale;
+    c.save();c.globalAlpha*=opening ? .38:.19*fade;
     c.strokeStyle=col;c.lineWidth=1.25;
     for(const i of [-1,1]){
       c.beginPath();
@@ -58,8 +59,8 @@ export function drawCrest(c,b,width,height,col,opening=false){
   const path=crests[b.classId]?.[b.signature.awakeningPick==='a'?0:1];
   if(!path||typeof Path2D==='undefined')return;
   if(!stamps.has(path))stamps.set(path,new Path2D(path));
-  const k=Math.min(width,height)/104;
-  c.save();c.scale(k,k);c.strokeStyle=col+(opening?'57':'29');c.lineWidth=1.75;
+  const k=Math.min(width,height)/104*scale;
+  c.save();c.globalAlpha*=fade;c.scale(k,k);c.strokeStyle=col+(opening?'57':'29');c.lineWidth=1.75;
   c.lineJoin='round';c.lineCap='round';c.stroke(stamps.get(path));c.restore();
 }
 

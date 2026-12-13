@@ -3,7 +3,8 @@ import {readoutTiming as timing,addDamage,digits,themeFor} from './clarity-theme
 
 const ms=ticks=>ticks*1000/60;
 const order=(a,b)=>b.priority-a.priority||Number(b.first)-Number(a.first)||a.seq-b.seq;
-const byImportance=(a,b)=>Number(b.finishing)-Number(a.finishing)||Number(b.label.critical)-Number(a.label.critical)||
+const byImportance=(a,b)=>Number(b.finishing)-Number(a.finishing)||Number(b.kind==='wallslam')-Number(a.kind==='wallslam')||
+  Number(a.label.dot)-Number(b.label.dot)||Number(b.label.critical)-Number(a.label.critical)||
   Number(b.label.large)-Number(a.label.large)||b.lastTick-a.lastTick||b.damage-a.damage;
 const supportAmount=e=>e.type==='block'?e.blocked:e.type==='heal'?e.healing:0;
 
@@ -27,6 +28,7 @@ export class ClarityFeed{
   constructor(frame,names){
     this.names=names;this.builds=names.lockedBuilds(frame);
     this.id=frame.id;this.seq=-1;
+    this.revision=frame.abilityRevision;
     this.markers=new Map();
     if(frame.balls.length===2&&frame.balls[0].classId===frame.balls[1].classId){
       this.markers.set(frame.balls[0].id,'●');this.markers.set(frame.balls[1].id,'◆');
@@ -84,16 +86,19 @@ export class ClarityFeed{
       if(e.type!=='hit')continue;
       const name=attackName(e,this.builds);
       if(name==='기타 피해'||!this.names.knownAbility(e,this.builds))this.unknown.add(skillKey);
-      const id=castIdentity(e,this.builds)+'/'+targetId;
+      const phase=this.revision>=7?JSON.stringify([impactCategory(e)==='wallslam',impactCategory(e)==='dot',
+        !!e.reflected,e.critical===true&&!!e.criticalReason?.trim(),finishing]):'';
+      const id=castIdentity(e,this.builds)+'/'+targetId+phase;
       const prior=this.totals.get(id);
       const periodic=e.domainId===skillKey||e.kind==='shadow'||impactCategory(e)==='dot';
-      const old=periodic&&prior&&tick-prior.start>timing.burstMaxTickDelta?null:prior;
+      const old=(this.revision>=7||periodic)&&prior&&tick-prior.start>timing.burstMaxTickDelta?null:prior;
       const damage=addDamage(old?.damage??0,e.damage),count=(old?.count??0)+1;
       const receipt={name,damage,count,id,start:old?.start??tick,tick,sourceId,targetId,
         theme:themeFor(sourceClassId),large:damage/initialMaxHp>=.04,heavy:damage/initialMaxHp>=.09,
         finishing:finishing||!!old?.finishing,
-        text:name+' '+digits(damage)+(count>1?' · '+count+'타':'')};
+        text:[name,digits(damage,this.revision)].filter(Boolean).join(' ')+(count>1?' · '+count+'타':'')};
       this.totals.set(id,receipt);
+      if(!digits(damage,this.revision)&&!finishing)continue;
       const last=this.receipts.get(sourceId);
       if(!last||last.id===id||receipt.finishing||
         (!last.finishing&&(!last.large||receipt.large)&&(!last.heavy||receipt.heavy)))this.receipts.set(sourceId,receipt);
@@ -106,12 +111,13 @@ export class ClarityFeed{
       if(!old&&this.casts.size>=2)continue;
       this.casts.set(sourceId,candidate);settled.add(sourceId);this.shown.add(sourceId+'/'+key);
     }
-    for(const group of damageGroups(hits,{abilityRevision:5,groups:this.groups}))this.flights.add(group);
+    for(const group of damageGroups(hits,{abilityRevision:this.revision,groups:this.groups}))this.flights.add(group);
   }
   view(tick,width){
     const flights=[],casts=[],counts=new Map();
     for(const group of this.flights){
-      const label=damageNumber(group,{abilityRevision:5,width});
+      const label=damageNumber(group,{abilityRevision:this.revision,width});
+      if(!label)continue;
       const duration=label.large?timing.largeFlightMs:timing.flightMs;
       const age=ms(tick-group.lastTick);
       if(age<duration&&age>=0)flights.push({...group,label,age,duration,group});
@@ -120,7 +126,7 @@ export class ClarityFeed{
       const age=ms(tick-cast.tick);
       if(age<cast.duration&&age>=0)casts.push({...cast,age,group:cast});
     }
-    return {markers:this.markers,casts:casts.sort(order),receipts:this.receipts,support:this.support,
+    return {revision:this.revision,markers:this.markers,casts:casts.sort(order),receipts:this.receipts,support:this.support,
       fallback:new Map(),flights:flights.sort(byImportance).filter(e=>{
         const count=counts.get(e.targetId)||0;
         counts.set(e.targetId,count+1);return count<timing.damageMaxPerTarget;

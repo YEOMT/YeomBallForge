@@ -19,3 +19,11 @@
   .sf-session .ct-prep .ct-metrics{gap:6px}
   .sf-session .ct-prep .ct-metrics dt{font-size:clamp(12px,3.65vw,15px)}
 }
+/* Battle paint before the first canvas frame, including fullscreen transitions. */
+.sf-arena,.sf-arena>canvas,.rank-canvas,.sf-replay canvas,.practice-arena,
+.sf-lobby-demo canvas,.sf-stages:fullscreen,.sf-stages::backdrop,canvas:fullscreen {
+  background:#09111D;color:#F2F7FF;
+}
+.sf-arena {border-color:#344861;box-shadow:0 5px 22px #09111d33}
+.sf-arena>header,.sf-arena>footer {background:#101B2B;color:#F2F7FF;border-color:#344861}
+.sf-arena>footer,.sf-arena>header small,.sf-arena>footer small {color:#B4C6DA}

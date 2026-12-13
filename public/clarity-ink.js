@@ -107,7 +107,10 @@ export function drawClarity(c,info,players,{w,h,hudHeight,ox,oy,scale,dpr,burnin
     const target=players.find(b=>b.id===e.targetId);
     const r=(target?.r??17)*scale;
     const x=ox+e.x*scale+dx,y=oy+e.y*scale+dy;
-    const box=reserveNear({x,y,r},width,height,bounds,occupied,{anchor:e.group.anchor});
+    const other=players.find(b=>b.id===e.sourceId);
+    const side=target&&other&&(target.x!==other.x?target.x<other.x:target.id<other.id);
+    const preferred=side==null?undefined:secondary?(side?6:5):(side?2:0);
+    const box=reserveNear({x,y,r},width,height,bounds,occupied,{anchor:e.group.anchor??preferred});
     if(!box){
       if(!secondary&&!info.fallback.has(e.sourceId))info.fallback.set(e.sourceId,label.text);
       return;
@@ -119,9 +122,9 @@ export function drawClarity(c,info,players,{w,h,hudHeight,ox,oy,scale,dpr,burnin
   }
   const primary=[],secondary=[];
   for(const e of info.flights)(primary.some(p=>p.targetId===e.targetId)?secondary:primary).push(e);
-  for(const e of primary)if(e.label.large||e.label.critical)damage(e,false);
+  for(const e of primary)if(e.label.large||e.label.critical||e.kind==='wallslam')damage(e,false);
   for(const e of info.casts)cast(e);
-  for(const e of primary)if(!e.label.large&&!e.label.critical)damage(e,false);
+  for(const e of primary)if(!e.label.large&&!e.label.critical&&e.kind!=='wallslam')damage(e,false);
   for(const e of secondary)damage(e,true);
   c.restore();
   return placements;

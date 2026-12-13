@@ -19,13 +19,13 @@ function supportLine(c,clarity,id,x,y,width,small){
   const size=small?10:12;
   c.save();c.font='800 '+size+'px Consolas,monospace';
   let used=0;
-  if(heal){
-    const text='+'+digits(heal.sum);
+  if(digits(heal?.sum,clarity.revision)){
+    const text='+'+digits(heal.sum,clarity.revision);
     used=c.measureText(text).width+4;c.fillStyle='#62f2a4';
     c.fillText(text,x+width-used,y);
   }
-  if(shield){
-    const text=digits(shield.sum);
+  if(digits(shield?.sum,clarity.revision)){
+    const text=digits(shield.sum,clarity.revision);
     used+=c.measureText(text).width+size+6;
     const left=x+width-used;
     c.fillStyle='#8ce8ff';
@@ -44,13 +44,13 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     if(!b)return;const width=duel?(w-pad*2-gap)/2:w-pad*2-(small?80:146),x=pad+i*(width+gap),right=duel&&i===1;
     const identity=combatName(b)||CLASSES[b.classId]?.name||'기본 공';
     const player=`${b.name} · Lv.${Math.max(1,Math.min(20,Number(b.level)+1))}`;
-    c.textAlign='left';c.fillStyle='#edf5fa';c.font=`800 ${small?12:16}px "Segoe UI","Malgun Gothic",sans-serif`;
+    c.textAlign='left';c.fillStyle='#F2F7FF';c.font=`800 ${small?12:16}px "Segoe UI","Malgun Gothic",sans-serif`;
     // Canvas maxWidth preserves the full story name even inside a narrow replay.
     const clarity=options.clarity,marker=clarity?.markers.get(b.id),receipt=clarity?.receipts.get(b.id);
     const fallback=clarity?.fallback.get(b.id);
     if(clarity)c.fillStyle=themeFor(b.classId).color;
     c.fillText((marker?marker+' ':'')+(b.signature?identity:player),x,small?5:7,width);
-    const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#adbeca';
+    const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#B4C6DA';
     const support=clarity?supportLine(c,clarity,b.id,x,small?23:28,width,small):0;
     c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x,small?23:28,Math.max(32,width-support));
     const y=small?43:49,barH=small?19:22,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);

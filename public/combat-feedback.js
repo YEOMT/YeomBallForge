@@ -21,11 +21,13 @@ const materials=new Map([
   ['scrap_mech', 'scrap_mech',  'steel',   '#364862','#16ccea','part'],
   ['prism',      'prism',       'prism',   '#5346a1','#26d9da','glass'],
   ['gravity',    'collapse',    'orbit',   '#332562','#945adb','void'],
+  ['gomu_pirate','stretch',     'rubber',  '#812e38','#ffcb87','rubber'],
+  ['muhahan',    'repel',       'field',   '#2145a1','#6febff','refraction'],
   ['hourglass',  'echo',        'sand',    '#036558','#ffbc34','time'],
 ].map(([id,kind,chip,ink,accent,cue])=>[id,Object.freeze({kind,chip,ink,accent,cue})]));
 export const classMaterial=classId=>materials.get(classId);
 export const FEEDBACK_LIMITS=Object.freeze({maxStopMs:90,stopPerSecondMs:120,normalEffects:96,lowEffects:24,sfxVoices:4,sfxNodes:8});
-export function effectPriority(e){return e.type==='ko'?6:['domain-start','domain-end','domain-partition','domain-finisher-warning','domain-finisher-resolve'].includes(e.type)?5:['awakening-start','awakening-path','domain-warning','domain-action','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:(e.damage>0&&e.damage/(e.initialMaxHp||300)>=.08?5:3)):e.type==='shot'||e.type==='wall'?0:2;}
+export function effectPriority(e){if(e.finishing)return 6;if(e.contact||e.secondary)return 5;return e.type==='ko'?6:['domain-start','domain-end','domain-partition','domain-finisher-warning','domain-finisher-resolve'].includes(e.type)?5:['awakening-start','awakening-path','domain-warning','domain-action','control-start','control-end','swap','hero-growth'].includes(e.type)||/(charge$|portal-warning)/.test(e.kind)?4:['hit','block','heal','part-hit','part-break'].includes(e.type)?(impactCategory(e)==='dot'?1:(e.damage>0&&e.damage/(e.initialMaxHp||300)>=.08?5:3)):e.type==='shot'||e.type==='wall'?0:2;}
 function lowestEffect(effects){let lowest=0;for(let i=1;i<effects.length;i++)if(effectPriority(effects[i])<effectPriority(effects[lowest]))lowest=i;return lowest;}
 export function trimEffects(effects,limit){while(effects.length>limit)effects.splice(lowestEffect(effects),1);}
 export function retainEffect(effects,event,limit){trimEffects(effects,limit);if(effects.length>=limit){const lowest=lowestEffect(effects);if(effectPriority(effects[lowest])>effectPriority(event))return false;effects.splice(lowest,1);}effects.push(event);return true;}
@@ -68,12 +70,68 @@ export function impactCategory(e){
 }
 export function healthGeometry(x,width,blue,red,mirrored=false){const b=clamp(blue,0,1),r=clamp(Math.max(blue,red),0,1);return {blueX:mirrored?x+width-width*b:x,blueWidth:width*b,redX:mirrored?x+width-width*r:x,redWidth:width*r};}
 const RECIPES={body:[12,.6,.08,.06,120],slash:[10,.7,.09,.07,120],heavy:[66,4.5,.27,.22,220],blast:[48,3.3,.23,.18,190],wallslam:[58,3.9,.28,.22,240],guard:[22,1.1,.04,.04,130],bounce:[0,0,.01,.01,80],ice:[0,0,.04,.03,160],electric:[28,1.5,.12,.09,130],water:[25,1.1,.1,.08,180],summon:[18,.5,.07,.05,160],absorb:[15,.4,.05,.05,180],skill:[30,1.6,.12,.09,160],ko:[80,5,.26,.2,240],awakening:[0,0,0,0,240],evolution:[0,0,0,0,180],dot:[0,0,0,0,100],organic:[14,.4,.09,.05,150],pop:[17,.5,.16,.12,150],time:[0,0,.02,.02,180],space:[12,.2,.05,.05,180],part:[0,0,.02,.02,160]};
+// Revision 7 separates measured impulse from damage. A burn can finish the
+// match, but even a large DoT tick cannot turn into an airborne heavy strike.
+const skillCategory=Object.freeze({
+  crimson:'blast',frost:'ice',bolt:'electric',mace:'heavy',seed:'organic',blade:'slash',
+  portal:'space',summoner:'summon',crystal:'skill',beam:'blast',cue_master:'skill',
+  scrap_mech:'heavy',prism:'skill',gravity:'space',hourglass:'time',gomu_pirate:'pop',muhahan:'space'
+});
+function impactFeedback(e,category,normalized,grade,impulse){
+  const body=!!e.contact,paid=body?!!e.contact.paid:e.type==='hit'&&e.damage>0;
+  const finishing=!!e.finishing||e.type==='ko';
+  const wall=e.type==='wall'||category==='wallslam';
+  const slam=category==='wallslam',dry=body&&!paid;
+  const secondary=!!e.secondary||slam;
+  if(skillCategory[e.sourceClassId]&&paid&&!body&&!wall&&category!=='dot'&&!e.reflected)
+    category=skillCategory[e.sourceClassId];
+  const light=category==='dot'||e.impulse<0||e.signal?.phase==='impact'&&!e.signal.weight&&!(e.accelerated&&impulse>=100);
+  const direct=paid&&!wall&&!light&&impulse>=100;
+  const hard=body&&!dry&&normalized>=.6;
+  const normal=body&&!dry&&normalized>=.25;
+  const emphasis=paid&&!body&&!wall&&!light&&impulse>0&&normalized>=.6;
+  const guard=e.type==='block'&&(e.blocked>0||e.captured);
+  const tier=sanitizeTier(e.presentationTier);
+  const profile=classMaterial(e.sourceClassId);
+  const skill=paid&&!wall&&category!=='dot'&&e.kind!=='body'&&e.kind!=='ragebody';
+  const fracture=/fracture|shatter|ice-break/.test(e.kind);
+  const material=skill&&(!e.reflected||e.sourceClassId==='crystal')&&
+    (profile?.chip!=='ice'||fracture)?profile:null;
+  const heavy=hard||direct||emphasis||finishing||slam;
+  let stopMs=0,squash=0,priority=0,shake=0;
+  if(wall){
+    squash=secondary?.07+.04*normalized:.035*normalized;
+    if(secondary){stopMs=12;priority=3.9;}
+  }else if(direct||emphasis){
+    stopMs=Math.round(40+15*normalized);squash=.12+.04*normalized;
+    shake=2.8+normalized*1.4;priority=7+normalized;
+  }else if(hard){
+    stopMs=Math.round(35+15*(normalized-.6)/.4);squash=.1+.1*(normalized-.6);
+    shake=1.6+normalized*2.4;priority=6+normalized;
+  }else if(normal){
+    stopMs=Math.round(12+6*(normalized-.25)/.35);squash=.05+.03*(normalized-.25)/.35;priority=2+normalized;
+  }else if(body){
+    stopMs=dry?0:3;squash=dry?.018:.03;priority=dry?0:1;
+  }else if(paid&&!light){
+    stopMs=e.impactStrength>=.25?12:5;squash=category==='slash'?.036:.045+.028*normalized;
+    priority=1.5+normalized;
+  }else if(guard)priority=1;
+  if(finishing){
+    stopMs=75;priority=10;shake=4.8;
+    if(category!=='dot')squash=Math.min(.18,squash+.04);
+  }
+  return {category,grade,normalized,tier,material,heavy,stopMs,priority,shake,squash,
+    direction:Math.atan2(e.ny??0,e.nx??1),stretch:squash*.65,duration:heavy?106:84,
+    weight:dry?.08:normalized,slowMs:finishing?90:heavy&&!wall?45:0,slowRate:finishing?.38:.64,
+    measured:true,dry,light,fracture,finishing};
+}
 export function feedbackFor(e){
   const category=impactCategory(e),r=RECIPES[category]||RECIPES.skill;
   const impulse=typeof e.impulse==='number'?e.impulse:Math.hypot(e.impulse?.x||0,e.impulse?.y||0);
   const actual=Number(e.damage||e.blocked||0),grade=Number.isFinite(e.impactGrade)?clamp(e.impactGrade,0,3):clamp(Math.max(actual/25,impulse/170),.35,2);
   const ratio=actual/Math.max(1,e.initialMaxHp||300);
   const normalized=Number.isFinite(e.impactStrength)?clamp(e.impactStrength,0,1):clamp(impulse/320,0,1);
+  if(e.abilityRevision>=7)return impactFeedback(e,category,normalized,grade,impulse);
   const damageEvent=e.type==='hit'&&e.damage>0;
   const contact=(damageEvent&&category!=='dot')||e.type==='block'&&(actual>0||e.captured);
   const decisive=e.type==='ko';
@@ -120,12 +178,14 @@ export function damageNumber(e,{width=960,initialMaxHp=300,abilityRevision=0}={}
   const tier=sanitizeTier(e.presentationTier);
   if(abilityRevision>=5){
     if(!(healing||part||blocked||e.type==='hit')||!amount||!Number.isFinite(amount))return null;
+    const text=digits(amount,abilityRevision);
+    if(!text)return null;
     const support=healing||blocked||part,crit=!support&&confirmedCrit(e);
     const base=dot||support||ratio<.015?0:ratio<.04?1:ratio<.09?2:ratio<.16?3:4;
     const grade=e.finishing&&!support?4:Math.min(4,base+Number(crit));
     const theme=themeFor(e.sourceClassId);
     const size=(width<540?[13,17,23,31,40]:[17,23,32,44,56])[grade];
-    return {text:(healing?'+':blocked?'':'−')+digits(amount),amount,ratio,grade,theme,
+    return {text:(healing?'+':blocked||abilityRevision>=7?'':'−')+text,amount,ratio,grade,theme,
       icon:part?'gear':blocked?'shield':crit?'star':'',critical:crit,tier,dot,support,large:grade>=2,size,
       color:healing?'#5cffa9':blocked||part?'#81e9ff':theme.color};
   }
@@ -160,7 +220,7 @@ export function damageGroups(events,{abilityRevision=0,groups=new Map()}={}){
     for(const e of events){
       if(!['hit','part-hit'].includes(e.type)||!Number.isFinite(e.damage)||e.damage<=0)continue;
       const key=JSON.stringify([e.matchId,e.sourceId,e.targetId,e.type,e.skillKey??e.abilityId??e.kind,
-        e.rootAttackId??e.attackId??e.objectId??e.seq,!!e.reflected,confirmedCrit(e),!!e.finishing,impactCategory(e)==='dot']);
+        e.rootAttackId??e.attackId??e.objectId??e.seq,!!e.reflected,confirmedCrit(e),!!e.finishing,impactCategory(e)==='dot',abilityRevision>=7&&impactCategory(e)==='wallslam']);
       const old=groups.get(key);
       if(old&&e.tick>=old.tick&&e.tick-old.tick<=readoutTiming.burstMaxTickDelta){
         old.damage=addDamage(old.damage,e.damage);old.lastTick=e.tick;
