@@ -45,7 +45,7 @@ function fragmentPlan(frame,loser){
 }
 
 export function startFinish(frame,previous,now){
-  if(!hasDuelResult(frame))return null;
+  if(frame?.skipEndAnimation||!hasDuelResult(frame))return null;
   const verdict=battleVerdict(frame);
   if(!verdict)return null;
   const winner=frame.balls.find(b=>b.id===frame.outcome.winnerId);
@@ -55,6 +55,7 @@ export function startFinish(frame,previous,now){
   const style=damageStyle({},loser),material=classMaterial(loser.classId);
   return {
     id:frame.id,tick:frame.tick,start:now,verdict,winner,loser,shatter,style,material,
+    revision:frame.abilityRevision,tieRule:frame.outcome.tieRule,
     winnerParts:mounts(frame,previous,winner),loserParts:mounts(frame,previous,loser),
     fragments:shatter?fragmentPlan(frame,loser):[],
     cues:[...(shatter?[[345,material?.cue??response[style.theme]??'crack']]:[]),
@@ -107,7 +108,7 @@ function drawLoser(c,fin,time,options,render){
   c.save();c.translate(b.x,b.y);
   const r=b.r;
   if(!shatter||options.reduced){
-    const alpha=1-smooth((age-(shatter?145:460))/(shatter?335:550));
+    const alpha=1-smooth((age-(shatter?200:460))/(shatter?335:550));
     c.globalAlpha=alpha;
     render.ball(b);
     if(!shatter)circle(c,r,'rgba(218,227,236,.57)');
@@ -115,7 +116,7 @@ function drawLoser(c,fin,time,options,render){
     c.restore();return;
   }
   // Freeze, split, then travel. All distances below are relative to the victim.
-  const growth=smooth((age-120)/225),count=options.low?6:11;
+  const growth=smooth((age-200)/145),count=options.low?6:11;
   if(age<345){
     render.ball(b);
     if(growth>0)cracks(c,r,growth,count);
@@ -230,17 +231,26 @@ export function drawFinishTitle(c,fin,time,geometry){
   c.restore();
   c.textAlign='center';c.textBaseline='middle';
   c.font='900 '+size+'px system-ui, "Malgun Gothic",sans-serif';
-  c.fillStyle='#14263e';
+  c.fillStyle='#F2F7FF';c.lineWidth=Math.max(2,size*.075);c.strokeStyle='#09111D';c.lineJoin='round';
+  function line(text,offset,width){c.strokeText(text,0,offset,width);c.fillText(text,0,offset,width);}
   const title=fin.verdict.knockout?'승리':'판정승';
   const player=fin.verdict.player;
   if(player){
     const text=fin.verdict.name+' '+title+'!';
     const heading=Math.max(12,Math.min(size,size*w*.92/Math.max(1,c.measureText(text).width)));
     c.font='900 '+heading+'px system-ui, "Malgun Gothic",sans-serif';
-    c.fillText(text,0,h*.105,w*.92);
-    c.fillStyle='#344c66';
+    line(text,h*.105,w*.92);
+    c.fillStyle='#B4C6DA';
     c.font='700 '+Math.max(10,Math.min(24,h*.048))+'px system-ui, "Malgun Gothic",sans-serif';
-    c.fillText('플레이어 · '+player,0,h*.187,w*.88);
-  }else c.fillText(fin.verdict.name+' '+title,0,h*.115,w*.92);
+    line('플레이어 · '+player,h*.187,w*.88);
+  }else line(fin.verdict.name+' '+title,h*.115,w*.92);
+  c.font='800 '+Math.max(10,Math.min(23,h*.044))+'px system-ui, "Malgun Gothic",sans-serif';
+  c.fillStyle=fin.verdict.knockout?'#FFCD78':'#B4E3FF';
+  const reason=fin.verdict.knockout?'K.O.':fin.verdict.title.includes('동시')?'동시 KO 판정':'시간 판정';
+  if(fin.revision>=7){
+    const rule={hp_ratio:'잔여 체력 비율',effective_damage:'유효 피해 비율',pre_lethal_hp:'치명타 직전 체력',
+      max_root_damage:'최대 단일 공격',effective_roots:'유효 타격 수',first_hit_tick:'첫 유효 타격',seeded_order:'시드 순서'}[fin.tieRule];
+    line([reason,rule,'남은 HP '+Math.ceil(Math.max(0,fin.winner.hp))].filter(Boolean).join(' · '),h*.26,w*.88);
+  }
   c.restore();
 }

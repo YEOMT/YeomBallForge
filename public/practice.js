@@ -10,6 +10,7 @@ import {createBall,deleteBall,resetInventoryBall,setStorageLock,selectBall,selec
 import {createPracticeLesson,tickPracticeLesson,practiceEligibility,practiceQuestion,practiceAnswer,practiceReceipt,acknowledgePracticeForge,practiceForge,practiceForgeView,finishPracticeLesson} from './packages/content/practice-loop.js';
 import {createArena,stepArena,arenaSnapshot} from './packages/sim/arena.js';
 import {clarityReport} from './clarity-report.js';
+import {digits} from './clarity-themes.js';
 import {summarizeEvents,matchMoment,claritySummary,moveText} from './packages/sim/replay.js';
 import { createCompetition, stepCompetition, competitionSnapshot } from './packages/sim/index.js';
 import { drawEmblem, unlockAudio } from './arena.js';
@@ -51,14 +52,14 @@ function recordTick(record,arena){
 }
 function practiceReport(record){
   const own='practice-me',m=record.summary;
-  const {method,scene,attack}=matchMoment(m,own);
+  const {method,scene,attack}=matchMoment(m,own,digits);
   const result=m.winnerId===own?'승리':'패배';
   return '<h3 data-verdict>'+esc(method+' '+result)+'</h3><p>'+esc(scene)+'</p>'+
     (attack?'<strong class="practice-move">'+esc(attack)+'</strong>':'')+
     clarityReport(m,own)+
     '<details class="practice-details"><summary>전투 기록 · '+(m.durationTicks/60).toFixed(1)+'초</summary>'+
-    m.players.map(p=>'<h4>'+esc(p.name)+' · 피해 '+p.damage+'</h4>'+
-      p.details.map(move=>'<p>'+esc(moveText({...move,hits:move.count}))+'</p>').join('')).join('')+'</details>';
+    m.players.map(p=>'<h4>'+esc(p.name)+(digits(p.damage)?' · 피해 '+digits(p.damage):'')+'</h4>'+
+      p.details.map(move=>'<p>'+esc(moveText({...move,hits:move.count},digits))+'</p>').join('')).join('')+'</details>';
 }
 
 function newLabSeed(previous){
@@ -96,7 +97,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     render();
   }
   function stopBattle() {
-    ending.cancel();
+    ending.reset();
     cancelAnimationFrame(frame); broadcast?.destroy(); broadcast = null;
   }
   function header(){
@@ -185,7 +186,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       (active?'<div class="sf-actions">'+button('growthTab','공 육성','',false,'forge')+button('growthTab','문제 풀기','',false,'quiz')+'</div>':'')+'</section>'+
       '<details class="practice-details"><summary>최근 CPU 대결</summary>'+
       button('growthCompare','상대와 비교 연습')+state.history.map((r,i)=>{
-        const m=matchMoment(r.summary,'practice-me');
+        const m=matchMoment(r.summary,'practice-me',digits);
         return '<div class="sf-actions"><span>'+esc(m.scene)+'</span>'+button('growthReplay','기록 재생','',false,i)+'</div>';
       }).join('')+'</details>';
   }
@@ -194,7 +195,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     // boundary. Deliberately leaving the battle tab dismisses this ending.
     if(ending.frame){
       if(state.growthTab==='battle'){updateGrowthBattle();return;}
-      ending.cancel();
+      ending.reset();
     }
     broadcast?.destroy();broadcast=null;
     const lesson=state.lesson,inv=lesson.inventory,selected=inv.slots[inv.selectedSlotId];
@@ -288,7 +289,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       state.history.unshift(state.record);state.history.length=Math.min(3,state.history.length);
       releaseBattleBuild(state.lesson.inventory,state.battleSlot,state.battleInstance);
       if(state.growthTab==='battle'){
-        if(!ending.start(broadcast?.finalFrame,broadcast?.watchedId))render();
+        if(!ending.start(broadcast?.finalFrame,broadcast?.watchedId,broadcast?.finalStart))render();
       }
     }else frame=requestAnimationFrame(growthLoop);
   }
@@ -341,7 +342,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     if(competition.tick - lastSnapshot >= 6 || competition.done) { updateBattle(); lastSnapshot = competition.tick; }
     if(competition.done) {
       state.lastLab=state.labRecord;state.labRecord=null;
-      if(!ending.start(broadcast.finalFrame,broadcast.watchedId)){
+      if(!ending.start(broadcast.finalFrame,broadcast.watchedId,broadcast.finalStart)){
         state.phase='results';stopBattle();render();
       }
     } else frame = requestAnimationFrame(loop);
@@ -354,7 +355,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       button('rematchPractice','같은 공으로 한 판 더','sf-primary')+button('labReplay','그대로 다시 보기')+
       button('openLab','조합 바꾸기')+'</div>'+
       '<div class="practice-pair">'+snapshot.frozenBuilds.map(b=>
-        '<p>'+esc(b.name)+' · Lv.'+(b.level+1)+' '+esc(ballOf(b).name)+' · 피해 '+summary.players.find(p=>p.id===b.id).damage+'</p>'
+        '<p>'+esc(b.name)+' · Lv.'+(b.level+1)+' '+esc(ballOf(b).name)+' · 피해 '+(digits(summary.players.find(p=>p.id===b.id).damage)||'—')+'</p>'
       ).join('')+'</div><p class="sf-note" data-result-seed="'+snapshot.seed+'">시드 '+snapshot.seed+' · '+summary.durationTicks+'틱</p></section>';
     root.closest('#dialog-content')?.scrollTo(0,0);
   }

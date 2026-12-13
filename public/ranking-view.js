@@ -35,6 +35,7 @@ function resultIcon(result,playerId){
 const initialRecordMarkup=m=>m.initialRank==null?'':`<section class="rank-initial-record"><h4>첫 강화 기록</h4><p>${m.initialRank}위 · Lv.${m.initialLevel??1} · ${m.initialRating??1000}점</p><p>첫 문제 정답 ${m.initialCorrect??0} / ${m.initialQuestionCount??0}</p><ul>${(m.initialBuilds||[]).map((b,i)=>`<li>슬롯 ${i+1} · ${b?`Lv.${publicLevel(b.level)} ${esc(ballOf(b).profileName||ballOf(b).name)}`:'빈 슬롯'}</li>`).join('')}</ul></section>`;
 import {QuizAdvance,quizMarkup,toggleAuto} from './quiz-v331.js';
 import {clarityReport} from './clarity-report.js';
+import {digits} from './clarity-themes.js';
 import {matchMoment,eventSummary} from './packages/sim/replay.js';
 const rankLabel=m=>(m.achievements?.matches?'내 순위 ':'배치 ')+(m.rank??'—')+'위';
 const entrySlot=m=>m.entryPreview?m.entryPreview.slotId:m.inventory?.battleSlotId;
@@ -43,7 +44,7 @@ const task=b=>!b?.lastForge?.acknowledged&&b?.lastForge?'강화 결과 확인':(
 })[b?.pendingChoice]||'출전 준비';
 function showResult(match,id){
   if(match.result==='void'||match.status==='void')return '<h3>'+esc(voidText(match))+'</h3>';
-  const {method,scene,attack}=matchMoment(match,id),win=match.result==='win';
+  const {method,scene,attack}=matchMoment(match,id,digits),win=match.result==='win';
   const saved=match.players?.find(x=>x.id===id)??match.summary;
   return `<div role="status" class="cp-result ${win?'won':'lost'}"><h3>${esc(method)} ${win?'승리':'패배'}</h3>
     <strong>${saved?.ratingAfter??'—'}점 (${esc(deltaText(match.ratingDelta??saved?.delta))})</strong>
@@ -162,7 +163,7 @@ export class RankingView{
       ${p.lastBall?`<small class="rank-last">Lv.${publicLevel(p.lastBall.level)} ${esc(p.lastBall.ballName)}${weightLine(p.lastBall)}</small>`:''}</strong><b>${p.rating??1000}</b></li>`).join('')||'<li class="rank-board-empty">첫 경기를 기다립니다.</li>'}</ol>${m.rank>10?`<p class="rank-own">${rankLabel(m)} · ${m.rating??1000}점</p>`:''}`;}
   renderStandings(rank,m){
     const html=this.boardMarkup(rank,m),best=m.inventory?.highestBuild,records=m.combatRecords||{};
-    const personal=[best?'최고 성장 · Lv.'+publicLevel(best.level)+' '+(ballOf(best).profileName||ballOf(best).name):null,records.firstDomain?'첫 영역 각성 · '+(records.firstDomain.tick/60).toFixed(1)+'초':null,records.maxHit?'최대 유효 타격 · '+Number(records.maxHit.damage.toFixed(1))+(records.wallSlams?' / 벽꿍 '+records.wallSlams+'회':''):null].filter(Boolean).slice(0,3);
+    const personal=[best?'최고 성장 · Lv.'+publicLevel(best.level)+' '+(ballOf(best).profileName||ballOf(best).name):null,records.firstDomain?'첫 영역 각성 · '+(records.firstDomain.tick/60).toFixed(1)+'초':null,digits(records.maxHit?.damage)?'최대 유효 타격 · '+digits(records.maxHit.damage)+(records.wallSlams?' / 벽꿍 '+records.wallSlams+'회':''):null].filter(Boolean).slice(0,3);
     patch(this.nodes.standings,`<section class="sf-panel"><header class="sf-section-heading"><h3>학급 TOP 10</h3><span>점수</span></header>${html}</section>${!this.s.teacher?`<details class="sf-panel rank-goals"><summary>이번 수업의 나</summary><div class="rank-records">${personal.map(line=>'<p>'+esc(line)+'</p>').join('')||'<p>공을 키우고 대결하면 기록이 남아요.</p>'}</div>${initialRecordMarkup(m)}<p>개인 최고 ${m.bestRating??m.rating??1000}점</p></details>`:''}`);
     const panel=this.s.root.querySelector('dialog[open] [data-mobile-standings]');if(panel)patch(panel,html+'<div class="rank-records">'+personal.map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>'+initialRecordMarkup(m));
   }
@@ -223,7 +224,7 @@ export class RankingView{
     const s=this.s,m=s.me;
     const b=s.lastFrame||s.room.battle,live=b?.arenas?.[0];
     if(live)this.ending.cancel();
-    const started=!live&&!this.ending.frame&&this.ending.start(b?.finalArena,this.liveId);
+    const started=!live&&!this.ending.frame&&this.ending.start(b?.finalArena,this.liveId,undefined,s.room.runId);
     this.liveId=live?.id??null;
     const arena=live||this.ending.frame;
     this.root.querySelector('.ranking-app').classList.toggle('cp-fighting',!!arena);
@@ -239,7 +240,7 @@ export class RankingView{
     if(arena){
       this.view??=new ArenaView(canvas,{...s.options,playerId:s.teacher?null:m.id});
       this.view.setOptions(s.options);
-      if(live||started)this.view.update(arena);
+      if(live||started)this.view.update(live??{...arena,receivedAt:this.ending.startedAt});
     }else{this.view?.destroy();this.view=null;}
   }
   updateFrame(frame){this.s.lastFrame=frame;if(this.tab==='live')this.renderLive();}
@@ -381,8 +382,8 @@ export class RankingView{
 }
 export function summaryLines(summary){
   if(!summary)return [];
-  if(Array.isArray(summary))return summary.map(x=>typeof x==='string'?x:x.text||x.label||eventSummary(x));
+  if(Array.isArray(summary))return summary.map(x=>typeof x==='string'?x:x.text||x.label||eventSummary(x,digits));
   if(summary.highlights)return summaryLines(summary.highlights);
   if(summary.lines)return summaryLines(summary.lines);
-  const labels={damage:'유효 피해',received:'받은 피해',blocked:'방어량',hits:'유효 타격',directHits:'직접 타격',wallDamage:'벽 충돌 피해',blocks:'방어 횟수',healed:'회복량'};return Object.entries(summary).filter(([k,v])=>labels[k]&&typeof v==='number').map(([k,v])=>`${labels[k]} ${Math.round(v*10)/10}`);
+  const labels={damage:'유효 피해',received:'받은 피해',blocked:'방어량',hits:'유효 타격',directHits:'직접 타격',wallDamage:'벽 충돌 피해',blocks:'방어 횟수',healed:'회복량'};return Object.entries(summary).filter(([k,v])=>labels[k]&&digits(v)).map(([k,v])=>`${labels[k]} ${digits(v)}`);
 }

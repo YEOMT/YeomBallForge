@@ -48,7 +48,8 @@ export function claritySummary(events,builds,tick){
   ledger.consume(events);
   return ledger.finish(tick);
 }
-export const moveText=m=>m.name+' · '+(m.casts?'시전 '+m.casts+'회 · ':'')+m.hits+'타 · 피해 '+m.damage;
+const amount=(label,value,format)=>{const n=format(value);return n?' · '+label+' '+n:'';};
+export const moveText=(m,format=String)=>m.name+' · '+(m.casts?'시전 '+m.casts+'회 · ':'')+m.hits+'타'+amount('피해',m.damage,format);
 
 
 const rounded=v=>Math.round(v*10)/10;
@@ -96,28 +97,28 @@ export function summarizeEvents(events,playerId,builds=[]) {
     highlights,details,largestIncoming:one(largest,builds),lastHit:one(lastHit,builds)};
 }
 
-export function eventSummary(x){
+export function eventSummary(x,format=String){
   return (x.name||attackName(x))+(x.count!=null?' '+x.count+'회':'')+
-    (x.damage!=null?' · 피해 '+x.damage:'')+(x.blocked!=null?' · 방어량 '+x.blocked:'');
+    (x.damage!=null?amount('피해',x.damage,format):'')+(x.blocked!=null?amount('방어량',x.blocked,format):'');
 }
 
 const tieRules={hp_ratio:'잔여 체력 비율',effective_damage:'유효 피해 비율',pre_lethal_hp:'치명타 직전 체력',
   max_root_damage:'최대 단일 공격',effective_roots:'유효 타격 수',first_hit_tick:'첫 유효 타격',seeded_order:'경기 전 시드 순서'};
-export function matchMoment(match,playerId){
+export function matchMoment(match,playerId,format=String){
   if(match?.status==='void'||match?.result==='void')return {method:'무효',scene:'무효 경기 · 점수 변동 없음',attack:''};
   const players=match?.players??[],winner=players.find(p=>p.id===match.winnerId);
   const name=match?.participants?.find(p=>p.id===match.winnerId)?.name||winner?.name||'승자';
   const me=players.find(p=>p.id===playerId)??match?.summary;
   const move=(me?.highlights??[]).find(x=>x.damage>0&&x.kind!=='largest-hit'&&(!x.sourceId||x.sourceId===playerId));
   const best=match?.clarity?.top.find(m=>m.sourceId===playerId);
-  const attack=best?moveText(best):move?eventSummary(move):'';
+  const attack=best?moveText(best,format):move?eventSummary(move,format):'';
   const rule=tieRules[match?.tieRule];
   const method=match?.reasonCode==='ko'?'KO':match?.reasonCode==='decision_time'?'시간 판정':
     match?.reasonCode==='decision_double_ko'?'동시 타격 판정':'경기 종료';
   let scene=match?.reason||'';
   if(winner&&method==='KO'){
     if(Number.isFinite(winner.hp))scene=name+' 승리 · 남은 HP '+rounded(winner.hp);
-    else if(Number.isFinite(winner.damage))scene=name+' 승리 · 유효 피해 '+winner.damage;
+    else if(Number.isFinite(winner.damage))scene=name+' 승리'+amount('유효 피해',winner.damage,format);
   }else if(winner&&rule)scene=name+' · '+rule+' 우위';
   return {method,scene,attack};
 }

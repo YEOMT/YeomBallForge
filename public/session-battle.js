@@ -200,7 +200,7 @@ export class Broadcast {
 
   syncArenas(list) {
     const s = this.s;
-    this.finalFrame=null;
+    this.finalFrame=null;this.finalStart=undefined;
     if(!list.length)this.watchedId=null;
     for (const [id, entry] of this.views) {
       if (!list.some(a => a.id === id)) {
@@ -232,6 +232,7 @@ export class Broadcast {
         else this.watchedId=a.id;
       }
       this.finalFrame=entry.final??null;
+      this.finalStart=entry.view.finish?.start;
       const balls = a.balls || [];
       entry.card.dataset.duel=String(balls.length===2);
       const alive = balls.filter(x => x.alive).length;
