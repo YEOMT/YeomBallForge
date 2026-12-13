@@ -1,9 +1,9 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.5.0",
-  "baseCommit": "9c2e4e72735037c50aac03b5d60e672f6c0c9aef",
+  "version": "3.6.0",
+  "baseCommit": "1e32f1ea1235e932f015a006c9cd825ba2ee204c",
   "rulesetId": "signature-v3",
-  "abilityRevision": 6,
+  "abilityRevision": 7,
   "economyVersion": "signature-economy-v3.4.0",
   "proposed": true,
   "levelUnit": "displayTarget",
@@ -164,8 +164,8 @@
     "transcend": 20
   },
   "arena": {
-    "width": 240,
-    "height": 240,
+    "width": 244,
+    "height": 244,
     "baseRadius": 17,
     "tickRate": 60
   },

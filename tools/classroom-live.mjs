@@ -413,11 +413,12 @@ function saveCsv(out,items){
   return writeFile(out+'/classroom.csv',[Object.keys(rows[0]),...rows.map(row=>Object.values(row))].map(row=>row.join(',')).join('\n')+'\n');
 }
 async function main(){
-  const {values:{out,staging,resume,pilot}}=parseArgs({options:{
-    out:{type:'string'},staging:{type:'boolean'},resume:{type:'boolean'},pilot:{type:'string'}}});
+  const {values:{out,staging,resume,pilot,impact}}=parseArgs({options:{
+    out:{type:'string'},staging:{type:'boolean'},resume:{type:'boolean'},pilot:{type:'string'},impact:{type:'boolean'}}});
   check(out,'output-required');
   const planned=[];
-  for(const size of [20,25,30])for(const mode of ['ranking','tournament'])for(const round of [1,2,3])planned.push([size,mode,round]);
+  for(const size of [20,25,30])for(const mode of ['ranking','tournament'])for(const round of (impact?[2]:[1,2,3]))planned.push([size,mode,round]);
+  if(impact)check(!staging&&!pilot,'impact-local-only');
   if(pilot){
     check(!staging&&/^[4-9]-(ranking|tournament)-[12]$/.test(pilot),'local-pilot-only');
     const [size,mode,round]=pilot.split('-');
@@ -437,7 +438,7 @@ async function main(){
       }
       console.log('Running',key,new Date().toISOString());
       const a=await classroom(endpoint,...args)();
-      Object.assign(a,{source,kind,node:process.version,protocol:handshake.version,pilot:!!pilot});
+      Object.assign(a,{source,kind,node:process.version,protocol:handshake.version,pilot:!!pilot,impact:!!impact});
       const row=summary(a);
       a.exceeded=['queueP95','answerP95','enhanceP95','chooseClassP95','watchP95','arenaP95','restoreP95','resultsMs']
         .filter(k=>row[k]>({arenaP95:2000,restoreP95:5000,resultsMs:3000}[k]??1000));
