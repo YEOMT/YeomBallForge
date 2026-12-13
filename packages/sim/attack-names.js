@@ -1,0 +1,98 @@
+import {signaturePick} from '../content/signature-v3.js';
+
+// The battle HUD uses these short aliases. Keep saved report text independent
+// of the renderer; the parity test checks every lane and level against the HUD.
+const moves={
+  gomu_pirate:['교차 난타','이중 팽창','반동 돌진','쐐기 연타','거대 낙하','접힘 강타','폭풍 난타','초거대 철권','반동 유성'],
+  muhahan:['접힘 절단','엇갈린 파동','반전 장막','이중 수렴','사출 회랑','접근 봉쇄','푸른 접힘','자색 해일','무한 경계'],
+  mace:['벽 파편','회전 돌풍','내리치기','반동 올려치기','쌍철퇴 소용돌이','균열 추적','사방 압착','거신의 쌍추','천공 낙하'],
+  seed:['덩굴 연결','세 갈래 꽃잎','가시 갑옷','가시 발아','연쇄 꽃폭죽','거대 열매','세계수 포위','나선 개화','정원 재생'],
+  cue_master:['두 번째 쿠션','흰 공 가속','정조준','세 벽 폭발','더블 히트','귀환 사격','네 벽 결정타','브레이크 샷','관통 직격'],
+  scrap_mech:['파츠 추적','장갑 복구','코어 가속','협공','로켓 주먹','배기 궤적','편대 강하','거신 합체','대기권 돌파'],
+  crimson:['벽 폭발','잔불 누적','재돌진','연쇄 폭발','재점화','불새 추격','태양 폭발','일식','불새 돌격'],
+  frost:['서리 파쇄','빙판 자국','냉기 반격','조각 재결집','빙벽 돌출','얼음꽃','빙하 파쇄','눈사태','빙결 반격'],
+  bolt:['추가 질주','전류 연결','종점 낙뢰','지그재그','핀 왕복','과충전 방전','백색 섬광','연쇄 전도','뇌운 방전'],
+  blade:['역회전','갈래 검기','발도','원형 베기','쌍월 귀환','재참격','열두 달','보름달','그림자 발도'],
+  portal:['공간 충격','입구 전이','탄환 보관','재출현','폐문 폭발','출구 사격','기습','균열 붕괴','차원 포화'],
+  summoner:['잔상 돌진','표적 도약','그림자 확대','교차 협공','쌍방 급습','재합류','군단 돌진','포위 사냥','거대 그림자'],
+  crystal:['반사','저장 파편','방패 밀치기','거울상','파편 회수','방벽 돌진','반사 역류','파편 폭풍','성문 압착'],
+  beam:['관통파','부채꼴','재조준','중심선','광선 합류','마무리탄','집중 관통','수평선','광탄 연사'],
+  prism:['벽 분광','빛 회수','굴절','세 색 섬광','백색탄','굴절 고리','일곱 빛','백색 별','무지개 감옥'],
+  gravity:['중심 충격','벽 충격파','위성 이탈','우물 붕괴','역방향 파동','별똥별','특이점','초신성','위성 낙하'],
+  hourglass:['모래탄','잔상 재현','위치 회귀','반격선','시간 협공','귀환 관통','기억 반격','열두 시각','열두 갈래']
+};
+// Short names for secondary steps in order 3ABC, 6ABC, 12ABC, 18ABC.
+// Used on confirmed actions only. Selection cards retain their full copy.
+const supporting={
+  gomu_pirate:['짧은 잽','풍선 방어','벽 차기','쌍주먹','압축 포탄','맞반동','엇박자 훅','충돌 팽창','회수 주먹','갑판 협공','대폭발','마지막 반동'],
+  muhahan:['청색 매듭','밀어내기','간격 방어','끌림 선','역류','잔류 장막','회수 고리','측면 사출','차단 반격','접힘 격자','경계 방출','중앙 결계'],
+  mace:['끝 밀기','회전 가속','중량 타격','반동 납추','보조 철구','인양 관절','벽 연타','반경 확장','벽 균열','벽 충격 저장','회전축 전진','추가 낙하'],
+  seed:['씨앗 심기','개화 유도','씨앗 회수','뿌리 갈고리','꽃가루 주머니','씨앗 바구니','덩굴 감속','새싹 생성','갑옷 씨앗','추가 덩굴','꽃 재발사','열매 수확'],
+  cue_master:['첫 쿠션','보조 공','조준선','경로 띠','넓은 큐','각도 조준','충전 보존','보조 공 복귀','조준 연장','경계 쿠션','추가 보조 공','중심 재조준'],
+  scrap_mech:['장갑 분리','장갑 회수','경량 가속','추진 장갑','자석 팔','방열판','파츠 전환','조립 반발','저체력 가속','파츠 재점화','원거리 회수','코어 과충전'],
+  crimson:['불씨 심기','열기','벽 가속','화약 고리','불꽃 꼬리','분사구','쌍불씨','점화','방향 전환','폭탄 꽃','불길 재생','경계 도약'],
+  frost:['서리 파동','벽 서리','얼음막','얼음 송곳','스케이트','얼음 왕관','남은 냉기','고드름','얼음막 복원','경계 파쇄','얼음 통로','왕관 재결정'],
+  bolt:['신속 조준','전하','전력 저장','점화 코일','전도 핀','낙뢰 고리','준비 단축','추가 핀','전력 보존','즉시 충전','모서리 핀','잔여 전력'],
+  blade:['첫 휘두르기','초승달 연장','칼집 충전','작은 달','갈라진 날','달빛 칼집','검무 연결','초승달 재생','잔상 회피','추가 달','검기 반사','발도 완충'],
+  portal:['후방 출구','잔류 입구','방향 유지','가속 링','접촉 테두리','보조 링','출구 보정','재진입 파열','공간탄','양쪽 출구','경계 입구','출구 발사대'],
+  summoner:['충돌 잔상','표식','그림자 회수','그림자 리본','추적 발톱','검은 망토','잔상 조준','쌍둥이 소환','그림자 분리','잔상 재생','표식 이전','그림자 결집'],
+  crystal:['정면 방어','조각 생성','몸통 방패','반사경','위성 고리','방패 날개','결정탄','파편 고정','방패 수리','반사탄 분리','조각 순환','보조 방벽'],
+  beam:['충전 연장','넓은 파동','속사','집속 렌즈','보조 렌즈','보조 전지','충전 보존','양방향 파동','세 번째 탄','추가 파동','부채꼴 반사','추가 사격'],
+  prism:['세 갈래 광선','중심 집중','빛 자국','보조 프리즘','오목 렌즈','회전 유리','바깥 빛','집광 폭발','재굴절','색 추가','끝빛 회수','경계 굴절면'],
+  gravity:['중심 인력','반발','작은 별','중량 고리','반발 링','두 번째 위성','후방 우물','근접 반발','타원 궤도','추가 인력','척력 확장','공전축 이동'],
+  hourglass:['피격 기록','발자취','귀환점','기록 구슬','추적 시침','모래 고리','방향 기록','잔상 조정','모래 폭발','기록 복제','궤적 역재생','귀환점 재사용']
+};
+
+const offsets={9:0,15:3,20:6};
+const subOffsets={3:0,6:3,12:6,18:9};
+const hiddenBase={
+  gomu_pirate:{'signature-piston':'탄성 주먹','signature-piston-burst':'주먹 반동'},
+  muhahan:{'signature-blue-fold':'청색 인력','signature-gap-ward':'접근 차단','signature-gap-release':'장막 반발'}
+};
+// Only actions that can actually deal damage for this owner. A reflected
+// projectile can retain the original kind while its source is the new owner.
+const attacks={
+  crimson:{blaze:'불꽃 돌진',burn:'화상'},frost:{icewave:'서리 파동','ice-fracture':'빙결 파쇄'},
+  bolt:{dash:'번개 돌진'},mace:{mace:'철퇴 강타'},seed:{bloom:'씨앗 개화'},
+  blade:{crescent:'초승달 검격'},portal:{portalstrike:'차원 급습','exit-cut':'출구 베기'},
+  summoner:{shadow:'그림자 협공'},crystal:{shard:'수정 파편'},beam:{beam:'집중 포격'},
+  cue_master:{'hero-cue':'쿠션 타격'},scrap_mech:{scrap_mech:'분리 장갑'},
+  prism:{prism:'분광 사격'},gravity:{collapse:'중력 붕괴'},hourglass:{echo:'시간 잔상'}
+};
+const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',ko:'KO',absorb:'흡수',
+  'largest-hit':'가장 큰 피격',blade:'검격',trinity:'회전 검격','ice-shatter':'빙결 파쇄',familiar:'소환 공격',poison:'독'};
+const legacy=Object.assign({},...Object.values(attacks));
+const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
+function skillName(id,event,owner){
+  if(typeof id!=='string')return;
+  const [prefix,job,step,dir]=id.split(':');
+  if(prefix!=='v3'||!get(moves,job)||owner&&owner.classId!==job)return;
+  if(id==='v3:'+job+':base:a')return get(get(hiddenBase,job),event.kind);
+  const card=signaturePick(job,step,dir);
+  if(!card||card.id!==id)return;
+  if(owner){
+    const pick=step==='domain'?owner.awakeningPick:owner.augmentPicks?.[step];
+    if(owner.level+1<card.level||pick&&pick!==dir)return;
+  }
+  if(step==='domain')return card.name;
+  const i='abc'.indexOf(dir);
+  return moves[job][offsets[step]+i]||supporting[job][subOffsets[step]+i];
+}
+
+// Resolve against this match only. Leave unrecognised IDs explicit so an
+// audit can flag them. Never substitute the player's present inventory.
+export function attackName(e,builds=[]){
+  if(e.type==='block'||e.type==='ko')return common[e.type];
+  if(e.kind==='wallslam'||e.kind==='largest-hit')return common[e.kind];
+  const owner=builds.find(b=>b.id===e.sourceId);
+  const id=e.abilityId??e.domainId;
+  const skill=skillName(id,e,owner);
+  if(skill)return skill;
+  if(e.reflected){
+    const creator=builds.find(b=>b.id===e.creatorId);
+    const original=get(get(attacks,creator?.classId),e.kind);
+    return original?original+' 반사':'투사체 반사';
+  }
+  return get(get(attacks,owner?.classId),e.kind)||get(common,e.kind)||
+    (!owner||!owner.rulesetId?get(legacy,e.kind):null)||'기타 피해';
+}

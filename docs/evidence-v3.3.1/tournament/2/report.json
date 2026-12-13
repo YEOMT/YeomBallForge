@@ -1,0 +1,113 @@
+{
+  "browser": "134.0.6998.35",
+  "content": "3.3.1",
+  "scope": "Chromium. Independent teacher and two student sessions; 0 extra loopback peers with preset builds.",
+  "views": [
+    {
+      "scene": "draw",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 1,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 1,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 1,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 1,
+      "clipped": 0
+    },
+    {
+      "scene": "cheer",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "battle",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "bracket",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "award",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "award",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    }
+  ],
+  "errors": [],
+  "qr": {
+    "sameOrigin": true,
+    "codeMatches": true,
+    "size": 256
+  },
+  "bank": "custom 1 → default 50",
+  "grace": {
+    "pending": 1,
+    "decision": "student 2",
+    "preserved": true
+  },
+  "cheer": {
+    "displayed": [
+      1,
+      1,
+      1
+    ],
+    "sameId": true
+  },
+  "battle": {
+    "resumed": true,
+    "simultaneous": 1,
+    "manualFocus": false,
+    "studentOnlyOwn": true
+  },
+  "champion": {
+    "player": "미르",
+    "ball": "얼음볼"
+  },
+  "rematch": true,
+  "status": "PASS"
+}

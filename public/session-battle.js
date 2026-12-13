@@ -94,7 +94,7 @@ export class Broadcast {
       ? (channel?.done?'중계 종료 · ':'')+plan+' · 남은 경기 '+pending+'개'
       : s.me.waiting ? "관전 중 · 다음 판부터 참가합니다."
       : current ? "나의 경기 · " + names(current.ids)
-      : upcoming ? "다음 출전 대기 · " + names(upcoming.ids)
+      : upcoming ? "내 차례 · " + roundName(upcoming.roundSize) + " 대기 · 다음 상대 " + (upcoming.ids.find(id=>id!==s.me.id)?who(s.room,upcoming.ids.find(id=>id!==s.me.id)):"미정")
       : lost ? roundName(lost.roundSize)+' 종료 · '+who(s.room,lost.winnerId)+'님이 승리했어요.'
       : recent ? (recent.bye?'부전승':'내 경기 승리')+' · '+(recent.roundSize===2?'우승!':roundName(recent.roundSize/2)+' 진출')
       : "다음 경기 준비 중";
@@ -113,31 +113,55 @@ export class Broadcast {
     const focusArena = arenaList.find(a => a.id === this.focusId);
     const selectedArena = ownArena || focusArena || arenaList[0];
     const visible = selectedArena ? [selectedArena] : [];
+    // Waiting and eliminated students subscribe to a pair of HP bars only.
+    this.options.hidden=!s.teacher&&!visible.length;
     this.syncArenas(visible);
     if(selectedArena?.done && b.done)this.upnext.textContent='대결 종료';
     if (!visible.length) {
       if (!this.stages.querySelector('.sf-between')) {
         this.stages.insertAdjacentHTML('beforeend','<div class="sf-panel sf-between"></div>');
       }
-      this.stages.querySelector('.sf-between').textContent = lost?'교사 화면에서 결승까지 응원해 주세요.':
-        s.me.waiting?'대진표에서 진행 상황을 확인하세요.':upcoming?'앞 경기가 끝나면 자동으로 시작해요.':'다음 대진을 기다리고 있어요.';
+      const hint=s.teacher?b.selectedResult?'다음 경기를 선택해 주세요':'다음 대진을 기다려요':
+        lost?'대진표에서 결승까지 함께 응원해요':s.me.waiting?'관전 중':upcoming?'내 차례를 기다려요':'다음 대진을 기다려요';
+      const cast=!s.teacher&&b.broadcast?.players;
+      const info=cast?.length===2?'<div class="ct-cast-hp"><h3>선생님 중계</h3>'+cast.map(p=>
+        '<section><b>'+esc(p.name)+'</b><strong>HP '+Math.max(0,Math.ceil(p.hp))+' / '+Math.ceil(p.maxHp)+
+        '</strong><progress value="'+Math.max(0,p.hp)+'" max="'+p.maxHp+'" aria-label="'+esc(p.name)+' 체력"></progress></section>').join('')+'</div>':'';
+      insertIfChanged(this.stages.querySelector('.sf-between'),'<p>'+hint+'</p>'+info);
     } else this.stages.querySelector('.sf-between')?.remove();
     const cheerOff = !!b.done || !!s.room.paused || Date.now() < (s.cheerUntil || 0);
     insertIfChanged(this.react, ["🔥","👏","⚡","💫"].map(e => button("cheer",e,"sf-emoji",cheerOff,e)).join(''));
     this.react.querySelectorAll("button").forEach(b => b.setAttribute("aria-label", b.textContent + " 응원"));
-    const now = Date.now() + (s.serverOffset || 0);
-    const cheers = (s.room.cheers || []).filter(c => c.at > now - 3500).slice(-3);
-    const cheerText = cheers.length ? cheers.map(c => c.name + ' ' + c.emoji).join(' · ') : '응원은 경기 결과에 영향을 주지 않습니다.';
-    if (this.cheers.textContent !== cheerText) this.cheers.textContent = cheerText;
+    this.refreshCheers();
     const bracket = b.bracket || [];
     const bracketNode = this.bracket.parentElement;
     bracketNode.hidden = !bracket.length;
+    const spectator=!s.teacher&&!current&&(s.me.waiting||lost||upcoming||recent);
+    if(spectator&&!this.spectator)bracketNode.open=true;
+    this.spectator=!!spectator;
     const bracketKey = JSON.stringify([b.round,bracket]);
     if (this.bracketKey !== bracketKey) {
       this.bracketKey = bracketKey;
       insertIfChanged(this.bracket,bracketMarkup(bracket,b.round,s.room,s.me.id));
       if(this.roundAt!=null&&this.roundAt!==b.round)this.bracket.scrollTop=0;
       this.roundAt=b.round;
+    }
+  }
+
+  refreshCheers(){
+    const now=Date.now()+(this.s.serverOffset||0);
+    const rows=(this.s.room.cheers||[]).filter(c=>c.at>now-3500).slice(-3);
+    // Keep nodes alive across full-state retransmits and timer ticks. Removing
+    // expired peers must never restart other participants' animations.
+    for(const node of [...this.cheers.children]){
+      if(!rows.some(c=>String(c.id)===node.dataset.cheerId))node.remove();
+    }
+    for(const c of rows){
+      if([...this.cheers.children].some(n=>n.dataset.cheerId===String(c.id)))continue;
+      const chip=document.createElement('span');
+      chip.dataset.cheerId=c.id;
+      chip.textContent=c.name+' '+c.emoji;
+      this.cheers.append(chip);
     }
   }
 

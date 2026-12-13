@@ -14,6 +14,17 @@ export function labBuild(state,side){
   return signaturePreset(job.id,level,pattern,state[side+16]||'a');
 }
 
+export function labPreview(state,side){
+  const b=labBuild(state,side),c=classes[b.classId];
+  const lanes=Object.values(b.augmentPicks).join('').toUpperCase();
+  const lane=c?.u['ABC'.indexOf(lanes[0])]?.[0];
+  const pattern=new Set(lanes).size===1?lane+' × '+lanes.length:[...lanes].join(' · ');
+  const area=c?.a['ab'.indexOf(b.awakeningPick)]?.[0];
+  return '<article data-side="'+side+'"><small>'+(side==='left'?'내 공':'상대 공')+' · Lv.'+(b.level+1)+'</small>'+
+    portrait(b,'ball-portrait-hero')+'<strong>'+esc(signatureName(b.classId,b.level))+'</strong>'+
+    (lanes?'<small>'+esc(pattern)+'</small>':'')+(area?'<small>'+esc(area)+'</small>':'')+'</article>';
+}
+
 export function signatureSide(state,side){
   const b=labBuild(state,side),c=classes[b.classId],level=b.level+1;
   const tune=choices.filter(lv=>lv<=level).map(lv=>{
@@ -26,6 +37,5 @@ export function signatureSide(state,side){
   return `<div class="lab-side"><h4>${tag}</h4>
     ${select('레벨',side+'Level',b.level,levels)}
     ${c?select('직업',side,b.classId,normal.map(row=>[row.id,row.n[0]])):''}
-    <div class="sig-current">${portrait(b)}<div><strong>${esc(signatureName(b.classId,b.level))}</strong><p>${esc(c?.desc||'두 공이 부딪히며 싸워요.')}</p></div></div>
     <div class="sig-tuning">${tune}</div></div>`;
 }

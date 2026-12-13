@@ -7,7 +7,7 @@ import { randomUnit, enhance, validateForgeQuote, forgeResultDelay, chooseClass,
 export const FORGE_COMMANDS = new Set(['enhance','chooseClass','choosePath','chooseBall','hidden','chooseTrait','ackForge','lock','chooseAugment','chooseAwakening','changeClass']);
 export const CHOICE_COMMANDS = new Set(['ackForge','chooseClass','choosePath','chooseBall','hidden','chooseTrait','chooseAugment','chooseAwakening']);
 const shape = b => ({level:b.level,tier:tierOf(b.level),ballId:b.ballId,classId:b.classId,path:b.path,element:b.element,traitId:b.traitId??null});
-// Multiples of both 20 and 5 give exact 5% and 20% buckets without touching
+// Multiples of both 25 and 5 give exact 4% and 20% buckets without touching
 // the battle seed or changing the existing enhancement success generator.
 const offerUnit=()=>randomInt(1_000_000)/1_000_000;
 

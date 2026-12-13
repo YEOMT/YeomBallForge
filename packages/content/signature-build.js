@@ -118,7 +118,7 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   ensure(typeof msg.protect==='boolean'&&msg.buyMissing===undefined,'강화 방식을 확인하세요.');
   const q=signatureQuote(b,msg.protect);
   ensure(q.available,'현재 레벨에서 사용할 수 없는 강화입니다.');
-  ensure(q.version===b.economyVersion&&msg.quote&&Object.keys(q).every(k=>msg.quote[k]===q[k]),'최신 강화 견적을 확인하세요.');
+  ensure(q.version===b.economyVersion&&msg.quote&&Object.keys(q).every(k=>msg.quote[k]===q[k]),'최신 강화 견적을 확인하세요. 새로고침 후 다시 선택해 주세요.');
   ensure(Number.isSafeInteger(b.tickets)&&b.tickets>=q.totalCost,'강화권이 부족합니다.');
   const success=unitDraw(draw)<q.chance/100;
   const eligible=success&&q.totalCost>0&&q.targetDisplayLevel>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel&&

@@ -2,22 +2,22 @@ import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
 import {publicLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
-import { lobby, quiz, forge, locked, results, waiting, phases, modes, esc, button, who } from "./session-screens.js";
+import { lobby, quiz, forge, locked, waiting, phases, modes, esc, button, who } from "./session-screens.js";
 import { Broadcast } from "./session-battle.js";
 import { drawEmblem, unlockAudio } from "./arena.js";
 import { CLASSES } from "./packages/content/classes.js";
 import { PATHS, getBall } from "./packages/content/balls.js";
 import { tierOf } from "./packages/content/economy.js";
 import {RankingView} from './ranking-view.js';
-import {closeLab} from './replay-lab.js';
+import {closeLab,openReplay,reserveLab} from './replay-lab.js';
 import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from './classroom-flow.js';
 import {fillIcons} from './icons.js';
-import {EndPresentation} from './end-presentation.js';
+import {teacherPrep,TeacherCast,teacherControls,affectedCount,nextAction} from './teacher-v331.js';
+import {classResults} from './results-v331.js';
 
 export { getSavedSession };
 
-const screens = { LOBBY:lobby, QUIZ:quiz, FORGE:forge, LOCKED:locked, RESULTS:results };
-const nextPhase = { QUIZ:"강화 시작", FORGE:"출전 확정", LOCKED:"경기 시작" };
+const screens = { LOBBY:lobby, QUIZ:quiz, FORGE:forge, LOCKED:locked, RESULTS:classResults };
 const symbols = {ACTIVE:'✦',DRAINING:'◷',LOBBY:"⌂", QUIZ:"?", FORGE:"✧", LOCKED:"◆", BATTLE:"✹", RESULTS:"★" };
 
 function formatClock(ms) {
@@ -72,7 +72,6 @@ export async function startSession(args) {
 
 class SessionUI {
   constructor(args) {
-    this.tournamentEnding = new EndPresentation(() => this.render());
     this.args = args;
     this.root = args.mount;
     this.options = readOptions();
@@ -112,45 +111,32 @@ class SessionUI {
 
   receive(message) {
     if (message.type === "battle") {
-      if(message.runId && this.room?.runId !== message.runId) return;
+      if (this.room?.phase==='RESULTS' || message.runId && this.room?.runId !== message.runId) return;
       this.lastFrame = message.battle;
       if (this.room?.phase === "BATTLE") this.broadcast?.update(this.lastFrame);
       this.ranking?.updateFrame(this.lastFrame);
+      this.cast?.updateFrame(this.lastFrame);
       return;
     }
     if (message.type !== "state") return;
     const old = this.room;
+    if (old?.runId===message.room.runId && (old.phaseRevision>message.room.phaseRevision ||
+        old.phase==='RESULTS' && message.room.phase!=='RESULTS')) return;
+    this.previousPhase=old?.runId===message.room.runId?old?.phase:null;
     this.room = message.room;
     // The transport orders both packet types by stateSeq. A full state can
     // carry the only terminal arena, including when the last duel drains.
     this.lastFrame = this.room.battle ?? null;
-    const priorMatch=this.me?.currentMatch;
     this.me = message.me;
     if(old?.runId!==this.room.runId)window.forgeSeenProfiles=new Set();
     window.forgeSeenProfiles??=new Set();
     for(const b of this.me.inventory?.slots||[this.me])if(b?.classId)window.forgeSeenProfiles.add(b.classId);
-    if(this.me.currentMatch&&this.me.currentMatch!==priorMatch&&this.attached){
-      // A restored match opens directly on the live tab. Don't cover it with
-      // the reminder intended for players who stayed in quiz or forge.
-      if(this.ranking && this.ranking.tab!=='live')this.notify('경기가 시작됐어요. 랭킹에서 볼 수 있어요.');
-    }
     const receipt=this.me.pendingForge;
     if(receipt&&!receipt.acknowledged&&receipt.resultId!==this.shownReceipt){this.shownReceipt=receipt.resultId;this.receiptReady=false;clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>{this.receiptReady=true;this.render();},forgeDisplayMs(receipt,this.options?.reduced));}
     this.teacher = this.me.role === "teacher";
     this.serverOffset = this.room.serverTime - Date.now();
-    if(old?.runId!==this.room.runId || this.room.phase!=='RESULTS')this.tournamentEnding.cancel();
-    if(old?.runId===this.room.runId && old?.phase==='BATTLE' && this.room.phase==='RESULTS' &&
-       this.broadcast && !this.broadcast.finalFrame){
-      const id=this.broadcast.watchedId;
-      // A teacher who kept an earlier round on screen must not replay that
-      // stale victory when the championship in another arena ends.
-      const final=this.room.battle?.matches?.some(m=>m.id===id)
-        ? this.room.battle.arenas?.find(a=>a.id===id) : null;
-      if(this.tournamentEnding.start(final,id)){
-        this.broadcast.update(this.room.battle);
-        nodeWith(this.root,'[data-ops]','');
-      }
-    }
+    if(old && old.phaseRevision!==this.room.phaseRevision && this.attached)
+      this.root.querySelector('dialog[open]')?.close();
     if (this.room.phase === "LOBBY") {
       // A repeated join broadcast must not replace a form while a teacher is typing.
       const formState = JSON.stringify([this.room.runId,this.room.settings,this.room.players,this.room.bank,this.me]);
@@ -163,7 +149,8 @@ class SessionUI {
       clearTimeout(this.fxTimer);
       clearTimeout(this.answerTimer);
       this.settingsDraft = null;
-      this.root.querySelector("dialog[open]")?.close();
+      const dialog=this.root.querySelector('dialog');
+      if(dialog){closeLab(dialog);if(dialog.open)dialog.close();}
       if (old.runId !== this.room.runId) {
         this.ranking?.destroy();this.ranking=null;
         this.chosenElement = "fire";
@@ -171,7 +158,7 @@ class SessionUI {
         this.cheerUntil = 0;
       }
       this.feedback = "";
-      if (this.attached && !this.tournamentEnding.frame && !this.room.battle?.finalArena && !this.ranking?.ending.frame) window.scrollTo({top:0,behavior:"instant"});
+      if (this.attached) window.scrollTo({top:0,behavior:"instant"});
     }
     this.render();
   }
@@ -184,7 +171,7 @@ class SessionUI {
     nodeWith(this.root,"[data-banner]",banner ? '<div class="sf-banner">' + esc(banner) + '</div>' : '');
     nodeWith(this.root,"[data-feedback]",this.feedback ? '<div class="sf-toast">' + esc(this.feedback) + '</div>' : '');
     if (this.ended) {
-      this.tournamentEnding.cancel();
+      this.cast?.destroy();this.cast=null;
       this.ranking?.destroy();this.ranking=null;
       this.broadcast?.destroy();
       this.broadcast = null;
@@ -194,25 +181,39 @@ class SessionUI {
       nodeWith(this.root,"[data-ops]","");
       return;
     }
-    if(this.tournamentEnding.frame)return;
     if (!room) {
       nodeWith(this.root,"[data-body]",'<div class="sf-panel sf-wait">방 정보를 불러오고 있습니다.</div>');
       return;
     }
+    const shell=this.root.querySelector('.sf-shell');
+    shell.classList.toggle('is-teacher',this.teacher);
+    shell.classList.toggle('is-student',!this.teacher);
+    shell.dataset.phase=room.phase;
+    if(this.teacher&&!shell.querySelector('.ct-toolbar')){
+      const head=shell.querySelector('[data-head]'),toolbar=document.createElement('div');
+      toolbar.className='ct-toolbar';head.before(toolbar);
+      toolbar.append(head,shell.querySelector('[data-ops]'));
+    }
     const hasClock = !['LOBBY','RESULTS'].includes(room.phase);
-    const phaseKey=[room.runId,room.phase,room.paused,me.waiting].join(':');
+    const phaseLabel=room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
+    const phaseKey=[room.runId,room.phase,room.choiceOnly,room.paused,me.waiting].join(':');
     if(this.phaseAnnouncementKey!==phaseKey){
       this.phaseAnnouncementKey=phaseKey;
-      nodeWith(this.root,'[data-phase-announcement]',esc(modes[room.settings.mode]+' · '+(room.paused?'잠시 멈췄어요':me.waiting?'다음 판 대기':phases[room.phase])));
+      nodeWith(this.root,'[data-phase-announcement]',esc(modes[room.settings.mode]+' · '+(room.paused?'잠시 멈췄어요':me.waiting?'다음 판 대기':phaseLabel)));
     }
-    const role = this.teacher ? "교사" : me.waiting ? "관전자" : esc(me.name || this.identity?.name || "학생");
+    const role = this.teacher ? '접속 '+room.players.filter(p=>p.connected).length+'명' : me.waiting ? "관전자" : esc(me.name || this.identity?.name || "학생");
     nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b>방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
-      esc(room.paused?'잠시 멈췄어요':phases[room.phase]) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
-    this.updateClock();
-    const news=this.options.announcements===false?[]:room.announcements||[];
+      esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
+    const news=this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
     nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier)+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
     const body = this.root.querySelector("[data-body]");
-    if((['QUIZ','FORGE'].includes(room.phase) || room.settings.mode==='ranking' && ['ACTIVE','DRAINING','RESULTS'].includes(room.phase)) && !me.waiting){
+    const liveRank=room.settings.mode==='ranking' && ['ACTIVE','DRAINING'].includes(room.phase);
+    const prep=['QUIZ','FORGE'].includes(room.phase);
+    if(!liveRank && this.cast){this.cast.destroy();this.cast=null;}
+    if(this.teacher && liveRank){
+      if(!this.cast){body._html=null;this.cast=new TeacherCast(body,this);}
+      this.cast.update();
+    } else if(!this.teacher && !me.waiting && (prep || liveRank)){
       this.broadcast?.destroy();this.broadcast=null;
       if(!this.ranking){body._html=null;this.ranking=new RankingView(body,this);}
       this.ranking.update();
@@ -227,44 +228,48 @@ class SessionUI {
       this.ranking?.destroy();this.ranking=null;
       this.broadcast?.destroy();
       this.broadcast = null;
-      const screen = me.waiting && !["RESULTS","LOBBY"].includes(room.phase) ? waiting : screens[room.phase];
+      const screen = this.teacher&&prep ? teacherPrep : me.waiting && !["RESULTS","LOBBY"].includes(room.phase) ? waiting : screens[room.phase];
       if (screen) {
         const focused = body.contains(document.activeElement) ? document.activeElement : null;
         const field = focused?.name;
-        const prevDetail = body.querySelector(".sf-learning")?.open;
-        const setupOpen = body.querySelector(".sf-lobby-setup")?.open;
+        const open=[...body.querySelectorAll('details')].map(el=>el.open);
+        const scroll=body.querySelector('.ct-roster ul')?.scrollTop||0;
         if (nodeWith(this.root,"[data-body]", screen(this))) {
           if (field && ["questionCount","quizSeconds","forgeSeconds","mode"].includes(field)) body.querySelector('[name="' + field + '"]')?.focus({preventScroll:true});
-          if(setupOpen)body.querySelector('.sf-lobby-setup')?.setAttribute('open','');
-          if (prevDetail && body.querySelector(".sf-learning")) body.querySelector(".sf-learning").open = true;
+          if(this.renderPhase===room.phase){
+            body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
+            if(scroll&&body.querySelector('.ct-roster ul'))body.querySelector('.ct-roster ul').scrollTop=scroll;
+          }
           const canvas = body.querySelector("canvas[data-emblem]");
           if (canvas) drawEmblem(canvas,{ballId:me.ballId,classId:me.classId || "basic", element:me.element || "neutral", level:me.level || 0});
         }
       }
     }
-    const actions = [];
-    if (this.teacher) {
-      const off = this.busy || !!this.networkMessage;
-      if (room.phase === "LOBBY") actions.push(button("start",'시작하기',"sf-primary",off || !room.players.length || room.bank?.count<1));
-      if (room.phase === "RESULTS") actions.push(button("rematch","같은 방에서 새 판","sf-primary",off));
-      if (!["LOBBY","RESULTS"].includes(room.phase)) {
-        actions.push(button(room.paused ? "resumeGame" : "pause",room.paused ? "계속하기" : "일시정지","",off));
-        if (nextPhase[room.phase]) actions.push(button("advance",nextPhase[room.phase],"sf-primary",off||room.paused));
-      }
-      actions.push('<details class="sf-close-room"><summary>방 관리</summary>'+button("close","방 닫기","sf-danger",off)+'</details>');
-    }
-    nodeWith(this.root,"[data-ops]",actions.join(''));
+    this.renderPhase=room.phase;
+    nodeWith(this.root,"[data-ops]",this.teacher ? teacherControls(room,this.busy||!!this.networkMessage) : '');
+    this.updateClock();
     this.ack?.refresh();fillIcons(this.root);
   }
 
   updateClock() {
     const clock = this.attached && this.root.querySelector("[data-clock]");
     if (!clock || !this.room) return;
-    const remaining=classroomClock(this.room,this.lastFrame||this.room.battle,Date.now()+(this.serverOffset||0));
+    this.broadcast?.refreshCheers();
+    const remaining=this.remaining();
     const time = remaining==null?'':formatClock(remaining);
     if (clock.textContent !== time) clock.textContent = time;
     refreshOfferClock(this.root,(this.room.ranking?.clockMs??0)+(this.room.paused?0:Math.max(0,Date.now()+this.serverOffset-this.room.serverTime)));
-    const prep=this.root.querySelector('[data-prep-clock]');if(prep)prep.textContent=time;
+    const fixed=time?time.padStart(5,'0'):'';
+    for(const secondary of this.root.querySelectorAll('[data-prep-clock],[data-quiz-clock]')){
+      const value=this.room.paused&&secondary.hasAttribute('data-quiz-clock')?'일시정지':fixed;
+      if(secondary.textContent!==value)secondary.textContent=value;
+    }
+  }
+
+  remaining(){
+    const room=this.room,now=Date.now()+(this.serverOffset||0);
+    if(room.choiceOnly)return Math.max(0,room.remainingMs-(room.paused?0:Math.max(0,now-room.serverTime)));
+    return classroomClock(room,this.lastFrame||room.battle,now);
   }
 
   notify(message) {
@@ -332,6 +337,18 @@ class SessionUI {
       return closed;
     }
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
+    if(action==='rankWatch' && this.cast)return this.cmd('watch',{matchId:value});
+    if(['replay','highlight'].includes(action)){
+      const [matchId,highlightId]=action==='highlight'?JSON.parse(value):[value,null];
+      const dialog=this.root.querySelector('dialog'),request=reserveLab(dialog);
+      try{
+        const data=await this.connection.request('replay',{matchId});
+        if(request.current()&&!this.destroyed&&this.room.runId===r.runId&&this.room.phase===r.phase)
+          await openReplay(dialog,data.record||data,{...this.options,highlightId});
+      }catch(err){if(request.current()&&!this.destroyed)this.notify(err.message);}
+      finally{request.dispose();}
+      return;
+    }
     switch (action) {
       case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
       case 'allCandidates': this.allCandidates=!this.allCandidates;this.render();break;
@@ -352,9 +369,19 @@ class SessionUI {
         if (this.settingsDraft) { this.notify("변경한 수업 설정을 먼저 저장하세요."); break; }
         await this.cmd("start"); break;
       case "pause": case "resumeGame": case "rematch": await this.cmd(action,{phase:r.phase}); break;
-      case "advance":
-        if(await this.modal("다음 단계로 이동할까요?",'<p>현재 단계의 남은 시간을 종료합니다. 아직 끝내지 못한 응답과 선택을 확인해 주세요.</p>',"단계 종료")) await this.cmd(action,{phase:r.phase,confirm:true});
+      case 'endRanking':
+      case 'advance': {
+        if(!this.teacher||this.busy||r.paused)break;
+        const label=action==='advance'?nextAction(r):'수업 종료';
+        if(!label)break;
+        const copy='<p>남은 시간 '+formatClock(this.remaining())+' · 영향받는 학생 '+affectedCount(r)+'명</p>';
+        if(!await this.modal(label+'?',copy,label))break;
+        // The class may already have advanced while the teacher checked the timer.
+        if(this.room.phaseRevision!==r.phaseRevision||this.room.runId!==r.runId||this.room.phase!==r.phase||
+            this.room.choiceOnly!==r.choiceOnly||this.room.paused)break;
+        await this.cmd(action==='advance'?action:'endSession',{phase:r.phase,phaseRevision:r.phaseRevision,confirm:true});
         break;
+      }
       case "close":
         if (await this.modal("수업 방을 닫을까요?",'<p>모든 참가자의 연결이 종료되고 이 방의 기록이 사라집니다.</p>',"방 닫기")) await this.cmd(action);
         break;
@@ -417,9 +444,9 @@ class SessionUI {
         if (document.fullscreenElement) await document.exitFullscreen();
         break;
       case "cheer": await this.cmd(action,{emoji:value},() => {
-        this.cheerUntil = Date.now() + 2500;
+        this.cheerUntil = Date.now() + 2400;
         clearTimeout(this.cheerTimer);
-        this.cheerTimer = setTimeout(() => this.broadcast?.update(this.lastFrame),2550);
+        this.cheerTimer = setTimeout(() => this.broadcast?.update(this.lastFrame),2400);
       }); break;
       case "audio":
         if (!this.options.sound) await unlockAudio();
@@ -465,7 +492,7 @@ class SessionUI {
 
   dispose(forget = false) {
     this.destroyed = true;
-    this.tournamentEnding.cancel();
+    this.cast?.destroy();
     this.connection.end(forget);
     clearInterval(this.timer);
     for (const timer of [this.fxTimer,this.toastTimer,this.answerTimer,this.cheerTimer]) clearTimeout(timer);

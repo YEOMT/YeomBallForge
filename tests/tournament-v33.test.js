@@ -54,7 +54,9 @@ test('v3.3 · tournament preparation isolates choices and freezes the selected s
       assert.ok(!Object.hasOwn(other,key),key);
     }
   }
-  tick(59999);assert.equal(room.phase,'FORGE');tick(1);assert.equal(room.phase,'LOCKED');
+  tick(59999);assert.equal(room.phase,'FORGE');tick(1);
+  assert.equal(room.choiceOnly,true);assert.equal(room.competition,null);
+  tick(5000);assert.equal(room.phase,'LOCKED');
   assert.equal(room.competition.bracket.filter(m=>m.bye).length,1);
   assert.equal(room.add('대기').waiting,true);
   assert.equal(state(p).me.tournamentSelection.slotId,1);

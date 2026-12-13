@@ -1,0 +1,578 @@
+{
+  "browser": "134.0.6998.35",
+  "content": "3.3.1",
+  "scope": "Loopback WebSockets, one teacher, simulated classrooms. Chromium viewport.",
+  "views": [
+    {
+      "scene": "lobby-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "quiz-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "forge-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "active-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "results-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "live-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "live-25",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "draining-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "awards-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "awards-25",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "lobby-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "quiz-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "forge-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "active-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "results-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "live-30",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "live-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "draining-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "awards-30",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "awards-30",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    }
+  ],
+  "errors": [],
+  "qr": {
+    "sameOrigin": true,
+    "codeMatches": true,
+    "size": 256
+  },
+  "controls": [
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "resumeGame",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 102,
+      "bottom": 146,
+      "touches": 5
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "DRAINING",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "DRAINING",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "resumeGame",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 102,
+      "bottom": 146,
+      "touches": 5
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "DRAINING",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "DRAINING",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 61,
+      "bottom": 105,
+      "touches": 5
+    }
+  ],
+  "ranking": [
+    {
+      "count": 25,
+      "participants": 4,
+      "pairs": 2,
+      "manualSwitch": true,
+      "pause": true,
+      "drained": true,
+      "reconnect": true,
+      "teacherReplay": true
+    },
+    {
+      "count": 30,
+      "participants": 4,
+      "pairs": 2,
+      "manualSwitch": true,
+      "pause": true,
+      "drained": true,
+      "reconnect": true,
+      "teacherReplay": true
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,249 @@
+{
+  "before": true,
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "buttons": [
+    {
+      "tag": "wrong-next",
+      "width": 360,
+      "height": 640,
+      "top": 776,
+      "bottom": 820,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 360,
+      "height": 740,
+      "top": 776,
+      "bottom": 820,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 390,
+      "height": 844,
+      "top": 776,
+      "bottom": 820,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 412,
+      "height": 915,
+      "top": 776,
+      "bottom": 820,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 844,
+      "height": 390,
+      "top": 383,
+      "bottom": 427,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 360,
+      "height": 640,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 360,
+      "height": 640,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 360,
+      "height": 740,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "standings",
+        "standings",
+        "standings",
+        "standings",
+        "standings"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 360,
+      "height": 740,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "standings",
+        "standings",
+        "standings",
+        "standings",
+        "standings"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 390,
+      "height": 844,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 390,
+      "height": 844,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 412,
+      "height": 915,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 412,
+      "height": 915,
+      "top": 692,
+      "bottom": 736,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 844,
+      "height": 390,
+      "top": 670,
+      "bottom": 714,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 844,
+      "height": 390,
+      "top": 670,
+      "bottom": 714,
+      "min": 44,
+      "inside": false,
+      "hits": [
+        "outside",
+        "outside",
+        "outside",
+        "outside",
+        "outside"
+      ]
+    }
+  ],
+  "sends": [],
+  "status": "REPRODUCED"
+}

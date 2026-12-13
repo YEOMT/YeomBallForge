@@ -7,6 +7,7 @@ import {SIGNATURE_ECONOMY} from '../../packages/content/signature-economy.js';
 import {initialSignature,signatureBuild,signatureCombatFields} from '../../packages/content/signature-build.js';
 import { initialBuild, buildReady } from './forge.js';
 import { forgeAction, FORGE_COMMANDS, publicBuild } from './forge-actions.js';
+import {assignedSlot,entryPreview,entryReady} from './tournament-entry.js';
 import { RankingSession, RANKING_RULES } from './ranking.js';
 import {getPack,validatePack} from '../../packages/content/packs.js';
 import {BALL_CATALOG,getBall} from '../../packages/content/balls.js';
@@ -20,13 +21,14 @@ const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
 // Only the host needs readiness counts. An unaccepted offer and the
 // contents of a student's other slot never become a public preview.
-function forgeProgress(p) {
+function forgeProgress(p,tournament) {
   const inv=p.inventory, owned=(inv?.slots??[]).filter(Boolean);
-  const ready=owned.filter(buildReady);
+  const ready=owned.filter(tournament?entryReady:buildReady);
   const b=inv?.slots[inv.battleSlotId];
-  const selected=p.battleSelectionMade&&b?.instanceId===p.battleSelectionInstanceId&&ready.includes(b);
+  const selected=assignedSlot(p)!==null&&ready.includes(b);
   return {
     readySlots:ready.length,pendingSlots:owned.length-ready.length,
+    ...(tournament?{entryPreview:entryPreview(p)}:{}),
     selectedSlot:selected?inv.battleSlotId:null,
     entry:!selected?null:b.hidden?{level:b.level,hidden:true,ballName:signatureName(b.classId,1)}:
       {level:b.level,classId:b.classId,ballName:signatureName(b.classId,b.level)}
@@ -66,6 +68,7 @@ export class Room {
     this.createdAt = now;
     this.emptySince = now;
     this.cheers = [];
+    this.choiceOnly=false;this.choiceEndsAt=null;this.finalHoldMs=null;
     this.closed = false;
     this.featured=new FeaturedMatches();this.announcements=[];this.announced=new Set();
   }
@@ -105,6 +108,8 @@ export class Room {
         }
       }
     }
+    if(phase!=='FORGE'){this.choiceOnly=false;this.choiceEndsAt=null;}
+    if(phase!=='BATTLE')this.finalHoldMs=null;
     this.phaseRevision++;
     this.phase = phase;
     this.paused = false;
@@ -140,6 +145,12 @@ export class Room {
       return true;
     }
     if (this.phase !== 'BATTLE') return false;
+    if(this.finalHoldMs!==null){
+      this.finalHoldMs-=Math.max(0,now-this.lastTickAt);this.lastTickAt=now;
+      if(this.finalHoldMs>0)return false;
+      this.setPhase('RESULTS',now);
+      return true;
+    }
     // Pause a suspended host's clock rather than running an unbounded catch-up loop.
     this.accumulator += Math.min(250, Math.max(0, now - this.lastTickAt)) * 60;
     this.lastTickAt = now;
@@ -155,7 +166,10 @@ export class Room {
       this.accumulator -= 1000;
     }
     if (this.competition.done) {
-      this.setPhase('RESULTS', now);
+      // Present the final tick while still in BATTLE. Reconnecting to RESULTS
+      // must never start another victory animation over the class awards.
+      if(signatureBuild(this))this.finalHoldMs=4500;
+      else this.setPhase('RESULTS', now);
       return true;
     }
     return false;
@@ -179,8 +193,9 @@ export class Room {
       }
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
-      p.seen.clear();
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','tournamentSelection'])delete p[key];
+      p.seen.clear();p.lastCheer=0;p.focus=null;
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+        'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);
   }
@@ -202,6 +217,8 @@ export class Room {
     const advanced=this.tick(now);
     ensure(!(advanced&&['advance','pause'].includes(msg.type)),'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     if(msg.phase!==undefined)ensure(msg.phase===this.phase,'단계가 변경되었습니다.');
+    if(['advance','pause','resumeGame','endSession'].includes(msg.type)&&msg.phaseRevision!==undefined)
+      ensure(msg.phaseRevision===this.phaseRevision,'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     // Replays must keep their original response even across phase changes.
     ensure(p.seen.size < (this.ranking?RANKING_RULES.maxCommands:2048) || ['close', 'rematch', 'lock'].includes(msg.type), '이번 판의 명령 수 제한에 도달했습니다.');
     let result = {};
@@ -209,6 +226,7 @@ export class Room {
       ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
       result = this.teacherAction(msg, now);
     } else if (msg.type === 'watch') {
+      ensure(!this.paused,'일시정지 중에는 중계 경기를 변경할 수 없습니다.');
       if(this.ranking&&this.settings.mode==='ranking') {
         ensure(p.role==='teacher'||msg.matchId===p.currentMatch,'학생은 자신의 경기를 관전할 수 있습니다.');
         ensure(msg.matchId===null||this.ranking.active.has(msg.matchId)||this.ranking.records.has(msg.matchId),'현재 경기 또는 보존된 결과를 선택하세요.');
@@ -298,9 +316,13 @@ export class Room {
         break;
       }
       case 'start': this.startQuiz(now); break;
-      case 'advance': ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');this.advance(now); break;
+      case 'advance':
+        ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');
+        ensure(!this.paused&&!this.choiceOnly,'일시정지 또는 선택 마무리 중입니다.');
+        this.advance(now);break;
       case 'endSession':
         ensure(msg.confirm===true,'수업 종료를 확인하세요.');
+        ensure(!this.choiceOnly,'선택 마무리 시간입니다.');
         ensure(this.ranking&&['QUIZ','FORGE','ACTIVE'].includes(this.phase),'준비 또는 자유시간에 종료할 수 있습니다.');
         if(this.phase==='ACTIVE')this.ranking.end(now);else this.ranking.finish();break;
       case 'pause':
@@ -377,6 +399,12 @@ export class Room {
         personal: this.personalRumble(p), results: this.resultsFor(p) };
     }
     const frame=competitionSnapshot(c, this.focus(p));
+    if(this.ranking?.tournament){
+      const broadcast=c.active.find(a=>a.id===this.focus(this.teacher));
+      frame.broadcast=broadcast?{id:broadcast.id,players:broadcast.balls.map(b=>({
+        id:b.id,name:b.name,hp:Math.max(0,Math.round(b.hp*10)/10),maxHp:b.maxHp
+      }))}:null;
+    }
     if(p.role==='teacher'&&!frame.arenas.length&&this.lastBroadcast?.id===p.focus) {
       frame.arenas=[this.lastBroadcast];frame.selectedResult={matchId:this.lastBroadcast.id,reason:this.lastBroadcast.reason,results:this.lastBroadcast.results};
     }
@@ -395,14 +423,19 @@ export class Room {
       const current=this.ranking.state(p),isTeacher=p.role==='teacher';
       return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
         serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
-        ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?(this.settings.mode==='ranking'?{ranking:this.ranking.standings()}:this.resultsFor(p)):null,cheers:[],announcements:this.announcementsAt(now),
+        choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,
+        ...(isTeacher&&this.choiceOnly?{pendingStudents:this.ranking.pendingStudents()}:{}),
+        ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?
+          (this.settings.mode==='ranking'?{ranking:this.ranking.finalStandings??this.ranking.standings()}:this.resultsFor(p)):null,
+        cheers:this.settings.mode==='tournament'&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
+        announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
           rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,
           ...(isTeacher?{correct:s.correct,answered:s.answered,
             initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
             initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,
-            ...(this.phase==='FORGE'&&signatureBuild(this)&&!s.waiting?forgeProgress(s):{}),
+            ...(this.phase==='FORGE'&&signatureBuild(this)&&!s.waiting?forgeProgress(s,this.ranking.tournament):{}),
             level:Math.max(0,...(s.inventory?.slots??[]).filter(Boolean).map(b=>b.level))}:{}),
           // The frozen entrant (including temporary core) supersedes the teacher's training maximum.
           ...(signatureBuild(this)&&this.competition&&!s.waiting?

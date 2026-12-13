@@ -1,0 +1,376 @@
+{
+  "browser": "134.0.6998.35",
+  "content": "3.3.0",
+  "scope": "Loopback WebSockets, one teacher, simulated classrooms. Chromium viewport.",
+  "views": [
+    {
+      "scene": "lobby-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "quiz-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "forge-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "active-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "results-25",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    }
+  ],
+  "errors": [],
+  "qr": {
+    "sameOrigin": true,
+    "codeMatches": true,
+    "size": 256
+  },
+  "controls": [
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 628,
+      "bottom": 672,
+      "touches": 5
+    },
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 835,
+      "bottom": 879,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 1461,
+      "bottom": 1505,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 1461,
+      "bottom": 1505,
+      "touches": 0
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 1463,
+      "bottom": 1507,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 1463,
+      "bottom": 1507,
+      "touches": 0
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 1484,
+      "bottom": 1528,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 1484,
+      "bottom": 1528,
+      "touches": 0
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 1485,
+      "bottom": 1529,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 1485,
+      "bottom": 1529,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 842,
+      "bottom": 886,
+      "touches": 0
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 535,
+      "bottom": 579,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 843,
+      "bottom": 887,
+      "touches": 5
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 516,
+      "bottom": 560,
+      "touches": 5
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 25,
+      "width": 1280,
+      "height": 44,
+      "top": 813,
+      "bottom": 857,
+      "touches": 0
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 25,
+      "width": 1920,
+      "height": 44,
+      "top": 815,
+      "bottom": 859,
+      "touches": 5
+    },
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 628,
+      "bottom": 672,
+      "touches": 5
+    },
+    {
+      "action": "start",
+      "phase": "LOBBY",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 898,
+      "bottom": 942,
+      "touches": 5
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 1547,
+      "bottom": 1591,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 1547,
+      "bottom": 1591,
+      "touches": 0
+    },
+    {
+      "action": "advance",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 1549,
+      "bottom": 1593,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "QUIZ",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 1549,
+      "bottom": 1593,
+      "touches": 0
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 1570,
+      "bottom": 1614,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 1570,
+      "bottom": 1614,
+      "touches": 0
+    },
+    {
+      "action": "advance",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 1571,
+      "bottom": 1615,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "FORGE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 1571,
+      "bottom": 1615,
+      "touches": 0
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 842,
+      "bottom": 886,
+      "touches": 0
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 535,
+      "bottom": 579,
+      "touches": 5
+    },
+    {
+      "action": "pause",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 843,
+      "bottom": 887,
+      "touches": 5
+    },
+    {
+      "action": "endRanking",
+      "phase": "ACTIVE",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 537,
+      "bottom": 581,
+      "touches": 5
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 30,
+      "width": 1280,
+      "height": 44,
+      "top": 835,
+      "bottom": 879,
+      "touches": 0
+    },
+    {
+      "action": "rematch",
+      "phase": "RESULTS",
+      "count": 30,
+      "width": 1920,
+      "height": 44,
+      "top": 836,
+      "bottom": 880,
+      "touches": 5
+    }
+  ],
+  "status": "PASS"
+}

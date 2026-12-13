@@ -6,6 +6,7 @@ import {compatibleTraits} from './packages/content/traits.js';
 import {CLASSES} from './packages/content/classes.js';
 import {DOMAINS} from './packages/content/domains.js';
 import {prepareDomainDemo} from './packages/sim/domains.js';
+import {attackName,matchMoment} from './packages/sim/replay.js';
 import {ArenaView} from './arena.js';
 import {htmlEsc as esc} from './ball-ui.js';
 import {rankChangeText} from './classroom-flow.js';
@@ -76,7 +77,13 @@ function playback(dialog,root,record,options={},reader=createReplayFrameReader(r
   range.oninput=()=>{tick=Number(range.value);resetView();show();};
   root.querySelector('[data-replay-last]').onclick=()=>{tick=Math.max(start,end-240);paused=false;toggle.textContent='일시정지';resetView();show();};
   const detail=root.querySelector('[data-replay-events]');
-  detail.textContent=events.filter(e=>e.type==='hit'||e.type==='block'||e.type==='ko').slice(-160).map(e=>`${(e.tick/60).toFixed(2)}초 · ${e.kind} · ${e.sourceId||e.source||'전장'} → ${e.targetId||e.target||''} · 피해 ${(e.damage||0).toFixed(1)} / 방어 ${(e.blocked||0).toFixed(1)} · ${e.eventId||e.seq}`).join('\n')||'피해·방어 사건 없음';
+  const builds=record.snapshot?.frozenBuilds??[];
+  const participant=id=>builds.find(b=>b.id===id)?.name||id||'전장';
+  detail.textContent=events.filter(e=>e.type==='hit'||e.type==='block'||e.type==='ko').slice(-160).map(e=>{
+    const amount=e.type==='block'?'방어 '+(e.blocked||0).toFixed(1):e.type==='ko'?'':'피해 '+(e.damage||0).toFixed(1);
+    return [(e.tick/60).toFixed(2)+'초',attackName(e,builds),
+      participant(e.sourceId||e.source)+' → '+participant(e.targetId||e.target),amount].filter(Boolean).join(' · ');
+  }).join('\n')||'피해·방어 사건 없음';
   const onClose=()=>{if(!dialog.open)cleanup();};
   const cleanup=()=>{if(disposed)return;disposed=true;version++;wanted=null;wakeRead?.();reader.close();cancelAnimationFrame(raf);view.destroy();settleReady(false);dialog.removeEventListener('close',onClose);if(active.get(dialog)===cleanup)active.delete(dialog);};
   active.set(dialog,cleanup);dialog.addEventListener('close',onClose);show();raf=requestAnimationFrame(loop);
@@ -107,8 +114,8 @@ export async function openReplay(dialog,record,options={}){
     const lineup=(record.snapshot?.frozenBuilds||[]).filter(b=>b.ballName)
       .map(b=>'<span>'+esc(b.name)+' · Lv.'+(b.level+1)+' '+esc(b.ballName)+'</span>').join('');
     const ranks=(lineup?'<div class="replay-lineup">'+lineup+'</div>':'')+(record.summary?.players||[]).filter(p=>rankChangeText(p)).map(p=>`<p data-record-rank>${esc(record.summary.participants?.find(x=>x.id===p.id)?.name||'참가자')} · ${esc(rankChangeText(p))}</p>`).join('');
-    const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'CPU 연습 기록 · 이 기기에서 판정':'최근 경기 · 원본 기록 재생',record.practice?'이 기기에서 기록한 연습 상태와 사건입니다. 실제 학생 랭킹전이 아니며 재화·Elo를 지급하지 않습니다.':'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',ranks);
-    root.querySelector('[data-replay-status]').textContent=record.summary?.draw?'무승부':record.summary?.reason||'확정 결과';
+    const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'연습 기록':'최근 경기 · 원본 기록 재생',record.practice?'시드 '+record.snapshot.seed:'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',ranks);
+    root.querySelector('[data-replay-status]').textContent=record.summary?.draw?'무승부':matchMoment(record.summary).scene||'확정 결과';
     pendingReaders.delete(dialog);const stop=playback(dialog,root,record,{...options,clip},reader);transferred=true;await stop.ready;
   }catch(e){if(!current())return;const root=prepare(dialog,'원본 재생 불가',e.message);root.querySelector('canvas').hidden=true;root.querySelector('.replay-controls').hidden=true;}
   finally{if(!transferred)reader?.close();if(pendingReaders.get(dialog)===reader)pendingReaders.delete(dialog);dialog.removeEventListener('close',canceled);}

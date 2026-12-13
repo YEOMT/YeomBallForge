@@ -1,0 +1,716 @@
+{
+  "build": "after",
+  "browser": "134.0.6998.35",
+  "loopback": true,
+  "errors": [],
+  "fights": [
+    {
+      "seed": 3909952492,
+      "summary": "KO 패배",
+      "damage": "내 공 · Lv.18 대지분쇄자 · 피해 210.1\n\n상대 공 · Lv.18 월식의 검성 · 피해 435.1",
+      "move": "몸체 충돌 6회 · 피해 147.6",
+      "tick": 660
+    },
+    {
+      "seed": 1077765776,
+      "summary": "KO 패배",
+      "damage": "내 공 · Lv.18 대지분쇄자 · 피해 282.8\n\n상대 공 · Lv.18 월식의 검성 · 피해 435.3",
+      "move": "몸체 충돌 6회 · 피해 147.6",
+      "tick": 1123
+    },
+    {
+      "seed": 487221096,
+      "summary": "KO 패배",
+      "damage": "내 공 · Lv.18 대지분쇄자 · 피해 342.8\n\n상대 공 · Lv.18 월식의 검성 · 피해 435.4",
+      "move": "몸체 충돌 6회 · 피해 147.6",
+      "tick": 1555
+    },
+    {
+      "seed": 3909952492,
+      "summary": "KO 패배",
+      "damage": "내 공 · Lv.18 대지분쇄자 · 피해 210.1\n\n상대 공 · Lv.18 월식의 검성 · 피해 435.1",
+      "move": "몸체 충돌 6회 · 피해 147.6",
+      "tick": 660
+    }
+  ],
+  "touch": [
+    {
+      "title": "lab",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 19,
+      "y": 484,
+      "w": 352,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab exit",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 327,
+      "y": 185,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 19,
+      "y": 377,
+      "w": 322,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab exit",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 297,
+      "y": 88,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 19,
+      "y": 427,
+      "w": 322,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab exit",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 297,
+      "y": 138,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 19,
+      "y": 523,
+      "w": 374,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab exit",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 349,
+      "y": 217,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 21,
+      "y": 186,
+      "w": 802,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "lab exit",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 779,
+      "y": 40,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "rematch",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 25,
+      "y": 494,
+      "w": 340,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "advanced",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 32,
+      "y": 521,
+      "w": 326,
+      "h": 45,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 327,
+      "y": 159,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 0",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 40,
+      "y": 365,
+      "w": 310,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 1",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 40,
+      "y": 422,
+      "w": 310,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 2",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 40,
+      "y": 479,
+      "w": 310,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 3",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 40,
+      "y": 536,
+      "w": 310,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "wrong",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 40,
+      "y": 365,
+      "w": 310,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "next",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 241,
+      "y": 576,
+      "w": 109,
+      "h": 48,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "correct",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 40,
+      "y": 479,
+      "w": 310,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 390,
+      "hViewport": 844,
+      "x": 327,
+      "y": 189,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 0",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 40,
+      "y": 263,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 1",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 40,
+      "y": 320,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 2",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 40,
+      "y": 377,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 3",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 40,
+      "y": 434,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "wrong",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 40,
+      "y": 377,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "next",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 211,
+      "y": 474,
+      "w": 109,
+      "h": 48,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "correct",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 40,
+      "y": 377,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 297,
+      "y": 87,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 0",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 40,
+      "y": 313,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 1",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 40,
+      "y": 370,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 2",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 40,
+      "y": 427,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 3",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 40,
+      "y": 484,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "wrong",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 40,
+      "y": 427,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "next",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 211,
+      "y": 524,
+      "w": 109,
+      "h": 48,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "correct",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 40,
+      "y": 484,
+      "w": 280,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 360,
+      "hViewport": 740,
+      "x": 297,
+      "y": 137,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 0",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 40,
+      "y": 401,
+      "w": 332,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 1",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 40,
+      "y": 458,
+      "w": 332,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 2",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 40,
+      "y": 515,
+      "w": 332,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 3",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 40,
+      "y": 572,
+      "w": 332,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "wrong",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 40,
+      "y": 401,
+      "w": 332,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "next",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 263,
+      "y": 612,
+      "w": 109,
+      "h": 48,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "correct",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 40,
+      "y": 572,
+      "w": 332,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 412,
+      "hViewport": 915,
+      "x": 349,
+      "y": 224,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 0",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 355,
+      "y": 154,
+      "w": 213,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 1",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 575,
+      "y": 154,
+      "w": 213,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 2",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 355,
+      "y": 211,
+      "w": 213,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "answer 3",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 575,
+      "y": 211,
+      "w": 213,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "wrong",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 355,
+      "y": 211,
+      "w": 213,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "next",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 529,
+      "y": 273,
+      "w": 109,
+      "h": 48,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "correct",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 355,
+      "y": 211,
+      "w": 213,
+      "h": 50,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 779,
+      "y": 47,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 844,
+      "hViewport": 390,
+      "x": 779,
+      "y": 5,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "first enhancement",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 32,
+      "y": 323,
+      "w": 296,
+      "h": 80,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "last job",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 233,
+      "y": 420,
+      "w": 95,
+      "h": 76,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "confirm choice",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 32,
+      "y": 546,
+      "w": 296,
+      "h": 48,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "CPU duel",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 100,
+      "y": 384,
+      "w": 160,
+      "h": 56,
+      "visible": true,
+      "hits": 5
+    },
+    {
+      "title": "exit",
+      "wViewport": 360,
+      "hViewport": 640,
+      "x": 297,
+      "y": 45,
+      "w": 44,
+      "h": 44,
+      "visible": true,
+      "hits": 5
+    }
+  ],
+  "immutableReplay": {
+    "seed": 3909952492,
+    "ticks": 660,
+    "priorBuild": "내 공 · Lv.18\n대지분쇄자\n벽꿍 × 6\n반동 투기장",
+    "nextBuild": "내 공 · Lv.20\n세계를 뒤덮은 거목\nA · A · A · A · A · A · C\n폭풍 개화"
+  },
+  "cleanup": {
+    "active": {
+      "intervals": 1,
+      "frames": 2,
+      "timeouts": 0,
+      "voices": 1
+    },
+    "ended": {
+      "intervals": 0,
+      "frames": 0,
+      "timeouts": 0,
+      "voices": 0
+    },
+    "collision": {
+      "fixedDraw": 1073741824,
+      "next": "시드 1073741825"
+    }
+  },
+  "growth": {
+    "name": "로봇볼",
+    "wallet": "강화권 9장",
+    "attack": "몸체 충돌 11회 · 피해 111.4"
+  }
+}

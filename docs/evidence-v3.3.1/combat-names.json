@@ -1,0 +1,2961 @@
+[
+  {
+    "level": 9,
+    "n": 1632,
+    "ko": 1592,
+    "sha256": "87b8d79f52f005f3845a58748bd4a1c567a2547008fc8fad3d7090b2f75e9acb",
+    "records": 3264,
+    "hits": 91843,
+    "groups": 15554,
+    "legacyGeneric": 2717,
+    "unknown": {},
+    "counts": {
+      "crimson:blaze": {
+        "name": "불꽃 돌진",
+        "hits": 1383
+      },
+      "crimson:burn": {
+        "name": "화상",
+        "hits": 3226
+      },
+      "v3:crimson:9:a": {
+        "name": "벽 폭발",
+        "hits": 130
+      },
+      "v3:crimson:6:a": {
+        "name": "화약 고리",
+        "hits": 66
+      },
+      "frost:body": {
+        "name": "몸체 충돌",
+        "hits": 1246
+      },
+      "frost:icewave": {
+        "name": "서리 파동",
+        "hits": 1115
+      },
+      "v3:frost:9:c": {
+        "name": "냉기 반격",
+        "hits": 291
+      },
+      "frost:ice-fracture": {
+        "name": "빙결 파쇄",
+        "hits": 263
+      },
+      "v3:frost:6:c": {
+        "name": "얼음 왕관",
+        "hits": 130
+      },
+      "v3:crimson:3:b": {
+        "name": "열기",
+        "hits": 612
+      },
+      "v3:crimson:9:b": {
+        "name": "잔불 누적",
+        "hits": 749
+      },
+      "v3:crimson:6:b": {
+        "name": "불꽃 꼬리",
+        "hits": 347
+      },
+      "v3:frost:9:a": {
+        "name": "서리 파쇄",
+        "hits": 351
+      },
+      "v3:frost:3:a": {
+        "name": "서리 파동",
+        "hits": 669
+      },
+      "v3:frost:6:a": {
+        "name": "얼음 송곳",
+        "hits": 175
+      },
+      "crimson:body": {
+        "name": "몸체 충돌",
+        "hits": 38
+      },
+      "v3:frost:9:b": {
+        "name": "빙판 자국",
+        "hits": 265
+      },
+      "v3:frost:6:b": {
+        "name": "스케이트",
+        "hits": 407
+      },
+      "v3:frost:3:b": {
+        "name": "벽 서리",
+        "hits": 92
+      },
+      "v3:crimson:6:c": {
+        "name": "분사구",
+        "hits": 82
+      },
+      "v3:crimson:3:a": {
+        "name": "불씨 심기",
+        "hits": 27
+      },
+      "bolt:body": {
+        "name": "몸체 충돌",
+        "hits": 944
+      },
+      "v3:bolt:9:b": {
+        "name": "전류 연결",
+        "hits": 264
+      },
+      "bolt:dash": {
+        "name": "번개 돌진",
+        "hits": 434
+      },
+      "v3:bolt:3:b": {
+        "name": "전하",
+        "hits": 299
+      },
+      "v3:bolt:6:b": {
+        "name": "전도 핀",
+        "hits": 61
+      },
+      "v3:bolt:6:c": {
+        "name": "낙뢰 고리",
+        "hits": 632
+      },
+      "v3:bolt:3:c": {
+        "name": "전력 저장",
+        "hits": 128
+      },
+      "v3:bolt:9:c": {
+        "name": "종점 낙뢰",
+        "hits": 93
+      },
+      "v3:bolt:6:a": {
+        "name": "점화 코일",
+        "hits": 359
+      },
+      "v3:bolt:9:a": {
+        "name": "추가 질주",
+        "hits": 11
+      },
+      "mace:body": {
+        "name": "몸체 충돌",
+        "hits": 1367
+      },
+      "mace:mace": {
+        "name": "철퇴 강타",
+        "hits": 648
+      },
+      "v3:mace:3:c": {
+        "name": "중량 타격",
+        "hits": 191
+      },
+      "mace:wallslam": {
+        "name": "벽 충돌",
+        "hits": 296
+      },
+      "v3:mace:9:c": {
+        "name": "내리치기",
+        "hits": 141
+      },
+      "v3:mace:6:c": {
+        "name": "인양 관절",
+        "hits": 113
+      },
+      "v3:mace:9:a": {
+        "name": "벽 파편",
+        "hits": 176
+      },
+      "v3:mace:3:b": {
+        "name": "회전 가속",
+        "hits": 22
+      },
+      "v3:mace:9:b": {
+        "name": "회전 돌풍",
+        "hits": 101
+      },
+      "v3:mace:6:b": {
+        "name": "보조 철구",
+        "hits": 228
+      },
+      "seed:bloom": {
+        "name": "씨앗 개화",
+        "hits": 1011
+      },
+      "seed:body": {
+        "name": "몸체 충돌",
+        "hits": 1271
+      },
+      "v3:seed:9:b": {
+        "name": "세 갈래 꽃잎",
+        "hits": 823
+      },
+      "v3:seed:3:b": {
+        "name": "개화 유도",
+        "hits": 348
+      },
+      "v3:seed:6:b": {
+        "name": "꽃가루 주머니",
+        "hits": 157
+      },
+      "v3:seed:9:c": {
+        "name": "가시 갑옷",
+        "hits": 203
+      },
+      "v3:seed:6:c": {
+        "name": "씨앗 바구니",
+        "hits": 162
+      },
+      "v3:seed:3:c": {
+        "name": "씨앗 회수",
+        "hits": 90
+      },
+      "v3:seed:9:a": {
+        "name": "덩굴 연결",
+        "hits": 465
+      },
+      "v3:seed:6:a": {
+        "name": "뿌리 갈고리",
+        "hits": 478
+      },
+      "v3:seed:3:a": {
+        "name": "씨앗 심기",
+        "hits": 124
+      },
+      "v3:blade:9:c": {
+        "name": "발도",
+        "hits": 535
+      },
+      "blade:body": {
+        "name": "몸체 충돌",
+        "hits": 1094
+      },
+      "blade:crescent": {
+        "name": "초승달 검격",
+        "hits": 633
+      },
+      "v3:blade:3:c": {
+        "name": "칼집 충전",
+        "hits": 279
+      },
+      "v3:blade:3:a": {
+        "name": "첫 휘두르기",
+        "hits": 330
+      },
+      "v3:blade:6:a": {
+        "name": "작은 달",
+        "hits": 171
+      },
+      "v3:blade:9:a": {
+        "name": "역회전",
+        "hits": 334
+      },
+      "v3:blade:9:b": {
+        "name": "갈래 검기",
+        "hits": 926
+      },
+      "v3:blade:6:b": {
+        "name": "갈라진 날",
+        "hits": 933
+      },
+      "v3:blade:3:b": {
+        "name": "초승달 연장",
+        "hits": 471
+      },
+      "portal:body": {
+        "name": "몸체 충돌",
+        "hits": 1405
+      },
+      "portal:portalstrike": {
+        "name": "차원 급습",
+        "hits": 1073
+      },
+      "v3:portal:6:b": {
+        "name": "접촉 테두리",
+        "hits": 330
+      },
+      "v3:portal:3:b": {
+        "name": "잔류 입구",
+        "hits": 127
+      },
+      "v3:portal:9:c": {
+        "name": "탄환 보관",
+        "hits": 101
+      },
+      "v3:portal:6:c": {
+        "name": "보조 링",
+        "hits": 161
+      },
+      "v3:portal:9:a": {
+        "name": "공간 충격",
+        "hits": 289
+      },
+      "v3:portal:6:a": {
+        "name": "가속 링",
+        "hits": 84
+      },
+      "summoner:shadow": {
+        "name": "그림자 협공",
+        "hits": 2922
+      },
+      "summoner:body": {
+        "name": "몸체 충돌",
+        "hits": 1152
+      },
+      "v3:summoner:9:c": {
+        "name": "그림자 확대",
+        "hits": 273
+      },
+      "v3:summoner:6:c": {
+        "name": "검은 망토",
+        "hits": 110
+      },
+      "v3:summoner:3:c": {
+        "name": "그림자 회수",
+        "hits": 52
+      },
+      "v3:summoner:6:a": {
+        "name": "그림자 리본",
+        "hits": 184
+      },
+      "v3:summoner:9:a": {
+        "name": "잔상 돌진",
+        "hits": 214
+      },
+      "v3:summoner:3:a": {
+        "name": "충돌 잔상",
+        "hits": 29
+      },
+      "v3:summoner:9:b": {
+        "name": "표적 도약",
+        "hits": 781
+      },
+      "v3:summoner:3:b": {
+        "name": "표식",
+        "hits": 466
+      },
+      "v3:summoner:6:b": {
+        "name": "추적 발톱",
+        "hits": 342
+      },
+      "crystal:body": {
+        "name": "몸체 충돌",
+        "hits": 1619
+      },
+      "v3:crystal:9:b": {
+        "name": "저장 파편",
+        "hits": 473
+      },
+      "crystal:shard": {
+        "name": "수정 파편 반사",
+        "hits": 987
+      },
+      "v3:crystal:6:b": {
+        "name": "위성 고리",
+        "hits": 287
+      },
+      "v3:crystal:3:b": {
+        "name": "조각 생성",
+        "hits": 181
+      },
+      "v3:crystal:6:c": {
+        "name": "방패 날개",
+        "hits": 271
+      },
+      "v3:crystal:9:a": {
+        "name": "반사",
+        "hits": 162
+      },
+      "v3:crystal:6:a": {
+        "name": "반사경",
+        "hits": 160
+      },
+      "beam:beam": {
+        "name": "집중 포격",
+        "hits": 724
+      },
+      "beam:body": {
+        "name": "몸체 충돌",
+        "hits": 1060
+      },
+      "v3:beam:9:c": {
+        "name": "재조준",
+        "hits": 361
+      },
+      "v3:beam:6:c": {
+        "name": "보조 전지",
+        "hits": 229
+      },
+      "v3:beam:3:c": {
+        "name": "속사",
+        "hits": 25
+      },
+      "v3:beam:6:a": {
+        "name": "집속 렌즈",
+        "hits": 669
+      },
+      "v3:beam:9:a": {
+        "name": "관통파",
+        "hits": 101
+      },
+      "v3:beam:6:b": {
+        "name": "보조 렌즈",
+        "hits": 640
+      },
+      "v3:beam:9:b": {
+        "name": "부채꼴",
+        "hits": 682
+      },
+      "v3:beam:3:b": {
+        "name": "넓은 파동",
+        "hits": 356
+      },
+      "v3:beam:3:a": {
+        "name": "충전 연장",
+        "hits": 31
+      },
+      "cue_master:body": {
+        "name": "몸체 충돌",
+        "hits": 1172
+      },
+      "cue_master:hero-cue": {
+        "name": "쿠션 타격",
+        "hits": 1677
+      },
+      "v3:cue_master:6:b": {
+        "name": "넓은 큐",
+        "hits": 657
+      },
+      "v3:cue_master:3:b": {
+        "name": "보조 공",
+        "hits": 47
+      },
+      "v3:cue_master:9:b": {
+        "name": "흰 공 가속",
+        "hits": 226
+      },
+      "v3:cue_master:9:c": {
+        "name": "정조준",
+        "hits": 47
+      },
+      "v3:cue_master:6:a": {
+        "name": "경로 띠",
+        "hits": 289
+      },
+      "v3:crimson:9:c": {
+        "name": "재돌진",
+        "hits": 1
+      },
+      "v3:cue_master:9:a": {
+        "name": "두 번째 쿠션",
+        "hits": 20
+      },
+      "scrap_mech:body": {
+        "name": "몸체 충돌",
+        "hits": 1282
+      },
+      "scrap_mech:scrap_mech": {
+        "name": "분리 장갑",
+        "hits": 1059
+      },
+      "v3:scrap_mech:6:c": {
+        "name": "방열판",
+        "hits": 288
+      },
+      "v3:scrap_mech:9:a": {
+        "name": "파츠 추적",
+        "hits": 779
+      },
+      "v3:scrap_mech:6:a": {
+        "name": "추진 장갑",
+        "hits": 441
+      },
+      "v3:scrap_mech:3:a": {
+        "name": "장갑 분리",
+        "hits": 33
+      },
+      "v3:scrap_mech:6:b": {
+        "name": "자석 팔",
+        "hits": 162
+      },
+      "v3:prism:3:b": {
+        "name": "중심 집중",
+        "hits": 616
+      },
+      "prism:prism": {
+        "name": "분광 사격",
+        "hits": 1967
+      },
+      "prism:body": {
+        "name": "몸체 충돌",
+        "hits": 1042
+      },
+      "v3:prism:9:b": {
+        "name": "빛 회수",
+        "hits": 420
+      },
+      "v3:prism:6:b": {
+        "name": "오목 렌즈",
+        "hits": 500
+      },
+      "v3:prism:9:c": {
+        "name": "굴절",
+        "hits": 717
+      },
+      "v3:prism:6:c": {
+        "name": "회전 유리",
+        "hits": 262
+      },
+      "v3:prism:3:c": {
+        "name": "빛 자국",
+        "hits": 59
+      },
+      "v3:prism:9:a": {
+        "name": "벽 분광",
+        "hits": 406
+      },
+      "v3:prism:6:a": {
+        "name": "보조 프리즘",
+        "hits": 187
+      },
+      "v3:prism:3:a": {
+        "name": "세 갈래 광선",
+        "hits": 77
+      },
+      "gravity:body": {
+        "name": "몸체 충돌",
+        "hits": 1341
+      },
+      "gravity:collapse": {
+        "name": "중력 붕괴",
+        "hits": 524
+      },
+      "v3:gravity:6:c": {
+        "name": "두 번째 위성",
+        "hits": 237
+      },
+      "v3:gravity:9:c": {
+        "name": "위성 이탈",
+        "hits": 284
+      },
+      "v3:gravity:3:c": {
+        "name": "작은 별",
+        "hits": 200
+      },
+      "v3:gravity:9:a": {
+        "name": "중심 충격",
+        "hits": 439
+      },
+      "v3:gravity:6:a": {
+        "name": "중량 고리",
+        "hits": 244
+      },
+      "v3:gravity:9:b": {
+        "name": "벽 충격파",
+        "hits": 358
+      },
+      "v3:gravity:3:b": {
+        "name": "반발",
+        "hits": 361
+      },
+      "v3:gravity:6:b": {
+        "name": "반발 링",
+        "hits": 304
+      },
+      "hourglass:body": {
+        "name": "몸체 충돌",
+        "hits": 1322
+      },
+      "hourglass:echo": {
+        "name": "시간 잔상",
+        "hits": 1423
+      },
+      "v3:hourglass:6:b": {
+        "name": "추적 시침",
+        "hits": 261
+      },
+      "v3:hourglass:9:b": {
+        "name": "잔상 재현",
+        "hits": 361
+      },
+      "v3:hourglass:3:b": {
+        "name": "발자취",
+        "hits": 334
+      },
+      "v3:hourglass:6:c": {
+        "name": "모래 고리",
+        "hits": 241
+      },
+      "v3:hourglass:3:c": {
+        "name": "귀환점",
+        "hits": 404
+      },
+      "v3:hourglass:9:a": {
+        "name": "모래탄",
+        "hits": 478
+      },
+      "v3:hourglass:3:a": {
+        "name": "피격 기록",
+        "hits": 647
+      },
+      "v3:hourglass:6:a": {
+        "name": "기록 구슬",
+        "hits": 150
+      },
+      "gomu_pirate:body": {
+        "name": "몸체 충돌",
+        "hits": 1115
+      },
+      "v3:gomu_pirate:base:a": {
+        "name": "탄성 주먹",
+        "hits": 4434
+      },
+      "v3:gomu_pirate:6:c": {
+        "name": "맞반동",
+        "hits": 357
+      },
+      "v3:gomu_pirate:9:c": {
+        "name": "반동 돌진",
+        "hits": 177
+      },
+      "v3:gomu_pirate:9:a": {
+        "name": "교차 난타",
+        "hits": 1230
+      },
+      "v3:gomu_pirate:6:a": {
+        "name": "쌍주먹",
+        "hits": 1421
+      },
+      "v3:gomu_pirate:3:a": {
+        "name": "짧은 잽",
+        "hits": 532
+      },
+      "v3:gomu_pirate:9:b": {
+        "name": "이중 팽창",
+        "hits": 696
+      },
+      "v3:gomu_pirate:6:b": {
+        "name": "압축 포탄",
+        "hits": 363
+      },
+      "v3:gomu_pirate:3:c": {
+        "name": "벽 차기",
+        "hits": 4
+      },
+      "v3:gomu_pirate:3:b": {
+        "name": "풍선 방어",
+        "hits": 54
+      },
+      "v3:muhahan:9:b": {
+        "name": "엇갈린 파동",
+        "hits": 1380
+      },
+      "muhahan:body": {
+        "name": "몸체 충돌",
+        "hits": 885
+      },
+      "v3:muhahan:base:a": {
+        "name": "청색 인력",
+        "hits": 3212
+      },
+      "v3:muhahan:3:b": {
+        "name": "밀어내기",
+        "hits": 537
+      },
+      "v3:muhahan:6:b": {
+        "name": "역류",
+        "hits": 269
+      },
+      "v3:muhahan:9:c": {
+        "name": "반전 장막",
+        "hits": 148
+      },
+      "v3:muhahan:3:c": {
+        "name": "간격 방어",
+        "hits": 258
+      },
+      "v3:muhahan:6:c": {
+        "name": "잔류 장막",
+        "hits": 113
+      },
+      "v3:muhahan:6:a": {
+        "name": "끌림 선",
+        "hits": 709
+      },
+      "v3:muhahan:9:a": {
+        "name": "접힘 절단",
+        "hits": 599
+      },
+      "v3:muhahan:3:a": {
+        "name": "청색 매듭",
+        "hits": 827
+      },
+      "portal:exit-cut": {
+        "name": "출구 베기",
+        "hits": 26
+      },
+      "v3:cue_master:3:c": {
+        "name": "조준선",
+        "hits": 17
+      },
+      "v3:scrap_mech:9:c": {
+        "name": "코어 가속",
+        "hits": 11
+      }
+    }
+  },
+  {
+    "level": 15,
+    "n": 1632,
+    "ko": 1604,
+    "sha256": "3dd53c6f9ede831def84e8a9702ef56fddc42a2a7fc2bd7c34591bb6099a39ee",
+    "records": 3264,
+    "hits": 97215,
+    "groups": 21774,
+    "legacyGeneric": 2703,
+    "unknown": {},
+    "counts": {
+      "crimson:blaze": {
+        "name": "불꽃 돌진",
+        "hits": 1065
+      },
+      "v3:crimson:6:a": {
+        "name": "화약 고리",
+        "hits": 54
+      },
+      "v3:crimson:9:a": {
+        "name": "벽 폭발",
+        "hits": 86
+      },
+      "crimson:burn": {
+        "name": "화상",
+        "hits": 2431
+      },
+      "frost:body": {
+        "name": "몸체 충돌",
+        "hits": 933
+      },
+      "frost:icewave": {
+        "name": "서리 파동",
+        "hits": 853
+      },
+      "v3:frost:15:c": {
+        "name": "얼음꽃",
+        "hits": 221
+      },
+      "v3:frost:6:c": {
+        "name": "얼음 왕관",
+        "hits": 95
+      },
+      "v3:frost:9:c": {
+        "name": "냉기 반격",
+        "hits": 205
+      },
+      "frost:ice-fracture": {
+        "name": "빙결 파쇄",
+        "hits": 194
+      },
+      "v3:crimson:12:a": {
+        "name": "쌍불씨",
+        "hits": 166
+      },
+      "v3:crimson:15:a": {
+        "name": "연쇄 폭발",
+        "hits": 221
+      },
+      "v3:crimson:3:b": {
+        "name": "열기",
+        "hits": 468
+      },
+      "v3:crimson:15:b": {
+        "name": "재점화",
+        "hits": 177
+      },
+      "v3:crimson:9:b": {
+        "name": "잔불 누적",
+        "hits": 524
+      },
+      "v3:crimson:6:b": {
+        "name": "불꽃 꼬리",
+        "hits": 307
+      },
+      "v3:crimson:12:b": {
+        "name": "점화",
+        "hits": 244
+      },
+      "v3:frost:9:a": {
+        "name": "서리 파쇄",
+        "hits": 268
+      },
+      "v3:frost:3:a": {
+        "name": "서리 파동",
+        "hits": 546
+      },
+      "v3:frost:12:a": {
+        "name": "남은 냉기",
+        "hits": 307
+      },
+      "v3:frost:15:a": {
+        "name": "조각 재결집",
+        "hits": 477
+      },
+      "v3:frost:6:a": {
+        "name": "얼음 송곳",
+        "hits": 137
+      },
+      "v3:crimson:15:c": {
+        "name": "불새 추격",
+        "hits": 258
+      },
+      "crimson:body": {
+        "name": "몸체 충돌",
+        "hits": 38
+      },
+      "v3:frost:12:b": {
+        "name": "고드름",
+        "hits": 367
+      },
+      "v3:frost:9:b": {
+        "name": "빙판 자국",
+        "hits": 222
+      },
+      "v3:frost:6:b": {
+        "name": "스케이트",
+        "hits": 307
+      },
+      "v3:frost:3:b": {
+        "name": "벽 서리",
+        "hits": 58
+      },
+      "v3:frost:15:b": {
+        "name": "빙벽 돌출",
+        "hits": 170
+      },
+      "v3:crimson:6:c": {
+        "name": "분사구",
+        "hits": 70
+      },
+      "v3:crimson:3:a": {
+        "name": "불씨 심기",
+        "hits": 23
+      },
+      "v3:bolt:9:b": {
+        "name": "전류 연결",
+        "hits": 199
+      },
+      "v3:bolt:15:b": {
+        "name": "핀 왕복",
+        "hits": 316
+      },
+      "bolt:body": {
+        "name": "몸체 충돌",
+        "hits": 728
+      },
+      "v3:bolt:12:b": {
+        "name": "추가 핀",
+        "hits": 126
+      },
+      "v3:bolt:6:b": {
+        "name": "전도 핀",
+        "hits": 70
+      },
+      "v3:bolt:3:b": {
+        "name": "전하",
+        "hits": 235
+      },
+      "bolt:dash": {
+        "name": "번개 돌진",
+        "hits": 416
+      },
+      "v3:bolt:6:c": {
+        "name": "낙뢰 고리",
+        "hits": 494
+      },
+      "v3:bolt:3:c": {
+        "name": "전력 저장",
+        "hits": 132
+      },
+      "v3:bolt:15:c": {
+        "name": "과충전 방전",
+        "hits": 165
+      },
+      "v3:bolt:9:c": {
+        "name": "종점 낙뢰",
+        "hits": 72
+      },
+      "v3:bolt:6:a": {
+        "name": "점화 코일",
+        "hits": 250
+      },
+      "v3:bolt:15:a": {
+        "name": "지그재그",
+        "hits": 338
+      },
+      "v3:crimson:9:c": {
+        "name": "재돌진",
+        "hits": 1
+      },
+      "mace:body": {
+        "name": "몸체 충돌",
+        "hits": 1075
+      },
+      "mace:mace": {
+        "name": "철퇴 강타",
+        "hits": 491
+      },
+      "v3:mace:3:c": {
+        "name": "중량 타격",
+        "hits": 160
+      },
+      "mace:wallslam": {
+        "name": "벽 충돌",
+        "hits": 220
+      },
+      "v3:mace:15:c": {
+        "name": "균열 추적",
+        "hits": 400
+      },
+      "v3:mace:6:c": {
+        "name": "인양 관절",
+        "hits": 84
+      },
+      "v3:mace:9:c": {
+        "name": "내리치기",
+        "hits": 132
+      },
+      "v3:mace:12:c": {
+        "name": "벽 균열",
+        "hits": 74
+      },
+      "v3:mace:12:b": {
+        "name": "반경 확장",
+        "hits": 124
+      },
+      "v3:mace:6:b": {
+        "name": "보조 철구",
+        "hits": 183
+      },
+      "v3:mace:3:b": {
+        "name": "회전 가속",
+        "hits": 24
+      },
+      "v3:mace:9:b": {
+        "name": "회전 돌풍",
+        "hits": 80
+      },
+      "v3:mace:15:b": {
+        "name": "쌍철퇴 소용돌이",
+        "hits": 29
+      },
+      "v3:mace:15:a": {
+        "name": "반동 올려치기",
+        "hits": 75
+      },
+      "v3:mace:12:a": {
+        "name": "벽 연타",
+        "hits": 63
+      },
+      "seed:bloom": {
+        "name": "씨앗 개화",
+        "hits": 757
+      },
+      "seed:body": {
+        "name": "몸체 충돌",
+        "hits": 977
+      },
+      "v3:seed:9:b": {
+        "name": "세 갈래 꽃잎",
+        "hits": 686
+      },
+      "v3:seed:3:b": {
+        "name": "개화 유도",
+        "hits": 291
+      },
+      "v3:seed:15:b": {
+        "name": "연쇄 꽃폭죽",
+        "hits": 204
+      },
+      "v3:seed:12:b": {
+        "name": "새싹 생성",
+        "hits": 125
+      },
+      "v3:seed:6:b": {
+        "name": "꽃가루 주머니",
+        "hits": 130
+      },
+      "v3:seed:15:c": {
+        "name": "거대 열매",
+        "hits": 296
+      },
+      "v3:seed:12:c": {
+        "name": "갑옷 씨앗",
+        "hits": 149
+      },
+      "v3:seed:9:c": {
+        "name": "가시 갑옷",
+        "hits": 155
+      },
+      "v3:seed:6:c": {
+        "name": "씨앗 바구니",
+        "hits": 138
+      },
+      "v3:seed:3:c": {
+        "name": "씨앗 회수",
+        "hits": 73
+      },
+      "v3:seed:15:a": {
+        "name": "가시 발아",
+        "hits": 194
+      },
+      "v3:seed:9:a": {
+        "name": "덩굴 연결",
+        "hits": 349
+      },
+      "v3:seed:12:a": {
+        "name": "덩굴 감속",
+        "hits": 279
+      },
+      "v3:seed:6:a": {
+        "name": "뿌리 갈고리",
+        "hits": 360
+      },
+      "v3:seed:3:a": {
+        "name": "씨앗 심기",
+        "hits": 92
+      },
+      "v3:blade:9:c": {
+        "name": "발도",
+        "hits": 432
+      },
+      "blade:crescent": {
+        "name": "초승달 검격",
+        "hits": 584
+      },
+      "blade:body": {
+        "name": "몸체 충돌",
+        "hits": 906
+      },
+      "v3:blade:15:c": {
+        "name": "재참격",
+        "hits": 622
+      },
+      "v3:blade:3:c": {
+        "name": "칼집 충전",
+        "hits": 256
+      },
+      "v3:blade:3:a": {
+        "name": "첫 휘두르기",
+        "hits": 286
+      },
+      "v3:blade:6:a": {
+        "name": "작은 달",
+        "hits": 140
+      },
+      "v3:blade:15:a": {
+        "name": "원형 베기",
+        "hits": 64
+      },
+      "v3:blade:9:a": {
+        "name": "역회전",
+        "hits": 236
+      },
+      "v3:blade:6:b": {
+        "name": "갈라진 날",
+        "hits": 784
+      },
+      "v3:blade:9:b": {
+        "name": "갈래 검기",
+        "hits": 695
+      },
+      "v3:blade:3:b": {
+        "name": "초승달 연장",
+        "hits": 373
+      },
+      "v3:blade:15:b": {
+        "name": "쌍월 귀환",
+        "hits": 229
+      },
+      "v3:blade:12:b": {
+        "name": "초승달 재생",
+        "hits": 131
+      },
+      "portal:portalstrike": {
+        "name": "차원 급습",
+        "hits": 838
+      },
+      "portal:body": {
+        "name": "몸체 충돌",
+        "hits": 1055
+      },
+      "v3:portal:12:b": {
+        "name": "재진입 파열",
+        "hits": 214
+      },
+      "v3:portal:6:b": {
+        "name": "접촉 테두리",
+        "hits": 280
+      },
+      "v3:portal:15:b": {
+        "name": "폐문 폭발",
+        "hits": 73
+      },
+      "v3:portal:3:b": {
+        "name": "잔류 입구",
+        "hits": 101
+      },
+      "v3:portal:12:c": {
+        "name": "공간탄",
+        "hits": 283
+      },
+      "v3:portal:15:c": {
+        "name": "출구 사격",
+        "hits": 201
+      },
+      "v3:portal:6:c": {
+        "name": "보조 링",
+        "hits": 113
+      },
+      "v3:portal:9:c": {
+        "name": "탄환 보관",
+        "hits": 75
+      },
+      "v3:portal:15:a": {
+        "name": "재출현",
+        "hits": 155
+      },
+      "v3:portal:9:a": {
+        "name": "공간 충격",
+        "hits": 230
+      },
+      "portal:exit-cut": {
+        "name": "출구 베기",
+        "hits": 18
+      },
+      "summoner:shadow": {
+        "name": "그림자 협공",
+        "hits": 1998
+      },
+      "summoner:body": {
+        "name": "몸체 충돌",
+        "hits": 810
+      },
+      "v3:summoner:15:c": {
+        "name": "재합류",
+        "hits": 524
+      },
+      "v3:summoner:9:c": {
+        "name": "그림자 확대",
+        "hits": 189
+      },
+      "v3:summoner:12:c": {
+        "name": "그림자 분리",
+        "hits": 183
+      },
+      "v3:summoner:6:c": {
+        "name": "검은 망토",
+        "hits": 74
+      },
+      "v3:summoner:15:a": {
+        "name": "교차 협공",
+        "hits": 623
+      },
+      "v3:summoner:12:a": {
+        "name": "잔상 조준",
+        "hits": 264
+      },
+      "v3:summoner:6:a": {
+        "name": "그림자 리본",
+        "hits": 149
+      },
+      "v3:summoner:9:a": {
+        "name": "잔상 돌진",
+        "hits": 155
+      },
+      "v3:summoner:3:a": {
+        "name": "충돌 잔상",
+        "hits": 25
+      },
+      "v3:summoner:15:b": {
+        "name": "쌍방 급습",
+        "hits": 486
+      },
+      "v3:summoner:9:b": {
+        "name": "표적 도약",
+        "hits": 607
+      },
+      "v3:summoner:3:b": {
+        "name": "표식",
+        "hits": 345
+      },
+      "v3:summoner:6:b": {
+        "name": "추적 발톱",
+        "hits": 254
+      },
+      "v3:summoner:12:b": {
+        "name": "쌍둥이 소환",
+        "hits": 440
+      },
+      "crystal:body": {
+        "name": "몸체 충돌",
+        "hits": 1228
+      },
+      "crystal:shard": {
+        "name": "수정 파편 반사",
+        "hits": 741
+      },
+      "v3:crystal:9:b": {
+        "name": "저장 파편",
+        "hits": 373
+      },
+      "v3:crystal:12:b": {
+        "name": "파편 고정",
+        "hits": 245
+      },
+      "v3:crystal:15:b": {
+        "name": "파편 회수",
+        "hits": 396
+      },
+      "v3:crystal:6:b": {
+        "name": "위성 고리",
+        "hits": 196
+      },
+      "v3:crystal:3:b": {
+        "name": "조각 생성",
+        "hits": 122
+      },
+      "v3:crystal:15:c": {
+        "name": "방벽 돌진",
+        "hits": 164
+      },
+      "v3:crystal:6:c": {
+        "name": "방패 날개",
+        "hits": 215
+      },
+      "v3:crystal:12:a": {
+        "name": "결정탄",
+        "hits": 435
+      },
+      "v3:crystal:9:a": {
+        "name": "반사",
+        "hits": 101
+      },
+      "v3:crystal:6:a": {
+        "name": "반사경",
+        "hits": 136
+      },
+      "v3:crystal:15:a": {
+        "name": "거울상",
+        "hits": 257
+      },
+      "beam:beam": {
+        "name": "집중 포격",
+        "hits": 586
+      },
+      "beam:body": {
+        "name": "몸체 충돌",
+        "hits": 893
+      },
+      "v3:beam:9:c": {
+        "name": "재조준",
+        "hits": 279
+      },
+      "v3:beam:15:c": {
+        "name": "마무리탄",
+        "hits": 165
+      },
+      "v3:beam:6:c": {
+        "name": "보조 전지",
+        "hits": 213
+      },
+      "v3:beam:3:c": {
+        "name": "속사",
+        "hits": 25
+      },
+      "v3:beam:12:c": {
+        "name": "세 번째 탄",
+        "hits": 85
+      },
+      "v3:beam:6:a": {
+        "name": "집속 렌즈",
+        "hits": 545
+      },
+      "v3:beam:15:a": {
+        "name": "중심선",
+        "hits": 196
+      },
+      "v3:beam:9:a": {
+        "name": "관통파",
+        "hits": 91
+      },
+      "v3:beam:6:b": {
+        "name": "보조 렌즈",
+        "hits": 532
+      },
+      "v3:beam:9:b": {
+        "name": "부채꼴",
+        "hits": 492
+      },
+      "v3:beam:15:b": {
+        "name": "광선 합류",
+        "hits": 746
+      },
+      "v3:beam:3:b": {
+        "name": "넓은 파동",
+        "hits": 257
+      },
+      "v3:beam:3:a": {
+        "name": "충전 연장",
+        "hits": 26
+      },
+      "v3:beam:12:b": {
+        "name": "양방향 파동",
+        "hits": 204
+      },
+      "cue_master:hero-cue": {
+        "name": "쿠션 타격",
+        "hits": 1248
+      },
+      "cue_master:body": {
+        "name": "몸체 충돌",
+        "hits": 919
+      },
+      "v3:cue_master:12:b": {
+        "name": "보조 공 복귀",
+        "hits": 278
+      },
+      "v3:cue_master:6:b": {
+        "name": "넓은 큐",
+        "hits": 559
+      },
+      "v3:cue_master:15:b": {
+        "name": "더블 히트",
+        "hits": 358
+      },
+      "v3:cue_master:9:b": {
+        "name": "흰 공 가속",
+        "hits": 137
+      },
+      "v3:cue_master:3:b": {
+        "name": "보조 공",
+        "hits": 44
+      },
+      "v3:cue_master:15:c": {
+        "name": "귀환 사격",
+        "hits": 367
+      },
+      "v3:cue_master:12:c": {
+        "name": "조준 연장",
+        "hits": 199
+      },
+      "v3:cue_master:9:c": {
+        "name": "정조준",
+        "hits": 31
+      },
+      "v3:cue_master:15:a": {
+        "name": "세 벽 폭발",
+        "hits": 146
+      },
+      "v3:cue_master:6:a": {
+        "name": "경로 띠",
+        "hits": 209
+      },
+      "scrap_mech:body": {
+        "name": "몸체 충돌",
+        "hits": 1005
+      },
+      "scrap_mech:scrap_mech": {
+        "name": "분리 장갑",
+        "hits": 829
+      },
+      "v3:scrap_mech:15:c": {
+        "name": "배기 궤적",
+        "hits": 436
+      },
+      "v3:scrap_mech:6:c": {
+        "name": "방열판",
+        "hits": 206
+      },
+      "v3:scrap_mech:9:a": {
+        "name": "파츠 추적",
+        "hits": 641
+      },
+      "v3:scrap_mech:15:a": {
+        "name": "협공",
+        "hits": 475
+      },
+      "v3:scrap_mech:6:a": {
+        "name": "추진 장갑",
+        "hits": 338
+      },
+      "v3:scrap_mech:12:a": {
+        "name": "파츠 전환",
+        "hits": 180
+      },
+      "v3:scrap_mech:3:a": {
+        "name": "장갑 분리",
+        "hits": 31
+      },
+      "v3:scrap_mech:6:b": {
+        "name": "자석 팔",
+        "hits": 130
+      },
+      "v3:scrap_mech:15:b": {
+        "name": "로켓 주먹",
+        "hits": 100
+      },
+      "v3:scrap_mech:12:b": {
+        "name": "조립 반발",
+        "hits": 79
+      },
+      "v3:scrap_mech:9:c": {
+        "name": "코어 가속",
+        "hits": 11
+      },
+      "prism:prism": {
+        "name": "분광 사격",
+        "hits": 1480
+      },
+      "v3:prism:12:b": {
+        "name": "집광 폭발",
+        "hits": 367
+      },
+      "prism:body": {
+        "name": "몸체 충돌",
+        "hits": 811
+      },
+      "v3:prism:3:b": {
+        "name": "중심 집중",
+        "hits": 441
+      },
+      "v3:prism:6:b": {
+        "name": "오목 렌즈",
+        "hits": 367
+      },
+      "v3:prism:9:b": {
+        "name": "빛 회수",
+        "hits": 321
+      },
+      "v3:prism:15:b": {
+        "name": "백색탄",
+        "hits": 185
+      },
+      "v3:prism:9:c": {
+        "name": "굴절",
+        "hits": 509
+      },
+      "v3:prism:12:c": {
+        "name": "재굴절",
+        "hits": 219
+      },
+      "v3:prism:15:c": {
+        "name": "굴절 고리",
+        "hits": 440
+      },
+      "v3:prism:3:c": {
+        "name": "빛 자국",
+        "hits": 54
+      },
+      "v3:prism:6:c": {
+        "name": "회전 유리",
+        "hits": 188
+      },
+      "v3:prism:15:a": {
+        "name": "세 색 섬광",
+        "hits": 367
+      },
+      "v3:prism:12:a": {
+        "name": "바깥 빛",
+        "hits": 523
+      },
+      "v3:prism:9:a": {
+        "name": "벽 분광",
+        "hits": 254
+      },
+      "v3:prism:6:a": {
+        "name": "보조 프리즘",
+        "hits": 133
+      },
+      "v3:prism:3:a": {
+        "name": "세 갈래 광선",
+        "hits": 75
+      },
+      "gravity:body": {
+        "name": "몸체 충돌",
+        "hits": 946
+      },
+      "v3:gravity:9:c": {
+        "name": "위성 이탈",
+        "hits": 242
+      },
+      "v3:gravity:6:c": {
+        "name": "두 번째 위성",
+        "hits": 180
+      },
+      "v3:gravity:15:c": {
+        "name": "별똥별",
+        "hits": 593
+      },
+      "v3:gravity:12:c": {
+        "name": "타원 궤도",
+        "hits": 150
+      },
+      "gravity:collapse": {
+        "name": "중력 붕괴",
+        "hits": 430
+      },
+      "v3:gravity:3:c": {
+        "name": "작은 별",
+        "hits": 148
+      },
+      "v3:gravity:15:a": {
+        "name": "우물 붕괴",
+        "hits": 1239
+      },
+      "v3:gravity:9:a": {
+        "name": "중심 충격",
+        "hits": 346
+      },
+      "v3:gravity:6:a": {
+        "name": "중량 고리",
+        "hits": 186
+      },
+      "v3:gravity:12:a": {
+        "name": "후방 우물",
+        "hits": 199
+      },
+      "v3:gravity:15:b": {
+        "name": "역방향 파동",
+        "hits": 276
+      },
+      "v3:gravity:9:b": {
+        "name": "벽 충격파",
+        "hits": 257
+      },
+      "v3:gravity:6:b": {
+        "name": "반발 링",
+        "hits": 250
+      },
+      "v3:gravity:3:b": {
+        "name": "반발",
+        "hits": 273
+      },
+      "hourglass:body": {
+        "name": "몸체 충돌",
+        "hits": 975
+      },
+      "v3:hourglass:12:b": {
+        "name": "잔상 조정",
+        "hits": 453
+      },
+      "hourglass:echo": {
+        "name": "시간 잔상",
+        "hits": 1171
+      },
+      "v3:hourglass:15:b": {
+        "name": "시간 협공",
+        "hits": 334
+      },
+      "v3:hourglass:9:b": {
+        "name": "잔상 재현",
+        "hits": 237
+      },
+      "v3:hourglass:6:b": {
+        "name": "추적 시침",
+        "hits": 188
+      },
+      "v3:hourglass:3:b": {
+        "name": "발자취",
+        "hits": 231
+      },
+      "v3:hourglass:6:c": {
+        "name": "모래 고리",
+        "hits": 168
+      },
+      "v3:hourglass:15:c": {
+        "name": "귀환 관통",
+        "hits": 106
+      },
+      "v3:hourglass:12:c": {
+        "name": "모래 폭발",
+        "hits": 173
+      },
+      "v3:hourglass:3:c": {
+        "name": "귀환점",
+        "hits": 257
+      },
+      "v3:hourglass:9:a": {
+        "name": "모래탄",
+        "hits": 404
+      },
+      "v3:hourglass:12:a": {
+        "name": "방향 기록",
+        "hits": 245
+      },
+      "v3:hourglass:3:a": {
+        "name": "피격 기록",
+        "hits": 506
+      },
+      "v3:hourglass:15:a": {
+        "name": "반격선",
+        "hits": 349
+      },
+      "v3:hourglass:6:a": {
+        "name": "기록 구슬",
+        "hits": 152
+      },
+      "gomu_pirate:body": {
+        "name": "몸체 충돌",
+        "hits": 810
+      },
+      "v3:gomu_pirate:15:c": {
+        "name": "접힘 강타",
+        "hits": 350
+      },
+      "v3:gomu_pirate:12:c": {
+        "name": "회수 주먹",
+        "hits": 314
+      },
+      "v3:gomu_pirate:6:c": {
+        "name": "맞반동",
+        "hits": 275
+      },
+      "v3:gomu_pirate:base:a": {
+        "name": "탄성 주먹",
+        "hits": 3199
+      },
+      "v3:gomu_pirate:9:c": {
+        "name": "반동 돌진",
+        "hits": 132
+      },
+      "v3:gomu_pirate:9:a": {
+        "name": "교차 난타",
+        "hits": 931
+      },
+      "v3:gomu_pirate:12:a": {
+        "name": "엇박자 훅",
+        "hits": 354
+      },
+      "v3:gomu_pirate:6:a": {
+        "name": "쌍주먹",
+        "hits": 1051
+      },
+      "v3:gomu_pirate:15:a": {
+        "name": "쐐기 연타",
+        "hits": 436
+      },
+      "v3:gomu_pirate:3:a": {
+        "name": "짧은 잽",
+        "hits": 402
+      },
+      "v3:gomu_pirate:6:b": {
+        "name": "압축 포탄",
+        "hits": 264
+      },
+      "v3:gomu_pirate:9:b": {
+        "name": "이중 팽창",
+        "hits": 474
+      },
+      "v3:gomu_pirate:15:b": {
+        "name": "거대 낙하",
+        "hits": 641
+      },
+      "v3:gomu_pirate:12:b": {
+        "name": "충돌 팽창",
+        "hits": 192
+      },
+      "v3:gomu_pirate:3:b": {
+        "name": "풍선 방어",
+        "hits": 48
+      },
+      "v3:muhahan:9:b": {
+        "name": "엇갈린 파동",
+        "hits": 990
+      },
+      "v3:muhahan:15:b": {
+        "name": "사출 회랑",
+        "hits": 834
+      },
+      "v3:muhahan:base:a": {
+        "name": "청색 인력",
+        "hits": 2217
+      },
+      "v3:muhahan:12:b": {
+        "name": "측면 사출",
+        "hits": 388
+      },
+      "muhahan:body": {
+        "name": "몸체 충돌",
+        "hits": 630
+      },
+      "v3:muhahan:3:b": {
+        "name": "밀어내기",
+        "hits": 360
+      },
+      "v3:muhahan:6:b": {
+        "name": "역류",
+        "hits": 189
+      },
+      "v3:muhahan:15:c": {
+        "name": "접근 봉쇄",
+        "hits": 850
+      },
+      "v3:muhahan:9:c": {
+        "name": "반전 장막",
+        "hits": 114
+      },
+      "v3:muhahan:12:c": {
+        "name": "차단 반격",
+        "hits": 88
+      },
+      "v3:muhahan:3:c": {
+        "name": "간격 방어",
+        "hits": 185
+      },
+      "v3:muhahan:12:a": {
+        "name": "회수 고리",
+        "hits": 177
+      },
+      "v3:muhahan:6:a": {
+        "name": "끌림 선",
+        "hits": 519
+      },
+      "v3:muhahan:15:a": {
+        "name": "이중 수렴",
+        "hits": 1198
+      },
+      "v3:muhahan:9:a": {
+        "name": "접힘 절단",
+        "hits": 401
+      },
+      "v3:muhahan:3:a": {
+        "name": "청색 매듭",
+        "hits": 574
+      },
+      "v3:muhahan:6:c": {
+        "name": "잔류 장막",
+        "hits": 58
+      },
+      "v3:mace:9:a": {
+        "name": "벽 파편",
+        "hits": 113
+      },
+      "v3:portal:6:a": {
+        "name": "가속 링",
+        "hits": 68
+      },
+      "v3:summoner:3:c": {
+        "name": "그림자 회수",
+        "hits": 41
+      },
+      "v3:cue_master:3:c": {
+        "name": "조준선",
+        "hits": 20
+      },
+      "v3:gomu_pirate:3:c": {
+        "name": "벽 차기",
+        "hits": 10
+      },
+      "v3:bolt:9:a": {
+        "name": "추가 질주",
+        "hits": 5
+      },
+      "v3:cue_master:9:a": {
+        "name": "두 번째 쿠션",
+        "hits": 12
+      }
+    }
+  },
+  {
+    "level": 16,
+    "n": 1632,
+    "ko": 1599,
+    "sha256": "a821a18295ee78e9d22e7e9b826a4fca3ccba3d2fc3a56df66214e3e274559b3",
+    "records": 3264,
+    "hits": 99702,
+    "groups": 24606,
+    "legacyGeneric": 2712,
+    "unknown": {},
+    "counts": {
+      "crimson:blaze": {
+        "name": "불꽃 돌진",
+        "hits": 1011
+      },
+      "crimson:burn": {
+        "name": "화상",
+        "hits": 2305
+      },
+      "v3:crimson:12:a": {
+        "name": "쌍불씨",
+        "hits": 184
+      },
+      "v3:crimson:15:a": {
+        "name": "연쇄 폭발",
+        "hits": 215
+      },
+      "v3:crimson:3:a": {
+        "name": "불씨 심기",
+        "hits": 26
+      },
+      "frost:icewave": {
+        "name": "서리 파동",
+        "hits": 784
+      },
+      "frost:body": {
+        "name": "몸체 충돌",
+        "hits": 825
+      },
+      "v3:frost:9:c": {
+        "name": "냉기 반격",
+        "hits": 177
+      },
+      "v3:frost:15:c": {
+        "name": "얼음꽃",
+        "hits": 181
+      },
+      "v3:frost:domain:b": {
+        "name": "한겨울의 눈",
+        "hits": 608
+      },
+      "frost:ice-fracture": {
+        "name": "빙결 파쇄",
+        "hits": 171
+      },
+      "v3:frost:6:c": {
+        "name": "얼음 왕관",
+        "hits": 93
+      },
+      "crimson:body": {
+        "name": "몸체 충돌",
+        "hits": 44
+      },
+      "v3:crimson:9:a": {
+        "name": "벽 폭발",
+        "hits": 88
+      },
+      "v3:crimson:6:a": {
+        "name": "화약 고리",
+        "hits": 65
+      },
+      "v3:crimson:3:b": {
+        "name": "열기",
+        "hits": 459
+      },
+      "v3:crimson:12:b": {
+        "name": "점화",
+        "hits": 233
+      },
+      "v3:crimson:domain:b": {
+        "name": "불새의 길",
+        "hits": 182
+      },
+      "v3:crimson:15:b": {
+        "name": "재점화",
+        "hits": 177
+      },
+      "v3:frost:domain:a": {
+        "name": "빙판궁",
+        "hits": 805
+      },
+      "v3:frost:9:a": {
+        "name": "서리 파쇄",
+        "hits": 228
+      },
+      "v3:frost:12:a": {
+        "name": "남은 냉기",
+        "hits": 278
+      },
+      "v3:frost:15:a": {
+        "name": "조각 재결집",
+        "hits": 408
+      },
+      "v3:frost:3:a": {
+        "name": "서리 파동",
+        "hits": 485
+      },
+      "v3:crimson:9:b": {
+        "name": "잔불 누적",
+        "hits": 499
+      },
+      "v3:crimson:6:b": {
+        "name": "불꽃 꼬리",
+        "hits": 275
+      },
+      "v3:crimson:15:c": {
+        "name": "불새 추격",
+        "hits": 254
+      },
+      "v3:frost:12:b": {
+        "name": "고드름",
+        "hits": 296
+      },
+      "v3:frost:6:b": {
+        "name": "스케이트",
+        "hits": 270
+      },
+      "v3:frost:9:b": {
+        "name": "빙판 자국",
+        "hits": 181
+      },
+      "v3:frost:3:b": {
+        "name": "벽 서리",
+        "hits": 51
+      },
+      "v3:frost:15:b": {
+        "name": "빙벽 돌출",
+        "hits": 144
+      },
+      "v3:crimson:6:c": {
+        "name": "분사구",
+        "hits": 65
+      },
+      "v3:crimson:domain:a": {
+        "name": "화산 분화구",
+        "hits": 73
+      },
+      "v3:frost:6:a": {
+        "name": "얼음 송곳",
+        "hits": 137
+      },
+      "bolt:body": {
+        "name": "몸체 충돌",
+        "hits": 675
+      },
+      "bolt:dash": {
+        "name": "번개 돌진",
+        "hits": 363
+      },
+      "v3:bolt:15:b": {
+        "name": "핀 왕복",
+        "hits": 307
+      },
+      "v3:bolt:9:b": {
+        "name": "전류 연결",
+        "hits": 202
+      },
+      "v3:bolt:domain:a": {
+        "name": "뇌운 회랑",
+        "hits": 247
+      },
+      "v3:bolt:3:b": {
+        "name": "전하",
+        "hits": 208
+      },
+      "v3:bolt:12:b": {
+        "name": "추가 핀",
+        "hits": 119
+      },
+      "v3:bolt:6:b": {
+        "name": "전도 핀",
+        "hits": 43
+      },
+      "v3:bolt:6:c": {
+        "name": "낙뢰 고리",
+        "hits": 468
+      },
+      "v3:bolt:15:c": {
+        "name": "과충전 방전",
+        "hits": 164
+      },
+      "v3:bolt:domain:b": {
+        "name": "낙뢰 표적",
+        "hits": 349
+      },
+      "v3:bolt:3:c": {
+        "name": "전력 저장",
+        "hits": 125
+      },
+      "v3:bolt:6:a": {
+        "name": "점화 코일",
+        "hits": 238
+      },
+      "v3:bolt:15:a": {
+        "name": "지그재그",
+        "hits": 298
+      },
+      "mace:body": {
+        "name": "몸체 충돌",
+        "hits": 1013
+      },
+      "mace:mace": {
+        "name": "철퇴 강타",
+        "hits": 476
+      },
+      "v3:mace:3:c": {
+        "name": "중량 타격",
+        "hits": 142
+      },
+      "mace:wallslam": {
+        "name": "벽 충돌",
+        "hits": 200
+      },
+      "v3:mace:15:c": {
+        "name": "균열 추적",
+        "hits": 380
+      },
+      "v3:mace:6:c": {
+        "name": "인양 관절",
+        "hits": 80
+      },
+      "v3:mace:9:c": {
+        "name": "내리치기",
+        "hits": 91
+      },
+      "v3:mace:12:c": {
+        "name": "벽 균열",
+        "hits": 68
+      },
+      "v3:mace:domain:a": {
+        "name": "반동 투기장",
+        "hits": 87
+      },
+      "v3:mace:9:a": {
+        "name": "벽 파편",
+        "hits": 120
+      },
+      "v3:mace:12:a": {
+        "name": "벽 연타",
+        "hits": 52
+      },
+      "v3:mace:15:a": {
+        "name": "반동 올려치기",
+        "hits": 54
+      },
+      "v3:mace:12:b": {
+        "name": "반경 확장",
+        "hits": 132
+      },
+      "v3:mace:6:b": {
+        "name": "보조 철구",
+        "hits": 151
+      },
+      "v3:mace:3:b": {
+        "name": "회전 가속",
+        "hits": 24
+      },
+      "v3:mace:9:b": {
+        "name": "회전 돌풍",
+        "hits": 75
+      },
+      "v3:mace:domain:b": {
+        "name": "지각 변동",
+        "hits": 125
+      },
+      "seed:body": {
+        "name": "몸체 충돌",
+        "hits": 887
+      },
+      "v3:seed:domain:a": {
+        "name": "가시 미로",
+        "hits": 362
+      },
+      "v3:seed:9:b": {
+        "name": "세 갈래 꽃잎",
+        "hits": 540
+      },
+      "seed:bloom": {
+        "name": "씨앗 개화",
+        "hits": 717
+      },
+      "v3:seed:12:b": {
+        "name": "새싹 생성",
+        "hits": 114
+      },
+      "v3:seed:3:b": {
+        "name": "개화 유도",
+        "hits": 266
+      },
+      "v3:seed:6:b": {
+        "name": "꽃가루 주머니",
+        "hits": 110
+      },
+      "v3:seed:15:b": {
+        "name": "연쇄 꽃폭죽",
+        "hits": 150
+      },
+      "v3:seed:15:c": {
+        "name": "거대 열매",
+        "hits": 284
+      },
+      "v3:seed:12:c": {
+        "name": "갑옷 씨앗",
+        "hits": 115
+      },
+      "v3:seed:9:c": {
+        "name": "가시 갑옷",
+        "hits": 133
+      },
+      "v3:seed:domain:b": {
+        "name": "폭풍 개화",
+        "hits": 220
+      },
+      "v3:seed:6:c": {
+        "name": "씨앗 바구니",
+        "hits": 129
+      },
+      "v3:seed:12:a": {
+        "name": "덩굴 감속",
+        "hits": 258
+      },
+      "v3:seed:9:a": {
+        "name": "덩굴 연결",
+        "hits": 324
+      },
+      "v3:seed:6:a": {
+        "name": "뿌리 갈고리",
+        "hits": 325
+      },
+      "v3:seed:15:a": {
+        "name": "가시 발아",
+        "hits": 179
+      },
+      "v3:seed:3:a": {
+        "name": "씨앗 심기",
+        "hits": 71
+      },
+      "v3:seed:3:c": {
+        "name": "씨앗 회수",
+        "hits": 45
+      },
+      "v3:blade:9:c": {
+        "name": "발도",
+        "hits": 400
+      },
+      "blade:crescent": {
+        "name": "초승달 검격",
+        "hits": 530
+      },
+      "blade:body": {
+        "name": "몸체 충돌",
+        "hits": 888
+      },
+      "v3:blade:15:c": {
+        "name": "재참격",
+        "hits": 551
+      },
+      "v3:blade:3:c": {
+        "name": "칼집 충전",
+        "hits": 227
+      },
+      "v3:blade:3:a": {
+        "name": "첫 휘두르기",
+        "hits": 278
+      },
+      "v3:blade:domain:a": {
+        "name": "초승달 무도회",
+        "hits": 206
+      },
+      "v3:blade:15:a": {
+        "name": "원형 베기",
+        "hits": 65
+      },
+      "v3:blade:9:a": {
+        "name": "역회전",
+        "hits": 232
+      },
+      "v3:blade:6:a": {
+        "name": "작은 달",
+        "hits": 131
+      },
+      "v3:blade:6:b": {
+        "name": "갈라진 날",
+        "hits": 717
+      },
+      "v3:blade:9:b": {
+        "name": "갈래 검기",
+        "hits": 637
+      },
+      "v3:blade:3:b": {
+        "name": "초승달 연장",
+        "hits": 361
+      },
+      "v3:blade:15:b": {
+        "name": "쌍월 귀환",
+        "hits": 207
+      },
+      "v3:blade:domain:b": {
+        "name": "개기월식",
+        "hits": 73
+      },
+      "v3:blade:12:b": {
+        "name": "초승달 재생",
+        "hits": 111
+      },
+      "portal:body": {
+        "name": "몸체 충돌",
+        "hits": 1016
+      },
+      "portal:portalstrike": {
+        "name": "차원 급습",
+        "hits": 751
+      },
+      "v3:portal:12:b": {
+        "name": "재진입 파열",
+        "hits": 198
+      },
+      "v3:portal:6:b": {
+        "name": "접촉 테두리",
+        "hits": 246
+      },
+      "v3:portal:15:b": {
+        "name": "폐문 폭발",
+        "hits": 69
+      },
+      "v3:portal:3:b": {
+        "name": "잔류 입구",
+        "hits": 97
+      },
+      "v3:portal:domain:b": {
+        "name": "균열 붕괴",
+        "hits": 345
+      },
+      "v3:portal:12:c": {
+        "name": "공간탄",
+        "hits": 269
+      },
+      "v3:portal:6:c": {
+        "name": "보조 링",
+        "hits": 97
+      },
+      "v3:portal:15:c": {
+        "name": "출구 사격",
+        "hits": 173
+      },
+      "v3:portal:9:c": {
+        "name": "탄환 보관",
+        "hits": 66
+      },
+      "v3:crimson:9:c": {
+        "name": "재돌진",
+        "hits": 2
+      },
+      "v3:portal:15:a": {
+        "name": "재출현",
+        "hits": 133
+      },
+      "v3:portal:9:a": {
+        "name": "공간 충격",
+        "hits": 221
+      },
+      "v3:portal:6:a": {
+        "name": "가속 링",
+        "hits": 68
+      },
+      "v3:portal:domain:a": {
+        "name": "거울 복도",
+        "hits": 11
+      },
+      "summoner:shadow": {
+        "name": "그림자 협공",
+        "hits": 1884
+      },
+      "summoner:body": {
+        "name": "몸체 충돌",
+        "hits": 779
+      },
+      "v3:summoner:15:c": {
+        "name": "재합류",
+        "hits": 518
+      },
+      "v3:summoner:9:c": {
+        "name": "그림자 확대",
+        "hits": 164
+      },
+      "v3:summoner:12:c": {
+        "name": "그림자 분리",
+        "hits": 162
+      },
+      "v3:summoner:domain:b": {
+        "name": "사냥의 밤",
+        "hits": 273
+      },
+      "v3:summoner:6:c": {
+        "name": "검은 망토",
+        "hits": 76
+      },
+      "v3:summoner:15:a": {
+        "name": "교차 협공",
+        "hits": 573
+      },
+      "v3:summoner:12:a": {
+        "name": "잔상 조준",
+        "hits": 259
+      },
+      "v3:summoner:6:a": {
+        "name": "그림자 리본",
+        "hits": 145
+      },
+      "v3:summoner:9:a": {
+        "name": "잔상 돌진",
+        "hits": 139
+      },
+      "v3:summoner:domain:a": {
+        "name": "그림자 극장",
+        "hits": 209
+      },
+      "v3:summoner:3:a": {
+        "name": "충돌 잔상",
+        "hits": 24
+      },
+      "v3:summoner:3:b": {
+        "name": "표식",
+        "hits": 323
+      },
+      "v3:summoner:9:b": {
+        "name": "표적 도약",
+        "hits": 551
+      },
+      "v3:summoner:15:b": {
+        "name": "쌍방 급습",
+        "hits": 442
+      },
+      "v3:summoner:6:b": {
+        "name": "추적 발톱",
+        "hits": 243
+      },
+      "v3:summoner:12:b": {
+        "name": "쌍둥이 소환",
+        "hits": 386
+      },
+      "crystal:body": {
+        "name": "몸체 충돌",
+        "hits": 1149
+      },
+      "crystal:shard": {
+        "name": "수정 파편 반사",
+        "hits": 660
+      },
+      "v3:crystal:9:b": {
+        "name": "저장 파편",
+        "hits": 362
+      },
+      "v3:crystal:12:b": {
+        "name": "파편 고정",
+        "hits": 230
+      },
+      "v3:crystal:15:b": {
+        "name": "파편 회수",
+        "hits": 338
+      },
+      "v3:crystal:6:b": {
+        "name": "위성 고리",
+        "hits": 188
+      },
+      "v3:crystal:3:b": {
+        "name": "조각 생성",
+        "hits": 118
+      },
+      "v3:crystal:domain:b": {
+        "name": "유리 폭풍",
+        "hits": 642
+      },
+      "v3:crystal:15:c": {
+        "name": "방벽 돌진",
+        "hits": 162
+      },
+      "v3:crystal:6:c": {
+        "name": "방패 날개",
+        "hits": 202
+      },
+      "v3:crystal:12:a": {
+        "name": "결정탄",
+        "hits": 385
+      },
+      "v3:crystal:6:a": {
+        "name": "반사경",
+        "hits": 121
+      },
+      "v3:crystal:9:a": {
+        "name": "반사",
+        "hits": 94
+      },
+      "v3:crystal:15:a": {
+        "name": "거울상",
+        "hits": 251
+      },
+      "beam:beam": {
+        "name": "집중 포격",
+        "hits": 532
+      },
+      "beam:body": {
+        "name": "몸체 충돌",
+        "hits": 842
+      },
+      "v3:beam:9:c": {
+        "name": "재조준",
+        "hits": 273
+      },
+      "v3:beam:15:c": {
+        "name": "마무리탄",
+        "hits": 148
+      },
+      "v3:beam:6:c": {
+        "name": "보조 전지",
+        "hits": 196
+      },
+      "v3:beam:12:c": {
+        "name": "세 번째 탄",
+        "hits": 83
+      },
+      "v3:beam:3:c": {
+        "name": "속사",
+        "hits": 25
+      },
+      "v3:beam:domain:b": {
+        "name": "극점 집속",
+        "hits": 432
+      },
+      "v3:beam:6:a": {
+        "name": "집속 렌즈",
+        "hits": 513
+      },
+      "v3:beam:15:a": {
+        "name": "중심선",
+        "hits": 187
+      },
+      "v3:beam:9:a": {
+        "name": "관통파",
+        "hits": 91
+      },
+      "v3:beam:6:b": {
+        "name": "보조 렌즈",
+        "hits": 482
+      },
+      "v3:beam:9:b": {
+        "name": "부채꼴",
+        "hits": 448
+      },
+      "v3:beam:15:b": {
+        "name": "광선 합류",
+        "hits": 695
+      },
+      "v3:beam:3:b": {
+        "name": "넓은 파동",
+        "hits": 251
+      },
+      "v3:beam:3:a": {
+        "name": "충전 연장",
+        "hits": 26
+      },
+      "v3:beam:domain:a": {
+        "name": "광선 회랑",
+        "hits": 50
+      },
+      "v3:beam:12:b": {
+        "name": "양방향 파동",
+        "hits": 180
+      },
+      "cue_master:hero-cue": {
+        "name": "쿠션 타격",
+        "hits": 1233
+      },
+      "cue_master:body": {
+        "name": "몸체 충돌",
+        "hits": 874
+      },
+      "v3:cue_master:6:b": {
+        "name": "넓은 큐",
+        "hits": 472
+      },
+      "v3:cue_master:12:b": {
+        "name": "보조 공 복귀",
+        "hits": 260
+      },
+      "v3:cue_master:15:b": {
+        "name": "더블 히트",
+        "hits": 347
+      },
+      "v3:cue_master:3:b": {
+        "name": "보조 공",
+        "hits": 43
+      },
+      "v3:cue_master:9:b": {
+        "name": "흰 공 가속",
+        "hits": 133
+      },
+      "v3:cue_master:15:c": {
+        "name": "귀환 사격",
+        "hits": 354
+      },
+      "v3:cue_master:12:c": {
+        "name": "조준 연장",
+        "hits": 180
+      },
+      "v3:cue_master:domain:b": {
+        "name": "코너 포켓",
+        "hits": 300
+      },
+      "v3:cue_master:15:a": {
+        "name": "세 벽 폭발",
+        "hits": 128
+      },
+      "v3:cue_master:6:a": {
+        "name": "경로 띠",
+        "hits": 191
+      },
+      "scrap_mech:body": {
+        "name": "몸체 충돌",
+        "hits": 987
+      },
+      "scrap_mech:scrap_mech": {
+        "name": "분리 장갑",
+        "hits": 787
+      },
+      "v3:scrap_mech:6:c": {
+        "name": "방열판",
+        "hits": 195
+      },
+      "v3:scrap_mech:15:c": {
+        "name": "배기 궤적",
+        "hits": 410
+      },
+      "v3:scrap_mech:domain:b": {
+        "name": "재조립 격납고",
+        "hits": 107
+      },
+      "v3:scrap_mech:9:a": {
+        "name": "파츠 추적",
+        "hits": 578
+      },
+      "v3:scrap_mech:15:a": {
+        "name": "협공",
+        "hits": 440
+      },
+      "v3:scrap_mech:domain:a": {
+        "name": "자석 공장",
+        "hits": 146
+      },
+      "v3:scrap_mech:6:a": {
+        "name": "추진 장갑",
+        "hits": 324
+      },
+      "v3:scrap_mech:12:a": {
+        "name": "파츠 전환",
+        "hits": 148
+      },
+      "v3:scrap_mech:3:a": {
+        "name": "장갑 분리",
+        "hits": 32
+      },
+      "v3:scrap_mech:15:b": {
+        "name": "로켓 주먹",
+        "hits": 137
+      },
+      "v3:scrap_mech:12:b": {
+        "name": "조립 반발",
+        "hits": 92
+      },
+      "v3:scrap_mech:6:b": {
+        "name": "자석 팔",
+        "hits": 111
+      },
+      "v3:scrap_mech:9:c": {
+        "name": "코어 가속",
+        "hits": 15
+      },
+      "v3:prism:12:b": {
+        "name": "집광 폭발",
+        "hits": 334
+      },
+      "prism:prism": {
+        "name": "분광 사격",
+        "hits": 1390
+      },
+      "prism:body": {
+        "name": "몸체 충돌",
+        "hits": 751
+      },
+      "v3:prism:domain:a": {
+        "name": "빛의 정원",
+        "hits": 497
+      },
+      "v3:prism:3:b": {
+        "name": "중심 집중",
+        "hits": 421
+      },
+      "v3:prism:6:b": {
+        "name": "오목 렌즈",
+        "hits": 320
+      },
+      "v3:prism:15:b": {
+        "name": "백색탄",
+        "hits": 147
+      },
+      "v3:prism:9:b": {
+        "name": "빛 회수",
+        "hits": 257
+      },
+      "v3:prism:9:c": {
+        "name": "굴절",
+        "hits": 432
+      },
+      "v3:prism:domain:b": {
+        "name": "백야",
+        "hits": 392
+      },
+      "v3:prism:12:c": {
+        "name": "재굴절",
+        "hits": 162
+      },
+      "v3:prism:15:c": {
+        "name": "굴절 고리",
+        "hits": 360
+      },
+      "v3:prism:3:c": {
+        "name": "빛 자국",
+        "hits": 51
+      },
+      "v3:prism:6:c": {
+        "name": "회전 유리",
+        "hits": 148
+      },
+      "v3:prism:15:a": {
+        "name": "세 색 섬광",
+        "hits": 269
+      },
+      "v3:prism:12:a": {
+        "name": "바깥 빛",
+        "hits": 406
+      },
+      "v3:prism:6:a": {
+        "name": "보조 프리즘",
+        "hits": 105
+      },
+      "v3:prism:9:a": {
+        "name": "벽 분광",
+        "hits": 175
+      },
+      "v3:prism:3:a": {
+        "name": "세 갈래 광선",
+        "hits": 75
+      },
+      "gravity:body": {
+        "name": "몸체 충돌",
+        "hits": 862
+      },
+      "gravity:collapse": {
+        "name": "중력 붕괴",
+        "hits": 320
+      },
+      "v3:gravity:domain:b": {
+        "name": "반중력 지대",
+        "hits": 533
+      },
+      "v3:gravity:6:c": {
+        "name": "두 번째 위성",
+        "hits": 173
+      },
+      "v3:gravity:15:c": {
+        "name": "별똥별",
+        "hits": 532
+      },
+      "v3:gravity:9:c": {
+        "name": "위성 이탈",
+        "hits": 222
+      },
+      "v3:gravity:3:c": {
+        "name": "작은 별",
+        "hits": 128
+      },
+      "v3:gravity:12:c": {
+        "name": "타원 궤도",
+        "hits": 140
+      },
+      "v3:gravity:15:a": {
+        "name": "우물 붕괴",
+        "hits": 1126
+      },
+      "v3:gravity:domain:a": {
+        "name": "중력 우물",
+        "hits": 943
+      },
+      "v3:gravity:9:a": {
+        "name": "중심 충격",
+        "hits": 299
+      },
+      "v3:gravity:6:a": {
+        "name": "중량 고리",
+        "hits": 167
+      },
+      "v3:gravity:12:a": {
+        "name": "후방 우물",
+        "hits": 157
+      },
+      "v3:gravity:15:b": {
+        "name": "역방향 파동",
+        "hits": 202
+      },
+      "v3:gravity:9:b": {
+        "name": "벽 충격파",
+        "hits": 276
+      },
+      "v3:gravity:3:b": {
+        "name": "반발",
+        "hits": 246
+      },
+      "v3:gravity:6:b": {
+        "name": "반발 링",
+        "hits": 220
+      },
+      "hourglass:body": {
+        "name": "몸체 충돌",
+        "hits": 931
+      },
+      "hourglass:echo": {
+        "name": "시간 잔상",
+        "hits": 1106
+      },
+      "v3:hourglass:12:b": {
+        "name": "잔상 조정",
+        "hits": 423
+      },
+      "v3:hourglass:6:b": {
+        "name": "추적 시침",
+        "hits": 182
+      },
+      "v3:hourglass:3:b": {
+        "name": "발자취",
+        "hits": 218
+      },
+      "v3:hourglass:15:b": {
+        "name": "시간 협공",
+        "hits": 295
+      },
+      "v3:hourglass:9:b": {
+        "name": "잔상 재현",
+        "hits": 247
+      },
+      "v3:hourglass:domain:a": {
+        "name": "어제의 전장",
+        "hits": 143
+      },
+      "v3:hourglass:15:c": {
+        "name": "귀환 관통",
+        "hits": 122
+      },
+      "v3:hourglass:12:c": {
+        "name": "모래 폭발",
+        "hits": 170
+      },
+      "v3:hourglass:6:c": {
+        "name": "모래 고리",
+        "hits": 157
+      },
+      "v3:hourglass:3:c": {
+        "name": "귀환점",
+        "hits": 252
+      },
+      "v3:hourglass:domain:b": {
+        "name": "정지한 정오",
+        "hits": 248
+      },
+      "v3:hourglass:9:a": {
+        "name": "모래탄",
+        "hits": 378
+      },
+      "v3:hourglass:12:a": {
+        "name": "방향 기록",
+        "hits": 219
+      },
+      "v3:hourglass:3:a": {
+        "name": "피격 기록",
+        "hits": 486
+      },
+      "v3:hourglass:15:a": {
+        "name": "반격선",
+        "hits": 312
+      },
+      "v3:hourglass:6:a": {
+        "name": "기록 구슬",
+        "hits": 147
+      },
+      "gomu_pirate:body": {
+        "name": "몸체 충돌",
+        "hits": 806
+      },
+      "v3:gomu_pirate:15:c": {
+        "name": "접힘 강타",
+        "hits": 318
+      },
+      "v3:gomu_pirate:12:c": {
+        "name": "회수 주먹",
+        "hits": 285
+      },
+      "v3:gomu_pirate:base:a": {
+        "name": "탄성 주먹",
+        "hits": 2933
+      },
+      "v3:gomu_pirate:6:c": {
+        "name": "맞반동",
+        "hits": 252
+      },
+      "v3:gomu_pirate:domain:b": {
+        "name": "대포 갑판",
+        "hits": 337
+      },
+      "v3:gomu_pirate:9:c": {
+        "name": "반동 돌진",
+        "hits": 127
+      },
+      "v3:gomu_pirate:9:a": {
+        "name": "교차 난타",
+        "hits": 842
+      },
+      "v3:gomu_pirate:15:a": {
+        "name": "쐐기 연타",
+        "hits": 374
+      },
+      "v3:gomu_pirate:12:a": {
+        "name": "엇박자 훅",
+        "hits": 305
+      },
+      "v3:gomu_pirate:6:a": {
+        "name": "쌍주먹",
+        "hits": 902
+      },
+      "v3:gomu_pirate:3:a": {
+        "name": "짧은 잽",
+        "hits": 392
+      },
+      "v3:gomu_pirate:domain:a": {
+        "name": "탄성 갑판",
+        "hits": 145
+      },
+      "v3:gomu_pirate:6:b": {
+        "name": "압축 포탄",
+        "hits": 247
+      },
+      "v3:gomu_pirate:15:b": {
+        "name": "거대 낙하",
+        "hits": 598
+      },
+      "v3:gomu_pirate:9:b": {
+        "name": "이중 팽창",
+        "hits": 465
+      },
+      "v3:gomu_pirate:12:b": {
+        "name": "충돌 팽창",
+        "hits": 179
+      },
+      "v3:gomu_pirate:3:b": {
+        "name": "풍선 방어",
+        "hits": 51
+      },
+      "v3:muhahan:9:b": {
+        "name": "엇갈린 파동",
+        "hits": 932
+      },
+      "muhahan:body": {
+        "name": "몸체 충돌",
+        "hits": 582
+      },
+      "v3:muhahan:15:b": {
+        "name": "사출 회랑",
+        "hits": 769
+      },
+      "v3:muhahan:12:b": {
+        "name": "측면 사출",
+        "hits": 368
+      },
+      "v3:muhahan:base:a": {
+        "name": "청색 인력",
+        "hits": 2087
+      },
+      "v3:muhahan:3:b": {
+        "name": "밀어내기",
+        "hits": 341
+      },
+      "v3:muhahan:6:b": {
+        "name": "역류",
+        "hits": 188
+      },
+      "v3:muhahan:domain:a": {
+        "name": "접힘 회랑",
+        "hits": 462
+      },
+      "v3:muhahan:15:c": {
+        "name": "접근 봉쇄",
+        "hits": 809
+      },
+      "v3:muhahan:9:c": {
+        "name": "반전 장막",
+        "hits": 100
+      },
+      "v3:muhahan:12:c": {
+        "name": "차단 반격",
+        "hits": 78
+      },
+      "v3:muhahan:3:c": {
+        "name": "간격 방어",
+        "hits": 188
+      },
+      "v3:muhahan:domain:b": {
+        "name": "절대 간격",
+        "hits": 480
+      },
+      "v3:muhahan:6:c": {
+        "name": "잔류 장막",
+        "hits": 58
+      },
+      "v3:muhahan:6:a": {
+        "name": "끌림 선",
+        "hits": 496
+      },
+      "v3:muhahan:15:a": {
+        "name": "이중 수렴",
+        "hits": 1121
+      },
+      "v3:muhahan:12:a": {
+        "name": "회수 고리",
+        "hits": 161
+      },
+      "v3:muhahan:3:a": {
+        "name": "청색 매듭",
+        "hits": 556
+      },
+      "v3:muhahan:9:a": {
+        "name": "접힘 절단",
+        "hits": 361
+      },
+      "v3:bolt:9:c": {
+        "name": "종점 낙뢰",
+        "hits": 63
+      },
+      "portal:exit-cut": {
+        "name": "출구 베기",
+        "hits": 15
+      },
+      "v3:summoner:3:c": {
+        "name": "그림자 회수",
+        "hits": 36
+      },
+      "v3:cue_master:3:c": {
+        "name": "조준선",
+        "hits": 20
+      },
+      "v3:cue_master:domain:a": {
+        "name": "무한 쿠션",
+        "hits": 16
+      },
+      "v3:gomu_pirate:3:c": {
+        "name": "벽 차기",
+        "hits": 2
+      },
+      "v3:mace:15:b": {
+        "name": "쌍철퇴 소용돌이",
+        "hits": 30
+      },
+      "v3:bolt:9:a": {
+        "name": "추가 질주",
+        "hits": 4
+      },
+      "v3:cue_master:9:c": {
+        "name": "정조준",
+        "hits": 35
+      },
+      "v3:cue_master:9:a": {
+        "name": "두 번째 쿠션",
+        "hits": 17
+      },
+      "v3:crystal:domain:a": {
+        "name": "반사 성채",
+        "hits": 7
+      }
+    }
+  }
+]
