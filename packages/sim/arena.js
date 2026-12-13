@@ -49,6 +49,7 @@ const DUEL_SIDE = 240;
 const IMPACT_SIDE = 244;
 const IMPACT_WALL = true;
 const IMPACT_MACE = .018;
+const IMPACT_REBOUND = .08;
 export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
 
 // Only original, hostile class power is scaled. A status such as burn has
@@ -257,7 +258,7 @@ export function createArena(builds, options = {}) {
     // Local analysis fixtures only; network room builds never forward these.
     combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
-  if (impact) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,contacts:[]};
+  if (impact) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,boostAt:-Infinity,contacts:[]};
   configureDomains(a);
   configureSignature(a,builds);
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
@@ -682,6 +683,12 @@ function motion(b) {
   return { x:x*scale, y:y*scale, speed:speed*scale };
 }
 
+function constrained(a, b) {
+  return b.hp <= 0 || b.wallHit || b.dashUntil >= a.tick || b.teleportedAt === a.tick ||
+    b.tether || isMotionFrozen(a,b) || b.hero && b.hero.phase !== 'idle' ||
+    Math.hypot(b.kx,b.ky) > 1 || b.blockedAt === a.tick;
+}
+
 // The collision solver uses the end-of-step normal. Presentation instead
 // locates the first two touching surfaces on the swept segment, before
 // overlap resolution changes either center. No new physics or event roots.
@@ -702,18 +709,47 @@ function noteContact(a, b, c, speed, nx, ny) {
   state.pair = {
     x:round(b.px+t*(b.x-b.px)+ux*edge), y:round(b.py+t*(b.y-b.py)+uy*edge),
     ux, uy, speed, nx, ny, before:[motion(b),motion(c)],
+    free:!constrained(a,b) && !constrained(a,c) && !(b.flinchUntil >= a.tick || c.flinchUntil >= a.tick),
     paid:0, hits:[]
   };
+}
+
+// Remaining room along the outward normal. Scaling both axes afterwards
+// would also reduce tangential motion and change the angle of a glancing hit.
+function headroom(x,y,nx,ny,cap) {
+  const normal=x*nx+y*ny, tangent=x*ny-y*nx;
+  return Math.sqrt(Math.max(0,cap*cap-tangent*tangent))-normal;
 }
 
 function resolveContact(a) {
   const state = a.impact, pair = state.pair;
   if (!pair) return;
   state.pair = null;
-  const {nx,ny,before,paid} = pair;
+  const {nx,ny,before,hits,paid} = pair;
   const after = a.balls.map(motion);
   const delta = after.map((p,i)=>Math.abs((p.x-before[i].x)*nx+(p.y-before[i].y)*ny));
   const strength = roundedStrength(pair.energy);
+  const j = delta[1] > delta[0] ? 1 : 0;
+  const victim = a.balls[j];
+  if (IMPACT_REBOUND && strength >= .60 && pair.free && (paid & (1<<j)) &&
+      delta[j] > 0 && delta[j] >= delta[1-j]*1.15 && a.tick-state.boostAt >= rules.bodyCooldown &&
+      hits.every(h=>h.kind==='body' && !h.blocked && !h.push) &&
+      !a.balls.some(b=>constrained(a,b))) {
+    const ux = j ? nx : -nx, uy = j ? ny : -ny;
+    const v = after[j];
+    const outward = ux*v.x+uy*v.y;
+    const resistance = victim.trait?.id==='stability' ? victim.trait.params.impulse : 1;
+    const extra = Math.min(Math.min(24,outward*IMPACT_REBOUND)*Math.min(1,resistance),
+      headroom(victim.vx+victim.kx,victim.vy+victim.ky,ux,uy,rules.speedCap),
+      headroom(victim.kx,victim.ky,ux,uy,rules.speedCap*.8));
+    if (extra > 0) {
+      victim.kx += extra*ux;
+      victim.ky += extra*uy;
+      state.boostAt = a.tick;
+      after[j] = motion(victim);
+      delta[j] += extra;
+    }
+  }
   state.contacts = state.contacts.filter(c=>c.tick>a.tick-12);
   state.contacts.push({
     tick:a.tick,order:0,i:0,j:1,x:pair.x,y:pair.y,
