@@ -36,11 +36,13 @@ test('B01 centre belongs to right, wall and teleport ceilings follow actual radi
   a.tick=DOMAIN_TIMING.start;
   updateZones(a,m);
   const [left,right]=a.balls.map(v=>v.sig.zone).sort((p,q)=>p.x-q.x);
-  assert.deepEqual([left.x,left.y,right.x,right.y],[60,120,180,120]);
-  assert.ok(inside(left,{x:119.999,y:120})&&!inside(left,{x:120,y:120}));
-  assert.ok(inside(right,{x:120,y:120}));
+  const cx=f.width/2,cy=f.height/2;
+  assert.deepEqual([cx,cy],[122,122]);
+  assert.deepEqual([left.x,left.y,right.x,right.y],[cx/2,cy,1.5*cx,cy]);
+  assert.ok(inside(left,{x:cx-.001,y:cy})&&!inside(left,{x:cx,y:cy}));
+  assert.ok(inside(right,{x:cx,y:cy}));
   context(b.sig.domain).teleport(b,-100,400);
-  assert.deepEqual([b.x,b.y,b.px,b.py],[17,223,17,223]);
+  assert.deepEqual([b.x,b.y,b.px,b.py],[b.r,f.height-b.r,b.r,f.height-b.r]);
   Object.assign(b,{vx:-180,vy:180});
   stepArena(a);
   assert.ok(b.x>=b.r&&b.y<=a.height-b.r&&b.vx>0&&b.vy<0);
@@ -48,7 +50,7 @@ test('B01 centre belongs to right, wall and teleport ceilings follow actual radi
   a.tick=e.sig.until=end-60;
   updateZones(a,m);
   assert.equal(e.sig.zone,null);
-  assert.deepEqual([b.sig.zone.x,b.sig.zone.y,b.sig.zone.until],[120,120,end]);
+  assert.deepEqual([b.sig.zone.x,b.sig.zone.y,b.sig.zone.until],[cx,cy,end]);
   const old=createArena(builds,{combatTuning:{classicLayout:true}});
   assert.deepEqual([old.width,old.height],[290,218]);
   const rumble=createArena(builds.map(b=>({id:b.id,name:b.name,classId:'basic'})),{mode:'rumble'});
