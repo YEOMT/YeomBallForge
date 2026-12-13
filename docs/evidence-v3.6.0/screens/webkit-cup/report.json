@@ -96,10 +96,10 @@
   "errors": [],
   "timeline": {
     "serverResults": 0,
-    "received360": 63,
-    "received1366": 64,
-    "received390": 76,
-    "visibleAcrossThree": 1350
+    "received1366": 73,
+    "received360": 84,
+    "received390": 89,
+    "visibleAcrossThree": 1537
   },
   "qr": "PNG = copy link = subpath + code only",
   "impact": [
@@ -108,46 +108,44 @@
       {
         "revision": 7,
         "tick": 2032,
-        "from": 2018,
+        "from": 2025,
         "expected": [
           0,
-          78.8
+          62.9
         ],
-        "elapsed": 183,
+        "elapsed": 200,
         "commits": 1,
         "seen": [
-          2023,
-          2030,
+          2031,
           2032
         ],
         "displayed": [
           0,
-          78.8
+          62.9
         ],
-        "released": 4543
+        "released": 4518
       }
     ],
     [
       {
         "revision": 7,
         "tick": 2032,
-        "from": 2018,
+        "from": 2025,
         "expected": [
           0,
-          78.8
+          62.9
         ],
-        "elapsed": 167,
+        "elapsed": 67,
         "commits": 1,
         "seen": [
-          2023,
-          2030,
+          2031,
           2032
         ],
         "displayed": [
           0,
-          78.8
+          62.9
         ],
-        "released": 4517
+        "released": 4518
       }
     ]
   ],
