@@ -103,13 +103,13 @@ export function runFinisher(ctx,pick,s,events){
       break;
     case 'mace':
       if(A&&!n){
-        for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,21,'head',20,{r:28,knockback:175});
+        for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,21,'head',17,{r:31,knockback:175});
       }else if(B&&!n){
         for(let i=0;i<2;i++)burst('titan-mace',clip(radial(b,b.angle+i*Math.PI,66)),29,23,
           {part:'head',orbit:66,angle:b.angle+i*Math.PI,spin:.15,life:98,interval:22,knockback:201});
       }else if(!A&&!B){
-        if(n===0)converge('sky-hammer',edge(2),P,35,'head',18,{r:28});
-        if(n===2)burst('quake',P,99,37,{knockback:250,slow:28});
+        if(n===0)converge('sky-hammer',edge(2),P,35,'head',16,{r:31});
+        if(n===2)burst('quake',P,99,37,{life:15,knockback:250,slow:28});
         if(n===4)line('fissure',edge(0),edge(1),14,16,{knockback:172});
       }
       break;
@@ -230,11 +230,11 @@ export function runFinisher(ctx,pick,s,events){
       }
       if(B&&n<2){
         const center=cast.swarm??=lead(.3);
-        for(let i=0;i<3;i++)converge('swarm',around(i*2+n,6,94,center),center,15,'wisp',18,{delay:17-10*n,r:19});
+        for(let i=0;i<3;i++)converge('swarm',around(i*2+n,6,94,center),center,16,'wisp',16,{delay:16-10*n,r:19});
       }
       if(!A&&!B){
-        if(!n)for(let i=0;i<3;i++)converge('fuse-shadow',around(i,3),C,6,'wisp',22);
-        if(n===3)shot('giant',C,e,60,'wisp',{homing:.16,r:39,knockback:230});
+        if(!n)for(let i=0;i<3;i++)converge('fuse-shadow',around(i,3),C,6,'wisp',19);
+        if(n===3)shot('giant',C,e,64,'wisp',{delay:6,homing:.16,r:39,knockback:230});
       }
       break;
     case 'crystal':
@@ -293,12 +293,12 @@ export function runFinisher(ctx,pick,s,events){
     case 'crimson':
       if(A){
         if(!n)burst('solar-core',P,115,7,{pull:18,life:29});
-        if(n===3)burst('sunburst',P,102,68,{knockback:242,delay:8});
+        if(n===3)burst('sunburst',P,102,63,{knockback:242,delay:8});
       }else if(B){
         if(n<3)line('eclipse',edge(n*2),edge(n*2+1),28,26,{life:26});
         if(n===4)line('corona',point(0,e.y),point(w,e.y),18,19);
       }else if(n%2===0){
-        lance('phoenix-flight',b,e,25,29,{life:16,knockback:153});dash(b,e);
+        lance('phoenix-flight',b,e,25,27,{life:16,knockback:153});dash(b,e);
       }
       break;
   }

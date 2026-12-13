@@ -15,7 +15,14 @@ export class QuizAdvance{
   constructor(root){
     this.root=root;
     this.down=e=>{
-      this.press={key:e.target.closest('[data-question-key]')?.dataset.questionKey,id:e.pointerId};
+      const key=e.target.closest('[data-question-key]')?.dataset.questionKey;
+      const touch=e.pointerType==='touch'&&e.target.closest('.sf-answer');
+      const prev=this.lastTap,at=performance.now();
+      // Keep tracking rapid taps on the disabled answer during auto-next.
+      // A fresh tap elsewhere and keyboard activation are always available.
+      const repeated=touch&&prev&&at-prev.at<260&&Math.hypot(e.clientX-prev.x,e.clientY-prev.y)<22;
+      this.press={key,id:e.pointerId,repeated};
+      this.lastTap=touch?{at,x:e.clientX,y:e.clientY}:null;
     };
     this.guard=e=>{
       if(!e.detail||!e.target.closest('.sf-answer'))return; // keyboard and assistive activation
@@ -23,7 +30,7 @@ export class QuizAdvance{
       const oldPress=this.press?.key&&this.press.id===e.pointerId&&this.press.key!==key;
       const r=this.lastNext;
       const late=r&&performance.now()<r.until&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
-      if(oldPress||late){e.preventDefault();e.stopImmediatePropagation();}
+      if(oldPress||late||this.press?.repeated){e.preventDefault();e.stopImmediatePropagation();}
     };
     root?.addEventListener('pointerdown',this.down,true);
     root?.addEventListener('click',this.guard,true);

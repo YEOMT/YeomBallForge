@@ -72,6 +72,7 @@ export function signatureStep(a,m){
       for(const pick of s.picks){
         if(pick.level===18&&!s.zone)continue;
         if(runAugment(ctx.select(pick),pick,event)){
+          if(event.kind==='landfall-warning')continue;
           const chain=rememberLink(ctx,pick);
           ctx.note('signature','augment',{trigger:event.kind,parentAttackId:event.rootAttackId,chain,
             domainId:pick.level===18?s.zone.id:undefined});

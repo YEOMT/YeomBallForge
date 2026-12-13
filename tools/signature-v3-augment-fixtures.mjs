@@ -35,7 +35,7 @@ function fixture(pick){
   };
   if(level===18){
     b.sig.zone={id:'fixture-zone',x:a.width/4,y:a.height/2,left:0,right:a.width/2,rightClosed:false,
-      top:0,bottom:a.height,until:T+(type(pick)==='domain-end'?20:480)};
+      top:0,bottom:a.height,until:T+(type(pick)==='landfall-warning'?13:type(pick)==='domain-end'?20:480)};
   }
   const key=classId+'-'+level+direction;
   switch(key){

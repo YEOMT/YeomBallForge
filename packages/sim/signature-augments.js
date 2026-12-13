@@ -669,7 +669,7 @@ const recipes={
         z.line('crack',a,end,5,2,6,{life:52});
         z.shot('quake',a,end,10,{r:15,speed:248,delay:12,life:Math.ceil(dist(a,end)*60/248),knockback:107});
       }),
-      zone(z=>z.burst('landfall',z.target,54,17,13,{knockback:160}),true)
+      on('landfall-warning',once,z=>z.burst('landfall',z.target,54,17,13,{knockback:160,onClose:true}))
     ]
   },
   cue_master:{
@@ -875,7 +875,7 @@ const recipes={
         z.burst('capacitor',z.b,75,9,10,{knockback:108,part:'spark'});
         z.mark('discharge',z.b,'resolve');
       }),
-      zone(z=>z.burst('discharge',z.center,76,15,8,{knockback:144}),true)
+      zone(z=>z.burst('discharge',z.center,76,15,8,{knockback:144}))
     ]
   },
   seed:{

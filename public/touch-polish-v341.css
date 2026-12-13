@@ -1,0 +1,63 @@
+/* Class, quiz, forge, spectator, replay, guide and host controls are
+   rendered again on state updates. Native buttons keep their focus/keys. */
+:is(#home, #overlay, #session, .bf-lab) :is(button, summary, [role="tab"], .sf-stat,
+  .sf-phase, .sf-upload, .sf-emoji, .entry-badge, .sig-wallet, .ball-tag, .ball-portrait,
+  .sig-stamp, .sf-cheer, .sf-chip, [data-quiz-clock], [data-clock], [data-result-id]),
+.bf-touch-target, .bf-game-canvas {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:is(#home, #overlay, #session, .bf-lab) :is(button, .ball-portrait, .bf-touch-target) img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ArenaView owns only this surface. Lists, modals, and the margins
+   around the arena keep native panning and accessibility zoom. */
+canvas.bf-game-canvas { touch-action: none; }
+
+:is(#home, #overlay, #session, .bf-lab) :is(input, textarea, select, [contenteditable], .bf-copyable) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+  touch-action: auto;
+}
+
+/* Group the digits visually while keeping all six contiguous on copy. */
+.sf-code.bf-copyable span { margin-inline-start: .28em; }
+
+/* Use space outside the mobile dialog for a native scroll gutter. A
+   narrow strip alongside a focusable canvas is often hit-tested as canvas. */
+@media (max-width: 760px) {
+  dialog.sf-replay-dialog {
+    width: calc(100vw - 8px);
+    max-width: calc(100vw - 8px);
+  }
+  .sf-modal.sf-replay { padding-inline: min(26px, 7vw); }
+}
+
+@media (any-pointer: coarse), (max-width: 768px) {
+  :is(#home, #overlay, #session, .bf-lab) :is(input:not([name=code]), textarea, select, [contenteditable]) {
+    font-size: max(16px, 1rem);
+  }
+  #overlay:has(.entry-form) {
+    max-height: min(88dvh, var(--entry-height, 100dvh));
+    overscroll-behavior-y: contain;
+  }
+  #overlay:has(.entry-form)[data-keyboard] {
+    inset-block: var(--entry-top) auto;
+    margin-block: 0;
+    padding-block: 10px;
+  }
+  #overlay[data-keyboard] .entry-form { gap: 8px; }
+  #overlay[data-keyboard] .entry-form [type=submit] {
+    position: sticky;
+    bottom: 0;
+  }
+}

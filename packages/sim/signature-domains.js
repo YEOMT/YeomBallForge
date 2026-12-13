@@ -1,4 +1,4 @@
-import {inside,pointDistance} from './signature-primitives.js';
+import {inside,pointDistance,makeContext,rememberLink} from './signature-primitives.js';
 export const DOMAIN_TIMING=Object.freeze({warning:120,start:165,duration:480});
 function event(a,b,m,type,extra={}){
   const s=b.sig;
@@ -8,8 +8,22 @@ function event(a,b,m,type,extra={}){
 export function closeDomain(a,b,m,reason){
   const s=b.sig;
   if(!s.domain||!['active','warning'].includes(s.status))return;
+  const finalZone=s.zone, strike=s.closingStrike;
+  s.closingStrike=null;
   s.zone=null;s.status='spent';s.field={};
   event(a,b,m,'domain-end',{reason});
+  // A warning is not a cast. Release just the reserved shape, on the
+  // natural closing tick, against the original partition and locked point.
+  if(!strike)return;
+  if(reason!=='elapsed'||strike.from!==a.tick||strike.retired||strike.cancelled||
+     !b.alive||!s.enemy.alive||!a.sig.objects.includes(strike)){
+    strike.cancelled=true;
+    return;
+  }
+  strike.finalZone=finalZone;
+  const pick=s.picks.find(p=>p.id===strike.abilityId);
+  const ctx=makeContext(a,b,s.enemy,m).select(pick,strike.root);
+  ctx.note('signature','augment',{trigger:'domain-end',domainId:finalZone.id,chain:rememberLink(ctx,pick)});
 }
 export function updateZones(a,m){
   const {warning,start,duration}=DOMAIN_TIMING;
@@ -28,6 +42,8 @@ export function updateZones(a,m){
     if(s.status==='active'&&a.tick>=s.until)closeDomain(a,b,m,'elapsed');
     if(s.status==='active'){
       count++;
+      if(a.tick===s.until-13&&b.classId==='mace'&&s.public.augmentPicks[18]==='c')
+        s.queue.push({kind:'landfall-warning',tick:a.tick});
       if(a.tick===s.until-20)s.queue.push({kind:'domain-end',tick:a.tick});
     }
   }

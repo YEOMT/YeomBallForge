@@ -14,14 +14,15 @@ const {SIGNATURE_CLASSES:classes,SIGNATURE_META}=await load('content/signature-v
 const ids=Object.keys(classes);
 const {interactionAllowed}=await load('sim/hero-contracts');
 assert.equal(ids.length,17);
-const out='artifacts/v34-results';
+const out=process.env.DUEL_OUT||'artifacts/v34-results';
+const subset=process.env.DUEL_JOB;
 const data='docs/evidence-v3.4';
 function series(mode){
  const list=[];
  const versus=mode.includes('v');
  const levels=versus?[[+mode.split('v')[0],+mode.split('v')[1]]]:
-   (mode==='20'||mode==='20fresh')?[[20,20]]:mode==='mace'?[[15,15]]:[9,15,16,19].map(l=>[l,l]);
- const offsets={fixed:0,fresh:92783011,'20':52030000,'20fresh':183410080,'20v19':13300000,'15v19':93000000,mace:1900322};
+   (mode==='20'||mode==='20fresh'||mode==='20hold')?[[20,20]]:mode==='mace'?[[15,15]]:[9,15,16,19].map(l=>[l,l]);
+ const offsets={fixed:0,fresh:92783011,'20':52030000,'20fresh':183410080,'20hold':319091430,'20v19':13300000,'15v19':93000000,mace:1900322};
  assert.ok(Object.hasOwn(offsets,mode));
  for(const [lv,lv2] of levels)for(let rep=0;rep<(versus||mode==='mace'?1:4);rep++){
   for(let i=0;i<17;i++)for(let j=versus?0:i+1;j<17;j++){
@@ -37,12 +38,12 @@ function series(mode){
    for(const swap of [0,1])list.push({lv,lv2,a,b,rep,swap,seed,p,q,d,e});
   }
  }
- return list;
+ return subset ? list.filter(({a,b})=>a===subset||b===subset) : list;
 }
 if(isMainThread){
  mkdirSync(out,{recursive:true});mkdirSync(data,{recursive:true});
  const list=series(mode),start=performance.now(),results=new Array(list.length);
- if(mode==='20fresh'){
+ if(mode==='20fresh'&&!subset){
   const previous=new Set(['fixed','fresh','20','20v19','15v19','mace'].flatMap(s=>series(s).map(m=>m.seed)));
   assert.equal(new Set(list.map(m=>m.seed)).size,544);
   assert.ok(list.every(m=>!previous.has(m.seed)),'fresh Lv.20 seed overlap');
@@ -108,6 +109,13 @@ if(isMainThread){
     }
     if(!owner)continue;
     if(h.type==='domain-start')owner.opened=1;
+    if(h.type==='domain-end')owner.close=h.reason;
+    if(h.type==='skill'&&h.kind==='dash')plus(owner.fired,'dash');
+    if(h.type==='hit'&&h.damage>0&&h.kind==='wallslam'&&!h.abilityId)owner.slamTick??=t;
+    if(h.type==='hit'&&h.damage>0&&h.abilityId?.includes(':20:')){
+      const wave=(owner.waves??={})[h.kind]??={n:0,sum:0};
+      wave.n++;wave.sum+=h.damage;
+    }
     if(h.type==='signature'&&(h.kind==='augment'||h.kind==='transcend')){
       plus(owner.fired,k);
       if(h.chain?.length||h.chain===true||h.chain>1)plus(owner.chains,k);

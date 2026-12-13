@@ -1,7 +1,7 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.4.0",
-  "baseCommit": "0f65db43af98e7b0d7fac5c03a94eedf876f2168",
+  "version": "3.4.1",
+  "baseCommit": "08614d20d117139dbf3051a07fb5374cad4d14fc",
   "rulesetId": "signature-v3",
   "abilityRevision": 5,
   "economyVersion": "signature-economy-v3.4.0",
@@ -170,6 +170,7 @@
     "tickRate": 60
   },
   "initialSkillMultipliers": {
+    "bolt": 1.08,
     "summoner": 0.78,
     "beam": 0.85,
     "crystal": 1.4,

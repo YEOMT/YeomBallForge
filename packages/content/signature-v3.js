@@ -1,6 +1,6 @@
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.4.0';
+export const SIGNATURE_VERSION='3.4.1';
 export const SIGNATURE_RULESET='signature-v3';
 export const ABILITY_REVISION=5;
 // The order defines the five equiprobable intervals for signature offers.

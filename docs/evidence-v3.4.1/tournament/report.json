@@ -1,0 +1,35 @@
+{
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "buttons": [
+    {
+      "tag": "cheer",
+      "width": 360,
+      "height": 740,
+      "touch": "manipulation",
+      "selection": "none",
+      "allowed": false,
+      "font": 17.6,
+      "scale": 1
+    }
+  ],
+  "gestures": [
+    {
+      "kind": "swipe",
+      "before": {
+        "scale": 1,
+        "scroll": 248
+      },
+      "after": {
+        "scale": 1,
+        "scroll": 248,
+        "text": ""
+      }
+    }
+  ],
+  "tournament": {
+    "students": 16,
+    "cheers": 1
+  },
+  "status": "PASS"
+}

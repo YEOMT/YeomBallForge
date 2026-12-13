@@ -44,7 +44,7 @@ const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
 const DUEL_SIDE = 240;
-export const SKILL_MULTIPLIERS=Object.freeze({summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
+export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
 
 // Only original, hostile class power is scaled. A status such as burn has
 // its own power. A wall impact shares an attack ID but is common physics.
@@ -57,6 +57,7 @@ export function signatureSkillMultiplier(a,h){
   if(!a.sig||!h.source||h.source===h.target||h.kind==='body'||h.kind==='wallslam'||
     h.damageCopy||reflectedPower(h))return 1;
   const job=h.source.classId;
+  if(job==='bolt'&&['burn','poison','residualheat'].includes(h.kind))return 1;
   return Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
 }
 const ENGAGE_AFTER_TICKS = 150;
@@ -393,7 +394,10 @@ function onTimer(a, b) {
       if (!b.charge) {
         const target = nearby(a, b, Infinity, b, 1)[0];
         if (!target) break;
-        b.aim = Math.atan2(target.y - b.y, target.x - b.x);
+        // Lv.15 signature link. Sample three ticks once, before showing
+        // the charge line. The dash never follows a moving opponent.
+        const lead=a.sig&&b.classId==='bolt'&&b.level>=14?3/60:0;
+        b.aim = Math.atan2(target.y + target.vy*lead - b.y, target.x + target.vx*lead - b.x);
         b.charge = 1; b.next = t + cl.windup;
         emit(a, 'skill', 'charge', b, null, b.x, b.y, { angle: b.aim });
       } else {
