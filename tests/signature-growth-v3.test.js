@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {unpackFrame} from '../apps/server/replay-record.js';
 import {createGameServer} from '../apps/server/index.js';
 import {TestPeer} from '../tools/ws-client.js';

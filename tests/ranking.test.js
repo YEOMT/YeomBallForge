@@ -2,7 +2,7 @@ import {commandFields} from './commands-v24.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {createGameServer} from '../apps/server/index.js';
 import {TestPeer} from '../tools/ws-client.js';
 import {eloDelta,RANKING_RULES} from '../apps/server/ranking.js';

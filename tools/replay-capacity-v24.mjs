@@ -4,7 +4,7 @@ import {deflateSync,inflateSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/index.js';
 import {sourceFingerprint} from './source-fingerprint.mjs';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {unpackFrame} from '../apps/server/replay-record.js';
 import {validateReplayRecord} from '../packages/replay/frame-codec.js';
 const input=process.env.RECORD_DIAGNOSTIC??'artifacts/v24-soak-record-diagnostic-2.json';

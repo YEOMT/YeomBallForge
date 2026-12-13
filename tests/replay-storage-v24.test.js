@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {deflateSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {RANKING_RULES} from '../apps/server/ranking.js';
 import {packFrame,unpackFrame} from '../apps/server/replay-record.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/index.js';
