@@ -6,9 +6,27 @@ export class PresentationClock{
   reset(frame){
     this.frames=frame?[frame]:[];this.tick=frame?.tick||0;this.last=null;
     this.hold=0;this.ramp=null;this.spent=0;this.windowStart=0;this.pulses=[];
-    this.presentedTick=null;this.finishedKey=null;this.finishedAt=null;this.finishedPaused=0;
+    this.catchup=null;this.presentedTick=null;this.finishedKey=null;this.finishedAt=null;this.finishedPaused=0;
   }
-  push(frame){const last=this.frames.at(-1);if(!last||last.id!==frame.id||frame.tick<last.tick||frame.tick-last.tick>120){this.reset(frame);return;}if(frame.tick===last.tick)return;this.frames.push(frame);if(this.frames.length>this.maxFrames)this.frames.shift();this.tick=Math.max(this.tick,this.frames[0].tick);}
+  push(frame,receivedAt){
+    const last=this.frames.at(-1);
+    if(last?.id===frame.id&&last.done)return false; // explicit reset on replay seek
+    if(!last||last.id!==frame.id||frame.tick<last.tick||frame.tick-last.tick>120){
+      this.reset(frame);return true;
+    }
+    if(frame.tick===last.tick){
+      if(!frame.done)return false;
+      // A live update can already have committed this tick. Replace only
+      // its state. The renderer retains its sequence and contact cursors.
+      this.frames[this.frames.length-1]=frame;
+    }else this.frames.push(frame);
+    if(frame.done&&Number.isFinite(receivedAt)){
+      this.catchup={start:receivedAt,from:this.tick};
+    }
+    if(this.frames.length>this.maxFrames)this.frames.shift();
+    this.tick=Math.max(this.tick,this.frames[0].tick);
+    return true;
+  }
   releaseReplayFrames(){if(this.maxFrames!==2)return false;const latest=this.frames.at(-1);if(latest&&this.tick<latest.tick)return false;this.frames=latest?[latest]:[];return true;}
   stop(ms,now){if(now-this.windowStart>=1000){this.windowStart=now;this.spent=0;}const used=Math.max(0,Math.min(100,ms,120-this.spent));this.spent+=used;this.hold+=used;return used;}
   pulse({stopMs,slowMs,slowRate},now){
@@ -35,11 +53,21 @@ export class PresentationClock{
       if(ramp.elapsed>=ramp.duration)this.ramp=null;
     }
     this.tick=clamp(this.tick+travel*.06*playbackRate*(lag>12?1.18:1),Math.max(this.frames[0].tick,latest.tick-24),latest.tick);
+    if(this.catchup&&this.tick<latest.tick){
+      // Reserve up to 160ms for the last ten ticks. Compress any older
+      // backlog first, still committing every crossed state in order.
+      const {start,from}=this.catchup,elapsed=Math.max(0,now-start);
+      const tail=Math.max(from,latest.tick-10),lead=tail>from?32:0;
+      const floor=elapsed<lead?from+(tail-from)*elapsed/lead:
+        tail+(latest.tick-tail)*clamp((elapsed-lead)/160,0,1);
+      this.tick=Math.max(this.tick,floor);
+    }
     let i=this.frames.findLastIndex(f=>f.tick<=this.tick);i=Math.max(0,i);
     const frame=this.frames[i],next=this.frames[i+1]||frame,alpha=next.tick===frame.tick?0:(this.tick-frame.tick)/(next.tick-frame.tick);
     // Catch up crossed snapshots before trimming; each state/event is committed once.
     const earliest=this.presentedTick===null?i:Math.max(0,this.frames.findIndex(f=>f.tick>this.presentedTick));
     const commits=this.presentedTick===null||frame.tick>this.presentedTick?this.frames.slice(earliest,i+1):[];
+    if(!commits.length&&frame.done&&!this.finishedKey)commits.push(frame);
     this.presentedTick=frame.tick;
     if(i>2)this.frames.splice(0,i-2);
     const finishedKey=frame.done?`${frame.id}:${frame.tick}`:null;

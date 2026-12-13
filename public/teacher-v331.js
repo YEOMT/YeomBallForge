@@ -103,7 +103,7 @@ export class TeacherCast {
     const matches=(frame.matches??rank.matches).filter(x=>!x.done);
     const current=frame.selectedResult;
     if(live||current&&this.ending.frame?.id!==current.matchId)this.ending.cancel();
-    const started=!live&&!this.ending.frame&&this.ending.start(frame.finalArena,this.watchedId);
+    const started=!live&&!this.ending.frame&&this.ending.start(frame.finalArena,this.watchedId,undefined,room.runId);
     this.watchedId=live?.id??null;
     const arena=live||this.ending.frame;
     const finished=room.phase==='DRAINING';
@@ -116,7 +116,7 @@ export class TeacherCast {
     if(arena){
       this.view??=new ArenaView(this.canvas,{...options,playerId:null});
       this.view.setOptions(options);
-      if(live||started)this.view.update(arena);
+      if(live||started)this.view.update(live??{...arena,receivedAt:this.ending.startedAt});
       return;
     }
     this.view?.destroy();this.view=null;

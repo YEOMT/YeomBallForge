@@ -44,6 +44,13 @@ const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
 const DUEL_SIDE = 240;
+// Independent v3.6 duel choices. The comparison runner overrides these
+// constants in isolated worker modules, never via a room or client option.
+const IMPACT_SIDE = 244;
+const IMPACT_WALL = true;
+// The .018 candidate repeatedly reduced mace wins on the paired schedules.
+const IMPACT_MACE = .020;
+const IMPACT_REBOUND = .08;
 export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
 
 // Only original, hostile class power is scaled. A status such as burn has
@@ -83,7 +90,10 @@ function projectedPoint(a, b, seconds) {
 // travel and the original impact energy. No steering while travelling freely.
 function engageOnBounce(a, b, nx, ny) {
   const s = b.state;
-  if (a.mode === 'rumble' || a.balls.length !== 2 || a.tick - a.lastDuelDamage < ENGAGE_AFTER_TICKS ||
+  const soft = IMPACT_WALL && a.impact;
+  const waiting = soft ? a.tick - soft.last < 300 || a.tick - soft.adjusted < 300 :
+    a.tick - a.lastDuelDamage < ENGAGE_AFTER_TICKS;
+  if (a.mode === 'rumble' || a.balls.length !== 2 || waiting ||
       b.wallHit || b.dashUntil >= a.tick || b.teleportedAt === a.tick || b.flinchUntil >= a.tick ||
       Math.hypot(b.kx, b.ky) > 1 || b.tether || s.swing || s.aiming || s.sweeping ||
       s.bladeAim || s.punchAim || s.portalExit || b.hero && b.hero.phase !== 'idle' ||
@@ -93,11 +103,12 @@ function engageOnBounce(a, b, nx, ny) {
   const point = projectedPoint(a, target, Math.min(.30, Math.sqrt(dist2(target, b)) / 360));
   const current = Math.atan2(b.vy, b.vx);
   const delta = Math.atan2(point.y - b.y, point.x - b.x) - current;
-  const limit = (a.burning ? 12 : 10) * Math.PI / 180;
+  const limit = (soft ? 5 : a.burning ? 12 : 10) * Math.PI / 180;
   const direction = current + clamp(Math.atan2(Math.sin(delta), Math.cos(delta)), -limit, limit);
   const ux = Math.cos(direction), uy = Math.sin(direction);
   if (nx * ux > 0 || ny * uy > 0) return;
   const speed = Math.hypot(b.vx, b.vy);
+  if (soft) soft.adjusted = a.tick;
   b.vx = ux * speed;
   b.vy = uy * speed;
 }
@@ -200,7 +211,8 @@ export function createArena(builds, options = {}) {
   const classic = options.combatTuning?.classicLayout === true;
   // Offline archive regression fixture only. Network rooms do not pass tuning,
   // and signature builds always play on the current court.
-  const side=options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
+  const impact = !rumble && !classic && builds.length===2 && builds.every(b=>b.rulesetId===SIGNATURE_RULESET);
+  const side=impact?IMPACT_SIDE:options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
   const width = rumble ? Math.max(304, columns * 89) : classic ? 290 : side;
   const height = rumble ? Math.max(226, rows * 85) : classic ? 218 : side;
   const random = randomStream(seed);
@@ -247,6 +259,7 @@ export function createArena(builds, options = {}) {
     // Local analysis fixtures only; network room builds never forward these.
     combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
+  if (impact) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,boostAt:-Infinity,contacts:[]};
   configureDomains(a);
   configureSignature(a,builds);
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
@@ -592,7 +605,7 @@ function move(a, b) {
   // Close-range identities need a reachable contact window against autonomous
   // ranged fire. This is bounded turning, never a positional snap or a hit.
   const flinching = a.tick <= (b.flinchUntil ?? -1);
-  const approach=ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!flinching&&(!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase));
+  const approach=a.impact && b.classId==='mace' ? IMPACT_MACE : ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!flinching&&(!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase));
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
   const factor = (b.slowUntil >= a.tick ? b.slowFactor : 1) * (b.rageUntil >= a.tick ? 1.18 : 1);
@@ -661,6 +674,92 @@ function contact(a, b, other) {
   } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.rageUntil >= a.tick ? 1.19 : 1), from);
 }
 
+// Presentation has a six-tick stream per consumer. Keep one small ring so a
+// terminal snapshot, a second viewer and the recorder can all see the same tick.
+function motion(b) {
+  const k = kickScale(b.kx, b.ky);
+  const x = b.vx + b.kx*k, y = b.vy + b.ky*k;
+  const speed = Math.hypot(x, y);
+  const scale = Math.min(1, rules.speedCap / Math.max(1, speed));
+  return { x:x*scale, y:y*scale, speed:speed*scale };
+}
+
+function constrained(a, b) {
+  return b.hp <= 0 || b.wallHit || b.dashUntil >= a.tick || b.teleportedAt === a.tick ||
+    b.tether || isMotionFrozen(a,b) || b.hero && b.hero.phase !== 'idle' ||
+    Math.hypot(b.kx,b.ky) > 1 || b.blockedAt === a.tick;
+}
+
+// The collision solver uses the end-of-step normal. Presentation instead
+// locates the first two touching surfaces on the swept segment, before
+// overlap resolution changes either center. No new physics or event roots.
+function noteContact(a, b, c, speed, nx, ny) {
+  const state = a.impact;
+  const repeat = a.tick - state.raw <= 5;
+  state.raw = a.tick;
+  if (repeat) return;
+  state.last = a.tick;
+  const x = c.px-b.px, y = c.py-b.py;
+  const dx = c.x-b.x-x, dy = c.y-b.y-y;
+  const dot = x*dx+y*dy, len = dx*dx+dy*dy;
+  const gap = x*x+y*y-(b.r+c.r)**2;
+  const t = gap > 0 && len > 0 ? clamp((-dot-Math.sqrt(Math.max(0,dot*dot-len*gap)))/len,0,1) : 0;
+  const dist = Math.hypot(x+t*dx,y+t*dy);
+  const ux = dist ? (x+t*dx)/dist : nx, uy = dist ? (y+t*dy)/dist : ny;
+  const edge = (dist+b.r-c.r)/2;
+  state.pair = {
+    x:round(b.px+t*(b.x-b.px)+ux*edge), y:round(b.py+t*(b.y-b.py)+uy*edge),
+    ux, uy, speed, nx, ny, before:[motion(b),motion(c)],
+    free:!constrained(a,b) && !constrained(a,c) && !(b.flinchUntil >= a.tick || c.flinchUntil >= a.tick),
+    paid:0, hits:[]
+  };
+}
+
+// Remaining room along the outward normal. Scaling both axes afterwards
+// would also reduce tangential motion and change the angle of a glancing hit.
+function headroom(x,y,nx,ny,cap) {
+  const normal=x*nx+y*ny, tangent=x*ny-y*nx;
+  return Math.sqrt(Math.max(0,cap*cap-tangent*tangent))-normal;
+}
+
+function resolveContact(a) {
+  const state = a.impact, pair = state.pair;
+  if (!pair) return;
+  state.pair = null;
+  const {nx,ny,before,hits,paid} = pair;
+  const after = a.balls.map(motion);
+  const delta = after.map((p,i)=>Math.abs((p.x-before[i].x)*nx+(p.y-before[i].y)*ny));
+  const strength = roundedStrength(pair.energy);
+  const j = delta[1] > delta[0] ? 1 : 0;
+  const victim = a.balls[j];
+  if (IMPACT_REBOUND && strength >= .60 && pair.free && (paid & (1<<j)) &&
+      delta[j] > 0 && delta[j] >= delta[1-j]*1.15 && a.tick-state.boostAt >= rules.bodyCooldown &&
+      hits.every(h=>h.kind==='body' && !h.blocked && !h.push) &&
+      !a.balls.some(b=>constrained(a,b))) {
+    const ux = j ? nx : -nx, uy = j ? ny : -ny;
+    const v = after[j];
+    const outward = ux*v.x+uy*v.y;
+    const resistance = victim.trait?.id==='stability' ? victim.trait.params.impulse : 1;
+    const extra = Math.min(Math.min(24,outward*IMPACT_REBOUND)*Math.min(1,resistance),
+      headroom(victim.vx+victim.kx,victim.vy+victim.ky,ux,uy,rules.speedCap),
+      headroom(victim.kx,victim.ky,ux,uy,rules.speedCap*.8));
+    if (extra > 0) {
+      victim.kx += extra*ux;
+      victim.ky += extra*uy;
+      state.boostAt = a.tick;
+      after[j] = motion(victim);
+      delta[j] += extra;
+    }
+  }
+  state.contacts = state.contacts.filter(c=>c.tick>a.tick-12);
+  state.contacts.push({
+    tick:a.tick,order:0,i:0,j:1,x:pair.x,y:pair.y,
+    nx:Math.round(pair.ux*10000)/10000, ny:Math.round(pair.uy*10000)/10000,
+    speed:Math.max(.1,round(pair.speed)), strength, di:round(delta[0]), dj:round(delta[1]),
+    ai:after[0].speed>before[0].speed+.01, aj:after[1].speed>before[1].speed+.01, paid
+  });
+}
+
 function collide(a, b, c) {
   if(b.hero?.phase==='burrow'||c.hero?.phase==='burrow'||b.teleportedAt===a.tick||c.teleportedAt===a.tick)return;
   const min = b.r + c.r;
@@ -674,11 +773,12 @@ function collide(a, b, c) {
   // Measure before overlap correction; stored velocity alone would credit a
   // frozen or scripted body for travel it never made this tick.
   const measuredClosing = ((b.x-b.px-c.x+c.px)*nx + (b.y-b.py-c.y+c.py)*ny) * rules.hz;
+  const approach = (b.vx+b.kx-c.vx-c.kx)*nx+(b.vy+b.ky-c.vy-c.ky)*ny;
+  if (a.impact && approach>0 && measuredClosing>0) noteContact(a,b,c,measuredClosing,nx,ny);
   const overlap = Math.max(0, min - length);
   const totalInverse = 1 / b.cl.mass + 1 / c.cl.mass;
   b.x -= nx * overlap / (b.cl.mass * totalInverse); b.y -= ny * overlap / (b.cl.mass * totalInverse);
   c.x += nx * overlap / (c.cl.mass * totalInverse); c.y += ny * overlap / (c.cl.mass * totalInverse);
-  const approach = (b.vx+b.kx-c.vx-c.kx)*nx+(b.vy+b.ky-c.vy-c.ky)*ny;
   if (approach > 0) {
     const inflated=b.hero?.phase==='inflate'||c.hero?.phase==='inflate';
     const impulse = (1 + (inflated ? 1.08 : BODY_RESTITUTION)) * approach / totalInverse;
@@ -693,10 +793,15 @@ function collide(a, b, c) {
     if(!heroB)contact(a, b, c);if(!heroC)contact(a, c, b);
   }
   const energy = kineticEnergy(1 / totalInverse, measuredClosing);
+  const pair = a.impact?.pair;
+  if (pair) pair.energy = energy;
   for (let i = pendingStart; i < a.pending.length; i++) {
     const h = a.pending[i];
     if (!h.reactive && !h.field && !h.projectile &&
-        ((h.source === b && h.target === c) || (h.source === c && h.target === b))) h.contactEnergy = energy;
+        ((h.source === b && h.target === c) || (h.source === c && h.target === b))) {
+      h.contactEnergy = energy;
+      if (pair) pair.hits.push(h);
+    }
   }
 }
 
@@ -900,6 +1005,10 @@ function applyDamage(a) {
       const heavy=HEAVY_HITS.has(h.kind);
       const actualPush=amount>0?(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
+      const pair = a.impact?.pair;
+      const bodyContact = pair?.hits.includes(h);
+      if (bodyContact && amount>0) pair.paid |= target===a.balls[0] ? 1 : 2;
+      const prior = a.impact && actualPush>0 ? motion(target) : null;
       const kick = addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
       const reaction = respondToImpact(a,h,amount,kick);
       const wallEligible=h.wall||!h.reactive&&['hero-fist','greatslash','hero-anvil'].includes(h.kind);
@@ -920,6 +1029,8 @@ function applyDamage(a) {
           strike:amount>0&&h.signatureRoot?++h.signatureRoot.strikes:undefined,
           decisive:amount>0&&(total>=target.hp||h.signatureRoot?.used>=h.signatureLimit)}:{}),
         ...impactOf(h,amount,target), ...reaction,
+        ...(bodyContact?{bodyContact:true}:{}),
+        ...(prior?{accelerated:motion(target).speed>prior.speed+.01}:{}),
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });
     }
@@ -1014,6 +1125,7 @@ export function stepArena(a) {
   }
   if(a.sig)signatureStep(a,mechanics);
   applyDamage(a);
+  if (a.impact) resolveContact(a);
   const left = live.filter(b => b.hp > 0).length;
   for (const b of live) if (b.hp === 0) { b.alive = false; b.rank = left + 1; }
   refreshDomains(a,mechanics);
@@ -1021,7 +1133,8 @@ export function stepArena(a) {
   else if (a.tick >= a.limitTicks) finish(a, '제한 시간 판정');
 }
 
-export function arenaSnapshot(a) {
+export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
+  const contacts = a.impact?.contacts.filter(c=>c.tick>sinceTick && c.tick>a.tick-12);
   const objects = [...a.objects,...(a.heroProxies??[]).filter(p=>p.active)].map(o => ({ id: o.id, kind: o.kind, ownerId: o.owner.id, x: round(o.x), y: round(o.y), r: o.r,dangerR:o.kind==='gravity'?(o.mythicRange??o.owner.cl.coreRange*(o.coreScale??1)):o.kind==='seed'?(o.mythicRange??o.owner.cl.range*(o.evoRange??1)):undefined,
     angle: round(o.angle ?? Math.atan2(o.vy ?? 0, o.vx ?? 1)),x2:o.x2,y2:o.y2,ready:o.ready,hp:o.hp,maxHp:o.maxHp,returning:o.returning,warning:o.warning??false,upgraded:o.upgraded??false,greaterUntil:o.greaterUntil,currentPower:o.currentPower,mythicFinal:o.mythicFinal,evolutionId:o.evolutionId,awakeningId:o.awakeningId,hero:o.hero,phase:o.phase,expires:o.expires,halfAngle:o.halfAngle,innerR:o.innerR,lineR:o.lineR??(o.kind==='mycelium'||o.kind==='lighttrail'?2:undefined),domainId:o.domainId??o.domainPop?.domainId??o.domainCross?.domainId,domainSeedFinisher:o.domainSeedFinisher&&domainSourceAllowed(a,o.owner,o)?{...o.domainSeedFinisher}:undefined,shape:o.shape,segments:o.segments,readyAt:o.readyAt,creatorId:o.creatorId,damageOwnerId:o.damageOwnerId,teleportedAt:o.teleportedAt,energy:o.energy,bounces:o.bounces,polarity:o.polarity,growth:o.growth,chargeAt:o.chargeAt,fireAt:o.fireAt,waypoints:o.waypoints,waypoint:o.waypoint,tipReach:o.tipReach }));
   if(a.sig)objects.push(...signatureObjects(a));
@@ -1058,7 +1171,7 @@ export function arenaSnapshot(a) {
         ...(b.rageUntil >= a.tick ? ['rage'] : [])], dash: b.dashUntil >= a.tick,
     };
   });
-  return { ...(a.sig?SIGNATURE_META:{}),id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:domainSnapshot(a),
+  return { ...(a.sig?SIGNATURE_META:{}), ...(contacts?.length ? {contacts} : {}),id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:domainSnapshot(a),
     limitTicks: a.limitTicks,combatVersion:a.combatVersion,burningStartTick:a.burningStartTick,burning:burningMultiplier(a)>1,burningMultiplier:burningMultiplier(a),
     ...(a.mode==='rumble'?{pressureTick:a.pressureTick,pressure:a.tick>=a.pressureTick}:{}), balls, objects, events: a.events.filter(e => e.tick >= a.tick - 12),
     done: a.done, reason: a.reason,outcome:a.outcome??null };

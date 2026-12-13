@@ -10,6 +10,25 @@ function safeTree(value){
  while(stack.length){const {value:node,depth}=stack.pop();if(typeof node==='number'&&!Number.isFinite(node))fail('유한하지 않은 수');if(!node||typeof node!=='object')continue;if(++nodes>100000||depth>64)fail('구조 한도 초과');for(const key of Object.keys(node)){if(badKeys.has(key))fail('허용되지 않은 객체 키');const child=node[key];if(typeof child==='number'&&!Number.isFinite(child))fail('유한하지 않은 수');if(child&&typeof child==='object')stack.push({value:child,depth:depth+1});}}
  return value;
 }
+const contactKeys = new Set(['tick','order','i','j','x','y','nx','ny','speed','strength','di','dj','ai','aj','paid']);
+const between = (v,low,high) => Number.isFinite(v) && v>=low && v<=high;
+function validateContacts(frame) {
+ if(frame?.contacts===undefined)return;
+ const {contacts,balls,width,height,tick}=frame;
+ if(!Array.isArray(contacts)||contacts.length>2||!Array.isArray(balls)||balls.length!==2||
+    !between(width,1,4096)||!between(height,1,4096))fail('접점 개수 또는 전장');
+ let previous=-Infinity;
+ for(const c of contacts){
+   if(!c||typeof c!=='object'||Object.keys(c).some(key=>!contactKeys.has(key))||
+      !Number.isInteger(c.tick)||c.tick<=0||c.tick<=tick-12||c.tick>tick||c.tick-previous<6||
+      c.i!==0||c.j!==1||c.order!==0||!between(c.x,0,width)||!between(c.y,0,height)||
+      !between(c.nx,-1,1)||!between(c.ny,-1,1)||Math.abs(Math.hypot(c.nx,c.ny)-1)>.001||
+      !between(c.speed,.1,(width+height)*120)||!between(c.strength,0,1)||
+      !between(c.di,0,850)||!between(c.dj,0,850)||typeof c.ai!=='boolean'||typeof c.aj!=='boolean'||
+      !Number.isInteger(c.paid)||!between(c.paid,0,3))fail('접점 필드');
+   previous=c.tick;
+ }
+}
 export function validateEncodedFrame(frame){
  if(!frame||typeof frame!=='object'||Array.isArray(frame)||Object.keys(frame).some(key=>!['tick','byteLength','data'].includes(key)))fail('프레임 헤더');
  if(!Number.isInteger(frame.tick)||frame.tick<0||frame.tick>REPLAY_CODEC_LIMITS.ticks)fail('프레임 시각');
@@ -18,13 +37,13 @@ export function validateEncodedFrame(frame){
  return frame;
 }
 export function encodeReplayFrame(frame,compressToBase64){
- safeTree(frame);
+ safeTree(frame);validateContacts(frame);
  const text=JSON.stringify(frame),encoded={tick:frame.tick,byteLength:utf8.encode(text).byteLength,data:compressToBase64(text)};
  validateEncodedFrame(encoded);return encoded;
 }
 export function parseReplayFrame(text,encoded){
  validateEncodedFrame(encoded);if(typeof text!=='string'||utf8.encode(text).byteLength!==encoded.byteLength)fail('선언된 복원 크기 불일치');
- let frame;try{frame=JSON.parse(text);}catch{fail('프레임 JSON');}safeTree(frame);
+ let frame;try{frame=JSON.parse(text);}catch{fail('프레임 JSON');}safeTree(frame);validateContacts(frame);
  if(!frame||frame.tick!==encoded.tick||!Array.isArray(frame.balls)||!Array.isArray(frame.objects)||!Array.isArray(frame.events)||frame.events.length)fail('원본 전장 프레임');
  return frame;
 }
@@ -35,7 +54,7 @@ export function validateReplayRecord(record,{allowLocalPractice=false}={}){
  if(encoded&&record.frameEncoding!==REPLAY_FRAME_ENCODING)fail('지원되지 않는 프레임 버전');
  safeTree(record);
  let previous=-1,maxFrameBytes=0;
- for(const frame of record.frames){if(encoded)validateEncodedFrame(frame);if(!Number.isInteger(frame.tick)||frame.tick<=previous||frame.tick>REPLAY_CODEC_LIMITS.ticks)fail('프레임 순서');previous=frame.tick;maxFrameBytes=Math.max(maxFrameBytes,encoded?frame.byteLength:0);}
+ for(const frame of record.frames){if(encoded)validateEncodedFrame(frame);else validateContacts(frame);if(!Number.isInteger(frame.tick)||frame.tick<=previous||frame.tick>REPLAY_CODEC_LIMITS.ticks)fail('프레임 순서');previous=frame.tick;maxFrameBytes=Math.max(maxFrameBytes,encoded?frame.byteLength:0);}
  const bytes=replayJsonBytes(record),limit=encoded?REPLAY_CODEC_LIMITS.recordBytes:REPLAY_CODEC_LIMITS.responseBytes;
  if(!local&&(bytes>limit||encoded&&bytes+maxFrameBytes*REPLAY_CODEC_LIMITS.cachedFrames>limit))fail('기록 및 복원 작업 메모리 한도');
  return {encoded,bytes,maxFrameBytes,workingBytes:bytes+maxFrameBytes*REPLAY_CODEC_LIMITS.cachedFrames};
@@ -64,7 +83,7 @@ export function createReplayFrameReader(record,{inflate=inflateBrowserFrame,allo
    controller=new AbortController();const signal=controller.signal;
    const pending=(async()=>{const frame=await inflate(record.frames[index],{signal});if(closed)throw new Error('닫힌 원본 기록입니다.');
     // Injected host adapters must meet the same decoded shape and size contract.
-    const text=JSON.stringify(frame);if(utf8.encode(text).byteLength!==record.frames[index].byteLength||frame.tick!==record.frames[index].tick||!Array.isArray(frame.balls)||!Array.isArray(frame.objects)||!Array.isArray(frame.events)||frame.events.length)fail('원본 전장 프레임');safeTree(frame);freezeTree(frame);cache.set(index,frame);return frame;})();
+    const text=JSON.stringify(frame);if(utf8.encode(text).byteLength!==record.frames[index].byteLength||frame.tick!==record.frames[index].tick||!Array.isArray(frame.balls)||!Array.isArray(frame.objects)||!Array.isArray(frame.events)||frame.events.length)fail('원본 전장 프레임');safeTree(frame);validateContacts(frame);freezeTree(frame);cache.set(index,frame);return frame;})();
    inflight=pending;try{return await pending;}finally{if(inflight===pending)inflight=null;}
   },releaseExcept(index){for(const key of cache.keys())if(key!==index)cache.delete(key);},close(){closed=true;controller?.abort();cache.clear();},get cachedFrames(){return cache.size;}};
  return reader;

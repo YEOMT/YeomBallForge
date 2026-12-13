@@ -1,0 +1,42 @@
+{
+  "version": "134.0.6998.35",
+  "errors": [],
+  "states": [
+    {
+      "name": "landscape",
+      "background": "rgb(9, 17, 29)",
+      "fullscreen": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "width": 844
+    },
+    {
+      "name": "winner",
+      "fullscreen": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390
+    },
+    {
+      "name": "seek",
+      "background": "rgb(9, 17, 29)",
+      "fullscreen": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 390
+    }
+  ],
+  "seek": [
+    1115,
+    0,
+    557,
+    1115
+  ],
+  "completed": true
+}

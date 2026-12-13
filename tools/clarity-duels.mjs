@@ -90,7 +90,8 @@ if(isMainThread){
   if(swap)builds.reverse();
   const arena=createArena(builds,{id:'augQA',seed,outcomePolicy:'ranking'});
   const record=replay?.track(arena,builds,seed,SIGNATURE_META);
-  assert.equal(arena.width,label==='base232'?232:240);assert.equal(arena.height,arena.width);
+  const expectedSide=label==='base232'?232:SIGNATURE_META.abilityRevision>=7?244:240;
+   assert.equal(arena.width,expectedSide);assert.equal(arena.height,arena.width);
   const stat=Object.fromEntries(builds.map(b=>[b.id,{job:b.classId,level:b.level+1,picks:b.augmentPicks,domain:b.awakeningPick,opened:0,hp:b.maxHp,attacks:{},fired:{},absorb:{},heal:{},chains:{},contacts:0,gate:0,after:0,groups:{}}]));
   const log=createHash('sha256');
   let last=0,gap=0,first=0,hits=0,wall=0,body=0,events=0;

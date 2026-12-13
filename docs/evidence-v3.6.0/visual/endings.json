@@ -1,0 +1,926 @@
+{
+  "browser": "134.0.6998.35",
+  "sources": [
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 9,
+      "lane": "a",
+      "seed": 3602,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "cause": "body",
+      "before": {
+        "revision": 6,
+        "tick": 923,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          147.8
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 14.7,
+            "targetId": "p1",
+            "seq": 228
+          },
+          {
+            "kind": "body",
+            "damage": 11.5,
+            "targetId": "p0",
+            "seq": 229
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1040,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          129.7
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 14.7,
+            "targetId": "p1",
+            "seq": 232
+          },
+          {
+            "kind": "body",
+            "damage": 4.5,
+            "targetId": "p0",
+            "seq": 233
+          }
+        ]
+      }
+    },
+    {
+      "pair": 7,
+      "title": "수정 × 프리즘",
+      "level": 20,
+      "lane": "b",
+      "seed": 3608,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "cause": "shard",
+      "before": {
+        "revision": 6,
+        "tick": 532,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          109.8,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-shard-storm",
+            "damage": 1.7,
+            "targetId": "p1",
+            "seq": 261
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 478,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          112,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "shard",
+            "damage": 6.5,
+            "targetId": "p1",
+            "seq": 247
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "title": "불꽃 × 불꽃",
+      "level": 9,
+      "lane": "a",
+      "seed": 3604,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "mirror": true,
+      "cause": "burn",
+      "before": {
+        "revision": 6,
+        "tick": 1759,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          0.7
+        ],
+        "hits": [
+          {
+            "kind": "blaze",
+            "damage": 28.9,
+            "targetId": "p1",
+            "seq": 370
+          },
+          {
+            "kind": "blaze",
+            "damage": 7.6,
+            "targetId": "p0",
+            "seq": 371
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1620,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          11.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "burn",
+            "damage": 2.2,
+            "targetId": "p0",
+            "seq": 369
+          },
+          {
+            "kind": "burn",
+            "damage": 0.7,
+            "targetId": "p1",
+            "seq": 370
+          }
+        ]
+      }
+    },
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 20,
+      "lane": "c",
+      "seed": 3665,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "cause": "wallslam",
+      "before": {
+        "revision": 6,
+        "tick": 318,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          136.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-quake",
+            "damage": 32.5,
+            "targetId": "p1",
+            "seq": 148
+          },
+          {
+            "kind": "signature-meteor-fist",
+            "damage": 42.7,
+            "targetId": "p0",
+            "seq": 150
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 432,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          128,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "wallslam",
+            "damage": 0.8,
+            "targetId": "p1",
+            "seq": 175
+          }
+        ]
+      }
+    },
+    {
+      "pair": 1,
+      "title": "불꽃 × 얼음",
+      "level": 15,
+      "lane": "b",
+      "seed": 3607,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "cause": "signature-scorch",
+      "before": {
+        "revision": 6,
+        "tick": 1002,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          95.5
+        ],
+        "hits": [
+          {
+            "kind": "blaze",
+            "damage": 35,
+            "targetId": "p1",
+            "seq": 355
+          },
+          {
+            "kind": "body",
+            "damage": 3.3,
+            "targetId": "p0",
+            "seq": 356
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 788,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          24.4,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-scorch",
+            "damage": 2.7,
+            "targetId": "p1",
+            "seq": 310
+          }
+        ]
+      }
+    },
+    {
+      "pair": 7,
+      "title": "기본 공 × 기본 공",
+      "level": 1,
+      "lane": "a",
+      "seed": 3601,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "cause": "decision_time",
+      "before": {
+        "revision": 6,
+        "tick": 2400,
+        "reason": "decision_time",
+        "winner": "p1",
+        "hp": [
+          105.1,
+          105.1
+        ],
+        "hits": []
+      },
+      "after": {
+        "revision": 7,
+        "tick": 2400,
+        "reason": "decision_time",
+        "winner": "p1",
+        "hp": [
+          83.1,
+          83.1
+        ],
+        "hits": []
+      }
+    },
+    {
+      "pair": 2,
+      "title": "당구 × 소환",
+      "level": 9,
+      "lane": "b",
+      "seed": 3604,
+      "from": -32,
+      "seconds": 3,
+      "rate": 1,
+      "cause": "decision_double_ko",
+      "before": {
+        "revision": 6,
+        "tick": 1297,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          16.5
+        ],
+        "hits": [
+          {
+            "kind": "shadow",
+            "damage": 3.7,
+            "targetId": "p0",
+            "seq": 342
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 1150,
+        "reason": "decision_double_ko",
+        "winner": "p0",
+        "hp": [
+          0,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "body",
+            "damage": 1.7,
+            "targetId": "p1",
+            "seq": 311
+          },
+          {
+            "kind": "body",
+            "damage": 6.7,
+            "targetId": "p0",
+            "seq": 313
+          }
+        ]
+      }
+    },
+    {
+      "pair": 3,
+      "title": "중력 × 무하한",
+      "level": 16,
+      "lane": "b",
+      "seed": 3601,
+      "from": 585,
+      "seconds": 2,
+      "rate": 1,
+      "offset": 90,
+      "before": {
+        "revision": 6,
+        "tick": 906,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          177.2
+        ],
+        "hits": [
+          {
+            "kind": "signature-gap-release",
+            "damage": 1.3,
+            "targetId": "p0",
+            "seq": 310
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 881,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          140.7
+        ],
+        "hits": [
+          {
+            "kind": "signature-launch-lane",
+            "damage": 4,
+            "targetId": "p0",
+            "seq": 302
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "mode": "live",
+      "cause": "body",
+      "tick": 1040,
+      "title": "K.O.",
+      "winner": "p1",
+      "hp": [
+        0,
+        129.7
+      ],
+      "receipt": "몸체 충돌 5",
+      "damage": 4.5,
+      "delayTicks": 10
+    },
+    {
+      "mode": "replay",
+      "cause": "body",
+      "tick": 1040,
+      "title": "K.O.",
+      "winner": "p1",
+      "hp": [
+        0,
+        129.7
+      ],
+      "receipt": "몸체 충돌 5",
+      "damage": 4.5,
+      "delayTicks": 10
+    },
+    {
+      "mode": "low",
+      "cause": "body",
+      "tick": 1040,
+      "title": "K.O.",
+      "winner": "p1",
+      "hp": [
+        0,
+        129.7
+      ],
+      "receipt": "몸체 충돌 5",
+      "damage": 4.5,
+      "delayTicks": 8
+    },
+    {
+      "mode": "off",
+      "cause": "body",
+      "tick": 1040,
+      "title": "K.O.",
+      "winner": "p1",
+      "hp": [
+        0,
+        129.7
+      ],
+      "receipt": "몸체 충돌 5",
+      "damage": 4.5,
+      "delayTicks": 6
+    },
+    {
+      "mode": "reduced",
+      "cause": "body",
+      "tick": 1040,
+      "title": "K.O.",
+      "winner": "p1",
+      "hp": [
+        0,
+        129.7
+      ],
+      "receipt": "몸체 충돌 5",
+      "damage": 4.5,
+      "delayTicks": 4
+    },
+    {
+      "mode": "live",
+      "cause": "shard",
+      "tick": 478,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        112,
+        0
+      ],
+      "receipt": "투사체 반사 7",
+      "damage": 6.5,
+      "delayTicks": 6
+    },
+    {
+      "mode": "replay",
+      "cause": "shard",
+      "tick": 478,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        112,
+        0
+      ],
+      "receipt": "투사체 반사 7",
+      "damage": 6.5,
+      "delayTicks": 6
+    },
+    {
+      "mode": "low",
+      "cause": "shard",
+      "tick": 478,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        112,
+        0
+      ],
+      "receipt": "투사체 반사 7",
+      "damage": 6.5,
+      "delayTicks": 6
+    },
+    {
+      "mode": "off",
+      "cause": "shard",
+      "tick": 478,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        112,
+        0
+      ],
+      "receipt": "투사체 반사 7",
+      "damage": 6.5,
+      "delayTicks": 6
+    },
+    {
+      "mode": "reduced",
+      "cause": "shard",
+      "tick": 478,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        112,
+        0
+      ],
+      "receipt": "투사체 반사 7",
+      "damage": 6.5,
+      "delayTicks": 6
+    },
+    {
+      "mode": "live",
+      "cause": "burn",
+      "tick": 1620,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        11.1,
+        0
+      ],
+      "receipt": "화상 1",
+      "damage": 0.7,
+      "delayTicks": 10
+    },
+    {
+      "mode": "replay",
+      "cause": "burn",
+      "tick": 1620,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        11.1,
+        0
+      ],
+      "receipt": "화상 1",
+      "damage": 0.7,
+      "delayTicks": 10
+    },
+    {
+      "mode": "low",
+      "cause": "burn",
+      "tick": 1620,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        11.1,
+        0
+      ],
+      "receipt": "화상 1",
+      "damage": 0.7,
+      "delayTicks": 8
+    },
+    {
+      "mode": "off",
+      "cause": "burn",
+      "tick": 1620,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        11.1,
+        0
+      ],
+      "receipt": "화상 1",
+      "damage": 0.7,
+      "delayTicks": 4
+    },
+    {
+      "mode": "reduced",
+      "cause": "burn",
+      "tick": 1620,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        11.1,
+        0
+      ],
+      "receipt": "화상 1",
+      "damage": 0.7,
+      "delayTicks": 4
+    },
+    {
+      "mode": "live",
+      "cause": "wallslam",
+      "tick": 432,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        128,
+        0
+      ],
+      "receipt": "벽 충돌 1",
+      "damage": 0.8,
+      "delayTicks": 10
+    },
+    {
+      "mode": "replay",
+      "cause": "wallslam",
+      "tick": 432,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        128,
+        0
+      ],
+      "receipt": "벽 충돌 1",
+      "damage": 0.8,
+      "delayTicks": 10
+    },
+    {
+      "mode": "low",
+      "cause": "wallslam",
+      "tick": 432,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        128,
+        0
+      ],
+      "receipt": "벽 충돌 1",
+      "damage": 0.8,
+      "delayTicks": 8
+    },
+    {
+      "mode": "off",
+      "cause": "wallslam",
+      "tick": 432,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        128,
+        0
+      ],
+      "receipt": "벽 충돌 1",
+      "damage": 0.8,
+      "delayTicks": 6
+    },
+    {
+      "mode": "reduced",
+      "cause": "wallslam",
+      "tick": 432,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        128,
+        0
+      ],
+      "receipt": "벽 충돌 1",
+      "damage": 0.8,
+      "delayTicks": 6
+    },
+    {
+      "mode": "live",
+      "cause": "signature-scorch",
+      "tick": 788,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        24.4,
+        0
+      ],
+      "receipt": "잔불 누적 3",
+      "damage": 2.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "replay",
+      "cause": "signature-scorch",
+      "tick": 788,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        24.4,
+        0
+      ],
+      "receipt": "잔불 누적 3",
+      "damage": 2.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "low",
+      "cause": "signature-scorch",
+      "tick": 788,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        24.4,
+        0
+      ],
+      "receipt": "잔불 누적 3",
+      "damage": 2.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "off",
+      "cause": "signature-scorch",
+      "tick": 788,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        24.4,
+        0
+      ],
+      "receipt": "잔불 누적 3",
+      "damage": 2.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "reduced",
+      "cause": "signature-scorch",
+      "tick": 788,
+      "title": "K.O.",
+      "winner": "p0",
+      "hp": [
+        24.4,
+        0
+      ],
+      "receipt": "잔불 누적 3",
+      "damage": 2.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "live",
+      "cause": "decision_time",
+      "tick": 2400,
+      "title": "판정승",
+      "winner": "p1",
+      "hp": [
+        83.1,
+        83.1
+      ],
+      "receipt": null,
+      "delayTicks": 6
+    },
+    {
+      "mode": "replay",
+      "cause": "decision_time",
+      "tick": 2400,
+      "title": "판정승",
+      "winner": "p1",
+      "hp": [
+        83.1,
+        83.1
+      ],
+      "receipt": null,
+      "delayTicks": 6
+    },
+    {
+      "mode": "low",
+      "cause": "decision_time",
+      "tick": 2400,
+      "title": "판정승",
+      "winner": "p1",
+      "hp": [
+        83.1,
+        83.1
+      ],
+      "receipt": null,
+      "delayTicks": 6
+    },
+    {
+      "mode": "off",
+      "cause": "decision_time",
+      "tick": 2400,
+      "title": "판정승",
+      "winner": "p1",
+      "hp": [
+        83.1,
+        83.1
+      ],
+      "receipt": null,
+      "delayTicks": 6
+    },
+    {
+      "mode": "reduced",
+      "cause": "decision_time",
+      "tick": 2400,
+      "title": "판정승",
+      "winner": "p1",
+      "hp": [
+        83.1,
+        83.1
+      ],
+      "receipt": null,
+      "delayTicks": 6
+    },
+    {
+      "mode": "live",
+      "cause": "decision_double_ko",
+      "tick": 1150,
+      "title": "동시 KO 판정승",
+      "winner": "p0",
+      "hp": [
+        0,
+        0
+      ],
+      "receipt": "몸체 충돌 2",
+      "damage": 1.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "replay",
+      "cause": "decision_double_ko",
+      "tick": 1150,
+      "title": "동시 KO 판정승",
+      "winner": "p0",
+      "hp": [
+        0,
+        0
+      ],
+      "receipt": "몸체 충돌 2",
+      "damage": 1.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "low",
+      "cause": "decision_double_ko",
+      "tick": 1150,
+      "title": "동시 KO 판정승",
+      "winner": "p0",
+      "hp": [
+        0,
+        0
+      ],
+      "receipt": "몸체 충돌 2",
+      "damage": 1.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "off",
+      "cause": "decision_double_ko",
+      "tick": 1150,
+      "title": "동시 KO 판정승",
+      "winner": "p0",
+      "hp": [
+        0,
+        0
+      ],
+      "receipt": "몸체 충돌 2",
+      "damage": 1.7,
+      "delayTicks": 6
+    },
+    {
+      "mode": "reduced",
+      "cause": "decision_double_ko",
+      "tick": 1150,
+      "title": "동시 KO 판정승",
+      "winner": "p0",
+      "hp": [
+        0,
+        0
+      ],
+      "receipt": "몸체 충돌 2",
+      "damage": 1.7,
+      "delayTicks": 6
+    },
+    {
+      "offset": 90,
+      "boundaries": [
+        {
+          "tick": 600,
+          "zones": [
+            [
+              0,
+              122
+            ],
+            [
+              122,
+              244
+            ]
+          ],
+          "split": 2
+        },
+        {
+          "tick": 670,
+          "zones": [
+            [
+              0,
+              244
+            ]
+          ],
+          "split": 0
+        }
+      ]
+    }
+  ]
+}

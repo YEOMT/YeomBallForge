@@ -4,6 +4,7 @@ import {portrait,ballOf} from './ball-ui.js';
 import {highlightButtons} from './broadcast-ui.js';
 import {reviewIds} from './signature-lab.js';
 import {clarityReport} from './clarity-report.js';
+import {digits} from './clarity-themes.js';
 import {matchMoment} from './packages/sim/replay.js';
 
 const points=n=>Number(n).toLocaleString('ko-KR')+'점';
@@ -38,7 +39,7 @@ function records(room,me){
   const items=matches.map(match=>{
     const valid=match.status!=='void'&&match.result!=='void';
     const name=match.opponent?who(room,match.opponent.id,match.opponent.name):match.participants?.map(p=>who(room,p.id,p.name)).join(' vs ')||'경기 기록';
-    const moment=matchMoment(match,me.role==='teacher'?match.winnerId:me.id);
+    const moment=matchMoment(match,me.role==='teacher'?match.winnerId:me.id,digits);
     const outcome=me.role==='teacher'?'':match.result==='win'?'승리':match.result==='loss'?'패배':'';
     return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:esc(voidText(match)))+'</strong>'+
       (valid?'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+

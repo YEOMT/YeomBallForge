@@ -53,6 +53,41 @@ function localJoinOrigin(req, listener) {
   }
 }
 
+// Keep the short physical-contact tail available to new viewers and dropped
+// frames. Advance an individual socket's cursor only after an accepted write.
+function liveArena(packet) {
+  const arenas=packet.battle?.arenas??packet.room?.battle?.arenas;
+  return arenas?.length===1 ? arenas[0] : null;
+}
+// Before the next wave, idle students have only a bracket, a clock in
+// whole seconds and the teacher's two public HP values. Do not queue 12
+// copies of an unchanged scoreboard behind the next live match.
+const idleCups=new WeakMap();
+export function sendCupSnapshot(ws,packet){
+  const b=packet.battle;
+  if(b.arenas.length){
+    idleCups.delete(ws);
+    return output(ws,packet,true);
+  }
+  const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
+    b.matches,b.broadcast]);
+  if(idleCups.get(ws)===key)return false;
+  if(!output(ws,packet,true))return false;
+  idleCups.set(ws,key);
+  return true;
+}
+function liveWire(packet) {
+  return liveArena(packet)?.contacts?.length ? packet : JSON.stringify(packet);
+}
+function contactDelta(packet, arena, previous) {
+  if(previous?.id!==arena.id || previous.tick<arena.contacts[0].tick)return packet;
+  const next={...arena},fresh=arena.contacts.filter(c=>c.tick>previous.tick);
+  if(fresh.length)next.contacts=fresh;
+  else delete next.contacts;
+  const battle={...(packet.battle??packet.room.battle),arenas:[next]};
+  return packet.battle ? {...packet,battle} : {...packet,room:{...packet.room,battle}};
+}
+
 export function output(ws, packet, frame = false, replay = false, chunked = false) {
   if (!ws || ws.readyState !== WebSocket.OPEN) return false;
   let state=outputStates.get(ws);
@@ -66,6 +101,8 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   if(backlog>STALE_BUFFER){ws.close(1013,'slow connection');return false;}
   if(frame&&ws.bufferedAmount>MAX_BUFFER)return false;
   ensure(!replay||!state.replay,'리플레이를 전송 중입니다. 완료 후 다시 열어 주세요.');
+  const arena=typeof packet==='object'&&!replay ? liveArena(packet) : null;
+  if(arena?.contacts?.length)packet=contactDelta(packet,arena,state.contactCursor);
   const text=typeof packet==='string'?packet:JSON.stringify(packet),bytes=Buffer.byteLength(text);
   if(replay){
     const record=packet?.data;
@@ -99,6 +136,7 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     return true;
   }
   try{ws.send(text,finish);}catch(error){finish(error);return false;}
+  if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick};
   return true;
 }
 
@@ -334,17 +372,28 @@ export function createGameServer(options = {}) {
         if (!p.socket) continue;
         if (stateDue || room.ranking?.pendingEndings.has(p.id)) {
           const hasLiveArena=sendState(room,p,now);
-          // In ranked play a full state already contains this viewer's live
-          // arena at this exact tick. Avoid compressing that snapshot twice.
-          if(hasLiveArena&&room.ranking?.signature&&room.settings.mode==='ranking')continue;
+          // A full state already contains this viewer's live duel at this
+          // tick. Avoid submitting a duplicate job to the compression pool.
+          if(hasLiveArena&&room.ranking?.signature)continue;
         }
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && (!room.paused || stateDue)) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;
           // A personal summary must never share another student's cached packet.
-          const focus = privateRumble || room.ranking ? p.role + ':' + p.id + ':' + room.focus(p) : room.focus(p);
-          if (!cache.has(focus)) cache.set(focus, JSON.stringify(room.battlePacket(p)));
-          output(p.socket, cache.get(focus), true);
+          const tournament=room.ranking?.tournament&&p.role==='student';
+          // Tournament students with the same arena see identical public
+          // brackets. Never share a teacher, ranked or personal summary.
+          // Drop only replaceable deltas under backpressure. Full states
+          // (including settlement) always use sendState above.
+          if(tournament&&p.socket.bufferedAmount>64*1024)continue;
+          const focus=tournament?'cup:'+room.focus(p):
+            privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
+          if (!cache.has(focus)) {
+            const packet=room.battlePacket(p);
+            cache.set(focus,tournament?packet:liveWire(packet));
+          }
+          if(tournament)sendCupSnapshot(p.socket,cache.get(focus));
+          else output(p.socket,cache.get(focus),true);
         }
       }
     }

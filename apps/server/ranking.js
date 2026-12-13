@@ -341,7 +341,7 @@ export class RankingSession {
     if(!this.room.teacher.focus)this.room.teacher.focus=id;
   }
   recordFrame(m) {
-    const frame=arenaSnapshot(m.arena);frame.events=[];
+    const frame=arenaSnapshot(m.arena,{sinceTick:m.frames.at(-1)?.tick});frame.events=[];
     if(m.frames.at(-1)?.tick===frame.tick)return;
     let packed;try{packed=packFrame(frame);}catch{m.recordLimited=true;m.recordFailure='원본 프레임 형식 또는 크기 상한 초과';return;}
     const bytes=packed.byteLength,stored=Buffer.byteLength(JSON.stringify(packed))+1,maxFrame=Math.max(m.maxDecodedFrameBytes,bytes);

@@ -3,6 +3,7 @@ import {refreshOfferClock} from './signature-forge.js';
 import {publicLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
 import { lobby, roster, quiz, forge, locked, waiting, phases, modes, esc, button, who } from "./session-screens.js";
+import {EndPresentation,retainResult} from './end-presentation.js';
 import { Broadcast } from "./session-battle.js";
 import { drawEmblem, unlockAudio } from "./arena.js";
 import { CLASSES } from "./packages/content/classes.js";
@@ -78,6 +79,10 @@ export class SessionUI {
     this.args = args;
     this.root = args.mount;
     this.options = readOptions();
+    this.resultsClock=new EndPresentation(()=>{
+      this.render();
+      if(this.attached&&!this.destroyed)window.scrollTo({top:0,behavior:'instant'});
+    });
     this.settingsChanged = () => { this.options = readOptions(); this.render(); };
     this.chosenElement = "fire";
     this.busy = false;
@@ -111,6 +116,14 @@ export class SessionUI {
   status(message){
     this.networkMessage=message;
     if(message){
+      this.resultsClock?.cancel();
+      for(const source of [this.cast,this.ranking,this.broadcast]){
+        if(!source)continue;
+        source.ending?.cancel();
+        source.view?.cancelFinish();
+        source.views?.get(source.watchedId)?.view.cancelFinish();
+        source.liveId=source.watchedId=null;
+      }
       this.ack?.cancel();
       this.ranking?.ack.cancel();
       this.ranking?.auto.clear();
@@ -160,6 +173,10 @@ export class SessionUI {
     this.lastFrame = this.room.battle ?? null;
     const matchChanged=message.me.currentMatch!==this.me?.currentMatch;
     this.me = message.me;
+    if(this.resultsClock){
+      if(old?.runId!==this.room.runId||this.room.phase!=='RESULTS')this.resultsClock.cancel();
+      else if(old?.phase!=='RESULTS')retainResult(this,old,this.resultsClock);
+    }
     if(this.attached&&old){
       const dialog=this.root.querySelector('dialog');
       if(!samePhase(old,this.room)&&dialog.querySelector('button[value="ok"]')&&dialog.open)dialog.close('cancel');
@@ -207,7 +224,7 @@ export class SessionUI {
         this.cheerUntil = 0;
       }
       this.feedback = "";
-      if (this.attached) window.scrollTo({top:0,behavior:"instant"});
+      if (this.attached&&!this.resultsClock?.frame) window.scrollTo({top:0,behavior:"instant"});
     }
     this.render();
   }
@@ -215,7 +232,9 @@ export class SessionUI {
   render() {
     if (!this.attached || this.destroyed) return;
     const { room, me } = this;
-    this.root.querySelector('.sf-wrap').inert=!this.ended&&this.locked;
+    const holding=!!this.resultsClock?.frame;
+    this.root.querySelector('.sf-wrap').inert=!this.ended&&(this.locked||holding);
+    if(holding)return;
     const replayStatus=this.root.querySelector('[data-replay-status]');
     if(replayStatus)replayStatus.textContent=this.networkMessage;
     const banner = this.networkMessage || (room?.paused ? "잠시 멈췄어요 · 현재 화면은 그대로예요" : "");
@@ -330,6 +349,7 @@ export class SessionUI {
   }
 
   updateClock() {
+    if(this.resultsClock?.frame)return;
     const clock = this.attached && this.root.querySelector("[data-clock]");
     if (!clock || !this.room) return;
     this.broadcast?.refreshCheers();
@@ -583,6 +603,7 @@ export class SessionUI {
   }
 
   terminal(message) {
+    this.resultsClock?.cancel();
     this.ended = message;
     this.ack?.cancel();
     this.pendingCommand=null;
@@ -594,6 +615,7 @@ export class SessionUI {
 
   dispose(forget = false) {
     this.closeReview?.();this.closeReview=null;
+    this.resultsClock?.cancel();
     this.destroyed = true;
     this.cast?.destroy();
     this.connection.cancelReplay?.();

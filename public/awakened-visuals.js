@@ -23,8 +23,8 @@ export function zoneArt(c,b,width,height,tick,opts,opening=false){
   // Their moving targets are identified by the separate live silhouettes.
   if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId))return;
   const side=b.signature.awakeningPick==='a'?1:-1;
-  stamp(c,effectImage(b,'domain_symbol'),Math.min(width*.48,height*.42),
-    still(opts) ? .15:opening ? .38:.20,still(opts)?0:side*tick*.0018);
+  stamp(c,effectImage(b,'domain_symbol'),Math.min(width*.48,height*.42)*(opening?1:.92),
+    opening?.38:(still(opts)?.15:.20)*Math.min(.85,opts.adornment??1),still(opts)?0:side*tick*.0018);
 }
 
 export function auraArt(c,b,tick,opts){
@@ -39,8 +39,8 @@ export function auraArt(c,b,tick,opts){
       c.lineTo(x,7);c.lineTo(x-sign*4,10);c.stroke();
     }
     c.restore();
-  }else stamp(c,effectImage(b,'aura'),r*166/98,
-    (s.zone ? .68:b.level===19 ? .45:.32)*(compact ? .7:1),compact?0:tick*.009);
+  }else stamp(c,effectImage(b,'aura'),r*166/98*.92,
+    Math.min(.88,opts.adornment??1)*(s.zone ? .68:b.level===19 ? .45:.32)*(compact ? .7:1),compact?0:tick*.009);
   // The charge itself is not a cast. The server stores the most recent
   // release so a missed packet/seek resumes the same phase without stacking.
   const age=tick-s.releasedAt;

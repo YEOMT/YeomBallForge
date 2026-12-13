@@ -1,0 +1,257 @@
+{
+  "browser": "chromium 134.0.6998.35",
+  "scope": "local TLS /YeomBallForge/, same-origin WSS, teacher advances prep, seeded successful class roll",
+  "mode": "ranking",
+  "screens": [
+    {
+      "name": "compatible",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "qr-entry",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "lobby-pc",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "lobby-phone",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "lobby-tablet",
+      "dim": [
+        1024,
+        768,
+        1024
+      ]
+    },
+    {
+      "name": "offline-host",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "restored-host",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "quiz",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "offline-choice",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "restored-choice",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "reload-forge",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "switch",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "battle",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "draining",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "awards",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "result",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "replay",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "rematch",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    }
+  ],
+  "cuts": [
+    {
+      "label": "host",
+      "waitMs": 10000,
+      "frozen": true,
+      "restoreMs": 98
+    },
+    {
+      "label": "answer",
+      "waitMs": 0,
+      "frozen": false,
+      "restoreMs": 559
+    },
+    {
+      "label": "choice",
+      "waitMs": 30000,
+      "frozen": true,
+      "restoreMs": 85
+    },
+    {
+      "label": "queue",
+      "waitMs": 0,
+      "frozen": false,
+      "restoreMs": 590
+    },
+    {
+      "label": "battle",
+      "waitMs": 0,
+      "frozen": false,
+      "restoreMs": 587
+    },
+    {
+      "label": "winner",
+      "waitMs": 0,
+      "frozen": false,
+      "restoreMs": 546
+    },
+    {
+      "label": "results",
+      "waitMs": 0,
+      "frozen": false,
+      "restoreMs": 614
+    }
+  ],
+  "errors": [],
+  "timeline": {
+    "draining": 0,
+    "settled": 38633,
+    "serverResults": 42720,
+    "received1366": 42820,
+    "received390": 42860,
+    "received360": 42861,
+    "visibleAcrossThree": 43270
+  },
+  "qr": "PNG = copy link = subpath + code only",
+  "impact": [
+    null,
+    [
+      {
+        "revision": 7,
+        "tick": 1624,
+        "from": 1618,
+        "expected": [
+          83.8,
+          0
+        ],
+        "elapsed": 108,
+        "commits": 1,
+        "seen": [
+          1624
+        ],
+        "displayed": [
+          83.8,
+          0
+        ],
+        "released": 4507
+      }
+    ],
+    [
+      {
+        "revision": 7,
+        "tick": 2400,
+        "from": 2396,
+        "expected": [
+          58.6,
+          58.6
+        ],
+        "elapsed": 54,
+        "commits": 1,
+        "seen": [
+          2400
+        ],
+        "displayed": [
+          58.6,
+          58.6
+        ],
+        "released": 4504
+      }
+    ]
+  ],
+  "points": {
+    "initial": 2008,
+    "final": 2008
+  },
+  "replayRequests": 2,
+  "completed": true
+}

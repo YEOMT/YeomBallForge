@@ -34,7 +34,7 @@ test('Pages cannot publish an absent or unsafe backend. Local practice and the s
   }
   const wsUrl='wss://class.invalid/ws';
   assert.equal(build(wsUrl).status,0);
-  assert.deepEqual(await config(),{version:'3.5.0',requiresBackend:true,wsUrl,buildSha:sha});
+  assert.deepEqual(await config(),{version:meta.buildVersion,requiresBackend:true,wsUrl,buildSha:sha});
   assert.match(await readFile(join(dir,'public/config.js'),'utf8'),/BALLFORGE_CONFIG = \{\}/);
   assert.equal(await readFile(join(dir,'dist/session-network.js'),'utf8'),await readFile('public/session-network.js','utf8'));
 });

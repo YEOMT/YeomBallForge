@@ -1,0 +1,511 @@
+{
+  "browser": "134.0.6998.35",
+  "sources": [
+    {
+      "pair": 3,
+      "title": "중력 × 무하한",
+      "level": 20,
+      "lane": "c",
+      "seed": 3604,
+      "from": 130,
+      "seconds": 2.5,
+      "rate": 1,
+      "before": {
+        "tick": 700,
+        "reason": "ko",
+        "winner": "p1",
+        "hp": [
+          0,
+          102.6
+        ],
+        "hits": [
+          {
+            "kind": "signature-fold",
+            "damage": 0.7,
+            "targetId": "p0",
+            "seq": 296
+          }
+        ]
+      }
+    },
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 20,
+      "lane": "b",
+      "seed": 3601,
+      "from": 110,
+      "seconds": 2.5,
+      "rate": 1,
+      "before": {
+        "tick": 406,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          150.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-foreswing",
+            "damage": 10.9,
+            "targetId": "p1",
+            "seq": 161
+          }
+        ]
+      }
+    }
+  ],
+  "screens": [
+    {
+      "width": 360,
+      "height": 800,
+      "scale": 1,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1273,
+      "minEdge": 4.390243902439007,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1289,
+      "minEdge": 4.7560975609757605,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scale": 1,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1284,
+      "minEdge": 3.8079999999999607,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scale": 1,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1316,
+      "minEdge": 8.94879999999992,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 1,
+      "fullscreen": true,
+      "checked": 225,
+      "labels": 1314,
+      "minEdge": 8.948800000005491,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scale": 2,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1273,
+      "minEdge": 4.390243902439007,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 2,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1289,
+      "minEdge": 4.7560975609757605,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scale": 2,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1284,
+      "minEdge": 3.8079999999999607,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scale": 2,
+      "fullscreen": false,
+      "checked": 225,
+      "labels": 1316,
+      "minEdge": 8.94879999999992,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scale": 2,
+      "fullscreen": true,
+      "checked": 225,
+      "labels": 1314,
+      "minEdge": 8.948800000005491,
+      "configs": [
+        {
+          "opts": {
+            "low": true
+          },
+          "peak": 24
+        },
+        {
+          "opts": {
+            "effects": false
+          },
+          "peak": 0
+        },
+        {
+          "opts": {
+            "reduced": true
+          },
+          "peak": 25
+        },
+        {
+          "opts": {
+            "shake": false
+          },
+          "peak": 20
+        },
+        {
+          "opts": {},
+          "peak": 25
+        }
+      ],
+      "rgba": [
+        241,
+        245,
+        249,
+        255
+      ]
+    }
+  ]
+}

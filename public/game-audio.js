@@ -28,7 +28,9 @@ export const SOUND_RECIPES=Object.freeze({
   heavy:[[105,27,.25,'sine',.108],[760,145,.085,'triangle',.047]],
   blast:[[135,42,.20,'sawtooth',.045],[1350,240,.12,'noise',.022]],
   wallslam:[[92,25,.26,'sine',.105],[520,95,.16,'noise',.039]],
-  bounce:[[140,65,.045,'sine',.026]],
+  bounce:[[740,462,.045,'sine',.023]],
+  rebound:[[83,28,.105,'sine',.085],[365,141,.042,'triangle',.028]],
+  glance:[[410,165,.032,'triangle',.012]],
   guard:[[890,560,.13,'triangle',.047],[1700,1100,.06,'sine',.018]],
   ice:[[2000,2700,.07,'sine',.025],[4100,1700,.08,'noise',.014]],
   electric:[[920,2450,.05,'square',.017],[1850,470,.075,'sine',.029]],
@@ -133,6 +135,14 @@ const shots={
 };
 const finishers={'bubble-pop':'bubble-finish','pact-release':'pact-finish','puppet-cross':'puppet-finish'};
 export function soundCategory(e){
+  if(e.joined)return;
+  if(e.contact){
+    if(!e.contact.paid||e.contact.strength<.25)return 'glance';
+    if(e.kind==='dash')return 'electric';
+    if(e.kind==='blaze')return 'flame';
+    return e.feedback?.heavy||e.contact.strength>=.6?'heavy':'body';
+  }
+  if(e.type==='wall'&&e.secondary)return 'rebound';
   if(e.type==='domain-finisher-resolve')return finishers[e.kind]||'finisher';
   if(e.type==='block')return impactCategory(e);
   if(e.type==='return-complete')return 'return';
@@ -164,7 +174,7 @@ export function soundCategory(e){
   if(/sonic|^beat$/.test(e.kind))return 'sonic';
   return base;
 }
-const audibleEvents=new Set(['signature-cue','signature-warning','signature','finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
+const audibleEvents=new Set(['contact','signature-cue','signature-warning','signature','finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
 const importantMaterials=new Set(['heavy','wallslam','domain','awakening','burning']);
 const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100,link:160,blossom:90,windup:160,release:110};
 const cueOverride={'signature-warning':'charge',signature:'finisher','burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge'};
@@ -190,6 +200,7 @@ export function shapeSoundLayer(event,material,index){
 }
 
 export function contactWeight(e){
+  if(e.contact)return e.contact.paid?clamp(e.contact.strength,0,1):0;
   if(e.type!=='hit'&&e.type!=='part-hit')return 0;
   if(!(e.damage>0)||impactCategory(e)==='dot')return 0;
   if(Number.isFinite(e.impactStrength))return clamp(e.impactStrength,0,1);
@@ -201,19 +212,33 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   const state=owners.get(owner),p=state?.options;
   if(owner!==currentOwner()||!p?.sound||!(p.volume*p.sfxVolume>0)||hidden()||context?.state!=='running'||e.kind==='pressure'||(!audibleEvents.has(e.type)&&!(e.type==='heal'&&e.signal)))return;
   if((e.type==='hit'||e.type==='part-hit')&&!(e.damage>0))return;
-  const material=e.signal?signatureSound(e):e.type==='finish-cue'?e.kind:cueOverride[e.type]||soundCategory(e),recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
+  if(e.joined)return;
+  let material=e.signal?signatureSound(e):e.type==='finish-cue'?e.kind:cueOverride[e.type]||soundCategory(e);
+  if(e.abilityRevision>=7){
+    if(e.type==='hit'&&e.kind==='wallslam')material='wallslam';
+    else if(e.finishing)material='ko';
+    else if(e.type==='hit'&&e.feedback?.light)return;
+    else if(e.type==='hit'&&e.sourceClassId==='frost')material=e.feedback?.fracture?'ice':'glance';
+    else if(e.type==='hit'&&e.sourceClassId==='blade')material='slash';
+    else if(e.type==='hit'&&e.sourceClassId==='bolt')material='electric';
+    else if(e.type==='hit'&&e.sourceClassId==='mace'&&e.feedback?.heavy)material='heavy';
+  }
+  const recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
-  const interval=e.type==='shot'?(quietIntervals[material]||110):(quietIntervals[material]||65);
+  // A real follow-up wall gets one independent high-priority voice. It must
+  // survive both the 155 ms ordinary-bounce gate and the camera's 115 ms gate.
+  const interval=e.finishing||e.contact?.paid?0:e.type==='shot'?(quietIntervals[material]||110):(quietIntervals[material]||65);
   if(state.roots.has(key)||now-(state.intervals.get(material)??-Infinity)<interval)return;
-  const priority=e.type==='finish-cue'?6:e.signal?.end?5:Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
+  const priority=e.finishing?8:e.secondary||material==='wallslam'?7:e.type==='finish-cue'?6:e.signal?.end?5:Math.max(effectPriority(e),importantMaterials.has(material)||e.type==='domain-finisher-resolve'?5:0);
   while(voices.size>=FEEDBACK_LIMITS.sfxVoices||[...nodes].filter(n=>!n.music).length+recipe.length>FEEDBACK_LIMITS.sfxNodes){
     const victim=[...voices].filter(v=>v.priority<priority).sort((a,b)=>a.priority-b.priority)[0];
     if(!victim){dropped++;return;}for(const node of victim.nodes)node.stop();voices.delete(victim);
   }
   state.roots.set(key,now);if(state.roots.size>256)state.roots.delete(state.roots.keys().next().value);state.intervals.set(material,now);
   const weight=contactWeight(e),heavy=material==='heavy'||material==='wallslam'||material==='blast';
-  const variation=(1+((e.seq||0)%5-2)*.011)*(heavy?1-.16*weight:1);
-  const strength=e.type==='hit'?.72+.45*weight:1;
+  const variation=(1+((e.seq||0)%5-2)*.011)*(heavy?1-.16*weight:e.type==='wall'&&e.sourceClassId==='cue_master'?1.25:1);
+  const strength=material==='bounce'?.03+.97*(e.impactStrength??.5):
+    (e.type==='hit'||e.contact?.paid) ? .72+.45*weight : 1;
   const gain=clamp(p.volume,0,1)*clamp(p.sfxVolume,0,1)*strength;
   let panNode=null;
   if(arenaWidth>0&&Number.isFinite(e.x)&&context.createStereoPanner){
@@ -235,7 +260,12 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
 // one foreground arena, with no pulses for attrition, decorative FX, or misses.
 export function hapticPattern(event){
   const tier=sanitizeTier(event.presentationTier);
-  if(event.type==='ko')return [27+tier,26-tier*2,40+tier];
+  if(event.joined)return null;
+  if(event.type==='ko'||event.finishing)return [27+tier,26-tier*2,40+tier];
+  if(event.contact){
+    if(!event.contact.paid||event.contact.strength<.25)return null;
+    return [Math.round(8+event.contact.strength*22)];
+  }
   if(event.type==='block'&&event.blocked>0)return [11];
   if(event.type!=='hit'||!(event.damage>0)||impactCategory(event)==='dot')return null;
   const weight=contactWeight(event),material=soundCategory(event);
@@ -257,11 +287,12 @@ export function playCombatHaptics(event,owner=currentOwner()){
   if(!state||owner!==currentOwner()||state.options.haptics!==true||state.options.reduced||hidden()||
     typeof nav?.vibrate!=='function'||nav.userActivation?.hasBeenActive!==true)return false;
   if(typeof document!=='undefined'&&typeof document.hasFocus==='function'&&!document.hasFocus())return false;
+  if(event.affected&&!event.affected.includes(state.options.playerId))return false;
   const pattern=hapticPattern(event);
   if(!pattern)return false;
   const key=[event.matchId||'',event.type,event.rootAttackId??event.eventId??event.seq,event.targetId??''].join('/');
   const now=performance.now();
-  if(state.hapticRoots.has(key)||now-state.lastHaptic<(event.type==='ko'?120:220))return false;
+  if(state.hapticRoots.has(key)||now-state.lastHaptic<(event.type==='ko'||event.finishing?120:220))return false;
   try{if(!nav.vibrate(pattern))return false;}catch{return false;}
   state.hapticRoots.add(key);
   if(state.hapticRoots.size>128)state.hapticRoots.delete(state.hapticRoots.values().next().value);

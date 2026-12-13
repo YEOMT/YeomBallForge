@@ -1,0 +1,32 @@
+{
+  "20": {
+    "games": 1088,
+    "baseDigest": "2d71c48e08b858756a9776abece837707a9594128826bf31a158275930054209",
+    "impactDigest": "caac2e5a4be9f1a102f639a25c8de478718b172874ac210ede4be2b1347d1645",
+    "winnerChanged": 312,
+    "ko35": 1064,
+    "ko36": 1056,
+    "ticks35": 571551,
+    "ticks36": 578941
+  },
+  "20fresh": {
+    "games": 1088,
+    "baseDigest": "891bdaa184b741c314f285c6e3724fa5890d902497d437f18b5c600dab438288",
+    "impactDigest": "2d87c77a5084f378e6dd6c2eb8b4ed54175455fbea8b1ce3a23eaab1ca18b19b",
+    "winnerChanged": 306,
+    "ko35": 1054,
+    "ko36": 1064,
+    "ticks35": 574780,
+    "ticks36": 580605
+  },
+  "20hold": {
+    "games": 1088,
+    "baseDigest": "a5264f362509fd9ffaacec03e2fe9f2f4aa464fc4934a2d452ec3e5921dc18ea",
+    "impactDigest": "d71cd3acc4bec544f6c0ccbcc3d704d036c9001e10017c2fc79cd6300bb365a5",
+    "winnerChanged": 327,
+    "ko35": 1061,
+    "ko36": 1071,
+    "ticks35": 564578,
+    "ticks36": 572337
+  }
+}

@@ -56,7 +56,11 @@ test('Result · actual roots, ten-based sum, replay duplicates, top contribution
   const html=clarityReport(match,'r');
   assert.doesNotMatch(html,/<r>|<l>/);
   assert.match(html,/&lt;r&gt; → &lt;l&gt;/);
-  assert.match(html,/방어 3\.1/);
+  assert.match(html,/방어 3<\/b>/);
+  assert.match(html,/이중 수렴 · 시전 1회 · 3타 · 피해 17</);
+  assert.doesNotMatch(html,/방어 3\.1|피해 16\.6/);
+  assert.equal(report.recent.at(-1).blocked,3.1);
+  assert.equal(right[0].damage,16.6);
   assert.deepEqual(record.finish(741).recent,[]);
   assert.equal(clarityReport({status:'void'},'l'),'');
 });

@@ -21,7 +21,12 @@ export const themes=Object.freeze(Object.fromEntries([
 ].map(([id,color,outline,face,motif])=>[id,Object.freeze({id,color,outline,face,motif})])));
 export const themeFor=id=>Object.hasOwn(themes,id)?themes[id]:themes.basic;
 export const readoutTiming=Object.freeze({"castMs":660,"domainMs":880,"transcendMs":960,"castGapMs":550,"burstMaxTickDelta":9,"receiptMs":850,"flightMs":560,"largeFlightMs":740,"infoMaxPerFighter":1,"damageMaxPerTarget":2});
-export const digits=n=>n>0&&n<.05?'<0.1':(Math.round((n+Number.EPSILON)*10)/10).toFixed(1);
+// Only display amounts cross this boundary. Never change the event ledger.
+export function digits(n,revision=7){
+  if(!Number.isFinite(n)||n<=0)return '';
+  if(revision<7)return n<.05?'<0.1':(Math.round((n+Number.EPSILON)*10)/10).toFixed(1);
+  return n<.5?'':String(Math.round(n));
+}
 export function addDamage(a,b){
   return Number.isSafeInteger(a*10)&&Number.isSafeInteger(b*10)?(a*10+b*10)/10:a+b;
 }

@@ -1,0 +1,153 @@
+{
+  "browser": "webkit 18.4",
+  "scope": "local TLS /YeomBallForge/, same-origin WSS, teacher advances prep, seeded successful class roll",
+  "mode": "tournament",
+  "screens": [
+    {
+      "name": "compatible",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "qr-entry",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "lobby-pc",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "lobby-phone",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "lobby-tablet",
+      "dim": [
+        1024,
+        768,
+        1024
+      ]
+    },
+    {
+      "name": "quiz",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "reload-forge",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "battle",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "awards",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "result",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "rematch",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    }
+  ],
+  "cuts": [],
+  "errors": [],
+  "timeline": {
+    "serverResults": 0,
+    "received1366": 73,
+    "received360": 84,
+    "received390": 89,
+    "visibleAcrossThree": 1537
+  },
+  "qr": "PNG = copy link = subpath + code only",
+  "impact": [
+    null,
+    [
+      {
+        "revision": 7,
+        "tick": 2032,
+        "from": 2025,
+        "expected": [
+          0,
+          62.9
+        ],
+        "elapsed": 200,
+        "commits": 1,
+        "seen": [
+          2031,
+          2032
+        ],
+        "displayed": [
+          0,
+          62.9
+        ],
+        "released": 4518
+      }
+    ],
+    [
+      {
+        "revision": 7,
+        "tick": 2032,
+        "from": 2025,
+        "expected": [
+          0,
+          62.9
+        ],
+        "elapsed": 67,
+        "commits": 1,
+        "seen": [
+          2031,
+          2032
+        ],
+        "displayed": [
+          0,
+          62.9
+        ],
+        "released": 4518
+      }
+    ]
+  ],
+  "completed": true
+}
