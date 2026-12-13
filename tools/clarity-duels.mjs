@@ -1,11 +1,12 @@
 // Reproduce the submitted schedule with the engine from a named, isolated source tree.
-// node tools/clarity-duels.mjs <checkout> <label> [fixed|fresh|20|20fresh|20v19|15v19|mace] [workers]
+// node tools/clarity-duels.mjs <checkout> <label> [fixed|fresh|20|20fresh|20hold|20v19|15v19|mace|csv] [workers]
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {setPriority,constants} from 'node:os';
 
 const [tree='.',label='final',mode='fixed',workers='4']=process.argv.slice(2);
 const src=pathToFileURL(resolve(tree,'packages')+'/');
@@ -18,6 +19,14 @@ const out=process.env.DUEL_OUT||'artifacts/v34-results';
 const subset=process.env.DUEL_JOB;
 const data='docs/evidence-v3.4';
 function series(mode){
+ if(mode==='csv'){
+   const [header,...rows]=readFileSync(process.env.DUEL_CSV,'utf8').trim().split(/\r?\n/);
+   assert.equal(header,'lv,lv2,a,b,rep,swap,seed,p,q,d,e');
+   return rows.map(line=>{
+     const [lv,lv2,a,b,rep,swap,seed,p,q,d,e]=line.split(',');
+     return {lv:+lv,lv2:+lv2,a,b,rep:+rep,swap:+swap,seed:+seed,p,q,d,e};
+   });
+ }
  const list=[];
  const versus=mode.includes('v');
  const levels=versus?[[+mode.split('v')[0],+mode.split('v')[1]]]:
@@ -41,6 +50,7 @@ function series(mode){
  return subset ? list.filter(({a,b})=>a===subset||b===subset) : list;
 }
 if(isMainThread){
+ if(process.env.DUEL_REPLAY==='1')setPriority(0,constants.priority.PRIORITY_BELOW_NORMAL);
  mkdirSync(out,{recursive:true});mkdirSync(data,{recursive:true});
  const list=series(mode),start=performance.now(),results=new Array(list.length);
  if(mode==='20fresh'&&!subset){
@@ -72,18 +82,22 @@ if(isMainThread){
  const {signaturePreset}=await load('content/signature-build');
  const {attackName}=await load('sim/attack-names');
  const {createArena,stepArena}=await load('sim/arena');
+ const replay=process.env.DUEL_REPLAY==='1'?await import('./live-duels-replay.mjs'):null;
  const list=series(mode);
  for(let i=workerData;i<list.length;i+=Number(workers)){
   const {a,b,p,q,d,e,lv,lv2,seed,swap}=list[i];
   const builds=[{id:'p',name:'p',...signaturePreset(a,lv-1,p,d)},{id:'q',name:'q',...signaturePreset(b,lv2-1,q,e)}];
   if(swap)builds.reverse();
   const arena=createArena(builds,{id:'augQA',seed,outcomePolicy:'ranking'});
+  const record=replay?.track(arena,builds,seed,SIGNATURE_META);
   assert.equal(arena.width,label==='base232'?232:240);assert.equal(arena.height,arena.width);
   const stat=Object.fromEntries(builds.map(b=>[b.id,{job:b.classId,level:b.level+1,picks:b.augmentPicks,domain:b.awakeningPick,opened:0,hp:b.maxHp,attacks:{},fired:{},absorb:{},heal:{},chains:{},contacts:0,gate:0,after:0,groups:{}}]));
   const log=createHash('sha256');
   let last=0,gap=0,first=0,hits=0,wall=0,body=0,events=0;
   const plus=(o,k,v=1)=>o[k]=(o[k]||0)+v;
   const gate=new Map(),armed=new Set(),noMark=new Set();
+  const warnings=new Map(),previews=new Map();
+  let ultimateHits=0,unwarned=0;
   arena.sig.monitor=(who,key,metric,n)=>{
     const x=stat[who];
     if(metric==='blocked')plus(x.absorb,key,n);
@@ -91,6 +105,7 @@ if(isMainThread){
   };
   while(!arena.done){
    stepArena(arena);
+   record?.tick();
    if(arena.eventOverflow||arena.tick>2400)throw Error('arena budget '+i);
    // Live legacy objects store the owner, unlike snapshot objects (ownerId).
    // Count also a shot that spawned and reflected within the same tick.
@@ -98,6 +113,18 @@ if(isMainThread){
    for(const h of arena.tickEvents){
     events++;
     const k=h.abilityId||h.domainId||h.kind,owner=stat[h.sourceId],t=h.tick;
+    if(h.abilityId?.includes(':20:')){
+      const root=h.rootAttackId;
+      if(h.type==='signature-warning')warnings.set(root,h.from);
+      if(h.type==='signature-spawn'&&h.from>t){
+        const key=root+'|signature-'+h.kind;
+        if(!previews.has(key))previews.set(key,h.from);
+      }
+      if(h.type==='hit'&&h.damage>0){
+        ultimateHits++;
+        if(!(warnings.get(root)<=t&&previews.get(root+'|'+h.kind)<=t))unwarned++;
+      }
+    }
     if(h.type==='hit'&&h.damage>0){
      first||=t;gap=Math.max(gap,t-last);last=t;hits++;
      log.update([t,h.sourceId,h.targetId,h.kind,h.damage].join('/')+';');
@@ -157,6 +184,7 @@ if(isMainThread){
   }
   log.update([winner,arena.outcome.reason,arena.tick].join('/'));
   parentPort.postMessage({winner:winner==='p'?a:b,side:winner,ko:+(arena.outcome.reason==='ko'),ticks:arena.tick,
-    gap:Math.max(gap,arena.tick-last),first,hits,body,wall,events,stat,digest:log.digest('hex')});
+    gap:Math.max(gap,arena.tick-last),first,hits,body,wall,events,stat,digest:log.digest('hex'),
+    reason:arena.outcome.reason,ultimateHits,unwarned,replayBytes:record?.finish()});
  }
 }

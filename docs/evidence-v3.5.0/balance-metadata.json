@@ -1,0 +1,436 @@
+{
+  "baseline": "9c2e4e72735037c50aac03b5d60e672f6c0c9aef",
+  "version": "v24.24.0",
+  "platform": "win32",
+  "arch": "x64",
+  "input": {
+    "README.md": "534c82c2d6820ff8c5b290c30073dcb4745587d3f58d75bd12ff7b898d256804",
+    "matches.csv": "ed04b571bdcc3fd6ddd083fe0ff21a4fa82a997256c4037d525d81575f5d0043",
+    "node388.csv": "d24bce4824fe1775b73fc8a7b9eed8fd6c5ee07540fb33e287260e778ebc75de",
+    "verify.mjs": "058c6f9a007f20a15a04e76eb4921830d6fdc6bfef288af90417733741cbe26b"
+  },
+  "engine": {
+    "base": "6abfcd3f8c6499c0c8ff8fb29d10abf3aeab1e7970c1a8fa95f6a7bb09cc5508",
+    "flight": "a515d6e6806c5e8bc6568d68284e6c85ac6736890ad83ca901fff5fea8524318",
+    "giant": "c864bea86a86a8335e122127d4f93349fadd1f011d1d9b7d5123a2b0d35911a2",
+    "proposal": "b13da65afa6abe48e4c650aff6f06828665d17276fd2c520fafb9ec5f9c817e9"
+  },
+  "sources": {
+    "base": "b2c80a0aef16597e89d566963863948714e47bc29548913be62eb9938eac175b",
+    "proposal": "4f0e53c472c2f38599bc4b4963cb6cb2f794ccfc2490b3d35fabfe4e9c5f93d5",
+    "product": "4f0e53c472c2f38599bc4b4963cb6cb2f794ccfc2490b3d35fabfe4e9c5f93d5"
+  },
+  "builds": {
+    "base": {
+      "rulesetId": "signature-v3",
+      "buildVersion": "3.4.1",
+      "contentVersion": "3.4.1",
+      "combatVersion": "3.4.1",
+      "economyVersion": "signature-economy-v3.4.0",
+      "abilityRevision": 5
+    },
+    "proposal": {
+      "rulesetId": "signature-v3",
+      "buildVersion": "3.5.0",
+      "contentVersion": "3.5.0",
+      "combatVersion": "3.5.0",
+      "economyVersion": "signature-economy-v3.4.0",
+      "abilityRevision": 6
+    },
+    "flight": {
+      "rulesetId": "signature-v3",
+      "buildVersion": "3.5.0",
+      "contentVersion": "3.5.0",
+      "combatVersion": "3.5.0",
+      "economyVersion": "signature-economy-v3.4.0",
+      "abilityRevision": 6
+    },
+    "giant": {
+      "rulesetId": "signature-v3",
+      "buildVersion": "3.5.0",
+      "contentVersion": "3.5.0",
+      "combatVersion": "3.5.0",
+      "economyVersion": "signature-economy-v3.4.0",
+      "abilityRevision": 6
+    }
+  },
+  "protocol": {
+    "base": 6,
+    "proposal": 6
+  },
+  "frameEncoding": "deflate-json-frames-v1",
+  "hashes": {
+    "base-20": {
+      "n": 1088,
+      "digest": "572648166981c695a5d57c6a848f99dc5df33ab82d3a8a5212eb207c36229f59",
+      "inputs": "3aa9feac715ffd29a2e53d974443e161b82b9069f5f1c2c1207c29f0090ad0a7"
+    },
+    "proposal-20": {
+      "n": 1088,
+      "digest": "2d71c48e08b858756a9776abece837707a9594128826bf31a158275930054209",
+      "inputs": "3aa9feac715ffd29a2e53d974443e161b82b9069f5f1c2c1207c29f0090ad0a7"
+    },
+    "base-20fresh": {
+      "n": 1088,
+      "digest": "ddf581d908c30329b401c66ab52a3060994c6c108881a5a01d9f077ea23a9d4b",
+      "inputs": "63cfe2530b0212a66c0de86a433e9993f001be9493fad1b25048c6ea67da7004"
+    },
+    "proposal-20fresh": {
+      "n": 1088,
+      "digest": "891bdaa184b741c314f285c6e3724fa5890d902497d437f18b5c600dab438288",
+      "inputs": "63cfe2530b0212a66c0de86a433e9993f001be9493fad1b25048c6ea67da7004"
+    },
+    "base-20hold": {
+      "n": 1088,
+      "digest": "f63adb9effae99e3985f0eff32678450726f4aa5cc8f427e39b66eaeb753ab2c",
+      "inputs": "2cb0bc2d74d1c3a9e1573091a746833dc78ea6eae078ce19bfa22835689f203d"
+    },
+    "proposal-20hold": {
+      "n": 1088,
+      "digest": "a5264f362509fd9ffaacec03e2fe9f2f4aa464fc4934a2d452ec3e5921dc18ea",
+      "inputs": "2cb0bc2d74d1c3a9e1573091a746833dc78ea6eae078ce19bfa22835689f203d"
+    },
+    "base-extra": {
+      "n": 1536,
+      "digest": "ed62ff0bb0cb45ad0a472baa1e9c5f1a440a9ef13c67e5304b32522bec4ac638",
+      "inputs": "b878f744e55daade2879c82c1e9caac2388536315467a6a0339f6dc2dfeb2759"
+    },
+    "proposal-extra": {
+      "n": 1536,
+      "digest": "432296931940744d2bfb9d162b04f84960a28e96e241033303b9a981ee255452",
+      "inputs": "b878f744e55daade2879c82c1e9caac2388536315467a6a0339f6dc2dfeb2759"
+    },
+    "base-repeat": {
+      "n": 4800,
+      "digest": "2550dd86812b58926a7d4330d2ab0d1ed904d7538070696f8c5209864f7256a7",
+      "inputs": "8069d2528c33befd0f70ab69e2010ba2a21a9688ac38185128ee96d3812d1d72"
+    },
+    "proposal-repeat": {
+      "n": 4800,
+      "digest": "f05df7902e0ce955c54f167f6bac2ebdcb74e50a478b1d30650d82282a3b570b",
+      "inputs": "8069d2528c33befd0f70ab69e2010ba2a21a9688ac38185128ee96d3812d1d72"
+    },
+    "base-focus": {
+      "n": 260,
+      "digest": "2673aa31ea1c0bb35ef444726e5bcf924ff1b3ee9a3a5288a3d51b67854c828e",
+      "inputs": "bf8e3829985d6c5de449f8c16c482a48529dd6f0b5ff3ae879efe8554fae065d"
+    },
+    "proposal-focus": {
+      "n": 260,
+      "digest": "774bb2f3369c2df6b41601e44ca5bebb27bb57146f67dd0157f390966bfd2669",
+      "inputs": "bf8e3829985d6c5de449f8c16c482a48529dd6f0b5ff3ae879efe8554fae065d"
+    },
+    "flight-isolated": {
+      "n": 894,
+      "digest": "c34f42e166c45e1347fac304c8e0af60d223c070f30c34c4945bf087e2b130d3",
+      "inputs": "52eb93b8112e3c115c6d782f719e1cf42a442e7bad3c943f8f322fa1d256284d"
+    },
+    "giant-isolated": {
+      "n": 936,
+      "digest": "84f6dd5b7a08eadb17542b0eb0fe244012dd66762525c29deb5aa7ed16053b09",
+      "inputs": "a1020967416849162292f5e4e443a9dc2ce4679806fc085ccfaaf54b37b0d30f"
+    },
+    "base-fixed": {
+      "n": 4352,
+      "digest": "52248e13a94309457f101a4067979c714543c402c18d5bdf653ac09310317adc",
+      "inputs": "6982377414fcb174ac74e2c3d5b605777d29e6ed778df4330abed9a4ebce94cb"
+    },
+    "proposal-fixed": {
+      "n": 4352,
+      "digest": "52248e13a94309457f101a4067979c714543c402c18d5bdf653ac09310317adc",
+      "inputs": "6982377414fcb174ac74e2c3d5b605777d29e6ed778df4330abed9a4ebce94cb"
+    },
+    "base-fresh": {
+      "n": 4352,
+      "digest": "3ba0e8daf74427e35a6b0ac72c2b882d239f4ed66bcb5b1086b92fda6329eaca",
+      "inputs": "9449615116e94076b80b8623a87c20fd7ad89f76b134d68f48969f9e53fcfe19"
+    },
+    "proposal-fresh": {
+      "n": 4352,
+      "digest": "3ba0e8daf74427e35a6b0ac72c2b882d239f4ed66bcb5b1086b92fda6329eaca",
+      "inputs": "9449615116e94076b80b8623a87c20fd7ad89f76b134d68f48969f9e53fcfe19"
+    },
+    "base-20v19": {
+      "n": 578,
+      "digest": "c2764a60e9655be287559e766e96ff41baceeedb746cfaedf148e62ce35d2ebb",
+      "inputs": "05c259bc53061bbeed03e6840872ddf7060e0120d0d834342b794691cfc888bd"
+    },
+    "proposal-20v19": {
+      "n": 578,
+      "digest": "d9cbeba7d0ace45fc648af3a130b1a282c522053123b089c42d3cb87cc6e445e",
+      "inputs": "05c259bc53061bbeed03e6840872ddf7060e0120d0d834342b794691cfc888bd"
+    },
+    "base-15v19": {
+      "n": 578,
+      "digest": "cb8727d7f1fec4910e42f56c2bcb8907f2dfbe886bfed20486f47cdaf358d01d",
+      "inputs": "cbc75589f9c2d90a15a945eb84bc60f55445b5eb2317e184276f96a51bfb1b84"
+    },
+    "proposal-15v19": {
+      "n": 578,
+      "digest": "cb8727d7f1fec4910e42f56c2bcb8907f2dfbe886bfed20486f47cdaf358d01d",
+      "inputs": "cbc75589f9c2d90a15a945eb84bc60f55445b5eb2317e184276f96a51bfb1b84"
+    }
+  },
+  "guards": {
+    "20+extra": {
+      "base": {
+        "games": 4800,
+        "ko": 4681,
+        "ticksMin": 224,
+        "under3s": 0,
+        "selected": 9600,
+        "missed": 0,
+        "positiveHits": 56329,
+        "unwarned": 0,
+        "maxEvents": 518,
+        "maxRecordBytes": 726890
+      },
+      "proposal": {
+        "games": 4800,
+        "ko": 4674,
+        "ticksMin": 224,
+        "under3s": 0,
+        "selected": 9600,
+        "missed": 0,
+        "positiveHits": 56380,
+        "unwarned": 0,
+        "maxEvents": 518,
+        "maxRecordBytes": 725603
+      }
+    },
+    "fixed": {
+      "base": {
+        "games": 4352,
+        "ko": 4213,
+        "ticksMin": 302,
+        "under3s": 0,
+        "selected": 0,
+        "missed": 0,
+        "positiveHits": 0,
+        "unwarned": 0,
+        "maxEvents": 745
+      },
+      "proposal": {
+        "games": 4352,
+        "ko": 4213,
+        "ticksMin": 302,
+        "under3s": 0,
+        "selected": 0,
+        "missed": 0,
+        "positiveHits": 0,
+        "unwarned": 0,
+        "maxEvents": 745
+      }
+    },
+    "fresh": {
+      "base": {
+        "games": 4352,
+        "ko": 4233,
+        "ticksMin": 366,
+        "under3s": 0,
+        "selected": 0,
+        "missed": 0,
+        "positiveHits": 0,
+        "unwarned": 0,
+        "maxEvents": 761
+      },
+      "proposal": {
+        "games": 4352,
+        "ko": 4233,
+        "ticksMin": 366,
+        "under3s": 0,
+        "selected": 0,
+        "missed": 0,
+        "positiveHits": 0,
+        "unwarned": 0,
+        "maxEvents": 761
+      }
+    },
+    "20v19": {
+      "base": {
+        "games": 578,
+        "ko": 577,
+        "ticksMin": 202,
+        "under3s": 0,
+        "selected": 578,
+        "missed": 0,
+        "positiveHits": 3951,
+        "unwarned": 0,
+        "maxEvents": 508
+      },
+      "proposal": {
+        "games": 578,
+        "ko": 577,
+        "ticksMin": 202,
+        "under3s": 0,
+        "selected": 578,
+        "missed": 0,
+        "positiveHits": 3952,
+        "unwarned": 0,
+        "maxEvents": 508
+      }
+    },
+    "15v19": {
+      "base": {
+        "games": 578,
+        "ko": 576,
+        "ticksMin": 333,
+        "under3s": 0,
+        "selected": 0,
+        "missed": 0,
+        "positiveHits": 0,
+        "unwarned": 0,
+        "maxEvents": 629
+      },
+      "proposal": {
+        "games": 578,
+        "ko": 576,
+        "ticksMin": 333,
+        "under3s": 0,
+        "selected": 0,
+        "missed": 0,
+        "positiveHits": 0,
+        "unwarned": 0,
+        "maxEvents": 629
+      }
+    }
+  },
+  "verify": [
+    {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "side": "base",
+      "group": "differences",
+      "n": 8,
+      "errors": 0,
+      "byJob": {
+        "20-crimson": {
+          "n": 3,
+          "win": 1
+        },
+        "20fresh-crimson": {
+          "n": 1,
+          "win": 1
+        },
+        "20hold-crimson": {
+          "n": 2,
+          "win": 2
+        },
+        "extra-crimson": {
+          "n": 2,
+          "win": 2
+        }
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "side": "base",
+      "group": "paired",
+      "n": 388,
+      "errors": 0,
+      "byJob": {
+        "20-crimson": {
+          "n": 42,
+          "win": 32
+        },
+        "20-summoner": {
+          "n": 52,
+          "win": 18
+        },
+        "20fresh-crimson": {
+          "n": 24,
+          "win": 20
+        },
+        "20fresh-summoner": {
+          "n": 56,
+          "win": 19
+        },
+        "20hold-crimson": {
+          "n": 44,
+          "win": 34
+        },
+        "20hold-summoner": {
+          "n": 44,
+          "win": 18
+        },
+        "extra-crimson": {
+          "n": 64,
+          "win": 53
+        },
+        "extra-summoner": {
+          "n": 64,
+          "win": 22
+        }
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "side": "proposal",
+      "group": "differences",
+      "n": 8,
+      "errors": 0,
+      "byJob": {
+        "20-crimson": {
+          "n": 3,
+          "win": 1
+        },
+        "20fresh-crimson": {
+          "n": 1,
+          "win": 1
+        },
+        "20hold-crimson": {
+          "n": 2,
+          "win": 2
+        },
+        "extra-crimson": {
+          "n": 2,
+          "win": 2
+        }
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "win32",
+      "side": "proposal",
+      "group": "paired",
+      "n": 388,
+      "errors": 0,
+      "byJob": {
+        "20-crimson": {
+          "n": 42,
+          "win": 32
+        },
+        "20-summoner": {
+          "n": 52,
+          "win": 24
+        },
+        "20fresh-crimson": {
+          "n": 24,
+          "win": 20
+        },
+        "20fresh-summoner": {
+          "n": 56,
+          "win": 22
+        },
+        "20hold-crimson": {
+          "n": 44,
+          "win": 32
+        },
+        "20hold-summoner": {
+          "n": 44,
+          "win": 22
+        },
+        "extra-crimson": {
+          "n": 64,
+          "win": 50
+        },
+        "extra-summoner": {
+          "n": 64,
+          "win": 22
+        }
+      }
+    }
+  ]
+}
