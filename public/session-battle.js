@@ -125,8 +125,8 @@ export class Broadcast {
         lost?'대진표에서 결승까지 함께 응원해요':s.me.waiting?'관전 중':upcoming?'내 차례를 기다려요':'다음 대진을 기다려요';
       const cast=!s.teacher&&b.broadcast?.players;
       const info=cast?.length===2?'<div class="ct-cast-hp"><h3>선생님 중계</h3>'+cast.map(p=>
-        '<section><b>'+esc(p.name)+'</b><strong>HP '+Math.max(0,Math.ceil(p.hp))+' / '+Math.ceil(p.maxHp)+
-        '</strong><progress value="'+Math.max(0,p.hp)+'" max="'+p.maxHp+'" aria-label="'+esc(p.name)+' 체력"></progress></section>').join('')+'</div>':'';
+        '<section><b>'+esc(who(s.room,p.id,p.name))+'</b><strong>HP '+Math.max(0,Math.ceil(p.hp))+' / '+Math.ceil(p.maxHp)+
+        '</strong><progress value="'+Math.max(0,p.hp)+'" max="'+p.maxHp+'" aria-label="'+esc(who(s.room,p.id,p.name))+' 체력"></progress></section>').join('')+'</div>':'';
       insertIfChanged(this.stages.querySelector('.sf-between'),'<p>'+hint+'</p>'+info);
     } else this.stages.querySelector('.sf-between')?.remove();
     const cheerOff = !!b.done || !!s.room.paused || Date.now() < (s.cheerUntil || 0);
@@ -192,7 +192,7 @@ export class Broadcast {
     const alive = p.alive !== false;
     const progress = Math.max(0,Math.min(100,hp / maxHp * 100));
     insertIfChanged(card,'' + portrait(ball,'ball-portrait-hero') +
-      '<span class="sf-rumble-state ' + (alive ? 'is-alive' : 'is-out') + '">' + (alive ? '● 생존 중' : '경기 종료') + '</span><h3>Lv.' + publicLevel(p.level) + ' ' + esc(ball.name) + '</h3><p>' + esc(p.name) + (p.path ? ' · ' + esc(pathLabel(p.path)) + ' 경로' : '') + '</p>' +
+      '<span class="sf-rumble-state ' + (alive ? 'is-alive' : 'is-out') + '">' + (alive ? '● 생존 중' : '경기 종료') + '</span><h3>Lv.' + publicLevel(p.level) + ' ' + esc(ball.name) + '</h3><p>' + esc(who(s.room,p.id,p.name)) + (p.path ? ' · ' + esc(pathLabel(p.path)) + ' 경로' : '') + '</p>' +
       '<div class="sf-health-block"><div><b>HP ' + hp + ' / ' + maxHp + '</b><span>' + Math.round(progress) + '%</span></div><progress aria-label="내 공의 남은 체력" max="' + maxHp + '" value="' + hp + '"></progress></div>' +
       (p.rank ? '<div class="sf-rumble-rank"><span>최종 등수</span><strong>' + p.rank + '<small>위</small></strong></div>' : '<p class="sf-note">생존 중에는 등수를 집계하고 있습니다.</p>') +
       '<p class="sf-personal-verdict" role="status">' + esc(eliminationText(p,s.room)) + '</p>' + statLine(ball,p.level) + '<p class="sf-core-skill">' + esc(ball.trigger || '') + '</p>');
@@ -235,7 +235,7 @@ export class Broadcast {
       const balls = a.balls || [];
       entry.card.dataset.duel=String(balls.length===2);
       const alive = balls.filter(x => x.alive).length;
-      const battleTitle = a.mode === "rumble" || balls.length > 2 ? "생존 " + alive + " / " + balls.length + "명" : balls.map(p => p.name).join(' vs ');
+      const battleTitle = a.mode === "rumble" || balls.length > 2 ? "생존 " + alive + " / " + balls.length + "명" : balls.map(p=>who(s.room,p.id,p.name)).join(' vs ');
       if (entry.title.textContent !== battleTitle) entry.title.textContent = battleTitle;
       entry.clock.textContent = a.done?'종료':(s.room.paused ? "일시정지 · " : "") + timeLeft(a) + "초";
       for (const e of a.events || []) {
@@ -245,7 +245,7 @@ export class Broadcast {
       }
       const personal = balls.find(p => p.id === s.me.id);
       const selected = balls.length <= 2 ? balls : personal ? [personal] : [];
-      const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(p.name) + '</b> Lv.' + publicLevel(p.level) + ' ' + esc(p.ballName||ballOf(p).name) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
+      const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(who(s.room,p.id,p.name)) + '</b> Lv.' + publicLevel(p.level) + ' ' + esc(p.ballName||ballOf(p).name) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
       insertIfChanged(entry.info,(hud ? '<span>' + hud + '</span>' : '') + '<span>' + esc(entry.log.join(' · ')) + '</span>');
     }
   }

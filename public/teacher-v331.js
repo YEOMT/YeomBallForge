@@ -1,3 +1,4 @@
+import {attendance,drainingText,voidText} from './classroom-live.js';
 import {ArenaView} from './arena.js';
 import {EndPresentation} from './end-presentation.js';
 import {featuredMarkup,highlightButtons} from './broadcast-ui.js';
@@ -24,22 +25,22 @@ export function affectedCount(room){
 export function teacherControls(room,off){
   const items=[];
   if(room.phase==='LOBBY'){
-    items.push(button('start','게임 시작','sf-primary',off||!room.players.length||!room.bank?.count));
+    items.push(button('start','게임 시작','sf-primary',off||!attendance(room).online.length||!room.bank?.count));
   }else if(room.phase==='RESULTS'){
-    return button('rematch','같은 설정으로 다시 시작','sf-primary',off)+button('close','수업 닫기','sf-danger',off);
+    return button('rematch','같은 설정으로 다시 시작','sf-primary',off)+button('close','방 닫기','sf-danger',off);
   }else{
     items.push(button(room.paused?'resumeGame':'pause',room.paused?'계속':'일시정지','',off));
     const label=nextAction(room);
     if(label)items.push(button('advance',label,'sf-primary',off||room.paused));
     if(room.phase==='ACTIVE')items.push(button('endRanking','수업 종료','sf-danger',off||room.paused));
   }
-  return items.join('')+'<details class="sf-close-room"><summary>방 관리</summary>'+button('close','수업 닫기','sf-danger',off)+'</details>';
+  return items.join('')+'<details class="sf-close-room"><summary>방 관리</summary>'+button('close','방 닫기','sf-danger',off)+'</details>';
 }
 
 const total=(rows,key)=>rows.reduce((n,p)=>n+(p[key]||0),0);
 const metric=(label,value)=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>';
 export function teacherPrep({room}){
-  const rows=participants(room),count=rows.length;
+  const {active:rows,offline,online,waiting:late}=attendance(room),count=rows.length;
   const quiz=room.phase==='QUIZ',tournament=room.settings.mode==='tournament';
   const finished=rows.filter(completed).length;
   const waiting=rows.filter(pending).length;
@@ -47,8 +48,10 @@ export function teacherPrep({room}){
   const all=total(rows,'initialQuestionCount')||count*room.settings.questionCount;
   const ready=rows.filter(p=>p.readySlots>0&&!pending(p)).length;
   const heading=room.choiceOnly?'마지막 선택':quiz?'문제를 풀고 있어요':'출전 준비';
-  const stats=quiz?metric('전체 응답',solved+'회')+metric('모두 푼 학생',finished+'명')+metric('아직 시작 전',rows.filter(p=>!p.answered).length+'명'):
-    metric('준비 완료',ready+'명')+metric('선택 중',waiting+'명')+metric('접속 중',rows.filter(p=>p.connected).length+'명');
+  const stats=(quiz?metric('모두 푼 학생',finished+'명')+metric('미응답',rows.filter(p=>!p.answered).length+'명'):
+    metric('준비 완료',ready+'명')+metric('미선택',waiting+'명'))+metric('재접속 대기',offline.length+'명');
+  const lateRoster=late.length?'<details class="sf-panel sf-learning ct-roster"><summary>다음 판 대기 · '+late.length+'명</summary><ul>'+
+    late.map(p=>'<li><b>'+esc(who(room,p.id))+'</b><span>'+(p.connected?'접속 중':'재접속 대기')+'</span></li>').join('')+'</ul></details>':'';
   const summary=room.choiceOnly?'선택 중 '+room.pendingStudents+'명':quiz?'전체 '+all+'문항 중 '+solved+'회 응답':count+'명 중 '+ready+'명 준비';
   const label=quiz?'문제':room.choiceOnly?'선택 마무리':'첫 강화';
   const next=quiz?'첫 강화':tournament?'대진 발표':'자유시간';
@@ -56,14 +59,14 @@ export function teacherPrep({room}){
     '<header><strong>'+label+'</strong><span>다음 · '+next+'</span></header>'+
     '<h2>'+heading+'</h2><time data-prep-clock></time><p>'+summary+'</p>'+
     '<progress value="'+(quiz?solved:ready)+'" max="'+Math.max(1,quiz?all:count)+'" aria-label="'+summary+'"></progress>'+
-    (room.choiceOnly?'':'<dl class="ct-metrics">'+stats+'</dl>')+'</section>'+
+    '<dl class="ct-metrics">'+stats+'</dl></section>'+
     (room.choiceOnly?'':'<details class="sf-panel sf-learning ct-roster"><summary>학생별 진행 상황 · '+count+'명</summary><ul>'+
-      rows.map(p=>{
-        const status=quiz?'응답 '+(p.answered||0)+'회 · 정답 '+(p.correct||0)+'개':
+      [...offline,...online].map(p=>{
+        const status=quiz?(p.answered?'응답 '+p.answered+'회 · 정답 '+(p.correct||0)+'개':'미응답'):
           (p.entryPreview?.label||'Lv.'+((p.level||0)+1))+(p.entryPreview?.ballName?' · '+p.entryPreview.ballName+' · '+p.entryPreview.reason:'')+
           (p.pendingSlots?' · 선택 대기 '+p.pendingSlots+'개':'');
-        return '<li><b>'+esc(p.name)+'</b><span>'+esc(status)+(p.connected?'':' · 재접속 대기')+'</span></li>';
-      }).join('')+'</ul></details>');
+        return '<li'+(!p.connected?' class="sf-offline"':'')+'><b>'+esc(who(room,p.id,p.name))+'</b><span>'+esc(status)+(p.connected?'':' · 재접속 대기')+'</span></li>';
+      }).join('')+'</ul></details>'+lateRoster);
 }
 
 function patch(el,html){
@@ -89,7 +92,7 @@ export class TeacherCast {
   update(){
     const rank=this.s.room.ranking;
     patch(this.board,rank.top10.map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
-      esc(p.name)+'</strong><b>'+p.rating+'</b></li>').join(''));
+      esc(who(this.s.room,p.id,p.name))+'</strong><b>'+p.rating+'</b></li>').join(''));
     this.updateFrame(this.s.lastFrame);
   }
   updateFrame(frame){
@@ -103,8 +106,11 @@ export class TeacherCast {
     const started=!live&&!this.ending.frame&&this.ending.start(frame.finalArena,this.watchedId);
     this.watchedId=live?.id??null;
     const arena=live||this.ending.frame;
-    patch(this.nodes.traffic,'진행 '+matches.length+'경기 · 대기 '+rank.queued+'명');
-    patch(this.nodes['live-selector'],matches.map(m=>button('rankWatch',m.names.map(esc).join(' vs '),m.id===arena?.id?'sf-selected':'',false,m.id)).join(''));
+    const finished=room.phase==='DRAINING';
+    const traffic=finished?drainingText(rank):'진행 '+matches.length+'경기 · 매칭 대기 '+rank.queued+'명';
+    const blocked=!finished&&rank.queued&&rank.queueNotice?'<br>경기 기록 보관 공간 대기 중':'';
+    patch(this.nodes.traffic,esc(traffic)+blocked);
+    patch(this.nodes['live-selector'],matches.map(m=>button('rankWatch',m.names.map((name,i)=>esc(who(room,m.ids?.[i],name))).join(' vs '),m.id===arena?.id?'sf-selected':'',false,m.id)).join(''));
     patch(this.nodes['live-featured'],featuredMarkup(rank.featured?.filter(p=>matches.some(m=>m.id===p.matchId))));
     this.canvas.hidden=!arena;this.nodes['live-entry'].hidden=!!arena;
     if(arena){
@@ -114,12 +120,12 @@ export class TeacherCast {
       return;
     }
     this.view?.destroy();this.view=null;
-    const rows=participants(room),finished=room.phase==='DRAINING';
-    let title=finished?'진행 중인 대결을 마무리해요':matches.length?'중계할 경기를 골라 주세요':'다음 대결을 기다려요';
+    const rows=participants(room);
+    let title=finished?traffic:matches.length?'중계할 경기를 골라 주세요':'다음 대결을 기다려요';
     const answerCount=total(rows,'answered');
     let extra='<dl class="ct-metrics">'+metric('참가',rows.length+'명')+metric('누적 응답',answerCount+'회')+metric('대기',rank.queued+'명')+'</dl>';
     if(current){
-      title=current.status==='void'?'무효 경기 · 점수 변동 없음':who(room,current.winnerId)+' 승리';
+      title=current.status==='void'?voidText(current):who(room,current.winnerId)+' 승리';
       extra=(matches.length?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):'')+
         (current.status==='void'?'':'<details><summary>방금 경기 기록</summary>'+button('replay','원본 재생','',false,current.matchId)+highlightButtons(current.matchId,current.highlights)+'</details>');
     }

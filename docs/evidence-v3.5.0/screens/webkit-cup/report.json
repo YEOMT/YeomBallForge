@@ -1,0 +1,106 @@
+{
+  "browser": "webkit 18.4",
+  "scope": "local TLS /YeomBallForge/, same-origin WSS, teacher advances prep, seeded successful class roll",
+  "mode": "tournament",
+  "screens": [
+    {
+      "name": "compatible",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "qr-entry",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "lobby-pc",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "lobby-phone",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "lobby-tablet",
+      "dim": [
+        1024,
+        768,
+        1024
+      ]
+    },
+    {
+      "name": "quiz",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "reload-forge",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "battle",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "name": "awards",
+      "dim": [
+        1366,
+        768,
+        1366
+      ]
+    },
+    {
+      "name": "result",
+      "dim": [
+        390,
+        844,
+        390
+      ]
+    },
+    {
+      "name": "rematch",
+      "dim": [
+        360,
+        640,
+        360
+      ]
+    }
+  ],
+  "cuts": [],
+  "errors": [],
+  "timeline": {
+    "serverResults": 0,
+    "received360": 5,
+    "received390": 5,
+    "received1366": 10,
+    "visibleAcrossThree": 856
+  },
+  "qr": "PNG = copy link = subpath + code only",
+  "completed": true
+}

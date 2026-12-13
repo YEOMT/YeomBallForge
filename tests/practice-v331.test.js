@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {SIGNATURE_RULESET} from '../packages/content/signature-v3.js';
 import {signaturePreset,signatureRef} from '../packages/content/signature-build.js';
 import {forgeQuote} from '../packages/content/forge.js';

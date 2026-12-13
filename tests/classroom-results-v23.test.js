@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {rankChangeText} from '../public/classroom-flow.js';
 
 function fixture(){

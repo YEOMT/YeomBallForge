@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import WebSocket from 'ws';
 import { createGameServer } from '../apps/server/index.js';
 import { TestPeer } from '../tools/ws-client.js';
-import { Room } from '../apps/server/room.js';
+import { Room } from '../tools/connected-room.js';
 import {createCompetition} from '../packages/sim/index.js';
 
 // Tournament uses the shared preparation ledger; archived rumble decoding stays explicit.

@@ -2,14 +2,16 @@ import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
 import {publicLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
-import { lobby, quiz, forge, locked, waiting, phases, modes, esc, button, who } from "./session-screens.js";
+import { lobby, roster, quiz, forge, locked, waiting, phases, modes, esc, button, who } from "./session-screens.js";
 import { Broadcast } from "./session-battle.js";
 import { drawEmblem, unlockAudio } from "./arena.js";
 import { CLASSES } from "./packages/content/classes.js";
 import { PATHS, getBall } from "./packages/content/balls.js";
 import { tierOf } from "./packages/content/economy.js";
 import {RankingView} from './ranking-view.js';
-import {closeLab,openReplay,reserveLab} from './replay-lab.js';
+import {closeLab} from './replay-lab.js';
+import {receiveReplay} from './classroom-replay.js';
+import {attendance,bankFields,samePhase} from './classroom-live.js';
 import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from './classroom-flow.js';
 import {fillIcons} from './icons.js';
 import {teacherPrep,TeacherCast,teacherControls,affectedCount,nextAction} from './teacher-v331.js';
@@ -71,7 +73,7 @@ export async function startSession(args) {
   }
 }
 
-class SessionUI {
+export class SessionUI {
   constructor(args) {
     this.args = args;
     this.root = args.mount;
@@ -83,9 +85,16 @@ class SessionUI {
     this.feedback = "";
     this.connection = new GameConnection(args.wsUrl, {
       message: m => this.receive(m),
-      status: m => { this.networkMessage = m; this.render(); },
+      status: m => this.status(m),
+      admitted: args.admitted,
+      notice: m => this.notify(m),
       terminal: m => this.terminal(m)
     });
+    this.qrFailed=e=>{
+      if(!e.target.matches?.('img[data-qr]'))return;
+      e.target.hidden=true;
+      e.target.parentElement.querySelector('[data-qr-error]').hidden=false;
+    };
     this.click = e => { this.onClick(e).catch(err => this.notify(err.message)); };
     this.change = e => { this.onChange(e).catch(err => this.notify(err.message)); };
     this.input = e => {
@@ -95,11 +104,30 @@ class SessionUI {
     this.submit = e => { this.onSubmit(e).catch(err => this.notify(err.message)); };
   }
 
+  get locked(){
+    return !!(this.destroyed||this.ended||this.networkMessage||!this.connection.ready);
+  }
+
+  status(message){
+    this.networkMessage=message;
+    if(message){
+      this.ack?.cancel();
+      this.ranking?.ack.cancel();
+      this.ranking?.auto.clear();
+      if(this.attached)this.root.querySelector('dialog[open]:has(button[value="ok"])')?.close('cancel');
+    }
+    // A restored full state may already be present. Re-render after pending
+    // commands have been reconciled, even if no player or phase has changed.
+    this.render();
+  }
+
   attach() {
+    if(this.attached||this.destroyed)return;
     this.attached = true;
     this.root.classList.add("sf-session");
     this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
       '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
+    this.root.addEventListener("error",this.qrFailed,true);
     this.root.addEventListener("click",this.click);
     this.root.addEventListener("input",this.input);
     this.root.addEventListener("change",this.change);
@@ -111,8 +139,9 @@ class SessionUI {
   }
 
   receive(message) {
+    if(this.destroyed||this.ended)return;
     if (message.type === "battle") {
-      if (this.room?.phase==='RESULTS' || message.runId && this.room?.runId !== message.runId) return;
+      if (!this.room || this.room.phase==='RESULTS' || message.runId && this.room.runId !== message.runId) return;
       this.lastFrame = message.battle;
       if (this.room?.phase === "BATTLE") this.broadcast?.update(this.lastFrame);
       this.ranking?.updateFrame(this.lastFrame);
@@ -121,6 +150,7 @@ class SessionUI {
     }
     if (message.type !== "state") return;
     const old = this.room;
+    if(old&&message.room.runGeneration<old.runGeneration)return;
     if (old?.runId===message.room.runId && (old.phaseRevision>message.room.phaseRevision ||
         old.phase==='RESULTS' && message.room.phase!=='RESULTS')) return;
     this.previousPhase=old?.runId===message.room.runId?old?.phase:null;
@@ -128,7 +158,16 @@ class SessionUI {
     // The transport orders both packet types by stateSeq. A full state can
     // carry the only terminal arena, including when the last duel drains.
     this.lastFrame = this.room.battle ?? null;
+    const matchChanged=message.me.currentMatch!==this.me?.currentMatch;
     this.me = message.me;
+    if(this.attached&&old){
+      const dialog=this.root.querySelector('dialog');
+      if(!samePhase(old,this.room)&&dialog.querySelector('button[value="ok"]')&&dialog.open)dialog.close('cancel');
+      if(matchChanged&&dialog.open&&dialog.querySelector('[data-replay-pending],.sf-replay')){
+        this.connection.cancelReplay?.();
+        closeLab(dialog);
+      }
+    }
     if(old?.runId!==this.room.runId)window.forgeSeenProfiles=new Set();
     window.forgeSeenProfiles??=new Set();
     for(const b of this.me.inventory?.slots||[this.me])if(b?.classId)window.forgeSeenProfiles.add(b.classId);
@@ -136,8 +175,6 @@ class SessionUI {
     if(receipt&&!receipt.acknowledged&&receipt.resultId!==this.shownReceipt){this.shownReceipt=receipt.resultId;this.receiptReady=false;clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>{this.receiptReady=true;this.render();},forgeDisplayMs(receipt,this.options?.reduced));}
     this.teacher = this.me.role === "teacher";
     this.serverOffset = this.room.serverTime - Date.now();
-    if(old && old.phaseRevision!==this.room.phaseRevision && this.attached)
-      this.root.querySelector('dialog[open]')?.close();
     if (this.room.phase === "LOBBY") {
       // A repeated join broadcast must not replace a form while a teacher is typing.
       const formState = JSON.stringify([this.room.runId,this.room.settings,this.room.players,this.room.bank,this.me]);
@@ -150,11 +187,21 @@ class SessionUI {
       this.forgeFx = null;
       clearTimeout(this.fxTimer);
       clearTimeout(this.answerTimer);
-      this.settingsDraft = null;
-      const dialog=this.root.querySelector('dialog');
+      this.settingsDraft = this.bankError = this.lobbyKey = null;
+      this.connection.cancelReplay?.();
+      const dialog=this.attached&&this.root.querySelector('dialog');
       if(dialog){closeLab(dialog);if(dialog.open)dialog.close();}
       if (old.runId !== this.room.runId) {
         this.ranking?.destroy();this.ranking=null;
+        this.cast?.destroy();this.cast=null;
+        this.broadcast?.destroy();this.broadcast=null;
+        this.pendingCommand=null;
+        this.busy=false;
+        this.protect=this.editTrait=this.receiptReady=false;
+        this.shownReceipt=null;
+        clearTimeout(this.receiptTimer);
+        clearTimeout(this.cheerTimer);
+        clearTimeout(this.toastTimer);
         this.chosenElement = "fire";
         this.firstMatchNotice=false;
         this.cheerUntil = 0;
@@ -168,6 +215,9 @@ class SessionUI {
   render() {
     if (!this.attached || this.destroyed) return;
     const { room, me } = this;
+    this.root.querySelector('.sf-wrap').inert=!this.ended&&this.locked;
+    const replayStatus=this.root.querySelector('[data-replay-status]');
+    if(replayStatus)replayStatus.textContent=this.networkMessage;
     const banner = this.networkMessage || (room?.paused ? "잠시 멈췄어요 · 현재 화면은 그대로예요" : "");
     this.root.querySelector('[data-banner]').setAttribute('aria-live',this.networkMessage?'polite':'off');
     nodeWith(this.root,"[data-banner]",banner ? '<div class="sf-banner">' + esc(banner) + '</div>' : '');
@@ -204,7 +254,9 @@ class SessionUI {
       this.phaseAnnouncementKey=phaseKey;
       nodeWith(this.root,'[data-phase-announcement]',esc(modes[room.settings.mode]+' · '+(room.paused?'잠시 멈췄어요':me.waiting?'다음 판 대기':phaseLabel)));
     }
-    const role = this.teacher ? '접속 '+room.players.filter(p=>p.connected).length+'명' : me.waiting ? "관전자" : esc(me.name || this.identity?.name || "학생");
+    const {online,waiting:late}=attendance(room);
+    const role = this.teacher ? '접속 '+online.length+'명'+(late.length?' · 다음 판 대기 '+late.length+'명':'') :
+      me.waiting ? "관전자" : esc(who(room,me.id,me.name||this.identity?.name||'학생'));
     nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
       esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
     const news=this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
@@ -232,26 +284,49 @@ class SessionUI {
       this.broadcast?.destroy();
       this.broadcast = null;
       const screen = this.teacher&&prep ? teacherPrep : me.waiting && !["RESULTS","LOBBY"].includes(room.phase) ? waiting : screens[room.phase];
-      if (screen) {
-        const focused = body.contains(document.activeElement) ? document.activeElement : null;
-        const field = focused?.name;
-        const open=[...body.querySelectorAll('details')].map(el=>el.open);
-        const scroll=body.querySelector('.ct-roster ul')?.scrollTop||0;
-        if (nodeWith(this.root,"[data-body]", screen(this))) {
-          if (field && ["questionCount","quizSeconds","forgeSeconds","mode"].includes(field)) body.querySelector('[name="' + field + '"]')?.focus({preventScroll:true});
-          if(this.renderPhase===room.phase){
-            body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
-            if(scroll&&body.querySelector('.ct-roster ul'))body.querySelector('.ct-roster ul').scrollTop=scroll;
-          }
-          const canvas = body.querySelector("canvas[data-emblem]");
-          if (canvas) drawEmblem(canvas,{ballId:me.ballId,classId:me.classId || "basic", element:me.element || "neutral", level:me.level || 0});
-        }
-      }
+      if(screen)this.renderScreen(body,screen);
     }
+    // The first arrival (or last disconnect) changes the Start button but
+    // should not collapse an open management menu.
+    const menuOpen=room.phase==='LOBBY'&&this.renderPhase===room.phase&&this.root.querySelector('.sf-close-room')?.open;
+    if(nodeWith(this.root,"[data-ops]",this.teacher ? teacherControls(room,this.busy||this.locked) : '')&&menuOpen)
+      this.root.querySelector('.sf-close-room').open=true;
     this.renderPhase=room.phase;
-    nodeWith(this.root,"[data-ops]",this.teacher ? teacherControls(room,this.busy||!!this.networkMessage) : '');
     this.updateClock();
     this.ack?.refresh();fillIcons(this.root);
+  }
+
+  renderScreen(body,screen){
+    const {room,me}=this;
+    const same=this.renderPhase===room.phase;
+    const focused=body.contains(document.activeElement)?document.activeElement:null;
+    const scrolls=[...body.querySelectorAll('.ct-roster ul,.sf-roster')].map(el=>el.scrollTop);
+    const hostLobby=this.teacher&&room.phase==='LOBBY';
+    const key=hostLobby&&JSON.stringify([room.runId,room.settings,room.bank,room.bankIsDefault,this.bankError,this.busy]);
+    const people=hostLobby&&body.querySelector('.sf-people');
+    if(people&&key===this.lobbyKey){
+      // A number field may be mid-edit, including native composition/caret
+      // state that cannot be recovered via setSelectionRange. Keep it mounted.
+      if(this.rosterKey===this.formState)return;
+      this.rosterKey=this.formState;
+      people.outerHTML=roster(this,true);
+      body._html=null;
+      if(focused?.dataset.action==='remove'){
+        [...body.querySelectorAll('[data-action=remove]')].find(b=>b.dataset.value===focused.dataset.value)?.focus({preventScroll:true});
+      }
+    }else{
+      this.lobbyKey=key;
+      this.rosterKey=this.formState;
+      const open=[...body.querySelectorAll('details')].map(el=>el.open);
+      if(!nodeWith(this.root,'[data-body]',screen(this)))return;
+      const field=focused?.name;
+      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes'].includes(field))
+        body.querySelector('[name="'+field+'"]')?.focus({preventScroll:true});
+      if(same)body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
+      const canvas=body.querySelector('canvas[data-emblem]');
+      if(canvas)drawEmblem(canvas,{ballId:me.ballId,classId:me.classId||'basic',element:me.element||'neutral',level:me.level||0});
+    }
+    if(same)body.querySelectorAll('.ct-roster ul,.sf-roster').forEach((el,i)=>{if(scrolls[i])el.scrollTop=scrolls[i];});
   }
 
   updateClock() {
@@ -286,18 +361,30 @@ class SessionUI {
   }
 
   async cmd(type, fields, done) {
-    if (this.busy || this.ended) return;
-    this.busy = true;
+    if (this.busy||this.locked)return;
+    const command=this.pendingCommand={runId:this.room.runId};
+    this.busy=true;
+    if(type==='bank')this.bankError='';
     this.render();
-    const runId = this.room.runId;
-    try {
-      const data = await this.connection.request(type,fields);
-      if (!this.destroyed && this.room.runId === runId) done?.(data);
-    } catch (err) { this.notify(err.message); }
-    finally { this.busy = false; this.render(); }
+    try{
+      const data=await this.connection.request(type,fields);
+      if(!this.destroyed&&!this.ended&&this.pendingCommand===command&&this.room.runId===command.runId)done?.(data);
+    }catch(err){
+      if(this.destroyed||this.ended||this.pendingCommand!==command)return;
+      if(type==='bank'&&this.room.phase==='LOBBY')this.bankError=err.message;
+      this.notify(err.message);
+    }finally{
+      if(this.pendingCommand===command){
+        this.pendingCommand=null;
+        this.busy=false;
+        this.render();
+      }
+    }
   }
 
   modal(heading, html, yesLabel) {
+    const start=this.room;
+    if(this.destroyed||yesLabel&&this.locked)return Promise.resolve(false);
     const d = this.root.querySelector("dialog");
     const opener=document.activeElement,action=opener?.dataset?.action,value=opener?.dataset?.value;
     closeLab(d);
@@ -306,12 +393,13 @@ class SessionUI {
       (yesLabel ? '<button class="sf-button sf-primary" value="ok">' + esc(yesLabel) + '</button>' : '') + '</form></div>';
     d.returnValue = "";
     d.showModal();
-    return new Promise(resolve => d.addEventListener("close",() => {const target=opener?.isConnected?opener:[...this.root.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.value===value);target?.focus({preventScroll:true});resolve(d.returnValue === "ok");},{once:true}));
+    return new Promise(resolve => d.addEventListener("close",() => {const target=opener?.isConnected?opener:[...this.root.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.value===value);target?.focus({preventScroll:true});resolve(d.returnValue==="ok"&&!this.locked&&samePhase(start,this.room));},{once:true}));
   }
 
   async previewBank(offset = 0) {
+    const start=this.room;
     const b = await this.connection.request("bankPreview",{offset});
-    if (this.destroyed || this.room.phase !== "LOBBY") return;
+    if(this.locked||!samePhase(start,this.room)||this.room.phase!=="LOBBY")return;
     const body = '<p>' + esc(b.filename) + ' · 총 ' + b.count + '문항</p><ol class="sf-preview" start="' + (offset + 1) + '">' + b.preview.map(q =>
       '<li><b>' + esc(q.text) + '</b><small>정답 · ' + esc(q.correctText) + '</small><p>' + q.answers.map(esc).join(' / ') + '</p></li>').join('') +
       '</ol><div class="sf-actions">' + (offset > 0 ? button("bankPage","이전 문항","",false,offset - 20) : '') +
@@ -332,7 +420,7 @@ class SessionUI {
     if (["codex","demo","awakeningDemo","lobbyDemo","compare","chooseClass"].includes(action)) return;
     if (action === "prefs") { window.openForgeSettings?.(); return; }
     const m = this.me, r = this.room;
-    if (!r || this.ended) return;
+    if (!r || this.locked) return;
     if(action==='reviewHidden'){
       if(!this.teacher&&r.phase==='RESULTS'&&!m.waiting){
         const ids=reviewIds(m.acceptedHidden);
@@ -348,17 +436,7 @@ class SessionUI {
     }
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
     if(action==='rankWatch' && this.cast)return this.cmd('watch',{matchId:value});
-    if(['replay','highlight'].includes(action)){
-      const [matchId,highlightId]=action==='highlight'?JSON.parse(value):[value,null];
-      const dialog=this.root.querySelector('dialog'),request=reserveLab(dialog);
-      try{
-        const data=await this.connection.request('replay',{matchId});
-        if(request.current()&&!this.destroyed&&this.room.runId===r.runId&&this.room.phase===r.phase)
-          await openReplay(dialog,data.record||data,{...this.options,highlightId});
-      }catch(err){if(request.current()&&!this.destroyed)this.notify(err.message);}
-      finally{request.dispose();}
-      return;
-    }
+    if(['replay','highlight'].includes(action))return receiveReplay(this,action,value);
     switch (action) {
       case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
       case 'allCandidates': this.allCandidates=!this.allCandidates;this.render();break;
@@ -384,7 +462,8 @@ class SessionUI {
         if(!this.teacher||this.busy||r.paused)break;
         const label=action==='advance'?nextAction(r):'수업 종료';
         if(!label)break;
-        const copy='<p>남은 시간 '+formatClock(this.remaining())+' · 영향받는 학생 '+affectedCount(r)+'명</p>';
+        const copy='<p>남은 시간 '+formatClock(this.remaining())+' · 영향받는 학생 '+affectedCount(r)+'명</p>'+
+          (action==='endRanking'?'<p>새 대결을 막고 진행 중인 경기와 선택이 끝나면 시상으로 넘어갑니다.</p>':'');
         if(!await this.modal(label+'?',copy,label))break;
         // The class may already have advanced while the teacher checked the timer.
         if(this.room.phaseRevision!==r.phaseRevision||this.room.runId!==r.runId||this.room.phase!==r.phase||
@@ -474,20 +553,30 @@ class SessionUI {
   }
 
   async onChange(event) {
+    if(this.locked||this.busy)return;
     if(event.target.matches('[data-forge-protect]')&&!this.ranking){this.protect=event.target.checked;this.render();return;}
     if (event.target.dataset.file !== "bank") return;
     const file = event.target.files?.[0];
-    if (!file) return;
-    if (file.size > 100000) { this.notify("문제은행 파일은 100 KB 이하로 선택하세요."); return; }
-    let text;
-    try { text = new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()); }
-    catch { this.notify("파일을 UTF-8 TXT 형식으로 저장해 주세요."); return; }
-    await this.cmd("bank",{filename:file.name,text},() => this.notify("문제은행 검사 결과를 확인하세요."));
+    if(!file||!this.teacher||this.room.phase!=='LOBBY')return;
+    const start=this.room;
+    event.target.value='';
+    let fields;
+    try{fields=await bankFields(file);}
+    catch(err){
+      if(!this.locked&&samePhase(start,this.room)){
+        this.bankError=err.message+' 기존 문제은행은 유지됩니다.';
+        this.notify(this.bankError);
+      }
+      return;
+    }
+    if(!samePhase(start,this.room))return;
+    await this.cmd("bank",fields,()=>this.notify("문제은행을 교체했어요."));
   }
 
   async onSubmit(event) {
     if (event.target.dataset.form !== "settings") return;
     event.preventDefault();
+    if(this.locked||!this.teacher||this.room.phase!=='LOBBY')return;
     const cfg = Object.fromEntries(new FormData(event.target));
     for (const k of ["quizSeconds","forgeSeconds","questionCount","sessionMinutes"]) if(k in cfg)cfg[k] = Number(cfg[k]);
     await this.cmd("settings",cfg,() => { this.settingsDraft = null; this.notify("수업 설정을 저장했습니다."); });
@@ -495,8 +584,11 @@ class SessionUI {
 
   terminal(message) {
     this.ended = message;
+    this.ack?.cancel();
+    this.pendingCommand=null;
+    this.feedback="";
     this.networkMessage = "";
-    this.root.querySelector('dialog[open]')?.close();
+    if(this.attached)closeLab(this.root.querySelector('dialog'));
     this.render();
   }
 
@@ -504,6 +596,7 @@ class SessionUI {
     this.closeReview?.();this.closeReview=null;
     this.destroyed = true;
     this.cast?.destroy();
+    this.connection.cancelReplay?.();
     this.connection.end(forget);
     clearInterval(this.timer);
     for (const timer of [this.fxTimer,this.toastTimer,this.answerTimer,this.cheerTimer]) clearTimeout(timer);
@@ -512,7 +605,8 @@ class SessionUI {
     this.ack?.destroy();
     clearTimeout(this.receiptTimer);
     if (!this.attached) return;
-    this.root.querySelector("dialog[open]")?.close();
+    closeLab(this.root.querySelector("dialog"));
+    this.root.removeEventListener("error",this.qrFailed,true);
     this.root.removeEventListener("click",this.click);
     this.root.removeEventListener("input",this.input);
     this.root.removeEventListener("change",this.change);

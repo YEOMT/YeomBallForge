@@ -1,4 +1,10 @@
-# YeomBallForge v3.4.0 · BATTLE CLARITY
+# DS BALL FORGE v3.5.0 · CLASSROOM LIVE
+
+[공식 플레이 주소](https://yeomt.github.io/YeomBallForge/) · [수업 전 점검·배포와 복구](docs/deployment.md) · [3.5.0 검증과 남은 한계](docs/evidence-v3.5.0/README.md)
+
+교사는 ‘교사 방 만들기’에서 **수업 서버 연결됨**을 확인한 뒤 방을 만든다. 학생은 QR에서 이름만 입력하거나 6자리 코드로 참가한다. 연결이 끊기면 같은 탭에서 복귀한다. 내 공과 점수, 미확인 강화 결과를 확인한 뒤 조작이 열린다. 상대 대기가 취소된 학생만 다시 신청한다.
+
+공식 주소의 실제 서비스 버전은 [공개 설정](https://yeomt.github.io/YeomBallForge/config.js)에서 확인한다. Pages는 기존 `BALLFORGE_WS_URL`의 WSS 서버를 사용한다. 이 브랜치의 병합과 운영 서버 교체는 별도 승인이 필요하다.
 
 영어 문제를 풀어 두 공을 Lv.1에서 Lv.20까지 키우는 1대1 자동 전투 게임입니다. 교사 1명과 학생 최대 30명이 참여합니다. 새 수업과 연습은 12개의 일반 직업과 5개의 히든 직업을 사용합니다. Lv.2에서 직업을 정하고 일곱 번의 증강과 한 번의 영역 선택으로 전투 방식을 만듭니다.
 
@@ -9,6 +15,8 @@ Lv.9에서는 앞선 선택과 이어지는 콤보가 열리고 Lv.15에서 빌�
 진화명은 현재 레벨에 따라 Lv.5·10·16·20에서 달라집니다. 강화창의 빌드에서 체력과 기본 충돌 공격, 현재 활성화된 기술을 확인할 수 있습니다. 토너먼트에서는 학생이 자신의 대진을 먼저 보고, 교사는 경기별로 중계를 바꿀 수 있습니다.
 
 전장은 240×240입니다. 기술 이름은 시전자 옆에, 피해량은 맞은 공 옆에 표시합니다. 결과의 ‘기술 기여도 · 마지막 4초’에서 상위 기술의 시전 수, 실제 타수, 합계와 전투 종료 직전의 피해 및 방어를 확인할 수 있습니다.
+
+**[v3.5.0 연결과 교실 시험](docs/evidence-v3.5.0/connection.md)** · [Lv.20 초월 C 두 기술의 검증](docs/evidence-v3.5.0/balance.md) · [v3.4.1 검토](docs/evidence-v3.4.1/README.md)
 
 **[v3.4 변경 사항과 검증 결과](docs/evidence-v3.4/README.md)** · [전투 비교표](docs/evidence-v3.4/balance.md) · [규칙표](spec/rules.json)
 
@@ -82,20 +90,15 @@ HP·핵심 자원·진화·영역 게이지와 남은 시간을 구분해 표시
 
 ## 토너먼트
 
-동일한 60초 문제와 60초 두 슬롯 강화를 마치면 결제를 닫습니다. 남은 필수 선택이나 히든 제안이 있을 때만 전원 공통으로 5초간 선택을 마칩니다. 직접 지정한 유효한 출전 공을 우선하고, 자동 선택에서는 각 슬롯의 현재 완성본과 같은 공의 직전 완성본을 비교합니다. 출전 사본과 학생 보관함은 분리됩니다. 자유시간을 끼워 넣지 않으며 정상 경기는 한 명만 진출합니다. 럼블·복합은 신규 수업·연습에서 잠정 비활성화하고 과거 기록 재생은 보존합니다.
+동일한 60초 문제와 60초 두 슬롯 강화를 마치면 결제를 닫습니다. 남은 필수 선택이나 히든 제안이 있을 때만 전원 공통으로 5초간 선택을 마칩니다. 5초 동안 대진을 발표한 뒤 최대 4경기씩 진행합니다. 직접 지정한 유효한 출전 공을 우선하고, 자동 선택에서는 각 슬롯의 현재 완성본과 같은 공의 직전 완성본을 비교합니다. 출전 사본과 학생 보관함은 분리됩니다. 자유시간을 끼워 넣지 않으며 정상 경기는 한 명만 진출합니다. 럼블·복합은 신규 수업·연습에서 잠정 비활성화하고 과거 기록 재생은 보존합니다.
 
 ## 검증
 
 ```sh
 npm test
 npm run build
-node tools/signature-v3-content-audit.mjs
-node tools/signature-v3-determinism.mjs
-node tools/signature-v3-combat-matrix.mjs
-node tools/economy-v24.mjs
-python tools/enhancement_balance_dp.py
-node tools/validation-matrix-v25.mjs
-node tools/soak-v25.mjs
+node tools/live-wire-v35.mjs
+node tools/live-wire-v35.mjs --deadline
 ```
 
-브라우저 검사는 설치된 Playwright를 지정합니다. 전투 분석과 성능 검사는 동시에 실행하지 않습니다. 30인 지속 검사는 실제 120초 준비와 15분 자유시간, 경기 마감·새 run까지 기다립니다. 재현 방법·실제 실행 결과·NOT RUN 범위는 [v2.5 검증 보고서](docs/v2.5-validation.md), 라이선스는 [자산 고지](THIRD_PARTY_NOTICES.md)를 참고하세요. 이전 버전 문서와 도구는 해당 버전의 기록으로 보존하며 Python 경제 계산도 이전 v2.1 기준선 전용입니다.
+[검증 보고서](docs/evidence-v3.5.0/README.md)에서 브라우저, 두 모드의 소켓 시험과 밸런스 대조 방법을 확인합니다. 실제 시간의 대규모 시험은 분리된 로컬 환경에서 실행합니다. 이전 도구는 해당 버전의 기록으로 보존합니다. [자산 고지](THIRD_PARTY_NOTICES.md)

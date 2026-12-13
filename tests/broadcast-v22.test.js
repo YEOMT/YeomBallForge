@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FeaturedMatches} from '../apps/server/broadcast.js';
 import {buildHighlights} from '../packages/sim/highlights.js';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {finalizeBuild} from '../packages/content/forge.js';
 const ball=(id,hp=100)=>({id,name:id,level:15,classId:'mace',hp,maxHp:100,alive:true});
 const arena=(id,n=1)=>({id,tick:60,balls:[ball(id+'a',n*10),ball(id+'b',n*10)],done:false});

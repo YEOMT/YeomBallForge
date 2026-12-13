@@ -234,7 +234,7 @@ export function runFinisher(ctx,pick,s,events){
       }
       if(!A&&!B){
         if(!n)for(let i=0;i<3;i++)converge('fuse-shadow',around(i,3),C,6,'wisp',19);
-        if(n===3)shot('giant',C,e,64,'wisp',{delay:6,homing:.16,r:39,knockback:230});
+        if(n===3)shot('giant',C,e,68,'wisp',{delay:6,homing:.16,r:39,knockback:230});
       }
       break;
     case 'crystal':
@@ -298,7 +298,7 @@ export function runFinisher(ctx,pick,s,events){
         if(n<3)line('eclipse',edge(n*2),edge(n*2+1),28,26,{life:26});
         if(n===4)line('corona',point(0,e.y),point(w,e.y),18,19);
       }else if(n%2===0){
-        lance('phoenix-flight',b,e,25,27,{life:16,knockback:153});dash(b,e);
+        lance('phoenix-flight',b,e,25,25,{life:16,knockback:153});dash(b,e);
       }
       break;
   }

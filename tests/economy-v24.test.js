@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {ECONOMY_VERSION,ENHANCEMENT_RULES,publicLevel,internalLevelFromPublic,PATH_UNLOCK_LEVEL,DOMAIN_UNLOCK_LEVEL} from '../packages/content/economy.js';
 import {initialBuild,finalizeBuild,enhance,forgeQuote,validateForgeQuote,buyShield,toggleShield} from '../packages/content/forge.js';
 import {createInventory,fundInventory,createBall,mutateBall,selectBall,selectBattleBall,resetInventoryBall,deleteBall} from '../packages/content/inventory.js';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {analyzer,monteCarlo} from '../tools/economy-v24.mjs';
 const ready=level=>{const b={...initialBuild(),level,best:level,pendingChoice:level>=2,tickets:1000,awakeningRolled:true};finalizeBuild(b);return b;};
 const fixture=()=>{const room=new Room('240024',0),p=room.add('학생');room.startQuiz(0);room.advance(0);room.advance(0);let seq=0;return {room,p,op:(type,fields={},at=0)=>room.dispatch(p,{runId:room.runId,commandId:'v24-'+(++seq),type,...fields},at)};};

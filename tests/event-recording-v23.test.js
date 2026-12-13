@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Room} from '../apps/server/room.js';
+import {Room} from '../tools/connected-room.js';
 import {stepArena,arenaSnapshot,AUTHORITATIVE_EVENTS_PER_TICK} from '../packages/sim/arena.js';
 
 function match(){const room=new Room('230999',0),people=[room.add('기록1'),room.add('기록2')];room.startQuiz(0);room.advance(0);room.advance(0);for(const [i,p]of people.entries())room.dispatch(p,{type:'queue',slotId:0,instanceId:p.inventory.slots[0].instanceId,buildRevision:p.inventory.slots[0].revision,runId:room.runId,commandId:'queue'+i},0);return {room,people,m:[...room.ranking.active.values()][0]};}

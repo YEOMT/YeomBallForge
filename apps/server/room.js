@@ -89,6 +89,7 @@ export class Room {
   startQuiz(now) {
     ensure(this.phase === 'LOBBY', '로비에서 시작할 수 있습니다.');
     ensure(this.students.size, '참가 학생이 한 명 이상 필요합니다.');
+    ensure(this.active().some(p=>p.socket?.readyState===1), '접속 중인 학생이 한 명 이상 필요합니다.');
     ensure(modes.has(this.settings.mode),'랭킹 도전 또는 토너먼트를 선택하세요.');
     ensure(this.bank.count>0,'문제은행에 유효한 문항이 필요합니다.');
     const pack=validatePack(this.settings.packId,BALL_CATALOG);
@@ -208,10 +209,18 @@ export class Room {
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);
+  }
+  // Read only. Do not tick, dispatch or create a new entry in the journal.
+  commandStatus(p, {runId,targetId,targetType}) {
+    ensure(!this.closed && this.runId===runId, '이전 경기의 요청입니다.');
+    const saved=p.seen.get(targetId);
+    if(!saved)return {applied:false};
+    ensure(saved.type===targetType,'명령 종류가 다릅니다.');
+    return {applied:true,result:structuredClone(saved.result)};
   }
   dispatch(p, msg, now) {
     ensure(!this.closed, '방이 종료되었습니다.');
@@ -231,7 +240,7 @@ export class Room {
     const advanced=this.tick(now);
     ensure(!(advanced&&['advance','pause'].includes(msg.type)),'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     if(msg.phase!==undefined)ensure(msg.phase===this.phase,'단계가 변경되었습니다.');
-    if(['advance','pause','resumeGame','endSession'].includes(msg.type)&&msg.phaseRevision!==undefined)
+    if(TEACHER_COMMANDS.has(msg.type)&&msg.phaseRevision!==undefined)
       ensure(msg.phaseRevision===this.phaseRevision,'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     // Replays must keep their original response even across phase changes.
     ensure(p.seen.size < (this.ranking?RANKING_RULES.maxCommands:2048) || ['close', 'rematch', 'lock'].includes(msg.type), '이번 판의 명령 수 제한에 도달했습니다.');
@@ -313,7 +322,8 @@ export class Room {
       case 'bank': {
         ensure(this.phase === 'LOBBY', '로비에서만 업로드할 수 있습니다.');
         const next=msg.reset===true?defaultBank():parseBank(msg.text, msg.filename);
-        ensure(next.count>0&&!next.errors.length,'빈 파일 또는 문제은행 형식 오류를 고친 뒤 다시 업로드하세요. 기존 문제은행은 유지됩니다.');
+        ensure(next.count>0&&!next.errors.length,'빈 파일 또는 문제은행 형식 오류 · '+
+          next.errors.slice(0,4).map(e=>e.line+'줄 '+e.message).join(' · ')+' 기존 문제은행은 유지됩니다.');
         this.bank=next;this.settings={...this.settings,questionCount:next.count};
         break;
       }

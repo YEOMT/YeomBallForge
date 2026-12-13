@@ -104,8 +104,9 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
 
 // State packets, unlike the high-frequency live stream, are not dropped when
 // the transport is moderately backed up. Deliver a result once per viewer.
-function sendState(room,p,now) {
+function sendState(room,p,now,ackCommandId) {
   const snapshot=room.state(p,now);
+  if(ackCommandId)snapshot.ackCommandId=ackCommandId;
   if(!output(p.socket,snapshot))return false;
   room.ranking?.pendingEndings.delete(p.id);
   return !!snapshot.room.battle?.arenas?.length;
@@ -129,6 +130,8 @@ export function createGameServer(options = {}) {
   ensure(!prod || allowed.size > 0, '운영용 ALLOWED_ORIGINS를 설정하세요.');
   for (const origin of allowed) ensure(new URL(origin).origin === origin && (!prod || origin.startsWith('https://')), 'ALLOWED_ORIGINS에 정확한 웹 주소를 입력하세요.');
   const passHash = hash(password);
+  const source = options.buildSha ?? process.env.BALLFORGE_BUILD_SHA;
+  const release = { ...SIGNATURE_HANDSHAKE, buildSha: /^[a-f0-9]{40}$/i.test(source) ? source : null };
   const rooms = new Map(), dirty = new Set(), authLimits = new Map(), connectLimits = new Map(), qrLimits = new Map();
   function originOK(req) {
     const origin = req.headers.origin;
@@ -148,7 +151,7 @@ export function createGameServer(options = {}) {
       res.setHeader('Referrer-Policy', 'no-referrer');
       if (pathname === '/health' || pathname === '/healthz') {
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-        return res.end(JSON.stringify({ ok: true, protocol: PROTOCOL_VERSION }));
+        return res.end(JSON.stringify({ ok: true, protocol: PROTOCOL_VERSION, ...release }));
       }
       if (pathname === '/api/qr') {
         if (!take(qrLimits, req.socket.remoteAddress, clock(), 120, 60_000)) return fail(429);
@@ -211,6 +214,9 @@ export function createGameServer(options = {}) {
     const idle = setTimeout(() => { if (!user) ws.close(1008, 'authentication timeout'); }, 90_000).unref();
     function attach(r, p) {
       const old = p.socket;
+      // Replacement can beat the old close callback. Never requeue a disconnected
+      // pupil, and never cancel a duel that has already been allocated.
+      if (p.queue) r.ranking.cancel(p, true);
       room = r; user = p; p.epoch++; p.socket = ws; room.emptySince = null;
       clearTimeout(idle);
       if (old && old !== ws) old.close(4001, 'session replaced');
@@ -227,6 +233,14 @@ export function createGameServer(options = {}) {
         ensure(!binary, 'JSON 문자 메시지만 사용할 수 있습니다.');
         msg = JSON.parse(raw.toString());
         checkEnvelope(msg);
+        if (msg.type === 'probe') {
+          if (checkCompatibility(msg, {}) !== SIGNATURE_HANDSHAKE.rulesetId) throw versionMismatch();
+          return output(ws, { type:'ack', commandId:msg.commandId, ok:true, data:release });
+        }
+        if (msg.type === 'commandStatus') {
+          ensure(user && user.socket === ws && msg.connectionEpoch === user.epoch, '현재 연결에서 확인하세요.');
+          return output(ws, { type:'ack', commandId:msg.commandId, ok:true, data:room.commandStatus(user,msg) });
+        }
         let data;
         const progressOnly=user?.role==='student'&&room.phase==='ACTIVE'&&
           room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId&&PRIVATE_PROGRESS.has(msg.type);
@@ -246,12 +260,12 @@ export function createGameServer(options = {}) {
           } else {
             ensure(msg.type === 'join' || msg.type === 'resume', '먼저 방에 참가하세요.');
             const r = rooms.get(msg.code);
-            ensure(r && !r.closed, '방을 찾을 수 없습니다. 코드가 다르거나 서버 재시작·만료로 종료되었습니다.');
+            if (!r || r.closed) throw Object.assign(new Error('방을 찾을 수 없습니다. 코드가 다르거나 서버 재시작·만료로 종료되었습니다.'),{code:'SESSION_EXPIRED'});
             if (r.rulesetId!==rulesetId)throw versionMismatch();
             if (msg.type === 'join') data = attach(r, r.add(msg.name));
             else {
               const p = typeof msg.token === 'string' && r.members().find(p => p.token === msg.token);
-              ensure(p, '재접속 정보가 만료되었습니다. 방 코드를 다시 입력하세요.');
+              if (!p) throw Object.assign(new Error('재접속 정보가 만료되었습니다. 방 코드를 다시 입력하세요.'),{code:'SESSION_EXPIRED'});
               data = attach(r, p);
             }
           }
@@ -275,7 +289,7 @@ export function createGameServer(options = {}) {
           output(ws, room.battlePacket(user), true);
           return;
         }
-        sendState(room,user,now);
+        sendState(room,user,now,msg.commandId);
         if (['BATTLE','ACTIVE','DRAINING'].includes(room.phase) && msg.type === 'resume') output(ws, room.battlePacket(user), true);
         // Always acknowledge and send the actor's authoritative state above.
         // Avoid queuing another 30 full snapshots for every private answer.
@@ -285,14 +299,14 @@ export function createGameServer(options = {}) {
           previousRanking!==room.ranking?.version)dirty.add(room);
       } catch (err) {
         output(ws, { type: 'ack', commandId: typeof msg?.commandId === 'string' ? msg.commandId.slice(0, 96) : null, ok: false,
-          error: err instanceof SyntaxError ? '올바른 JSON 요청이 아닙니다.' : err.message, ...(err.code==='VERSION_MISMATCH'?{code:err.code,recovery:'refresh'}:{}) });
+          error: err instanceof SyntaxError ? '올바른 JSON 요청이 아닙니다.' : err.message, ...(err.code==='SESSION_EXPIRED'?{code:err.code}:{}), ...(err.code==='VERSION_MISMATCH'?{code:err.code,recovery:'refresh'}:{}) });
       }
     });
     ws.on('close', () => {
       clearTimeout(idle);
       if (user?.socket !== ws) return;
       user.socket = null;
-      if(room.ranking&&user.queue)room.ranking.cancel(user);
+      if(room.ranking&&user.queue)room.ranking.cancel(user,true);
       if (!room.closed) {
         dirty.add(room);
         if (!room.members().some(p => p.socket)) room.emptySince = clock();
