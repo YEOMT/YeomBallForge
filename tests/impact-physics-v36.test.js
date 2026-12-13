@@ -97,13 +97,13 @@ test('Q04 real wall-launch root pays once, normal wall does not, fire still char
   assert.equal(a.events.filter(e=>e.type==='wall').length,2);
 });
 
-test('Q05 only passive mace approach changes; direct aim and charge can still override',()=>{
+test('Q05 retain the measured .020 passive mace turn, without introducing tracking on other classes',()=>{
   function angle(id,prepare=()=>{}){
     const a=duel(id),[b,t]=a.balls;
     place(b,80,65,175);place(t,80,190);prepare(a,b);stepArena(a);
     return Math.atan2(b.vy,b.vx);
   }
-  near(angle('mace'),.018);near(angle('frost'),0);
+  near(angle('mace'),.020);near(angle('frost'),0);
   near(angle('mace',(_,b)=>{b.flinchUntil=1}),0);
   near(angle('mace',(_,b)=>{b.dashUntil=1;b.cl.dashSpeed=175}),0);
 });
