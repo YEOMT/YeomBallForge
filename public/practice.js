@@ -32,7 +32,7 @@ function recordStart(arena,seed,builds) {
 function recordTick(record,arena){
   for(const e of arena.tickEvents)record.events.push(structuredClone(e));
   if(arena.tick%3===0||arena.done){
-    const frame=arenaSnapshot(arena);
+    const frame=arenaSnapshot(arena,{sinceTick:record.frames.at(-1)?.tick});
     frame.events=[];
     record.frames.push(frame);
   }

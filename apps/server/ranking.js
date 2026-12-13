@@ -341,7 +341,7 @@ export class RankingSession {
     if(!this.room.teacher.focus)this.room.teacher.focus=id;
   }
   recordFrame(m) {
-    const frame=arenaSnapshot(m.arena);frame.events=[];
+    const frame=arenaSnapshot(m.arena,{sinceTick:m.frames.at(-1)?.tick});frame.events=[];
     if(m.frames.at(-1)?.tick===frame.tick)return;
     let packed;try{packed=packFrame(frame);}catch{m.recordLimited=true;m.recordFailure='원본 프레임 형식 또는 크기 상한 초과';return;}
     const bytes=packed.byteLength,stored=Buffer.byteLength(JSON.stringify(packed))+1,maxFrame=Math.max(m.maxDecodedFrameBytes,bytes);
@@ -454,7 +454,8 @@ export class RankingSession {
     // The replay remains unchanged (its compressed frames intentionally carry
     // no events). Only this short-lived presentation copy gets the live tail.
     const frame=!voided && finalFrame?.done && finalFrame.outcome?.winnerId===winnerId
-      ? {...finalFrame,events:m.events.filter(e=>e.tick>=finalFrame.tick-12).slice(-96)} : null;
+      ? {...finalFrame,...(m.arena.impact ? {contacts:m.arena.impact.contacts.filter(c=>c.tick>finalFrame.tick-12)} : {}),
+        events:m.events.filter(e=>e.tick>=finalFrame.tick-12).slice(-96)} : null;
     const viewers=this.room.teacher.focus===m.id?[...players,this.room.teacher]:players;
     for(const p of viewers)this.pendingEndings.set(p.id,{id:m.id,epoch:p.epoch,frame});
   }
