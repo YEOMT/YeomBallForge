@@ -1,0 +1,226 @@
+/* Classroom operations share the same sticky row in every phase. The roster
+   can grow or be expanded without pushing the primary action off screen. */
+.sf-session .is-teacher{
+  --ct-wrap:min(1500px,94vw);--ct-h:clamp(14px,1.3vw,22px);
+  font-variant-numeric:tabular-nums;
+}
+.sf-session .is-teacher .sf-top,.sf-session .is-teacher .sf-wrap{width:var(--ct-wrap)}
+.sf-session .is-teacher .sf-top{min-height:52px}
+.sf-session .is-teacher .sf-wrap{padding-block:clamp(12px,2vh,22px) 42px}
+.sf-session .ct-toolbar{
+  position:sticky;top:0;z-index:12;background:#141b1b;border-block:1px solid #354142;
+  display:flex;gap:2vw;justify-content:space-between;align-items:center;
+  padding:8px calc((100% - var(--ct-wrap))/2);box-shadow:0 8px 20px #04061138
+}
+.ct-toolbar .sf-status{flex:1;border:0;background:none}
+.sf-session .ct-toolbar .sf-status-inner{width:100%;padding:0;align-items:center}
+.ct-toolbar .sf-context b{font-size:1.12rem}
+.ct-toolbar .sf-phase{font-size:1rem}
+.ct-toolbar .sf-phase time{font-size:1.35rem;min-width:4em;text-align:center}
+.ct-toolbar .sf-phase time:empty,.ct-toolbar:has(.sf-status:empty){display:none}
+.sf-session .ct-toolbar .sf-operations{position:static;margin:0;padding:0;border:0;gap:8px;flex-wrap:nowrap}
+.sf-session .ct-toolbar .sf-button,.is-teacher .sf-button,.ct-results .sf-button,.sf-cheer .sf-button{
+  min-height:44px;min-width:44px
+}
+.ct-toolbar .sf-primary{font-weight:800;font-size:1.02rem;padding-inline:22px}
+.ct-toolbar .sf-close-room{position:relative}
+.ct-toolbar .sf-close-room>summary{padding:11px 8px;min-height:44px}
+.ct-toolbar .sf-close-room>button{position:absolute;background:#261e20;right:0;top:100%;white-space:nowrap;z-index:2}
+.is-teacher .sf-host-lobby .sf-roster{max-height:clamp(265px,calc(100dvh - 245px),714px)}
+.is-teacher .sf-host-lobby .sf-invite img{width:clamp(160px,16vw,228px);height:auto}
+.is-teacher .sf-host-lobby .sf-code{font-size:clamp(44px,4.4vw,76px)}
+.is-teacher .sf-host-lobby .sf-lobby-setup summary{min-height:44px}
+
+/* Large clock and totals for classroom projection */
+.sf-session .ct-prep{
+  --ct-accent:#8bcfff;--ct-tint:#183548;
+  background:radial-gradient(ellipse at 50% 38%,var(--ct-tint),transparent 76%),#131d24;
+  padding:clamp(18px,2.5vh,38px) 4%;text-align:center;border-color:var(--ct-tint)
+}
+.sf-session .ct-prep[data-kind=forge]{--ct-accent:#ffc067;--ct-tint:#412e1e;background-color:#201b17}
+.sf-session .ct-prep header{
+  display:flex;justify-content:space-between;align-items:center;color:var(--ct-accent);
+  font-size:clamp(16px,1.38vw,24px);font-weight:700
+}
+.ct-prep header strong{font-size:1.16em}
+.ct-prep h2{font-size:clamp(22px,3.6vh,42px);line-height:1.2}
+.ct-prep time{
+  display:block;font:900 clamp(70px,17vh,192px)/1.06 Consolas,monospace;
+  letter-spacing:-.048em;color:var(--ct-accent)
+}
+.sf-session .ct-prep p{font-weight:700;color:var(--sf-ink);font-size:clamp(16px,2.8vh,27px)}
+.ct-prep progress{
+  width:min(650px,88%);accent-color:var(--ct-accent);height:13px;
+  margin:10px auto 0;display:block
+}
+.ct-metrics{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:clamp(18px,3.6vh,40px) auto 0;gap:12px;text-align:center;max-width:1140px
+}
+.ct-metrics>div{background:#060d145c;border:1px solid #f0f7ff19;border-radius:12px;padding:clamp(12px,2.4vh,24px) 8px}
+.ct-metrics dt{color:#cbced3;font-size:clamp(15px,1.25vw,21px);font-weight:600}
+.ct-metrics dd{font-size:clamp(22px,3.8vh,44px);font-weight:820;margin:5px 0 0}
+.sf-session .ct-roster{padding:3px 18px}
+.sf-session :is(.ct-roster,.ct-study,.ct-finals,.ct-records,.ct-review,.ct-progress) summary{padding-block:12px;min-height:44px}
+.ct-roster ul{margin:0;list-style:none;max-height:min(50dvh,450px);overflow:auto;padding:0}
+.ct-roster li{border-top:1px solid var(--sf-line);padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ct-roster li span{color:#c6d0ce;text-align:right}
+
+/* Ranking. Keep the first and third columns independently scrollable. */
+.ct-live{
+  display:grid;grid-template-columns:minmax(216px,19fr) minmax(0,63fr) minmax(210px,18fr);
+  gap:12px;align-items:start;--live-height:clamp(440px,calc(100dvh - 160px),862px)
+}
+.sf-session .ct-live aside{padding:var(--ct-h);max-height:var(--live-height);overflow:auto}
+.sf-session .ct-live h3{font-size:clamp(18px,1.3vw,22px)}
+.ct-schedule [data-traffic]{margin:6px 0 12px}
+.ct-schedule [data-live-selector],.ct-schedule .sf-featured>div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ct-schedule .sf-featured{margin-top:18px}
+.ct-schedule .sf-button{width:100%;padding:8px;overflow-wrap:anywhere}
+.ct-window{min-width:0}
+.sf-session .ct-live .rank-canvas{
+  display:block;width:100%;height:min(var(--live-height),52vw);background:#080f1a;
+  border:1px solid var(--sf-line);border-radius:14px
+}
+.sf-session .ct-progress{
+  display:grid;align-content:center;justify-items:center;text-align:center;gap:16px;
+  min-height:min(var(--live-height),490px);background:radial-gradient(ellipse at top,#233129,transparent 78%),#141e1d
+}
+.sf-session .ct-progress>p,.sf-session .ct-podium>p{color:var(--sf-lime);font-weight:800;font-size:1.15rem}
+.ct-progress h2{font-size:clamp(23px,2.2vw,38px)}
+.ct-progress .ct-metrics{width:100%;gap:8px}
+.ct-progress .ct-metrics dd{font-size:clamp(21px,2vw,34px)}
+.ct-leaders .rank-board{padding:0;margin:12px 0 0;list-style:none}
+.ct-leaders .rank-board li,.ct-list li{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;
+  align-items:center;border-top:1px solid #ffffff14;padding-block:clamp(7px,1.05vh,14px)
+}
+.ct-leaders li>strong{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.ct-leaders li:first-child,.ct-list li:first-child{color:var(--sf-lime)}
+.ct-leaders li>span{min-width:1.15em;text-align:center}
+.ct-leaders .rank-badge{width:28px;height:28px;flex-shrink:0}
+
+/* The waiting student gets a compact HP feed, never another arena. */
+.ct-cast-hp{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,480px);margin:14px auto 0}
+.ct-cast-hp h3{grid-column:1/-1}
+.ct-cast-hp section{display:grid;gap:7px}
+.ct-cast-hp progress{width:100%;height:12px;accent-color:#b8ec6a}
+.ct-cast-hp section:last-child progress{accent-color:#78cafa}
+.ct-cast-hp strong{font-size:.86rem}
+.sf-session .sf-cheer [data-cheers]{display:flex;gap:6px;flex-wrap:wrap}
+[data-cheer-id]{display:inline-block;background:#2b3928;color:#e5ffcf;padding:5px 10px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){
+  [data-cheer-id]{animation:ct-cheer .32s ease-out}
+  @keyframes ct-cheer{from{opacity:.2;transform:translateY(5px) scale(.93)}}
+}
+
+/* Frozen classroom standings replace all live controls and battle canvases. */
+.sf-shell[data-phase=RESULTS] .sf-wrap{padding-block:16px 30px}
+.ct-results{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:14px;align-items:start}
+.ct-results>div{display:grid;gap:12px;min-width:0}
+.ct-results>div:only-child{grid-column:1/-1;width:min(900px,100%);justify-self:center}
+.sf-session .ct-results .sf-panel{padding:clamp(16px,1.65vw,28px)}
+.ct-results .ct-podium{
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 0,#32462b,transparent 85%),#18221e;
+  border-color:#486137
+}
+.ct-results .sf-champion{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.ct-results .ct-podium h2{font-size:clamp(26px,2.4vw,47px);margin:10px 0}
+.ct-results .sf-champion p{font-size:clamp(20px,1.72vw,28px);margin:0;color:#dcff95;font-weight:800}
+.ct-results .sf-champion .ball-portrait-hero{width:80px;height:80px}
+.ct-runners{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ct-runners>div{display:grid;gap:2px;padding:9px 14px;min-width:26%;border-radius:10px;background:#0003}
+.ct-runners span,.ct-runners small{color:#c0cbc2}
+.ct-runners strong{font-size:clamp(16px,1.37vw,26px);overflow-wrap:anywhere}
+.ct-study .ct-metrics{margin-top:14px}
+.ct-study .ct-metrics dd{font-size:clamp(22px,1.8vw,34px)}
+.ct-study .sf-learning{margin-top:5px}
+.ct-list{list-style:none;margin:12px 0 0;padding:0;font-size:clamp(15px,1.16vw,18px)}
+.ct-list li{gap:20px;padding:clamp(8px,1.25vh,15px) 4px}
+.ct-list .ct-me{background:#ffffff0c}
+.ct-results .ct-records{padding-block:4px}
+.ct-records article{padding:15px 0;border-top:1px solid var(--sf-line)}
+.ct-personal{border-top:3px solid var(--sf-lime)}
+.ct-results .ct-personal h2{font-size:clamp(18px,1.7vw,24px)}
+.ct-personal>strong{display:inline-block;font-weight:900;font-size:clamp(38px,4vw,66px);color:var(--sf-lime);margin-right:16px}
+.ct-personal>b{font-size:1.3rem}
+.ct-personal dl{margin:8px 0}
+.ct-personal dl div,.ct-review li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--sf-line)}
+.ct-personal dd{margin:0;text-align:right;font-weight:700}
+.ct-review ol{list-style:none;padding:0;margin:0}
+.ct-review li{overflow-wrap:anywhere}
+
+@media(max-width:1000px){
+  .sf-session .ct-toolbar{flex-wrap:wrap;gap:6px}
+  .ct-toolbar .sf-context span+span{display:none}
+  .ct-live{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ct-window{grid-column:1/-1;grid-row:1}
+}
+@media(max-width:760px){
+  .ct-results{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ct-results .ct-metrics{gap:6px}
+  .ct-results .ct-metrics>div{padding:10px 4px}
+  .ct-results .sf-champion{gap:8px}
+  .ct-results .sf-champion .ball-portrait-hero{width:54px;height:54px}
+  .ct-runners>div{min-width:28%;max-width:100%;padding:8px}
+  .is-teacher .sf-host-lobby .sf-invite img{width:clamp(92px,26vw,160px)}
+  .is-teacher .sf-host-lobby .sf-code{font-size:clamp(25px,7.7vw,48px)}
+  .ct-toolbar .sf-status{flex-basis:100%}
+  .sf-session .ct-toolbar .sf-operations{width:100%;justify-content:flex-end;gap:5px}
+  .ct-toolbar .sf-close-room{font-size:12px}
+  .ct-toolbar .sf-button,.sf-session .ct-toolbar .sf-primary{font-size:.85rem;padding:6px 10px}
+  .ct-toolbar .sf-phase,.ct-toolbar .sf-context,.ct-toolbar .sf-context b{font-size:14px}
+  .ct-toolbar .sf-phase time{font-size:16px}
+  .ct-schedule .sf-button{font-size:.84rem}
+  .ct-leaders .rank-board li{font-size:13px;gap:4px}
+  .ct-leaders .rank-badge{display:none}
+}
+
+/* Leave the cheer strip in view without obscuring the ropes, names or HP.
+   Only a selected classroom duel uses this layout. */
+.sf-session .sf-shell[data-phase=BATTLE] .sf-cheer{
+  margin:0;gap:6px;padding:8px 12px;align-items:center
+}
+.sf-session .sf-shell[data-phase=BATTLE] .sf-cheer h3{font-size:.9rem;margin:0}
+.sf-session .sf-shell[data-phase=BATTLE] .sf-cheer [data-cheers]:not(:empty){margin-top:5px}
+.sf-session .sf-shell[data-phase=BATTLE] .sf-cheer .sf-actions{gap:6px}
+.sf-session .sf-shell[data-phase=BATTLE] .sf-emoji{width:44px;height:44px;padding:0}
+@media(min-width:981px) and (min-height:560px){
+  .sf-session .sf-shell.is-teacher .sf-broadcast.sf-host-cast:has(.sf-arena[data-duel=true]){
+    grid-template-columns:clamp(239px,21vw,320px) minmax(0,1fr) clamp(250px,22vw,324px);
+    grid-template-rows:auto auto 1fr auto;
+    grid-template-areas:"head stage tree" "choices stage tree" "hot stage tree" "hot reactions tree";
+    gap:8px 14px
+  }
+  .sf-session .sf-shell.is-teacher .sf-host-cast [data-bracket]{max-height:calc(100dvh - 252px)}
+  .sf-session .sf-shell.is-teacher .sf-broadcast .sf-stages:not(:fullscreen) .sf-arena[data-duel=true]>canvas{
+    height:clamp(260px,calc(100cqh - 91px),940px)
+  }
+  .sf-session .sf-shell.is-teacher .sf-host-cast .sf-cheer>div:first-child{
+    min-width:0;flex:1
+  }
+  .sf-session .sf-shell.is-teacher .sf-host-cast .sf-featured>div{
+    overflow:auto;max-height:clamp(144px,calc(100dvh - 550px),420px)
+  }
+}
+@media(max-width:980px){
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-cheer{order:-1;margin-top:8px;justify-content:center}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-cheer>div:first-child:has([data-cheers]:empty){display:none}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-cheer h3{display:none}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-broad-title{margin:8px 0}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-broad-title h2{font-size:1.3rem}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-broad-title p{font-size:.92rem}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-broad-title .sf-actions{gap:5px}
+  .sf-session .sf-shell[data-phase=BATTLE] .sf-broad-title button{min-height:44px;padding:7px;font-size:.8rem}
+}
+@media(max-width:980px) and (min-height:480px){
+  .sf-session .sf-shell.is-student .sf-broadcast .sf-stages:not(:fullscreen) .sf-arena[data-duel=true]>canvas{
+    height:clamp(215px,calc(100cqh - 127px),min(940px,100vw + 82px))
+  }
+}
+.sf-session .ct-live .rank-canvas{margin:0}
+
+.sf-session .sf-phase time:empty{display:none}
+.sf-session .sf-host-cast .sf-match-tabs button,
+.sf-session .ct-schedule .sf-button{word-break:keep-all;overflow-wrap:anywhere}

@@ -1,0 +1,855 @@
+{
+  "before": false,
+  "browser": "134.0.6998.35",
+  "errors": [],
+  "buttons": [
+    {
+      "tag": "wrong-next",
+      "width": 360,
+      "height": 640,
+      "top": 432,
+      "bottom": 480,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 360,
+      "height": 740,
+      "top": 432,
+      "bottom": 480,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 390,
+      "height": 844,
+      "top": 432,
+      "bottom": 480,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 412,
+      "height": 915,
+      "top": 432,
+      "bottom": 480,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "wrong-next",
+      "width": 844,
+      "height": 390,
+      "top": 197,
+      "bottom": 245,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-9",
+      "width": 360,
+      "height": 640,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-10",
+      "width": 360,
+      "height": 640,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-11",
+      "width": 360,
+      "height": 640,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "confirm",
+      "width": 360,
+      "height": 640,
+      "top": 531,
+      "bottom": 579,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-9",
+      "width": 360,
+      "height": 740,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-10",
+      "width": 360,
+      "height": 740,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-11",
+      "width": 360,
+      "height": 740,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "confirm",
+      "width": 360,
+      "height": 740,
+      "top": 531,
+      "bottom": 579,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-9",
+      "width": 390,
+      "height": 844,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-10",
+      "width": 390,
+      "height": 844,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-11",
+      "width": 390,
+      "height": 844,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "confirm",
+      "width": 390,
+      "height": 844,
+      "top": 531,
+      "bottom": 579,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-9",
+      "width": 412,
+      "height": 915,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-10",
+      "width": 412,
+      "height": 915,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-11",
+      "width": 412,
+      "height": 915,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "confirm",
+      "width": 412,
+      "height": 915,
+      "top": 531,
+      "bottom": 579,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-9",
+      "width": 844,
+      "height": 390,
+      "top": 158,
+      "bottom": 229,
+      "min": 70.90625,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-10",
+      "width": 844,
+      "height": 390,
+      "top": 158,
+      "bottom": 229,
+      "min": 70.90625,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "row4-11",
+      "width": 844,
+      "height": 390,
+      "top": 158,
+      "bottom": 229,
+      "min": 70.90625,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "confirm",
+      "width": 844,
+      "height": 390,
+      "top": 257,
+      "bottom": 305,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-0",
+      "width": 360,
+      "height": 740,
+      "top": 176,
+      "bottom": 250,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-1",
+      "width": 360,
+      "height": 740,
+      "top": 176,
+      "bottom": 250,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-2",
+      "width": 360,
+      "height": 740,
+      "top": 176,
+      "bottom": 250,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-3",
+      "width": 360,
+      "height": 740,
+      "top": 255,
+      "bottom": 328,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-4",
+      "width": 360,
+      "height": 740,
+      "top": 255,
+      "bottom": 328,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-5",
+      "width": 360,
+      "height": 740,
+      "top": 255,
+      "bottom": 328,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-6",
+      "width": 360,
+      "height": 740,
+      "top": 333,
+      "bottom": 407,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-7",
+      "width": 360,
+      "height": 740,
+      "top": 333,
+      "bottom": 407,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-8",
+      "width": 360,
+      "height": 740,
+      "top": 333,
+      "bottom": 407,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-9",
+      "width": 360,
+      "height": 740,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-10",
+      "width": 360,
+      "height": 740,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "class-11",
+      "width": 360,
+      "height": 740,
+      "top": 412,
+      "bottom": 486,
+      "min": 73.59375,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 360,
+      "height": 640,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 360,
+      "height": 640,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 360,
+      "height": 740,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 360,
+      "height": 740,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 390,
+      "height": 844,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 390,
+      "height": 844,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 412,
+      "height": 915,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 412,
+      "height": 915,
+      "top": 404,
+      "bottom": 452,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "entry",
+      "width": 844,
+      "height": 390,
+      "top": 193,
+      "bottom": 241,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "quiz",
+      "width": 844,
+      "height": 390,
+      "top": 193,
+      "bottom": 241,
+      "min": 48,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "standings",
+      "width": 360,
+      "height": 740,
+      "top": 72,
+      "bottom": 116,
+      "min": 44,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "queue",
+      "width": 360,
+      "height": 740,
+      "top": 340,
+      "bottom": 396,
+      "min": 56,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "cancel",
+      "width": 360,
+      "height": 740,
+      "top": 355,
+      "bottom": 411,
+      "min": 56,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    },
+    {
+      "tag": "retry",
+      "width": 360,
+      "height": 740,
+      "top": 445,
+      "bottom": 501,
+      "min": 56,
+      "inside": true,
+      "hits": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    }
+  ],
+  "sends": [
+    [
+      "answer",
+      3
+    ],
+    [
+      "ackForge",
+      1
+    ],
+    [
+      "enhance",
+      1
+    ],
+    [
+      "selectBattleSlot",
+      1
+    ],
+    [
+      "queue",
+      3
+    ],
+    [
+      "cancelQueue",
+      2
+    ]
+  ],
+  "emptyFile": "rejected and 50 retained",
+  "resumed": true,
+  "changeConfirmation": "PASS",
+  "frozenHistory": "PASS",
+  "latePackets": "PASS",
+  "status": "PASS"
+}

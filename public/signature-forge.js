@@ -69,12 +69,12 @@ function choicePanel(b,draft,off,canChange,mode){
     return `<section class="sig-pane sig-rare" data-decision="hidden-offer" style="--accent:${esc(rare.c)}"><div class="sig-kicker">히든 전직 찬스! · <time data-offer-end="${offer.expiresAt}"></time></div>
       ${portrait({classId:rare.id,level:b.level},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
       <p>Lv.${b.level+1} · ${esc(signatureName(rare.id,b.level))}</p><p>전직하면 이 방의 내 도감에 등록돼요.<br>레벨과 선택 방향은 그대로 이어져요.</p>
-      <div class="sig-actions">${btn('hidden','현재 공 유지',off,'no')}${btn('hidden','히든 전직',off,'yes','sf-primary')}</div>
+      <div class="sig-actions">${btn('hidden','지금 공 유지',off,'no')}${btn('hidden','이 공으로 전직',off,'yes','sf-primary')}</div>
       <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
   }
   const grid=mode==='class'||mode==='change',change=mode==='change',other=change&&classes[selected];
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
-    portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong><span>${esc(row.desc)}</span>`,row.c,off||change&&row.id===b.classId)):
+    portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong>`,row.c,off||change&&row.id===b.classId)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
       const {name,description,trigger}=choiceInfo(c,b.level+1,pick);
       return tile('sigPreview',pick,selected,
@@ -90,15 +90,16 @@ function choicePanel(b,draft,off,canChange,mode){
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${label[mode]}">${list.join('')}</div>
+    ${grid&&!change?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].desc):'공을 골라 보세요')+'</p>':''}
     ${comparison}
-    <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>
+    <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>
   </section>`;
 }
 
 export function signatureForge(s){
   const b=s.me,lv=b.level+1,c=classes[b.classId],receipt=b.lastForge;
   const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));
-  const blocked=off||s.room.phase==='DRAINING',canChange=!!(c&&s.changePasses&&!pending(b)&&!blocked);
+  const blocked=off||s.room.choiceOnly||s.room.phase==='DRAINING',canChange=!!(c&&s.changePasses&&!pending(b)&&!blocked);
   const draft=s.draft?.key===key(b)?s.draft:null;
   const mode=draft?.kind==='change'&&!pending(b)?'change':type(b);
   const name=esc(signatureName(b.classId,b.level));
@@ -107,23 +108,35 @@ export function signatureForge(s){
     const success=receipt.success;
     const from=receipt.before?.ballName,to=receipt.after?.ballName;
     const evolved=success&&[5,10,16,20].includes(lv)&&from&&to&&from!==to;
-    const title=success?lv===20?'초월 달성!':lv===16?'영역 각성 해금':lv===5||lv===10?'이름 진화!':'강화 성공!':receipt.protected?'보호 강화 · 유지':receipt.quote?.safeguard?'안전장치 발동':'강화 실패';
+    const title=success?'강화 성공!':'강화 실패 · Lv.'+lv+(receipt.protected||receipt.previous===receipt.level?' 유지':'로 하락');
+    const note=success?(lv===20?'초월 달성':lv===16?'영역 각성 해금':lv===2&&!c?'직업을 골라요':evolved?'':name)
+      :receipt.safeguard?'안전장치 사용 → Lv.9':receipt.previous>receipt.level?'직업과 선택은 남아 있어요':'';
     return wrap(`<section data-result-id="${esc(receipt.resultId)}" class="sig-pane sig-receipt ${success?'sig-up':''}" role="status">
       <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}</strong>
       ${evolved?`<div class="sig-evolved"><span>${esc(from)}</span> → <strong>${esc(to)}</strong></div>`:''}
-      <p>${evolved?'':lv===2&&!c?'나의 공을 선택할 차례예요. · ':name+' · '}강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
+      <p>${note?note+' · ':''}강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
       ${btn('ackForge','계속하기',off||!s.receiptReady,receipt.resultId,'sf-primary')}</section>`);
   }
+  if(s.room.choiceOnly&&!mode)return wrap('<section class="sig-pane"><h3>출전 준비 완료</h3></section>');
   if(mode&&!b.storageLocked&&!b.locked)return wrap(choicePanel(b,draft,off,canChange,mode));
-  const choice=(quote,protect)=>`<div><button type="button" class="sf-button ${protect?'sf-protected-enhance':'sf-primary'}"
-    data-action="${protect?'protectedEnhance':'enhance'}" data-quote="${esc(JSON.stringify(quote))}" ${blocked||b.tickets<quote.totalCost?'disabled':''}>
-    ${protect?'보호':'일반'} 강화 · ${quote.totalCost}장</button>
-    <small>${protect?'실패해도 유지':`실패 시 Lv.${quote.failureDisplayLevel}${quote.safeguard?' · 안전장치':''}`}</small></div>`;
-  const normal=lv<20&&forgeQuote(b,false);
-  const options=lv===20?'<p>Lv.20 초월 완료</p>':`<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
-    <div class="sig-attempt">${choice(normal,false)}${lv>1?choice(forgeQuote(b,true),true):''}</div>
-    ${b.tickets<normal.totalCost?'<p class="sig-cost-hint">일반 강화에 '+(normal.totalCost-b.tickets)+'장이 더 필요해요.</p>':''}
-    ${s.room.phase==='ACTIVE'&&b.tickets<normal.totalCost?btn('rankTab','문제 풀기',off,'quiz'):''}`;
+  const normal=forgeQuote(b,false),safe=forgeQuote(b,true);
+  const risky=safe.available&&lv-normal.failureDisplayLevel>=2;
+  const choice=(quote,protect)=>{
+    const selected=protect===risky;
+    const cost=quote.totalCost;
+    const outcome=protect?'실패해도 유지':quote.safeguard?'안전장치 사용 → Lv.9':quote.failureDisplayLevel===lv?'실패해도 유지':'실패하면 Lv.'+quote.failureDisplayLevel;
+    return `<button type="button" class="sf-button sig-pay ${protect?'safe':'normal'} ${selected?'recommended':''}"
+      data-action="${protect?'protectedEnhance':'enhance'}" data-quote="${esc(JSON.stringify(quote))}"
+      ${blocked||b.tickets<cost?'disabled':''}>
+      <strong>${protect?'보호':'일반'} 강화 · ${cost}장${protect&&risky?' <em>권장</em>':''}</strong>
+      <small>${outcome}</small></button>`;
+  };
+  const deficit=(safe.available?safe:normal).totalCost-b.tickets;
+  const short=deficit>0?`<div class="sig-short"><span>${deficit}장 부족 · 정답 ${Math.ceil(deficit/2)}개면 ${safe.available?'보호':'강화'} 가능</span>
+    ${s.room.phase==='ACTIVE'?btn('rankTab','문제 풀기',blocked,'quiz'):s.room.settings?.mode==='ranking'?'<small>자유시간에 문제를 더 풀 수 있어요</small>':''}</div>`:'';
+  const options=lv===20?'<p>Lv.20 초월 완료</p>':
+    `<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
+    <div class="sig-attempt">${choice(normal,false)}${safe.available?choice(safe,true):''}</div>${short}`;
   return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
     <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}</small><h3>${name}</h3>

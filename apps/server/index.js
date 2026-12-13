@@ -37,7 +37,7 @@ const contentPaths = new Set([
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
   '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
-  '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/knockout.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/demo.js',
+  '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/knockout.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/attack-names.js','/packages/sim/demo.js',
   '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js','/packages/replay/frame-codec.js']);
 function localJoinOrigin(req, listener) {
   if (!req.headers.origin || !listener || typeof listener === 'string') return;

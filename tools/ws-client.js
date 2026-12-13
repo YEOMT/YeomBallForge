@@ -6,9 +6,9 @@ import {CONTENT_VERSION} from '../packages/content/balls.js';
 import {RULESET_VERSION} from '../packages/sim/index.js';
 
 export class TestPeer {
-  static async connect(url) {
+  static async connect(url, options) {
     const peer = new TestPeer();
-    peer.ws = new WebSocket(url);
+    peer.ws = new WebSocket(url, options);
     peer.ws.on('message', raw => peer.receive(raw));
     await once(peer.ws, 'open');
     return peer;
@@ -42,9 +42,9 @@ export class TestPeer {
       }
     }
   }
-  send(type, fields = {}, commandId = randomUUID()) {
+  send(type, fields = {}, commandId = randomUUID(), timeoutMs = 3500) {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { this.pending.delete(commandId); reject(new Error('ack timeout: ' + type)); }, 3500);
+      const timer = setTimeout(() => { this.pending.delete(commandId); reject(new Error('ack timeout: ' + type)); }, timeoutMs);
       this.pending.set(commandId, { resolve, reject, timer, payload:{type,commandId} });
       this.ws.send(JSON.stringify({ version:PROTOCOL_VERSION,contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION,runId:this.state?.room.runId,phase:this.state?.room.phase,...fields,type,commandId }));
     });

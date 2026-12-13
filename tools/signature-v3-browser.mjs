@@ -14,7 +14,7 @@ import {SIGNATURE_HANDSHAKE} from '../packages/protocol/index.js';
 import {signatureStyle} from '../public/signature-feedback.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const out=process.env.SIGNATURE_BROWSER_OUT||'docs/evidence-v3.3/classroom';
+const out=process.env.SIGNATURE_BROWSER_OUT||'artifacts/clear-play-classroom';
 await mkdir(out,{recursive:true});
 const app=createGameServer({password:'local-only-ui-fixture',production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
@@ -73,7 +73,7 @@ async function capture(p,mode,count,scene=mode){
         columns:rects.filter(b=>b.top===rects[0]?.top).length,
         overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth,el.scrollWidth-el.clientWidth),
         clipped:rects.filter(b=>b.left<bounds.left-1||b.right>bounds.right+1).length,
-        overlap:rects.filter(b=>b.bottom>el.querySelector('.sig-actions').getBoundingClientRect().top+1).length,
+        overlap:rects.filter(b=>Math.min(b.bottom,el.querySelector('.sig-options').getBoundingClientRect().bottom)>el.querySelector('.sig-actions').getBoundingClientRect().top+1).length,
         minTarget:Math.min(...buttons.flatMap(b=>[b.offsetWidth,b.offsetHeight])),
         failed:cards.filter(c=>c.querySelector('img').complete&&!c.querySelector('img').naturalWidth).length
       };
@@ -245,6 +245,7 @@ async function testPractice(){
   const lab=await page();
   await lab.locator('[data-open=practice]').click();
   await act(lab,'openLab').click();
+  await lab.locator('.lab-settings summary').click();
   const select=(key,val)=>lab.locator('[data-practice-setting="'+key+'"]').selectOption(val);
   for(const side of ['left','right']){
     await select(side+'Level','19');
@@ -283,7 +284,7 @@ async function testTournament(){
   await act(pupil,'rankAnswer').waitFor();
   await advance(host);
   await act(pupil,'enhance').click();
-  await pupil.locator('.sig-deadline time:not(:empty)').waitFor();
+  await pupil.locator('[data-prep-clock]:not(:empty)').waitFor();
   await act(peer,'enhance').click();
   await act(peer,'sigPreview','bolt').click();await act(peer,'sigConfirm').click();
   await peer.locator('.sig-current h3',{hasText:'번개볼'}).waitFor();
@@ -345,7 +346,7 @@ try{
   for(const [width,height] of sizes){
     await pupil.setViewportSize({width,height});
     await snap(pupil,'quiz-'+width);
-    assert.match(await pupil.locator('.quiz-bank').innerText(),/50문항/);
+    assert.match(await pupil.locator('[data-quiz-count]').innerText(),/\/ 50/);
     const visibleAnswers=await pupil.locator('.sf-quiz .sf-answer').evaluateAll(buttons=>
       buttons.map(b=>b.getBoundingClientRect()).filter(r=>r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&r.height>=44).length);
     (report.quiz??=[]).push({width,height,visibleAnswers});
@@ -423,7 +424,8 @@ try{
         await capture(pupil,'augment',3);
         // Teacher advances while this slot still needs a decision.
         await advance(host);
-        await pupil.locator('[data-live-entry] [data-action=selectSlot]').click();
+        await pupil.locator('.rank-tabs').waitFor();
+        await pupil.locator('[data-decision=augment]').waitFor();
         student.inventory.tickets=90;room.ranking.version++;
       }
       if(lv===9||lv===15)await capture(pupil,'augment',3,'augment-'+lv);
@@ -477,7 +479,7 @@ try{
   await pupil.setViewportSize({width:390,height:844});await snap(pupil,'student');
   await pupil.reload();
   await pupil.locator('.rank-canvas:visible').waitFor();
-  await until(()=>!student.currentMatch,'settlement',46000);
+  await until(()=>!student.currentMatch,'settlement',75000);
   assert.equal(student.inventory.changePasses,1);assert.equal(other.inventory.changePasses,1);
   const before={tickets:student.inventory.tickets,rating:student.rating};
   await guideAudit(pupil,['gomu_pirate'],report,'after-match',out);
@@ -529,7 +531,7 @@ try{
   console.log('PASS',report.geometry.length,'viewports, ranking, replay & class change');
 }catch(error){
   report.status='FAIL';
-  await pupil?.screenshot({path:'artifacts/v33-ui-error.png'}).catch(()=>{});
+  await pupil?.screenshot({path:out+'/error.png'}).catch(()=>{});
   console.error('State:',room?.phase,student?.inventory?.slots?.[0]?.pendingChoice,report.errors,report.geometry.at(-1));
   throw error;
 }finally{

@@ -1,0 +1,124 @@
+{
+  "browser": "134.0.6998.35",
+  "content": "3.3.1",
+  "scope": "Chromium. Independent teacher and two student sessions; 5 extra loopback peers with preset builds.",
+  "views": [
+    {
+      "scene": "draw",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 360,
+      "height": 800,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "draw",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "ownVisible": true,
+      "cards": 4,
+      "clipped": 0
+    },
+    {
+      "scene": "cheer",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "battle",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "bracket",
+      "width": 1920,
+      "height": 1080,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "spectator",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "final",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "award",
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    },
+    {
+      "scene": "award",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "cards": 0,
+      "clipped": 0
+    }
+  ],
+  "errors": [],
+  "qr": {
+    "sameOrigin": true,
+    "codeMatches": true,
+    "size": 256
+  },
+  "cheer": {
+    "displayed": [
+      1,
+      1,
+      1
+    ],
+    "sameId": true
+  },
+  "battle": {
+    "resumed": true,
+    "simultaneous": 3,
+    "manualFocus": true,
+    "studentOnlyOwn": true,
+    "spectator": "HP only, sent cheer, final reached"
+  },
+  "champion": {
+    "player": "참가자03",
+    "ball": "세상을 돌리는 마지막 한 수"
+  },
+  "rematch": true,
+  "status": "PASS"
+}

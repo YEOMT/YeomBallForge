@@ -49,15 +49,15 @@ function entry(mode) {
   if(student && /^\d{6}$/.test(queryCode)) {form.elements.code.value=queryCode; form.elements.name.focus();}
   form.querySelector('[data-other-room]')?.addEventListener('click',()=>{form.querySelector('[data-code-entry]').hidden=false;form.elements.code.focus();});
   form.onsubmit=async event=>{
-    event.preventDefault(); const submit=form.querySelector('[type=submit]'); submit.disabled=true;
+    event.preventDefault(); const submit=form.querySelector('[type=submit]'),label=submit.textContent; submit.disabled=true;submit.textContent='연결 중…';
     body.querySelector('.error').textContent='';
     try {await connect({mode,...Object.fromEntries(new FormData(form))});}
     catch(error){const box=form.querySelector('.error');box.textContent=error.message;if(error.code==='VERSION_MISMATCH'){const reload=document.createElement('button');reload.type='button';reload.className='secondary';reload.textContent='새로고침';reload.onclick=()=>location.reload();box.append(reload);}}
-    finally{submit.disabled=false;}
+    finally{submit.disabled=false;submit.textContent=label;}
   };
 }
 function guide() {
-  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 문제 60초, 강화 60초를 진행하고 첫 순위를 발표합니다. 기본 10장과 정답마다 2장으로 공을 키우고, 자유시간에는 문제·강화·랭킹을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>공 2칸과 하나의 지갑</b><p>Lv.1 공은 빈 슬롯에 무료로 만들 수 있습니다. 좋은 공은 잠가 보관하고 다른 공을 육성하세요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.20, 비용과 위험을 확인하세요</b><p>목표 Lv.2~6은 1장, Lv.7~19는 2장, Lv.20은 3장입니다. 보호 강화는 정확히 두 배이며 성공·실패 모두 비용을 사용합니다. 일반 강화는 버튼 아래에서 실패 시 도달할 레벨을 확인하세요. 레벨이 내려가도 직업과 선택은 남고 다시 올라가면 자동으로 활성화됩니다.</p></li><li><b>내 공의 성장</b><p>Lv.2에 12종 중 직업을 확정합니다. Lv.3·6·9·12·15·18에는 세 방향의 증강을 섞어 고르고, Lv.16에 두 영역 중 하나로 각성합니다. Lv.20에는 초월 기술을 고릅니다. 일반 공이 Lv.5 이상으로 강화에 성공하면 5% 확률로 히든 공 5종 중 하나를 제안받아요. 첫 정식 대전 후에는 직업을 한 번 바꿀 수 있어요.</p></li><li><b>완료된 정식 경기만 Elo 반영</b><p>학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생에는 재화·승점이 없습니다. 토너먼트에서도 두 공 중 하나를 골라 출전합니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
+  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 문제 60초, 강화 60초를 진행하고 첫 순위를 발표합니다. 기본 10장과 정답마다 2장으로 공을 키우고, 자유시간에는 문제·강화·랭킹을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>공 2칸과 하나의 지갑</b><p>Lv.1 공은 빈 슬롯에 무료로 만들 수 있습니다. 좋은 공은 잠가 보관하고 다른 공을 육성하세요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.20, 비용과 위험을 확인하세요</b><p>목표 Lv.2~6은 1장, Lv.7~19는 2장, Lv.20은 3장입니다. 현재 Lv.3부터 가능한 보호 강화는 정확히 두 배이며 성공·실패 모두 비용을 사용합니다. 일반 강화는 버튼 아래에서 실패 시 도달할 레벨을 확인하세요. 레벨이 내려가도 직업과 선택은 남고 다시 올라가면 자동으로 활성화됩니다.</p></li><li><b>내 공의 성장</b><p>Lv.2에 12종 중 직업을 확정합니다. Lv.3·6·9·12·15·18에는 세 방향의 증강을 섞어 고르고, Lv.16에 두 영역 중 하나로 각성합니다. Lv.20에는 초월 기술을 고릅니다. 일반 공이 Lv.5 이상으로 강화에 성공하면 총 4% 확률로 히든 공 5종 중 하나를 제안받아요. 첫 정식 대전 후에는 직업을 한 번 바꿀 수 있어요.</p></li><li><b>완료된 정식 경기만 Elo 반영</b><p>학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생에는 재화·승점이 없습니다. 토너먼트에서도 두 공 중 하나를 골라 출전합니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
   document.querySelector('#practice').onclick=()=>practice();
 }
 function art(){
@@ -95,7 +95,7 @@ function settings(){
 window.openForgeCodex=codex; window.openForgeSettings=settings; window.openForgePractice=practice;
 fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'),guide,codex,settings,practice};
 const connectionStatus=document.querySelector('[data-connection-status]');
-if(connectionStatus)connectionStatus.textContent=previewOnly?'수업 서버 연결 필요':'선생님의 방 코드로 참가하세요';
+if(connectionStatus)connectionStatus.textContent=previewOnly?'실시간 수업 연결 준비 중':'선생님의 방 코드로 참가하세요';
 if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
 const rosterPreview=document.querySelector('[data-roster-preview]');
 if(rosterPreview)rosterPreview.innerHTML=['crimson','blade','portal','summoner'].map(classId=>'<button class="home-ball" data-open="codex">'+portrait({classId,level:1})+'<span>'+htmlEsc(classes[classId].n[0])+'</span><small>'+htmlEsc(classes[classId].desc)+'</small></button>').join('');

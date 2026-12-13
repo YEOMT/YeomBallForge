@@ -1,0 +1,38 @@
+ID,우선순위,검사 분야,재현 조건,통과 기준,검사 결과,증거 경로
+E01,P0,강화,"Lv.1~19 양 방식, 안전장치 양 상태, 최대 레벨",사용자 최종값 반영 전 구간 표 일치. Lv.2 보호와 Lv.20 추가 강화는 무차감 거절,PASS,economy.json · tests/signature-growth-v3.test.js
+E02,P0,강화,최종 목표 17·18·19·20에서 성공 경계 바로 아래와 같은 값,"각각 0.249999 / 0.25, 0.199999 / 0.20, 0.099999 / 0.10, 0.039999 / 0.04에서 성공 / 실패",PASS,tests/signature-growth-v3.test.js · tools/clear-play-rates.mjs
+E03,P0,강화,"유효 성공에서 히든 0.039999, 0.04, 후보 구간 경계","앞은 제안, 뒤는 미제안. 균등 격자 10만 건에서 총 4,000건, 5종 각 800건",PASS,economy.json
+E04,P0,강화,"일반·보호 교차 격자, 재도달, 실패와 이미 히든","교차 격자에서 각 방식 2,000건. 제외 조건에서 히든 난수 호출 0회. 실제 무작위 표본에 정확히 4,000건을 강제하지 않음",PASS,economy.json · tests/signature-growth-v3.test.js
+E05,P0,강화,"히든을 거절·수락·만료, Lv.16과 Lv.20 연속 선택, 재접속",후보와 비용 불변. 승인 직업에 맞는 선택 1회. 숨은 제안 누출 없음,PASS,tests/signature-growth-v3.test.js
+E06,P0,강화,"다른 슬롯에서 안전장치 소진 후 낡은 견적, 연속 터치와 재전송",잔액·직업·발견·결과 정확히 한 번만 변경,PASS,tests/signature-growth-v3.test.js · sockets.md
+T01,P0,토너먼트,"제3.3절 마감 사례 모두, 자동과 수동 각각",상태·예고·실제 출전 일치. 완료 공 선택에서 가짜 Lv.1 없음,PASS,cutoff.md · tournament/2/report.json
+T02,P0,토너먼트,"T−1ms, T, T+4,999ms, T+5,000ms, 긴 tick·일시정지",결제·선택 경계 정확. 유예·편성·대진 생성 각 최대 1회,PASS,tests/cutoff-v331.test.js
+T03,P0,토너먼트,"양 슬롯 미결, 삭제 후 같은 번호 재생성, 새로고침, 재경기",낡은 인스턴스와 과거 최고 레벨 출전 0건. 원본과 출전본 분리,PASS,cutoff.md
+T04,P0,토너먼트,"응원 송신·수신·재전송, 탈락자, 2.4초 제한과 3.5초 만료","교사·송신자·다른 학생 수신, 중복 효과·판정 변화 없음",PASS,teacher.md · tests/cutoff-v331.test.js
+R01,P1,최종 시상,0경기·무효·취소·전패·정상 종료·시간 정리 중 확정 경기 혼합,정식 완료자만 최종 시상. 실시간 점수 유지. 0명일 때 허위 우승 없음,PASS,tests/results-v331.test.js · sockets.md
+R02,P1,최종 시상,"교사 강제 종료, 갱신 패킷 역전, 결과 재접속·재경기","진행 버튼·첫 순위 재노출 없음. 오답은 본인만, 새 판에서 초기화",PASS,teacher.md · tests/results-v331.test.js · student/report.json
+B01,P1,전투·연습,"17종 × 표시 Lv.9·15·16의 4,896경기","기준 승패·피해·종료 틱 유지. 4,795 KO, 101 판정. 식별 가능한 기술의 포괄명 0건",PASS,combat.md · combat-names.json
+B02,P1,전투·연습,"연구실 새 경기 3회, 다시 보기, 고정 시드, 설정 변경",일반 재대결은 새 시드. 동일 재생은 원래 전개. 승패 강제 교차 없음,PASS,practice.md
+U01,P0,퀴즈,기본 영단어 50문항과 정오답,소형 세로와 가로 모두 보기 4개와 다음 버튼이 보임,PASS,student/quiz-chromium.json · student/quiz-webkit.json
+U02,P0,퀴즈,자동 진행 500ms 시점에 다음 버튼 터치,정답당 2장 지급 1회와 한 문제 진행,PASS,student/report.json
+U03,P0,퀴즈,긴 TXT 문항과 200% 글자 확대,내용 잘림 없이 선택과 다음 동작 가능,PASS,student/quiz-chromium.json · student/quiz-webkit.json
+U04,P0,자유시간,360×740 출전 공 변경과 문제 버튼을 중앙 및 모서리 안쪽에서 누름,TOP 10이 가로채지 않고 기대한 동작만 실행,PASS,student/report.json · student/before/report.json
+U05,P0,순위표,내 순위로 열고 닫기 및 매치 성사,본인 한 줄과 상위 10명 표시. 초점 복원과 자동 닫힘,PASS,student/report.json · student/quiz-chromium.json
+U06,P0,강화,안전장치 전후 Lv.9·11과 보유권 2·4장,견적과 실패 도착 레벨 일치. 자동 일반 전환 없음,PASS,student/quiz-chromium.json · student/quiz-webkit.json
+U07,P0,강화,결과 확인 중 화면 숨김 및 복귀,성공 표시 먼저. 보지 않은 결과 자동 확인 없음,PASS,student/success.png · student/report.json
+U08,P1,직업·증강,직업 카드 3열 4행과 마지막 행 터치,12종 모두 선택 가능하고 확인 버튼이 가리지 않음,PASS,student/class.png · student/selected.png · student/report.json
+U09,P1,전투 종료,KO·판정·무효와 정리 중 경기,KO 파쇄와 승자 노출 후 단일 결과. 무효 승리 없음,PASS,student/match.png · tools/clear-play-quiz.mjs · tests/replay-v331.test.js · tests/results-v331.test.js
+U10,P1,전투 기록,보관함 변경 후 기록 보기,당시 빌드의 기술·피해·시전자와 피격자 일치,PASS,combat.md · student/history.png · student/report.json
+U11,P1,수업 결과,수업 종료와 결과에서 재접속,첫 순위·대결 탭 없이 결과 표시. 오답 최대 3개 본인만,PASS,student/results.png · tests/results-v331.test.js
+U12,P1,연습,연습 문제와 연구실 첫 화면,단계가 일치하고 추천 조합으로 즉시 대결,PASS,practice.md
+H01,P0,교사,1280×720과 1920×1080에서 25·30명,핵심 진행 버튼이 첫 화면에 있고 개인 정답은 접힘,PASS,teacher.md
+H02,P0,교사,조기 진행 확인창 도중 자연 마감,단계 건너뛰기나 중복 편성 없음,PASS,teacher.md · tests/results-v331.test.js
+H03,P0,교사,중계 경기 선택 후 추천 교체,직접 고른 중계 유지. 종료 후 다음 선택 가능,PASS,teacher/report.json
+H04,P1,교사,랭킹 결과와 토너먼트 종료 후 재경기,학급 우승과 재경기 버튼이 중앙·상단에 보임,PASS,teacher.md · tournament/7/report.json
+N01,P0,연결,정적 미리보기에서 wsUrl 비어 있음,연습 강조. 실시간 연결 성공처럼 보이지 않음,PASS,student/static-webkit.png · student/quiz-chromium.json
+N02,P0,연결,로컬 WebSocket 교사와 독립된 학생 둘,두 모드 모두 입장부터 재접속과 종료까지 일치,PASS,student/report.json · tournament/2/report.json
+N03,P0,연결,25명과 30명 소켓 랭킹·토너먼트,중복 경기·결과 불일치·정산 누락 없음,PASS,sockets.md
+N04,P0,버전,3.3.0 접속·낡은 견적,새로고침 안내. 차감과 추첨 없음,PASS,tests/signature-growth-v3.test.js
+N05,P0,회귀,테스트·빌드·구버전 보존,전체 통과와 변경 의도 문서화,PASS,README.md
+F01,현장,5명 관찰,첫 플레이 이후 패배 결과,교사 설명 전 다음 행동과 승부 이유를 스스로 설명하는지 기록,NOT RUN,5인 관찰 필요
+F02,현장,25명 검증,실제 교실과 별도 기기,QR 입장·첫 매칭·재접속·재도전·제안률과 초월률 기록,NOT RUN,실교실과 별도 기기 필요

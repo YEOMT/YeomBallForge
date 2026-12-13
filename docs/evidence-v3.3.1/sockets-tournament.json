@@ -1,0 +1,43 @@
+{
+  "scope": "local loopback WebSocket tournament, 250 ms per battle tick call",
+  "runs": [
+    {
+      "students": 25,
+      "commands": 181,
+      "acks": 181,
+      "retries": 51,
+      "privacyIssues": 0,
+      "maxMessageBytes": 56104,
+      "studentStates": 1716,
+      "byes": 7,
+      "peak": 4,
+      "finalSeen": true,
+      "cheerRecipients": 26,
+      "completed": 24,
+      "resultMismatches": 0,
+      "rematchStudents": 25,
+      "unacknowledged": 0,
+      "ackP95Ms": 646,
+      "elapsedMs": 48581
+    },
+    {
+      "students": 30,
+      "commands": 217,
+      "acks": 217,
+      "retries": 61,
+      "privacyIssues": 0,
+      "maxMessageBytes": 62576,
+      "studentStates": 1889,
+      "byes": 2,
+      "peak": 4,
+      "finalSeen": true,
+      "cheerRecipients": 31,
+      "completed": 29,
+      "resultMismatches": 0,
+      "rematchStudents": 30,
+      "unacknowledged": 0,
+      "ackP95Ms": 491,
+      "elapsedMs": 40925
+    }
+  ]
+}

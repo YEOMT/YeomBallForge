@@ -48,7 +48,7 @@ test('Practice offers the same five candidates only after confirmation of a paid
   const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan'];
   for(const [index,classId] of jobs.entries()){
     const l=lesson(),inv=l.inventory;
-    const draws=[0,0,0,0,.049999,index/5];
+    const draws=[0,0,0,0,.039999,index/5];
     const draw=()=>{assert.ok(draws.length);return draws.shift();};
     grow(l,10,draw);
     practiceForge(l,0,'chooseClass',{classId:'seed'},420);
@@ -84,7 +84,7 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   practiceForge(l,0,'chooseAugment',{pick:'a'},840);
   grow(l,850);
   grow(l,1260);
-  const draws=[.1,.049999,.6];
+  const draws=[.1,.039999,.6];
   const r=grow(l,1670,()=>draws.shift());
   const offer=inv.slots[0].hiddenOffer;
   assert.equal(offer.classId,'gomu_pirate');

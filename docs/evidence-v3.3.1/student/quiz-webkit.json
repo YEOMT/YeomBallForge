@@ -1,0 +1,97 @@
+{
+  "version": "18.4",
+  "screens": [
+    {
+      "width": 360,
+      "height": 640,
+      "buttons": 700,
+      "views": 150
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "buttons": 700,
+      "views": 150
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "buttons": 700,
+      "views": 150
+    },
+    {
+      "width": 412,
+      "height": 915,
+      "buttons": 700,
+      "views": 150
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "buttons": 700,
+      "views": 150
+    }
+  ],
+  "errors": [],
+  "quotes": [
+    {
+      "lv": 9,
+      "safeguardUsed": false,
+      "tickets": 2,
+      "failure": 9,
+      "recommendProtected": false
+    },
+    {
+      "lv": 9,
+      "safeguardUsed": false,
+      "tickets": 4,
+      "failure": 9,
+      "recommendProtected": false
+    },
+    {
+      "lv": 9,
+      "safeguardUsed": true,
+      "tickets": 2,
+      "failure": 7,
+      "recommendProtected": true
+    },
+    {
+      "lv": 9,
+      "safeguardUsed": true,
+      "tickets": 4,
+      "failure": 7,
+      "recommendProtected": true
+    },
+    {
+      "lv": 11,
+      "safeguardUsed": false,
+      "tickets": 2,
+      "failure": 9,
+      "recommendProtected": true
+    },
+    {
+      "lv": 11,
+      "safeguardUsed": false,
+      "tickets": 4,
+      "failure": 9,
+      "recommendProtected": true
+    },
+    {
+      "lv": 11,
+      "safeguardUsed": true,
+      "tickets": 2,
+      "failure": 2,
+      "recommendProtected": true
+    },
+    {
+      "lv": 11,
+      "safeguardUsed": true,
+      "tickets": 4,
+      "failure": 2,
+      "recommendProtected": true
+    }
+  ],
+  "staticPreview": "PASS",
+  "timer": "PASS",
+  "longText": "PASS"
+}

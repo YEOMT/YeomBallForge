@@ -10,6 +10,7 @@ export function forgeChoiceAllowed(room, build, serverNow = Date.now()) {
   if (!room || !build || room.paused || build.locked || build.storageLocked) return false;
   if (room.phase === 'ACTIVE') return room.ranking?.remainingMs !== 0;
   if (room.phase === 'DRAINING') return (room.ranking?.remainingMs ?? room.remainingMs ?? 0) > 0;
+  if (room.phase === 'FORGE'&&room.choiceOnly)return room.choiceEndsAt>(room.ranking?.clockMs??0)+Math.max(0,serverNow-room.serverTime);
   if (room.phase === 'FORGE') return room.deadline == null || room.deadline > serverNow;
   return false;
 }
@@ -49,8 +50,8 @@ export function recommendChoices(choices, currentClassId, offerKey = '') {
 
 export function classroomClock(room, battle, serverNow = Date.now()) {
   if (!room || ['LOBBY', 'RESULTS'].includes(room.phase)) return null;
-  if (['ACTIVE', 'DRAINING'].includes(room.phase)) {
-    const left = room.ranking?.remainingMs ?? room.remainingMs;
+  if (room.choiceOnly||['ACTIVE', 'DRAINING'].includes(room.phase)) {
+    const left = room.choiceOnly?room.remainingMs:room.ranking?.remainingMs ?? room.remainingMs;
     return Number.isFinite(left) ? Math.max(0, left - (room.paused ? 0 : Math.max(0, serverNow - room.serverTime))) : null;
   }
   if (room.phase === 'BATTLE') {
