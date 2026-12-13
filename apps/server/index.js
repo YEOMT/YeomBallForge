@@ -59,6 +59,23 @@ function liveArena(packet) {
   const arenas=packet.battle?.arenas??packet.room?.battle?.arenas;
   return arenas?.length===1 ? arenas[0] : null;
 }
+// Before the next wave, idle students have only a bracket, a clock in
+// whole seconds and the teacher's two public HP values. Do not queue 12
+// copies of an unchanged scoreboard behind the next live match.
+const idleCups=new WeakMap();
+export function sendCupSnapshot(ws,packet){
+  const b=packet.battle;
+  if(b.arenas.length){
+    idleCups.delete(ws);
+    return output(ws,packet,true);
+  }
+  const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
+    b.matches,b.broadcast]);
+  if(idleCups.get(ws)===key)return false;
+  if(!output(ws,packet,true))return false;
+  idleCups.set(ws,key);
+  return true;
+}
 function liveWire(packet) {
   return liveArena(packet)?.contacts?.length ? packet : JSON.stringify(packet);
 }
@@ -371,8 +388,12 @@ export function createGameServer(options = {}) {
           if(tournament&&p.socket.bufferedAmount>64*1024)continue;
           const focus=tournament?'cup:'+room.focus(p):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
-          if (!cache.has(focus)) cache.set(focus, liveWire(room.battlePacket(p)));
-          output(p.socket, cache.get(focus), true);
+          if (!cache.has(focus)) {
+            const packet=room.battlePacket(p);
+            cache.set(focus,tournament?packet:liveWire(packet));
+          }
+          if(tournament)sendCupSnapshot(p.socket,cache.get(focus));
+          else output(p.socket,cache.get(focus),true);
         }
       }
     }

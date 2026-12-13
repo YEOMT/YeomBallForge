@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {output} from '../apps/server/index.js';
+import {output,sendCupSnapshot} from '../apps/server/index.js';
 
 function socket() {
   return {
@@ -34,4 +34,24 @@ test('backpressure does not advance cursor and terminal arena never consumes liv
   assert.ok(output(ws,first,true));assert.equal(ws.messages.at(-1).battle.arenas[0].contacts,undefined);
   const end={type:'state',room:{battle:{arenas:[],finalArena:{...first.battle.arenas[0],done:true}}}};
   assert.ok(output(ws,end));assert.deepEqual(ws.messages.at(-1),end);
+});
+
+test('idle brackets skip only identical spectator updates and never delay the next arena',()=>{
+  const a=socket(),b=socket();
+  const state={runId:'r',type:'battle',battle:{round:1,arenas:[],matches:[],broadcast:{id:'selected',players:[{hp:20}]},waitTicks:60}};
+  assert.ok(sendCupSnapshot(a,state));
+  state.battle.waitTicks=55;
+  assert.equal(sendCupSnapshot(a,state),false);
+  assert.ok(sendCupSnapshot(b,state));
+  state.battle.broadcast.players[0].hp=12;
+  assert.ok(sendCupSnapshot(a,state));
+  state.battle.matches=[{id:'next',done:false}];
+  assert.ok(sendCupSnapshot(a,state));
+  state.battle.waitTicks=0;
+  assert.ok(sendCupSnapshot(a,state));
+  const active=packet('next',1,[1]);
+  assert.ok(sendCupSnapshot(a,active));
+  assert.ok(sendCupSnapshot(a,packet('next',2,[])));
+  assert.ok(sendCupSnapshot(a,state));
+  assert.equal(a.messages.length,7);
 });
