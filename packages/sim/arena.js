@@ -44,6 +44,9 @@ const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
 const DUEL_SIDE = 240;
+// Independent v3.6 duel choices. The comparison runner overrides these
+// constants in isolated worker modules, never via a room or client option.
+const IMPACT_SIDE = 244;
 export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,crystal:1.40,mace:1.32,crimson:1.32,portal:1.46,scrap_mech:1.18});
 
 // Only original, hostile class power is scaled. A status such as burn has
@@ -201,7 +204,7 @@ export function createArena(builds, options = {}) {
   // Offline archive regression fixture only. Network rooms do not pass tuning,
   // and signature builds always play on the current court.
   const impact = !rumble && !classic && builds.length===2 && builds.every(b=>b.rulesetId===SIGNATURE_RULESET);
-  const side=options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
+  const side=impact?IMPACT_SIDE:options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
   const width = rumble ? Math.max(304, columns * 89) : classic ? 290 : side;
   const height = rumble ? Math.max(226, rows * 85) : classic ? 218 : side;
   const random = randomStream(seed);
