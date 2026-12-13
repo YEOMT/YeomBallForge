@@ -30,19 +30,19 @@
       },
       "after": {
         "revision": 7,
-        "tick": 1113,
+        "tick": 1038,
         "reason": "ko",
         "winner": "p1",
         "hp": [
           0,
-          208.5
+          124.1
         ],
         "hits": [
           {
             "kind": "signature-knuckle",
-            "damage": 2.2,
+            "damage": 1.9,
             "targetId": "p0",
-            "seq": 217
+            "seq": 228
           }
         ]
       }
@@ -196,69 +196,10 @@
       "title": "철퇴 × 고무해적",
       "level": 20,
       "lane": "c",
-      "seed": 3601,
-      "from": 80,
+      "seed": 3661,
+      "from": 10,
       "seconds": 3.9,
       "rate": 1,
-      "before": {
-        "revision": 6,
-        "tick": 318,
-        "reason": "ko",
-        "winner": "p0",
-        "hp": [
-          109.1,
-          0
-        ],
-        "hits": [
-          {
-            "kind": "signature-quake",
-            "damage": 45.9,
-            "targetId": "p1",
-            "seq": 142
-          },
-          {
-            "kind": "signature-meteor-fist",
-            "damage": 42.7,
-            "targetId": "p0",
-            "seq": 144
-          }
-        ]
-      },
-      "after": {
-        "revision": 7,
-        "tick": 318,
-        "reason": "ko",
-        "winner": "p0",
-        "hp": [
-          139.7,
-          0
-        ],
-        "hits": [
-          {
-            "kind": "signature-quake",
-            "damage": 27,
-            "targetId": "p1",
-            "seq": 143
-          },
-          {
-            "kind": "signature-meteor-fist",
-            "damage": 42.7,
-            "targetId": "p0",
-            "seq": 145
-          }
-        ]
-      }
-    },
-    {
-      "pair": 0,
-      "title": "철퇴 × 고무해적",
-      "level": 20,
-      "lane": "c",
-      "seed": 3661,
-      "from": -82,
-      "seconds": 3.1,
-      "rate": 1,
-      "label": "벽꿍 KO",
       "before": {
         "revision": 6,
         "tick": 427,
@@ -279,19 +220,78 @@
       },
       "after": {
         "revision": 7,
-        "tick": 381,
+        "tick": 318,
         "reason": "ko",
         "winner": "p0",
         "hp": [
-          77.8,
+          197.4,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-quake",
+            "damage": 31.6,
+            "targetId": "p1",
+            "seq": 141
+          },
+          {
+            "kind": "signature-meteor-fist",
+            "damage": 42.7,
+            "targetId": "p0",
+            "seq": 143
+          }
+        ]
+      }
+    },
+    {
+      "pair": 0,
+      "title": "철퇴 × 고무해적",
+      "level": 20,
+      "lane": "c",
+      "seed": 3665,
+      "from": -82,
+      "seconds": 3.1,
+      "rate": 1,
+      "label": "벽꿍 KO",
+      "before": {
+        "revision": 6,
+        "tick": 318,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          136.1,
+          0
+        ],
+        "hits": [
+          {
+            "kind": "signature-quake",
+            "damage": 32.5,
+            "targetId": "p1",
+            "seq": 148
+          },
+          {
+            "kind": "signature-meteor-fist",
+            "damage": 42.7,
+            "targetId": "p0",
+            "seq": 150
+          }
+        ]
+      },
+      "after": {
+        "revision": 7,
+        "tick": 432,
+        "reason": "ko",
+        "winner": "p0",
+        "hp": [
+          128,
           0
         ],
         "hits": [
           {
             "kind": "wallslam",
-            "damage": 6.6,
+            "damage": 0.8,
             "targetId": "p1",
-            "seq": 178
+            "seq": 175
           }
         ]
       }
@@ -374,18 +374,18 @@
       },
       {
         "frames": 94,
-        "cues": 32
+        "cues": 27
       },
       {
         "frames": 74,
-        "cues": 23
+        "cues": 15
       },
       {
         "frames": 74,
         "cues": 12
       }
     ],
-    "peak": 0.12260768562555313,
+    "peak": 0.10826798528432846,
     "stats": {
       "owners": 0,
       "nodes": 0,
@@ -394,8 +394,8 @@
       "voices": 0,
       "peakNodes": 8,
       "peakVoices": 4,
-      "played": 158,
-      "dropped": 2,
+      "played": 142,
+      "dropped": 5,
       "limits": {
         "sfxNodes": 8,
         "voices": 4,
@@ -404,5 +404,5 @@
     },
     "fps": 24
   },
-  "bytes": 6399443
+  "bytes": 6393424
 }

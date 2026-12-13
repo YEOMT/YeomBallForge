@@ -65,10 +65,10 @@ function findField(){
 }
 function scenes(){
   if(job==='endings')return [
-    scene(0,9,'a',3604,-32,3,{cause:'body'}),
+    scene(0,9,'a',3602,-32,3,{cause:'body'}),
     scene(7,20,'b',3608,-32,3,{cause:'shard'}),
     scene(1,9,'a',3604,-32,3,{mirror:true,title:'불꽃 × 불꽃',cause:'burn'}),
-    scene(0,20,'c',3661,-32,3,{cause:'wallslam'}),
+    scene(0,20,'c',3665,-32,3,{cause:'wallslam'}),
     scene(1,15,'b',3607,-32,3,{cause:'signature-scorch'}),
     scene(7,1,'a',3601,-32,3,{title:'기본 공 × 기본 공',cause:'decision_time'}),
     scene(2,9,'b',3604,-32,3,{cause:'decision_double_ko'}),
@@ -79,10 +79,10 @@ function scenes(){
   if(job==='sound'||job==='silent')return [
     scene(0,9,'a',3601,458,2.7),scene(1,16,'b',3602,385,2.5),
     scene(2,20,'a',3603,30,2.8),scene(3,20,'c',3604,130,3.3),
-    scene(0,20,'c',3601,80,3.9),scene(0,20,'c',3661,-82,3.1,{label:'벽꿍 KO'}),findField()
+    scene(0,20,'c',3661,10,3.9),scene(0,20,'c',3665,-82,3.1,{label:'벽꿍 KO'}),findField()
   ];
   if(job==='slow')return [
-    scene(0,20,'c',3601,-60,8.5,{rate:.25}),
+    scene(0,20,'c',3665,-60,8.5,{rate:.25,label:'벽꿍 KO'}),
     {...findField(),from:-60,seconds:8.5,rate:.25}
   ];
   return [scene(3,20,'c',3604,130,2.5),scene(0,20,'b',3601,110,2.5)];

@@ -76,19 +76,19 @@
       },
       "after": {
         "revision": 7,
-        "tick": 579,
+        "tick": 518,
         "reason": "ko",
         "winner": "p0",
         "hp": [
-          126.3,
+          177.8,
           0
         ],
         "hits": [
           {
             "kind": "signature-titan-mace",
-            "damage": 31.6,
+            "damage": 17.4,
             "targetId": "p1",
-            "seq": 200
+            "seq": 187
           }
         ]
       }
@@ -101,7 +101,7 @@
       "scale": 1,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1254,
+      "labels": 1232,
       "minEdge": 4.127753833372591,
       "configs": [
         {
@@ -129,8 +129,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -151,7 +151,7 @@
       "scale": 1,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1248,
+      "labels": 1227,
       "minEdge": 5.528538926180708,
       "configs": [
         {
@@ -179,8 +179,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -201,7 +201,7 @@
       "scale": 1,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1253,
+      "labels": 1232,
       "minEdge": 6.039215686274492,
       "configs": [
         {
@@ -229,8 +229,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -251,7 +251,7 @@
       "scale": 1,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1254,
+      "labels": 1232,
       "minEdge": 14.192156862745044,
       "configs": [
         {
@@ -279,8 +279,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -301,7 +301,7 @@
       "scale": 1,
       "fullscreen": true,
       "checked": 225,
-      "labels": 1248,
+      "labels": 1227,
       "minEdge": 14.192156862748227,
       "configs": [
         {
@@ -329,8 +329,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -351,7 +351,7 @@
       "scale": 2,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1254,
+      "labels": 1232,
       "minEdge": 4.127753833372591,
       "configs": [
         {
@@ -379,8 +379,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -401,7 +401,7 @@
       "scale": 2,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1248,
+      "labels": 1227,
       "minEdge": 5.528538926180708,
       "configs": [
         {
@@ -429,8 +429,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -451,7 +451,7 @@
       "scale": 2,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1253,
+      "labels": 1232,
       "minEdge": 6.039215686274492,
       "configs": [
         {
@@ -479,8 +479,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -501,7 +501,7 @@
       "scale": 2,
       "fullscreen": false,
       "checked": 225,
-      "labels": 1254,
+      "labels": 1232,
       "minEdge": 14.192156862745044,
       "configs": [
         {
@@ -529,8 +529,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},
@@ -551,7 +551,7 @@
       "scale": 2,
       "fullscreen": true,
       "checked": 225,
-      "labels": 1248,
+      "labels": 1227,
       "minEdge": 14.192156862748227,
       "configs": [
         {
@@ -579,8 +579,8 @@
           "opts": {
             "shake": false
           },
-          "peak": 16,
-          "trail": 3
+          "peak": 12,
+          "trail": 5
         },
         {
           "opts": {},

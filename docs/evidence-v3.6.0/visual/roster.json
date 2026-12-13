@@ -30,19 +30,19 @@
       },
       "after": {
         "revision": 7,
-        "tick": 1113,
+        "tick": 1038,
         "reason": "ko",
         "winner": "p1",
         "hp": [
           0,
-          208.5
+          124.1
         ],
         "hits": [
           {
             "kind": "signature-knuckle",
-            "damage": 2.2,
+            "damage": 1.9,
             "targetId": "p0",
-            "seq": 217
+            "seq": 228
           }
         ]
       }
@@ -474,19 +474,19 @@
       },
       "after": {
         "revision": 7,
-        "tick": 782,
+        "tick": 773,
         "reason": "ko",
         "winner": "p1",
         "hp": [
           0,
-          183.3
+          240.5
         ],
         "hits": [
           {
             "kind": "signature-knuckle",
-            "damage": 7.5,
+            "damage": 3.2,
             "targetId": "p0",
-            "seq": 234
+            "seq": 217
           }
         ]
       }
@@ -924,19 +924,19 @@
       },
       "after": {
         "revision": 7,
-        "tick": 464,
+        "tick": 527,
         "reason": "ko",
         "winner": "p1",
         "hp": [
           0,
-          282.7
+          233.8
         ],
         "hits": [
           {
-            "kind": "signature-knuckle",
-            "damage": 2,
+            "kind": "signature-tempest-fist",
+            "damage": 3.6,
             "targetId": "p0",
-            "seq": 177
+            "seq": 196
           }
         ]
       }
@@ -1486,5 +1486,5 @@
     },
     "fps": 24
   },
-  "bytes": 12111802
+  "bytes": 12104384
 }
