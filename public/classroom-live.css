@@ -1,0 +1,21 @@
+/* Preserve the existing two-column lobby and native scrolling when the list
+   grows. The class count and reconnection status remain visible above it. */
+.sf-people .sf-section-heading{flex-wrap:wrap;gap:6px 12px}
+.sf-people .sf-section-heading span{font-variant-numeric:tabular-nums;word-break:keep-all}
+.sf-people .sf-roster .sf-offline small,.sf-session .sf-attendance-note,
+.sf-invite [data-qr-error],.ct-roster li.sf-offline span{color:#ffd281}
+.sf-host-lobby .sf-people h4{margin-block:16px 6px}
+.sf-host-lobby .sf-roster .sf-link{margin-left:auto;flex-shrink:0}
+.sf-host-lobby .sf-roster li>div,.ct-roster li>b{overflow-wrap:anywhere}
+.sf-host-lobby .sf-errors{overflow-wrap:anywhere;white-space:pre-line}
+.sf-invite [data-qr-error]{max-width:12em;word-break:keep-all}
+.sf-session [data-banner]:has(.sf-banner):has(~ .sf-wrap[inert]){position:sticky;top:0;z-index:14}
+.sf-session .ct-schedule [data-traffic]{font-variant-numeric:tabular-nums;word-break:keep-all}
+.sf-session [data-replay-status]:empty{display:none}
+@media(max-width:540px){
+  .sf-host-lobby .sf-people .sf-roster{grid-template-columns:minmax(0,1fr)}
+  .sf-host-lobby .sf-invite:has([data-qr-error]:not([hidden])){flex-wrap:wrap}
+  .sf-host-lobby .sf-invite [data-qr-error]{max-width:100%;margin:0}
+  .sf-session .ct-prep .ct-metrics{gap:6px}
+  .sf-session .ct-prep .ct-metrics dt{font-size:clamp(12px,3.65vw,15px)}
+}

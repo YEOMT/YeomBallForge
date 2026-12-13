@@ -1,3 +1,4 @@
+import {voidText} from './classroom-live.js';
 import {button,esc,who,roundName} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
 import {highlightButtons} from './broadcast-ui.js';
@@ -10,7 +11,7 @@ function resultsList(room,me,rows,tournament,limit){
   const list=tournament?rows.filter(p=>p.rank<=limit):rows.slice(0,limit);
   const extras=rows.length-list.length;
   const entries=rows=>rows.map(p=>'<li'+(p.id===me.id?' class="ct-me"':'')+'><b>'+p.rank+'위</b><span>'+
-    esc(p.name||who(room,p.id))+(p.id===me.id?' · 나':'')+'</span><strong>'+
+    esc(who(room,p.id,p.name))+(p.id===me.id?' · 나':'')+'</span><strong>'+
     (tournament?(p.wins||0)+'승':points(p.rating))+'</strong></li>').join('');
   return '<ol class="ct-list">'+entries(list)+'</ol>'+
     (tournament&&extras>0?'<details><summary>남은 대진 결과</summary><ol class="ct-list">'+entries(rows.slice(list.length))+'</ol></details>':'');
@@ -22,10 +23,10 @@ function podium(room,rows,tournament){
   const champ=room.players.find(p=>p.id===winner.id);
   const art=champ?.ballId?portrait(ballOf(champ),'ball-portrait-hero'):'';
   const top=tournament?rows.filter(p=>p.rank<=3):rows.slice(0,3);
-  const peers=top.slice(1).map(p=>'<div><span>'+p.rank+'위</span> <strong>'+esc(p.name||who(room,p.id))+'</strong><small>'+
+  const peers=top.slice(1).map(p=>'<div><span>'+p.rank+'위</span> <strong>'+esc(who(room,p.id,p.name))+'</strong><small>'+
     (tournament?(p.wins||0)+'승':points(p.rating))+'</small></div>').join('');
   return '<section class="sf-panel ct-podium"><p>'+(tournament?'토너먼트':'우리 반')+' 우승</p>'+
-    '<div class="sf-champion">'+art+'<h2>'+esc(winner.name||who(room,winner.id))+'</h2><p>'+
+    '<div class="sf-champion">'+art+'<h2>'+esc(who(room,winner.id,winner.name))+'</h2><p>'+
     (tournament?esc(winner.ballName||champ?.ballName||''):points(winner.rating))+'</p></div>'+
     (peers?'<div class="ct-runners">'+peers+'</div>':'')+'</section>';
 }
@@ -36,10 +37,10 @@ function records(room,me){
   if(!matches.length)return '';
   const items=matches.map(match=>{
     const valid=match.status!=='void'&&match.result!=='void';
-    const name=match.opponent?.name||match.participants?.map(p=>p.name).join(' vs ')||'경기 기록';
+    const name=match.opponent?who(room,match.opponent.id,match.opponent.name):match.participants?.map(p=>who(room,p.id,p.name)).join(' vs ')||'경기 기록';
     const moment=matchMoment(match,me.role==='teacher'?match.winnerId:me.id);
     const outcome=me.role==='teacher'?'':match.result==='win'?'승리':match.result==='loss'?'패배':'';
-    return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:'무효 경기 · 점수 변동 없음')+'</strong>'+
+    return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:esc(voidText(match)))+'</strong>'+
       (valid?'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+
         clarityReport(match,me.role==='teacher'?match.winnerId:me.id)+
         (room.settings.mode==='tournament'?'':'<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>'):'')+'</article>';
@@ -54,7 +55,7 @@ function learning(room){
     '명</dd></div><div><dt>전체 응답</dt><dd>'+sum('answered')+'회</dd></div><div><dt>정답</dt><dd>'+sum('correct')+'개</dd></div></dl>'+
     '<details class="sf-learning"><summary>학생별 학습 기록</summary><div class="sf-table-wrap"><table>'+
     '<thead><tr><th>참가자</th><th>응답</th><th>정답</th></tr></thead><tbody>'+
-    players.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+(p.answered||0)+'</td><td>'+(p.correct||0)+'</td></tr>').join('')+
+    players.map(p=>'<tr><td>'+esc(who(room,p.id,p.name))+'</td><td>'+(p.answered||0)+'</td><td>'+(p.correct||0)+'</td></tr>').join('')+
     '</tbody></table></div></details></section>';
 }
 
@@ -68,7 +69,7 @@ function personal(room,me,rows,tournament){
     line=opponent?roundName(last.roundSize)+' · 상대 '+who(room,opponent):place?'단독 출전':'';
   }
   const wrong=(me.wrongAnswers||[]).slice(0,3);
-  return '<section class="sf-panel ct-personal"><h2>'+esc(me.name)+' · 최종 결과</h2>'+
+  return '<section class="sf-panel ct-personal"><h2>'+esc(who(room,me.id,me.name))+' · 최종 결과</h2>'+
     '<strong>'+rank+'</strong>'+(tournament?'':'<b>'+points(me.rating)+'</b>')+
     '<dl><div><dt>'+(tournament?'진출 단계':'내 전적')+'</dt><dd>'+esc(line)+'</dd></div>'+
     '<div><dt>정답</dt><dd>'+(me.correct||0)+' / '+(me.answered||0)+'</dd></div></dl>'+

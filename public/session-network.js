@@ -1,4 +1,4 @@
-import {PROTOCOL_VERSION,SIGNATURE_HANDSHAKE,readReplayChunk} from './packages/protocol/index.js';
+import {PROTOCOL_VERSION,SIGNATURE_HANDSHAKE,MAX_PAYLOAD,readReplayChunk,versionMismatch} from './packages/protocol/index.js';
 
 const STORAGE_KEY = "ds-ball-forge-session-v1";
 const terminalMessages = {
@@ -33,152 +33,318 @@ export function socketAddress(address) {
   return url;
 }
 
+const connectionError = () => new Error('수업 서버 연결이 지연됩니다. 연결을 확인한 뒤 다시 시도해 주세요.');
+const changedRun = () => new Error('새 판이 시작됐어요. 현재 상태를 확인하세요.');
+function ackError(msg) {
+  if(msg.code==='VERSION_MISMATCH')return versionMismatch();
+  return Object.assign(new Error(msg.error || '요청을 처리할 수 없습니다.'), {code:msg.code});
+}
+function verifyRelease(reply) {
+  // SHA identifies the deployed artifacts for operator checks. A documentation
+  // commit can differ without changing any of the compatibility fields.
+  const config=globalThis.BALLFORGE_CONFIG || {};
+  if(Object.keys(SIGNATURE_HANDSHAKE).some(k=>reply?.[k]!==SIGNATURE_HANDSHAKE[k]) ||
+     (config.version && config.version!==reply.buildVersion))throw versionMismatch();
+}
+
+// Only the teacher entry dialog opens a diagnostic socket. There are no
+// credentials, seat allocation or polling in this exchange.
+export function probeServer(address,signal) {
+  return new Promise((resolve,reject)=>{
+    const ws=new WebSocket(socketAddress(address)), commandId=requestId();
+    const timer=setTimeout(fail,6000);
+    function finish(error,release){
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',fail);
+      ws.onclose=ws.onerror=ws.onopen=ws.onmessage=null;
+      ws.close();
+      if(error)reject(error);else resolve(release);
+    }
+    function fail(){finish(connectionError());}
+    signal?.addEventListener('abort',fail,{once:true});
+    if(signal?.aborted)return fail();
+    ws.onerror=ws.onclose=fail;
+    ws.onopen=()=>ws.send(JSON.stringify({...SIGNATURE_HANDSHAKE,type:'probe',commandId}));
+    ws.onmessage=event=>{
+      try{
+        const m=JSON.parse(event.data);
+        if(m.type!=='ack'||m.commandId!==commandId)return;
+        if(!m.ok)throw ackError(m);
+        verifyRelease(m.data);
+        finish(null,m.data);
+      }catch(error){finish(error);}
+    };
+  });
+}
+
+const reads=new Set(['bankPreview','replay']);
+const noSnapshot=new Set([...reads,'watch','close']);
+const interrupted=()=>new Error('처리 기록이 없어요. 현재 상태를 확인하고 다시 시도하세요.');
 export class GameConnection {
-  constructor(url, handlers) {
-    this.url = socketAddress(url);
-    this.handlers = handlers;
-    this.requests = new Map();
-    this.closed = false;
-    this.ready = false;
-    this.runId = null;
-    this.retries = 0;
+  constructor(url,handlers){
+    this.url=socketAddress(url);
+    this.handlers=handlers;
+    this.requests=new Map();
+    this.closed=false;
+    this.ready=false;
+    this.retries=0;
+    this.checkLive=()=>{
+      if(this.closed||globalThis.document?.hidden)return;
+      if(this.retryTimer){
+        clearTimeout(this.retryTimer);
+        this.retryTimer=null;
+        return this.dial({mode:'resume'});
+      }
+      if(!this.ready||this.ping)return;
+      const commandId=requestId();
+      this.ping={commandId,timer:setTimeout(()=>this.recover(),4000)};
+      this.send({...SIGNATURE_HANDSHAKE,type:'probe',commandId});
+    };
   }
 
-  request(type, fields = {}, handshake = false) {
-    if (this.ws?.readyState !== WebSocket.OPEN || (!handshake && !this.ready)) {
-      return Promise.reject(new Error("서버에 다시 연결한 뒤 시도해 주세요."));
+  // A refresh keeps only opaque references to uncertain commands, never
+  // answers, bank contents, a password or a copy of a replay.
+  save(){
+    if(!this.identity||this.closed)return;
+    const pending=[];
+    for(const {payload:{commandId,type,runId}} of this.requests.values()){
+      if(!reads.has(type))pending.push({commandId,type,runId});
     }
-    const commandId = requestId();
-    const payload = { ...fields, type, commandId, version:PROTOCOL_VERSION };
-    if(handshake)Object.assign(payload,SIGNATURE_HANDSHAKE);
-    if (!handshake) { payload.runId = this.runId; payload.phase = fields.phase ?? this.phase; }
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        this.requests.delete(commandId);
-        reject(new Error("응답이 늦어지고 있습니다. 현재 상태를 확인해 주세요."));
-      }, 15000);
-      this.requests.set(commandId, { resolve, reject, timer, payload, handshake });
-      try { this.ws.send(JSON.stringify(payload)); }
-      catch { this.reject(commandId, "연결을 확인해 주세요."); }
+    remember({...this.identity,pending});
+  }
+
+  send(packet){
+    try{this.ws.send(JSON.stringify(packet));}catch{this.recover();}
+  }
+  request(type,fields={}){
+    if(!this.ready||this.ws?.readyState!==WebSocket.OPEN)
+      return Promise.reject(new Error('서버에 다시 연결한 뒤 시도해 주세요.'));
+    const commandId=requestId();
+    const payload={...fields,type,commandId,version:PROTOCOL_VERSION,runId:this.runId,
+      connectionEpoch:this.identity.connectionEpoch,phase:fields.phase??this.phase,
+      phaseRevision:fields.phaseRevision??this.phaseRevision};
+    if(new TextEncoder().encode(JSON.stringify(payload)).length>MAX_PAYLOAD)
+      return Promise.reject(new Error('전송 크기가 128KiB를 넘습니다. 파일을 줄여 주세요. 기존 문제은행은 유지됩니다.'));
+    return new Promise((resolve,reject)=>{
+      const entry={payload,resolve,reject};
+      this.requests.set(commandId,entry);
+      this.save();
+      this.transmit(entry);
     });
   }
-
-  reject(id, message) {
-    const entry = this.requests.get(id);
-    if (!entry) return;
+  transmit(entry){
+    // A missing ACK isn't a rejection. Re-establish ownership and consult
+    // the server instead of unlocking a paid button on timeout.
+    entry.timer=setTimeout(()=>this.recover(),15000);
+    this.send(entry.payload);
+  }
+  finish(id,error,data){
+    const entry=this.requests.get(id);
+    if(!entry)return;
     clearTimeout(entry.timer);
     this.requests.delete(id);
-    entry.reject(new Error(message));
+    this.save();
+    if(error)entry.reject(error);else entry.resolve(data||{});
+  }
+  cancelReplay(){
+    for(const [id,e] of this.requests)if(e.payload.type==='replay')this.finish(id,new Error('다시보기를 닫았어요.'));
   }
 
-  async open(args, reconnect = false) {
-    const saved = getSavedSession() || this.identity;
-    if (args.mode === "resume" && !saved) throw new Error("복원할 참가 정보가 없습니다.");
-    const ws = new WebSocket(this.url);
-    this.ws = ws;
-    let authenticated = false;
-    try {
-      await new Promise((resolve, reject) => {
-        const fail = () => reject(new Error("게임 서버에 연결하지 못했습니다. 서버 주소와 네트워크를 확인해 주세요."));
-        const timer = setTimeout(() => { ws.close(); fail(); }, 9000);
-        ws.onopen = () => { clearTimeout(timer); resolve(); };
-        ws.onerror = ws.onclose = () => { clearTimeout(timer); fail(); };
-      });
-      if (this.closed) throw new Error("접속을 취소했습니다.");
-      ws.onmessage = event => {
-        let msg;
-        try { msg = JSON.parse(event.data); } catch { return; }
-        if(msg.type==="replayChunk"){
-          const entry=this.requests.get(msg.commandId);
-          if(!entry||ws!==this.ws)return;
-          try { msg=readReplayChunk(entry,msg); }
-          catch { this.reject(msg.commandId,"리플레이를 다시 열어 주세요.");return; }
-          if(!msg)return;
-        }
-        if (msg.type === "ack") {
-          const entry = this.requests.get(msg.commandId);
-          if (!entry) return;
-          clearTimeout(entry.timer);
-          this.requests.delete(msg.commandId);
-          if (msg.ok) entry.resolve(msg.data || {});
-          else {
-            if (entry.handshake && args.mode === "resume" && msg.code!=='VERSION_MISMATCH') {
-              remember(null);
-              this.identity = null;
-            }
-            const error=new Error(msg.code==='VERSION_MISMATCH'?'새로고침이 필요해요. 새로고침한 뒤 다시 참가해 주세요.':typeof msg.error === "string" ? msg.error : "요청을 처리할 수 없습니다.");error.code=msg.code;entry.reject(error);
-          }
-        } else {
-          if(['state','battle'].includes(msg.type)){
-            const stamp=msg.type==='state'?msg.room:msg;
-            if(Number.isFinite(stamp.stateSeq)&&stamp.stateSeq<=(this.stateSeq??-1))return;
-            if(Number.isFinite(stamp.runGeneration)&&stamp.runGeneration<(this.runGeneration??-1))return;
-            if(Number.isFinite(stamp.stateSeq))this.stateSeq=stamp.stateSeq;
-            if(Number.isFinite(stamp.runGeneration))this.runGeneration=stamp.runGeneration;
-          }
-          if (msg.type === "state") {this.runId = msg.room.runId; this.phase = msg.room.phase;}
-          this.handlers.message(msg);
-        }
-      };
-      ws.onclose = event => {
-        if (this.closed || this.ws !== ws) return;
-        this.ready = false;
-        for (const [id, entry] of this.requests) {
-          delete entry.parts; // resumed requests start from chunk zero
-          if (entry.handshake) this.reject(id, "서버 연결이 종료되었습니다.");
-        }
-        if (terminalMessages[event.code]) {
-          this.end(true);
-          this.handlers.terminal(terminalMessages[event.code]);
-        } else if (authenticated) this.retry();
-      };
-      const fields = args.mode === "create" ? { password: args.password || "" }
-        : args.mode === "join" ? { code: String(args.code).trim(), name: String(args.name).trim() }
-        : { code: saved.code, token: saved.token };
-      const data = await this.request(args.mode, fields, true);
-      authenticated = true;
-      this.ready = true;
-      this.retries = 0;
-      this.identity = { ...saved, ...data, name: args.name || (args.mode === "resume" ? saved?.name : "") };
-      remember(this.identity);
-      if (reconnect) {
-        this.handlers.status("");
-        for (const entry of this.requests.values()) {
-          if (!entry.handshake) ws.send(JSON.stringify(entry.payload));
-        }
-      }
-      return this.identity;
-    } catch (error) {
-      ws.close();
-      throw error;
+  open(args){
+    if(this.closed||this.ws)return Promise.reject(connectionError());
+    if(args.mode==='resume'){
+      const saved=getSavedSession();
+      if(!saved)return Promise.reject(new Error('복원할 참가 정보가 없습니다.'));
+      const {pending=[],...identity}=saved;
+      this.identity=identity;
+      for(const payload of pending)this.requests.set(payload.commandId,{payload,resolve(){},reject:()=>this.handlers.notice?.(interrupted().message)});
+    }
+    return new Promise((resolve,reject)=>{
+      this.initial={resolve,reject};
+      this.dial(args);
+    });
+  }
+  dial(args){
+    if(this.closed||this.ws)return;
+    const mode=args.mode;
+    const fields=mode==='create'?{password:args.password||''}:mode==='join'?
+      {code:String(args.code).trim(),name:String(args.name).trim()}:{code:this.identity.code,token:this.identity.token};
+    const commandId=requestId();
+    let ws;
+    try{ws=new WebSocket(this.url);}catch{return this.recover();}
+    this.ws=ws;
+    this.handshake={mode,commandId,code:fields.code};
+    this.timer=setTimeout(()=>this.recover(),10000);
+    ws.onopen=()=>{
+      if(ws===this.ws)this.send({...fields,type:mode,commandId,...SIGNATURE_HANDSHAKE});
+    };
+    ws.onmessage=event=>{
+      if(ws!==this.ws)return;
+      let msg;
+      try{msg=JSON.parse(event.data);}catch{return;}
+      this.receive(msg);
+    };
+    ws.onclose=event=>{
+      if(ws!==this.ws)return;
+      if(terminalMessages[event.code])this.stop(new Error(terminalMessages[event.code]),true);
+      else this.recover();
+    };
+  }
+
+  authenticate(m){
+    const {mode,code}=this.handshake;
+    if(!m.ok){
+      const error=ackError(m);
+      if(!this.initial&&!['VERSION_MISMATCH','SESSION_EXPIRED'].includes(error.code))return this.recover();
+      return this.stop(error,m.code==='SESSION_EXPIRED');
+    }
+    const who=m.data;
+    try{verifyRelease(who);}catch(error){return this.stop(error,false);}
+    if(!who.playerId||!who.token||!/^\d{6}$/.test(who.code)||!Number.isInteger(who.connectionEpoch)||
+      (code&&code!==who.code)||(mode==='create'&&who.role!=='teacher')||(mode==='join'&&who.role!=='student')||
+      (mode==='resume'&&(who.playerId!==this.identity.playerId||who.role!==this.identity.role||who.token!==this.identity.token))){
+      return this.stop(new Error('참가 정보를 확인할 수 없습니다.'),false);
+    }
+    this.handshake=null;
+    this.identity=who;
+    this.accepted=true;
+    this.save();
+    this.handlers.admitted?.(who);
+    this.handlers.status('내 공과 점수를 확인 중');
+  }
+
+  receive(msg){
+    if(this.handshake){
+      if(msg.type==='ack'&&msg.commandId===this.handshake.commandId)this.authenticate(msg);
+      return;
+    }
+    if(msg.type==='state'||msg.type==='battle')return this.snapshot(msg);
+    if(msg.type==='replayChunk'){
+      const entry=this.requests.get(msg.commandId);
+      if(!entry||!this.ready)return;
+      try{msg=readReplayChunk(entry,msg);}
+      catch{return this.finish(msg.commandId,new Error('리플레이를 다시 열어 주세요.'));}
+      if(!msg)return;
+    }
+    if(msg.type!=='ack')return;
+    const id=msg.commandId;
+    if(this.ping?.commandId===id){
+      clearTimeout(this.ping.timer);this.ping=null;
+      if(!msg.ok)return this.stop(ackError(msg),false);
+      try{verifyRelease(msg.data);}catch(error){this.stop(error,false);}
+      return;
+    }
+    if(this.queries?.has(id)){
+      const target=this.queries.get(id);
+      this.queries.delete(id);
+      if(!msg.ok)return this.recover();
+      this.finish(target,msg.data?.applied?null:interrupted(),msg.data?.result);
+      if(!this.queries.size)this.unlock();
+      return;
+    }
+    const entry=this.requests.get(id);
+    if(!entry||!this.ready)return;
+    if(!msg.ok)return this.finish(id,ackError(msg));
+    if(entry.payload.type==='replay'&&entry.payload.matchId!==msg.data?.matchId)
+      return this.finish(id,new Error('다시보기 경기 정보가 다릅니다.'));
+    if(noSnapshot.has(entry.payload.type))return this.finish(id,null,msg.data);
+    // Do not resolve the action before its authoritative state is installed.
+    entry.approved=msg.data||{};
+  }
+
+  snapshot(msg){
+    const full=msg.type==='state', stamp=full?msg.room:msg;
+    if(!full&&(!this.hasState||stamp.runId!==this.runId||stamp.runGeneration!==this.runGeneration||
+      stamp.phaseRevision!==this.phaseRevision))return;
+    if(full&&(stamp?.code!==this.identity.code||msg.me?.id!==this.identity.playerId||msg.me.role!==this.identity.role))return;
+    if(!stamp.runId||![stamp.runGeneration,stamp.stateSeq,stamp.phaseRevision].every(Number.isSafeInteger)||
+       stamp.runGeneration<(this.runGeneration??0)||stamp.stateSeq<=(this.stateSeq??-1)||
+       (stamp.runGeneration===this.runGeneration&&(stamp.runId!==this.runId||stamp.phaseRevision<this.phaseRevision)))return;
+    this.stateSeq=stamp.stateSeq;
+    if(!full)return this.handlers.message(msg);
+    const nextRun=this.runId&&stamp.runId!==this.runId;
+    this.runId=stamp.runId;this.runGeneration=stamp.runGeneration;
+    this.phase=stamp.phase;this.phaseRevision=stamp.phaseRevision;
+    this.handlers.message(msg);
+    const ack=this.requests.get(msg.ackCommandId);
+    if(ack?.approved)this.finish(msg.ackCommandId,null,ack.approved);
+    if(nextRun||!this.hasState){
+      this.hasState=true;
+      this.reconcile(msg.me);
     }
   }
 
-  retry() {
-    if (this.closed) return;
-    this.handlers.status("다시 연결하고 있어요 · 잠시 기다려 주세요");
-    const delay = Math.min(8000, 500 * 2 ** this.retries++);
-    clearTimeout(this.retryTimer);
-    this.retryTimer = setTimeout(async () => {
-      try { await this.open({ mode: "resume" }, true); }
-      catch (error) {
-        if (this.closed) return;
-        if(error.code==='VERSION_MISMATCH'){this.end(false);this.handlers.terminal(error.message);return;}
-        if (this.identity) this.retry();
-        else {
-          this.end(true);
-          this.handlers.terminal(error.message);
-        }
-      }
-    }, delay);
+  reconcile(me){
+    this.queries=new Map();
+    this.queueCancelled=me.queueCancelled&&!me.currentMatch&&this.phase==='ACTIVE';
+    for(const [id,e] of this.requests){
+      const {type,runId}=e.payload;
+      if(runId!==this.runId){this.finish(id,changedRun());continue;}
+      if(type==='replay')continue;
+      if(type==='bankPreview'){this.finish(id,new Error('문제 목록을 다시 열어 주세요.'));continue;}
+      const commandId=requestId();
+      this.queries.set(commandId,id);
+      this.send({type:'commandStatus',commandId,targetType:type,targetId:id,runId,
+        connectionEpoch:this.identity.connectionEpoch,version:PROTOCOL_VERSION});
+      if(!this.ws)return;
+    }
+    if(!this.queries.size)this.unlock();
+  }
+  unlock(){
+    clearTimeout(this.timer);
+    this.retries=0;
+    this.ready=true;
+    if(this.initial){
+      this.initial.resolve(this.identity);this.initial=null;
+      for(const event of ['pageshow','online'])globalThis.addEventListener?.(event,this.checkLive);
+      globalThis.document?.addEventListener('visibilitychange',this.checkLive);
+    }
+    this.handlers.status('');
+    if(this.queueCancelled)this.handlers.notice?.('대기가 취소됐어요 · 다시 신청');
+    for(const e of this.requests.values()){
+      if(e.payload.type!=='replay')continue;
+      // Only this read can restart, from chunk zero on the new connection.
+      Object.assign(e.payload,{connectionEpoch:this.identity.connectionEpoch,phase:this.phase,phaseRevision:this.phaseRevision});
+      this.transmit(e);
+    }
   }
 
-  end(clearIdentity) {
-    this.closed = true;
-    this.ready = false;
+  detach(){
+    this.ready=this.hasState=false;
+    clearTimeout(this.timer);
+    clearTimeout(this.ping?.timer);this.ping=null;
+    this.queries=null;
+    const old=this.ws;this.ws=null;
+    if(old){old.onopen=old.onclose=old.onmessage=null;old.close();}
+    for(const e of this.requests.values()){clearTimeout(e.timer);delete e.parts;}
+  }
+  recover(){
+    if(this.closed||this.retryTimer)return;
+    this.detach();
+    if(this.initial&&!this.accepted)return this.stop(connectionError(),false);
+    if(this.initial&&this.retries>=2){
+      return this.stop(Object.assign(new Error('방에 등록됐어요. 다시 연결해 주세요.'),{code:'RECOVERY_REQUIRED'}),false);
+    }
+    this.handlers.status('다시 연결 중');
+    const delay=Math.min(8000,500*2**this.retries++*(.9+Math.random()*.2));
+    this.retryTimer=setTimeout(()=>{
+      this.retryTimer=null;
+      this.dial({mode:'resume'});
+    },delay);
+  }
+  stop(error,clear){
+    const opening=this.initial;
+    this.end(clear,error);
+    if(!opening)this.handlers.terminal(error.message);
+  }
+  end(clearIdentity,error=new Error('연결이 종료되었습니다.')){
+    this.closed=true;
     clearTimeout(this.retryTimer);
-    for (const id of this.requests.keys()) this.reject(id, "연결이 종료되었습니다.");
-    this.ws?.close();
-    if (clearIdentity) remember(null);
+    this.detach();
+    for(const event of ['pageshow','online'])globalThis.removeEventListener?.(event,this.checkLive);
+    globalThis.document?.removeEventListener('visibilitychange',this.checkLive);
+    for(const id of this.requests.keys())this.finish(id,error);
+    this.initial?.reject(error);this.initial=null;
+    if(clearIdentity&&this.identity?.token===getSavedSession()?.token)remember(null);
   }
 }

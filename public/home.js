@@ -4,6 +4,7 @@ import {fillIcons} from './icons.js';
 import {unlockAudio} from './arena.js';
 import {portrait, htmlEsc} from './ball-ui.js';
 import {SIGNATURE_CLASSES as classes} from './packages/content/signature-v3.js';
+import {probeServer,getSavedSession} from './session-network.js';
 import {closeLab} from './replay-lab.js';
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
@@ -61,9 +62,19 @@ function fitEntry(){
 window.visualViewport?.addEventListener('resize',fitEntry);
 window.visualViewport?.addEventListener('scroll',fitEntry);
 dialog.addEventListener('close',fitEntry);
-const queryCode = new URLSearchParams(location.search).get('code') || '';
+const requested=new URLSearchParams(location.search).get('code');
+let queryCode=/^\d{6}$/.test(requested)?requested:'',connecting=false;
+function admitted({role,code}){
+  // A different QR may have opened this tab. On approval even a reload
+  // before the first state must point at the newly accepted seat.
+  if(queryCode&&(role==='teacher'||code!==queryCode)){
+    queryCode=role==='student'?code:'';
+    history.replaceState(null,'',location.pathname+(queryCode?'?code='+queryCode:''));
+  }
+}
 const previewOnly = window.BALLFORGE_CONFIG?.requiresBackend && !window.BALLFORGE_CONFIG?.wsUrl;
-let practiceCleanup, practiceEpoch = 0;
+let practiceCleanup, practiceEpoch = 0, diagnosis;
+dialog.addEventListener('close',()=>diagnosis?.abort());
 
 function preferences() {
   try {return JSON.parse(localStorage.getItem('ballforge-prefs')) || {};} catch { return {}; }
@@ -74,6 +85,7 @@ function clearPractice() {
 }
 function overlay(title, content, wide=false) {
   clearPractice();
+  diagnosis?.abort();
   document.querySelector('#dialog-title').textContent=title;
   body.innerHTML=content;
   dialog.classList.toggle('wide',wide);
@@ -86,28 +98,66 @@ function returnHome() {
 async function connect(args) {
   const settings=window.BALLFORGE_CONFIG || {};
   if(settings.requiresBackend && !settings.wsUrl) throw new Error('공개 수업 서버 연결을 기다리고 있습니다. 선생님이 실행한 교실 서버 주소로 접속해 주세요.');
-  const {startSession}=await import('./session.js');
-  await startSession({...args,mount,onExit:returnHome,wsUrl:settings.wsUrl,reviewHidden});
-  dialog.close(); home.hidden=true; mount.hidden=false; window.scrollTo(0,0);
+  if(connecting||!mount.hidden)throw new Error('참가 정보를 확인하고 있어요.');
+  connecting=true;
+  try{
+    const {startSession}=await import('./session.js');
+    await startSession({...args,mount,onExit:returnHome,wsUrl:settings.wsUrl,reviewHidden,admitted});
+    dialog.close(); home.hidden=true; mount.hidden=false; window.scrollTo(0,0);
+  }finally{connecting=false;}
 }
 function entry(mode) {
   const student=mode==='join';
   if(previewOnly){
-    overlay(student?'수업에 참가하려면':'수업 방을 열려면','<div class="guide"><p>이 페이지의 실시간 수업 서버 연결이 아직 설정되지 않았습니다. '+(student?'선생님이 공유한 수업 서버의 QR 또는 주소를 열어 주세요.':'수업 서버를 연결하면 방 코드로 최대 30명이 함께 참가할 수 있습니다.')+'</p><p>지금은 이 기기에서 퀴즈, 강화, 공 선택과 CPU 대전을 모두 연습할 수 있습니다.</p><button id="try-practice" class="primary">혼자 연습하기</button><a href="https://github.com/YEOMT/YeomBallForge" target="_blank" rel="noreferrer">GitHub에서 게임 소스 보기</a></div>');
+    overlay('서버 설정 필요','<div class="guide"><p>이 페이지의 실시간 수업 서버 연결이 아직 설정되지 않았습니다. '+(student?'선생님이 공유한 수업 서버의 QR 또는 주소를 열어 주세요.':'수업 서버를 연결하면 방 코드로 최대 30명이 함께 참가할 수 있습니다.')+'</p><p>지금은 이 기기에서 퀴즈, 강화, 공 선택과 CPU 대전을 모두 연습할 수 있습니다.</p><button id="try-practice" class="primary">혼자 연습하기</button><a href="https://github.com/YEOMT/YeomBallForge" target="_blank" rel="noreferrer">GitHub에서 게임 소스 보기</a></div>');
     document.querySelector('#try-practice').onclick=practice;return;
   }
   overlay(student?'학생으로 참가':'교사 방 만들기','<form class="entry-form">'+(student?
     '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room"><span class="bf-copyable">수업 '+htmlEsc(queryCode)+'</span> <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label>':
-    '<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p>방을 만든 뒤 학생에게 QR 또는 6자리 방 코드를 공유하세요.</p>')+
+    '<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p role="status" data-server-status></p><button type="button" class="secondary" data-recheck hidden></button>')+
     '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'참가하기':'새 방 만들기')+'</button></form>');
   const form=body.querySelector('form');
+  const submit=form.querySelector('[type=submit]');
+  if(!student){
+    const status=form.querySelector('[data-server-status]'),retry=form.querySelector('[data-recheck]');
+    const check=async()=>{
+      const controller=diagnosis=new AbortController();
+      retry.hidden=true;submit.disabled=true;status.textContent='연결 확인 중';
+      try{
+        await probeServer(window.BALLFORGE_CONFIG?.wsUrl,controller.signal);
+        if(controller.signal.aborted)return;
+        status.textContent='수업 서버 연결됨';
+        submit.disabled=false;
+      }catch(error){
+        if(controller.signal.aborted)return;
+        const mismatch=error.code==='VERSION_MISMATCH';
+        status.textContent=mismatch?'버전이 달라요 · 새로고침':'연결 지연 · 다시 확인';
+        retry.textContent=mismatch?'새로고침':'다시 확인';
+        retry.onclick=mismatch?()=>location.reload():check;
+        retry.hidden=false;
+      }
+    };
+    check();
+  }
   if(student && /^\d{6}$/.test(queryCode)) {form.elements.code.value=queryCode; form.elements.name.focus();}
-  form.querySelector('[data-other-room]')?.addEventListener('click',()=>{form.querySelector('[data-code-entry]').hidden=false;form.elements.code.focus();});
+  form.querySelector('[data-other-room]')?.addEventListener('click',()=>{form.querySelector('[data-code-entry]').hidden=false;form.querySelector('.entry-room').hidden=true;form.elements.code.focus();});
   form.onsubmit=async event=>{
-    event.preventDefault(); const submit=form.querySelector('[type=submit]'),label=submit.textContent; submit.disabled=true;submit.textContent='연결 중…';
+    event.preventDefault(); if(submit.disabled)return; const label=submit.textContent; submit.disabled=true;submit.textContent='연결 중…';
     body.querySelector('.error').textContent='';
     try {await connect({mode,...Object.fromEntries(new FormData(form))});}
-    catch(error){const box=form.querySelector('.error');box.textContent=error.message;if(error.code==='VERSION_MISMATCH'){const reload=document.createElement('button');reload.type='button';reload.className='secondary';reload.textContent='새로고침';reload.onclick=()=>location.reload();box.append(reload);}}
+    catch(error){
+      const box=form.querySelector('.error');
+      box.textContent=error.message;
+      if(error.code==='RECOVERY_REQUIRED'){
+        dialog.close();
+        await refreshSaved();
+        document.querySelector('#restore-msg').textContent=error.message;
+      }else if(error.code==='VERSION_MISMATCH'){
+        const reload=document.createElement('button');
+        reload.type='button';reload.className='secondary';reload.textContent='새로고침';
+        reload.onclick=()=>location.reload();box.append(reload);
+      }
+    }
     finally{submit.disabled=false;submit.textContent=label;}
   };
 }
@@ -161,7 +211,7 @@ function settings(){
 window.openForgeCodex=codex; window.openForgeSettings=settings; window.openForgePractice=practice;
 fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'),guide,codex,settings,practice};
 const connectionStatus=document.querySelector('[data-connection-status]');
-if(connectionStatus)connectionStatus.textContent=previewOnly?'실시간 수업 연결 준비 중':'선생님의 방 코드로 참가하세요';
+if(connectionStatus)connectionStatus.textContent=previewOnly?'서버 설정 필요':'선생님의 방 코드로 참가하세요';
 if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
 const rosterPreview=document.querySelector('[data-roster-preview]');
 if(rosterPreview)rosterPreview.innerHTML=['crimson','blade','portal','summoner'].map(classId=>'<button class="home-ball" data-open="codex">'+portrait({classId,level:1})+'<span>'+htmlEsc(classes[classId].n[0])+'</span><small>'+htmlEsc(classes[classId].desc)+'</small></button>').join('');
@@ -171,11 +221,16 @@ document.querySelector('#nav-lobby').onclick=()=>window.scrollTo(0,0);
 dialog.addEventListener('close',clearPractice);
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 async function refreshSaved(auto=false) {
-  const saved=(await import('./session-network.js')).getSavedSession();
+  const saved=getSavedSession();
   const box=document.querySelector('#restore'), btn=document.querySelector('#resume'), msg=document.querySelector('#restore-msg');
-  box.hidden=!saved; if(!saved)return false;
-  btn.textContent='방 '+saved.code+' 다시 연결';btn.onclick=async()=>{btn.disabled=true;try{await connect({mode:'resume'});}catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}};
-  if(auto && (!queryCode||queryCode===saved.code))await btn.onclick();
+  box.hidden=!saved||!!(queryCode&&queryCode!==saved.code); if(box.hidden)return false;
+  msg.textContent='';
+  btn.textContent='방 '+saved.code+' 다시 연결';btn.onclick=async()=>{btn.disabled=true;try{await connect({mode:'resume'});}catch(e){
+    msg.textContent=e.message;
+    if(e.code==='VERSION_MISMATCH'){btn.textContent='새로고침';btn.onclick=()=>location.reload();}
+    else if(e.code==='SESSION_EXPIRED'){btn.textContent='참가 화면 열기';btn.onclick=()=>entry('join');}
+  }finally{btn.disabled=false;}};
+  if(auto){await btn.onclick();return true;}
   return !mount.hidden;
 }
-refreshSaved(true).then(resumed=>{if(!resumed&&/^\d{6}$/.test(queryCode))entry('join');}).catch(()=>{if(/^\d{6}$/.test(queryCode))entry('join');});
+refreshSaved(true).then(resumed=>{if(!resumed&&/^\d{6}$/.test(queryCode))entry('join');}).catch(()=>{connectionStatus.textContent='다시 연결할 수 없어요. 네트워크를 확인해 주세요.';});

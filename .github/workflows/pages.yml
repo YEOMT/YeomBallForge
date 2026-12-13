@@ -22,6 +22,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
+          BALLFORGE_PAGES_BUILD: '1'
           BALLFORGE_WS_URL: ${{ vars.BALLFORGE_WS_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

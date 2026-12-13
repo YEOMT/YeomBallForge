@@ -1,3 +1,5 @@
+import {attendance,studentLink,who} from './classroom-live.js';
+export {who};
 import {publicLevel} from './packages/content/economy.js';
 import {SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {renderForge} from './forge-view.js';
@@ -12,23 +14,27 @@ export const button = (action, label, style = "", off = false, value = "") =>
   '<button type="button" class="sf-button ' + style + '" data-action="' + action + '" data-value="' + esc(value) + '"' + disabled(off) + '>' + label + '</button>';
 const small = (title, value) => '<div class="sf-stat bf-touch-target"><span>' + title + '</span><strong>' + esc(value) + '</strong></div>';
 const numbered = n => String(n).padStart(2, "0");
-export const who = (room, id) => room.players.find(p => p.id === id)?.name || "참가자";
 export const title = (over, heading, description = "") =>
   '<div class="sf-heading"><h2>' + esc(heading) + '</h2>' +
   (description ? '<p>' + esc(description) + '</p>' : '') + '</div>';
 
 export function roster(s, allowRemove = false) {
-  const { room, me } = s;
-  const active = room.players.filter(p => !p.waiting);
-  return '<section class="sf-panel sf-people"><header class="sf-section-heading"><h3>참가자</h3><span>' + active.length + ' / 30명 · 연결 ' + active.filter(p=>p.connected).length + '명</span></header>' +
-    (room.players.length ? '<ul class="sf-roster">' + room.players.map(p => {
-      const info = p.waiting ? "다음 판 대기" : !p.connected ? "재접속 대기" : room.phase === "QUIZ" && s.teacher
-        ? '응답 ' + (p.answered || 0) + ' · 정답 ' + (p.correct || 0)
-        : room.phase === "FORGE" ? (p.locked ? "출전 확정" : "강화 중") + ' · Lv.' + publicLevel(p.level) : p.locked ? ballOf(p).name + ' · Lv.' + publicLevel(p.level) : "참가 완료";
-      return '<li>' + portrait(ballOf(p),'ball-portrait-small') + '<div><strong>' + esc(p.name) +
-        (p.id === me.id ? ' <em>나</em>' : '') + '</strong><small>' + esc(info) + '</small></div>' +
-        (allowRemove ? button("remove", "제외", "sf-link", s.busy, p.id) : '') + '</li>';
-    }).join('') + '</ul>' : '<div class="sf-empty">첫 번째 학생을 기다리고 있습니다.</div>') + '</section>';
+  const {room,me}=s;
+  const {online,offline,active,waiting}=attendance(room);
+  const list=players=>'<ul class="sf-roster">'+players.map(p=>{
+    const name=who(room,p.id,p.name);
+    const info=!p.connected?'재접속 대기':p.waiting?'다음 판 대기':p.locked?ballOf(p).name+' · Lv.'+publicLevel(p.level):'참가 완료';
+    const remove='<button type="button" class="sf-button sf-link" data-action="remove" data-value="'+esc(p.id)+
+      '" aria-label="'+esc(name)+' 제외"'+disabled(s.busy)+'>제외</button>';
+    return '<li'+(!p.connected?' class="sf-offline"':'')+'>'+portrait(ballOf(p),'ball-portrait-small')+
+      '<div><strong>'+esc(name)+(p.id===me.id?' <em>나</em>':'')+'</strong><small>'+esc(info)+'</small></div>'+
+      (allowRemove?remove:'')+'</li>';
+  }).join('')+'</ul>';
+  const summary='등록 '+active.length+'명 · 접속 '+online.length+'명 · 재접속 대기 '+offline.length+'명';
+  const note=allowRemove&&active.length&&!online.length?'<p class="sf-attendance-note">학생이 한 명 이상 접속하면 시작할 수 있어요.</p>':'';
+  return '<section class="sf-panel sf-people"><header class="sf-section-heading"><h3>참가자</h3><span>'+summary+'</span></header>'+
+    note+(active.length?list([...offline,...online]):'<div class="sf-empty">첫 번째 학생을 기다리고 있습니다.</div>')+
+    (waiting.length?'<h4>다음 판 대기 '+waiting.length+'명</h4>'+list(waiting):'')+'</section>';
 }
 
 function settings(s) {
@@ -44,20 +50,13 @@ function settings(s) {
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
     button("bankPreview","문제 미리보기","",!bank.preview?.length) +
     (!room.bankIsDefault ? button("bankReset","기본 문제은행으로 초기화","",s.busy) : "") + '<a class="sf-button" href="./sample-quiz.txt" download>예시 TXT 받기</a></div><p class="sf-note">UTF-8 · 한 줄에 문제|정답|오답1|오답2|오답3</p>' +
+    (s.bankError?'<p role="alert" class="sf-errors">'+esc(s.bankError)+'</p>':'')+
     (bank.errors?.length ? '<ul class="sf-errors">' + bank.errors.map(e => '<li>' + e.line + '행 · ' + esc(e.message) + '</li>').join('') + '</ul>' : '') + '</section>';
 }
 
 export function lobby(s) {
   const { room, me } = s;
-  const url = new URL(location.href);
-  if (s.identity?.joinOrigin && ["localhost","127.0.0.1","[::1]"].includes(url.hostname)) {
-    const origin = new URL(s.identity.joinOrigin);
-    url.protocol = origin.protocol;
-    url.host = origin.host;
-  }
-  url.search = '';
-  url.hash = '';
-  url.searchParams.set("code", room.code);
+  const url = studentLink(location.href,room.code,s.identity?.joinOrigin);
   const qr = new URL("/api/qr", s.connection.url.origin.replace(/^ws/, "http"));
   qr.searchParams.set("url", url.toString());
   const bankLabel=room.bankIsDefault?'중3~고1 영단어 · 50문항 문제은행':
@@ -66,7 +65,7 @@ export function lobby(s) {
     '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 문제가 나와요</p>'+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
   return '<div class="sf-grid sf-host-lobby"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code bf-copyable">' +
     esc(String(room.code).slice(0,3)) + '<span>' + esc(String(room.code).slice(3)) + '</span>' + '</strong><p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
-    button("copy","참가 링크 복사","",false,url.toString()) + '</div><img alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
+    button("copy","참가 링크 복사","",false,url.toString()) + '</div><p hidden data-qr-error>QR을 불러오지 못했어요. 코드나 링크로 참가하세요.</p><img data-qr alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
     '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3>' +
     '<div class="sf-schedule"><span>문제 <b>60초</b></span><span>강화 <b>60초</b></span><span>'+
     (room.settings.mode==='ranking'?'자유 대결 <b>'+Number(room.settings.sessionMinutes)+'분</b>':'대진표 · 결승')+'</span></div>' +
@@ -74,7 +73,7 @@ export function lobby(s) {
     roster(s,true) + '</div>';
 }
 
-function escPlainName(s) { return s.room.players.find(p => p.id === s.me.id)?.name || s.identity?.name || "학생"; }
+function escPlainName(s) { return who(s.room,s.me.id,s.identity?.name || "학생"); }
 
 function teacherProgress(s) {
   const active = s.room.players.filter(p => !p.waiting);
@@ -111,11 +110,11 @@ export const roundName = n => n>2?n+'강':'결승';
 const entrantName = p => p.ballName || ballOf(p).name;
 const describe = p => 'Lv.'+publicLevel(p.level)+' '+entrantName(p);
 
-function entrantCard(p,me) {
+function entrantCard(p,me,room) {
   const ball=ballOf(p);
   const stats=p.rulesetId===SIGNATURE_RULESET?weightLine(p,{compact:true}):'';
   return '<div class="sf-entry'+(me.id===p.id?' is-mine':'')+'">'+portrait(ball)+
-    '<div><strong>'+esc(p.name)+(me.id===p.id?' · 나':'')+'</strong><span>'+esc(describe(p))+'</span>'+
+    '<div><strong>'+esc(who(room,p.id,p.name))+(me.id===p.id?' · 나':'')+'</strong><span>'+esc(describe(p))+'</span>'+
     stats+'</div></div>';
 }
 
@@ -136,7 +135,7 @@ export function locked(s) {
     (choice?'<p class="sf-pick-summary">'+esc(choice)+'</p>':'')+
     '<div class="sf-lineup">'+rows.map(m=>'<article class="sf-panel'+(mine(m)?' is-mine':'')+'"><h3>'+
       (bracket.length?(m.pair+1)+'경기':'출전자')+(mine(m)?' · 내 경기':'')+
-      (m.bye?'<b>부전승</b>':'')+'</h3>'+m.ids.map(id=>entrants.has(id)?entrantCard(entrants.get(id),me):'').join('')+
+      (m.bye?'<b>부전승</b>':'')+'</h3>'+m.ids.map(id=>entrants.has(id)?entrantCard(entrants.get(id),me,room):'').join('')+
       (m.bye?'<p>다음 라운드 진출</p>':'')+'</article>').join('')+'</div></section>';
 }
 
