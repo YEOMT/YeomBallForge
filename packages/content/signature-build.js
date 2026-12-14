@@ -1,7 +1,7 @@
 import {ensure} from '../protocol/index.js';
 import {publicLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
 import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName} from './signature-v3.js';
-import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass} from './signature-economy.js';
+import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass,signatureInvestedTickets,signatureResetRefund,signatureDestructiveFailure} from './signature-economy.js';
 
 export const signatureBuild=b=>b?.rulesetId===SIGNATURE_RULESET;
 export const signatureRef=b=>({slotId:b.slotId,instanceId:b.instanceId,generation:b.generation,buildRevision:b.revision});
@@ -37,7 +37,7 @@ function refresh(b) {
 
 export function initialSignature(){
   return refresh({...SIGNATURE_META,level:0,best:0,revision:0,classId:'basic',classLocked:false,
-    augmentPicks:{},awakeningPick:null,hiddenOffer:null,lastForge:null,
+    augmentPicks:{},awakeningPick:null,hiddenOffer:null,lastForge:null,investedTickets:0,lastResetRefund:null,
     path:null,traitId:null,locked:false,storageLocked:false,safeguardUsed:false});
 }
 export function signatureReady(b){
@@ -77,12 +77,17 @@ export function signatureCombatFields(b){
 }
 
 export function resetSignature(b) {
+  const investedTickets=signatureInvestedTickets(b),refundedTickets=signatureResetRefund(b);
+  ensure(!refundedTickets||Number.isSafeInteger(b.tickets)&&b.tickets>=0,'지갑 잔액을 확인하세요.');
+  if(Object.hasOwn(b,'tickets'))ensure(Number.isSafeInteger(b.tickets+refundedTickets),'지갑 잔액을 확인하세요.');
   const keep={};
   for(const key of ['instanceId','slotId','generation','revision','tickets','funded','best','packId','safeguardUsed','changePasses']){
     if(Object.hasOwn(b,key))keep[key]=b[key];
   }
+  if(Object.hasOwn(keep,'tickets'))keep.tickets+=refundedTickets;
   for(const key of Object.keys(b))delete b[key];
-  return Object.assign(b,initialSignature(),keep);
+  return Object.assign(b,initialSignature(),keep,
+    {lastResetRefund:{reason:'manual',investedTickets,refundedTickets}});
 }
 
 function chooseClass(b,classId){
@@ -126,17 +131,23 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   const offered=eligible?drawHiddenClass(hiddenDraw):null;
   const before=snapshot(b),resultId=unique();
   const level=success?q.targetLevel:q.failureLevel;
+  const reset=!success&&signatureDestructiveFailure(q);
+  const investedTickets=signatureInvestedTickets(b)+q.totalCost;
+  const refundedTickets=reset?q.failureRefundTickets:0;
   const readyAt=now+(success&&[15,19].includes(level)?750:400);
   const offer=offered?{offerId:unique(),classId:offered,createdAt:now,expiresAt:readyAt+SIGNATURE_ECONOMY.hiddenOfferMs}:null;
-  b.tickets-=q.totalCost;b.level=level;b.best=Math.max(b.best,level);
+  b.tickets=b.tickets-q.totalCost+refundedTickets;b.level=level;b.best=Math.max(b.best,level);
+  b.investedTickets=reset?0:investedTickets;
+  b.lastResetRefund=reset?{reason:'failure',investedTickets,refundedTickets}:null;
   b.safeguardUsed ||= !success&&q.safeguard;
   b.hiddenOffer=offer;
   refresh(b);
   const record={version:q.version,commandId:msg.commandId,resultId,before,after:snapshot(b),
     previous:q.sourceLevel,level,previousTier:tierOf(q.sourceLevel),tier:tierOf(level),
-    success,protect:q.protect,protected:!success&&q.protect,reset:false,safeguard:!success&&q.safeguard,
+    success,protect:q.protect,protected:!success&&q.protect,reset,safeguard:!success&&q.safeguard,
     chanceApplied:q.chance,sourceDisplayLevel:q.sourceDisplayLevel,displayLevel:publicLevel(level),
-    quote:q,ticketCost:q.totalCost,walletAfter:{tickets:b.tickets},createdAt:now,readyAt,acknowledged:false,
+    quote:q,ticketCost:q.totalCost,refundedTickets,refundBaseTickets:reset?investedTickets:0,refundReason:reset?'failure':null,
+    walletAfter:{tickets:b.tickets},createdAt:now,readyAt,acknowledged:false,
     pendingChoice:b.pendingChoice,immutableCandidates:signatureCandidates(b)};
   b.lastForge=structuredClone(record);
   return record;
@@ -164,7 +175,8 @@ export function signatureOwnerView(build){
 export function signatureAction(b,msg,now,options={}){
   validateSignatureRef(b,msg);
   ensure((['chooseClass','changeClass'].includes(msg.type)||msg.classId===undefined)&&
-    ['level','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick']
+    ['level','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick',
+      'investedTickets','refundedTickets','lastResetRefund','failureRefundTickets','refundBaseTickets']
       .every(k=>msg[k]===undefined),'강화 결과와 공 정보는 서버에서 결정합니다.');
   ensure(!b.locked&&!b.storageLocked,'출전·보관 잠금을 먼저 해제하세요.');
   const receipt=b.lastForge;

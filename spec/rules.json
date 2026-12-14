@@ -1,10 +1,10 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.6.0",
-  "baseCommit": "1e32f1ea1235e932f015a006c9cd825ba2ee204c",
+  "version": "3.7.0",
+  "baseCommit": "0571de699229f9c5584862043036c255a8657c65",
   "rulesetId": "signature-v3",
-  "abilityRevision": 7,
-  "economyVersion": "signature-economy-v3.4.0",
+  "abilityRevision": 8,
+  "economyVersion": "signature-economy-v3.7.0",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -161,7 +161,11 @@
       20
     ],
     "awakening": 16,
-    "transcend": 20
+    "transcend": 20,
+    "sessionMinutesMin": 1,
+    "sessionMinutesMax": 60,
+    "newClientFinalTournament": true,
+    "matchCountdownMs": 3000
   },
   "arena": {
     "width": 244,
@@ -187,10 +191,12 @@
     "castGapMs": 550,
     "burstMaxTickDelta": 9,
     "receiptMs": 850,
-    "flightMs": 560,
-    "largeFlightMs": 740,
+    "flightMs": 780,
+    "largeFlightMs": 980,
     "infoMaxPerFighter": 1,
-    "damageMaxPerTarget": 2
+    "damageMaxPerTarget": 2,
+    "displacedFadeMs": 180,
+    "projectileFadeMs": 160
   },
   "themes": [
     {
@@ -355,5 +361,16 @@
       "motif": "얇은 경계선",
       "example": "이중 수렴"
     }
-  ]
+  ],
+  "refund": {
+    "rate": 0.5,
+    "rounding": "floor",
+    "basis": "paid enhancement spend since last refunded reset per ball",
+    "on": [
+      "manual reset to Lv.1",
+      "unprotected failure to Lv.2 without safeguard"
+    ],
+    "ledgerClearedOnRefund": true,
+    "deletePaysRefund": false
+  }
 }

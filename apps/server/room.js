@@ -16,7 +16,7 @@ import {CLASSES} from '../../packages/content/classes.js';
 import {FeaturedMatches} from './broadcast.js';
 import { defaultBank, parseBank, bankPreview, publicQuestion } from './quiz.js';
 
-const TEACHER_COMMANDS = new Set(['settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession']);
+const TEACHER_COMMANDS = new Set(['settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession','watchMode']);
 const modes = new Set(CLASSROOM_MODES);
 const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
@@ -39,7 +39,7 @@ function forgeProgress(p,tournament) {
 export function member(role, name, rulesetId) {
   return { id: randomBytes(9).toString('base64url'), token: randomBytes(32).toString('base64url'), epoch: 0, socket: null, role, name,
     waiting: false, build: {...(rulesetId===SIGNATURE_RULESET?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, questions: [], correct: 0, answered: 0,
-    lastAnswer: null, seen: new Map(), focus: null, lastCheer: 0 };
+    lastAnswer: null, seen: new Map(), focus: null, autoWatch:true,pinnedMatchId:null,watchHoldUntil:0,lastCheer: 0 };
 }
 export class Room {
   constructor(code, now = Date.now(),rulesetId='legacy-v2') {
@@ -65,6 +65,7 @@ export class Room {
     this.competition = null;
     this.ranking = null;
     this.lastBroadcast = null;
+    this.broadcastHoldUntilTick=0;
     this.lastTickAt = now;
     this.accumulator = 0;
     this.createdAt = now;
@@ -132,13 +133,14 @@ export class Room {
       default: throw new Error('현재 단계에서는 다음 단계로 넘길 수 없습니다.');
     }
   }
-  startTournament(now){
-        ensure(this.settings.mode==='tournament','새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
+  startTournament(now,seedOrder=null){
+        ensure(this.settings.mode==='tournament'||this.ranking?.finalsStarted,'새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
         const builds = this.active().map(p => ({ ...signatureCombatFields(p.build),id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
           classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: p.build.element, traitId:p.build.traitId }));
-        this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'));
+        this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'),seedOrder?{seedOrder}:{});
         this.teacher.focus=this.competition.active[0]?.id??null;
-        return this.setPhase('LOCKED', now, 5);
+        this.teacher.pinnedMatchId=null;this.lastBroadcast=null;this.broadcastHoldUntilTick=0;
+        return this.setPhase('LOCKED', now, seedOrder?3:5);
   }
   tick(now) {
     if(this.ranking&&!this.closed&&['QUIZ','FORGE','ACTIVE','DRAINING'].includes(this.phase))return this.ranking.tick(now);
@@ -172,6 +174,7 @@ export class Room {
         this.duelLedgers.delete(a.id);
         this.completedDuels.add(a.id);
         const report={matchId:a.id,status:'complete',reason:a.reason,reasonCode:a.outcome.reason,
+          endedCompetitionTick:this.competition.tick,
           winnerId:a.outcome.winnerId,tieRule:a.outcome.tieRule,durationTicks:a.tick,clarity:ledger.finish(a.tick),
           players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};
         this.duelReports.set(a.id,report);
@@ -196,7 +199,7 @@ export class Room {
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
     this.ranking = null;
-    this.lastBroadcast = null;
+    this.lastBroadcast = null;this.broadcastHoldUntilTick=0;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
     for (const p of this.members()) {
       // Slot resets and a new run in the same room must not mint a second pass
@@ -207,7 +210,7 @@ export class Room {
         p.safeguardUsed=p.inventory.safeguardUsed;
       }
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
-        answered: 0, lastAnswer: null, focus: null, lastCheer: 0 });
+        answered: 0, lastAnswer: null, focus: null, pinnedMatchId:null,watchHoldUntil:0,matchReadyAt:0,lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
       for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
@@ -250,15 +253,20 @@ export class Room {
       result = this.teacherAction(msg, now);
     } else if (msg.type === 'watch') {
       ensure(!this.paused,'일시정지 중에는 중계 경기를 변경할 수 없습니다.');
-      if(this.ranking&&this.settings.mode==='ranking') {
+      if(this.ranking&&!this.competition) {
         ensure(p.role==='teacher'||msg.matchId===p.currentMatch,'학생은 자신의 경기를 관전할 수 있습니다.');
         ensure(msg.matchId===null||this.ranking.active.has(msg.matchId)||this.ranking.records.has(msg.matchId),'현재 경기 또는 보존된 결과를 선택하세요.');
-        p.focus=msg.matchId;this.ranking.pruneRecords();
+        p.focus=msg.matchId;p.pinnedMatchId=msg.matchId;
+        if(msg.matchId===null){p.autoWatch=true;p.watchHoldUntil=0;this.ranking.autoFollow();}
+        this.ranking.pruneRecords();
       } else {
       ensure(!this.isPrivateRumble(p), '럼블 전장은 호스트 화면에서 관전할 수 있습니다.');
       ensure(this.phase === 'BATTLE' && (msg.matchId === null || this.competition.active.some(a => a.id === msg.matchId)), '현재 방송 중인 경기를 선택하세요.');
-      ensure(p.role==='teacher'||msg.matchId===null||this.competition.active.some(a=>a.id===msg.matchId&&a.balls.some(b=>b.id===p.id)), '학생은 자신의 경기를 관전할 수 있습니다.');
-      p.focus = msg.matchId;
+      ensure(signatureBuild(this)||p.role==='teacher'||msg.matchId===null||
+        this.competition.active.some(a=>a.id===msg.matchId&&a.balls.some(b=>b.id===p.id)),
+        '학생은 자신의 경기를 관전할 수 있습니다.');
+      p.focus = msg.matchId;p.pinnedMatchId=msg.matchId;
+      if(msg.matchId===null)p.autoWatch=true;
       }
     } else if(msg.type==='replay'&&this.ranking&&this.settings.mode==='ranking') {
       return this.ranking.replay(p,msg.matchId);
@@ -314,7 +322,8 @@ export class Room {
         const next = { ...this.settings };
         for (const key of Object.keys(next)) if (msg[key] !== undefined) next[key] = msg[key];
         ensure(modes.has(next.mode) && intIn(next.questionCount, 1, 1500) &&
-          next.quizSeconds===DEFAULTS.quizSeconds && next.forgeSeconds===DEFAULTS.forgeSeconds && intIn(next.sessionMinutes,5,30) && getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 60초와 자유시간(5~30분)을 확인하세요.');
+          next.quizSeconds===DEFAULTS.quizSeconds && next.forgeSeconds===DEFAULTS.forgeSeconds && intIn(next.sessionMinutes,1,60) &&
+          typeof next.finalTournament==='boolean'&&getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 60초와 리그 시간(1~60분)을 확인하세요.');
         next.questionCount=this.bank.count;
         this.settings = next;
         break;
@@ -340,6 +349,12 @@ export class Room {
         break;
       }
       case 'start': this.startQuiz(now); break;
+      case 'watchMode':
+        ensure(typeof msg.enabled==='boolean','자동 중계 설정을 확인하세요.');
+        this.teacher.autoWatch=msg.enabled;this.teacher.pinnedMatchId=null;
+        if(msg.enabled){this.teacher.watchHoldUntil=0;this.broadcastHoldUntilTick=0;
+          if(this.competition)this.cacheBroadcast();else this.ranking?.autoFollow();}
+        break;
       case 'advance':
         ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');
         ensure(!this.paused&&!this.choiceOnly,'일시정지 또는 선택 마무리 중입니다.');
@@ -371,29 +386,38 @@ export class Room {
     return {};
   }
   focus(p) {
-    if(this.ranking&&this.settings.mode==='ranking')return this.ranking.focus(p);
+    if(this.ranking&&!this.competition)return this.ranking.focus(p);
     const active = this.competition?.active ?? [];
     if (p.role === 'teacher') return p.focus ?? active[0]?.id ?? null;
     const includes = (a, id) => a.balls.some(b => b.id === id);
-    const own = active.find(a => includes(a, p.id));
-    return own?.id ?? null;
+    const own = active.find(a => includes(a, p.id)&&(!a.done||!this.ranking?.tournament||
+      this.competition.tick-(this.duelReports.get(a.id)?.endedCompetitionTick??this.competition.tick)<270));
+    return own?.id ?? (active.some(a=>a.id===p.focus)?p.focus:null) ??
+      (this.ranking?.tournament?this.focus(this.teacher):null);
   }
   isPrivateRumble(p) {
     return p.role === 'student' && this.competition?.stage === 'rumble';
   }
   cacheBroadcast() {
-    const selected=this.competition?.active.find(a=>a.id===this.teacher.focus);
-    if(signatureBuild(this)&&!selected&&this.competition?.stage==='tournament'){
-      // A manual choice owns its entire wave, including the intermission.
-      // Once those arenas retire, start the next wave on a real live match.
-      this.teacher.focus=this.competition.active.find(a=>!a.done)?.id??null;
-      this.lastBroadcast=null;
+    let selected=this.competition?.active.find(a=>a.id===this.teacher.focus);
+    if(selected?.done&&(this.lastBroadcast?.id!==selected.id||this.lastBroadcast?.tick!==selected.tick)){
+      this.lastBroadcast=arenaSnapshot(selected);
+      this.broadcastHoldUntilTick=this.competition.tick+(signatureBuild(this)?270:0);
+    }
+    if(signatureBuild(this)&&this.teacher.autoWatch!==false&&this.competition?.stage==='tournament'&&
+      (!selected||selected.done&&this.competition.tick>=this.broadcastHoldUntilTick)){
+      // Preserve the selected KO and winner hold before following the next
+      // live duel. A manual pin lasts through this match's ending only.
+      const next=this.competition.active.find(a=>!a.done);
+      if(next){this.teacher.focus=next.id;this.teacher.pinnedMatchId=null;this.lastBroadcast=null;selected=next;}
+      else if(!selected)this.teacher.focus=null;
     }
     if(selected?.done && (this.lastBroadcast?.id!==selected.id||this.lastBroadcast?.tick!==selected.tick))this.lastBroadcast=arenaSnapshot(selected);
   }
   resultsFor(p) {
     if (!this.competition) return null;
     const results = this.competition.results;
+    if(this.ranking?.finalsStarted)return {...results,league:this.ranking.leagueStandings};
     return this.isPrivateRumble(p) ? { tournament: results.tournament, rumble: results.rumble.filter(row => row.id === p.id) } : results;
   }
   personalRumble(p) {
@@ -411,7 +435,7 @@ export class Room {
       cause: result?.cause ?? ball.cause ?? null };
   }
   frame(p,includeEnding=true) {
-    if(this.ranking&&this.settings.mode==='ranking')return this.ranking.frame(p,includeEnding);
+    if(this.ranking&&!this.competition)return this.ranking.frame(p,includeEnding);
     const c = this.competition;
     if (!c) return null;
     if (this.isPrivateRumble(p)) {
@@ -457,8 +481,8 @@ export class Room {
         choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,
         ...(isTeacher&&this.choiceOnly?{pendingStudents:this.ranking.pendingStudents()}:{}),
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?
-          (this.settings.mode==='ranking'?{ranking:this.ranking.finalStandings??this.ranking.standings()}:this.resultsFor(p)):null,
-        cheers:this.settings.mode==='tournament'&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
+          (this.competition?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}):null,
+        cheers:this.competition&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
         announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,

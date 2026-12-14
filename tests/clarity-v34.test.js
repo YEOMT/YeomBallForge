@@ -8,6 +8,7 @@ import {signaturePreset} from '../packages/content/signature-build.js';
 import * as names from '../packages/sim/attack-names.js';
 import {ClarityFeed} from '../public/clarity-feed.js';
 import {themeFor,readoutTiming,addDamage} from '../public/clarity-themes.js';
+import {flightDuration,FOLLOWTHROUGH} from '../public/impact-followthrough.js';
 import {reserveNear,separated} from '../public/clarity-ink.js';
 import {PresentationClock} from '../public/presentation.js';
 import {damageGroups,damageNumber,damageLettering,feedbackFor} from '../public/combat-feedback.js';
@@ -130,7 +131,12 @@ test('V02 · separate critical, reflection, KO, DoT, actual guard and recovery',
 });
 
 test('V02 · 18 themes, sizes, contrast, stop, corner and mirror constraints',()=>{
-  assert.deepEqual(readoutTiming,rules.display);
+  const {flightMs,largeFlightMs,displacedFadeMs,projectileFadeMs,...common}=rules.display;
+  assert.deepEqual(readoutTiming,{...common,flightMs:560,largeFlightMs:740},'old recordings retain their timing');
+  assert.equal(flightDuration(false,rules.abilityRevision),flightMs);
+  assert.equal(flightDuration(true,rules.abilityRevision),largeFlightMs);
+  assert.equal(FOLLOWTHROUGH.retireMs,displacedFadeMs);
+  assert.equal(projectileFadeMs,160);
   const luminance=color=>color.slice(1).match(/../g).reduce((sum,x,i)=>{
     const v=parseInt(x,16)/255;return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   },0);

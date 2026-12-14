@@ -1,0 +1,37 @@
+/* Classroom league controls stay outside the combat canvas. */
+.bf-music-toggle{white-space:nowrap;font:inherit;font-size:.8rem;min-height:36px}
+.rank-live,.ct-window,.sf-stages{position:relative}
+.match-countdown{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;pointer-events:none;background:radial-gradient(ellipse,rgba(10,14,17,.74),rgba(10,14,17,.08) 68%);color:#e6f4cf;text-shadow:0 3px 22px #000}
+.match-countdown[hidden]{display:none}
+.match-countdown span{font-size:clamp(.9rem,2vw,1.2rem);font-weight:700;letter-spacing:.08em}
+.match-countdown strong{font-size:clamp(4rem,14vw,8rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.rank-full-board{max-height:min(68vh,740px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.rank-full-board li{align-items:center;grid-template-columns:24px minmax(0,1fr) auto;min-height:66px;gap:8px}
+.rank-full-board strong{min-width:0;overflow-wrap:anywhere}
+.rank-availability{display:block;font-size:.68rem;color:var(--muted,#a1ada7);font-weight:400}
+.rank-challenge-cell{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.rank-challenge-cell .rank-challenge{padding:5px 10px;min-height:32px;font-size:.74rem;white-space:nowrap}
+.rank-challenge:disabled{opacity:.42}
+.sf-dialog:has([data-mobile-standings]){max-height:90dvh;overflow:hidden}
+.sf-dialog:has([data-mobile-standings]) .sf-modal{max-height:calc(90dvh - 2px)}
+.sf-dialog:has([data-mobile-standings]) .sf-modal-body{min-height:0}
+.sf-dialog [data-mobile-standings] .rank-full-board{max-height:none;overflow:visible}
+.rank-autoplay{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.rank-autoplay small,[data-watch-controls] small{color:var(--muted,#a1ada7);font-size:.75rem;line-height:1.5}
+[data-watch-controls]{display:grid;gap:6px;margin-bottom:12px}
+.ct-leaders .rank-board{max-height:72vh;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.league-finals-heading{text-align:center;padding:20px;background:#151d21;border:1px solid #475e4a;border-radius:18px;margin-bottom:16px}
+.league-finals-heading h2{margin:0 0 8px;color:#d1f79d}
+.league-finals-heading p{margin:0;font-size:.85rem;color:#c3ceca}
+.league-finals-heading strong{display:block;font-size:3rem;line-height:1.2;margin-top:10px;color:#e5f9ca}
+.sig-refund{color:#d1f79d}
+.sf-settings select[name=finalTournament]{width:100%}
+@media(max-width:650px){
+  .top-inner{gap:8px}.top-inner .bf-music-toggle{font-size:.7rem;padding:6px}
+  .sf-top-tools{flex-wrap:wrap;justify-content:flex-end;gap:4px}
+  .sf-top-tools button{font-size:.7rem;padding:5px 7px}
+  .rank-full-board{max-height:65vh}
+  .rank-autoplay{align-items:flex-start;gap:6px}
+  .rank-autoplay small{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.match-countdown{transition:none;animation:none}}

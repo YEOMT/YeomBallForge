@@ -223,7 +223,9 @@ test('signature-v3 · every failure level, protection cost, one shared safety an
       const result=roll([.99],protect);
       assert.equal(result.displayLevel,target+1);
       assert.equal(result.ticketCost,q.totalCost);
-      assert.equal(p.inventory.tickets,10-q.totalCost);
+      const refund=!protect&&used&&level>=10?Math.floor(q.totalCost/2):0;
+      assert.equal(result.refundedTickets,refund);
+      assert.equal(p.inventory.tickets,10-q.totalCost+refund);
       assert.deepEqual(slot().augmentPicks,previous);
       assert.equal(slot().classId,level?'mace':'basic');
       assert.equal(p.inventory.safeguardUsed,used||q.safeguard);
@@ -243,12 +245,13 @@ test('signature-v3 · every failure level, protection cost, one shared safety an
   for(let lv=10;lv<=19;lv++){roll();ack();assert.ok(buildReady(slot()));}
   assert.equal(activeSignature(slot()).domain.id,'v3:blade:domain:b');
   assert.equal(activeSignature(slot()).picks.length,6);
-  const tickets=p.inventory.tickets;
+  const tickets=p.inventory.tickets,resetRefund=Math.floor(slot().investedTickets/2);
+  assert.ok(resetRefund>0);
   command('resetBall');assert.equal(slot().level,0);assert.equal(slot().classLocked,false);
   assert.equal(slot().awakeningPick,null);assert.deepEqual(slot().augmentPicks,{});
   command('deleteBall');command('createBall');
   assert.equal(slot().safeguardUsed,true);
-  assert.equal(p.inventory.tickets,tickets);
+  assert.equal(p.inventory.tickets,tickets+resetRefund);
   assert.equal(signatureFailure(14,slot().safeguardUsed,false).failureLevel,1);
 });
 
@@ -615,7 +618,8 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     room.advance(now());
     if(mode==='ranking')for(const student of [p,q])command('queue',{},student);
     else room.advance(now());
-    for(let i=0;i<34;i++)advance(100);
+    // Ranking has a 3-second entrance countdown before the same 3.4s combat.
+    for(let i=0;i<(mode==='ranking'?64:34);i++)advance(100);
     const jobs=['gomu_pirate','muhahan'];
     const host=room.state(room.teacher,now()).room;
     const featured=mode==='ranking'?host.ranking.featured:host.battle.featured;

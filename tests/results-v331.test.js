@@ -12,7 +12,11 @@ function setup(count=4){
   const at=ms=>room.tick(clock+=ms);
   const cmd=(person,type,options={})=>room.dispatch(person,{runId:room.runId,commandId:'cmd'+(++next),type,...options},clock);
   const queue=p=>cmd(p,'queue',signatureRef(p.inventory.slots[0]));
-  const challenge=(a,b)=>{queue(a);queue(b);return room.ranking.active.get(a.currentMatch);};
+  const challenge=(a,b)=>{
+    const wait=Math.max(a.matchReadyAt??0,b.matchReadyAt??0)-room.ranking.clockMs;
+    if(wait>0)at(wait);
+    queue(a);queue(b);return room.ranking.active.get(a.currentMatch);
+  };
   const state=p=>room.state(p,clock);
   const finishMatch=()=>{for(let i=0;i<170&&room.ranking.active.size;i++)at(250);assert.equal(room.ranking.active.size,0);};
   return {room,host,pupils,at,cmd,queue,challenge,finishMatch,state};
@@ -163,9 +167,13 @@ test('R01 · missed drain time is recovered in bounded steps, preserving the act
     assert.ok(m.arena.tick-previous<=15);
   }
   assert.equal(room.ranking.drainBacklogMs,0);
-  assert.equal(m.arena.tick,Math.min(648,reference.tick));
-  for(let i=0;i<137&&room.phase==='DRAINING';i++)at(250);
+  // The 3 s countdown is never converted into recovered combat time.
+  assert.equal(m.arena.tick,Math.min(468,reference.tick));
+  // A completed duel keeps its terminal 4.5 s presentation even when the
+  // countdown moved its last hit close to the 45 s admission drain boundary.
+  for(let i=0;i<155&&room.phase==='DRAINING';i++)at(250);
   assert.equal(room.phase,'RESULTS');
+  assert.ok(room.ranking.clockMs<=drainAt+4500);
   assert.equal(m.summary.status,'complete');
   assert.equal(m.summary.durationTicks,reference.tick);
   assert.equal(m.summary.winnerId,reference.outcome.winnerId);

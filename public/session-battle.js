@@ -1,3 +1,4 @@
+import {countdownMarkup} from './classroom-playback.js';
 import {publicLevel} from './packages/content/economy.js';
 import { ArenaView } from "./arena.js";
 import {featuredMarkup} from './broadcast-ui.js';
@@ -53,7 +54,7 @@ export class Broadcast {
     this.views = new Map();
     root.innerHTML =
       '<div class="sf-broadcast"><div class="sf-broad-title"><div><h2 data-round>자동 대전</h2><p data-upnext></p></div><div class="sf-actions" data-options></div></div>' +
-      '<div data-featured></div><div class="sf-match-tabs" data-switch></div><div class="sf-stages" data-stages><button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button></div><div class="sf-panel sf-cheer"><div><h3>경기 응원</h3><span data-cheers aria-live="polite"></span></div><div class="sf-actions" data-react></div></div>' +
+      '<div data-featured></div><div class="sf-match-tabs" data-switch></div><div class="sf-stages" data-stages><div class="match-countdown" data-match-countdown hidden></div><button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button></div><div class="sf-panel sf-cheer"><div><h3>경기 응원</h3><span data-cheers aria-live="polite"></span></div><div class="sf-actions" data-react></div></div>' +
       '<details class="sf-panel sf-bracket"><summary>대진표와 경기 결과</summary><div data-bracket></div></details></div>';
     if(session.teacher){
       root.querySelector('.sf-broadcast').classList.add('sf-host-cast');
@@ -67,6 +68,9 @@ export class Broadcast {
   update(b) {
     if (!b) return;
     this.latest = b;
+    const countdown=this.stages.querySelector('[data-match-countdown]');
+    const countdownHTML=countdownMarkup(b,this.s.room.paused);
+    insertIfChanged(countdown,countdownHTML);countdown.hidden=!countdownHTML;
     const s = this.s;
     insertIfChanged(this.root.querySelector('[data-featured]'),s.teacher?featuredMarkup(b.featured,'watch'):'');
     const arenaList = b.arenas || [];
@@ -105,7 +109,7 @@ export class Broadcast {
     const active = matches.filter(m => !m.done);
     if (s.teacher) {
       if (channel) this.focusId=channel.id;
-      if(b.selectedResult)this.upnext.textContent='선택 경기 종료 · 결과를 확인한 뒤 다음 중계 경기를 선택하세요.';
+      if(b.selectedResult)this.upnext.textContent='경기 종료 · 승리 장면을 보고 다음 경기를 이어 봅니다.';
     }
     insertIfChanged(this.switch, active.length && s.teacher ?
       active.map(m => button("watch", esc(names(m.ids)), this.focusId === m.id ? "sf-selected" : "", false,m.id)).join('') : "");
@@ -113,7 +117,7 @@ export class Broadcast {
     const focusArena = arenaList.find(a => a.id === this.focusId);
     const selectedArena = ownArena || focusArena || arenaList[0];
     const visible = selectedArena ? [selectedArena] : [];
-    // Waiting and eliminated students subscribe to a pair of HP bars only.
+    // Every viewer follows one full arena. An active player keeps their own match.
     this.options.hidden=!s.teacher&&!visible.length;
     this.syncArenas(visible);
     if(selectedArena?.done && b.done)this.upnext.textContent='대결 종료';
@@ -121,7 +125,7 @@ export class Broadcast {
       if (!this.stages.querySelector('.sf-between')) {
         this.stages.insertAdjacentHTML('beforeend','<div class="sf-panel sf-between"></div>');
       }
-      const hint=s.teacher?b.selectedResult?'다음 경기를 선택해 주세요':'다음 대진을 기다려요':
+      const hint=s.teacher?b.selectedResult?'다음 경기를 준비하고 있어요':'다음 대진을 기다려요':
         lost?'대진표에서 결승까지 함께 응원해요':s.me.waiting?'관전 중':upcoming?'내 차례를 기다려요':'다음 대진을 기다려요';
       const cast=!s.teacher&&b.broadcast?.players;
       const info=cast?.length===2?'<div class="ct-cast-hp"><h3>선생님 중계</h3>'+cast.map(p=>

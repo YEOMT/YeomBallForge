@@ -31,7 +31,7 @@ function formatClock(ms) {
 
 function readOptions() {
   const motion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const defaults = {sound:false,music:false,haptics:false,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'painted-core',low:false, shake:!motion, reduced:motion};
+  const defaults = {sound:false,music:true,haptics:false,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'painted-core',low:false, shake:!motion, reduced:motion};
   try { return {...defaults,...JSON.parse(localStorage.getItem("ballforge-prefs") || "{}")}; }
   catch { return defaults; }
 }
@@ -116,6 +116,8 @@ export class SessionUI {
   status(message){
     this.networkMessage=message;
     if(message){
+      this.cast?.stopAutoBroadcast?.({manual:true});
+      if(this.ranking){this.ranking.autoMatches=false;this.ranking.autoAwaiting=false;this.ranking.autoAttempted=null;clearTimeout(this.ranking.autoQueueTimer);this.ranking.autoQueueTimer=null;}
       this.resultsClock?.cancel();
       for(const source of [this.cast,this.ranking,this.broadcast]){
         if(!source)continue;
@@ -138,7 +140,7 @@ export class SessionUI {
     if(this.attached||this.destroyed)return;
     this.attached = true;
     this.root.classList.add("sf-session");
-    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
+    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" class="bf-music-toggle" data-bgm aria-pressed="' + String(this.options.music) + '">' + (this.options.music?'♪ 음악 끄기':'♪ 음악 켜기') + '</button><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
       '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
     this.root.addEventListener("error",this.qrFailed,true);
     this.root.addEventListener("click",this.click);
@@ -276,7 +278,7 @@ export class SessionUI {
     const {online,waiting:late}=attendance(room);
     const role = this.teacher ? '접속 '+online.length+'명'+(late.length?' · 다음 판 대기 '+late.length+'명':'') :
       me.waiting ? "관전자" : esc(who(room,me.id,me.name||this.identity?.name||'학생'));
-    nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
+    nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
       esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
     const news=this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
     nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier)+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
@@ -339,7 +341,7 @@ export class SessionUI {
       const open=[...body.querySelectorAll('details')].map(el=>el.open);
       if(!nodeWith(this.root,'[data-body]',screen(this)))return;
       const field=focused?.name;
-      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes'].includes(field))
+      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalTournament'].includes(field))
         body.querySelector('[name="'+field+'"]')?.focus({preventScroll:true});
       if(same)body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
       const canvas=body.querySelector('canvas[data-emblem]');
@@ -354,6 +356,8 @@ export class SessionUI {
     if (!clock || !this.room) return;
     this.broadcast?.refreshCheers();
     const remaining=this.remaining();
+    const finals=this.root.querySelector('[data-finals-countdown]');
+    if(finals)finals.textContent=this.room.paused?'잠시 멈춤':String(Math.max(1,Math.ceil((remaining??0)/1000)));
     const time = remaining==null?'':formatClock(remaining);
     if (clock.textContent !== time) clock.textContent = time;
     refreshOfferClock(this.root,(this.room.ranking?.clockMs??0)+(this.room.paused?0:Math.max(0,Date.now()+this.serverOffset-this.room.serverTime)));
@@ -455,8 +459,9 @@ export class SessionUI {
       return closed;
     }
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
-    if(action==='rankWatch' && this.cast)return this.cmd('watch',{matchId:value});
-    if(['replay','highlight'].includes(action))return receiveReplay(this,action,value);
+    if(action==='rankWatch'&&this.cast){this.cast.stopAutoBroadcast?.({manual:true});return this.cmd('watch',{matchId:value});}
+    if(action==='autoWatch'&&this.teacher){const enabled=!!this.cast?.manualLive||!(r.ranking?.autoWatch??m.autoWatch??true);if(enabled)this.cast?.resumeAutoBroadcast?.();else this.cast?.stopAutoBroadcast?.({manual:true});return this.cmd('watchMode',{enabled});}
+    if(['replay','highlight'].includes(action)){this.cast?.stopAutoBroadcast?.({manual:true});return receiveReplay(this,action,value);}
     switch (action) {
       case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
       case 'allCandidates': this.allCandidates=!this.allCandidates;this.render();break;
@@ -480,10 +485,10 @@ export class SessionUI {
       case 'endRanking':
       case 'advance': {
         if(!this.teacher||this.busy||r.paused)break;
-        const label=action==='advance'?nextAction(r):'수업 종료';
+        const label=action==='advance'?nextAction(r):r.settings.finalTournament?'리그 마감 · 토너먼트 시작':'수업 종료';
         if(!label)break;
         const copy='<p>남은 시간 '+formatClock(this.remaining())+' · 영향받는 학생 '+affectedCount(r)+'명</p>'+
-          (action==='endRanking'?'<p>새 대결을 막고 진행 중인 경기와 선택이 끝나면 시상으로 넘어갑니다.</p>':'');
+          (action==='endRanking'?'<p>진행 중인 경기와 선택을 마친 뒤 '+(r.settings.finalTournament?'리그 순위로 최종 토너먼트를 시작합니다.':'시상으로 넘어갑니다.')+'</p>':'');
         if(!await this.modal(label+'?',copy,label))break;
         // The class may already have advanced while the teacher checked the timer.
         if(this.room.phaseRevision!==r.phaseRevision||this.room.runId!==r.runId||this.room.phase!==r.phase||
@@ -598,6 +603,7 @@ export class SessionUI {
     event.preventDefault();
     if(this.locked||!this.teacher||this.room.phase!=='LOBBY')return;
     const cfg = Object.fromEntries(new FormData(event.target));
+    if('finalTournament' in cfg)cfg.finalTournament=cfg.finalTournament==='true';
     for (const k of ["quizSeconds","forgeSeconds","questionCount","sessionMinutes"]) if(k in cfg)cfg[k] = Number(cfg[k]);
     await this.cmd("settings",cfg,() => { this.settingsDraft = null; this.notify("수업 설정을 저장했습니다."); });
   }

@@ -1,7 +1,7 @@
 import {impactCategory,effectPriority,FEEDBACK_LIMITS} from './combat-feedback.js';
 import {sanitizeTier} from './effect-tiers.js';
 import {signatureSound} from './signature-feedback.js';
-let context,compressor,musicTimer,musicNotes=0;
+let context,compressor;
 const owners=new Map(),nodes=new Set(),voices=new Set();
 let peakNodes=0,peakVoices=0,played=0,dropped=0;
 const defaults={sound:false,music:false,haptics:false,volume:.6,sfxVolume:.7,musicVolume:.2};
@@ -91,8 +91,6 @@ export function audioOptions(owner,options){
   for(const node of [...nodes]){
     if(node.owner===owner&&!(node.music?state.options.music:state.options.sound))node.stop();
   }
-  if([...owners.values()].some(s=>s.options.music))musicTimer??=setInterval(musicStep,550);
-  else{clearInterval(musicTimer);musicTimer=null;}
 }
 export function silenceAudio(owner){
   const state=owners.get(owner);
@@ -106,7 +104,7 @@ export function silenceAudio(owner){
   for(const node of [...nodes])if(node.owner===owner)node.stop();
   for(const voice of [...voices])if(voice.owner===owner)voices.delete(voice);
 }
-export function releaseAudio(owner){silenceAudio(owner);owners.delete(owner);if(!owners.size){clearInterval(musicTimer);musicTimer=null;}}
+export function releaseAudio(owner){silenceAudio(owner);owners.delete(owner);}
 export function audioDiagnostics(){return {owners:owners.size,nodes:nodes.size,graphNodes:[...nodes].reduce((sum,n)=>sum+n.graphNodes,compressor?1:0)+[...voices].filter(v=>v.panNode).length,sfxNodes:[...nodes].filter(n=>!n.music).length,voices:voices.size,peakNodes,peakVoices,played,dropped,limits:{sfxNodes:8,voices:4,musicNodes:2}};}
 let noiseBuffer;
 function noise(){if(noiseBuffer)return noiseBuffer;noiseBuffer=context.createBuffer(1,Math.ceil(context.sampleRate*.4),context.sampleRate);const values=noiseBuffer.getChannelData(0);let seed=1013904223;for(let i=0;i<values.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;values[i]=seed/0xffffffff*2-1;}return noiseBuffer;}
@@ -127,7 +125,6 @@ function synth(owner,tone,gainScale,variation=1,music=false,onDone=()=>{},destin
   function cleanup(){if(ended)return;ended=true;source.disconnect();filter?.disconnect();env.disconnect();nodes.delete(node);onDone();}
   source.onended=cleanup;nodes.add(node);peakNodes=Math.max(peakNodes,nodes.size);source.start(now);source.stop(now+duration+.012);return node;
 }
-function musicStep(){const owner=currentOwner(),s=owners.get(owner);if(!s?.options.music||hidden()||context?.state!=='running'||[...nodes].filter(n=>n.music).length>=2)return;const p=s.options,note=[130.81,164.81,196,164.81,146.83,174.61,220,174.61][musicNotes++%8];synth(owner,[note,note,.9,'sine',.035],p.volume*p.musicVolume,1,true);}
 const shots={
   wave:'wave-shot', prism:'prism-shot', shard:'prism-shot', missile:'missile-launch',
   'hero-disc':'ricochet', returnshield:'ricochet', 'hero-spark':'electric',
@@ -217,7 +214,10 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   if(e.abilityRevision>=7){
     if(e.type==='hit'&&e.kind==='wallslam')material='wallslam';
     else if(e.finishing)material='ko';
-    else if(e.type==='hit'&&e.feedback?.light)return;
+    else if(e.type==='hit'&&e.feedback?.light){
+      if(e.abilityRevision<8||material==='dot'||e.impulse<0)return;
+      material='glance';
+    }
     else if(e.type==='hit'&&e.sourceClassId==='frost')material=e.feedback?.fracture?'ice':'glance';
     else if(e.type==='hit'&&e.sourceClassId==='blade')material='slash';
     else if(e.type==='hit'&&e.sourceClassId==='bolt')material='electric';

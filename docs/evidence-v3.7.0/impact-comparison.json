@@ -1,0 +1,38 @@
+{
+  "first-base": {
+    "matches": 816,
+    "zero_body": 7,
+    "contacts_per_match": 4.845588235294118,
+    "first_contact_or_end_seconds": 3.060396241830065,
+    "mean_match_seconds": 16.01576797385621,
+    "fast_contacts_per_match": 2.3982843137254903,
+    "gap_8_seconds": 217
+  },
+  "first-cone45": {
+    "matches": 816,
+    "zero_body": 2,
+    "contacts_per_match": 5.028186274509804,
+    "first_contact_or_end_seconds": 1.8132965686274511,
+    "mean_match_seconds": 15.632781862745098,
+    "fast_contacts_per_match": 2.5857843137254903,
+    "gap_8_seconds": 216
+  },
+  "fresh-base": {
+    "matches": 816,
+    "zero_body": 7,
+    "contacts_per_match": 4.959558823529412,
+    "first_contact_or_end_seconds": 3.0336805555555553,
+    "mean_match_seconds": 15.95982434640523,
+    "fast_contacts_per_match": 2.4387254901960786,
+    "gap_8_seconds": 228
+  },
+  "fresh-cone45": {
+    "matches": 816,
+    "zero_body": 2,
+    "contacts_per_match": 5.022058823529412,
+    "first_contact_or_end_seconds": 2.0509599673202614,
+    "mean_match_seconds": 15.706903594771243,
+    "fast_contacts_per_match": 2.547794117647059,
+    "gap_8_seconds": 199
+  }
+}

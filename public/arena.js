@@ -20,6 +20,7 @@ import {milestoneAssetsReady} from './particle-sprites.js';
 import {drawHeroObject,drawHeroState} from './hero-render.js';
 import {DomainPaint,drawDomainHazard,drawDomainMorph} from './domain-render.js';
 import {ImpactTrack,pointAt,displayHealth} from './impact-track.js';
+import {EffectAfterglow} from './impact-followthrough.js';
 import {ArenaFloor,drawWalls} from './arena-floor.js';
 export {unlockAudio};
 
@@ -152,7 +153,7 @@ export class ArenaView{
     this.canvas=canvas;this.ctx=canvas.getContext('2d');
     this.options={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,sound:false,shake:true,...options};
     this.timeline=new PresentationClock({maxFrames:this.options.replay?this.options.replayFrameLimit:64});this.hpTrail=new HpTrail();this.domainPaint=new DomainPaint();audioOptions(this,this.options);
-    this.fx=[];this.hits=new Map();this.recoils=new Map();this.motionTrails=new Map();
+    this.fx=[];this.hits=new Map();this.recoils=new Map();this.motionTrails=new Map();this.afterglow=new EffectAfterglow();
     this.floor=new ArenaFloor();this.track=new ImpactTrack();
     this.impactPulse=null;this.bounds=canvas.getBoundingClientRect();
     this.observer=new ResizeObserver(entries=>{this.bounds=entries[0].contentRect;});this.observer.observe(canvas);
@@ -177,7 +178,7 @@ export class ArenaView{
     Object.assign(this.options,o);
     if(this.options.reduced||this.options.effects===false){
       this.motionTrails.clear();this.impactPulse=null;this.timeline.hold=0;this.timeline.ramp=null;
-      if(this.options.effects===false)this.fx.length=0;
+      if(this.options.effects===false){this.fx.length=0;this.afterglow.reset();}
     }
     trimEffects(this.fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
     audioOptions(this,this.options);
@@ -209,11 +210,29 @@ export class ArenaView{
     if(this.latest&&this.current!==this.latest||!this.timeline.releaseReplayFrames())return false;
     this.previous=null;this.oldBalls?.clear();this.oldObjects?.clear();return true;
   }
+  setPlaybackPaused(paused,now=performance.now()){
+    if(!this.options.replay)return;
+    if(paused){
+      cancelAnimationFrame(this.frameId);
+      // Paint tick zero behind the countdown without advancing the record.
+      if(!this.current&&!document.hidden){const prior=this.playbackPausedAt;this.playbackPausedAt=null;this.frame(now);cancelAnimationFrame(this.frameId);this.playbackPausedAt=prior;}
+      if(this.playbackPausedAt!=null)return;
+      this.playbackPausedAt=now;silenceAudio(this);
+    }else if(this.playbackPausedAt!=null){
+      const elapsed=Math.max(0,now-this.playbackPausedAt);
+      this.timeline.last=now;
+      if(this.timeline.finishedAt!=null)this.timeline.finishedAt+=elapsed;
+      if(this.timeline.catchup)this.timeline.catchup.start+=elapsed;
+      if(this.finish)this.finish.start+=elapsed;
+      this.wasHidden=false;this.playbackPausedAt=null;
+      this.frameId=requestAnimationFrame(t=>this.frame(t));
+    }
+  }
   cancelFinish(){
     silenceAudio(this);
     if(this.finish)this.finish.start=performance.now()-VICTORY_AT-VICTORY_HOLD;
     this.timeline.reset(this.latest);this.current=null;this.fx.length=0;this.impactPulse=null;
-    this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.track.reset();
+    this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.track.reset();this.afterglow.reset();
   }
   accept(next,displayTime){
     const same=this.current?.id===next.id&&this.current?.runId===next.runId&&
@@ -222,6 +241,8 @@ export class ArenaView{
     this.readout?.accept(next);
     if(same&&next.tick===this.current.tick&&next.done===this.current.done)return;
     this.previous=same?this.current:null;this.current=next;this.received=displayTime;
+    if(this.options.effects!==false)this.afterglow.capture(this.previous,next,displayTime,this.options);
+    else this.afterglow.reset();
     this.oldBalls=new Map((this.previous?.balls||[]).map(b=>[b.id,b]));
     this.oldObjects=setupObjects(this.previous);
     if(!same){
@@ -266,7 +287,8 @@ export class ArenaView{
       const react=(id,dir)=>{
         const previous=this.hits.get(id);
         if(!previous||displayTime-previous.at>=90||feedback.priority>=previous.priority||fx.secondary||
-           next.abilityRevision>=7&&e.tick>previous.tick){
+           next.abilityRevision>=7&&next.abilityRevision<8&&e.tick>previous.tick||
+           next.abilityRevision>=8&&displayTime-previous.at>=70&&e.tick>previous.tick){
           this.hits.set(id,{...feedback,direction:dir,tick:e.tick,at:displayTime,turn:(e.seq%2?1:-1)*(.025+feedback.weight*.29)});
         }
       };
@@ -275,7 +297,7 @@ export class ArenaView{
       }else if(e.type==='wall'&&next.abilityRevision>=7){
         react(e.sourceId,feedback.direction);
       }else if(e.type==='hit'&&e.damage>0&&feedback.category!=='dot'){
-        if(!feedback.light)react(e.targetId,feedback.direction);
+        if(!feedback.light||next.abilityRevision>=8)react(e.targetId,feedback.direction);
         if(e.sourceId&&e.sourceId!==e.targetId&&e.recoil>0)
           this.recoils.set(e.sourceId,{at:displayTime,direction:feedback.direction,amount:Math.min(4,e.recoil*.075)});
       }
@@ -289,8 +311,9 @@ export class ArenaView{
     if(next.done&&tick>=next.tick){this.track.reset();this.motionTrails.clear();}
     return {strongest,personalImpact,sounds};
   }
-  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.finish=null;this.track.reset();this.floor=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
+  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.finish=null;this.track.reset();this.afterglow.reset();this.floor=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
   frame(realNow){
+    if(this.playbackPausedAt!=null)return;
     this.frameId=requestAnimationFrame(t=>this.frame(t));
     if(document.hidden){if(!this.wasHidden)silenceAudio(this);this.wasHidden=true;return;}
     if(this.wasHidden){
@@ -409,6 +432,12 @@ export class ArenaView{
       });
     }else{
       this.domainPaint.draw(c,f,this.options);
+      if(this.options.effects!==false)for(const tail of this.afterglow.view(now)){
+        c.save();c.globalAlpha=tail.opacity;
+        if(tail.object.signature)drawSignatureObject(c,tail.object,tail.owner,sample.tick,this.options,true);
+        else drawObject(c,tail.object,{...tail.owner,color:colorOf(tail.owner)},sample.tick);
+        c.restore();
+      }
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
         for(const o of f.objects){

@@ -1,0 +1,57 @@
+{
+  "version": "3.7.0",
+  "browser": "131.0.6778.0",
+  "checks": [
+    {
+      "name": "visible host duration and default league-final setting"
+    },
+    {
+      "name": "30 participants including a mobile browser"
+    },
+    {
+      "name": "attached MP3 starts after user interaction and loops",
+      "position": 0.716987
+    },
+    {
+      "name": "music survives preparation and league transitions"
+    },
+    {
+      "name": "full leaderboard direct challenge and shared 3-2-1 countdown",
+      "observed": [
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "teacher plays official record from the beginning with 3-2-1",
+      "observed": [
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "final impact completes before the next entry controls",
+      "fixture": "local terminal collision"
+    },
+    {
+      "name": "recorded broadcast completes combat and ending before awaiting the next match"
+    },
+    {
+      "name": "optional automatic next match queues after the finish"
+    },
+    {
+      "name": "teacher can switch to a live match and resume automatic record broadcast"
+    },
+    {
+      "name": "host can close league into the tournament drain"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Local loopback only; not AWS or school Wi-Fi.",
+    "One terminal collision used a local fixture.",
+    "Tournament completion and frozen seeding are separately covered by server tests."
+  ]
+}

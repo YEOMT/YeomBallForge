@@ -47,5 +47,6 @@ test('legacy records without frozen ranks do not fabricate a historical change',
   const {room,ranking,players,match}=fixture();
   ranking.records.set(match.id,{summary:{matchId:match.id,status:'complete'}});players[0].recentMatches=[match.id];
   const old=room.state(players[0],0).me.recentMatches[0];
+  assert.equal(old.replayAvailable,false);
   assert.equal(old.result,'unknown');assert.equal(old.opponent,null);assert.equal(old.ratingDelta,null);assert.equal(old.summary,null);
 });

@@ -1,3 +1,4 @@
+import {startBackgroundMusic} from './background-music.js';
 import {SIGNATURE_LEVELS,SIGNATURE_ECONOMY} from './packages/content/signature-economy.js';
 import {bindGuide,guideMarkup} from './signature-guide.js';
 import {fillIcons} from './icons.js';
@@ -144,7 +145,7 @@ function entry(mode) {
   form.onsubmit=async event=>{
     event.preventDefault(); if(submit.disabled)return; const label=submit.textContent; submit.disabled=true;submit.textContent='연결 중…';
     body.querySelector('.error').textContent='';
-    try {await connect({mode,...Object.fromEntries(new FormData(form))});}
+    try {await connect({mode,...Object.fromEntries(new FormData(form)),...(student?{}:{finalTournament:true})});}
     catch(error){
       const box=form.querySelector('.error');
       box.textContent=error.message;
@@ -194,7 +195,7 @@ async function openPractice(acceptedHidden=[]) {
 // Classroom entry never opens a preview or lab; home practice starts real duels.
 function codex() { if(mount.hidden)practice(); }
 function settings(){
-  const p={sound:false,music:false,haptics:false,announcements:true,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'painted-core',low:false,shake:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
+  const p={sound:false,music:true,haptics:false,announcements:true,volume:.6,sfxVolume:.7,musicVolume:.2,skin:'painted-core',low:false,shake:true,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,...preferences()};
   overlay('환경 설정','<div class="prefs"></div>');
   const wrapper=body.querySelector('.prefs');
   const save=()=>{try{localStorage.setItem('ballforge-prefs',JSON.stringify(p));}catch{}window.dispatchEvent(new Event('forge-settings'));};
@@ -209,6 +210,7 @@ function settings(){
   const item=document.createElement('label'),select=document.createElement('select');select.innerHTML='<option value="painted-core">클래스 아트</option><option value="orb">재질 구체</option><option value="portrait">초상화</option><option value="hybrid">구체 + 초상화</option>';select.value=p.skin;item.append('공 외형',select);wrapper.append(item);select.onchange=()=>{p.skin=select.value;save();};
 }
 window.openForgeCodex=codex; window.openForgeSettings=settings; window.openForgePractice=practice;
+startBackgroundMusic();
 fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'),guide,codex,settings,practice};
 const connectionStatus=document.querySelector('[data-connection-status]');
 if(connectionStatus)connectionStatus.textContent=previewOnly?'서버 설정 필요':'선생님의 방 코드로 참가하세요';

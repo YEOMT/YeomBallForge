@@ -293,6 +293,8 @@ export function createGameServer(options = {}) {
             let code;
             do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
             const created = new Room(code, now, rulesetId);
+            ensure(msg.finalTournament===undefined||typeof msg.finalTournament==='boolean','최종 토너먼트 설정을 확인하세요.');
+            if(msg.finalTournament!==undefined)created.settings.finalTournament=msg.finalTournament;
             rooms.set(code, created);
             data = attach(created, created.teacher);
           } else {
