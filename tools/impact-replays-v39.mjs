@@ -1,7 +1,7 @@
 // Capture actual server frames. No tuning overrides, fixture placement or client damage.
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
 import {packFrame,unpackFrame} from '../apps/server/replay-record.js';
 import {REPLAY_FRAME_ENCODING,validateReplayRecord} from '../packages/replay/frame-codec.js';
 import {attackName} from '../packages/sim/attack-names.js';
-const dir=process.argv[2]||'artifacts/v390/replays';
+const dir=process.argv[2]||'artifacts/v391/replays';
 mkdirSync(dir,{recursive:true});
 const proof=[];
 const abilities={
@@ -64,12 +64,36 @@ for(const [classId,kind] of Object.entries(abilities)){
     finalHash:digest({frame:final,events,outcome:final.outcome})};
   const {bytes,workingBytes}=validateReplayRecord(record);
   writeFileSync(join(dir,classId+'.json.gz'),gzipSync(JSON.stringify(record)));
-  proof.push({classId,kind,seed,tick,damage:attack.damage,name:attackName(attack,builds),frames:frames.length,
+  proof.push({classId,revision:a.abilityRevision,kind,seed,tick,damage:attack.damage,name:attackName(attack,builds),frames:frames.length,
     frameSHA:stream.digest('hex'),events:events.length,eventSHA:digest(events),duration:a.tick,winner:a.outcome.winnerId,
     bytes,workingBytes,finalHash:record.finalHash});
   console.log(classId,tick,seed,bytes);
 }
 writeFileSync(join(dir,'index.json'),JSON.stringify(proof,null,2)+'\n');
+
+// Prove that the actual committed v3.9.0 expansion replays retain their
+// events, frame data and winner. Never run a past arena through today's rules.
+const archive='docs/evidence-v3.9.0/replays';
+const oldProof=[];
+for(const prev of JSON.parse(readFileSync(join(archive,'index.json')))){
+  const record=JSON.parse(gunzipSync(readFileSync(join(archive,prev.classId+'.json.gz'))));
+  validateReplayRecord(record);
+  const stream=createHash('sha256');
+  let frame;
+  for(const stored of record.frames){
+    frame=unpackFrame(stored);
+    assert.equal(frame.abilityRevision,9);
+    stream.update(JSON.stringify(frame));
+  }
+  assert.equal(stream.digest('hex'),prev.frameSHA);
+  assert.equal(digest(record.events),prev.eventSHA);
+  assert.equal(digest({frame,events:record.events,outcome:frame.outcome}),prev.finalHash);
+  assert.equal(frame.outcome.winnerId,prev.winner);
+  oldProof.push({classId:prev.classId,revision:frame.abilityRevision,frames:record.frames.length,
+    events:record.events.length,winner:frame.outcome.winnerId,finalHash:prev.finalHash});
+}
+assert.equal(oldProof.length,7);
+writeFileSync(join(dir,'archive-3.9.0.json'),JSON.stringify(oldProof,null,2)+'\n');
 
 // Old records are never re-simulated by the viewer. Decode real frames with today's codec.
 for(const root of process.argv.slice(3)){

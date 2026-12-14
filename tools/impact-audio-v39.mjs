@@ -4,7 +4,7 @@ import {unpackFrame} from '../apps/server/replay-record.js';
 import {pathToFileURL} from 'node:url';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const engine=process.argv[2]||'chromium',out=process.argv[3]||'artifacts/v390/audio';
+const engine=process.argv[2]||'chromium',out=process.argv[3]||'artifacts/v391/audio';
 const driver=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const b=await driver[engine].launch(engine==='chromium'?{executablePath:process.env.CHROME_PATH||undefined}:{});
 await mkdir(out,{recursive:true});
@@ -56,37 +56,63 @@ try{
   await p.waitForFunction(()=>window.ctx?.state==='running',null,{timeout:5000}).catch(()=>{});
   report.webAudio=await p.evaluate(()=>({supported:hasAudioContext,state:window.ctx?.state??'unavailable',reason:window.audioInitError,hidden:document.hidden}));
   console.log(report.webAudio);
-  const dir='docs/evidence-v3.9.0/replays/';
-  for(const {classId,tick} of JSON.parse(await readFile(dir+'index.json'))){
+  const dir=(process.argv[4]||'docs/evidence-v3.9.1/replays')+'/';
+  for(const {classId,tick,name,kind,damage} of JSON.parse(await readFile(dir+'index.json'))){
     const data=JSON.parse(gunzipSync(await readFile(dir+classId+'.json.gz')));
     const frames=data.frames.filter(f=>Math.abs(f.tick-tick)<35).map(f=>({
       ...unpackFrame(f),events:data.events.filter(e=>e.tick>f.tick-6&&e.tick<=f.tick)
     }));
-    for(const sound of [true,false]){
-      const stats=await p.evaluate(async({frames,sound})=>{
+    for(const mode of ['normal','low','reduced']){
+      const sound=mode==='normal';
+      const stats=await p.evaluate(async({frames,sound,mode,tick,name,kind})=>{
         const {ArenaView}=await import('./arena.js');
         const {audioDiagnostics}=await import('./game-audio.js');
-        const v=new ArenaView(document.querySelector('canvas'),{sound,music:true,volume:.1,sfxVolume:.2,replay:true});
+        const {preloadVisuals,assetLoadStats}=await import('./visual-assets.js');
+        await preloadVisuals(frames[0].balls.map(b=>({...b,abilityRevision:frames[0].abilityRevision})));
+        const canvas=document.querySelector('canvas');
+        canvas.style.cssText='width:348px;height:402px';
+        const v=new ArenaView(canvas,{sound,music:true,volume:.1,sfxVolume:.2,replay:true,
+          low:mode==='low',reduced:mode==='reduced'});
         cancelAnimationFrame(v.frameId);
         const base=audioDiagnostics().played;
-        let peak=0;
-        for(let i=0;i<frames.length;i++){
-          v.update(frames[i]);
+        let peak=0,fx=0,receipt,contact,still;
+        const walls=new Set();
+        // Drain the presentation delay even when the selected contact ends in a KO.
+        for(let i=0;i<frames.length+3;i++){
+          if(i<frames.length)v.update(frames[i]);
           v.frame(1000+i*100);
           cancelAnimationFrame(v.frameId);
           const d=audioDiagnostics();
           peak=Math.max(peak,d.sfxNodes);
+          fx=Math.max(fx,v.fx.length);
+          for(const e of v.fx){
+            if(e.type==='wall')walls.add(e.seq);
+            if(e.type==='hit'&&e.tick===tick&&e.kind===kind&&e.sourceId==='0')contact=e.damage;
+          }
+          if(!receipt)receipt=[...v.readout.totals.values()].find(r=>r.sourceId==='0'&&r.name===name&&r.tick===tick)?.text;
+          if(mode==='normal'&&receipt&&contact&&!still)still=canvas.toDataURL().split(',')[1];
           if(d.voices>4||d.sfxNodes>8)throw Error('SFX budget');
         }
+        const unknown=[...v.readout.unknown],failed=assetLoadStats().failed;
         v.destroy();
         const {played,nodes,voices}=audioDiagnostics();
-        return {sound,played:played-base,peak,leaked:nodes+voices};
-      },{frames,sound});
+        return {mode,revision:frames[0].abilityRevision,sound,played:played-base,peak,leaked:nodes+voices,fx,failed,unknown,receipt,contact,walls:walls.size,still};
+      },{frames,sound,mode,tick,name,kind});
+      if(stats.still){
+        if(engine==='chromium')await writeFile(out+'/'+classId+'.png',Buffer.from(stats.still,'base64'));
+        delete stats.still;
+      }
+      assert.equal(stats.contact,damage,classId+' '+mode+' FX damage');
+      assert.ok(stats.receipt,classId+' '+mode+' readout');
+      assert.equal(stats.failed,0);
+      assert.deepEqual(stats.unknown,[]);
+      assert.ok(stats.fx<=(mode==='low'?24:96));
       if(!sound)assert.ok(!stats.played&&!stats.peak);
       assert.equal(stats.leaked,0);
       report.duels.push({classId,...stats});
     }
   }
+  assert.ok(report.duels.some(d=>d.walls>0));
   report.continuous=await p.evaluate(()=>music.audio===firstMusic&&!music.audio.paused&&music.audio.loop);
   report.audibleChecks=report.duels.filter(d=>d.sound&&d.played>0&&d.peak>0).length;
   assert.ok(report.continuous);

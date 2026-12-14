@@ -85,13 +85,16 @@ async function connect(host,fields) {
     {origin,ca:cert,rejectUnauthorized:true,followRedirects:false,handshakeTimeout:30000,perMessageDeflate:true});
   peers.push(p);p.host=host;
   p.ws.on('message',raw=>inspect(p,raw));
-  p.ws.on('close',()=>{if(!closing)report.unexpectedDisconnects++;});
-  const info=await send(p,host?'create':'join',{...SIGNATURE_HANDSHAKE,...fields});
-  p.id=info.playerId;p.epoch=info.connectionEpoch;
+  p.ws.on('close',()=>{if(!closing&&!p.plannedDrop)report.unexpectedDisconnects++;});
+  const info=await send(p,fields.token?'resume':host?'create':'join',{...SIGNATURE_HANDSHAKE,...fields});
+  p.id=info.playerId;p.epoch=info.connectionEpoch;p.token=info.token;
   await wait(()=>p.state?.me.id===p.id,'identity');
   return p;
 }
 function sample() {
+  const {heapUsed,rss}=process.memoryUsage();
+  report.heapPeak=Math.max(report.heapPeak??0,heapUsed);
+  report.rssPeak=Math.max(report.rssPeak??0,rss);
   const r=room?.ranking;
   if(!r)return;
   report.maxBufferedBytes=Math.max(report.maxBufferedBytes,...[...app.wss.clients].map(ws=>ws.bufferedAmount));
@@ -164,6 +167,25 @@ async function trial() {
   assert.equal(report.archiveLimit,64*1024*1024);
   assert.ok(report.reservedBytesPeak<=report.archiveLimit);
   assert.ok(r.metrics.maxEvents<=RANKING_RULES.recordMaxEvents);
+  // Leave a real seat offline, then reconnect before cup seeding. The
+  // temporary token never leaves the fixture and is not part of the report.
+  const away=students.at(-1), prior=away.state.me;
+  const connected=()=>teacher.state.room.players.find(x=>x.id===away.id)?.connected;
+  away.plannedDrop=true;
+  const closed=once(away.ws,'close');
+  away.ws.close(4001);
+  await closed;
+  await wait(()=>connected()===false&&app.wss.clients.size===30,'absent student');
+  report.absentSockets=app.wss.clients.size;
+  peers.splice(peers.indexOf(away),1);
+  const back=await connect(false,{code,token:away.token});
+  await wait(()=>connected()===true&&app.wss.clients.size===31,'restored student');
+  assert.ok(back.id===away.id&&back.epoch>away.epoch);
+  assert.equal(back.state.me.inventory.tickets,prior.inventory.tickets);
+  assert.equal(back.state.me.recentMatches.length,1);
+  assert.equal(back.state.me.recentMatches[0].finalHash,prior.recentMatches[0].finalHash);
+  assert.equal(r.completed.size,15);
+  report.restoredOnce=true;
   await send(teacher,'endSession',{confirm:true});
   await wait(()=>cupIntro.size===31,'32-slot bracket');
   report.bracketRecipients=cupIntro.size;

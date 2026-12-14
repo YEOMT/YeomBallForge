@@ -98,6 +98,10 @@ async function make(width,height,path=base,dpr=1){
     if(typeof payload!=='string')return;
     const m=JSON.parse(payload);
     if(m.type==='state'||m.type==='battle')p.cupFrame=(m.room?.battle??m.battle);
+    if(p===pages[0]&&p.cupFrame?.cupPresentation?.stage==='round-live'&&p.cupFrame.bracket){
+      const playing=p.cupFrame.bracket.filter(row=>!row.done&&row.state==='playing');
+      report.livePacketPeak=Math.max(report.livePacketPeak??0,playing.length);
+    }
     if(m.type==='state'){
       p.packet=m;
       const cp=m.room.battle?.cupPresentation;
@@ -218,7 +222,8 @@ async function run(){
     assert.equal(room.ranking.active.size,0);
     invitation=structuredClone(b.packet);
     await b.getByRole('dialog',{name:/대결을 신청했습니다/}).getByRole('button',{name:'수락'}).waitFor();
-    await shot(b,'invite-390');await shot(a,'outgoing-360');await shot(h,'pending-teacher');
+    // Do not spend the 15 s consent window serially encoding three pages.
+    await Promise.all([shot(b,'invite-390'),shot(a,'outgoing-360'),shot(h,'pending-teacher')]);
     await b.setViewportSize({width:844,height:390});await shot(b,'invite-landscape');
     await b.keyboard.press('Tab');
     assert.equal(await b.evaluate(()=>document.activeElement.dataset.action),'declineInvite');
@@ -266,13 +271,20 @@ async function run(){
   assert.equal(await h.locator('.cup-pair.bye').count(),size===30?2:1);
   await shot(a,'phone-tree');
   await act(h,'resumeGame').click();await until(()=>!room.paused,'resume intro');
-  await stage('round-live');
+  // Check concurrency at the server, the frame received by the teacher and
+  // the first live DOM, before waiting for potentially slow screenshot IO.
+  await Promise.all([
+    until(()=>room.competition.active.filter(a=>!a.done&&a.tick>0&&!a.eventOverflow).length===4,'four server arenas',35000),
+    h.waitForFunction(()=>document.querySelectorAll('.cup-board[data-stage="round-live"] [data-cup-channels] button').length===4,
+      undefined,{timeout:35000})
+  ]);
+  report.liveServerPeak=4;
+  assert.equal(report.livePacketPeak,4);
+  report.liveDomPeak=4;
   const channels=h.locator('[data-cup-channels] button');
-  assert.equal(await channels.count(),4);
   const second=await channels.nth(1).getAttribute('data-value');
   report.selectedCard={index:2,bracketPair:room.competition.bracket.find(m=>m.id===second).pair+1};
-  await shot(h,'four-live');
-  await channels.nth(1).click();
+  await Promise.all([shot(h,'four-live'),act(h,'cupWatch',second).click()]);
   await until(()=>room.teacher.focus===second,'pin #2');
   await h.locator('.cup-board[data-mode=manual] canvas').waitFor();
   const old=room.teacher.epoch;

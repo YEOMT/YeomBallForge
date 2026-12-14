@@ -1,0 +1,154 @@
+{
+  "browser": "webkit 18.4",
+  "scope": "local TLS and WSS, generated roster, preset builds; real classroom clocks",
+  "size": 15,
+  "mode": "league",
+  "screens": [
+    {
+      "name": "invite-390",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 390,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "outgoing-360",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "pending-teacher",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "invite-landscape",
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 844,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "invite-360",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "countdown-360",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "duel-390",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 390,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "details",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "intro-15",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "phone-tree",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 695,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "stages": [
+    {
+      "id": 1,
+      "round": 16,
+      "stage": "round-intro"
+    },
+    {
+      "id": 2,
+      "round": 16,
+      "stage": "round-live"
+    }
+  ],
+  "focusRestored": true,
+  "duel": {
+    "decline": "Esc",
+    "before": 0,
+    "after": 1,
+    "countdown": 3000,
+    "settled": 1
+  },
+  "failure": "Expected values to be strictly equal:\n\n3 !== 4\n"
+}
