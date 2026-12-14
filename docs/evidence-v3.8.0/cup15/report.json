@@ -1,0 +1,216 @@
+{
+  "browser": "webkit 18.4",
+  "scope": "local TLS and WSS, generated roster, preset builds; real classroom clocks",
+  "size": 15,
+  "mode": "tournament",
+  "screens": [
+    {
+      "name": "details",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "intro-15",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "phone-tree",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "four-live",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "manual-2",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 3,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "split",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 3,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "reload-pinned",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 3,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "landscape-cup",
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "doc": 844,
+      "canvasBottom": 386,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "tablet",
+      "width": 1024,
+      "height": 768,
+      "dpr": 2,
+      "doc": 1024,
+      "canvasBottom": 386,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "hold",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 1,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "results-15",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "phone-results",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "round-two",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "auto",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "stages": [
+    {
+      "id": 1,
+      "round": 16,
+      "stage": "round-intro"
+    },
+    {
+      "id": 2,
+      "round": 16,
+      "stage": "round-live"
+    },
+    {
+      "id": 3,
+      "round": 16,
+      "stage": "last-ko-hold"
+    },
+    {
+      "id": 4,
+      "round": 16,
+      "stage": "round-results"
+    },
+    {
+      "id": 5,
+      "round": 8,
+      "stage": "round-intro"
+    },
+    {
+      "id": 6,
+      "round": 8,
+      "stage": "round-live"
+    }
+  ],
+  "selectedCard": {
+    "index": 2,
+    "bracketPair": 2
+  },
+  "selectedReturned": true,
+  "complete": true
+}

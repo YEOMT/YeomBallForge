@@ -87,11 +87,21 @@ function classroom(endpoint,size,mode,round) {
   function inspect(p,packet) {
     const id=p.id;
     if(!id)return;
+    const battle=packet.room?.battle??packet.battle, cup=battle?.cupPresentation;
     const problems=studentPacketIssues(packet,id);
+    if(cup){
+      const focus=battle.arenas[0],own=battle.matches.find(m=>!m.done&&m.ids.includes(id));
+      if(own&&cup.stage==='round-live'&&own.id!==focus?.id)problems.push('missing-own');
+      if(problems.includes('foreign-arena')&&battle.arenas.length===1&&!own&&
+         battle.matches.some(m=>m.id===focus.id&&(m.id===cup.selectedMatchId||cup.roundSize===2)&&
+           m.ids.length===2&&m.ids.every(pid=>focus.balls.some(b=>b.id===pid))))
+        problems.splice(problems.indexOf('foreign-arena'),1);
+      if(['round-intro','round-results','finished'].includes(cup.stage)&&focus)problems.push('unexpected-stage-arena');
+    }
     if(packet.room?.players?.some(r=>['review','pendingSlots','wrongAnswers','acceptedHidden'].some(k=>k in r)))problems.push('private-roster');
     if(problems.length){a.privacy+=problems.length;fatal(problems[0]);}
     const arena=(packet.room?.battle??packet.battle)?.arenas?.[0];
-    if(arena) {
+    if(arena&&arena.balls.some(b=>b.id===id)) {
       if(!views.has(arena.id))views.set(arena.id,new Map());
       const row=views.get(arena.id);
       if(!row.has(id))row.set(id,Date.now());
@@ -294,11 +304,13 @@ function classroom(endpoint,size,mode,round) {
     const [first]=frame.matches,last=frame.matches.at(-1);
     const playing=await restore(peers.find(p=>p.id===first.ids[0]));
     await wait(playing,x=>showing(x,first.id),'live-restored');
+    check(!frame.arenas.length&&frame.cupPresentation.stage==='round-intro','initial-bracket');
     await watch(first.id);await watch(last.id);
     const waiting=peers.find(p=>!frame.matches.some(m=>m.ids.includes(p.id)));
-    if(waiting)await wait(waiting,p=>p.lastFrame?.broadcast?.id===last.id&&!p.lastFrame.arenas.length,'broadcast');
+    if(waiting)await wait(waiting,p=>p.lastFrame?.broadcast?.id===last.id&&p.lastFrame.arenas[0]?.id===last.id,'broadcast');
     await control('pause');await wait(teacher,p=>view(p).paused,'pause');
     await restore(teacher);check(view(teacher).paused,'teacher-paused');
+    check(view(teacher).battle.cupPresentation.selectedMatchId===last.id,'manual-restored');
     await control('resumeGame');await wait(teacher,p=>!view(p).paused,'resume');
     if(round===2&&size<30){
       guest=await join('join',{code,name:'검증지각'});
@@ -332,7 +344,7 @@ function classroom(endpoint,size,mode,round) {
   async function run(){
     await server.begin();
     teacher=await join('create',{password:endpoint.password},true);code=view(teacher).code;
-    await send(teacher,'settings',{mode});
+    await send(teacher,'settings',{mode,finalTournament:false});
     for(let i=0;i<size;i++)peers.push(await join('join',{code,name:'검증'+(i+1)}));
     await send(teacher,'start');await phase('QUIZ');
     const runId=view(teacher).runId;

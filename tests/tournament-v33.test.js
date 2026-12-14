@@ -95,7 +95,7 @@ test('v3.7 · recommendation, reconnect and pause preserve a match until its end
   const first=players[0];
   const own=wave.find(a=>a.balls.some(b=>b.id===first.id));
   const other=wave.find(a=>a!==own);
-  command(first,'watch',{matchId:other.id});
+  assert.throws(()=>command(first,'watch',{matchId:other.id}),/자신의 경기/);
   assert.equal(room.frame(first).arenas[0].id,own.id,'own live match keeps priority');
   tick(200);
   assert.ok(wave.every(a=>a.tick===12));
@@ -106,23 +106,23 @@ test('v3.7 · recommendation, reconnect and pause preserve a match until its end
   assert.equal(resumed.room.battle.arenas.length,1);
   assert.ok(!resumed.room.battle.featured);
   command(room.teacher,'resumeGame');
-  for(let i=0;i<200&&room.competition.active===wave;i++){
+  for(let i=0;i<240&&room.competition.active===wave;i++){
     const frame=room.frame(room.teacher);
-    const endedAt=room.duelReports.get(chosen.id)?.endedCompetitionTick;
-    if(!chosen.done||room.competition.tick<(endedAt??Infinity)+270)assert.equal(frame.arenas[0].id,chosen.id);
+    if(!chosen.done||room.cup.holding(chosen.id))assert.equal(frame.arenas[0].id,chosen.id);
     assert.ok(frame.featured.every(x=>wave.find(a=>a.id===x.matchId&&!a.done)));
     tick(250);
   }
   assert.equal(room.competition.round,2);
   assert.equal(room.completedDuels.size,4);
   const next=room.frame(room.teacher);
-  assert.equal(next.arenas.length,1);
-  assert.ok(room.competition.active.some(a=>a.id===next.arenas[0].id));
+  assert.equal(next.arenas.length,0);
+  assert.equal(next.cupPresentation.stage,'round-intro');
+  assert.equal(next.cupPresentation.watchMode,'bracket');
+  tick(4000);
   assert.ok(!next.selectedResult);
   for(const p of players){
     const won=wave.some(a=>a.results[0].id===p.id);
-    assert.equal(room.frame(p).arenas.length,1);
-    if(!won)assert.ok(room.competition.active.some(a=>a.id===room.frame(p).arenas[0].id));
+    assert.equal(room.frame(p).arenas.length,won?1:0);
   }
 });
 

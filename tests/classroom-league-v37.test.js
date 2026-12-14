@@ -47,7 +47,7 @@ test('full standings expose target availability without private wallets, choices
   const byId=new Map(rows.map(r=>[r.id,r]));
   assert.equal(byId.get(players[0].id).challengeable,false);
   assert.equal(byId.get(players[1].id).availability,'queued');
-  assert.equal(byId.get(players[1].id).challengeable,true);
+  assert.equal(byId.get(players[1].id).challengeable,false);
   assert.equal(byId.get(players[2].id).availability,'offline');
   assert.equal(byId.get(players[3].id).availability,'unready');
   assert.equal(byId.get(players[3].id).entryBall,undefined);
@@ -56,11 +56,15 @@ test('full standings expose target availability without private wallets, choices
   assert.ok(Buffer.byteLength(JSON.stringify(state(room.teacher)))<128*1024);
 });
 
-test('direct challenge atomically locks two entrants, supports queued target and rejects competing challenge',()=>{
+test('direct consent excludes queued targets and atomically locks only on recipient approval',()=>{
   const {room,players:[a,b,c],act}=lesson();
   act(b,'queue');
+  assert.throws(()=>act(a,'challenge',{targetId:b.id}),/빠른 매칭/);
+  act(b,'cancelQueue');
   const result=act(a,'challenge',{targetId:b.id},'challenge-once');
-  assert.equal(result.matchId,a.currentMatch);assert.equal(a.currentMatch,b.currentMatch);
+  assert.equal(room.ranking.active.size,0);
+  const accepted=act(b,'challengeRespond',{inviteId:result.inviteId,accept:true});
+  assert.equal(accepted.matchId,a.currentMatch);assert.equal(a.currentMatch,b.currentMatch);
   assert.equal(b.queue,null);assert.equal(room.ranking.active.size,1);
   const before=structuredClone(c.inventory);
   assert.throws(()=>act(c,'challenge',{targetId:b.id}),/경기 중/);
@@ -93,7 +97,7 @@ test('automatic matcher releases disconnected queues and explains an unmatched o
 
 test('server countdown holds the simulation at tick zero and pause preserves remaining time',()=>{
   const {room,players:[a,b],act,at,command,state}=lesson(2);
-  act(a,'challenge',{targetId:b.id});
+  act(b,'challengeRespond',{inviteId:act(a,'challenge',{targetId:b.id}).inviteId,accept:true});
   const match=room.ranking.active.get(a.currentMatch);
   assert.equal(state(a).room.battle.countdownRemainingMs,3000);
   at(1000);assert.equal(match.arena.tick,0);
@@ -106,9 +110,9 @@ test('server countdown holds the simulation at tick zero and pause preserves rem
 
 test('teacher follows the next live match after the terminal hold and manual auto toggle persists',()=>{
   const f=lesson(4),{room,players:[a,b,c,d],act,at,command}=f;
-  act(a,'challenge',{targetId:b.id});
+  act(b,'challengeRespond',{inviteId:act(a,'challenge',{targetId:b.id}).inviteId,accept:true});
   const first=room.ranking.active.get(a.currentMatch);
-  act(c,'challenge',{targetId:d.id});
+  act(d,'challengeRespond',{inviteId:act(c,'challenge',{targetId:d.id}).inviteId,accept:true});
   const next=room.ranking.active.get(c.currentMatch);
   // A technical void is still an authentic completed record; pin its frame
   // for the same presentation window without fabricating a combat winner.
@@ -138,14 +142,14 @@ test('paused deadline transitions once into finals using every league entrant, i
   assert.deepEqual(bye.ids,[players[0].id]);
   const bracket=room.competition;
   assert.equal(room.add('늦은 학생').waiting,true);
-  at(92999);assert.equal(room.phase,'LOCKED');at(93000);assert.equal(room.phase,'BATTLE');
+  at(93999);assert.equal(room.phase,'LOCKED');at(94000);assert.equal(room.phase,'BATTLE');
   assert.equal(room.competition,bracket);assert.equal(state(players[0]).room.ranking.leagueStandings.length,15);
   assert.throws(()=>command(players[0],'answer',{}),/문제를 풀 수 없습니다/);
 });
 
 test('league cutoff drains the accepted countdown match and then preserves its Elo before seeding',()=>{
   const f=lesson(2,{finalTournament:true}),{room,players:[a,b],at,act}=f;
-  at(59000);act(a,'challenge',{targetId:b.id});const id=a.currentMatch;
+  at(59000);act(b,'challengeRespond',{inviteId:act(a,'challenge',{targetId:b.id}).inviteId,accept:true});const id=a.currentMatch;
   at(60000);assert.equal(room.phase,'DRAINING');
   assert.throws(()=>act(a,'challenge',{targetId:b.id}));
   for(let n=0;n<600&&room.phase==='DRAINING';n++)at(f.time()+100);
@@ -211,7 +215,11 @@ test('real WebSocket creation opts into finals and a direct challenge delivers o
   await host.send('advance',{confirm:true});
   await Promise.all(students.map(p=>p.until(x=>x.state.room.phase==='ACTIVE')));
   const [a,b,c]=students;
-  const {matchId}=await a.send('challenge',{...signatureRef(a.state.me.inventory.slots[0]),targetId:b.state.me.id});
+  const {inviteId}=await a.send('challenge',{...signatureRef(a.state.me.inventory.slots[0]),targetId:b.state.me.id});
+  await b.until(x=>x.state.me.incomingChallenge?.inviteId===inviteId);
+  assert.equal(app.rooms.get(code).ranking.active.size,0);
+  assert.ok(!JSON.stringify(c.state).includes(inviteId));
+  const {matchId}=await b.send('challengeRespond',{inviteId,accept:true});
   await Promise.all([a,b].map(p=>p.until(x=>x.state.me.currentMatch===matchId)));
   assert.equal(a.state.room.battle.arenas[0].tick,0);
   assert.ok(a.state.room.battle.countdownRemainingMs>0);
@@ -224,7 +232,7 @@ test('real WebSocket creation opts into finals and a direct challenge delivers o
 });
 
 function finishFirstHit(f,a,b){
-  f.act(a,'challenge',{targetId:b.id});
+  f.act(b,'challengeRespond',{inviteId:f.act(a,'challenge',{targetId:b.id}).inviteId,accept:true});
   const match=f.room.ranking.active.get(a.currentMatch);
   f.at(f.time()+3000);
   const [source,target]=match.arena.balls;target.hp=1;

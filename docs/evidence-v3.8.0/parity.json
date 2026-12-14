@@ -1,0 +1,93 @@
+{
+  "baseline": {
+    "version": "3.7.0",
+    "classes": [
+      "crimson",
+      "frost",
+      "bolt",
+      "mace",
+      "seed",
+      "blade",
+      "portal",
+      "summoner",
+      "crystal",
+      "beam",
+      "cue_master",
+      "scrap_mech",
+      "prism",
+      "gravity",
+      "hourglass",
+      "gomu_pirate",
+      "muhahan"
+    ],
+    "ranking": 272,
+    "cups": [
+      {
+        "size": 15,
+        "seeded": true,
+        "played": 14,
+        "winner": "p1"
+      },
+      {
+        "size": 30,
+        "seeded": false,
+        "played": 29,
+        "winner": "p0"
+      }
+    ],
+    "matches": 315,
+    "ticks": 176336,
+    "events": 81851,
+    "outcomes": {
+      "ko": 306,
+      "decision_double_ko": 9
+    },
+    "sha256": "9dccf97f3a609432ab874531db621102cd4e5f1fe3aa52886c8857af2d34c7bc"
+  },
+  "candidate": {
+    "version": "3.8.0",
+    "classes": [
+      "crimson",
+      "frost",
+      "bolt",
+      "mace",
+      "seed",
+      "blade",
+      "portal",
+      "summoner",
+      "crystal",
+      "beam",
+      "cue_master",
+      "scrap_mech",
+      "prism",
+      "gravity",
+      "hourglass",
+      "gomu_pirate",
+      "muhahan"
+    ],
+    "ranking": 272,
+    "cups": [
+      {
+        "size": 15,
+        "seeded": true,
+        "played": 14,
+        "winner": "p1"
+      },
+      {
+        "size": 30,
+        "seeded": false,
+        "played": 29,
+        "winner": "p0"
+      }
+    ],
+    "matches": 315,
+    "ticks": 176336,
+    "events": 81851,
+    "outcomes": {
+      "ko": 306,
+      "decision_double_ko": 9
+    },
+    "sha256": "9dccf97f3a609432ab874531db621102cd4e5f1fe3aa52886c8857af2d34c7bc"
+  },
+  "identical": true
+}

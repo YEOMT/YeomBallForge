@@ -82,7 +82,7 @@ function observe(room) {
   server.matchesPeak=Math.max(server.matchesPeak,c?arenas.length:arenas.size);
   const playing=new Set();
   for (const a of arenas.values()) {
-    if (!starts.has(a.id)) starts.set(a.id,t);
+    if ((!room.cup||room.cup.stage==='round-live')&&!starts.has(a.id)) starts.set(a.id,t);
     for (const b of a.balls??a.builds) {
       if (playing.has(b.id)) {server.duplicateAssignments++;process.send({fatal:'duplicate-assignment'});}
       playing.add(b.id);

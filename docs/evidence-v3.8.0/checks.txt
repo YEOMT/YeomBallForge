@@ -1,0 +1,50 @@
+Node 24.24.0 / npm 10.9.4 / Windows
+npm ci --ignore-scripts
+
+added 32 packages in 43s
+
+Filtered v3.8 test cases and totals from npm test
+> node --test --test-concurrency=1
+✔ real WebSocket creation opts into finals and a direct challenge delivers one shared countdown without leaking to bystanders (488.2325ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 1 students (6.7986ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 2 students (74.9524ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 3 students (61.2327ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 4 students (67.9407ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 15 students (461.85ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 20 students (511.9571ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 25 students (499.6744ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 30 students (556.4126ms)
+✔ B12/13 · broadcast #2 survives other KOs, pause and stale controls, then returns to bracket (127.4193ms)
+✔ A1–A2 · only the recipient can commit the same two entries once, even with reordered commands (214.6417ms)
+✔ A3/4 · exact logical expiry, paused response, cancel, refusal cooldown and old run (4.9302ms)
+✔ A3 · disconnect, new epoch, close and league finals all revoke consent and clear reservations (10.2522ms)
+✔ A5/6 · changing builds, hidden or skill choices, other slots, queues and stale refs cannot replace an invite (18.6931ms)
+✔ A7 · explicit pairs wait outside the quick pool, get priority, and have a hard timeout (300.118ms)
+✔ A8 · 30 seats bound both directions, rate windows, public availability and private payload (15.3808ms)
+✔ C · 3.8 identity keeps protocol, revision and economy while rejecting old client releases (0.4544ms)
+✔ A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies, retry and read-only recovery (557.7537ms)
+ℹ {"invites":15,"fullStates":46,"decodedBytes":953572,"meanBytesPerPair":63571,"peakStateBytes":26092}
+✔ C22 · dropped cup frames never suppress authoritative state or a changed round (0.6267ms)
+✔ v3.8 · lost consent is queried once, old ACKs, old challenges and stale bracket frames cannot rewind a seat (1.3114ms)
+ℹ tests 1168
+ℹ suites 0
+ℹ pass 1168
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105952.1352
+
+Local build, then Pages environment build
+
+> ds-ball-forge@3.8.0 build
+> node tools/build-client.js
+
+Built DS Ball Forge 3.8.0 in dist/ · practice available, classroom server pending
+
+> ds-ball-forge@3.8.0 build
+> node tools/build-client.js
+
+Built DS Ball Forge 3.8.0 in dist/ · classroom server configured
+Loopback with explicit allowed origin
+local health 200 3.8.0 a3ee411af3a223d4409e51939dd55fa4ece9d127 config has release true true
