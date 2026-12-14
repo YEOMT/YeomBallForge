@@ -1044,7 +1044,7 @@ function applyDamage(a) {
         ...(bodyContact?{bodyContact:true}:{}),
         ...(h.contactEpisodeId?{contactEpisodeId:h.contactEpisodeId,J_actual:h.J_actual}:{}),
         ...(h.comboIndex!=null?{comboIndex:h.comboIndex,final:h.final}:{}),
-        ...(h.frozenElement?{element:h.frozenElement}:{}),
+        ...(h.frozenElement?{element:h.frozenElement,creatorId:h.creatorId}:{}),
         ...(prior?{accelerated:motion(target).speed>prior.speed+.01}:{}),
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });

@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_META,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {createArena,stepArena,arenaSnapshot} from './packages/sim/arena.js';
 import {createDemoArena} from './packages/sim/demo.js';
@@ -134,7 +135,7 @@ export async function openReplay(dialog,record,options={}){
     const clip=options.highlightId?record.summary?.highlights?.find(h=>h.id===options.highlightId):null;
     if(options.highlightId&&!clip)throw new Error('보존된 원본 하이라이트 구간이 없습니다.');
     const lineup=(record.snapshot?.frozenBuilds||[]).filter(b=>b.ballName)
-      .map(b=>'<span>'+esc(b.name)+' · Lv.'+(b.level+1)+' '+esc(b.ballName)+'</span>').join('');
+      .map(b=>'<span>'+esc(b.name)+' · Lv.'+effectiveDisplayLevel(b)+' '+esc(b.ballName)+'</span>').join('');
     const ranks=(lineup?'<div class="replay-lineup">'+lineup+'</div>':'')+(record.summary?.players||[]).filter(p=>rankChangeText(p)).map(p=>`<p data-record-rank>${esc(record.summary.participants?.find(x=>x.id===p.id)?.name||'참가자')} · ${esc(rankChangeText(p))}</p>`).join('');
     const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'연습 기록':'최근 경기 · 원본 기록 재생',record.practice?'시드 '+record.snapshot.seed:'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',ranks);
     root.querySelector('[data-replay-status]').textContent=record.summary?.draw?'무승부':matchMoment(record.summary,undefined,digits).scene||'확정 결과';
@@ -166,6 +167,8 @@ export async function openDemo(dialog,ballId,options={}){
   await playback(dialog,root,record,{...options,allowLocalPractice:true}).ready;
 }
 export function openComparison(dialog,record,build,playerId,options={}){
+  if(record.snapshot?.rulesetId===SIGNATURE_RULESET&&record.snapshot.abilityRevision!==SIGNATURE_META.abilityRevision)
+    throw new Error('이전 버전 경기는 원본 기록 재생만 가능합니다.');
   const opponent=record.snapshot?.frozenBuilds?.find(p=>p.id!==playerId);
   if(!opponent)throw new Error('마지막 상대의 출전 스냅샷이 없습니다.');
   begin(dialog);

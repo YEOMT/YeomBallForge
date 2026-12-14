@@ -27,7 +27,11 @@ export function signatureLabel(b,tick,refined=false){
   if(!s)return '';
   const domain=signaturePick(b.classId,'domain',s.awakeningPick);
   const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
-  if(final&&s.ultimateAt!=null&&tick<=s.castUntil){
+  if(final&&b.classId.startsWith('sig_')&&s.ultimateAt!=null){
+    if(tick<s.castUntil)return '초월 준비 · '+final.name;
+    if(s.charged)return '초월 대기 · '+final.name;
+    if(s.releasedAt>=s.ultimateAt&&tick-s.releasedAt<48)return '초월 발동 · '+final.name;
+  }else if(final&&s.ultimateAt!=null&&tick<=s.castUntil){
     const preparing=tick<s.ultimateAt+ULTIMATE_RULES.windup;
     return (preparing?'초월 준비 · ':'초월 발동 · ')+(refined?signatureStyle(final.id)?.move:final.name);
   }
@@ -35,6 +39,7 @@ export function signatureLabel(b,tick,refined=false){
   if(domain&&s.zone)return domain.name+' · '+((s.zone.until-tick)/60).toFixed(1)+'초';
   const levels=Object.keys(s.augmentPicks||{}),last=levels.at(-1);
   const pick=signaturePick(b.classId,last,s.augmentPicks?.[last]);
+  if(pick&&!final&&pick.classId.startsWith('sig_'))return pick.name;
   if(refined&&pick)return (final?'초월 · ':pick.name+' · ')+(signatureStyle(pick.id)?.contactLabel||pick.summary);
   return final?'초월 · '+final.name:pick?pick.name+' · '+pick.summary:'';
 }

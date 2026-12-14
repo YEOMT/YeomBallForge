@@ -51,7 +51,7 @@ function setup(mode='ranking',count=2) {
   }
   const send=(m,s=p)=>room.dispatch(s,m,now);
   const command=(type,fields,s,id)=>send(packet(type,fields,s,id),s);
-  const assign=(classId,level,s=p,id=0)=>Object.assign(slot(id,s),signaturePreset(classId,level,'abc','b'));
+  const assign=(classId,level,s=p,id=0)=>Object.assign(slot(id,s),signaturePreset(classId,Math.min(19,level),'abc','b',Math.max(0,level-19)));
   function roll(draws=[0,.5],protect=false,id=0,s=p){
     const input=[...draws];
     room.signatureDraw=()=>{assert.ok(input.length,'unexpected RNG call');return input.shift();};
@@ -68,20 +68,22 @@ function setup(mode='ranking',count=2) {
   return {room,p,q,students,slot,assign,command,roll,ack,send,packet,advance,waitForEnd,now:()=>now};
 }
 
-test('signature-v3 · all 17 jobs can grow through the same server transaction with seven mixed picks',()=>{
-  assert.equal(Object.keys(SIGNATURE_CLASSES).length,17);
+test('signature-v3 · all 24 jobs can grow through the same server transaction with seven mixed picks',()=>{
+  assert.equal(Object.keys(SIGNATURE_CLASSES).length,24);
   assert.deepEqual(Object.values(SIGNATURE_CLASSES).filter(c=>c.hidden).map(c=>c.id).sort(),[...HIDDEN_CLASSES].sort());
   for(const row of Object.values(SIGNATURE_CLASSES)){
     const {p,room,slot,roll,ack,command,advance}=setup();
     assert.equal(p.inventory.tickets,10);
     p.inventory.tickets=100;
     let paid=0;
-    for(let lv=2;lv<=20;lv++){
-      const hidden=row.hidden&&lv===5;
-      const draws=hidden?[0,0,(HIDDEN_CLASSES.indexOf(row.id)+.5)/5]:lv<5||slot().hidden?[0]:[0,.2];
+    for(let lv=2;lv<=22;lv++){
+      const hidden=row.hidden&&!slot().hidden&&lv===5;
+      const draws=hidden?[0,0,(HIDDEN_CLASSES.indexOf(row.id)+.5)/8]:lv<5||slot().hidden?[0]:[0,.2];
       const result=roll(draws);
       paid+=result.ticketCost;
-      assert.equal(result.level,lv-1);
+      assert.equal(result.level,Math.min(19,lv-1));
+      assert.equal(result.displayLevel,lv);
+      assert.equal(result.prestige,Math.max(0,lv-20));
       assert.equal(forgeDisplayMs(result),[16,20].includes(lv)?750:400);
       assert.equal(p.inventory.tickets,100-paid);
       assert.throws(()=>command('ackForge'));
@@ -89,7 +91,7 @@ test('signature-v3 · all 17 jobs can grow through the same server transaction w
       assert.equal(buildReady(slot()),false);
       ack();
       if(lv===2){
-        assert.equal(result.immutableCandidates.classes.length,12);
+        assert.equal(result.immutableCandidates.classes.length,16);
         assert.equal(slot().pendingChoice,'class');
         for(const id of [...HIDDEN_CLASSES,'constructor','invalid'])assert.throws(()=>command('chooseClass',{classId:id}));
         command('chooseClass',{classId:row.hidden?'mace':row.id});
@@ -98,6 +100,11 @@ test('signature-v3 · all 17 jobs can grow through the same server transaction w
       if(hidden){
         assert.equal(slot().pendingChoice,'hidden-offer');
         command('hidden',{offerId:slot().hiddenOffer.offerId,accept:true});
+        assert.equal(slot().classId,row.id);
+        assert.equal(slot().level,1);
+        assert.equal(slot().investedTickets,0);
+        assert.equal(p.inventory.tickets,100-paid);
+        lv=2; // New profession must earn all its picks from Lv.3 again.
       }
       if(AUGMENT_LEVELS.includes(lv)){
         assert.equal(slot().pendingChoice,'augment');
@@ -109,7 +116,7 @@ test('signature-v3 · all 17 jobs can grow through the same server transaction w
         command('chooseAwakening',{pick:'b'});
       }else assert.equal(slot().pendingChoice,null);
       assert.ok(buildReady(slot()));
-      if(lv>=5||!row.hidden)assert.equal(slot().classId,row.id);
+      if(slot().hidden||!row.hidden)assert.equal(slot().classId,row.id);
       assert.equal(activeSignature(slot()).picks.length,AUGMENT_LEVELS.filter(n=>n<=lv).length);
       assert.equal(Boolean(activeSignature(slot()).domain),lv>=16);
       assert.equal(room.state(p,0).me.inventory.slots[0].ballName,slot().ballName);
@@ -122,20 +129,20 @@ test('signature-v3 · all 17 jobs can grow through the same server transaction w
 });
 
 test('E02 · final user thresholds, both sides of every late paid roll and a replayed command',()=>{
-  for(const [target,rate] of [[17,.20],[18,.15],[19,.10],[20,.05]]){
+  for(const [target,rate] of [[17,.20],[18,.15],[19,.10],[20,.05],[21,.03],[22,.02]]){
     for(const protect of [false,true])for(const success of [true,false]){
       const {assign,roll,p}=setup();
       assign('mace',target-2);
       const receipt=roll(success?[rate-.000001,.04]:[rate],protect);
       assert.equal(receipt.success,success);
       assert.equal(receipt.displayLevel,success?target:protect?target-1:9);
-      assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8][target-17]:target===20?3:2));
+      assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8,8,8][target-17]:target>=20?3:2));
     }
   }
 });
 
 test('E01/N04 · unavailable, capped and stale quotes fail before spending or drawing',()=>{
-  for(const [lv,protect] of [[1,true],[2,true],[20,true],[20,false],[17,false]]){
+  for(const [lv,protect] of [[1,true],[2,true],[22,true],[22,false],[17,false]]){
     const {assign,slot,command,p,room}=setup();
     if(lv>1)assign('mace',lv-1);
     const quote=forgeQuote(slot(),protect);
@@ -264,7 +271,7 @@ test('signature-v3 · stale generation, forged result, rapid retry, lock and mal
   for(const field of ['totalCost','chance','sourceLevel','targetLevel','generation','instanceId','failureDisplayLevel']){
     assert.throws(()=>command('enhance',{protect:false,quote:{...q,[field]:null}}));
   }
-  for(const field of ['success','classId','level','hiddenChance','augmentPicks']){
+  for(const field of ['success','classId','level','prestige','displayLevel','hiddenChance','augmentPicks']){
     assert.throws(()=>command('enhance',{protect:false,quote:q,[field]:true}));
   }
   room.signatureDraw=()=>1;
@@ -288,7 +295,7 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
   for(const protect of [false,true])for(const decision of ['accepted','declined','expired']){
     const {p,room,slot,assign,roll,command,send,packet,ack,advance}=setup();
     assign('crimson',15);p.inventory.changePasses=1;
-    const r=roll([0,.029999,.35],protect);
+    const r=roll([0,.029999,.18],protect);
     const raw=slot().hiddenOffer;
     assert.equal(raw.classId,'gravity');
     assert.equal(room.state(p,0).me.inventory.slots[0].hiddenOffer,null);
@@ -313,18 +320,20 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
     assert.equal(slot().lastForge.resultId,r.resultId);
     assert.equal(slot().lastForge.resolvedOffer.decision,decision);
     assert.equal(p.inventory.changePasses,1);
-    assert.equal(activeSignature(slot()).domain.id,accept?'v3:gravity:domain:b':'v3:crimson:domain:b');
-    assert.equal(slot().augmentPicks[15],'b');
+    assert.equal(slot().classId,accept?'gravity':'crimson');
+    assert.equal(slot().level,accept?1:16);
+    assert.equal(activeSignature(slot()).domain?.id,accept?undefined:'v3:crimson:domain:b');
+    assert.equal(slot().augmentPicks[15],accept?undefined:'b');
+    assert.equal(p.inventory.tickets,10-(protect?6:2));
   }
 });
 
 test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three legacy classes',()=>{
   assert.deepEqual(LEGACY_HIDDEN,['prism','gravity','hourglass']);
-  assert.deepEqual(HIDDEN_CLASSES,['prism','gravity','hourglass','gomu_pirate','muhahan']);
+  assert.deepEqual(HIDDEN_CLASSES,['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord']);
   assert.equal(SIGNATURE_ECONOMY.hiddenChance,.03);
   assert.equal(SIGNATURE_ECONOMY.hiddenFromDisplayLevel,5);
-  for(const [v,expected] of [[0,'prism'],[.199999,'prism'],[.2,'gravity'],[.399999,'gravity'],
-    [.4,'hourglass'],[.599999,'hourglass'],[.6,'gomu_pirate'],[.799999,'gomu_pirate'],[.8,'muhahan'],[.999999,'muhahan']]){
+  for(const [index,expected] of HIDDEN_CLASSES.entries())for(const v of [index/8,(index+1)/8-Number.EPSILON]){
     const rng=[.029999,v];
     assert.equal(drawHiddenClass(()=>rng.shift()),expected);
     assert.equal(rng.length,0);
@@ -339,19 +348,19 @@ test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three
     const rng=[0,bad];
     assert.throws(()=>drawHiddenClass(()=>rng.shift()));
   }
-  const counts=[0,0,0,0,0];
+  const counts=Array(8).fill(0);
   for(let i=0;i<100000;i++){
-    const rng=[i/100000,(i%5+.5)/5];
+    const rng=[i/100000,(i%8+.5)/8];
     const id=drawHiddenClass(()=>rng.shift());
     if(id)counts[HIDDEN_CLASSES.indexOf(id)]++;
   }
-  assert.deepEqual(counts,[600,600,600,600,600]);
-  const kinds=Array(5).fill(0);
+  assert.deepEqual(counts,Array(8).fill(375));
+  const kinds=Array(8).fill(0);
   for(let i=0;i<100000;i++){
     const rng=[0,i/100000];
     kinds[HIDDEN_CLASSES.indexOf(drawHiddenClass(()=>rng.shift()))]++;
   }
-  assert.deepEqual(kinds,[20000,20000,20000,20000,20000]);
+  assert.deepEqual(kinds,Array(8).fill(12500));
 });
 
 test('v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw exclusions',()=>{
@@ -365,7 +374,7 @@ test('v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw excl
     assert.equal(roll([0,.03],protect).displayLevel,5);ack();
     assert.equal(slot().hiddenOffer,null);
     assert.equal(roll([.99]).displayLevel,4);ack();
-    const target=roll([0,.029999,.6],protect);
+    const target=roll([0,.029999,3/8],protect);
     assert.equal(target.displayLevel,5);
     assert.equal(target.ticketCost,protect?2:1);
     assert.equal(slot().hiddenOffer.classId,'gomu_pirate');
@@ -373,13 +382,17 @@ test('v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw excl
     ack();
     command('hidden',{accept:true,offerId:slot().hiddenOffer.offerId});
     assert.equal(slot().classId,'gomu_pirate');
-    assert.equal(roll([0],protect).displayLevel,6);ack();
+    assert.equal(slot().level,1);
+    assert.deepEqual(slot().augmentPicks,{});
+    assert.equal(roll([0]).displayLevel,3);ack();
+    command('chooseAugment',{pick:'b'});
+    for(const lv of [4,5,6]){assert.equal(roll([0],protect).displayLevel,lv);ack();}
     assert.equal(slot().hiddenOffer,null);
     assert.equal(slot().pendingChoice,'augment');
   }
 });
 
-test('v3.2 · a dormant domain returns mapped to the new job when Lv.16 is reached again',()=>{
+test('v3.2 · accepting a new job removes the dormant domain until a new choice at Lv.16',()=>{
   const {slot,assign,roll,ack,command,p}=setup();
   p.inventory.tickets=30;
   assign('seed',15);
@@ -392,11 +405,19 @@ test('v3.2 · a dormant domain returns mapped to the new job when Lv.16 is reach
     assert.equal(slot().pendingChoice,null);
     assert.equal(activeSignature(slot()).domain,null);
   }
-  roll([0,.01,.8]);ack();
+  roll([0,.01,4/8]);ack();
   command('hidden',{accept:true,offerId:slot().hiddenOffer.offerId});
   assert.equal(slot().pendingChoice,null);
-  assert.equal(activeSignature(slot()).domain.id,'v3:muhahan:domain:b');
+  assert.equal(activeSignature(slot()).domain,null);
+  assert.equal(slot().awakeningPick,null);
   assert.throws(()=>command('chooseAwakening',{pick:'a'}));
+  p.inventory.tickets=30;
+  for(let lv=3;lv<=16;lv++){
+    assert.equal(roll([0]).displayLevel,lv);ack();
+    if(AUGMENT_LEVELS.includes(lv))command('chooseAugment',{pick:'a'});
+  }
+  command('chooseAwakening',{pick:'a'});
+  assert.equal(activeSignature(slot()).domain.id,'v3:muhahan:domain:a');
   assert.equal(buildReady(slot()),true);
 });
 
@@ -426,7 +447,7 @@ test('v3.4 E04 · hidden decision precedes the final class’s Lv.16 domain or L
     const pick=lv===16?'a':'c';
     assign('seed',lv-2);
     const previous=structuredClone(slot().augmentPicks);
-    const receipt=roll([0,0,lv===16 ? .6 : .8]);
+    const receipt=roll([0,0,lv===16 ? 3/8 : 4/8]);
     const offer=slot().hiddenOffer;
     assert.equal(offer.classId,candidate);
     assert.equal(offer.expiresAt,receipt.readyAt+30000);
@@ -454,26 +475,33 @@ test('v3.4 E04 · hidden decision precedes the final class’s Lv.16 domain or L
     }else{
       const result=send(req);
       assert.deepEqual(send(req),result);
-      assert.equal(result.ready,false);
+      assert.equal(result.ready,accepted);
     }
     assert.throws(()=>command('hidden',{offerId:offer.offerId,accept:!accepted}));
     assert.equal(slot().classId,classId);
     assert.equal(slot().lastForge.resolvedOffer.decision,decision);
-    assert.equal(slot().level,lv-1);
-    assert.deepEqual(slot().augmentPicks,previous);
-    assert.equal(slot().pendingChoice,lv===16?'awakening':'augment');
-    assert.equal(buildReady(slot()),false);
-    assert.equal(room.announcements.some(item=>item.kind==='hidden'),false);
-    const confirm=packet(pickType,{pick});
-    const result=send(confirm);
-    assert.deepEqual(send(confirm),result);
+    assert.equal(slot().level,accepted?1:lv-1);
+    assert.deepEqual(slot().augmentPicks,accepted?{}:previous);
+    assert.equal(slot().pendingChoice,accepted?null:lv===16?'awakening':'augment');
+    assert.equal(buildReady(slot()),accepted);
+    if(!accepted){
+      assert.equal(room.announcements.some(item=>item.kind==='hidden'),false);
+      const confirm=packet(pickType,{pick});
+      const result=send(confirm);
+      assert.deepEqual(send(confirm),result);
+    }
     assert.throws(()=>command(pickType,{pick}));
     assert.equal(buildReady(slot()),true);
     assert.equal(room.announcements.filter(item=>item.kind==='hidden').length,accepted?1:0);
     const resolved=activeSignature(slot());
     assert.ok(resolved.picks.every(row=>row.classId===classId));
-    assert.equal(resolved.domain.id,'v3:'+classId+':domain:'+(lv===16?'a':'b'));
-    if(lv===20)assert.equal(resolved.picks.at(-1).id,'v3:'+classId+':20:c');
+    if(accepted){
+      assert.equal(resolved.domain,null);
+      assert.deepEqual(resolved.picks,[]);
+    }else{
+      assert.equal(resolved.domain.id,'v3:'+classId+':domain:'+(lv===16?'a':'b'));
+      if(lv===20)assert.equal(resolved.picks.at(-1).id,'v3:'+classId+':20:c');
+    }
     assert.deepEqual(slot(1),other);
     assert.equal(p.inventory.tickets,balance);
     assert.equal(p.inventory.battleSlotId,1);
@@ -602,8 +630,8 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
   for(const mode of ['ranking','tournament']){
     const {room,p,q,slot,assign,roll,command,advance,now,waitForEnd}=setup(mode);
     assign('seed',14,p);assign('blade',14,q);
-    roll([0,.01,.6],false,0,p);
-    roll([0,.01,.8],true,0,q);
+    roll([0,.01,3/8],false,0,p);
+    roll([0,.01,4/8],true,0,q);
     advance(800);
     for(const student of [p,q])command('ackForge',{},student);
     for(const student of [p,q]){
@@ -612,6 +640,14 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
       assert.deepEqual(privateView.hiddenOffer,offer);
       assert.ok(!JSON.stringify(room.state(student===p?q:p,now())).includes(offer.offerId));
       command('hidden',{offerId:offer.offerId,accept:true},student);
+      assert.equal(slot(0,student).level,1);
+      student.inventory.tickets=30;
+      for(let lv=3;lv<=16;lv++){
+        roll([0],false,0,student);
+        advance(800);
+        command('ackForge',{},student);
+        if(AUGMENT_LEVELS.includes(lv))command('chooseAugment',{pick:'b'},student);
+      }
       command('chooseAwakening',{pick:student===p?'a':'b'},student);
       command('selectBattleSlot',{},student);
     }
@@ -690,7 +726,7 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
   };
   for(const [i,p] of students.entries()){
     assign('seed',3,p);
-    roll(p===none?[0,.03]:[0,.029999,i/5],false,0,p);
+    roll(p===none?[0,.03]:[0,.029999,i/8],false,0,p);
   }
   checkPrivate();
   advance(500);
@@ -775,7 +811,7 @@ test('signature-v3 · real WebSocket reconnect replays one receipt and excludes 
       await resumed.until(peer=>current(peer).pendingChoice===null);
     }
   }
-  const draws=[0,.029999,.8];
+  const draws=[0,.029999,4/8];
   room.signatureDraw=()=>draws.shift();
   const next=current(resumed);
   const upgrade={...signatureRef(next),protect:false,quote:forgeQuote(next)};
@@ -799,7 +835,9 @@ test('signature-v3 · real WebSocket reconnect replays one receipt and excludes 
   await assert.rejects(third.send('hidden',accept,'late'));
   await third.until(peer=>current(peer).classId===offer.classId);
   assert.equal(current(third).pendingChoice,null);
-  assert.equal(current(third).augmentPicks[3],'c');
+  assert.equal(current(third).level,1);
+  assert.deepEqual(current(third).augmentPicks,{});
+  assert.equal(current(third).investedTickets,0);
   assert.equal(third.state.me.inventory.tickets,6);
   assert.equal(draws.length,0);
   assert.equal(room.students.size,1);

@@ -21,7 +21,7 @@ function session(mode='tournament',size=2) {
     Object.assign(slot(i,a),signaturePreset('blade',lv-1));
   };
   const attempt=(roll,protect=false,hidden=false,i=0)=>{
-    const draws=[roll,hidden?0:.8,.8];r.signatureDraw=()=>draws.shift();
+    const draws=[roll,hidden?0:.8,4.5/8];r.signatureDraw=()=>draws.shift();
     return act('enhance',{protect,quote:signatureQuote(slot(i),protect)},i);
   };
   cmd(host,'settings',{mode});cmd(host,'start');
@@ -33,7 +33,7 @@ for(const manual of [false,true])test('T01 '+(manual?'manual':'clock')+' · cuto
     [8,.99,true,false,false,8,false],[8,.99,false,false,false,7,false],
     [9,0,false,false,false,10,false],[9,0,false,true,false,10,true],
     [15,0,true,false,false,15,true],[15,0,true,false,true,16,true],
-    [19,0,true,true,false,19,true],[19,0,true,true,true,20,true]
+    [19,0,true,true,false,19,true],[19,0,true,true,true,2,true]
   ]){
     const {r,p,q,host,at,set,cmd,act,state,attempt,slot}=session();
     at(60000);set(lv);act('selectBattleSlot');
@@ -57,12 +57,13 @@ for(const manual of [false,true])test('T01 '+(manual?'manual':'clock')+' · cuto
       if(pick){
         act('ackForge');
         if(hidden)act('hidden',{offerId:slot().hiddenOffer.offerId,accept:true});
-        act(lv===15?'chooseAwakening':'chooseAugment',{pick:'b'});
+        else act(lv===15?'chooseAwakening':'chooseAugment',{pick:'b'});
       }else at(T+5000);
     }
     assert.equal(r.phase,'LOCKED');
     assert.equal(p.inventory.tickets,10-receipt.ticketCost);
-    assert.equal(slot().level+1,receipt.displayLevel);
+    assert.equal(slot().level+1,hidden&&pick?2:receipt.displayLevel);
+    if(hidden&&pick)assert.deepEqual(slot().augmentPicks,{});
     assert.equal(slot().lastForge.acknowledged,pick);
     const entry=r.competition.byId.get(p.id);
     assert.equal(entry.level+1,expected);
@@ -100,7 +101,8 @@ test('T02 · exact T boundaries and pause protect one grace period for both slot
   assert.equal(slot(1).classId,'muhahan');
   at(143999);assert.equal(r.phase,'FORGE');
   at(144000);assert.throws(()=>act('chooseAugment',{pick:'a'},1));
-  assert.equal(r.phase,'LOCKED');assert.equal(p.build.level,18);assert.equal(p.build.classId,'blade');
+  assert.equal(r.phase,'LOCKED');assert.equal(p.build.level,1);assert.equal(p.build.classId,'muhahan');
+  assert.deepEqual(p.build.augmentPicks,{});assert.equal(p.build.awakeningPick,null);
   assert.equal(slot(1).classId,'muhahan');assert.ok(p.discoveredHidden.includes('muhahan'));
   const bracket=r.competition;at(149000);
   assert.equal(r.phase,'BATTLE');assert.equal(r.competition,bracket);

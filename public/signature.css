@@ -114,3 +114,24 @@
 .sig-lab .sig-tuning label{font-size:13px;min-width:0}
 .sig-lab select{width:100%;max-width:100%}
 .sig-lab .sig-tuning select{font-size:14px}
+/* Sixteen careers. Keep the selected tile and confirmation within reach. */
+@container (min-width: 265px) {
+  .sig-forge .sig-pane[data-decision] .sig-options.sig-classes {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap:clamp(4px,1.4cqi,10px)
+  }
+  .sig-forge .sig-pane[data-decision] .sig-classes .sig-card{
+    padding:5px 1px;gap:3px;min-height:clamp(66px,18cqi,94px);justify-content:center
+  }
+  .sig-forge .sig-pane[data-decision] .sig-classes .sig-card strong{
+    font-size:clamp(13px,4.5cqi,16px);line-height:1.25
+  }
+}
+@container (max-width: 465px) {
+  .sig-forge .sig-pane[data-decision] .sig-classes .sig-card{flex-direction:column}
+  .sig-forge .sig-pane[data-decision] .sig-classes .sig-card .sig-icon{width:36px;height:36px}
+  .sig-forge .sig-classes .sig-card[aria-pressed=true]::after{top:1px;right:1px;width:15px;height:15px;font-size:11px;line-height:15px}
+}
+.sig-forge .sig-rare p{max-width:36em;text-wrap:balance;word-break:keep-all}
+.sig-rare p strong{color:var(--lime)}
+.sig-forge .sig-options:not(.sig-classes) .sig-card>span:last-child{line-height:1.45;text-wrap:pretty}

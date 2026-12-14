@@ -9,9 +9,9 @@ const builds=[{id:'p',...signaturePreset('mace',19,'a')},{id:'q',...signaturePre
 const strike={type:'hit',sourceId:'p',targetId:'q',kind:'signature',damage:1.04,abilityId:'v3:mace:9:a',reasonTags:['direct']};
 const hit=(id,extra={})=>({...strike,tick:id,eventId:'hit-'+id,...extra});
 
-test('saved skill labels match all 357 battle contact names and 34 chosen areas',()=>{
-  assert.equal(SIGNATURE_AUGMENTS.length,357);
-  assert.equal(SIGNATURE_DOMAINS.length,34);
+test('saved skill labels match all 504 battle contact names and 48 chosen areas',()=>{
+  assert.equal(SIGNATURE_AUGMENTS.length,504);
+  assert.equal(SIGNATURE_DOMAINS.length,48);
   for(const card of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const dir=card.id.split(':').at(-1),domain=card.level===16;
     const owner={id:'p',...signaturePreset(card.classId,19,dir,domain?dir:'a')};
