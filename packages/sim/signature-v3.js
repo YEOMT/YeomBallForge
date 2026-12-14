@@ -14,7 +14,8 @@ export function configureSignature(a,builds){
   for(const [i,b] of a.balls.entries()){
     const build=builds[i];
     const {picks,domain}=activeSignature(build);
-    if((b.level>0&&!Object.hasOwn(SIGNATURE_CLASSES,build.classId))||
+    if(![0,1,2].includes(build.prestige??0)||(build.prestige&&b.level!==19)||
+      (b.level>0&&!Object.hasOwn(SIGNATURE_CLASSES,build.classId))||
       (b.level===0&&b.classId!=='basic')||build.pendingChoice||
       (build.abilityRevision!=null&&build.abilityRevision!==SIGNATURE_META.abilityRevision))
       throw Error('미완성 시그니처 빌드');
@@ -22,7 +23,7 @@ export function configureSignature(a,builds){
     b.sig={enemy:a.balls[1-i],base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
       public:{picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
         awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
-      damageScale:signatureDamageScale(b.level),
+      damageScale:signatureDamageScale(b.level,b.prestige),
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,
       guard:0,guardUntil:0,absorbed:0,healed:0,left:b.domainState.side==='left'};
   }
@@ -47,9 +48,10 @@ export function signatureSignal(a,e,owner,target){
   else if(e.type==='skill')send(owner,'skill');
 }
 export function signatureStep(a,m){
-  updateZones(a,m);
+  if(!a.expansion)updateZones(a,m);
   for(const b of a.balls){
     const s=b.sig;
+    if(s.adapter){s.queue.length=0;continue;}
     if(!s.enemy?.alive)continue;
     if(s.guardUntil<=a.tick&&s.guard){s.guard=0;s.guards=[];}
     if(a.tick%10===1){
@@ -84,7 +86,11 @@ export function signatureStep(a,m){
 }
 export function signatureSnapshot(b){
   const s=b.sig;
-  return {...s.public,status:s.status,zone:s.zone?{...s.zone}:null,
+  return {...s.public,status:s.status,
+    ...(s.state.rail39?.sliding?{railNormal:[s.state.rail39.nx,s.state.rail39.ny]}:{}),
+    ...(s.state.stored?.q!=null?{storedQi:s.state.stored.q,storedUntil:s.state.stored.until,spin:s.state.stored.spin}:{}),
+    ...(s.state.readyAt!=null?{readyAt:s.state.readyAt}:{}),
+    ...(s.state.grabUntil!=null?{grabUntil:s.state.grabUntil}:{}),zone:s.zone?{...s.zone}:null,
     shield:Math.round(s.guard*10)/10,ultimateAt:s.ultimateAt,castUntil:s.castUntil,releasedAt:s.releasedAt};
 }
 export function finishSignatures(a,m){

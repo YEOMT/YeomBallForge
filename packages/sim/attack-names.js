@@ -63,9 +63,21 @@ const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',k
   'largest-hit':'가장 큰 피격',blade:'검격',trinity:'회전 검격','ice-shatter':'빙결 파쇄',familiar:'소환 공격',poison:'독'};
 const legacy=Object.assign({},...Object.values(attacks));
 const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
+const expansionNames={
+  sig_brawler:'난투 연타',sig_taichi:'태극 되치기',sig_rail:'레일 충각',sig_bomb:'도화 폭발',
+  sig_one_punch:'거대 주먹',sig_balloon:'탄성 반발',sig_warlord:'잡아 메치기'
+};
 function skillName(id,event,owner){
   if(typeof id!=='string')return;
   const [prefix,job,step,dir]=id.split(':');
+  if(prefix==='v3'&&get(expansionNames,job)){
+    if(owner&&owner.classId!==job)return job==='sig_bomb'&&event.kind==='bomb-blast'?'폭탄 되치기':undefined;
+    if(step==='base'&&dir==='a')return expansionNames[job];
+    const pick=signaturePick(job,step,dir);
+    if(!pick||pick.id!==id||owner&&owner.level+1<pick.level)return;
+    if(owner&&(step==='domain'?owner.awakeningPick:owner.augmentPicks?.[step])!==dir)return;
+    return pick.name;
+  }
   if(prefix!=='v3'||!get(moves,job)||owner&&owner.classId!==job)return;
   if(id==='v3:'+job+':base:a')return get(get(hiddenBase,job),event.type==='signature-spawn'?'signature-'+event.kind:event.kind);
   const card=signaturePick(job,step,dir);
@@ -151,6 +163,8 @@ export function resolveCast(e,builds=[]){
     // The Lv.15 build-defining move may interrupt an ordinary augment.
     // Within either group preserve first appearance and then sequence.
     else if(e.type==='signature'&&e.kind==='augment'&&/^(3|6|9|12|15|18)$/.test(step))priority=step==='15'?3:2.5;
+    else if(step==='base'&&get(expansionNames,b.classId)&&
+      (e.type==='hit'&&e.damage>0||e.type==='skill'&&['brawler-start','taichi-release','rail-launch','bomb-spawn','grab-start'].includes(e.kind)))priority=2;
     else if(e.type==='signature-spawn'&&step==='base'&&['piston','blue-fold','gap-ward'].includes(e.kind))priority=2;
     else return null;
   }else{
