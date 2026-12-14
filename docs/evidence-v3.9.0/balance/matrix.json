@@ -1,0 +1,17 @@
+{
+  "node": "v24.24.0",
+  "workers": 6,
+  "games": 24000,
+  "compared": 1224,
+  "differences": 0,
+  "ticks": 29391888,
+  "maxEvents": 23,
+  "meanTickUs": 180.242,
+  "p95TickUsUpper": 163,
+  "peakRssMiB": 1884.289,
+  "cpu": {
+    "user": 2074344000,
+    "system": 35282000
+  },
+  "elapsedSeconds": 1095.309
+}

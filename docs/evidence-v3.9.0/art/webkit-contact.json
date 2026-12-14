@@ -1,0 +1,1834 @@
+{
+  "browser": "18.4",
+  "seed": 390,
+  "level": 15,
+  "portalLevel": 2,
+  "lane": "a",
+  "errors": [],
+  "modes": [
+    {
+      "mode": "normal",
+      "results": [
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 8,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "augment",
+            "body",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "crimson",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 26,
+            "kind": "body",
+            "id": "arena:10",
+            "damage": 20.5
+          }
+        },
+        {
+          "tick": 9,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "domain-partition",
+            "augment",
+            "signature-rime"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "frost",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 7,
+            "kind": "signature-rime",
+            "id": "arena:4",
+            "damage": 4.2
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "bolt",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:10",
+            "damage": 26.9
+          }
+        },
+        {
+          "tick": 23,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "body",
+            "body",
+            "body",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "mace",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 21,
+            "kind": "body",
+            "id": "arena:2",
+            "damage": 20.9
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "seed",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:11",
+            "damage": 16.9
+          }
+        },
+        {
+          "tick": 18,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "augment",
+            "augment",
+            "augment",
+            "signature-swing"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "blade",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 16,
+            "kind": "signature-swing",
+            "id": "arena:7",
+            "damage": 7
+          }
+        },
+        {
+          "tick": 67,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "portal-warning",
+            "portal",
+            "portalstrike",
+            "prism",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "portal",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 64,
+            "kind": "portal",
+            "id": "arena:6",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 9,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment",
+            "augment",
+            "signature-ribbon"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "summoner",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 18.3
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 9,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-guard",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "crystal",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:12",
+            "damage": 19
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "beam",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 16.7
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "cue_master",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 23.8
+          }
+        },
+        {
+          "tick": 25,
+          "revision": 9,
+          "fx": 13,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-booster",
+            "augment",
+            "scrap_mech",
+            "signature-satellite",
+            "body",
+            "detach",
+            "augment",
+            "augment",
+            "augment",
+            "scrap_mech",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "scrap_mech",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 23,
+            "kind": "signature-booster",
+            "id": "arena:4",
+            "damage": 9.9
+          }
+        },
+        {
+          "tick": 26,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "augment",
+            "body",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "prism",
+          "opponent": "gomu_pirate",
+          "trigger": {
+            "tick": 24,
+            "kind": "signature-satellite",
+            "id": "arena:7",
+            "damage": 8.4
+          }
+        },
+        {
+          "tick": 67,
+          "revision": 9,
+          "fx": 11,
+          "unknown": [],
+          "active": [
+            "gravity",
+            "augment",
+            "bounce",
+            "augment",
+            "signature-binary",
+            "signature-binary",
+            "split",
+            "augment",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "gravity",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 52,
+            "kind": "gravity",
+            "id": "arena:23",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 13,
+          "unknown": [],
+          "active": [
+            "augment",
+            "hourglass",
+            "signature-satellite",
+            "body",
+            "augment",
+            "augment",
+            "augment",
+            "augment",
+            "signature-guard",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "hourglass",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:20",
+            "damage": 15.2
+          }
+        },
+        {
+          "tick": 12,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "domain-partition",
+            "augment",
+            "signature-knuckle"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "gomu_pirate",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 10,
+            "kind": "signature-knuckle",
+            "id": "arena:4",
+            "damage": 4.2
+          }
+        },
+        {
+          "tick": 125,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "bounce",
+            "gap-crack",
+            "bounce"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "muhahan",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 121,
+            "kind": "gap-crack",
+            "id": "arena:58",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 11,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "brawler-start",
+            "augment",
+            "body",
+            "brawler-fist",
+            "body",
+            "brawler-fist",
+            "brawler-fist",
+            "brawler-fist"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_brawler",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "brawler-fist",
+            "id": "arena:11",
+            "damage": 2.1
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "taichi-store",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_taichi",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "taichi-store",
+            "id": "arena:5",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 41,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "signature-spectrum",
+            "bounce",
+            "rail-slide",
+            "signature-spectrum"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_rail",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 37,
+            "kind": "rail-slide",
+            "id": "arena:16",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 68,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "split",
+            "augment",
+            "bomb-retake",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_bomb",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 64,
+            "kind": "bomb-retake",
+            "id": "arena:27",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "punch-contact",
+            "punch-contact",
+            "augment",
+            "punch-contact",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_one_punch",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "punch-contact",
+            "id": "arena:6",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 25,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "balloon-contact",
+            "balloon-contact",
+            "augment",
+            "balloon-contact",
+            "body",
+            "signature-satellite",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_balloon",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 24,
+            "kind": "balloon-contact",
+            "id": "arena:2",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 29,
+          "revision": 9,
+          "fx": 10,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "grab-start",
+            "signature-spectrum",
+            "signature-spectrum",
+            "signature-spectrum"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_warlord",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "grab-start",
+            "id": "arena:11",
+            "damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "mode": "low",
+      "results": [
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 8,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "augment",
+            "body",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "crimson",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 26,
+            "kind": "body",
+            "id": "arena:10",
+            "damage": 20.5
+          }
+        },
+        {
+          "tick": 9,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "domain-partition",
+            "augment",
+            "signature-rime"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "frost",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 7,
+            "kind": "signature-rime",
+            "id": "arena:4",
+            "damage": 4.2
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "bolt",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:10",
+            "damage": 26.9
+          }
+        },
+        {
+          "tick": 23,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "body",
+            "body",
+            "body",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "mace",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 21,
+            "kind": "body",
+            "id": "arena:2",
+            "damage": 20.9
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "seed",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:11",
+            "damage": 16.9
+          }
+        },
+        {
+          "tick": 18,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "augment",
+            "augment",
+            "augment",
+            "signature-swing"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "blade",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 16,
+            "kind": "signature-swing",
+            "id": "arena:7",
+            "damage": 7
+          }
+        },
+        {
+          "tick": 67,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "portal-warning",
+            "portal",
+            "portalstrike",
+            "prism",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "portal",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 64,
+            "kind": "portal",
+            "id": "arena:6",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 9,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment",
+            "augment",
+            "signature-ribbon"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "summoner",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 18.3
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 9,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-guard",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "crystal",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:12",
+            "damage": 19
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "beam",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 16.7
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "cue_master",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 23.8
+          }
+        },
+        {
+          "tick": 25,
+          "revision": 9,
+          "fx": 13,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-booster",
+            "augment",
+            "scrap_mech",
+            "signature-satellite",
+            "body",
+            "detach",
+            "augment",
+            "augment",
+            "augment",
+            "scrap_mech",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "scrap_mech",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 23,
+            "kind": "signature-booster",
+            "id": "arena:4",
+            "damage": 9.9
+          }
+        },
+        {
+          "tick": 26,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "augment",
+            "body",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "prism",
+          "opponent": "gomu_pirate",
+          "trigger": {
+            "tick": 24,
+            "kind": "signature-satellite",
+            "id": "arena:7",
+            "damage": 8.4
+          }
+        },
+        {
+          "tick": 67,
+          "revision": 9,
+          "fx": 11,
+          "unknown": [],
+          "active": [
+            "gravity",
+            "augment",
+            "bounce",
+            "augment",
+            "signature-binary",
+            "signature-binary",
+            "split",
+            "augment",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "gravity",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 52,
+            "kind": "gravity",
+            "id": "arena:23",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 13,
+          "unknown": [],
+          "active": [
+            "augment",
+            "hourglass",
+            "signature-satellite",
+            "body",
+            "augment",
+            "augment",
+            "augment",
+            "augment",
+            "signature-guard",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "hourglass",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:20",
+            "damage": 15.2
+          }
+        },
+        {
+          "tick": 12,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "domain-partition",
+            "augment",
+            "signature-knuckle"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "gomu_pirate",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 10,
+            "kind": "signature-knuckle",
+            "id": "arena:4",
+            "damage": 4.2
+          }
+        },
+        {
+          "tick": 125,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "bounce",
+            "gap-crack",
+            "bounce"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "muhahan",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 121,
+            "kind": "gap-crack",
+            "id": "arena:58",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 11,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "brawler-start",
+            "augment",
+            "body",
+            "brawler-fist",
+            "body",
+            "brawler-fist",
+            "brawler-fist",
+            "brawler-fist"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_brawler",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "brawler-fist",
+            "id": "arena:11",
+            "damage": 2.1
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "taichi-store",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_taichi",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "taichi-store",
+            "id": "arena:5",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 41,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "signature-spectrum",
+            "bounce",
+            "rail-slide",
+            "signature-spectrum"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_rail",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 37,
+            "kind": "rail-slide",
+            "id": "arena:16",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 68,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "split",
+            "augment",
+            "bomb-retake",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_bomb",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 64,
+            "kind": "bomb-retake",
+            "id": "arena:27",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "punch-contact",
+            "punch-contact",
+            "augment",
+            "punch-contact",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_one_punch",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "punch-contact",
+            "id": "arena:6",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 25,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "balloon-contact",
+            "balloon-contact",
+            "augment",
+            "balloon-contact",
+            "body",
+            "signature-satellite",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_balloon",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 24,
+            "kind": "balloon-contact",
+            "id": "arena:2",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 29,
+          "revision": 9,
+          "fx": 10,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "grab-start",
+            "signature-spectrum",
+            "signature-spectrum",
+            "signature-spectrum"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_warlord",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "grab-start",
+            "id": "arena:11",
+            "damage": 0
+          }
+        }
+      ]
+    },
+    {
+      "mode": "reduced",
+      "results": [
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 8,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "augment",
+            "body",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "crimson",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 26,
+            "kind": "body",
+            "id": "arena:10",
+            "damage": 20.5
+          }
+        },
+        {
+          "tick": 9,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "domain-partition",
+            "augment",
+            "signature-rime"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "frost",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 7,
+            "kind": "signature-rime",
+            "id": "arena:4",
+            "damage": 4.2
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "bolt",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:10",
+            "damage": 26.9
+          }
+        },
+        {
+          "tick": 23,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "body",
+            "body",
+            "body",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "mace",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 21,
+            "kind": "body",
+            "id": "arena:2",
+            "damage": 20.9
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "seed",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:11",
+            "damage": 16.9
+          }
+        },
+        {
+          "tick": 18,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "augment",
+            "augment",
+            "augment",
+            "signature-swing"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "blade",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 16,
+            "kind": "signature-swing",
+            "id": "arena:7",
+            "damage": 7
+          }
+        },
+        {
+          "tick": 67,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "portal-warning",
+            "portal",
+            "portalstrike",
+            "prism",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "portal",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 64,
+            "kind": "portal",
+            "id": "arena:6",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 9,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment",
+            "augment",
+            "signature-ribbon"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "summoner",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 18.3
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 9,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-guard",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "crystal",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:12",
+            "damage": 19
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "beam",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 16.7
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "cue_master",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:9",
+            "damage": 23.8
+          }
+        },
+        {
+          "tick": 25,
+          "revision": 9,
+          "fx": 13,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-booster",
+            "augment",
+            "scrap_mech",
+            "signature-satellite",
+            "body",
+            "detach",
+            "augment",
+            "augment",
+            "augment",
+            "scrap_mech",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "scrap_mech",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 23,
+            "kind": "signature-booster",
+            "id": "arena:4",
+            "damage": 9.9
+          }
+        },
+        {
+          "tick": 26,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "augment",
+            "body",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "prism",
+          "opponent": "gomu_pirate",
+          "trigger": {
+            "tick": 24,
+            "kind": "signature-satellite",
+            "id": "arena:7",
+            "damage": 8.4
+          }
+        },
+        {
+          "tick": 67,
+          "revision": 9,
+          "fx": 11,
+          "unknown": [],
+          "active": [
+            "gravity",
+            "augment",
+            "bounce",
+            "augment",
+            "signature-binary",
+            "signature-binary",
+            "split",
+            "augment",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "gravity",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 52,
+            "kind": "gravity",
+            "id": "arena:23",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 13,
+          "unknown": [],
+          "active": [
+            "augment",
+            "hourglass",
+            "signature-satellite",
+            "body",
+            "augment",
+            "augment",
+            "augment",
+            "augment",
+            "signature-guard",
+            "body",
+            "body",
+            "augment",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "hourglass",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "body",
+            "id": "arena:20",
+            "damage": 15.2
+          }
+        },
+        {
+          "tick": 12,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "domain-partition",
+            "augment",
+            "signature-knuckle"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "gomu_pirate",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 10,
+            "kind": "signature-knuckle",
+            "id": "arena:4",
+            "damage": 4.2
+          }
+        },
+        {
+          "tick": 125,
+          "revision": 9,
+          "fx": 3,
+          "unknown": [],
+          "active": [
+            "bounce",
+            "gap-crack",
+            "bounce"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "muhahan",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 121,
+            "kind": "gap-crack",
+            "id": "arena:58",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 11,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "brawler-start",
+            "augment",
+            "body",
+            "brawler-fist",
+            "body",
+            "brawler-fist",
+            "brawler-fist",
+            "brawler-fist"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_brawler",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "brawler-fist",
+            "id": "arena:11",
+            "damage": 2.1
+          }
+        },
+        {
+          "tick": 27,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "taichi-store",
+            "augment",
+            "body",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_taichi",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "taichi-store",
+            "id": "arena:5",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 41,
+          "revision": 9,
+          "fx": 4,
+          "unknown": [],
+          "active": [
+            "signature-spectrum",
+            "bounce",
+            "rail-slide",
+            "signature-spectrum"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_rail",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 37,
+            "kind": "rail-slide",
+            "id": "arena:16",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 68,
+          "revision": 9,
+          "fx": 6,
+          "unknown": [],
+          "active": [
+            "split",
+            "augment",
+            "bomb-retake",
+            "prism",
+            "prism",
+            "prism"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_bomb",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 64,
+            "kind": "bomb-retake",
+            "id": "arena:27",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 28,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "punch-contact",
+            "punch-contact",
+            "augment",
+            "punch-contact",
+            "body"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_one_punch",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "punch-contact",
+            "id": "arena:6",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 25,
+          "revision": 9,
+          "fx": 7,
+          "unknown": [],
+          "active": [
+            "balloon-contact",
+            "balloon-contact",
+            "augment",
+            "balloon-contact",
+            "body",
+            "signature-satellite",
+            "augment"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_balloon",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 24,
+            "kind": "balloon-contact",
+            "id": "arena:2",
+            "damage": 0
+          }
+        },
+        {
+          "tick": 29,
+          "revision": 9,
+          "fx": 10,
+          "unknown": [],
+          "active": [
+            "augment",
+            "signature-satellite",
+            "body",
+            "augment",
+            "body",
+            "body",
+            "grab-start",
+            "signature-spectrum",
+            "signature-spectrum",
+            "signature-spectrum"
+          ],
+          "targets": 2,
+          "failed": 0,
+          "classId": "sig_warlord",
+          "opponent": "prism",
+          "trigger": {
+            "tick": 25,
+            "kind": "grab-start",
+            "id": "arena:11",
+            "damage": 0
+          }
+        }
+      ]
+    }
+  ]
+}

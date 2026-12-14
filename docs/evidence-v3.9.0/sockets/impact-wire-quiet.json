@@ -1,0 +1,130 @@
+{
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.0",
+    "contentVersion": "3.9.0",
+    "combatVersion": "3.9.0",
+    "economyVersion": "signature-economy-v3.9.0",
+    "abilityRevision": 9
+  },
+  "transport": "TLS loopback",
+  "fixture": "server-local presets before ranking seeding",
+  "commands": 83,
+  "acks": 83,
+  "shortFrames": 4724,
+  "unexpectedDisconnects": 0,
+  "maxPacketBytes": 78073,
+  "maxBufferedBytes": 594569,
+  "archiveBytesPeak": 3317564,
+  "reservedBytesPeak": 31457280,
+  "archiveLimit": 67108864,
+  "recordLimit": 2097152,
+  "sockets": 31,
+  "classes": [
+    "crimson",
+    "frost",
+    "bolt",
+    "mace",
+    "seed",
+    "blade",
+    "portal",
+    "summoner",
+    "crystal",
+    "beam",
+    "cue_master",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_rail",
+    "sig_bomb",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord"
+  ],
+  "levels": [
+    20,
+    21,
+    22
+  ],
+  "leagueBeforeConsent": 0,
+  "concurrentLeague": 15,
+  "leagueViewers": 30,
+  "settled": 15,
+  "maxDecodedFrameBytes": 8772,
+  "maxEventsPerDuel": 323,
+  "validatedReplays": 15,
+  "largestWorkingRecord": 813904,
+  "bracketRecipients": 31,
+  "tournamentViewers": 8,
+  "concurrentFinals": 4,
+  "manualRecipients": 25,
+  "auto": true,
+  "socketsAfter": 0,
+  "roomsAfter": 0,
+  "ackMs": {
+    "create": {
+      "n": 1,
+      "p95": 46,
+      "max": 46
+    },
+    "join": {
+      "n": 30,
+      "p95": 109,
+      "max": 110
+    },
+    "start": {
+      "n": 1,
+      "p95": 188,
+      "max": 188
+    },
+    "advance": {
+      "n": 2,
+      "p95": 13,
+      "max": 13
+    },
+    "challenge": {
+      "n": 15,
+      "p95": 91,
+      "max": 91
+    },
+    "challengeRespond": {
+      "n": 15,
+      "p95": 170,
+      "max": 170
+    },
+    "replay": {
+      "n": 15,
+      "p95": 2922,
+      "max": 2922
+    },
+    "endSession": {
+      "n": 1,
+      "p95": 12,
+      "max": 12
+    },
+    "watch": {
+      "n": 1,
+      "p95": 3494,
+      "max": 3494
+    },
+    "watchMode": {
+      "n": 1,
+      "p95": 10634,
+      "max": 10634
+    },
+    "close": {
+      "n": 1,
+      "p95": 1469,
+      "max": 1469
+    }
+  },
+  "elapsedMs": 77165,
+  "status": "PASS"
+}

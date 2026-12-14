@@ -1,0 +1,27 @@
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 1 students (24.6193ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 2 students (196.5087ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 3 students (168.8239ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 4 students (205.9208ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 15 students (1172.8773ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 20 students (4187.9099ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 25 students (2288.2954ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 30 students (1791.9836ms)
+✔ B12/13 · broadcast #2 survives other KOs, pause and stale controls, then returns to bracket (312.9626ms)
+✔ A1–A2 · only the recipient can commit the same two entries once, even with reordered commands (581.579ms)
+✔ A3/4 · exact logical expiry, paused response, cancel, refusal cooldown and old run (12.2436ms)
+✔ A3 · disconnect, new epoch, close and league finals all revoke consent and clear reservations (24.5613ms)
+✔ A5/6 · changing builds, hidden or skill choices, other slots, queues and stale refs cannot replace an invite (44.1661ms)
+✔ A7 · explicit pairs wait outside the quick pool, get priority, and have a hard timeout (750.7297ms)
+✔ A8 · 30 seats bound both directions, rate windows, public availability and private payload (48.4334ms)
+✔ C · 3.8 identity keeps protocol, revision and economy while rejecting old client releases (1.4561ms)
+✔ A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies, retry and read-only recovery (902.6005ms)
+ℹ {"invites":15,"fullStates":31,"decodedBytes":649000,"meanBytesPerPair":43267,"peakStateBytes":26094}
+✔ C22 · dropped cup frames never suppress authoritative state or a changed round (1.1926ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15738.2852
