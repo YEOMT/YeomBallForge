@@ -78,6 +78,7 @@ const skillCategory=Object.freeze({
   scrap_mech:'heavy',prism:'skill',gravity:'space',hourglass:'time',gomu_pirate:'pop',muhahan:'space'
 });
 function impactFeedback(e,category,normalized,grade,impulse){
+  const readable=e.abilityRevision>=8;
   const body=!!e.contact,paid=body?!!e.contact.paid:e.type==='hit'&&e.damage>0;
   const finishing=!!e.finishing||e.type==='ko';
   const wall=e.type==='wall'||category==='wallslam';
@@ -120,8 +121,20 @@ function impactFeedback(e,category,normalized,grade,impulse){
     stopMs=75;priority=10;shake=4.8;
     if(category!=='dot')squash=Math.min(.18,squash+.04);
   }
+  if(readable){
+    // Local deformation is visible for several display frames. Keep the
+    // measured hit-stop/shake budgets and never promote a DoT into a strike.
+    if(wall)squash=secondary?.10+.04*normalized:.045+.025*normalized;
+    else if(direct||emphasis)squash=.16+.06*normalized;
+    else if(hard)squash=.15+.07*normalized;
+    else if(normal)squash=.085+.045*normalized;
+    else if(body)squash=dry?.035:.055;
+    else if(paid&&category!=='dot')squash=impulse<0?0:light?.035:.075+.035*normalized;
+    if(finishing&&category!=='dot')squash=Math.min(.24,squash+.025);
+  }
   return {category,grade,normalized,tier,material,heavy,stopMs,priority,shake,squash,
-    direction:Math.atan2(e.ny??0,e.nx??1),stretch:squash*.65,duration:heavy?106:84,
+    direction:Math.atan2(e.ny??0,e.nx??1),stretch:squash*(readable?.76:.65),
+    duration:readable?(heavy?210:wall?155:165):heavy?106:84,readable,
     weight:dry?.08:normalized,slowMs:finishing?90:heavy&&!wall?45:0,slowRate:finishing?.38:.64,
     measured:true,dry,light,fracture,finishing};
 }

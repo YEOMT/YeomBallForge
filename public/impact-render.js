@@ -1,5 +1,6 @@
 import {effectTier} from './effect-tiers.js';
 import {drawParticle} from './particle-sprites.js';
+import {releasePose} from './impact-followthrough.js';
 
 // Small local shapes keep contact readable against the navy floor and a phone.
 const TAU=Math.PI*2;
@@ -183,7 +184,8 @@ export function drawContact(c,e,age,options={}){
   if(!impact||e.kind==='pressure')return true;
   const {category,heavy,weight,direction,normalized,tier,material}=impact;
   const ko=e.type==='ko'||impact.finishing,wall=e.type==='wall'||category==='wallslam',bounce=e.type==='wall';
-  const life=e.contact?(heavy?176:114):bounce?(e.secondary?175:112):(ko?440:wall?290:heavy?238:145)+tier*(wall?34:19);
+  const life=impact.readable?(e.contact?(heavy?255:195):bounce?(e.secondary?220:160):
+    ko?440:wall?320:heavy?310:220):e.contact?(heavy?176:114):bounce?(e.secondary?175:112):(ko?440:wall?290:heavy?238:145)+tier*(wall?34:19);
   if(!Number.isFinite(age)||age<0||age>=life||bounce&&!impact.measured&&normalized<.23)return true;
   const u=clamp(age/life,0,1),out=1-(1-u)**2,fade=1-u;
   const palette=inks[category]||inks.body;
@@ -379,6 +381,7 @@ export function drawWake(c,points,b,tick,intensity,options,lifetime=10,launch=nu
 }
 
 export function hitPose(hit,recoil,now,reduced){
+  if(hit?.readable)return releasePose(hit,now,reduced);
   const power=hit?clamp(1-(now-hit.at)/hit.duration,0,1):0;
   if(reduced)return {power,angle:0,rotation:0,x:0,y:0,sx:1,sy:1,flash:power**3*.37};
   const reaction=power*power,angle=hit?.direction??0;

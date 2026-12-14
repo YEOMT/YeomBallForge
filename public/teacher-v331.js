@@ -1,9 +1,12 @@
+import {countdownMarkup} from './classroom-playback.js';
 import {attendance,drainingText,voidText} from './classroom-live.js';
 import {ArenaView} from './arena.js';
 import {EndPresentation} from './end-presentation.js';
 import {featuredMarkup,highlightButtons} from './broadcast-ui.js';
 import {button,esc,who} from './session-screens.js';
 import {portrait} from './ball-ui.js';
+import {AutoBroadcast} from './auto-broadcast.js';
+import {createReplayFrameReader} from './packages/replay/frame-codec.js';
 
 const participants=r=>r.players.filter(p=>!p.waiting);
 const completed=p=>p.initialQuizComplete||p.initialQuestionCount>0&&p.initialAnswered===p.initialQuestionCount;
@@ -32,7 +35,7 @@ export function teacherControls(room,off){
     items.push(button(room.paused?'resumeGame':'pause',room.paused?'계속':'일시정지','',off));
     const label=nextAction(room);
     if(label)items.push(button('advance',label,'sf-primary',off||room.paused));
-    if(room.phase==='ACTIVE')items.push(button('endRanking','수업 종료','sf-danger',off||room.paused));
+    if(room.phase==='ACTIVE')items.push(button('endRanking',room.settings.finalTournament?'리그 마감 · 토너먼트':'수업 종료','sf-danger',off||room.paused));
   }
   return items.join('')+'<details class="sf-close-room"><summary>방 관리</summary>'+button('close','방 닫기','sf-danger',off)+'</details>';
 }
@@ -78,40 +81,63 @@ function patch(el,html){
 
 export class TeacherCast {
   constructor(root,s){
-    this.s=s;
+    this.s=s;this.manualLive=false;
     this.ending=new EndPresentation(()=>this.updateFrame(s.lastFrame));
     root.innerHTML='<section class="ct-live">'+
-      '<aside class="sf-panel ct-schedule"><h3>경기 목록</h3><p data-traffic></p><div data-live-selector></div><div data-live-featured></div></aside>'+
-      '<main class="ct-window" data-rank-live><canvas hidden class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas>'+
+      '<aside class="sf-panel ct-schedule"><h3>경기 중계</h3><div data-watch-controls></div><p data-traffic></p><div data-live-selector></div><div data-live-featured></div></aside>'+
+      '<main class="ct-window" data-rank-live><div class="match-countdown" data-match-countdown hidden></div><canvas hidden class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas>'+
       '<div class="sf-panel ct-progress" data-live-entry></div></main>'+
-      '<aside class="sf-panel ct-leaders"><h3>학급 TOP 10</h3><ol class="rank-board"></ol></aside></section>';
+      '<aside class="sf-panel ct-leaders"><h3>실시간 전체 순위</h3><ol class="rank-board"></ol></aside></section>';
     this.canvas=root.querySelector('canvas');
-    this.nodes=Object.fromEntries(['traffic','live-selector','live-featured','live-entry'].map(id=>[id,root.querySelector('[data-'+id+']')]));
+    this.nodes=Object.fromEntries(['traffic','live-selector','live-featured','live-entry','watch-controls','match-countdown'].map(id=>[id,root.querySelector('[data-'+id+']')]));
     this.board=root.querySelector('.rank-board');
+    this.auto=new AutoBroadcast({
+      request:matchId=>s.connection.request('replay',{matchId}),
+      cancelRequest:()=>s.connection.cancelReplay(),
+      makeReader:record=>createReplayFrameReader(record),
+      makeView:options=>{this.canvas.hidden=false;this.nodes['live-entry'].hidden=true;return new ArenaView(this.canvas,{...options,playerId:null});},
+      onChange:state=>{if(this.autoBroadcastEnabled())this.renderAuto(state);}
+    });
+    this.visibility=()=>this.auto.update({hidden:document.hidden});
+    document.addEventListener('visibilitychange',this.visibility);
   }
+  autoBroadcastEnabled(){return !this.manualLive&&this.s.room.ranking?.autoWatch!==false;}
+  stopAutoBroadcast({manual=false}={}){if(manual)this.manualLive=true;this.auto.update({enabled:false});}
+  resumeAutoBroadcast(){this.manualLive=false;this.ending.cancel();this.view?.destroy();this.view=null;}
   update(){
     const rank=this.s.room.ranking;
-    patch(this.board,rank.top10.map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
+    patch(this.board,(rank.standings??rank.top10??[]).map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
       esc(who(this.s.room,p.id,p.name))+'</strong><b>'+p.rating+'</b></li>').join(''));
     this.updateFrame(this.s.lastFrame);
   }
   updateFrame(frame){
-    if(!frame)return;
+    frame??={};
     const {room,options}=this.s;
     const rank=room.ranking;
-    const live=frame.arenas?.[0];
-    const matches=(frame.matches??rank.matches).filter(x=>!x.done);
-    const current=frame.selectedResult;
+    const matches=(frame.matches??rank.matches??[]).filter(x=>!x.done);
+    const finished=room.phase==='DRAINING';
+    const traffic=finished?drainingText(rank):'진행 '+matches.length+'경기 · 매칭 대기 '+rank.queued+'명';
+    const blocked=!finished&&rank.queued&&rank.queueNotice?'<br>'+esc(rank.queueNotice):'';
+    patch(this.nodes.traffic,esc(traffic)+blocked);
+    const automatic=this.autoBroadcastEnabled();
+    patch(this.nodes['watch-controls'],button('autoWatch',automatic?'자동 중계 켜짐':'자동 중계 꺼짐',automatic?'sf-selected':'')+'<small>'+(automatic?'자동 중계 · 경기 처음부터<br>완료된 공식 경기를 3, 2, 1 뒤 순서대로 보여 줍니다.':'경기를 선택하면 현재 진행 중인 장면을 봅니다.')+'</small>');
+    const selected=automatic?this.auto.state.match?.matchId:frame.arenas?.[0]?.id;
+    patch(this.nodes['live-selector'],matches.map(m=>button('rankWatch',m.names.map((name,i)=>esc(who(room,m.ids?.[i],name))).join(' vs '),m.id===selected?'sf-selected':'',false,m.id)).join(''));
+    patch(this.nodes['live-featured'],featuredMarkup(rank.featured?.filter(p=>matches.some(m=>m.id===p.matchId))));
+    this.auto.update({runId:room.runId,enabled:automatic,connected:!this.s.locked,paused:room.paused,hidden:document.hidden,queue:rank.broadcastQueue??[],options});
+    if(automatic){
+      this.ending.cancel();this.watchedId=null;this.view?.destroy();this.view=null;
+      this.renderAuto(this.auto.state);return;
+    }
+    const live=frame.arenas?.[0],current=frame.selectedResult;
     if(live||current&&this.ending.frame?.id!==current.matchId)this.ending.cancel();
     const started=!live&&!this.ending.frame&&this.ending.start(frame.finalArena,this.watchedId,undefined,room.runId);
     this.watchedId=live?.id??null;
     const arena=live||this.ending.frame;
-    const finished=room.phase==='DRAINING';
-    const traffic=finished?drainingText(rank):'진행 '+matches.length+'경기 · 매칭 대기 '+rank.queued+'명';
-    const blocked=!finished&&rank.queued&&rank.queueNotice?'<br>경기 기록 보관 공간 대기 중':'';
-    patch(this.nodes.traffic,esc(traffic)+blocked);
-    patch(this.nodes['live-selector'],matches.map(m=>button('rankWatch',m.names.map((name,i)=>esc(who(room,m.ids?.[i],name))).join(' vs '),m.id===arena?.id?'sf-selected':'',false,m.id)).join(''));
-    patch(this.nodes['live-featured'],featuredMarkup(rank.featured?.filter(p=>matches.some(m=>m.id===p.matchId))));
+    const countdown=countdownMarkup(frame,room.paused);
+    patch(this.nodes['match-countdown'],countdown);this.nodes['match-countdown'].hidden=!countdown;
+    this.canvas.setAttribute('aria-label','선택한 실시간 경기');
+    this.canvas.parentElement.querySelector('[data-auto-broadcast-label]')?.remove();
     this.canvas.hidden=!arena;this.nodes['live-entry'].hidden=!!arena;
     if(arena){
       this.view??=new ArenaView(this.canvas,{...options,playerId:null});
@@ -121,15 +147,36 @@ export class TeacherCast {
     }
     this.view?.destroy();this.view=null;
     const rows=participants(room);
-    let title=finished?traffic:matches.length?'중계할 경기를 골라 주세요':'다음 대결을 기다려요';
+    let title=finished?traffic:matches.length?(automatic?'다음 경기를 준비하고 있어요':'중계할 경기를 골라 주세요'):'다음 대결을 기다려요';
     const answerCount=total(rows,'answered');
     let extra='<dl class="ct-metrics">'+metric('참가',rows.length+'명')+metric('누적 응답',answerCount+'회')+metric('대기',rank.queued+'명')+'</dl>';
     if(current){
       title=current.status==='void'?voidText(current):who(room,current.winnerId)+' 승리';
-      extra=(matches.length?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):'')+
+      extra=(matches.length&&!automatic?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):automatic?'<p>다음 경기를 자동으로 이어 봅니다.</p>':'')+
         (current.status==='void'?'':'<details><summary>방금 경기 기록</summary>'+button('replay','원본 재생','',false,current.matchId)+highlightButtons(current.matchId,current.highlights)+'</details>');
     }
     patch(this.nodes['live-entry'],'<p>'+(finished?'마무리':'자유시간')+'</p><h2>'+esc(title)+'</h2>'+extra);
   }
-  destroy(){this.ending.cancel();this.view?.destroy();}
+  renderAuto(state){
+    const {room}=this.s,match=state.match;
+    this.canvas.hidden=!state.hasView;this.nodes['live-entry'].hidden=state.hasView;
+    this.canvas.setAttribute('aria-label','자동 중계 · 공식 경기 기록을 처음부터 재생');
+    const names=(match?.participants??[]).map(p=>esc(who(room,p.id,p.name))).join(' vs ');
+    const label=state.paused?'기록 중계 · 잠시 멈춤':'기록 중계 · '+(names||'경기 처음부터');
+    const overlay=state.hasView?(state.phase==='countdown'?'<span>'+label+'</span><strong>'+state.seconds+'</strong>':state.paused?'<span>'+label+'</span>':''):'';
+    patch(this.nodes['match-countdown'],overlay);this.nodes['match-countdown'].hidden=!overlay;
+    let title='첫 경기 진행 중 · 끝나면 처음부터 자동 중계';
+    if(state.phase==='loading')title='공식 경기 기록을 준비하고 있어요';
+    else if(state.phase==='error')title='이 기록은 건너뛰고 다음 경기를 준비해요';
+    else if(state.paused)title='자동 중계가 잠시 멈췄어요';
+    else if(this.auto.seen.size)title='다음 경기 기록을 기다려요';
+    else if(room.phase==='DRAINING')title='남은 경기의 기록을 기다려요';
+    const detail=state.error?'<p>'+esc(state.error)+'</p>':names?'<p>'+names+'</p>':'';
+    patch(this.nodes['live-entry'],'<p>자동 중계 · 경기 처음부터</p><h2>'+esc(title)+'</h2>'+detail+'<p>완료된 공식 경기의 기록 중계입니다. 학생들의 경기는 계속 진행됩니다.</p>');
+    // Keep the delayed-record label visible during combat, outside the canvas.
+    let badge=this.canvas.parentElement.querySelector('[data-auto-broadcast-label]');
+    if(state.hasView){if(!badge){badge=document.createElement('p');badge.className='sf-note';badge.dataset.autoBroadcastLabel='';this.canvas.after(badge);}badge.textContent=(state.paused?'기록 중계 · 잠시 멈춤 · ':'기록 중계 · ')+(match?.participants??[]).map(p=>who(room,p.id,p.name)).join(' vs ')+' · 처음부터 1배속';}
+    else badge?.remove();
+  }
+  destroy(){document.removeEventListener('visibilitychange',this.visibility);this.auto.destroy();this.ending.cancel();this.view?.destroy();}
 }

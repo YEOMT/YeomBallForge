@@ -247,7 +247,7 @@ export function drawLink(c,e,age,options){
   const ink=e.signal.style.job==='seed'?'#17673c':e.signal.style.job==='scrap_mech'?'#b14413':'#263656';
   const idle=options.low||options.reduced;
   const n=Math.max(1,Math.min(3,e.count||1)),phase=idle?0:age/285;
-  c.save();c.translate(e.x,e.y);c.globalAlpha=idle?.88:1-phase*.8;
+  c.save();c.translate(e.x,e.y);c.globalAlpha=(idle?.88:1)*(1-Math.min(1,Math.max(0,age-100)/185));
   if(e.kind==='gap-crack'){
     c.rotate(Math.atan2(e.ny??0,e.nx??1));c.lineJoin='round';
     c.beginPath();c.moveTo(2,-13);c.lineTo(-2,-6);c.lineTo(2,-3);

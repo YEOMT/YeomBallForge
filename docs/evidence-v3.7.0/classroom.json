@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "versions": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.7.0",
+    "contentVersion": "3.7.0",
+    "combatVersion": "3.7.0",
+    "economyVersion": "signature-economy-v3.7.0",
+    "abilityRevision": 8
+  },
+  "participants": {
+    "teachers": 1,
+    "students": 30
+  },
+  "environment": "One isolated localhost ws:// server, 31 synthetic clients in the same Node process; not AWS, TLS, school Wi-Fi, physical devices or a browser render test.",
+  "timing": "Real wall clock and ordinary protocol messages. Teacher advance commands skip the two preparation stages. No test clock, combat presets, forced winners, seeded wallet, RAM-limit bypass or game-state injection.",
+  "startedAt": "2026-12-14T01:54:56.782Z",
+  "checks": [
+    "30 participants joined through the public WebSocket protocol",
+    "all 30 students receive the complete ranked list",
+    "no quiz income or forge presets were injected",
+    "a lone participant really enters the matchmaking queue",
+    "queued disconnect resumes the same identity without a stuck lock or auto-requeue",
+    "queue cancellation is explicit after reconnection",
+    "two simultaneous challenges to one target allocate exactly one match",
+    "replayed successful challenge returns the same match without another allocation",
+    "the rejected challenger remains available and unlocked",
+    "15 distinct simultaneous matches lock all 30 players exactly once",
+    "all 15 matches remain at simulation tick zero during their entrance countdown",
+    "pause freezes countdown and simulation on the actual wire",
+    "all 15 matches start after the server countdown resumes",
+    "drain transitions once into the 30-player final tournament",
+    "all 15 accepted matches settle normally before finals",
+    "all 30 players receive exactly one league result",
+    "all 30 frozen competitors appear once in the seeded bracket",
+    "32-slot bracket assigns the two expected byes",
+    "final tournament starts without being recreated or re-seeded",
+    "every full or incremental packet contains at most one arena",
+    "student snapshots disclose no private roster, wallet, offer or answer-key fields"
+  ],
+  "commands": 58,
+  "accepted": 56,
+  "expectedRejected": 2,
+  "unexpectedErrors": [],
+  "ackLatencyMs": {
+    "count": 56,
+    "median": 1.2510750000000144,
+    "p95": 30.82032700000002,
+    "max": 37.51475199999993
+  },
+  "byCommand": {
+    "create": {
+      "count": 1,
+      "median": 5.750973000000016,
+      "p95": 5.750973000000016,
+      "max": 5.750973000000016
+    },
+    "join": {
+      "count": 30,
+      "median": 0.6328740000000153,
+      "p95": 2.3320130000000177,
+      "max": 3.710234000000014
+    },
+    "settings": {
+      "count": 1,
+      "median": 1.51213800000005,
+      "p95": 1.51213800000005,
+      "max": 1.51213800000005
+    },
+    "start": {
+      "count": 1,
+      "median": 20.448203000000035,
+      "p95": 20.448203000000035,
+      "max": 20.448203000000035
+    },
+    "advance": {
+      "count": 2,
+      "median": 2.4867060000000265,
+      "p95": 2.4867060000000265,
+      "max": 2.4867060000000265
+    },
+    "queue": {
+      "count": 1,
+      "median": 1.758609999999976,
+      "p95": 1.758609999999976,
+      "max": 1.758609999999976
+    },
+    "resume": {
+      "count": 1,
+      "median": 0.9593750000000227,
+      "p95": 0.9593750000000227,
+      "max": 0.9593750000000227
+    },
+    "challenge": {
+      "count": 16,
+      "median": 28.89852200000007,
+      "p95": 37.51475199999993,
+      "max": 37.51475199999993
+    },
+    "pause": {
+      "count": 1,
+      "median": 0.9145770000000084,
+      "p95": 0.9145770000000084,
+      "max": 0.9145770000000084
+    },
+    "resumeGame": {
+      "count": 1,
+      "median": 1.3746810000000096,
+      "p95": 1.3746810000000096,
+      "max": 1.3746810000000096
+    },
+    "endSession": {
+      "count": 1,
+      "median": 1.3960930000002918,
+      "p95": 1.3960930000002918,
+      "max": 1.3960930000002918
+    }
+  },
+  "wire": {
+    "receivedBytes": 104737547,
+    "messages": 18413,
+    "maxPacketBytes": 48727,
+    "maxArenas": 1,
+    "privacyIssues": []
+  },
+  "memory": {
+    "scope": "Server plus all synthetic WebSocket clients and test instrumentation in this process",
+    "rssStart": 58667008,
+    "rssPeak": 258506752,
+    "heapPeak": 67316896
+  },
+  "sourceFingerprint": "c6ef9466a07a4dd33ee6ed61b37b913ba8fbda12df4cd06c9102461f3ae4ce14",
+  "resumes": 1,
+  "pauseWallMs": 300,
+  "peakConcurrentMatches": 15,
+  "drainWallMs": 44533,
+  "league": {
+    "matches": 15,
+    "standings": 30,
+    "totalWins": 15,
+    "totalLosses": 15,
+    "recordBytes": 5162881,
+    "metricsMaxActive": 15
+  },
+  "finalsScope": "Verified all 30 seeded entrants, top-two byes, transition and initial final-tournament live packets. Did not run the full 30-person bracket to champion; the focused 5-entrant unit test covers full completion.",
+  "wallMs": 52089,
+  "cpuMs": {
+    "user": 14139.842,
+    "system": 1649.877
+  },
+  "sourceFingerprintAfter": "c6ef9466a07a4dd33ee6ed61b37b913ba8fbda12df4cd06c9102461f3ae4ce14"
+}

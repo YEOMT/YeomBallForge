@@ -127,6 +127,7 @@ export function signatureForge(s){
       <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}</strong>
       ${evolved?`<div class="sig-evolved"><span>${esc(from)}</span> → <strong>${esc(to)}</strong></div>`:''}
       <p>${note?note+' · ':''}강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
+      ${receipt.refundedTickets>0?'<p class="sig-refund">다시 도전할 수 있도록 강화권 <strong>'+receipt.refundedTickets+'장</strong> 환급</p>':''}
       ${btn('ackForge','계속하기',off||!s.receiptReady,receipt.resultId,'sf-primary')}</section>`);
   }
   if(s.room.choiceOnly&&!mode)return wrap('<section class="sig-pane"><h3>출전 준비 완료</h3></section>');
@@ -143,7 +144,7 @@ export function signatureForge(s){
       data-action="${protect?'protectedEnhance':risk?'askRisk':'enhance'}" data-quote="${esc(JSON.stringify(quote))}"
       ${blocked||b.tickets<cost?'disabled':''}>
       <strong>${protect?'보호':'일반'} 강화 · ${cost}장${protect&&risky?' <em>권장</em>':''}</strong>
-      <small>${outcome}</small></button>`;
+      <small>${outcome}${quote.failureRefundTickets>0?` · 초기화 시 ${quote.failureRefundTickets}장 환급`:""}</small></button>`;
   };
   const deficit=(safe.available?safe:normal).totalCost-b.tickets;
   const short=deficit>0?`<div class="sig-short"><span>${deficit}장 부족 · 정답 ${Math.ceil(deficit/2)}개면 ${safe.available?'보호':'강화'} 가능</span>

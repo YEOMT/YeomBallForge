@@ -84,7 +84,7 @@ test('v3.3 · tournament preparation isolates choices and freezes the selected s
   assert.equal(p.inventory.slots[0].locked,false);
 });
 
-test('v3.3 · recommendation, reconnect snapshot and pause never change the current wave selection',()=>{
+test('v3.7 · recommendation, reconnect and pause preserve a match until its ending; spectators follow one arena',()=>{
   const {room,players,command,tick,state,preset}=tournament(8);
   command(room.teacher,'start');tick(60000);
   players.forEach((p,i)=>preset(p,i%2?'gomu_pirate':'muhahan',19));
@@ -95,7 +95,8 @@ test('v3.3 · recommendation, reconnect snapshot and pause never change the curr
   const first=players[0];
   const own=wave.find(a=>a.balls.some(b=>b.id===first.id));
   const other=wave.find(a=>a!==own);
-  assert.throws(()=>command(first,'watch',{matchId:other.id}),/자신의/);
+  command(first,'watch',{matchId:other.id});
+  assert.equal(room.frame(first).arenas[0].id,own.id,'own live match keeps priority');
   tick(200);
   assert.ok(wave.every(a=>a.tick===12));
   command(room.teacher,'pause');tick(5000);
@@ -107,7 +108,8 @@ test('v3.3 · recommendation, reconnect snapshot and pause never change the curr
   command(room.teacher,'resumeGame');
   for(let i=0;i<200&&room.competition.active===wave;i++){
     const frame=room.frame(room.teacher);
-    assert.equal(frame.arenas[0].id,chosen.id);
+    const endedAt=room.duelReports.get(chosen.id)?.endedCompetitionTick;
+    if(!chosen.done||room.competition.tick<(endedAt??Infinity)+270)assert.equal(frame.arenas[0].id,chosen.id);
     assert.ok(frame.featured.every(x=>wave.find(a=>a.id===x.matchId&&!a.done)));
     tick(250);
   }
@@ -119,7 +121,8 @@ test('v3.3 · recommendation, reconnect snapshot and pause never change the curr
   assert.ok(!next.selectedResult);
   for(const p of players){
     const won=wave.some(a=>a.results[0].id===p.id);
-    assert.equal(room.frame(p).arenas.length,won?1:0);
+    assert.equal(room.frame(p).arenas.length,1);
+    if(!won)assert.ok(room.competition.active.some(a=>a.id===room.frame(p).arenas[0].id));
   }
 });
 

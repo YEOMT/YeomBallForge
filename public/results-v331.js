@@ -34,7 +34,8 @@ function podium(room,rows,tournament){
 
 function records(room,me){
   const selected=room.battle?.selectedResult;
-  const matches=me.recentMatches?.length?me.recentMatches:selected?[selected]:[];
+  const tournament=room.settings.mode==='tournament'||room.ranking?.finalsStarted;
+  const matches=tournament&&me.role==='teacher'?(selected?[selected]:[]):me.recentMatches?.length?me.recentMatches:selected?[selected]:[];
   if(!matches.length)return '';
   const items=matches.map(match=>{
     const valid=match.status!=='void'&&match.result!=='void';
@@ -44,7 +45,7 @@ function records(room,me){
     return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:esc(voidText(match)))+'</strong>'+
       (valid?'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+
         clarityReport(match,me.role==='teacher'?match.winnerId:me.id)+
-        (room.settings.mode==='tournament'?'':'<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>'):'')+'</article>';
+        (tournament||match.replayAvailable===false?'':'<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>'):'')+'</article>';
   }).join('');
   return '<details class="sf-panel ct-records"><summary>'+(me.role==='teacher'?'최근 경기 기록':'내 기록')+'</summary>'+items+'</details>';
 }
@@ -82,11 +83,12 @@ function personal(room,me,rows,tournament){
 // Only consume this run's frozen standings. The live TOP 10, last duel and
 // current inventory have no authority to select the class winner.
 export function classResults({room,me,teacher}){
-  const tournament=room.settings.mode==='tournament';
+  const tournament=room.settings.mode==='tournament'||room.ranking?.finalsStarted===true;
   const rows=room.results?.[tournament?'tournament':'ranking']||[];
-  const table=rows.length?'<section class="sf-panel ct-finals"><h3>'+(tournament?'토너먼트 순위':'최종 TOP 10')+'</h3>'+
+  const table=rows.length?'<section class="sf-panel ct-finals"><h3>'+(tournament?'토너먼트 순위':'최종 리그 순위')+'</h3>'+
     resultsList(room,me,rows,tournament,10)+'</section>':'';
   return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'"><div>'+
     (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+podium(room,rows,tournament)+
-    (teacher?learning(room):'')+records(room,me)+'</div>'+table+'</div>';
+    (teacher?learning(room):'')+records(room,me)+'</div><div>'+table+
+    (room.results?.league?.length?'<details class="sf-panel ct-finals"><summary>토너먼트 시드 · 리그 최종 순위</summary>'+resultsList(room,me,room.results.league,false,30)+'</details>':'')+'</div></div>';
 }

@@ -44,7 +44,7 @@ function settings(s) {
   const numeric = (key, label, min, max) => '<label>' + label + '<input type="number" name="' + key + '" value="' + esc(cfg[key]) + '" min="' + min + '" max="' + max + '" required></label>';
   return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings"><label>경기 방식<select name="mode">' +
     Object.entries(modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
-    '</select></label>'+numeric("sessionMinutes","랭킹 자유시간 (분)",5,30)+'<p class="sf-note">문제 60초 → 강화 60초 → 대결</p>' +
+    '</select></label>'+numeric("sessionMinutes","리그 제한시간 (분)",1,60)+'<label>리그 시간 종료 후<select name="finalTournament"><option value="true"'+(String(cfg.finalTournament)==='true'?' selected':'')+'>최종 토너먼트</option><option value="false"'+(String(cfg.finalTournament)!=='true'?' selected':'')+'>리그 순위로 마무리</option></select></label><p class="sf-note">준비 2분은 별도입니다. 리그 종료 후 진행 중인 경기를 마치고, 선택한 방식으로 우승자를 정해요.</p>' +
     '<button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
     '<div class="sf-rule"></div><h4>문제은행 관리</h4>' +
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
@@ -68,8 +68,8 @@ export function lobby(s) {
     button("copy","참가 링크 복사","",false,url.toString()) + '</div><p hidden data-qr-error>QR을 불러오지 못했어요. 코드나 링크로 참가하세요.</p><img data-qr alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
     '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3>' +
     '<div class="sf-schedule"><span>문제 <b>60초</b></span><span>강화 <b>60초</b></span><span>'+
-    (room.settings.mode==='ranking'?'자유 대결 <b>'+Number(room.settings.sessionMinutes)+'분</b>':'대진표 · 결승')+'</span></div>' +
-    '<p class="sf-bank-label">'+esc(bankLabel)+'</p><details><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>'+
+    (room.settings.mode==='ranking'?'리그 <b>'+Number(room.settings.sessionMinutes)+'분</b>'+(room.settings.finalTournament?' → 최종 토너먼트':''):'대진표 · 결승')+'</span></div>' +
+    '<p class="sf-bank-label">'+esc(bankLabel)+'</p><details open><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>'+
     roster(s,true) + '</div>';
 }
 
@@ -129,7 +129,7 @@ export function locked(s) {
     '슬롯 '+(own.slotId+1)+(own.automatic?' · 자동 선택':' · 직접 선택');
   const entrants=new Map(active.map(p=>[p.id,p]));
   const rows=order.length?order:[{ids:active.map(p=>p.id)}];
-  return '<section class="sf-draw-board"><header class="sf-section-heading"><h2>'+
+  return (room.ranking?.finalsStarted?'<div class="league-finals-heading"><h2>최종 토너먼트</h2><p>리그 순위를 시드로 사용해요. 내 공으로 우승에 도전하세요.</p><strong data-finals-countdown>3</strong></div>':'')+'<section class="sf-draw-board"><header class="sf-section-heading"><h2>'+
     (bracket.length?roundName(bracket[0].roundSize)+' · 첫 대진':'단독 출전')+
     '</h2><span>출전 '+active.length+'명 · 부전승 '+bracket.filter(m=>m.bye).length+'명</span></header>'+
     (choice?'<p class="sf-pick-summary">'+esc(choice)+'</p>':'')+

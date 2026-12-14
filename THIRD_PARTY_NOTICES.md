@@ -15,7 +15,7 @@
 
 v3.3 전투 숫자에는 Juan Montoreano의 [Lilita One](https://github.com/google/fonts/tree/main/ofl/lilitaone)을 사용합니다. [원본 TTF](https://raw.githubusercontent.com/google/fonts/main/ofl/lilitaone/LilitaOne-Regular.ttf)를 변형 없이 오프라인 배포합니다. Git blob은 `fdec368cbd478e437f0476a538c3868723aed296`입니다. [원본 SIL OFL 1.1](https://github.com/google/fonts/blob/main/ofl/lilitaone/OFL.txt) · [저작권 및 라이선스 전문](public/assets/LilitaOne-LICENSE.txt)
 
-대표 이미지는 내장 이미지 생성 도구로 이 게임용으로 제작한 [arena-keyart.jpg](public/assets/arena-keyart.jpg)입니다. 제작 지시는 어두운 경기장 오른쪽에서 연두색 룬을 새긴 흑연 금속 공과 작은 화염 공이 맞붙는 와이드 3D 장면, 왼쪽은 제목을 위한 여백, 이미지 안의 텍스트 없음이었습니다. 로고·경기 도형은 프로젝트에서 작성했고 음향은 실시간 합성합니다. v2.3의 수업 UI 아이콘은 아래 Lucide 공개 에셋을 사용합니다.
+대표 이미지는 내장 이미지 생성 도구로 이 게임용으로 제작한 [arena-keyart.jpg](public/assets/arena-keyart.jpg)입니다. 제작 지시는 어두운 경기장 오른쪽에서 연두색 룬을 새긴 흑연 금속 공과 작은 화염 공이 맞붙는 와이드 3D 장면, 왼쪽은 제목을 위한 여백, 이미지 안의 텍스트 없음이었습니다. 로고·경기 도형은 프로젝트에서 작성했고 전투 효과음은 실시간 합성합니다. v3.7의 별도 배경음악은 아래 사용자 제공 음원 항목에 기록합니다. v2.3의 수업 UI 아이콘은 아래 Lucide 공개 에셋을 사용합니다.
 
 `public/assets/balls/`의 26개 캐릭터 초상화는 이 프로젝트에서 직접 그린 원본 SVG입니다. `node tools/generate-portraits.mjs`로 재생성합니다. 검객·닌자·탄성 격투가·빙결 술사·소환사 등 만화적인 전투 유형을 표현하며 외부 캐릭터 스크린샷이나 초상화를 포함하지 않습니다.
 
@@ -48,3 +48,9 @@ v2.5는 고정된 Lucide의 책·망치·검 등 UI 도형과 동봉 ISC/MIT 고
 `public/assets/ball-v27/`는 프로젝트 소유자가 제공한 `BALL_FORGE_A_v3.0.zip`의 BALL FORGE 전용 그림을 사용합니다. 원본의 `docs/sources.md`에는 OpenAI 이미지 생성과 후처리로 제작한 것으로 기록되어 있습니다. 별도 공개 라이선스 표기가 없어 Kenney CC0 자산과 구분합니다. 15개 본체를 256px PNG로 축소해 큰 카드와 공유하며, 아이콘 15개와 독립 파츠 24개는 제공된 PNG를 그대로 사용합니다. [원본 감사](docs/evidence-v2.7/asset-audit.json)와 [변환 경로 및 SHA-256](docs/evidence-v2.7/asset-source-map.json)을 참조하세요.
 
 전투 효과는 위의 Kenney CC0 마스크, 직접 작성한 Canvas 2D 도형 및 Web Audio 합성을 사용합니다. 새 외부 런타임 패키지나 상용 영상·음원은 포함하지 않습니다. 검토 자료의 v2.6 영상 컷은 프로젝트에서 제공한 비교 자료입니다.
+
+## v3.7 사용자 제공 배경음악
+
+사용자가 이번 작업에 첨부하고 게임의 반복 배경음악으로 사용해 달라고 요청한 `Ball Forge.mp3`를 [public/assets/audio/ball-forge.mp3](public/assets/audio/ball-forge.mp3)에 배치했습니다. 파일 이름만 바꾸었으며 변환·편집 없이 원본 바이트를 유지합니다. 첨부 원본과 저장 파일의 SHA-256은 모두 `81ed3089ad6cbde51973ec8e9309141c51d71eefb4c36cfa15c70341edc27ec3`입니다.
+
+출처는 **사용자 제공 음원**입니다. 별도의 저자·권리자·공개 라이선스는 확인되지 않았으며 이를 추정하지 않습니다. 이 파일에 Kenney CC0, 글꼴 OFL, Lucide ISC/MIT 등 다른 자산의 라이선스를 적용하지 않습니다. 재생은 브라우저의 HTML Audio를 사용하며 새 런타임 패키지는 추가하지 않았습니다. 기존 전투 효과음의 Web Audio 합성과는 별도로 관리합니다.

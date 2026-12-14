@@ -9,19 +9,32 @@ export {createDemoArena} from './demo.js';
 export {summarizeEvents} from './replay.js';
 
 function prepareBracket(c) {
-  const players = shuffled(c.builds, c.random);
+  const players = c.seedOrder
+    ? c.seedOrder.map(id => c.byId.get(id)) : shuffled(c.builds, c.random);
   const size = 2 ** Math.ceil(Math.log2(players.length));
   const byes = size - players.length;
   c.roundSize = size;
   // Spread empty slots among distinct first-round pairs. No pair contains two byes.
   const byePairs = new Set(Array.from({ length: byes }, (_, i) => Math.floor((i + .5) * (size / 2) / byes)));
+  // Conventional seeded placement keeps the top two in opposite halves and
+  // gives empty first-round slots to the highest seeds. Existing unseeded
+  // tournaments keep their original seeded-RNG shuffle and replay positions.
+  let seededSlots = [1,2];
+  while(seededSlots.length<size){
+    const nextSize=seededSlots.length*2;
+    seededSlots=seededSlots.flatMap(rank=>[rank,nextSize+1-rank]);
+  }
   let cursor = 0;
   for (let round = 1, slots = size; slots >= 2; round++, slots /= 2) {
     for (let pair = 0; pair < slots / 2; pair++) {
       const ids = [];
       if (round === 1) {
-        ids.push(players[cursor++].id);
-        if (!byePairs.has(pair)) ids.push(players[cursor++].id);
+        if(c.seedOrder){
+          for(const rank of seededSlots.slice(pair*2,pair*2+2))if(players[rank-1])ids.push(players[rank-1].id);
+        }else{
+          ids.push(players[cursor++].id);
+          if (!byePairs.has(pair)) ids.push(players[cursor++].id);
+        }
       }
       const bye = round === 1 && ids.length === 1;
       c.bracket.push({ id: c.baseId + '/r' + round + 'm' + (pair + 1), round, roundSize: slots, pair, ids,
@@ -74,12 +87,15 @@ function advanceWave(c) {
   else c.done = true;
 }
 
-export function createCompetition(builds, mode = 'tournament', seed = 1, battleId = 'battle-' + seed) {
+export function createCompetition(builds, mode = 'tournament', seed = 1, battleId = 'battle-' + seed, options = {}) {
   if (!builds.length || builds.length > 30 || new Set(builds.map(b => b.id)).size !== builds.length)
     throw new RangeError('서로 다른 참가자 1~30명이 필요합니다.');
   if (!['tournament', 'rumble', 'combined'].includes(mode)) throw new RangeError('알 수 없는 경기 모드입니다.');
   if(builds.some(signatureBuild)&&(!builds.every(signatureBuild)||mode!=='tournament'))
     throw new RangeError('시그니처와 이전 버전의 빌드를 한 경기에 섞을 수 없습니다.');
+  if(options.seedOrder && (mode!=='tournament'||options.seedOrder.length!==builds.length||
+    new Set(options.seedOrder).size!==builds.length||options.seedOrder.some(id=>!builds.some(b=>b.id===id))))
+    throw new RangeError('시드는 모든 참가자를 한 번씩 포함해야 합니다.');
   const frozen = builds.map(b => ({ ...signatureCombatFields(b),id: b.id, name: b.name, level: b.level, classId: b.classId, element: b.element,
     ballId: b.ballId ?? null, path: b.path ?? null,traitId:b.traitId??null, tier: 20 - Math.max(0, Math.min(19, Number(b.level) || 0)) }));
   const c = {
@@ -88,6 +104,7 @@ export function createCompetition(builds, mode = 'tournament', seed = 1, battleI
     totals: new Map(frozen.map(b => [b.id, { ...b, damage: 0, kills: 0, blocked: 0, survived: 0, wins: 0, rank: 1,
       killedById: null, killedByName: null, cause: null }])),
     results: { tournament: [], rumble: [] }, random: randomStream(seed), waitTicks: 0, tick: 0, done: false,
+    ...(options.seedOrder?{seedOrder:[...options.seedOrder]}:{}),
   };
   if (mode === 'rumble') startRumble(c);
   else if (frozen.length === 1) {

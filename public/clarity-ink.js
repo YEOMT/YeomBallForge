@@ -1,5 +1,6 @@
 import {damageLettering} from './combat-feedback.js';
 import {labelSprite} from './damage-ink.js';
+import {readableOpacity} from './impact-followthrough.js';
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const separated=(a,b)=>a.left>=b.right+2||a.right<=b.left-2||a.top>=b.bottom+2||a.bottom<=b.top-2;
@@ -50,7 +51,7 @@ export function reserveNear(origin,w,h,bounds,occupied,{anchor,player=false,cast
 function castBadge(c,text,size,theme,box,w,h,age,duration,reduced){
   c.save();c.translate(box.x,box.y);
   const scale=reduced?1:.88+.12*Math.min(1,age/80);
-  c.scale(scale,scale);c.globalAlpha*=reduced?1:clamp((duration-age)/120,0,1);
+  c.scale(scale,scale);c.globalAlpha*=clamp((duration-age)/180,0,1);
   c.beginPath();c.roundRect(-w/2,-h/2,w,h,Math.min(h*.33,9));
   c.fillStyle=theme.outline;c.fill();c.fillStyle='#050813a6';c.fill();
   c.strokeStyle=theme.color;c.lineWidth=1.4;c.stroke();
@@ -116,7 +117,8 @@ export function drawClarity(c,info,players,{w,h,hudHeight,ox,oy,scale,dpr,burnin
       return;
     }
     e.group.anchor=box.anchor;
-    c.save();c.globalAlpha*=(secondary?.76:1)*(opts.reduced?1:clamp((1-age)*3.2,0,1));
+    c.save();c.globalAlpha*=(secondary?.76:1)*(e.opacity??(info.revision>=8?
+      readableOpacity(e.age,e.duration):opts.reduced?1:clamp((1-age)*3.2,0,1)));
     c.drawImage(sprite.canvas,box.left,box.top,width,height);c.restore();
     placements.push({...box,type:'damage',text:label.text,sourceId:e.sourceId,targetId:e.targetId});
   }

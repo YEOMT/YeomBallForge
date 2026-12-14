@@ -1,5 +1,6 @@
 import {damageGroups,damageNumber,impactCategory} from './combat-feedback.js';
 import {readoutTiming as timing,addDamage,digits,themeFor} from './clarity-themes.js';
+import {flightDuration,readableOpacity,FOLLOWTHROUGH} from './impact-followthrough.js';
 
 const ms=ticks=>ticks*1000/60;
 const order=(a,b)=>b.priority-a.priority||Number(b.first)-Number(a.first)||a.seq-b.seq;
@@ -36,6 +37,7 @@ export class ClarityFeed{
     this.casts=new Map();this.seen=new Set();this.shown=new Set();
     this.totals=new Map();this.receipts=new Map();this.support=new Map();
     this.groups=new Map();this.flights=new Set();this.unknown=new Set();
+    this.visibleFlights=new Set();this.retiringFlights=new Map();
   }
   accept(frame){
     const fresh=(frame.events||[]).filter(e=>e.seq>this.seq&&e.tick<=(frame.readoutTick??frame.tick)).sort((a,b)=>a.seq-b.seq);
@@ -55,7 +57,8 @@ export class ClarityFeed{
     for(const [id,e] of this.support)if(ms(tick-e.tick)>=timing.flightMs)this.support.delete(id);
     for(const [id,e] of this.totals)if(tick-e.tick>240)this.totals.delete(id);
     for(const [id,e] of this.groups)if(tick-e.tick>timing.burstMaxTickDelta)this.groups.delete(id);
-    for(const e of this.flights)if(ms(tick-e.lastTick)>=timing.largeFlightMs)this.flights.delete(e);
+    for(const e of this.flights)if(ms(tick-e.lastTick)>=flightDuration(true,this.revision))this.flights.delete(e);
+    for(const [group,at] of this.retiringFlights)if(ms(tick-at)>=FOLLOWTHROUGH.retireMs)this.retiringFlights.delete(group);
   }
   ingest(events,tick,frame){
     this.expire(tick);
@@ -118,7 +121,7 @@ export class ClarityFeed{
     for(const group of this.flights){
       const label=damageNumber(group,{abilityRevision:this.revision,width});
       if(!label)continue;
-      const duration=label.large?timing.largeFlightMs:timing.flightMs;
+      const duration=flightDuration(label.large,this.revision);
       const age=ms(tick-group.lastTick);
       if(age<duration&&age>=0)flights.push({...group,label,age,duration,group});
     }
@@ -126,10 +129,27 @@ export class ClarityFeed{
       const age=ms(tick-cast.tick);
       if(age<cast.duration&&age>=0)casts.push({...cast,age,group:cast});
     }
-    return {revision:this.revision,markers:this.markers,casts:casts.sort(order),receipts:this.receipts,support:this.support,
-      fallback:new Map(),flights:flights.sort(byImportance).filter(e=>{
+    const selected=flights.sort(byImportance).filter(e=>{
         const count=counts.get(e.targetId)||0;
         counts.set(e.targetId,count+1);return count<timing.damageMaxPerTarget;
-      }).slice(0,4)};
+      }).slice(0,4);
+    if(this.revision>=8){
+      const next=new Set(selected.map(e=>e.group));
+      for(const group of this.visibleFlights)if(!next.has(group)&&this.flights.has(group)&&!this.retiringFlights.has(group))
+        this.retiringFlights.set(group,tick);
+      this.visibleFlights=next;
+      // One outgoing label per fighter may finish fading while the two
+      // current labels stay readable. The queue remains bounded at six.
+      const exiting=new Set();
+      for(const e of flights){
+        const at=this.retiringFlights.get(e.group);
+        if(at==null||next.has(e.group)||exiting.has(e.targetId))continue;
+        const opacity=readableOpacity(e.age,e.duration)*(1-Math.min(1,ms(tick-at)/FOLLOWTHROUGH.retireMs));
+        if(opacity>0){selected.push({...e,opacity,retiring:true});exiting.add(e.targetId);}
+      }
+      for(const e of selected)if(e.opacity==null)e.opacity=readableOpacity(e.age,e.duration);
+    }
+    return {revision:this.revision,markers:this.markers,casts:casts.sort(order),receipts:this.receipts,support:this.support,
+      fallback:new Map(),flights:selected};
   }
 }

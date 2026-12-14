@@ -98,8 +98,10 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   assert.throws(()=>practiceForge(l,0,'hidden',{offerId:offer.offerId,accept:true},offer.expiresAt));
   practiceForge(l,0,'chooseAugment',{pick:'b'},offer.expiresAt+1);
   assert.deepEqual(inv.slots[0].augmentPicks,{3:'a',6:'b'});
+  assert.equal(inv.tickets,7,'expiry and choices have no currency reward');
   resetInventoryBall(inv,0);
   assert.equal(practiceReceipt(l,0),null);
   assert.equal(inv.changePasses,0);
-  assert.equal(inv.tickets,7);
+  assert.equal(inv.tickets,9,'manual reset refunds half of the five paid tickets, rounded down');
+  assert.equal(inv.slots[0].investedTickets,0);
 });

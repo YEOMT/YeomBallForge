@@ -136,7 +136,7 @@ test('T03 · explicit generations win until reset or deletion and replacement',(
 test('T04 · cheer visibility, cooldown, broadcast status and replayed command',()=>{
   const {r,p,host,at,cmd,state,players}=session('tournament',5);
   at(125000);at(125001);
-  const sender=players.find(s=>!r.focus(s));
+  const sender=players.find(s=>!r.competition.active.some(a=>a.balls.some(b=>b.id===s.id)));
   assert.ok(sender);
   const order={emoji:'🔥',commandId:'cheer1'};
   const seed=r.competition.tick;
@@ -144,7 +144,8 @@ test('T04 · cheer visibility, cooldown, broadcast status and replayed command',
   assert.equal(r.competition.tick,seed);
   for(const who of [host,...players])assert.deepEqual(state(who).room.cheers,r.cheers);
   assert.equal(r.cheers.length,1);
-  assert.equal(state(sender).room.battle.arenas.length,0);
+  assert.equal(state(sender).room.battle.arenas.length,1);
+  assert.equal(state(sender).room.battle.arenas[0].id,r.focus(host));
   assert.equal(state(sender).room.battle.broadcast.players.length,2);
   assert.throws(()=>cmd(sender,'cheer',{emoji:'?'}));
   at(127400);assert.throws(()=>cmd(sender,'cheer',{emoji:'🔥'}));
@@ -164,16 +165,16 @@ for(const size of [25,30])test('T04 · '+size+' entrants play every wave through
   assert.equal(c.bracket.filter(m=>m.bye).length,32-size);
   let clock=125000,cheered=false,finalSeen=false,peak=0;
   at(clock);
-  const waiting=players.find(p=>!r.focus(p));
+  const waiting=players.find(p=>!c.active.some(a=>a.balls.some(b=>b.id===p.id)));
   assert.ok(waiting);
-  assert.equal(state(waiting).room.battle.arenas.length,0);
+  assert.equal(state(waiting).room.battle.arenas.length,1);
   for(let i=0;i<2400&&!c.done;i++){
     peak=Math.max(peak,c.active.length);
     if(c.roundSize===2)finalSeen=true;
     if(!cheered&&c.round>=2){
       const out=players.find(p=>c.totals.get(p.id).eliminatedBy);
       assert.ok(out);
-      assert.equal(state(out).room.battle.arenas.length,0);
+      assert.equal(state(out).room.battle.arenas.length,1);
       const command={emoji:'🔥',commandId:'eliminated'};
       cmd(out,'cheer',command);cmd(out,'cheer',command);
       const cheers=state(host).room.cheers;
