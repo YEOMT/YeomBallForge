@@ -9,6 +9,10 @@ const defaults={sound:false,music:false,haptics:false,volume:.6,sfxVolume:.7,mus
 // Values are original synthesis recipes, not sampled commercial audio.
 export const SOUND_RECIPES=Object.freeze({
   // All v3.1 envelopes use the same compressor and voice/node budget.
+  jab:[[250,78,.047,'triangle',.032],[1150,580,.026,'noise',.012]],
+  haymaker:[[126,24,.22,'sine',.112],[1480,183,.095,'noise',.039]],
+  skid:[[1060,255,.13,'noise',.022],[430,730,.094,'triangle',.015]],
+  swing:[[460,125,.11,'noise',.028],[195,47,.145,'sine',.069]],
   windup:[[171,634,.34,'sine',.025],[392,784,.26,'triangle',.017]],
   release:[[384,140,.13,'triangle',.038],[670,1960,.10,'noise',.017]],
   link:[[352,528,.085,'sine',.019]],
@@ -133,8 +137,19 @@ const shots={
 const finishers={'bubble-pop':'bubble-finish','pact-release':'pact-finish','puppet-cross':'puppet-finish'};
 export function soundCategory(e){
   if(e.joined)return;
+  // Notes position parts. Only a paid contact earns the corresponding thump.
+  if(e.type==='skill'&&e.sourceClassId?.startsWith('sig_')){
+    if(e.kind==='grab-start')return 'relock';
+    if(e.kind==='rail-slide')return 'skid';
+    if(e.kind==='taichi-store')return 'guard';
+    if(e.kind==='bomb-retake')return 'ricochet';
+    if(e.kind==='punch-ready')return 'charge';
+    return;
+  }
   if(e.contact){
     if(!e.contact.paid||e.contact.strength<.25)return 'glance';
+    if(e.kind==='punch-contact')return 'haymaker';
+    if(e.kind==='balloon-contact')return 'rubber';
     if(e.kind==='dash')return 'electric';
     if(e.kind==='blaze')return 'flame';
     return e.feedback?.heavy||e.contact.strength>=.6?'heavy':'body';
@@ -173,7 +188,7 @@ export function soundCategory(e){
 }
 const audibleEvents=new Set(['contact','signature-cue','signature-warning','signature','finish-cue','hit','block','wall','ko','skill','shot','charge','evo-activate','awakening-start','domain-start','domain-end','domain-cancel','hero-growth','part-hit','part-break','control-start','control-end','swap','return-complete','burning-start','domain-finisher-warning','domain-finisher-resolve']);
 const importantMaterials=new Set(['heavy','wallslam','domain','awakening','burning']);
-const quietIntervals={slash:40,bounce:155,flight:125,'summon-shot':115,charge:100,link:160,blossom:90,windup:160,release:110};
+const quietIntervals={jab:30,slash:40,bounce:155,flight:125,'summon-shot':115,charge:100,link:160,blossom:90,windup:160,release:110};
 const cueOverride={'signature-warning':'charge',signature:'finisher','burning-start':'burning','domain-start':'domain','domain-end':'domain-end','domain-cancel':'domain-end','domain-finisher-warning':'charge'};
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
 
@@ -214,6 +229,7 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
   if(e.abilityRevision>=7){
     if(e.type==='hit'&&e.kind==='wallslam')material='wallslam';
     else if(e.finishing)material='ko';
+    else if(e.type==='hit'&&e.kind==='brawler-fist')material=e.final?'heavy':'jab';
     else if(e.type==='hit'&&e.feedback?.light){
       if(e.abilityRevision<8||material==='dot'||e.impulse<0)return;
       material='glance';
@@ -224,7 +240,7 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
     else if(e.type==='hit'&&e.sourceClassId==='mace'&&e.feedback?.heavy)material='heavy';
   }
   const recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
-  const now=performance.now(),key=`${e.matchId||''}/${e.rootAttackId||e.eventId||e.seq}/${material}`;
+  const now=performance.now(),key=`${e.matchId||''}/${material==='jab'?e.seq:e.rootAttackId||e.eventId||e.seq}/${material}`;
   // A real follow-up wall gets one independent high-priority voice. It must
   // survive both the 155 ms ordinary-bounce gate and the camera's 115 ms gate.
   const interval=e.finishing||e.contact?.paid?0:e.type==='shot'?(quietIntervals[material]||110):(quietIntervals[material]||65);

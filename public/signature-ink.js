@@ -1,6 +1,21 @@
 // Stamps are unfilled, faint heraldry on the floor. Only the server shapes
 // below use strong outlines. No paint function creates an object or a hit.
+import {drawInfall} from './impact-motifs.js';
 const crests={
+  sig_brawler:['M-31 -16L-15 0 -31 16 M-15 -16L1 0 -15 16 M1 -16L17 0 1 16 M17 -16L33 0 17 16',
+    'M-20 -8L-15 -19 0 -24 15 -19 20 -8 16 6 8 10 8 23H-8V10L-16 6Z M-9 -21V-9 M0 -22V-9 M9 -21V-9'],
+  sig_taichi:['M-28 0A28 28 0 1 1 28 0A28 28 0 1 1 -28 0 M0 -28C-34 -18 34 18 0 28 M-5 -14H0 M0 14H5',
+    'M-28 -4Q0 -46 28 -4H8L22 -19 M28 4Q0 46 -28 4H-8L-22 19'],
+  sig_rail:['M-32 -20L32 -20 M-32 20L32 20 M-20 -12L-9 0 -20 12 M-2 -12L9 0 -2 12 M16 -12L27 0 16 12',
+    'M-25 24V-6Q-25 -25 -6 -25H25 M-15 24V-6Q-15 -15 -6 -15H25 M-3 21L20 -2 M7 -2H20V11'],
+  sig_bomb:['M0 -20L6 -9 20 -14 14 0 24 7 8 9 2 22 -3 10 -23 13 -14 0 -23 -11 -7 -8Z M-2 -22L6 -30',
+    'M-9 0A14 14 0 1 1 -9 .1 M9 0A14 14 0 1 0 9 .1 M-20 -14L-14 -25 M20 -14L14 -25'],
+  sig_one_punch:['M-28 0L-8 0 -17 -25 2 -12 15 -30 10 -4 29 0 10 4 15 28 -8 8 -20 18 -8 1Z',
+    'M-24 0A24 24 0 1 1 -24 .1 M-14 0A14 14 0 1 1 -14 .1 M0 -31V31'],
+  sig_balloon:['M-25 -4A25 25 0 1 1 -25 -3 M-6 27L0 21 6 27Z M-17 -6Q-16 -20 -5 -19',
+    'M-19 -25H19 M-19 25H19 M-14 -23L16 -15 -16 -5 16 5 -16 15 14 23'],
+  sig_warlord:['M-26 -5L-21 -24 -8 -29 -8 -11 0 -5 8 -11 8 -29 21 -24 26 -5 18 14 7 9 0 27 -7 9 -18 14Z',
+    'M-25 0Q0 -45 25 0L9 -4 M25 0Q0 45 -25 0L-9 4 M0 -12L10 0 0 12 -10 0Z'],
   gomu_pirate:['M-31 18Q0 -42 31 18 M-26 21Q0 -31 26 21 M-14 -21L-6 -13M14 -21L6 -13',
     'M-25 -27L-8 -10M25 -27L8 -10M-25 27L-8 10M25 27L8 10M-12 0L0 -12 12 0 0 12Z'],
   muhahan:['M-26 0C-26 -27 -8 -13 0 0S26 27 26 0 8 -13 0 0 -26 27 -26 0',
@@ -119,6 +134,8 @@ export function foldBoundary(c,o,warning,t){
 
 export function orbitField(c,o,warning,t){
   const r=o.r;
+  if(t&&!warning&&r>18&&['inward','corepull','well','binary','singularity','gravity-well'].includes(o.kind))
+    drawInfall(c,r,t,o.expires);
   c.save();c.beginPath();c.arc(0,0,r,0,turn);
   c.fillStyle=warning?'#39204b12':'#39204b25';c.fill();
   if(warning)c.setLineDash([3,2]);
@@ -189,7 +206,7 @@ export function ray(c,o,style,col,ready,t,cheap){
 export function disc(c,o,style,col,ready,t,cheap){
   const r=o.r,job=style.job,angle=o.angle||0;
   const ink=job==='prism'?spectrum[(o.wave??style.lane)%7]:col;
-  c.fillStyle=ink+(ready?r>22?'23':'4a':'12');
+  c.fillStyle=ink+(ready?r>22?'1c':'4a':'12');
   const stroke=Math.min(r*.2,o.priority===3?1.65:1);
   c.beginPath();c.arc(0,0,r-stroke/2,0,turn);
   c.fill();c.strokeStyle=ink;c.lineWidth=stroke;
@@ -255,9 +272,17 @@ export function drawLink(c,e,age,options){
     c.moveTo(-2,1);c.lineTo(-8,4);c.lineTo(-10,8);
     c.strokeStyle='#102d62';c.lineWidth=2.7;c.stroke();
     c.strokeStyle='#48e7ff';c.lineWidth=1.4;c.stroke();
+    if(!idle&&e.objectId!=null&&e.phase==='resolve'){
+      c.globalAlpha*=1-phase;
+      for(const side of [-1,1]){
+        c.beginPath();c.ellipse(side*(2+phase*6),0,1.5+phase,5+phase*12,0,0,turn);
+        c.strokeStyle='#b8faff';c.lineWidth=.86;c.stroke();
+      }
+    }
   }else if(['cushion','rail-charge'].includes(e.kind)){
     c.beginPath();c.arc(0,0,3+n+phase*5,0,turn);c.strokeStyle=ink;c.lineWidth=.8+n*.6;c.stroke();
     c.strokeStyle='#ffd35d';c.lineWidth=.75;c.stroke();
+    for(let i=0;i<n;i++){c.fillStyle='#ffe691';c.fillRect(3*i-1.5*n,-2,2,3);}
   }else if(['harvest','reassemble','reassembly'].includes(e.kind)){
     for(let i=0;i<n;i++){
       c.fillStyle=ink;c.fillRect((i-n/2)*5,-7+phase*4,4,4);

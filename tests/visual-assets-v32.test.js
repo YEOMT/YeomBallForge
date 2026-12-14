@@ -12,18 +12,21 @@ const root=new URL('../public/assets/ball-v32/',import.meta.url);
 const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
 const checksum=data=>createHash('sha256').update(data).digest('hex');
 
-test('v3.2 source identity, 234 shipped PNGs and the class allowlist agree',()=>{
+const newParts={brawler:['fist'],taichi:['guard'],rail:['shoe'],bomb:['charge'],one_punch:['fist'],balloon:[],warlord:['grip_open','grip_closed']};
+
+test('v3.2 and v3.9 source identities, 234 + 70 shipped PNGs and the class allowlist agree',()=>{
   assert.equal(manifest.sourceManifestSha256,'ad46784be34898351c56668cef023c4e548a294a06c7747cc16b8af167b29556');
   assert.equal(manifest.collection,'v3.2');
   assert.deepEqual(manifest.roster,roster);
-  assert.equal(roster.length,17);
+  assert.equal(roster.length,24);
+  assert.equal(manifest.expansion.sourceManifestSha256,'2468d585773e33f68c63bd0c9ed5fae4e75e8732357d8ef3ec69c560969a985b');
   assert.deepEqual(new Set(roster.map(r=>r.classId)),new Set(Object.keys(SIGNATURE_CLASSES)));
   const paths=new Map();
   for(const {classId,visualId,images,effects,parts} of roster){
     assert.equal(visualId,SIGNATURE_CLASSES[classId].visualId);
-    assert.deepEqual(Object.keys(effects).sort(),['aura','domain_symbol','ultimate_overlay']);
+    assert.deepEqual(Object.keys(effects).sort(),newParts[visualId]?[]:['aura','domain_symbol','ultimate_overlay']);
     const old=legacy.find(c=>c.classId===classId);
-    const keys=old?Object.keys(old.parts):classId==='gomu_pirate'?['fist','coil','burst']:['pull','push','barrier'];
+    const keys=newParts[visualId]??(old?Object.keys(old.parts):classId==='gomu_pirate'?['fist','coil','burst']:['pull','push','barrier']);
     assert.deepEqual(new Set(Object.keys(parts)),new Set(keys));
     for(const prefix of ['','awaken_','transcend_']){
       for(const [key,size] of Object.entries({core:256,card:512,icon:128})){
@@ -37,7 +40,7 @@ test('v3.2 source identity, 234 shipped PNGs and the class allowlist agree',()=>
       paths.set(path,256);
     }
   }
-  assert.equal(paths.size,234);
+  assert.equal(paths.size,304);
   assert.equal(manifest.files.length,paths.size);
   assert.equal(new Set(manifest.files.map(f=>f.sourceSha256)).size,paths.size);
   for(const f of manifest.files){
@@ -47,23 +50,23 @@ test('v3.2 source identity, 234 shipped PNGs and the class allowlist agree',()=>
     const png=readFileSync(new URL(f.path,root));
     assert.equal(f.bytes,png.length);
     assert.equal(checksum(png),f.sha256);
-    assert.equal(f.sourceSha256===f.sha256,!f.path.endsWith('_core.png'));
+    assert.equal(f.sourceSha256===f.sha256,!!newParts[f.path.split('/')[1]]||!f.path.endsWith('_core.png'));
     assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
     assert.equal(png[25],6);
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20),f.width,f.height],[size,size,size,size]);
   }
 });
 
-test('17 classes × 8 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
+test('24 classes × 10 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
   assert.deepEqual(displayLevels,Array.from({length:20},(_,i)=>publicLevel(i)));
   for(const row of roster){
     const {classId,visualId}=row;
     assert.equal(resolveBallVisual({classId,level:0}).classId,'basic');
-    for(const lv of [2,5,10,15,16,18,19,20]){
-      const stage=lv===20?'transcend':lv>=16?'awaken':'base';
+    for(const lv of [2,5,10,15,16,18,19,20,21,22]){
+      const stage=lv>=20?'transcend':lv>=16?'awaken':'base';
       const prefix=stage==='base'?'':stage+'_';
       for(const awakeningPick of ['a','b'])for(const pick of ['a','b','c']){
-        const b={classId,level:lv-1,bestLevel:19,abilityRevision:ABILITY_REVISION,
+        const b={classId,level:Math.min(19,lv-1),prestige:Math.max(0,lv-20),bestLevel:19,abilityRevision:ABILITY_REVISION,
           signature:{awakeningPick,augmentPicks:{20:pick}}};
         const v=resolveBallVisual(b);
         assert.equal(v.stage,stage);

@@ -1,3 +1,5 @@
+import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
+import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
 import {withArtRevision,confirmedBurst} from './awakened-visuals.js';
 import {drawSignatureAura,drawSignatureGround,drawSignatureObject} from './signature-battle.js';
 import {signatureSignal,noticeFor} from './signature-feedback.js';
@@ -85,7 +87,7 @@ export function drawEmblem(canvas,b){
 }
 function mix(a,b,t){return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};}
 function setupObjects(frame){return new Map((frame?.objects||[]).map(o=>[o.id,o]));}
-function drawObject(c,o,b,tick,detached=false){
+function drawObject(c,o,b,tick,detached=false,opts={}){
   if(drawVisualPart(c,o,b,detached))return true;
   if(detached)b=undefined;
   if(drawHeroObject(c,o,b,tick))return;
@@ -109,6 +111,9 @@ function drawObject(c,o,b,tick,detached=false){
   }
   if(['gravity','seed'].includes(o.kind)){
     if(o.kind==='gravity'&&b?.signature){
+      if(!opts.low&&!opts.reduced&&opts.effects!==false&&tick<o.expires){
+        c.save();c.translate(o.x,o.y);drawInfall(c,r,tick,o.expires);c.restore();
+      }
       c.save();circle(c,o.x,o.y,r,'#38245617','#674683ad',.9);
       c.setLineDash([3,3]);circle(c,o.x,o.y,o.dangerR??r*.37,null,'#ac6826',1);
       c.setLineDash([]);circle(c,o.x,o.y,r*.19,'#24143e','#ffc866',1.4);
@@ -289,7 +294,8 @@ export class ArenaView{
         if(!previous||displayTime-previous.at>=90||feedback.priority>=previous.priority||fx.secondary||
            next.abilityRevision>=7&&next.abilityRevision<8&&e.tick>previous.tick||
            next.abilityRevision>=8&&displayTime-previous.at>=70&&e.tick>previous.tick){
-          this.hits.set(id,{...feedback,direction:dir,tick:e.tick,at:displayTime,turn:(e.seq%2?1:-1)*(.025+feedback.weight*.29)});
+          this.hits.set(id,{...feedback,direction:dir,tick:e.tick,at:displayTime,
+            elastic:!!e.contact||e.type==='wall'||e.kind==='wallslam',wall:e.type==='wall'||e.kind==='wallslam',turn:(e.seq%2?1:-1)*(.025+feedback.weight*.29)});
         }
       };
       if(e.contact){
@@ -445,16 +451,30 @@ export class ArenaView{
           const n=nextObjects.get(o.id);
           const pos=n&&!o.warning&&n.teleportedAt==null?mix(o,n,t):o;
           const owner=byId.get(o.ownerId);
-          drawSignatureObject(c,pos===o?o:{...o,x:pos.x,y:pos.y},owner,sample.tick,this.options,f.abilityRevision>=2);
+          const painted=pos===o?o:{...o,x:pos.x,y:pos.y};
+          if(o.kind==='sig-bomb'){
+            drawCharge(c,painted,byId.get(o.creatorId),owner,sample.tick,this.options);
+            continue;
+          }
+          drawSignatureObject(c,painted,owner,sample.tick,this.options,f.abilityRevision>=2);
           if(f.abilityRevision>=7&&o.part==='wisp'&&owner?.classId==='summoner'&&
              sample.tick>=o.readyAt&&sample.tick<o.expires&&!o.domainId)
             circle(c,pos.x,pos.y,Math.min(o.r,o.priority===3?32:19),null,'#8CFFE19C',.72);
         }
       }
     }
+    // Draw the two gate rims behind the travelling ball so its face stays
+    // legible. The warning and the portal event own separate tick intervals.
+    if(!final&&f.rulesetId==='signature-v3'){
+      for(const e of this.fx){
+        if(e.kind==='portal'||e.kind==='portal-warning')
+          drawGate(c,e,byId.get(e.sourceId),sample.tick,this.options);
+      }
+    }
     for(const b of final?[]:players){
       const reduced=this.options.reduced||this.options.effects===false;
-      const hit=this.options.effects===false?null:this.hits.get(b.id),pose=hitPose(hit,this.recoils.get(b.id),now,reduced);
+      const hit=this.options.effects===false?null:this.hits.get(b.id),pose=elasticPose(
+        hitPose(hit,this.recoils.get(b.id),now,reduced),b,hit,now,this.options);
       const knocked=hit?.heavy&&pose.power>0,speed=Math.hypot(b.vx,b.vy);
       const launch=this.track.trails.get(b.id),modern=f.abilityRevision>=7;
       const wake=modern?Number(!!(launch||b.dash)):b.dash||knocked?1:clamp((speed-250)/230,0,.7);
@@ -470,7 +490,9 @@ export class ArenaView{
           this.motionTrails.set(b.id,positions);
         }
       }else if(modern)this.motionTrails.delete(b.id);
+      if(!reduced)drawReturn(c,b,this.previous,sample.tick,this.options);
       c.save();c.translate(b.x+pose.x,b.y+pose.y);
+      beforeCore(c,b,sample.tick,this.fx,this.options);
       if(pose.sx!==1||pose.sy!==1){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
       }
@@ -505,6 +527,11 @@ export class ArenaView{
         c.save();c.setLineDash([5,4]);line(c,b.x,b.y,b.x+Math.cos(b.aim||0)*310,b.y+Math.sin(b.aim||0)*310,b.color+'88',.8);c.restore();
       }
     }
+    if(!final&&f.abilityRevision>=9&&this.options.effects!==false){
+      for(const b of players)if(b.classId.startsWith('sig_')){
+        drawContactState(c,b,players.find(t=>t.id!==b.id),sample.tick,this.options,this.fx);
+      }
+    }
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick,trail:f.abilityRevision>=5?.7:1};
     for(const obj of final?[]:f.objects){
       if(obj.signature)continue;
@@ -520,7 +547,7 @@ export class ArenaView{
       if(b&&(obj.kind==='shield'||obj.kind==='crystal'))pos=b;
       const end=next&&Number.isFinite(obj.x2)&&Number.isFinite(obj.y2)&&Number.isFinite(next.x2)&&Number.isFinite(next.y2)?next.teleportedAt>prevTick?{x2:next.x2,y2:next.y2}:{x2:obj.x2+(next.x2-obj.x2)*t,y2:obj.y2+(next.y2-obj.y2)*t}:{};
       const painted={...obj,x:pos.x,y:pos.y,...end,teleportedAt:next&&next.teleportedAt>prevTick?next.teleportedAt:obj.teleportedAt};
-      const textured=drawObject(c,painted,b,f.tick);
+      const textured=drawObject(c,painted,b,sample.tick,false,this.options);
       drawSkillTelegraph(c,painted,owner,{...quality,painted:!!textured,tier:effectTier(owner?.level),from:next&&next!==obj?obj:this.oldObjects.get(obj.id)});
     }
     this.fx=this.fx.filter(e=>now-e.at<760);
@@ -537,6 +564,13 @@ export class ArenaView{
       if(final&&(!['ko','hit','wall','part-hit','contact'].includes(e.type)||
           (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
+      const source=byId.get(e.sourceId);
+      if(e.type==='skill'&&source?.classId.startsWith('sig_')){
+        if(e.kind!=='brawler-start'||!this.fx.some(hit=>hit.type==='hit'&&hit.rootAttackId===e.rootAttackId&&hit.kind==='brawler-fist'))
+          drawContactSkill(c,e,source,age,sample.tick,this.options);
+        continue;
+      }
+      if(source?.signature&&source.classId==='portal'&&(e.kind==='portal'||e.kind==='portal-warning'))continue;
       if(e.type==='signature-cue'){drawLink(c,e,age,this.options);continue;}
       if(e.type==='signature'||e.type==='signature-warning')continue;
       if(e.type==='hit'&&!(e.damage>0))continue;
@@ -548,6 +582,8 @@ export class ArenaView{
           sprite(c,down,e.x,e.y,down.r*(1-age/820),this.options.skin||'painted-core');c.restore();
         }
       }
+      if(e.type==='hit'&&source?.classId.startsWith('sig_'))drawContactSkill(c,e,source,age,sample.tick,this.options);
+      else if(e.type!=='hit'&&!e.contact||detailed.has(e))impactMotif(c,e,source,age,this.options);
       const u=age/440,color=colors.get(e.sourceId)||'#64748b',category=e.feedback?.category;
       c.save();c.globalAlpha=1-u;
       const r=e.r?Math.max(1,e.r*u):2+11*u;
@@ -561,7 +597,7 @@ export class ArenaView{
       if(drawContact(c,e,age,{...quality,color,punch,primary:primary===e,detail:detailed.has(e)})){c.restore();continue;}
       const pathWarning=e.type==='awakening-path',portalWarning=e.kind==='portal-warning',warning=pathWarning||portalWarning||e.warning||/charge$/.test(e.kind);
       if(warning&&(!e.duration||now-e.at<=e.duration*1000/60)){c.save();c.setLineDash([4,3]);const range=e.r||60;if(portalWarning||e.kind==='current-release-charge')circle(c,e.x,e.y,range,null,color+'aa',.9);else line(c,e.x,e.y,e.endX??e.x+Math.cos(e.angle||0)*range,e.endY??e.y+Math.sin(e.angle||0)*range,color+'88',.8);c.restore();}
-      if(e.type==='skill'&&age<120&&['beam','thermal'].includes(e.kind)&&e.endX!=null){c.save();c.globalAlpha*=1-age/120;const width=Math.max(.5,(e.r||1)*2);line(c,e.x,e.y,e.endX,e.endY,color,width);line(c,e.x,e.y,e.endX,e.endY,'#ffffff',width*.35);c.restore();}
+      if(e.type==='skill'&&age<120&&['beam','thermal'].includes(e.kind)&&e.endX!=null){c.save();c.globalAlpha*=1-age/120;const width=Math.max(.5,(e.r||1)*2);if(e.kind==='beam'&&source?.signature)c.globalAlpha*=.62;line(c,e.x,e.y,e.endX,e.endY,color,width);line(c,e.x,e.y,e.endX,e.endY,'#ffffff',width*.35);c.restore();}
       if(e.type!=='hit'){
         const marked=drawVisualEventPart(c,e,byId.get(e.sourceId),u/quality.trail);
         drawSkillSignature(c,e,age,{...quality,color,painted:marked});

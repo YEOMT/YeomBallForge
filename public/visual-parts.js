@@ -96,7 +96,14 @@ export function drawVisualPart(c,o,b,detached=false,load=partImage) {
     case 'prism':
       return b.classId==='prism' && stamp(c,load(b,'shard'),o.x,o.y,o.r,o.angle);
     case 'familiar':
-      if(b.classId!=='summoner'||!stamp(c,load(b,'wisp'),o.x,o.y,o.r))return false;
+      if(b.classId!=='summoner')return false;
+      c.save();if(b.signature)c.globalAlpha*=.68;
+      const painted=stamp(c,load(b,'wisp'),o.x,o.y,o.r);
+      c.restore();if(!painted)return false;
+      if(b.signature){
+        c.save();c.beginPath();c.arc(o.x,o.y,o.r,0,TAU);
+        c.strokeStyle='#8cffe19c';c.lineWidth=.78;c.stroke();c.restore();
+      }
       if(o.upgraded||o.awakeningId){
         c.save();c.beginPath();c.arc(o.x,o.y,o.r*.92,0,TAU);
         c.strokeStyle='#663da7';c.lineWidth=.8;c.stroke();c.restore();
@@ -111,7 +118,8 @@ export function drawVisualPart(c,o,b,detached=false,load=partImage) {
 export function drawVisualEventPart(c,e,b,u,load=partImage) {
   if(e?.type!=='skill'||b?.id==null||b.id!==e.sourceId||!point(e)||!(u>=0&&u<1))return false;
   if(b.classId==='seed'&&e.kind==='bloom'&&radius(e.r))
-    return stamp(c,load(b,'bloom'),e.x,e.y,Math.min(13,e.r*.43));
+    return stamp(c,load(b,b.signature&&u<.13?'bud':'bloom'),e.x,e.y,
+      Math.min(13,e.r*.43)*(!b.signature?1:u<.13?.85-2*u:Math.min(1,.34+u*2.5)));
   if(b.classId==='beam'&&e.kind==='beamcharge'&&b.charge&&radius(e.beamR)&&u<.3)
     return stamp(c,load(b,'pulse'),e.x,e.y,Math.min(8,e.beamR));
   if(b.classId==='portal'&&e.kind==='portal'&&Number.isFinite(e.fromX)&&Number.isFinite(e.fromY)){
