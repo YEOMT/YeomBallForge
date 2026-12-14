@@ -138,11 +138,11 @@ test('sig_taichi:2:base',()=>{
 });
 test('sig_taichi:3:a',()=>near(charge({3:'a'}).b.vx,-92));
 test('sig_taichi:3:b',()=>near(counter(charge({3:'b'})).power,.6*1.06));
-test('sig_taichi:3:c',()=>assert.equal(charge({3:'c'}).s.stored.until,488));
+test('sig_taichi:3:c',()=>assert.equal(charge({3:'c'}).s.stored.until,596));
 test('sig_taichi:6:a',()=>near(counter(charge({6:'a'})).nx,Math.cos(23*Math.PI/180)));
 test('sig_taichi:6:b',()=>{const f=charge({6:'b'});counter(f);assert.equal(f.s.ready,369);});
 test('sig_taichi:6:c',()=>{
-  const f=charge({6:'c'});f.wall();f.wall();assert.equal(f.s.stored.until,476);
+  const f=charge({6:'c'});f.wall();f.wall();assert.equal(f.s.stored.until,584);
 });
 test('sig_taichi:9:a',()=>near(charge({9:'a'}).capture.incoming.power,.95));
 test('sig_taichi:9:b',()=>near(charge({9:'b'},null,null,.5).s.stored.q,.6));
@@ -160,19 +160,19 @@ test('sig_taichi:15:b',()=>{
   near(counter(charge({15:'b'})).power,.6*1.08);
   near(counter(charge({15:'b'},null,null,.5)).power,.3);
 });
-test('sig_taichi:15:c',()=>assert.equal(charge({15:'c'}).s.stored.until,488));
+test('sig_taichi:15:c',()=>assert.equal(charge({15:'c'}).s.stored.until,596));
 test('sig_taichi:16:a',()=>{
   const h=counter(charge({},'a'));near(h.nx,Math.cos(Math.PI/6));near(h.power,.6*1.05);
 });
 test('sig_taichi:16:b',()=>{
-  const f=charge({},'b');assert.equal(f.s.stored.until,422);
+  const f=charge({},'b');assert.equal(f.s.stored.until,530);
   const h=counter(f);near(h.nx,1);near(h.power,.6*1.12);near(h.push,.8*f.c.J);
 });
 test('sig_taichi:18:a',()=>near(charge({18:'a'},'a').b.vx,-92));
 test('sig_taichi:18:b',()=>near(counter(charge({18:'b'},'a')).power,.6*1.15));
 test('sig_taichi:18:c',()=>{
-  const f=charge({18:'c'},'a');assert.equal(f.s.stored.until,500);
-  f.b.sig.zone=null;f.run('before');assert.equal(f.s.stored.until,452);
+  const f=charge({18:'c'},'a');assert.equal(f.s.stored.until,608);
+  f.b.sig.zone=null;f.run('before');assert.equal(f.s.stored.until,560);
 });
 test('sig_taichi:20:a',()=>{
   const f=charge({},null,'a'),h=counter(f);
@@ -182,10 +182,10 @@ test('sig_taichi:20:b',()=>{
   const f=charge({},null,'b',.5);near(counter(f).power,.3*1.1);
 });
 test('sig_taichi:20:c',()=>{
-  const f=charge({},null,'c');near(f.a.pending[0].power,.3);assert.equal(f.s.stored,null);
+  const f=charge({},null,'c');assert.equal(f.a.pending.length,0);near(f.s.stored.q,1);near(counter(f).power,.6);
   const g=charge({},null,null,.5);
   g.b.sig.ultimate={id:'test',direction:'c'};g.b.sig.charged=true;
-  near(counter(g).power,.6*.65);
+  near(counter(g).power,.6*.675);
 });
 
 function ride(picks,domain,ult){
@@ -215,7 +215,7 @@ test('sig_rail:2:base',()=>{
 test('sig_rail:3:a',()=>near(speed(launch(ride({3:'a'})).b),172*1.24));
 test('sig_rail:3:b',()=>near(ram(ride({3:'b'})).power,.6*1.06));
 test('sig_rail:3:c',()=>assert.equal(flight(ride({3:'c'})),11));
-test('sig_rail:6:a',()=>assert.equal(flight(launch(ride({6:'a'}))),51));
+test('sig_rail:6:a',()=>assert.equal(flight(launch(ride({6:'a'}))),75));
 test('sig_rail:6:b',()=>{const f=ride({6:'b'});near(ram(f).push,.41*f.c.J);});
 test('sig_rail:6:c',()=>near(launch(ride({6:'c'})).b.vx,172*1.2*Math.SQRT1_2));
 test('sig_rail:9:a',()=>assert.equal(ride({9:'a'}).s.ready,386));
@@ -223,13 +223,13 @@ test('sig_rail:9:b',()=>{
   const f=launch(ride({9:'b'}));f.b.vx=-100;f.contact();near(f.b.vx,-92);
 });
 test('sig_rail:9:c',()=>{
-  const f=launch(ride({9:'c'}));f.a.tick+=45;f.run('before');f.run('before');
+  const f=launch(ride({9:'c'}));f.a.tick+=69;f.run('before');f.run('before');
   assert.equal(f.s.ready,386);assert.equal(f.s.rail39,null);
 });
 test('sig_rail:12:a',()=>near(speed(launch(ride({12:'a'})).b),172*1.24));
 test('sig_rail:12:b',()=>near(ram(ride({12:'b'})).power,.6*1.08));
 test('sig_rail:12:c',()=>near(launch(ride({12:'c'})).b.vx,172*1.2*Math.SQRT1_2));
-test('sig_rail:15:a',()=>assert.equal(flight(launch(ride({15:'a'}))),51));
+test('sig_rail:15:a',()=>assert.equal(flight(launch(ride({15:'a'}))),75));
 test('sig_rail:15:b',()=>{const f=ride({15:'b'});near(ram(f).push,.43*f.c.J);});
 test('sig_rail:15:c',()=>{
   const f=ride({15:'c'});
@@ -241,7 +241,7 @@ test('sig_rail:15:c',()=>{
 });
 test('sig_rail:16:a',()=>{
   const f=ride({},'a');assert.equal(flight(f),8);launch(f);
-  near(speed(f.b),172*1.28);assert.equal(flight(f),39);
+  near(speed(f.b),172*1.28);assert.equal(flight(f),63);
 });
 test('sig_rail:16:b',()=>{
   const f=ride({},'b');assert.equal(flight(f),17);
@@ -255,19 +255,19 @@ test('sig_rail:18:b',()=>{
   const f=ride({18:'b'},'b');f.b.sig.zone=null;near(ram(f).power,.60);
 });
 test('sig_rail:18:c',()=>{
-  const f=launch(ride({18:'c'},'b'));f.wall();assert.equal(f.s.ready,386);
+  const f=launch(ride({18:'c'},'b'));f.wall();f.wall();assert.equal(f.s.ready,386);
 });
 test('sig_rail:20:a',()=>{
-  const f=launch(ride({},null,'a'));assert.equal(flight(f),52);
+  const f=launch(ride({},null,'a'));assert.equal(flight(f),76);
   near(speed(f.b),172*1.28);f.contact();near(f.a.pending[0].power,.66);
 });
 test('sig_rail:20:b',()=>{
   const f=ride({},null,'b'),h=ram(f);near(h.power,.72);near(h.push,.55*f.c.J);
 });
 test('sig_rail:20:c',()=>{
-  const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),45);
+  const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),69);
   f.contact();near(f.a.pending[0].power,.648);
-  const g=launch(ride({},null,'c'));g.wall();g.wall();assert.equal(g.s.rail39,null);
+  const g=launch(ride({},null,'c'));g.wall();g.wall();g.wall();assert.equal(g.s.rail39,null);
 });
 
 function plant(picks,domain,ult){
@@ -303,7 +303,7 @@ test('sig_bomb:2:base',()=>{
   const f=plant(),{o,a,b,t}=f;
   const {frozenPower,fuseEndTick,group}=o;
   near(frozenPower,.7*f.c.D);near(o.r,.45*17);
-  assert.equal(fuseEndTick,260);assert.equal(f.s.ready,440);
+  assert.equal(fuseEndTick,251);assert.equal(f.s.ready,440);
   f.contact();assert.equal(f.s.bombs39.length,1);
   bat(f);assert.equal(o.currentOwnerId,t.id);assert.equal(o.originalCreatorId,b.id);
   const view=normalObjects39(b)[0];
@@ -316,22 +316,22 @@ test('sig_bomb:2:base',()=>{
   f.run('step');assert.equal(a.pending.length,1);
   assert.equal(a.events.filter(e=>e.kind==='bomb-explode').length,1);
 });
-test('sig_bomb:3:a',()=>assert.equal(plant({3:'a'}).o.fuseEndTick,255));
+test('sig_bomb:3:a',()=>assert.equal(plant({3:'a'}).o.fuseEndTick,246));
 test('sig_bomb:3:b',()=>near(blast(plant({3:'b'})).power,.7*1.06));
 test('sig_bomb:3:c',()=>near(bank(plant({3:'c'})).vx,99));
 test('sig_bomb:6:a',()=>assert.equal(plant({6:'a'}).s.ready,425));
-test('sig_bomb:6:b',()=>near(plant({6:'b'}).o.blast,2.35*17));
+test('sig_bomb:6:b',()=>near(plant({6:'b'}).o.blast,2.55*17));
 test('sig_bomb:6:c',()=>near(speed(plant({6:'c'}).o),172*1.08));
 test('sig_bomb:9:a',()=>{
-  const f=plant({9:'a'});bat(f);bat(f,f.b);assert.equal(f.o.fuseEndTick,255);
-  const g=plant({9:'a'});g.a.tick=245;bat(g);assert.equal(g.o.fuseEndTick,260);
+  const f=plant({9:'a'});bat(f);bat(f,f.b);assert.equal(f.o.fuseEndTick,246);
+  const g=plant({9:'a'});g.a.tick=245;bat(g);assert.equal(g.o.fuseEndTick,251);
 });
 test('sig_bomb:9:b',()=>{const f=plant({9:'b'});near(blast(f).push,.44*f.c.J);});
 test('sig_bomb:9:c',()=>{
   const f=plant({9:'c'});near(Math.abs(bank(f).vy),94*Math.sin(Math.PI/30));
   near(bank(f).vy,0);
 });
-test('sig_bomb:12:a',()=>assert.equal(plant({12:'a'}).o.fuseEndTick,255));
+test('sig_bomb:12:a',()=>assert.equal(plant({12:'a'}).o.fuseEndTick,246));
 test('sig_bomb:12:b',()=>near(blast(plant({12:'b'})).power,.7*1.08));
 test('sig_bomb:12:c',()=>{
   const f=plant({12:'c'});bat(f);near(bat(f,f.b).vx,-98);
@@ -351,9 +351,9 @@ test('sig_bomb:16:b',()=>{
   assert.equal(x.group.root,y.group.root);
   near(x.frozenPower+y.frozenPower,.7*f.c.D);
   assert.equal(y.fuseEndTick-x.fuseEndTick,9);
-  near(x.r,.35*17);near(x.blast,1.9*17);near(x.vy,-y.vy);
+  near(x.r,.35*17);near(x.blast,2.1*17);near(x.vy,-y.vy);
 });
-test('sig_bomb:18:a',()=>assert.equal(plant({18:'a'},'a').o.fuseEndTick,255));
+test('sig_bomb:18:a',()=>assert.equal(plant({18:'a'},'a').o.fuseEndTick,246));
 test('sig_bomb:18:b',()=>{
   near(blast(plant({18:'b'},'a')).power,.7*1.10);
   const f=plant({18:'b'},'a');f.b.sig.zone=null;
@@ -363,10 +363,10 @@ test('sig_bomb:18:c',()=>{
   const f=plant({18:'c'},'a');near(speed(f.o),172*1.10);near(bat(f).vx,-98);
 });
 test('sig_bomb:20:a',()=>{
-  const f=plant({},null,'a');assert.equal(f.o.fuseEndTick,251);near(blast(f).power,.7*1.12);
+  const f=plant({},null,'a');assert.equal(f.o.fuseEndTick,242);near(blast(f).power,.7*1.12);
 });
 test('sig_bomb:20:b',()=>{
-  const f=plant({},null,'b');near(f.o.blast,2.05*17);
+  const f=plant({},null,'b');near(f.o.blast,2.25*17);
   const h=blast(f);near(h.power,.7*1.22);near(h.push,.56*f.c.J);
 });
 test('sig_bomb:20:c',()=>{

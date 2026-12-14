@@ -30,5 +30,5 @@ for(const line of input){
   output.push([line,runtime,impl+'#'+methods[id],'tests/v39-'+kind+'.test.js',key,'PASS'].join(','));
 }
 assert.equal(ids.size,168);
-writeFileSync('docs/evidence-v3.9.0/Ability_Inventory_168.csv',output.join('\n')+'\n');
+writeFileSync('docs/evidence-v3.9.1/Ability_Inventory_168.csv',output.join('\n')+'\n');
 console.log('PASS',ids.size,'distinct effects, IDs and matching test outcomes');

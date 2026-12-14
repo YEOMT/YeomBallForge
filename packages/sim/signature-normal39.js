@@ -124,7 +124,7 @@ function taichi(c,phase,e,s){
   }
   if(phase==='wall'&&s.stored&&!s.stored.banked){
     const q=s.stored;q.banked=true;
-    if(p(6)==='c')q.until=Math.min(q.born+360,q.until+24);
+    if(p(6)==='c')q.until=Math.min(q.born+504,q.until+24);
     if(p(9)==='c'){
       const v={vx:b.vx+b.kx,vy:b.vy+b.ky};
       rotate(v,q.spin*4);
@@ -138,10 +138,10 @@ function taichi(c,phase,e,s){
   const {nx,ny}=e,zone=c.zone(e),extra=zone&&p(18);
   const tangent=(t.vy+t.ky-b.vy-b.ky)*nx-(t.vx+t.kx-b.vx-b.kx)*ny;
   const spin=sign(c,'return',tangent);
-  if(!s.stored&&(c.ult!=='c'||tick<s.ready)){
+  if(!s.stored){
     const q=Math.min(1,e.J_actual/e.J_ref*(p(9)==='b'?1.2:1));
-    const hold=252+(p(3)==='c'?36:0)+(p(15)==='c'?36:0)-(zone==='b'?30:0);
-    const bonus=extra==='c'?Math.min(48,360-hold):0;
+    const hold=360+(p(3)==='c'?36:0)+(p(15)==='c'?36:0)-(zone==='b'?30:0);
+    const bonus=extra==='c'?Math.min(48,504-hold):0;
     s.stored={q,born:tick,spin,until:tick+hold+bonus,bonus};
     resist(b,e,(p(3)==='a'?.08:0)+(extra==='a'?.08:0));
     if(p(9)==='a'&&e.incoming?.kind==='body')e.incoming.power*=.95;
@@ -150,7 +150,7 @@ function taichi(c,phase,e,s){
   }
   if(tick<s.ready)return;
   const ult=c.use();
-  const q=s.stored?Math.min(1,s.stored.q+(ult==='c'?.15:0)):.5;
+  const q=Math.min(1,s.stored.q*(ult==='c'?1.35:1));
   s.stored=null;next(s,tick,180-(p(6)==='b'?12:0));
   const budget=.60*D*q*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
     (q===1&&p(15)==='b'?.08:0)+(extra==='b'?.10:0)+(zone==='a'?.05:zone==='b'?.12:0)+
@@ -193,7 +193,7 @@ function launch(c,r){
   const angle=clamp(40+(p(6)==='c'?5:0)+(p(12)==='c'?5:0),25,55)*DEG;
   const gain=Math.min(.35,.2+(p(3)==='a'?.04:0)+(p(12)==='a'?.04:0)+
     (live&&r.zone==='a'?.08:0)+(live&&r.extra==='a'?.05:0)+(r.ult==='a'?.08:0));
-  const duration=Math.round(60*Math.min(1.10,.75+(p(6)==='a'?.1:0)+(p(15)==='a'?.1:0)+
+  const duration=Math.round(60*Math.min(1.47,1.15+(p(6)==='a'?.1:0)+(p(15)==='a'?.1:0)+
     (r.ult==='a'?.12:0)-(live&&r.zone==='a'?.1:0)));
   const nx=r.tx*Math.cos(angle)-r.nx*Math.sin(angle);
   const ny=r.ty*Math.cos(angle)-r.ny*Math.sin(angle);
@@ -225,7 +225,7 @@ function rail(c,phase,e,s){
         // At the end of a wall the tangent must face back into the arena.
         r.tx*=-1;r.ty*=-1;launch(c,r);
       }
-    }else if(r.ult==='c'&&!r.banked)r.banked=true;
+    }else if((r.banks??0)<(r.ult==='c'?2:1))r.banks=(r.banks??0)+1;
     else miss();
     return;
   }
@@ -267,7 +267,7 @@ function plant(c,e,s){
   const retake=.70*D*((p(15)==='c'?.08:0)+(ult==='c'?.15:0));
   const bonus=extra==='b'?.70*D*.10:0;
   const root=c.root(base+retake+bonus,e);
-  const fuse=Math.max(.65,1-(p(3)==='a'?.08:0)-(p(12)==='a'?.08:0)-(extra==='a'?.08:0));
+  const fuse=Math.max(.65,0.85-(p(3)==='a'?.08:0)-(p(12)==='a'?.08:0)-(extra==='a'?.08:0));
   const duration=Math.round(60*Math.max(.55,fuse-(ult==='a'?.15:0)));
   const group={root,base,bonus,retake,zone,extra,ult,amount};
   // Split off along the actual outgoing momentum, sampled once at contact.
@@ -289,7 +289,7 @@ function plant(c,e,s){
       originalCreatorId:b.id,currentOwnerId:b.id,frozenElement:b.element,
       frozenPower:base/amount,group,touch:new Set(),retakes:0,
       fuseEndTick:tick+duration+i*9,
-      blast:R*Math.min(2.8,2.2+(p(6)==='b'?.15:0)-(twins?.30:0)-(ult==='b'?.15:0))};
+      blast:R*Math.min(2.8,2.4+(p(6)==='b'?.15:0)-(twins?.30:0)-(ult==='b'?.15:0))};
     s.bombs39.push(bomb);
     c.note('bomb-spawn',bombCue(bomb));
   }
