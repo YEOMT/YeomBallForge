@@ -59,6 +59,15 @@ async function until(fn,label,ms=10000){
 }
 async function shot(p,name){
   await p.evaluate(()=>document.fonts.ready);
+  // WebKit can expose the portrait canvas for a frame after viewport rotation.
+  // Wait for the responsive canvas pass before measuring and capturing it.
+  if(name==='landscape-cup'||name==='tablet'){
+    await p.waitForFunction(()=>{
+      const canvas=document.querySelector('.cup-board canvas');
+      const r=canvas?.getBoundingClientRect();
+      return r?.height>0 && r.bottom<=innerHeight+1;
+    },undefined,{timeout:5000});
+  }
   const dim=await p.evaluate(()=>{
     const modal=document.querySelector('.dc-invite[open]'),rect=modal?.getBoundingClientRect();
     const bounded=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1};
@@ -286,11 +295,16 @@ async function run(){
   await b.setViewportSize({width:1024,height:768});await shot(b,'tablet');
   await act(h,'resumeGame').click();await until(()=>!room.paused,'resume');
   await until(()=>room.duelReports.has(second),'selected KO',55000);
-  await until(()=>h.cupFrame?.arenas.some(a=>a.id===second&&a.done),'teacher final frame');
-  await sleep(900);
+  // The teacher sees delayed playback. Check the server hold on its own
+  // presentation clock rather than sleeping after the browser receives KO.
   assert.equal(room.teacher.focus,second);
+  const endedAt=room.cup.ended.get(second);
+  assert.ok(Number.isFinite(endedAt));
+  await until(()=>h.cupFrame?.arenas.some(a=>a.id===second&&a.done),'teacher final frame');
   await shot(h,'hold');
   await until(()=>room.teacher.focus===null,'release');
+  report.holdElapsedMs=room.cup.clock-endedAt;
+  assert.ok(report.holdElapsedMs>=4500,'KO presentation ended early');
   assert.equal(room.cup.mode,'bracket');
   await stage('round-results',205000);
   assert.ok(room.competition.bracket.filter(m=>m.round===1).every(m=>m.done&&m.ids.includes(m.winnerId)));

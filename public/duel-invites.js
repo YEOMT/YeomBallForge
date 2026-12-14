@@ -1,5 +1,5 @@
 import {portrait,ballOf,htmlEsc as esc} from './ball-ui.js';
-import {publicLevel} from './packages/content/economy.js';
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {who} from './classroom-live.js';
 
 export const invited=m=>m.incomingChallenge??m.outgoingChallenge;
@@ -60,7 +60,7 @@ export class InvitePanel {
       this.modal.innerHTML=`<div class="dc-head"><strong>대결 신청</strong><time data-dc-time></time></div>
         <div class="dc-hero">${portrait(b,'dc-portrait')}</div>
         <h2 id="dc-who" tabindex="-1" autofocus>${name}님이<br>대결을 신청했습니다</h2>
-        <p id="dc-ball">Lv.${publicLevel(b.level)} · ${esc(b.ballName||ballOf(b).name)}</p>
+        <p id="dc-ball">Lv.${effectiveDisplayLevel(b)} · ${esc(b.ballName||ballOf(b).name)}</p>
         <div class="dc-actions"><button type="button" data-action="declineInvite" data-value="${esc(id)}">거절</button>
         <button type="button" data-action="acceptInvite" data-value="${esc(id)}">수락</button></div>`;
       this.modal.showModal();

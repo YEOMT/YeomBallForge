@@ -40,7 +40,19 @@ const supporting={
   gravity:['중심 인력','반발','작은 별','중량 고리','반발 링','두 번째 위성','후방 우물','근접 반발','타원 궤도','추가 인력','척력 확장','공전축 이동'],
   hourglass:['피격 기록','발자취','귀환점','기록 구슬','추적 시침','모래 고리','방향 기록','잔상 조정','모래 폭발','기록 복제','궤적 역재생','귀환점 재사용']
 };
+// Battle aliases also resolve on older, read-only replays.
+const expansion={
+  sig_brawler:["난투 연타",["속권","강권","보법"],["백렬난무","최후의 너클","파고드는 난타"]],
+  sig_taichi:["태극 되치기",["유수","반격","회류"],["무극수","천지반격","음양교대"]],
+  sig_rail:["레일 충각",["질주","충각","선회"],["종단질주","파쇄충각","반사연선"]],
+  sig_bomb:["도화 폭발",["도화","폭압","도탄"],["초단도화","압축폭발","도화왕복"]],
+  sig_one_punch:["거대 주먹",["강권","벽쇄","축권"],["필살정권","파성일격","완성된 정권"]],
+  sig_balloon:["탄성 반발",["팽창","탄성","수축"],["왕풍선 충돌","슈퍼바운드","압축반격"]],
+  sig_warlord:["잡아 메치기",["강완","회전","벽쇄"],["패왕메치기","천하회전","파성낙하"]]
+};
 const contacts={
+  sig_brawler:'jab',sig_taichi:'parry',sig_rail:'skid',sig_bomb:'blast',
+  sig_one_punch:'haymaker',sig_balloon:'rubber',sig_warlord:'swing',
   gomu_pirate:'stretch',muhahan:'refraction',
   mace:'rubble',seed:'organic',cue_master:'ricochet',scrap_mech:'part',crimson:'flame',
   frost:'ice',bolt:'electric',blade:'slash',portal:'teleport',summoner:'summon-hit',
@@ -53,13 +65,24 @@ export function signatureStyle(id){
   if(typeof id!=='string'||!id)return;
   if(cache.has(id))return cache.get(id);
   const fields=id.split(':'),[prefix,job,stage,side]=fields;
-  if(prefix!=='v3'||fields.length!==4||!Object.hasOwn(moves,job))return;
+  const added=Object.hasOwn(expansion,job)&&expansion[job];
+  if(prefix!=='v3'||fields.length!==4||!added&&!Object.hasOwn(moves,job))return;
+  if(added&&stage==='base'&&side==='a'){
+    const style={job,level:2,lane:0,side,contactLabel:added[0],sound:contacts[job]};
+    cache.set(id,style);return style;
+  }
   if(stage==='base'&&side==='a'&&(job==='gomu_pirate'||job==='muhahan')){
     const style={job,level:2,lane:0,side,contactLabel:job==='gomu_pirate'?'탄성 주먹':'간격 조율',sound:contacts[job]};
     cache.set(id,style);return style;
   }
   const domain=stage==='domain',level=domain?16:Number(stage),lane='abc'.indexOf(side);
   if(!domain&&(![3,6,9,12,15,18,20].includes(level)||stage!==String(level))||side.length!==1||lane<0||lane>(domain?1:2))return;
+  if(added){
+    const contactLabel=domain?undefined:level===20?added[2][lane]:added[1][lane]+' Lv.'+level;
+    const move=offsets[level]!=null?contactLabel:undefined;
+    const style={job,level,lane,side,domain,move,contactLabel,sound:contacts[job]};
+    cache.set(id,style);return style;
+  }
   const move=moves[job][offsets[level]+lane];
   const contactLabel=move||supporting[job][subOffsets[level]+lane];
   const style={job,level,lane,side,domain,move,contactLabel,sound:contacts[job]};
@@ -75,7 +98,7 @@ export function signatureSignal(e,revision=0){
   if(e.type==='hit'){
     if(!(e.damage>0))return;
     const end=revision<5&&!!e.decisive,first=(e.strike??1)===1;
-    return {style,phase:'impact',end,first,weight:end?3:first?style.level>=9?2:1:0};
+    return {style,phase:'impact',end,first,weight:e.kind==='brawler-fist'&&e.final?2:end?3:first?style.level>=9?2:1:0};
   }
   if(e.type==='block'&&e.blocked>0||e.type==='heal'&&e.healing>0)
     return {style,phase:'resolve',weight:1};

@@ -1,10 +1,10 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.8.0",
-  "baseCommit": "0571de699229f9c5584862043036c255a8657c65",
+  "version": "3.9.0",
+  "baseCommit": "7180f3eb86ca937d7659407fda0ef11314d9f2d1",
   "rulesetId": "signature-v3",
-  "abilityRevision": 8,
-  "economyVersion": "signature-economy-v3.7.0",
+  "abilityRevision": 9,
+  "economyVersion": "signature-economy-v3.9.0",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -121,6 +121,18 @@
       "normal": 3,
       "protectedTotal": 8,
       "chancePct": 5
+    },
+    {
+      "to": 21,
+      "normal": 3,
+      "protectedTotal": 8,
+      "chancePct": 3
+    },
+    {
+      "to": 22,
+      "normal": 3,
+      "protectedTotal": 8,
+      "chancePct": 2
     }
   ],
   "failure": {
@@ -141,7 +153,10 @@
       "gravity",
       "hourglass",
       "gomu_pirate",
-      "muhahan"
+      "muhahan",
+      "sig_one_punch",
+      "sig_balloon",
+      "sig_warlord"
     ],
     "allowRepeatPaidSuccess": true
   },
@@ -360,6 +375,69 @@
       "face": "edge",
       "motif": "얇은 경계선",
       "example": "이중 수렴"
+    },
+    {
+      "id": "sig_brawler",
+      "name": "난투볼",
+      "color": "#FF9763",
+      "outline": "#632617",
+      "face": "rush",
+      "motif": "짧은 잽",
+      "example": "백렬난무"
+    },
+    {
+      "id": "sig_taichi",
+      "name": "태극볼",
+      "color": "#8DE9FF",
+      "outline": "#173F68",
+      "face": "round",
+      "motif": "회전 방어",
+      "example": "무극수"
+    },
+    {
+      "id": "sig_rail",
+      "name": "레일볼",
+      "color": "#63F9DC",
+      "outline": "#173F4B",
+      "face": "rush",
+      "motif": "벽 질주",
+      "example": "종단질주"
+    },
+    {
+      "id": "sig_bomb",
+      "name": "폭탄볼",
+      "color": "#FFB151",
+      "outline": "#632E1C",
+      "face": "heavy",
+      "motif": "파편",
+      "example": "초단도화"
+    },
+    {
+      "id": "sig_one_punch",
+      "name": "일격볼",
+      "color": "#FFDD72",
+      "outline": "#691E46",
+      "face": "heavy",
+      "motif": "정권",
+      "example": "필살정권"
+    },
+    {
+      "id": "sig_balloon",
+      "name": "풍선볼",
+      "color": "#FF9FD0",
+      "outline": "#632341",
+      "face": "round",
+      "motif": "탄성",
+      "example": "왕풍선 충돌"
+    },
+    {
+      "id": "sig_warlord",
+      "name": "투신볼",
+      "color": "#D7B5FF",
+      "outline": "#461E54",
+      "face": "heavy",
+      "motif": "잡기",
+      "example": "패왕메치기"
     }
   ],
   "refund": {

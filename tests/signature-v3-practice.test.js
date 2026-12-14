@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createPracticeLesson,practiceQuestion,practiceAnswer,tickPracticeLesson,
   practiceForgeView,practiceForge,practiceReceipt,acknowledgePracticeForge} from '../packages/content/practice-loop.js';
 import {SIGNATURE_RULESET,SIGNATURE_META} from '../packages/content/signature-v3.js';
+import {signaturePreset} from '../packages/content/signature-build.js';
 import {forgeQuote,buildReady} from '../packages/content/forge.js';
 import {createBall,selectBall,resetInventoryBall} from '../packages/content/inventory.js';
 
@@ -44,11 +45,11 @@ test('Local v3 lesson carries pending choices and duplicate-safe receipts across
   assert.equal(inv.slots[0].classId,'seed');
 });
 
-test('Practice offers the same five candidates only after confirmation of a paid Lv.5 success',()=>{
-  const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan'];
+test('Practice offers the same eight candidates only after confirmation of a paid Lv.5 success',()=>{
+  const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord'];
   for(const [index,classId] of jobs.entries()){
     const l=lesson(),inv=l.inventory;
-    const draws=[0,0,0,0,.029999,index/5];
+    const draws=[0,0,0,0,.029999,index/8];
     const draw=()=>{assert.ok(draws.length);return draws.shift();};
     grow(l,10,draw);
     practiceForge(l,0,'chooseClass',{classId:'seed'},420);
@@ -69,7 +70,9 @@ test('Practice offers the same five candidates only after confirmation of a paid
     assert.throws(()=>practiceForge(l,0,'hidden',answer,r.readyAt+2));
     assert.equal(inv.slots[0].classId,classId);
     assert.equal(practiceForgeView(l).pendingForge.resolvedOffer,undefined);
-    assert.deepEqual(inv.slots[0].augmentPicks,{3:'a'});
+    assert.equal(inv.slots[0].level,1);
+    assert.equal(inv.slots[0].investedTickets,0);
+    assert.deepEqual(inv.slots[0].augmentPicks,{});
     assert.equal(draws.length,0);
     assert.equal(inv.tickets,7);
     assert.equal(buildReady(inv.slots[0]),true);
@@ -84,7 +87,7 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   practiceForge(l,0,'chooseAugment',{pick:'a'},840);
   grow(l,850);
   grow(l,1260);
-  const draws=[.1,.029999,.6];
+  const draws=[.1,.029999,3/8];
   const r=grow(l,1670,()=>draws.shift());
   const offer=inv.slots[0].hiddenOffer;
   assert.equal(offer.classId,'gomu_pirate');
@@ -104,4 +107,25 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   assert.equal(inv.changePasses,0);
   assert.equal(inv.tickets,9,'manual reset refunds half of the five paid tickets, rounded down');
   assert.equal(inv.slots[0].investedTickets,0);
+});
+
+test('Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.22',()=>{
+  const l=lesson(),inv=l.inventory;
+  Object.assign(inv.slots[0],signaturePreset('mace',19));
+  Object.assign(createBall(inv,1),signaturePreset('sig_brawler',19,'abc','a',1));
+  const draws=[.029999,.03,.019999,.03];
+  for (const [time,target] of [[10,21],[430,22]]) {
+    const r=grow(l,time,()=>draws.shift());
+    assert.equal(r.displayLevel,target);
+    assert.equal(r.ticketCost,3);
+    assert.equal(inv.slots[0].pendingChoice,null);
+  }
+  assert.equal(draws.length,0);
+  assert.throws(()=>grow(l,900,()=>0));
+  assert.equal(inv.tickets,6);
+  tickPracticeLesson(l,60001);
+  assert.equal(l.initialLevel,22);
+  assert.equal(l.initialRating,1168);
+  assert.equal(l.initialSnapshot.prestige,2);
+  assert.equal(l.initialSnapshot.classId,'mace');
 });

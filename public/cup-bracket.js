@@ -1,6 +1,6 @@
 import {button,esc,roundName,who} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
-import {publicLevel} from './packages/content/economy.js';
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 
 const phases={'round-intro':'대진 발표','round-live':'경기 진행 중','last-ko-hold':'마지막 경기 종료','round-results':'라운드 결과'};
 const number=m=>String(m.pair+1).padStart(2,'0');
@@ -18,8 +18,8 @@ function entrant(room,viewer,m,index,prev){
   const name=who(room,id),win=id===m.winnerId;
   return `<div class="cup-row ${win?'is-winner':''} ${id===viewer?'is-mine':''}">
     <i aria-label="${player.seed}번 시드">${player.seed??''}</i>${portrait(player,'cup-face')}
-    <div><b title="${esc(name)} · Lv.${publicLevel(player.level)} ${esc(player.ballName||ballOf(player).name)}">${id===viewer?'나 · ':''}${esc(name)}</b>
-    <small>Lv.${publicLevel(player.level)} ${esc(player.ballName||ballOf(player).name)}</small></div>
+    <div><b title="${esc(name)} · Lv.${effectiveDisplayLevel(player)} ${esc(player.ballName||ballOf(player).name)}">${id===viewer?'나 · ':''}${esc(name)}</b>
+    <small>Lv.${effectiveDisplayLevel(player)} ${esc(player.ballName||ballOf(player).name)}</small></div>
     ${win?'<strong>'+(m.bye?'진출':m.roundSize===2?'우승':'승')+'</strong>':m.done?'<small>패</small>':''}
   </div>`;
 }
@@ -57,7 +57,7 @@ function channelCards(s,frame){
     return `<button type="button" data-action="cupWatch" data-value="${esc(m.id)}" aria-pressed="${selected}"
       aria-label="${title(m)} 중계 · ${esc(m.ids.map(id=>who(s.room,id)).join(' 대 '))}" ${s.busy||s.room.paused||locked?'disabled':''}>
       <span class="cup-num">${number(m)}<small>${selected?'중계 중':'중계'}</small></span>
-      <span class="cup-duo">${pair.map(p=>`<span>${portrait(p,'cup-face')}<b>${esc(who(s.room,p.id))}</b><small>Lv.${publicLevel(p.level)} ${esc(p.ballName||ballOf(p).name)}</small></span>`).join('')}</span>
+      <span class="cup-duo">${pair.map(p=>`<span>${portrait(p,'cup-face')}<b>${esc(who(s.room,p.id))}</b><small>Lv.${effectiveDisplayLevel(p)} ${esc(p.ballName||ballOf(p).name)}</small></span>`).join('')}</span>
     </button>`;
   }).join('');
 }

@@ -1,0 +1,151 @@
+// Recorded actions only. All ages come from the arena's presentation clock.
+// The artwork can be swapped or unavailable without changing reach or timing.
+import {partImage,resolveBallVisual} from './visual-assets.js';
+
+const TAU=Math.PI*2;
+const quiet=o=>o.reduced||o.low;
+function stroke(c,ink,w){
+  c.strokeStyle=ink;c.lineWidth=w;c.stroke();
+}
+function line(c,x,y,x2,y2,ink,w){
+  c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);stroke(c,ink,w);
+}
+function arc(c,r,start,end,ink,w){
+  c.beginPath();c.arc(0,0,r,start,end);stroke(c,ink,w);
+}
+function facing(e,b){
+  return Number.isFinite(e.nx+e.ny)?Math.atan2(e.ny,e.nx):Math.atan2(e.y-b.y,e.x-b.x);
+}
+
+// World origin = supplied contact. Rotation and reflection are around the
+// measured wrist. Both grabbing poses share the open hand's scale and pivot.
+export function attachedPart(c,b,key,{point='contactPoint',mirror=false,scale=1,squash=1}={}){
+  const a=resolveBallVisual(b).anchors?.[key],image=partImage(b,key);
+  if(!image||!a)return false;
+  const size=2*b.r*a.scale*scale,[px,py]=a.pivot,[cx,cy]=a[point];
+  c.save();
+  c.scale(squash,mirror?-1:1);
+  c.translate((px-cx)*size,(py-cy)*size);
+  c.drawImage(image,-px*size,-py*size,size,size);
+  c.restore();
+  return true;
+}
+
+export function drawCharge(c,o,creator,owner,tick,opts){
+  if(o.kind!=='sig-bomb'||creator?.id!==o.creatorId||owner?.id!==o.ownerId||
+    creator.classId!=='sig_bomb'||tick<o.born||tick>=o.expires||!(o.r>0))return;
+  const image=partImage(creator,'charge'),a=resolveBallVisual(creator).anchors?.charge;
+  const hue=resolveBallVisual(owner).accent||owner.color||'#ffa850';
+  const remaining=Math.max(0,Math.min(1,(o.expires-tick)/(o.expires-o.born)));
+  c.save();c.translate(o.x,o.y);
+  // Same-class mirrors still expose the change of possession by a split rim.
+  if(creator!==owner)c.setLineDash([3.5,1.5]);
+  arc(c,o.r+1,0,TAU,'#101421',2.9);
+  arc(c,o.r+1,0,TAU,hue,1.65);c.setLineDash([]);
+  if(image&&a){
+    const side=o.r*2/a.bodyDiameterNormalized;
+    const [fx,fy]=a.fuseTip;
+    c.save();
+    if(!quiet(opts))c.rotate(Math.sin((tick-o.born)*.16)*.19);
+    c.drawImage(image,-side*.5,-side*.5,side,side);
+    c.translate((fx-.5)*side,(fy-.5)*side);
+    c.fillStyle=remaining<.22?'#ff7346':'#fff1a6';
+    const size=quiet(opts)?2:2+(1-remaining)*(1+Math.cos(tick*.95));
+    c.fillRect(-size/2,-size/2,size,size);
+    c.restore();
+  }else{
+    c.beginPath();c.arc(0,0,o.r,0,TAU);c.fillStyle='#161725';c.fill();
+  }
+  arc(c,o.r+3,-TAU/4,-TAU/4+TAU*remaining,remaining<.22?'#ff6f3b':'#ffe9a1',1.15);
+  c.restore();
+}
+
+// Persistent parts use snapshot positions, including mid-grab joins and
+// corner changes. No event-based hold is allowed to outlive its controller.
+export function drawContactState(c,b,t,tick,opts,fx){
+  const s=b.signature;
+  if(!s||b.abilityRevision<9||!b.alive||!t?.alive)return;
+  const still=quiet(opts),r=b.r,angle=Math.atan2(t.y-b.y,t.x-b.x);
+  c.save();c.translate(b.x,b.y);
+  if(b.classId==='sig_warlord'){
+    // A note can arrive between two snapshots. A release or cancellation in
+    // that interval immediately suppresses the previous frame's grip.
+    const start=fx.findLast(e=>e.kind?.startsWith('grab-')&&e.sourceId===b.id);
+    const holding=start?start.kind==='grab-start'&&tick<start.tick+start.duration:tick<s.grabUntil;
+    if(!holding){c.restore();return;}
+    c.rotate(angle);c.translate(r*.76,-r*.58);
+    const open=start&&tick<start.tick+2;
+    attachedPart(c,b,open?'grip_open':'grip_closed',{point:'pivot'});
+  }else if(b.classId==='sig_one_punch'&&tick>=(s.readyAt??1)&&
+      !fx.some(e=>e.kind==='punch-contact'&&e.sourceId===b.id&&tick<e.readyAt)){
+    // A cocked fist is tucked against the side, well short of an attack.
+    c.rotate(Math.atan2(b.vy,b.vx));c.translate(r*.55,-r*.8);
+    attachedPart(c,b,'fist',{point:'pivot',scale:.34});
+  }else if(b.classId==='sig_rail'){
+    const note=fx.findLast(e=>e.sourceId===b.id&&(e.kind==='rail-launch'||e.kind==='rail-slide'));
+    const normal=note?.kind==='rail-launch'?null:s.railNormal??(note?.kind==='rail-slide'&&tick<note.tick+note.durationTicks?[note.nx,note.ny]:null);
+    if(normal){
+      c.rotate(Math.atan2(normal[1],normal[0]));c.translate(r,0);
+      attachedPart(c,b,'shoe');
+    }
+  }else if(b.classId==='sig_taichi'&&s.storedQi!=null&&tick<s.storedUntil){
+    c.rotate(still?-.4:s.spin*tick*.05);
+    for(let i=0;i<2;i++){
+      arc(c,r+2.5,-.2,.2+s.storedQi*1.9,i?'#f9e0ab':'#61eaff',2.25);c.rotate(Math.PI);
+    }
+  }
+  c.restore();
+}
+
+// No translation or change of radius. Only the current, already-confirmed
+// contact can compress the elastic body. Wall pressure uses its own axis.
+export function elasticPose(pose,b,hit,now,opts){
+  if(b.classId!=='sig_balloon'||b.abilityRevision<9||!hit||!pose.power||
+    !hit.elastic||opts.reduced||opts.effects===false)return pose;
+  const t=Math.min(1,(now-hit.at)/hit.duration);
+  const spring=t<.48?Math.cos(t/.48*Math.PI/2):-.29*Math.sin((t-.48)/.52*Math.PI);
+  const amount=(hit.wall?.14:.22)*spring;
+  return {...pose,sx:1-amount,sy:1+amount*.82};
+}
+
+export function drawContactSkill(c,e,b,age,tick,opts){
+  if(!b?.signature||b.abilityRevision<9||!Number.isFinite(e.x+e.y)||age<0||age>=285)return;
+  const paid=e.type==='hit'&&e.damage>0,note=e.type==='skill';
+  if(!paid&&!note)return;
+  const still=quiet(opts),angle=facing(e,b),r=b.r;
+  c.save();c.translate(e.x,e.y);c.rotate(angle);
+  const t=age/285,progress=still?0:t;
+  c.globalAlpha*=Math.min(1,(1-t)*2);
+  if(note&&e.kind==='punch-contact'&&b.classId==='sig_one_punch'){
+    // The same contact can carry a paid receipt and a physical contact.
+    // Only this single server note can place the oversized glove.
+    c.translate(-r*progress*1.25,0);
+    const scale=still?.72:1-.6*progress**1.4;
+    c.globalAlpha*=.92;
+    attachedPart(c,b,'fist',{scale,squash:still?1:.74+.26*Math.min(1,progress*4)});
+  }else if(note&&e.kind==='brawler-start'&&age<45){
+    c.translate(-r*.24,r*.53);
+    attachedPart(c,b,'fist',{scale:.85});
+  }else if(paid&&e.kind==='brawler-fist'&&b.classId==='sig_brawler'&&age<(e.final?158:85)){
+    const u=age/(e.final?158:85);
+    c.translate(-r*(still?0:u*.73),0);
+    c.globalAlpha*=1-u*u;
+    attachedPart(c,b,'fist',{mirror:e.comboIndex%2===0,scale:e.final?1.33:1,squash:still?1:.77+u*.23});
+  }else if(note&&e.kind==='taichi-store'&&tick<e.expiresAtTick){
+    c.rotate(e.spin*.7*progress);c.translate(-progress*4,0);
+    attachedPart(c,b,'guard',{mirror:e.spin<0});
+  }else if(paid&&e.kind==='taichi-counter'){
+    c.rotate(-.7*progress);
+    c.translate(2,0);attachedPart(c,b,'guard',{scale:1.1});
+    if(!still)arc(c,3+progress*12,-1.4,1.4,'#90fff3',1.5*(1-t));
+  }else if(note&&e.kind==='rail-launch'&&age<160){
+    for(const side of [-1,1])line(c,-r*.3,side*4,-r*(1+progress*1.9),side*4,'#7dffe5',1.45);
+  }else if(note&&e.kind==='bomb-explode'&&age<170&&e.r>0){
+    // Fuse exhaustion is visible even on a miss. No contact spark or number.
+    c.setLineDash([5,5]);arc(c,e.r*(still?1:.48+age/330),0,TAU,'#ffab55',1.4);
+  }else if(note&&e.kind==='grab-release'&&age<170){
+    c.translate(-r*(1+progress),-r*.42);
+    attachedPart(c,b,'grip_open',{point:'palmPoint',scale:1-.48*progress});
+  }
+  c.restore();
+}

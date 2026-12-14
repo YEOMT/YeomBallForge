@@ -1,0 +1,126 @@
+import {COMBAT} from '../content/classes.js';
+import {inside} from './signature-primitives.js';
+import {updateZones} from './signature-domains.js';
+import {ULTIMATE_RULES} from './signature-finishers.js';
+import {normal39, normalObjects39} from './signature-normal39.js';
+import {hidden39, holdHidden39} from './signature-hidden39.js';
+
+export const BODY_RESTITUTION=.985;
+const normals=new Set(['sig_brawler','sig_taichi','sig_rail','sig_bomb']);
+const hidden=new Set(['sig_one_punch','sig_balloon','sig_warlord']);
+
+// A single owner context lives as long as the match. Never serialized. New
+// recipes operate in body-damage units, not legacy scaled flat damage.
+function context(a,b,m,run){
+  const s=b.sig,t=s.enemy,D=b.atk*b.cl.bodyPower;
+  const J=(1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/t.cl.mass);
+  const base='v3:'+b.classId+':base:a';
+  const p=level=>s.public.augmentPicks[level];
+  const zone=(point=b)=>inside(s.zone,point)?s.domain?.direction:undefined;
+  function note(kind,extra={}){
+    m.emit(a,'skill',kind,b,t,extra.x??b.x,extra.y??b.y,{
+      abilityId:s.spentAt===a.tick?s.ultimate.id:base,procDepth:1,...extra});
+  }
+  function use(){
+    if(!s.charged)return;
+    s.charged=false;s.spentAt=s.releasedAt=a.tick;
+    m.emit(a,'signature','transcend',b,t,b.x,b.y,{
+      abilityId:s.ultimate.id,phase:'link',motionPhase:'release',procDepth:1});
+    return s.ultimate.direction;
+  }
+  function root(budget,e){
+    if(!Number.isFinite(budget)||budget<0)throw RangeError('잘못된 공격 예산');
+    const r={id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
+      limit:budget+(e?.body?D:0),used:0,strikes:0,abilityId:s.spentAt===a.tick?s.ultimate.id:base};
+    if(e?.body)Object.assign(e.body,{signatureRoot:r,signatureLimit:r.limit,attackId:r.id});
+    return r;
+  }
+  function hit(r,kind,damage,options={}){
+    const {source=b,target=t,...opts}=options;
+    if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
+    m.hit(a,source,target,kind,damage/source.atk,source,{
+      ...opts,push:Math.min(1.4*J,opts.push??0),reactive:true,attackId:r.id,
+      abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
+    });
+  }
+  function kick(target,nx,ny,impulse){
+    return m.addKick(target,nx,ny,Math.max(-1.4*J,Math.min(1.4*J,impulse))/target.cl.mass);
+  }
+  function room(field=false,n=1){
+    const limit=field?COMBAT.fieldsPerOwner:COMBAT.projectilesPerOwner;
+    const mine=o=>o.owner===b&&!!o.field===field;
+    return a.objects.filter(mine).length+a.sig.objects.filter(mine).length+
+      expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+n<=limit;
+  }
+  return {a,b,t,s,m,p,D,J,zone,note,use,root,hit,kick,room,run,
+    get tick(){return a.tick;},get ult(){return s.charged?s.ultimate.direction:undefined;}};
+}
+
+export function configureExpansion(a,m){
+  for(const b of a.balls){
+    const run=normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:null;
+    if(!run||!b.sig.enemy)continue;
+    a.expansion??={serial:0,touching:false};
+    b.sig.adapter=context(a,b,m,run);
+    dispatch(b,'init');
+  }
+}
+export function expansionObjects(b){
+  return normals.has(b.classId)?normalObjects39(b):[];
+}
+export function dispatch(b,phase,e){
+  const c=b?.sig?.adapter;
+  if(c)c.run(c,phase,e);
+}
+export function held(a,b){return a.expansion&&holdHidden39(a,b);}
+export function prepareExpansion(a,m){
+  // Prepare zones before contacts, including the exact first and last ticks.
+  updateZones(a,m);
+  const [b,t]=a.balls;
+  if(Math.hypot(b.x-t.x,b.y-t.y)>b.r+t.r+.01)a.expansion.touching=false;
+  const {first,windup,interval}=ULTIMATE_RULES;
+  for(const owner of a.balls){
+    const s=owner.sig;
+    if(!s.adapter)continue;
+    if(s.ultimate&&a.tick>=first){
+      const age=(a.tick-first)%interval;
+      if(age===0){
+        s.charged=false;s.ultimateAt=a.tick;s.castUntil=a.tick+windup;
+        m.emit(a,'signature-warning','transcend',owner,s.enemy,owner.x,owner.y,
+          {abilityId:s.ultimate.id,from:s.castUntil,duration:windup,procDepth:1});
+      }else if(age===windup)s.charged=true;
+    }
+    dispatch(owner,'before');
+  }
+}
+
+export function expansionContact(a,b,t,nx,ny,impulse,start){
+  if(a.expansion.touching)return;
+  a.expansion.touching=true;
+  const id=a.id+':contact:'+(++a.expansion.serial);
+  const x=b.x+nx*b.r,y=b.y+ny*b.r;
+  const hits=a.pending.slice(start);
+  const body=owner=>hits.find(h=>h.source===owner&&!h.reactive&&!h.projectile&&!h.field);
+  const left=body(b),right=body(t);
+  function episode(owner,sign,own,incoming){
+    const c=owner.sig.adapter;
+    if(!c)return;
+    const rootAttackId=id+':'+owner.tie;
+    if(own)Object.assign(own,{contactEpisodeId:id,attackId:rootAttackId,J_actual:impulse});
+    const e={x,y,nx:nx*sign,ny:ny*sign,J_actual:impulse,J_ref:c.J,
+      tangent:sign*((owner.vy+owner.ky)*nx-(owner.vx+owner.kx)*ny),
+      body:own,incoming,contactEpisodeId:id,rootAttackId};
+    dispatch(owner,'contact',e);
+    if(own&&own.kind!=='body'&&own.signatureRoot){
+      own.abilityId=own.signatureRoot.abilityId;own.normalized=true;
+    }
+  }
+  episode(b,1,left,right);episode(t,-1,right,left);
+}
+
+export function closeExpansion(a){
+  for(const b of a.balls)if(b.sig.adapter){
+    dispatch(b,'end');
+    b.sig.charged=false;b.sig.queue.length=0;
+  }
+}

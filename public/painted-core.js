@@ -5,7 +5,8 @@ import {coreImage,resolveBallVisual} from './visual-assets.js';
 export function paintCore(ctx,ball,x,y,r){
   const image=coreImage(ball);
   if(!image||!(r>0))return false;
-  const radius=r*.95*1024/896;
+  const art=resolveBallVisual(ball);
+  const radius=r*.95/(art.bodyDiameter??(896/1024));
   ctx.save();
   try{
     ctx.translate(x,y);
@@ -18,7 +19,7 @@ export function paintCore(ctx,ball,x,y,r){
     ctx.beginPath();ctx.arc(0,0,r*.978,-2.98,-1.38);
     ctx.strokeStyle='#f3fbffcb';ctx.stroke();
     ctx.beginPath();ctx.arc(0,0,r*.972,.17,1.44);
-    ctx.strokeStyle=resolveBallVisual(ball).accent;ctx.stroke();
+    ctx.strokeStyle=art.accent;ctx.stroke();
     return true;
   }catch{
     return false;

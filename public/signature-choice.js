@@ -6,12 +6,23 @@ import {AUGMENT_LEVELS} from './packages/content/signature-v3.js';
 // requirements such as range, prior hits or stored charges.
 const triggers={hit:'적중 시',hurt:'피격 시',wall:'벽에 닿을 때','enemy-wall':'상대가 벽에 닿을 때',
   skill:'기본기 연계',slam:'벽 충돌 연계',domain:'영역 전개 중','domain-end':'영역 종료 직전'};
+function playerText(text){
+  return text.replaceAll('cooldown','재사용 대기시간').replaceAll('root당','발동당')
+    .replaceAll('같은 root의','같은 공격의').replaceAll('매 tick','매 순간')
+    .replaceAll('min(현재 남은 시간, 0.18초)이며 시간을 늘리지 않는다. ','')
+    .replaceAll('총예산','총 추가 피해').replaceAll('예산','추가 피해')
+    .replaceAll('범위를 넓혀 화면을 덮는 초월이 아니다.','')
+    .replaceAll('기본 쿨타임을 우회하는 새 즉시 시전은 없다.','').trim();
+}
 export function choiceInfo(row,level,direction){
   const i='abc'.indexOf(direction);
   if(level===16){
     const [name,description]=row.a[i];
-    return {name,description,trigger:'영역 전개'};
+    return {name,description:row.ult?playerText(description):description,trigger:'영역 전개'};
   }
+  if(row.ult)return {name:level===20?row.ult[i]:row.u[i][0],
+    description:playerText(row.u[i][1+AUGMENT_LEVELS.indexOf(level)]),
+    trigger:level===20?'준비 후 다음 기술':level===18?'각성 영역 안에서':'기본기 강화'};
   const line=row.u[i],move=signatureStyle('v3:'+row.id+':'+level+':'+direction)?.move;
   const key=augmentTrigger(row.id,level,direction),cd=signatureCooldown(row.id,level,direction);
   const trigger=level===20?'초월 발동':triggers[key]||

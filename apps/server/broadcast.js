@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from '../../packages/content/economy.js';
 import {CLASSES} from '../../packages/content/classes.js';
 import {SIGNATURE_CLASSES} from '../../packages/content/signature-v3.js';
 
@@ -11,7 +12,7 @@ export class FeaturedMatches{
     const rows=[];
     for(const m of matches){const a=m.arena??m;if(a.done||a.mode==='rumble'||a.balls.length!==2)continue;live.add(a.id);const b=a.balls;
       const reasons=[],add=(score,text)=>reasons.push({score,text});
-      if(b.some(x=>x.level===19))add(24,'Lv.20 공 출전');
+      if(b.some(x=>x.level===19))add(24,'Lv.'+Math.max(...b.map(effectiveDisplayLevel))+' 공 출전');
       if(b.some(x=>(x.sig||x.signature?SIGNATURE_CLASSES:CLASSES)[x.classId]?.hidden))add(14,'히든 공 출전');
       if(b.filter(x=>top.has(x.id)).length===2)add(12,'상위권 맞대결');
       if(b.filter(x=>x.alive&&x.hp/x.maxHp<.25).length>=2)add(20,'양쪽 HP 25% 미만');

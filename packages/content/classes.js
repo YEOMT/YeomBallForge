@@ -51,6 +51,20 @@ for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = 
 // Keep the 78-profile pre-signature catalogue and its replay IDs unchanged.
 // These two profiles use the signature clock and its shared damage budgets.
 export const SIGNATURE_PROFILES = Object.freeze({
+  sig_brawler: ball('sig_brawler', '난투볼', 'neutral', '✊',
+    '몸 충돌 → 짧은 범위의 주먹 4회 → 마지막 예정 주먹이 명중하면 추가 반발.', '몸통 접촉', '연타 도중 사거리 이탈', {color:'#ff6939'}),
+  sig_taichi: ball('sig_taichi', '태극볼', 'neutral', '☯',
+    '실제 몸 충돌의 충격 저장 → 다음 새로운 몸 충돌에서 저장한 충격을 비틀어 반환.', '충격 저장 후 재접촉', '충격을 모으기 전에 견제', {color:'#72deff'}),
+  sig_rail: ball('sig_rail', '레일볼', 'neutral', '➤',
+    '벽과 실제 접촉 → 벽을 0.22초 정도 짧게 미끄러짐 → 고정된 각도로 튀어나옴 → 첫 실제 몸 충돌에서 충각.', '벽 활주 후 발사', '고정된 발사선 이탈', {color:'#12e8ca'}),
+  sig_bomb: ball('sig_bomb', '폭탄볼', 'neutral', '✸',
+    '실제 몸 충돌 → 접촉 지점 옆으로 작은 폭탄 하나가 굴러 나옴 → 공·벽에 튕김 → 되치면 소유 색이 바뀜 → 짧은 도화 끝에 한 번 꽝.', '접촉으로 폭탄 생성', '도화가 끝나기 전에 되치기', {color:'#ff9739'}),
+  sig_one_punch: ball('sig_one_punch', '일격볼', 'neutral', '★',
+    '준비된 거대한 주먹 → 실제 몸 충돌 바로 그 tick에 꽝 → 잔상을 끌고 빠르게 반발 → 첫 실제 벽 충돌에서 묵직한 후속.', '재충전 후 몸통 접촉', '긴 재충전 중 접근', {color:'#f5c248'}, true),
+  sig_balloon: ball('sig_balloon', '풍선볼', 'neutral', '◯',
+    '큰 풍선 몸체로 충돌 → 충돌 방향으로 납작해짐 → 원형으로 펴지며 양쪽이 통통 튕김 → 자신의 첫 벽 반사까지 탄성 여운.', '탄성 반발', '부푼 몸체를 측면에서 공격', {color:'#ff83b3', speed:165.12, mass:.90}, true),
+  sig_warlord: ball('sig_warlord', '투신볼', 'neutral', '⚡',
+    '실제 몸 충돌 → 큰 두 손이 상대를 약 0.18초 잡음 → 짧게 돌려 고정 방향으로 메침 → 첫 실제 벽 충돌에서 쿵.', '근접 잡기', '던진 뒤 면역 시간 활용', {color:'#c18bff'}, true),
   gomu_pirate: ball('gomu_pirate', '고무해적볼', 'neutral', '✪',
     '팔을 늘여 주먹을 꽂고 적중 반동으로 물러난 뒤 부푼 주먹을 날린다.',
     '사거리 진입 시 직선 주먹', '주먹이 뻗기 전에 옆으로 피하면 반동 연타가 끊긴다.',

@@ -73,6 +73,10 @@ test('every Lv3..18 choice has an isolated mechanical effect and a gated replaya
   assert.equal(r.count,306);
   for(const row of r.rows)assert.ok(row.changed.length||row.spawned.length,row.id);
   for(const p of SIGNATURE_AUGMENTS){
+    if(p.classId.startsWith('sig_')){
+      assert.equal(signatureCooldown(p.classId,p.level,p.direction),undefined);
+      continue;
+    }
     const args=[p.classId,p.level,p.direction];
     if(p.level===20){
       assert.equal(signatureCooldown(...args),undefined);

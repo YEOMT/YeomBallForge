@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from '../../packages/content/economy.js';
 import {SIGNATURE_META,signatureName} from '../../packages/content/signature-v3.js';
 import {signatureReady,signatureCombatFields,initialSignature,expireSignatureOffer} from '../../packages/content/signature-build.js';
 
@@ -55,7 +56,7 @@ function candidate(p,ball,id){
 function selectEntry(p){
   const {slots}=p.inventory,direct=assignedSlot(p);
   const options=slots.map((ball,i)=>candidate(p,ball,i));
-  const best=options.filter(Boolean).sort((a,b)=>b.ball.level-a.ball.level||a.ball.slotId-b.ball.slotId)[0];
+  const best=options.filter(Boolean).sort((a,b)=>effectiveDisplayLevel(b.ball)-effectiveDisplayLevel(a.ball)||a.ball.slotId-b.ball.slotId)[0];
   const selected=options[direct]??best;
   return selected?{...selected,automatic:selected.ball.slotId!==direct}:
     {ball:initialSignature(),source:'temporary',automatic:true};
@@ -73,7 +74,7 @@ export function choiceSlots(p,choiceOnly=false){
 
 function describe(p,{ball,source,automatic}){
   const id=ball.slotId??null,slotNumber=id===null?null:id+1;
-  const position=slotNumber===null?'기본 공 Lv.1':slotNumber+'번 Lv.'+(ball.level+1);
+  const position=slotNumber===null?'기본 공 Lv.1':slotNumber+'번 Lv.'+(effectiveDisplayLevel(ball));
   const choice=p.inventory.slots[choiceSlots(p,true)[0]];
   const type=choice?.pendingChoice;
   const decision=type==='awakening'?'각성 선택':type==='augment'?(choice.level===19?'초월 선택':'증강 선택'):
@@ -81,7 +82,7 @@ function describe(p,{ball,source,automatic}){
   const reason=source==='temporary'?'완성된 공 없음':source==='previous'?'직전 완성 공':
     source==='decline'?'현재 직업 유지':automatic?'가장 높은 레벨':'직접 지정';
   const label=choice?decision+' 중 · 미선택 시 '+position:(automatic?'자동 출전':'직접 지정')+' · '+position;
-  return {slotId:id,slotNumber,level:ball.level,displayLevel:ball.level+1,ballName:signatureName(ball.classId,ball.level),
+  return {slotId:id,slotNumber,level:ball.level,displayLevel:effectiveDisplayLevel(ball),ballName:signatureName(ball.classId,ball.level),
     automatic,pending:Boolean(choice),reason,label};
 }
 export function entryPreview(p){
@@ -100,6 +101,6 @@ export function freezeEntry(p){
   const position=slotId===null?'기본 공 Lv.1':(slotId+1)+'번 Lv.'+preview.displayLevel;
   preview.label=(automatic?'자동 출전':'직접 지정')+' · '+position;
   preview.pending=false;
-  p.tournamentSelection={slotId,automatic,ballId:ball.ballId,level:ball.level,preview};
+  p.tournamentSelection={slotId,automatic,ballId:ball.ballId,level:ball.level,...(ball.prestige?{prestige:ball.prestige}:{}),preview};
   delete p.closingIds;
 }

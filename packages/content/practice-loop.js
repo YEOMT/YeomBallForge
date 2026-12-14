@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from './economy.js';
 import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
@@ -39,8 +40,8 @@ export function tickPracticeLesson(lesson,now){
   if(lesson.phase==='QUIZ'&&now>=lesson.deadline)startPracticeForge(lesson,lesson.deadline);
   if(lesson.phase==='FORGE'&&now>=lesson.deadline){
     finalizePracticeInventory(lesson);
-    const best=lesson.inventory.slots.filter(Boolean).sort((a,b)=>b.level-a.level||a.slotId-b.slotId)[0];
-    lesson.initialLevel=best.level+1;lesson.initialRating=1000+8*best.level;lesson.initialRank=1;
+    const best=lesson.inventory.slots.filter(Boolean).sort((a,b)=>effectiveDisplayLevel(b)-effectiveDisplayLevel(a)||a.slotId-b.slotId)[0];
+    lesson.initialLevel=effectiveDisplayLevel(best);lesson.initialRating=1000+8*(lesson.initialLevel-1);lesson.initialRank=1;
     lesson.initialSnapshot=structuredClone(best);lesson.seeded=true;
     lesson.phase='ACTIVE';lesson.phaseStartedAt=lesson.deadline;lesson.deadline+=lesson.freeMs;
   }

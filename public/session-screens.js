@@ -1,6 +1,6 @@
 import {attendance,studentLink,who} from './classroom-live.js';
 export {who};
-import {publicLevel} from './packages/content/economy.js';
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {renderForge} from './forge-view.js';
 import { BASE_TICKETS } from "./packages/content/economy.js";
@@ -23,7 +23,7 @@ export function roster(s, allowRemove = false) {
   const {online,offline,active,waiting}=attendance(room);
   const list=players=>'<ul class="sf-roster">'+players.map(p=>{
     const name=who(room,p.id,p.name);
-    const info=!p.connected?'재접속 대기':p.waiting?'다음 판 대기':p.locked?ballOf(p).name+' · Lv.'+publicLevel(p.level):'참가 완료';
+    const info=!p.connected?'재접속 대기':p.waiting?'다음 판 대기':p.locked?ballOf(p).name+' · Lv.'+effectiveDisplayLevel(p):'참가 완료';
     const remove='<button type="button" class="sf-button sf-link" data-action="remove" data-value="'+esc(p.id)+
       '" aria-label="'+esc(name)+' 제외"'+disabled(s.busy)+'>제외</button>';
     return '<li'+(!p.connected?' class="sf-offline"':'')+'>'+portrait(ballOf(p),'ball-portrait-small')+
@@ -108,7 +108,7 @@ export function forge(s) { return s.teacher ? teacherProgress(s) : renderForge(s
 
 export const roundName = n => n>2?n+'강':'결승';
 const entrantName = p => p.ballName || ballOf(p).name;
-const describe = p => 'Lv.'+publicLevel(p.level)+' '+entrantName(p);
+const describe = p => 'Lv.'+effectiveDisplayLevel(p)+' '+entrantName(p);
 
 function entrantCard(p,me,room) {
   const ball=ballOf(p);

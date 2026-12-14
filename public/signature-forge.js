@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {signatureRef} from './packages/content/signature-build.js';
 import {forgeQuote,buildReady} from './packages/content/forge.js';
@@ -67,9 +68,10 @@ function choicePanel(b,draft,off,canChange,mode){
     const offer=b.hiddenOffer,rare=classes[offer?.classId];
     if(!rare)return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
     return `<section class="sig-pane sig-rare" data-decision="hidden-offer" style="--accent:${esc(rare.c)}"><div class="sig-kicker">히든 전직 찬스! · <time data-offer-end="${offer.expiresAt}"></time></div>
-      ${portrait({classId:rare.id,level:b.level},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
-      <p>Lv.${b.level+1} · ${esc(signatureName(rare.id,b.level))}</p><p>전직하면 이 방의 내 도감에 등록돼요.<br>레벨과 선택 방향은 그대로 이어져요.</p>
-      <div class="sig-actions">${btn('hidden','지금 공 유지',off,'no')}${btn('hidden','이 공으로 전직',off,'yes','sf-primary')}</div>
+      ${portrait({classId:rare.id,level:1},'ball-portrait-hero')}<h3>${esc(rare.n[0])} 등장!</h3>
+      <p><strong>Lv.2로 전직</strong> · 기존 증강과 각성, 초월, Lv.21·22 보너스는 초기화돼요.</p>
+      <p>남은 강화권 ${b.tickets}장은 유지돼요. 이전 투자분은 환급되지 않아요.</p>
+      <div class="sig-actions">${btn('hidden','지금 공 유지',off,'no')}${btn('hidden','Lv.2로 전직',off,'yes','sf-primary')}</div>
       <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
   }
   const grid=mode==='class'||mode==='change',change=mode==='change',other=change&&classes[selected];
@@ -83,14 +85,14 @@ function choicePanel(b,draft,off,canChange,mode){
     });
   const comparison=other?`<div class="sig-compare"><strong>${esc(signatureName(b.classId,b.level))} → ${esc(signatureName(other.id,b.level))}</strong>
     <p>레벨과 증강·각성 방향을 유지해요.</p>${buildList(b,other)}</div>`:'';
-  const lv=b.level+1;
+  const lv=effectiveDisplayLevel(b);
   const heading=grid?label[mode]:'Lv.'+lv+' '+milestone[lv];
   const links=!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${label[mode]}">${list.join('')}</div>
-    ${grid&&!change?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].desc):'공을 골라 보세요')+'</p>':''}
+    ${grid&&!change?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].intro??classes[selected].desc):'공을 골라 보세요')+'</p>':''}
     ${comparison}
     <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>
   </section>`;
@@ -109,7 +111,7 @@ export function riskKey(b,quote){
 }
 
 export function signatureForge(s){
-  const b=s.me,lv=b.level+1,c=classes[b.classId],receipt=b.lastForge;
+  const b=s.me,lv=effectiveDisplayLevel(b),c=classes[b.classId],receipt=b.lastForge;
   const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));
   const blocked=off||s.room.choiceOnly||s.room.phase==='DRAINING',canChange=!!(c&&s.changePasses&&!pending(b)&&!blocked);
   const draft=s.draft?.key===key(b)?s.draft:null;
@@ -154,8 +156,9 @@ export function signatureForge(s){
       <div class="sig-attempt">${btn('cancelRisk','취소')}
         <button type="button" class="sf-button" data-action="riskPay" data-quote="${esc(JSON.stringify(normal))}">일반 계속 · ${normal.totalCost}장</button>
       </div></div>`:`<div class="sig-attempt">${choice(normal,false)}${safe.available?choice(safe,true):''}</div>`;
-  const options=lv===20?'<p>Lv.20 초월 완료</p>':
+  const options=lv===22?'<button type="button" class="sf-button" disabled>Lv.22 최고 레벨 · 강화 완료</button>':
     `<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
+    ${lv>=20?'<small>Lv.20 대비 체력 +'+(lv===20?'2.5':'5')+'% · 공격력 +'+(lv===20?'1.5':'3')+'%</small>':''}
     ${short}${payment}`;
   return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>

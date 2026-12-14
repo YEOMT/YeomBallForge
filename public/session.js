@@ -1,6 +1,6 @@
 import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
-import {publicLevel} from './packages/content/economy.js';
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
 import { lobby, roster, quiz, forge, locked, waiting, phases, modes, esc, button, who } from "./session-screens.js";
 import {EndPresentation,retainResult} from './end-presentation.js';
@@ -283,7 +283,7 @@ export class SessionUI {
     nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
       esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
     const news=this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
-    nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier)+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
+    nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier+(x.prestige??0))+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
     const body = this.root.querySelector("[data-body]");
     const liveRank=room.settings.mode==='ranking' && ['ACTIVE','DRAINING'].includes(room.phase);
     const prep=['QUIZ','FORGE'].includes(room.phase);
@@ -538,9 +538,9 @@ export class SessionUI {
         await this.cmd('enhance',{protect:action==='protectedEnhance',quote:control.dataset.quote?JSON.parse(control.dataset.quote):null},data => {
           if (this.room.phase !== "FORGE") return;
           const big = data.success && [10,15,17,19].includes(data.level);
-          const extra = {2:" · 볼 선택 개방",10:" · 성장 경로 개방",15:" · 고급 성장",17:" · 영역 각성 해금",19:" · 최종 완성"}[data.level];
+          const extra = data.prestige?' · 체력·공격력 상승':{2:" · 볼 선택 개방",10:" · 성장 경로 개방",15:" · 고급 성장",17:" · 영역 각성 해금",19:" · 최종 완성"}[data.level];
           this.forgeFx = {style:big ? "sf-big-success" : data.success ? "sf-success" : "sf-fail",
-            label:data.success ? 'Lv.' + publicLevel(data.level) + ' 강화 성공' + (extra || '') : data.protected ? "보호 강화 · 레벨 유지" : '강화 실패 · 현재 Lv.' + publicLevel(data.level)};
+            label:data.success ? 'Lv.' + effectiveDisplayLevel(data) + ' 강화 성공' + (extra || '') : data.protected ? "보호 강화 · 레벨 유지" : '강화 실패 · 현재 Lv.' + effectiveDisplayLevel(data)};
           clearTimeout(this.fxTimer);
           this.fxTimer = setTimeout(() => { this.forgeFx = null; this.render(); },big ? 1100 : 700);
         });
@@ -566,7 +566,7 @@ export class SessionUI {
         }
         break;
       case "lock":
-        if (await this.modal('Lv.' + publicLevel(m.level) + ' 출전 확정','<p>현재 레벨의 공으로 출전합니다. 확정하면 이번 판의 강화를 마칩니다.</p>' +
+        if (await this.modal('Lv.' + effectiveDisplayLevel(m) + ' 출전 확정','<p>현재 레벨의 공으로 출전합니다. 확정하면 이번 판의 강화를 마칩니다.</p>' +
           (m.pendingChoice ? '<p>아직 고르지 않은 공은 첫 번째 후보로 확정됩니다.</p>' : '') + (m.level >= 10 && !m.path ? '<p>성장 경로는 화염으로 자동 선택됩니다.</p>' : '') + (m.hiddenOffer && m.hiddenDecision == null ? '<p>미응답 히든 제안은 거절됩니다.</p>' : ''),"출전 확정")) await this.cmd(action);
         break;
       case "watch":

@@ -1,0 +1,83 @@
+{
+  "browser": "157.0.8103.81",
+  "errors": [],
+  "report": [
+    {
+      "classId": "sig_brawler",
+      "seed": 390,
+      "from": 276,
+      "kind": "brawler-fist",
+      "tick": 408,
+      "last": 570,
+      "bytes": 1023319,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_taichi",
+      "seed": 391,
+      "from": 294,
+      "kind": "taichi-counter",
+      "tick": 423,
+      "last": 588,
+      "bytes": 1012720,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_rail",
+      "seed": 390,
+      "from": 372,
+      "kind": "rail-ram",
+      "tick": 501,
+      "last": 666,
+      "bytes": 1011700,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_bomb",
+      "seed": 392,
+      "from": 288,
+      "kind": "bomb-blast",
+      "tick": 419,
+      "last": 582,
+      "bytes": 1002692,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_one_punch",
+      "seed": 390,
+      "from": 402,
+      "kind": "punch-contact",
+      "tick": 530,
+      "last": 696,
+      "bytes": 1003504,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_balloon",
+      "seed": 390,
+      "from": 138,
+      "kind": "balloon-contact",
+      "tick": 269,
+      "last": 432,
+      "bytes": 1033224,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_warlord",
+      "seed": 390,
+      "from": 282,
+      "kind": "grab-release",
+      "tick": 409,
+      "last": 570,
+      "bytes": 1019285,
+      "duration": 5,
+      "frames": 150
+    }
+  ]
+}

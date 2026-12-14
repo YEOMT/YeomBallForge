@@ -27,7 +27,11 @@ export function signatureLabel(b,tick,refined=false){
   if(!s)return '';
   const domain=signaturePick(b.classId,'domain',s.awakeningPick);
   const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
-  if(final&&s.ultimateAt!=null&&tick<=s.castUntil){
+  if(final&&b.classId.startsWith('sig_')&&s.ultimateAt!=null){
+    if(tick<s.castUntil)return '초월 준비 · '+final.name;
+    if(s.charged)return '초월 대기 · '+final.name;
+    if(s.releasedAt>=s.ultimateAt&&tick-s.releasedAt<48)return '초월 발동 · '+final.name;
+  }else if(final&&s.ultimateAt!=null&&tick<=s.castUntil){
     const preparing=tick<s.ultimateAt+ULTIMATE_RULES.windup;
     return (preparing?'초월 준비 · ':'초월 발동 · ')+(refined?signatureStyle(final.id)?.move:final.name);
   }
@@ -35,6 +39,7 @@ export function signatureLabel(b,tick,refined=false){
   if(domain&&s.zone)return domain.name+' · '+((s.zone.until-tick)/60).toFixed(1)+'초';
   const levels=Object.keys(s.augmentPicks||{}),last=levels.at(-1);
   const pick=signaturePick(b.classId,last,s.augmentPicks?.[last]);
+  if(pick&&!final&&pick.classId.startsWith('sig_'))return pick.name;
   if(refined&&pick)return (final?'초월 · ':pick.name+' · ')+(signatureStyle(pick.id)?.contactLabel||pick.summary);
   return final?'초월 · '+final.name:pick?pick.name+' · '+pick.summary:'';
 }
@@ -81,7 +86,7 @@ export function drawSignatureGround(c,f,options){
       grad.addColorStop(0,col+'23');grad.addColorStop(.5,col+'09');grad.addColorStop(1,col+'23');
       return grad;
     });
-    c.save();c.globalAlpha*=Math.min(1,(options.adornment??1)/.85);
+    c.save();c.globalAlpha*=.8*Math.min(1,(options.adornment??1)/.85);
     c.fillRect(z.left,0,width,z.bottom);c.restore();
     c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
     c.translate(z.x,z.y);
@@ -126,7 +131,7 @@ export function drawSignatureAura(c,b,tick,options,refined=false){
   }
   if(s.shield>.1)ring(c,r+4,'#097da6',1.1);
   if(s.status==='active'||b.level===19){
-    const wide=(b.level===19?10:6)*.92;
+    const wide=(b.level===19?10:6)*.79;
     c.save();c.globalAlpha*=Math.min(.88,options.adornment??1);
     c.fillStyle=paint(c,b.classId,bright+col+r+'/'+wide,()=>{
       const g=c.createRadialGradient(0,0,r,0,0,r+wide);
@@ -150,6 +155,20 @@ export function drawSignatureAura(c,b,tick,options,refined=false){
   // Charge belongs to the caster. Target geometry is rendered separately
   // only for objects that actually exist on the server.
   const elapsed=tick-s.ultimateAt;
+  if(b.abilityRevision>=9&&b.classId.startsWith('sig_')&&s.ultimateId&&s.releasedAt!=null){
+    const age=tick-s.releasedAt;
+    if(age>=0&&age<19){
+      const t=age/19,n={a:3,b:4,c:6}[s.augmentPicks[20]]||3;
+      c.save();c.setLineDash([]);c.globalAlpha*=1-t;
+      for(let i=0;i<n;i++){
+        c.rotate(turn/n);
+        const radius=r+3+(options.reduced?1:10*t);
+        path(c,radius,-3,radius+4,0,'#ffe797',1.75);
+        path(c,radius,3,radius+4,0,bright,1.75);
+      }
+      c.restore();
+    }
+  }
   if(s.ultimateId&&elapsed>=0&&elapsed<ULTIMATE_RULES.windup){
     const k=options.reduced?1:elapsed/ULTIMATE_RULES.windup;
     const reach=r+7+8*(1-k);
@@ -190,6 +209,7 @@ export function drawSignatureObject(c,o,b,tick,options,refined=false){
       if(img&&(!warning||o.kind==='drop'||o.kind==='sky-hammer'||o.kind==='fruit')){
         c.rotate(['crescent','shard','ember','spark','hook','armor'].includes(o.part)?o.angle||0:0);
         const size=Math.min(r,final?32:19);
+        if(o.part==='wisp'&&b.classId==='summoner')c.globalAlpha*=.62;
         if(warning)c.globalAlpha=.46;
         c.drawImage(img,-size,-size,size*2,size*2);
       }else if(!warning&&r<12){

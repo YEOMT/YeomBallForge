@@ -1,0 +1,23 @@
+{
+  "browser": "18.4",
+  "errors": [],
+  "firstDuel": {
+    "loaded": 5,
+    "failed": 0,
+    "decodedBytes": 1310720,
+    "decodeMs": 2228,
+    "requests": 5,
+    "cacheSize": 5,
+    "pending": 0,
+    "listeners": 0,
+    "portraits": 0,
+    "elapsedMs": 644,
+    "encodedBytes": 307519
+  },
+  "pngCount": 304,
+  "variants": {
+    "count": 21,
+    "n": 7
+  },
+  "fallback": "ball_brawler_awaken_card.png"
+}

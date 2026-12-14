@@ -12,7 +12,7 @@ import {SIGNATURE_CLASSES,SIGNATURE_HIDDEN_CLASSES,signatureName,SIGNATURE_RULES
 test('v3.3 CSV is authoritative at all 340 levels, including descent and recovery',async()=>{
   const csv=await readFile(new URL('../spec/data/signature-v33-names.csv',import.meta.url),'utf8');
   const rows=csv.trim().split(/\r?\n/).slice(1).map(r=>r.split(','));
-  assert.deepEqual(rows.map(r=>r[0]),Object.keys(SIGNATURE_CLASSES));
+  assert.deepEqual(rows.map(r=>r[0]),Object.keys(SIGNATURE_CLASSES).filter(k=>!k.startsWith('sig_')));
   for(const [id,...fields] of rows){
     const names=fields.slice(0,5);
     assert.deepEqual(names,SIGNATURE_CLASSES[id].n);
@@ -94,7 +94,7 @@ test('v3.3 server owns discoveries across refusal, reset, new round and room cha
     assert.deepEqual(known(a),[]);
     for(const accept of [false,true]){
       Object.assign(slot(),signaturePreset('frost',3));
-      const rng=[0,0,(i+.5)/5];room.signatureDraw=()=>rng.shift();
+      const rng=[0,0,(i+.5)/SIGNATURE_HIDDEN_CLASSES.length];room.signatureDraw=()=>rng.shift();
       send(command('enhance',{quote:forgeQuote(slot()),protect:false}));
       now+=900;send(command('ackForge'));
       const offer=slot().hiddenOffer;

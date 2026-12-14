@@ -23,6 +23,13 @@ const materials=new Map([
   ['gravity',    'collapse',    'orbit',   '#332562','#945adb','void'],
   ['gomu_pirate','stretch',     'rubber',  '#812e38','#ffcb87','rubber'],
   ['muhahan',    'repel',       'field',   '#2145a1','#6febff','refraction'],
+  ['sig_brawler', 'brawler-fist','copper', '#912f1a','#ff9763','jab'],
+  ['sig_taichi', 'taichi-counter','glass', '#173f68','#8de9ff','parry'],
+  ['sig_rail', 'rail-ram','steel', '#173f4b','#63f9dc','skid'],
+  ['sig_bomb', 'bomb-blast','ember', '#632e1c','#ffb151','blast'],
+  ['sig_one_punch', 'punch-contact','copper', '#691e46','#ffdd72','haymaker'],
+  ['sig_balloon', 'balloon-contact','rubber', '#632341','#ff9fd0','rubber'],
+  ['sig_warlord', 'grab-release','steel', '#461e54','#d7b5ff','swing'],
   ['hourglass',  'echo',        'sand',    '#036558','#ffbc34','time'],
 ].map(([id,kind,chip,ink,accent,cue])=>[id,Object.freeze({kind,chip,ink,accent,cue})]));
 export const classMaterial=classId=>materials.get(classId);
@@ -35,6 +42,9 @@ export function impactCategory(e){
   if(e.kind==='pressure'||['poison','burn'].includes(e.kind))return 'dot';
   if(e.type==='ko')return 'ko';
   if(e.kind==='wallslam')return 'wallslam';
+  if(e.kind==='balloon-contact')return 'pop';
+  if(e.kind==='bomb-blast')return 'blast';
+  if(['punch-contact','grab-release','rail-ram'].includes(e.kind))return 'heavy';
   if(e.type==='block')return e.kind==='absorb'?'absorb':'guard';
   if(e.type==='wall')return 'bounce';
   if(e.type?.startsWith('domain-'))return 'awakening';
@@ -84,16 +94,16 @@ function impactFeedback(e,category,normalized,grade,impulse){
   const wall=e.type==='wall'||category==='wallslam';
   const slam=category==='wallslam',dry=body&&!paid;
   const secondary=!!e.secondary||slam;
-  if(skillCategory[e.sourceClassId]&&paid&&!body&&!wall&&category!=='dot'&&!e.reflected)
+  if(e.kind!=='bomb-blast'&&skillCategory[e.sourceClassId]&&paid&&!body&&!wall&&category!=='dot'&&!e.reflected)
     category=skillCategory[e.sourceClassId];
-  const light=category==='dot'||e.impulse<0||e.signal?.phase==='impact'&&!e.signal.weight&&!(e.accelerated&&impulse>=100);
+  const light=e.kind==='brawler-fist'&&!e.final||category==='dot'||e.impulse<0||e.signal?.phase==='impact'&&!e.signal.weight&&!(e.accelerated&&impulse>=100);
   const direct=paid&&!wall&&!light&&impulse>=100;
   const hard=body&&!dry&&normalized>=.6;
   const normal=body&&!dry&&normalized>=.25;
   const emphasis=paid&&!body&&!wall&&!light&&impulse>0&&normalized>=.6;
   const guard=e.type==='block'&&(e.blocked>0||e.captured);
   const tier=sanitizeTier(e.presentationTier);
-  const profile=classMaterial(e.sourceClassId);
+  const profile=classMaterial(e.kind==='bomb-blast'?'sig_bomb':e.sourceClassId);
   const skill=paid&&!wall&&category!=='dot'&&e.kind!=='body'&&e.kind!=='ragebody';
   const fracture=/fracture|shatter|ice-break/.test(e.kind);
   const material=skill&&(!e.reflected||e.sourceClassId==='crystal')&&
@@ -157,7 +167,7 @@ export function feedbackFor(e){
     category==='wallslam'||grade>=2&&(normalized>=.5||category!=='slash'&&ratio>=.065));
   const scale=clamp(.65+grade*.16+normalized*.25,.7,1.25);
   const tier=sanitizeTier(e.presentationTier),accent=decisive||heavy?tier/4:0;
-  const profile=classMaterial(e.sourceClassId);
+  const profile=classMaterial(e.kind==='bomb-blast'?'sig_bomb':e.sourceClassId);
   const material=damageEvent&&category!=='dot'&&profile&&(!e.reflected||profile.chip==='glass')&&
     (signature||profile.kind===e.kind||e.kind==='ice-fracture'&&profile.chip==='ice')?profile:null;
   const stopMs=e.abilityRevision>=5?

@@ -49,8 +49,8 @@ function detail(row,n){
   const lines=Array.from(n===16?'ab':'abc',d=>choiceInfo(c,n,d));
   const trail=stages.map(lv=>'<span><small>Lv.'+lv+'</small>'+esc(signatureName(row.id,lv-1))+'</span>').join('');
   return '<div>'+portrait({classId:row.id,level:n-1})+'<div><b>'+esc(signatureName(row.id,n-1))+
-    '</b>'+weightLine({classId:row.id,level:n-1})+'<p>'+esc(notes[row.id])+'</p></div></div>'+
-    '<div class="sg-evolution">'+trail+'</div><ol>'+lines.map(({name,description,trigger},i)=>
+    '</b>'+weightLine({classId:row.id,level:n-1})+'<p>'+esc(notes[row.id]??c.intro??c.desc)+'</p></div></div>'+
+    '<small>Lv.21 · 체력 +2.5% / 공격력 +1.5% &nbsp; Lv.22 · 체력 +5% / 공격력 +3% (Lv.20 기준)</small><div class="sg-evolution">'+trail+'</div><ol>'+lines.map(({name,description,trigger},i)=>
       '<li><b>'+'ABC'[i]+' · '+esc(name)+'</b><p>'+esc(trigger)+' · '+esc(description)+'</p></li>').join('')+'</ol>';
 }
 
@@ -68,8 +68,8 @@ export function guideMarkup(discovered=[]){
     <details class="sig-guide"><summary>전투 도감 · 기술과 상성</summary>
       <div class="sg-pick"><select aria-label="도감 직업">${jobs.join('')}</select>
       <select aria-label="도감 단계">${levels.join('')}</select></div><div class="sg-info" aria-live="polite"></div></details>
-    <h3>일반 <small>12</small></h3><div class="art-grid">${cards(rows.filter(r=>!r.hidden),2)}</div>
-    <h3>히든 <small>발견 ${rows.filter(r=>r.hidden&&!r.locked).length} / 5</small></h3>
+    <h3>일반 <small>16</small></h3><div class="art-grid">${cards(rows.filter(r=>!r.hidden),2)}</div>
+    <h3>히든 <small>발견 ${rows.filter(r=>r.hidden&&!r.locked).length} / 8</small></h3>
     <div class="art-grid art-rare">${cards(rows.filter(r=>r.hidden),2)}</div>
   </section>`;
 }

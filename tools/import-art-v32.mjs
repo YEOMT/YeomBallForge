@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {crc32,deflateSync,inflateSync} from 'node:zlib';
-import {publicLevel,MAX_LEVEL} from '../packages/content/economy.js';
+import {publicLevel} from '../packages/content/economy.js';
 import {roster as legacy} from '../public/visual-map.js';
 
 const source=process.argv[2]||'artifacts/v32-source/ball-forge-art', dest='public/assets/ball-v32';
@@ -165,7 +165,8 @@ for(const c of m.classes){
 assert.equal(files.length,234);
 assert.deepEqual(paths,new Set([...checksums.keys()].filter(p=>/^(classes|shared)\//.test(p))));
 // public/ is also imported directly by Node tests, before packages/ is copied by build.
-const displayLevels=Array.from({length:MAX_LEVEL+1},(_,level)=>publicLevel(level));
+// Historical v3.2 input for import-art-v39. Do not include later stages here.
+const displayLevels=Array.from({length:20},(_,level)=>publicLevel(level));
 assert.equal(displayLevels.length,20);
 for(const [path,png] of packed){
   mkdirSync(join(dest,dirname(path)),{recursive:true});

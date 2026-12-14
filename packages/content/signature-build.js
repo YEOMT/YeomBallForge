@@ -1,5 +1,5 @@
 import {ensure} from '../protocol/index.js';
-import {publicLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
+import {publicLevel,effectiveDisplayLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
 import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName} from './signature-v3.js';
 import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass,signatureInvestedTickets,signatureResetRefund,signatureDestructiveFailure} from './signature-economy.js';
 
@@ -19,7 +19,7 @@ const validArea=p=>p==='a'||p==='b';
 function pending(b) {
   if(b.hiddenOffer)return 'hidden-offer';
   if(b.level>0&&!b.classLocked)return 'class';
-  const lv=publicLevel(b.level);
+  const lv=effectiveDisplayLevel(b);
   if(AUGMENT_LEVELS.includes(lv)&&!b.augmentPicks[lv])return 'augment';
   if(lv===16&&!b.awakeningPick)return 'awakening';
   return null;
@@ -36,12 +36,13 @@ function refresh(b) {
 }
 
 export function initialSignature(){
-  return refresh({...SIGNATURE_META,level:0,best:0,revision:0,classId:'basic',classLocked:false,
+  return refresh({...SIGNATURE_META,prestige:0,level:0,best:0,revision:0,classId:'basic',classLocked:false,
     augmentPicks:{},awakeningPick:null,hiddenOffer:null,lastForge:null,investedTickets:0,lastResetRefund:null,
     path:null,traitId:null,locked:false,storageLocked:false,safeguardUsed:false});
 }
 export function signatureReady(b){
   if(!signatureBuild(b)||!Number.isInteger(b.level)||b.level<0||b.level>MAX_LEVEL||
+    ![0,1,2].includes(b.prestige??0)||(b.prestige&&b.level!==MAX_LEVEL)||
     b.pendingChoice||b.hiddenOffer||b.lastForge&&!b.lastForge.acknowledged)return false;
   if(!b.level)return b.classId==='basic'&&!b.classLocked;
   return b.classLocked&&validClass(b.classId)&&b.hidden===SIGNATURE_CLASSES[b.classId].hidden&&
@@ -50,12 +51,12 @@ export function signatureReady(b){
 }
 
 // Local opponents and tests only. No server command accepts a preset or build.
-export function signaturePreset(classId,level,pattern='abc',awakeningPick='a'){
-  ensure(Number.isInteger(level)&&level>=0&&level<=MAX_LEVEL,'레벨을 확인하세요.');
+export function signaturePreset(classId,level,pattern='abc',awakeningPick='a',prestige=0){
+  ensure(Number.isInteger(level)&&level>=0&&level<=MAX_LEVEL&&[0,1,2].includes(prestige)&&(!prestige||level===MAX_LEVEL),'레벨을 확인하세요.');
   const b=initialSignature();
   if(!level)return b;
   ensure(validClass(classId)&&pattern.length&&validArea(awakeningPick),'직업과 방향을 확인하세요.');
-  b.level=b.best=level;b.classId=classId;b.classLocked=true;
+  b.prestige=prestige;b.level=b.best=level;b.classId=classId;b.classLocked=true;
   AUGMENT_LEVELS.forEach((lv,i)=>{
     if(lv<=level+1){
       const pick=pattern[i%pattern.length];
@@ -72,7 +73,7 @@ export function signatureCombatFields(b){
   if(!signatureBuild(b))return {};
   const augmentPicks={};
   for(const lv of AUGMENT_LEVELS)if(lv<=b.level+1)augmentPicks[lv]=b.augmentPicks[lv];
-  return {...SIGNATURE_META,augmentPicks,awakeningPick:b.level>=15?b.awakeningPick:null,
+  return {...SIGNATURE_META,...(b.prestige?{prestige:b.prestige}:{}),augmentPicks,awakeningPick:b.level>=15?b.awakeningPick:null,
     hidden:b.hidden,classLocked:b.classLocked,ballName:signatureName(b.classId,b.level)};
 }
 
@@ -101,8 +102,15 @@ function closeOffer(b,now,decision) {
   const offer=b.hiddenOffer;
   b.lastForge.resolvedOffer={...offer,decision,resolvedAt:now};
   b.hiddenOffer=null;
-  if(decision==='accepted')chooseClass(b,offer.classId);
-  else refresh(b);
+  if(decision!=='accepted'){refresh(b);return;}
+  // Keep the original upgrade receipt immutable. The separate transition
+  // closes that result id once, inside the same inventory transaction.
+  b.lastForge.resolvedOffer.previousInvestment=signatureInvestedTickets(b);
+  b.lastForge.resolvedOffer.refundedTickets=0;
+  Object.assign(b,{level:1,prestige:0,augmentPicks:{},awakeningPick:null,
+    investedTickets:0,lastResetRefund:null,path:null,traitId:null});
+  chooseClass(b,offer.classId);
+  b.lastForge.resolvedOffer.after=snapshot(b);
 }
 export function expireSignatureOffer(b,now) {
   if(!signatureBuild(b)||!b.hiddenOffer||now<b.hiddenOffer.expiresAt)return false;
@@ -112,7 +120,7 @@ export function expireSignatureOffer(b,now) {
 
 function snapshot(b){
   const {level,classId,ballId,element,ballName}=b;
-  return {level,tier:tierOf(level),classId,ballId,element,ballName};
+  return {level,prestige:b.prestige??0,tier:tierOf(level),classId,ballId,element,ballName};
 }
 function receiptId(){
   // Browser practice can run from an insecure LAN origin without randomUUID.
@@ -134,9 +142,10 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   const reset=!success&&signatureDestructiveFailure(q);
   const investedTickets=signatureInvestedTickets(b)+q.totalCost;
   const refundedTickets=reset?q.failureRefundTickets:0;
-  const readyAt=now+(success&&[15,19].includes(level)?750:400);
+  const readyAt=now+(success&&[16,20].includes(q.targetDisplayLevel)?750:400);
   const offer=offered?{offerId:unique(),classId:offered,createdAt:now,expiresAt:readyAt+SIGNATURE_ECONOMY.hiddenOfferMs}:null;
   b.tickets=b.tickets-q.totalCost+refundedTickets;b.level=level;b.best=Math.max(b.best,level);
+  b.prestige=Math.max(0,(success?q.targetDisplayLevel:q.failureDisplayLevel)-20);
   b.investedTickets=reset?0:investedTickets;
   b.lastResetRefund=reset?{reason:'failure',investedTickets,refundedTickets}:null;
   b.safeguardUsed ||= !success&&q.safeguard;
@@ -145,7 +154,7 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   const record={version:q.version,commandId:msg.commandId,resultId,before,after:snapshot(b),
     previous:q.sourceLevel,level,previousTier:tierOf(q.sourceLevel),tier:tierOf(level),
     success,protect:q.protect,protected:!success&&q.protect,reset,safeguard:!success&&q.safeguard,
-    chanceApplied:q.chance,sourceDisplayLevel:q.sourceDisplayLevel,displayLevel:publicLevel(level),
+    chanceApplied:q.chance,sourceDisplayLevel:q.sourceDisplayLevel,prestige:b.prestige,displayLevel:effectiveDisplayLevel(b),
     quote:q,ticketCost:q.totalCost,refundedTickets,refundBaseTickets:reset?investedTickets:0,refundReason:reset?'failure':null,
     walletAfter:{tickets:b.tickets},createdAt:now,readyAt,acknowledged:false,
     pendingChoice:b.pendingChoice,immutableCandidates:signatureCandidates(b)};
@@ -175,7 +184,7 @@ export function signatureOwnerView(build){
 export function signatureAction(b,msg,now,options={}){
   validateSignatureRef(b,msg);
   ensure((['chooseClass','changeClass'].includes(msg.type)||msg.classId===undefined)&&
-    ['level','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick',
+    ['level','prestige','displayLevel','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick',
       'investedTickets','refundedTickets','lastResetRefund','failureRefundTickets','refundBaseTickets']
       .every(k=>msg[k]===undefined),'강화 결과와 공 정보는 서버에서 결정합니다.');
   ensure(!b.locked&&!b.storageLocked,'출전·보관 잠금을 먼저 해제하세요.');
@@ -188,7 +197,7 @@ export function signatureAction(b,msg,now,options={}){
     b.changePasses=0;
     return {ready:true,classId:b.classId};
   }
-  ensure(receipt&&receipt.resultId===msg.resultId&&receipt.level===b.level,'해당 강화 결과가 없습니다.');
+  ensure(receipt&&receipt.resultId===msg.resultId&&receipt.level===b.level&&(receipt.prestige??0)===(b.prestige??0),'해당 강화 결과가 없습니다.');
   if(msg.type==='ackForge'){
     ensure(!receipt.acknowledged&&now>=receipt.readyAt,'강화 결과를 확인하세요.');
     receipt.acknowledged=true;

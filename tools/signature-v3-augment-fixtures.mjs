@@ -6,7 +6,8 @@ import {createArena} from '../packages/sim/arena.js';
 import {makeContext} from '../packages/sim/signature-primitives.js';
 import {augmentTrigger,runAugment,signatureCooldown} from '../packages/sim/signature-augments.js';
 
-const abilities=SIGNATURE_AUGMENTS.filter(p=>p.level<20);
+// These 306 recipes use runAugment. Contact recipes use the real solver in v39-{normal,hidden}.test.js.
+const abilities=SIGNATURE_AUGMENTS.filter(p=>p.level<20&&!p.classId.startsWith('sig_'));
 const seed=300731, T=320;
 const point=(x,y)=>({x,y});
 const body=(id,classId,level)=>({id,classId,level,name:id,rulesetId:SIGNATURE_RULESET});

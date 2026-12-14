@@ -20,15 +20,15 @@ for(const classId of legacyKeys){
 const url32=path=>new URL('./assets/ball-v32/'+path,import.meta.url).href;
 const urls=paths=>Object.freeze(Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,url32(path)])));
 const stages=new Map(),visualClasses=new Map();
-for(const {classId,visualId,accent,images,effects,parts} of signatureArt){
+for(const {classId,visualId,accent,images,effects,parts,anchors,diameters} of signatureArt){
   const legacy=byClass.get(classId),src=urls(images);
-  const art={classId,visualId,accent,effects:urls(effects),parts:urls(parts),
+  const art={classId,visualId,accent,effects:urls(effects),parts:urls(parts),anchors,
     fallbackPortraitUrl:legacy?.fallbackPortraitUrl??null};
   const variants=new Map();
   for(const [stage,prefix] of [['base',''],['awaken','awaken_'],['transcend','transcend_']]){
     const coreUrl=src[prefix+'core'],cardUrl=src[prefix+'card'],iconUrl=src[prefix+'icon'];
     const chain=(...order)=>Object.freeze([...new Set([...order,legacy?.coreUrl,legacy?.iconUrl,art.fallbackPortraitUrl].filter(Boolean))]);
-    variants.set(stage,Object.freeze({...art,stage,coreUrl,cardUrl,iconUrl,
+    variants.set(stage,Object.freeze({...art,stage,coreUrl,cardUrl,iconUrl,bodyDiameter:diameters?.[stage],
       coreSources:chain(coreUrl,cardUrl,iconUrl,src.core,src.card,src.icon),
       cardSources:chain(cardUrl,iconUrl,coreUrl,src.card,src.icon,src.core),
       iconSources:chain(iconUrl,cardUrl,coreUrl,src.icon,src.card,src.core)
@@ -113,7 +113,7 @@ export function preloadVisuals(balls){
     const extra=Object.values(v.parts);
     if(v.stage!=='base')extra.push(v.effects.aura,v.effects.domain_symbol);
     if(v.stage==='transcend')extra.push(v.effects.ultimate_overlay);
-    return [loadFirst(v.coreSources),...extra.map(path=>request(path)?.ready)];
+    return [loadFirst(v.coreSources),...extra.filter(Boolean).map(path=>request(path)?.ready)];
   }));
 }
 export function coreImage(ball){

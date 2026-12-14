@@ -17,6 +17,13 @@ export const themes=Object.freeze(Object.fromEntries([
   ['gravity','#FFC866','#30204F','heavy','자흑색 궤도'],
   ['hourglass','#EFD390','#574021','edge','모래 눈금'],
   ['gomu_pirate','#FF766D','#551729','round','가로 탄성'],
+  ['sig_brawler','#FF9763','#632617','rush','짧은 잽'],
+  ['sig_taichi','#8DE9FF','#173F68','round','회전 방어'],
+  ['sig_rail','#63F9DC','#173F4B','rush','벽 질주'],
+  ['sig_bomb','#FFB151','#632E1C','heavy','파편'],
+  ['sig_one_punch','#FFDD72','#691E46','heavy','정권'],
+  ['sig_balloon','#FF9FD0','#632341','round','탄성'],
+  ['sig_warlord','#D7B5FF','#461E54','heavy','잡기'],
   ['muhahan','#48E7FF','#102D62','edge','얇은 경계선'],
 ].map(([id,color,outline,face,motif])=>[id,Object.freeze({id,color,outline,face,motif})])));
 export const themeFor=id=>Object.hasOwn(themes,id)?themes[id]:themes.basic;

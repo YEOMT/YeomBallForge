@@ -4,7 +4,7 @@ import {signatureCommand,signatureDraft,refreshOfferClock,pending,riskKey,eligib
 import {signatureSide,labBuild,labPreview,reviewIds} from './signature-lab.js';
 import {quizMarkup,QuizAdvance,toggleAuto} from './quiz-v331.js';
 import {ForegroundReceipt,forgeDisplayMs} from './classroom-flow.js';
-import {publicLevel} from './packages/content/economy.js';
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {buildReady} from './packages/content/forge.js';
 import {createBall,deleteBall,resetInventoryBall,setStorageLock,selectBall,selectBattleBall,inventoryBuild,freezeBattleBuild,releaseBattleBuild} from './packages/content/inventory.js';
 import {createPracticeLesson,tickPracticeLesson,practiceEligibility,practiceQuestion,practiceAnswer,practiceReceipt,acknowledgePracticeForge,practiceForge,practiceForgeView,finishPracticeLesson} from './packages/content/practice-loop.js';
@@ -161,7 +161,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
   }
   function growthBattleEntry(){
     const inv=state.lesson.inventory,id=inv.battleSlotId,b=Number.isInteger(id)?inv.slots[id]:null,active=state.lesson.phase==='ACTIVE',receipt=b?practiceReceipt(state.lesson,id):null;
-    const intro=b?portrait(ballOf(b))+'<h4>슬롯 '+(id+1)+' · Lv.'+publicLevel(b.level)+' '+esc(ballOf(b).name)+'</h4>':
+    const intro=b?portrait(ballOf(b))+'<h4>슬롯 '+(id+1)+' · Lv.'+effectiveDisplayLevel(b)+' '+esc(ballOf(b).name)+'</h4>':
       '<p>출전할 공을 골라주세요.</p>';
     const action=b&&pending(b)?button('growthSlot','다음 선택 완료','sf-primary',!active,id):
       button('growthBattle',state.history.length?'한 번 더':'CPU와 대결','sf-primary',!active||!eligibleEntry(b)||Boolean(receipt&&!receipt.acknowledged));
@@ -174,7 +174,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       const ready=eligibleEntry(x)&&(!receipt||receipt.acknowledged),selected=ready&&i===inv.battleSlotId;
       const label=x.locked?'경기 잠금':!ready?'선택 필요':selected?'출전 중':'이 공으로 출전';
       return button('growthBattleSlot',portrait(ballOf(x))+'<strong>'+esc(ballOf(x).profileName||ballOf(x).name)+
-        '</strong><small>Lv.'+publicLevel(x.level)+(x.storageLocked?' · 보관 잠금':'')+'</small><span>'+label+'</span>',
+        '</strong><small>Lv.'+effectiveDisplayLevel(x)+(x.storageLocked?' · 보관 잠금':'')+'</small><span>'+label+'</span>',
         selected?'sf-selected':'',!ready,i);
     });
     return '<div class="rank-battle-picks">'+picks.join('')+'</div>';
@@ -268,7 +268,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     if(!Number.isInteger(id)||!inv.slots[id])throw Error('출전 공을 먼저 선택하세요.');
     const own={...freezeBattleBuild(inv,id),id:'practice-me',name:'나의 공'};
     const pool=Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden),choice=pool[Math.floor(Math.random()*pool.length)];
-    const opponent={...signaturePreset(choice.id,own.level,'bca',Math.random()<.5?'a':'b'),id:'practice-cpu-1',name:'CPU 연습 상대'};
+    const opponent={...signaturePreset(choice.id,own.level,'bca',Math.random()<.5?'a':'b',own.prestige),id:'practice-cpu-1',name:'CPU 연습 상대'};
     const seed=Math.floor(Math.random()*0xffffffff),builds=[own,opponent];
     practiceArena=createArena(builds,{id:'cpu-'+(++lesson.serial),seed,outcomePolicy:'ranking',limitTicks:2400});
     state.builds=builds;state.battleSlot=id;state.battleInstance=own.instanceId;
@@ -355,7 +355,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       button('rematchPractice','같은 공으로 한 판 더','sf-primary')+button('labReplay','그대로 다시 보기')+
       button('openLab','조합 바꾸기')+'</div>'+
       '<div class="practice-pair">'+snapshot.frozenBuilds.map(b=>
-        '<p>'+esc(b.name)+' · Lv.'+(b.level+1)+' '+esc(ballOf(b).name)+' · 피해 '+(digits(summary.players.find(p=>p.id===b.id).damage)||'—')+'</p>'
+        '<p>'+esc(b.name)+' · Lv.'+effectiveDisplayLevel(b)+' '+esc(ballOf(b).name)+' · 피해 '+(digits(summary.players.find(p=>p.id===b.id).damage)||'—')+'</p>'
       ).join('')+'</div><p class="sf-note" data-result-seed="'+snapshot.seed+'">시드 '+snapshot.seed+' · '+summary.durationTicks+'틱</p></section>';
     root.closest('#dialog-content')?.scrollTo(0,0);
   }

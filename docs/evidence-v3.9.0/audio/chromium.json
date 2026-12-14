@@ -1,0 +1,119 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "duels": [
+    {
+      "classId": "sig_brawler",
+      "sound": true,
+      "played": 4,
+      "peak": 7,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_brawler",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_taichi",
+      "sound": true,
+      "played": 4,
+      "peak": 7,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_taichi",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_rail",
+      "sound": true,
+      "played": 3,
+      "peak": 6,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_rail",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_bomb",
+      "sound": true,
+      "played": 2,
+      "peak": 3,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_bomb",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_one_punch",
+      "sound": true,
+      "played": 3,
+      "peak": 5,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_one_punch",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_balloon",
+      "sound": true,
+      "played": 3,
+      "peak": 4,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_balloon",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_warlord",
+      "sound": true,
+      "played": 5,
+      "peak": 8,
+      "leaked": 0
+    },
+    {
+      "classId": "sig_warlord",
+      "sound": false,
+      "played": 0,
+      "peak": 0,
+      "leaked": 0
+    }
+  ],
+  "errors": [],
+  "codec": {
+    "mp3": "probably",
+    "blocked": false
+  },
+  "pause": 0.142026,
+  "resume": 0.278306,
+  "webAudio": {
+    "supported": true,
+    "state": "running",
+    "hidden": false
+  },
+  "continuous": true,
+  "audibleChecks": 7,
+  "sfx": "tested"
+}

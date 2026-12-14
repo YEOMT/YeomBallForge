@@ -15,7 +15,7 @@ export function burningMultiplier(a){
 // evaluated on application, before every original cap, never stored on a shot.
 export function hostileDamageMultiplier(a,h){
   if(!h.source||h.source===h.target)return 1;
-  const direct=h.kind!=='body'&&!h.reactive&&!h.derived&&!h.projectile?.reflected&&
+  const direct=!h.normalized&&h.kind!=='body'&&!h.reactive&&!h.derived&&!h.projectile?.reflected&&
     !['poison','burn','residualheat','wallslam'].includes(h.kind);
   const scale=direct&&!DOMINANT_DIRECT.has(h.source.classId)?(a.combatTuning?.directScale??1.25):1;
   return scale*burningMultiplier(a);

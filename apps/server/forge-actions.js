@@ -1,6 +1,6 @@
 import { randomUUID, randomInt } from 'node:crypto';
 import { ensure } from '../../packages/protocol/index.js';
-import { tierOf, publicLevel,DOMAIN_UNLOCK_LEVEL } from '../../packages/content/economy.js';
+import { tierOf, publicLevel,effectiveDisplayLevel,DOMAIN_UNLOCK_LEVEL } from '../../packages/content/economy.js';
 import {signatureAction,signatureBuild,signatureOwnerView} from '../../packages/content/signature-build.js';
 import { randomUnit, enhance, validateForgeQuote, forgeResultDelay, chooseClass, choosePath, chooseBall, resolveHidden, chooseTrait, buildReady, lockBuild } from './forge.js';
 
@@ -68,7 +68,7 @@ export function publicBuild(build) {
   if(!build)return null;
   if(signatureBuild(build)){
     const visible=signatureOwnerView(build);
-    visible.tier=tierOf(build.level);visible.displayLevel=publicLevel(build.level);
+    visible.tier=tierOf(build.level);visible.displayLevel=effectiveDisplayLevel(build);
     visible.domainUnlocked=build.level>=15&&buildReady(build);
     return visible;
   }

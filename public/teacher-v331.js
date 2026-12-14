@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {attendance,drainingText,voidText} from './classroom-live.js';
 import {ArenaView} from './arena.js';
@@ -66,7 +67,7 @@ export function teacherPrep({room}){
     (room.choiceOnly?'':'<details class="sf-panel sf-learning ct-roster"><summary>학생별 진행 상황 · '+count+'명</summary><ul>'+
       [...offline,...online].map(p=>{
         const status=quiz?(p.answered?'응답 '+p.answered+'회 · 정답 '+(p.correct||0)+'개':'미응답'):
-          (p.entryPreview?.label||'Lv.'+((p.level||0)+1))+(p.entryPreview?.ballName?' · '+p.entryPreview.ballName+' · '+p.entryPreview.reason:'')+
+          (p.entryPreview?.label||'Lv.'+effectiveDisplayLevel(p))+(p.entryPreview?.ballName?' · '+p.entryPreview.ballName+' · '+p.entryPreview.reason:'')+
           (p.pendingSlots?' · 선택 대기 '+p.pendingSlots+'개':'');
         return '<li'+(!p.connected?' class="sf-offline"':'')+'><b>'+esc(who(room,p.id,p.name))+'</b><span>'+esc(status)+(p.connected?'':' · 재접속 대기')+'</span></li>';
       }).join('')+'</ul></details>'+lateRoster);
