@@ -40,7 +40,7 @@ const reducedMass = (m, n) => m * n / (m + n);
 const strengthOf = energy => Math.min(1, Math.sqrt(2 * energy) / 280);
 const roundedStrength = energy => Math.round(strengthOf(energy) * 100) / 100;
 import {BODY_RESTITUTION,configureExpansion,prepareExpansion,dispatch,held,
-  expansionContact,expansionObjects,closeExpansion} from './signature-expansion.js';
+  expansionContact,expansionObjects,closeExpansion,reserveContactDamage} from './signature-expansion.js';
 const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
@@ -991,11 +991,19 @@ function applyDamage(a) {
     const { target, source } = h;
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
-    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(h.frozenElement??source.element, target.element) * signatureSkillMultiplier(a,h) : h.power)*hostileDamageMultiplier(a,h)));
-    if(h.signatureRoot){
+    const requested=source?source.atk*h.power:h.power;
+    const split=h.signatureRoot?.bodyAllocated!=null;
+    const basis=split?reserveContactDamage(h,requested):requested;
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? basis * advantage(h.frozenElement??source.element, target.element) * signatureSkillMultiplier(a,h) : basis)*hostileDamageMultiplier(a,h)));
+    // The original 17 jobs use post-modifier flat caps, including reflected hits.
+    if(h.signatureRoot&&!split){
       raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));
       h.signatureRoot.used+=raw;
     }
+    // Optional local instrument, never included in a snapshot or a packet.
+    if(split&&a.traceContactDamage)h.audit={
+      ...h.signatureRoot,rawBeforeModifiers:basis,rawAfterModifiers:raw,rootCapped:basis+1e-8<requested
+    };
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
     h.value = source ? defend(a, h, guarded) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
@@ -1013,6 +1021,8 @@ function applyDamage(a) {
     const bySource = new Map();
     for (const h of hits) {
       const amount = h.value * fraction;
+      if(h.audit)a.traceContactDamage({...h.audit,kind:h.kind,tick:a.tick,source:h.source.id,
+        actualHpLost:amount,burning:h.burningMultiplier,blocked:h.blocked});
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
       const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;

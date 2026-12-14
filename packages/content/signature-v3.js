@@ -1,9 +1,9 @@
 import {expansionData} from './signature-expansion.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.9.0';
+export const SIGNATURE_VERSION='3.9.1';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=9;
+export const ABILITY_REVISION=10;
 // The order defines the eight equiprobable intervals for signature offers.
 // Legacy forge rooms still use the three classes from economy.js.
 export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord']);

@@ -162,7 +162,7 @@ test('A ready fist cannot reach beyond the core, spend six waves or shorten its 
     advance(a);
     if (a.tick===70) assert.equal(b.sig.charged,true);
   }
-  assert.equal(b.sig.charged,false);
+  assert.equal(b.sig.charged,true); // held past the former global warning at 262
   assert.equal(event(a,'punch-contact'),undefined);
   a.tick=289;
   Object.assign(b,{vx:120,vy:0});Object.assign(t,{vx:-120,vy:0});
