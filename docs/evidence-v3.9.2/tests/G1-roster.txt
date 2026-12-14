@@ -1,0 +1,12 @@
+✔ 26 active jobs and 69 distinct contracts match the source table (5.7373ms)
+✔ archive cannot enter combat, change pass only buys active normal jobs (30.4301ms)
+✔ local retirement is explicit, idempotent and preserves historical choices, wallet and receipt (2.4949ms)
+✔ outstanding receipt and live offer block migration until acknowledgement and expiry (0.8111ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 685.3478

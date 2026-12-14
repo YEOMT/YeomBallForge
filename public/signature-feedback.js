@@ -41,7 +41,17 @@ const supporting={
   hourglass:['피격 기록','발자취','귀환점','기록 구슬','추적 시침','모래 고리','방향 기록','잔상 조정','모래 폭발','기록 복제','궤적 역재생','귀환점 재사용']
 };
 // Battle aliases also resolve on older, read-only replays.
+// The renderer also runs standalone in replay tools. Keep these aliases
+// checked against every server card, including the six awakenings.
+const rosterLabels={
+  sig_pure_basic:{"3":["단단한 핵","가벼운 튕김","바른 중심"],"6":["중량 압축","빠른 굴림","균형 잡기"],"9":["두꺼운 구피","높은 탄성","정확한 충돌"],"12":["무거운 정면","반사의 연속","흐트러지지 않는 중심"],"15":["밀도 완성","끊김 없는 굴림","정직한 강타"],"16":["중전차","완전체"],"18":["초밀도","내구 반발","초정밀 구체"],"20":["절대체","초탄성체","완전구체"]},
+  sig_golden_spin:{"3":["균일한 회전","경쾌한 투척","접선 전달"],"6":["골든 리듬","빠른 철구","비틀린 일격"],"9":["회전 균형","곡면의 호","잔류 회전"],"12":["철구 연마","재투척 숙련","원심 반발"],"15":["황금비 집중","되튐 조절","회전의 축"],"16":["황금장방형","회전일체"],"18":["회전 증폭","연속 박자","파장 전달"],"20":["완전한 황금회전","쌍철구의 기적","무한회전의 계승"]},
+  sig_vampire:{"3":["첫 갈증","잔혈 흡수","야행 본능"],"6":["송곳니 연마","안정된 혈맥","급습"],"9":["깊은 이빨","진홍 맥동","피의 분노"],"12":["빠른 물기","응축 생명력","어둠의 발걸음"],"15":["사냥 본능","혈액 보존","광란의 송곳니"],"16":["불사의 혈족","혈귀의 광란"],"18":["혈색 추격","핏빛 축복","피의 공명"],"20":["혈월의 포식","심홍 광란","피의 균형"]},
+};
 const expansion={
+  sig_pure_basic:['몸통 충돌'],
+  sig_golden_spin:['회전 철구'],
+  sig_vampire:['송곳니'],
   sig_brawler:["난투 연타",["속권","강권","보법"],["백렬난무","최후의 너클","파고드는 난타"]],
   sig_taichi:["태극 되치기",["유수","반격","회류"],["무극수","천지반격","음양교대"]],
   sig_rail:["레일 충각",["질주","충각","선회"],["종단질주","파쇄충각","반사연선"]],
@@ -51,6 +61,7 @@ const expansion={
   sig_warlord:["잡아 메치기",["강완","회전","벽쇄"],["패왕메치기","천하회전","파성낙하"]]
 };
 const contacts={
+  sig_pure_basic:'part',sig_golden_spin:'ricochet',sig_vampire:'slash',
   sig_brawler:'jab',sig_taichi:'parry',sig_rail:'skid',sig_bomb:'blast',
   sig_one_punch:'haymaker',sig_balloon:'rubber',sig_warlord:'swing',
   gomu_pirate:'stretch',muhahan:'refraction',
@@ -68,6 +79,7 @@ export function signatureStyle(id){
   const added=Object.hasOwn(expansion,job)&&expansion[job];
   if(prefix!=='v3'||fields.length!==4||!added&&!Object.hasOwn(moves,job))return;
   if(added&&stage==='base'&&side==='a'){
+    if(job==='sig_pure_basic')return;
     const style={job,level:2,lane:0,side,contactLabel:added[0],sound:contacts[job]};
     cache.set(id,style);return style;
   }
@@ -78,9 +90,10 @@ export function signatureStyle(id){
   const domain=stage==='domain',level=domain?16:Number(stage),lane='abc'.indexOf(side);
   if(!domain&&(![3,6,9,12,15,18,20].includes(level)||stage!==String(level))||side.length!==1||lane<0||lane>(domain?1:2))return;
   if(added){
-    const contactLabel=domain?undefined:level===20?added[2][lane]:added[1][lane]+' Lv.'+level;
+    const contactLabel=rosterLabels[job]?.[level]?.[lane]??(domain?undefined:level===20?added[2][lane]:added[1][lane]+' Lv.'+level);
     const move=offsets[level]!=null?contactLabel:undefined;
     const style={job,level,lane,side,domain,move,contactLabel,sound:contacts[job]};
+    if(job==='sig_pure_basic')style.passive=true;
     cache.set(id,style);return style;
   }
   const move=moves[job][offsets[level]+lane];
@@ -94,7 +107,7 @@ export function signatureStyle(id){
 // a rejected spawn, a blocked shot or 0 damage into a hit or a finisher.
 export function signatureSignal(e,revision=0){
   const style=signatureStyle(e.abilityId);
-  if(!style)return;
+  if(!style||style.passive)return;
   if(e.type==='hit'){
     if(!(e.damage>0))return;
     const end=revision<5&&!!e.decisive,first=(e.strike??1)===1;

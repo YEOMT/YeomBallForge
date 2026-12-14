@@ -1,6 +1,6 @@
 // Canvas projections of the public frame only. This module never schedules
 // spawns, predicts hits, or consults the student's current inventory.
-import {SIGNATURE_CLASSES,signaturePick,signatureName} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signaturePick,signatureName} from './packages/content/signature-v3.js';
 import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
 import {signatureStyle} from './signature-feedback.js';
@@ -10,7 +10,7 @@ import {auraArt,zoneArt,hiddenPart} from './awakened-visuals.js';
 
 const turn=Math.PI*2;
 const ink=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#13639a':
-  b.abilityRevision>=5&&b.classId==='gravity'?'#593a78':SIGNATURE_CLASSES[b.classId]?.c||'#385379';
+  b.abilityRevision>=5&&b.classId==='gravity'?'#593a78':(SIGNATURE_CLASSES[b.classId]??SIGNATURE_ARCHIVE[b.classId])?.c||'#385379';
 const glow=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#48e7ff':
   b.abilityRevision>=5&&b.classId==='gravity'?'#ffc866':resolveBallVisual(b).accent||'#b0daf8';
 function ring(c,r,color,width=1){
@@ -27,6 +27,11 @@ export function signatureLabel(b,tick,refined=false){
   if(!s)return '';
   const domain=signaturePick(b.classId,'domain',s.awakeningPick);
   const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
+  if(b.classId==='sig_pure_basic'){
+    if(final&&b.level>=19)return '초월(상시) · '+final.name;
+    if(domain&&b.level>=15)return '각성(상시) · '+domain.name;
+    return '패시브 · 고유 공격 없음';
+  }
   if(final&&b.classId.startsWith('sig_')&&s.ultimateAt!=null){
     if(tick<s.castUntil)return '초월 준비 · '+final.name;
     if(s.charged)return '초월 대기 · '+final.name;
@@ -48,9 +53,10 @@ export function combatName(b){
   return b.ballName||(b.signature?signatureName(b.classId,b.level):null);
 }
 export function loadoutLabel(b,width=Infinity){
-  const s=b.signature,c=SIGNATURE_CLASSES[b.classId];
+  const s=b.signature,c=SIGNATURE_CLASSES[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!s||!c)return '';
   const picks=s.augmentPicks||{};
+  const passive=b.classId==='sig_pure_basic';
   const line=Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();
   const zone=s.awakeningPick?.toUpperCase(),final=picks[20]?.toUpperCase();
   if(width<195){
@@ -59,8 +65,9 @@ export function loadoutLabel(b,width=Infinity){
     const key=picks[15]?15:picks[9]?9:Object.keys(picks).filter(k=>k<20).at(-1);
     const milestone=key?key+picks[key].toUpperCase():'';
     const tiny=width<126;
-    return [milestone,zone?(tiny?'각':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
+    return [milestone,zone?(tiny?'각':passive?'각성':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
   }
+  if(passive)return [line,zone?'각성(상시) '+zone:'',final?'초월(상시) '+final:''].filter(Boolean).join(' · ');
   return [line,zone?'영역 '+zone:'',final?'초월 '+final:''].filter(Boolean).join(' · ');
 }
 // Gradients are defined in local drawing units. Keep only the last
@@ -78,7 +85,7 @@ function paint(c,slot,key,build){
 export function drawSignatureGround(c,f,options){
   for(const b of f.balls){
     const s=b.signature,z=s?.zone;
-    if(!z)continue;
+    if(!z||b.classId==='sig_pure_basic')continue;
     const col=ink(b),width=z.right-z.left,clock=options.reduced?0:f.tick;
     c.save();clip(c,z);
     c.fillStyle=paint(c,z.left?'right':'left',col+'-'+z.left+'-'+z.right,()=>{
@@ -118,7 +125,7 @@ export function drawSignatureGround(c,f,options){
 
 export function drawSignatureAura(c,b,tick,options,refined=false){
   const s=b.signature;
-  if(!s||b.level<4)return;
+  if(!s||b.level<4||b.classId==='sig_pure_basic')return;
   const r=b.r,bright=glow(b),col=ink(b),angle=options.reduced?0:tick*.023;
   if(options.effects===false)return;
   c.save();

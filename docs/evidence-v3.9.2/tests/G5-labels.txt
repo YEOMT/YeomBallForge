@@ -1,0 +1,16 @@
+✔ saved skill labels match all 546 build choices and 52 awakenings (20.9137ms)
+✔ locked source, target, ability, domain, wall, unique event IDs and rounding (3.6232ms)
+✔ invalid owner and unavailable IDs do not fabricate the current job move (1.2808ms)
+✔ one line names a confirmed winner and the requested player’s own move only (1.8284ms)
+✔ Local v3 lesson carries pending choices and duplicate-safe receipts across the first 60s (12.7018ms)
+✔ Practice offers the same ten candidates only after confirmation of a paid Lv.5 success (30.907ms)
+✔ Local hidden expiry returns to the same pending augment, with no new roll or wallet credit (3.8551ms)
+✔ Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.22 (2.8009ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 637.7763

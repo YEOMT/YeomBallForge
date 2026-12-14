@@ -1,0 +1,27 @@
+✖ signature-v3 · incomplete choices persist past 60 seconds, tournament uses another build or temporary core (31.0534ms)
+✖ v3.9.2 handshake isolates old clients and preserves signature choice IDs (18.482ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 54
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14642.1991
+✖ failing tests:
+✖ signature-v3 · incomplete choices persist past 60 seconds, tournament uses another build or temporary core (31.0534ms)
+  Error: 출전할 수 없는 직업입니다.
+✖ v3.9.2 handshake isolates old clients and preserves signature choice IDs (18.482ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'job')
+✖ v3.2 · both new careers enter ranking and tournament after accepting independent Lv.16 offers (419.0257ms)
+ℹ tests 274
+ℹ suites 0
+ℹ pass 273
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24372.4329
+✖ failing tests:
+✖ v3.2 · both new careers enter ranking and tournament after accepting independent Lv.16 offers (419.0257ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:

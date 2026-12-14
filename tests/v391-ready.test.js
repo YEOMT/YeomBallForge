@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
-import {signaturePreset} from '../packages/content/signature-build.js';
+import {stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {contactArena} from './archived-contact-fixture.js';
 import {packFrame,unpackFrame} from '../apps/server/replay-record.js';
 
 function game(job,level=20){
-  const a=createArena([
-    {id:'p',...signaturePreset('sig_'+job,level-1,'a','a')},
-    {id:'q',...signaturePreset('basic',0)}
+  const a=contactArena([
+    ['p','sig_'+job,level-1,'a','a'],
+    ['q','basic',0]
   ],{seed:391,id:'ultimate'});
   const [p,q]=a.balls;
   q.hp=q.maxHp=q.initialMaxHp=p.maxHp;

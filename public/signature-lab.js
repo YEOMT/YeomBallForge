@@ -1,6 +1,7 @@
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName} from './packages/content/signature-v3.js';
 import {signaturePreset} from './packages/content/signature-build.js';
+import {choiceInfo,passiveStage} from './signature-choice.js';
 import {portrait,htmlEsc as esc} from './ball-ui.js';
 
 // Keep the home lab normal-only. Results can temporarily unlock accepted
@@ -32,9 +33,16 @@ export function labPreview(state,side){
 export function signatureSide(state,side){
   const b=labBuild(state,side),c=classes[b.classId],level=effectiveDisplayLevel(b);
   const tune=choices.filter(lv=>lv<=level).map(lv=>{
-    const options=lv===16?c.a:c.u.map((d,i)=>[lv===20&&c.ult?c.ult[i]:d[0],d[AUGMENT_LEVELS.indexOf(lv)+1]]);
+    const options=Array.from(lv===16?'ab':'abc',(dir,i)=>{
+      if(c.pickNames){
+        const {name,description}=choiceInfo(c,lv,dir);
+        return [name,description];
+      }
+      return lv===16?c.a[i]:[lv===20&&c.ult?c.ult[i]:c.u[i][0],c.u[i][AUGMENT_LEVELS.indexOf(lv)+1]];
+    });
     const pick=state[side+lv]||'a';
-    return select('Lv.'+lv+(lv===16?' 각성':lv===20?' 초월':' 증강'),side+lv,pick,
+    const stage=c.id==='sig_pure_basic'?passiveStage(lv):lv===16?'각성':lv===20?'초월':'증강';
+    return select('Lv.'+lv+' '+stage,side+lv,pick,
       options.map(([name,desc],i)=>['abc'[i],'ABC'[i]+' · '+name,desc]));
   }).join('');
   const tag=side==='left'?'내 연습 공':'상대 공';

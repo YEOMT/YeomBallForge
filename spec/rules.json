@@ -1,10 +1,10 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.9.1",
-  "baseCommit": "7180f3eb86ca937d7659407fda0ef11314d9f2d1",
+  "version": "3.9.2",
+  "baseCommit": "711f93a943fe27c6f9d3dbd7ea20cc29da94fcbd",
   "rulesetId": "signature-v3",
-  "abilityRevision": 10,
-  "economyVersion": "signature-economy-v3.9.0",
+  "abilityRevision": 11,
+  "economyVersion": "signature-economy-v3.9.2",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -156,7 +156,9 @@
       "muhahan",
       "sig_one_punch",
       "sig_balloon",
-      "sig_warlord"
+      "sig_warlord",
+      "sig_golden_spin",
+      "sig_vampire"
     ],
     "allowRepeatPaidSuccess": true
   },
@@ -404,13 +406,13 @@
       "example": "종단질주"
     },
     {
-      "id": "sig_bomb",
-      "name": "폭탄볼",
-      "color": "#FFB151",
-      "outline": "#632E1C",
-      "face": "heavy",
-      "motif": "파편",
-      "example": "초단도화"
+      "id": "sig_pure_basic",
+      "name": "기본볼",
+      "color": "#86D7FF",
+      "outline": "#154379",
+      "face": "round",
+      "motif": "몸통 충돌",
+      "example": "절대체"
     },
     {
       "id": "sig_one_punch",
@@ -438,6 +440,24 @@
       "face": "heavy",
       "motif": "잡기",
       "example": "패왕메치기"
+    },
+    {
+      "id": "sig_golden_spin",
+      "name": "황금회전볼",
+      "color": "#F7D256",
+      "outline": "#594310",
+      "face": "heavy",
+      "motif": "회전 철구",
+      "example": "완전한 황금회전"
+    },
+    {
+      "id": "sig_vampire",
+      "name": "흡혈볼",
+      "color": "#FF6487",
+      "outline": "#541634",
+      "face": "heavy",
+      "motif": "송곳니",
+      "example": "혈월의 포식"
     }
   ],
   "refund": {

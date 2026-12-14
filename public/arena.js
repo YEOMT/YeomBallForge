@@ -1,3 +1,4 @@
+import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
 import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
 import {withArtRevision,confirmedBurst} from './awakened-visuals.js';
@@ -376,7 +377,7 @@ export class ArenaView{
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
     const players=f.balls.filter(b=>final?(b.id===final.winner.id||end.age<345):b.alive).map(b=>{
       const next=nextBalls.get(b.id)||b;
-      return {...b,...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
+      return {...recordedAim(b,sample.tick,sample.next.events),...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
     });
     const byId=new Map(players.map(p=>[p.id,p]));
     const colors=new Map(f.balls.map(b=>[b.id,colorOf(b)]));
@@ -447,6 +448,11 @@ export class ArenaView{
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
         for(const o of f.objects){
+          if(o.kind==='steelball'){
+            drawSteelball(c,byId.get(o.ownerId),o,nextObjects.get(o.id),f.tick,sample.next.tick,
+              sample.tick,sample.next.events||[],this.options);
+            continue;
+          }
           if(!o.signature)continue;
           const n=nextObjects.get(o.id);
           const pos=n&&!o.warning&&n.teleportedAt==null?mix(o,n,t):o;
@@ -466,6 +472,7 @@ export class ArenaView{
     // Draw the two gate rims behind the travelling ball so its face stays
     // legible. The warning and the portal event own separate tick intervals.
     if(!final&&f.rulesetId==='signature-v3'){
+      for(const b of players)if(b.classId==='sig_vampire')drawFangAim(c,b,sample.tick,this.options);
       for(const e of this.fx){
         if(e.kind==='portal'||e.kind==='portal-warning')
           drawGate(c,e,byId.get(e.sourceId),sample.tick,this.options);
@@ -491,13 +498,16 @@ export class ArenaView{
         }
       }else if(modern)this.motionTrails.delete(b.id);
       if(!reduced)drawReturn(c,b,this.previous,sample.tick,this.options);
+      const spin=b.classId==='sig_golden_spin'?drawSpin(c,b,sample.tick,this.options):0;
       c.save();c.translate(b.x+pose.x,b.y+pose.y);
       beforeCore(c,b,sample.tick,this.fx,this.options);
       if(pose.sx!==1||pose.sy!==1){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
       }
       if(b.signature)drawSignatureAura(c,b,sample.tick,this.options,f.abilityRevision>=2);
+      if(spin)c.rotate(spin);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
+      if(spin)c.rotate(-spin);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
         const rim=b.classId==='gravity'?'#FFCD74':b.classId==='muhahan'?'#76D8FF':'#C9E5FF';
         circle(c,0,0,b.r+.4,null,rim+'CE',.72);
@@ -512,7 +522,7 @@ export class ArenaView{
       if(b.evolution?.ready||b.awakeningState?.status==='active'){c.save();c.setLineDash(b.awakeningState?.status==='active'?[3,1]:[1,3]);circle(c,0,0,b.r+1.5,null,b.awakeningState?.status==='active'?'#a47c1f':b.color,1.1);c.restore();}
       if(b.status?.includes('frost')){c.save();c.strokeStyle='#4cabc6';c.lineWidth=.9;for(let i=0;i<5;i++){const a=i*TAU/5,r=b.r*.78;line(c,Math.cos(a)*r,Math.sin(a)*r,Math.cos(a)*(r+2),Math.sin(a)*(r+2),'#b1e5ed',1.2);}c.restore();}
       // A short, local T1 entrance; never covers the quiz or delays the match.
-      if(b.level===19&&f.tick<90){
+      if(b.level===19&&f.tick<90&&b.classId!=='sig_pure_basic'){
         const entrance=1-f.tick/90;
         c.save();c.globalAlpha=entrance;
         circle(c,0,0,b.r+5+(this.options.reduced?0:(1-entrance)*17),null,'#b68a20',1.7);
@@ -534,7 +544,7 @@ export class ArenaView{
     }
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick,trail:f.abilityRevision>=5?.7:1};
     for(const obj of final?[]:f.objects){
-      if(obj.signature)continue;
+      if(obj.signature||obj.kind==='steelball')continue;
       if(['domain-hazard','domain-crystal'].includes(obj.kind)){drawDomainHazard(c,obj,f,this.domainPaint,quality);continue;}
       // Ultimate warnings use the authority's fixed geometry. The living part
       // keeps its real body/HP; only its additional attack is territory-clipped.
@@ -561,10 +571,16 @@ export class ArenaView{
     for(const e of this.fx){
       const age=Math.max(0,now-e.at);
       if(e.joined||age>440||e.kind==='pressure')continue;
+      if(e.type==='heal'&&e.kind==='vampire-heal'){
+        if(!final||final.winner.id===e.sourceId)drawLeech(c,e,byId.get(e.sourceId),age,this.options);
+        continue;
+      }
       if(final&&(!['ko','hit','wall','part-hit','contact'].includes(e.type)||
           (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
       const source=byId.get(e.sourceId);
+      if(source?.classId==='sig_golden_spin')drawSpinEvent(c,e,age,this.options);
+      if(source?.classId==='sig_vampire')drawFangHit(c,e,age,this.options);
       if(e.type==='skill'&&source?.classId.startsWith('sig_')){
         if(e.kind!=='brawler-start'||!this.fx.some(hit=>hit.type==='hit'&&hit.rootAttackId===e.rootAttackId&&hit.kind==='brawler-fist'))
           drawContactSkill(c,e,source,age,sample.tick,this.options);

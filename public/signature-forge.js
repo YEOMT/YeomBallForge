@@ -1,10 +1,10 @@
 import {effectiveDisplayLevel} from './packages/content/economy.js';
-import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {signatureRef} from './packages/content/signature-build.js';
 import {forgeQuote,buildReady} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
 import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
-import {choiceInfo} from './signature-choice.js';
+import {choiceInfo,passiveStage} from './signature-choice.js';
 
 const normal=Object.values(classes).filter(row=>!row.hidden);
 const indexOf=letter=>'abc'.indexOf(letter);
@@ -29,6 +29,7 @@ export function signatureDraft(b,action,value,previous){
 // generated the controls, so a refresh/replacement can never confirm a stale choice.
 export function signatureCommand(b,draft){
   if(!draft?.value||draft.key!==key(b))return null;
+  if((draft.kind==='change'||draft.kind==='class')&&!normal.some(row=>row.id===draft.value))return null;
   const fields={...signatureRef(b),resultId:b.lastForge?.resultId};
   if(draft.kind==='change'&&!pending(b))return ['changeClass',{...signatureRef(b),classId:draft.value,confirm:true}];
   if(draft.kind!==type(b))return null;
@@ -38,7 +39,7 @@ export function signatureCommand(b,draft){
 }
 
 function buildList(b,other){
-  const c=classes[b.classId];
+  const c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!c)return '';
   const rows=[];
   const add=(lv,title,first,second)=>{
@@ -63,7 +64,9 @@ export function buildDetails(b){
 }
 
 function choicePanel(b,draft,off,canChange,mode){
-  const c=classes[b.classId],selected=draft?.value;
+  const c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId];
+  const grid=mode==='class'||mode==='change',change=mode==='change';
+  const selected=grid?normal.find(row=>row.id===draft?.value)?.id:draft?.value;
   if(mode==='hidden-offer'){
     const offer=b.hiddenOffer,rare=classes[offer?.classId];
     if(!rare)return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
@@ -74,7 +77,7 @@ function choicePanel(b,draft,off,canChange,mode){
       <div class="sig-actions">${btn('hidden','지금 공 유지',off,'no')}${btn('hidden','Lv.2로 전직',off,'yes','sf-primary')}</div>
       <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
   }
-  const grid=mode==='class'||mode==='change',change=mode==='change',other=change&&classes[selected];
+  const other=change&&classes[selected];
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong>`,row.c,off||change&&row.id===b.classId)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
@@ -86,15 +89,17 @@ function choicePanel(b,draft,off,canChange,mode){
   const comparison=other?`<div class="sig-compare"><strong>${esc(signatureName(b.classId,b.level))} → ${esc(signatureName(other.id,b.level))}</strong>
     <p>레벨과 증강·각성 방향을 유지해요.</p>${buildList(b,other)}</div>`:'';
   const lv=effectiveDisplayLevel(b);
-  const heading=grid?label[mode]:'Lv.'+lv+' '+milestone[lv];
+  const passive=!grid&&c?.id==='sig_pure_basic';
+  const title=passive?passiveStage(lv):label[mode];
+  const heading=grid?title:'Lv.'+lv+' '+(passive?title:milestone[lv]);
   const links=!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
-    <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${label[mode]}">${list.join('')}</div>
+    <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${title}">${list.join('')}</div>
     ${grid&&!change?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].intro??classes[selected].desc):'공을 골라 보세요')+'</p>':''}
     ${comparison}
-    <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>
+    <div class="sig-actions">${change?btn('sigCancel','취소',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':passive?'이 패시브로 확정':ok[mode],off||!selected||change&&!canChange,'','sf-primary')}</div>
   </section>`;
 }
 
@@ -111,7 +116,7 @@ export function riskKey(b,quote){
 }
 
 export function signatureForge(s){
-  const b=s.me,lv=effectiveDisplayLevel(b),c=classes[b.classId],receipt=b.lastForge;
+  const b=s.me,lv=effectiveDisplayLevel(b),c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId],receipt=b.lastForge;
   const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));
   const blocked=off||s.room.choiceOnly||s.room.phase==='DRAINING',canChange=!!(c&&s.changePasses&&!pending(b)&&!blocked);
   const draft=s.draft?.key===key(b)?s.draft:null;
@@ -123,7 +128,7 @@ export function signatureForge(s){
     const from=receipt.before?.ballName,to=receipt.after?.ballName;
     const evolved=success&&[5,10,16,20].includes(lv)&&from&&to&&from!==to;
     const title=success?'강화 성공!':'강화 실패 · Lv.'+lv+(receipt.protected||receipt.previous===receipt.level?' 유지':'로 하락');
-    const note=success?(lv===20?'초월 달성':lv===16?'영역 각성 해금':lv===2&&!c?'직업을 골라요':evolved?'':name)
+    const note=success?(c?.id==='sig_pure_basic'&&[16,20].includes(lv)?passiveStage(lv)+' 해금':lv===20?'초월 달성':lv===16?'영역 각성 해금':lv===2&&!c?'직업을 골라요':evolved?'':name)
       :receipt.safeguard?'안전장치 사용 → Lv.9':receipt.previous>receipt.level?'직업과 선택은 남아 있어요':'';
     return wrap(`<section data-result-id="${esc(receipt.resultId)}" class="sig-pane sig-receipt ${success?'sig-up':''}" role="status">
       <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}</strong>
@@ -164,7 +169,8 @@ export function signatureForge(s){
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
     <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
     <small class="sig-wallet">강화권 ${b.tickets}장</small>
-    ${b.awakeningPick&&lv>=16?`<small>영역 · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
+    ${c?.id==='sig_pure_basic'?'<small>패시브 · 고유 공격 없음</small>':''}
+    ${b.awakeningPick&&lv>=16?`<small>${c?.id==='sig_pure_basic'?passiveStage(16):'영역'} · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
     ${c&&s.changePasses?btn('sigChange','직업 변경 · 1장',!canChange):''}</div>
     ${b.locked?'<p>출전 중 · 다른 공을 육성할 수 있어요.</p>':b.storageLocked?'<p>보관 잠금을 해제하면 육성할 수 있어요.</p>':options}
     ${buildDetails(b)}</section>`);

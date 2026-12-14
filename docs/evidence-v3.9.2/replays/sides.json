@@ -1,0 +1,194 @@
+[
+  {
+    "classes": [
+      "sig_pure_basic",
+      "sig_pure_basic"
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "tick": 2400,
+    "reason": "decision_time",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "aa0e6ceb402052cb7d736324b306c97b2e7494d26d95b6c7d459dc300b6c00a4",
+    "resultSHA": "11a54b7b367a39791460719af6e537a0eb70909ce1e64f3cd9eaaf76a5a4a6aa"
+  },
+  {
+    "classes": [
+      "sig_pure_basic",
+      "sig_pure_basic"
+    ],
+    "sides": [
+      1,
+      0
+    ],
+    "tick": 2400,
+    "reason": "decision_time",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "c0e2c3c0aa03c2a2e354ab731db0a397452f2fb28a264f5ab616cc9a907dc371",
+    "resultSHA": "b095cab8a2765c65909b5d3a171e862698caa4d8be33bdddca0f054d0e94ee05"
+  },
+  {
+    "classes": [
+      "sig_pure_basic",
+      "sig_golden_spin"
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "tick": 1135,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "1",
+    "eventSHA": "6ed356619f7e55e9fa01114de14ae81890036257c41b93fd4207732ce9657726",
+    "resultSHA": "934694842e351a16aebde99d23f432a0dd5f786c3f1ea925559b49217a4f9d9b"
+  },
+  {
+    "classes": [
+      "sig_golden_spin",
+      "sig_pure_basic"
+    ],
+    "sides": [
+      1,
+      0
+    ],
+    "tick": 868,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "1",
+    "eventSHA": "39af9d2d2f5ccf41c5163089c35308c946ab405ae68bfcdf06310bc4dce93a62",
+    "resultSHA": "a58d98b4c5032e3200aa5985689f123b7e0a183434baae1a43517bb9f1473687"
+  },
+  {
+    "classes": [
+      "sig_pure_basic",
+      "sig_vampire"
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "tick": 1587,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "1",
+    "eventSHA": "b9c34662b9e912122781b3238baa02fc15ff55db07fe074ed2f0aa872acefc74",
+    "resultSHA": "4e2b82c6956372dd19c7ae8b881ac5f0fa617a361e2742dfd38cd9937cddb050"
+  },
+  {
+    "classes": [
+      "sig_vampire",
+      "sig_pure_basic"
+    ],
+    "sides": [
+      1,
+      0
+    ],
+    "tick": 1216,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "1",
+    "eventSHA": "ba4a0613f03280083982a238dd7def64483422fedb1e5081c931619b7432286a",
+    "resultSHA": "d52b8dbbe8f2d9b976a396f64302f9cd8059b7fe54205fbc1da7a2362c2b149f"
+  },
+  {
+    "classes": [
+      "sig_golden_spin",
+      "sig_golden_spin"
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "tick": 493,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "f3cc5fc952dc92a821518707b79adb423caed5e9a2f7ea06c2bf44554dcfe926",
+    "resultSHA": "e7fceee79343ad7e3b3ef5b4b9c92d975d624f6292040932b4c328df1e4c4121"
+  },
+  {
+    "classes": [
+      "sig_golden_spin",
+      "sig_golden_spin"
+    ],
+    "sides": [
+      1,
+      0
+    ],
+    "tick": 483,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "c2f84cc67773778d487c319df60eb28bffd0cea9cf63af473c3e83ab6bb1ffe1",
+    "resultSHA": "19ca71007e5ec4004d009fce5de3b160e5c6e0573da044807c475b64a4d92df2"
+  },
+  {
+    "classes": [
+      "sig_golden_spin",
+      "sig_vampire"
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "tick": 476,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "75cfa77e425667458b0635c77dc5bf37d22817753e9d38a1236641fc7b3f4c9d",
+    "resultSHA": "8dc7fa164c1839b2ec607f275d5e13cb1828c242303233e93c02613d5b2b1fd6"
+  },
+  {
+    "classes": [
+      "sig_vampire",
+      "sig_golden_spin"
+    ],
+    "sides": [
+      1,
+      0
+    ],
+    "tick": 479,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "63a32e2466d56389229262d08aefdb149c0d1de7f32731da1b39545a9f433302",
+    "resultSHA": "6fee88ec063efd5c823c9b44d8560e46627edab121999524d6f6895d70f31f11"
+  },
+  {
+    "classes": [
+      "sig_vampire",
+      "sig_vampire"
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "tick": 1134,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "2dd761fb1691dbe81be8a29dc4e76dd270936a83e8a50d4b93dd076822d74be5",
+    "resultSHA": "d489a363293b6d7557d78433ab36d74dca0d62a44bcc78f195066dee9cd19e84"
+  },
+  {
+    "classes": [
+      "sig_vampire",
+      "sig_vampire"
+    ],
+    "sides": [
+      1,
+      0
+    ],
+    "tick": 1134,
+    "reason": "ko",
+    "seed": 392419,
+    "winner": "0",
+    "eventSHA": "39fde6bd892ccd8c9b6512c02a2d521285db978434f6a7859c46bea7afde8a36",
+    "resultSHA": "d489a363293b6d7557d78433ab36d74dca0d62a44bcc78f195066dee9cd19e84"
+  }
+]

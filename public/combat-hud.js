@@ -94,7 +94,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     }
     const progress=resource?clamp((resource.value??resource.current??0)/(resource.max||resource.cap||1),0,1):
       evo?.max?clamp(evo.value/evo.max,0,1):0;
-    if(progress>0&&!(spectating&&b.signature)){
+    if(progress>0&&b.classId!=='sig_pure_basic'&&!(spectating&&b.signature)){
       c.fillStyle='#334155';c.fillRect(x,y+barH+24,width,3);
       c.fillStyle=action?'#ffdc73':'#66d3c8';c.fillRect(x+(right?1-progress:0)*width,y+barH+24,width*progress,3);
     }

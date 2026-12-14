@@ -1,9 +1,12 @@
-import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName} from './packages/content/signature-v3.js';
 import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
-import {choiceInfo} from './signature-choice.js';
+import {choiceInfo,passiveStage} from './signature-choice.js';
 
 // Match-up notes describe observable conditions. The balls move automatically.
 const notes={
+  sig_pure_basic:'패시브 · 고유 공격 없음. 체력과 탄성, 몸통 충돌을 키워 정면으로 맞서요.',
+  sig_golden_spin:'움직이며 회전을 모아 철구를 던져요. 벽에 튕긴 철구도 맞히면 상대의 궤도를 비틀어요.',
+  sig_vampire:'송곳니가 닿을 때 입힌 피해의 일부를 회복해요. 상대가 예고 범위를 벗어나면 물 수 없어요.',
   gomu_pirate:'주먹이 뻗은 뒤 반동으로 돌아와요. 연타와 큰 주먹은 궤도가 정해진 뒤 옆으로 빠지는 상대에게 빗나가기 쉬워요.',
   muhahan:'진로에 놓인 청백색 선으로 끌어당겨요. 장막은 접근이나 투사체를 한 번 막으면 깨져요.',
   crimson:'벽을 여러 번 찍고 돌아오는 궤도에서 강해요. 돌진 전에 감속시키는 빌드가 연속 충돌을 줄여요.',
@@ -54,11 +57,23 @@ function detail(row,n){
       '<li><b>'+'ABC'[i]+' · '+esc(name)+'</b><p>'+esc(trigger)+' · '+esc(description)+'</p></li>').join('')+'</ol>';
 }
 
+function archive(){
+  const {id,n}=SIGNATURE_ARCHIVE.sig_bomb;
+  return `<details class="sig-guide sg-archive"><summary>퇴역 기록 · ${esc(n[0])}</summary>
+    <div class="sg-info"><div>${[2,16,20].map(lv=>portrait({classId:id,level:lv-1})).join('')}</div></div>
+    <p>이전 경기의 모습이에요. 새 경기에서는 기본볼을 선택할 수 있어요.</p></details>`;
+}
+
+function stageLabel(n,id){
+  const name=id==='sig_pure_basic'?passiveStage(n):({9:'새 기술',15:'연계 완성',16:'영역 각성',20:'초월'}[n]||'증강');
+  return 'Lv.'+n+' '+name;
+}
+
 export function guideMarkup(discovered=[]){
   const rows=catalog(discovered);
   const jobs=rows.map(c=>'<option value="'+c.id+'">'+(c.hidden?'히든 · ':'')+esc(c.name)+'</option>');
   const levels=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b).map(n=>
-    '<option value="'+n+'"'+(n===16?' selected':'')+'>Lv.'+n+({9:' 새 기술',15:' 연계 완성',16:' 영역 각성',20:' 초월'}[n]||' 증강')+'</option>');
+    '<option value="'+n+'"'+(n===16?' selected':'')+ '>'+stageLabel(n)+'</option>');
   return `<section class="art-shelf">
     <div class="art-toolbar"><div role="group" aria-label="이미지 크기">${[32,40,48,64].map(n=>
       '<button type="button" data-size="'+n+'" aria-pressed="'+(n===64)+'">'+n+' px</button>').join('')}</div>
@@ -68,9 +83,10 @@ export function guideMarkup(discovered=[]){
     <details class="sig-guide"><summary>전투 도감 · 기술과 상성</summary>
       <div class="sg-pick"><select aria-label="도감 직업">${jobs.join('')}</select>
       <select aria-label="도감 단계">${levels.join('')}</select></div><div class="sg-info" aria-live="polite"></div></details>
-    <h3>일반 <small>16</small></h3><div class="art-grid">${cards(rows.filter(r=>!r.hidden),2)}</div>
-    <h3>히든 <small>발견 ${rows.filter(r=>r.hidden&&!r.locked).length} / 8</small></h3>
+    <h3>일반 <small>${rows.filter(r=>!r.hidden).length}</small></h3><div class="art-grid">${cards(rows.filter(r=>!r.hidden),2)}</div>
+    <h3>히든 <small>발견 ${rows.filter(r=>r.hidden&&!r.locked).length} / ${rows.filter(r=>r.hidden).length}</small></h3>
     <div class="art-grid art-rare">${cards(rows.filter(r=>r.hidden),2)}</div>
+    ${archive()}
   </section>`;
 }
 export function bindGuide(root,discovered=[]){
@@ -82,6 +98,7 @@ export function bindGuide(root,discovered=[]){
     const panel=guide.querySelector('.sg-info');
     panel.style.setProperty('--job',row?.profile?.c||'#818da5');
     level.disabled=!row||row.locked;
+    for(const option of level.options)option.textContent=stageLabel(Number(option.value),row?.id);
     panel.classList.toggle('is-secret',level.disabled);
     panel.innerHTML=detail(row,Number(level.value));
   };

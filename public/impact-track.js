@@ -57,7 +57,11 @@ export function displayHealth(frame,next,tick){
   const changes=(next.events||[]).filter(e=>e.tick>frame.tick&&(paid(e)||e.type==='heal'&&e.healing>0));
   if(!changes.some(e=>e.tick<=tick))return frame;
   const balls=frame.balls.map((b,i)=>{
-    const events=changes.filter(e=>(e.type==='heal'?e.targetId??e.sourceId:e.targetId)===b.id);
+    // A leech receipt retains its victim as target; HP returns to the caster.
+    const events=changes.filter(e=>{
+      if(e.type!=='heal')return e.targetId===b.id;
+      return (e.kind==='vampire-heal'?e.sourceId:e.targetId??e.sourceId)===b.id;
+    });
     if(!events.some(e=>e.tick<=tick))return b;
     if(!events.some(e=>e.tick>tick)&&next.balls[i]?.id===b.id)return {...b,hp:next.balls[i].hp};
     const hp=events.reduce((v,e)=>e.tick>tick?v:v+(paid(e)?-e.damage:e.healing),b.hp);

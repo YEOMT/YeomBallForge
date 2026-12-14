@@ -1,0 +1,2274 @@
+{
+  "engine": "webkit",
+  "version": "18.4",
+  "screens": [
+    {
+      "width": 360,
+      "height": 800,
+      "duels": [
+        {
+          "classId": "sig_golden_spin",
+          "mode": "normal",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            696,
+            912
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "normal",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open",
+            "bat_closed"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            696,
+            912
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "low",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            348,
+            456
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "low",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 9,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            348,
+            456
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "reduced",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            435,
+            570
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "reduced",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            435,
+            570
+          ]
+        }
+      ],
+      "normal": 16,
+      "locked": 10,
+      "cards": 69,
+      "growth": [
+        {
+          "id": "sig_pure_basic",
+          "n": 1,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": "roster",
+          "buttons": 17,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_vampire",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "duels": [
+        {
+          "classId": "sig_golden_spin",
+          "mode": "normal",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            756,
+            972
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "normal",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open",
+            "bat_closed"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            756,
+            972
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "low",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            378,
+            486
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "low",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 9,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            378,
+            486
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "reduced",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            473,
+            608
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "reduced",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            473,
+            608
+          ]
+        }
+      ],
+      "normal": 16,
+      "locked": 10,
+      "cards": 69,
+      "growth": [
+        {
+          "id": "sig_pure_basic",
+          "n": 1,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": "roster",
+          "buttons": 17,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_vampire",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "duels": [
+        {
+          "classId": "sig_golden_spin",
+          "mode": "normal",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            600,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "normal",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open",
+            "bat_closed"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            600,
+            756
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "low",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            300,
+            378
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "low",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 9,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            300,
+            378
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "reduced",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            375,
+            473
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "reduced",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            375,
+            473
+          ]
+        }
+      ],
+      "normal": 16,
+      "locked": 10,
+      "cards": 69,
+      "growth": [
+        {
+          "id": "sig_pure_basic",
+          "n": 1,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": "roster",
+          "buttons": 17,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_vampire",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "duels": [
+        {
+          "classId": "sig_golden_spin",
+          "mode": "normal",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "normal",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open",
+            "bat_closed"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "low",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "low",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 9,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "reduced",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "reduced",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        }
+      ],
+      "normal": 16,
+      "locked": 10,
+      "cards": 69,
+      "growth": [
+        {
+          "id": "sig_pure_basic",
+          "n": 1,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": "roster",
+          "buttons": 17,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_vampire",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "duels": [
+        {
+          "classId": "sig_golden_spin",
+          "mode": "normal",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "normal",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open",
+            "bat_closed"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "low",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "low",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 9,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "reduced",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "reduced",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            678,
+            756
+          ]
+        }
+      ],
+      "normal": 16,
+      "locked": 10,
+      "cards": 69,
+      "growth": [
+        {
+          "id": "sig_pure_basic",
+          "n": 1,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": "roster",
+          "buttons": 17,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_vampire",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "duels": [
+        {
+          "classId": "sig_golden_spin",
+          "mode": "normal",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            680,
+            788
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "normal",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open",
+            "bat_closed"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            680,
+            788
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "low",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            680,
+            788
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "low",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 9,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            680,
+            788
+          ]
+        },
+        {
+          "classId": "sig_golden_spin",
+          "mode": "reduced",
+          "fromTick": 3,
+          "toTick": 231,
+          "frames": 57,
+          "peak": 6,
+          "paid": true,
+          "heal": false,
+          "parts": [
+            "golden_ratio",
+            "steelball",
+            "steelball_transcend"
+          ],
+          "notes": [
+            "spin-charge",
+            "steelball-release",
+            "transcend",
+            "steelball-wall",
+            "bounce",
+            "v3:sig_golden_spin:domain:a",
+            "steelball-impact"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            680,
+            788
+          ]
+        },
+        {
+          "classId": "sig_vampire",
+          "mode": "reduced",
+          "fromTick": 534,
+          "toTick": 636,
+          "frames": 35,
+          "peak": 10,
+          "paid": true,
+          "heal": true,
+          "parts": [
+            "bat_open"
+          ],
+          "notes": [
+            "bounce",
+            "fang-warning",
+            "body",
+            "fang-impact",
+            "vampire-heal",
+            "transcend"
+          ],
+          "failed": 0,
+          "unknown": [],
+          "size": [
+            680,
+            788
+          ]
+        }
+      ],
+      "normal": 16,
+      "locked": 10,
+      "cards": 69,
+      "growth": [
+        {
+          "id": "sig_pure_basic",
+          "n": 1,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": "roster",
+          "buttons": 17,
+          "bad": [],
+          "overflow": 0,
+          "stage": "legacy",
+          "visual": null,
+          "actual": "basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_pure_basic",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_golden_spin",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "golden_spin",
+          "actual": "sig_golden_spin"
+        },
+        {
+          "id": "sig_vampire",
+          "n": "offer",
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "pure_basic",
+          "actual": "sig_pure_basic"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 2,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "base",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 16,
+          "buttons": 3,
+          "bad": [],
+          "overflow": 0,
+          "stage": "awaken",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 20,
+          "buttons": 4,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 21,
+          "buttons": 2,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        },
+        {
+          "id": "sig_vampire",
+          "n": 22,
+          "buttons": 1,
+          "bad": [],
+          "overflow": 0,
+          "stage": "transcend",
+          "visual": "vampire",
+          "actual": "sig_vampire"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "fallback": {
+    "failed": 3,
+    "found": [
+      "ball_pure_basic_awaken_card.png",
+      "ball_golden_spin_awaken_card.png",
+      "ball_vampire_awaken_card.png"
+    ]
+  },
+  "alpha": 32,
+  "scales": {
+    "sizes": [
+      32,
+      48,
+      64
+    ],
+    "bats": [
+      12,
+      18,
+      24,
+      32
+    ],
+    "diff": [
+      9,
+      24,
+      48,
+      81
+    ]
+  },
+  "result": "PASS"
+}

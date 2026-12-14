@@ -50,6 +50,22 @@ export function signatureReady(b){
     (b.level<15||validArea(b.awakeningPick));
 }
 
+// Only a local practice slot may be upgraded. Recorded frames, event IDs,
+// immutable receipts and server commands never enter this path.
+export function migrateRetiredBomb(b,now){
+  if(!signatureBuild(b)||b.classId!=='sig_bomb'||!Number.isFinite(now)||
+      b.level<1||!Number.isInteger(b.level)||b.level>MAX_LEVEL||!b.augmentPicks||
+      !b.classLocked||b.locked||b.lastForge&&!b.lastForge.acknowledged)return '';
+  if(b.hiddenOffer){
+    if(!b.lastForge||!Number.isFinite(b.hiddenOffer.expiresAt)||!expireSignatureOffer(b,now))return '';
+  }
+  const from=b.contentVersion;
+  Object.assign(b,SIGNATURE_META,{classId:'sig_pure_basic',
+    retiredClass:{id:'sig_bomb',from,at:now}});
+  refresh(b);
+  return '폭탄볼이 기본볼로 교체되었습니다';
+}
+
 // Local opponents and tests only. No server command accepts a preset or build.
 export function signaturePreset(classId,level,pattern='abc',awakeningPick='a',prestige=0){
   ensure(Number.isInteger(level)&&level>=0&&level<=MAX_LEVEL&&[0,1,2].includes(prestige)&&(!prestige||level===MAX_LEVEL),'레벨을 확인하세요.');
@@ -71,6 +87,7 @@ export function signaturePreset(classId,level,pattern='abc',awakeningPick='a',pr
 // Dormant choices and forge receipts never enter a public duel or its replay.
 export function signatureCombatFields(b){
   if(!signatureBuild(b))return {};
+  ensure(validClass(b.classId)||b.classId==='basic'&&!b.classLocked&&(b.level===0||b.pendingChoice==='class'),'출전할 수 없는 직업입니다.');
   const augmentPicks={};
   for(const lv of AUGMENT_LEVELS)if(lv<=b.level+1)augmentPicks[lv]=b.augmentPicks[lv];
   return {...SIGNATURE_META,...(b.prestige?{prestige:b.prestige}:{}),augmentPicks,awakeningPick:b.level>=15?b.awakeningPick:null,

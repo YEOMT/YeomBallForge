@@ -64,6 +64,7 @@ const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',k
 const legacy=Object.assign({},...Object.values(attacks));
 const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
 const expansionNames={
+  sig_golden_spin:'회전 철구',sig_vampire:'송곳니',
   sig_brawler:'난투 연타',sig_taichi:'태극 되치기',sig_rail:'레일 충각',sig_bomb:'도화 폭발',
   sig_one_punch:'거대 주먹',sig_balloon:'탄성 반발',sig_warlord:'잡아 메치기'
 };

@@ -1,0 +1,122 @@
+[
+  {
+    "classId": "sig_pure_basic",
+    "opponent": "sig_pure_basic",
+    "revision": 11,
+    "kind": "body",
+    "seed": 3669365110,
+    "tick": 1986,
+    "damage": 95.7,
+    "name": "몸체 충돌",
+    "rootAttackId": "e265ab0e-224c-4e13-870a-574a6c6c91c5:xILyGJxqa3YY:1986:body",
+    "linked": [
+      {
+        "tick": 1986,
+        "kind": "body",
+        "seq": 104
+      }
+    ],
+    "healed": 0,
+    "ricochet": false,
+    "frames": 351,
+    "frameSHA": "50b7a98e36f0ce0bba9714b57ca444773e1e33ed686e62644376a4a162aecc62",
+    "events": 113,
+    "eventSHA": "1d271728a52bd2afed2deac01f3de63bb40e5a4193812235c87c33a67f8b496c",
+    "duration": 2100,
+    "winner": "83hgNRC4qbk4",
+    "bytes": 619227,
+    "workingBytes": 627041,
+    "highestCache": 2,
+    "finalHash": "0acb613352bf36cef0e81093a93eb0a15f093d7dfbfe540dbb4b07634c7c9ae4"
+  },
+  {
+    "classId": "sig_golden_spin",
+    "opponent": "sig_vampire",
+    "revision": 11,
+    "kind": "steelball-impact",
+    "seed": 4117428852,
+    "tick": 385,
+    "damage": 117.7,
+    "name": "회전 철구",
+    "rootAttackId": "fde4e81f-129c-4a98-be3e-e573008e8aa7:spin:0:312",
+    "linked": [
+      {
+        "tick": 312,
+        "kind": "spin-charge",
+        "seq": 38
+      },
+      {
+        "tick": 326,
+        "kind": "steelball-release",
+        "seq": 40
+      },
+      {
+        "tick": 354,
+        "kind": "steelball-wall",
+        "seq": 42
+      },
+      {
+        "tick": 380,
+        "kind": "steelball-wall",
+        "seq": 45
+      },
+      {
+        "tick": 385,
+        "kind": "steelball-impact",
+        "seq": 47
+      }
+    ],
+    "healed": 0,
+    "ricochet": true,
+    "frames": 78,
+    "frameSHA": "ff2e4ba8e5f61a27d6404b3f32d219caeaa6babbf7c0f696639e04c027b40e77",
+    "events": 60,
+    "eventSHA": "d2ff6cae32ccadcf23107d3cc2380bed65578fc0ae6b157a723266b0e7725802",
+    "duration": 461,
+    "winner": "mTlCgvFO85bB",
+    "bytes": 192754,
+    "workingBytes": 201588,
+    "highestCache": 2,
+    "finalHash": "e142b48318956c979c83cc5a619761e57e8fd88186a2d720a213de6f29bf82dc"
+  },
+  {
+    "classId": "sig_vampire",
+    "opponent": "sig_pure_basic",
+    "revision": 11,
+    "kind": "fang-impact",
+    "seed": 2748494498,
+    "tick": 480,
+    "damage": 137.698125,
+    "name": "혈월의 포식",
+    "rootAttackId": "ec2bf60f-7114-426b-8bea-05790bcef7cb:fang:0:471",
+    "linked": [
+      {
+        "tick": 471,
+        "kind": "fang-warning",
+        "seq": 36
+      },
+      {
+        "tick": 480,
+        "kind": "fang-impact",
+        "seq": 39
+      },
+      {
+        "tick": 480,
+        "kind": "vampire-heal",
+        "seq": 40
+      }
+    ],
+    "healed": 30.051000000000002,
+    "ricochet": false,
+    "frames": 281,
+    "frameSHA": "5bfac188e0b35ab6f4a4baca7730dd90e67b84ad0e00ef8a238a5e3742b92a5f",
+    "events": 123,
+    "eventSHA": "d4e3dee442bb6672db774b899ac64badcbe4d84080b5ff979fc390ff7059bbaf",
+    "duration": 1680,
+    "winner": "GJFgx49_fBaA",
+    "bytes": 576732,
+    "workingBytes": 584904,
+    "highestCache": 2,
+    "finalHash": "a6f7ba480f2c37d24c3c59d0f7671a5cfaaf38c3f69988328f5b7f107b537591"
+  }
+]

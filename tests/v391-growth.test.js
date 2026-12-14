@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createArena,stepArena} from '../packages/sim/arena.js';
-import {signaturePreset} from '../packages/content/signature-build.js';
+import {stepArena} from '../packages/sim/arena.js';
+import {contactArena} from './archived-contact-fixture.js';
 
 // Baseline B/D for a fully successful Lv.20 BCABBBA, domain A, at v3.9.0.
 // Keep the old recipe independent of the new tuning table. The final Brawler
@@ -19,8 +19,8 @@ const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' != '+y);
 const place=(b,x,y,vx,vy=0)=>Object.assign(b,{x,y,vx,vy,kx:0,ky:0});
 
 function measure(job,lv,inWindow=true){
-  const attacker=signaturePreset('sig_'+job,Math.min(19,lv-1),'bcabbba','a',Math.max(0,lv-20));
-  const a=createArena([{id:'p',...attacker},{id:'q',...signaturePreset('basic',0)}],
+  const attacker=['p','sig_'+job,Math.min(19,lv-1),'bcabbba','a',Math.max(0,lv-20)];
+  const a=contactArena([attacker,['q','basic',0]],
     {id:'growth',seed:39103});
   const [p,q]=a.balls,trace=[];
   // Neutral, unguarded target with the attacker's HP for a same-level cap.

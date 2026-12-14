@@ -139,6 +139,12 @@ export function soundCategory(e){
   if(e.joined)return;
   // Notes position parts. Only a paid contact earns the corresponding thump.
   if(e.type==='skill'&&e.sourceClassId?.startsWith('sig_')){
+    if(e.sourceClassId==='sig_golden_spin'){
+      if(e.kind==='spin-charge')return 'charge';
+      if(e.kind==='steelball-release')return 'flight';
+      if(e.kind==='steelball-wall')return 'rebound';
+    }
+    if(e.sourceClassId==='sig_vampire'&&e.kind==='fang-warning')return 'windup';
     if(e.kind==='grab-start')return 'relock';
     if(e.kind==='rail-slide')return 'skid';
     if(e.kind==='taichi-store')return 'guard';

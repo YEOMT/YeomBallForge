@@ -45,11 +45,11 @@ test('Local v3 lesson carries pending choices and duplicate-safe receipts across
   assert.equal(inv.slots[0].classId,'seed');
 });
 
-test('Practice offers the same eight candidates only after confirmation of a paid Lv.5 success',()=>{
-  const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord'];
+test('Practice offers the same ten candidates only after confirmation of a paid Lv.5 success',()=>{
+  const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire'];
   for(const [index,classId] of jobs.entries()){
     const l=lesson(),inv=l.inventory;
-    const draws=[0,0,0,0,.029999,index/8];
+    const draws=[0,0,0,0,.029999,(index+.5)/jobs.length];
     const draw=()=>{assert.ok(draws.length);return draws.shift();};
     grow(l,10,draw);
     practiceForge(l,0,'chooseClass',{classId:'seed'},420);

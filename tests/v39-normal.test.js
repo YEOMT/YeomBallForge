@@ -1,17 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
-import {signaturePreset} from '../packages/content/signature-build.js';
+import {stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {contactArena} from './archived-contact-fixture.js';
 import {dispatch} from '../packages/sim/signature-expansion.js';
 import {normalObjects39} from '../packages/sim/signature-normal39.js';
 
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-7,x+' ≠ '+y);
-const build=(id,name,pattern='abc',domain='a')=>({id,...signaturePreset('sig_'+name,19,pattern,domain)});
+const build=(id,name,pattern='abc',domain='a')=>[id,'sig_'+name,19,pattern,domain];
 
 // Real server context, contact and wall hooks. Remove unrelated passives to
 // isolate a single card even when earlier tiers have different directions.
 function fixture(name,picks={},domain,ult){
-  const a=createArena([build('me',name,ult||'a',domain||'a'),build('them','brawler')],{seed:'normal39'});
+  const a=contactArena([build('me',name,ult||'a',domain||'a'),build('them','brawler')],{seed:'normal39'});
   const b=a.index.get('me'),t=a.index.get('them'),c=b.sig.adapter;
   const s=b.sig.state;
   // Isolate the individual card coefficients at 1D. The separate growth
@@ -428,7 +428,7 @@ test('v39 axis and corner impacts launch one locked rail at the velocity cap',()
 
 test('v39 mixed trajectories are replayable and only actual hits spend damage',()=>{
   function simulate(){
-    const a=createArena([build('P','brawler','acbacbc','b'),build('Q','bomb','cccabca','b')],
+    const a=contactArena([build('P','brawler','acbacbc','b'),build('Q','bomb','cccabca','b')],
       {id:'fixed',seed:'v39-test'});
     const history=[];
     while(!a.done){

@@ -1,0 +1,13 @@
+✔ fang guard, overkill and fractional lethal hits have one exact source (20.9591ms)
+✔ full health, match cap and missing HP constrain the same root (3.6874ms)
+✔ simultaneous lethal bites cannot rescue either fighter in either order (2.1678ms)
+✔ final tick burning applies once and healing precedes the tie decision (0.9923ms)
+✔ copied, reflected, wrong-victim and duplicate callbacks cannot pay again (0.8892ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.5249

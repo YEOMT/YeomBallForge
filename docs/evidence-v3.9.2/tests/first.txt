@@ -1,0 +1,14 @@
+✖ V01 · every loadout alias is shared by the server, cast signal, frozen snapshot and confirmed impact (4.0731ms)
+✖ T01 clock · cutoff uses actual levels, held choices and latest complete snapshots (144.2879ms)
+✖ T01 manual · cutoff uses actual levels, held choices and latest complete snapshots (61.5252ms)
+✖ T02 · exact T boundaries and pause protect one grace period for both slots (11.3957ms)
+✖ saved skill labels match all 504 battle contact names and 48 chosen areas (3.5415ms)
+✖ Practice offers the same eight candidates only after confirmation of a paid Lv.5 success (7.8205ms)
+ℹ tests 1515
+ℹ suites 0
+ℹ pass 1509
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205490.8609

@@ -26,6 +26,8 @@ export function configureSignature(a,builds){
       damageScale:signatureDamageScale(b.level,b.prestige),
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,
       guard:0,guardUntil:0,absorbed:0,healed:0,left:b.domainState.side==='left'};
+    // Keep the public selection IDs for skins/replays, never arm a passive.
+    if(b.classId==='sig_pure_basic')Object.assign(b.sig,{picks:[],domain:null,ultimate:null,status:'passive'});
   }
 }
 
@@ -51,7 +53,7 @@ export function signatureStep(a,m){
   if(!a.expansion)updateZones(a,m);
   for(const b of a.balls){
     const s=b.sig;
-    if(s.adapter){s.queue.length=0;continue;}
+    if(s.adapter||s.status==='passive'){s.queue.length=0;continue;}
     if(!s.enemy?.alive)continue;
     if(s.guardUntil<=a.tick&&s.guard){s.guard=0;s.guards=[];}
     if(a.tick%10===1){
@@ -90,6 +92,8 @@ export function signatureSnapshot(b){
     ...(s.adapter&&s.ultimate?{charged:!!s.charged}:{}),
     ...(s.state.rail39?.sliding?{railNormal:[s.state.rail39.nx,s.state.rail39.ny]}:{}),
     ...(s.state.stored?.q!=null?{storedQi:s.state.stored.q,storedUntil:s.state.stored.until,spin:s.state.stored.spin}:{}),
+    ...(s.state.fangBase?{frenzy:b.hp<b.maxHp*.4,fangAim:s.state.fangAim??undefined}:{}),
+    ...(s.state.steel?{spinCharge:s.state.spinCharge,spinAim:s.state.spinAim??undefined}:{}),
     ...(s.state.readyAt!=null?{readyAt:s.state.readyAt}:{}),
     ...(s.state.grabUntil!=null?{grabUntil:s.state.grabUntil}:{}),zone:s.zone?{...s.zone}:null,
     shield:Math.round(s.guard*10)/10,ultimateAt:s.ultimateAt,castUntil:s.castUntil,releasedAt:s.releasedAt};

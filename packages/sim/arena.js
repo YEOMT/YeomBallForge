@@ -1,11 +1,11 @@
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
 import {signatureObjects,absorbSignature,reserveLegacy,interceptWard} from './signature-primitives.js';
 import {SIGNATURE_META,SIGNATURE_RULESET} from '../content/signature-v3.js';
-import {signatureStats} from '../content/signature-stats.js';
+import {signatureStats,signatureProfile} from '../content/signature-stats.js';
 import {attackTags} from '../content/interactions.js';
 import {configureHero,heroTimer,heroMove,heroContact,heroDefend,heroAfterHit,heroObject,heroWeapons,heroResource,heroSnapshot,heroDamageBudget,heroProjectilePart,heroCutWeapon,primeHero} from './heroes.js';
 import {flushHeroSpawns,flushAtomicSwaps,isMotionFrozen,heroContractMetrics,interactionAllowed} from './hero-contracts.js';
-import { CLASSES, SIGNATURE_PROFILES, COMBAT as rules, advantage } from '../content/classes.js';
+import { CLASSES, COMBAT as rules, advantage } from '../content/classes.js';
 import { getBall } from '../content/balls.js';
 import { randomStream, shuffled } from './random.js';
 import {configureTactic,tacticBeforeHit,tacticAfterHit,tacticWall,tacticBlock,tacticResource} from './tactics.js';
@@ -173,6 +173,7 @@ function kickScale(x,y) {
 // Additional hits along an already saturated direction contribute no energy.
 function addKick(target,nx,ny,kick) {
   if (!kick) return 0;
+  kick*=target.cl.kickFactor??1;
   const oldX=target.kx, oldY=target.ky, before=kickScale(oldX,oldY);
   target.kx += nx * kick; target.ky += ny * kick;
   const after=kickScale(target.kx,target.ky);
@@ -187,7 +188,7 @@ function bounceAxis(b, drive, kick, normal) {
   const closing = motor + external;
   const motorOut = Math.max(0, motor), kickOut = Math.max(0, external);
   const fraction = motorOut / (motorOut + kickOut);
-  const restitution = fraction * DRIVE_WALL_RESTITUTION + (1 - fraction) * KICK_WALL_RESTITUTION;
+  const restitution = fraction * DRIVE_WALL_RESTITUTION + (1 - fraction) * (b.cl.kickBounce??KICK_WALL_RESTITUTION);
   const impulse = (1 + restitution) * closing * normal;
   b[drive] -= impulse * fraction;
   b[kick] -= impulse * (1 - fraction);
@@ -269,8 +270,8 @@ export function createArena(builds, options = {}) {
   const random = randomStream(seed);
   const positions = shuffled(Array.from({ length: rows * columns }, (_, i) => i), random);
   const balls = builds.map((build, i) => {
-    const profile = (build.rulesetId===SIGNATURE_RULESET&&Object.hasOwn(SIGNATURE_PROFILES,build.classId)
-      ? SIGNATURE_PROFILES[build.classId] : CLASSES[build.classId]) ?? CLASSES.basic;
+    const profile = build.rulesetId===SIGNATURE_RULESET
+      ? signatureProfile(build.classId,build.level,build) : CLASSES[build.classId] ?? CLASSES.basic;
     const variant = build.ballId ? getBall(build.ballId) : null;
     const modifiers = variant?.classId === profile.id ? variant.modifiers ?? {} : {};
     const cl = { ...profile, speed: profile.speed * (modifiers.speed ?? 1) };
@@ -279,7 +280,7 @@ export function createArena(builds, options = {}) {
     const x = ((cell % columns) + .35 + random() * .3) * width / columns;
     const y = (Math.floor(cell / columns) + .35 + random() * .3) * height / rows;
     const theta = random() * TAU;
-    const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers,build.prestige) : null;
+    const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers,build.prestige,build,profile) : null;
     const maxHp = stats?.maxHp ?? (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
     const atk = stats?.baseAttack ?? (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1);
     const ball = {
@@ -685,7 +686,7 @@ function move(a, b) {
   b.previousAngle=b.angle;
   if(!(b.classId==='saw'&&(b.state.overheatUntil??-1)>=a.tick))b.angle = (b.angle + (cl.spin || .032)*combatScale(b,'spin')) % TAU;
   if (!wall) return;
-  engageOnBounce(a, b, wallNx, wallNy);
+  if(b.classId!=='sig_pure_basic')engageOnBounce(a, b, wallNx, wallNy);
   const wallEnergy = kineticEnergy(cl.mass, Math.max(0,incomingX*wallNx)) + kineticEnergy(cl.mass, Math.max(0,incomingY*wallNy));
   b.heading = Math.atan2(b.vy, b.vx);
   const impact = b.wallHit;
@@ -1094,7 +1095,7 @@ function applyDamage(a) {
       if (amount > 0) bySource.set(h.source ?? null, (bySource.get(h.source ?? null) ?? 0) + amount);
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
-        nx: round(h.nx), ny: round(h.ny), damage: round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
+        nx: round(h.nx), ny: round(h.ny), damage: h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         impulse:actualPush,burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
           phase:amount>0?'impact':'resolve',

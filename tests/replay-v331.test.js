@@ -9,16 +9,19 @@ const builds=[{id:'p',...signaturePreset('mace',19,'a')},{id:'q',...signaturePre
 const strike={type:'hit',sourceId:'p',targetId:'q',kind:'signature',damage:1.04,abilityId:'v3:mace:9:a',reasonTags:['direct']};
 const hit=(id,extra={})=>({...strike,tick:id,eventId:'hit-'+id,...extra});
 
-test('saved skill labels match all 504 battle contact names and 48 chosen areas',()=>{
-  assert.equal(SIGNATURE_AUGMENTS.length,504);
-  assert.equal(SIGNATURE_DOMAINS.length,48);
+test('saved skill labels match all 546 build choices and 52 awakenings',()=>{
+  assert.equal(SIGNATURE_AUGMENTS.length,546);
+  assert.equal(SIGNATURE_DOMAINS.length,52);
   for(const card of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const dir=card.id.split(':').at(-1),domain=card.level===16;
     const owner={id:'p',...signaturePreset(card.classId,19,dir,domain?dir:'a')};
     const e=domain?{sourceId:'p',domainId:card.id}:{sourceId:'p',abilityId:card.id};
     const name=domain?card.name:signatureStyle(card.id).contactLabel;
     assert(name);
-    assert.equal(attackName(e,[owner]),name,card.id);
+    if(card.classId==='sig_pure_basic'){
+      assert.equal(name,card.name);
+      assert.notEqual(attackName({sourceId:'p',kind:'body'},[owner]),name,card.id);
+    }else assert.equal(attackName(e,[owner]),name,card.id);
   }
 });
 

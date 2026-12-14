@@ -1,0 +1,70 @@
+id,level,type,name,resolver,test
+v3:sig_pure_basic:3:a,3,augment,단단한 핵,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:3:b,3,augment,가벼운 튕김,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:3:c,3,augment,바른 중심,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:6:a,6,augment,중량 압축,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:6:b,6,augment,빠른 굴림,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:6:c,6,augment,균형 잡기,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:9:a,9,augment,두꺼운 구피,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:9:b,9,augment,높은 탄성,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:9:c,9,augment,정확한 충돌,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:12:a,12,augment,무거운 정면,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:12:b,12,augment,반사의 연속,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:12:c,12,augment,흐트러지지 않는 중심,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:15:a,15,augment,밀도 완성,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:15:b,15,augment,끊김 없는 굴림,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:15:c,15,augment,정직한 강타,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:18:a,18,augment,초밀도,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:18:b,18,augment,내구 반발,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:18:c,18,augment,초정밀 구체,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:domain:a,16,awakening,중전차,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:domain:b,16,awakening,완전체,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:20:a,20,transcend,절대체,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:20:b,20,transcend,초탄성체,signatureProfile,tests/v392-pure.test.js
+v3:sig_pure_basic:20:c,20,transcend,완전구체,signatureProfile,tests/v392-pure.test.js
+v3:sig_golden_spin:3:a,3,augment,균일한 회전,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:3:b,3,augment,경쾌한 투척,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:3:c,3,augment,접선 전달,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:6:a,6,augment,골든 리듬,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:6:b,6,augment,빠른 철구,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:6:c,6,augment,비틀린 일격,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:9:a,9,augment,회전 균형,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:9:b,9,augment,곡면의 호,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:9:c,9,augment,잔류 회전,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:12:a,12,augment,철구 연마,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:12:b,12,augment,재투척 숙련,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:12:c,12,augment,원심 반발,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:15:a,15,augment,황금비 집중,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:15:b,15,augment,되튐 조절,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:15:c,15,augment,회전의 축,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:18:a,18,augment,회전 증폭,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:18:b,18,augment,연속 박자,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:18:c,18,augment,파장 전달,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:domain:a,16,awakening,황금장방형,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:domain:b,16,awakening,회전일체,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:20:a,20,transcend,완전한 황금회전,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:20:b,20,transcend,쌍철구의 기적,golden392,tests/v392-steel.test.js
+v3:sig_golden_spin:20:c,20,transcend,무한회전의 계승,golden392,tests/v392-steel.test.js
+v3:sig_vampire:3:a,3,augment,첫 갈증,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:3:b,3,augment,잔혈 흡수,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:3:c,3,augment,야행 본능,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:6:a,6,augment,송곳니 연마,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:6:b,6,augment,안정된 혈맥,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:6:c,6,augment,급습,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:9:a,9,augment,깊은 이빨,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:9:b,9,augment,진홍 맥동,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:9:c,9,augment,피의 분노,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:12:a,12,augment,빠른 물기,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:12:b,12,augment,응축 생명력,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:12:c,12,augment,어둠의 발걸음,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:15:a,15,augment,사냥 본능,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:15:b,15,augment,혈액 보존,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:15:c,15,augment,광란의 송곳니,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:18:a,18,augment,혈색 추격,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:18:b,18,augment,핏빛 축복,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:18:c,18,augment,피의 공명,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:domain:a,16,awakening,불사의 혈족,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:domain:b,16,awakening,혈귀의 광란,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:20:a,20,transcend,혈월의 포식,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:20:b,20,transcend,심홍 광란,vampire392,tests/v392-fang.test.js
+v3:sig_vampire:20:c,20,transcend,피의 균형,vampire392,tests/v392-fang.test.js

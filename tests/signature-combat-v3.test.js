@@ -55,7 +55,7 @@ test('two active domains partition the arena and one expands without resetting i
   assert.equal(late.status,'spent');
   assert.equal(early.status,'spent');
 });
-test('all 72 finishers telegraph before the first wave or armed contact and originate from the selected ID',()=>{
+test('all 75 active finishers telegraph before the first wave or armed contact and originate from the selected ID',()=>{
   for(const c of Object.keys(SIGNATURE_CLASSES))for(const dir of 'abc'){
     const a=pair(build('p',c,20,dir),build('q','seed',12));
     const order=[];
@@ -64,7 +64,10 @@ test('all 72 finishers telegraph before the first wave or armed contact and orig
       for(const e of a.tickEvents)if(e.abilityId==='v3:'+c+':20:'+dir&&['signature-warning','signature'].includes(e.type))
         order.push([e.type,e.tick]);
     }
-    if(c.startsWith('sig_')){
+    if(c==='sig_pure_basic'){
+      assert.deepEqual(order,[]);
+      assert.equal(a.index.get('p').sig.status,'passive');
+    }else if(c.startsWith('sig_')){
       assert.deepEqual(order[0],['signature-warning',42]);
       assert.ok(a.index.get('p').sig.charged||order[1]?.[1]>=70);
       assert.ok(order.length<=2);

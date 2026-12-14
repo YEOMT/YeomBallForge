@@ -1,0 +1,965 @@
+{
+  "stage": "G0",
+  "status": "PASS",
+  "archiveSha256": "ef5a46fabfcf36bb0f5dac95deeecb20c423e9a414ca4c5494c3134e3b10b295",
+  "crcEntries": 46,
+  "shaEntries": 45,
+  "manifestSha256": "433dcd39f9bd0488a450425f6321892fe2618d6debabe21b0ba41c753cbf9f21",
+  "legacyManifestSha256": "c4f31c289c4c98584da20768fd3c1172f1acc0c46aeb49ed3c7ee824193fc111",
+  "legacyUnchanged": 304,
+  "archivedBomb": 10,
+  "operational": 32,
+  "totalImages": 336,
+  "originals": 14,
+  "svgAspectRatio": 1.6180339887498936,
+  "parts": 5,
+  "body": 27,
+  "measured": [
+    {
+      "path": "classes/pure_basic/ball_pure_basic_core.png",
+      "sha256": "f94b79edf77fe2f50837dbe1da79d3c1c79d61fda9e2bbf3c44c6ad72d8d1234",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28622,
+        "partial": 1437,
+        "opaque": 35477
+      },
+      "center": [
+        128,
+        128
+      ],
+      "diameter": 215.69537604811086
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_card.png",
+      "sha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "pixels": {
+        "transparent": 115222,
+        "partial": 3135,
+        "opaque": 143787
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 431.49997218769283
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_icon.png",
+      "sha256": "8d87c3bfb99b803f6b9ff18ef9343fbd8c61c5134a3f6ca316234e36a61fb335",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7057,
+        "partial": 724,
+        "opaque": 8603
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.88651064068439
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_core.png",
+      "sha256": "42355e126c0ee7ca47eeef7fabbc4307a2abbcdad09052a8bd807d0531924d6d",
+      "pivotAlpha": 255,
+      "insets": [
+        18,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28681,
+        "partial": 1469,
+        "opaque": 35386
+      },
+      "center": [
+        128,
+        128
+      ],
+      "diameter": 215.44712021469263
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "sha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "pivotAlpha": 255,
+      "insets": [
+        37,
+        39,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 115498,
+        "partial": 3122,
+        "opaque": 143524
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 431.1562352603114
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_icon.png",
+      "sha256": "3f04a02319e144d8fafb5f3ed69d914d0f6cf24f99f5b427ae12523d18845736",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7069,
+        "partial": 733,
+        "opaque": 8582
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.7450263125042
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_core.png",
+      "sha256": "5a2cd5f18144f6948603d8ba60d637491d6697a1836c19a28eacc79a42bb5464",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28732,
+        "partial": 1452,
+        "opaque": 35352
+      },
+      "center": [
+        128,
+        128.5
+      ],
+      "diameter": 215.49469483610693
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "sha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        39,
+        38,
+        38
+      ],
+      "pixels": {
+        "transparent": 115679,
+        "partial": 3137,
+        "opaque": 143328
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.07533229589484
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_icon.png",
+      "sha256": "52917a16b306539df1169e41ba508bc7ff4f11a4ea48e39607cbb494dc8533cb",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7076,
+        "partial": 740,
+        "opaque": 8568
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.81001449621078
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_core.png",
+      "sha256": "80ac8ece6973d9771f7fa777aa7029ef8c2833b049ea4efec44881e465634c72",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28775,
+        "partial": 1453,
+        "opaque": 35308
+      },
+      "center": [
+        128,
+        128
+      ],
+      "diameter": 215.2167344471097
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_card.png",
+      "sha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        38,
+        39,
+        39
+      ],
+      "pixels": {
+        "transparent": 115881,
+        "partial": 3083,
+        "opaque": 143180
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 430.4691225382564
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_icon.png",
+      "sha256": "37a3796fd84945c91b12f1854901c03d4af11e401606e11b9022d1111bc3cb41",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7091,
+        "partial": 744,
+        "opaque": 8549
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.66263626114684
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_core.png",
+      "sha256": "215ec1d365ee38110a5f5f08ef00d96c041ef9e3650080cd58df5e22add54c0e",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        18,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28827,
+        "partial": 1456,
+        "opaque": 35253
+      },
+      "center": [
+        128.5,
+        128
+      ],
+      "diameter": 215.39144367621344
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "sha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "pivotAlpha": 255,
+      "insets": [
+        39,
+        37,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 116018,
+        "partial": 3080,
+        "opaque": 143046
+      },
+      "center": [
+        256.5,
+        256
+      ],
+      "diameter": 430.9591967131654
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_icon.png",
+      "sha256": "c0471147b091fc83051bb1e994024c5d69f82283eb23bc2f4e40fc6a65164a4a",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7106,
+        "partial": 735,
+        "opaque": 8543
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.74502631250417
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_core.png",
+      "sha256": "34eb0ce1800a70dc2d399507e73493b7be27ac09f24974f73682708a26e29a26",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        18,
+        19
+      ],
+      "pixels": {
+        "transparent": 28949,
+        "partial": 1459,
+        "opaque": 35128
+      },
+      "center": [
+        128.5,
+        128
+      ],
+      "diameter": 215.31487281574434
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "sha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        39,
+        36,
+        39
+      ],
+      "pixels": {
+        "transparent": 116545,
+        "partial": 3078,
+        "opaque": 142521
+      },
+      "center": [
+        256.5,
+        256.5
+      ],
+      "diameter": 430.5908182148803
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_icon.png",
+      "sha256": "ba361dbac5050a101eff5785978c4642d97fba3808a2782a167fe20e2acde4b5",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "pixels": {
+        "transparent": 7135,
+        "partial": 737,
+        "opaque": 8512
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.57671453437467
+    },
+    {
+      "path": "classes/vampire/ball_vampire_core.png",
+      "sha256": "e4f5018b938ce89a2ce3b3c3ee26230cdeb2bfab6adae864df49ee40d0c2c2a5",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28716,
+        "partial": 1459,
+        "opaque": 35361
+      },
+      "center": [
+        128,
+        128.5
+      ],
+      "diameter": 215.70754500012254
+    },
+    {
+      "path": "classes/vampire/ball_vampire_card.png",
+      "sha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        38,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 115684,
+        "partial": 3088,
+        "opaque": 143372
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.37512519856756
+    },
+    {
+      "path": "classes/vampire/ball_vampire_icon.png",
+      "sha256": "43c3a0b7bbd896cb4f1726ec446108b45bdd8532c38d410533f793015d8aa194",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7083,
+        "partial": 739,
+        "opaque": 8562
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.84363115944781
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_core.png",
+      "sha256": "cfa9a93192fed71275390ee58a2429f297d18e52da8576c8ee02df29c1c0f257",
+      "pivotAlpha": 255,
+      "insets": [
+        18,
+        19,
+        18,
+        19
+      ],
+      "pixels": {
+        "transparent": 28640,
+        "partial": 1443,
+        "opaque": 35453
+      },
+      "center": [
+        128,
+        128.5
+      ],
+      "diameter": 215.59968843073352
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_card.png",
+      "sha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "pivotAlpha": 255,
+      "insets": [
+        36,
+        39,
+        36,
+        38
+      ],
+      "pixels": {
+        "transparent": 115333,
+        "partial": 3089,
+        "opaque": 143722
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.2387016625284
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_icon.png",
+      "sha256": "3923c08350651701955c64e5e503b7189a3acad0a3cffe7c92cb9f56fdaf0d2a",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7066,
+        "partial": 731,
+        "opaque": 8587
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.83784122468327
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_core.png",
+      "sha256": "cffb919a60b399f3ee0fbc323e7f366487830a5d055d74c63cc0253d6e8399d5",
+      "pivotAlpha": 255,
+      "insets": [
+        18,
+        19,
+        19,
+        20
+      ],
+      "pixels": {
+        "transparent": 28812,
+        "partial": 1445,
+        "opaque": 35279
+      },
+      "center": [
+        128,
+        128
+      ],
+      "diameter": 215.53305398956647
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_card.png",
+      "sha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "pivotAlpha": 255,
+      "insets": [
+        37,
+        39,
+        38,
+        40
+      ],
+      "pixels": {
+        "transparent": 115976,
+        "partial": 3063,
+        "opaque": 143105
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 431.12120784865476
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_icon.png",
+      "sha256": "e3302ad3f971c752316dc0c9a31787f60221446c57ac9a977c281287f1609cd0",
+      "pivotAlpha": 255,
+      "insets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pixels": {
+        "transparent": 7099,
+        "partial": 734,
+        "opaque": 8551
+      },
+      "center": [
+        64,
+        64
+      ],
+      "diameter": 107.7879860753258
+    },
+    {
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_steelball.png",
+      "sha256": "4d4ea3f20abc8efc5f1ed8ed4f0309651199e043a71eddf0ac3f30ac398d952b",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28690,
+        "partial": 1457,
+        "opaque": 35389
+      },
+      "center": [
+        128,
+        128
+      ],
+      "diameter": 215.5579796122206
+    },
+    {
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_steelball_transcend.png",
+      "sha256": "75113b53abe63eba26ebab900790bd2bb8e496f4e68306787326ddb1ac1cedc2",
+      "pivotAlpha": 255,
+      "insets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "pixels": {
+        "transparent": 28713,
+        "partial": 1453,
+        "opaque": 35370
+      },
+      "center": [
+        128,
+        128
+      ],
+      "diameter": 215.64958208843834
+    },
+    {
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_golden_ratio.png",
+      "sha256": "60ebf7e869e29e81278a6c65404fcdbac42c95c9d4cdb4c29600112342a146af",
+      "pivotAlpha": 0,
+      "insets": [
+        22,
+        60,
+        22,
+        60
+      ],
+      "pixels": {
+        "transparent": 54921,
+        "partial": 6004,
+        "opaque": 4611
+      }
+    },
+    {
+      "path": "classes/vampire/parts/ball_vampire_part_bat_open.png",
+      "sha256": "d78aa3dcca4a13db5941cf680c124f21b488ba69ee0b114b5cf634eae682b327",
+      "pivotAlpha": 255,
+      "insets": [
+        16,
+        95,
+        19,
+        109
+      ],
+      "pixels": {
+        "transparent": 58927,
+        "partial": 1219,
+        "opaque": 5390
+      },
+      "torso": 38,
+      "wingspan": 219
+    },
+    {
+      "path": "classes/vampire/parts/ball_vampire_part_bat_closed.png",
+      "sha256": "63eb5d02e6469ac0f518652c60bcf28f67978a341ba415f68599656e6b56d4ea",
+      "pivotAlpha": 255,
+      "insets": [
+        54,
+        82,
+        57,
+        108
+      ],
+      "pixels": {
+        "transparent": 60669,
+        "partial": 888,
+        "opaque": 3979
+      },
+      "torso": 38,
+      "wingspan": 144
+    }
+  ],
+  "masterChecks": [
+    {
+      "path": "classes/pure_basic/ball_pure_basic_card.png",
+      "sha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "pixels": {
+        "transparent": 115222,
+        "partial": 3135,
+        "opaque": 143787
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 431.49997218769283
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "sha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "pivotAlpha": 255,
+      "insets": [
+        37,
+        39,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 115498,
+        "partial": 3122,
+        "opaque": 143524
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 431.1562352603114
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "sha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        39,
+        38,
+        38
+      ],
+      "pixels": {
+        "transparent": 115679,
+        "partial": 3137,
+        "opaque": 143328
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.07533229589484
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_card.png",
+      "sha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        38,
+        39,
+        39
+      ],
+      "pixels": {
+        "transparent": 115881,
+        "partial": 3083,
+        "opaque": 143180
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 430.4691225382564
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "sha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "pivotAlpha": 255,
+      "insets": [
+        39,
+        37,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 116018,
+        "partial": 3080,
+        "opaque": 143046
+      },
+      "center": [
+        256.5,
+        256
+      ],
+      "diameter": 430.9591967131654
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "sha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        39,
+        36,
+        39
+      ],
+      "pixels": {
+        "transparent": 116545,
+        "partial": 3078,
+        "opaque": 142521
+      },
+      "center": [
+        256.5,
+        256.5
+      ],
+      "diameter": 430.5908182148803
+    },
+    {
+      "path": "classes/vampire/ball_vampire_card.png",
+      "sha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        38,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 115684,
+        "partial": 3088,
+        "opaque": 143372
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.37512519856756
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_card.png",
+      "sha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "pivotAlpha": 255,
+      "insets": [
+        36,
+        39,
+        36,
+        38
+      ],
+      "pixels": {
+        "transparent": 115333,
+        "partial": 3089,
+        "opaque": 143722
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.2387016625284
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_card.png",
+      "sha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "pivotAlpha": 255,
+      "insets": [
+        37,
+        39,
+        38,
+        40
+      ],
+      "pixels": {
+        "transparent": 115976,
+        "partial": 3063,
+        "opaque": 143105
+      },
+      "center": [
+        255.5,
+        256
+      ],
+      "diameter": 431.12120784865476
+    },
+    {
+      "path": "masters/ball_golden_spin_part_steelball.png",
+      "sha256": "9e6f0f6f1fecf9fbf5238cef2d3522382c82e1c8ba0d6511adbb5bb62aa56093",
+      "pivotAlpha": 255,
+      "insets": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "pixels": {
+        "transparent": 115560,
+        "partial": 3106,
+        "opaque": 143478
+      },
+      "center": [
+        256,
+        256
+      ],
+      "diameter": 431.35658018482377
+    },
+    {
+      "path": "masters/ball_golden_spin_part_steelball_transcend.png",
+      "sha256": "35e667dceb528c0e4861afdcaaaa5fd5151ff19a22aefb24150a29c62a4892fe",
+      "pivotAlpha": 255,
+      "insets": [
+        38,
+        39,
+        38,
+        39
+      ],
+      "pixels": {
+        "transparent": 115612,
+        "partial": 3103,
+        "opaque": 143429
+      },
+      "center": [
+        256,
+        256.5
+      ],
+      "diameter": 431.3144408356882
+    },
+    {
+      "path": "masters/ball_golden_spin_part_golden_ratio.png",
+      "sha256": "2c663f4cd762a40bc55f9f1e58640cab7d4796479d194e5cbad7ee385463fb15",
+      "pivotAlpha": 0,
+      "insets": [
+        50,
+        125,
+        50,
+        125
+      ],
+      "pixels": {
+        "transparent": 229253,
+        "partial": 4342,
+        "opaque": 28549
+      }
+    },
+    {
+      "path": "masters/ball_vampire_part_bat_open.png",
+      "sha256": "81016f323a027dd537a77f6e425848287eeb643758dea48e32bed44b9655ab67",
+      "pivotAlpha": 255,
+      "insets": [
+        32,
+        190,
+        38,
+        218
+      ],
+      "pixels": {
+        "transparent": 236333,
+        "partial": 2532,
+        "opaque": 23279
+      },
+      "torso": 76,
+      "wingspan": 440
+    },
+    {
+      "path": "masters/ball_vampire_part_bat_closed.png",
+      "sha256": "1a508524a1c45fbcbd10e95b7906874d554b5748c8fe9da55fe1f2295248d027",
+      "pivotAlpha": 255,
+      "insets": [
+        109,
+        164,
+        114,
+        217
+      ],
+      "pixels": {
+        "transparent": 243142,
+        "partial": 1914,
+        "opaque": 17088
+      },
+      "torso": 76,
+      "wingspan": 287
+    }
+  ]
+}

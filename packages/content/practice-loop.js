@@ -1,3 +1,4 @@
+import {SIGNATURE_META} from './signature-v3.js';
 import {effectiveDisplayLevel} from './economy.js';
 import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
@@ -88,9 +89,20 @@ export function practiceReceipt(lesson,slotId=lesson.inventory.selectedSlotId) {
 }
 function applyLocal(lesson,slotId,msg,now,draw=lesson.draw){
   ensure(['FORGE','ACTIVE','DRAINING'].includes(lesson.phase),'지금은 연습 강화 시간이 아닙니다.');
-  return mutateBall(lesson.inventory,slotId,b=>signatureAction(b,{
-    ...signatureRef(b),resultId:b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
-  },now,{draw,allowNew:lesson.phase!=='DRAINING'}));
+  return mutateBall(lesson.inventory,slotId,b=>{
+    // Only the local owner can finish the two pending decisions on a retired
+    // slot. Leave its old version intact until conversion or explicit transfer.
+    const settle=b.classId==='sig_bomb'&&['ackForge','hidden'].includes(msg.type);
+    const draft=settle?{...b,...SIGNATURE_META}:b;
+    const result=signatureAction(draft,{
+      ...signatureRef(b),resultId:b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
+    },now,{draw,allowNew:lesson.phase!=='DRAINING'});
+    if(settle){
+      if(draft.classId==='sig_bomb')for(const k of Object.keys(SIGNATURE_META))draft[k]=b[k];
+      Object.assign(b,draft);
+    }
+    return result;
+  });
 }
 export function acknowledgePracticeForge(lesson,slotId,resultId,now) {
   tickPracticeLesson(lesson,now);
