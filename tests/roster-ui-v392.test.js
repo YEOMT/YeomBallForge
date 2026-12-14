@@ -4,7 +4,8 @@ import {registerHooks} from 'node:module';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_DOMAINS,SIGNATURE_AUGMENTS,SIGNATURE_RULESET} from '../packages/content/signature-v3.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {resolveBallVisual} from '../public/visual-assets.js';
-import {signatureStyle} from '../public/signature-feedback.js';
+import {signatureStats,signatureProfile} from '../packages/content/signature-stats.js';
+import {signatureStyle,signatureSignal} from '../public/signature-feedback.js';
 
 const mount=new URL('../public/packages/',import.meta.url).href;
 const hooks=registerHooks({resolve(specifier,ctx,next){
@@ -16,7 +17,8 @@ const {guideMarkup}=await import('../public/signature-guide.js');
 const {signatureSide,labBuild}=await import('../public/signature-lab.js');
 const {signatureCommand,signatureDraft,signatureForge}=await import('../public/signature-forge.js');
 const {choiceInfo}=await import('../public/signature-choice.js');
-const {combatName,loadoutLabel}=await import('../public/signature-battle.js');
+const {ballOf,ballStats,weightLine,ballCard}=await import('../public/ball-ui.js');
+const {combatName,loadoutLabel,signatureLabel,drawSignatureGround,drawSignatureAura}=await import('../public/signature-battle.js');
 hooks.deregister();
 
 const rare=['sig_golden_spin','sig_vampire'];
@@ -68,4 +70,34 @@ test('G1 · 69 server names reach lab and growth, with hidden classes gated by p
   }
   assert.notEqual(resolveBallVisual({classId:'vampire',level:1}).coreUrl,resolveBallVisual({classId:'sig_vampire',level:1}).coreUrl);
   assert.notEqual(resolveBallVisual({classId:'basic',level:0}).coreUrl,resolveBallVisual({classId:'sig_pure_basic',level:1}).coreUrl);
+});
+
+test('G2 · passive selections appear in stats without a zone, skill, cooldown or warning',()=>{
+  const id='sig_pure_basic',job=classes[id];
+  const panel=signatureSide({leftLevel:21,left:id},'left');
+  assert.match(panel,/각성\(상시\)/);
+  assert.match(panel,/초월\(상시\)/);
+  for(const pick of [...SIGNATURE_DOMAINS,...SIGNATURE_AUGMENTS].filter(c=>c.classId===id)){
+    const info=choiceInfo(job,pick.level,pick.direction);
+    assert.match(info.trigger,/상시/);
+    assert.equal(signatureSignal({type:'signature-warning',abilityId:pick.id}),undefined);
+    const me={...signaturePreset(id,pick.level-1),pendingChoice:pick.level===16?'awakening':'augment'};
+    assert.ok(signatureForge({me,room}).includes(info.trigger));
+  }
+  for(const lane of ['a','b','c','bac'])for(const awakening of ['a','b'])for(const prestige of [0,1,2]){
+    const me=signaturePreset(id,19,lane,awakening,prestige);
+    const expected=signatureStats(id,19,{},prestige,me);
+    const ball=ballOf(me),stats=ballStats(ball,19);
+    assert.equal(stats.hp,expected.maxHp);
+    assert.equal(stats.speed,Math.round(signatureProfile(id,19,me).speed*100)/100);
+    assert.ok(weightLine(ball).includes((Math.round(expected.bodyDamage*10)/10).toFixed(1)));
+    assert.match(ballCard(ball),/패시브 · 고유 공격 없음/);
+    assert.doesNotMatch(ballCard(ball),/전투 스킬|영역|충전/);
+    const b={classId:id,level:19,prestige,signature:{augmentPicks:me.augmentPicks,awakeningPick:awakening,status:'passive',zone:null}};
+    assert.equal(weightLine(b),weightLine(me));
+    assert.match(signatureLabel(b,360,true),/^초월\(상시\)/);
+    assert.doesNotMatch(loadoutLabel(b),/영역/);
+    assert.doesNotThrow(()=>drawSignatureAura(null,b,33,{}));
+    assert.doesNotThrow(()=>drawSignatureGround(null,{balls:[b]},{}));
+  }
 });

@@ -512,7 +512,7 @@ export class ArenaView{
       if(b.evolution?.ready||b.awakeningState?.status==='active'){c.save();c.setLineDash(b.awakeningState?.status==='active'?[3,1]:[1,3]);circle(c,0,0,b.r+1.5,null,b.awakeningState?.status==='active'?'#a47c1f':b.color,1.1);c.restore();}
       if(b.status?.includes('frost')){c.save();c.strokeStyle='#4cabc6';c.lineWidth=.9;for(let i=0;i<5;i++){const a=i*TAU/5,r=b.r*.78;line(c,Math.cos(a)*r,Math.sin(a)*r,Math.cos(a)*(r+2),Math.sin(a)*(r+2),'#b1e5ed',1.2);}c.restore();}
       // A short, local T1 entrance; never covers the quiz or delays the match.
-      if(b.level===19&&f.tick<90){
+      if(b.level===19&&f.tick<90&&b.classId!=='sig_pure_basic'){
         const entrance=1-f.tick/90;
         c.save();c.globalAlpha=entrance;
         circle(c,0,0,b.r+5+(this.options.reduced?0:(1-entrance)*17),null,'#b68a20',1.7);

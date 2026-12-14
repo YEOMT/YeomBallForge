@@ -26,6 +26,8 @@ export function configureSignature(a,builds){
       damageScale:signatureDamageScale(b.level,b.prestige),
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,
       guard:0,guardUntil:0,absorbed:0,healed:0,left:b.domainState.side==='left'};
+    // Keep the public selection IDs for skins/replays, never arm a passive.
+    if(b.classId==='sig_pure_basic')Object.assign(b.sig,{picks:[],domain:null,ultimate:null,status:'passive'});
   }
 }
 
@@ -51,7 +53,7 @@ export function signatureStep(a,m){
   if(!a.expansion)updateZones(a,m);
   for(const b of a.balls){
     const s=b.sig;
-    if(s.adapter){s.queue.length=0;continue;}
+    if(s.adapter||s.status==='passive'){s.queue.length=0;continue;}
     if(!s.enemy?.alive)continue;
     if(s.guardUntil<=a.tick&&s.guard){s.guard=0;s.guards=[];}
     if(a.tick%10===1){

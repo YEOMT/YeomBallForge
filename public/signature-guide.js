@@ -1,6 +1,6 @@
 import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName} from './packages/content/signature-v3.js';
 import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
-import {choiceInfo} from './signature-choice.js';
+import {choiceInfo,passiveStage} from './signature-choice.js';
 
 // Match-up notes describe observable conditions. The balls move automatically.
 const notes={
@@ -64,11 +64,16 @@ function archive(){
     <p>이전 경기의 모습이에요. 새 경기에서는 기본볼을 선택할 수 있어요.</p></details>`;
 }
 
+function stageLabel(n,id){
+  const name=id==='sig_pure_basic'?passiveStage(n):({9:'새 기술',15:'연계 완성',16:'영역 각성',20:'초월'}[n]||'증강');
+  return 'Lv.'+n+' '+name;
+}
+
 export function guideMarkup(discovered=[]){
   const rows=catalog(discovered);
   const jobs=rows.map(c=>'<option value="'+c.id+'">'+(c.hidden?'히든 · ':'')+esc(c.name)+'</option>');
   const levels=[...AUGMENT_LEVELS,16].sort((a,b)=>a-b).map(n=>
-    '<option value="'+n+'"'+(n===16?' selected':'')+'>Lv.'+n+({9:' 새 기술',15:' 연계 완성',16:' 영역 각성',20:' 초월'}[n]||' 증강')+'</option>');
+    '<option value="'+n+'"'+(n===16?' selected':'')+ '>'+stageLabel(n)+'</option>');
   return `<section class="art-shelf">
     <div class="art-toolbar"><div role="group" aria-label="이미지 크기">${[32,40,48,64].map(n=>
       '<button type="button" data-size="'+n+'" aria-pressed="'+(n===64)+'">'+n+' px</button>').join('')}</div>
@@ -93,6 +98,7 @@ export function bindGuide(root,discovered=[]){
     const panel=guide.querySelector('.sg-info');
     panel.style.setProperty('--job',row?.profile?.c||'#818da5');
     level.disabled=!row||row.locked;
+    for(const option of level.options)option.textContent=stageLabel(Number(option.value),row?.id);
     panel.classList.toggle('is-secret',level.disabled);
     panel.innerHTML=detail(row,Number(level.value));
   };
