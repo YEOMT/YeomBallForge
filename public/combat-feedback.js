@@ -31,7 +31,7 @@ const materials=new Map([
   ['sig_balloon', 'balloon-contact','rubber', '#632341','#ff9fd0','rubber'],
   ['sig_pure_basic','body','steel','#154379','#86D7FF','part'],
   ['sig_golden_spin','steelball-impact','steel','#594310','#F7D256','ricochet'],
-  ['sig_vampire','fang','copper','#541634','#FF6487','slash'],
+  ['sig_vampire','fang-impact','copper','#541634','#FF6487','slash'],
   ['sig_warlord', 'grab-release','steel', '#461e54','#d7b5ff','swing'],
   ['hourglass',  'echo',        'sand',    '#036558','#ffbc34','time'],
 ].map(([id,kind,chip,ink,accent,cue])=>[id,Object.freeze({kind,chip,ink,accent,cue})]));

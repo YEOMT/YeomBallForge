@@ -16,6 +16,19 @@ function stamp(c,b,key,diameter){
   return true;
 }
 
+// A short warning may fit entirely between two low-bandwidth frames.
+// Reconstruct just that interval from the same recorded prepare event.
+export function recordedAim(b,tick,events){
+  const spin=b.classId==='sig_golden_spin';
+  if(!b.signature||!spin&&b.classId!=='sig_vampire')return b;
+  const key=spin?'spinAim':'fangAim';
+  if(b.signature[key]||!events?.length)return b;
+  const kind=spin?'spin-charge':'fang-warning';
+  const note=events.findLast(e=>e.sourceId===b.id&&e.kind===kind&&e.type==='skill'&&
+    e.phase==='prepare'&&e.tick<=tick&&tick<e.until);
+  return note?{...b,signature:{...b.signature,[key]:note}}:b;
+}
+
 // The outer trim rotates with stored travel, while the face tilts by
 // less than ten degrees. Telegraph direction is the locked server angle.
 export function drawSpin(c,b,tick,opts){
@@ -118,5 +131,67 @@ export function drawSpinEvent(c,e,age,opts){
   }else{
     arc(c,quiet?7:4+t*9,0,tau,bounce?'#D9FF82':'#FFDE6A',1.25);
   }
+  c.restore();
+}
+
+const fangHalfAngle=35*Math.PI/180;
+// Only the origin follows the caster. Angle and range remain locked to
+// the server warning, even if the victim crosses behind the attacker.
+export function drawFangAim(c,b,tick,opts){
+  const s=b.signature,aim=s?.fangAim;
+  if(b.classId!=='sig_vampire'||!s||!(b.r>0))return;
+  c.save();c.translate(b.x,b.y);
+  if(s.frenzy&&opts.effects!==false){
+    const width=still(opts)?1.7:1.7+.55*Math.sin(tick*.22);
+    for(const a of [-1.5,1.5])arc(c,b.r+3,a-.72,1.44,'#FF4776',width);
+  }
+  if(aim&&tick<aim.until&&aim.range>0&&Number.isFinite(aim.angle+aim.range)){
+    const r=aim.range,h=fangHalfAngle;
+    c.rotate(aim.angle);
+    c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-h,h);c.closePath();
+    c.fillStyle=aim.ult?'#FF356044':'#ED215528';c.fill();
+    c.strokeStyle=aim.ult?'#FFB4C6':'#FF6487';c.lineWidth=1.15;c.stroke();
+    for(const side of [-1,1]){
+      c.save();c.rotate(side*.19);
+      c.beginPath();c.moveTo(r-1,-3);c.lineTo(r-8,0);c.lineTo(r-1,3);c.closePath();
+      c.fillStyle='#FFEBEA';c.fill();c.restore();
+    }
+  }
+  c.restore();
+}
+
+export function drawFangHit(c,e,age,opts){
+  if(e.type!=='hit'||e.kind!=='fang-impact'||!(e.damage>0)||!e.rootAttackId||
+      !Number.isFinite(e.x+e.y)||age<0||age>=184||opts.effects===false)return;
+  const t=age/184,spread=still(opts)?5:4+Math.max(0,1-t*3)*8;
+  c.save();c.translate(e.x,e.y);c.rotate(Math.atan2(e.ny||0,e.nx||1));
+  c.globalAlpha*=1-t;
+  for(const side of [-1,1]){
+    c.save();c.scale(1,side);c.translate(0,spread);
+    c.beginPath();c.moveTo(-7,6);c.quadraticCurveTo(-1,4,4,-5);c.lineTo(5,6);c.closePath();
+    c.lineWidth=2.4;c.strokeStyle='#A71243';c.stroke();c.fillStyle='#FFF0DF';c.fill();
+    c.restore();
+  }
+  c.restore();
+}
+
+// A single bat, two poses. Both ends of the return path belong to the
+// settled receipt. Neither a later position nor the live HP is consulted.
+export function drawLeech(c,e,b,age,opts){
+  if(b?.classId!=='sig_vampire'||e.sourceId!==b.id||e.type!=='heal'||e.kind!=='vampire-heal'||
+     e.phase!=='resolve'||!e.rootAttackId||!(e.healAmount>0&&e.actualDamage>0)||
+     !Number.isFinite(e.fromX+e.fromY+e.endX+e.endY)||opts.effects===false||age<0||age>=420)return;
+  const t=age/420,quiet=still(opts);
+  const dx=e.endX-e.fromX,dy=e.endY-e.fromY,len=Math.max(1,Math.hypot(dx,dy));
+  const bend=Math.min(24,len*.35)*4*t*(1-t)*(dx<0?-1:1);
+  const x=quiet?e.endX:e.fromX+t*dx+dy/len*bend;
+  const y=quiet?e.endY:e.fromY+t*dy-dx/len*bend;
+  const key=quiet||Math.floor(age/62)%2===0?'bat_open':'bat_closed';
+  c.save();c.translate(x,y);
+  c.globalAlpha*=Math.min(1,(1-t)*5);
+  if(quiet||t>.63){
+    arc(c,quiet?12:4+8*(1-t)/.37,0,tau,'#74F6B8',1.35);
+  }
+  stamp(c,b,key,24);
   c.restore();
 }

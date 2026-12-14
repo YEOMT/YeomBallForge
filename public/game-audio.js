@@ -144,6 +144,7 @@ export function soundCategory(e){
       if(e.kind==='steelball-release')return 'flight';
       if(e.kind==='steelball-wall')return 'rebound';
     }
+    if(e.sourceClassId==='sig_vampire'&&e.kind==='fang-warning')return 'windup';
     if(e.kind==='grab-start')return 'relock';
     if(e.kind==='rail-slide')return 'skid';
     if(e.kind==='taichi-store')return 'guard';

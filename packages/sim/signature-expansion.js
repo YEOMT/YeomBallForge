@@ -3,6 +3,7 @@ import {COMBAT} from '../content/classes.js';
 import {inside} from './signature-primitives.js';
 import {updateZones} from './signature-domains.js';
 import {ULTIMATE_RULES} from './signature-finishers.js';
+import {vampire392} from './signature-fang392.js';
 import {golden392,steelObjects} from './signature-steel392.js';
 import {normal39, normalObjects39} from './signature-normal39.js';
 import {hidden39, holdHidden39} from './signature-hidden39.js';
@@ -85,7 +86,7 @@ function context(a,b,m,run){
 
 export function configureExpansion(a,m){
   for(const b of a.balls){
-    const run=b.classId==='sig_golden_spin'?golden392:normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:null;
+    const run=b.classId==='sig_golden_spin'?golden392:b.classId==='sig_vampire'?vampire392:normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:null;
     if(!run||!b.sig.enemy)continue;
     a.expansion??={serial:0,touching:false};
     b.sig.adapter=context(a,b,m,run);

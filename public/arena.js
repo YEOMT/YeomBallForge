@@ -1,4 +1,4 @@
-import {drawSpin,drawSteelball,drawSpinEvent} from './roster-art-v392.js';
+import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
 import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
 import {withArtRevision,confirmedBurst} from './awakened-visuals.js';
@@ -377,7 +377,7 @@ export class ArenaView{
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
     const players=f.balls.filter(b=>final?(b.id===final.winner.id||end.age<345):b.alive).map(b=>{
       const next=nextBalls.get(b.id)||b;
-      return {...b,...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
+      return {...recordedAim(b,sample.tick,sample.next.events),...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
     });
     const byId=new Map(players.map(p=>[p.id,p]));
     const colors=new Map(f.balls.map(b=>[b.id,colorOf(b)]));
@@ -472,6 +472,7 @@ export class ArenaView{
     // Draw the two gate rims behind the travelling ball so its face stays
     // legible. The warning and the portal event own separate tick intervals.
     if(!final&&f.rulesetId==='signature-v3'){
+      for(const b of players)if(b.classId==='sig_vampire')drawFangAim(c,b,sample.tick,this.options);
       for(const e of this.fx){
         if(e.kind==='portal'||e.kind==='portal-warning')
           drawGate(c,e,byId.get(e.sourceId),sample.tick,this.options);
@@ -570,11 +571,16 @@ export class ArenaView{
     for(const e of this.fx){
       const age=Math.max(0,now-e.at);
       if(e.joined||age>440||e.kind==='pressure')continue;
+      if(e.type==='heal'&&e.kind==='vampire-heal'){
+        if(!final||final.winner.id===e.sourceId)drawLeech(c,e,byId.get(e.sourceId),age,this.options);
+        continue;
+      }
       if(final&&(!['ko','hit','wall','part-hit','contact'].includes(e.type)||
           (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
       const source=byId.get(e.sourceId);
       if(source?.classId==='sig_golden_spin')drawSpinEvent(c,e,age,this.options);
+      if(source?.classId==='sig_vampire')drawFangHit(c,e,age,this.options);
       if(e.type==='skill'&&source?.classId.startsWith('sig_')){
         if(e.kind!=='brawler-start'||!this.fx.some(hit=>hit.type==='hit'&&hit.rootAttackId===e.rootAttackId&&hit.kind==='brawler-fist'))
           drawContactSkill(c,e,source,age,sample.tick,this.options);

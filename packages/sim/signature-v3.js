@@ -92,6 +92,7 @@ export function signatureSnapshot(b){
     ...(s.adapter&&s.ultimate?{charged:!!s.charged}:{}),
     ...(s.state.rail39?.sliding?{railNormal:[s.state.rail39.nx,s.state.rail39.ny]}:{}),
     ...(s.state.stored?.q!=null?{storedQi:s.state.stored.q,storedUntil:s.state.stored.until,spin:s.state.stored.spin}:{}),
+    ...(s.state.fangBase?{frenzy:b.hp<b.maxHp*.4,fangAim:s.state.fangAim??undefined}:{}),
     ...(s.state.steel?{spinCharge:s.state.spinCharge,spinAim:s.state.spinAim??undefined}:{}),
     ...(s.state.readyAt!=null?{readyAt:s.state.readyAt}:{}),
     ...(s.state.grabUntil!=null?{grabUntil:s.state.grabUntil}:{}),zone:s.zone?{...s.zone}:null,
