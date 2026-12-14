@@ -1,0 +1,11 @@
+✔ A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies, retry and read-only recovery (878.2716ms)
+ℹ {"invites":15,"fullStates":46,"decodedBytes":953233,"meanBytesPerPair":63549,"peakStateBytes":26092}
+✔ C22 · dropped cup frames never suppress authoritative state or a changed round (1.3485ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3266.6559

@@ -1,0 +1,541 @@
+{
+  "browser": "webkit 18.4",
+  "scope": "local TLS and WSS, generated roster, preset builds; real classroom clocks",
+  "size": 15,
+  "mode": "league",
+  "screens": [
+    {
+      "name": "invite-390",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 390,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "outgoing-360",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "pending-teacher",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "invite-landscape",
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 844,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "invite-360",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "countdown-360",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "duel-390",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 390,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    },
+    {
+      "name": "details",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "intro-15",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "phone-tree",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "four-live",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "manual-2",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "split",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "reload-pinned",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "landscape-cup",
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 844,
+      "canvasBottom": 385,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "tablet",
+      "width": 1024,
+      "height": 768,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 1024,
+      "canvasBottom": 385,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "hold",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 2,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "results-15",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "phone-results",
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "overlap": false,
+      "doc": 360,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "round-two",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "auto",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 1081,
+      "modalOK": true,
+      "channelCount": 4,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "final-tree",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 15,
+      "scroll": 0
+    },
+    {
+      "name": "awards",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "overlap": false,
+      "doc": 1920,
+      "canvasBottom": 0,
+      "modalOK": true,
+      "channelCount": 0,
+      "matches": 0
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "stages": [
+    {
+      "id": 1,
+      "round": 16,
+      "stage": "round-intro"
+    },
+    {
+      "id": 2,
+      "round": 16,
+      "stage": "round-live"
+    },
+    {
+      "id": 3,
+      "round": 16,
+      "stage": "last-ko-hold"
+    },
+    {
+      "id": 4,
+      "round": 16,
+      "stage": "round-results"
+    },
+    {
+      "id": 5,
+      "round": 8,
+      "stage": "round-intro"
+    },
+    {
+      "id": 6,
+      "round": 8,
+      "stage": "round-live"
+    },
+    {
+      "id": 7,
+      "round": 8,
+      "stage": "last-ko-hold"
+    },
+    {
+      "id": 8,
+      "round": 8,
+      "stage": "round-results"
+    },
+    {
+      "id": 9,
+      "round": 4,
+      "stage": "round-intro"
+    },
+    {
+      "id": 10,
+      "round": 4,
+      "stage": "round-live"
+    },
+    {
+      "id": 11,
+      "round": 4,
+      "stage": "last-ko-hold"
+    },
+    {
+      "id": 12,
+      "round": 4,
+      "stage": "round-results"
+    },
+    {
+      "id": 13,
+      "round": 2,
+      "stage": "round-intro"
+    },
+    {
+      "id": 14,
+      "round": 2,
+      "stage": "round-live"
+    },
+    {
+      "id": 15,
+      "round": 2,
+      "stage": "last-ko-hold"
+    },
+    {
+      "id": 16,
+      "round": 2,
+      "stage": "round-results"
+    },
+    {
+      "id": 17,
+      "round": 2,
+      "stage": "finished"
+    }
+  ],
+  "focusRestored": true,
+  "duel": {
+    "decline": "Esc",
+    "before": 0,
+    "after": 1,
+    "countdown": 3000,
+    "settled": 1
+  },
+  "selectedCard": {
+    "index": 2,
+    "bracketPair": 3
+  },
+  "pupilResumed": true,
+  "selectedReturned": true,
+  "awards": {
+    "matches": 14,
+    "championAgrees": true
+  },
+  "layouts": [
+    {
+      "width": 360,
+      "height": 800,
+      "dpr": 1,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 1,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "dpr": 2,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 2,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 2,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 2,
+      "modal": true,
+      "stable": true,
+      "collision": false,
+      "bounds": true,
+      "allVisible": true,
+      "reachable": true
+    }
+  ],
+  "complete": true
+}
