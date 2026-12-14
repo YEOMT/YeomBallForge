@@ -461,6 +461,297 @@
         "push": "classes/muhahan/parts/ball_muhahan_part_push.png",
         "barrier": "classes/muhahan/parts/ball_muhahan_part_barrier.png"
       }
+    },
+    {
+      "classId": "sig_brawler",
+      "visualId": "brawler",
+      "name": "난투볼",
+      "accent": "#ff6939",
+      "images": {
+        "core": "classes/brawler/ball_brawler_core.png",
+        "card": "classes/brawler/ball_brawler_card.png",
+        "icon": "classes/brawler/ball_brawler_icon.png",
+        "awaken_core": "classes/brawler/ball_brawler_awaken_core.png",
+        "awaken_card": "classes/brawler/ball_brawler_awaken_card.png",
+        "awaken_icon": "classes/brawler/ball_brawler_awaken_icon.png",
+        "transcend_core": "classes/brawler/ball_brawler_transcend_core.png",
+        "transcend_card": "classes/brawler/ball_brawler_transcend_card.png",
+        "transcend_icon": "classes/brawler/ball_brawler_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "fist": "classes/brawler/parts/ball_brawler_part_fist.png"
+      },
+      "anchors": {
+        "fist": {
+          "pivot": [
+            0.25,
+            0.5
+          ],
+          "contactPoint": [
+            0.810546875,
+            0.501953125
+          ],
+          "bodyDiameterNormalized": null,
+          "scale": 0.5953488372093023
+        }
+      },
+      "diameters": {
+        "base": 0.84375,
+        "awaken": 0.84375,
+        "transcend": 0.84375
+      }
+    },
+    {
+      "classId": "sig_taichi",
+      "visualId": "taichi",
+      "name": "태극볼",
+      "accent": "#72deff",
+      "images": {
+        "core": "classes/taichi/ball_taichi_core.png",
+        "card": "classes/taichi/ball_taichi_card.png",
+        "icon": "classes/taichi/ball_taichi_icon.png",
+        "awaken_core": "classes/taichi/ball_taichi_awaken_core.png",
+        "awaken_card": "classes/taichi/ball_taichi_awaken_card.png",
+        "awaken_icon": "classes/taichi/ball_taichi_awaken_icon.png",
+        "transcend_core": "classes/taichi/ball_taichi_transcend_core.png",
+        "transcend_card": "classes/taichi/ball_taichi_transcend_card.png",
+        "transcend_icon": "classes/taichi/ball_taichi_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "guard": "classes/taichi/parts/ball_taichi_part_guard.png"
+      },
+      "anchors": {
+        "guard": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "contactPoint": [
+            0.748046875,
+            0.501953125
+          ],
+          "attachmentPoint": [
+            0.447265625,
+            0.501953125
+          ],
+          "bodyDiameterNormalized": null,
+          "scale": 0.8378181818181818
+        }
+      },
+      "diameters": {
+        "base": 0.84375,
+        "awaken": 0.84375,
+        "transcend": 0.84375
+      }
+    },
+    {
+      "classId": "sig_rail",
+      "visualId": "rail",
+      "name": "레일볼",
+      "accent": "#12e8ca",
+      "images": {
+        "core": "classes/rail/ball_rail_core.png",
+        "card": "classes/rail/ball_rail_card.png",
+        "icon": "classes/rail/ball_rail_icon.png",
+        "awaken_core": "classes/rail/ball_rail_awaken_core.png",
+        "awaken_card": "classes/rail/ball_rail_awaken_card.png",
+        "awaken_icon": "classes/rail/ball_rail_awaken_icon.png",
+        "transcend_core": "classes/rail/ball_rail_transcend_core.png",
+        "transcend_card": "classes/rail/ball_rail_transcend_card.png",
+        "transcend_icon": "classes/rail/ball_rail_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "shoe": "classes/rail/parts/ball_rail_part_shoe.png"
+      },
+      "anchors": {
+        "shoe": {
+          "pivot": [
+            0.35,
+            0.5
+          ],
+          "contactPoint": [
+            0.814453125,
+            0.501953125
+          ],
+          "attachmentPoint": [
+            0.212890625,
+            0.501953125
+          ],
+          "bodyDiameterNormalized": null,
+          "scale": 0.6467368421052632
+        }
+      },
+      "diameters": {
+        "base": 0.841797,
+        "awaken": 0.84375,
+        "transcend": 0.84375
+      }
+    },
+    {
+      "classId": "sig_bomb",
+      "visualId": "bomb",
+      "name": "폭탄볼",
+      "accent": "#ff9739",
+      "images": {
+        "core": "classes/bomb/ball_bomb_core.png",
+        "card": "classes/bomb/ball_bomb_card.png",
+        "icon": "classes/bomb/ball_bomb_icon.png",
+        "awaken_core": "classes/bomb/ball_bomb_awaken_core.png",
+        "awaken_card": "classes/bomb/ball_bomb_awaken_card.png",
+        "awaken_icon": "classes/bomb/ball_bomb_awaken_icon.png",
+        "transcend_core": "classes/bomb/ball_bomb_transcend_core.png",
+        "transcend_card": "classes/bomb/ball_bomb_transcend_card.png",
+        "transcend_icon": "classes/bomb/ball_bomb_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "charge": "classes/bomb/parts/ball_bomb_part_charge.png"
+      },
+      "anchors": {
+        "charge": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "contactPoint": null,
+          "fuseTip": [
+            0.556640625,
+            0.072265625
+          ],
+          "bodyDiameterNormalized": 0.57031,
+          "scale": 1.3989071038251366
+        }
+      },
+      "diameters": {
+        "base": 0.84375,
+        "awaken": 0.835938,
+        "transcend": 0.835938
+      }
+    },
+    {
+      "classId": "sig_one_punch",
+      "visualId": "one_punch",
+      "name": "일격볼",
+      "accent": "#f5c248",
+      "images": {
+        "core": "classes/one_punch/ball_one_punch_core.png",
+        "card": "classes/one_punch/ball_one_punch_card.png",
+        "icon": "classes/one_punch/ball_one_punch_icon.png",
+        "awaken_core": "classes/one_punch/ball_one_punch_awaken_core.png",
+        "awaken_card": "classes/one_punch/ball_one_punch_awaken_card.png",
+        "awaken_icon": "classes/one_punch/ball_one_punch_awaken_icon.png",
+        "transcend_core": "classes/one_punch/ball_one_punch_transcend_core.png",
+        "transcend_card": "classes/one_punch/ball_one_punch_transcend_card.png",
+        "transcend_icon": "classes/one_punch/ball_one_punch_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "fist": "classes/one_punch/parts/ball_one_punch_part_fist.png"
+      },
+      "anchors": {
+        "fist": {
+          "pivot": [
+            0.25,
+            0.5
+          ],
+          "contactPoint": [
+            0.822265625,
+            0.501953125
+          ],
+          "bodyDiameterNormalized": null,
+          "scale": 2.0959064327485377
+        }
+      },
+      "diameters": {
+        "base": 0.84375,
+        "awaken": 0.84375,
+        "transcend": 0.84375
+      }
+    },
+    {
+      "classId": "sig_balloon",
+      "visualId": "balloon",
+      "name": "풍선볼",
+      "accent": "#ff83b3",
+      "images": {
+        "core": "classes/balloon/ball_balloon_core.png",
+        "card": "classes/balloon/ball_balloon_card.png",
+        "icon": "classes/balloon/ball_balloon_icon.png",
+        "awaken_core": "classes/balloon/ball_balloon_awaken_core.png",
+        "awaken_card": "classes/balloon/ball_balloon_awaken_card.png",
+        "awaken_icon": "classes/balloon/ball_balloon_awaken_icon.png",
+        "transcend_core": "classes/balloon/ball_balloon_transcend_core.png",
+        "transcend_card": "classes/balloon/ball_balloon_transcend_card.png",
+        "transcend_icon": "classes/balloon/ball_balloon_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {},
+      "anchors": {},
+      "diameters": {
+        "base": 0.832031,
+        "awaken": 0.84375,
+        "transcend": 0.84375
+      }
+    },
+    {
+      "classId": "sig_warlord",
+      "visualId": "warlord",
+      "name": "투신볼",
+      "accent": "#c18bff",
+      "images": {
+        "core": "classes/warlord/ball_warlord_core.png",
+        "card": "classes/warlord/ball_warlord_card.png",
+        "icon": "classes/warlord/ball_warlord_icon.png",
+        "awaken_core": "classes/warlord/ball_warlord_awaken_core.png",
+        "awaken_card": "classes/warlord/ball_warlord_awaken_card.png",
+        "awaken_icon": "classes/warlord/ball_warlord_awaken_icon.png",
+        "transcend_core": "classes/warlord/ball_warlord_transcend_core.png",
+        "transcend_card": "classes/warlord/ball_warlord_transcend_card.png",
+        "transcend_icon": "classes/warlord/ball_warlord_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "grip_open": "classes/warlord/parts/ball_warlord_part_grip_open.png",
+        "grip_closed": "classes/warlord/parts/ball_warlord_part_grip_closed.png"
+      },
+      "anchors": {
+        "grip_open": {
+          "pivot": [
+            0.25,
+            0.5
+          ],
+          "contactPoint": [
+            0.873046875,
+            0.263671875
+          ],
+          "palmPoint": [
+            0.591796875,
+            0.501953125
+          ],
+          "bodyDiameterNormalized": null,
+          "scale": 1.0666666666666667
+        },
+        "grip_closed": {
+          "pivot": [
+            0.25,
+            0.5
+          ],
+          "contactPoint": [
+            0.775390625,
+            0.501953125
+          ],
+          "bodyDiameterNormalized": null,
+          "scale": 1.0666666666666667
+        }
+      },
+      "diameters": {
+        "base": 0.841797,
+        "awaken": 0.84375,
+        "transcend": 0.84375
+      }
     }
   ],
   "files": [
@@ -2335,6 +2626,570 @@
       "bytes": 59107,
       "sha256": "c17b2b50987c3dddbe32a5b55f94937d8d47d044a849da4943cf8dbd546fbfb4",
       "sourceSha256": "c17b2b50987c3dddbe32a5b55f94937d8d47d044a849da4943cf8dbd546fbfb4"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 69099,
+      "sha256": "bb2928d2876608bf30afa9a463dfc8a216206a2eda67c34dba10b2a4e97b228d",
+      "sourceSha256": "bb2928d2876608bf30afa9a463dfc8a216206a2eda67c34dba10b2a4e97b228d"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 212568,
+      "sha256": "0a67803e2cf66f708e08d2c1cf1827b22170faf81ea6ae1fe6bbf443d17965b8",
+      "sourceSha256": "0a67803e2cf66f708e08d2c1cf1827b22170faf81ea6ae1fe6bbf443d17965b8"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 22816,
+      "sha256": "24889a446885bfbf1cf868e31a2e92129f6d474fc8cd2b513d5205735c474fa5",
+      "sourceSha256": "24889a446885bfbf1cf868e31a2e92129f6d474fc8cd2b513d5205735c474fa5"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 83005,
+      "sha256": "a07d2d9de063845b0fed5c1d68c78de51838b98192f6324c4da25b4c76cd3f23",
+      "sourceSha256": "a07d2d9de063845b0fed5c1d68c78de51838b98192f6324c4da25b4c76cd3f23"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 256443,
+      "sha256": "db0c6482fdf8c4e91a6e545bec8cf3801200eebde57192e3c63183749a21e4e8",
+      "sourceSha256": "db0c6482fdf8c4e91a6e545bec8cf3801200eebde57192e3c63183749a21e4e8"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 26334,
+      "sha256": "6e8a68201310d696cbee4262b8658e2e4c9c40a0770748cfcadf3ee4dd63e3d5",
+      "sourceSha256": "6e8a68201310d696cbee4262b8658e2e4c9c40a0770748cfcadf3ee4dd63e3d5"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 96262,
+      "sha256": "8cb3ce9c6711d788a160ea64104c834eae9aef5191d6eaf58b960eaa5d01dfaf",
+      "sourceSha256": "8cb3ce9c6711d788a160ea64104c834eae9aef5191d6eaf58b960eaa5d01dfaf"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 313555,
+      "sha256": "60ab8225e1300fbf87740c6764ffddb8b65b2441d021677ba534af366dc13309",
+      "sourceSha256": "60ab8225e1300fbf87740c6764ffddb8b65b2441d021677ba534af366dc13309"
+    },
+    {
+      "path": "classes/brawler/ball_brawler_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 28609,
+      "sha256": "371b26915368b3a5ab9a3287dd2a1f472e08ab60999ee7d97fdf3a94bafad6be",
+      "sourceSha256": "371b26915368b3a5ab9a3287dd2a1f472e08ab60999ee7d97fdf3a94bafad6be"
+    },
+    {
+      "path": "classes/brawler/parts/ball_brawler_part_fist.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 43326,
+      "sha256": "382d269ff7da734b51e6c24c2126cf5fba5b69622d086c87165ea1f178cfce08",
+      "sourceSha256": "382d269ff7da734b51e6c24c2126cf5fba5b69622d086c87165ea1f178cfce08"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64809,
+      "sha256": "99837381300dc4fbeb95c90bae742cb26d49e7bc2c65ff060482cd99654e16b9",
+      "sourceSha256": "99837381300dc4fbeb95c90bae742cb26d49e7bc2c65ff060482cd99654e16b9"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 203402,
+      "sha256": "6a31c19dcfc5559f9b71206f9960ec8cc5d8cfe669339f0e288f9e1105aca96d",
+      "sourceSha256": "6a31c19dcfc5559f9b71206f9960ec8cc5d8cfe669339f0e288f9e1105aca96d"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 21109,
+      "sha256": "2bb19f1eceb02fd16b9fbe703bdc28661fb8864bf2bd9bd7d74e184bd59ad46e",
+      "sourceSha256": "2bb19f1eceb02fd16b9fbe703bdc28661fb8864bf2bd9bd7d74e184bd59ad46e"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 73554,
+      "sha256": "9e528f2c7e36693c4adb0478d467571952246915da83b52675868e53afee72d9",
+      "sourceSha256": "9e528f2c7e36693c4adb0478d467571952246915da83b52675868e53afee72d9"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 232227,
+      "sha256": "587285545e0bdd09600ac3b1776b162ea72b3a1fe11795a3d08436b7fe57bb8d",
+      "sourceSha256": "587285545e0bdd09600ac3b1776b162ea72b3a1fe11795a3d08436b7fe57bb8d"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 23314,
+      "sha256": "2287913775d28411b20234d3454b815535f042a215cd20514c0a654ace7a36de",
+      "sourceSha256": "2287913775d28411b20234d3454b815535f042a215cd20514c0a654ace7a36de"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 89222,
+      "sha256": "f878cc12caa4f6bcef918ec2ce29217536aab13fdc2dbc3ba107d5be55af8ed4",
+      "sourceSha256": "f878cc12caa4f6bcef918ec2ce29217536aab13fdc2dbc3ba107d5be55af8ed4"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 284993,
+      "sha256": "af19e8233c150cd0b795a490b11ff13062686d62e794ef90c66fa8df27bc4edf",
+      "sourceSha256": "af19e8233c150cd0b795a490b11ff13062686d62e794ef90c66fa8df27bc4edf"
+    },
+    {
+      "path": "classes/taichi/ball_taichi_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 27208,
+      "sha256": "812245287c4594b39e31becbd7bfcaac32145225e2144e7eaabf41317091c8d7",
+      "sourceSha256": "812245287c4594b39e31becbd7bfcaac32145225e2144e7eaabf41317091c8d7"
+    },
+    {
+      "path": "classes/taichi/parts/ball_taichi_part_guard.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 38803,
+      "sha256": "d2693ba0d0d8bf55b7b8733aafb63c9b4b780b64ff3d8a4b46aadc4e49894055",
+      "sourceSha256": "d2693ba0d0d8bf55b7b8733aafb63c9b4b780b64ff3d8a4b46aadc4e49894055"
+    },
+    {
+      "path": "classes/rail/ball_rail_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 62417,
+      "sha256": "678be01324ea329daf7c94f18ed484493cfff14a58fe9f729aa330f5188a535e",
+      "sourceSha256": "678be01324ea329daf7c94f18ed484493cfff14a58fe9f729aa330f5188a535e"
+    },
+    {
+      "path": "classes/rail/ball_rail_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 195986,
+      "sha256": "9c0e660a909afdba8b782f47639be8df1dd7cfccbe6abde108e7bde11cc92530",
+      "sourceSha256": "9c0e660a909afdba8b782f47639be8df1dd7cfccbe6abde108e7bde11cc92530"
+    },
+    {
+      "path": "classes/rail/ball_rail_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 20655,
+      "sha256": "9a3929b65b2572bf74ca68c0f2c266379b2d058533b1ac534c2f44e4276446d4",
+      "sourceSha256": "9a3929b65b2572bf74ca68c0f2c266379b2d058533b1ac534c2f44e4276446d4"
+    },
+    {
+      "path": "classes/rail/ball_rail_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 71263,
+      "sha256": "daa42a99f364f1c109f0d4963c3ec2728e53c3615f2465c8d4c2c954db3da92a",
+      "sourceSha256": "daa42a99f364f1c109f0d4963c3ec2728e53c3615f2465c8d4c2c954db3da92a"
+    },
+    {
+      "path": "classes/rail/ball_rail_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 224985,
+      "sha256": "54b0ca91d8faed59ed7bf6ee876a440f2b22bfabc1100432596c7739596c3004",
+      "sourceSha256": "54b0ca91d8faed59ed7bf6ee876a440f2b22bfabc1100432596c7739596c3004"
+    },
+    {
+      "path": "classes/rail/ball_rail_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 22910,
+      "sha256": "de50c7ac46e2ab91381a08b5ff5ef08b9444a083f297798ab1dbc9716b2e2221",
+      "sourceSha256": "de50c7ac46e2ab91381a08b5ff5ef08b9444a083f297798ab1dbc9716b2e2221"
+    },
+    {
+      "path": "classes/rail/ball_rail_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 88389,
+      "sha256": "72148e31519769882acd2e29f890c4f741b988c54f7f0b055ced385314db11ad",
+      "sourceSha256": "72148e31519769882acd2e29f890c4f741b988c54f7f0b055ced385314db11ad"
+    },
+    {
+      "path": "classes/rail/ball_rail_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 289962,
+      "sha256": "6ebcda6c951282db96526901b8f9a9acc7a77ec940312adf83fc940f68af5689",
+      "sourceSha256": "6ebcda6c951282db96526901b8f9a9acc7a77ec940312adf83fc940f68af5689"
+    },
+    {
+      "path": "classes/rail/ball_rail_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 26705,
+      "sha256": "e0336cf8c2320c5e080364c32ba6a754341e508b0b186703d8ccd03b41d2eab5",
+      "sourceSha256": "e0336cf8c2320c5e080364c32ba6a754341e508b0b186703d8ccd03b41d2eab5"
+    },
+    {
+      "path": "classes/rail/parts/ball_rail_part_shoe.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 36158,
+      "sha256": "3a35c010853bb04e2623bd21ca6b0041b354ee34fde0262adb6120baeb9af176",
+      "sourceSha256": "3a35c010853bb04e2623bd21ca6b0041b354ee34fde0262adb6120baeb9af176"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 68199,
+      "sha256": "044c745b9d2fad6f5d43ab7a70b99a9be96fd7e2dec68eaa0b4d83937a8a9498",
+      "sourceSha256": "044c745b9d2fad6f5d43ab7a70b99a9be96fd7e2dec68eaa0b4d83937a8a9498"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 214401,
+      "sha256": "abc8c2d89c25c905726cab9fac5429477e1a9cc90c49f1cf86c44787eb41a7c6",
+      "sourceSha256": "abc8c2d89c25c905726cab9fac5429477e1a9cc90c49f1cf86c44787eb41a7c6"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 22320,
+      "sha256": "1f93e953ae9a450aef5b1d7ea28e173c6903c9583464f4766d738a7fdd83f78f",
+      "sourceSha256": "1f93e953ae9a450aef5b1d7ea28e173c6903c9583464f4766d738a7fdd83f78f"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 78110,
+      "sha256": "91ff6c01e08fc78d0793010f58b0d0625e11a0203431f4a7f0f6ecc2c3518b07",
+      "sourceSha256": "91ff6c01e08fc78d0793010f58b0d0625e11a0203431f4a7f0f6ecc2c3518b07"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 244626,
+      "sha256": "61ec11ab004e21ae93c3f242e22e2a320f28ced3156a98d7b534426fd4271e8d",
+      "sourceSha256": "61ec11ab004e21ae93c3f242e22e2a320f28ced3156a98d7b534426fd4271e8d"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 24672,
+      "sha256": "f8996cbe47534cb34eba157620462663cbd2c872d5df36419a49cc2cbe3d1151",
+      "sourceSha256": "f8996cbe47534cb34eba157620462663cbd2c872d5df36419a49cc2cbe3d1151"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 87750,
+      "sha256": "91cedaede14ec43598e43dfa9d714df7b570f6c162f392748a5d7101398a3436",
+      "sourceSha256": "91cedaede14ec43598e43dfa9d714df7b570f6c162f392748a5d7101398a3436"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 283238,
+      "sha256": "b3fbf17cce521ca8c2c0518c0cfc3c798a4d2aeb50aba69278b18cbf2747f41c",
+      "sourceSha256": "b3fbf17cce521ca8c2c0518c0cfc3c798a4d2aeb50aba69278b18cbf2747f41c"
+    },
+    {
+      "path": "classes/bomb/ball_bomb_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 26286,
+      "sha256": "36d2f330d85c3feafd4d6e5030a705e28983dac87b8c81ed03b1ad95a4175270",
+      "sourceSha256": "36d2f330d85c3feafd4d6e5030a705e28983dac87b8c81ed03b1ad95a4175270"
+    },
+    {
+      "path": "classes/bomb/parts/ball_bomb_part_charge.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 33314,
+      "sha256": "ecec73c313fd718aa72c10850bcfb40f5b3aff76693ad035fb860ff8b0e4742a",
+      "sourceSha256": "ecec73c313fd718aa72c10850bcfb40f5b3aff76693ad035fb860ff8b0e4742a"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64724,
+      "sha256": "49090eb0f8e516bfd79706c728fe6d0510aa0b08c50e36e6f0cde54a77bb1a0d",
+      "sourceSha256": "49090eb0f8e516bfd79706c728fe6d0510aa0b08c50e36e6f0cde54a77bb1a0d"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 203051,
+      "sha256": "b9226db03c4faa2538a4cf082fdc6c4feaf2b17e44d6f467aea3741a904ce20e",
+      "sourceSha256": "b9226db03c4faa2538a4cf082fdc6c4feaf2b17e44d6f467aea3741a904ce20e"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 21284,
+      "sha256": "8362b1d17b9fe46a816032113a03481fc28220d9b889082c0722e23b10288604",
+      "sourceSha256": "8362b1d17b9fe46a816032113a03481fc28220d9b889082c0722e23b10288604"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 71051,
+      "sha256": "f2e40d4fd53275356410f59079e44063e83b1ed93344771c6a563188eb7fba5b",
+      "sourceSha256": "f2e40d4fd53275356410f59079e44063e83b1ed93344771c6a563188eb7fba5b"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 223322,
+      "sha256": "34781ec81c8b3a2ba053a8702df1d352b52aaea85a652b705c9d67751a8eba43",
+      "sourceSha256": "34781ec81c8b3a2ba053a8702df1d352b52aaea85a652b705c9d67751a8eba43"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 22843,
+      "sha256": "6e935dcdcc3a2bea6800f1b8036ce10aa3829b718a3bc14ad1205f7e6f0532ec",
+      "sourceSha256": "6e935dcdcc3a2bea6800f1b8036ce10aa3829b718a3bc14ad1205f7e6f0532ec"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 86485,
+      "sha256": "fab4ed399a02670a0761839a3f2dad30945c95523a639fc34670f2b2ffebc579",
+      "sourceSha256": "fab4ed399a02670a0761839a3f2dad30945c95523a639fc34670f2b2ffebc579"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 278369,
+      "sha256": "461d34268399b76fcd4e3fac46d1e77e4ef635da3eff6e277808b6b0a00af980",
+      "sourceSha256": "461d34268399b76fcd4e3fac46d1e77e4ef635da3eff6e277808b6b0a00af980"
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 26378,
+      "sha256": "fd4bd3a5efa5f2e6f3cdcc76da6db79f2e8a1dabffded855afa63e8537b77619",
+      "sourceSha256": "fd4bd3a5efa5f2e6f3cdcc76da6db79f2e8a1dabffded855afa63e8537b77619"
+    },
+    {
+      "path": "classes/one_punch/parts/ball_one_punch_part_fist.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 42245,
+      "sha256": "a8133953e515808c2581a226616b0ddf39eb8cf5444c8b4652fcfc46f39c0125",
+      "sourceSha256": "a8133953e515808c2581a226616b0ddf39eb8cf5444c8b4652fcfc46f39c0125"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 55390,
+      "sha256": "7a372ce0c69a2a828d9e617e2d11559d00f10761d39e9333b9b905dc53146a7f",
+      "sourceSha256": "7a372ce0c69a2a828d9e617e2d11559d00f10761d39e9333b9b905dc53146a7f"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 178779,
+      "sha256": "28fe3c0fe8930ae73d5247e2556fdd67682663d60cacef4ec3bb7f2871443611",
+      "sourceSha256": "28fe3c0fe8930ae73d5247e2556fdd67682663d60cacef4ec3bb7f2871443611"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 18370,
+      "sha256": "48fa5ff08801006fa11a60337fa8378f1a70203376e72326bdec36aea3f7c951",
+      "sourceSha256": "48fa5ff08801006fa11a60337fa8378f1a70203376e72326bdec36aea3f7c951"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 67073,
+      "sha256": "24f75dbf31a588bf523ded51dc4571736ba5b12eeec6d344b7a86af18c38f3da",
+      "sourceSha256": "24f75dbf31a588bf523ded51dc4571736ba5b12eeec6d344b7a86af18c38f3da"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 211675,
+      "sha256": "66790eaf1b9b5176cf714426b6654a63aeb2d387a3c7e53b07843a192571bdd3",
+      "sourceSha256": "66790eaf1b9b5176cf714426b6654a63aeb2d387a3c7e53b07843a192571bdd3"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 21535,
+      "sha256": "5873209666637a507a24e999d5d034ffb585155189876da390aae369423d578b",
+      "sourceSha256": "5873209666637a507a24e999d5d034ffb585155189876da390aae369423d578b"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 82435,
+      "sha256": "0eb4205e60d7fd243e9aafafe5c6b430efa7d5fb5382c1b115cd23ea4b840a71",
+      "sourceSha256": "0eb4205e60d7fd243e9aafafe5c6b430efa7d5fb5382c1b115cd23ea4b840a71"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 267405,
+      "sha256": "f659b9ea9687bc0329c616a0e4037112637b3846de616044fefa627d62d91c3d",
+      "sourceSha256": "f659b9ea9687bc0329c616a0e4037112637b3846de616044fefa627d62d91c3d"
+    },
+    {
+      "path": "classes/balloon/ball_balloon_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 25249,
+      "sha256": "e103939600ce75cd08461330826a08137699ee14239ebaa0bd29eea5b5a8fcea",
+      "sourceSha256": "e103939600ce75cd08461330826a08137699ee14239ebaa0bd29eea5b5a8fcea"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 64231,
+      "sha256": "cbe9f2c0c8d250e371d59dd4a99f658e962c5ba9c9276988c0114cf28ce3b8e5",
+      "sourceSha256": "cbe9f2c0c8d250e371d59dd4a99f658e962c5ba9c9276988c0114cf28ce3b8e5"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 199107,
+      "sha256": "587924d8c73f419ea824641f9d22ef86a79fe02284a63a97a47f39c20b8be835",
+      "sourceSha256": "587924d8c73f419ea824641f9d22ef86a79fe02284a63a97a47f39c20b8be835"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 20834,
+      "sha256": "99879c6b043cd911cd2585436468b43a0f9f4aa73f66e08265a66e62d607f507",
+      "sourceSha256": "99879c6b043cd911cd2585436468b43a0f9f4aa73f66e08265a66e62d607f507"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 68619,
+      "sha256": "04095d4781b2639933d30dad6abb400006fe1ca137688b2209358891d8a63b9f",
+      "sourceSha256": "04095d4781b2639933d30dad6abb400006fe1ca137688b2209358891d8a63b9f"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 212510,
+      "sha256": "2cb592924c623bfccea7ea62dd2253b8015ff3cce98a51acf0bb85891833392d",
+      "sourceSha256": "2cb592924c623bfccea7ea62dd2253b8015ff3cce98a51acf0bb85891833392d"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 22119,
+      "sha256": "2c8b36f19f9ac97f417f3b07bd4a177cb412dc230f677af063c1cb5998a6aa8b",
+      "sourceSha256": "2c8b36f19f9ac97f417f3b07bd4a177cb412dc230f677af063c1cb5998a6aa8b"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 92911,
+      "sha256": "583254c093091f80cd0a165d293080b0a2e0567cbb3826715be3c30cfb64dab8",
+      "sourceSha256": "583254c093091f80cd0a165d293080b0a2e0567cbb3826715be3c30cfb64dab8"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 302151,
+      "sha256": "ed28723a96b665d94dd85abcd25b059c6899b826b4d0c751fa232f35ab736969",
+      "sourceSha256": "ed28723a96b665d94dd85abcd25b059c6899b826b4d0c751fa232f35ab736969"
+    },
+    {
+      "path": "classes/warlord/ball_warlord_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 27927,
+      "sha256": "7dbc783469b9b19c788c09dc1876b8e2bb155b26960dbba61217adfc2c98e73d",
+      "sourceSha256": "7dbc783469b9b19c788c09dc1876b8e2bb155b26960dbba61217adfc2c98e73d"
+    },
+    {
+      "path": "classes/warlord/parts/ball_warlord_part_grip_open.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 40197,
+      "sha256": "620062c4c469994283aaafe90c03b62af41ff755fd5a266a9f18d011a1f20d23",
+      "sourceSha256": "620062c4c469994283aaafe90c03b62af41ff755fd5a266a9f18d011a1f20d23"
+    },
+    {
+      "path": "classes/warlord/parts/ball_warlord_part_grip_closed.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 34823,
+      "sha256": "beb9ec235b454bc0fa664bd4ff47c9309ee9c6c209348a0df22d7e1f52b92b3e",
+      "sourceSha256": "beb9ec235b454bc0fa664bd4ff47c9309ee9c6c209348a0df22d7e1f52b92b3e"
     }
-  ]
+  ],
+  "expansion": {
+    "collection": "v3.9-art-2",
+    "sourceManifestSha256": "2468d585773e33f68c63bd0c9ed5fae4e75e8732357d8ef3ec69c560969a985b"
+  }
 }

@@ -1,0 +1,1968 @@
+{
+  "collection": "v3.9-art-2",
+  "sourceManifestSha256": "2468d585773e33f68c63bd0c9ed5fae4e75e8732357d8ef3ec69c560969a985b",
+  "zipSha256": "cbf6737a83335a7cf97b12b3d8167be681be4becea04b0f8f9b0b3bcabd5c0b4",
+  "checksums": 83,
+  "images": 70,
+  "bytes": 7386096,
+  "classes": 24,
+  "measurements": [
+    {
+      "path": "classes/brawler/ball_brawler_core.png",
+      "sha256": "bb2928d2876608bf30afa9a463dfc8a216206a2eda67c34dba10b2a4e97b228d",
+      "bytes": 69099,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29119,
+        "partial": 1453,
+        "opaque": 34964
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/brawler/ball_brawler_card.png",
+      "sha256": "0a67803e2cf66f708e08d2c1cf1827b22170faf81ea6ae1fe6bbf443d17965b8",
+      "bytes": 212568,
+      "side": 512,
+      "bounds": [
+        40,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117229,
+        "partial": 3069,
+        "opaque": 141846
+      },
+      "offset": [
+        -0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/brawler/ball_brawler_icon.png",
+      "sha256": "24889a446885bfbf1cf868e31a2e92129f6d474fc8cd2b513d5205735c474fa5",
+      "bytes": 22816,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7192,
+        "partial": 711,
+        "opaque": 8481
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/brawler/ball_brawler_awaken_core.png",
+      "sha256": "a07d2d9de063845b0fed5c1d68c78de51838b98192f6324c4da25b4c76cd3f23",
+      "bytes": 83005,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29062,
+        "partial": 1459,
+        "opaque": 35015
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/brawler/ball_brawler_awaken_card.png",
+      "sha256": "db0c6482fdf8c4e91a6e545bec8cf3801200eebde57192e3c63183749a21e4e8",
+      "bytes": 256443,
+      "side": 512,
+      "bounds": [
+        40,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117008,
+        "partial": 3095,
+        "opaque": 142041
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/brawler/ball_brawler_awaken_icon.png",
+      "sha256": "6e8a68201310d696cbee4262b8658e2e4c9c40a0770748cfcadf3ee4dd63e3d5",
+      "bytes": 26334,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7172,
+        "partial": 726,
+        "opaque": 8486
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/brawler/ball_brawler_transcend_core.png",
+      "sha256": "8cb3ce9c6711d788a160ea64104c834eae9aef5191d6eaf58b960eaa5d01dfaf",
+      "bytes": 96262,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29098,
+        "partial": 1454,
+        "opaque": 34984
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/brawler/ball_brawler_transcend_card.png",
+      "sha256": "60ab8225e1300fbf87740c6764ffddb8b65b2441d021677ba534af366dc13309",
+      "bytes": 313555,
+      "side": 512,
+      "bounds": [
+        40,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117149,
+        "partial": 3081,
+        "opaque": 141914
+      },
+      "offset": [
+        -0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/brawler/ball_brawler_transcend_icon.png",
+      "sha256": "371b26915368b3a5ab9a3287dd2a1f472e08ab60999ee7d97fdf3a94bafad6be",
+      "bytes": 28609,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7181,
+        "partial": 728,
+        "opaque": 8475
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/brawler/parts/ball_brawler_part_fist.png",
+      "sha256": "382d269ff7da734b51e6c24c2126cf5fba5b69622d086c87165ea1f178cfce08",
+      "bytes": 43326,
+      "side": 256,
+      "bounds": [
+        44,
+        41,
+        172,
+        159
+      ],
+      "margin": 40,
+      "alphaPixels": {
+        "transparent": 44465,
+        "partial": 1188,
+        "opaque": 19883
+      },
+      "offset": null,
+      "pivot": [
+        0.25,
+        0.5
+      ],
+      "contactPoint": [
+        0.810546875,
+        0.501953125
+      ],
+      "bodyDiameterNormalized": null
+    },
+    {
+      "path": "classes/taichi/ball_taichi_core.png",
+      "sha256": "99837381300dc4fbeb95c90bae742cb26d49e7bc2c65ff060482cd99654e16b9",
+      "bytes": 64809,
+      "side": 256,
+      "bounds": [
+        20,
+        20,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29118,
+        "partial": 1442,
+        "opaque": 34976
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/taichi/ball_taichi_card.png",
+      "sha256": "6a31c19dcfc5559f9b71206f9960ec8cc5d8cfe669339f0e288f9e1105aca96d",
+      "bytes": 203402,
+      "side": 512,
+      "bounds": [
+        40,
+        40,
+        431,
+        431
+      ],
+      "margin": 39,
+      "alphaPixels": {
+        "transparent": 117204,
+        "partial": 3088,
+        "opaque": 141852
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/taichi/ball_taichi_icon.png",
+      "sha256": "2bb19f1eceb02fd16b9fbe703bdc28661fb8864bf2bd9bd7d74e184bd59ad46e",
+      "bytes": 21109,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7197,
+        "partial": 712,
+        "opaque": 8475
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/taichi/ball_taichi_awaken_core.png",
+      "sha256": "9e528f2c7e36693c4adb0478d467571952246915da83b52675868e53afee72d9",
+      "bytes": 73554,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29172,
+        "partial": 1441,
+        "opaque": 34923
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/taichi/ball_taichi_awaken_card.png",
+      "sha256": "587285545e0bdd09600ac3b1776b162ea72b3a1fe11795a3d08436b7fe57bb8d",
+      "bytes": 232227,
+      "side": 512,
+      "bounds": [
+        40,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117389,
+        "partial": 3125,
+        "opaque": 141630
+      },
+      "offset": [
+        -0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/taichi/ball_taichi_awaken_icon.png",
+      "sha256": "2287913775d28411b20234d3454b815535f042a215cd20514c0a654ace7a36de",
+      "bytes": 23314,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7197,
+        "partial": 717,
+        "opaque": 8470
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/taichi/ball_taichi_transcend_core.png",
+      "sha256": "f878cc12caa4f6bcef918ec2ce29217536aab13fdc2dbc3ba107d5be55af8ed4",
+      "bytes": 89222,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29116,
+        "partial": 1458,
+        "opaque": 34962
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/taichi/ball_taichi_transcend_card.png",
+      "sha256": "af19e8233c150cd0b795a490b11ff13062686d62e794ef90c66fa8df27bc4edf",
+      "bytes": 284993,
+      "side": 512,
+      "bounds": [
+        41,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117208,
+        "partial": 3119,
+        "opaque": 141817
+      },
+      "offset": [
+        0,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/taichi/ball_taichi_transcend_icon.png",
+      "sha256": "812245287c4594b39e31becbd7bfcaac32145225e2144e7eaabf41317091c8d7",
+      "bytes": 27208,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7186,
+        "partial": 722,
+        "opaque": 8476
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/taichi/parts/ball_taichi_part_guard.png",
+      "sha256": "d2693ba0d0d8bf55b7b8733aafb63c9b4b780b64ff3d8a4b46aadc4e49894055",
+      "bytes": 38803,
+      "side": 256,
+      "bounds": [
+        54,
+        18,
+        138,
+        220
+      ],
+      "margin": 17,
+      "alphaPixels": {
+        "transparent": 47873,
+        "partial": 1369,
+        "opaque": 16294
+      },
+      "offset": null,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": [
+        0.748046875,
+        0.501953125
+      ],
+      "bodyDiameterNormalized": null
+    },
+    {
+      "path": "classes/rail/ball_rail_core.png",
+      "sha256": "678be01324ea329daf7c94f18ed484493cfff14a58fe9f729aa330f5188a535e",
+      "bytes": 62417,
+      "side": 256,
+      "bounds": [
+        20,
+        20,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29254,
+        "partial": 1451,
+        "opaque": 34831
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/rail/ball_rail_card.png",
+      "sha256": "9c0e660a909afdba8b782f47639be8df1dd7cfccbe6abde108e7bde11cc92530",
+      "bytes": 195986,
+      "side": 512,
+      "bounds": [
+        40,
+        40,
+        432,
+        431
+      ],
+      "margin": 39,
+      "alphaPixels": {
+        "transparent": 117751,
+        "partial": 3109,
+        "opaque": 141284
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.842773
+    },
+    {
+      "path": "classes/rail/ball_rail_icon.png",
+      "sha256": "9a3929b65b2572bf74ca68c0f2c266379b2d058533b1ac534c2f44e4276446d4",
+      "bytes": 20655,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7211,
+        "partial": 733,
+        "opaque": 8440
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/rail/ball_rail_awaken_core.png",
+      "sha256": "daa42a99f364f1c109f0d4963c3ec2728e53c3615f2465c8d4c2c954db3da92a",
+      "bytes": 71263,
+      "side": 256,
+      "bounds": [
+        20,
+        20,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29302,
+        "partial": 1472,
+        "opaque": 34762
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/rail/ball_rail_awaken_card.png",
+      "sha256": "54b0ca91d8faed59ed7bf6ee876a440f2b22bfabc1100432596c7739596c3004",
+      "bytes": 224985,
+      "side": 512,
+      "bounds": [
+        40,
+        40,
+        431,
+        431
+      ],
+      "margin": 39,
+      "alphaPixels": {
+        "transparent": 117945,
+        "partial": 3131,
+        "opaque": 141068
+      },
+      "offset": [
+        -0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/rail/ball_rail_awaken_icon.png",
+      "sha256": "de50c7ac46e2ab91381a08b5ff5ef08b9444a083f297798ab1dbc9716b2e2221",
+      "bytes": 22910,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7235,
+        "partial": 722,
+        "opaque": 8427
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/rail/ball_rail_transcend_core.png",
+      "sha256": "72148e31519769882acd2e29f890c4f741b988c54f7f0b055ced385314db11ad",
+      "bytes": 88389,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29301,
+        "partial": 1454,
+        "opaque": 34781
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/rail/ball_rail_transcend_card.png",
+      "sha256": "6ebcda6c951282db96526901b8f9a9acc7a77ec940312adf83fc940f68af5689",
+      "bytes": 289962,
+      "side": 512,
+      "bounds": [
+        41,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117955,
+        "partial": 3099,
+        "opaque": 141090
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/rail/ball_rail_transcend_icon.png",
+      "sha256": "e0336cf8c2320c5e080364c32ba6a754341e508b0b186703d8ccd03b41d2eab5",
+      "bytes": 26705,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7233,
+        "partial": 715,
+        "opaque": 8436
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/rail/parts/ball_rail_part_shoe.png",
+      "sha256": "3a35c010853bb04e2623bd21ca6b0041b354ee34fde0262adb6120baeb9af176",
+      "bytes": 36158,
+      "side": 256,
+      "bounds": [
+        54,
+        33,
+        155,
+        190
+      ],
+      "margin": 32,
+      "alphaPixels": {
+        "transparent": 41277,
+        "partial": 1443,
+        "opaque": 22816
+      },
+      "offset": null,
+      "pivot": [
+        0.35,
+        0.5
+      ],
+      "contactPoint": [
+        0.814453125,
+        0.501953125
+      ],
+      "bodyDiameterNormalized": null
+    },
+    {
+      "path": "classes/bomb/ball_bomb_core.png",
+      "sha256": "044c745b9d2fad6f5d43ab7a70b99a9be96fd7e2dec68eaa0b4d83937a8a9498",
+      "bytes": 68199,
+      "side": 256,
+      "bounds": [
+        20,
+        17,
+        216,
+        219
+      ],
+      "margin": 17,
+      "alphaPixels": {
+        "transparent": 28882,
+        "partial": 1448,
+        "opaque": 35206
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/bomb/ball_bomb_card.png",
+      "sha256": "abc8c2d89c25c905726cab9fac5429477e1a9cc90c49f1cf86c44787eb41a7c6",
+      "bytes": 214401,
+      "side": 512,
+      "bounds": [
+        41,
+        35,
+        431,
+        436
+      ],
+      "margin": 34,
+      "alphaPixels": {
+        "transparent": 116268,
+        "partial": 3118,
+        "opaque": 142758
+      },
+      "offset": [
+        0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/bomb/ball_bomb_icon.png",
+      "sha256": "1f93e953ae9a450aef5b1d7ea28e173c6903c9583464f4766d738a7fdd83f78f",
+      "bytes": 22320,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        108,
+        109
+      ],
+      "margin": 8,
+      "alphaPixels": {
+        "transparent": 7123,
+        "partial": 724,
+        "opaque": 8537
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/bomb/ball_bomb_awaken_core.png",
+      "sha256": "91ff6c01e08fc78d0793010f58b0d0625e11a0203431f4a7f0f6ecc2c3518b07",
+      "bytes": 78110,
+      "side": 256,
+      "bounds": [
+        21,
+        17,
+        214,
+        217
+      ],
+      "margin": 17,
+      "alphaPixels": {
+        "transparent": 29603,
+        "partial": 1445,
+        "opaque": 34488
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.835938
+    },
+    {
+      "path": "classes/bomb/ball_bomb_awaken_card.png",
+      "sha256": "61ec11ab004e21ae93c3f242e22e2a320f28ced3156a98d7b534426fd4271e8d",
+      "bytes": 244626,
+      "side": 512,
+      "bounds": [
+        43,
+        35,
+        427,
+        432
+      ],
+      "margin": 34,
+      "alphaPixels": {
+        "transparent": 119171,
+        "partial": 3107,
+        "opaque": 139866
+      },
+      "offset": [
+        0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.833984
+    },
+    {
+      "path": "classes/bomb/ball_bomb_awaken_icon.png",
+      "sha256": "f8996cbe47534cb34eba157620462663cbd2c872d5df36419a49cc2cbe3d1151",
+      "bytes": 24672,
+      "side": 128,
+      "bounds": [
+        11,
+        9,
+        107,
+        108
+      ],
+      "margin": 8,
+      "alphaPixels": {
+        "transparent": 7303,
+        "partial": 720,
+        "opaque": 8361
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.835938
+    },
+    {
+      "path": "classes/bomb/ball_bomb_transcend_core.png",
+      "sha256": "91cedaede14ec43598e43dfa9d714df7b570f6c162f392748a5d7101398a3436",
+      "bytes": 87750,
+      "side": 256,
+      "bounds": [
+        21,
+        18,
+        214,
+        214
+      ],
+      "margin": 17,
+      "alphaPixels": {
+        "transparent": 30239,
+        "partial": 1434,
+        "opaque": 33863
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.835938
+    },
+    {
+      "path": "classes/bomb/ball_bomb_transcend_card.png",
+      "sha256": "b3fbf17cce521ca8c2c0518c0cfc3c798a4d2aeb50aba69278b18cbf2747f41c",
+      "bytes": 283238,
+      "side": 512,
+      "bounds": [
+        42,
+        35,
+        427,
+        430
+      ],
+      "margin": 35,
+      "alphaPixels": {
+        "transparent": 121701,
+        "partial": 3058,
+        "opaque": 137385
+      },
+      "offset": [
+        -0.5,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.833984
+    },
+    {
+      "path": "classes/bomb/ball_bomb_transcend_icon.png",
+      "sha256": "36d2f330d85c3feafd4d6e5030a705e28983dac87b8c81ed03b1ad95a4175270",
+      "bytes": 26286,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        107,
+        107
+      ],
+      "margin": 8,
+      "alphaPixels": {
+        "transparent": 7464,
+        "partial": 718,
+        "opaque": 8202
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.835938
+    },
+    {
+      "path": "classes/bomb/parts/ball_bomb_part_charge.png",
+      "sha256": "ecec73c313fd718aa72c10850bcfb40f5b3aff76693ad035fb860ff8b0e4742a",
+      "bytes": 33314,
+      "side": 256,
+      "bounds": [
+        55,
+        18,
+        146,
+        183
+      ],
+      "margin": 17,
+      "alphaPixels": {
+        "transparent": 47433,
+        "partial": 1123,
+        "opaque": 16980
+      },
+      "offset": null,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.57031
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_core.png",
+      "sha256": "49090eb0f8e516bfd79706c728fe6d0510aa0b08c50e36e6f0cde54a77bb1a0d",
+      "bytes": 64724,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29087,
+        "partial": 1452,
+        "opaque": 34997
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_card.png",
+      "sha256": "b9226db03c4faa2538a4cf082fdc6c4feaf2b17e44d6f467aea3741a904ce20e",
+      "bytes": 203051,
+      "side": 512,
+      "bounds": [
+        40,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117118,
+        "partial": 3132,
+        "opaque": 141894
+      },
+      "offset": [
+        -0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_icon.png",
+      "sha256": "8362b1d17b9fe46a816032113a03481fc28220d9b889082c0722e23b10288604",
+      "bytes": 21284,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7173,
+        "partial": 733,
+        "opaque": 8478
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_awaken_core.png",
+      "sha256": "f2e40d4fd53275356410f59079e44063e83b1ed93344771c6a563188eb7fba5b",
+      "bytes": 71051,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 18,
+      "alphaPixels": {
+        "transparent": 29381,
+        "partial": 1426,
+        "opaque": 34729
+      },
+      "offset": [
+        0,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_awaken_card.png",
+      "sha256": "34781ec81c8b3a2ba053a8702df1d352b52aaea85a652b705c9d67751a8eba43",
+      "bytes": 223322,
+      "side": 512,
+      "bounds": [
+        41,
+        38,
+        431,
+        431
+      ],
+      "margin": 37,
+      "alphaPixels": {
+        "transparent": 118218,
+        "partial": 3076,
+        "opaque": 140850
+      },
+      "offset": [
+        0,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_awaken_icon.png",
+      "sha256": "6e935dcdcc3a2bea6800f1b8036ce10aa3829b718a3bc14ad1205f7e6f0532ec",
+      "bytes": 22843,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7245,
+        "partial": 716,
+        "opaque": 8423
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_transcend_core.png",
+      "sha256": "fab4ed399a02670a0761839a3f2dad30945c95523a639fc34670f2b2ffebc579",
+      "bytes": 86485,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29074,
+        "partial": 1453,
+        "opaque": 35009
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_transcend_card.png",
+      "sha256": "461d34268399b76fcd4e3fac46d1e77e4ef635da3eff6e277808b6b0a00af980",
+      "bytes": 278369,
+      "side": 512,
+      "bounds": [
+        41,
+        38,
+        431,
+        432
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117032,
+        "partial": 3108,
+        "opaque": 142004
+      },
+      "offset": [
+        0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.842773
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_transcend_icon.png",
+      "sha256": "fd4bd3a5efa5f2e6f3cdcc76da6db79f2e8a1dabffded855afa63e8537b77619",
+      "bytes": 26378,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7173,
+        "partial": 718,
+        "opaque": 8493
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/one_punch/parts/ball_one_punch_part_fist.png",
+      "sha256": "a8133953e515808c2581a226616b0ddf39eb8cf5444c8b4652fcfc46f39c0125",
+      "bytes": 42245,
+      "side": 256,
+      "bounds": [
+        45,
+        53,
+        171,
+        138
+      ],
+      "margin": 39,
+      "alphaPixels": {
+        "transparent": 46679,
+        "partial": 1165,
+        "opaque": 17692
+      },
+      "offset": null,
+      "pivot": [
+        0.25,
+        0.5
+      ],
+      "contactPoint": [
+        0.822265625,
+        0.501953125
+      ],
+      "bodyDiameterNormalized": null
+    },
+    {
+      "path": "classes/balloon/ball_balloon_core.png",
+      "sha256": "7a372ce0c69a2a828d9e617e2d11559d00f10761d39e9333b9b905dc53146a7f",
+      "bytes": 55390,
+      "side": 256,
+      "bounds": [
+        21,
+        20,
+        214,
+        219
+      ],
+      "margin": 17,
+      "alphaPixels": {
+        "transparent": 29916,
+        "partial": 1435,
+        "opaque": 34185
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.832031
+    },
+    {
+      "path": "classes/balloon/ball_balloon_card.png",
+      "sha256": "28fe3c0fe8930ae73d5247e2556fdd67682663d60cacef4ec3bb7f2871443611",
+      "bytes": 178779,
+      "side": 512,
+      "bounds": [
+        43,
+        40,
+        426,
+        437
+      ],
+      "margin": 34,
+      "alphaPixels": {
+        "transparent": 120404,
+        "partial": 3087,
+        "opaque": 138653
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.832031
+    },
+    {
+      "path": "classes/balloon/ball_balloon_icon.png",
+      "sha256": "48fa5ff08801006fa11a60337fa8378f1a70203376e72326bdec36aea3f7c951",
+      "bytes": 18370,
+      "side": 128,
+      "bounds": [
+        11,
+        10,
+        106,
+        109
+      ],
+      "margin": 8,
+      "alphaPixels": {
+        "transparent": 7375,
+        "partial": 729,
+        "opaque": 8280
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.828125
+    },
+    {
+      "path": "classes/balloon/ball_balloon_awaken_core.png",
+      "sha256": "24f75dbf31a588bf523ded51dc4571736ba5b12eeec6d344b7a86af18c38f3da",
+      "bytes": 67073,
+      "side": 256,
+      "bounds": [
+        20,
+        18,
+        216,
+        220
+      ],
+      "margin": 18,
+      "alphaPixels": {
+        "transparent": 28987,
+        "partial": 1450,
+        "opaque": 35099
+      },
+      "offset": [
+        0,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/balloon/ball_balloon_awaken_card.png",
+      "sha256": "66790eaf1b9b5176cf714426b6654a63aeb2d387a3c7e53b07843a192571bdd3",
+      "bytes": 211675,
+      "side": 512,
+      "bounds": [
+        41,
+        37,
+        431,
+        438
+      ],
+      "margin": 36,
+      "alphaPixels": {
+        "transparent": 116698,
+        "partial": 3145,
+        "opaque": 142301
+      },
+      "offset": [
+        0,
+        0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/balloon/ball_balloon_awaken_icon.png",
+      "sha256": "5873209666637a507a24e999d5d034ffb585155189876da390aae369423d578b",
+      "bytes": 21535,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        108,
+        110
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7162,
+        "partial": 723,
+        "opaque": 8499
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/balloon/ball_balloon_transcend_core.png",
+      "sha256": "0eb4205e60d7fd243e9aafafe5c6b430efa7d5fb5382c1b115cd23ea4b840a71",
+      "bytes": 82435,
+      "side": 256,
+      "bounds": [
+        20,
+        18,
+        216,
+        218
+      ],
+      "margin": 18,
+      "alphaPixels": {
+        "transparent": 28948,
+        "partial": 1436,
+        "opaque": 35152
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/balloon/ball_balloon_transcend_card.png",
+      "sha256": "f659b9ea9687bc0329c616a0e4037112637b3846de616044fefa627d62d91c3d",
+      "bytes": 267405,
+      "side": 512,
+      "bounds": [
+        40,
+        37,
+        432,
+        434
+      ],
+      "margin": 36,
+      "alphaPixels": {
+        "transparent": 116508,
+        "partial": 3091,
+        "opaque": 142545
+      },
+      "offset": [
+        0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/balloon/ball_balloon_transcend_icon.png",
+      "sha256": "e103939600ce75cd08461330826a08137699ee14239ebaa0bd29eea5b5a8fcea",
+      "bytes": 25249,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        108,
+        109
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7145,
+        "partial": 718,
+        "opaque": 8521
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/ball_warlord_core.png",
+      "sha256": "cbe9f2c0c8d250e371d59dd4a99f658e962c5ba9c9276988c0114cf28ce3b8e5",
+      "bytes": 64231,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 19,
+      "alphaPixels": {
+        "transparent": 29116,
+        "partial": 1463,
+        "opaque": 34957
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/warlord/ball_warlord_card.png",
+      "sha256": "587924d8c73f419ea824641f9d22ef86a79fe02284a63a97a47f39c20b8be835",
+      "bytes": 199107,
+      "side": 512,
+      "bounds": [
+        40,
+        39,
+        431,
+        431
+      ],
+      "margin": 38,
+      "alphaPixels": {
+        "transparent": 117251,
+        "partial": 3133,
+        "opaque": 141760
+      },
+      "offset": [
+        -0.5,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/warlord/ball_warlord_icon.png",
+      "sha256": "99879c6b043cd911cd2585436468b43a0f9f4aa73f66e08265a66e62d607f507",
+      "bytes": 20834,
+      "side": 128,
+      "bounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7184,
+        "partial": 726,
+        "opaque": 8474
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/ball_warlord_awaken_core.png",
+      "sha256": "04095d4781b2639933d30dad6abb400006fe1ca137688b2209358891d8a63b9f",
+      "bytes": 68619,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 18,
+      "alphaPixels": {
+        "transparent": 29945,
+        "partial": 1425,
+        "opaque": 34166
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/ball_warlord_awaken_card.png",
+      "sha256": "2cb592924c623bfccea7ea62dd2253b8015ff3cce98a51acf0bb85891833392d",
+      "bytes": 212510,
+      "side": 512,
+      "bounds": [
+        41,
+        38,
+        431,
+        431
+      ],
+      "margin": 37,
+      "alphaPixels": {
+        "transparent": 120512,
+        "partial": 3022,
+        "opaque": 138610
+      },
+      "offset": [
+        0,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.841797
+    },
+    {
+      "path": "classes/warlord/ball_warlord_awaken_icon.png",
+      "sha256": "2c8b36f19f9ac97f417f3b07bd4a177cb412dc230f677af063c1cb5998a6aa8b",
+      "bytes": 22119,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7385,
+        "partial": 717,
+        "opaque": 8282
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/ball_warlord_transcend_core.png",
+      "sha256": "583254c093091f80cd0a165d293080b0a2e0567cbb3826715be3c30cfb64dab8",
+      "bytes": 92911,
+      "side": 256,
+      "bounds": [
+        20,
+        19,
+        216,
+        216
+      ],
+      "margin": 18,
+      "alphaPixels": {
+        "transparent": 29113,
+        "partial": 1438,
+        "opaque": 34985
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/ball_warlord_transcend_card.png",
+      "sha256": "ed28723a96b665d94dd85abcd25b059c6899b826b4d0c751fa232f35ab736969",
+      "bytes": 302151,
+      "side": 512,
+      "bounds": [
+        41,
+        37,
+        432,
+        433
+      ],
+      "margin": 37,
+      "alphaPixels": {
+        "transparent": 117206,
+        "partial": 3074,
+        "opaque": 141864
+      },
+      "offset": [
+        0.5,
+        -0.5
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/ball_warlord_transcend_icon.png",
+      "sha256": "7dbc783469b9b19c788c09dc1876b8e2bb155b26960dbba61217adfc2c98e73d",
+      "bytes": 27927,
+      "side": 128,
+      "bounds": [
+        10,
+        9,
+        108,
+        108
+      ],
+      "margin": 9,
+      "alphaPixels": {
+        "transparent": 7186,
+        "partial": 724,
+        "opaque": 8474
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "contactPoint": null,
+      "bodyDiameterNormalized": 0.84375
+    },
+    {
+      "path": "classes/warlord/parts/ball_warlord_part_grip_open.png",
+      "sha256": "620062c4c469994283aaafe90c03b62af41ff755fd5a266a9f18d011a1f20d23",
+      "bytes": 40197,
+      "side": 256,
+      "bounds": [
+        44,
+        29,
+        180,
+        160
+      ],
+      "margin": 29,
+      "alphaPixels": {
+        "transparent": 48476,
+        "partial": 1420,
+        "opaque": 15640
+      },
+      "offset": null,
+      "pivot": [
+        0.25,
+        0.5
+      ],
+      "contactPoint": [
+        0.873046875,
+        0.263671875
+      ],
+      "bodyDiameterNormalized": null
+    },
+    {
+      "path": "classes/warlord/parts/ball_warlord_part_grip_closed.png",
+      "sha256": "beb9ec235b454bc0fa664bd4ff47c9309ee9c6c209348a0df22d7e1f52b92b3e",
+      "bytes": 34823,
+      "side": 256,
+      "bounds": [
+        44,
+        47,
+        156,
+        131
+      ],
+      "margin": 43,
+      "alphaPixels": {
+        "transparent": 50927,
+        "partial": 1017,
+        "opaque": 13592
+      },
+      "offset": null,
+      "pivot": [
+        0.25,
+        0.5
+      ],
+      "contactPoint": [
+        0.775390625,
+        0.501953125
+      ],
+      "bodyDiameterNormalized": null
+    }
+  ]
+}
