@@ -1,0 +1,196 @@
+{
+  "id": "sig_pure_basic",
+  "seeds": [
+    390001,
+    390002,
+    390003,
+    390004,
+    390005,
+    390006,
+    390007,
+    390008
+  ],
+  "patterns": [
+    "a",
+    "b",
+    "c",
+    "abc",
+    "bca",
+    "cab",
+    "acb",
+    "bac"
+  ],
+  "opponents": [
+    "crimson",
+    "frost",
+    "bolt",
+    "mace",
+    "seed",
+    "blade",
+    "portal",
+    "summoner",
+    "crystal",
+    "beam",
+    "cue_master",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_rail",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord"
+  ],
+  "hpScale": 1.62,
+  "bodyPower": 1.9,
+  "rows": [
+    {
+      "mass": 1.38,
+      "speed": 185,
+      "series": [
+        {
+          "lv": 20,
+          "wins": 56,
+          "games": 368,
+          "winPct": 15.22,
+          "hits": 2069,
+          "damage": 126473.1,
+          "ticks": 423243
+        },
+        {
+          "lv": 22,
+          "wins": 57,
+          "games": 368,
+          "winPct": 15.49,
+          "hits": 2109,
+          "damage": 133298.3,
+          "ticks": 431788
+        }
+      ]
+    },
+    {
+      "mass": 1.08,
+      "speed": 185,
+      "series": [
+        {
+          "lv": 20,
+          "wins": 46,
+          "games": 368,
+          "winPct": 12.5,
+          "hits": 2027,
+          "damage": 124765.4,
+          "ticks": 429662
+        },
+        {
+          "lv": 22,
+          "wins": 51,
+          "games": 368,
+          "winPct": 13.86,
+          "hits": 2071,
+          "damage": 131758.3,
+          "ticks": 438107
+        }
+      ]
+    },
+    {
+      "mass": 1.45,
+      "speed": 185,
+      "series": [
+        {
+          "lv": 20,
+          "wins": 47,
+          "games": 368,
+          "winPct": 12.77,
+          "hits": 2041,
+          "damage": 125169.5,
+          "ticks": 429846
+        },
+        {
+          "lv": 22,
+          "wins": 47,
+          "games": 368,
+          "winPct": 12.77,
+          "hits": 2079,
+          "damage": 131880.8,
+          "ticks": 437814
+        }
+      ]
+    },
+    {
+      "mass": 1.45,
+      "speed": 165,
+      "series": [
+        {
+          "lv": 20,
+          "wins": 46,
+          "games": 368,
+          "winPct": 12.5,
+          "hits": 2019,
+          "damage": 123686.3,
+          "ticks": 427648
+        },
+        {
+          "lv": 22,
+          "wins": 47,
+          "games": 368,
+          "winPct": 12.77,
+          "hits": 2061,
+          "damage": 130242.5,
+          "ticks": 435392
+        }
+      ]
+    },
+    {
+      "mass": 1.08,
+      "speed": 165,
+      "series": [
+        {
+          "lv": 20,
+          "wins": 40,
+          "games": 368,
+          "winPct": 10.87,
+          "hits": 1995,
+          "damage": 122328.1,
+          "ticks": 436974
+        },
+        {
+          "lv": 22,
+          "wins": 41,
+          "games": 368,
+          "winPct": 11.14,
+          "hits": 2034,
+          "damage": 128701.4,
+          "ticks": 445562
+        }
+      ]
+    },
+    {
+      "mass": 1.26,
+      "speed": 175,
+      "series": [
+        {
+          "lv": 20,
+          "wins": 32,
+          "games": 368,
+          "winPct": 8.7,
+          "hits": 2030,
+          "damage": 124873.2,
+          "ticks": 426450
+        },
+        {
+          "lv": 22,
+          "wins": 38,
+          "games": 368,
+          "winPct": 10.33,
+          "hits": 2078,
+          "damage": 131897.1,
+          "ticks": 435326
+        }
+      ]
+    }
+  ]
+}

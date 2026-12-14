@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.1",
+    "contentVersion": "3.9.1",
+    "combatVersion": "3.9.1",
+    "economyVersion": "signature-economy-v3.9.0",
+    "abilityRevision": 10
+  },
+  "ids": [
+    "beam",
+    "blade",
+    "bolt",
+    "crimson",
+    "crystal",
+    "cue_master",
+    "frost",
+    "gomu_pirate",
+    "gravity",
+    "hourglass",
+    "mace",
+    "muhahan",
+    "portal",
+    "prism",
+    "scrap_mech",
+    "seed",
+    "sig_balloon",
+    "sig_brawler",
+    "sig_one_punch",
+    "sig_rail",
+    "sig_taichi",
+    "sig_warlord",
+    "summoner"
+  ],
+  "levels": [
+    3,
+    9,
+    16,
+    20,
+    22
+  ],
+  "seeds": [
+    392101,
+    392102,
+    392103,
+    392104,
+    392105
+  ],
+  "patterns": [
+    "a",
+    "b",
+    "c",
+    "abc",
+    "bca",
+    "cab",
+    "acb",
+    "bac"
+  ],
+  "pairs": 276,
+  "sides": 2,
+  "total": 2760,
+  "columns": [
+    "firstClass",
+    "secondClass",
+    "side",
+    "level",
+    "tick",
+    "winner",
+    "hp0",
+    "hp1",
+    "tickEventsSHA256"
+  ],
+  "baseSHA256": "c16ab1e9d748b0f27d9df29d8c13e77cdca9532a01ff9119bddc147d9041dfa1",
+  "candidate": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.2",
+    "contentVersion": "3.9.2",
+    "combatVersion": "3.9.2",
+    "economyVersion": "signature-economy-v3.9.2",
+    "abilityRevision": 11
+  },
+  "currentSHA256": "c16ab1e9d748b0f27d9df29d8c13e77cdca9532a01ff9119bddc147d9041dfa1",
+  "identical": 2760,
+  "changed": 0,
+  "differences": {
+    "tick": 0,
+    "winner": 0,
+    "hp": 0,
+    "events": 0
+  },
+  "failures": []
+}

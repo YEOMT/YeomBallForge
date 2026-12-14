@@ -1,0 +1,20 @@
+✔ V01 · every loadout alias is shared by the server, cast signal, frozen snapshot and confirmed impact (22.859ms)
+✔ V02 · supplied sample/11223, burst, receipts, exact seek, duplicate packets and expiry (4.6336ms)
+✔ V02 · cast arbitration ignores warning, child, body, miss damage and rejected casts (0.5983ms)
+✔ V02 · separate critical, reflection, KO, DoT, actual guard and recovery (0.7543ms)
+✔ V02 · 18 themes, sizes, contrast, stop, corner and mirror constraints (3.4118ms)
+✔ V03 · product feed consumes only committed snapshots and leaves tick, events, winner and final hash unchanged (213.5482ms)
+✔ V01 · base release and impact share a key and a name across the roster (0.8256ms)
+✔ V02 · ordinary repeat keeps the newest visible and the rolling freeze cap crosses whole seconds (0.626ms)
+✔ V02 · build capstone interrupts support, ties prefer new names and then earlier sequence (0.6502ms)
+✔ retired local receipt → accept → active slot (3.5394ms)
+✔ retired local receipt → decline → active slot (1.2153ms)
+✔ retired local receipt → expire → active slot (1.4956ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 847.7312

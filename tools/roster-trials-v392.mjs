@@ -83,9 +83,17 @@ async function run({job,variant,coefficients}){
     ...Object.fromEntries([...rows].map(([k,data])=>[k,stats(...data)]))};
 }
 if(isMainThread){
-  const {job,out}=parseArgs({options:{job:{type:'string'},out:{type:'string'}}}).values;
+  const {job,out,series}=parseArgs({options:{job:{type:'string'},out:{type:'string'},series:{type:'string'}}}).values;
   assert.ok(Object.hasOwn(candidates,job)&&out,'--job and --out required');
-  const results=await Promise.all((job==='sig_pure_basic'&&out.includes('growth')?growthTrials:job==='sig_pure_basic'&&out.includes('tuned')?finalTrials:job==='sig_golden_spin'&&out.includes('tuned')?steelTuned:job==='sig_golden_spin'&&out.includes('final')?steelFinal:job==='sig_golden_spin'&&out.includes('selected')?steelSelected:job==='sig_vampire'&&out.includes('tuned')?fangTuned:candidates[job]).map((coefficients,i)=>new Promise((resolve,reject)=>{
+  const runs={
+    sig_pure_basic:{growth:growthTrials,tuned:finalTrials},
+    sig_golden_spin:{tuned:steelTuned,final:steelFinal,selected:steelSelected},
+    sig_vampire:{tuned:fangTuned}
+  };
+  const suite=series??out.match(/-(growth|tuned|final|selected)\.json$/)?.[1]??'initial';
+  const batch=suite==='initial'?candidates[job]:runs[job][suite];
+  assert.ok(batch,'unknown job/series');
+  const results=await Promise.all(batch.map((coefficients,i)=>new Promise((resolve,reject)=>{
     const thread=new Worker(new URL(import.meta.url),{workerData:{job,variant:'ABC'[i],coefficients}});
     thread.once('message',resolve);thread.once('error',reject);
     thread.once('exit',code=>{if(code!==0)reject(Error('worker exit '+code));});

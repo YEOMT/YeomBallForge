@@ -60,7 +60,10 @@ test('G1 · 69 server names reach lab and growth, with hidden classes gated by p
     const panel=signatureSide({...state,left:id,acceptedHidden:rare},'left');
     const preset=signaturePreset(id,19);
     for(const card of rows.filter(r=>r.classId===id)){
-      const {name}=choiceInfo(classes[id],card.level,card.direction);
+      const {name,description}=choiceInfo(classes[id],card.level,card.direction);
+      assert.ok(description.length>0);
+      assert.doesNotMatch(description,/root|READY|J_ref|영역\/시간창|기술 예산|금지/);
+      assert.ok(panel.includes(description));
       assert.equal(name,card.name);
       assert.equal(signatureStyle(card.id).contactLabel,card.name);
       assert.ok(panel.includes(name),name);

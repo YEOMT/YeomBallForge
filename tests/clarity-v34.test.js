@@ -28,13 +28,17 @@ const opts={abilityRevision:5,width:360};
 const feed=()=>new ClarityFeed(frame(0),names);
 
 test('V01 · every loadout alias is shared by the server, cast signal, frozen snapshot and confirmed impact',()=>{
-  assert.equal(SIGNATURE_AUGMENTS.length,504);
-  assert.equal(SIGNATURE_DOMAINS.length,48);
+  assert.equal(SIGNATURE_AUGMENTS.length,546);
+  assert.equal(SIGNATURE_DOMAINS.length,52);
   for(const pick of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const domain=pick.effectType==='domain';
     const roster=[build(pick.classId,'p',19,domain?'a':pick.direction,domain?pick.direction:'a')];
     const e={type:domain?'domain-start':'signature',kind:pick.effectType,sourceId:'p',abilityId:pick.id};
     const cast=names.resolveCast(e,roster);
+    if(pick.classId==='sig_pure_basic'){
+      assert.equal(cast,null,pick.id);
+      continue;
+    }
     assert.ok(cast?.name&&cast.name!=='기타 피해',pick.id);
     assert.equal(names.attackName({...e,type:'hit'},roster),cast.name);
     if(domain)assert.equal(cast.name,pick.name);

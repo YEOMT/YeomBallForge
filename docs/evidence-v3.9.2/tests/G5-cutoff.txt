@@ -1,0 +1,16 @@
+✔ T01 clock · cutoff uses actual levels, held choices and latest complete snapshots (126.5091ms)
+✔ T01 manual · cutoff uses actual levels, held choices and latest complete snapshots (73.004ms)
+✔ T02 · exact T boundaries and pause protect one grace period for both slots (8.6861ms)
+✔ T02 · delayed tick consumes the original deadline and cannot reopen a decision (24.2165ms)
+✔ T03 · explicit generations win until reset or deletion and replacement (45.3256ms)
+✔ T04 · cheer visibility, cooldown, broadcast status and replayed command (36.9596ms)
+✔ T04 · 25 entrants play every wave through class awards (1855.4206ms)
+✔ T04 · 30 entrants play every wave through class awards (1712.4249ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4743.925
