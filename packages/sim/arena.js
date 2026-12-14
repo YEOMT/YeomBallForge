@@ -62,12 +62,61 @@ export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,cr
 function reflectedPower(h){
   return !!(h.reflected || h.projectile?.reflected&&!h.projectile.independentShard);
 }
+// Internal level 19 also represents both prestige levels. Keep these gates
+// on the original, paid skill. Copies, reflections and body hits bypass them.
+function skillWindow(h) {
+  const b=h.source, lv=b.level+1, k=h.kind;
+  if(!b.sig)return 1;
+  switch(b.classId){
+    case 'crimson':
+      if(lv<6&&(k==='burn'||k==='signature-heat'))return .78;
+      break;
+    case 'gomu_pirate':
+      if(lv<9&&k==='signature-piston-burst')return .83;
+      if(lv>=9&&lv<20&&k==='signature-knuckle')return .86;
+      break;
+    case 'prism':
+      // Focus beams and returning shards stack once three lanes can be combined.
+      if(lv>=9&&lv<20&&['signature-core','signature-concave','signature-refract'].includes(k))return .75;
+      if(lv>=16&&lv<20&&(k==='signature-intersect'||k==='signature-bend'))return .85;
+      break;
+    case 'scrap_mech':
+      if(lv<18&&k==='scrap_mech')return 1.10;
+      break;
+    case 'gravity':
+      if(lv<9&&k==='collapse')return 1.16;
+      break;
+    case 'beam':
+      if(k==='beam'&&(lv<9||lv>=16)){
+        const {x,y}=h.target;
+        const offset=(x-b.x)*Math.sin(b.aim)-(y-b.y)*Math.cos(b.aim);
+        if(Math.abs(offset)<=12)return 1.16;
+      }
+      break;
+    case 'frost':
+      if(lv<6&&k==='icewave')return 1.10;
+      if(lv>=9&&lv<20&&k==='signature-shatter')return 1.15;
+      break;
+    case 'cue_master':
+      if(lv>=16&&k==='hero-cue'&&h.heroEntity?.bounces>=2)return 1.12;
+      break;
+    case 'summoner':
+      if(lv>=9&&lv<20&&(k==='signature-flank'||k==='signature-mirror-shadow'))return 1.12;
+      break;
+  }
+  return 1;
+}
 export function signatureSkillMultiplier(a,h){
   if(h.normalized||!a.sig||!h.source||h.source===h.target||h.kind==='body'||h.kind==='wallslam'||
     h.damageCopy||reflectedPower(h))return 1;
   const job=h.source.classId;
   if(job==='bolt'&&['burn','poison','residualheat'].includes(h.kind))return 1;
-  return Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
+  const base=Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
+  return base*skillWindow(h);
+}
+function maceWallFactor(b){
+  if(b.classId!=='mace')return 1;
+  return b.sig&&b.level>=8&&b.level<14 ? 1.68 : 1.4;
 }
 const ENGAGE_AFTER_TICKS = 150;
 
@@ -1035,7 +1084,7 @@ function applyDamage(a) {
       const kick = addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
       const reaction = respondToImpact(a,h,amount,kick);
       const wallEligible=h.wall||!h.reactive&&['hero-fist','greatslash','hero-anvil'].includes(h.kind);
-      if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*(h.source.classId==='mace'?1.4:1),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
+      if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*maceWallFactor(h.source),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
       if (h.source && h.source!==target && amount > 0) {
         a.lastDuelDamage = a.tick;
         h.source.damage += amount;

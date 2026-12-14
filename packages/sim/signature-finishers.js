@@ -90,11 +90,11 @@ export function runFinisher(ctx,pick,s,events){
           line('fold-seam',point(x,0),point(x,h),10,8,{part:'pull',life:10,
             angle:side===1?Math.PI:0,knockback:105,delay:6});
         }
-        if(n===4)line('fold-cut',point(P.x,0),point(P.x,h),28,40,{part:'pull',slow:22});
+        if(n===4)line('fold-cut',point(P.x,0),point(P.x,h),28,44,{part:'pull',slow:22});
       }else if(B){
         if(n===2)cast.tide=towards(S,e);
         const center=clip(radial(S,cast.tide??theta,n*44));
-        burst('violet-tide',center,32+n*6,17,{part:'push',knockback:154,pull:-12,life:9});
+        burst('violet-tide',center,32+n*6,18,{part:'push',knockback:154,pull:-12,life:9});
       }else{
         if(!n)burst('infinite-gap',S,77,17,{part:'barrier',barrier:true,pierce:true,life:50,interval:20,knockback:32});
         if(n===1)burst('gap-lure',P,61,15,{part:'pull',pull:16,life:19});
@@ -116,10 +116,10 @@ export function runFinisher(ctx,pick,s,events){
     case 'seed':
       if(A&&n<3){
         const center=lead(.2);
-        for(const i of [n,n+3])converge('root-cage',around(i,6,94,center),center,14,'hook',22-4*n,{r:17,slow:47});
+        for(const i of [n,n+3])converge('root-cage',around(i,6,94,center),center,13,'hook',22-4*n,{r:17,slow:47});
       }
       if(B)for(const i of [n,n+6])
-        burst('spiral-bloom',around(i,12,14+n*16,n?e:P),40,11,{part:'bloom',life:12,delay:7});
+        burst('spiral-bloom',around(i,12,14+n*16,n?e:P),40,10,{part:'bloom',life:12,delay:7});
       if(!A&&!B){
         if(!n)cast.fruit=burst('fruit',P,88,48,{part:'basket',delay:15,life:20,pull:5});
         if(n===3&&cast.fruit){
@@ -144,14 +144,14 @@ export function runFinisher(ctx,pick,s,events){
       }else if(!A&&!B&&!n)shot('final-cue',S,P,72,'cue_ball',{r:24,homing:0,pierce:true,bounces:3,life:100,knockback:268});
       break;
     case 'scrap_mech':
-      if(A&&n<4)shot('airborne',point((n+.5)*w/4,0),e,23,n%2?'armor':'drone',{r:18,homing:.12});
+      if(A&&n<4)shot('airborne',point((n+.5)*w/4,0),e,21,n%2?'armor':'drone',{r:18,homing:.12});
       if(B){
         if(!n){
           cast.assembly=point(b.x,b.y);
           for(let i=0;i<3;i++)converge('assemble',around(i,3),cast.assembly,8,'armor',22,{r:14});
         }
         if(n===3){
-          ctx.shield(12,65);dash(b,e);
+          ctx.shield(9,65);dash(b,e);
           burst('colossus',b,78,55,{follow:true,life:26,knockback:247});
         }
       }
@@ -260,10 +260,10 @@ export function runFinisher(ctx,pick,s,events){
     case 'prism':
       if(A){
         for(const i of [[-3,-2],[0],[-1,1],[],[2,3]][n]??[])
-          shot('spectrum',S,radial(S,theta+i*.23,160),16,'shard',{r:15,life:28,homing:.09});
+          shot('spectrum',S,radial(S,theta+i*.23,160),18,'shard',{r:15,life:28,homing:.09});
       }else if(B){
         if(!n)for(let i=0;i<4;i++)converge('converge',edge(i),P,6,'shard',22);
-        if(n===3)burst('white-star',P,109,48,{knockback:216});
+        if(n===3)burst('white-star',P,109,53,{knockback:216});
       }else{
         for(let i=n;i<7;i+=6)line('chroma-cage',around(i,7,67),around(i+1,7,67),14,16,{slow:22,life:34});
       }
@@ -271,8 +271,8 @@ export function runFinisher(ctx,pick,s,events){
     case 'gravity':
       if(A){
         if(!n)burst('singularity',C,143,6,{life:34,pull:24});
-        if(n===4)burst('implosion',C,98,60,{knockback:-182});
-      }else if(B&&!n)burst('supernova',b,147,57,{pull:-21,bank:true,knockback:295,life:24});
+        if(n===4)burst('implosion',C,98,55,{knockback:-182});
+      }else if(B&&!n)burst('supernova',b,147,53,{pull:-21,bank:true,knockback:295,life:24});
       else if(!A&&!B)shot('cluster-fall',around(n,6,116-n*8),around(n+2,6,36),15,'satellite',{r:15,bounces:2,homing:.105});
       break;
     case 'hourglass':
@@ -292,11 +292,11 @@ export function runFinisher(ctx,pick,s,events){
       break;
     case 'crimson':
       if(A){
-        if(!n)burst('solar-core',P,115,7,{pull:18,life:29});
+        if(!n)burst('solar-core',P,115,5,{pull:18,life:29});
         if(n===3)burst('sunburst',P,102,63,{knockback:242,delay:8});
       }else if(B){
-        if(n<3)line('eclipse',edge(n*2),edge(n*2+1),28,26,{life:26});
-        if(n===4)line('corona',point(0,e.y),point(w,e.y),18,19);
+        if(n<3)line('eclipse',edge(n*2),edge(n*2+1),28,23,{life:26});
+        if(n===4)line('corona',point(0,e.y),point(w,e.y),18,17);
       }else if(n%2===0){
         lance('phoenix-flight',b,e,25,25,{life:16,knockback:153});dash(b,e);
       }
