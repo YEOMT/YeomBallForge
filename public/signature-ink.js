@@ -2,6 +2,8 @@
 // below use strong outlines. No paint function creates an object or a hit.
 import {drawInfall} from './impact-motifs.js';
 const crests={
+  sig_golden_spin:['M-32 -20H32V20H-32Z M-32 20A40 40 0 0 1 8 -20A24 24 0 0 1 32 4A16 16 0 0 1 16 20A8 8 0 0 1 8 12',
+    'M-25 0A25 25 0 1 1 25 0A25 25 0 1 1 -25 0 M-24 7Q-12 -12 20 -14 M-14 20Q-10 3 25 -1 M1 23Q7 11 22 10'],
   sig_brawler:['M-31 -16L-15 0 -31 16 M-15 -16L1 0 -15 16 M1 -16L17 0 1 16 M17 -16L33 0 17 16',
     'M-20 -8L-15 -19 0 -24 15 -19 20 -8 16 6 8 10 8 23H-8V10L-16 6Z M-9 -21V-9 M0 -22V-9 M9 -21V-9'],
   sig_taichi:['M-28 0A28 28 0 1 1 28 0A28 28 0 1 1 -28 0 M0 -28C-34 -18 34 18 0 28 M-5 -14H0 M0 14H5',

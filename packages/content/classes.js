@@ -57,7 +57,7 @@ export const SIGNATURE_PROFILES = Object.freeze({
       hpScale:1.62,mass:1.38,bodyPower:1.90,speed:185,color:'#86D7FF'}),
   sig_golden_spin: ball('sig_golden_spin','황금회전볼','neutral','◎',
     '이동으로 채운 회전력을 철구에 싣는다.','철구 투척','예고선에서 벗어나기',
-    {hpScale:.98,mass:1,bodyPower:.86,speed:174,color:'#F7D256'},true),
+    {hpScale:.98,mass:1,bodyPower:.86,speed:174,steel:{"cooldown":133,"speed":345,"warning":14,"curve":10,"bounces":1,"power":[0.81,1.24,1.63,2.75]},color:'#F7D256'},true),
   sig_vampire: ball('sig_vampire','흡혈볼','neutral','◆',
     '송곳니로 입힌 피해의 일부를 회복한다.','송곳니','예고 중 거리를 벌리기',
     {hpScale:1,mass:.98,bodyPower:.90,speed:172,color:'#FF6487'},true),

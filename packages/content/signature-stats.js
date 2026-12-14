@@ -27,6 +27,8 @@ export const pureBonuses={
 export function signatureProfile(classId,internalLevel,build={}){
   const profile=Object.hasOwn(SIGNATURE_PROFILES,classId)?SIGNATURE_PROFILES[classId]:
     Object.hasOwn(CLASSES,classId)?CLASSES[classId]:CLASSES.basic;
+  if(classId==='sig_golden_spin'&&internalLevel>=14&&build.augmentPicks?.[15]==='c')
+    return {...profile,bodyPower:profile.bodyPower*1.04};
   if(classId!=='sig_pure_basic')return profile;
   // Grow the starting profile with normal levels. Prestige only changes
   // the shared base stats. Final passive caps apply to every combination.

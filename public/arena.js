@@ -1,3 +1,4 @@
+import {drawSpin,drawSteelball,drawSpinEvent} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
 import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
 import {withArtRevision,confirmedBurst} from './awakened-visuals.js';
@@ -447,6 +448,11 @@ export class ArenaView{
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
         for(const o of f.objects){
+          if(o.kind==='steelball'){
+            drawSteelball(c,byId.get(o.ownerId),o,nextObjects.get(o.id),f.tick,sample.next.tick,
+              sample.tick,sample.next.events||[],this.options);
+            continue;
+          }
           if(!o.signature)continue;
           const n=nextObjects.get(o.id);
           const pos=n&&!o.warning&&n.teleportedAt==null?mix(o,n,t):o;
@@ -491,13 +497,16 @@ export class ArenaView{
         }
       }else if(modern)this.motionTrails.delete(b.id);
       if(!reduced)drawReturn(c,b,this.previous,sample.tick,this.options);
+      const spin=b.classId==='sig_golden_spin'?drawSpin(c,b,sample.tick,this.options):0;
       c.save();c.translate(b.x+pose.x,b.y+pose.y);
       beforeCore(c,b,sample.tick,this.fx,this.options);
       if(pose.sx!==1||pose.sy!==1){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
       }
       if(b.signature)drawSignatureAura(c,b,sample.tick,this.options,f.abilityRevision>=2);
+      if(spin)c.rotate(spin);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
+      if(spin)c.rotate(-spin);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
         const rim=b.classId==='gravity'?'#FFCD74':b.classId==='muhahan'?'#76D8FF':'#C9E5FF';
         circle(c,0,0,b.r+.4,null,rim+'CE',.72);
@@ -534,7 +543,7 @@ export class ArenaView{
     }
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick,trail:f.abilityRevision>=5?.7:1};
     for(const obj of final?[]:f.objects){
-      if(obj.signature)continue;
+      if(obj.signature||obj.kind==='steelball')continue;
       if(['domain-hazard','domain-crystal'].includes(obj.kind)){drawDomainHazard(c,obj,f,this.domainPaint,quality);continue;}
       // Ultimate warnings use the authority's fixed geometry. The living part
       // keeps its real body/HP; only its additional attack is territory-clipped.
@@ -565,6 +574,7 @@ export class ArenaView{
           (e.type==='ko'&&e.targetId===final.winner.id)))continue;
       if(e.kind==='bladecharge'||e.kind==='flash_draw'&&e.phase==='draw-warning')continue; // Live snapshot geometry above owns these warnings.
       const source=byId.get(e.sourceId);
+      if(source?.classId==='sig_golden_spin')drawSpinEvent(c,e,age,this.options);
       if(e.type==='skill'&&source?.classId.startsWith('sig_')){
         if(e.kind!=='brawler-start'||!this.fx.some(hit=>hit.type==='hit'&&hit.rootAttackId===e.rootAttackId&&hit.kind==='brawler-fist'))
           drawContactSkill(c,e,source,age,sample.tick,this.options);

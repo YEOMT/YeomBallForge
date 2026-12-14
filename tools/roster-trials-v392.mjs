@@ -8,12 +8,20 @@ import assert from 'node:assert/strict';
 import {play,totals,addTo} from './roster-metrics-v392.mjs';
 
 const candidates={
+  sig_golden_spin:[
+    {steel:{"cooldown":140,"speed":320,"warning":14,"curve":12,"bounces":1,"power":[1.15,1.15,1.15,1.15]}},
+    {steel:{"cooldown":100,"speed":360,"warning":14,"curve":8,"bounces":1,"power":[1.8,2.5,3.6,5.2]}},
+    {steel:{"cooldown":84,"speed":400,"warning":14,"curve":5,"bounces":1,"power":[2.3,3.6,4.7,6]}}
+  ],
   sig_pure_basic:[
     {hpScale:1.28,bodyPower:1.48,mass:1.16,speed:176},
     {hpScale:1.46,bodyPower:1.72,mass:1.28,speed:180},
     {hpScale:1.62,bodyPower:1.90,mass:1.38,speed:185}
   ]
 };
+const steelTuned=[{"cooldown":133,"speed":345,"warning":14,"curve":10,"bounces":1,"power":[0.85,1.55,1.95,3.9]},{"cooldown":130,"speed":350,"warning":14,"curve":9,"bounces":1,"power":[0.91,1.71,2.16,4.1]},{"cooldown":127,"speed":355,"warning":14,"curve":8,"bounces":1,"power":[0.96,1.76,2.33,4.6]}].map(steel=>({steel}));
+const steelSelected=[{steel:{"cooldown":133,"speed":345,"warning":14,"curve":10,"bounces":1,"power":[0.81,1.24,1.63,2.75]}}];
+const steelFinal=[{"cooldown":133,"speed":345,"warning":14,"curve":10,"bounces":1,"power":[0.76,1.24,1.63,2.75]},{"cooldown":133,"speed":345,"warning":14,"curve":10,"bounces":1,"power":[0.81,1.33,1.74,3]},{"cooldown":133,"speed":345,"warning":14,"curve":10,"bounces":1,"power":[0.85,1.42,1.86,3.25]}].map(steel=>({steel}));
 const spawn={hpScale:1.34,bodyPower:1.54,mass:1.19,speed:177};
 const growthTrials=[1.08,1.26,1.45].map(mass=>({spawn,hpScale:1.62,bodyPower:1.90,mass,speed:185}));
 const finalTrials=[1.26,1.38,1.45].map(mass=>({spawn:{hpScale:1.39,bodyPower:1.61,mass:1.21,speed:180},
@@ -71,7 +79,7 @@ async function run({job,variant,coefficients}){
 if(isMainThread){
   const {job,out}=parseArgs({options:{job:{type:'string'},out:{type:'string'}}}).values;
   assert.ok(Object.hasOwn(candidates,job)&&out,'--job and --out required');
-  const results=await Promise.all((job==='sig_pure_basic'&&out.includes('growth')?growthTrials:job==='sig_pure_basic'&&out.includes('tuned')?finalTrials:candidates[job]).map((coefficients,i)=>new Promise((resolve,reject)=>{
+  const results=await Promise.all((job==='sig_pure_basic'&&out.includes('growth')?growthTrials:job==='sig_pure_basic'&&out.includes('tuned')?finalTrials:job==='sig_golden_spin'&&out.includes('tuned')?steelTuned:job==='sig_golden_spin'&&out.includes('final')?steelFinal:job==='sig_golden_spin'&&out.includes('selected')?steelSelected:candidates[job]).map((coefficients,i)=>new Promise((resolve,reject)=>{
     const thread=new Worker(new URL(import.meta.url),{workerData:{job,variant:'ABC'[i],coefficients}});
     thread.once('message',resolve);thread.once('error',reject);
     thread.once('exit',code=>{if(code!==0)reject(Error('worker exit '+code));});
