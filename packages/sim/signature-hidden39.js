@@ -22,6 +22,7 @@ function strike(c, e, kind, budget, direct, push, delay, z, u) {
   const root = c.root(budget, e);
   const {nx, ny, x, y, contactEpisodeId} = e;
   if (e.body) {
+    direct*=root.scale;
     Object.assign(e.body, {kind, nx, ny, x, y, push, signatureDirect:direct, signatureLimit:c.D+direct, power: e.body.power + direct / c.b.atk});
   } else {
     c.hit(root, kind, direct, {nx, ny, x, y, push, signatureLimit:direct});
@@ -33,7 +34,7 @@ function strike(c, e, kind, budget, direct, push, delay, z, u) {
 }
 
 function punch(c, e) {
-  const {p, J, D, b, s, tick} = c;
+  const {p, J, skillUnit:D, b, s, tick} = c;
   const z = c.zone(e), u = c.use();
   const headOn = e.J_actual >= .85 * J && Math.abs(e.tangent) <= 110;
   const base = 1.10 * D;
@@ -73,7 +74,7 @@ function balloonBuild({b,p}) {
 }
 
 function balloon(c, e) {
-  const {p, J, D, b, t, s, tick} = c;
+  const {p, J, skillUnit:D, b, t, s, tick} = c;
   const z = c.zone(e), u = c.use();
   const bonus = (p(3)==='a' ? .04 : 0) + (p(6)==='a' && t.r<b.r ? .05 : 0) +
     (p(12)==='a' ? .08 : 0) + (z==='a' ? .10 : 0) + (z && p(18)==='a' ? .10 : 0) +
@@ -100,6 +101,10 @@ function balloonWall(c, e) {
   if (!bounce) return;
   s.state.bounce = null;
   const {root, born, z, u} = bounce;
+  // A real first rebound earns recovery, bounded by the same 30% floor.
+  if(b.level>=2&&tick-born<=54){
+    s.state.readyAt=Math.max(born+Math.ceil(198*.7),s.state.readyAt-(z==='b'&&c.zone(e)===z?24:15));
+  }
   const saving = (p(9)==='b' && tick-born<=48 ? .05 : 0) +
     (z==='b' && c.zone(e)===z ? .20 : 0);
   for (const [v, k, n, input] of [['vx','kx',e.nx,e.incomingX], ['vy','ky',e.ny,e.incomingY]]) {
@@ -128,6 +133,10 @@ function wallRider(c, phase, e) {
   const normalSpeed = Math.hypot(e.nx*e.incomingX,e.ny*e.incomingY);
   if (!rider.landed || normalSpeed < 35 || e.nx*rider.nx+e.ny*rider.ny<=0) return;
   const amount = rider.z && c.zone(e)===rider.z ? rider.wall : rider.ordinary;
+  if (amount>0 && c.b.level>=15 && c.b.classId==='sig_one_punch'){
+    // Only the earned first wall follow-up can return recovery.
+    state.readyAt=Math.max(rider.born+Math.ceil(390*.70),state.readyAt-30);
+  }
   if (amount>0) c.hit(rider.root, 'wallslam', amount, {reactive:true, wallContact:true,
     impactOriginTick:rider.born, signatureLimit:rider.root.used+amount, x:e.x, y:e.y, nx:e.nx, ny:e.ny});
 }

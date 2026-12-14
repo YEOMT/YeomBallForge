@@ -39,6 +39,7 @@ const kineticEnergy = (mass, speed) => .5 * mass * Math.max(0, speed) ** 2;
 const reducedMass = (m, n) => m * n / (m + n);
 const strengthOf = energy => Math.min(1, Math.sqrt(2 * energy) / 280);
 const roundedStrength = energy => Math.round(strengthOf(energy) * 100) / 100;
+import {contactDrive} from './signature-growth391.js';
 import {BODY_RESTITUTION,configureExpansion,prepareExpansion,dispatch,held,
   expansionContact,expansionObjects,closeExpansion,reserveContactDamage} from './signature-expansion.js';
 const DRIVE_WALL_RESTITUTION = .99;
@@ -611,7 +612,7 @@ function move(a, b) {
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
   const factor = (b.slowUntil >= a.tick ? b.slowFactor : 1) * (b.rageUntil >= a.tick ? 1.18 : 1);
-  const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed) * factor;
+  const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (a.expansion?contactDrive(b,a.tick):1)) * factor;
   // During the brief local flinch the motor coasts. Earned momentum still
   // integrates and active ability clocks advance at their normal tick rate.
   const nextSpeed = flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :

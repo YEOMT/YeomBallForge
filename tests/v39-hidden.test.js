@@ -15,6 +15,12 @@ function battle(kind, lv=2, picks={}, z='a', foe=make('foe','basic',1), seed='co
   for (const [i,b] of a.balls.entries()) {
     Object.assign(b,{x:100+34*i,y:120,vx:i?-88:88,vy:54,kx:0,ky:0});
   }
+  // Use a passive target with the same health pool for full wall/KO
+  // allocations. A Lv.1 victim now dies before the Lv.20 follow-up.
+  if(foe.classId==='basic'){
+    const [attacker,target]=a.balls;
+    target.hp=target.maxHp=target.initialMaxHp=attacker.maxHp;
+  }
   return a;
 }
 function advance(a,ticks=1) {
@@ -40,20 +46,20 @@ function thrown(info) {
 // Each assertion uses a real solver contact in a build with the other tiers set
 // to C, so A and B cannot depend on matching lower-tier picks. Damage checks
 // allow for the public event feed's one-decimal rounding.
-const strike=(i,scale)=>near(i.first.damage,i.D*(1+scale),.051);
+const strike=(i,scale)=>near(i.first.damage,i.D+i.b.sig.adapter.skillUnit*scale,.051);
 const punchForce=(i,bonus)=>near((i.first.impulse+i.first.J_actual)/i.J,2+bonus);
 const force=(i,weight)=>near(i.first.impulse/i.J,weight);
 const recoil=i=>Math.hypot(i.b.kx,i.b.ky)*i.b.cl.mass/i.J;
 const recovery=(i,delay)=>assert.equal(i.delay,delay);
 const time=(i,window)=>near(i.s.rider.until-i.a.tick,window);
 const grabTime=(i,ticks)=>assert.equal(thrown(i).tick-event(i.a,'grab-start').tick,ticks);
-const toss=(i,fraction)=>near(thrown(i).damage,i.D*.90*fraction,.051);
+const toss=(i,fraction)=>near(thrown(i).damage,i.b.sig.adapter.skillUnit*.90*fraction,.051);
 const tossPower=(i,power)=>near(thrown(i).impulse/i.J,power);
 const follow=(i,scale)=>{
   advance(i.a,56);
   const wall=event(i.a,'wallslam','hit');
   assert.equal(wall.rootAttackId,i.first.rootAttackId);
-  near(wall.damage,i.D*scale,.051);
+  near(wall.damage,i.b.sig.adapter.skillUnit*scale,.051);
 };
 const selections=(kind,rows)=>{
   for (const [lv,checks] of Object.entries(rows)) {
@@ -219,7 +225,7 @@ test('A last-tick domain adds no extra wall share outside the active window',()=
   assert.equal(b.sig.state.rider.z,'a');
   forceWall({a,t});
   assert.equal(b.sig.zone,null);
-  near(event(a,'wallslam','hit').damage,b.atk*1.10*.25,.051);
+  near(event(a,'wallslam','hit').damage,b.sig.adapter.skillUnit*1.10*.25,.051);
 });
 
 test('Large balloon colliders stay round through corners and do not heal',()=>{

@@ -5,10 +5,13 @@ import {signaturePreset} from '../packages/content/signature-build.js';
 import {packFrame,unpackFrame} from '../apps/server/replay-record.js';
 
 function game(job,level=20){
-  return createArena([
+  const a=createArena([
     {id:'p',...signaturePreset('sig_'+job,level-1,'a','a')},
     {id:'q',...signaturePreset('basic',0)}
   ],{seed:391,id:'ultimate'});
+  const [p,q]=a.balls;
+  q.hp=q.maxHp=q.initialMaxHp=p.maxHp;
+  return a;
 }
 function advance(a,to,contact=false){
   const [p,q]=a.balls;

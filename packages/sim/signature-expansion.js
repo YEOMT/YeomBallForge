@@ -1,3 +1,4 @@
+import {contactGain} from './signature-growth391.js';
 import {COMBAT} from '../content/classes.js';
 import {inside} from './signature-primitives.js';
 import {updateZones} from './signature-domains.js';
@@ -48,7 +49,13 @@ function context(a,b,m,run){
   }
   function root(budget,e){
     if(!Number.isFinite(budget)||budget<0)throw RangeError('잘못된 공격 예산');
-    const r={id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
+    // Compress only the extreme tail of stacked bonuses. Even when all
+    // riders land B stays below 8.35D, yet every earned bonus still adds
+    // damage. Use the same ratio for a direct strike and all its riders.
+    const excess=budget/D-8;
+    const scale=excess>0?(8+.35*excess/(.35+excess))*D/budget:1;
+    budget*=scale;
+    const r={scale,id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
       bodyAllocated:e?.body?D:0,bodySpent:0,skillAllocated:budget,skillSpent:0,
       limit:budget+(e?.body?D:0),used:0,strikes:0,abilityId:s.spentAt===a.tick?s.ultimate.id:base};
     if(e?.body)Object.assign(e.body,{signatureBody:true,signatureRoot:r,signatureLimit:D,attackId:r.id});
@@ -57,7 +64,7 @@ function context(a,b,m,run){
   function hit(r,kind,damage,options={}){
     const {source=b,target=t,...opts}=options;
     if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
-    m.hit(a,source,target,kind,damage/source.atk,source,{
+    m.hit(a,source,target,kind,damage*r.scale/source.atk,source,{
       ...opts,push:Math.min(1.4*J,opts.push??0),reactive:true,attackId:r.id,
       abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
     });
@@ -71,7 +78,7 @@ function context(a,b,m,run){
     return a.objects.filter(mine).length+a.sig.objects.filter(mine).length+
       expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+n<=limit;
   }
-  return {a,b,t,s,m,p,D,J,zone,note,use,root,hit,kick,room,run,
+  return {a,b,t,s,m,p,D,skillUnit:D*contactGain(b.classId,b.level),J,zone,note,use,root,hit,kick,room,run,
     get tick(){return a.tick;},get ult(){return s.charged?s.ultimate.direction:undefined;}};
 }
 

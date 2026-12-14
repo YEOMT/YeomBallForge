@@ -35,7 +35,7 @@ const point=(b,nx,ny)=>({x:b.x+b.r*nx,y:b.y+b.r*ny});
 const hands={4:[0,2,4,6],5:[0,1,2,4,5],6:[0,1,2,3,4,5]};
 
 function openCombo(c,e,s){
-  const {p,b,tick,D}=c;
+  const {p,b,tick,skillUnit:D}=c;
   if(tick<s.ready||!c.room())return;
   const zone=c.zone(e),ult=c.use(),major=zone==='a'||ult==='a';
   const extra=zone&&p(18);
@@ -57,7 +57,7 @@ function openCombo(c,e,s){
 }
 
 function swing(c,s,f){
-  const {b,t,tick,p,J,D}=c;
+  const {b,t,tick,p,J,skillUnit:D}=c;
   if(tick-s.started!==hands[f.count][f.index])return;
   const {nx,ny,count,root}=f,final=++f.index===count;
   const dx=t.x-b.x,dy=t.y-b.y,dist=Math.hypot(dx,dy);
@@ -109,13 +109,14 @@ function brawler(c,phase,e,s){
   batch.hits++;
   if(e.h.comboIndex===1&&p(9)==='a')refund(s,9,168);
   if(e.h.final&&batch.hits===batch.count){
+    if(p(3)==='a')refund(s,9,168);
     if(p(15)==='a')refund(s,15,168);
     if(batch.extra==='a'&&c.zone(e.h)===batch.zone)refund(s,18,168);
   }
 }
 
 function taichi(c,phase,e,s){
-  const {b,t,p,tick,J,D}=c;
+  const {b,t,p,tick,J,skillUnit:D}=c;
   if(phase==='before'&&s.stored){
     if(!c.zone()&&s.stored.bonus>0){
       s.stored.until-=s.stored.bonus;s.stored.bonus=0;
@@ -245,7 +246,7 @@ function rail(c,phase,e,s){
     s.rail39=null;
     if(r.sliding)return;
     const extra=r.extra==='b'&&c.zone(e)===r.zone;
-    const budget=.60*c.D*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
+    const budget=.60*c.skillUnit*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
       (r.ult==='a'?.10:r.ult==='b'?.2:r.ult==='c'?.08:0)+(extra?.1:0));
     const push=c.J*(.35+(p(6)==='b'?.06:0)+(p(15)==='b'?.08:0)+(r.ult==='b'?.20:0));
     if(p(9)==='b')resist(b,e,.08);
@@ -258,7 +259,7 @@ function rail(c,phase,e,s){
 // The root and creator never change. The owner changes only on a fresh,
 // closing collision. Shared rewards accrue at most once, even with twins.
 function plant(c,e,s){
-  const {p,b,D,tick}=c;
+  const {p,b,skillUnit:D,tick}=c;
   const zone=c.zone(e),twins=zone==='b',amount=twins?2:1;
   if(tick<s.ready||s.bombs39?.length||!c.room(false,amount))return;
   const extra=zone&&p(18),ult=c.use();
@@ -277,7 +278,8 @@ function plant(c,e,s){
   const tangent=clamp(Math.abs(e.nx*vy-e.ny*vx)/(Math.hypot(vx,vy)||1),twins?.45:0,1);
   const normal=Math.sqrt(1-tangent*tangent);
   const launchSpeed=172*(1+(p(6)==='c'?.08:0)+(extra==='c'?.10:0));
-  next(s,tick,240-(p(6)==='a'?15:0)-(p(15)==='a'?15:0));
+  const reload=b.level>=19?144:b.level>=15?168:b.level>=8?192:240;
+  next(s,tick,reload-(p(6)==='a'?15:0)-(p(15)==='a'?15:0));
   s.bombs39=[];
   for(let i=0;i<amount;i++){
     const dir=i?-spin:spin;
@@ -289,7 +291,7 @@ function plant(c,e,s){
       originalCreatorId:b.id,currentOwnerId:b.id,frozenElement:b.element,
       frozenPower:base/amount,group,touch:new Set(),retakes:0,
       fuseEndTick:tick+duration+i*9,
-      blast:R*Math.min(2.8,2.4+(p(6)==='b'?.15:0)-(twins?.30:0)-(ult==='b'?.15:0))};
+      blast:R*Math.min(2.8,(b.level>=15?2.6:2.4)+(p(6)==='b'?.15:0)-(twins?.12:0)-(ult==='b'?.15:0))};
     s.bombs39.push(bomb);
     c.note('bomb-spawn',bombCue(bomb));
   }

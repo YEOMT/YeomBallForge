@@ -14,6 +14,9 @@ function fixture(name,picks={},domain,ult){
   const a=createArena([build('me',name,ult||'a',domain||'a'),build('them','brawler')],{seed:'normal39'});
   const b=a.index.get('me'),t=a.index.get('them'),c=b.sig.adapter;
   const s=b.sig.state;
+  // Isolate the individual card coefficients at 1D. The separate growth
+  // fixtures exercise the real level curve with normal server presets.
+  c.skillUnit=c.D;
   b.sig.public.augmentPicks=picks;
   if(domain)b.sig.zone={left:0,right:244,rightClosed:true,bottom:244};
   b.sig.charged=!!ult;
@@ -62,7 +65,11 @@ test('sig_brawler:2:base',()=>{
   assert.equal(escape.hits.length,1);
   near(escape.total,.13);near(escape.last.push,0);
 });
-test('sig_brawler:3:a',()=>assert.equal(combo(punch({3:'a'})).hits.length,5));
+test('sig_brawler:3:a',()=>{
+  const clean=punch({3:'a'}),miss=punch({3:'a'});
+  assert.equal(combo(clean).hits.length,5);combo(miss,95);
+  assert.equal(clean.s.ready+9,miss.s.ready);
+});
 test('sig_brawler:3:b',()=>near(combo(punch({3:'b'})).total,.52*1.06));
 test('sig_brawler:3:c',()=>near(punch({3:'c'}).b.vx,-92));
 test('sig_brawler:6:a',()=>assert.equal(punch({6:'a'}).s.ready,359));
@@ -79,7 +86,7 @@ test('sig_brawler:9:c',()=>{
 test('sig_brawler:12:a',()=>{
   assert.equal(combo(punch({12:'a'})).hits.length,5);
   const f=punch({3:'a',12:'a'},'a');
-  assert.equal(combo(f).hits.length,6);assert.equal(f.s.ready,362);
+  assert.equal(combo(f).hits.length,6);assert.equal(f.s.ready,353);
 });
 test('sig_brawler:12:b',()=>near(combo(punch({12:'b'})).total,.52*1.08));
 test('sig_brawler:12:c',()=>assert.equal(combo(punch({12:'c'}),78).hits.length,4));
@@ -303,7 +310,7 @@ test('sig_bomb:2:base',()=>{
   const f=plant(),{o,a,b,t}=f;
   const {frozenPower,fuseEndTick,group}=o;
   near(frozenPower,.7*f.c.D);near(o.r,.45*17);
-  assert.equal(fuseEndTick,251);assert.equal(f.s.ready,440);
+  assert.equal(fuseEndTick,251);assert.equal(f.s.ready,344);
   f.contact();assert.equal(f.s.bombs39.length,1);
   bat(f);assert.equal(o.currentOwnerId,t.id);assert.equal(o.originalCreatorId,b.id);
   const view=normalObjects39(b)[0];
@@ -319,8 +326,8 @@ test('sig_bomb:2:base',()=>{
 test('sig_bomb:3:a',()=>assert.equal(plant({3:'a'}).o.fuseEndTick,246));
 test('sig_bomb:3:b',()=>near(blast(plant({3:'b'})).power,.7*1.06));
 test('sig_bomb:3:c',()=>near(bank(plant({3:'c'})).vx,99));
-test('sig_bomb:6:a',()=>assert.equal(plant({6:'a'}).s.ready,425));
-test('sig_bomb:6:b',()=>near(plant({6:'b'}).o.blast,2.55*17));
+test('sig_bomb:6:a',()=>assert.equal(plant({6:'a'}).s.ready,329));
+test('sig_bomb:6:b',()=>near(plant({6:'b'}).o.blast,2.75*17));
 test('sig_bomb:6:c',()=>near(speed(plant({6:'c'}).o),172*1.08));
 test('sig_bomb:9:a',()=>{
   const f=plant({9:'a'});bat(f);bat(f,f.b);assert.equal(f.o.fuseEndTick,246);
@@ -336,7 +343,7 @@ test('sig_bomb:12:b',()=>near(blast(plant({12:'b'})).power,.7*1.08));
 test('sig_bomb:12:c',()=>{
   const f=plant({12:'c'});bat(f);near(bat(f,f.b).vx,-98);
 });
-test('sig_bomb:15:a',()=>assert.equal(plant({15:'a'}).s.ready,425));
+test('sig_bomb:15:a',()=>assert.equal(plant({15:'a'}).s.ready,329));
 test('sig_bomb:15:b',()=>{const f=plant({15:'b'});near(blast(f).push,.44*f.c.J);});
 test('sig_bomb:15:c',()=>{
   const f=plant({15:'c'});bat(f);bat(f,f.b);near(blast(f).power,.7*1.08);
@@ -351,7 +358,7 @@ test('sig_bomb:16:b',()=>{
   assert.equal(x.group.root,y.group.root);
   near(x.frozenPower+y.frozenPower,.7*f.c.D);
   assert.equal(y.fuseEndTick-x.fuseEndTick,9);
-  near(x.r,.35*17);near(x.blast,2.1*17);near(x.vy,-y.vy);
+  near(x.r,.35*17);near(x.blast,2.48*17);near(x.vy,-y.vy);
 });
 test('sig_bomb:18:a',()=>assert.equal(plant({18:'a'},'a').o.fuseEndTick,246));
 test('sig_bomb:18:b',()=>{
@@ -366,7 +373,7 @@ test('sig_bomb:20:a',()=>{
   const f=plant({},null,'a');assert.equal(f.o.fuseEndTick,242);near(blast(f).power,.7*1.12);
 });
 test('sig_bomb:20:b',()=>{
-  const f=plant({},null,'b');near(f.o.blast,2.25*17);
+  const f=plant({},null,'b');near(f.o.blast,2.45*17);
   const h=blast(f);near(h.power,.7*1.22);near(h.push,.56*f.c.J);
 });
 test('sig_bomb:20:c',()=>{
