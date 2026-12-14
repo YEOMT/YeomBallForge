@@ -1,0 +1,3932 @@
+{
+  "documentVersion": "3.9.2",
+  "manifestVersion": 1,
+  "project": "BALL FORGE",
+  "sourceRepository": "YEOMT/YeomBallForge",
+  "sourceCommit": "711f93a943fe27c6f9d3dbd7ea20cc29da94fcbd",
+  "sourceVersion": "3.9.1",
+  "createdDateKST": "2026-12-15",
+  "specificationSha256": "8f101814d2ce84d5c95f94fb67b0f00a41a1b231cb6aad6662e10c040cf3423b",
+  "assetPlanSha256": "c5dad96880725e61706183730da99d87c7ec411541bb904488960610fb38a220",
+  "referenceArt": [
+    {
+      "path": "public/assets/balls/basic.svg",
+      "sha256": "db320341b152de0163cfe0466064b4e162e94cf25cdc55cbb406739a0092a0f0"
+    },
+    {
+      "path": "public/assets/ball-v32/classes/brawler/ball_brawler_card.png",
+      "sha256": "0a67803e2cf66f708e08d2c1cf1827b22170faf81ea6ae1fe6bbf443d17965b8"
+    },
+    {
+      "path": "public/assets/ball-v32/classes/brawler/ball_brawler_transcend_card.png",
+      "sha256": "60ab8225e1300fbf87740c6764ffddb8b65b2441d021677ba534af366dc13309"
+    },
+    {
+      "path": "public/assets/ball-v32/classes/gomu_pirate/ball_gomu_pirate_card.png",
+      "sha256": "99904ec0745e999f2d99e181c11c06574fae4a8ad438c1726e3cc4ce1349c7d5"
+    },
+    {
+      "path": "public/assets/ball-v32/classes/gomu_pirate/ball_gomu_pirate_transcend_card.png",
+      "sha256": "2c59e294fe1928ddcd084f6431c4d2581b235b054f79febbc6cbca085cd9fcdc"
+    },
+    {
+      "path": "public/assets/ball-v32/classes/muhahan/ball_muhahan_awaken_card.png",
+      "sha256": "cdc5f6b116a959a5df8527662e49ef618884ae6e6c97b15fddc0bba639409804"
+    },
+    {
+      "path": "public/assets/ball-v32/classes/muhahan/ball_muhahan_transcend_card.png",
+      "sha256": "a1496f6b1b46ce1451f27540738c139c7cbc1a8478f719a06f840a4f908c033e"
+    }
+  ],
+  "units": {
+    "coords": "Top-left origin in continuous pixel coordinates, +X right, +Y down. Pixel centers at i+0.5. Pivot normalized to square canvas.",
+    "alphaBounds": "[left, top, width, height] for alpha >= 128",
+    "alphaPixels": "transparent a=0, partial 1..254, opaque 255",
+    "safeInsets": "[left, top, right, bottom] for all alpha > 0. minMargin is their minimum.",
+    "sphere": "Body center is the median of horizontal and vertical chord midpoints across the middle 62% of the mask. Fit the two diameters from those chords, then take their mean. Four robust iterations, alpha >= 128. Body diameter is not the full silhouette bounding box.",
+    "derivation": "One 512 px approved master per originalId. All 256 px and 128 px PNGs were resampled directly from that master with Lanczos3, straight alpha stored. G06 has a separate editable vector source."
+  },
+  "counts": {
+    "characters": 3,
+    "bodyMasters": 9,
+    "partMasters": 5,
+    "originals": 14,
+    "bodyPng": 27,
+    "partPng": 5,
+    "operationalPng": 32
+  },
+  "levelMap": {
+    "base": [
+      2,
+      15
+    ],
+    "awaken": [
+      16,
+      19
+    ],
+    "transcend": [
+      20,
+      22
+    ]
+  },
+  "partUse": {
+    "G04": [
+      "base",
+      "awaken"
+    ],
+    "G05": [
+      "transcend"
+    ],
+    "G06": [
+      "base",
+      "awaken",
+      "transcend"
+    ],
+    "V04": [
+      "base",
+      "awaken",
+      "transcend"
+    ],
+    "V05": [
+      "base",
+      "awaken",
+      "transcend"
+    ]
+  },
+  "geometry": {
+    "originalId": "G06",
+    "svgPath": "masters/golden_ratio.svg",
+    "svgSha256": "5ca4ad29efa5af26100674e077bfb148e3a45f9d4d99bc23126de4405926b093",
+    "pivotOpaqueRequired": false,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "sourceViewBox": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "aspectRatio": 1.6180339887498936,
+    "phi": 1.618033988749895,
+    "ratioDefinition": "Outer SVG rectangle centerlines, excluding stroke and antialiasing",
+    "masterRectPx": {
+      "x": 60,
+      "y": 134.865338205021,
+      "width": 392,
+      "height": 242.269323589959
+    },
+    "runtimeRectPx": {
+      "x": 30,
+      "y": 67.4326691025105,
+      "width": 196,
+      "height": 121.1346617949795
+    },
+    "squareCount": 7,
+    "arcCount": 7,
+    "outerStrokePx": 11,
+    "subdivisionStrokePx": [
+      9,
+      9,
+      9,
+      9,
+      6.75,
+      5.4,
+      5.4
+    ],
+    "spiralStartWidthPx": 19,
+    "spiralWidthPxAtQuarterEnds": [
+      19,
+      19,
+      17.748706508637,
+      14.880698826786,
+      11.697638979721,
+      8.316717844371,
+      4.788
+    ],
+    "strokeUnit": "master pixels",
+    "construction": "Successively remove the largest square from the left, top, right, bottom, then repeat. Each quarter-circle arc shares its end and tangent with the next.",
+    "arcEquation": "x = cx + r cos(t), y = cy + r sin(t), r = H / phi^i, t = pi + i*pi/2 ... pi + (i+1)*pi/2, i = 0..6, positive Y downward",
+    "arcDirection": "clockwise inward",
+    "arcsMasterPx": [
+      {
+        "r": 242.269323589959,
+        "center": [
+          302.269323589959,
+          377.134661794979
+        ],
+        "start": [
+          60,
+          377.134661794979
+        ],
+        "end": [
+          302.269323589959,
+          134.865338205021
+        ],
+        "division": [
+          [
+            302.269323589959,
+            134.865338205021
+          ],
+          [
+            302.269323589959,
+            377.134661794979
+          ]
+        ]
+      },
+      {
+        "r": 149.730676410041,
+        "center": [
+          302.269323589959,
+          284.596014615062
+        ],
+        "start": [
+          302.269323589959,
+          134.865338205021
+        ],
+        "end": [
+          452,
+          284.596014615062
+        ],
+        "division": [
+          [
+            302.269323589959,
+            284.596014615062
+          ],
+          [
+            452,
+            284.596014615062
+          ]
+        ]
+      },
+      {
+        "r": 92.538647179917,
+        "center": [
+          359.461352820083,
+          284.596014615062
+        ],
+        "start": [
+          452,
+          284.596014615062
+        ],
+        "end": [
+          359.461352820083,
+          377.134661794979
+        ],
+        "division": [
+          [
+            359.461352820083,
+            377.134661794979
+          ],
+          [
+            359.461352820083,
+            284.596014615062
+          ]
+        ]
+      },
+      {
+        "r": 57.192029230124,
+        "center": [
+          359.461352820083,
+          319.942632564856
+        ],
+        "start": [
+          359.461352820083,
+          377.134661794979
+        ],
+        "end": [
+          302.269323589959,
+          319.942632564856
+        ],
+        "division": [
+          [
+            359.461352820083,
+            319.942632564856
+          ],
+          [
+            302.269323589959,
+            319.942632564856
+          ]
+        ]
+      },
+      {
+        "r": 35.346617949794,
+        "center": [
+          337.615941539752,
+          319.942632564856
+        ],
+        "start": [
+          302.269323589959,
+          319.942632564856
+        ],
+        "end": [
+          337.615941539752,
+          284.596014615062
+        ],
+        "division": [
+          [
+            337.615941539752,
+            284.596014615062
+          ],
+          [
+            337.615941539752,
+            319.942632564856
+          ]
+        ]
+      },
+      {
+        "r": 21.84541128033,
+        "center": [
+          337.615941539752,
+          306.441425895392
+        ],
+        "start": [
+          337.615941539752,
+          284.596014615062
+        ],
+        "end": [
+          359.461352820083,
+          306.441425895392
+        ],
+        "division": [
+          [
+            337.615941539752,
+            306.441425895392
+          ],
+          [
+            359.461352820083,
+            306.441425895392
+          ]
+        ]
+      },
+      {
+        "r": 13.501206669463,
+        "center": [
+          345.960146150619,
+          306.441425895392
+        ],
+        "start": [
+          359.461352820083,
+          306.441425895392
+        ],
+        "end": [
+          345.960146150619,
+          319.942632564856
+        ],
+        "division": [
+          [
+            345.960146150619,
+            319.942632564856
+          ],
+          [
+            345.960146150619,
+            306.441425895392
+          ]
+        ]
+      }
+    ],
+    "verified": {
+      "angularSpanDegrees": 90,
+      "connectivity": "C1 after arc-length parameterization",
+      "maxResidualRatioError": 1.3322676295501878e-15,
+      "master": {
+        "maxRadiusPx": 241.151404723257,
+        "minimumMarginAfterRotationPx": 14.848595276743,
+        "pivotAlpha": 0,
+        "alphaBounds128": [
+          50,
+          125,
+          412,
+          262
+        ]
+      },
+      "runtime": {
+        "maxRadiusPx": 122.641754716736,
+        "minimumMarginAfterRotationPx": 5.358245283264,
+        "pivotAlpha": 0,
+        "alphaBounds128": [
+          25,
+          63,
+          206,
+          130
+        ]
+      },
+      "actualSvgAspectRatio": 1.6180339887498936,
+      "visualInspection": {
+        "backgrounds": [
+          "#0d1828",
+          "#ffffff"
+        ],
+        "sizesPx": [
+          64,
+          96,
+          128
+        ],
+        "anglesDegrees": [
+          0,
+          31.717474411461005,
+          45,
+          90
+        ]
+      },
+      "derivedRgbaEqual": "Lanczos 3, RGB set to 0 where alpha is 0"
+    }
+  },
+  "originals": [
+    {
+      "originalId": "P01",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "base",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 154518,
+      "sha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_card.png",
+      "sourceMasterSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "originalSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        435,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115222,
+        "partial": 3135,
+        "opaque": 143787
+      },
+      "alphaBoundsNonzero": [
+        38,
+        38,
+        436,
+        436
+      ],
+      "safeInsets": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "minMargin": 38,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.5005721,
+      "rotationClearancePx": 36.7923211,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 432.1931913,
+      "bodyDiameterNormalized": 0.8441273,
+      "bodyAxesPx": [
+        432.0244819,
+        432.3619008
+      ],
+      "bodyCenterPx": [
+        255.5,
+        256
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "P02",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "awaken",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 160184,
+      "sha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "sourceMasterSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "originalSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        40,
+        435,
+        432
+      ],
+      "alphaPixels": {
+        "transparent": 115498,
+        "partial": 3122,
+        "opaque": 143524
+      },
+      "alphaBoundsNonzero": [
+        37,
+        39,
+        437,
+        434
+      ],
+      "safeInsets": [
+        37,
+        39,
+        38,
+        39
+      ],
+      "minMargin": 37,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.7521428,
+      "rotationClearancePx": 36.5407504,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.9024145,
+      "bodyDiameterNormalized": 0.8435594,
+      "bodyAxesPx": [
+        432.4383812,
+        431.3664479
+      ],
+      "bodyCenterPx": [
+        255.5,
+        256
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "P03",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "transcend",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 168388,
+      "sha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "sourceMasterSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "originalSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        40,
+        434,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 115679,
+        "partial": 3137,
+        "opaque": 143328
+      },
+      "alphaBoundsNonzero": [
+        38,
+        39,
+        436,
+        435
+      ],
+      "safeInsets": [
+        38,
+        39,
+        38,
+        38
+      ],
+      "minMargin": 38,
+      "minMargin128": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.6606961,
+      "rotationClearancePx": 36.6321972,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.8718307,
+      "bodyDiameterNormalized": 0.8434997,
+      "bodyAxesPx": [
+        432.1977437,
+        431.5459176
+      ],
+      "bodyCenterPx": [
+        256,
+        256.5
+      ],
+      "centerOffsetPx": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "originalId": "G01",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 228972,
+      "sha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_card.png",
+      "sourceMasterSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "originalSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        435,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 115881,
+        "partial": 3083,
+        "opaque": 143180
+      },
+      "alphaBoundsNonzero": [
+        38,
+        38,
+        435,
+        435
+      ],
+      "safeInsets": [
+        38,
+        38,
+        39,
+        39
+      ],
+      "minMargin": 38,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.5600604,
+      "rotationClearancePx": 36.7328328,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.4087014,
+      "bodyDiameterNormalized": 0.8425951,
+      "bodyAxesPx": [
+        431.3925489,
+        431.4248539
+      ],
+      "bodyCenterPx": [
+        255.5,
+        255.5
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        -0.5
+      ]
+    },
+    {
+      "originalId": "G02",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 254518,
+      "sha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "sourceMasterSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "originalSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        40,
+        38,
+        433,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 116018,
+        "partial": 3080,
+        "opaque": 143046
+      },
+      "alphaBoundsNonzero": [
+        39,
+        37,
+        435,
+        436
+      ],
+      "safeInsets": [
+        39,
+        37,
+        38,
+        39
+      ],
+      "minMargin": 37,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.5966605,
+      "rotationClearancePx": 36.6962327,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.7859482,
+      "bodyDiameterNormalized": 0.8433319,
+      "bodyAxesPx": [
+        431.451505,
+        432.1203914
+      ],
+      "bodyCenterPx": [
+        256.5,
+        255.5
+      ],
+      "centerOffsetPx": [
+        0.5,
+        -0.5
+      ]
+    },
+    {
+      "originalId": "G03",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 320239,
+      "sha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "sourceMasterSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "originalSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        39,
+        437,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 116545,
+        "partial": 3078,
+        "opaque": 142521
+      },
+      "alphaBoundsNonzero": [
+        38,
+        39,
+        438,
+        434
+      ],
+      "safeInsets": [
+        38,
+        39,
+        36,
+        39
+      ],
+      "minMargin": 36,
+      "minMargin128": 36,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 221.8073488,
+      "rotationClearancePx": 33.4855444,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.0510734,
+      "bodyDiameterNormalized": 0.8418966,
+      "bodyAxesPx": [
+        431.0339451,
+        431.0682017
+      ],
+      "bodyCenterPx": [
+        256.5,
+        256
+      ],
+      "centerOffsetPx": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "V01",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 191896,
+      "sha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "sourceMaster": "classes/vampire/ball_vampire_card.png",
+      "sourceMasterSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "originalSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        39,
+        434,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115684,
+        "partial": 3088,
+        "opaque": 143372
+      },
+      "alphaBoundsNonzero": [
+        38,
+        38,
+        436,
+        435
+      ],
+      "safeInsets": [
+        38,
+        38,
+        38,
+        39
+      ],
+      "minMargin": 38,
+      "minMargin128": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.6606961,
+      "rotationClearancePx": 36.6321972,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 432.1538718,
+      "bodyDiameterNormalized": 0.8440505,
+      "bodyAxesPx": [
+        432.0417454,
+        432.2659982
+      ],
+      "bodyCenterPx": [
+        256,
+        256.5
+      ],
+      "centerOffsetPx": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "originalId": "V02",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 229200,
+      "sha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "sourceMaster": "classes/vampire/ball_vampire_awaken_card.png",
+      "sourceMasterSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "originalSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        37,
+        39,
+        438,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115333,
+        "partial": 3089,
+        "opaque": 143722
+      },
+      "alphaBoundsNonzero": [
+        36,
+        39,
+        440,
+        435
+      ],
+      "safeInsets": [
+        36,
+        39,
+        36,
+        38
+      ],
+      "minMargin": 36,
+      "minMargin128": 37,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 219.5962204,
+      "rotationClearancePx": 35.6966729,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 432.189283,
+      "bodyDiameterNormalized": 0.8441197,
+      "bodyAxesPx": [
+        432.1232326,
+        432.2553335
+      ],
+      "bodyCenterPx": [
+        256,
+        256.5
+      ],
+      "centerOffsetPx": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "originalId": "V03",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 284813,
+      "sha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "sourceMaster": "classes/vampire/ball_vampire_transcend_card.png",
+      "sourceMasterSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "originalSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        436,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 115976,
+        "partial": 3063,
+        "opaque": 143105
+      },
+      "alphaBoundsNonzero": [
+        37,
+        39,
+        437,
+        433
+      ],
+      "safeInsets": [
+        37,
+        39,
+        38,
+        40
+      ],
+      "minMargin": 37,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.6652693,
+      "rotationClearancePx": 36.6276239,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.7167396,
+      "bodyDiameterNormalized": 0.8431968,
+      "bodyAxesPx": [
+        431.7155145,
+        431.7179646
+      ],
+      "bodyCenterPx": [
+        255.5,
+        256
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "G04",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "partMaster",
+      "partKey": "steelball",
+      "path": "masters/ball_golden_spin_part_steelball.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 203381,
+      "sha256": "9e6f0f6f1fecf9fbf5238cef2d3522382c82e1c8ba0d6511adbb5bb62aa56093",
+      "sourceMaster": "masters/ball_golden_spin_part_steelball.png",
+      "sourceMasterSha256": "9e6f0f6f1fecf9fbf5238cef2d3522382c82e1c8ba0d6511adbb5bb62aa56093",
+      "originalSha256": "9e6f0f6f1fecf9fbf5238cef2d3522382c82e1c8ba0d6511adbb5bb62aa56093",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        39,
+        433,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115560,
+        "partial": 3106,
+        "opaque": 143478
+      },
+      "alphaBoundsNonzero": [
+        39,
+        39,
+        434,
+        434
+      ],
+      "safeInsets": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "minMargin": 39,
+      "minMargin128": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.0607713,
+      "rotationClearancePx": 37.2321219,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.9394222,
+      "bodyDiameterNormalized": 0.8436317,
+      "bodyAxesPx": [
+        431.9301569,
+        431.9486875
+      ],
+      "bodyCenterPx": [
+        256,
+        256
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G05",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "partMaster",
+      "partKey": "steelball_transcend",
+      "path": "masters/ball_golden_spin_part_steelball_transcend.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 260370,
+      "sha256": "35e667dceb528c0e4861afdcaaaa5fd5151ff19a22aefb24150a29c62a4892fe",
+      "sourceMaster": "masters/ball_golden_spin_part_steelball_transcend.png",
+      "sourceMasterSha256": "35e667dceb528c0e4861afdcaaaa5fd5151ff19a22aefb24150a29c62a4892fe",
+      "originalSha256": "35e667dceb528c0e4861afdcaaaa5fd5151ff19a22aefb24150a29c62a4892fe",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        435,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115612,
+        "partial": 3103,
+        "opaque": 143429
+      },
+      "alphaBoundsNonzero": [
+        38,
+        39,
+        436,
+        434
+      ],
+      "safeInsets": [
+        38,
+        39,
+        38,
+        39
+      ],
+      "minMargin": 38,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.2028872,
+      "rotationClearancePx": 37.090006,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.9372994,
+      "bodyDiameterNormalized": 0.8436275,
+      "bodyAxesPx": [
+        431.6121748,
+        432.262424
+      ],
+      "bodyCenterPx": [
+        256,
+        256
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G06",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "partMaster",
+      "partKey": "golden_ratio",
+      "path": "masters/ball_golden_spin_part_golden_ratio.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 44829,
+      "sha256": "2c663f4cd762a40bc55f9f1e58640cab7d4796479d194e5cbad7ee385463fb15",
+      "sourceMaster": "masters/ball_golden_spin_part_golden_ratio.png",
+      "sourceMasterSha256": "2c663f4cd762a40bc55f9f1e58640cab7d4796479d194e5cbad7ee385463fb15",
+      "originalSha256": "2c663f4cd762a40bc55f9f1e58640cab7d4796479d194e5cbad7ee385463fb15",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        50,
+        125,
+        412,
+        262
+      ],
+      "alphaPixels": {
+        "transparent": 229253,
+        "partial": 4342,
+        "opaque": 28549
+      },
+      "alphaBoundsNonzero": [
+        50,
+        125,
+        412,
+        262
+      ],
+      "safeInsets": [
+        50,
+        125,
+        50,
+        125
+      ],
+      "minMargin": 50,
+      "minMargin128": 50,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": false,
+      "pivotAlpha": 0,
+      "maxRadiusPx": 240.4630949,
+      "rotationClearancePx": 14.8297983,
+      "pivotType": "geometric",
+      "aspectRatio": 1.6180339887498936,
+      "svgPath": "masters/golden_ratio.svg",
+      "svgSha256": "5ca4ad29efa5af26100674e077bfb148e3a45f9d4d99bc23126de4405926b093",
+      "goldenRectanglePx": {
+        "x": 60,
+        "y": 134.865338205021,
+        "width": 392,
+        "height": 242.269323589959
+      },
+      "squareCount": 7,
+      "arcCount": 7
+    },
+    {
+      "originalId": "V04",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "partMaster",
+      "partKey": "bat_open",
+      "path": "masters/ball_vampire_part_bat_open.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 47327,
+      "sha256": "81016f323a027dd537a77f6e425848287eeb643758dea48e32bed44b9655ab67",
+      "sourceMaster": "masters/ball_vampire_part_bat_open.png",
+      "sourceMasterSha256": "81016f323a027dd537a77f6e425848287eeb643758dea48e32bed44b9655ab67",
+      "originalSha256": "81016f323a027dd537a77f6e425848287eeb643758dea48e32bed44b9655ab67",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        33,
+        191,
+        440,
+        103
+      ],
+      "alphaPixels": {
+        "transparent": 236333,
+        "partial": 2532,
+        "opaque": 23279
+      },
+      "alphaBoundsNonzero": [
+        32,
+        190,
+        442,
+        104
+      ],
+      "safeInsets": [
+        32,
+        190,
+        38,
+        218
+      ],
+      "minMargin": 32,
+      "minMargin128": 33,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 223.8492797,
+      "rotationClearancePx": 31.4436136,
+      "pivotType": "torso",
+      "frameGroup": "vampire_bat",
+      "forwardAxis": "+X",
+      "bodyCenterPx": [
+        256,
+        256
+      ],
+      "bodyLengthPx": 76,
+      "bodyWidthPx": 84.6101695,
+      "bodyLengthNormalized": 0.1484375,
+      "bodyWidthNormalized": 0.1652542,
+      "bodyBaselinePx": [
+        [
+          256,
+          218
+        ],
+        [
+          256,
+          294
+        ]
+      ],
+      "forwardBaselinePx": [
+        [
+          256,
+          256
+        ],
+        [
+          298.3050847,
+          256
+        ]
+      ],
+      "bodyReference": "Vertical alpha-128 chord through x=256 excluding ears. Width by outer ink contour at mid-body (390 source pixels at 512/2360), excluding wings. Same source registration for both poses.",
+      "wingspanPx": 440,
+      "wingspanNormalized": 0.859375
+    },
+    {
+      "originalId": "V05",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "partMaster",
+      "partKey": "bat_closed",
+      "path": "masters/ball_vampire_part_bat_closed.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 41265,
+      "sha256": "1a508524a1c45fbcbd10e95b7906874d554b5748c8fe9da55fe1f2295248d027",
+      "sourceMaster": "masters/ball_vampire_part_bat_closed.png",
+      "sourceMasterSha256": "1a508524a1c45fbcbd10e95b7906874d554b5748c8fe9da55fe1f2295248d027",
+      "originalSha256": "1a508524a1c45fbcbd10e95b7906874d554b5748c8fe9da55fe1f2295248d027",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        110,
+        164,
+        287,
+        130
+      ],
+      "alphaPixels": {
+        "transparent": 243142,
+        "partial": 1914,
+        "opaque": 17088
+      },
+      "alphaBoundsNonzero": [
+        109,
+        164,
+        289,
+        131
+      ],
+      "safeInsets": [
+        109,
+        164,
+        114,
+        217
+      ],
+      "minMargin": 109,
+      "minMargin128": 110,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotOpaqueRequired": true,
+      "pivotAlpha": 255,
+      "maxRadiusPx": 150.2814027,
+      "rotationClearancePx": 105.0114905,
+      "pivotType": "torso",
+      "frameGroup": "vampire_bat",
+      "forwardAxis": "+X",
+      "bodyCenterPx": [
+        256,
+        256
+      ],
+      "bodyLengthPx": 76,
+      "bodyWidthPx": 84.6101695,
+      "bodyLengthNormalized": 0.1484375,
+      "bodyWidthNormalized": 0.1652542,
+      "bodyBaselinePx": [
+        [
+          256,
+          218
+        ],
+        [
+          256,
+          294
+        ]
+      ],
+      "forwardBaselinePx": [
+        [
+          256,
+          256
+        ],
+        [
+          298.3050847,
+          256
+        ]
+      ],
+      "bodyReference": "Vertical alpha-128 chord through x=256 excluding ears. Width by outer ink contour at mid-body (390 source pixels at 512/2360), excluding wings. Same source registration for both poses.",
+      "wingspanPx": 287,
+      "wingspanNormalized": 0.5605469
+    }
+  ],
+  "assets": [
+    {
+      "originalId": "P01",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "base",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/pure_basic/ball_pure_basic_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 46710,
+      "sha256": "f94b79edf77fe2f50837dbe1da79d3c1c79d61fda9e2bbf3c44c6ad72d8d1234",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_card.png",
+      "sourceMasterSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "originalSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        218,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28622,
+        "partial": 1437,
+        "opaque": 35477
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        218,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 19,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.4646062,
+      "rotationClearancePx": 17.8282871,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 216.0585472,
+      "bodyDiameterNormalized": 0.8439787,
+      "bodyAxesPx": [
+        216.0935383,
+        216.0235561
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "P01",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "base",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 154518,
+      "sha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_card.png",
+      "sourceMasterSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "originalSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        435,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115222,
+        "partial": 3135,
+        "opaque": 143787
+      },
+      "alphaBoundsNonzero": [
+        38,
+        38,
+        436,
+        436
+      ],
+      "safeInsets": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "minMargin": 38,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.5005721,
+      "rotationClearancePx": 36.7923211,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 432.1931913,
+      "bodyDiameterNormalized": 0.8441273,
+      "bodyAxesPx": [
+        432.0244819,
+        432.3619008
+      ],
+      "bodyCenterPx": [
+        255.5,
+        256
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "P01",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "base",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/pure_basic/ball_pure_basic_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 15694,
+      "sha256": "8d87c3bfb99b803f6b9ff18ef9343fbd8c61c5134a3f6ca316234e36a61fb335",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_card.png",
+      "sourceMasterSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "originalSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7057,
+        "partial": 724,
+        "opaque": 8603
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.0136347,
+      "rotationClearancePx": 8.2792585,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.9764747,
+      "bodyDiameterNormalized": 0.8435662,
+      "bodyAxesPx": [
+        107.9660916,
+        107.9868578
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "P02",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "awaken",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 49930,
+      "sha256": "42355e126c0ee7ca47eeef7fabbc4307a2abbcdad09052a8bd807d0531924d6d",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "sourceMasterSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "originalSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        218,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28681,
+        "partial": 1469,
+        "opaque": 35386
+      },
+      "alphaBoundsNonzero": [
+        18,
+        19,
+        219,
+        218
+      ],
+      "safeInsets": [
+        18,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 18,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.6380408,
+      "rotationClearancePx": 17.6548524,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.8650501,
+      "bodyDiameterNormalized": 0.8432229,
+      "bodyAxesPx": [
+        216.286098,
+        215.4440022
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "P02",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "awaken",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 160184,
+      "sha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "sourceMasterSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "originalSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        40,
+        435,
+        432
+      ],
+      "alphaPixels": {
+        "transparent": 115498,
+        "partial": 3122,
+        "opaque": 143524
+      },
+      "alphaBoundsNonzero": [
+        37,
+        39,
+        437,
+        434
+      ],
+      "safeInsets": [
+        37,
+        39,
+        38,
+        39
+      ],
+      "minMargin": 37,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.7521428,
+      "rotationClearancePx": 36.5407504,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.9024145,
+      "bodyDiameterNormalized": 0.8435594,
+      "bodyAxesPx": [
+        432.4383812,
+        431.3664479
+      ],
+      "bodyCenterPx": [
+        255.5,
+        256
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "P02",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "awaken",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 16791,
+      "sha256": "3f04a02319e144d8fafb5f3ed69d914d0f6cf24f99f5b427ae12523d18845736",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "sourceMasterSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "originalSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        9,
+        10,
+        109,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7069,
+        "partial": 733,
+        "opaque": 8582
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 9,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.0136347,
+      "rotationClearancePx": 8.2792585,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.8955769,
+      "bodyDiameterNormalized": 0.8429342,
+      "bodyAxesPx": [
+        108.0291707,
+        107.7619832
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "P03",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "transcend",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 51056,
+      "sha256": "5a2cd5f18144f6948603d8ba60d637491d6697a1836c19a28eacc79a42bb5464",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "sourceMasterSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "originalSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        217,
+        217
+      ],
+      "alphaPixels": {
+        "transparent": 28732,
+        "partial": 1452,
+        "opaque": 35352
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        218,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 19,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.5467937,
+      "rotationClearancePx": 17.7460996,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.8414645,
+      "bodyDiameterNormalized": 0.8431307,
+      "bodyAxesPx": [
+        216.1508817,
+        215.5320473
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "P03",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "transcend",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 168388,
+      "sha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "sourceMasterSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "originalSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        40,
+        434,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 115679,
+        "partial": 3137,
+        "opaque": 143328
+      },
+      "alphaBoundsNonzero": [
+        38,
+        39,
+        436,
+        435
+      ],
+      "safeInsets": [
+        38,
+        39,
+        38,
+        38
+      ],
+      "minMargin": 38,
+      "minMargin128": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.6606961,
+      "rotationClearancePx": 36.6321972,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.8718307,
+      "bodyDiameterNormalized": 0.8434997,
+      "bodyAxesPx": [
+        432.1977437,
+        431.5459176
+      ],
+      "bodyCenterPx": [
+        256,
+        256.5
+      ],
+      "centerOffsetPx": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "originalId": "P03",
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "displayName": "기본볼",
+      "rarity": "normal",
+      "stage": "transcend",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/pure_basic/ball_pure_basic_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 16823,
+      "sha256": "52917a16b306539df1169e41ba508bc7ff4f11a4ea48e39607cbb494dc8533cb",
+      "sourceMaster": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "sourceMasterSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "originalSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7076,
+        "partial": 740,
+        "opaque": 8568
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.0681396,
+      "rotationClearancePx": 8.2247536,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.9240335,
+      "bodyDiameterNormalized": 0.8431565,
+      "bodyAxesPx": [
+        107.9748849,
+        107.8731821
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G01",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/golden_spin/ball_golden_spin_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 71868,
+      "sha256": "80ac8ece6973d9771f7fa777aa7029ef8c2833b049ea4efec44881e465634c72",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_card.png",
+      "sourceMasterSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "originalSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        217,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28775,
+        "partial": 1453,
+        "opaque": 35308
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        218,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 19,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.4646062,
+      "rotationClearancePx": 17.8282871,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.7381244,
+      "bodyDiameterNormalized": 0.842727,
+      "bodyAxesPx": [
+        215.8215803,
+        215.6546686
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G01",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 228972,
+      "sha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_card.png",
+      "sourceMasterSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "originalSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        435,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 115881,
+        "partial": 3083,
+        "opaque": 143180
+      },
+      "alphaBoundsNonzero": [
+        38,
+        38,
+        435,
+        435
+      ],
+      "safeInsets": [
+        38,
+        38,
+        39,
+        39
+      ],
+      "minMargin": 38,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.5600604,
+      "rotationClearancePx": 36.7328328,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.4087014,
+      "bodyDiameterNormalized": 0.8425951,
+      "bodyAxesPx": [
+        431.3925489,
+        431.4248539
+      ],
+      "bodyCenterPx": [
+        255.5,
+        255.5
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        -0.5
+      ]
+    },
+    {
+      "originalId": "G01",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/golden_spin/ball_golden_spin_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 23054,
+      "sha256": "37a3796fd84945c91b12f1854901c03d4af11e401606e11b9022d1111bc3cb41",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_card.png",
+      "sourceMasterSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "originalSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7091,
+        "partial": 744,
+        "opaque": 8549
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.0136347,
+      "rotationClearancePx": 8.2792585,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.8378412,
+      "bodyDiameterNormalized": 0.8424831,
+      "bodyAxesPx": [
+        107.8378412,
+        107.8378412
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G02",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 79477,
+      "sha256": "215ec1d365ee38110a5f5f08ef00d96c041ef9e3650080cd58df5e22add54c0e",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "sourceMasterSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "originalSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        20,
+        19,
+        216,
+        217
+      ],
+      "alphaPixels": {
+        "transparent": 28827,
+        "partial": 1456,
+        "opaque": 35253
+      },
+      "alphaBoundsNonzero": [
+        19,
+        18,
+        218,
+        219
+      ],
+      "safeInsets": [
+        19,
+        18,
+        19,
+        19
+      ],
+      "minMargin": 18,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.5559218,
+      "rotationClearancePx": 17.7369714,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.7873775,
+      "bodyDiameterNormalized": 0.8429194,
+      "bodyAxesPx": [
+        215.5419811,
+        216.0327738
+      ],
+      "bodyCenterPx": [
+        128.5,
+        128
+      ],
+      "centerOffsetPx": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "G02",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 254518,
+      "sha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "sourceMasterSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "originalSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        40,
+        38,
+        433,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 116018,
+        "partial": 3080,
+        "opaque": 143046
+      },
+      "alphaBoundsNonzero": [
+        39,
+        37,
+        435,
+        436
+      ],
+      "safeInsets": [
+        39,
+        37,
+        38,
+        39
+      ],
+      "minMargin": 37,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.5966605,
+      "rotationClearancePx": 36.6962327,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.7859482,
+      "bodyDiameterNormalized": 0.8433319,
+      "bodyAxesPx": [
+        431.451505,
+        432.1203914
+      ],
+      "bodyCenterPx": [
+        256.5,
+        255.5
+      ],
+      "centerOffsetPx": [
+        0.5,
+        -0.5
+      ]
+    },
+    {
+      "originalId": "G02",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 24723,
+      "sha256": "c0471147b091fc83051bb1e994024c5d69f82283eb23bc2f4e40fc6a65164a4a",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "sourceMasterSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "originalSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7106,
+        "partial": 735,
+        "opaque": 8543
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 54.886246,
+      "rotationClearancePx": 8.4066472,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.8713401,
+      "bodyDiameterNormalized": 0.8427448,
+      "bodyAxesPx": [
+        107.7853446,
+        107.9573355
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G03",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 96500,
+      "sha256": "34eb0ce1800a70dc2d399507e73493b7be27ac09f24974f73682708a26e29a26",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "sourceMasterSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "originalSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        20,
+        20,
+        218,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28949,
+        "partial": 1459,
+        "opaque": 35128
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        219,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        18,
+        19
+      ],
+      "minMargin": 18,
+      "minMargin128": 18,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 111.0517897,
+      "rotationClearancePx": 16.2411035,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.6041132,
+      "bodyDiameterNormalized": 0.8422036,
+      "bodyAxesPx": [
+        215.6754382,
+        215.5327883
+      ],
+      "bodyCenterPx": [
+        128.5,
+        128
+      ],
+      "centerOffsetPx": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "G03",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 320239,
+      "sha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "sourceMasterSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "originalSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        39,
+        437,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 116545,
+        "partial": 3078,
+        "opaque": 142521
+      },
+      "alphaBoundsNonzero": [
+        38,
+        39,
+        438,
+        434
+      ],
+      "safeInsets": [
+        38,
+        39,
+        36,
+        39
+      ],
+      "minMargin": 36,
+      "minMargin128": 36,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 221.8073488,
+      "rotationClearancePx": 33.4855444,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.0510734,
+      "bodyDiameterNormalized": 0.8418966,
+      "bodyAxesPx": [
+        431.0339451,
+        431.0682017
+      ],
+      "bodyCenterPx": [
+        256.5,
+        256
+      ],
+      "centerOffsetPx": [
+        0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "G03",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/golden_spin/ball_golden_spin_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 28546,
+      "sha256": "ba361dbac5050a101eff5785978c4642d97fba3808a2782a167fe20e2acde4b5",
+      "sourceMaster": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "sourceMasterSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "originalSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        109,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7135,
+        "partial": 737,
+        "opaque": 8512
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        111,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        8,
+        9
+      ],
+      "minMargin": 8,
+      "minMargin128": 9,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.7000898,
+      "rotationClearancePx": 7.5928035,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.8256884,
+      "bodyDiameterNormalized": 0.8423882,
+      "bodyAxesPx": [
+        107.8271914,
+        107.8241855
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "V01",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/vampire/ball_vampire_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 61668,
+      "sha256": "e4f5018b938ce89a2ce3b3c3ee26230cdeb2bfab6adae864df49ee40d0c2c2a5",
+      "sourceMaster": "classes/vampire/ball_vampire_card.png",
+      "sourceMasterSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "originalSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        20,
+        19,
+        216,
+        217
+      ],
+      "alphaPixels": {
+        "transparent": 28716,
+        "partial": 1459,
+        "opaque": 35361
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        218,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 19,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.5467937,
+      "rotationClearancePx": 17.7460996,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 216.0472176,
+      "bodyDiameterNormalized": 0.8439344,
+      "bodyAxesPx": [
+        216.1031472,
+        215.9912881
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "V01",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 191896,
+      "sha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "sourceMaster": "classes/vampire/ball_vampire_card.png",
+      "sourceMasterSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "originalSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        39,
+        39,
+        434,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115684,
+        "partial": 3088,
+        "opaque": 143372
+      },
+      "alphaBoundsNonzero": [
+        38,
+        38,
+        436,
+        435
+      ],
+      "safeInsets": [
+        38,
+        38,
+        38,
+        39
+      ],
+      "minMargin": 38,
+      "minMargin128": 39,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.6606961,
+      "rotationClearancePx": 36.6321972,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 432.1538718,
+      "bodyDiameterNormalized": 0.8440505,
+      "bodyAxesPx": [
+        432.0417454,
+        432.2659982
+      ],
+      "bodyCenterPx": [
+        256,
+        256.5
+      ],
+      "centerOffsetPx": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "originalId": "V01",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "base",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/vampire/ball_vampire_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 20894,
+      "sha256": "43c3a0b7bbd896cb4f1726ec446108b45bdd8532c38d410533f793015d8aa194",
+      "sourceMaster": "classes/vampire/ball_vampire_card.png",
+      "sourceMasterSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "originalSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7083,
+        "partial": 739,
+        "opaque": 8562
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.0681396,
+      "rotationClearancePx": 8.2247536,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 108.0128654,
+      "bodyDiameterNormalized": 0.8438505,
+      "bodyAxesPx": [
+        108.0417031,
+        107.9840277
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "V02",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/vampire/ball_vampire_awaken_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 73213,
+      "sha256": "cfa9a93192fed71275390ee58a2429f297d18e52da8576c8ee02df29c1c0f257",
+      "sourceMaster": "classes/vampire/ball_vampire_awaken_card.png",
+      "sourceMasterSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "originalSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        218,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28640,
+        "partial": 1443,
+        "opaque": 35453
+      },
+      "alphaBoundsNonzero": [
+        18,
+        19,
+        220,
+        218
+      ],
+      "safeInsets": [
+        18,
+        19,
+        18,
+        19
+      ],
+      "minMargin": 18,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.9113279,
+      "rotationClearancePx": 17.3815653,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 216.0826138,
+      "bodyDiameterNormalized": 0.8440727,
+      "bodyAxesPx": [
+        216.1629164,
+        216.0023112
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "V02",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 229200,
+      "sha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "sourceMaster": "classes/vampire/ball_vampire_awaken_card.png",
+      "sourceMasterSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "originalSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        37,
+        39,
+        438,
+        434
+      ],
+      "alphaPixels": {
+        "transparent": 115333,
+        "partial": 3089,
+        "opaque": 143722
+      },
+      "alphaBoundsNonzero": [
+        36,
+        39,
+        440,
+        435
+      ],
+      "safeInsets": [
+        36,
+        39,
+        36,
+        38
+      ],
+      "minMargin": 36,
+      "minMargin128": 37,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 219.5962204,
+      "rotationClearancePx": 35.6966729,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 432.189283,
+      "bodyDiameterNormalized": 0.8441197,
+      "bodyAxesPx": [
+        432.1232326,
+        432.2553335
+      ],
+      "bodyCenterPx": [
+        256,
+        256.5
+      ],
+      "centerOffsetPx": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "originalId": "V02",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "awaken",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/vampire/ball_vampire_awaken_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 23699,
+      "sha256": "3923c08350651701955c64e5e503b7189a3acad0a3cffe7c92cb9f56fdaf0d2a",
+      "sourceMaster": "classes/vampire/ball_vampire_awaken_card.png",
+      "sourceMasterSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "originalSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        9,
+        10,
+        110,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7066,
+        "partial": 731,
+        "opaque": 8587
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 9,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.1588615,
+      "rotationClearancePx": 8.1340317,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.9901989,
+      "bodyDiameterNormalized": 0.8436734,
+      "bodyAxesPx": [
+        108.017313,
+        107.9630848
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "V03",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "core",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "classes/vampire/ball_vampire_transcend_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 87962,
+      "sha256": "cffb919a60b399f3ee0fbc323e7f366487830a5d055d74c63cc0253d6e8399d5",
+      "sourceMaster": "classes/vampire/ball_vampire_transcend_card.png",
+      "sourceMasterSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "originalSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        218,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28812,
+        "partial": 1445,
+        "opaque": 35279
+      },
+      "alphaBoundsNonzero": [
+        18,
+        19,
+        219,
+        217
+      ],
+      "safeInsets": [
+        18,
+        19,
+        19,
+        20
+      ],
+      "minMargin": 18,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.6015511,
+      "rotationClearancePx": 17.6913421,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.9340566,
+      "bodyDiameterNormalized": 0.8434924,
+      "bodyAxesPx": [
+        216.0251366,
+        215.8429765
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "V03",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "card",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "deriveFrom": null,
+      "pivotOpaqueRequired": true,
+      "bytes": 284813,
+      "sha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "sourceMaster": "classes/vampire/ball_vampire_transcend_card.png",
+      "sourceMasterSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "originalSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        38,
+        39,
+        436,
+        433
+      ],
+      "alphaPixels": {
+        "transparent": 115976,
+        "partial": 3063,
+        "opaque": 143105
+      },
+      "alphaBoundsNonzero": [
+        37,
+        39,
+        437,
+        433
+      ],
+      "safeInsets": [
+        37,
+        39,
+        38,
+        40
+      ],
+      "minMargin": 37,
+      "minMargin128": 38,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        256,
+        256
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 218.6652693,
+      "rotationClearancePx": 36.6276239,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 431.7167396,
+      "bodyDiameterNormalized": 0.8431968,
+      "bodyAxesPx": [
+        431.7155145,
+        431.7179646
+      ],
+      "bodyCenterPx": [
+        255.5,
+        256
+      ],
+      "centerOffsetPx": [
+        -0.5,
+        0
+      ]
+    },
+    {
+      "originalId": "V03",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "transcend",
+      "kind": "icon",
+      "partKey": null,
+      "path": "classes/vampire/ball_vampire_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "deriveFrom": "classes/vampire/ball_vampire_transcend_card.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 26933,
+      "sha256": "e3302ad3f971c752316dc0c9a31787f60221446c57ac9a977c281287f1609cd0",
+      "sourceMaster": "classes/vampire/ball_vampire_transcend_card.png",
+      "sourceMasterSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "originalSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        10,
+        10,
+        108,
+        108
+      ],
+      "alphaPixels": {
+        "transparent": 7099,
+        "partial": 734,
+        "opaque": 8551
+      },
+      "alphaBoundsNonzero": [
+        9,
+        9,
+        110,
+        110
+      ],
+      "safeInsets": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "minMargin": 9,
+      "minMargin128": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        64,
+        64
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 55.0136347,
+      "rotationClearancePx": 8.2792585,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 107.900245,
+      "bodyDiameterNormalized": 0.8429707,
+      "bodyAxesPx": [
+        107.9383143,
+        107.8621756
+      ],
+      "bodyCenterPx": [
+        64,
+        64
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G04",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "part",
+      "partKey": "steelball",
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_steelball.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "masters/ball_golden_spin_part_steelball.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 62418,
+      "sha256": "4d4ea3f20abc8efc5f1ed8ed4f0309651199e043a71eddf0ac3f30ac398d952b",
+      "sourceMaster": "masters/ball_golden_spin_part_steelball.png",
+      "sourceMasterSha256": "9e6f0f6f1fecf9fbf5238cef2d3522382c82e1c8ba0d6511adbb5bb62aa56093",
+      "originalSha256": "9e6f0f6f1fecf9fbf5238cef2d3522382c82e1c8ba0d6511adbb5bb62aa56093",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        20,
+        20,
+        216,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28690,
+        "partial": 1457,
+        "opaque": 35389
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        218,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 19,
+      "minMargin128": 20,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.281746,
+      "rotationClearancePx": 18.0111473,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 215.9925847,
+      "bodyDiameterNormalized": 0.843721,
+      "bodyAxesPx": [
+        216.0023152,
+        215.9828542
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G05",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "part",
+      "partKey": "steelball_transcend",
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_steelball_transcend.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "masters/ball_golden_spin_part_steelball_transcend.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 77567,
+      "sha256": "75113b53abe63eba26ebab900790bd2bb8e496f4e68306787326ddb1ac1cedc2",
+      "sourceMaster": "masters/ball_golden_spin_part_steelball_transcend.png",
+      "sourceMasterSha256": "35e667dceb528c0e4861afdcaaaa5fd5151ff19a22aefb24150a29c62a4892fe",
+      "originalSha256": "35e667dceb528c0e4861afdcaaaa5fd5151ff19a22aefb24150a29c62a4892fe",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        19,
+        20,
+        217,
+        216
+      ],
+      "alphaPixels": {
+        "transparent": 28713,
+        "partial": 1453,
+        "opaque": 35370
+      },
+      "alphaBoundsNonzero": [
+        19,
+        19,
+        218,
+        218
+      ],
+      "safeInsets": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "minMargin": 19,
+      "minMargin128": 19,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 109.281746,
+      "rotationClearancePx": 18.0111473,
+      "pivotType": "sphere",
+      "bodyDiameterPx": 216.0162165,
+      "bodyDiameterNormalized": 0.8438133,
+      "bodyAxesPx": [
+        216.0116771,
+        216.0207558
+      ],
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "centerOffsetPx": [
+        0,
+        0
+      ]
+    },
+    {
+      "originalId": "G06",
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "displayName": "황금회전볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "part",
+      "partKey": "golden_ratio",
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_golden_ratio.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "masters/ball_golden_spin_part_golden_ratio.png",
+      "pivotOpaqueRequired": false,
+      "bytes": 23992,
+      "sha256": "60ebf7e869e29e81278a6c65404fcdbac42c95c9d4cdb4c29600112342a146af",
+      "sourceMaster": "masters/ball_golden_spin_part_golden_ratio.png",
+      "sourceMasterSha256": "2c663f4cd762a40bc55f9f1e58640cab7d4796479d194e5cbad7ee385463fb15",
+      "originalSha256": "2c663f4cd762a40bc55f9f1e58640cab7d4796479d194e5cbad7ee385463fb15",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        25,
+        63,
+        206,
+        130
+      ],
+      "alphaPixels": {
+        "transparent": 54921,
+        "partial": 6004,
+        "opaque": 4611
+      },
+      "alphaBoundsNonzero": [
+        22,
+        60,
+        212,
+        136
+      ],
+      "safeInsets": [
+        22,
+        60,
+        22,
+        60
+      ],
+      "minMargin": 22,
+      "minMargin128": 25,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 0,
+      "maxRadiusPx": 121.9528597,
+      "rotationClearancePx": 5.3400335,
+      "pivotType": "geometric",
+      "aspectRatio": 1.6180339887498936,
+      "svgPath": "masters/golden_ratio.svg",
+      "svgSha256": "5ca4ad29efa5af26100674e077bfb148e3a45f9d4d99bc23126de4405926b093",
+      "goldenRectanglePx": {
+        "x": 30,
+        "y": 67.4326691025105,
+        "width": 196,
+        "height": 121.1346617949795
+      },
+      "squareCount": 7,
+      "arcCount": 7
+    },
+    {
+      "originalId": "V04",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "part",
+      "partKey": "bat_open",
+      "path": "classes/vampire/parts/ball_vampire_part_bat_open.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "masters/ball_vampire_part_bat_open.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 16259,
+      "sha256": "d78aa3dcca4a13db5941cf680c124f21b488ba69ee0b114b5cf634eae682b327",
+      "sourceMaster": "masters/ball_vampire_part_bat_open.png",
+      "sourceMasterSha256": "81016f323a027dd537a77f6e425848287eeb643758dea48e32bed44b9655ab67",
+      "originalSha256": "81016f323a027dd537a77f6e425848287eeb643758dea48e32bed44b9655ab67",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        17,
+        95,
+        219,
+        52
+      ],
+      "alphaPixels": {
+        "transparent": 58927,
+        "partial": 1219,
+        "opaque": 5390
+      },
+      "alphaBoundsNonzero": [
+        16,
+        95,
+        221,
+        52
+      ],
+      "safeInsets": [
+        16,
+        95,
+        19,
+        109
+      ],
+      "minMargin": 16,
+      "minMargin128": 17,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 111.7519575,
+      "rotationClearancePx": 15.5409357,
+      "pivotType": "torso",
+      "frameGroup": "vampire_bat",
+      "forwardAxis": "+X",
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "bodyLengthPx": 38,
+      "bodyWidthPx": 42.3050847,
+      "bodyLengthNormalized": 0.1484375,
+      "bodyWidthNormalized": 0.1652542,
+      "bodyBaselinePx": [
+        [
+          128,
+          109
+        ],
+        [
+          128,
+          147
+        ]
+      ],
+      "forwardBaselinePx": [
+        [
+          128,
+          128
+        ],
+        [
+          149.1525424,
+          128
+        ]
+      ],
+      "bodyReference": "Vertical alpha-128 chord through x=256 excluding ears. Width by outer ink contour at mid-body (390 source pixels at 512/2360), excluding wings. Same source registration for both poses.",
+      "wingspanPx": 219,
+      "wingspanNormalized": 0.8554688
+    },
+    {
+      "originalId": "V05",
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "displayName": "흡혈볼",
+      "rarity": "hidden",
+      "stage": "shared",
+      "kind": "part",
+      "partKey": "bat_closed",
+      "path": "classes/vampire/parts/ball_vampire_part_bat_closed.png",
+      "width": 256,
+      "height": 256,
+      "deriveFrom": "masters/ball_vampire_part_bat_closed.png",
+      "pivotOpaqueRequired": true,
+      "bytes": 13277,
+      "sha256": "63eb5d02e6469ac0f518652c60bcf28f67978a341ba415f68599656e6b56d4ea",
+      "sourceMaster": "masters/ball_vampire_part_bat_closed.png",
+      "sourceMasterSha256": "1a508524a1c45fbcbd10e95b7906874d554b5748c8fe9da55fe1f2295248d027",
+      "originalSha256": "1a508524a1c45fbcbd10e95b7906874d554b5748c8fe9da55fe1f2295248d027",
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "colorSpace": "sRGB",
+      "alphaMode": "straight",
+      "alphaBounds": [
+        55,
+        82,
+        144,
+        65
+      ],
+      "alphaPixels": {
+        "transparent": 60669,
+        "partial": 888,
+        "opaque": 3979
+      },
+      "alphaBoundsNonzero": [
+        54,
+        82,
+        145,
+        66
+      ],
+      "safeInsets": [
+        54,
+        82,
+        57,
+        108
+      ],
+      "minMargin": 54,
+      "minMargin128": 55,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotPixels": [
+        128,
+        128
+      ],
+      "pivotAlpha": 255,
+      "maxRadiusPx": 75.3425511,
+      "rotationClearancePx": 51.9503422,
+      "pivotType": "torso",
+      "frameGroup": "vampire_bat",
+      "forwardAxis": "+X",
+      "bodyCenterPx": [
+        128,
+        128
+      ],
+      "bodyLengthPx": 38,
+      "bodyWidthPx": 42.3050847,
+      "bodyLengthNormalized": 0.1484375,
+      "bodyWidthNormalized": 0.1652542,
+      "bodyBaselinePx": [
+        [
+          128,
+          109
+        ],
+        [
+          128,
+          147
+        ]
+      ],
+      "forwardBaselinePx": [
+        [
+          128,
+          128
+        ],
+        [
+          149.1525424,
+          128
+        ]
+      ],
+      "bodyReference": "Vertical alpha-128 chord through x=256 excluding ears. Width by outer ink contour at mid-body (390 source pixels at 512/2360), excluding wings. Same source registration for both poses.",
+      "wingspanPx": 144,
+      "wingspanNormalized": 0.5625
+    }
+  ]
+}

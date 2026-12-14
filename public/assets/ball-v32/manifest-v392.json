@@ -1,0 +1,552 @@
+{
+  "sourceManifestSha256": "433dcd39f9bd0488a450425f6321892fe2618d6debabe21b0ba41c753cbf9f21",
+  "roster": [
+    {
+      "classId": "sig_pure_basic",
+      "visualId": "pure_basic",
+      "name": "기본볼",
+      "accent": "#66bcff",
+      "images": {
+        "core": "classes/pure_basic/ball_pure_basic_core.png",
+        "card": "classes/pure_basic/ball_pure_basic_card.png",
+        "icon": "classes/pure_basic/ball_pure_basic_icon.png",
+        "awaken_core": "classes/pure_basic/ball_pure_basic_awaken_core.png",
+        "awaken_card": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+        "awaken_icon": "classes/pure_basic/ball_pure_basic_awaken_icon.png",
+        "transcend_core": "classes/pure_basic/ball_pure_basic_transcend_core.png",
+        "transcend_card": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+        "transcend_icon": "classes/pure_basic/ball_pure_basic_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {},
+      "anchors": {},
+      "diameters": {
+        "base": 0.8441273,
+        "awaken": 0.8435594,
+        "transcend": 0.8434997
+      }
+    },
+    {
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "name": "황금회전볼",
+      "accent": "#ffca45",
+      "images": {
+        "core": "classes/golden_spin/ball_golden_spin_core.png",
+        "card": "classes/golden_spin/ball_golden_spin_card.png",
+        "icon": "classes/golden_spin/ball_golden_spin_icon.png",
+        "awaken_core": "classes/golden_spin/ball_golden_spin_awaken_core.png",
+        "awaken_card": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+        "awaken_icon": "classes/golden_spin/ball_golden_spin_awaken_icon.png",
+        "transcend_core": "classes/golden_spin/ball_golden_spin_transcend_core.png",
+        "transcend_card": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+        "transcend_icon": "classes/golden_spin/ball_golden_spin_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "steelball": "classes/golden_spin/parts/ball_golden_spin_part_steelball.png",
+        "steelball_transcend": "classes/golden_spin/parts/ball_golden_spin_part_steelball_transcend.png",
+        "golden_ratio": "classes/golden_spin/parts/ball_golden_spin_part_golden_ratio.png"
+      },
+      "anchors": {
+        "steelball": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "pivotOpaqueRequired": true,
+          "bodyDiameterNormalized": 0.843721,
+          "scale": 1.1852259218390913
+        },
+        "steelball_transcend": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "pivotOpaqueRequired": true,
+          "bodyDiameterNormalized": 0.8438133,
+          "scale": 1.1850962766289652
+        },
+        "golden_ratio": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "pivotOpaqueRequired": false,
+          "bodyDiameterNormalized": null,
+          "scale": 1
+        }
+      },
+      "diameters": {
+        "base": 0.8425951,
+        "awaken": 0.8433319,
+        "transcend": 0.8418966
+      }
+    },
+    {
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "name": "흡혈볼",
+      "accent": "#ff5068",
+      "images": {
+        "core": "classes/vampire/ball_vampire_core.png",
+        "card": "classes/vampire/ball_vampire_card.png",
+        "icon": "classes/vampire/ball_vampire_icon.png",
+        "awaken_core": "classes/vampire/ball_vampire_awaken_core.png",
+        "awaken_card": "classes/vampire/ball_vampire_awaken_card.png",
+        "awaken_icon": "classes/vampire/ball_vampire_awaken_icon.png",
+        "transcend_core": "classes/vampire/ball_vampire_transcend_core.png",
+        "transcend_card": "classes/vampire/ball_vampire_transcend_card.png",
+        "transcend_icon": "classes/vampire/ball_vampire_transcend_icon.png"
+      },
+      "effects": {},
+      "parts": {
+        "bat_open": "classes/vampire/parts/ball_vampire_part_bat_open.png",
+        "bat_closed": "classes/vampire/parts/ball_vampire_part_bat_closed.png"
+      },
+      "anchors": {
+        "bat_open": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "pivotOpaqueRequired": true,
+          "bodyDiameterNormalized": null,
+          "scale": 1
+        },
+        "bat_closed": {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "pivotOpaqueRequired": true,
+          "bodyDiameterNormalized": null,
+          "scale": 1
+        }
+      },
+      "diameters": {
+        "base": 0.8440505,
+        "awaken": 0.8441197,
+        "transcend": 0.8431968
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "classes/pure_basic/ball_pure_basic_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 46710,
+      "sha256": "f94b79edf77fe2f50837dbe1da79d3c1c79d61fda9e2bbf3c44c6ad72d8d1234",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "f94b79edf77fe2f50837dbe1da79d3c1c79d61fda9e2bbf3c44c6ad72d8d1234"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 154518,
+      "sha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "10756537deccd9c4ea46657e56b0a549e2fb8ddcd951201e472246d9f05e6a5e"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 15694,
+      "sha256": "8d87c3bfb99b803f6b9ff18ef9343fbd8c61c5134a3f6ca316234e36a61fb335",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "8d87c3bfb99b803f6b9ff18ef9343fbd8c61c5134a3f6ca316234e36a61fb335"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 49930,
+      "sha256": "42355e126c0ee7ca47eeef7fabbc4307a2abbcdad09052a8bd807d0531924d6d",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "42355e126c0ee7ca47eeef7fabbc4307a2abbcdad09052a8bd807d0531924d6d"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 160184,
+      "sha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "e50c8973925feb635dab8fabbe372caceba496a701daf86d2ccaa3b800a49d4c"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 16791,
+      "sha256": "3f04a02319e144d8fafb5f3ed69d914d0f6cf24f99f5b427ae12523d18845736",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "3f04a02319e144d8fafb5f3ed69d914d0f6cf24f99f5b427ae12523d18845736"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 51056,
+      "sha256": "5a2cd5f18144f6948603d8ba60d637491d6697a1836c19a28eacc79a42bb5464",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "5a2cd5f18144f6948603d8ba60d637491d6697a1836c19a28eacc79a42bb5464"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 168388,
+      "sha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "c110d2c07827727e0764f63bccc89281d7a51cf7b94b51165d05f64130ca6343"
+    },
+    {
+      "path": "classes/pure_basic/ball_pure_basic_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 16823,
+      "sha256": "52917a16b306539df1169e41ba508bc7ff4f11a4ea48e39607cbb494dc8533cb",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "52917a16b306539df1169e41ba508bc7ff4f11a4ea48e39607cbb494dc8533cb"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 71868,
+      "sha256": "80ac8ece6973d9771f7fa777aa7029ef8c2833b049ea4efec44881e465634c72",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "80ac8ece6973d9771f7fa777aa7029ef8c2833b049ea4efec44881e465634c72"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 228972,
+      "sha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "3ddf7264e53df5efb61f58443be423926f82c4a7e31884001faa7b2942db95e9"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 23054,
+      "sha256": "37a3796fd84945c91b12f1854901c03d4af11e401606e11b9022d1111bc3cb41",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "37a3796fd84945c91b12f1854901c03d4af11e401606e11b9022d1111bc3cb41"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 79477,
+      "sha256": "215ec1d365ee38110a5f5f08ef00d96c041ef9e3650080cd58df5e22add54c0e",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "215ec1d365ee38110a5f5f08ef00d96c041ef9e3650080cd58df5e22add54c0e"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 254518,
+      "sha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "479594ef6e38092c0bae2f034a4291e00a00a2df7df7c186e47871276a940e2e"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 24723,
+      "sha256": "c0471147b091fc83051bb1e994024c5d69f82283eb23bc2f4e40fc6a65164a4a",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "c0471147b091fc83051bb1e994024c5d69f82283eb23bc2f4e40fc6a65164a4a"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 96500,
+      "sha256": "34eb0ce1800a70dc2d399507e73493b7be27ac09f24974f73682708a26e29a26",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "34eb0ce1800a70dc2d399507e73493b7be27ac09f24974f73682708a26e29a26"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 320239,
+      "sha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "9e41b658e8dfb5ebb668045dfa3a55cc491763bcc05fc83d5f8e70d0749570cc"
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 28546,
+      "sha256": "ba361dbac5050a101eff5785978c4642d97fba3808a2782a167fe20e2acde4b5",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "ba361dbac5050a101eff5785978c4642d97fba3808a2782a167fe20e2acde4b5"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 61668,
+      "sha256": "e4f5018b938ce89a2ce3b3c3ee26230cdeb2bfab6adae864df49ee40d0c2c2a5",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "e4f5018b938ce89a2ce3b3c3ee26230cdeb2bfab6adae864df49ee40d0c2c2a5"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 191896,
+      "sha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "eb318e9720a5f5cd6beaef4c9eba3116ab3b5493e69d9ec4f603a3f0769feec2"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 20894,
+      "sha256": "43c3a0b7bbd896cb4f1726ec446108b45bdd8532c38d410533f793015d8aa194",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "43c3a0b7bbd896cb4f1726ec446108b45bdd8532c38d410533f793015d8aa194"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 73213,
+      "sha256": "cfa9a93192fed71275390ee58a2429f297d18e52da8576c8ee02df29c1c0f257",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "cfa9a93192fed71275390ee58a2429f297d18e52da8576c8ee02df29c1c0f257"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 229200,
+      "sha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "d18be03c1211250f89253e37db80e1d603edc2b5893c894ae7fc40783da3c01c"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_awaken_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 23699,
+      "sha256": "3923c08350651701955c64e5e503b7189a3acad0a3cffe7c92cb9f56fdaf0d2a",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "3923c08350651701955c64e5e503b7189a3acad0a3cffe7c92cb9f56fdaf0d2a"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_core.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 87962,
+      "sha256": "cffb919a60b399f3ee0fbc323e7f366487830a5d055d74c63cc0253d6e8399d5",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "cffb919a60b399f3ee0fbc323e7f366487830a5d055d74c63cc0253d6e8399d5"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_card.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 284813,
+      "sha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "b859cd2967f9d2cbc9cadec7d297cc8e33972253f1f227e219e20ec29d6af472"
+    },
+    {
+      "path": "classes/vampire/ball_vampire_transcend_icon.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 26933,
+      "sha256": "e3302ad3f971c752316dc0c9a31787f60221446c57ac9a977c281287f1609cd0",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "e3302ad3f971c752316dc0c9a31787f60221446c57ac9a977c281287f1609cd0"
+    },
+    {
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_steelball.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 62418,
+      "sha256": "4d4ea3f20abc8efc5f1ed8ed4f0309651199e043a71eddf0ac3f30ac398d952b",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "4d4ea3f20abc8efc5f1ed8ed4f0309651199e043a71eddf0ac3f30ac398d952b"
+    },
+    {
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_steelball_transcend.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 77567,
+      "sha256": "75113b53abe63eba26ebab900790bd2bb8e496f4e68306787326ddb1ac1cedc2",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "75113b53abe63eba26ebab900790bd2bb8e496f4e68306787326ddb1ac1cedc2"
+    },
+    {
+      "path": "classes/golden_spin/parts/ball_golden_spin_part_golden_ratio.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 23992,
+      "sha256": "60ebf7e869e29e81278a6c65404fcdbac42c95c9d4cdb4c29600112342a146af",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": false,
+      "sourceSha256": "60ebf7e869e29e81278a6c65404fcdbac42c95c9d4cdb4c29600112342a146af"
+    },
+    {
+      "path": "classes/vampire/parts/ball_vampire_part_bat_open.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 16259,
+      "sha256": "d78aa3dcca4a13db5941cf680c124f21b488ba69ee0b114b5cf634eae682b327",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "d78aa3dcca4a13db5941cf680c124f21b488ba69ee0b114b5cf634eae682b327"
+    },
+    {
+      "path": "classes/vampire/parts/ball_vampire_part_bat_closed.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 13277,
+      "sha256": "63eb5d02e6469ac0f518652c60bcf28f67978a341ba415f68599656e6b56d4ea",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "pivotOpaqueRequired": true,
+      "sourceSha256": "63eb5d02e6469ac0f518652c60bcf28f67978a341ba415f68599656e6b56d4ea"
+    }
+  ]
+}
