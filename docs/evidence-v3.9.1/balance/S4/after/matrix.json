@@ -1,0 +1,50 @@
+{
+  "workers": 4,
+  "ticks": 3804593,
+  "maxEvents": 21,
+  "meanTickUs": 61.4174,
+  "p95TickUsUpper": 130,
+  "peakRssMiB": 1192.6211,
+  "maxWorkerHeapMiB": 191.5509,
+  "cpuUs": {
+    "user": 266968000,
+    "system": 4985000
+  },
+  "elapsedSeconds": 62.7457,
+  "version": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.1",
+    "contentVersion": "3.9.1",
+    "combatVersion": "3.9.1",
+    "economyVersion": "signature-economy-v3.9.0",
+    "abilityRevision": 10
+  },
+  "node": "v24.24.0",
+  "holdout": false,
+  "levels": [
+    3,
+    9,
+    16,
+    18,
+    19,
+    20,
+    22
+  ],
+  "seeds": [
+    390001,
+    390002
+  ],
+  "groups": [
+    "old"
+  ],
+  "ring": false,
+  "matchedReference": null,
+  "games": 3808,
+  "ko": 3705,
+  "noContact": 52,
+  "gap8": 1123,
+  "koPct": 97.2952,
+  "meanSec": 16.6518,
+  "medianSec": 14.15,
+  "matrixSHA256": "eb2165e4edec24e79df1c19ce0e247b752809140140ef37e3812d7522b241077"
+}

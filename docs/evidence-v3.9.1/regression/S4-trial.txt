@@ -1,0 +1,31 @@
+ℹ tests 206
+ℹ suites 0
+ℹ pass 205
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22444.4879
+
+✖ failing tests:
+
+test at tests\battle-clarity-v34.test.js:85:1
+✖ B01 burn uses independent power, and an overkill never exceeds remaining HP (3.0995ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  10.3 !== 13.2
+
+      at TestContext.<anonymous> (tests/battle-clarity-v34.test.js:89:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10.3,
+    expected: 13.2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -39,8 +39,9 @@ const kineticEnergy = (mass, speed) => .5 * mass * Math.max(0, speed) ** 2;
 const reducedMass = (m, n) => m * n / (m + n);
 const strengthOf = energy => Math.min(1, Math.sqrt(2 * energy) / 280);
 const roundedStrength = energy => Math.round(strengthOf(energy) * 100) / 100;
+import {contactDrive} from './signature-growth391.js';
 import {BODY_RESTITUTION,configureExpansion,prepareExpansion,dispatch,held,
-  expansionContact,expansionObjects,closeExpansion} from './signature-expansion.js';
+  expansionContact,expansionObjects,closeExpansion,reserveContactDamage} from './signature-expansion.js';
 const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
@@ -61,12 +62,61 @@ export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,cr
 function reflectedPower(h){
   return !!(h.reflected || h.projectile?.reflected&&!h.projectile.independentShard);
 }
+// Internal level 19 also represents both prestige levels. Keep these gates
+// on the original, paid skill. Copies, reflections and body hits bypass them.
+function skillWindow(h) {
+  const b=h.source, lv=b.level+1, k=h.kind;
+  if(!b.sig)return 1;
+  switch(b.classId){
+    case 'crimson':
+      if(lv<6&&(k==='burn'||k==='signature-heat'))return .78;
+      break;
+    case 'gomu_pirate':
+      if(lv<9&&k==='signature-piston-burst')return .83;
+      if(lv>=9&&lv<20&&k==='signature-knuckle')return .86;
+      break;
+    case 'prism':
+      // Focus beams and returning shards stack once three lanes can be combined.
+      if(lv>=9&&lv<20&&['signature-core','signature-concave','signature-refract'].includes(k))return .75;
+      if(lv>=16&&lv<20&&(k==='signature-intersect'||k==='signature-bend'))return .85;
+      break;
+    case 'scrap_mech':
+      if(lv<18&&k==='scrap_mech')return 1.10;
+      break;
+    case 'gravity':
+      if(lv<9&&k==='collapse')return 1.16;
+      break;
+    case 'beam':
+      if(k==='beam'&&(lv<9||lv>=16)){
+        const {x,y}=h.target;
+        const offset=(x-b.x)*Math.sin(b.aim)-(y-b.y)*Math.cos(b.aim);
+        if(Math.abs(offset)<=12)return 1.16;
+      }
+      break;
+    case 'frost':
+      if(lv<6&&k==='icewave')return 1.10;
+      if(lv>=9&&lv<20&&k==='signature-shatter')return 1.15;
+      break;
+    case 'cue_master':
+      if(lv>=16&&k==='hero-cue'&&h.heroEntity?.bounces>=2)return 1.12;
+      break;
+    case 'summoner':
+      if(lv>=9&&lv<20&&(k==='signature-flank'||k==='signature-mirror-shadow'))return 1.12;
+      break;
+  }
+  return 1;
+}
 export function signatureSkillMultiplier(a,h){
   if(h.normalized||!a.sig||!h.source||h.source===h.target||h.kind==='body'||h.kind==='wallslam'||
     h.damageCopy||reflectedPower(h))return 1;
   const job=h.source.classId;
   if(job==='bolt'&&['burn','poison','residualheat'].includes(h.kind))return 1;
-  return Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
+  const base=Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
+  return base*skillWindow(h);
+}
+function maceWallFactor(b){
+  if(b.classId!=='mace')return 1;
+  return b.sig&&b.level>=8&&b.level<14 ? 1.68 : 1.4;
 }
 const ENGAGE_AFTER_TICKS = 150;
 
@@ -611,7 +661,7 @@ function move(a, b) {
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
   const factor = (b.slowUntil >= a.tick ? b.slowFactor : 1) * (b.rageUntil >= a.tick ? 1.18 : 1);
-  const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed) * factor;
+  const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (a.expansion?contactDrive(b,a.tick):1)) * factor;
   // During the brief local flinch the motor coasts. Earned momentum still
   // integrates and active ability clocks advance at their normal tick rate.
   const nextSpeed = flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
@@ -991,11 +1041,19 @@ function applyDamage(a) {
     const { target, source } = h;
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
-    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? source.atk * h.power * advantage(h.frozenElement??source.element, target.element) * signatureSkillMultiplier(a,h) : h.power)*hostileDamageMultiplier(a,h)));
-    if(h.signatureRoot){
+    const requested=source?source.atk*h.power:h.power;
+    const split=h.signatureRoot?.bodyAllocated!=null;
+    const basis=split?reserveContactDamage(h,requested):requested;
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? basis * advantage(h.frozenElement??source.element, target.element) * signatureSkillMultiplier(a,h) : basis)*hostileDamageMultiplier(a,h)));
+    // The original 17 jobs use post-modifier flat caps, including reflected hits.
+    if(h.signatureRoot&&!split){
       raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));
       h.signatureRoot.used+=raw;
     }
+    // Optional local instrument, never included in a snapshot or a packet.
+    if(split&&a.traceContactDamage)h.audit={
+      ...h.signatureRoot,rawBeforeModifiers:basis,rawAfterModifiers:raw,rootCapped:basis+1e-8<requested
+    };
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
     h.value = source ? defend(a, h, guarded) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
@@ -1013,6 +1071,8 @@ function applyDamage(a) {
     const bySource = new Map();
     for (const h of hits) {
       const amount = h.value * fraction;
+      if(h.audit)a.traceContactDamage({...h.audit,kind:h.kind,tick:a.tick,source:h.source.id,
+        actualHpLost:amount,burning:h.burningMultiplier,blocked:h.blocked});
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
       const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
@@ -1024,7 +1084,7 @@ function applyDamage(a) {
       const kick = addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
       const reaction = respondToImpact(a,h,amount,kick);
       const wallEligible=h.wall||!h.reactive&&['hero-fist','greatslash','hero-anvil'].includes(h.kind);
-      if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*(h.source.classId==='mace'?1.4:1),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
+      if(wallEligible&&amount>0&&actualPush>=100&&!target.wallRoots?.has(h.attackId))target.wallHit={source:h.source,at:a.tick,until:a.tick+(h.source.cl.wallTicks??29),nx:h.nx,ny:h.ny,impulse:actualPush,attackId:h.attackId,power:(h.wallPower??h.source.cl.wallPower??.22)*maceWallFactor(h.source),wallFullyCharged:!!h.wallFullyCharged,awakeningId:h.awakeningId,evolutionId:h.evolutionId,domainId:h.domainId,heroAttackCap:h.heroAttackCap,heroBudgetIds:[...(h.heroBudgetIds??h.projectile?.budgetIds??[])]};
       if (h.source && h.source!==target && amount > 0) {
         a.lastDuelDamage = a.tick;
         h.source.damage += amount;

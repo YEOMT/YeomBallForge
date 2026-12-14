@@ -1,9 +1,28 @@
+import {contactGain} from './signature-growth391.js';
 import {COMBAT} from '../content/classes.js';
 import {inside} from './signature-primitives.js';
 import {updateZones} from './signature-domains.js';
 import {ULTIMATE_RULES} from './signature-finishers.js';
 import {normal39, normalObjects39} from './signature-normal39.js';
 import {hidden39, holdHidden39} from './signature-hidden39.js';
+
+// All amounts here are in pre-element, pre-burning attack units. A blocked
+// strike consumes its allocation too. Never transfer unused H0 to a follow-up.
+export function reserveContactDamage(h,requested){
+  const r=h.signatureRoot;
+  const lineLimit=h.signatureBody?h.signatureLimit:h.signatureLimit-r.used;
+  const available=Math.max(0,Math.min(r.limit-r.used,lineLimit));
+  const ask=Math.max(0,Math.min(available,requested));
+  // Fused strikes carry one body line and their explicitly assigned direct
+  // portion. A later wall, fist or explosion can draw only from the skill.
+  const direct=h.signatureBody?Math.min(ask,h.signatureDirect??0):ask;
+  const body=Math.min(ask-direct,Math.max(0,r.bodyAllocated-r.bodySpent));
+  const skill=Math.min(direct,Math.max(0,r.skillAllocated-r.skillSpent));
+  r.bodySpent+=body;
+  r.skillSpent+=skill;
+  r.used=r.bodySpent+r.skillSpent;
+  return body+skill;
+}
 
 export const BODY_RESTITUTION=.985;
 const normals=new Set(['sig_brawler','sig_taichi','sig_rail','sig_bomb']);
@@ -22,7 +41,7 @@ function context(a,b,m,run){
       abilityId:s.spentAt===a.tick?s.ultimate.id:base,procDepth:1,...extra});
   }
   function use(){
-    if(!s.charged)return;
+    if(!s.charged||!s.ultimate||a.done||!b.alive||!t.alive)return;
     s.charged=false;s.spentAt=s.releasedAt=a.tick;
     m.emit(a,'signature','transcend',b,t,b.x,b.y,{
       abilityId:s.ultimate.id,phase:'link',motionPhase:'release',procDepth:1});
@@ -30,15 +49,22 @@ function context(a,b,m,run){
   }
   function root(budget,e){
     if(!Number.isFinite(budget)||budget<0)throw RangeError('잘못된 공격 예산');
-    const r={id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
+    // Compress only the extreme tail of stacked bonuses. Even when all
+    // riders land B stays below 8.35D, yet every earned bonus still adds
+    // damage. Use the same ratio for a direct strike and all its riders.
+    const excess=budget/D-8;
+    const scale=excess>0?(8+.35*excess/(.35+excess))*D/budget:1;
+    budget*=scale;
+    const r={scale,id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
+      bodyAllocated:e?.body?D:0,bodySpent:0,skillAllocated:budget,skillSpent:0,
       limit:budget+(e?.body?D:0),used:0,strikes:0,abilityId:s.spentAt===a.tick?s.ultimate.id:base};
-    if(e?.body)Object.assign(e.body,{signatureRoot:r,signatureLimit:r.limit,attackId:r.id});
+    if(e?.body)Object.assign(e.body,{signatureBody:true,signatureRoot:r,signatureLimit:D,attackId:r.id});
     return r;
   }
   function hit(r,kind,damage,options={}){
     const {source=b,target=t,...opts}=options;
     if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
-    m.hit(a,source,target,kind,damage/source.atk,source,{
+    m.hit(a,source,target,kind,damage*r.scale/source.atk,source,{
       ...opts,push:Math.min(1.4*J,opts.push??0),reactive:true,attackId:r.id,
       abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
     });
@@ -52,7 +78,7 @@ function context(a,b,m,run){
     return a.objects.filter(mine).length+a.sig.objects.filter(mine).length+
       expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+n<=limit;
   }
-  return {a,b,t,s,m,p,D,J,zone,note,use,root,hit,kick,room,run,
+  return {a,b,t,s,m,p,D,skillUnit:D*contactGain(b.classId,b.level),J,zone,note,use,root,hit,kick,room,run,
     get tick(){return a.tick;},get ult(){return s.charged?s.ultimate.direction:undefined;}};
 }
 
@@ -82,13 +108,15 @@ export function prepareExpansion(a,m){
   for(const owner of a.balls){
     const s=owner.sig;
     if(!s.adapter)continue;
-    if(s.ultimate&&a.tick>=first){
-      const age=(a.tick-first)%interval;
-      if(age===0){
-        s.charged=false;s.ultimateAt=a.tick;s.castUntil=a.tick+windup;
+    if(s.ultimate&&!s.charged){
+      // Hold one charge until a legal class action commits it. Subsequent
+      // cycles are anchored to consumption, never to a missed global wave.
+      const readyAt=s.spentAt==null?first+windup:s.spentAt+interval;
+      if(a.tick===readyAt-windup){
+        s.ultimateAt=a.tick;s.castUntil=readyAt;
         m.emit(a,'signature-warning','transcend',owner,s.enemy,owner.x,owner.y,
           {abilityId:s.ultimate.id,from:s.castUntil,duration:windup,procDepth:1});
-      }else if(age===windup)s.charged=true;
+      }else if(a.tick===readyAt)s.charged=true;
     }
     dispatch(owner,'before');
   }
@@ -121,6 +149,10 @@ export function expansionContact(a,b,t,nx,ny,impulse,start){
 export function closeExpansion(a){
   for(const b of a.balls)if(b.sig.adapter){
     dispatch(b,'end');
-    b.sig.charged=false;b.sig.queue.length=0;
+    const s=b.sig;
+    s.charged=false;s.queue.length=0;
+    // Cancel a pending warning in the terminal snapshot. Keep releasedAt
+    // so a consuming KO retains its actual release animation in replays.
+    s.ultimateAt=s.castUntil=s.spentAt=undefined;
   }
 }

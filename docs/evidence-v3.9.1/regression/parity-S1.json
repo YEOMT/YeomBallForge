@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.0",
+    "contentVersion": "3.9.0",
+    "combatVersion": "3.9.0",
+    "economyVersion": "signature-economy-v3.9.0",
+    "abilityRevision": 9
+  },
+  "candidate": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.1",
+    "contentVersion": "3.9.1",
+    "combatVersion": "3.9.1",
+    "economyVersion": "signature-economy-v3.9.0",
+    "abilityRevision": 10
+  },
+  "levels": [
+    3,
+    9,
+    16,
+    20
+  ],
+  "seeds": [
+    38001,
+    38002,
+    38003,
+    38004
+  ],
+  "pairs": 153,
+  "sides": 2,
+  "total": 1224,
+  "baseSHA256": "ce4e65ddbf56b93595a5cbd1b97da43a69a483477d2a22d25fe9c464c9c7d857",
+  "currentSHA256": "ce4e65ddbf56b93595a5cbd1b97da43a69a483477d2a22d25fe9c464c9c7d857",
+  "allow": [],
+  "unmodified": 1224,
+  "involvingChanges": 0,
+  "identical": 1224,
+  "changed": 0,
+  "unexpected": 0,
+  "differences": {
+    "tick": 0,
+    "winner": 0,
+    "hp": 0,
+    "events": 0
+  },
+  "changedPairs": {},
+  "failures": []
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "classId": "sig_brawler",
+    "revision": 9,
+    "frames": 401,
+    "events": 224,
+    "winner": "0",
+    "finalHash": "4f25bed27471f030904ae17a876b6138a9b059aa40b46691cf7174a2619e5511"
+  },
+  {
+    "classId": "sig_taichi",
+    "revision": 9,
+    "frames": 401,
+    "events": 180,
+    "winner": "1",
+    "finalHash": "704a2e512ecd0e72f78c0e171be737d193da68be7587367f20ef410a766e3698"
+  },
+  {
+    "classId": "sig_rail",
+    "revision": 9,
+    "frames": 302,
+    "events": 167,
+    "winner": "0",
+    "finalHash": "f10eb7c95b3d632ad478f595b632a6d673cfaaaf6b4ff9f71d1d8824858b8002"
+  },
+  {
+    "classId": "sig_bomb",
+    "revision": 9,
+    "frames": 390,
+    "events": 184,
+    "winner": "1",
+    "finalHash": "92e5823de386cb123d2256177af8ad15695856979c7e413f1a94a2ecf61a32d9"
+  },
+  {
+    "classId": "sig_one_punch",
+    "revision": 9,
+    "frames": 401,
+    "events": 159,
+    "winner": "0",
+    "finalHash": "2618ea84b582c542846312cc3d5b4e029251480df50bf94158acc5e529e1a8ec"
+  },
+  {
+    "classId": "sig_balloon",
+    "revision": 9,
+    "frames": 401,
+    "events": 167,
+    "winner": "0",
+    "finalHash": "9e692089d1bd721359251212d280b10dbc551b166a6c40b90b3f1f85caac86f8"
+  },
+  {
+    "classId": "sig_warlord",
+    "revision": 9,
+    "frames": 297,
+    "events": 149,
+    "winner": "0",
+    "finalHash": "76f313bc1fecfa51f9cb7a6023d16c863af02a5a18a6e33e6262bfc50df7e3e9"
+  }
+]

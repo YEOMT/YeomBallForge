@@ -169,7 +169,16 @@ export function drawSignatureAura(c,b,tick,options,refined=false){
       c.restore();
     }
   }
-  if(s.ultimateId&&elapsed>=0&&elapsed<ULTIMATE_RULES.windup){
+  if(b.abilityRevision>=10&&s.ultimateId&&s.charged){
+    // Static marks persist only on a confirmed server charge. Waiting for
+    // contact is not another windup and must not signal an imminent hit.
+    c.setLineDash([]);
+    for(let i=0;i<4;i++){
+      c.rotate(turn/4);
+      path(c,r+1,0,r+4,0,'#482854',2.5);
+      path(c,r+1,0,r+4,0,'#ffe898',1.4);
+    }
+  }else if(s.ultimateId&&elapsed>=0&&elapsed<ULTIMATE_RULES.windup){
     const k=options.reduced?1:elapsed/ULTIMATE_RULES.windup;
     const reach=r+7+8*(1-k);
     c.setLineDash([]);

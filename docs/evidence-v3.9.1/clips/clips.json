@@ -1,0 +1,90 @@
+{
+  "browser": "157.0.8103.81",
+  "errors": [],
+  "report": [
+    {
+      "classId": "sig_brawler",
+      "revision": 10,
+      "seed": 391,
+      "from": 276,
+      "kind": "brawler-fist",
+      "tick": 408,
+      "last": 570,
+      "bytes": 1058591,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_taichi",
+      "revision": 10,
+      "seed": 390,
+      "from": 570,
+      "kind": "taichi-counter",
+      "tick": 700,
+      "last": 700,
+      "bytes": 1016171,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_rail",
+      "revision": 10,
+      "seed": 390,
+      "from": 0,
+      "kind": "rail-ram",
+      "tick": 95,
+      "last": 294,
+      "bytes": 1003635,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_bomb",
+      "revision": 10,
+      "seed": 392,
+      "from": 198,
+      "kind": "bomb-blast",
+      "tick": 328,
+      "last": 356,
+      "bytes": 1005737,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_one_punch",
+      "revision": 10,
+      "seed": 390,
+      "from": 294,
+      "kind": "punch-contact",
+      "tick": 421,
+      "last": 421,
+      "bytes": 1015546,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_balloon",
+      "revision": 10,
+      "seed": 390,
+      "from": 126,
+      "kind": "balloon-contact",
+      "tick": 257,
+      "last": 403,
+      "bytes": 1019012,
+      "duration": 5,
+      "frames": 150
+    },
+    {
+      "classId": "sig_warlord",
+      "revision": 10,
+      "seed": 390,
+      "from": 180,
+      "kind": "grab-release",
+      "tick": 309,
+      "last": 312,
+      "bytes": 1005597,
+      "duration": 5,
+      "frames": 150
+    }
+  ]
+}

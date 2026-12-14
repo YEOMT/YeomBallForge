@@ -82,11 +82,13 @@ test('B01 raw 10 goes through the server ledger once before guards, per-root and
   }
 });
 
-test('B01 burn uses independent power, and an overkill never exceeds remaining HP',()=>{
-  const {a,b,e}=setup('crimson');
+// The original B01 fixture still applies after the v3.9.1 early ember window.
+for(const [level,expected] of [[2,10.3],[6,13.2],[16,13.2]])
+test('B01 burn uses independent power and clips overkill at Lv.'+level,()=>{
+  const {a,b,e}=setup('crimson','muhahan',level);
   e.dots.set('burn',{owner:b,kind:'burn',next:1,end:35,stacks:1,power:10/b.atk,attackId:'fire'});
   stepArena(a);
-  assert.equal(a.tickEvents.find(h=>h.kind==='burn').damage,13.2);
+  assert.equal(a.tickEvents.find(h=>h.kind==='burn').damage,expected);
   e.hp=3;e.dots.get('burn').next=2;stepArena(a);
   assert.equal(a.tickEvents.find(h=>h.kind==='burn').damage,3);
   assert.equal(e.hp,0);

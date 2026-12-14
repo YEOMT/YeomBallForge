@@ -2,7 +2,7 @@
 import {pathToFileURL} from 'node:url';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const engine=process.argv[2]||'chromium',out=process.argv[3]||'artifacts/v390/growth';
+const engine=process.argv[2]||'chromium',out=process.argv[3]||'artifacts/v391/growth';
 const driver=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const b=await driver[engine].launch(engine==='chromium'?{executablePath:process.env.CHROME_PATH||undefined}:{});
 await mkdir(out,{recursive:true});
@@ -25,6 +25,46 @@ try{
     await p.click('[data-guide-job="sig_bomb"]');
     await p.locator('.sg-pick select').last().selectOption('20');
     assert.match(await p.locator('.sg-info').innerText(),/도화왕복/);
+    if(width===360){
+      // A newly opened guide must still hide undiscovered art. Then install
+      // the complete discovery list on a local, student-owned guide fixture.
+      assert.equal(await p.locator('.art-rare .sg-card.is-secret').count(),8);
+      report.guide=await p.evaluate(async()=>{
+        const {guideMarkup,bindGuide}=await import('./signature-guide.js');
+        const {SIGNATURE_CLASSES:jobs,signaturePick}=await import('./packages/content/signature-v3.js');
+        const {choiceInfo}=await import('./signature-choice.js');
+        const ids=Object.keys(jobs).filter(id=>id.startsWith('sig_'));
+        const root=document.querySelector('#dialog-content');
+        root.innerHTML=guideMarkup(ids);
+        bindGuide(root,ids);
+        const level=root.querySelector('.sg-pick select:last-child');
+        const checked=[];
+        for(const id of ids){
+          root.querySelector('[data-guide-job="'+id+'"]').click();
+          const panel=root.querySelector('.sg-info');
+          const intro=jobs[id].intro||jobs[id].desc;
+          if(!panel.textContent.includes(intro))throw Error('Missing guide intro '+id);
+          checked.push('v3:'+id+':base:a');
+          for(const n of [3,6,9,12,15,16,18,20]){
+            level.value=String(n);level.dispatchEvent(new Event('change'));
+            const choices=[...panel.querySelectorAll('li')];
+            if(choices.length!==(n===16?2:3))throw Error('Wrong card count '+id+' '+n);
+            for(const [i,row] of choices.entries()){
+              const dir='abc'[i];
+              const expected=signaturePick(id,n===16?'domain':n,dir);
+              const info=choiceInfo(jobs[id],n,dir);
+              if(expected.name!==(n===16||n===20?info.name:info.name+' Lv.'+n)||
+                 !row.textContent.includes(info.name)||!info.description||
+                 !row.textContent.includes(info.description)||!row.getBoundingClientRect().width)
+                throw Error('Missing card '+expected.id);
+              checked.push(expected.id);
+            }
+          }
+        }
+        return checked;
+      });
+      assert.equal(new Set(report.guide).size,168);
+    }
     await p.click('#dismiss');
     await p.evaluate(async()=>{
       const {signaturePreset,initialSignature,signatureAction,signatureRef}=await import('./packages/content/signature-build.js');

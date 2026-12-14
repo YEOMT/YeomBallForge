@@ -71,7 +71,7 @@ function prepare(c, e) {
   const {p,b,t,tick,s,ult:u} = c;
   if (tick<(s.state.readyAt??0) || e.J_actual<=0 || invalid(c,false)) return;
   const z = c.zone(e);
-  const base = .90 * c.D;
+  const base = .90 * c.skillUnit;
   const budget = base * (1 + (p(3)==='a' ? .05 : 0) + (p(12)==='a' ? .08 : 0) +
     (p(15)==='a' && t.r>b.r ? .06 : 0) + (u==='a' ? .20 : u==='b' ? .12 : 0));
   const extra = z && ['a','c'].includes(p(18)) ? base*.10 : 0;
@@ -115,7 +115,7 @@ function start(c, g) {
   g.start = tick;
   a.sig.grip39 = g;
   s.state.grabUntil = tick + g.duration;
-  s.state.readyAt = tick + 312 - (p(12)==='b' ? 18 : 0);
+  s.state.readyAt = tick + (b.level>=19?252:b.level>=15?276:312) - (p(12)==='b' ? 18 : 0);
   c.note('grab-start',{rootAttackId:g.root.id,contactEpisodeId:g.contactEpisodeId,
     motionPhase:'contact',duration:g.duration,readyAt:s.state.readyAt,x:g.x,y:g.y,
     nx:Math.cos(g.angle),ny:Math.sin(g.angle),turn:g.turn,domain:g.z,ultimate:g.u});

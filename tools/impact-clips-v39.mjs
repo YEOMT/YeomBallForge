@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {unpackFrame} from '../apps/server/replay-record.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const root=process.argv[2]||'docs/evidence-v3.9.0';
+const root=process.argv[2]||'docs/evidence-v3.9.1';
 const dir=join(root,'clips');
 mkdirSync(dir,{recursive:true});
 const size=[480,548],fps=30;
@@ -57,7 +57,7 @@ try{
       const {ArenaView}=await import('./arena.js');
       const {preloadVisuals}=await import('./visual-assets.js');
       const canvas=document.querySelector('canvas');
-      await preloadVisuals(frames[0].balls.map(b=>({...b,abilityRevision:9})));
+      await preloadVisuals(frames[0].balls.map(b=>({...b,abilityRevision:frames[0].abilityRevision})));
       const view=new ArenaView(canvas,{replay:true,sound:false});
       cancelAnimationFrame(view.frameId);
       const chunks=[];
@@ -90,7 +90,7 @@ try{
       return v.duration;
     },file);
     assert.ok(Math.abs(duration-5)<.05);
-    report.push({classId,seed,from,kind,tick,last,bytes:video.length,duration,frames:chunks.length});
+    report.push({classId,revision:frames[0].abilityRevision,seed,from,kind,tick,last,bytes:video.length,duration,frames:chunks.length});
     console.log(file,duration,last);
   }
   assert.deepEqual(errors,[]);

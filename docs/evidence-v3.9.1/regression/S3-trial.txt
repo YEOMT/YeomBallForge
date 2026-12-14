@@ -1,0 +1,12 @@
+✖ A ready fist cannot reach beyond the core, spend six waves or shorten its cooldown (25.632ms)
+ℹ tests 200
+ℹ suites 0
+ℹ pass 199
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5129.8884
+✖ failing tests:
+✖ A ready fist cannot reach beyond the core, spend six waves or shorten its cooldown (25.632ms)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:

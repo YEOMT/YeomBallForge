@@ -129,7 +129,7 @@ export function runDomain(ctx,pick,s,events){
       if(!A&&elapsed(112)){
         for(const side of [-1,1]){
           const p={x:z.x,y:z.y+side*51};
-          blob('absolute-gap',p,35,4,{part:'barrier',barrier:true,delay:7,life:92,interval:40,knockback:54,pierce:true});
+          blob('absolute-gap',p,35,4,{part:'barrier',barrier:true,delay:7,life:b.level<19?78:92,interval:40,knockback:54,pierce:true});
         }
       }
       break;
@@ -370,20 +370,22 @@ export function runDomain(ctx,pick,s,events){
         for(let i=0;i<4;i++)line('lens',edge(i),target,6,6,{delay:15,field:i<2});
       }
       break;
-    case 'prism':
-      if(A&&elapsed(69)){
-        const i=Math.floor((age-12)/69)%4;
+    case 'prism': {
+      const period=b.level<19?80:69;
+      if(A&&elapsed(period)){
+        const i=Math.floor((age-12)/period)%4;
         const p=i<2?{x:i?right:left,y:z.y}:{x:z.x,y:i===2?8:z.bottom-8};
         for(let j=-1;j<=1;j++)shot('rainbow',p,{x:target.x+(i<2?0:j*42),y:target.y+(i<2?j*42:0)},6,'shard',{bounces:1,wave:i});
       }
-      if(!A&&elapsed(105)){
+      if(!A&&elapsed(b.level<19?120:105)){
         for(let i=0;i<3;i++){
           const p=edge(i);
           shot('bleach',p,z,4,'shard',{life:30,delay:6,vx:(z.x-p.x)*2,vy:(z.y-p.y)*2,pierce:true});
         }
-        blob('white-night',z,86,15,{delay:36});
+        blob('white-night',z,86,b.level<19?13:15,{delay:36});
       }
       break;
+    }
     case 'gravity':
       if(A&&elapsed(114))blob('well',z,111,4,{life:106,delay:8,pull:13,interval:50});
       if(!A&&invading&&Math.min(e.x-left,right-e.x,e.y,z.bottom-e.y)<35&&(f.next??0)<=t){
