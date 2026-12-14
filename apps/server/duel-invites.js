@@ -135,7 +135,7 @@ export class DuelInvites {
     const b=other.inventory.slots[other.inventory.battleSlotId];
     return {[incoming?'incomingChallenge':'outgoingChallenge']:{
       inviteId:inv.id,status:this.approved.has(inv)?'accepted':'pending',expiresAtClockMs:inv.expires,
-      opponent:{id:other.id,name:other.name,classId:b.classId,level:b.level,ballName:b.ballName}
+      opponent:{id:other.id,name:other.name,classId:b.classId,level:b.level,...(b.prestige?{prestige:b.prestige}:{}),ballName:b.ballName}
     }};
   }
 }

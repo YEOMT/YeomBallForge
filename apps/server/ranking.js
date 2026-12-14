@@ -1,3 +1,4 @@
+import {effectiveDisplayLevel} from '../../packages/content/economy.js';
 import {DuelInvites} from './duel-invites.js';
 import { randomInt, randomUUID, createHash } from 'node:crypto';
 import { deflateSync, inflateSync } from 'node:zlib';
@@ -56,7 +57,7 @@ export class RankingSession {
     this.signature=signatureBuild(room);
     this.versions=this.signature?{...room.versions,rulesetVersion:room.versions.combatVersion}:{};
     this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
-      reached:Array(20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
+      reached:Array(this.signature?22:20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
     this.featured=new FeaturedMatches();
     this.bankOrder=shuffle(room.bank.items);
     for(const p of room.active())this.join(p);
@@ -186,13 +187,13 @@ export class RankingSession {
         if(pending){b.revision++;p.autoFinalized.push({slotId,resultId:b.lastForge?.resultId??null,ballId:b.ballId,path:b.path,traitId:b.traitId??null,hiddenAccepted:b.hiddenDecision===true,previous:selected});}
       }
       if(!inv.slots[inv.selectedSlotId]&&inv.slots.some(Boolean))selectBall(inv,inv.slots.findIndex(Boolean));
-      const owned=inv.slots.filter(Boolean);p.initialLevel=Math.max(1,...owned.map(b=>b.level+1));
+      const owned=inv.slots.filter(Boolean);p.initialLevel=Math.max(1,...owned.map(effectiveDisplayLevel));
       p.initialBuilds=inv.slots.map(publicBuild);
       if(this.tournament)freezeEntry(p);
       else if(this.room.settings.mode==='tournament'){
         let slotId=inv.battleSlotId;
         const chosen=p.battleSelectionMade&&validSlot(slotId)&&inv.slots[slotId]?.instanceId===p.battleSelectionInstanceId&&buildReady(inv.slots[slotId]);
-        if(!chosen)slotId=inv.slots.map((b,i)=>({b,i})).filter(x=>x.b&&buildReady(x.b)).sort((a,b)=>b.b.level-a.b.level||a.i-b.i)[0]?.i;
+        if(!chosen)slotId=inv.slots.map((b,i)=>({b,i})).filter(x=>x.b&&buildReady(x.b)).sort((a,b)=>effectiveDisplayLevel(b.b)-effectiveDisplayLevel(a.b)||a.i-b.i)[0]?.i;
         inv.battleSlotId=slotId;const b=inv.slots[slotId];b.locked=true;b.revision++;p.build=clone(b);p.build.locked=true;
         p.tournamentSelection={slotId,automatic:!chosen,ballId:b.ballId,level:b.level};
       }
@@ -337,6 +338,8 @@ export class RankingSession {
     if(msg.type==='deleteBall'){deleteBall(p.inventory,slotId);forgetSlot(p,slotId);return {};}
     if(msg.type==='storageLock'){ensure(!msg.enabled||!p.inventory.slots[slotId].lastForge||p.inventory.slots[slotId].lastForge.acknowledged,'강화 결과를 먼저 확인하세요.');setStorageLock(p.inventory,slotId,msg.enabled);return {};}
     ensure(FORGE_COMMANDS.has(msg.type)&&msg.type!=='lock','알 수 없는 학생 명령입니다.');
+    if(this.signature&&msg.type==='hidden'&&msg.accept)
+      ensure(!p.currentMatch&&!p.queue&&!this.invites.has(p),'대결이 끝난 후 히든 전직을 결정하세요.');
     const before=p.inventory.slots[slotId];
     let result;
     mutateBall(p.inventory,slotId,b=>{result=forgeAction(b,msg,this.clockMs,{allowNew:active||forge,draw:this.room.signatureDraw});});
@@ -344,7 +347,7 @@ export class RankingSession {
       this.learning[msg.protect?'protectedAttempts':'normalAttempts']++;
       if(!result.success)this.learning.failures++;
       if(result.reset){this.learning.resets++;p.growthRecovering[slotId]=true;}
-      if(result.success){this.learning.reached[result.level]++;if(p.growthRecovering[slotId]&&result.level>=10){this.learning.recoveries++;p.growthRecovering[slotId]=false;}}
+      if(result.success){this.learning.reached[(result.displayLevel??result.level+1)-1]++;if(p.growthRecovering[slotId]&&result.level>=10){this.learning.recoveries++;p.growthRecovering[slotId]=false;}}
     }
     const lastForge=p.inventory.slots[slotId].lastForge;
     if(['chooseBall','hidden','chooseTrait','chooseClass','chooseAugment','chooseAwakening'].includes(msg.type)&&lastForge&&!lastForge.selectionRecorded&&buildReady(p.inventory.slots[slotId])){
@@ -668,14 +671,14 @@ export class RankingSession {
         const publicRow={...row,status:availability.status,statusText:availability.reason,
           availability:['ready','queued','playing','offline'].includes(availability.status)?availability.status:'unready',
           availabilityLabel:availability.reason,challengeReason:this.invites.cooldown(p,participant)?'거절 후 20초 동안 재신청할 수 없어요.':availability.reason,
-          ...(entry?{entryBall:{classId:entry.classId,level:entry.level,ballName:entry.ballName}}:{}),
+          ...(entry?{entryBall:{classId:entry.classId,level:entry.level,...(entry.prestige?{prestige:entry.prestige}:{}),ballName:entry.ballName}}:{}),
           challengeable:this.room.phase==='ACTIVE'&&!this.room.paused&&row.id!==p.id&&availability.available&&!this.invites.cooldown(p,participant),
           wins:participant?.wins??0,losses:participant?.losses??0};
         if(!this.signature)return publicRow;
         const id=this.room.students.get(row.id)?.recentMatches?.[0];
         const result=id&&this.records.get(id)?.summary;
         const ball=result?.status!=='void'&&result?.players?.find(x=>x.id===row.id);
-        return ball?{...publicRow,lastBall:{classId:ball.classId,level:ball.level,ballName:ball.ballName}}:publicRow;
+        return ball?{...publicRow,lastBall:{classId:ball.classId,level:ball.level,...(ball.prestige?{prestige:ball.prestige}:{}),ballName:ball.ballName}}:publicRow;
       }):[];
     const ranking={version:this.version,phase:this.room.phase,preparation,seeded:this.seeded,seededAt:this.seededAt,
       finalTournament:this.finalTournament,finalsStarted:this.finalsStarted,tournament:this.tournament,

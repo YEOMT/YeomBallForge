@@ -32,8 +32,8 @@ function forgeProgress(p,tournament) {
     readySlots:ready.length,pendingSlots:owned.length-ready.length,
     ...(tournament?{entryPreview:entryPreview(p)}:{}),
     selectedSlot:selected?inv.battleSlotId:null,
-    entry:!selected?null:b.hidden?{level:b.level,hidden:true,ballName:signatureName(b.classId,1)}:
-      {level:b.level,classId:b.classId,ballName:signatureName(b.classId,b.level)}
+    entry:!selected?null:b.hidden?{level:b.level,...(b.prestige?{prestige:b.prestige}:{}),hidden:true,ballName:signatureName(b.classId,1)}:
+      {level:b.level,...(b.prestige?{prestige:b.prestige}:{}),classId:b.classId,ballName:signatureName(b.classId,b.level)}
   };
 }
 
@@ -320,7 +320,7 @@ export class Room {
       for(const kind of [b.level===19?'t1':null,hidden?'hidden':null].filter(Boolean)){
         const key=p.id+':'+slotId+':'+kind;if(this.announced.has(key))continue;
         const ballName=hidden&&signatureBuild(b)?signatureName(b.classId,1):form.name;
-        this.announced.add(key);this.announcements.push({id:this.runId+':'+key,name:p.name,ballName,tier:tierOf(b.level),kind,at:now});
+        this.announced.add(key);this.announcements.push({id:this.runId+':'+key,name:p.name,ballName,tier:tierOf(b.level),...(b.prestige?{prestige:b.prestige}:{}),kind,at:now});
       }
     }
     this.announcements=this.announcements.filter(x=>now-x.at<6500).slice(-8);
@@ -442,7 +442,7 @@ export class Room {
     if (!ball) return null;
     const result = c.results.rumble.find(row => row.id === p.id) ?? arena.results?.find(row => row.id === p.id);
     return { id: p.id, name: p.name, ballId: ball.ballId ?? p.build.ballId, classId: ball.classId,
-      path: ball.path ?? p.build.path, element: ball.element, level: ball.level, tier: tierOf(ball.level),
+      path: ball.path ?? p.build.path, element: ball.element, level: ball.level, ...(ball.prestige?{prestige:ball.prestige}:{}), tier: tierOf(ball.level),
       hp: Math.max(0, Math.round(ball.hp * 10) / 10), maxHp: ball.maxHp, alive: ball.alive,
       rank: result?.rank ?? (ball.rank > 0 ? ball.rank : null),
       killedById: result?.killedById ?? ball.killedById ?? null,
@@ -507,10 +507,11 @@ export class Room {
             initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
             initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,
             ...(this.phase==='FORGE'&&signatureBuild(this)&&!s.waiting?forgeProgress(s,this.ranking.tournament):{}),
+            prestige:Math.max(0,...(s.inventory?.slots??[]).map(b=>b?.prestige??0)),
             level:Math.max(0,...(s.inventory?.slots??[]).filter(Boolean).map(b=>b.level))}:{}),
           // The frozen entrant (including temporary core) supersedes the teacher's training maximum.
           ...(signatureBuild(this)&&this.competition&&!s.waiting?
-            {level:s.build.level,classId:s.build.classId,ballId:s.build.ballId,rulesetId:this.rulesetId,
+            {level:s.build.level,prestige:s.build.prestige??0,classId:s.build.classId,ballId:s.build.ballId,rulesetId:this.rulesetId,
               seed:this.cup?.seeds.get(s.id),ballName:this.competition.byId.get(s.id)?.ballName}:{})})),
         ...(isTeacher?{bank:bankPreview(this.bank)}:{})},me:{id:p.id,name:p.name,role:p.role,waiting:p.waiting,...current.me}};
     }

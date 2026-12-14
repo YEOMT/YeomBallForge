@@ -1,4 +1,4 @@
-import {MAX_LEVEL, publicLevel} from './economy.js';
+import {MAX_LEVEL, publicLevel, effectiveDisplayLevel} from './economy.js';
 import {SIGNATURE_HIDDEN_CLASSES, SIGNATURE_META} from './signature-v3.js';
 import {ensure} from '../protocol/index.js';
 
@@ -24,7 +24,9 @@ export const SIGNATURE_LEVELS=Object.freeze([
   [17, 20, 2, 6],
   [18, 15, 2, 6],
   [19, 10, 2, 7],
-  [20,  5, 3, 8]
+  [20,  5, 3, 8],
+  [21,  3, 3, 8],
+  [22,  2, 3, 8]
 ].map(([to,chancePct,normal,protectedTotal])=>Object.freeze({to,chancePct,normal,protectedTotal})));
 const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
 
@@ -60,11 +62,12 @@ export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY) {
   return {failureLevel:(safeguard?safety.floor:drop)-1,safeguard};
 }
 
-export const signatureChance=level=>SIGNATURE_ECONOMY.targetChance[publicLevel(level)+1]??0;
+export const signatureChance=(level,prestige=0)=>SIGNATURE_ECONOMY.targetChance[effectiveDisplayLevel({level,prestige})+1]??0;
 
 export function signatureQuote(build,protect=false) {
   const sourceLevel=build.level,targetLevel=Math.min(MAX_LEVEL,sourceLevel+1);
-  const row=byTarget[publicLevel(sourceLevel)+1];
+  const sourceDisplayLevel=effectiveDisplayLevel(build);
+  const row=byTarget[sourceDisplayLevel+1];
   const totalCost=(protect?row?.protectedTotal:row?.normal)??null;
   const available=totalCost!==null;
   const {failureLevel,safeguard}=signatureFailure(sourceLevel,build.safeguardUsed,protect);
@@ -74,10 +77,10 @@ export function signatureQuote(build,protect=false) {
     ?Math.floor(investedTickets*SIGNATURE_ECONOMY.resetRefundRate):0;
   return {
     version:SIGNATURE_ECONOMY.version,economyVersion:SIGNATURE_ECONOMY.version,
-    sourceLevel,targetLevel,sourceDisplayLevel:publicLevel(sourceLevel),targetDisplayLevel:publicLevel(targetLevel),
+    sourceLevel,targetLevel,sourceDisplayLevel,targetDisplayLevel:row?.to??sourceDisplayLevel,
     slotId:build.slotId??null,instanceId:build.instanceId??null,generation:build.generation,buildRevision:build.revision,
-    chance:signatureChance(sourceLevel),protect:Boolean(protect),available,attemptCost:row?.normal??0,totalCost,
-    failureLevel,failureDisplayLevel:publicLevel(failureLevel),safeguard,safeguardUsed:Boolean(build.safeguardUsed),
+    chance:row?.chancePct??0,protect:Boolean(protect),available,attemptCost:row?.normal??0,totalCost,
+    failureLevel,failureDisplayLevel:protect?sourceDisplayLevel:publicLevel(failureLevel),safeguard,safeguardUsed:Boolean(build.safeguardUsed),
     failureRefundTickets
   };
 }

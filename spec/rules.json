@@ -1,10 +1,10 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.8.0",
-  "baseCommit": "0571de699229f9c5584862043036c255a8657c65",
+  "version": "3.9.0",
+  "baseCommit": "7180f3eb86ca937d7659407fda0ef11314d9f2d1",
   "rulesetId": "signature-v3",
-  "abilityRevision": 8,
-  "economyVersion": "signature-economy-v3.7.0",
+  "abilityRevision": 9,
+  "economyVersion": "signature-economy-v3.9.0",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -121,6 +121,18 @@
       "normal": 3,
       "protectedTotal": 8,
       "chancePct": 5
+    },
+    {
+      "to": 21,
+      "normal": 3,
+      "protectedTotal": 8,
+      "chancePct": 3
+    },
+    {
+      "to": 22,
+      "normal": 3,
+      "protectedTotal": 8,
+      "chancePct": 2
     }
   ],
   "failure": {
@@ -141,7 +153,10 @@
       "gravity",
       "hourglass",
       "gomu_pirate",
-      "muhahan"
+      "muhahan",
+      "sig_one_punch",
+      "sig_balloon",
+      "sig_warlord"
     ],
     "allowRepeatPaidSuccess": true
   },

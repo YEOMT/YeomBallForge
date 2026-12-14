@@ -25,6 +25,11 @@ export const tierOf = level => 20 - Math.max(0, Math.min(MAX_LEVEL, Math.trunc(N
 export const levelOf = tier => 20 - Math.max(1, Math.min(20, Math.trunc(Number(tier) || 20)));
 export const publicLevel = level => Math.max(0,Math.min(MAX_LEVEL,Math.trunc(Number(level)||0))) + 1;
 export const displayLevel = publicLevel;
+// Prestige never enters legacy tier arithmetic or unlocks more picks.
+export function effectiveDisplayLevel(build){
+  const level=publicLevel(build?.level);
+  return level+(level===20&&[1,2].includes(build?.prestige)?build.prestige:0);
+}
 export const internalLevelFromPublic = level => Math.max(1,Math.min(20,Math.trunc(Number(level)||1))) - 1;
 export const ENHANCEMENT_RULES = Object.freeze(SUCCESS_PERCENT.slice(1).map((chance,index)=>Object.freeze({
   sourceLevel:index,targetLevel:index+1,targetDisplayLevel:index+2,chance,

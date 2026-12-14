@@ -1,4 +1,4 @@
-import {BASE_TICKETS,PATH_UNLOCK_LEVEL} from './economy.js';
+import {BASE_TICKETS,PATH_UNLOCK_LEVEL,effectiveDisplayLevel} from './economy.js';
 import {initialBuild, resetBuild, buildReady} from './forge.js';
 import {signatureBuild,initialSignature} from './signature-build.js';
 import {SIGNATURE_RULESET} from './signature-v3.js';
@@ -76,7 +76,7 @@ export function mutateBall(inv, slotId, transition) {
   inv.tickets = tickets;delete inv.shields;
   inv.slots[slotId] = next;
   if(current.level>=PATH_UNLOCK_LEVEL&&next.level===0&&inv.battleSlotId===slotId)inv.battleSlotId=null;
-  if(buildReady(next)&&(!inv.highestBuild||next.level>inv.highestBuild.level)){
+  if(buildReady(next)&&(!inv.highestBuild||effectiveDisplayLevel(next)>effectiveDisplayLevel(inv.highestBuild))){
     const {lastForge,...record}=next;inv.highestBuild=structuredClone(record);
   }
   return result;
