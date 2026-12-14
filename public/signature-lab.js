@@ -32,7 +32,7 @@ export function labPreview(state,side){
 export function signatureSide(state,side){
   const b=labBuild(state,side),c=classes[b.classId],level=effectiveDisplayLevel(b);
   const tune=choices.filter(lv=>lv<=level).map(lv=>{
-    const options=lv===16?c.a:c.u.map((d,i)=>[lv===20&&c.ult?c.ult[i]:d[0],d[AUGMENT_LEVELS.indexOf(lv)+1]]);
+    const options=lv===16?c.a:c.u.map((d,i)=>[c.pickNames?.[lv]?.[i]??(lv===20&&c.ult?c.ult[i]:d[0]),d[AUGMENT_LEVELS.indexOf(lv)+1]]);
     const pick=state[side+lv]||'a';
     return select('Lv.'+lv+(lv===16?' 각성':lv===20?' 초월':' 증강'),side+lv,pick,
       options.map(([name,desc],i)=>['abc'[i],'ABC'[i]+' · '+name,desc]));

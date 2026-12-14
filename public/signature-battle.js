@@ -1,6 +1,6 @@
 // Canvas projections of the public frame only. This module never schedules
 // spawns, predicts hits, or consults the student's current inventory.
-import {SIGNATURE_CLASSES,signaturePick,signatureName} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signaturePick,signatureName} from './packages/content/signature-v3.js';
 import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
 import {signatureStyle} from './signature-feedback.js';
@@ -10,7 +10,7 @@ import {auraArt,zoneArt,hiddenPart} from './awakened-visuals.js';
 
 const turn=Math.PI*2;
 const ink=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#13639a':
-  b.abilityRevision>=5&&b.classId==='gravity'?'#593a78':SIGNATURE_CLASSES[b.classId]?.c||'#385379';
+  b.abilityRevision>=5&&b.classId==='gravity'?'#593a78':(SIGNATURE_CLASSES[b.classId]??SIGNATURE_ARCHIVE[b.classId])?.c||'#385379';
 const glow=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#48e7ff':
   b.abilityRevision>=5&&b.classId==='gravity'?'#ffc866':resolveBallVisual(b).accent||'#b0daf8';
 function ring(c,r,color,width=1){
@@ -48,7 +48,7 @@ export function combatName(b){
   return b.ballName||(b.signature?signatureName(b.classId,b.level):null);
 }
 export function loadoutLabel(b,width=Infinity){
-  const s=b.signature,c=SIGNATURE_CLASSES[b.classId];
+  const s=b.signature,c=SIGNATURE_CLASSES[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!s||!c)return '';
   const picks=s.augmentPicks||{};
   const line=Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();

@@ -1,5 +1,5 @@
 import {effectiveDisplayLevel} from './packages/content/economy.js';
-import {SIGNATURE_CLASSES as classes,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {signatureRef} from './packages/content/signature-build.js';
 import {forgeQuote,buildReady} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
@@ -29,6 +29,7 @@ export function signatureDraft(b,action,value,previous){
 // generated the controls, so a refresh/replacement can never confirm a stale choice.
 export function signatureCommand(b,draft){
   if(!draft?.value||draft.key!==key(b))return null;
+  if((draft.kind==='change'||draft.kind==='class')&&!normal.some(row=>row.id===draft.value))return null;
   const fields={...signatureRef(b),resultId:b.lastForge?.resultId};
   if(draft.kind==='change'&&!pending(b))return ['changeClass',{...signatureRef(b),classId:draft.value,confirm:true}];
   if(draft.kind!==type(b))return null;
@@ -38,7 +39,7 @@ export function signatureCommand(b,draft){
 }
 
 function buildList(b,other){
-  const c=classes[b.classId];
+  const c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!c)return '';
   const rows=[];
   const add=(lv,title,first,second)=>{
@@ -63,7 +64,9 @@ export function buildDetails(b){
 }
 
 function choicePanel(b,draft,off,canChange,mode){
-  const c=classes[b.classId],selected=draft?.value;
+  const c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId];
+  const grid=mode==='class'||mode==='change',change=mode==='change';
+  const selected=grid?normal.find(row=>row.id===draft?.value)?.id:draft?.value;
   if(mode==='hidden-offer'){
     const offer=b.hiddenOffer,rare=classes[offer?.classId];
     if(!rare)return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
@@ -74,7 +77,7 @@ function choicePanel(b,draft,off,canChange,mode){
       <div class="sig-actions">${btn('hidden','지금 공 유지',off,'no')}${btn('hidden','Lv.2로 전직',off,'yes','sf-primary')}</div>
       <small>시간이 지나면 현재 공을 유지해요.</small></section>`;
   }
-  const grid=mode==='class'||mode==='change',change=mode==='change',other=change&&classes[selected];
+  const other=change&&classes[selected];
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong>`,row.c,off||change&&row.id===b.classId)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
@@ -111,7 +114,7 @@ export function riskKey(b,quote){
 }
 
 export function signatureForge(s){
-  const b=s.me,lv=effectiveDisplayLevel(b),c=classes[b.classId],receipt=b.lastForge;
+  const b=s.me,lv=effectiveDisplayLevel(b),c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId],receipt=b.lastForge;
   const off=s.busy||!forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0));
   const blocked=off||s.room.choiceOnly||s.room.phase==='DRAINING',canChange=!!(c&&s.changePasses&&!pending(b)&&!blocked);
   const draft=s.draft?.key===key(b)?s.draft:null;

@@ -1,5 +1,5 @@
 import {SIGNATURE_META,SIGNATURE_RULESET,SIGNATURE_CLASSES} from './packages/content/signature-v3.js';
-import {signaturePreset} from './packages/content/signature-build.js';
+import {signaturePreset,migrateRetiredBomb} from './packages/content/signature-build.js';
 import {signatureCommand,signatureDraft,refreshOfferClock,pending,riskKey,eligibleEntry} from './signature-forge.js';
 import {signatureSide,labBuild,labPreview,reviewIds} from './signature-lab.js';
 import {quizMarkup,QuizAdvance,toggleAuto} from './quiz-v331.js';
@@ -200,6 +200,11 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     broadcast?.destroy();broadcast=null;
     const lesson=state.lesson,inv=lesson.inventory,selected=inv.slots[inv.selectedSlotId];
     syncLessonPhase();
+    // Only local, editable practice slots are eligible. The helper waits
+    // for any unsettled receipt, offer or match before converting a slot.
+    for(const slot of inv.slots){
+      if(slot?.classId==='sig_bomb')state.notice=migrateRetiredBomb(slot,Date.now())||state.notice;
+    }
     if(state.growthTab!=='quiz')autoNext.clear();
     let body='';
     if(state.growthTab==='quiz')body=growthQuiz();
@@ -266,6 +271,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     if(lesson.phase!=='ACTIVE'||practiceArena&&!practiceArena.done)throw Error('현재 새 CPU 경기를 시작할 수 없습니다.');
     if(receipt&&!receipt.acknowledged)throw Error('강화 결과부터 확인하세요.');
     if(!Number.isInteger(id)||!inv.slots[id])throw Error('출전 공을 먼저 선택하세요.');
+    if(inv.slots[id].classId==='sig_bomb')throw Error('이전 공의 결과와 선택을 먼저 확인하세요.');
     const own={...freezeBattleBuild(inv,id),id:'practice-me',name:'나의 공'};
     const pool=Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden),choice=pool[Math.floor(Math.random()*pool.length)];
     const opponent={...signaturePreset(choice.id,own.level,'bca',Math.random()<.5?'a':'b',own.prestige),id:'practice-cpu-1',name:'CPU 연습 상대'};

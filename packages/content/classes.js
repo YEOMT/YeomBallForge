@@ -51,6 +51,15 @@ for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = 
 // Keep the 78-profile pre-signature catalogue and its replay IDs unchanged.
 // These two profiles use the signature clock and its shared damage budgets.
 export const SIGNATURE_PROFILES = Object.freeze({
+  sig_pure_basic: ball('sig_pure_basic','기본볼','neutral','●',
+    '고유 공격 없이 몸통 충돌로 싸운다.','상시 패시브','접촉을 피하는 원거리 공격',
+    {hpScale:1.28,mass:1.16,bodyPower:1.48,speed:176,color:'#86D7FF'}),
+  sig_golden_spin: ball('sig_golden_spin','황금회전볼','neutral','◎',
+    '이동으로 채운 회전력을 철구에 싣는다.','철구 투척','예고선에서 벗어나기',
+    {hpScale:.98,mass:1,bodyPower:.86,speed:174,color:'#F7D256'},true),
+  sig_vampire: ball('sig_vampire','흡혈볼','neutral','◆',
+    '송곳니로 입힌 피해의 일부를 회복한다.','송곳니','예고 중 거리를 벌리기',
+    {hpScale:1,mass:.98,bodyPower:.90,speed:172,color:'#FF6487'},true),
   sig_brawler: ball('sig_brawler', '난투볼', 'neutral', '✊',
     '몸 충돌 → 짧은 범위의 주먹 4회 → 마지막 예정 주먹이 명중하면 추가 반발.', '몸통 접촉', '연타 도중 사거리 이탈', {color:'#ff6939'}),
   sig_taichi: ball('sig_taichi', '태극볼', 'neutral', '☯',

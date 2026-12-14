@@ -16,13 +16,16 @@ function playerText(text){
 }
 export function choiceInfo(row,level,direction){
   const i='abc'.indexOf(direction);
+  const passive=row.id==='sig_pure_basic';
   if(level===16){
     const [name,description]=row.a[i];
-    return {name,description:row.ult?playerText(description):description,trigger:'영역 전개'};
+    return {name,description:row.ult?playerText(description):description,trigger:passive?'각성(상시)':'영역 전개'};
   }
-  if(row.ult)return {name:level===20?row.ult[i]:row.u[i][0],
+  if(row.ult)return {name:row.pickNames?.[level]?.[i]??(level===20?row.ult[i]:row.u[i][0]),
     description:playerText(row.u[i][1+AUGMENT_LEVELS.indexOf(level)]),
-    trigger:level===20?'준비 후 다음 기술':level===18?'각성 영역 안에서':'기본기 강화'};
+    trigger:passive?(level===20?'초월(상시)':'상시 패시브'):
+      row.pickNames?(level===20?'초월':level===18?'각성 중':row.id==='sig_golden_spin'?'회전 강화':'흡혈 강화'):
+      level===20?'준비 후 다음 기술':level===18?'각성 영역 안에서':'기본기 강화'};
   const line=row.u[i],move=signatureStyle('v3:'+row.id+':'+level+':'+direction)?.move;
   const key=augmentTrigger(row.id,level,direction),cd=signatureCooldown(row.id,level,direction);
   const trigger=level===20?'초월 발동':triggers[key]||

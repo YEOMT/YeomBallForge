@@ -37,7 +37,7 @@ function lesson(mode='ranking') {
   return {p,q,room,slot,tick,send,enhance,advance:()=>room.advance(now),state:who=>room.state(who,now)};
 }
 
-test('Prestige in all 24 arenas affects HP and attack exactly once, never skills, image, mass, speed or radius',()=>{
+test('Prestige in all 26 arenas affects HP and attack exactly once, never skills, image, mass, speed or radius',()=>{
   assert.equal(MAX_LEVEL,19);
   assert.equal(tierOf(19),1);
   for(const classId of Object.keys(SIGNATURE_CLASSES)) {
@@ -103,13 +103,13 @@ test('Protected prestige holds and destructive failures debit/refund their slot 
 test('A paid Lv.21 or Lv.22 offers one job. Acceptance starts an empty ledger, expiry and refusal keep the upgraded build',()=>{
   for(const extra of [0,1])for(const decision of ['accepted','declined','expired']) {
     const {p,slot,send,enhance,tick,state}=lesson();
-    Object.assign(slot(),prestige('sig_bomb',extra),{investedTickets:37,safeguardUsed:true});
+    Object.assign(slot(),prestige('sig_pure_basic',extra),{investedTickets:37,safeguardUsed:true});
     Object.assign(p.inventory,{changePasses:1,safeguardUsed:true,tickets:80,highestBuild:structuredClone(slot())});
     const original=structuredClone(slot());
     const r=enhance([0,.029999,.999999],true);
     assert.equal(r.displayLevel,21+extra);
     const {offerId,classId}=slot().hiddenOffer;
-    assert.equal(classId,'sig_warlord');
+    assert.equal(classId,'sig_vampire');
     assert.equal(p.inventory.tickets,72);
     assert.equal(slot().investedTickets,45);
     const decide=()=>send('hidden',{offerId,accept:decision==='accepted'},0,p,'choice');
@@ -192,7 +192,7 @@ test('An alternate-slot offer cannot replace a queued or playing entry and inter
 test('Ranking seeding, challenge, frozen entrants, replay and tournament select the correct prestige',()=>{
   for (const mode of ['ranking','tournament']) {
     const {p,q,slot,room,send,advance,state,tick}=lesson(mode);
-    Object.assign(slot(),prestige('sig_bomb',1));
+    Object.assign(slot(),prestige('sig_pure_basic',1));
     Object.assign(createBall(p.inventory,1),prestige('sig_balloon',2));
     advance();
     assert.equal(p.initialLevel,22);

@@ -2,28 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {roster,displayLevels} from '../public/visual-map-v32.js';
+import {roster,visualArchive,displayLevels} from '../public/visual-map-v32.js';
 import {roster as legacy} from '../public/visual-map.js';
 import {getCoreVariant,resolveBallVisual,preloadVisuals,coreImage,effectImage,partImage,assetLoadStats,refreshEmblem} from '../public/visual-assets.js';
 import {publicLevel} from '../packages/content/economy.js';
-import {SIGNATURE_CLASSES,ABILITY_REVISION} from '../packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,ABILITY_REVISION} from '../packages/content/signature-v3.js';
 
 const root=new URL('../public/assets/ball-v32/',import.meta.url);
 const manifest=JSON.parse(readFileSync(new URL('manifest.json',root),'utf8'));
+const extra=JSON.parse(readFileSync(new URL('manifest-v392.json',root),'utf8'));
+const all=[...roster,...visualArchive];
 const checksum=data=>createHash('sha256').update(data).digest('hex');
 
-const newParts={brawler:['fist'],taichi:['guard'],rail:['shoe'],bomb:['charge'],one_punch:['fist'],balloon:[],warlord:['grip_open','grip_closed']};
+const newParts={pure_basic:[],golden_spin:['steelball','steelball_transcend','golden_ratio'],vampire:['bat_open','bat_closed'],brawler:['fist'],taichi:['guard'],rail:['shoe'],bomb:['charge'],one_punch:['fist'],balloon:[],warlord:['grip_open','grip_closed']};
 
-test('v3.2 and v3.9 source identities, 234 + 70 shipped PNGs and the class allowlist agree',()=>{
+test('v3.2–3.9.2 source identities, 234 + 70 + 32 PNGs and the active / archived allowlists agree',()=>{
   assert.equal(manifest.sourceManifestSha256,'ad46784be34898351c56668cef023c4e548a294a06c7747cc16b8af167b29556');
   assert.equal(manifest.collection,'v3.2');
-  assert.deepEqual(manifest.roster,roster);
-  assert.equal(roster.length,24);
+  assert.equal(extra.sourceManifestSha256,'433dcd39f9bd0488a450425f6321892fe2618d6debabe21b0ba41c753cbf9f21');
+  assert.deepEqual(Object.fromEntries([...manifest.roster,...extra.roster].map(r=>[r.classId,r])),
+    Object.fromEntries(all.map(r=>[r.classId,r])));
+  assert.equal(roster.length,26);
+  assert.deepEqual(visualArchive.map(r=>r.classId),['sig_bomb']);
   assert.equal(manifest.expansion.sourceManifestSha256,'2468d585773e33f68c63bd0c9ed5fae4e75e8732357d8ef3ec69c560969a985b');
   assert.deepEqual(new Set(roster.map(r=>r.classId)),new Set(Object.keys(SIGNATURE_CLASSES)));
   const paths=new Map();
-  for(const {classId,visualId,images,effects,parts} of roster){
-    assert.equal(visualId,SIGNATURE_CLASSES[classId].visualId);
+  for(const {classId,visualId,images,effects,parts} of all){
+    assert.equal(visualId,(SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId]).visualId);
     assert.deepEqual(Object.keys(effects).sort(),newParts[visualId]?[]:['aura','domain_symbol','ultimate_overlay']);
     const old=legacy.find(c=>c.classId===classId);
     const keys=newParts[visualId]??(old?Object.keys(old.parts):classId==='gomu_pirate'?['fist','coil','burst']:['pull','push','barrier']);
@@ -40,10 +45,12 @@ test('v3.2 and v3.9 source identities, 234 + 70 shipped PNGs and the class allow
       paths.set(path,256);
     }
   }
-  assert.equal(paths.size,304);
-  assert.equal(manifest.files.length,paths.size);
-  assert.equal(new Set(manifest.files.map(f=>f.sourceSha256)).size,paths.size);
-  for(const f of manifest.files){
+  assert.equal(paths.size,336);
+  assert.equal(manifest.files.length,304);
+  assert.equal(extra.files.length,32);
+  const files=[...manifest.files,...extra.files];
+  assert.equal(new Set(files.map(f=>f.sourceSha256)).size,paths.size);
+  for(const f of files){
     assert.match(f.path,/^classes\/[a-z_]+\/(parts\/)?ball_[a-z_]+\.png$/);
     const size=paths.get(f.path);
     assert.ok(paths.delete(f.path),f.path);
@@ -57,9 +64,9 @@ test('v3.2 and v3.9 source identities, 234 + 70 shipped PNGs and the class allow
   }
 });
 
-test('24 classes × 10 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
+test('26 active + 1 archived class × 10 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
   assert.deepEqual(displayLevels,Array.from({length:20},(_,i)=>publicLevel(i)));
-  for(const row of roster){
+  for(const row of all){
     const {classId,visualId}=row;
     assert.equal(resolveBallVisual({classId,level:0}).classId,'basic');
     for(const lv of [2,5,10,15,16,18,19,20,21,22]){

@@ -1,0 +1,70 @@
+classId,visualId,rarity,level,type,choice,name,mechanicalContract,status
+sig_pure_basic,pure_basic,normal,3,augment,a,단단한 핵,"최대 HP +4%, 질량 +3%. 공격 기술 생성 없음.",proposed-for-test
+sig_pure_basic,pure_basic,normal,3,augment,b,가벼운 튕김,"기본 이동속도 +2%, 외부 충격에 의한 벽 반발 계수 +0.02.",proposed-for-test
+sig_pure_basic,pure_basic,normal,3,augment,c,바른 중심,"최대 HP +2%, 몸통 피해 계수 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,6,augment,a,중량 압축,"질량 +4%, 몸통 피해 계수 +2%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,6,augment,b,빠른 굴림,"기본 이동속도 +2%, 몸통 피해 계수 +2%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,6,augment,c,균형 잡기,"최대 HP +3%, 외부 넉백 수용량 -3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,9,augment,a,두꺼운 구피,"최대 HP +4%, 질량 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,9,augment,b,높은 탄성,"외부 충격 벽 반발 계수 +0.03, 기본 이동속도 +1%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,9,augment,c,정확한 충돌,몸통 피해 계수 +4%. 조준·충돌 판정 범위 추가 없음.,proposed-for-test
+sig_pure_basic,pure_basic,normal,12,augment,a,무거운 정면,"질량 +4%, 몸통 피해 계수 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,12,augment,b,반사의 연속,"기본 이동속도 +2%, 외부 충격 벽 반발 계수 +0.03.",proposed-for-test
+sig_pure_basic,pure_basic,normal,12,augment,c,흐트러지지 않는 중심,"최대 HP +3%, 외부 넉백 수용량 -3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,15,augment,a,밀도 완성,"최대 HP +4%, 질량 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,15,augment,b,끊김 없는 굴림,"기본 이동속도 +2%, 몸통 피해 계수 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,15,augment,c,정직한 강타,"몸통 피해 계수 +4%, 최대 HP +2%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,18,augment,a,초밀도,"최대 HP +4%, 몸통 피해 계수 +4%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,18,augment,b,내구 반발,"기본 이동속도 +2%, 외부 충격 벽 반발 계수 +0.03.",proposed-for-test
+sig_pure_basic,pure_basic,normal,18,augment,c,초정밀 구체,"몸통 피해 계수 +3%, 질량 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,16,awakening,a,중전차,"상시 패시브. 최대 HP +8%, 질량 +8%, 기본 이동속도 -3%. 영역/시간창/스킬 발동 없음.",proposed-for-test
+sig_pure_basic,pure_basic,normal,16,awakening,b,완전체,"상시 패시브. 최대 HP +4%, 몸통 피해 계수 +5%, 이동속도 +2%. 영역/시간창/스킬 발동 없음.",proposed-for-test
+sig_pure_basic,pure_basic,normal,20,transcend,a,절대체,"상시 패시브. 최대 HP +8%, 질량 +8%. 초월 시전·추가 타격 없음.",proposed-for-test
+sig_pure_basic,pure_basic,normal,20,transcend,b,초탄성체,"상시 패시브. 기본 이동속도 +5%, 외부 충격 벽 반발 계수 +0.10. 초월 시전·추가 타격 없음.",proposed-for-test
+sig_pure_basic,pure_basic,normal,20,transcend,c,완전구체,"상시 패시브. 최대 HP +5%, 몸통 피해 계수 +5%, 질량 +4%. 초월 시전·추가 타격 없음.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,3,augment,a,균일한 회전,이동으로 축적하는 스핀 보너스 충전 효율 +8% (기본 보너스 상한 유지).,proposed-for-test
+sig_golden_spin,golden_spin,hidden,3,augment,b,경쾌한 투척,철구 발사 기본 재사용 대기 -8틱. 최소 70% 하한 적용.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,3,augment,c,접선 전달,실제 철구 적중 시 추가 접선 충격 +0.05 J_ref.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,6,augment,a,골든 리듬,스핀 충전량 50% 이상에서 실제 적중한 철구 피해 +6%.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,6,augment,b,빠른 철구,"철구 발사 속도 +5%, 전장 속도 상한 준수.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,6,augment,c,비틀린 일격,적중 시 접선 반발 방향 +4° (총 방향 변화 25° 상한).,proposed-for-test
+sig_golden_spin,golden_spin,hidden,9,augment,a,회전 균형,첫 실제 벽 반사 후 철구 속도 손실 -8% (1회만).,proposed-for-test
+sig_golden_spin,golden_spin,hidden,9,augment,b,곡면의 호,"발사 시 고정된 곡선 궤도의 전체 편향 +4° (전체 20° 상한, 유도 금지).",proposed-for-test
+sig_golden_spin,golden_spin,hidden,9,augment,c,잔류 회전,철구 첫 유효 명중에 기술 예산 +6%; 후속 독립 공격 추가 금지.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,12,augment,a,철구 연마,철구 유효 피해 +7%.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,12,augment,b,재투척 숙련,"기본 철구 쿨다운 -10틱, 발사당 한 번.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,12,augment,c,원심 반발,첫 유효 철구 적중의 접선 충격 +0.05 J_ref.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,15,augment,a,황금비 집중,스핀 충전량 50% 이상일 때 철구 유효 피해 +8%.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,15,augment,b,되튐 조절,실제 벽 반사 +1회(최대 2회). 두 번째 반사 이후 철구 피해 -10%. 당구처럼 매 벽 강화되지 않음.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,15,augment,c,회전의 축,본체 일반 몸통 피해 계수 +4%. 신규 별도 회전 피해는 각성 B 이후만.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,18,augment,a,회전 증폭,활성 각성 영역 안 실제 철구 명중에 피해 +12%. 영역 밖은 미적용.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,18,augment,b,연속 박자,활성 각성 영역 안 유효 철구 적중 후 다음 기본 쿨다운 -10틱(발동 1회).,proposed-for-test
+sig_golden_spin,golden_spin,hidden,18,augment,c,파장 전달,활성 각성 영역 안 실제 철구 명중의 접선 충격 +0.06 J_ref.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,16,awakening,a,황금장방형,각성 8초/유효 영역: 철구 유효 명중 피해 +18% 및 충전 시 정확한 φ 황금장방형 오버레이. 철구는 유도하지 않음.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,16,awakening,b,회전일체,"각성 8초/유효 영역: 본체 실제 몸통 충돌 때 추가 회전 피해 0.45×기본 공격력, 120틱 재사용·기존 몸통 root와 공유. 가짜 접촉·추적·지속 접촉 피해 금지.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,20,transcend,a,완전한 황금회전,"다음 정상 철구 발사 1회를 강화: 기술 예산 +35%, 회전 충격 명확히 강화. 초월 파츠 사용, 새 발사 6회 금지.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,20,transcend,b,쌍철구의 기적,"다음 정상 발사 때 10틱 간격의 철구 두 개. 공유 총 기술 예산 최대 기본 샷의 1.65배, 각 탄은 별도 실제 궤적·판정, 자동 추적 금지.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,20,transcend,c,무한회전의 계승,다음 정상 철구가 실제 적중하면 0.25초 뒤 같은 대상에 한정된 회전 여운 추가 피해(본 루트 기술 예산의 +30% 이내). 미명중·무효 적중이면 여운 없음.,proposed-for-test
+sig_vampire,vampire,hidden,3,augment,a,첫 갈증,송곳니 유효 직접 피해 +5%.,proposed-for-test
+sig_vampire,vampire,hidden,3,augment,b,잔혈 흡수,유효 송곳니 피해에서 회복하는 비율 +3%p; 경기 총회복 상한 유지.,proposed-for-test
+sig_vampire,vampire,hidden,3,augment,c,야행 본능,현재 HP 50% 미만일 때 기본 이동속도 +3%. 회복 후 조건 해제.,proposed-for-test
+sig_vampire,vampire,hidden,6,augment,a,송곳니 연마,"송곳니 실제 판정 사거리 +6 월드 단위, 공통 상한 128.",proposed-for-test
+sig_vampire,vampire,hidden,6,augment,b,안정된 혈맥,공격 root별 회복 상한 +최대 HP의 0.5%p. 경기 상한 유지.,proposed-for-test
+sig_vampire,vampire,hidden,6,augment,c,급습,"HP 45% 미만일 때 다음 송곳니 기본 쿨다운 -8틱, 하한 70%.",proposed-for-test
+sig_vampire,vampire,hidden,9,augment,a,깊은 이빨,송곳니 유효 직접 피해 +7%.,proposed-for-test
+sig_vampire,vampire,hidden,9,augment,b,진홍 맥동,"경기당 회복 한도 +최대 HP의 2%p, 공통 최대치 내.",proposed-for-test
+sig_vampire,vampire,hidden,9,augment,c,피의 분노,HP 40% 미만일 때 송곳니 유효 피해 +8%.,proposed-for-test
+sig_vampire,vampire,hidden,12,augment,a,빠른 물기,"송곳니 예고 -2틱, 최소 9틱, 방향 고정은 그대로.",proposed-for-test
+sig_vampire,vampire,hidden,12,augment,b,응축 생명력,실제로 지급 가능한 송곳니 회복 비율 +4%p.,proposed-for-test
+sig_vampire,vampire,hidden,12,augment,c,어둠의 발걸음,HP 40% 미만일 때 기본 이동속도 +4%. 상대 추적 조향 없음.,proposed-for-test
+sig_vampire,vampire,hidden,15,augment,a,사냥 본능,송곳니 기본 쿨다운 -10틱. 빗나감 재시도는 별도 하한 준수.,proposed-for-test
+sig_vampire,vampire,hidden,15,augment,b,혈액 보존,송곳니 유효 직접 피해로 인한 회복 비율 +4%p. 다른 공격으로 흡혈 확장 금지.,proposed-for-test
+sig_vampire,vampire,hidden,15,augment,c,광란의 송곳니,HP 40% 미만일 때 일반 몸통 피해 계수 +6%.,proposed-for-test
+sig_vampire,vampire,hidden,18,augment,a,혈색 추격,활성 각성 영역 안 실제 송곳니 적중에 직접 피해 +12%.,proposed-for-test
+sig_vampire,vampire,hidden,18,augment,b,핏빛 축복,활성 각성 영역 안 실제 송곳니 적중의 회복 비율 +10%p. 다른 영역 효과 없음.,proposed-for-test
+sig_vampire,vampire,hidden,18,augment,c,피의 공명,HP 40% 미만·활성 각성 영역 안 송곳니 실적중 시 다음 기본 쿨다운 -10틱(1회).,proposed-for-test
+sig_vampire,vampire,hidden,16,awakening,a,불사의 혈족,"각성 8초/유효 영역: 송곳니 유효 피해 회복 비율 기본 24%→39%, root 상한 6% 최대 HP, 경기 회복 상한 26% 최대 HP. 치명타 후 부활 없음.",proposed-for-test
+sig_vampire,vampire,hidden,16,awakening,b,혈귀의 광란,"각성 8초/유효 영역: 송곳니 유효 피해 +25%; HP 40% 미만이면 추가 +10%. 회복 비율은 최대 12%, 실적중 조건 유지.",proposed-for-test
+sig_vampire,vampire,hidden,20,transcend,a,혈월의 포식,"다음 실제 송곳니 적중 1회: 직접 피해 +10%, 회복 비율 +20%p, 모든 회복 상한 준수. 미명중 시 소모 규칙은 기존 READY 정책 따름.",proposed-for-test
+sig_vampire,vampire,hidden,20,transcend,b,심홍 광란,"다음 실제 송곳니 적중 1회: 직접 피해 +35%, 해당 쿨다운 -15틱, 회복 비율은 최대 12%로 제한.",proposed-for-test
+sig_vampire,vampire,hidden,20,transcend,c,피의 균형,다음 실제 송곳니 적중 1회: 직접 피해 +15% 및 회복 비율 +8%p. 별도 투사체/무접촉 흡혈 없음.,proposed-for-test

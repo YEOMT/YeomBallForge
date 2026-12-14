@@ -23,6 +23,9 @@ export const themes=Object.freeze(Object.fromEntries([
   ['sig_bomb','#FFB151','#632E1C','heavy','파편'],
   ['sig_one_punch','#FFDD72','#691E46','heavy','정권'],
   ['sig_balloon','#FF9FD0','#632341','round','탄성'],
+  ['sig_pure_basic','#86D7FF','#154379','round','몸통 충돌'],
+  ['sig_golden_spin','#F7D256','#594310','heavy','회전 철구'],
+  ['sig_vampire','#FF6487','#541634','heavy','송곳니'],
   ['sig_warlord','#D7B5FF','#461E54','heavy','잡기'],
   ['muhahan','#48E7FF','#102D62','edge','얇은 경계선'],
 ].map(([id,color,outline,face,motif])=>[id,Object.freeze({id,color,outline,face,motif})])));

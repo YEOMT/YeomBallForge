@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
-import {signaturePreset} from '../packages/content/signature-build.js';
+import {stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {contactArena} from './archived-contact-fixture.js';
 
 // Fix the incoming trajectory only. The real solver detects each contact,
 // assigns the episode, and decides whether a hit or a miss was registered.
 function fixture(kind,level=2,path='c',zone='a'){
-  const a=createArena([
-    {id:'p',...signaturePreset('sig_'+kind,level-1,path,zone)},
-    {id:'q',...signaturePreset('basic',0)}
+  const a=contactArena([
+    ['p','sig_'+kind,level-1,path,zone],
+    ['q','basic',0]
   ],{seed:39102,id:'contact'});
   const [p,q]=a.balls;
   return {a,p,q,s:p.sig.state};

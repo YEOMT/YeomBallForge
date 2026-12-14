@@ -1,5 +1,5 @@
 import {signatureStats} from './packages/content/signature-stats.js';
-import {SIGNATURE_CLASSES,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {resolveBallVisual} from './visual-assets.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import { CLASSES, SIGNATURE_PROFILES, ELEMENTS, COMBAT } from './packages/content/classes.js';
@@ -12,7 +12,7 @@ export const tierLabel = build => 'Lv.' + effectiveDisplayLevel(build);
 export function ballOf(build){
   if(build?.rulesetId===SIGNATURE_RULESET||build?.ballId?.startsWith('v3:')){
     const [,id,lv]=build.ballId?.split(':')||[],level=build.level??Number(lv)-1;
-    const classId=build.classId||id||'basic',row=SIGNATURE_CLASSES[classId];
+    const classId=build.classId||id||'basic',row=SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId];
     const name=build.ballName||signatureName(classId,level);
     return {id:build.ballId,classId,level,prestige:build.prestige??0,tier:tierOf(level),color:row?.c,name,profileName:name,hidden:!!row?.hidden,rulesetId:SIGNATURE_RULESET,
       abilityRevision:build.abilityRevision,targetDisplayLevel:build.targetDisplayLevel};

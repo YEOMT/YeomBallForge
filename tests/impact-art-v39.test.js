@@ -7,7 +7,7 @@ import {feedbackFor,FEEDBACK_LIMITS} from '../public/combat-feedback.js';
 import {drawLink} from '../public/signature-ink.js';
 import {signatureSignal,signatureStyle} from '../public/signature-feedback.js';
 import {soundCategory} from '../public/game-audio.js';
-import {SIGNATURE_AUGMENTS} from '../packages/content/signature-v3.js';
+import {SIGNATURE_AUGMENTS,SIGNATURE_DOMAINS} from '../packages/content/signature-v3.js';
 
 function paint(){
   const records=[];
@@ -114,7 +114,8 @@ test('v3.9 · elastic pose is visual only. Jab rhythm never exceeds the existing
   assert.equal(feedbackFor(mid).shake,0);
   assert.ok(feedbackFor(last).stopMs>0);
   assert.deepEqual(FEEDBACK_LIMITS,{maxStopMs:90,stopPerSecondMs:120,normalEffects:96,lowEffects:24,sfxVoices:4,sfxNodes:8});
-  for(const card of SIGNATURE_AUGMENTS.filter(c=>c.classId.startsWith('sig_'))){
+  const newDomains=SIGNATURE_DOMAINS.filter(c=>['sig_pure_basic','sig_golden_spin','sig_vampire'].includes(c.classId));
+  for(const card of [...SIGNATURE_AUGMENTS.filter(c=>c.classId.startsWith('sig_')),...newDomains]){
     assert.equal(signatureStyle(card.id).contactLabel,card.name,card.id);
   }
 });
