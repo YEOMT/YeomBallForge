@@ -375,6 +375,69 @@
       "face": "edge",
       "motif": "얇은 경계선",
       "example": "이중 수렴"
+    },
+    {
+      "id": "sig_brawler",
+      "name": "난투볼",
+      "color": "#FF9763",
+      "outline": "#632617",
+      "face": "rush",
+      "motif": "짧은 잽",
+      "example": "백렬난무"
+    },
+    {
+      "id": "sig_taichi",
+      "name": "태극볼",
+      "color": "#8DE9FF",
+      "outline": "#173F68",
+      "face": "round",
+      "motif": "회전 방어",
+      "example": "무극수"
+    },
+    {
+      "id": "sig_rail",
+      "name": "레일볼",
+      "color": "#63F9DC",
+      "outline": "#173F4B",
+      "face": "rush",
+      "motif": "벽 질주",
+      "example": "종단질주"
+    },
+    {
+      "id": "sig_bomb",
+      "name": "폭탄볼",
+      "color": "#FFB151",
+      "outline": "#632E1C",
+      "face": "heavy",
+      "motif": "파편",
+      "example": "초단도화"
+    },
+    {
+      "id": "sig_one_punch",
+      "name": "일격볼",
+      "color": "#FFDD72",
+      "outline": "#691E46",
+      "face": "heavy",
+      "motif": "정권",
+      "example": "필살정권"
+    },
+    {
+      "id": "sig_balloon",
+      "name": "풍선볼",
+      "color": "#FF9FD0",
+      "outline": "#632341",
+      "face": "round",
+      "motif": "탄성",
+      "example": "왕풍선 충돌"
+    },
+    {
+      "id": "sig_warlord",
+      "name": "투신볼",
+      "color": "#D7B5FF",
+      "outline": "#461E54",
+      "face": "heavy",
+      "motif": "잡기",
+      "example": "패왕메치기"
     }
   ],
   "refund": {
