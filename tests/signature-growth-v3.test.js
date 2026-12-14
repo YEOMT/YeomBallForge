@@ -552,7 +552,7 @@ test('signature-v3 · teacher and students see the selected tournament entrant e
 
 test('signature-v3 · official results grant one pass to both, preserve all picks and block farming',()=>{
   for(const mode of ['ranking','tournament']){
-    const {p,q,room,command,slot,assign,waitForEnd,students,now}=setup(mode);
+    const {p,q,room,command,slot,assign,waitForEnd,students,now,advance}=setup(mode);
     assign('mace',15);assign('blade',15,q);
     room.advance(0);
     if(mode==='ranking'){
@@ -563,7 +563,7 @@ test('signature-v3 · official results grant one pass to both, preserve all pick
       for(const s of students)command('queue',{},s);
       assert.throws(()=>command('resetBall'));
       assert.throws(()=>command('changeClass',{classId:'frost',confirm:true}));
-    }else room.advance(0);
+    }else advance(4000);
     waitForEnd();
     for(const s of students)assert.equal(s.inventory.changePasses,1);
     if(mode==='ranking'){
@@ -594,7 +594,7 @@ test('signature-v3 · official results grant one pass to both, preserve all pick
     assert.equal(p.inventory.changePasses,mode==='ranking'?0:1);
   }
   const solo=setup('tournament',1);
-  solo.room.advance(0);solo.room.advance(0);
+  solo.room.advance(0);solo.advance(4000);
   assert.equal(solo.p.inventory.changePasses,0);
 });
 
@@ -617,7 +617,10 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     }
     room.advance(now());
     if(mode==='ranking')for(const student of [p,q])command('queue',{},student);
-    else room.advance(now());
+    else {
+      advance(4000);
+      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',type:'watchMode',enabled:true},now());
+    }
     // Ranking has a 3-second entrance countdown before the same 3.4s combat.
     for(let i=0;i<(mode==='ranking'?64:34);i++)advance(100);
     const jobs=['gomu_pirate','muhahan'];

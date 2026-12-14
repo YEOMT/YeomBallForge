@@ -70,7 +70,7 @@ export function sendCupSnapshot(ws,packet){
     return output(ws,packet,true);
   }
   const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
-    b.matches,b.broadcast]);
+    b.matches,b.broadcast,b.cupPresentation?.bracketRevision,Math.ceil((b.cupPresentation?.remainingMs??0)/1000)]);
   if(idleCups.get(ws)===key)return false;
   if(!output(ws,packet,true))return false;
   idleCups.set(ws,key);
@@ -147,6 +147,7 @@ function sendState(room,p,now,ackCommandId) {
   if(ackCommandId)snapshot.ackCommandId=ackCommandId;
   if(!output(p.socket,snapshot))return false;
   room.ranking?.pendingEndings.delete(p.id);
+  room.ranking?.invites?.dirty.delete(p.id);
   return !!snapshot.room.battle?.arenas?.length;
 }
 
@@ -234,6 +235,7 @@ export function createGameServer(options = {}) {
   function drop(room, reason) {
     rooms.delete(room.code);
     dirty.delete(room);
+    room.ranking?.invites.end();
     room.closed = true;
     for (const user of room.members()) {
       user.socket?.close(4002, reason);
@@ -254,6 +256,7 @@ export function createGameServer(options = {}) {
       const old = p.socket;
       // Replacement can beat the old close callback. Never requeue a disconnected
       // pupil, and never cancel a duel that has already been allocated.
+      r.ranking?.invites.disconnect(p);
       if (p.queue) r.ranking.cancel(p, true);
       room = r; user = p; p.epoch++; p.socket = ws; room.emptySince = null;
       clearTimeout(idle);
@@ -280,6 +283,7 @@ export function createGameServer(options = {}) {
           return output(ws, { type:'ack', commandId:msg.commandId, ok:true, data:room.commandStatus(user,msg) });
         }
         let data;
+        const invitation=['challenge','challengeRespond','challengeCancel'].includes(msg.type);
         const progressOnly=user?.role==='student'&&room.phase==='ACTIVE'&&
           room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId&&PRIVATE_PROGRESS.has(msg.type);
         const previousNews=progressOnly?room.announcements.at(-1):null;
@@ -325,6 +329,10 @@ export function createGameServer(options = {}) {
         output(ws, { type: 'ack', commandId: msg.commandId, ok: true, data },false,msg.type==='replay',room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId);
         if (room.closed) return drop(room, 'room closed');
         if (msg.type === 'bankPreview' || msg.type === 'replay') return;
+        if(msg.type==='watch'&&room.cup){
+          sendState(room,user,now,msg.commandId);
+          dirty.add(room);return;
+        }
         if (msg.type === 'watch') {
           output(ws, room.battlePacket(user), true);
           return;
@@ -335,8 +343,10 @@ export function createGameServer(options = {}) {
         // Avoid queuing another 30 full snapshots for every private answer.
         // Phase transitions, new headlines, matching and final frames retain
         // their immediate delivery paths.
-        if(!progressOnly||room.phase!=='ACTIVE'||previousNews!==room.announcements.at(-1)||
-          previousRanking!==room.ranking?.version)dirty.add(room);
+        // Direct consent has a dedicated private dirty set including the
+        // teacher. Everyone else sees availability at the usual summary.
+        if(!invitation&&(!progressOnly||room.phase!=='ACTIVE'||previousNews!==room.announcements.at(-1)||
+          previousRanking!==room.ranking?.version&&!room.ranking.invites.dirty.size))dirty.add(room);
       } catch (err) {
         output(ws, { type: 'ack', commandId: typeof msg?.commandId === 'string' ? msg.commandId.slice(0, 96) : null, ok: false,
           error: err instanceof SyntaxError ? '올바른 JSON 요청이 아닙니다.' : err.message, ...(err.code==='SESSION_EXPIRED'?{code:err.code}:{}), ...(err.code==='VERSION_MISMATCH'?{code:err.code,recovery:'refresh'}:{}) });
@@ -346,6 +356,7 @@ export function createGameServer(options = {}) {
       clearTimeout(idle);
       if (user?.socket !== ws) return;
       user.socket = null;
+      room.ranking?.invites.disconnect(user);
       if(room.ranking&&user.queue)room.ranking.cancel(user,true);
       if (!room.closed) {
         dirty.add(room);
@@ -368,11 +379,13 @@ export function createGameServer(options = {}) {
       }
       if (room.tick(now)) dirty.add(room);
       if (!frameDue) continue;
-      const stateDue = dirty.delete(room) || (summaryDue && ['QUIZ','FORGE','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
+      const cupChange=room.cup&&room.sentCupStage!==room.cup.stageId;
+      if(cupChange)room.sentCupStage=room.cup.stageId;
+      const stateDue = dirty.delete(room)||cupChange||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
       const cache = new Map();
       for (const p of room.members()) {
         if (!p.socket) continue;
-        if (stateDue || room.ranking?.pendingEndings.has(p.id)) {
+        if (stateDue || room.ranking?.pendingEndings.has(p.id)||room.ranking?.invites.dirty.has(p.id)) {
           const hasLiveArena=sendState(room,p,now);
           // A full state already contains this viewer's live duel at this
           // tick. Avoid submitting a duplicate job to the compression pool.

@@ -109,7 +109,7 @@ test('T02 · exact T boundaries and pause protect one grace period for both slot
 test('T02 · delayed tick consumes the original deadline and cannot reopen a decision',()=>{
   const {r,p,at,set,attempt}=session();
   at(119999);set(15);attempt(0);
-  at(126000);assert.equal(r.phase,'LOCKED');assert.equal(r.deadline,130000);assert.equal(p.build.level,14);
+  at(126000);assert.equal(r.phase,'LOCKED');assert.equal(r.deadline,129000);assert.equal(p.build.level,14);
   at(130000);assert.equal(r.phase,'BATTLE');
 });
 
@@ -144,6 +144,8 @@ test('T04 · cheer visibility, cooldown, broadcast status and replayed command',
   assert.equal(r.competition.tick,seed);
   for(const who of [host,...players])assert.deepEqual(state(who).room.cheers,r.cheers);
   assert.equal(r.cheers.length,1);
+  assert.equal(state(sender).room.battle.arenas.length,0);
+  cmd(host,'watchMode',{enabled:true});
   assert.equal(state(sender).room.battle.arenas.length,1);
   assert.equal(state(sender).room.battle.arenas[0].id,r.focus(host));
   assert.equal(state(sender).room.battle.broadcast.players.length,2);
@@ -167,13 +169,17 @@ for(const size of [25,30])test('T04 · '+size+' entrants play every wave through
   at(clock);
   const waiting=players.find(p=>!c.active.some(a=>a.balls.some(b=>b.id===p.id)));
   assert.ok(waiting);
+  assert.equal(state(waiting).room.battle.arenas.length,0);
+  cmd(host,'watchMode',{enabled:true});
   assert.equal(state(waiting).room.battle.arenas.length,1);
   for(let i=0;i<2400&&!c.done;i++){
     peak=Math.max(peak,c.active.length);
     if(c.roundSize===2)finalSeen=true;
-    if(!cheered&&c.round>=2){
+    if(!cheered&&c.round>=2&&r.cup.stage==='round-live'){
       const out=players.find(p=>c.totals.get(p.id).eliminatedBy);
       assert.ok(out);
+      assert.equal(state(out).room.battle.arenas.length,0);
+      cmd(host,'watch',{matchId:c.active[0].id});
       assert.equal(state(out).room.battle.arenas.length,1);
       const command={emoji:'🔥',commandId:'eliminated'};
       cmd(out,'cheer',command);cmd(out,'cheer',command);
@@ -189,7 +195,10 @@ for(const size of [25,30])test('T04 · '+size+' entrants play every wave through
   assert.equal(r.completedDuels.size,size-1);
   assert.equal(r.phase,'BATTLE');
   at(clock+4499);assert.equal(r.phase,'BATTLE');
-  at(clock+4500);assert.equal(r.phase,'RESULTS');
+  at(clock+4500);assert.equal(r.phase,'BATTLE');
+  assert.equal(state(host).room.battle.cupPresentation.stage,'round-results');
+  at(clock+8499);assert.equal(r.phase,'BATTLE');
+  at(clock+8500);assert.equal(r.phase,'RESULTS');
   const results=state(host).room.results.tournament;
   assert.equal(results.length,size);
   assert.equal(results.filter(p=>p.rank===1).length,1);

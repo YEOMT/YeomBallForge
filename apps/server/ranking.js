@@ -1,3 +1,4 @@
+import {DuelInvites} from './duel-invites.js';
 import { randomInt, randomUUID, createHash } from 'node:crypto';
 import { deflateSync, inflateSync } from 'node:zlib';
 import { ensure, PREPARATION } from '../../packages/protocol/index.js';
@@ -34,6 +35,7 @@ export function eloDelta(a,b,score){const delta=Math.round(RANKING_RULES.k*(scor
 
 export class RankingSession {
   constructor(room,now) {
+    this.invites=new DuelInvites(this);
     this.room=room;this.clockMs=0;this.lastAt=now;this.phaseEndAt=PREPARATION.quizMs;this.endAt=null;this.drainAt=null;
     this.tournament=room.settings.mode==='tournament'&&signatureBuild(room);
     this.finalTournament=room.settings.mode==='ranking'&&room.settings.finalTournament===true&&signatureBuild(room);
@@ -207,7 +209,7 @@ export class RankingSession {
       this.phaseEndAt=null;
       // A delayed tick must not restart either the grace or bracket timer.
       this.room.startTournament(now-(this.clockMs-boundary));
-      if(this.room.deadline<=now)this.room.advance(now);
+      if(this.room.deadline<=now)this.room.tick(now);
     }
   }
   advancePreparation(now,manual=false){
@@ -236,6 +238,7 @@ export class RankingSession {
       buildRevision:b.revision,buildVersion:b.buildVersion??'2.5.0'};
   }
   queue(p,slotId,instanceId,buildRevision) {
+    ensure(!this.invites.has(p),'도전장을 먼저 취소하거나 응답하세요.');
     this.selected(p,slotId);ensure(!p.queue&&!p.currentMatch,'이미 대기하거나 경기 중입니다.');
     ensure(p.inventory.battleSlotId===slotId,'대결 탭에서 출전할 공을 먼저 선택하세요.');
     const b=p.inventory.slots[slotId];ensure(buildReady(b)&&(!b.lastForge||b.lastForge.acknowledged),'공·히든·특성 선택과 결과 확인을 마치세요.');
@@ -267,40 +270,22 @@ export class RankingSession {
     }
     return this.capacityAvailable();
   }
-  availability(p){
+  availability(p,checking=false){
     if(!p||p.waiting||!p.inventory)return {available:false,status:'waiting',reason:'다음 경기 참가 대기'};
     if(p.socket?.readyState!==1)return {available:false,status:'offline',reason:'접속 끊김'};
     if(p.currentMatch)return {available:false,status:'playing',reason:'경기 중'};
     if(this.clockMs<(p.matchReadyAt??0))return {available:false,status:'finishing',reason:'경기 결과 연출 중'};
+    if(p.queue)return {available:false,status:'queued',reason:'빠른 매칭 대기'};
+    if(!checking&&this.invites.has(p))return {available:false,status:'busy',reason:'대결 대기 중'};
     const slotId=p.queue?.slotId??p.inventory.battleSlotId,b=p.inventory.slots[slotId];
     if(!b)return {available:false,status:'unselected',reason:'출전 공 선택 중'};
-    if(!buildReady(b)||b.lastForge&&!b.lastForge.acknowledged)
+    if(!buildReady(b)||b.lastForge&&!b.lastForge.acknowledged||
+      p.inventory.slots.some(ball=>ball&&(!buildReady(ball)||ball.lastForge&&!ball.lastForge.acknowledged)))
       return {available:false,status:'choosing',reason:'강화 결과·능력 선택 중'};
     if(b.locked&&!p.queue)return {available:false,status:'locked',reason:'출전 공 확인 중'};
-    return {available:true,status:p.queue?'queued':'ready',reason:p.queue?'자동 매칭 대기':'도전 가능',slotId};
+    return {available:true,status:'ready',reason:'도전 가능',slotId};
   }
-  challenge(p,msg){
-    const target=this.room.students.get(msg.targetId);
-    ensure(target&&target!==p,'다른 참가자를 선택하세요.');
-    ensure(!p.queue&&!p.currentMatch,'자동 매칭을 취소하거나 경기를 마친 뒤 도전하세요.');
-    ensure(this.clockMs>=(p.matchReadyAt??0),'경기 결과를 확인한 뒤 다시 도전하세요.');
-    const available=this.availability(target);
-    ensure(available.available,available.reason+' · 다른 상대를 선택하세요.');
-    // Validate both current builds before taking either lock. Commands are
-    // serialized on the room, so a second challenge cannot claim this target.
-    this.selected(p,msg.slotId);
-    const own=p.inventory.slots[msg.slotId],other=target.inventory.slots[available.slotId];
-    ensure(p.inventory.battleSlotId===msg.slotId,'대결 탭에서 출전할 공을 먼저 선택하세요.');
-    ensure(buildReady(own)&&(!own.lastForge||own.lastForge.acknowledged)&&!own.locked,
-      '공·히든·특성 선택과 결과 확인을 마치세요.');
-    ensure(own.instanceId===msg.instanceId&&own.revision===msg.buildRevision,'출전 공이 바뀌었습니다. 다시 눌러 주세요.');
-    ensure(this.makeRoomForMatch(),'서버가 경기 기록을 정리하고 있습니다. 잠시 뒤 다시 도전하세요.');
-    this.queue(p,msg.slotId,msg.instanceId,msg.buildRevision);
-    if(!target.queue)this.queue(target,available.slotId,other.instanceId,other.revision);
-    const match=this.startMatch(p,target,'challenge');
-    this.version++;
-    return {matchId:match.id,targetId:target.id};
-  }
+  challenge(p,msg){return this.invites.send(p,msg);}
   cancel(p,disconnected=false) {
     if(p.queue&&disconnected)p.queueCancelled=true;
     ensure(!p.currentMatch,'이미 경기가 배정되어 대기를 취소할 수 없습니다.');
@@ -327,6 +312,10 @@ export class RankingSession {
     }
     if(msg.type==='nextQuestion'){ensure(quiz||active,'지금은 문제를 풀 수 없습니다.');this.nextQuestion(p);return {question:publicQuestion(p.rankingQuestion),quizWaitMs:this.waitMs(p)};}
     ensure(active||forge||grace||(drain&&CHOICE_COMMANDS.has(msg.type)),'지금은 강화하거나 대결할 수 없습니다.');
+    if(msg.type==='challengeRespond'||msg.type==='challengeCancel'){
+      ensure(active&&this.room.settings.mode==='ranking','리그 진행 중에만 도전할 수 있습니다.');
+      return this.invites.decide(p,msg);
+    }
     if(this.signature&&msg.type!=='cancelQueue'){
       ensure(validSlot(msg.slotId),'현재 슬롯을 선택하세요.');
       if(msg.type==='createBall'){
@@ -380,6 +369,9 @@ export class RankingSession {
   }
   matchWaiting() {
     if(this.room.phase!=='ACTIVE'||this.room.paused||this.clockMs>=this.endAt)return;
+    this.invites.check();
+    this.invites.startApproved();
+    if(this.invites.approved.size)return;
     // A close callback may run after this tick; never match a stale socket.
     for(const p of this.room.active())if(p.queue&&p.socket?.readyState!==1)this.cancel(p,true);
     let waiting=this.room.active().filter(p=>p.queue&&!p.currentMatch&&p.socket?.readyState===1&&
@@ -545,12 +537,14 @@ export class RankingSession {
     // A teacher can end a paused class. Drain accepted matches on logical time
     // from this instant; the real time spent paused is never caught up.
     this.advanceClock(now);this.room.paused=false;this.room.left=0;
+    this.invites.end();
     this.room.phase='DRAINING';this.room.phaseRevision++;this.drainStartAt=boundary??this.clockMs;
     this.drainAt=this.drainStartAt+RANKING_RULES.drainMs;
     this.room.deadline=now+Math.max(0,this.drainAt-this.clockMs);
     for(const p of this.room.active())if(p.queue)this.cancel(p);
   }
   finish() {
+    this.invites.end();
     for(const m of [...this.active.values()])this.settle(m,true,'종료 정리 시간 초과: 무효 경기');
     for(const p of this.room.active()) {
       p.autoFinalized=[];
@@ -673,9 +667,9 @@ export class RankingSession {
         const entry=availability.available?participant.inventory.slots[availability.slotId]:null;
         const publicRow={...row,status:availability.status,statusText:availability.reason,
           availability:['ready','queued','playing','offline'].includes(availability.status)?availability.status:'unready',
-          availabilityLabel:availability.reason,challengeReason:availability.reason,
+          availabilityLabel:availability.reason,challengeReason:this.invites.cooldown(p,participant)?'거절 후 20초 동안 재신청할 수 없어요.':availability.reason,
           ...(entry?{entryBall:{classId:entry.classId,level:entry.level,ballName:entry.ballName}}:{}),
-          challengeable:this.room.phase==='ACTIVE'&&!this.room.paused&&row.id!==p.id&&availability.available,
+          challengeable:this.room.phase==='ACTIVE'&&!this.room.paused&&row.id!==p.id&&availability.available&&!this.invites.cooldown(p,participant),
           wins:participant?.wins??0,losses:participant?.losses??0};
         if(!this.signature)return publicRow;
         const id=this.room.students.get(row.id)?.recentMatches?.[0];
@@ -686,14 +680,14 @@ export class RankingSession {
     const ranking={version:this.version,phase:this.room.phase,preparation,seeded:this.seeded,seededAt:this.seededAt,
       finalTournament:this.finalTournament,finalsStarted:this.finalsStarted,tournament:this.tournament,
       leagueStandings:this.leagueStandings,standings:publicStandings,
-      ...(p.role==='teacher'?{initialStandings:this.initialStandings,autoWatch:p.autoWatch!==false,pinnedMatchId:p.pinnedMatchId??null}:{}),top10:publicStandings.slice(0,10),matches:p.role==='teacher'?this.matchList():[],
+      ...(p.role==='teacher'?{pendingInvites:this.invites.pending,approvedPairs:this.invites.approved.size,initialStandings:this.initialStandings,autoWatch:p.autoWatch!==false,pinnedMatchId:p.pinnedMatchId??null}:{}),top10:publicStandings.slice(0,10),matches:p.role==='teacher'?this.matchList():[],
       initialQuiz:{total:this.initialParticipants.length,complete:this.initialParticipants.filter(id=>{const s=this.room.students.get(id);return s?.initialAnswered===s?.initialQuestionCount;}).length},
       activeCount:this.active.size,pendingStudents:this.room.phase==='DRAINING'?this.drainingStudents():0,
       queued:this.room.active().filter(p=>p.queue).length,clockMs:this.clockMs,draining:this.room.phase==='DRAINING',
       remainingMs:end===null||['RESULTS','BATTLE','LOCKED'].includes(this.room.phase)?0:Math.max(0,end-this.clockMs),
       economyVersion:ECONOMY_VERSION,rulesetVersion:RULESET_VERSION,...this.versions,packId:this.room.settings.packId,
       queueNotice:this.recordBytes+(this.active.size+1)*RANKING_RULES.maxRecordBytes>RANKING_RULES.maxArchiveBytes?'경기 기록 메모리 상한으로 새 매칭을 기다리고 있습니다.':
-        p.queue&&this.room.active().filter(s=>s.queue&&s.socket?.readyState===1).length<2?'자동 매칭 대기 중 · 순위표에서 도전 가능한 상대를 직접 고를 수 있어요.':null};
+        p.queue&&this.room.active().filter(s=>s.queue&&s.socket?.readyState===1).length<2?'빠른 매칭 대기 중 · 취소 후 순위표에서 도전할 수 있어요.':null};
     if(p.role==='teacher'){
       ranking.featured=this.featured.update([...this.active.values()],this.clockMs,standings);
       ranking.broadcastQueue=this.broadcastHistory.map(id=>{
@@ -707,7 +701,7 @@ export class RankingSession {
     const inv=p.inventory;
     if(!inv)return {ranking,me:{waiting:true}};
     const slots=inv.slots.map(publicBuild),selected=slots[inv.selectedSlotId];
-    return {ranking,me:{inventory:{slots,
+    return {ranking,me:{...this.invites.privateState(p),inventory:{slots,
       ...(this.signature?{rulesetId:inv.rulesetId,generations:[...inv.generations],safeguardUsed:inv.safeguardUsed,changePasses:inv.changePasses}:{}),
       selectedSlotId:inv.selectedSlotId,growSlotId:inv.growSlotId,battleSlotId:inv.battleSlotId,tickets:inv.tickets,funded:inv.funded,highestBuild:publicBuild(inv.highestBuild)},
       ...(this.signature?{

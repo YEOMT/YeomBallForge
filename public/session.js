@@ -173,6 +173,7 @@ export class SessionUI {
     // The transport orders both packet types by stateSeq. A full state can
     // carry the only terminal arena, including when the last duel drains.
     this.lastFrame = this.room.battle ?? null;
+    const revoked=(this.me?.incomingChallenge||this.me?.outgoingChallenge)&&message.me.challengeNotice;
     const matchChanged=message.me.currentMatch!==this.me?.currentMatch;
     this.me = message.me;
     if(this.resultsClock){
@@ -228,6 +229,7 @@ export class SessionUI {
       this.feedback = "";
       if (this.attached&&!this.resultsClock?.frame) window.scrollTo({top:0,behavior:"instant"});
     }
+    if(revoked&&!['ACTIVE','DRAINING'].includes(this.room.phase))return this.notify(revoked);
     this.render();
   }
 
@@ -269,7 +271,7 @@ export class SessionUI {
       toolbar.append(head,shell.querySelector('[data-ops]'));
     }
     const hasClock = !['LOBBY','RESULTS'].includes(room.phase);
-    const phaseLabel=room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
+    const phaseLabel=room.battle?.cupPresentation&&room.phase!=='RESULTS'?'토너먼트':room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
     const phaseKey=[room.runId,room.phase,room.choiceOnly,room.paused,me.waiting].join(':');
     if(this.phaseAnnouncementKey!==phaseKey){
       this.phaseAnnouncementKey=phaseKey;
@@ -293,7 +295,7 @@ export class SessionUI {
       this.broadcast?.destroy();this.broadcast=null;
       if(!this.ranking){body._html=null;this.ranking=new RankingView(body,this);}
       this.ranking.update();
-    } else if (room.phase === "BATTLE") {
+    } else if (room.phase === "BATTLE" || room.phase==="LOCKED"&&room.battle?.cupPresentation) {
       this.ranking?.destroy();this.ranking=null;
       if (!this.broadcast) {
         body._html = null;
@@ -354,6 +356,7 @@ export class SessionUI {
     if(this.resultsClock?.frame)return;
     const clock = this.attached && this.root.querySelector("[data-clock]");
     if (!clock || !this.room) return;
+    this.ranking?.invite?.refresh();
     this.broadcast?.refreshCheers();
     const remaining=this.remaining();
     const finals=this.root.querySelector('[data-finals-countdown]');
@@ -457,6 +460,24 @@ export class SessionUI {
       const closed=this.modal('볼 도감',guideMarkup(known));
       bindGuide(this.root.querySelector('dialog'),known);
       return closed;
+    }
+    if(action.startsWith('cup')&&this.broadcast?.cup){
+      const cast=this.broadcast,board=cast.cup,stageId=cast.latest.cupPresentation.stageId;
+      if(action==='cupDetail'){
+        board.detail=!board.detail;cast.update(cast.latest);board.go(cast.latest.cupPresentation.round);
+        board.actions.querySelector('[data-action=cupDetail]')?.focus({preventScroll:true});return;
+      }
+      if(action==='cupRound')return board.go(Number(value),true);
+      if(action==='cupSplit'){board.split=!board.split;return cast.update(cast.latest);}
+      if(action==='cupSelect'){
+        if(cast.latest.cupPresentation.watchMode==='manual'){board.split=false;return cast.update(cast.latest);}
+        const target=board.channels.querySelector('button:not(:disabled)');
+        target?.focus();target?.scrollIntoView({block:'nearest',inline:'nearest'});return;
+      }
+      if(action==='cupAdvance')return this.cmd('advance',{confirm:true,stageId});
+      if(action==='cupAuto')return this.cmd('watchMode',{enabled:cast.latest.cupPresentation.watchMode!=='auto',stageId});
+      if(action==='cupWatch'||action==='cupBracket')
+        return this.cmd('watch',{matchId:action==='cupBracket'?null:value,stageId});
     }
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
     if(action==='rankWatch'&&this.cast){this.cast.stopAutoBroadcast?.({manual:true});return this.cmd('watch',{matchId:value});}

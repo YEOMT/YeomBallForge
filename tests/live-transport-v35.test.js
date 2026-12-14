@@ -123,6 +123,33 @@ test('a fresh page looks up only saved command IDs and rejects unprocessed comma
   assert.match(notices[0],/처리 기록/);assert.deepEqual(getSavedSession().pending,[]);
 });
 
+test('v3.8 · lost consent is queried once, old ACKs, old challenges and stale bracket frames cannot rewind a seat',async t=>{
+  const {a,c,opening,resume,messages}=setup(t);
+  const active={phase:'ACTIVE',phaseRevision:3},invite={inviteId:'private-invite'};
+  a.emit(state(1,active,{incomingChallenge:invite}));await opening;
+  const decision=c.request('challengeRespond',{...invite,accept:true});
+  const original=a.out.at(-1);
+  const oldMessage=a.onmessage;
+  assert.ok(!saved.includes(invite.inviteId));
+  a.drop();
+  const b=resume();b.emit(state(8,active,{challengeNotice:'연결이 끊겼어요.'}));
+  assert.equal(b.out.at(-1).targetId,original.commandId);
+  oldMessage({data:JSON.stringify({type:'ack',ok:true,commandId:original.commandId,data:{matchId:'obsolete'}})});
+  b.ack({applied:false});
+  await assert.rejects(decision);
+  assert.deepEqual(b.out.map(m=>m.type),['resume','commandStatus']);
+  const cup={phase:'BATTLE',phaseRevision:5,battle:{cupPresentation:{stageId:5,stage:'round-intro'}}};
+  b.emit(state(10,cup));
+  const count=messages.length;
+  b.emit(state(6,active,{incomingChallenge:invite}));
+  b.emit(state(12,active,{incomingChallenge:invite}));
+  const stale={type:'battle',stateSeq:9,phaseRevision:5,runGeneration:1,runId:'first',battle:{cupPresentation:{stageId:4}}};
+  b.emit(stale);b.emit({...stale,stateSeq:25,runId:'old'});
+  assert.equal(messages.length,count);
+  b.emit(state(13,{...cup,battle:{cupPresentation:{stageId:6,stage:'round-live'}}}));
+  assert.equal(messages.at(-1).room.battle.cupPresentation.stageId,6);
+});
+
 test('new run invalidates old operations; ordinary ACK alone cannot release an action',async t=>{
   const {a,c,opening,resume}=setup(t);
   a.emit(state(1));await opening;

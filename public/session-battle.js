@@ -1,3 +1,4 @@
+import {CupBoard} from './cup-bracket.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {publicLevel} from './packages/content/economy.js';
 import { ArenaView } from "./arena.js";
@@ -52,6 +53,10 @@ export class Broadcast {
     this.root = root;
     this.s = session;
     this.views = new Map();
+    if(session.room?.battle?.cupPresentation){
+      this.cup=new CupBoard(this);
+      return;
+    }
     root.innerHTML =
       '<div class="sf-broadcast"><div class="sf-broad-title"><div><h2 data-round>자동 대전</h2><p data-upnext></p></div><div class="sf-actions" data-options></div></div>' +
       '<div data-featured></div><div class="sf-match-tabs" data-switch></div><div class="sf-stages" data-stages><div class="match-countdown" data-match-countdown hidden></div><button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button></div><div class="sf-panel sf-cheer"><div><h3>경기 응원</h3><span data-cheers aria-live="polite"></span></div><div class="sf-actions" data-react></div></div>' +
@@ -68,6 +73,20 @@ export class Broadcast {
   update(b) {
     if (!b) return;
     this.latest = b;
+    if(this.cup){
+      // Server already reserved 4.5s. Only cover the residual network
+      // jitter on the viewer that actually saw the final frame.
+      const next=b.arenas[0],held=this.finalFrame;
+      const remaining=this.finalStart+4500-performance.now();
+      if(held&&held.id!==next?.id&&remaining>0&&!document.hidden&&
+         !next?.balls.some(p=>p.id===this.s.me.id)){
+        if(!this.tailTimer)this.tailTimer=setTimeout(()=>{
+          this.tailTimer=null;this.update(this.latest);
+        },Math.ceil(remaining));
+        return;
+      }
+      return this.cup.update(b);
+    }
     const countdown=this.stages.querySelector('[data-match-countdown]');
     const countdownHTML=countdownMarkup(b,this.s.room.paused);
     insertIfChanged(countdown,countdownHTML);countdown.hidden=!countdownHTML;
@@ -260,6 +279,7 @@ export class Broadcast {
     this.update(this.latest);
   }
   destroy() {
+    clearTimeout(this.tailTimer);
     for (const e of this.views.values()) e.view.destroy();
     this.views.clear();
   }

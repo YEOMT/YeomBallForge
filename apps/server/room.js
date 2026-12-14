@@ -9,6 +9,7 @@ import {initialSignature,signatureBuild,signatureCombatFields} from '../../packa
 import { initialBuild, buildReady } from './forge.js';
 import { forgeAction, FORGE_COMMANDS, publicBuild } from './forge-actions.js';
 import {assignedSlot,entryPreview,entryReady} from './tournament-entry.js';
+import {CupPresentation,CUP_TIME} from './cup-presentation.js';
 import { RankingSession, RANKING_RULES } from './ranking.js';
 import {getPack,validatePack} from '../../packages/content/packs.js';
 import {BALL_CATALOG,getBall} from '../../packages/content/balls.js';
@@ -63,6 +64,7 @@ export class Room {
     this.paused = false;
     this.left = 0;
     this.competition = null;
+    this.cup=null;
     this.ranking = null;
     this.lastBroadcast = null;
     this.broadcastHoldUntilTick=0;
@@ -71,7 +73,7 @@ export class Room {
     this.createdAt = now;
     this.emptySince = now;
     this.cheers = [];
-    this.choiceOnly=false;this.choiceEndsAt=null;this.finalHoldMs=null;
+    this.choiceOnly=false;this.choiceEndsAt=null;
     this.closed = false;
     this.featured=new FeaturedMatches();this.announcements=[];this.announced=new Set();
   }
@@ -113,7 +115,6 @@ export class Room {
       }
     }
     if(phase!=='FORGE'){this.choiceOnly=false;this.choiceEndsAt=null;}
-    if(phase!=='BATTLE')this.finalHoldMs=null;
     this.phaseRevision++;
     this.phase = phase;
     this.paused = false;
@@ -123,6 +124,7 @@ export class Room {
     this.accumulator = 0;
   }
   advance(now) {
+    if(this.cup&&['LOCKED','BATTLE'].includes(this.phase))return this.cup.advance(now,true);
     switch (this.phase) {
       case 'LOBBY': return this.startQuiz(now);
       case 'ACTIVE': this.ranking.end(now); return;
@@ -140,22 +142,24 @@ export class Room {
         this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'),seedOrder?{seedOrder}:{});
         this.teacher.focus=this.competition.active[0]?.id??null;
         this.teacher.pinnedMatchId=null;this.lastBroadcast=null;this.broadcastHoldUntilTick=0;
-        return this.setPhase('LOCKED', now, seedOrder?3:5);
+        if(signatureBuild(this)){
+          this.cup=new CupPresentation(this);
+          return this.setPhase('LOCKED',now,CUP_TIME.intro/1000);
+        }
+        return this.setPhase('LOCKED', now, 5);
   }
   tick(now) {
     if(this.ranking&&!this.closed&&['QUIZ','FORGE','ACTIVE','DRAINING'].includes(this.phase))return this.ranking.tick(now);
     if (this.closed || this.paused) return false;
+    const previousStage=this.cup?.stageId;
+    if(this.cup&&['LOCKED','BATTLE'].includes(this.phase)&&this.cup.beforeTick(now))
+      return this.cup.stageId!==previousStage;
     if (this.deadline !== null && now >= this.deadline) {
       this.advance(now);
       return true;
     }
     if (this.phase !== 'BATTLE') return false;
-    if(this.finalHoldMs!==null){
-      this.finalHoldMs-=Math.max(0,now-this.lastTickAt);this.lastTickAt=now;
-      if(this.finalHoldMs>0)return false;
-      this.setPhase('RESULTS',now);
-      return true;
-    }
+
     // Pause a suspended host's clock rather than running an unbounded catch-up loop.
     this.accumulator += Math.min(250, Math.max(0, now - this.lastTickAt)) * 60;
     this.lastTickAt = now;
@@ -180,14 +184,13 @@ export class Room {
         this.duelReports.set(a.id,report);
         for(const b of a.balls)this.ranking.awardChangePass(this.students.get(b.id));
       }
-      this.cacheBroadcast();
       this.accumulator -= 1000;
+      this.cup?.afterStep();
+      if(this.cup&&this.cup.stageId!==previousStage)return true;
+      this.cacheBroadcast();
     }
     if (this.competition.done) {
-      // Present the final tick while still in BATTLE. Reconnecting to RESULTS
-      // must never start another victory animation over the class awards.
-      if(signatureBuild(this))this.finalHoldMs=4500;
-      else this.setPhase('RESULTS', now);
+      this.setPhase('RESULTS',now);
       return true;
     }
     return false;
@@ -196,8 +199,10 @@ export class Room {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
     this.runGeneration++;
+    this.teacher.autoWatch=true;
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
+    this.cup=null;
     this.ranking = null;
     this.lastBroadcast = null;this.broadcastHoldUntilTick=0;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
@@ -243,7 +248,7 @@ export class Room {
     const advanced=this.tick(now);
     ensure(!(advanced&&['advance','pause'].includes(msg.type)),'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     if(msg.phase!==undefined)ensure(msg.phase===this.phase,'단계가 변경되었습니다.');
-    if(TEACHER_COMMANDS.has(msg.type)&&msg.phaseRevision!==undefined)
+    if((TEACHER_COMMANDS.has(msg.type)||['challenge','challengeRespond','challengeCancel','watch'].includes(msg.type))&&msg.phaseRevision!==undefined)
       ensure(msg.phaseRevision===this.phaseRevision,'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     // Replays must keep their original response even across phase changes.
     ensure(p.seen.size < (this.ranking?RANKING_RULES.maxCommands:2048) || ['close', 'rematch', 'lock'].includes(msg.type), '이번 판의 명령 수 제한에 도달했습니다.');
@@ -260,6 +265,10 @@ export class Room {
         if(msg.matchId===null){p.autoWatch=true;p.watchHoldUntil=0;this.ranking.autoFollow();}
         this.ranking.pruneRecords();
       } else {
+      if(this.cup){
+        if(p.role==='teacher')result=this.cup.watch(msg);
+        else ensure(msg.matchId===null||this.focus(p)===msg.matchId,'자신의 경기 또는 교사 중계만 볼 수 있습니다.');
+      }else{
       ensure(!this.isPrivateRumble(p), '럼블 전장은 호스트 화면에서 관전할 수 있습니다.');
       ensure(this.phase === 'BATTLE' && (msg.matchId === null || this.competition.active.some(a => a.id === msg.matchId)), '현재 방송 중인 경기를 선택하세요.');
       ensure(signatureBuild(this)||p.role==='teacher'||msg.matchId===null||
@@ -267,6 +276,7 @@ export class Room {
         '학생은 자신의 경기를 관전할 수 있습니다.');
       p.focus = msg.matchId;p.pinnedMatchId=msg.matchId;
       if(msg.matchId===null)p.autoWatch=true;
+      }
       }
     } else if(msg.type==='replay'&&this.ranking&&this.settings.mode==='ranking') {
       return this.ranking.replay(p,msg.matchId);
@@ -296,6 +306,7 @@ export class Room {
       }
       }
     }
+    if(this.ranking?.invites.entries.size)this.ranking.invites.check();
     this.observeMilestones(p,now);
     if (msg.runId === this.runId) p.seen.set(msg.commandId, { type: msg.type, result:structuredClone(result) });
     return result;
@@ -350,6 +361,7 @@ export class Room {
       }
       case 'start': this.startQuiz(now); break;
       case 'watchMode':
+        if(this.cup)return this.cup.watch(msg);
         ensure(typeof msg.enabled==='boolean','자동 중계 설정을 확인하세요.');
         this.teacher.autoWatch=msg.enabled;this.teacher.pinnedMatchId=null;
         if(msg.enabled){this.teacher.watchHoldUntil=0;this.broadcastHoldUntilTick=0;
@@ -358,6 +370,7 @@ export class Room {
       case 'advance':
         ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');
         ensure(!this.paused&&!this.choiceOnly,'일시정지 또는 선택 마무리 중입니다.');
+        if(this.cup)ensure(msg.stageId===undefined||msg.stageId===this.cup.stageId,'라운드가 바뀌었습니다.');
         this.advance(now);break;
       case 'endSession':
         ensure(msg.confirm===true,'수업 종료를 확인하세요.');
@@ -381,11 +394,12 @@ export class Room {
         if(this.ranking)this.ranking.lastAt=now;
         break;
       case 'rematch': this.reset(now); break;
-      case 'close': this.closed = true; break;
+      case 'close': this.ranking?.invites.end();this.closed = true; break;
     }
     return {};
   }
   focus(p) {
+    if(this.cup)return this.cup.focus(p);
     if(this.ranking&&!this.competition)return this.ranking.focus(p);
     const active = this.competition?.active ?? [];
     if (p.role === 'teacher') return p.focus ?? active[0]?.id ?? null;
@@ -399,6 +413,7 @@ export class Room {
     return p.role === 'student' && this.competition?.stage === 'rumble';
   }
   cacheBroadcast() {
+    if(this.cup)return this.cup.follow();
     let selected=this.competition?.active.find(a=>a.id===this.teacher.focus);
     if(selected?.done&&(this.lastBroadcast?.id!==selected.id||this.lastBroadcast?.tick!==selected.tick)){
       this.lastBroadcast=arenaSnapshot(selected);
@@ -447,6 +462,7 @@ export class Room {
         personal: this.personalRumble(p), results: this.resultsFor(p) };
     }
     const frame=competitionSnapshot(c, this.focus(p));
+    if(this.cup)frame.cupPresentation=this.cup.snapshot();
     if(this.ranking?.tournament){
       const broadcast=c.active.find(a=>a.id===this.focus(this.teacher));
       frame.broadcast=broadcast?{id:broadcast.id,players:broadcast.balls.map(b=>({
@@ -495,7 +511,7 @@ export class Room {
           // The frozen entrant (including temporary core) supersedes the teacher's training maximum.
           ...(signatureBuild(this)&&this.competition&&!s.waiting?
             {level:s.build.level,classId:s.build.classId,ballId:s.build.ballId,rulesetId:this.rulesetId,
-              ballName:this.competition.byId.get(s.id)?.ballName}:{})})),
+              seed:this.cup?.seeds.get(s.id),ballName:this.competition.byId.get(s.id)?.ballName}:{})})),
         ...(isTeacher?{bank:bankPreview(this.bank)}:{})},me:{id:p.id,name:p.name,role:p.role,waiting:p.waiting,...current.me}};
     }
     const isTeacher = p.role === 'teacher';

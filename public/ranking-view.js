@@ -1,3 +1,4 @@
+import {InvitePanel,invited} from './duel-invites.js';
 import {countdownMarkup,canAutoQueue} from './classroom-playback.js';
 import {signatureResetRefund} from './packages/content/signature-economy.js';
 import {isSignature,reference,signatureDraft,signatureCommand,pending,buildDetails,riskKey,eligibleEntry} from './signature-forge.js';
@@ -59,6 +60,7 @@ export class RankingView{
     this.ending=new EndPresentation(()=>this.renderLive());
     this.root=root;this.s=session;this.tab=session.teacher?'live':'quiz';this.answer=null;this.protect=false;this.localSlot=null;this.allCandidates=false;this.receiptSeen=new Map();this.autoMatches=false;
     root.innerHTML='<section class="ranking-app"><div class="rank-overview" data-rank-overview></div><nav class="rank-tabs" aria-label="수업 활동" data-rank-tabs></nav><div class="rank-layout"><aside class="rank-inventory" data-rank-inventory></aside><main class="rank-main" data-rank-main></main><aside class="rank-standings" data-rank-standings></aside></div></section>';
+    this.invite=new InvitePanel(session,root);
     this.auto=new QuizAdvance(root);
     this.nodes=Object.fromEntries(['overview','tabs','inventory','main','standings'].map(k=>[k,root.querySelector(`[data-rank-${k}]`)]));
     this.change=e=>{if(!this.s.networkMessage&&this.s.connection?.ready!==false&&e.target.matches('[data-forge-protect]')){this.protect=e.target.checked;this.update();}};root.addEventListener('change',this.change);
@@ -98,7 +100,10 @@ export class RankingView{
     if(m.currentMatch&&!this.inMatch)this.tab='live';
     this.inMatch=m.currentMatch;
     if(m.currentMatch||m.queue)this.autoAwaiting=false;
-    if(r.phase!=='ACTIVE')this.autoMatches=false;
+    if(r.phase!=='ACTIVE'||invited(m)){
+      this.autoMatches=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
+    }
+    this.invite.update();
     this.scheduleAutoQueue();
     const own=this.selected(),app=this.root.querySelector('.ranking-app');
     if(this.confirmRisk&&(entered||!forgeOpen||s.busy||s.networkMessage||this.tab!=='forge'||this.confirmRisk!==riskKey(own)))this.confirmRisk=null;
@@ -167,14 +172,17 @@ export class RankingView{
   boardMarkup(rank,m){
     const rows=rank.standings??rank.top10??[];
     const finishing=rows.find(p=>p.id===m.id)?.status==='finishing';
-    const meReady=!finishing&&eligibleEntry(this.battleSelected())&&!m.currentMatch&&!m.queue&&!this.s.busy&&!this.s.room.paused;
+    const meReady=!finishing&&!invited(m)&&!m.choiceSlots?.length&&eligibleEntry(this.battleSelected())&&!m.currentMatch&&!m.queue&&!this.s.busy&&!this.s.room.paused;
     return `<ol class="rank-board rank-full-board">${rows.map((p,i)=>{
       const art=p.entryBall??p.lastBall,mine=p.id===m.id;
       const label=mine?'나':p.availabilityLabel??(p.connected===false?'재접속 대기':'');
       const off=!meReady||p.challengeable!==true;
+      const labelAction=this.s.room.phase&&this.s.room.phase!=='ACTIVE'?'마감':
+        m.outgoingChallenge?.opponent.id===p.id?'수락 대기':this.sendingTo===p.id?'신청 중':
+        p.challengeable?'도전 신청':'바쁨';
       return `<li class="${mine?'mine':''}"><span>${p.rank||i+1}</span><strong>${art?portrait(art,'rank-badge'):''}${esc(who(this.s.room,p.id,p.name))}
         ${art?`<small class="rank-last">Lv.${publicLevel(art.level)} ${esc(art.ballName||ballOf(art).name)}</small>`:''}<small class="rank-availability">${esc(label)}</small></strong>
-        <div class="rank-challenge-cell"><b>${p.rating??1000}</b>${mine?'':`<button type="button" class="sf-button rank-challenge" data-action="challenge" data-value="${esc(p.id)}" ${off?'disabled':''} aria-label="${esc(who(this.s.room,p.id,p.name))}에게 도전" title="${esc(!meReady?(finishing?'경기 결과 연출이 끝나면 도전할 수 있어요.':'출전 공을 선택하고 대기를 마쳐 주세요.'):p.challengeReason||'이 상대에게 도전')}">도전</button>`}</div></li>`;
+        <div class="rank-challenge-cell"><b>${p.rating??1000}</b>${mine?'':`<button type="button" class="sf-button rank-challenge" data-action="challenge" data-value="${esc(p.id)}" ${off?'disabled':''} aria-label="${esc(who(this.s.room,p.id,p.name))}에게 도전 신청" title="${esc(!meReady?(finishing?'경기 결과 연출이 끝나면 도전할 수 있어요.':'출전 공을 선택하고 대기를 마쳐 주세요.'):p.challengeReason||'이 상대에게 도전')}">${labelAction}</button>`}</div></li>`;
     }).join('')||'<li class="rank-board-empty">첫 순위를 준비하고 있어요.</li>'}</ol>`;
   }
   renderStandings(rank,m){
@@ -216,7 +224,7 @@ export class RankingView{
   entryMarkup(){
     const s=this.s,m=s.me,selected=this.battleSelected(),last=m.recentMatches?.[0],inv=m.inventory;
     if(s.room.phase==='DRAINING')return last?showResult(last,m.id):'<p>랭킹을 정리하고 있어요</p>';
-    const off=s.busy||s.room.paused;
+    const off=s.busy||s.room.paused||!!invited(m);
     const preview=selected?'<div class="cp-entry-ball">'+portrait(ballOf(selected))+'<div><small>'+(pending(selected)?'선택 필요':'출전 공')+' · '+(selected.slotId+1)+'번</small><h4>Lv.'+publicLevel(selected.level)+' '+esc(ballOf(selected).name)+'</h4>'+weightLine(selected)+'</div></div>':'';
     if(m.queue){
       const seconds=Math.max(0,Math.floor((s.room.ranking.clockMs-m.queue.queuedAt)/1000));
@@ -228,7 +236,7 @@ export class RankingView{
     const primary=!selected?btn('battlePicker','출전 공 선택','',off,'sf-primary'):
       unready?btn('selectSlot',task(selected)+' 마치기',selected.slotId,off,'sf-primary'):
       last&&this.confirmedFor!==last.matchId?btn('retryMatch','한 판 더',last.matchId,off,'sf-primary'):
-        btn('queue','빠른 매칭',selected.slotId,off,'sf-primary');
+        btn('queue','빠른 매칭 신청',selected.slotId,off,'sf-primary');
     const note='<p class="cp-eligible">전체 순위에서 상대를 골라 도전할 수도 있어요.</p>'+btn('standings','전체 순위 · 직접 도전');
     return `<div class="rank-entry">${last?showResult(last,m.id):''}${preview}
       ${note}${primary}<div class="sf-actions">
@@ -249,7 +257,7 @@ export class RankingView{
       this.nodes.main._html=null;
     }
     const root=this.nodes.main;
-    patch(root.querySelector('[data-live-controls]'),s.room.phase==='ACTIVE'?'<div class="rank-autoplay">'+btn('autoMatches',this.autoMatches?'자동 대전 끄기':'자동 대전 켜기','',s.busy,this.autoMatches?'sf-selected':'')+'<small>'+(this.autoMatches?'결과를 보고 다음 상대를 자동으로 찾아요.':'직접 도전하거나 빠른 매칭을 선택하세요.')+'</small></div>':'');
+    patch(root.querySelector('[data-live-controls]'),s.room.phase==='ACTIVE'?'<div class="rank-autoplay">'+btn('autoMatches',this.autoMatches?'자동 대전 끄기':'자동 대전 켜기','',s.busy||!!invited(m),this.autoMatches?'sf-selected':'')+'<small>'+(this.autoMatches?'결과를 보고 다음 상대를 자동으로 찾아요.':'직접 도전하거나 빠른 매칭을 선택하세요.')+'</small></div>':'');
     const countdown=root.querySelector('[data-match-countdown]');
     const countdownHTML=countdownMarkup(b,s.room.paused);
     patch(countdown,countdownHTML);countdown.hidden=!countdownHTML;
@@ -318,6 +326,10 @@ export class RankingView{
       if(action==='sigChange')this.nodes.main.scrollIntoView({block:'start'});
       return true;
     }
+    if(['acceptInvite','declineInvite','cancelInvite'].includes(action)){
+      await this.invite.act(action,value);return true;
+    }
+    if(invited(m)&&['queue','challenge','autoMatches','retryMatch'].includes(action))return true;
     if(action==='autoMatches'){
       this.autoMatches=!this.autoMatches;this.autoAwaiting=false;this.autoAttempted=null;
       clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
@@ -332,7 +344,8 @@ export class RankingView{
       this.autoMatches=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
       s.root.querySelector('dialog[open]:has([data-mobile-standings])')?.close();
       this.tab='live';
-      await s.cmd('challenge',{...reference(chosen),targetId:value});
+      this.sendingTo=value;
+      try{await s.cmd('challenge',{...reference(chosen),targetId:value});}finally{this.sendingTo=null;}
       this.update();return true;
     }
     if(action==='rankTab'){
@@ -417,7 +430,7 @@ export class RankingView{
   }
   autoQueueEligible(){
     const s=this.s,m=s.me;
-    return canAutoQueue({enabled:this.autoMatches&&!this.autoAwaiting,phase:s.room.phase,paused:s.room.paused,
+    return !invited(m)&&canAutoQueue({enabled:this.autoMatches&&!this.autoAwaiting,phase:s.room.phase,paused:s.room.paused,
       currentMatch:m.currentMatch,queue:m.queue,ready:eligibleEntry(this.battleSelected()),busy:s.busy,
       connected:!s.networkMessage&&s.connection?.ready!==false,visible:!document.hidden,tab:this.tab,
       modal:!!s.root.querySelector('dialog[open]')});
@@ -437,7 +450,7 @@ export class RankingView{
       if(!accepted){this.autoAwaiting=false;this.autoMatches=false;this.update();}
     },delay);
   }
-  destroy(){this.destroyed=true;clearTimeout(this.autoQueueTimer);this.auto.destroy();this.ending.cancel();clearTimeout(this.receiptTimer);clearTimeout(this.seedTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
+  destroy(){this.invite.destroy();this.destroyed=true;clearTimeout(this.autoQueueTimer);this.auto.destroy();this.ending.cancel();clearTimeout(this.receiptTimer);clearTimeout(this.seedTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
 }
 export function summaryLines(summary){
   if(!summary)return [];

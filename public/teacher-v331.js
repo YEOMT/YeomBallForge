@@ -34,7 +34,7 @@ export function teacherControls(room,off){
   }else{
     items.push(button(room.paused?'resumeGame':'pause',room.paused?'계속':'일시정지','',off));
     const label=nextAction(room);
-    if(label)items.push(button('advance',label,'sf-primary',off||room.paused));
+    if(label&&!room.battle?.cupPresentation)items.push(button('advance',label,'sf-primary',off||room.paused));
     if(room.phase==='ACTIVE')items.push(button('endRanking',room.settings.finalTournament?'리그 마감 · 토너먼트':'수업 종료','sf-danger',off||room.paused));
   }
   return items.join('')+'<details class="sf-close-room"><summary>방 관리</summary>'+button('close','방 닫기','sf-danger',off)+'</details>';
@@ -116,7 +116,7 @@ export class TeacherCast {
     const rank=room.ranking;
     const matches=(frame.matches??rank.matches??[]).filter(x=>!x.done);
     const finished=room.phase==='DRAINING';
-    const traffic=finished?drainingText(rank):'진행 '+matches.length+'경기 · 매칭 대기 '+rank.queued+'명';
+    const traffic=finished?drainingText(rank):'진행 '+matches.length+'경기 · 빠른 매칭 '+rank.queued+'명 · 수락 대기 '+(rank.pendingInvites??0)+'건'+(rank.approvedPairs?' · 전장 대기 '+rank.approvedPairs+'쌍':'');
     const blocked=!finished&&rank.queued&&rank.queueNotice?'<br>'+esc(rank.queueNotice):'';
     patch(this.nodes.traffic,esc(traffic)+blocked);
     const automatic=this.autoBroadcastEnabled();

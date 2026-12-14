@@ -117,6 +117,16 @@ export function createCompetition(builds, mode = 'tournament', seed = 1, battleI
   return c;
 }
 
+// A classroom pauses between completed rounds without spending simulation
+// ticks. Use the original wave builder and random stream when it resumes.
+export function openFollowingRound(c){
+  if(c.done||c.stage!=='tournament'||c.roundSize<=2||c.waitTicks<=0||
+    c.bracket.some(m=>m.round===c.round&&(!m.done||!m.ids.includes(m.winnerId))))
+    throw new Error('아직 라운드를 마치지 않았습니다.');
+  c.waitTicks=0;
+  advanceWave(c);
+}
+
 export function stepCompetition(c) {
   if (c.done) return;
   c.tick++;
