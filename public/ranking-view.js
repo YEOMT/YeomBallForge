@@ -100,9 +100,10 @@ export class RankingView{
     if(m.currentMatch&&!this.inMatch)this.tab='live';
     this.inMatch=m.currentMatch;
     if(m.currentMatch||m.queue)this.autoAwaiting=false;
-    if(r.phase!=='ACTIVE'||invited(m)){
+    if(r.phase!=='ACTIVE'||r.paused||invited(m)||(m.recentMatches?.[0]?.status==='void'&&this.previousMatch!==m.recentMatches[0].matchId)){
       this.autoMatches=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
     }
+    this.previousMatch=m.recentMatches?.[0]?.matchId;
     this.invite.update();
     this.scheduleAutoQueue();
     const own=this.selected(),app=this.root.querySelector('.ranking-app');
@@ -173,7 +174,7 @@ export class RankingView{
   boardMarkup(rank,m){
     const rows=rank.standings??rank.top10??[];
     const finishing=rows.find(p=>p.id===m.id)?.status==='finishing';
-    const meReady=!finishing&&!invited(m)&&!m.choiceSlots?.length&&eligibleEntry(this.battleSelected())&&!m.currentMatch&&!m.queue&&!this.s.busy&&!this.s.room.paused;
+    const meReady=!this.joining&&!finishing&&!invited(m)&&!m.choiceSlots?.length&&eligibleEntry(this.battleSelected())&&!m.currentMatch&&!m.queue&&!this.s.busy&&!this.s.room.paused;
     return `<ol class="rank-board rank-full-board">${rows.map((p,i)=>{
       const art=p.entryBall??p.lastBall,mine=p.id===m.id;
       const label=mine?'나':p.availabilityLabel??(p.connected===false?'재접속 대기':'');
@@ -223,27 +224,59 @@ export class RankingView{
     this.auto.beforeAdvance();this.waitingAttempt=id;this.answer=null;this.auto.clear();this.update();
     this.nodes.main.querySelector('.quiz-content')?.scrollTo(0,0);
   }
+  quickCandidate(){
+    const selected=this.battleSelected(),inv=this.s.me.inventory;
+    if(selected)return eligibleEntry(selected)&&(!selected.lastForge||selected.lastForge.acknowledged)?selected:null;
+    if(!inv||inv.battleSelectionMade)return null;
+    const ready=inv.slots.flatMap((b,i)=>eligibleEntry(b)&&!b.storageLocked&&(!b.lastForge||b.lastForge.acknowledged)?[{...b,slotId:i}]:[]);
+    return ready.length===1?ready[0]:null;
+  }
+  stopAuto(){
+    this.autoMatches=false;this.autoAwaiting=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
+  }
+  async quick(){
+    const s=this.s,b=this.quickCandidate(),run=s.room.runId;
+    const available=()=>!this.destroyed&&!s.locked&&!s.busy&&this.tab==='live'&&s.room.phase==='ACTIVE'&&
+      !s.room.paused&&s.room.runId===run&&!invited(s.me)&&!s.me.queue&&!s.me.currentMatch&&!this.ending.frame;
+    if(!b||this.joining||!available())return;
+    this.joining=true;
+    const ref={...reference(b),slotId:b.slotId,instanceId:b.instanceId,buildRevision:b.revision};
+    try{
+      if(!this.battleSelected()){
+        let ok=false;
+        await s.cmd('selectBattleSlot',{...ref,soleEntry:true},()=>{ok=true;});
+        if(!ok||!available())return;
+        // The ACK may precede the next owner snapshot. Never substitute a
+        // newly created/revised slot in the second request.
+        const current=s.me.inventory.slots[b.slotId],chosen=s.me.inventory.battleSlotId;
+        if((chosen!=null&&chosen!==b.slotId)||current?.instanceId!==b.instanceId||
+            current.generation!==b.generation||current.revision!==b.revision||current.storageLocked||!eligibleEntry(current)){
+          s.notify('출전 공이 바뀌었어요. 다시 선택하세요.');return;
+        }
+      }
+      this.queueTap=performance.now();
+      await s.cmd('queue',ref);
+    }finally{this.joining=false;if(!this.destroyed)this.update();}
+  }
   entryMarkup(){
-    const s=this.s,m=s.me,selected=this.battleSelected(),last=m.recentMatches?.[0],inv=m.inventory;
+    const s=this.s,m=s.me,last=m.recentMatches?.[0],ready=this.quickCandidate(),selected=this.battleSelected()??ready;
     if(s.room.phase==='DRAINING')return last?showResult(last,m.id):'<p>랭킹을 정리하고 있어요</p>';
-    const off=s.busy||s.room.paused||!!invited(m);
-    const preview=selected?'<div class="cp-entry-ball">'+portrait(ballOf(selected))+'<div><small>'+(pending(selected)?'선택 필요':'출전 공')+' · '+(selected.slotId+1)+'번</small><h4>Lv.'+effectiveDisplayLevel(selected)+' '+esc(ballOf(selected).name)+'</h4>'+weightLine(selected)+'</div></div>':'';
+    const off=s.busy||s.room.paused||!!invited(m)||this.joining||!!m.currentMatch;
+    const preview=selected?'<div class="cp-entry-ball">'+portrait(ballOf(selected))+'<div><small>출전 공 · '+(selected.slotId+1)+'번</small><h4>Lv.'+effectiveDisplayLevel(selected)+' '+esc(ballOf(selected).name)+'</h4></div></div>':'';
     if(m.queue){
       const seconds=Math.max(0,Math.floor((s.room.ranking.clockMs-m.queue.queuedAt)/1000));
-      const reason=s.room.ranking.queueNotice||'빠른 매칭 상대를 기다려요';
-      return '<div class="rank-entry">'+preview+'<p>'+esc(reason)+' · '+seconds+'초</p>'+btn('cancelQueue','대기 취소','',off,'sf-primary')+'</div>';
+      return '<div class="rank-entry quick-wait">'+preview+'<p role="status">상대 찾는 중 · '+seconds+'초</p>'+btn('cancelQueue','대기 취소','',off)+'</div>';
     }
     if(this.pickBattle)return '<div class="rank-entry">'+this.battlePickerMarkup()+btn('battlePicker','닫기')+'</div>';
-    const unready=selected&&pending(selected);
-    const primary=!selected?btn('battlePicker','출전 공 선택','',off,'sf-primary'):
-      unready?btn('selectSlot',task(selected)+' 마치기',selected.slotId,off,'sf-primary'):
-      last&&this.confirmedFor!==last.matchId?btn('retryMatch','한 판 더',last.matchId,off,'sf-primary'):
-        btn('queue','빠른 매칭 신청',selected.slotId,off,'sf-primary');
-    const note='<p class="cp-eligible">전체 순위에서 상대를 골라 도전할 수도 있어요.</p>'+btn('standings','전체 순위 · 직접 도전');
-    return `<div class="rank-entry">${last?showResult(last,m.id):''}${preview}
-      ${note}${primary}<div class="sf-actions">
-      ${selected?btn('battlePicker','공 바꾸기'):''}${btn('rankTab','문제 풀기','quiz')}${last?.result==='loss'?btn('rankTab','강화하기','forge'):''}</div>
-      ${selected?buildDetails(selected):''}</div>`;
+    if(invited(m))return preview;
+    const guidance=ready?'':selected&&pending(selected)?'선택을 마치면 대전할 수 있어요.':'출전 공을 선택하면 대전할 수 있어요.';
+    const primary=btn('queue',last?'다시 빠른 대전':'빠른 대전',ready?.slotId??'',off||!ready,'sf-primary quick-start');
+    const picker=btn('battlePicker',this.battleSelected()?'공 바꾸기':'출전 공 선택','',off);
+    return '<div class="rank-entry quick-entry">'+preview+primary+
+      (guidance?'<p class="quick-help">'+guidance+'</p>':'')+
+      btn('standings','순위에서 상대 선택','',off)+
+      '<div class="sf-actions">'+picker+btn('rankTab','강화','forge',off)+btn('rankTab','문제','quiz',off)+'</div>'+
+      (last?showResult(last,m.id):'')+'</div>';
   }
   renderLive(){
     if(this.destroyed||this.tab!=='live')return;
@@ -259,7 +292,10 @@ export class RankingView{
       this.nodes.main._html=null;
     }
     const root=this.nodes.main;
-    patch(root.querySelector('[data-live-controls]'),s.room.phase==='ACTIVE'?'<div class="rank-autoplay">'+btn('autoMatches',this.autoMatches?'자동 대전 끄기':'자동 대전 켜기','',s.busy||!!invited(m),this.autoMatches?'sf-selected':'')+'<small>'+(this.autoMatches?'결과를 보고 다음 상대를 자동으로 찾아요.':'직접 도전하거나 빠른 매칭을 선택하세요.')+'</small></div>':'');
+    const toggle=s.room.phase==='ACTIVE'&&!arena&&!this.pickBattle&&!invited(m)&&!m.queue&&this.battleSelected();
+    patch(root.querySelector('[data-live-controls]'),toggle?
+      '<button type="button" class="quick-auto" role="switch" aria-checked="'+!!this.autoMatches+
+      '" data-action="autoMatches" '+(s.busy||s.room.paused||!this.quickCandidate()?'disabled':'')+'>자동 대전 <span aria-hidden="true"></span></button>':'');
     const countdown=root.querySelector('[data-match-countdown]');
     const countdownHTML=countdownMarkup(b,s.room.paused);
     patch(countdown,countdownHTML);countdown.hidden=!countdownHTML;
@@ -279,7 +315,7 @@ export class RankingView{
     const blocked=this.s.busy||this.s.room.paused||this.s.room.phase!=='ACTIVE'||!!m.queue||!!m.currentMatch;
     const rows=list.map(x=>{
       const opponent=who(this.s.room,x.opponent?.id,x.opponent?.name||'최근 상대');
-      const actions=btn('retryMatch','한 판 더',x.matchId,blocked,'sf-primary')+
+      const actions=btn('retryMatch','다시 빠른 대전',x.matchId,blocked,'sf-primary')+
         (x.status==='void'?'':x.replayAvailable===false?'<small>이전 영상은 정리했어요. 경기 결과는 유지됩니다.</small>':btn('replay','원본 재생',x.matchId)+highlightButtons(x.matchId,x.highlights))+
         btn('rankTab','보관 공 선택','forge')+btn('rankTab','문제 풀기','quiz');
       const mine=x.summary?.ballName?'<p>내 공 · '+esc(x.summary.ballName)+'</p>':'';
@@ -294,7 +330,9 @@ export class RankingView{
     const picks=(inv?.slots||[]).map((b,i)=>{
       if(!b)return '<div class="rank-empty">빈 슬롯 '+(i+1)+'</div>';
       const ready=eligibleEntry(b),selected=ready&&chosen===i;
-      const label=b.locked?'경기 잠금':!ready?task(b)+' 필요':selected?'출전 중':'이 공으로 출전';
+      const recent=m.recentMatches?.[0];
+      const suggested=chosen==null&&ready&&!b.storageLocked&&recent&&sameEntry(recent,{...b,slotId:i});
+      const label=b.locked?'경기 잠금':!ready?task(b)+' 필요':selected?'출전 중':suggested?'지난 출전 공':'이 공으로 출전';
       return btn('selectBattleSlot',portrait(ballOf(b))+'<strong>'+esc(ballOf(b).profileName||ballOf(b).name)+
         '</strong><small>슬롯 '+(i+1)+' · Lv.'+effectiveDisplayLevel(b)+(b.storageLocked?' · 보관 잠금':'')+
         '</small><span>'+label+'</span>',i,off||!ready,selected?'sf-selected':'');
@@ -332,6 +370,7 @@ export class RankingView{
     }
     if(invited(m)&&['queue','challenge','autoMatches','retryMatch'].includes(action))return true;
     if(action==='autoMatches'){
+      if(s.busy||s.room.paused||this.joining||m.queue||m.currentMatch||!this.battleSelected())return true;
       this.autoMatches=!this.autoMatches;this.autoAwaiting=false;this.autoAttempted=null;
       clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
       if(!this.autoMatches&&m.queue)await s.cmd('cancelQueue');
@@ -341,7 +380,7 @@ export class RankingView{
       const opponent=(s.room.ranking.standings??[]).find(p=>p.id===value);
       const chosen=this.battleSelected();
       const finishing=s.room.ranking.standings?.find(p=>p.id===m.id)?.status==='finishing';
-      if(s.busy||s.room.paused||finishing||m.queue||m.currentMatch||!opponent?.challengeable||!eligibleEntry(chosen))return true;
+      if(s.busy||this.joining||s.room.paused||finishing||m.queue||m.currentMatch||!opponent?.challengeable||!eligibleEntry(chosen))return true;
       this.autoMatches=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;
       s.root.querySelector('dialog[open]:has([data-mobile-standings])')?.close();
       this.tab='live';
@@ -369,8 +408,9 @@ export class RankingView{
       if(b?.lastForge&&!b.lastForge.acknowledged)await s.cmd('ackForge',{...reference(b),slotId,resultId});
       this.tab=value==='quiz'?'quiz':'forge';this.update();if(value==='store'){await this.action('clearSlotFilters');this.nodes.inventory.scrollIntoView({block:'center'});}return true;
     }
-    if(action==='battlePicker'){this.pickBattle=!this.pickBattle;this.tab='live';this.update();return true;}
+    if(action==='battlePicker'){this.stopAuto();this.pickBattle=!this.pickBattle;this.tab='live';this.update();return true;}
     if(action==='selectBattleSlot'){
+      this.stopAuto();
       const id=Number(value),current=m.inventory?.slots?.[id];if(!current)return true;
       await s.cmd('selectBattleSlot',{...reference(current),slotId:id,instanceId:current.instanceId,buildRevision:current.revision},()=>{
         this.confirmedFor=m.recentMatches?.[0]?.matchId;
@@ -410,7 +450,11 @@ export class RankingView{
         await s.cmd(action,{...reference(target),slotId:id},()=>{this.localSlot=null;this.draft=null;});
       return true;
     }
-    if(action==='queue'||action==='cancelQueue'){if(action==='cancelQueue'){this.autoMatches=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;}if(s.busy||action==='cancelQueue'&&!m.queue)return true;const chosen=this.battleSelected();if(action==='queue'&&!chosen){this.pickBattle=true;this.update();return true;}await s.cmd(action,action==='queue'?{...reference(chosen),slotId:chosen.slotId,instanceId:chosen.instanceId,buildRevision:chosen.revision}:{});return true;}
+    if(action==='queue'){await this.quick();return true;}
+    if(action==='cancelQueue'){
+      if(s.busy||!m.queue||performance.now()-this.queueTap<340)return true;
+      this.stopAuto();await s.cmd('cancelQueue');return true;
+    }
     if(action==='quizAuto'){toggleAuto();this.update();return true;}
     if(action==='rankAnswer'){
       const q=m.question;
@@ -449,7 +493,7 @@ export class RankingView{
   }
   autoQueueEligible(){
     const s=this.s,m=s.me;
-    return !invited(m)&&canAutoQueue({enabled:this.autoMatches&&!this.autoAwaiting,phase:s.room.phase,paused:s.room.paused,
+    return !this.joining&&!invited(m)&&canAutoQueue({enabled:this.autoMatches&&!this.autoAwaiting,phase:s.room.phase,paused:s.room.paused,
       currentMatch:m.currentMatch,queue:m.queue,ready:eligibleEntry(this.battleSelected()),busy:s.busy,
       connected:!s.networkMessage&&s.connection?.ready!==false,visible:!document.hidden,tab:this.tab,
       modal:!!s.root.querySelector('dialog[open]')});

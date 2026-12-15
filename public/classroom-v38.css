@@ -226,3 +226,22 @@
   .cup-overview .cup-col .on-air {background:#31432a}
 }
 .cup-card-head em {font-style:normal}
+/* Ranking actions share one column on touch screens. */
+.rank-live:has(.quick-entry,.quick-wait){display:flex;flex-direction:column}
+.rank-live [data-live-controls]:has(.quick-auto){order:2;align-self:center}
+.rank-live [data-live-history]{order:3}
+.ranking-app .quick-entry .sf-actions{grid-template-columns:1.35fr 1fr 1fr}
+.ranking-app .quick-entry .sf-actions button{padding-inline:4px}
+.ranking-app .quick-entry .quick-start{background:linear-gradient(116deg,#dcc5ff,#ad90ff);min-height:58px}
+.quick-help,.quick-wait p{margin:0;color:#d8deec}
+.quick-auto{display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#d0d9e4;padding:9px 16px;min-height:46px;border:0}
+.quick-auto span{display:block;border-radius:24px;background:#354152;padding:4px;width:40px;height:24px}
+.quick-auto span:before{content:"";display:block;border-radius:50%;background:white;width:16px;height:16px}
+.quick-auto[aria-checked=true] span{background:#a8f760}
+.quick-auto[aria-checked=true] span:before{margin-left:16px;background:#14251c}
+@media(max-height:490px){
+  .ranking-app .quick-entry{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .quick-entry>:is(.sf-actions,.cp-entry-ball,.quick-help){grid-column:1/-1}
+  .ranking-app .quick-entry .cp-entry-ball{padding-block:3px}
+  .ranking-app .quick-entry .cp-entry-ball .ball-portrait{width:44px;height:44px}
+}
