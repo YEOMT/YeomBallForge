@@ -1,0 +1,58 @@
+✔ BATTLE CLARITY · shared version contract and adopted skill multipliers (10.2494ms)
+✔ Result · actual roots, ten-based sum, replay duplicates, top contribution and four-second boundary (6.1846ms)
+✔ Result · a missed execution counts only as a cast, a cancelled one never scores (1.4011ms)
+✔ A1–A2 · only the recipient can commit the same two entries once, even with reordered commands (873.1806ms)
+✔ A3/4 · exact logical expiry, paused response, cancel, refusal cooldown and old run (16.7633ms)
+✔ A3 · disconnect, new epoch, close and league finals all revoke consent and clear reservations (34.2168ms)
+✔ A5/6 · changing builds, hidden or skill choices, other slots, queues and stale refs cannot replace an invite (57.957ms)
+✔ A7 · explicit pairs wait outside the quick pool, get priority, and have a hard timeout (1099.0382ms)
+✔ A8 · 30 seats bound both directions, rate windows, public availability and private payload (69.9867ms)
+✔ C · 3.12.0 keeps protocol and rejects old economy and client releases (2.2749ms)
+✔ pendulum · grips own both positions, throw, real wall damage once, catch and KO (499.2823ms)
+ℹ {"seed":1,"side":0,"throws":3,"slams":3,"recoveries":[60,60,71],"maxStep":5.998,"winner":"sig_pendulum"}
+ℹ {"seed":3,"side":0,"throws":4,"slams":4,"recoveries":[78,60,62],"maxStep":6.268,"winner":"sig_warlord"}
+ℹ {"seed":9,"side":0,"throws":3,"slams":3,"recoveries":[60,60,60],"maxStep":6.396,"winner":"sig_pendulum"}
+ℹ {"seed":3111,"side":0,"throws":4,"slams":3,"recoveries":[66,60,81],"maxStep":6.055,"winner":"sig_warlord"}
+✔ pendulum · reverse seating, deterministic input and packed seek across all rope states (300.4382ms)
+✔ pendulum · an incoming rush releases the rope, ordinary body contact stays on the arc (15.7109ms)
+✔ pendulum · a second hit hurts in flight and on return, no stall or snap on a strong kick (10.1919ms)
+✔ pendulum · a loose body reflects from a live mason wall, pays once and recovers (22.6161ms)
+✔ pendulum · off-arc contacts cannot spend A/B/C or double the centre attack (2.7022ms)
+✔ new signature elements apply in damage settlement, two-argument rules stay historical (32.9125ms)
+✔ dice and spore · roster, growth, broadcast, result and v3.11.0 local identity (128.0383ms)
+✔ v3.11.0 recorded frame keeps its exact bytes, original IDs and labels (20.8482ms)
+✔ Pages cannot publish an absent or unsafe backend. Local practice and the source config stay independent (3847.2848ms)
+✔ v3.12.0 handshake isolates old clients and preserves signature choice IDs (15.0534ms)
+✔ two live ingredients alter a linked cast without loaning an unchosen augment (44.3403ms)
+✔ two simultaneous guards attribute absorbed HP once, never as health damage (2.4879ms)
+✔ optional contribution counters never affect events, HP, snapshot bytes or winner (1209.2877ms)
+✔ v3.12 lobby · committed classroom flow, pending choice, old booleans and direct tournament (23.1664ms)
+✔ v3.12 host · team finals require two entrants, keep classroom controls without a solo cup start (1.16ms)
+✔ v3.12 student · one forge with reset, no second slot or entry picker commands (17.7621ms)
+✔ REV B · every class size from two to thirty matches the supplied snake fixtures (10.0561ms)
+✔ captains use current Lv.23 then rank, vice captains use league order and reserves never start (1.2577ms)
+✔ points are per-match, exact and single-use, ties require the captain result (3.7478ms)
+✔ freeze after choice grace uses the previous complete build or temporary core, and no private assignment escapes (80.0266ms)
+✔ one remaining participant cannot receive a fabricated championship (9.0931ms)
+✔ real sole captain duel · pause, discard damaged archive, retry same seed and verify replay (910.831ms)
+✔ a corrupted intermediate compressed frame voids a captain duel before settlement (498.2665ms)
+✔ a repeated invalid round can be ended without points or a guessed winner (16.8901ms)
+✔ 3–3 tie waits for award and uses captain winner (2533.8612ms)
+✔ 5–0 lead cannot skip the final captain duel (1836.1384ms)
+✔ practice v3.11.1 keeps class, pending choices, slot IDs and the combat revision (2.0123ms)
+✔ ranking settings normalize old booleans and team mode gates the sole active slot (51.3198ms)
+✔ v3.9.2 handshake cannot enter a v3.12.0 room or replace a live session (171.2487ms)
+✔ v3.9.3 handshake cannot enter a v3.12.0 room or replace a live session (48.7747ms)
+✔ v3.9.4 handshake cannot enter a v3.12.0 room or replace a live session (37.7895ms)
+✔ v3.9.5 handshake cannot enter a v3.12.0 room or replace a live session (34.4284ms)
+✔ v3.10.0 handshake cannot enter a v3.12.0 room or replace a live session (45.5669ms)
+✔ v3.11.0 handshake cannot enter a v3.12.0 room or replace a live session (32.9231ms)
+✔ v3.11.1 handshake cannot enter a v3.12.0 room or replace a live session (45.5817ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24414.2319

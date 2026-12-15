@@ -1,3 +1,4 @@
+import {TeamBoard} from './team-finals.js';
 import {CupBoard} from './cup-bracket.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {displayLevelText} from './packages/content/economy.js';
@@ -53,6 +54,7 @@ export class Broadcast {
     this.root = root;
     this.s = session;
     this.views = new Map();
+    if(session.room?.teamFinal){this.team=new TeamBoard(this);return;}
     if(session.room?.battle?.cupPresentation){
       this.cup=new CupBoard(this);
       return;
@@ -71,6 +73,7 @@ export class Broadcast {
   }
 
   update(b) {
+    if(this.team){this.latest=b;return this.team.update(b);}
     if (!b) return;
     this.latest = b;
     if(this.cup){
@@ -238,7 +241,7 @@ export class Broadcast {
         card.innerHTML = '<header><h3></h3><strong></strong></header><canvas role="img" aria-label="자동 공 대전 실시간 중계"></canvas><footer aria-label="경기 점수"></footer>';
         const canvas = card.querySelector("canvas");
         this.stages.append(card);
-        entry = {card, view:new ArenaView(canvas,{...s.options,playerId:s.me.id,cupPlayback:!!this.cup}), title:card.querySelector("h3"),
+        entry = {card, view:new ArenaView(canvas,{...s.options,playerId:s.me.id,cupPlayback:!!(this.cup||this.team)}), title:card.querySelector("h3"),
           clock:card.querySelector("header strong"), info:card.querySelector("footer"), seen:0, log:[]};
         this.views.set(a.id,entry);
       }
@@ -253,7 +256,7 @@ export class Broadcast {
       }
       this.finalFrame=entry.final??null;
       this.finalStart=entry.view.finish?.start;
-      if(this.cup)entry.view.setPlaybackPaused(!!s.room.paused||this.latest.countdownRemainingMs>0);
+      if(this.cup||this.team)entry.view.setPlaybackPaused(!!s.room.paused||this.latest.countdownRemainingMs>0);
       const balls = a.balls || [];
       entry.card.dataset.duel=String(balls.length===2);
       const alive = balls.filter(x => x.alive).length;

@@ -3,7 +3,17 @@ export const PROTOCOL_VERSION = 6;
 export const SIGNATURE_HANDSHAKE = Object.freeze({version:PROTOCOL_VERSION,...SIGNATURE_META});
 export const PREPARATION = Object.freeze({quizMs:60000,forgeMs:60000});
 export const CLASSROOM_MODES = Object.freeze(['ranking','tournament']);
-export const DEFAULTS = Object.freeze({ mode: 'ranking', sessionMinutes:15, finalTournament:false, packId:'all', questionCount: 50, quizSeconds: PREPARATION.quizMs/1000, forgeSeconds: PREPARATION.forgeMs/1000 });
+export const FINAL_MODES=Object.freeze(['individual_tournament','black_white','league_only']);
+// New settings take precedence. Boolean-only clients can still switch either way.
+export function finalSettings(settings,msg){
+  ensure(msg.finalTournament===undefined||typeof msg.finalTournament==='boolean','최종 토너먼트 설정을 확인하세요.');
+  const mode=msg.finalMode!==undefined?msg.finalMode:msg.finalTournament!==undefined?
+    (msg.finalTournament?'individual_tournament':'league_only'):settings.finalMode;
+  ensure(FINAL_MODES.includes(mode),'리그 종료 방식을 확인하세요.');
+  const finalMode=settings.mode==='ranking'?mode:'league_only';
+  return {finalMode,finalTournament:finalMode==='individual_tournament'};
+}
+export const DEFAULTS = Object.freeze({ mode: 'ranking', sessionMinutes:15, finalMode:'league_only', finalTournament:false, packId:'all', questionCount: 50, quizSeconds: PREPARATION.quizMs/1000, forgeSeconds: PREPARATION.forgeMs/1000 });
 export const MAX_STUDENTS = 30;
 export const MAX_PAYLOAD = 128 * 1024;
 

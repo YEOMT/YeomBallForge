@@ -9,7 +9,7 @@ import {digits} from './clarity-themes.js';
 import {matchMoment} from './packages/sim/replay.js';
 
 const points=n=>Number(n).toLocaleString('ko-KR')+'점';
-function resultsList(room,me,rows,tournament,limit){
+export function resultsList(room,me,rows,tournament,limit){
   const list=tournament?rows.filter(p=>p.rank<=limit):rows.slice(0,limit);
   const extras=rows.length-list.length;
   const entries=rows=>rows.map(p=>'<li'+(p.id===me.id?' class="ct-me"':'')+'><b>'+p.rank+'위</b><span>'+
@@ -70,7 +70,7 @@ function records(room,me){
   return '<details class="sf-panel ct-records"><summary>'+(me.role==='teacher'?'최근 경기 기록':'내 기록')+'</summary>'+items+'</details>';
 }
 
-function learning(room){
+export function learning(room){
   const players=room.players.filter(p=>!p.waiting);
   const sum=field=>players.reduce((n,p)=>n+(p[field]||0),0);
   return '<section class="sf-panel ct-study"><h3>학습 합계</h3><dl class="ct-metrics"><div><dt>참가</dt><dd>'+players.length+

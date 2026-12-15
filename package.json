@@ -1,6 +1,6 @@
 {
   "name": "ds-ball-forge",
-  "version": "3.11.1",
+  "version": "3.12.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
     "start": "node --env-file-if-exists=.env apps/server/index.js",
     "dev": "node --watch --env-file-if-exists=.env apps/server/index.js",
     "build": "node tools/build-client.js",
-    "test": "node --test --test-concurrency=1"
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\""
   },
   "dependencies": {
     "qrcode": "1.5.4",

@@ -1,7 +1,9 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.11.1",
-  "baseCommit": "1d58211e1b9eb473f037806e071a257e8e66d5a9",
+  "version": "3.12.0",
+  "combatVersion": "3.11.1",
+  "finalModes": ["individual_tournament", "black_white", "league_only"],
+  "baseCommit": "746fb802f917f896c2f585ed918507800b7210cb",
   "rulesetId": "signature-v3",
   "abilityRevision": 17,
   "economyVersion": "signature-economy-v3.11.0",

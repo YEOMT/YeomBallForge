@@ -1,0 +1,230 @@
+/* Optional approved widescreen layers. Nothing is requested until opt-in. */
+.has-bw-opening #home .hero:before{
+  background:linear-gradient(95deg,#060e1ceb,transparent 78%),var(--bw-opening) center/cover;
+}
+.has-bw-opening #home .opening{background:none}
+.has-bw-teamLobby .bw-lobby,.has-bw-teamLobby .bw-finals:has(.bw-draft:not(:empty)){
+  border-radius:16px;background:linear-gradient(#081020b8,#081020e6),var(--bw-teamLobby) center/cover;
+}
+.has-bw-teamLobby .bw-lobby{padding:clamp(6px,1.8vw,20px)}
+.sf-session .sf-shell.is-team-final .sf-wrap{
+  width:min(1450px,calc(100% - clamp(20px,5vw,84px)));padding:12px 0 40px;
+}
+.bw-finals{
+  --gold:#ffd088;--ice:#bde6ff;--line:#36444c;--title:#f3f7fb;
+  display:grid;grid-template-columns:minmax(0,1.62fr) minmax(385px,1fr);
+  gap:16px;align-items:start;color:var(--title);font-variant-numeric:tabular-nums;
+}
+.bw-finals :is(.sf-button,summary){min-height:44px;touch-action:manipulation;cursor:pointer}
+.bw-finals .sf-button{padding:9px 15px;font-weight:750}
+.bw-finals :disabled{cursor:default}
+.bw-board,.bw-rail{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.bw-board>div:empty,.bw-tools:empty,.bw-cheers:empty{display:none}
+.bw-finals :is(.bw-heading,.bw-mine,.bw-controls,.bw-points,.bw-support,.bw-react,.bw-tools,.bw-cheers){
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.bw-heading,.bw-award,.bw-rail>details,.bw-board>details,.bw-replay-score{
+  border-radius:14px;border:1px solid var(--line);background:#131c24;
+}
+.bw-rail>details,.bw-board>details{padding:0 14px}
+.bw-finals summary{color:var(--title);font-weight:800;padding:14px 0;line-height:1.3}
+.bw-finals summary::marker{color:var(--sf-lime)}
+.bw-score{display:grid;grid-template-columns:1fr auto 1fr;min-width:0;align-items:center}
+.bw-score>div{display:flex;align-items:center;justify-content:end;gap:8px}
+.bw-score>.bw-white{flex-direction:row-reverse;justify-content:flex-end}
+.bw-score>span{font-size:1.5rem;color:#92a7b9;padding:0 14px}
+.bw-score strong{font:900 clamp(32px,3.3vw,50px)/1 system-ui;letter-spacing:-.05em}
+.bw-score b{font-size:clamp(15px,1.4vw,20px)}
+.bw-black{--team:var(--gold);--panel:#221e2e;--ink:#fff4dc;--muted:#e3c8a1}
+.bw-white{--team:var(--ice);--panel:#eaf3ff;--ink:#101c30;--muted:#355175}
+.bw-flag{
+  display:inline-grid;place-content:center;flex:none;width:34px;height:38px;color:var(--ink);
+  background:var(--panel);font-size:16px;font-weight:900;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);
+  padding-bottom:3px;box-shadow:inset 0 3px var(--team);
+}
+.bw-flag.bw-black{background:#393342}
+.bw-score>div{color:var(--team)}
+.bw-finals .bw-heading{
+  background:linear-gradient(115deg,#33232e 2%,#141c25 45%,#1a2f43);padding:12px 16px;gap:clamp(14px,3vw,36px)
+}
+.bw-bout{display:grid;text-align:center;gap:3px;color:#cadae6;font-size:.93rem}
+.bw-bout strong{font-size:1.24rem;color:var(--sf-lime)}
+.bw-prime[data-stage=countdown] .bw-bout strong{font-size:clamp(1.12rem,2vw,1.7rem)}
+.bw-schedule li[aria-current]+li .bw-kind:before{content:'다음 · ';color:#bce4ff}
+.bw-message{text-align:center;font-size:1rem;font-weight:750;color:#ffce9c}
+.bw-message strong{font:900 clamp(42px,6vh,72px)/1 system-ui;color:var(--sf-lime)}
+.bw-controls .sf-primary{font-size:1.06rem;min-width:min(220px,100%);min-height:50px}
+.bw-points .sf-button{min-width:48px;padding:8px 10px}
+.bw-points [aria-pressed=true]{color:var(--sf-lime);box-shadow:inset 0 0 0 1px var(--sf-lime);background:#253b18}
+.bw-points b{color:#d0dce6;font-size:.92rem}
+.bw-controls p{color:#d8dfe9}
+.bw-duo{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;isolation:isolate}
+.bw-seat{
+  min-width:0;display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;
+  border:1px solid #916837;border-radius:14px 5px 5px 14px;padding:clamp(14px,3vh,32px) 18px;color:var(--ink);
+  background:radial-gradient(circle at 48% 24%,#91524277,transparent 52%),
+    repeating-linear-gradient(115deg,#ffeaca06 0 2px,transparent 2px 14px),linear-gradient(115deg,#1b1723,#362838);
+}
+.bw-seat.bw-white{border-color:#bfe3ff;border-radius:5px 14px 14px 5px;
+  background:radial-gradient(circle at 50% 28%,#fff 8%,transparent 54%),
+    repeating-linear-gradient(115deg,#579ad011 0 2px,transparent 2px 14px),linear-gradient(115deg,#b3d7f2,#f5f8fd)
+}
+.bw-finals .ball-portrait{background:none;box-shadow:none;border:0;filter:drop-shadow(0 4px 5px #0f0f192f)}
+.bw-seat .ball-portrait-hero{width:clamp(112px,min(15vw,19svh),210px);height:auto;aspect-ratio:1}
+.bw-prime .bw-seat .ball-portrait-hero{width:clamp(126px,min(17vw,23svh),252px)}
+.bw-seat strong,.bw-reps strong{overflow-wrap:anywhere;line-height:1.17;letter-spacing:-.04em;max-width:100%}
+.bw-seat strong{font-size:clamp(22px,2.25vw,36px)}
+.bw-seat b,.bw-seat>span:last-child{font-weight:750;color:var(--muted);font-size:clamp(14px,1.2vw,19px)}
+.bw-duo i{
+  position:absolute;place-self:center;place-items:center;display:grid;color:var(--sf-lime);
+  font:italic 1000 clamp(18px,2vw,30px)/1 system-ui;background:#10161c;border:2px solid #405762;
+  transform:skew(-8deg);border-radius:8px;aspect-ratio:1;width:clamp(38px,5vw,66px);
+}
+.bw-finals .bw-mine{
+  color:#e9eef5;border:1px solid var(--line);border-left:4px solid var(--team);padding:10px;
+  background:#18212a;border-radius:8px;font-weight:650;gap:7px 18px;text-align:center;
+}
+.bw-mine b{color:var(--team)}
+.bw-support .sf-button{font-size:.87rem;padding:7px 11px}
+.bw-support .sf-emoji{background:#1e2730;font-size:1.25rem;border-color:#37434d}
+.bw-support .bw-cheers{width:100%;min-height:26px;order:3}
+.bw-finals .bw-cheers:empty{display:none}
+.bw-cheers span{max-width:100%;overflow-wrap:anywhere}
+.bw-schedule,.bw-members ul{list-style:none;padding:0;margin:0}
+.bw-schedule{display:grid;gap:5px;padding-bottom:12px}
+.bw-schedule li{
+  border-radius:7px;background:#1b2832;border:1px solid transparent;display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:5px 8px;
+  align-items:center;padding:8px 10px;font-weight:700;font-size:.96rem;
+}
+.bw-schedule :is(.bw-kind,.bw-earned){font-size:.82rem;color:#c8d6e0}
+.bw-kind{grid-column:1/3;grid-row:1}
+.bw-earned{grid-column:3/5;grid-row:1;text-align:right}
+.bw-schedule li>button{grid-column:4;grid-row:2;min-width:68px;padding:4px 7px;font-size:.78rem}
+.bw-schedule .bw-side{color:var(--gold);overflow-wrap:anywhere;grid-row:2}
+.bw-schedule .bw-side:nth-of-type(3){color:var(--ice);grid-column:3/-1}
+.bw-schedule li:has(button) .bw-side:nth-of-type(3){grid-column:3}
+.bw-schedule i{font-size:.74rem;text-transform:uppercase;grid-row:2;color:#9badbc}
+.bw-schedule li[aria-current]{background:#233624;border:1px solid #b4e868}
+.bw-schedule [aria-current] :is(.bw-kind,.bw-earned),.bw-side b{color:var(--sf-lime)}
+.bw-schedule .bw-own .bw-kind:after{content:' · 나';color:var(--sf-lime)}
+.bw-replay-score{padding:9px;text-align:center;color:var(--ice,#bde6ff);font-weight:800}
+
+/* Draft and award rosters use the frozen, approved class portraits. */
+.bw-finals:is([data-stage=reveal-ready],[data-stage=revealing],[data-stage=unavailable]){
+  display:block;max-width:1160px;margin:auto;padding:clamp(8px,1.5vw,20px);
+}
+.bw-intro{text-align:center}
+.bw-intro small{font-weight:750;color:var(--sf-lime);font-size:1rem}
+.bw-intro p{margin:6px auto 0;color:#cedbe5;font-weight:700;font-size:.91rem}
+.bw-intro h2,.bw-award h2{font-size:clamp(27px,3.5vw,48px);line-height:1.2;margin:5px auto}
+.bw-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:12px}
+.bw-members section{background:var(--panel);border:1px solid var(--team);border-radius:12px;padding:10px}
+.bw-members section h3{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:1.28rem;color:var(--ink);padding:2px 4px 10px;
+}
+.bw-members h3 small{font-size:.85rem;color:var(--muted);font-weight:700;margin-left:auto}
+.bw-members ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:5px}
+.bw-members li{
+  display:flex;gap:8px;align-items:center;padding:7px 8px;min-width:0;color:var(--ink);
+  border:1px solid #9399b047;background:#a1a7bd13;border-radius:8px;
+}
+.bw-members li .ball-portrait{height:39px;width:39px}
+.bw-members li>span+span{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.bw-members li small{color:var(--muted);font-size:.77rem}
+.bw-members li b,.bw-members em{flex:none;font-size:.72rem;border-radius:5px;padding:4px 6px;margin-left:auto}
+.bw-members li b{color:var(--muted);background:#81859620}
+.bw-members li b[data-role=captain]{background:#ffd078;color:#33210c}
+.bw-members li b[data-role^=vice]{background:#bce2ff;color:#112447}
+.bw-members li.bw-me{box-shadow:inset 0 0 0 2px #9ed735;border-color:#427209}
+.bw-members li em{font-style:normal;color:#11200b;background:#c9ff68;padding:2px 4px}
+.bw-squads .bw-members{grid-template-columns:1fr}
+.bw-unrevealed{display:flex;gap:6%;justify-content:center;align-items:center;min-height:clamp(210px,36svh,390px);overflow:hidden}
+.bw-unrevealed :is(i,b){
+  display:grid;place-content:center;aspect-ratio:3/4.1;width:32%;max-width:144px;border-radius:12px;
+  background:repeating-linear-gradient(-40deg,#7794bd22 0 5px,transparent 5px 14px),var(--panel);
+  border:2px solid var(--muted);color:var(--muted);transform:rotate(-12deg);font:900 54px/1 system-ui;
+}
+.bw-unrevealed b{z-index:1;margin-inline:-20%;box-shadow:0 8px 24px #08091844;transform:translateY(-8%)}
+.bw-unrevealed i:last-child{transform:rotate(12deg)}
+.bw-finals .bw-award{
+  text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#42517155,transparent 60%),#151d2a;
+  border-color:var(--team);padding:14px 10px;color:var(--title);
+}
+.has-bw-teamResults .bw-award{background:linear-gradient(#071426c9,#0a1722ad),var(--bw-teamResults) center/cover}
+.bw-award .bw-score{margin:6px auto}
+.bw-award .bw-crown,.bw-award h2{color:var(--team)}
+.bw-crown{width:52px;height:52px;display:inline-block;filter:drop-shadow(0 3px 12px #ffdd8940)}
+.bw-award p{font-weight:750;color:#d3e6ff}
+.bw-reps{display:flex;gap:8px;align-items:end;justify-content:center;margin-top:8px}
+.bw-reps figure{margin:0;display:grid;gap:5px;justify-items:center;min-width:0;width:29%}
+.bw-reps .ball-portrait{width:min(90%,132px);height:auto;aspect-ratio:1}
+.bw-reps .bw-captain{width:36%}
+.bw-reps .bw-captain .ball-portrait{width:min(100%,192px)}
+.bw-reps figcaption{display:grid;font-size:clamp(14px,1.25vw,20px);gap:4px;max-width:100%;min-width:0}
+.bw-reps b{color:var(--team);font-size:.81em}
+.bw-finals .bw-screen .sf-arena{background:#0e1823;border-color:#394a5c}
+.sf-shell.is-team-final .bw-screen:not(:fullscreen) .sf-arena[data-duel=true]>canvas{
+  width:100%;height:min(75vw,calc(100svh - 271px));min-height:360px;max-height:850px;aspect-ratio:auto;
+}
+.bw-rail:has(.bw-fixtures) .bw-schedule{max-height:min(61svh,690px);overflow-y:auto;scroll-padding-block:15px}
+.bw-rail .ct-study{margin-top:0}
+@media(min-width:901px){
+  .bw-finals:is([data-stage=holding],[data-stage=live]) .bw-board{gap:6px}
+  .bw-finals:is([data-stage=holding],[data-stage=live]) .bw-heading{padding-block:6px}
+}
+@media(max-width:900px){
+  .bw-finals{grid-template-columns:minmax(0,1fr);gap:10px}
+  .bw-board,.bw-rail{gap:8px}
+  .bw-finals .bw-heading{padding:8px;gap:8px 19px}
+  .bw-support .sf-button:not(.sf-emoji){padding:6px 8px;font-size:.8rem}
+  .bw-squads .bw-members{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bw-finals .bw-screen:not(:fullscreen) .sf-arena[data-duel=true]>canvas{max-height:80svh}
+  .bw-rail:has(.bw-fixtures) .bw-schedule{max-height:none}
+}
+@media(max-width:600px){
+  .has-bw-opening #home .hero:before{background:linear-gradient(0deg,#061223ed,transparent 88%),var(--bw-opening) center/cover}
+  .bw-finals .bw-heading{gap:4px 10px;padding-inline:4px}
+  .bw-bout{gap:0;font-size:.79rem}
+  .bw-bout strong{font-size:1rem}
+  .bw-score>.bw-black,.bw-score>.bw-white{gap:5px}
+  .bw-heading .bw-score b{display:none}
+  .bw-score>span{padding:0 6px}
+  .bw-finals .bw-seat{padding:10px 10px 14px}
+  .bw-duo .bw-seat .ball-portrait{width:min(100%,100px)}
+  .bw-prime .bw-duo .bw-seat .ball-portrait{width:min(100%,125px)}
+  .bw-seat b,.bw-seat>span:last-child{font-size:.81rem}
+  .bw-seat strong{font-size:1.15rem}
+  .bw-duo i{width:31px;font-size:16px;align-self:start;top:25%}
+  .bw-rail>details,.bw-board>details{padding-inline:8px}
+  .bw-schedule li{font-size:.9rem;padding:7px;gap:5px}
+  .bw-schedule :is(.bw-kind,.bw-earned){font-size:.75rem}
+  .bw-finals .bw-mine{font-size:.88rem;gap:5px 8px}
+  .bw-members{gap:6px}
+  .bw-members section{padding:4px}
+  .bw-members section h3{gap:4px;font-size:1rem}
+  .bw-members h3 small{width:100%;font-size:.71rem;text-align:center}
+  .bw-members li{display:grid;grid-template-columns:auto 1fr;gap:3px 5px;font-size:.9rem;padding:6px 4px}
+  .bw-members li .ball-portrait{width:30px;height:30px;grid-row:span 2}
+  .bw-members li b{margin-left:0;justify-self:start;padding:2px 4px;font-size:.68rem}
+  .bw-members li small{font-size:.71rem}
+  .bw-unrevealed :is(b,i){border-radius:7px;font-size:28px}
+  .bw-finals:is([data-stage=reveal-ready],[data-stage=revealing]){padding-inline:0}
+  .bw-reps{gap:4px}
+  .bw-reps figure{width:30%}
+  .sf-shell.is-team-final .bw-screen:not(:fullscreen) .sf-arena[data-duel=true]>canvas{height:min(128vw,53svh)}
+}
+@media(max-width:350px){
+  .bw-finals .bw-members:not(:has(.bw-unrevealed)){grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bw-finals[data-stage=revealing]:not(.bw-still) .bw-members li{
+    animation:bw-deal .48s cubic-bezier(.2,.82,.35,1.15) both;
+    animation-delay:calc(var(--bw-delay) - var(--bw-seek,0ms));
+  }
+  .bw-members .bw-white{--bw-from:-36px}
+  .bw-finals.bw-paused[data-stage=revealing]:not(.bw-still) .bw-members li{animation-play-state:paused}
+  .bw-finals:not(.bw-still) .bw-crown{animation:bw-medal .6s ease-out}
+}
+@keyframes bw-deal{from{transform:translate(var(--bw-from,36px),-12px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes bw-medal{from{transform:translateY(-16px) scale(.7);opacity:0}to{transform:none;opacity:1}}

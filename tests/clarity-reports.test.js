@@ -29,8 +29,8 @@ const events=rows.map(([tick,seq,key,sourceId,targetId,abilityId,rootAttackId,da
 test('BATTLE CLARITY · shared version contract and adopted skill multipliers',()=>{
   const r=read('../spec/rules.json');
   assert.deepEqual(SKILL_MULTIPLIERS,r.initialSkillMultipliers);
-  for(const key of ['economyVersion','abilityRevision','rulesetId'])assert.equal(SIGNATURE_META[key],r[key]);
-  for(const key of ['combatVersion','buildVersion','contentVersion'])assert.equal(SIGNATURE_META[key],r.version);
+  for(const key of ['economyVersion','abilityRevision','rulesetId','combatVersion'])assert.equal(SIGNATURE_META[key],r[key]);
+  for(const key of ['buildVersion','contentVersion'])assert.equal(SIGNATURE_META[key],r.version);
   assert.equal(read('../package.json').version,r.version);
   assert.equal(read('../package-lock.json').packages[''].version,r.version);
 });

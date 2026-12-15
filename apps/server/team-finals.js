@@ -1,0 +1,239 @@
+import {randomUUID,randomInt,createHash} from 'node:crypto';
+import {deflateSync,inflateSync} from 'node:zlib';
+import {teamPlan,validatePoints,scoreResult,winnerForScore} from '../../packages/content/team-finals.js';
+import {effectiveDisplayLevel,tierOf} from '../../packages/content/economy.js';
+import {signatureCombatFields} from '../../packages/content/signature-build.js';
+import {createArena,stepArena,arenaSnapshot} from '../../packages/sim/index.js';
+import {REPLAY_FRAME_ENCODING,REPLAY_CODEC_LIMITS,validateReplayRecord} from '../../packages/replay/frame-codec.js';
+import {recordedFrames} from './replay-record.js';
+import {ensure} from '../../packages/protocol/index.js';
+import {CUP_TIME} from './cup-presentation.js';
+
+export const TEAM_COMMANDS=['teamReveal','teamSetPoints','teamStartMatch','teamNext'];
+const REVEAL_MS=3000;
+const active=new Set(['countdown','live','holding']);
+
+// Only the allow-listed fields below leave the room. The per-player wallet,
+// active socket, mutable slot and pending forge receipt are never retained.
+function entrant(p){
+  const b=p.build;
+  const build={...signatureCombatFields(b),id:p.id,name:p.name,level:b.level,tier:tierOf(b.level),
+    classId:b.classId,ballId:b.ballId,element:b.element,path:b.path,traitId:b.traitId};
+  Object.freeze(build.augmentPicks);
+  return Object.freeze(build);
+}
+
+export class TeamFinal {
+  constructor(room,standings,now){
+    this.room=room;
+    this.runId=room.runId;
+    this.frozenAt=now;
+    this.freezeRevision=room.phaseRevision+1;
+    this.stageRevision=0;
+    this.builds=new Map();
+    this.teams=[];
+    this.matches=[];
+    this.records=new Map();
+    this.score=Object.freeze({black:0,white:0});
+    this.index=-1;
+    this.error=null;
+    this.arena=null;
+    if(standings.length<2)return this.abort(now,'팀전 구성 불가 · 최소 두 명이 필요합니다.');
+    const rows=standings.map(({id,name,rank,leagueScore,rating,activityPoints,officialLeagueMatches})=>{
+      const b=entrant(room.students.get(id));
+      this.builds.set(id,b);
+      return {id,name,leagueRank:rank,leagueScore,rating,activityPoints,officialLeagueMatches,
+        displayLevel:effectiveDisplayLevel(b),level:b.level,prestige:b.prestige??0,
+        classId:b.classId,ballId:b.ballId,ballName:b.ballName};
+    });
+    const plan=teamPlan(rows);
+    this.teams=plan.teams;
+    this.matches=plan.matches.map(m=>({...m,matchId:randomUUID(),points:m.defaultPoints,
+      lockedPoints:null,status:'pending',resultCommitted:false,attempts:0}));
+    this.transition('reveal-ready');
+    room.setPhase('LOCKED',now);
+  }
+
+  get current(){return this.matches[this.index];}
+  get currentMatchId(){return this.current?.matchId??null;}
+  transition(stage,ms=0){
+    this.stage=stage;
+    this.remainingMs=ms;
+    this.stageRevision++;
+  }
+  ready(now){
+    this.room.setPhase('BATTLE',now);
+    this.room.cheers=[];
+    this.arena=null;
+    this.index++;
+    this.current.status='ready';
+    this.transition('ready');
+  }
+  abort(now,error){
+    this.error=error;
+    this.transition('unavailable');
+    this.room.setPhase('RESULTS',now);
+  }
+  validate(msg){
+    const r=this.room;
+    ensure(!r.paused&&msg.runId===this.runId&&msg.phaseRevision===r.phaseRevision&&
+      msg.stageRevision===this.stageRevision&&msg.matchId===this.currentMatchId,
+      '현재 팀 경기와 단계를 다시 확인하세요.');
+  }
+  command(msg,now){
+    this.validate(msg);
+    const r=this.room,m=this.current;
+    switch(msg.type){
+      case 'teamReveal':
+        ensure(this.stage==='reveal-ready'||this.stage==='revealing','이미 공개된 팀입니다.');
+        if(this.stage==='revealing')this.ready(now);
+        else this.transition('revealing',REVEAL_MS);
+        break;
+      case 'teamSetPoints':
+        ensure(this.stage==='ready'&&m.lockedPoints===null,'경기 시작 후 배점을 바꿀 수 없습니다.');
+        validatePoints(m.kind,msg.points);
+        m.points=msg.points;
+        this.stageRevision++;
+        break;
+      case 'teamStartMatch':
+        ensure(this.stage==='ready'||this.stage==='void','시작할 수 있는 경기가 없습니다.');
+        this.start(now);
+        break;
+      case 'teamNext':
+        ensure(this.stage==='result'&&m.resultCommitted,'승리 연출이 끝난 뒤 진행하세요.');
+        if(m.kind!=='captain')this.ready(now);
+        else{
+          ensure(this.matches.every(x=>x.resultCommitted),'아직 끝나지 않은 경기가 있습니다.');
+          this.result=winnerForScore(this.score,m.winnerTeam);
+          this.transition('finished');
+          r.setPhase('RESULTS',now);
+          this.arena=null;
+        }
+        break;
+      default:throw new Error('팀 경기 명령을 확인하세요.');
+    }
+    return {stageRevision:this.stageRevision,matchId:this.currentMatchId,points:this.current?.points};
+  }
+
+  start(now){
+    const m=this.current;
+    // Retries retain the same pair, points and seed. Only the presentation
+    // changes identity so a reconnect cannot replay a discarded KO.
+    m.lockedPoints??=m.points;
+    m.seed??=randomInt(0x100000000);
+    m.attempts++;
+    this.playbackId=m.matchId+'.'+m.attempts;
+    this.room.lastTickAt=now;
+    this.room.accumulator=0;
+    this.room.cheers=[];
+    this.error=null;
+    const builds=[this.builds.get(m.blackId),this.builds.get(m.whiteId)];
+    try{
+      this.arena=createArena(builds,{id:m.matchId,seed:m.seed,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
+      this.record={arena:this.arena,builds,frames:[],events:[],lastSeq:0,storageBytes:8192,rawBytes:8192,maxDecodedFrameBytes:0};
+      this.room.ranking.recordFrame(this.record);
+      if(this.record.recordLimited)return this.invalidate();
+      m.status='countdown';
+      this.transition('countdown',CUP_TIME.countdown);
+    }catch{return this.invalidate();}
+  }
+  invalidate(){
+    this.current.status='void';
+    this.error='전투 판정 또는 원본 기록 오류 · 점수 없이 같은 공과 배점으로 다시 시작하세요.';
+    this.record=this.arena=null;
+    this.transition('void');
+  }
+  settle(){
+    const m=this.current,a=this.arena,rec=this.record;
+    ensure(this.stage==='live'&&a.done&&!a.outcome?.draw&&a.outcome?.winnerId,'공식 승자가 없습니다.');
+    const winnerId=a.outcome.winnerId;
+    const {score,winnerTeam}=scoreResult(this.score,m,winnerId);
+    const league=this.room.ranking;
+    league.recordFrame(rec);
+    ensure(!rec.recordLimited&&!a.eventOverflow,'원본 기록 한도 초과');
+    const {builds,frames,events}=rec;
+    // Validate the full recording before awarding points. The streaming reader
+    // retains only the preceding and current decoded frames, even at 40 s.
+    let frame;
+    for(const sample of recordedFrames(frames)){
+      ensure(sample.tick===(frame?Math.min(frame.tick+6,a.tick):0),'원본 프레임 누락');
+      frame=sample;
+    }
+    ensure(frame?.done&&frame.outcome?.winnerId===winnerId&&frame.tick===a.tick,'종료 판정 불일치');
+    const finalHash=createHash('sha256').update(JSON.stringify({frame,events,outcome:a.outcome})).digest('hex');
+    const team={order:m.order,kind:m.kind,blackId:m.blackId,whiteId:m.whiteId,points:m.lockedPoints,score,winnerTeam};
+    const summary={matchId:m.matchId,winnerId,reason:a.reason,reasonCode:a.outcome.reason,tieRule:a.outcome.tieRule,
+      status:'complete',durationTicks:a.tick,participants:builds.map(({id,name})=>({id,name})),
+      players:a.results,finalHash,team};
+    const replay={matchId:m.matchId,frameEncoding:REPLAY_FRAME_ENCODING,frames,events,finalHash,summary,team,
+      snapshot:{...league.versions,packId:this.room.settings.packId,matchId:m.matchId,participants:builds.map(p=>p.id),
+        frozenBuilds:builds,seed:m.seed,status:'complete',startTick:0,outcomePolicy:'ranking'}};
+    validateReplayRecord(replay);
+    const bytes=deflateSync(JSON.stringify(replay),{level:1});
+    ensure(bytes.length<=REPLAY_CODEC_LIMITS.recordBytes,'팀전 기록 한도 초과');
+    // No Elo, activity, achievements or league replay eviction on this path.
+    this.records.set(m.matchId,bytes);
+    if(this.records.size>2)this.records.delete(this.records.keys().next().value);
+    this.score=Object.freeze(score);
+    Object.assign(m,{winnerTeam,winnerId,reason:a.reason,reasonCode:a.outcome.reason,finalHash,
+      resultCommitted:true,status:'holding'});
+    this.record=null;
+    this.transition('holding',CUP_TIME.hold);
+  }
+  tick(now){
+    const r=this.room,revision=this.stageRevision;
+    let delta=Math.max(0,now-r.lastTickAt);
+    r.lastTickAt=Math.max(now,r.lastTickAt);
+    if(this.remainingMs>0){
+      const used=Math.min(delta,this.remainingMs);
+      delta-=used;this.remainingMs-=used;
+      if(this.remainingMs>0)return false;
+      if(this.stage==='revealing')this.ready(now);
+      else if(this.stage==='countdown'){this.current.status='live';this.transition('live');}
+      else if(this.stage==='holding'){this.current.status='done';this.transition('result');}
+    }
+    if(this.stage==='live'){
+      r.accumulator+=Math.min(1000,delta)*60;
+      try{
+        while(r.accumulator>=1000&&this.stage==='live'){
+          r.accumulator-=1000;
+          const a=this.arena;
+          stepArena(a);
+          if(!a.balls.every(b=>[b.hp,b.x,b.y,b.vx,b.vy,b.kx,b.ky].every(Number.isFinite))){this.invalidate();return true;}
+          r.ranking.recordEvents(this.record,false);
+          if(a.tick%6===0)r.ranking.recordFrame(this.record);
+          if(this.record.recordLimited||(!a.done&&a.tick>=a.limitTicks))this.invalidate();
+          else if(a.done)this.settle();
+        }
+      }catch{this.invalidate();}
+    }
+    return revision!==this.stageRevision;
+  }
+
+  replay(id){
+    ensure(!active.has(this.stage)&&this.records.has(id),'최근 팀전 두 경기만 대기 중에 볼 수 있습니다.');
+    return JSON.parse(inflateSync(this.records.get(id),{maxOutputLength:REPLAY_CODEC_LIMITS.responseBytes}).toString());
+  }
+  frame(){
+    const m=this.current,a=this.arena;
+    return {battleId:this.runId,mode:'team',stage:'team',round:m?.order??0,roundSize:2,tick:a?.tick??0,
+      playbackId:a?this.playbackId:null,countdownRemainingMs:this.stage==='countdown'?this.remainingMs:0,
+      done:this.stage==='finished',waitTicks:0,arenas:a?[arenaSnapshot(a)]:[],matches:[],bracket:[]};
+  }
+  view(teacher){
+    const revealed=!['reveal-ready','unavailable'].includes(this.stage);
+    const visible=revealed||teacher,control=teacher&&!this.room.paused;
+    const matches=visible?this.matches.map(m=>({
+      matchId:m.matchId,order:m.order,kind:m.kind,blackId:m.blackId,whiteId:m.whiteId,
+      points:m.points,lockedPoints:m.lockedPoints,status:m.status,
+      ...(m.resultCommitted?{winnerTeam:m.winnerTeam,winnerId:m.winnerId,reason:m.reason}:{}),
+      replayAvailable:!active.has(this.stage)&&this.records.has(m.matchId)
+    })):[];
+    return {stage:this.stage,stageRevision:this.stageRevision,frozenAt:this.frozenAt,freezeRevision:this.freezeRevision,
+      revealed,teams:visible?this.teams:[],matches,currentMatchId:this.currentMatchId,
+      remainingMs:this.remainingMs,score:this.score,error:this.error,
+      canStart:control&&['ready','void'].includes(this.stage),
+      canSetPoints:control&&this.stage==='ready'&&this.current.kind!=='regular',
+      canNext:control&&this.stage==='result',...this.result};
+  }
+}

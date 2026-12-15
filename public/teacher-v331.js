@@ -10,13 +10,15 @@ import {portrait} from './ball-ui.js';
 import {AutoBroadcast} from './auto-broadcast.js';
 import {createReplayFrameReader} from './packages/replay/frame-codec.js';
 
+import {finalModeFor,isTeamRoom} from './team-settings.js';
+
 const participants=r=>r.players.filter(p=>!p.waiting);
 const completed=p=>p.initialQuizComplete||p.initialQuestionCount>0&&p.initialAnswered===p.initialQuestionCount;
 const pending=p=>p.pendingSlots>0||p.entryPreview?.pending;
 export function nextAction(room){
   if(room.phase==='QUIZ')return '지금 강화 시작';
   if(room.phase==='FORGE'&&!room.choiceOnly)return room.settings.mode==='ranking'?'지금 자유시간 시작':'출전 마감';
-  if(room.phase==='LOCKED')return '경기 시작';
+  if(room.phase==='LOCKED'&&!room.teamFinal&&!isTeamRoom(room))return '경기 시작';
   return '';
 }
 
@@ -30,14 +32,20 @@ export function affectedCount(room){
 export function teacherControls(room,off){
   const items=[];
   if(room.phase==='LOBBY'){
-    items.push(button('start','게임 시작','sf-primary',off||!attendance(room).online.length||!room.bank?.count));
+    const {active,online}=attendance(room);
+    const tooFew=isTeamRoom(room)&&active.length<2;
+    items.push(button('start','게임 시작','sf-primary',off||!online.length||!room.bank?.count||tooFew));
   }else if(room.phase==='RESULTS'){
     return button('rematch','같은 설정으로 다시 시작','sf-primary',off)+button('close','방 닫기','sf-danger',off);
   }else{
     items.push(button(room.paused?'resumeGame':'pause',room.paused?'계속':'일시정지','',off));
     const label=nextAction(room);
     if(label&&!room.battle?.cupPresentation)items.push(button('advance',label,'sf-primary',off||room.paused));
-    if(room.phase==='ACTIVE')items.push(button('endRanking',room.settings.finalTournament?'리그 마감 · 토너먼트':'수업 종료','sf-danger',off||room.paused));
+    if(room.phase==='ACTIVE'){
+      const final=finalModeFor(room.settings);
+      const end=final==='black_white'?'리그 마감 · 흑백 팀 결정전':final==='individual_tournament'?'리그 마감 · 토너먼트':'수업 종료';
+      items.push(button('endRanking',end,'sf-danger',off||room.paused));
+    }
   }
   return items.join('')+'<details class="sf-close-room"><summary>방 관리</summary>'+button('close','방 닫기','sf-danger',off)+'</details>';
 }

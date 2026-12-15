@@ -1,0 +1,1147 @@
+{
+  "mode": "black_white",
+  "students": 30,
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.12.0",
+    "contentVersion": "3.12.0",
+    "combatVersion": "3.11.1",
+    "economyVersion": "signature-economy-v3.11.0",
+    "abilityRevision": 17
+  },
+  "transport": "WebSocket 127.0.0.1, no compression, stepped Date.now, production tick loop",
+  "commands": 403,
+  "rejections": [
+    {
+      "label": "single entrant",
+      "role": "teacher",
+      "type": "start",
+      "message": "흑백 팀 결정전은 학생 2명 이상이 필요합니다."
+    },
+    {
+      "label": "student settings",
+      "role": "student",
+      "type": "settings",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "cannot switch after start",
+      "role": "teacher",
+      "type": "settings",
+      "message": "로비에서만 설정할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "createBall",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "selectSlot",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "selectBattleSlot",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "storageLock",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "deleteBall",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "enhance",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "resetBall",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "queue",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "slot 1",
+      "role": "student",
+      "type": "challenge",
+      "message": "팀 결정전은 첫 번째 공만 사용할 수 있습니다."
+    },
+    {
+      "label": "sole slot",
+      "role": "student",
+      "type": "deleteBall",
+      "message": "팀 결정전의 유일한 공은 추가·삭제·보관할 수 없습니다."
+    },
+    {
+      "label": "hidden decision pending",
+      "role": "student",
+      "type": "resetBall",
+      "message": "공 선택과 결과 확인을 마친 뒤 초기화하세요."
+    },
+    {
+      "label": "draining",
+      "role": "student",
+      "type": "enhance",
+      "message": "지금은 강화하거나 대결할 수 없습니다."
+    },
+    {
+      "label": "student reveal",
+      "role": "student",
+      "type": "teamReveal",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "delayed reveal",
+      "role": "teacher",
+      "type": "teamReveal",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "cannot advance a personal cup",
+      "role": "teacher",
+      "type": "advance",
+      "message": "팀 결선 진행 버튼을 사용하세요."
+    },
+    {
+      "label": "frozen build",
+      "role": "student",
+      "type": "enhance",
+      "message": "지금은 강화하거나 대결할 수 없습니다."
+    },
+    {
+      "label": "student control",
+      "role": "student",
+      "type": "teamSetPoints",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "student control",
+      "role": "student",
+      "type": "teamStartMatch",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "student control",
+      "role": "student",
+      "type": "teamNext",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "regular fixed",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "stale runId",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "이전 경기의 요청입니다. 현재 방 상태를 확인하세요."
+    },
+    {
+      "label": "missing runId",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "이전 경기의 요청입니다. 현재 방 상태를 확인하세요."
+    },
+    {
+      "label": "stale matchId",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "missing matchId",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "stale phaseRevision",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "missing phaseRevision",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "stale stageRevision",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "missing stageRevision",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "live",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "live lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "student point adjustment",
+      "role": "student",
+      "type": "teamSetPoints",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "outdated point approval",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "earlier match",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "student point adjustment",
+      "role": "student",
+      "type": "teamSetPoints",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "outdated point approval",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "earlier match",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "late next",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "단계가 변경되었습니다. 현재 단계를 확인하세요."
+    },
+    {
+      "label": "student point adjustment",
+      "role": "student",
+      "type": "teamSetPoints",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "invalid points",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "부대장전 1~4점, 대장전 2~5점으로 설정하세요."
+    },
+    {
+      "label": "outdated point approval",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "earlier match",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "현재 팀 경기와 단계를 다시 확인하세요."
+    },
+    {
+      "label": "second start",
+      "role": "teacher",
+      "type": "teamStartMatch",
+      "message": "시작할 수 있는 경기가 없습니다."
+    },
+    {
+      "label": "countdown lock",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "winner hold",
+      "role": "teacher",
+      "type": "teamNext",
+      "message": "승리 연출이 끝난 뒤 진행하세요."
+    },
+    {
+      "label": "settled",
+      "role": "teacher",
+      "type": "teamSetPoints",
+      "message": "경기 시작 후 배점을 바꿀 수 없습니다."
+    },
+    {
+      "label": "archive bound",
+      "role": "teacher",
+      "type": "replay",
+      "message": "현재 세션의 보존된 경기 기록이 없습니다."
+    }
+  ],
+  "maxPacketBytes": 60329,
+  "replayChunks": 591,
+  "battlePackets": 34165,
+  "connections": 31,
+  "hiddenAccepted": "prism",
+  "resetRefund": 1,
+  "pendingSelection": true,
+  "league": "1 consented duel settled during DRAINING",
+  "maxTeamFrameBytes": 7434,
+  "draft": {
+    "black": [
+      1,
+      4,
+      5,
+      8,
+      9,
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      24,
+      25,
+      28,
+      29
+    ],
+    "white": [
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      14,
+      15,
+      18,
+      19,
+      22,
+      23,
+      26,
+      27,
+      30
+    ],
+    "reserve": [],
+    "matches": 15,
+    "officialLeagueEntrants": 2,
+    "fallback": "unfinished class → Lv.1"
+  },
+  "matches": [
+    {
+      "order": 1,
+      "kind": "regular",
+      "blackRank": 29,
+      "whiteRank": 30,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 0,
+        "white": 1
+      },
+      "replayBytes": 718608,
+      "recipients": 31
+    },
+    {
+      "order": 2,
+      "kind": "regular",
+      "blackRank": 28,
+      "whiteRank": 27,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "black",
+      "score": {
+        "black": 1,
+        "white": 1
+      },
+      "replayBytes": 716149,
+      "recipients": 31
+    },
+    {
+      "order": 3,
+      "kind": "regular",
+      "blackRank": 25,
+      "whiteRank": 26,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "black",
+      "score": {
+        "black": 2,
+        "white": 1
+      },
+      "replayBytes": 761486,
+      "recipients": 31
+    },
+    {
+      "order": 4,
+      "kind": "regular",
+      "blackRank": 24,
+      "whiteRank": 23,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 2,
+        "white": 2
+      },
+      "replayBytes": 736851,
+      "recipients": 31
+    },
+    {
+      "order": 5,
+      "kind": "regular",
+      "blackRank": 21,
+      "whiteRank": 22,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 2,
+        "white": 3
+      },
+      "replayBytes": 744956,
+      "recipients": 31
+    },
+    {
+      "order": 6,
+      "kind": "regular",
+      "blackRank": 20,
+      "whiteRank": 19,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2331,
+      "winner": "white",
+      "score": {
+        "black": 2,
+        "white": 4
+      },
+      "replayBytes": 742737,
+      "recipients": 31
+    },
+    {
+      "order": 7,
+      "kind": "regular",
+      "blackRank": 17,
+      "whiteRank": 18,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2135,
+      "winner": "black",
+      "score": {
+        "black": 3,
+        "white": 4
+      },
+      "replayBytes": 675885,
+      "recipients": 31
+    },
+    {
+      "order": 8,
+      "kind": "regular",
+      "blackRank": 16,
+      "whiteRank": 15,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "black",
+      "score": {
+        "black": 4,
+        "white": 4
+      },
+      "replayBytes": 736967,
+      "recipients": 31
+    },
+    {
+      "order": 9,
+      "kind": "regular",
+      "blackRank": 13,
+      "whiteRank": 14,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 1798,
+      "winner": "black",
+      "score": {
+        "black": 5,
+        "white": 4
+      },
+      "replayBytes": 604772,
+      "recipients": 31
+    },
+    {
+      "order": 10,
+      "kind": "regular",
+      "blackRank": 12,
+      "whiteRank": 11,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 5,
+        "white": 5
+      },
+      "replayBytes": 762070,
+      "recipients": 31
+    },
+    {
+      "order": 11,
+      "kind": "regular",
+      "blackRank": 9,
+      "whiteRank": 10,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 1984,
+      "winner": "white",
+      "score": {
+        "black": 5,
+        "white": 6
+      },
+      "replayBytes": 593512,
+      "recipients": 31
+    },
+    {
+      "order": 12,
+      "kind": "regular",
+      "blackRank": 8,
+      "whiteRank": 7,
+      "pointSequence": [
+        1
+      ],
+      "locked": 1,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 5,
+        "white": 7
+      },
+      "replayBytes": 713202,
+      "recipients": 31
+    },
+    {
+      "order": 13,
+      "kind": "vice2",
+      "blackRank": 5,
+      "whiteRank": 6,
+      "pointSequence": [
+        2,
+        4,
+        3
+      ],
+      "locked": 3,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 5,
+        "white": 10
+      },
+      "replayBytes": 743679,
+      "recipients": 31
+    },
+    {
+      "order": 14,
+      "kind": "vice1",
+      "blackRank": 4,
+      "whiteRank": 3,
+      "pointSequence": [
+        2,
+        1,
+        2
+      ],
+      "locked": 2,
+      "ticks": 1820,
+      "winner": "white",
+      "score": {
+        "black": 5,
+        "white": 12
+      },
+      "replayBytes": 586419,
+      "recipients": 31
+    },
+    {
+      "order": 15,
+      "kind": "captain",
+      "blackRank": 1,
+      "whiteRank": 2,
+      "pointSequence": [
+        3,
+        2,
+        5
+      ],
+      "locked": 5,
+      "ticks": 2400,
+      "winner": "white",
+      "score": {
+        "black": 5,
+        "white": 17
+      },
+      "replayBytes": 733125,
+      "recipients": 31
+    }
+  ],
+  "cheer": "regular",
+  "liveReconnect": {
+    "student": true,
+    "teacher": true,
+    "pausedTick": 30,
+    "pausedMs": 5000
+  },
+  "final": {
+    "score": {
+      "black": 5,
+      "white": 17
+    },
+    "winner": "white",
+    "tieBreak": "score",
+    "played": 30,
+    "leagueUnchanged": true,
+    "leagueReplayPreserved": true,
+    "recipients": 31
+  },
+  "rematch": true,
+  "elapsedMs": 87019,
+  "status": "PASS"
+}

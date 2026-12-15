@@ -1,0 +1,1404 @@
+{
+  "formula": "rank % 4 in [0,1] => black; else white",
+  "cases": [
+    {
+      "totalParticipants": 2,
+      "blackMembersByGlobalRank": [
+        1
+      ],
+      "whiteMembersByGlobalRank": [
+        2
+      ],
+      "reserve": null,
+      "blackActiveCount": 1,
+      "whiteActiveCount": 1,
+      "allActiveMatches": 1,
+      "sumGlobalRankByTeam": {
+        "black": 1,
+        "white": 2
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 0,
+        "vice": 0,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "captain"
+      ],
+      "defaultTotalPoints": 3
+    },
+    {
+      "totalParticipants": 3,
+      "blackMembersByGlobalRank": [
+        1
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 3
+      },
+      "blackActiveCount": 1,
+      "whiteActiveCount": 1,
+      "allActiveMatches": 1,
+      "sumGlobalRankByTeam": {
+        "black": 1,
+        "white": 5
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 0,
+        "vice": 0,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "captain"
+      ],
+      "defaultTotalPoints": 3
+    },
+    {
+      "totalParticipants": 4,
+      "blackMembersByGlobalRank": [
+        1,
+        4
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3
+      ],
+      "reserve": null,
+      "blackActiveCount": 2,
+      "whiteActiveCount": 2,
+      "allActiveMatches": 2,
+      "sumGlobalRankByTeam": {
+        "black": 5,
+        "white": 5
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 1,
+        "vice": 0,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "captain"
+      ],
+      "defaultTotalPoints": 4
+    },
+    {
+      "totalParticipants": 5,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 5
+      },
+      "blackActiveCount": 2,
+      "whiteActiveCount": 2,
+      "allActiveMatches": 2,
+      "sumGlobalRankByTeam": {
+        "black": 10,
+        "white": 5
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 1,
+        "vice": 0,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "captain"
+      ],
+      "defaultTotalPoints": 4
+    },
+    {
+      "totalParticipants": 6,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6
+      ],
+      "reserve": null,
+      "blackActiveCount": 3,
+      "whiteActiveCount": 3,
+      "allActiveMatches": 3,
+      "sumGlobalRankByTeam": {
+        "black": 10,
+        "white": 11
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 1,
+        "vice": 1,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 6
+    },
+    {
+      "totalParticipants": 7,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 7
+      },
+      "blackActiveCount": 3,
+      "whiteActiveCount": 3,
+      "allActiveMatches": 3,
+      "sumGlobalRankByTeam": {
+        "black": 10,
+        "white": 18
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 1,
+        "vice": 1,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 6
+    },
+    {
+      "totalParticipants": 8,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "reserve": null,
+      "blackActiveCount": 4,
+      "whiteActiveCount": 4,
+      "allActiveMatches": 4,
+      "sumGlobalRankByTeam": {
+        "black": 18,
+        "white": 18
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 2,
+        "vice": 1,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 7
+    },
+    {
+      "totalParticipants": 9,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 9
+      },
+      "blackActiveCount": 4,
+      "whiteActiveCount": 4,
+      "allActiveMatches": 4,
+      "sumGlobalRankByTeam": {
+        "black": 27,
+        "white": 18
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 2,
+        "vice": 1,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 7
+    },
+    {
+      "totalParticipants": 10,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "reserve": null,
+      "blackActiveCount": 5,
+      "whiteActiveCount": 5,
+      "allActiveMatches": 5,
+      "sumGlobalRankByTeam": {
+        "black": 27,
+        "white": 28
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 2,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 9
+    },
+    {
+      "totalParticipants": 11,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 11
+      },
+      "blackActiveCount": 5,
+      "whiteActiveCount": 5,
+      "allActiveMatches": 5,
+      "sumGlobalRankByTeam": {
+        "black": 27,
+        "white": 39
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 2,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 9
+    },
+    {
+      "totalParticipants": 12,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "reserve": null,
+      "blackActiveCount": 6,
+      "whiteActiveCount": 6,
+      "allActiveMatches": 6,
+      "sumGlobalRankByTeam": {
+        "black": 39,
+        "white": 39
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 3,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 10
+    },
+    {
+      "totalParticipants": 13,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 13
+      },
+      "blackActiveCount": 6,
+      "whiteActiveCount": 6,
+      "allActiveMatches": 6,
+      "sumGlobalRankByTeam": {
+        "black": 52,
+        "white": 39
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 3,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 10
+    },
+    {
+      "totalParticipants": 14,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14
+      ],
+      "reserve": null,
+      "blackActiveCount": 7,
+      "whiteActiveCount": 7,
+      "allActiveMatches": 7,
+      "sumGlobalRankByTeam": {
+        "black": 52,
+        "white": 53
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 4,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 11
+    },
+    {
+      "totalParticipants": 15,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 15
+      },
+      "blackActiveCount": 7,
+      "whiteActiveCount": 7,
+      "allActiveMatches": 7,
+      "sumGlobalRankByTeam": {
+        "black": 52,
+        "white": 68
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 4,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 11
+    },
+    {
+      "totalParticipants": 16,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "reserve": null,
+      "blackActiveCount": 8,
+      "whiteActiveCount": 8,
+      "allActiveMatches": 8,
+      "sumGlobalRankByTeam": {
+        "black": 68,
+        "white": 68
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 5,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 12
+    },
+    {
+      "totalParticipants": 17,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 17
+      },
+      "blackActiveCount": 8,
+      "whiteActiveCount": 8,
+      "allActiveMatches": 8,
+      "sumGlobalRankByTeam": {
+        "black": 85,
+        "white": 68
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 5,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 12
+    },
+    {
+      "totalParticipants": 18,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18
+      ],
+      "reserve": null,
+      "blackActiveCount": 9,
+      "whiteActiveCount": 9,
+      "allActiveMatches": 9,
+      "sumGlobalRankByTeam": {
+        "black": 85,
+        "white": 86
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 6,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 13
+    },
+    {
+      "totalParticipants": 19,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 19
+      },
+      "blackActiveCount": 9,
+      "whiteActiveCount": 9,
+      "allActiveMatches": 9,
+      "sumGlobalRankByTeam": {
+        "black": 85,
+        "white": 105
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 6,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 13
+    },
+    {
+      "totalParticipants": 20,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19
+      ],
+      "reserve": null,
+      "blackActiveCount": 10,
+      "whiteActiveCount": 10,
+      "allActiveMatches": 10,
+      "sumGlobalRankByTeam": {
+        "black": 105,
+        "white": 105
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 7,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 14
+    },
+    {
+      "totalParticipants": 21,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 21
+      },
+      "blackActiveCount": 10,
+      "whiteActiveCount": 10,
+      "allActiveMatches": 10,
+      "sumGlobalRankByTeam": {
+        "black": 126,
+        "white": 105
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 7,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 14
+    },
+    {
+      "totalParticipants": 22,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22
+      ],
+      "reserve": null,
+      "blackActiveCount": 11,
+      "whiteActiveCount": 11,
+      "allActiveMatches": 11,
+      "sumGlobalRankByTeam": {
+        "black": 126,
+        "white": 127
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 8,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 15
+    },
+    {
+      "totalParticipants": 23,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 23
+      },
+      "blackActiveCount": 11,
+      "whiteActiveCount": 11,
+      "allActiveMatches": 11,
+      "sumGlobalRankByTeam": {
+        "black": 126,
+        "white": 150
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 8,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 15
+    },
+    {
+      "totalParticipants": 24,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23
+      ],
+      "reserve": null,
+      "blackActiveCount": 12,
+      "whiteActiveCount": 12,
+      "allActiveMatches": 12,
+      "sumGlobalRankByTeam": {
+        "black": 150,
+        "white": 150
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 9,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 16
+    },
+    {
+      "totalParticipants": 25,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 25
+      },
+      "blackActiveCount": 12,
+      "whiteActiveCount": 12,
+      "allActiveMatches": 12,
+      "sumGlobalRankByTeam": {
+        "black": 175,
+        "white": 150
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 9,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 16
+    },
+    {
+      "totalParticipants": 26,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23,
+        26
+      ],
+      "reserve": null,
+      "blackActiveCount": 13,
+      "whiteActiveCount": 13,
+      "allActiveMatches": 13,
+      "sumGlobalRankByTeam": {
+        "black": 175,
+        "white": 176
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 10,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 17
+    },
+    {
+      "totalParticipants": 27,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27
+      ],
+      "reserve": {
+        "team": "white",
+        "leagueRank": 27
+      },
+      "blackActiveCount": 13,
+      "whiteActiveCount": 13,
+      "allActiveMatches": 13,
+      "sumGlobalRankByTeam": {
+        "black": 175,
+        "white": 203
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 10,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 17
+    },
+    {
+      "totalParticipants": 28,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        28
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27
+      ],
+      "reserve": null,
+      "blackActiveCount": 14,
+      "whiteActiveCount": 14,
+      "allActiveMatches": 14,
+      "sumGlobalRankByTeam": {
+        "black": 203,
+        "white": 203
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 11,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 18
+    },
+    {
+      "totalParticipants": 29,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27
+      ],
+      "reserve": {
+        "team": "black",
+        "leagueRank": 29
+      },
+      "blackActiveCount": 14,
+      "whiteActiveCount": 14,
+      "allActiveMatches": 14,
+      "sumGlobalRankByTeam": {
+        "black": 232,
+        "white": 203
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 11,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 18
+    },
+    {
+      "totalParticipants": 30,
+      "blackMembersByGlobalRank": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29
+      ],
+      "whiteMembersByGlobalRank": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        14,
+        15,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27,
+        30
+      ],
+      "reserve": null,
+      "blackActiveCount": 15,
+      "whiteActiveCount": 15,
+      "allActiveMatches": 15,
+      "sumGlobalRankByTeam": {
+        "black": 232,
+        "white": 233
+      },
+      "roleCountsPerActiveTeam": {
+        "regular": 12,
+        "vice": 2,
+        "captain": 1
+      },
+      "matchTypesInOrder": [
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "regular",
+        "vice2",
+        "vice1",
+        "captain"
+      ],
+      "defaultTotalPoints": 19
+    }
+  ],
+  "roleCountFormula": "vice=min(2,floor((activeTeamSize-1)/2)); captain=1; regular=activeTeamSize-1-vice"
+}

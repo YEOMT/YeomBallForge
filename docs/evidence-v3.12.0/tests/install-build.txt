@@ -1,0 +1,15 @@
+npm ci
+
+added 32 packages, and audited 33 packages in 11s
+
+2 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+npm run build
+
+> ds-ball-forge@3.12.0 build
+> node tools/build-client.js
+
+Built DS Ball Forge 3.12.0 in dist/ · practice available, classroom server pending

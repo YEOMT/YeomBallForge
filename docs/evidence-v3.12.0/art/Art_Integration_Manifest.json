@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "project": "BALL FORGE",
+  "patch": "3.12.0",
+  "status": "asset-production-separate",
+  "notes": "Not the domain_symbol/aura/ultimate_overlay artwork. Optional approved Work deliverables. Do not claim assets exist until verified.",
+  "art": [
+    {
+      "id": "opening",
+      "destination": "public/assets/ui/team-clash-opening.webp",
+      "masterSuggested": "team-clash-opening.png",
+      "context": "#home .hero / .opening background below existing approved character layers",
+      "appliesTo": ["home_all_modes"],
+      "defaultFallback": "public/assets/arena-v394.svg plus existing #home opening CSS and roster portraits",
+      "canvas": {"width":1920,"height":1080,"aspectRatio":"16:9"},
+      "textInImage": false,
+      "ballPortraitsBakedIn": false
+    },
+    {
+      "id": "teamLobby",
+      "destination": "public/assets/ui/black-white-lobby.webp",
+      "masterSuggested": "black-white-lobby.png",
+      "context": "teacher/student LOBBY in finalMode=black_white, plus frozen team reveal background",
+      "appliesTo": ["ranking_black_white_lobby","team_reveal"],
+      "defaultFallback": "existing .sf-session lobby panel background",
+      "canvas": {"width":1920,"height":1080,"aspectRatio":"16:9"},
+      "textInImage": false,
+      "ballPortraitsBakedIn": false
+    },
+    {
+      "id": "teamResults",
+      "destination": "public/assets/ui/black-white-victory.webp",
+      "masterSuggested": "black-white-victory.png",
+      "context": "team final RESULTS only; draw winning color, scores, champion and runner-up as DOM overlay",
+      "appliesTo": ["team_results"],
+      "defaultFallback": "existing .ct-results background and team podium CSS",
+      "canvas": {"width":1920,"height":1080,"aspectRatio":"16:9"},
+      "textInImage": false,
+      "winnerBakedIn": false,
+      "ballPortraitsBakedIn": false
+    }
+  ]
+}

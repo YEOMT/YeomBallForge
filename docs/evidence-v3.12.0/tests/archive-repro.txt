@@ -1,0 +1,24 @@
+✖ a corrupted intermediate compressed frame voids a captain duel before settlement (735.0982ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1804.8313
+
+✖ failing tests:
+
+✖ a corrupted intermediate compressed frame voids a captain duel before settlement (735.0982ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'holding' !== 'void'
+
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'holding',
+    expected: 'void',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

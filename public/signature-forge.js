@@ -1,3 +1,4 @@
+import {isTeamRoom} from './team-settings.js';
 import {FINAL_BULK} from './packages/content/signature-stats.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
@@ -123,12 +124,12 @@ export function riskKey(b,quote){
 }
 
 // Keep the online dialog and practice confirmation on the same ledger.
-export function resetSummary(b){
+export function resetSummary(b,team=false){
   return [
     signatureName(b.classId,b.level)+' · Lv.'+effectiveDisplayLevel(b)+' · '+(b.hidden?'히든':'일반')+' 공',
     '이 공에 사용한 강화권 '+signatureInvestedTickets(b)+'장 중 '+signatureResetRefund(b)+'장 환급 (60%, 소수점 버림)',
     '현재 직업과 히든, 증강·각성·초월, 추가 레벨과 체급 보너스를 포기해요.',
-    'Lv.2에서 일반 공을 새로 고르고 출전 공을 다시 지정하세요.'
+    team?'Lv.2에서 새로 고른 일반 공으로 출전해요.':'Lv.2에서 일반 공을 새로 고르고 출전 공을 다시 지정하세요.'
   ];
 }
 export function signatureForge(s){
@@ -182,12 +183,12 @@ export function signatureForge(s){
     ${short}${payment}`;
   return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
-    <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${lv===23?' MAX':''}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
+    <div><small>${isTeamRoom(s.room)?'내 공':'슬롯 '+(b.slotId+1)} · Lv.${lv}${lv===23?' MAX':''}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
     <small class="sig-wallet">강화권 ${b.tickets}장</small>
     ${c?.id==='sig_pure_basic'?'<small>패시브 · 고유 공격 없음</small>':''}
     ${b.awakeningPick&&lv>=16?`<small>${c?.id==='sig_pure_basic'?passiveStage(16):'영역'} · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
     ${c&&b.classLocked&&lv>=2?btn('resetBall','Lv.2 초기화 · 강화권 60% 환급<small>예상 환급 +'+signatureResetRefund(b)+'장</small>',blocked||b.locked||b.storageLocked||s.resetBlocked||s.networkMessage||s.connection?.ready===false,b.slotId,'sig-reset'):''}</div>
-    ${b.locked?'<p>출전 중 · 다른 공을 육성할 수 있어요.</p>':b.storageLocked?'<p>보관 잠금을 해제하면 육성할 수 있어요.</p>':options}
+    ${b.locked?isTeamRoom(s.room)?'<p>경기가 끝나면 다시 강화할 수 있어요.</p>':'<p>출전 중 · 다른 공을 육성할 수 있어요.</p>':b.storageLocked?'<p>보관 잠금을 해제하면 육성할 수 있어요.</p>':options}
     ${buildDetails(b)}</section>`);
 }
 export function refreshOfferClock(root,clock){

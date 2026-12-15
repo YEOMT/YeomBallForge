@@ -1,0 +1,39 @@
+{
+  "mode": "tournament",
+  "students": 4,
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.12.0",
+    "contentVersion": "3.12.0",
+    "combatVersion": "3.11.1",
+    "economyVersion": "signature-economy-v3.11.0",
+    "abilityRevision": 17
+  },
+  "transport": "WebSocket 127.0.0.1, no compression, stepped Date.now, production tick loop",
+  "commands": 20,
+  "rejections": [
+    {
+      "label": "cannot switch after start",
+      "role": "teacher",
+      "type": "settings",
+      "message": "로비에서만 설정할 수 있습니다."
+    }
+  ],
+  "maxPacketBytes": 19097,
+  "replayChunks": 0,
+  "battlePackets": 1038,
+  "connections": 5,
+  "twoSlots": true,
+  "rounds": [
+    1,
+    2
+  ],
+  "awards": [
+    "tournament"
+  ],
+  "rematch": true,
+  "elapsedMs": 15647,
+  "status": "PASS"
+}
