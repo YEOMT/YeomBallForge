@@ -163,7 +163,14 @@ export class ArenaView{
     this.fx=[];this.hits=new Map();this.recoils=new Map();this.motionTrails=new Map();this.afterglow=new EffectAfterglow();
     this.floor=new ArenaFloor();this.track=new ImpactTrack();
     this.impactPulse=null;this.bounds=canvas.getBoundingClientRect();
-    this.observer=new ResizeObserver(entries=>{this.bounds=entries[0].contentRect;});this.observer.observe(canvas);
+    this.observer=new ResizeObserver(entries=>{
+      this.bounds=entries[0].contentRect;
+      // A paused cast has no animation loop. Redraw the exact frozen sample
+      // on resize, without consuming a tick, playing audio or advancing the KO.
+      if(this.options.cupPlayback&&this.playbackPausedAt!=null&&this.lastPaint&&this.current)
+        this.paintSample(this.lastPaint.sample,this.lastPaint.time,true);
+    });
+    this.observer.observe(canvas);
     canvas.classList?.add('bf-game-canvas');
     canvas.tabIndex=0;canvas.title='공을 누르거나 방향키로 선택하여 이름과 체력을 확인하세요.';
     this.pick=e=>{
@@ -218,7 +225,7 @@ export class ArenaView{
     this.previous=null;this.oldBalls?.clear();this.oldObjects?.clear();return true;
   }
   setPlaybackPaused(paused,now=performance.now()){
-    if(!this.options.replay)return;
+    if(!this.options.replay&&!this.options.cupPlayback)return;
     if(paused){
       cancelAnimationFrame(this.frameId);
       // Paint tick zero behind the countdown without advancing the record.
@@ -326,7 +333,7 @@ export class ArenaView{
     if(next.done&&tick>=next.tick){this.track.reset();this.motionTrails.clear();}
     return {strongest,personalImpact,sounds};
   }
-  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.finish=null;this.track.reset();this.afterglow.reset();this.floor=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
+  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.lastPaint=null;this.finish=null;this.track.reset();this.afterglow.reset();this.floor=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
   frame(realNow){
     if(this.playbackPausedAt!=null)return;
     this.frameId=requestAnimationFrame(t=>this.frame(t));
@@ -368,6 +375,11 @@ export class ArenaView{
       }
       if(personalImpact)playCombatHaptics(personalImpact,this);
     }
+    if(this.options.cupPlayback)this.lastPaint={sample,time:realNow};
+    this.paintSample(sample,realNow);
+  }
+  paintSample(sample,realNow,repaint=false){
+    const now=sample.effectTime;
     const f=this.current, c=this.ctx, d=Math.min(devicePixelRatio||1,this.options.low?1:this.options.reduced?1.25:2);
     const w=this.bounds.width,h=this.bounds.height;if(!f||w<1||h<1)return;
     if(this.canvas.width!==Math.round(w*d)||this.canvas.height!==Math.round(h*d)){this.canvas.width=Math.round(w*d);this.canvas.height=Math.round(h*d);}
@@ -380,7 +392,7 @@ export class ArenaView{
     // Share one interpolation lookup between v3 objects and original parts.
     const nextObjects=!final&&(f.rulesetId==='signature-v3'||sample.next.objects.length>=8)
       ?setupObjects(sample.next):null;
-    const end=final&&advanceFinish(final,realNow,this.options,event=>playCombatSound(event,this,f.width));
+    const end=final&&advanceFinish(final,realNow,this.options,event=>{if(!repaint)playCombatSound(event,this,f.width);});
     if(final&&end.age>=760){this.fx.length=0;this.impactPulse=null;}
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
     const players=f.balls.filter(b=>final?(b.id===final.winner.id||end.age<345):b.alive).map(b=>{

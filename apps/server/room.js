@@ -366,7 +366,7 @@ export class Room {
       case 'advance':
         ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');
         ensure(!this.paused&&!this.choiceOnly,'일시정지 또는 선택 마무리 중입니다.');
-        if(this.cup)ensure(msg.stageId===undefined||msg.stageId===this.cup.stageId,'라운드가 바뀌었습니다.');
+        if(this.cup)this.cup.validate(msg);
         this.advance(now);break;
       case 'endSession':
         ensure(msg.confirm===true,'수업 종료를 확인하세요.');
@@ -457,9 +457,9 @@ export class Room {
         aliveCount: c.active[0]?.balls.filter(b => b.alive).length ?? 0, totalCount: c.builds.length,
         personal: this.personalRumble(p), results: this.resultsFor(p) };
     }
-    const frame=competitionSnapshot(c, this.focus(p));
-    if(this.cup)frame.cupPresentation=this.cup.snapshot();
-    if(this.ranking?.tournament){
+    const frame=competitionSnapshot(c, this.cup?null:this.focus(p));
+    if(this.cup)this.cup.present(frame,p);
+    else if(this.ranking?.tournament){
       const broadcast=c.active.find(a=>a.id===this.focus(this.teacher));
       frame.broadcast=broadcast?{id:broadcast.id,players:broadcast.balls.map(b=>({
         id:b.id,name:b.name,hp:Math.max(0,Math.round(b.hp*10)/10),maxHp:b.maxHp

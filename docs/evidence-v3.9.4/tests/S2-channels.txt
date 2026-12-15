@@ -1,0 +1,25 @@
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 1 students (19.3709ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 2 students (240.7297ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 3 students (261.3117ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 4 students (428.9028ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 15 students (2145.2757ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 20 students (2971.7022ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 25 students (3195.1382ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 30 students (3494.1451ms)
+✔ v3.9.4 · independent timelines start from zero, ignore duplicates and retain a single settlement (479.117ms)
+✔ B12/13 · broadcast #2 survives other KOs, pause and stale controls, then returns to bracket (487.7263ms)
+✔ a new playback epoch discards all cached arena events even on an immediate same-match rewind (3.2546ms)
+✔ only an explicit teacher restart can rewind and each command carries both stage and channel versions (1.6014ms)
+✔ replay pause preserves both effect time and the unmodified KO scene age (5.8148ms)
+✔ cupPlayback pause preserves both effect time and the unmodified KO scene age (0.8273ms)
+✔ a record decoded in a hidden tab paints tick zero on return while the countdown stays frozen (0.9035ms)
+✔ v394 S2 · host channels include finished matches only in current round, never byes, never pupil selection (3.8029ms)
+✔ v394 S2 · restarting replay and advancing are explicit, distinct, and server gated (0.7761ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15913.1271

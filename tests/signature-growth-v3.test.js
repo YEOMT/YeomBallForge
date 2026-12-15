@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {Room} from '../tools/connected-room.js';
+import {continueCup,cupFields} from '../tools/cup-controls.mjs';
 import {unpackFrame} from '../apps/server/replay-record.js';
 import {createGameServer} from '../apps/server/index.js';
 import {TestPeer} from '../tools/ws-client.js';
@@ -64,7 +65,10 @@ function setup(mode='ranking',count=2) {
   }
   function ack(id=0){advance(800);command('ackForge',{},p,id);}
   function waitForEnd(){
-    for(let i=0;i<550&&(room.phase==='BATTLE'||room.ranking.active.size);i++)advance(100);
+    for(let i=0;i<550&&(room.phase==='BATTLE'||room.ranking.active.size);i++){
+      advance(100);
+      continueCup(room,now);
+    }
   }
   return {room,p,q,students,slot,assign,command,roll,ack,send,packet,advance,waitForEnd,now:()=>now};
 }
@@ -696,10 +700,10 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     if(mode==='ranking')for(const student of [p,q])command('queue',{},student);
     else {
       advance(4000);
-      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',type:'watchMode',enabled:true},now());
+      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',...cupFields(room),type:'watchMode',enabled:true},now());
     }
-    // Ranking has a 3-second entrance countdown before the same 3.4s combat.
-    for(let i=0;i<(mode==='ranking'?64:34);i++)advance(100);
+    // Both the ranking entrance and a newly chosen cup replay count down for 3 s.
+    for(let i=0;i<64;i++)advance(100);
     const jobs=['gomu_pirate','muhahan'];
     const host=room.state(room.teacher,now()).room;
     const featured=mode==='ranking'?host.ranking.featured:host.battle.featured;
@@ -713,7 +717,13 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     assert.equal(zones[1].left,zones[0].right);
     for(const student of [p,q]){
       const live=room.state(student,now()).room.battle.arenas[0];
-      assert.deepEqual(live,visible);
+      if(mode==='ranking')assert.deepEqual(live,visible);
+      else{
+        const recording=room.cup.recordings.get(live.id);
+        assert.deepEqual(live,recording.read());
+        assert.deepEqual(visible,recording.read(visible.tick));
+        assert.ok(live.tick>visible.tick,'personal view leads the teacher replay');
+      }
     }
     waitForEnd();
     if(mode==='tournament'){

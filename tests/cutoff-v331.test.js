@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Room} from '../tools/connected-room.js';
+import {cupFields} from '../tools/cup-controls.mjs';
 import {SIGNATURE_RULESET} from '../packages/content/signature-v3.js';
 import {signaturePreset,signatureRef} from '../packages/content/signature-build.js';
 import {signatureQuote,signatureResetQuote} from '../packages/content/signature-economy.js';
@@ -13,7 +14,7 @@ function session(mode='tournament',size=2) {
   let time=0,id=0;
   const at=n=>{assert.ok(n>=time);r.tick(time=n);};
   const state=who=>r.state(who,time);
-  const cmd=(who,type,fields={})=>r.dispatch(who,{type,commandId:'id'+(++id),runId:r.runId,...fields},time);
+  const cmd=(who,type,fields={})=>r.dispatch(who,{type,commandId:'id'+(++id),runId:r.runId,...cupFields(r),...fields},time);
   const slot=(i=0,a=p)=>a.inventory.slots[i];
   const act=(type,fields={},i=0,a=p)=>cmd(a,type,{...signatureRef(slot(i,a)),resultId:slot(i,a).lastForge?.resultId,...fields});
   const set=(lv,i=0,a=p)=>{
@@ -191,6 +192,7 @@ for(const size of [25,30])test('T04 · '+size+' entrants play every wave through
       cheered=true;
     }
     at(clock+=250);
+    if(r.cup.stage==='round-results')cmd(host,'advance',{confirm:true});
   }
   assert.equal(peak,COMBAT.concurrentDuels);
   assert.ok(cheered&&finalSeen&&c.done);
@@ -200,7 +202,8 @@ for(const size of [25,30])test('T04 · '+size+' entrants play every wave through
   at(clock+4500);assert.equal(r.phase,'BATTLE');
   assert.equal(state(host).room.battle.cupPresentation.stage,'round-results');
   at(clock+8499);assert.equal(r.phase,'BATTLE');
-  at(clock+8500);assert.equal(r.phase,'RESULTS');
+  at(clock+8500);assert.equal(r.phase,'BATTLE');
+  cmd(host,'advance',{confirm:true});assert.equal(r.phase,'RESULTS');
   const results=state(host).room.results.tournament;
   assert.equal(results.length,size);
   assert.equal(results.filter(p=>p.rank===1).length,1);

@@ -74,16 +74,13 @@ export class Broadcast {
     if (!b) return;
     this.latest = b;
     if(this.cup){
-      // Server already reserved 4.5s. Only cover the residual network
-      // jitter on the viewer that actually saw the final frame.
-      const next=b.arenas[0],held=this.finalFrame;
-      const remaining=this.finalStart+4500-performance.now();
-      if(held&&held.id!==next?.id&&remaining>0&&!document.hidden&&
-         !next?.balls.some(p=>p.id===this.s.me.id)){
-        if(!this.tailTimer)this.tailTimer=setTimeout(()=>{
-          this.tailTimer=null;this.update(this.latest);
-        },Math.ceil(remaining));
-        return;
+      // A rewind can reuse the same arena ID. Discard its terminal frame,
+      // interpolator, audio owner and event cursor together. Only the server
+      // decides when the KO hold ends and the viewer joins the next feed.
+      const {playbackId}=b.cupPresentation;
+      if(this.playbackId!==playbackId){
+        this.syncArenas([]);
+        this.playbackId=playbackId;
       }
       return this.cup.update(b);
     }
@@ -241,7 +238,7 @@ export class Broadcast {
         card.innerHTML = '<header><h3></h3><strong></strong></header><canvas role="img" aria-label="자동 공 대전 실시간 중계"></canvas><footer aria-label="경기 점수"></footer>';
         const canvas = card.querySelector("canvas");
         this.stages.append(card);
-        entry = {card, view:new ArenaView(canvas,{...s.options,playerId:s.me.id}), title:card.querySelector("h3"),
+        entry = {card, view:new ArenaView(canvas,{...s.options,playerId:s.me.id,cupPlayback:!!this.cup}), title:card.querySelector("h3"),
           clock:card.querySelector("header strong"), info:card.querySelector("footer"), seen:0, log:[]};
         this.views.set(a.id,entry);
       }
@@ -256,6 +253,7 @@ export class Broadcast {
       }
       this.finalFrame=entry.final??null;
       this.finalStart=entry.view.finish?.start;
+      if(this.cup)entry.view.setPlaybackPaused(!!s.room.paused||this.latest.countdownRemainingMs>0);
       const balls = a.balls || [];
       entry.card.dataset.duel=String(balls.length===2);
       const alive = balls.filter(x => x.alive).length;
@@ -279,7 +277,6 @@ export class Broadcast {
     this.update(this.latest);
   }
   destroy() {
-    clearTimeout(this.tailTimer);
     for (const e of this.views.values()) e.view.destroy();
     this.views.clear();
   }

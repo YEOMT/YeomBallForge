@@ -4,6 +4,7 @@ import {once} from 'node:events';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
 import {Room} from '../tools/connected-room.js';
+import {continueCup} from '../tools/cup-controls.mjs';
 import {SIGNATURE_RULESET} from '../packages/content/signature-v3.js';
 import {signaturePreset,signatureRef} from '../packages/content/signature-build.js';
 import {createCompetition} from '../packages/sim/index.js';
@@ -188,7 +189,10 @@ test('league finals finish with one champion and preserve independent league sta
   const f=lesson(5,{finalTournament:true}),{room,players,at,state}=f;
   players.forEach(p=>Object.assign(p.inventory.slots[0],signaturePreset('blade',8)));
   at(60000);at(63000);
-  for(let i=0;i<1600&&room.phase!=='RESULTS';i++)at(f.time()+250);
+  for(let i=0;i<1600&&room.phase!=='RESULTS';i++){
+    at(f.time()+250);
+    continueCup(room,f.time());
+  }
   assert.equal(room.phase,'RESULTS');assert.equal(room.completedDuels.size,4);
   const results=state(room.teacher).room.results;
   assert.equal(results.tournament.length,5);assert.equal(results.league.length,5);

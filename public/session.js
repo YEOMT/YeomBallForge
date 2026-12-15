@@ -462,22 +462,24 @@ export class SessionUI {
       return closed;
     }
     if(action.startsWith('cup')&&this.broadcast?.cup){
-      const cast=this.broadcast,board=cast.cup,stageId=cast.latest.cupPresentation.stageId;
+      const cast=this.broadcast,board=cast.cup,cp=cast.latest.cupPresentation;
       if(action==='cupDetail'){
         board.detail=!board.detail;cast.update(cast.latest);board.go(cast.latest.cupPresentation.round);
         board.actions.querySelector('[data-action=cupDetail]')?.focus({preventScroll:true});return;
       }
       if(action==='cupRound')return board.go(Number(value),true);
       if(action==='cupSplit'){board.split=!board.split;return cast.update(cast.latest);}
-      if(action==='cupSelect'){
-        if(cast.latest.cupPresentation.watchMode==='manual'){board.split=false;return cast.update(cast.latest);}
-        const target=board.channels.querySelector('button:not(:disabled)');
-        target?.focus();target?.scrollIntoView({block:'nearest',inline:'nearest'});return;
+      if(!this.teacher||r.paused||this.busy)return;
+      const controlRef={phaseRevision:r.phaseRevision,stageId:cp.stageId,channelRevision:cp.channelRevision};
+      if(action==='cupAdvance'&&cp.canAdvance)return this.cmd('advance',{confirm:true,...controlRef});
+      if(action==='cupAuto')return this.cmd('watchMode',{enabled:cp.watchMode!=='auto',...controlRef});
+      if(action==='cupBracket')return this.cmd('watch',{matchId:null,...controlRef});
+      if(action==='cupWatch'||action==='cupRestart'){
+        const restart=action==='cupRestart';
+        if(restart!==(cp.selectedMatchId===value))return;
+        return this.cmd('watch',{matchId:value,restart,...controlRef});
       }
-      if(action==='cupAdvance')return this.cmd('advance',{confirm:true,stageId});
-      if(action==='cupAuto')return this.cmd('watchMode',{enabled:cast.latest.cupPresentation.watchMode!=='auto',stageId});
-      if(action==='cupWatch'||action==='cupBracket')
-        return this.cmd('watch',{matchId:action==='cupBracket'?null:value,stageId});
+      return;
     }
     if(this.ranking && await this.ranking.action(action,value,control.dataset.quote?JSON.parse(control.dataset.quote):null))return;
     if(action==='rankWatch'&&this.cast){this.cast.stopAutoBroadcast?.({manual:true});return this.cmd('watch',{matchId:value});}

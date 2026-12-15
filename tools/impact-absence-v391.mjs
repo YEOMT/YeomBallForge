@@ -1,5 +1,6 @@
 // Complement the live 31-socket test. No transport or real-time claims here.
 import {Room} from './connected-room.js';
+import {continueCup} from './cup-controls.mjs';
 import assert from 'node:assert/strict';
 import {SIGNATURE_RULESET,SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
@@ -25,6 +26,7 @@ send('endSession',{confirm:true});
 let peak=0;
 while(room.phase!=='RESULTS'&&clock<1200000){
   room.tick(clock+=250);
+  continueCup(room,clock);
   const simultaneous=room.competition?.active?.filter(a=>!a.done&&a.tick>0).length??0;
   peak=Math.max(peak,simultaneous);
 }

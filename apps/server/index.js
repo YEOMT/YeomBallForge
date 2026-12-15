@@ -75,7 +75,7 @@ export function sendCupSnapshot(ws,packet){
     return output(ws,packet,true);
   }
   const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
-    b.matches,b.broadcast,b.cupPresentation?.bracketRevision,Math.ceil((b.cupPresentation?.remainingMs??0)/1000)]);
+    b.matches,b.broadcast,b.cupPresentation?.playbackId,b.countdownRemainingMs,b.cupPresentation?.bracketRevision,Math.ceil((b.cupPresentation?.remainingMs??0)/1000)]);
   if(idleCups.get(ws)===key)return false;
   if(!output(ws,packet,true))return false;
   idleCups.set(ws,key);
@@ -107,7 +107,9 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   if(frame&&ws.bufferedAmount>MAX_BUFFER)return false;
   ensure(!replay||!state.replay,'리플레이를 전송 중입니다. 완료 후 다시 열어 주세요.');
   const arena=typeof packet==='object'&&!replay ? liveArena(packet) : null;
-  if(arena?.contacts?.length)packet=contactDelta(packet,arena,state.contactCursor);
+  const playbackId=arena&&(packet.battle??packet.room.battle).cupPresentation?.playbackId;
+  if(arena?.contacts?.length&&state.contactCursor?.playbackId===playbackId)
+    packet=contactDelta(packet,arena,state.contactCursor);
   const text=typeof packet==='string'?packet:JSON.stringify(packet),bytes=Buffer.byteLength(text);
   if(replay){
     const record=packet?.data;
@@ -141,7 +143,7 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     return true;
   }
   try{ws.send(text,finish);}catch(error){finish(error);return false;}
-  if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick};
+  if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick,playbackId};
   return true;
 }
 
@@ -406,7 +408,7 @@ export function createGameServer(options = {}) {
           // Drop only replaceable deltas under backpressure. Full states
           // (including settlement) always use sendState above.
           if(tournament&&p.socket.bufferedAmount>64*1024)continue;
-          const focus=tournament?'cup:'+room.focus(p):
+          const focus=tournament?'cup:'+(room.cup?.playbackId(p)??room.focus(p)):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
           if (!cache.has(focus)) {
             const packet=room.battlePacket(p);

@@ -19,11 +19,11 @@ function environment(t){
   return callbacks;
 }
 
-test('automatic replay pause preserves both effect time and the unmodified KO scene age',t=>{
+for(const mode of ['replay','cupPlayback'])test(mode+' pause preserves both effect time and the unmodified KO scene age',t=>{
   const callbacks=environment(t),timeline=new PresentationClock({maxFrames:2});
   const final={id:'official',tick:60,done:true,balls:[],events:[]};timeline.push(final);timeline.sample(100);
   const before=timeline.sample(140).effectTime;
-  const view={options:{replay:true},timeline,current:final,finish:{start:100,cues:[],nextCue:0},frame(){},wasHidden:true};
+  const view={options:{[mode]:true},timeline,current:final,finish:{start:100,cues:[],nextCue:0},frame(){},wasHidden:true};
   const age=advanceFinish(view.finish,140).age;
   view.frameId=requestAnimationFrame(()=>{});
   ArenaView.prototype.setPlaybackPaused.call(view,true,140);
