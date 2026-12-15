@@ -81,7 +81,7 @@ test('Protected prestige holds and ordinary failures remove prestige and debit t
     for(const fields of [{sourceDisplayLevel:2},{targetDisplayLevel:2},{generation:-1},{instanceId:'invalid'},{buildRevision:99}]) {
       assert.throws(()=>send('enhance',{protect,quote:{...q,...fields}}));
     }
-    const r=enhance([extra?.02:.03],protect);
+    const r=enhance([extra?.06:.08],protect);
     assert.equal(r.success,false);
     assert.equal(r.displayLevel,protect?20+extra:10+extra);
     assert.equal(slot().prestige,protect?extra:0);

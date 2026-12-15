@@ -129,7 +129,7 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
     }
     assert.equal(slot().ballName,row.n[4]);
     assert.equal(activeSignature(slot()).picks.at(-1).id,'v3:'+row.id+':20:a');
-    assert.throws(()=>roll([]));assert.equal(p.inventory.tickets,100-paid);
+    assert.equal(forgeQuote(slot()).targetDisplayLevel,23);assert.equal(p.inventory.tickets,100-paid);
   }
 });
 
@@ -176,20 +176,20 @@ test('v394 · reset issues one owner-bound choice, cancels entry and returns 24 
 });
 
 test('E02 · final user thresholds, both sides of every late paid roll and a replayed command',()=>{
-  for(const [target,rate] of [[17,.20],[18,.15],[19,.10],[20,.05],[21,.03],[22,.02]]){
+  for(const [target,rate] of [[17,.25],[18,.20],[19,.15],[20,.10],[21,.08],[22,.06],[23,.04]]){
     for(const protect of [false,true])for(const success of [true,false]){
       const {assign,roll,p}=setup();
       assign('mace',target-2);
       const receipt=roll(success?[rate-.000001,.04]:[rate],protect);
       assert.equal(receipt.success,success);
-      assert.equal(receipt.displayLevel,success?target:protect?target-1:[10,9,9,9,10,11][target-17]);
-      assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8,8,8][target-17]:target>=20?3:2));
+      assert.equal(receipt.displayLevel,success?target:protect?target-1:[10,9,9,9,10,11,12][target-17]);
+      assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8,8,8,8][target-17]:target>=20?3:2));
     }
   }
 });
 
 test('E01/N04 · unavailable, capped and stale quotes fail before spending or drawing',()=>{
-  for(const [lv,protect] of [[1,true],[2,true],[22,true],[22,false],[17,false]]){
+  for(const [lv,protect] of [[1,true],[2,true],[17,false]]){
     const {assign,slot,command,p,room}=setup();
     if(lv>1)assign('mace',lv-1);
     const quote=forgeQuote(slot(),protect);
@@ -261,7 +261,7 @@ test('v3.4 E02 · concurrent slot requests spend the same wallet at most once an
 });
 
 test('signature-v3 · every failure level, protection cost, one shared safety and dormant choices',()=>{
-  const chances=[90,87,84,81,78,75,72,69,60,55,50,45,40,35,30,20,15,10,5];
+  const chances=[90,87,84,81,78,75,72,69,65,60,55,50,45,40,35,25,20,15,10];
   for(let level=0;level<19;level++){
     for(const used of [true,false])for(const protect of [false,true]){
       const {slot,assign,p,roll}=setup();

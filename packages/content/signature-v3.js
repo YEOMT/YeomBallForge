@@ -2,15 +2,15 @@ import {expansionData} from './signature-expansion.js';
 import {roster392} from './signature-roster392.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.9.5';
+export const SIGNATURE_VERSION='3.10.0';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=14;
+export const ABILITY_REVISION=15;
 // The order defines the ten equiprobable intervals for signature offers.
 // Legacy forge rooms still use the three classes from economy.js.
 export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire']);
 export const AUGMENT_LEVELS=Object.freeze([3,6,9,12,15,18,20]);
 export const SIGNATURE_META=Object.freeze({rulesetId:SIGNATURE_RULESET,buildVersion:SIGNATURE_VERSION,
-  contentVersion:SIGNATURE_VERSION,combatVersion:SIGNATURE_VERSION,economyVersion:'signature-economy-v3.9.4',abilityRevision:ABILITY_REVISION});
+  contentVersion:SIGNATURE_VERSION,combatVersion:SIGNATURE_VERSION,economyVersion:'signature-economy-v3.10.0',abilityRevision:ABILITY_REVISION});
 const artwork={crimson:'fire',frost:'ice',bolt:'lightning',mace:'mace',seed:'seed',blade:'moon',portal:'dimension',
   summoner:'summon',crystal:'crystal',beam:'wave',cue_master:'billiard',scrap_mech:'robot',prism:'prism',gravity:'gravity',hourglass:'hourglass',
   gomu_pirate:'gomu_pirate',muhahan:'muhahan'};

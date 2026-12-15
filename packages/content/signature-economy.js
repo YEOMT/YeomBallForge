@@ -14,19 +14,20 @@ export const SIGNATURE_LEVELS=Object.freeze([
   [ 7, 75, 2, 4],
   [ 8, 72, 2, 4],
   [ 9, 69, 2, 4],
-  [10, 60, 2, 4],
-  [11, 55, 2, 4],
-  [12, 50, 2, 5],
-  [13, 45, 2, 5],
-  [14, 40, 2, 5],
-  [15, 35, 2, 5],
-  [16, 30, 2, 5],
-  [17, 20, 2, 6],
-  [18, 15, 2, 6],
-  [19, 10, 2, 7],
-  [20,  5, 3, 8],
-  [21,  3, 3, 8],
-  [22,  2, 3, 8]
+  [10, 65, 2, 4],
+  [11, 60, 2, 4],
+  [12, 55, 2, 5],
+  [13, 50, 2, 5],
+  [14, 45, 2, 5],
+  [15, 40, 2, 5],
+  [16, 35, 2, 5],
+  [17, 25, 2, 6],
+  [18, 20, 2, 6],
+  [19, 15, 2, 7],
+  [20, 10, 3, 8],
+  [21,  8, 3, 8],
+  [22,  6, 3, 8],
+  [23,  4, 3, 8]
 ].map(([to,chancePct,normal,protectedTotal])=>Object.freeze({to,chancePct,normal,protectedTotal})));
 const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
 
@@ -59,7 +60,7 @@ export function signatureResetQuote(build){
 }
 
 // Level is zero-based. Use display units until after the loss and safety
-// floor are resolved, including the shared 19 + 1/2 prestige representation.
+// floor are resolved, including the shared 19 + 1/2/3 prestige representation.
 export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY,prestige=0) {
   const current=effectiveDisplayLevel({level,prestige}), policy=rules.failurePolicy, safety=rules.firstForgeSafeguard;
   const drop=protect||current<=policy.holdThrough?current

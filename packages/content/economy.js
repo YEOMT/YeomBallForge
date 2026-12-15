@@ -28,7 +28,7 @@ export const displayLevel = publicLevel;
 // Prestige never enters legacy tier arithmetic or unlocks more picks.
 export function effectiveDisplayLevel(build){
   const level=publicLevel(build?.level);
-  return level+(level===20&&[1,2].includes(build?.prestige)?build.prestige:0);
+  return level+(level===20&&[1,2,3].includes(build?.prestige)?build.prestige:0);
 }
 export const internalLevelFromPublic = level => Math.max(1,Math.min(20,Math.trunc(Number(level)||1))) - 1;
 export const ENHANCEMENT_RULES = Object.freeze(SUCCESS_PERCENT.slice(1).map((chance,index)=>Object.freeze({

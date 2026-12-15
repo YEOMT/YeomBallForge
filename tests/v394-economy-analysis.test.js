@@ -11,17 +11,18 @@ test('v3.9.4 economy model shares the exact streak rule, across breaks',()=>{
   assert.equal(award(Array(40).fill(true),marks),84);
 });
 
-test('v3.9.4 absorbing recurrence charges protected geometric fees and never refunds a failed normal upgrade',()=>{
+test('v3.10.0 absorbing recurrence charges protected geometric fees and never refunds a failed normal upgrade',()=>{
   const p=goal=>expected(live,goal,9);
   const a=p(19),b=p(20);
   assert.equal(b.failureRefund,0);
-  assert.ok(Math.abs((b.gross-a.gross)-8/.05)<1e-6);
-  assert.ok(Math.abs((b.attempts-a.attempts)-1/.05)<1e-6);
+  assert.ok(Math.abs((b.gross-a.gross)-8/.10)<1e-6);
+  assert.ok(Math.abs((b.attempts-a.attempts)-1/.10)<1e-6);
   assert.equal(b.loss10PlusPct,0);
   assert.equal(b.expectedMinutesMin,b.expectedMinutesMax);
   const risky=expected(live,20,99);
   assert.equal(risky.lossOver10Pct,0);
-  assert.ok(risky.loss10PlusPct>99);
+  // A still-unused shared safety floor can turn the first 18 → 8 into 18 → 9.
+  assert.equal(risky.loss10PlusPct,98.49892649);
   assert.equal(risky.net,risky.gross);
   assert.equal(risky.failureRefund,0);
 });
