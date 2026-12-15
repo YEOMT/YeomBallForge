@@ -1,0 +1,40 @@
+✔ v3 replay ACK reassembles within 128 KiB per packet and rejects a gap, duplicate or unrelated request (25ms)
+✔ signature-v3 · all 32 jobs can grow through the same server transaction with seven mixed picks (861.2063ms)
+✔ v394 · reset issues one owner-bound choice, cancels entry and returns 24 of 40 only once (21.5318ms)
+✔ E02 · final user thresholds, both sides of every late paid roll and a replayed command (78.3119ms)
+✔ E01/N04 · unavailable, capped and stale quotes fail before spending or drawing (15.3044ms)
+✔ v3.4 E01 / E02 · every D price, threshold and insufficient wallet through the authoritative command (442.8791ms)
+✔ v3.4 E02 · concurrent slot requests spend the same wallet at most once and reject invalid draws atomically (4.7007ms)
+✔ signature-v3 · every failure level, protection cost, one shared safety and dormant choices (236.9111ms)
+✔ signature-v3 · stale generation, forged result, rapid retry, lock and malformed random draw cannot spend (7.9272ms)
+✔ signature-v3 · paid normal and protected hidden offers, expiry, refusal and replay are idempotent (27.7266ms)
+✔ v3.4 E03 · candidate draw is conditional, uniform and preserves the three legacy classes (52.901ms)
+✔ v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw exclusions (20.488ms)
+✔ v3.2 · accepting a new job removes the dormant domain until a new choice at Lv.16 (9.5069ms)
+✔ v3.2 · an offer can expire before the receipt is acknowledged without being revealed or renewed (4.574ms)
+✔ v3.4 E04 · hidden decision precedes the final class’s Lv.16 domain or Lv.20 finisher once (35.1122ms)
+✔ v3.2 · a Lv.5 offer expiring or declined updates the same highest-build ledger (6.9758ms)
+✔ signature-v3 · incomplete choices persist past 60 seconds, tournament uses another build or temporary core (20.3382ms)
+✔ signature-v3 · teacher and students see the selected tournament entrant even below the training maximum (7.3001ms)
+✔ signature-v3 · official results grant no class passes, preserve all picks and block farming (574.8983ms)
+✔ v3.2 · both new careers enter ranking and tournament after accepting independent Lv.16 offers (588.8007ms)
+✔ v3.4 U02 · retry follows the settled physical ball and active build, not lock revisions (0.6966ms)
+✔ v3.4 U02 · only accepted, private, per-run IDs reach results and unlock review (20.3248ms)
+✔ signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · muhahan (2057.4946ms)
+✔ signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · sig_golden_spin (2009.5449ms)
+✔ signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · sig_vampire (1997.3008ms)
+✔ signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · sig_pendulum (2017.0333ms)
+✔ signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · sig_sporearmor (2050.7099ms)
+✔ signature stats match the published table, user-visible scale and all 32 real combat profiles (146.8162ms)
+✔ actual body collisions use class power, matchup, then burning and never credit a free wall bounce (34.9014ms)
+✔ shared root caps bound same-tick hits and delayed siblings at all three tiers (15.9735ms)
+✔ healing and shield ceilings stay independent from attack growth and effective damage excludes overkill (3.3002ms)
+✔ the pre-signature v2 event stream still matches the v3.2 archive (130.903ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15002.1653

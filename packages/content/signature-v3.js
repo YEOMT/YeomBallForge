@@ -26,9 +26,14 @@ const archived=expansionData.find(c=>c.id==='sig_bomb');
 export const SIGNATURE_ARCHIVE=freeze({sig_bomb:record(archived)});
 const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]:c),...roster392.slice(1),...six311];
 export const SIGNATURE_CLASSES=freeze(Object.fromEntries(active.map(c=>[c.id,record(c)])));
+// The inventory and upgrade receipts preserve the five distinct form
+// titles. Class labels in the forge, broadcast and new results can be fixed.
 export function signatureName(classId,internalLevel){
+  const cl=SIGNATURE_CLASSES[classId];
+  return cl?.fixedName&&internalLevel>0?cl.n[0]:signatureFormName(classId,internalLevel);
+}
+export function signatureFormName(classId,internalLevel){
   const cl=SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId];
-  if(cl?.fixedName&&internalLevel>0)return cl.n[0];
   return cl?.n&&internalLevel>0?cl.n[internalLevel>=19?4:internalLevel>=15?3:internalLevel>=9?2:internalLevel>=4?1:0]:'기본 공';
 }
 

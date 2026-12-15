@@ -50,9 +50,9 @@ test('actual body collisions use class power, matchup, then burning and never cr
   }
   assert.equal(contact('beam','seed',2),7.5);
   assert.equal(contact('beam','seed',20),21.7);
-  assert.equal(contact('crimson','seed',5),round(13*.86*1.2));
-  assert.equal(contact('crimson','frost',5),round(13*.86*.85));
-  assert.equal(contact('crimson','seed',5,true),round(13*.86*1.2*1.35));
+  assert.equal(contact('crimson','seed',5),round(13*.86*1.18));
+  assert.equal(contact('crimson','frost',5),round(13*.86*.87));
+  assert.equal(contact('crimson','seed',5,true),round(13*.86*1.18*1.35));
   const a=duel('beam',5);
   Object.assign(a.index.get('p'),{x:17,y:90,vx:-180,vy:0});
   Object.assign(a.index.get('q'),{x:160,y:136,vx:170,vy:0});

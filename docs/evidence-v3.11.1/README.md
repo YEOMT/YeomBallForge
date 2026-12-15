@@ -23,16 +23,19 @@ Lv.23 양쪽에 `acbcacc`, 영역 B/A, 최종 체급 A를 적용했다. 진자�
 ## 규칙과 호환성
 
 - 포자볼의 포자구름 기본 대기를 145틱에서 151틱으로 변경했다. 150틱에는 차단되고 151틱에 허용된다. 기존 감소량, 독, 방어와 중첩 규칙은 그대로 유지했다.
-- 주사볼과 포자볼은 성장 단계와 관계없이 새 표시 이름을 쓴다. 클래스 ID와 이미지 경로는 유지한다. v3.11.0의 [원본 압축 프레임](v3110-frame.json)을 읽어 당시 명칭과 식별자, 복원된 JSON의 SHA-256을 대조했다. 연습의 기존 슬롯과 강화 영수증 식별자를 보존했다.
+- 주사볼과 포자볼은 선택·도감·강화 화면과 새 중계·결과에 새 직업명을 표시한다. 인벤토리와 강화 영수증에는 기존 단계별 진화 칭호가 남는다. 클래스 ID와 이미지 경로는 유지한다. v3.11.0의 [원본 압축 프레임](v3110-frame.json)을 읽어 당시 명칭과 식별자, 복원된 JSON의 SHA-256을 대조했다. 연습의 기존 슬롯과 강화 영수증 식별자를 보존했다.
 - 불꽃 → 자연 → 대지 → 번개 → 물 → 불꽃 순환을 유지했다. 같거나 무관한 원소는 1배다. 새 시그니처 유리·불리는 1.18배와 0.87배, 레거시는 1.20배와 0.85배로 실제 HP 차감을 검사했다.
 - 전투 버전 3.11.1과 능력 리비전 17을 사용한다. 통신 규격 6과 경제 버전 `signature-economy-v3.11.0`은 그대로다. 구버전 온라인 클라이언트의 참가를 차단하며 서버와 화면 버전을 맞춰야 한다.
 
 ## 검사 범위
 
-[핫픽스 9건](tests/hotfix.txt)과 [관련 회귀 78건](tests/targeted.txt)이 통과했다. 첫 실행에서 이전 버전 연습 데이터 검사 코드가 빈 두 번째 슬롯을 참조했다. 제품의 `createBall`로 슬롯을 생성하도록 검사 준비를 수정하고 다시 통과했다.
+로컬에서 [핫픽스 9건](tests/hotfix.txt), [관련 회귀 78건](tests/targeted.txt), [성장과 충돌 32건](tests/growth-contact.txt) 등 총 119건이 통과했다. 첫 실행에서 이전 버전 연습 데이터 검사 코드가 빈 두 번째 슬롯을 참조했다. 제품의 `createBall`로 슬롯을 생성하도록 검사 준비를 수정하고 다시 통과했다.
+
+[첫 PR 검사](https://github.com/YEOMT/YeomBallForge/actions/runs/49544852054)에서 1,682건 중 2건이 실패했다. 직업명 고정이 Lv.20 진화 칭호까지 덮은 문제를 고쳐 기존 성장 검사를 그대로 통과시켰다. 시그니처 몸통 충돌의 유리·불리·버닝 피해 검사는 새 배수를 반영했다. 레거시의 이전 피해 검사는 유지했다.
 
 ```sh
 node --test --test-concurrency=1 tests/hotfix-v3111.test.js
+node --test --test-concurrency=1 tests/signature-growth-v3.test.js tests/signature-stats-v33.test.js
 node --test --test-concurrency=1 tests/physics-v311.test.js tests/visual-v311.test.js tests/general-v311.test.js tests/roster-v311.test.js tests/combat.test.js tests/v393-compatibility.test.js tests/v393-wire.test.js tests/v392-practice.test.js tests/signature-refinement-v31.test.js tests/v395-picks.test.js tests/duel-consent-v38.test.js
 ```
 

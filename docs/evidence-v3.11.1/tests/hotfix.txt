@@ -1,16 +1,16 @@
-✔ pendulum · grips own both positions, throw, real wall damage once, catch and KO (301.828ms)
+✔ pendulum · grips own both positions, throw, real wall damage once, catch and KO (358.4591ms)
 ℹ {"seed":1,"side":0,"throws":3,"slams":3,"recoveries":[60,60,71],"maxStep":5.998,"winner":"sig_pendulum"}
 ℹ {"seed":3,"side":0,"throws":4,"slams":4,"recoveries":[78,60,62],"maxStep":6.268,"winner":"sig_warlord"}
 ℹ {"seed":9,"side":0,"throws":3,"slams":3,"recoveries":[60,60,60],"maxStep":6.396,"winner":"sig_pendulum"}
 ℹ {"seed":3111,"side":0,"throws":4,"slams":3,"recoveries":[66,60,81],"maxStep":6.055,"winner":"sig_warlord"}
-✔ pendulum · reverse seating, deterministic input and packed seek across all rope states (123.9429ms)
-✔ pendulum · an incoming rush releases the rope, ordinary body contact stays on the arc (4.7912ms)
-✔ pendulum · a second hit hurts in flight and on return, no stall or snap on a strong kick (5.7003ms)
-✔ pendulum · a loose body reflects from a live mason wall, pays once and recovers (11.1618ms)
-✔ pendulum · off-arc contacts cannot spend A/B/C or double the centre attack (1.6304ms)
-✔ new signature elements apply in damage settlement, two-argument rules stay historical (11.443ms)
-✔ dice and spore · roster, growth, broadcast, result and v3.11.0 local identity (92.2516ms)
-✔ v3.11.0 recorded frame keeps its exact bytes, original IDs and labels (7.4819ms)
+✔ pendulum · reverse seating, deterministic input and packed seek across all rope states (196.5594ms)
+✔ pendulum · an incoming rush releases the rope, ordinary body contact stays on the arc (8.1594ms)
+✔ pendulum · a second hit hurts in flight and on return, no stall or snap on a strong kick (6.5385ms)
+✔ pendulum · a loose body reflects from a live mason wall, pays once and recovers (13.0893ms)
+✔ pendulum · off-arc contacts cannot spend A/B/C or double the centre attack (1.6365ms)
+✔ new signature elements apply in damage settlement, two-argument rules stay historical (12.6949ms)
+✔ dice and spore · roster, growth, broadcast, result and v3.11.0 local identity (76.8403ms)
+✔ v3.11.0 recorded frame keeps its exact bytes, original IDs and labels (8.9365ms)
 ℹ tests 9
 ℹ suites 0
 ℹ pass 9
@@ -18,4 +18,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1096.0194
+ℹ duration_ms 1212.6737

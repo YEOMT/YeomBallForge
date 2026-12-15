@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 import {createBall} from '../packages/content/inventory.js';
 import {createPracticeLesson,tickPracticeLesson} from '../packages/content/practice-loop.js';
 import {advantage,COMBAT,SIGNATURE_PROFILES} from '../packages/content/classes.js';
-import {SIGNATURE_CLASSES,SIGNATURE_META,signaturePick} from '../packages/content/signature-v3.js';
+import {SIGNATURE_CLASSES,SIGNATURE_META,signatureName,signaturePick} from '../packages/content/signature-v3.js';
 import {createReplayFrameReader,REPLAY_FRAME_ENCODING} from '../packages/replay/frame-codec.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
-import {signaturePreset} from '../packages/content/signature-build.js';
+import {signaturePreset,signatureCombatFields} from '../packages/content/signature-build.js';
 import {packFrame} from '../apps/server/replay-record.js';
 import {createHash} from 'node:crypto';
 
@@ -194,11 +194,16 @@ test('dice and spore · roster, growth, broadcast, result and v3.11.0 local iden
   const players=Object.keys(names).map((id,i)=>{
     assert.equal(SIGNATURE_CLASSES[id].n[0],names[id]);
     assert.equal(SIGNATURE_PROFILES[id].name,names[id]);
-    for(const level of [1,4,9,15,19])assert.equal(signaturePreset(id,level).ballName,names[id]);
+    for(const [stage,level] of [1,4,9,15,19].entries()){
+      const form=signaturePreset(id,level);
+      assert.equal(form.ballName,SIGNATURE_CLASSES[id].n[stage]);
+      assert.equal(signatureName(id,level),names[id]);
+      assert.equal(signatureCombatFields(form).ballName,names[id]);
+    }
     const build=signaturePreset(id,1),slot=lesson.inventory.slots[i];
     Object.assign(slot,build,{combatVersion:'3.11.0',contentVersion:'3.11.0',buildVersion:'3.11.0',
       abilityRevision:16,ballName:i?'포자복':'주사위볼',lastForge:{resultId:'paid'+i}});
-    return {...build,id,name:id};
+    return {...signaturePreset(id,19),id,name:id};
   });
   const original=lesson.inventory.slots.map(s=>[s.instanceId,s.classId,s.ballId,s.lastForge.resultId]);
   tickPracticeLesson(lesson,1);

@@ -1,4 +1,4 @@
-import {SIGNATURE_META,SIGNATURE_CLASSES,signatureName} from './signature-v3.js';
+import {SIGNATURE_META,SIGNATURE_CLASSES,signatureFormName} from './signature-v3.js';
 import {placementRating} from './league.js';
 import {streakReward} from './signature-economy.js';
 import {effectiveDisplayLevel,TICKETS_PER_CORRECT} from './economy.js';
@@ -50,7 +50,7 @@ function resumePracticeSlot(b){
   // A pending, locally owned v3.10 choice has already been paid for.
   if(b.abilityRevision===15&&b.lastForge?.version===b.economyVersion&&b.pendingChoice==='bulk')
     b.lastForge.version=SIGNATURE_META.economyVersion;
-  if(SIGNATURE_CLASSES[b.classId]?.fixedName)b.ballName=signatureName(b.classId,b.level);
+  if(SIGNATURE_CLASSES[b.classId]?.fixedName)b.ballName=signatureFormName(b.classId,b.level);
   Object.assign(b,SIGNATURE_META);
 }
 
