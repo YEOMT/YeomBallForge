@@ -16,11 +16,13 @@ function playerText(text){
 }
 // Present the same figures without exposing server bookkeeping or QA notes.
 // Keep the original contracts untouched for content audits and old recordings.
-function descriptionFor(row,text){
+function descriptionFor(row,text,level){
+  if(row.id==='sig_pure_basic'&&level===20)
+    return text.replace(/^상시 패시브\. /,'').replace('초월 시전·추가 타격 없음.','초월 시전 없음.');
   if(!row.pickNames)return row.ult?playerText(text):text;
   return text
     .replace(/^상시 패시브\. /,'')
-    .replace(/ 영역\/시간창\/스킬 발동 없음\.| 초월 시전·추가 타격 없음\.| 공격 기술 생성 없음\./g,'')
+    .replace(/ 영역\/시간창\/스킬 발동 없음\.| 공격 기술 생성 없음\./g,'')
     .replace('각성 8초/유효 영역: ','8초 동안 내 영역에서 ')
     .replace('철구 유효 명중 피해 +18% 및 충전 시 정확한 φ 황금장방형 오버레이. 철구는 유도하지 않음.',
       '철구 피해 +18%. 충전 중 황금장방형이 나타나요.')
@@ -54,7 +56,7 @@ export function choiceInfo(row,level,direction){
     return {name,description:descriptionFor(row,description),trigger:passive?passiveStage(level):'영역 전개'};
   }
   if(row.ult)return {name:row.pickNames?.[level]?.[i]??(level===20?row.ult[i]:row.u[i][0]),
-    description:descriptionFor(row,row.u[i][1+AUGMENT_LEVELS.indexOf(level)]),
+    description:descriptionFor(row,row.u[i][1+AUGMENT_LEVELS.indexOf(level)],level),
     trigger:passive?passiveStage(level):
       row.pickNames?(level===20?'초월':level===18?'각성 중':row.id==='sig_golden_spin'?'회전 강화':'흡혈 강화'):
       level===20?'준비 후 다음 기술':level===18?'각성 영역 안에서':'기본기 강화'};

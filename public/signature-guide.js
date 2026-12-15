@@ -4,7 +4,7 @@ import {choiceInfo,passiveStage} from './signature-choice.js';
 
 // Match-up notes describe observable conditions. The balls move automatically.
 const notes={
-  sig_pure_basic:'패시브 · 고유 공격 없음. 체력과 탄성, 몸통 충돌을 키워 정면으로 맞서요.',
+  sig_pure_basic:'패시브 · 고유 공격 없음. Lv.20 초월 이후 상시 저지불가: 피해는 받지만 공격에 밀리거나 이동이 막히지 않음.',
   sig_golden_spin:'움직이며 회전을 모아 철구를 던져요. 벽에 튕긴 철구도 맞히면 상대의 궤도를 비틀어요.',
   sig_vampire:'송곳니가 닿을 때 입힌 피해의 일부를 회복해요. 상대가 예고 범위를 벗어나면 물 수 없어요.',
   gomu_pirate:'주먹이 뻗은 뒤 반동으로 돌아와요. 연타와 큰 주먹은 궤도가 정해진 뒤 옆으로 빠지는 상대에게 빗나가기 쉬워요.',

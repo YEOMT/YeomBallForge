@@ -1,4 +1,4 @@
-import {activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
+import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
 import {signatureObjects,absorbSignature,reserveLegacy,interceptWard} from './signature-primitives.js';
@@ -316,6 +316,10 @@ export function createArena(builds, options = {}) {
   if (impact) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,boostAt:-Infinity,contacts:[]};
   configureDomains(a);
   configureSignature(a,builds);
+  for(const b of a.balls){
+    if(b.classId==='sig_pure_basic'&&b.level===19&&b.sig?.public.ultimateId)
+      startArmor(a,b,'pure-lv20',a.id+':passive:'+b.id,null);
+  }
   if(a.sig)configureExpansion(a,mechanics);
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
   if (balls.length === 1) finish(a, '단독 출전');

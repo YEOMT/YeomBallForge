@@ -1,3 +1,4 @@
+import {drawSuperArmor} from './super-armor.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
 import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
@@ -508,6 +509,7 @@ export class ArenaView{
       if(spin)c.rotate(spin);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       if(spin)c.rotate(-spin);
+      if(f.abilityRevision>=12)drawSuperArmor(c,b,sample.tick);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
         const rim=b.classId==='gravity'?'#FFCD74':b.classId==='muhahan'?'#76D8FF':'#C9E5FF';
         circle(c,0,0,b.r+.4,null,rim+'CE',.72);

@@ -32,5 +32,5 @@ for(let i=0;i<729;i++)for(const area of 'ab')for(const ult of 'abc'){
   csv.push([picks.join(''),area,ult,...cut,...values].join(','));
 }
 assert.deepEqual(zero,[239,0]);
-writeFileSync('docs/evidence-v3.9.3/S1-growth.csv',csv.join('\n')+'\n');
+writeFileSync(process.argv[3] ?? 'docs/evidence-v3.9.3/S1-growth.csv',csv.join('\n')+'\n');
 console.log(JSON.stringify({rows:csv.length-1,zero,groups}));

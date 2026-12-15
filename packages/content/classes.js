@@ -53,7 +53,7 @@ for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = 
 export const SIGNATURE_PROFILES = Object.freeze({
   sig_pure_basic: ball('sig_pure_basic','기본볼','neutral','●',
     '고유 공격 없이 몸통 충돌로 싸운다.','상시 패시브','접촉을 피하는 원거리 공격',
-    {spawn:{hpScale:1.39,bodyPower:1.61,mass:1.21,speed:180},
+    {spawn:{hpScale:1.3344,bodyPower:1.61,mass:1.21,speed:180},
       hpScale:1.62,mass:1.38,bodyPower:1.90,speed:185,color:'#86D7FF'}),
   sig_golden_spin: ball('sig_golden_spin','황금회전볼','neutral','◎',
     '이동으로 채운 회전력을 철구에 싣는다.','철구 투척','예고선에서 벗어나기',

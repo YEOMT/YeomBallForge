@@ -43,7 +43,7 @@ export function signatureProfile(classId,internalLevel,build={}){
   }
   const [hp,mass,body,drive,kick,wall]=sum.map(x=>x/100);
   return {...profile,hpScale:value('hpScale')*hp,mass:value('mass')*mass,
-    bodyPower:value('bodyPower')*body,speed:value('speed')*drive,
+    bodyPower:value('bodyPower')*body*(internalLevel===19?1.10:1),speed:value('speed')*drive,
     kickFactor:Math.max(.88,kick),kickBounce:Math.min(.78,wall)};
 }
 

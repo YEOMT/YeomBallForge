@@ -1,0 +1,15 @@
+{
+  "versions": [
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "jobs": {
+    "sig_pure_basic": [
+      20,
+      22
+    ]
+  },
+  "seeds": 6,
+  "start": 799034
+}
