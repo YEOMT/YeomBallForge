@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {channel} from 'node:diagnostics_channel';
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
@@ -68,19 +69,39 @@ function liveArena(packet) {
 // whole seconds and the teacher's two public HP values. Do not queue 12
 // copies of an unchanged scoreboard behind the next live match.
 const idleCups=new WeakMap();
-export function sendCupSnapshot(ws,packet){
+const traffic=channel('ballforge.delivery');
+export function sendCupSnapshot(ws,packet,prepared){
   const b=packet.battle;
   const cp=b.cupPresentation,arena=b.arenas[0];
   // One immutable film frame can span multiple sends (especially the 3s
   // countdown and 4.5s KO). Do not queue redundant compression ahead of
   // controls. A new playback, changed bracket or countdown digit must pass.
   if(arena&&!cp){idleCups.delete(ws);return output(ws,packet,true);}
-  const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
+  // A running film has another sample in 80ms. Do not queue a second
+  // compression job in front of watch/advance. Start, KO, control states
+  // and playback changes still pass in order, as do the usual buffer limits.
+  const pending=outputStates.get(ws);
+  if(arena?.tick>0&&!arena.done&&!b.done&&pending?.cup===cp?.playbackId&&
+      pending?.ordinaryBytes>0&&ws.bufferedAmount<=MAX_BUFFER){
+    if(traffic.hasSubscribers)traffic.publish({kind:'skip'});
+    return false;
+  }
+  const cached=prepared?.get(packet);
+  const key=cached?.key??JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
     b.matches,b.broadcast,cp?.playbackId,cp?.stageId,cp?.canAdvance,cp?.bracketRevision,
     Math.ceil((cp?.remainingMs??0)/1000),Math.ceil((b.countdownRemainingMs??0)/1000),
     arena?.id,arena?.tick,arena?.done]);
   if(idleCups.get(ws)===key)return false;
-  if(!output(ws,packet,true))return false;
+  // 'prepared' lives for one room tick, keyed by the exact public packet.
+  // Contact cursors are private, so those packets always go through output.
+  const start=traffic.hasSubscribers?performance.now():0;
+  const wire=cached?.wire??(arena?.contacts?.length?packet:JSON.stringify(packet));
+  if(!cached){
+    prepared?.set(packet,{key,wire});
+    if(start)traffic.publish({kind:'prepare',ms:performance.now()-start});
+  }
+  if(!output(ws,wire,true))return false;
+  outputStates.get(ws).cup=cp?.playbackId;
   idleCups.set(ws,key);
   return true;
 }
@@ -113,7 +134,10 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   const playbackId=arena&&(packet.battle??packet.room.battle).cupPresentation?.playbackId;
   if(arena?.contacts?.length&&state.contactCursor?.playbackId===playbackId)
     packet=contactDelta(packet,arena,state.contactCursor);
+  const start=traffic.hasSubscribers?performance.now():0;
   const text=typeof packet==='string'?packet:JSON.stringify(packet),bytes=Buffer.byteLength(text);
+  const control=!replay&&(packet?.type==='ack'||!!packet?.ackCommandId)&&bytes<=8192;
+  const sent=start?performance.now():0;
   if(replay){
     const record=packet?.data;
     ensure(packet?.type==='ack'&&packet.ok===true&&record&&typeof record.matchId==='string'&&
@@ -132,6 +156,8 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     if(settled)return;settled=true;
     if(pending){clearTimeout(pending.timer);if(state.replay===pending)state.replay=null;}
     else state.ordinaryBytes=Math.max(0,state.ordinaryBytes-bytes);
+    if(sent)traffic.publish({kind:replay?'replay':control?'control':frame?'frame':'state',
+      ms:performance.now()-sent,serializeMs:sent-start,bytes,backlog,plain:control});
     if(error&&ws.readyState===WebSocket.OPEN)ws.close(1011,'send failed');
   };
   if(replay&&chunked&&bytes>MAX_PAYLOAD){
@@ -145,7 +171,12 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     next();
     return true;
   }
-  try{ws.send(text,finish);}catch(error){finish(error);return false;}
+  // Keep FIFO (including ACK before its authoritative snapshot). Small
+  // controls do not compete for deflate workers with the other 30 peers.
+  try{
+    if(control&&ws instanceof WebSocket)ws.send(text,{compress:false},finish);
+    else ws.send(text,finish);
+  }catch(error){finish(error);return false;}
   if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick,playbackId};
   return true;
 }
@@ -392,7 +423,7 @@ export function createGameServer(options = {}) {
       const cupChange=room.cup&&room.sentCupStage!==room.cup.stageId;
       if(cupChange)room.sentCupStage=room.cup.stageId;
       const stateDue = dirty.delete(room)||cupChange||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
-      const cache = new Map();
+      const cache = new Map(),prepared=room.cup?new Map():null;
       for (const p of room.members()) {
         if (!p.socket) continue;
         if (stateDue || room.ranking?.pendingEndings.has(p.id)||room.ranking?.invites.dirty.has(p.id)) {
@@ -410,14 +441,17 @@ export function createGameServer(options = {}) {
           // brackets. Never share a teacher, ranked or personal summary.
           // Drop only replaceable deltas under backpressure. Full states
           // (including settlement) always use sendState above.
-          if(tournament&&p.socket.bufferedAmount>64*1024)continue;
+          if(tournament&&p.socket.bufferedAmount>64*1024){
+            if(p.socket.bufferedAmount>STALE_BUFFER&&!outputStates.get(p.socket)?.replay)p.socket.close(1013,'slow connection');
+            continue;
+          }
           const focus=tournament?'cup:'+p.role+':'+(room.cup?.playbackId(p)??room.focus(p)):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
           if (!cache.has(focus)) {
             const packet=room.battlePacket(p);
             cache.set(focus,tournament?packet:liveWire(packet));
           }
-          if(tournament)sendCupSnapshot(p.socket,cache.get(focus));
+          if(tournament)sendCupSnapshot(p.socket,cache.get(focus),prepared);
           else output(p.socket,cache.get(focus),true);
         }
       }

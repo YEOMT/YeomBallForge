@@ -1,0 +1,349 @@
+{
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.5",
+    "contentVersion": "3.9.5",
+    "combatVersion": "3.9.5",
+    "economyVersion": "signature-economy-v3.9.4",
+    "abilityRevision": 14
+  },
+  "transport": "TLS loopback",
+  "fixture": "one process, 31 WSS, synthetic correct keys, Lv.20-22 slot 0 presets",
+  "clockMultiplierWhileWaiting": 1,
+  "interactionMultiplier": 1,
+  "packetLimit": 131072,
+  "expectedRejections": 3,
+  "restores": 2,
+  "replayChunks": 258,
+  "commands": 141,
+  "acks": 138,
+  "shortFrames": 16165,
+  "unexpectedDisconnects": 0,
+  "maxPacketBytes": 103534,
+  "maxBufferedBytes": 175013,
+  "archiveBytesPeak": 2367250,
+  "reservedBytesPeak": 31457280,
+  "archiveLimit": 67108864,
+  "recordLimit": 2097152,
+  "heapPeak": 157165648,
+  "rssPeak": 1908215808,
+  "sockets": 31,
+  "correct": 30,
+  "classes": [
+    "crimson",
+    "frost",
+    "bolt",
+    "mace",
+    "seed",
+    "blade",
+    "portal",
+    "summoner",
+    "crystal",
+    "beam",
+    "cue_master",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_rail",
+    "sig_pure_basic",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord",
+    "sig_golden_spin",
+    "sig_vampire"
+  ],
+  "levels": [
+    20,
+    21,
+    22
+  ],
+  "leagueBeforeConsent": 0,
+  "concurrentLeague": 15,
+  "teacherLive": true,
+  "leagueViewers": 30,
+  "settled": 15,
+  "leagueTicks": 1298,
+  "leagueTickMs": {
+    "n": 1125,
+    "p50": 0.9058999999997468,
+    "p95": 14.18409999999949,
+    "max": 148.16660000000047
+  },
+  "maxDecodedFrameBytes": 8338,
+  "maxEventsPerDuel": 344,
+  "validatedReplays": 15,
+  "largestWorkingRecord": 456311,
+  "bracketRecipients": 31,
+  "rounds": [
+    {
+      "round": 1,
+      "matches": 14,
+      "recordBytes": 4001320,
+      "recipients": 31
+    },
+    {
+      "round": 2,
+      "matches": 8,
+      "recordBytes": 2033460
+    },
+    {
+      "round": 3,
+      "matches": 4,
+      "recordBytes": 1252312
+    },
+    {
+      "round": 4,
+      "matches": 2,
+      "recordBytes": 545124
+    },
+    {
+      "round": 5,
+      "matches": 1,
+      "recordBytes": 220252,
+      "recipients": 31,
+      "finishedPlayback": true
+    }
+  ],
+  "firstWaveOwn": 8,
+  "pausedReconnect": {
+    "teacher": true,
+    "student": true,
+    "simTick": 206,
+    "hostTick": 6,
+    "ownTick": 204
+  },
+  "switched": "A/B/A/A, tick 0, duplicate ACK idempotent",
+  "ownViews": 58,
+  "ownFinalFrames": 58,
+  "hostRestarts": [
+    {
+      "tick": 0,
+      "countdown": 3000
+    },
+    {
+      "tick": 0,
+      "countdown": 3000
+    },
+    {
+      "tick": 0,
+      "countdown": 3000
+    },
+    {
+      "tick": 0,
+      "countdown": 3000
+    },
+    {
+      "tick": 0,
+      "countdown": 3000
+    },
+    {
+      "tick": 0,
+      "countdown": 3000
+    }
+  ],
+  "tournament": {
+    "duels": 29,
+    "recipients": 31,
+    "ranked": 30,
+    "stages": {
+      "1": [
+        "round-intro",
+        "round-live",
+        "last-ko-hold",
+        "round-results"
+      ],
+      "2": [
+        "round-intro",
+        "round-live",
+        "last-ko-hold",
+        "round-results"
+      ],
+      "3": [
+        "round-intro",
+        "round-live",
+        "last-ko-hold",
+        "round-results"
+      ],
+      "4": [
+        "round-intro",
+        "round-live",
+        "last-ko-hold",
+        "round-results"
+      ],
+      "5": [
+        "round-intro",
+        "round-live",
+        "last-ko-hold",
+        "round-results",
+        "finished"
+      ]
+    }
+  },
+  "replayedAfterCup": true,
+  "rematch": true,
+  "socketsAfter": 0,
+  "roomsAfter": 0,
+  "ackMs": {
+    "create": {
+      "n": 1,
+      "p50": 23,
+      "p95": 23,
+      "max": 23
+    },
+    "join": {
+      "n": 30,
+      "p50": 43,
+      "p95": 48,
+      "max": 48
+    },
+    "start": {
+      "n": 2,
+      "p50": 17,
+      "p95": 65,
+      "max": 65
+    },
+    "answer": {
+      "n": 30,
+      "p50": 109,
+      "p95": 112,
+      "max": 113
+    },
+    "advance": {
+      "n": 7,
+      "p50": 56,
+      "p95": 91,
+      "max": 91
+    },
+    "challenge": {
+      "n": 15,
+      "p50": 166,
+      "p95": 229,
+      "max": 229
+    },
+    "challengeRespond": {
+      "n": 15,
+      "p50": 194,
+      "p95": 195,
+      "max": 195
+    },
+    "watchMode": {
+      "n": 2,
+      "p50": 6,
+      "p95": 122,
+      "max": 122
+    },
+    "watch": {
+      "n": 13,
+      "p50": 77,
+      "p95": 217,
+      "max": 217
+    },
+    "replay": {
+      "n": 16,
+      "p50": 68,
+      "p95": 234,
+      "max": 234
+    },
+    "endSession": {
+      "n": 1,
+      "p50": 6,
+      "p95": 6,
+      "max": 6
+    },
+    "pause": {
+      "n": 1,
+      "p50": 7,
+      "p95": 7,
+      "max": 7
+    },
+    "resume": {
+      "n": 2,
+      "p50": 12,
+      "p95": 65,
+      "max": 65
+    },
+    "resumeGame": {
+      "n": 1,
+      "p50": 30,
+      "p95": 30,
+      "max": 30
+    },
+    "rematch": {
+      "n": 1,
+      "p50": 4,
+      "p95": 4,
+      "max": 4
+    },
+    "close": {
+      "n": 1,
+      "p50": 6,
+      "p95": 6,
+      "max": 6
+    }
+  },
+  "delivery": {
+    "loadWorkers": 6,
+    "loadDuels": 51811,
+    "skipped": 284,
+    "encodeMs": {
+      "n": 31721,
+      "p50": 0.01779999997233972,
+      "p95": 0.9143000000040047,
+      "max": 11.909400000004098
+    },
+    "writeMs": {
+      "control": {
+        "n": 186,
+        "p50": 19.094900000000052,
+        "p95": 69.37030000000004,
+        "max": 120.58920000000035
+      },
+      "state": {
+        "n": 8244,
+        "p50": 43.29920000000857,
+        "p95": 111.89169999999285,
+        "max": 928.4614999999994
+      },
+      "frame": {
+        "n": 23275,
+        "p50": 9.412799999998242,
+        "p95": 229.76879999999983,
+        "max": 1064.3873999999996
+      },
+      "replay": {
+        "n": 16,
+        "p50": 46.672200000000885,
+        "p95": 148.71990000000005,
+        "max": 148.71990000000005
+      },
+      "prepare": {
+        "n": 3544,
+        "p50": 0.19529999999213032,
+        "p95": 0.4533999999985099,
+        "max": 2.557700000004843
+      }
+    }
+  },
+  "elapsedMs": 233826,
+  "resources": {
+    "scope": "Node process including server, TLS and all clients. No host-level OOM telemetry.",
+    "startRSS": 76926976,
+    "endRSS": 1817436160,
+    "heapStart": 16673616,
+    "heapEnd": 43726712,
+    "cpuMs": 1587375,
+    "avgCpuCores": 6.788701855225681,
+    "eventLoopDelayMs": {
+      "p95": 20.185087,
+      "max": 186.384383
+    }
+  },
+  "status": "PASS"
+}

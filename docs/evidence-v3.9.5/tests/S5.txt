@@ -1,0 +1,27 @@
+✔ a private wallet, streak and reset choice survive actual socket replacement without double-credit (296.5693ms)
+✔ shared film suppresses redundant countdown, tick and KO only on the same connection (2.9071ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 1 students (21.6506ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 2 students (342.9011ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 3 students (289.5181ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 4 students (470.9079ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 15 students (2061.5806ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 20 students (2428.2177ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 25 students (3045.0277ms)
+✔ B9–15 · full authoritative tree, all waves, presentations and awards with 30 students (3329.049ms)
+✔ v3.9.4 · independent timelines start from zero, ignore duplicates and retain a single settlement (424.7131ms)
+✔ B12/13 · broadcast #2 survives other KOs, pause and stale controls, then returns to bracket (639.4119ms)
+✔ v3.3 · tournament preparation isolates choices and freezes the selected slot until awards (543.4217ms)
+✔ v3.7 · recommendation, reconnect and pause preserve a match until its ending; spectators follow one arena (689.0537ms)
+✔ v3.3 · single tournament entrant wins without a fabricated duel or a free change pass (7.1093ms)
+✔ v394 S2 · host channels include finished matches only in current round, never byes, never pupil selection (3.8897ms)
+✔ v394 S2 · restarting replay and advancing are explicit, distinct, and server gated (0.8861ms)
+✔ backlogged cup suppresses replaceable samples but preserves controls, restart and KO in order (4.0506ms)
+✔ shared public frame does not share contact history across students (0.9126ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18441.1983
