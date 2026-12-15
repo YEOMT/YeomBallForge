@@ -370,7 +370,7 @@ async function trial() {
 
 function distribution(values){
   const sorted=[...values].sort((a,b)=>a-b);
-  return {n:sorted.length,p95:sorted[Math.ceil(sorted.length*.95)-1],max:sorted.at(-1)};
+  return {n:sorted.length,p50:sorted[Math.ceil(sorted.length*.5)-1],p95:sorted[Math.ceil(sorted.length*.95)-1],max:sorted.at(-1)};
 }
 const timer=setInterval(sample,50);
 try {

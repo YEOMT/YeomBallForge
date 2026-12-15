@@ -1,0 +1,30 @@
+✔ original 3.7.0 remains readable without resimulation (353.9199ms)
+✔ original 3.8.0 remains readable without resimulation (231.7336ms)
+✔ v3.9.2 original sig_pure_basic replays revision 11 without new movement state (729.1152ms)
+✔ v3.9.2 original sig_golden_spin replays revision 11 without new movement state (253.5192ms)
+✔ v3.9.2 original sig_vampire replays revision 11 without new movement state (583.363ms)
+✔ preserved 3.9.0 sig_brawler frames, events and retired bomb identity (703.1427ms)
+✔ preserved 3.9.0 sig_taichi frames, events and retired bomb identity (675.5924ms)
+✔ preserved 3.9.0 sig_rail frames, events and retired bomb identity (513.844ms)
+✔ preserved 3.9.0 sig_bomb frames, events and retired bomb identity (632.1917ms)
+✔ preserved 3.9.0 sig_one_punch frames, events and retired bomb identity (601.37ms)
+✔ preserved 3.9.0 sig_balloon frames, events and retired bomb identity (577.814ms)
+✔ preserved 3.9.0 sig_warlord frames, events and retired bomb identity (423.6453ms)
+✔ preserved 3.9.1 sig_brawler frames, events and retired bomb identity (225.7136ms)
+✔ preserved 3.9.1 sig_taichi frames, events and retired bomb identity (232.5831ms)
+✔ preserved 3.9.1 sig_rail frames, events and retired bomb identity (156.3291ms)
+✔ preserved 3.9.1 sig_bomb frames, events and retired bomb identity (135.6969ms)
+✔ preserved 3.9.1 sig_one_punch frames, events and retired bomb identity (134.0189ms)
+✔ preserved 3.9.1 sig_balloon frames, events and retired bomb identity (144.2924ms)
+✔ preserved 3.9.1 sig_warlord frames, events and retired bomb identity (148.8044ms)
+✔ the shipped PNG inventory matches the import audit and URL allowlist (534.8766ms)
+✔ 15 explicit mappings, 63 unchanged fallbacks and safe future forms for all builds (7478.883ms)
+✔ 404 and decode failure settle once, fall back, and never leak an image listener (75.4509ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9587.4964

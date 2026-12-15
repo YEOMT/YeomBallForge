@@ -1,0 +1,13 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "selection": 0,
+  "quick": [
+    "queue"
+  ],
+  "direct": [
+    "standings",
+    "challenge"
+  ]
+}
