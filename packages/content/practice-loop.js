@@ -1,4 +1,5 @@
 import {SIGNATURE_META,SIGNATURE_CLASSES} from './signature-v3.js';
+import {placementRating} from './league.js';
 import {streakReward} from './signature-economy.js';
 import {effectiveDisplayLevel,TICKETS_PER_CORRECT} from './economy.js';
 import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
@@ -58,7 +59,7 @@ export function tickPracticeLesson(lesson,now){
   if(lesson.phase==='FORGE'&&now>=lesson.deadline){
     finalizePracticeInventory(lesson);
     const best=lesson.inventory.slots.filter(Boolean).sort((a,b)=>effectiveDisplayLevel(b)-effectiveDisplayLevel(a)||a.slotId-b.slotId)[0];
-    lesson.initialLevel=effectiveDisplayLevel(best);lesson.initialRating=1000+8*(lesson.initialLevel-1);lesson.initialRank=1;
+    lesson.initialLevel=effectiveDisplayLevel(best);lesson.initialRating=placementRating(lesson.initialLevel,signatureBuild(lesson.inventory));lesson.initialRank=1;
     lesson.initialSnapshot=structuredClone(best);lesson.seeded=true;
     lesson.phase='ACTIVE';lesson.phaseStartedAt=lesson.deadline;lesson.deadline+=lesson.freeMs;
   }

@@ -28,6 +28,7 @@ function patch(node,html){
   if(focus&&!focus.isConnected)[...node.querySelectorAll('[data-action]')].find(n=>
     n.dataset.action===focus.dataset.action&&n.dataset.value===focus.dataset.value)?.focus({preventScroll:true});
 }
+import {leagueTotal,scoreParts,scoreChange} from './league-score.js';
 const deltaText=value=>Number.isFinite(value)?`${value>0?'+':''}${value}점`:'점수 기록 없음';
 function resultIcon(result,playerId){
   const summary=result?.players?result:result?.summary??result;
@@ -50,7 +51,7 @@ function showResult(match,id){
   const {method,scene,attack}=matchMoment(match,id,digits),win=match.result==='win';
   const saved=match.players?.find(x=>x.id===id)??match.summary;
   return `<div role="status" class="cp-result ${win?'won':'lost'}"><h3>${esc(method)} ${win?'승리':'패배'}</h3>
-    <strong>${saved?.ratingAfter??'—'}점 (${esc(deltaText(match.ratingDelta??saved?.delta))})</strong>
+    ${scoreChange(saved)||`<strong>${saved?.ratingAfter??'—'}점 (${esc(deltaText(match.ratingDelta??saved?.delta))})</strong>`}
     <p data-result-rank>${esc(rankChangeText(saved))}</p>
     <p>${esc(scene)}</p>${attack?'<p class="cp-attack">'+esc(attack)+'</p>':''}${clarityReport(match,id)}</div>`;
 }
@@ -183,14 +184,14 @@ export class RankingView{
         m.outgoingChallenge?.opponent.id===p.id?'수락 대기':this.sendingTo===p.id?'신청 중':
         p.challengeable?'도전 신청':'바쁨';
       return `<li class="${mine?'mine':''}"><span>${p.rank||i+1}</span><strong>${art?portrait(art,'rank-badge'):''}${esc(who(this.s.room,p.id,p.name))}
-        ${art?`<small class="rank-last">Lv.${displayLevelText(art)} ${esc(art.ballName||ballOf(art).name)}</small>`:''}<small class="rank-availability">${esc(label)}</small></strong>
-        <div class="rank-challenge-cell"><b>${p.rating??1000}</b>${mine?'':`<button type="button" class="sf-button rank-challenge" data-action="challenge" data-value="${esc(p.id)}" ${off?'disabled':''} aria-label="${esc(who(this.s.room,p.id,p.name))}에게 도전 신청" title="${esc(!meReady?(finishing?'경기 결과 연출이 끝나면 도전할 수 있어요.':'출전 공을 선택하고 대기를 마쳐 주세요.'):p.challengeReason||'이 상대에게 도전')}">${labelAction}</button>`}</div></li>`;
+        ${art?`<small class="rank-last">Lv.${displayLevelText(art)} ${esc(art.ballName||ballOf(art).name)}</small>`:''}<small class="rank-availability">${esc(label)}</small>${scoreParts(p)}</strong>
+        <div class="rank-challenge-cell"><b>${leagueTotal(p)}</b>${mine?'':`<button type="button" class="sf-button rank-challenge" data-action="challenge" data-value="${esc(p.id)}" ${off?'disabled':''} aria-label="${esc(who(this.s.room,p.id,p.name))}에게 도전 신청" title="${esc(!meReady?(finishing?'경기 결과 연출이 끝나면 도전할 수 있어요.':'출전 공을 선택하고 대기를 마쳐 주세요.'):p.challengeReason||'이 상대에게 도전')}">${labelAction}</button>`}</div></li>`;
     }).join('')||'<li class="rank-board-empty">첫 순위를 준비하고 있어요.</li>'}</ol>`;
   }
   renderStandings(rank,m){
     const html=this.boardMarkup(rank,m),best=m.inventory?.highestBuild,records=m.combatRecords||{};
     const personal=[best?'최고 성장 · Lv.'+displayLevelText(best)+' '+(ballOf(best).profileName||ballOf(best).name):null,records.firstDomain?'첫 영역 각성 · '+(records.firstDomain.tick/60).toFixed(1)+'초':null,digits(records.maxHit?.damage)?'최대 유효 타격 · '+digits(records.maxHit.damage)+(records.wallSlams?' / 벽꿍 '+records.wallSlams+'회':''):null].filter(Boolean).slice(0,3);
-    patch(this.nodes.standings,`<section class="sf-panel"><header class="sf-section-heading"><h3>실시간 전체 순위</h3><span>점수</span></header>${html}</section>${!this.s.teacher?`<details class="sf-panel rank-goals"><summary>이번 수업의 나</summary><div class="rank-records">${personal.map(line=>'<p>'+esc(line)+'</p>').join('')||'<p>공을 키우고 대결하면 기록이 남아요.</p>'}</div>${initialRecordMarkup(m)}<p>개인 최고 ${m.bestRating??m.rating??1000}점</p></details>`:''}`);
+    patch(this.nodes.standings,`<section class="sf-panel"><header class="sf-section-heading"><h3>실시간 전체 순위</h3><span>리그점수</span></header>${html}</section>${!this.s.teacher?`<details class="sf-panel rank-goals"><summary>이번 수업의 나</summary><div class="rank-records">${personal.map(line=>'<p>'+esc(line)+'</p>').join('')||'<p>공을 키우고 대결하면 기록이 남아요.</p>'}</div>${initialRecordMarkup(m)}<p>최고 실력 ${m.bestRating??m.rating??1000}점</p></details>`:''}`);
     const panel=this.s.root.querySelector('dialog[open] [data-mobile-standings]');if(panel)patch(panel,html+'<div class="rank-records">'+personal.map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>'+initialRecordMarkup(m));
   }
   renderQuiz(active){
@@ -272,7 +273,8 @@ export class RankingView{
     const guidance=ready?'':selected&&pending(selected)?'선택을 마치면 대전할 수 있어요.':'출전 공을 선택하면 대전할 수 있어요.';
     const primary=btn('queue',last?'다시 빠른 대전':'빠른 대전',ready?.slotId??'',off||!ready,'sf-primary quick-start');
     const picker=btn('battlePicker',this.battleSelected()?'공 바꾸기':'출전 공 선택','',off);
-    return '<div class="rank-entry quick-entry">'+preview+primary+
+    const score=m.leagueScore==null?'':'<div class="league-self"><strong>리그점수 '+leagueTotal(m)+'</strong>'+scoreParts(m)+'</div>';
+    return '<div class="rank-entry quick-entry">'+preview+primary+score+
       (guidance?'<p class="quick-help">'+guidance+'</p>':'')+
       btn('standings','순위에서 상대 선택','',off)+
       '<div class="sf-actions">'+picker+btn('rankTab','강화','forge',off)+btn('rankTab','문제','quiz',off)+'</div>'+

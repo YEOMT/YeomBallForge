@@ -309,3 +309,65 @@ test('full valid replay archive evicts old payloads and admits another match wit
   assert.deepEqual(f.players.map(p=>p.rating),ratings);
   assert.ok(f.state(room.teacher).room.ranking.broadcastQueue.length<=12);
 });
+
+test('v310 · official projections, Elo-only expectation, five per pair and thirty total credits',async()=>{
+  const {eloDelta}=await import('../apps/server/ranking.js');
+  assert.equal(eloDelta(1000,1000,1),20);
+  assert.ok(eloDelta(1000,1100,1)>20);
+  assert.ok(eloDelta(1000,1200,1)>eloDelta(1000,1100,1));
+  const f=lesson(30,{minutes:60}),[a,b,other]=f.players,r=f.room.ranking;
+  other.rating=1022;
+  for(let n=0;n<37;n++){
+    const q=f.players[1+Math.floor(n/6)];
+    if(n)f.at(f.time()+21000); // respect three invitations per minute
+    const old=a.rating,prior=q.rating;
+    const match=finishFirstHit(f,a,q);
+    const [one,two]=[a,q].map(p=>match.summary.players.find(v=>v.id===p.id));
+    assert.equal(match.summary.winnerId,a.id);
+    assert.equal(one.delta,eloDelta(old,prior,1));
+    assert.equal(two.delta,-one.delta);
+    assert.equal(one.activityDelta,n<36&&n%6<5?3:0);
+    assert.equal(two.activityDelta,n%6<5?3:0);
+    assert.equal(one.leagueDelta,one.delta+one.activityDelta);
+    const state=f.state(a),board=state.room.ranking.standings;
+    assert.equal(state.me.officialLeagueMatches,n+1);
+    assert.equal(state.me.leagueScore,one.leagueAfter);
+    assert.equal(one.rankAfter,state.me.rank);
+    assert.equal(one.rankAfter,board.find(v=>v.id===a.id).rank);
+    assert.equal(two.rankAfter,board.find(v=>v.id===q.id).rank);
+    if(!n){
+      assert.deepEqual([one.leagueDelta,two.leagueDelta],[23,-17]);
+      assert.equal(board[0].id,a.id);
+      assert.ok(a.rating<other.rating);
+      assert.equal(f.state(f.room.teacher).room.ranking.top10[0].leagueScore,1023);
+    }
+    r.settle(match);r.replay(a,match.id);
+    assert.equal(a.activityPoints,one.activityAfter);
+    assert.equal(a.rating,one.ratingAfter);
+    assert.equal(f.state(a).me.officialLeagueMatches,n+1);
+  }
+  assert.equal(a.activityPoints,90);
+  assert.equal(b.activityPoints,15);
+  assert.equal(a.leagueOpponents.get(b.id),6);
+  assert.equal(b.losses,6);
+});
+
+test('v310 · unreadable and cancelled records do not earn Elo or attendance, rematch clears pair ledger',()=>{
+  const f=lesson(2),[a,b]=f.players,r=f.room.ranking;
+  f.act(a,'queue');f.act(b,'queue');
+  const m=r.active.get(a.currentMatch);
+  assert.equal(f.state(a).me.officialLeagueMatches,0);
+  m.recordLimited=true;r.settle(m,true);
+  assert.equal(m.summary.status,'void');
+  assert.ok(m.summary.players.every(p=>p.leagueDelta===0&&p.activityDelta===0));
+  assert.equal(a.leagueOpponents.size,0);
+  assert.equal(b.activityPoints,0);
+  finishFirstHit(f,a,b);
+  f.command(f.room.teacher,'endSession',{confirm:true});
+  f.at(f.time()+5000);
+  assert.equal(f.room.phase,'RESULTS');
+  f.command(f.room.teacher,'rematch');
+  if(f.room.phase==='LOBBY')f.command(f.room.teacher,'start');
+  assert.equal(a.activityPoints,0);
+  assert.equal(a.leagueOpponents.size,0);
+});

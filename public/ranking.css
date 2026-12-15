@@ -62,3 +62,10 @@
 @media(max-width:760px){.rank-filters[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.rank-filters summary{grid-column:1/-1}.sf-preview-grid{grid-template-columns:1fr}}
 @media(max-width:1200px){.rank-layout{grid-template-columns:210px minmax(0,1fr)}.rank-standings{grid-column:1/-1;grid-template-columns:2fr 1fr}.rank-board{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
 @media(max-width:760px){.sf-wrap:has(.ranking-app){width:calc(100% - 24px)}.rank-layout{grid-template-columns:minmax(0,1fr)}.rank-main{grid-row:1}.rank-inventory{grid-row:2}.rank-standings{grid-row:3;grid-template-columns:1fr}.rank-overview{align-items:start;flex-direction:column;gap:12px}.rank-wallet{text-align:left}.rank-overview h2{font-size:24px}.rank-tabs button{font-size:12px;padding:8px;flex:none}.rank-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.rank-slot{padding:8px}.rank-slot>button{flex-direction:column;text-align:center}.rank-slot strong{font-size:12px}.rank-slot .sf-actions{display:grid}.rank-slot .sf-actions button{min-height:40px}.rank-layout .sf-forge-core{grid-template-columns:110px 1fr;gap:4px 10px}.rank-layout .sf-forge-core canvas{width:110px;height:130px}.rank-layout .sf-forge-core .sf-actions,.rank-layout .sf-forge-core .sf-note{grid-column:1/-1}.sf-trait-grid{grid-template-columns:1fr}.sf-trait{min-height:0}.rank-layout .ball-choice-grid{grid-template-columns:1fr}.sf-replay{padding:14px}.sf-replay h2{font-size:18px}.replay-controls{gap:8px}.replay-controls input[type=range]{flex-basis:100%}}
+
+.rank-board .league-parts,.league-parts,.league-change small{display:block;white-space:normal;overflow-wrap:anywhere;color:#b7cbe1;font-size:.78rem;line-height:1.35;font-weight:550}
+.rank-board .league-parts{margin-top:3px}
+.rank-challenge-cell>b,.ct-leaders .rank-board li>b,.league-change strong{font-size:1.14rem;font-variant-numeric:tabular-nums}
+.league-self{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px}
+.league-self strong{font-size:1.15rem;color:var(--sf-lime)}
+.league-change{margin-block:5px}

@@ -22,7 +22,7 @@ function setup(count=4){
   return {room,host,pupils,at,cmd,queue,challenge,finishMatch,state};
 }
 
-test('R01 · DRAINING counts a real loss, not a void match, cancellation or an idle 1112',()=>{
+test('R01 · DRAINING counts a real loss, not a void match, cancellation or an idle 1070',()=>{
   const {room,host,pupils:[a,b,idle,cancelled],at,cmd,queue,challenge,finishMatch,state}=setup();
   cmd(host,'start');at(60000);
   Object.assign(idle.inventory.slots[0],signaturePreset('blade',14));
@@ -30,14 +30,14 @@ test('R01 · DRAINING counts a real loss, not a void match, cancellation or an i
   at(60000);
   assert.equal(room.phase,'ACTIVE');
   assert.equal(state(idle).me.rank,1);
-  assert.equal(state(idle).me.rating,1112);
+  assert.equal(state(idle).me.rating,1070);
   queue(cancelled);cmd(cancelled,'cancelQueue');
   const voided=challenge(cancelled,idle);
   room.ranking.settle(voided,true,'무효');
   assert.equal(voided.summary.winnerId,null);
   assert.equal(voided.summary.highlights.length,0);
   assert.equal(state(cancelled).me.achievements.matches,0);
-  assert.equal(state(idle).me.rating,1112);
+  assert.equal(state(idle).me.rating,1070);
   const match=challenge(a,b);
   cmd(host,'endSession',{confirm:true});
   assert.equal(room.phase,'DRAINING');
@@ -58,12 +58,12 @@ test('R01 · DRAINING counts a real loss, not a void match, cancellation or an i
   assert.equal(room.phase,'RESULTS');
   const frozen=state(host).room.results.ranking;
   assert.equal(Object.isFrozen(frozen),true);
-  assert.deepEqual(frozen.map(({rank,rating})=>[rank,rating]),[[1,1088],[2,1056]]);
+  assert.deepEqual(frozen.map(({rank,rating})=>[rank,rating]),[[1,1065],[2,1025]]);
   assert.equal(state(winner).me.rank,1);assert.equal(state(loser).me.rank,2);
   assert.equal(state(idle).me.rank,null);assert.equal(state(cancelled).me.rank,null);
   assert.equal(state(loser).me.losses,1);assert.equal(state(winner).me.wins,1);
   assert.equal(state(winner).me.recentMatches[0].summary.rankAfter,2);
-  assert.equal(state(idle).me.rating,1112);
+  assert.equal(state(idle).me.rating,1070);
   assert.deepEqual(state(host).room.ranking.top10.map(row=>row.id),[winner.id,loser.id]);
   for(const p of [host,a,b,idle,cancelled]){
     p.epoch++;assert.deepEqual(state(p).room.results.ranking,frozen);

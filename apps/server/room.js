@@ -213,7 +213,7 @@ export class Room {
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, pinnedMatchId:null,watchHoldUntil:0,matchReadyAt:0,lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','quizStreak','streakBonusTotal','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+      for(const key of ['inventory','rating','ratingDelta','bestRating','leagueOpponents','activityPoints','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','quizStreak','streakBonusTotal','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);
@@ -498,7 +498,7 @@ export class Room {
         announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
-          rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,
+          rating:s.rating??1000,...(s.activityPoints!=null?{activityPoints:s.activityPoints,leagueScore:s.rating+s.activityPoints}:{}),queued:Boolean(s.queue),currentMatch:s.currentMatch,
           ...(isTeacher?{correct:s.correct,answered:s.answered,
             initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
             initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,

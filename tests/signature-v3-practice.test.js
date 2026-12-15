@@ -127,7 +127,7 @@ test('Practice carries the highest prestige to the 60s standing and cannot pay t
   assert.equal(inv.tickets,3);
   tickPracticeLesson(l,60001);
   assert.equal(l.initialLevel,23);
-  assert.equal(l.initialRating,1176);
+  assert.equal(l.initialRating,1110);
   assert.equal(l.initialSnapshot.prestige,3);
   assert.equal(l.initialSnapshot.classId,'mace');
 });

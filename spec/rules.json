@@ -196,6 +196,7 @@
     "newClientFinalTournament": true,
     "matchCountdownMs": 3000
   },
+  "league": {"k":40,"perLevel":5,"perMatch":3,"perOpponent":5,"maxCredits":30},
   "arena": {
     "width": 244,
     "height": 244,

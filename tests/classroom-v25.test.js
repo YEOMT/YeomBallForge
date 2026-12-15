@@ -115,7 +115,7 @@ test('retired settings/start, malformed upload and out-of-range inventory slots 
 });
 
 test('normal Elo always has a minimum one-point zero-sum transfer at extreme rating differences',()=>{
-  assert.equal(eloDelta(10000,-10000,1),1);assert.equal(eloDelta(-10000,10000,0),-1);assert.equal(eloDelta(1000,1000,1),16);
+  assert.equal(eloDelta(10000,-10000,1),1);assert.equal(eloDelta(-10000,10000,0),-1);assert.equal(eloDelta(1000,1000,1),20);
 });
 
 test('31 real sockets share authoritative prep, hide private state, run 15 duels and restore the same locked inventory',async t=>{

@@ -196,7 +196,7 @@ test('Ranking seeding, challenge, frozen entrants, replay and tournament select 
     Object.assign(createBall(p.inventory,1),prestige('sig_balloon',2));
     advance();
     assert.equal(p.initialLevel,22);
-    assert.equal(p.initialRating,1168);
+    assert.equal(p.initialRating,1105);
     if (mode==='tournament') {
       assert.equal(p.build.prestige,2);
       assert.equal(p.tournamentSelection.slotId,1);
