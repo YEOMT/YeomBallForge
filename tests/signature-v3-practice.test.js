@@ -109,23 +109,25 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   assert.equal(inv.slots[0].investedTickets,0);
 });
 
-test('Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.22',()=>{
+test('Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.23',()=>{
   const l=lesson(),inv=l.inventory;
   Object.assign(inv.slots[0],signaturePreset('mace',19));
   Object.assign(createBall(inv,1),signaturePreset('sig_brawler',19,'abc','a',1));
-  const draws=[.029999,.03,.019999,.03];
-  for (const [time,target] of [[10,21],[430,22]]) {
+  const draws=[.079999,.5,.059999,.5,.039999,.5];
+  for (const [time,target] of [[10,21],[430,22],[900,23]]) {
     const r=grow(l,time,()=>draws.shift());
     assert.equal(r.displayLevel,target);
     assert.equal(r.ticketCost,3);
-    assert.equal(inv.slots[0].pendingChoice,null);
+    assert.equal(inv.slots[0].pendingChoice,target===23?'bulk':null);
   }
+  practiceForge(l,0,'chooseBulk',{pick:'b'},1310);
+  assert.equal(inv.slots[0].finalBulkPick,'b');
   assert.equal(draws.length,0);
-  assert.throws(()=>grow(l,900,()=>0));
-  assert.equal(inv.tickets,6);
+  assert.throws(()=>grow(l,1500,()=>0));
+  assert.equal(inv.tickets,3);
   tickPracticeLesson(l,60001);
-  assert.equal(l.initialLevel,22);
-  assert.equal(l.initialRating,1168);
-  assert.equal(l.initialSnapshot.prestige,2);
+  assert.equal(l.initialLevel,23);
+  assert.equal(l.initialRating,1176);
+  assert.equal(l.initialSnapshot.prestige,3);
   assert.equal(l.initialSnapshot.classId,'mace');
 });

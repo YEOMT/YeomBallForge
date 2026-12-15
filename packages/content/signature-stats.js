@@ -1,11 +1,19 @@
 import {CLASSES,COMBAT,SIGNATURE_PROFILES} from './classes.js';
 
+// Common stat slot. The class body coefficient also prices many skills, so
+// the contact multiplier must never be baked into the reusable profile.
+export const FINAL_BULK=Object.freeze({
+  a:Object.freeze({name:'철벽',hp:1.06,body:1,mass:1.04,description:'최대 HP +6% · 질량 +4%'}),
+  b:Object.freeze({name:'강타',hp:1,body:1.06,mass:1.04,description:'기본 충돌 피해 +6% · 질량 +4%'}),
+  c:Object.freeze({name:'균형',hp:1.03,body:1.03,mass:1.03,description:'최대 HP · 기본 충돌 피해 · 질량 +3%'})
+});
+
 // All externally supplied levels in this module are zero-based.
 const levelOf=value=>Math.max(0,Math.min(19,Math.trunc(value)||0));
 
 export function signatureBaseStats(internalLevel,prestige=0){
   const level=levelOf(internalLevel);
-  const extra=level===19&&[1,2].includes(prestige)?prestige:0;
+  const extra=level===19&&[1,2,3].includes(prestige)?prestige:0;
   return {
     maxHp:Math.round(200+7*level+.4*level*level)*(1+.025*extra),
     baseAttack:Math.round((10+.65*level+.024*level*level)*10)/10*(1+.015*extra)
@@ -51,11 +59,13 @@ export function signatureProfile(classId,internalLevel,build={}){
 // may round the preview, before elemental, contact and burning modifiers.
 export function signatureStats(classId,internalLevel,modifiers={},prestige=0,build={},profile=signatureProfile(classId,internalLevel,build)){
   const base=signatureBaseStats(internalLevel,prestige);
+  const bulk=internalLevel===19&&prestige===3&&Object.hasOwn(FINAL_BULK,build.finalBulkPick)?FINAL_BULK[build.finalBulkPick]:null;
   const baseAttack=base.baseAttack*(modifiers.attack??1);
   return {
-    maxHp:base.maxHp*profile.hpScale*(modifiers.hp??1),
+    maxHp:base.maxHp*profile.hpScale*(modifiers.hp??1)*(bulk?.hp??1),
     baseAttack,
-    bodyDamage:baseAttack*profile.bodyPower
+    bodyDamage:baseAttack*profile.bodyPower*(bulk?.body??1),
+    ...(bulk?{mass:profile.mass*bulk.mass,contactScale:bulk.body}:{})
   };
 }
 

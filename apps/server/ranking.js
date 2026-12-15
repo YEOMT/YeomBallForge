@@ -58,7 +58,7 @@ export class RankingSession {
     this.signature=signatureBuild(room);
     this.versions=this.signature?{...room.versions,rulesetVersion:room.versions.combatVersion}:{};
     this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
-      reached:Array(this.signature?22:20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
+      reached:Array(this.signature?23:20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
     this.featured=new FeaturedMatches();
     this.bankOrder=shuffle(room.bank.items);
     for(const p of room.active())this.join(p);
@@ -315,7 +315,7 @@ export class RankingSession {
     const forge=this.room.phase==='FORGE'&&!this.room.choiceOnly&&this.clockMs<this.phaseEndAt;
     const grace=this.room.choiceOnly&&this.clockMs<this.phaseEndAt;
     if(grace){
-      ensure(['ackForge','chooseClass','hidden','chooseAugment','chooseAwakening'].includes(msg.type)&&
+      ensure(['ackForge','chooseClass','hidden','chooseAugment','chooseAwakening','chooseBulk'].includes(msg.type)&&
         validSlot(msg.slotId)&&msg.resultId&&p.closingIds?.[msg.slotId]===msg.resultId&&
         needsChoice(p.inventory.slots[msg.slotId]),'마감 전에 남은 선택만 마칠 수 있습니다.');
     }
@@ -385,7 +385,7 @@ export class RankingSession {
       if(result.success){this.learning.reached[(result.displayLevel??result.level+1)-1]++;if(p.growthRecovering[slotId]&&result.level>=10){this.learning.recoveries++;p.growthRecovering[slotId]=false;}}
     }
     const lastForge=p.inventory.slots[slotId].lastForge;
-    if(['chooseBall','hidden','chooseTrait','chooseClass','chooseAugment','chooseAwakening'].includes(msg.type)&&lastForge&&!lastForge.selectionRecorded&&buildReady(p.inventory.slots[slotId])){
+    if(['chooseBall','hidden','chooseTrait','chooseClass','chooseAugment','chooseAwakening','chooseBulk'].includes(msg.type)&&lastForge&&!lastForge.selectionRecorded&&buildReady(p.inventory.slots[slotId])){
       const elapsed=this.clockMs-lastForge.createdAt;lastForge.selectionRecorded=true;
       const timing=this.learning.selectionMs;timing.count++;timing.total+=elapsed;timing.max=Math.max(timing.max,elapsed);
       timing[elapsed<1000?'under1000':elapsed<3000?'under3000':elapsed<10000?'under10000':'over10000']++;

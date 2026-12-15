@@ -66,7 +66,7 @@ export const SKILL_MULTIPLIERS=Object.freeze({bolt:1.08,summoner:.78,beam:.85,cr
 function reflectedPower(h){
   return !!(h.reflected || h.projectile?.reflected&&!h.projectile.independentShard);
 }
-// Internal level 19 also represents both prestige levels. Keep these gates
+// Internal level 19 also represents all prestige levels. Keep these gates
 // on the original, paid skill. Copies, reflections and body hits bypass them.
 function skillWindow(h) {
   const b=h.source, lv=b.level+1, k=h.kind;
@@ -287,10 +287,12 @@ export function createArena(builds, options = {}) {
     const y = (Math.floor(cell / columns) + .35 + random() * .3) * height / rows;
     const theta = random() * TAU;
     const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers,build.prestige,build,profile) : null;
+    if(stats?.contactScale)cl.mass=stats.mass;
     const maxHp = stats?.maxHp ?? (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
     const atk = stats?.baseAttack ?? (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1);
     const ball = {
-      id: build.id, name: build.name, classId: cl.id, level, ...(stats&&build.prestige?{prestige:build.prestige}:{}), element: build.element ?? cl.element, cl, traitId: build.traitId??null,
+      id: build.id, name: build.name, classId: cl.id, level, ...(stats&&build.prestige?{prestige:build.prestige}:{}),
+      ...(stats?.contactScale?{contactScale:stats.contactScale,finalBulkPick:build.finalBulkPick}:{}), element: build.element ?? cl.element, cl, traitId: build.traitId??null,
       ballId: build.ballId ?? null, path: build.path ?? null, ballName: variant?.name ?? cl.name,
       portraitKey: variant?.portraitKey ?? cl.id, glyph: variant?.glyph ?? cl.icon,
       x, y, px: x, py: y, r: options.combatTuning?.radius??rules.radius, vx: Math.cos(theta) * cl.speed, vy: Math.sin(theta) * cl.speed,
@@ -745,7 +747,7 @@ function contact(a, b, other) {
     b.charge = 0;
   } else if (['bolt', 'ninja'].includes(b.classId) && b.dashUntil >= a.tick) {
     hit(a, b, other, b.classId === 'ninja' ? 'shadowdash' : 'dash', cl.power, from);
-  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.rageUntil >= a.tick ? 1.19 : 1), from);
+  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.contactScale??1) * (b.rageUntil >= a.tick ? 1.19 : 1), from);
 }
 
 // Presentation has a six-tick stream per consumer. Keep one small ring so a
@@ -1212,7 +1214,7 @@ function finish(a, reason) {
     const sorted = a.balls.filter(b => b.alive).sort(compare);
     sorted.forEach((b, i) => { b.rank = i && !compare(sorted[i - 1], b) ? sorted[i - 1].rank : i + 1; });
   }
-  a.results = a.balls.map(b => ({ id: b.id, name: b.name, rank: b.rank, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), tier: 20 - b.level, classId: b.classId,
+  a.results = a.balls.map(b => ({ id: b.id, name: b.name, rank: b.rank, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, classId: b.classId,
     ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey,traitId:b.traitId,
     killedById: b.killedById, killedByName: b.killedByName, cause: b.cause,
     element: b.element, damage: round(b.damage), kills: b.kills, blocked: round(b.blocked),
@@ -1294,7 +1296,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
       if (b.tether?.target.alive) objects.push({ id: b.id + '/chain', kind: 'tether', ownerId: b.id,
         x: round(b.tether.target.x), y: round(b.tether.target.y), r: 2 });
     }
-    return { id: b.id, name: b.name, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), tier: 20 - b.level, element: b.element, classId: b.classId,
+    return { id: b.id, name: b.name, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, element: b.element, classId: b.classId,
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
       ...(activeArmor(a,b)?{superArmor:{...b.armor}}:{}),

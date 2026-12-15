@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Room} from '../tools/connected-room.js';
-import {createArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {createArena,arenaSnapshot,stepArena} from '../packages/sim/arena.js';
 import {SIGNATURE_RULESET,SIGNATURE_CLASSES,activeSignature} from '../packages/content/signature-v3.js';
 import {signatureRef,signaturePreset,signatureReady} from '../packages/content/signature-build.js';
 import {signatureQuote,signatureResetQuote} from '../packages/content/signature-economy.js';
@@ -217,4 +217,94 @@ test('Ranking seeding, challenge, frozen entrants, replay and tournament select 
       assert.equal(effectiveDisplayLevel(mine),22);
     }
   }
+});
+
+test('Lv.23 · 26 × 3 × both sides, physical bulk once and identical ability inputs',()=>{
+  for(const id of Object.keys(SIGNATURE_CLASSES)){
+    const forge=(n,pick)=>({...signaturePreset(id,19,'abc','b',n,pick),id:'one'});
+    const opponent={...signaturePreset('sig_pure_basic',19),id:'two'};
+    const base=createArena([forge(2),opponent],{seed:23}).balls[0];
+    for(const [pick,hp,body,mass] of [['a',1.06,1,1.04],['b',1,1.06,1.04],['c',1.03,1.03,1.03]]){
+      const ready=forge(3,pick);
+      assert.ok(signatureReady(ready));
+      for(const bad of [{finalBulkPick:'x'},{finalBulkPick:null},{prestige:1},{awakeningPick:null},{augmentPicks:{}}]){
+        assert.throws(()=>createArena([{...ready,...bad},opponent]));
+      }
+      for(const side of [0,1]){
+        const builds=[ready,opponent];if(side)builds.reverse();
+        const a=createArena(builds,{seed:23}),b=a.balls[side];
+        near(b.hp,base.maxHp*1.075/1.05*hp);
+        near(b.atk,base.atk*1.045/1.03);
+        near(b.cl.mass,base.cl.mass*mass);
+        near(b.contactScale,body);
+        near(b.cl.bodyPower,base.cl.bodyPower);
+        near(b.sig.damageScale,base.sig.damageScale*1.045/1.03);
+        assert.equal(b.sig.guard,0);
+        assert.equal(b.r,base.r);
+        assert.deepEqual(b.sig.public.picks,base.sig.public.picks);
+        for(let t=0;t<90&&!a.done;t++)stepArena(a);
+        const v=arenaSnapshot(a).balls[side];
+        assert.equal(v.signature.finalBulkPick,pick);
+        for(const val of [v.x,v.y,v.hp,v.maxHp,v.vx,v.vy])assert.ok(Number.isFinite(val));
+        assert.ok(v.hp>=0&&v.hp<=v.maxHp+.05);
+      }
+    }
+  }
+});
+
+test('Lv.23 · two slots, failed/paid retry, private offer, expired receipts, pending choice and immutable replay',()=>{
+  for(const pick of ['a','b','c']){
+    const {p,q,room,slot,tick,send,advance,state,enhance}=lesson();
+    Object.assign(slot(),prestige('sig_brawler',2));
+    Object.assign(createBall(p.inventory,1),prestige('sig_rail',2));
+    const other=structuredClone(slot(1));
+    p.inventory.tickets=32;
+    const failed=enhance([.04],true);
+    assert.equal(failed.displayLevel,22);
+    const paid=enhance([.039999,0,0],true);
+    assert.equal(paid.displayLevel,23);
+    assert.equal(room.ranking.learning.reached[22],1);
+    assert.equal(slot().pendingChoice,'hidden-offer');
+    send('hidden',{offerId:slot().hiddenOffer.offerId,accept:false});
+    assert.equal(state(p).me.inventory.slots[0].pendingChoice,'bulk');
+    assert.equal(signatureReady(slot()),false);
+    const ref=signatureRef(slot()),cmd={...ref,pick,resultId:paid.resultId};
+    assert.throws(()=>send('chooseBulk',cmd,0,q));
+    for(const stale of [{pick:'constructor'},{resultId:failed.resultId},{generation:99},{buildRevision:0},{finalBulkPick:'a'}]){
+      assert.throws(()=>send('chooseBulk',{...cmd,...stale}));
+    }
+    assert.throws(()=>send('chooseAugment',{pick}));
+    assert.throws(()=>send('enhance',{quote:signatureQuote(slot()),protect:false}));
+    advance();
+    assert.throws(()=>send('queue'));
+    const ack=send('chooseBulk',cmd,0,p,'paid-bulk');
+    assert.deepEqual(send('chooseBulk',cmd,0,p,'paid-bulk'),ack);
+    assert.throws(()=>send('chooseBulk',{pick}));
+    assert.equal(slot().finalBulkPick,pick);
+    assert.equal(p.inventory.tickets,16);
+    assert.deepEqual(slot(1),other);
+    send('selectBattleSlot');
+    send('queue');send('queue',{},0,q);
+    const id=p.currentMatch;
+    for(let i=0;i<500&&room.ranking.active.size;i++)tick(100);
+    const r=room.ranking.replay(p,id);
+    for(const list of [r.summary.players,r.snapshot.frozenBuilds,unpackFrame(r.frames.at(-1)).balls]){
+      const b=list.find(v=>v.id===p.id);
+      assert.equal(b.finalBulkPick,pick);assert.equal(effectiveDisplayLevel(b),23);
+    }
+    send('resetBall');
+    assert.equal(slot().finalBulkPick,null);
+    assert.equal(p.inventory.tickets,25);
+  }
+});
+
+test('Lv.23 · a tournament cutoff cannot invent a final bulk pick',()=>{
+  const {p,slot,advance,enhance,room,tick}=lesson('tournament');
+  Object.assign(slot(),prestige('sig_rail',2));
+  enhance([0,.8]);
+  advance();
+  if(room.choiceOnly)tick(61000);
+  assert.notEqual(p.build.prestige,3);
+  assert.equal(p.build.finalBulkPick??null,null);
+  assert.equal(p.build.prestige,2);
 });

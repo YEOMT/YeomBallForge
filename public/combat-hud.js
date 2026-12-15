@@ -1,4 +1,4 @@
-import {effectiveDisplayLevel} from './packages/content/economy.js';
+import {displayLevelText} from './packages/content/economy.js';
 import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
 import {digits,themeFor} from './clarity-themes.js';
@@ -44,7 +44,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
   list.forEach((b,i)=>{
     if(!b)return;const width=duel?(w-pad*2-gap)/2:w-pad*2-(small?80:146),x=pad+i*(width+gap),right=duel&&i===1;
     const identity=combatName(b)||CLASSES[b.classId]?.name||'기본 공';
-    const player=`${b.name} · Lv.${effectiveDisplayLevel(b)}`;
+    const player=`${b.name} · Lv.${displayLevelText(b)}`;
     c.textAlign='left';c.fillStyle='#F2F7FF';c.font=`800 ${small?12:16}px "Segoe UI","Malgun Gothic",sans-serif`;
     // Canvas maxWidth preserves the full story name even inside a narrow replay.
     const clarity=options.clarity,marker=clarity?.markers.get(b.id),receipt=clarity?.receipts.get(b.id);

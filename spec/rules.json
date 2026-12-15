@@ -189,6 +189,7 @@
     ],
     "awakening": 16,
     "transcend": 20,
+    "finalBulk": 23,
     "sessionMinutesMin": 1,
     "sessionMinutesMax": 60,
     "newClientFinalTournament": true,

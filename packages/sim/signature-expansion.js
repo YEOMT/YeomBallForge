@@ -57,10 +57,12 @@ function context(a,b,m,run){
     const lane=e?.committedUlt??(s.spentAt===a.tick?s.ultimate.direction:undefined);
     const scale=contactScale(b,D,budget,lane);
     budget*=scale;
+    // Only H0 receives the final bulk bonus. Skill budgets still use D.
+    const bodyAllocated=e?.body?D*(b.contactScale??1):0;
     const r={scale,id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
-      bodyAllocated:e?.body?D:0,bodySpent:0,skillAllocated:budget,skillSpent:0,
-      limit:budget+(e?.body?D:0),used:0,strikes:0,abilityId:s.spentAt===a.tick?s.ultimate.id:base};
-    if(e?.body)Object.assign(e.body,{signatureBody:true,signatureRoot:r,signatureLimit:D,attackId:r.id});
+      bodyAllocated,bodySpent:0,skillAllocated:budget,skillSpent:0,
+      limit:budget+bodyAllocated,used:0,strikes:0,abilityId:s.spentAt===a.tick?s.ultimate.id:base};
+    if(e?.body)Object.assign(e.body,{signatureBody:true,signatureRoot:r,signatureLimit:bodyAllocated,attackId:r.id});
     return r;
   }
   function hit(r,kind,damage,options={}){

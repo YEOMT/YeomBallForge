@@ -1,0 +1,12 @@
+✔ Local v3 lesson carries pending choices and duplicate-safe receipts across the first 60s (19.9574ms)
+✔ Practice offers the same ten candidates only after confirmation of a paid Lv.5 success (47.5505ms)
+✔ Local hidden expiry returns to the same pending augment, with no new roll or wallet credit (5.1153ms)
+✔ Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.23 (4.677ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 472.6098

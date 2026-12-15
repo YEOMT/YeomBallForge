@@ -1,3 +1,4 @@
+import {FINAL_BULK} from './packages/content/signature-stats.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {signatureRef} from './packages/content/signature-build.js';
@@ -16,9 +17,9 @@ export const pending=b=>!!(b?.pendingChoice||b?.lastForge&&!b.lastForge.acknowle
 const key=b=>[b.instanceId,b.generation,b.revision,b.resetChoiceId??b.lastForge?.resultId,b.pendingChoice].join('/');
 const type=b=>b.pendingChoice==='augment'&&b.level===19?'finisher':b.pendingChoice;
 const directions=['a','b','c'];
-const label={class:'나의 공 선택',augment:'증강 선택',awakening:'영역 각성',finisher:'초월 선택'};
+const label={bulk:'최종 체급 선택',class:'나의 공 선택',augment:'증강 선택',awakening:'영역 각성',finisher:'초월 선택'};
 const milestone={3:'첫 증강',6:'보조 기술',9:'새 기술',12:'대응 기술',15:'연계 완성',16:'영역 각성',18:'영역 강화',20:'초월'};
-const ok={class:'이 공으로 확정',augment:'이 증강으로 확정',awakening:'이 영역으로 각성',finisher:'이 기술로 초월'};
+const ok={bulk:'이 체급으로 확정',class:'이 공으로 확정',augment:'이 증강으로 확정',awakening:'이 영역으로 각성',finisher:'이 기술로 초월'};
 const tile=(action,value,current,content,color,off)=>`<button type="button" class="sig-card" style="--accent:${esc(color)}" data-action="${action}" data-value="${esc(value)}" aria-pressed="${value===current}" ${off?'disabled':''}>${content}</button>`;
 
 export function signatureDraft(b,action,value){
@@ -32,6 +33,7 @@ export function signatureCommand(b,draft){
   if(draft.kind==='class'&&!normal.some(row=>row.id===draft.value))return null;
   const fields={...signatureRef(b),resultId:b.resetChoiceId??b.lastForge?.resultId};
   if(draft.kind!==type(b))return null;
+  if(b.pendingChoice==='bulk'&&directions.includes(draft.value))return ['chooseBulk',{...fields,pick:draft.value}];
   if(b.pendingChoice==='class')return ['chooseClass',{...fields,classId:draft.value}];
   if(b.pendingChoice==='awakening'||b.pendingChoice==='augment')return [b.pendingChoice==='awakening'?'chooseAwakening':'chooseAugment',{...fields,pick:draft.value}];
   return null;
@@ -42,7 +44,7 @@ function buildList(b){
   if(!c)return '';
   const rows=[];
   const add=(lv,title,first)=>{
-    rows.push(`<li class="${lv>b.level+1?'sig-dormant':''}"><strong>Lv.${lv} ${esc(title)}${lv>b.level+1?' · 보유 · 현재 비활성':''}</strong><span>${esc(first)}</span></li>`);
+    rows.push(`<li class="${lv>effectiveDisplayLevel(b)?'sig-dormant':''}"><strong>Lv.${lv} ${esc(title)}${lv>effectiveDisplayLevel(b)?' · 보유 · 현재 비활성':''}</strong><span>${esc(first)}</span></li>`);
   };
   for(const lv of [...AUGMENT_LEVELS,16].sort((a,b)=>a-b)){
     const pick=lv===16?b.awakeningPick:b.augmentPicks?.[lv];
@@ -53,6 +55,8 @@ function buildList(b){
     };
     add(lv,pick.toUpperCase(),description(c));
   }
+  const bulk=FINAL_BULK[b.finalBulkPick??b.signature?.finalBulkPick];
+  if(bulk&&effectiveDisplayLevel(b)===23)add(23,'MAX · '+bulk.name,bulk.description);
   return rows.length?`<ul class="sig-path">${rows.join('')}</ul>`:'';
 }
 export function buildDetails(b){
@@ -86,16 +90,16 @@ function choicePanel(b,draft,off,mode){
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong>`,row.c,off)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
-      const {name,description,trigger}=choiceInfo(c,b.level+1,pick);
+      const {name,description,trigger=''}=mode==='bulk'?FINAL_BULK[pick]:choiceInfo(c,b.level+1,pick);
       return tile('sigPreview',pick,selected,
         `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span><em>${esc(trigger)}</em> ${esc(description)}</span>`,
         ['#ffb260','#6fdcff','#bfadff'][i],off);
     });
   const lv=effectiveDisplayLevel(b);
-  const passive=!grid&&c?.id==='sig_pure_basic';
+  const passive=!grid&&mode!=='bulk'&&c?.id==='sig_pure_basic';
   const title=passive?passiveStage(lv):label[mode];
-  const heading=grid?title:'Lv.'+lv+' '+(passive?title:milestone[lv]);
-  const links=!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
+  const heading=mode==='bulk'?'Lv.23 MAX · '+title:grid?title:'Lv.'+lv+' '+(passive?title:milestone[lv]);
+  const links=mode!=='bulk'&&!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
@@ -122,7 +126,7 @@ export function resetSummary(b){
   return [
     signatureName(b.classId,b.level)+' · Lv.'+effectiveDisplayLevel(b)+' · '+(b.hidden?'히든':'일반')+' 공',
     '이 공에 사용한 강화권 '+signatureInvestedTickets(b)+'장 중 '+signatureResetRefund(b)+'장 환급 (60%, 소수점 버림)',
-    '현재 직업과 히든, 증강·각성·초월, Lv.21~22 보너스를 포기해요.',
+    '현재 직업과 히든, 증강·각성·초월, 추가 레벨과 체급 보너스를 포기해요.',
     'Lv.2에서 일반 공을 새로 고르고 출전 공을 다시 지정하세요.'
   ];
 }
@@ -142,7 +146,7 @@ export function signatureForge(s){
     const note=success?(c?.id==='sig_pure_basic'&&[16,20].includes(lv)?passiveStage(lv)+' 해금':lv===20?'초월 달성':lv===16?'영역 각성 해금':lv===2&&!c?'직업을 골라요':evolved?'':name)
       :receipt.safeguard?'안전장치 사용 → Lv.9':receipt.previous>receipt.level?'직업과 선택은 남아 있어요':'';
     return wrap(`<section data-result-id="${esc(receipt.resultId)}" class="sig-pane sig-receipt ${success?'sig-up':''}" role="status">
-      <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}</strong>
+      <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}${lv===23?' MAX':''}</strong>
       ${evolved?`<div class="sig-evolved"><span>${esc(from)}</span> → <strong>${esc(to)}</strong></div>`:''}
       <p>${note?note+' · ':''}강화권 ${receipt.ticketCost??receipt.totalCost??receipt.quote?.totalCost}장 사용</p>
       ${btn('ackForge','계속하기',off||!s.receiptReady,receipt.resultId,'sf-primary')}</section>`);
@@ -171,13 +175,13 @@ export function signatureForge(s){
       <div class="sig-attempt">${btn('cancelRisk','취소')}
         <button type="button" class="sf-button" data-action="riskPay" data-quote="${esc(JSON.stringify(normal))}">일반 계속 · ${normal.totalCost}장</button>
       </div></div>`:`<div class="sig-attempt">${choice(normal,false)}${safe.available?choice(safe,true):''}</div>`;
-  const options=lv===22?'<button type="button" class="sf-button" disabled>Lv.22 최고 레벨 · 강화 완료</button>':
+  const options=lv===23?'<button type="button" class="sf-button" disabled>Lv.23 MAX · '+(FINAL_BULK[b.finalBulkPick]?.name??'체급 선택 대기')+'</button>':
     `<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
-    ${lv>=20?'<small>Lv.20 대비 체력 +'+(lv===20?'2.5':'5')+'% · 공격력 +'+(lv===20?'1.5':'3')+'%</small>':''}
+    ${lv>=20?'<small>Lv.20 대비 체력 +'+((lv-19)*2.5)+'% · 공격력 +'+((lv-19)*1.5)+'%'+(lv===22?' · 최종 체급 선택':'')+'</small>':''}
     ${short}${payment}`;
   return wrap(`<section class="sig-pane sig-bench"><div class="sig-current">
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
-    <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
+    <div><small>슬롯 ${b.slotId+1} · Lv.${lv}${lv===23?' MAX':''}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
     <small class="sig-wallet">강화권 ${b.tickets}장</small>
     ${c?.id==='sig_pure_basic'?'<small>패시브 · 고유 공격 없음</small>':''}
     ${b.awakeningPick&&lv>=16?`<small>${c?.id==='sig_pure_basic'?passiveStage(16):'영역'} · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>

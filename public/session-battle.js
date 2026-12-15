@@ -1,6 +1,6 @@
 import {CupBoard} from './cup-bracket.js';
 import {countdownMarkup} from './classroom-playback.js';
-import {effectiveDisplayLevel} from './packages/content/economy.js';
+import {displayLevelText} from './packages/content/economy.js';
 import { ArenaView } from "./arena.js";
 import {featuredMarkup} from './broadcast-ui.js';
 import { button, esc, who, roundName } from "./session-screens.js";
@@ -212,7 +212,7 @@ export class Broadcast {
     const alive = p.alive !== false;
     const progress = Math.max(0,Math.min(100,hp / maxHp * 100));
     insertIfChanged(card,'' + portrait(ball,'ball-portrait-hero') +
-      '<span class="sf-rumble-state ' + (alive ? 'is-alive' : 'is-out') + '">' + (alive ? '● 생존 중' : '경기 종료') + '</span><h3>Lv.' + effectiveDisplayLevel(p) + ' ' + esc(ball.name) + '</h3><p>' + esc(who(s.room,p.id,p.name)) + (p.path ? ' · ' + esc(pathLabel(p.path)) + ' 경로' : '') + '</p>' +
+      '<span class="sf-rumble-state ' + (alive ? 'is-alive' : 'is-out') + '">' + (alive ? '● 생존 중' : '경기 종료') + '</span><h3>Lv.' + displayLevelText(p) + ' ' + esc(ball.name) + '</h3><p>' + esc(who(s.room,p.id,p.name)) + (p.path ? ' · ' + esc(pathLabel(p.path)) + ' 경로' : '') + '</p>' +
       '<div class="sf-health-block"><div><b>HP ' + hp + ' / ' + maxHp + '</b><span>' + Math.round(progress) + '%</span></div><progress aria-label="내 공의 남은 체력" max="' + maxHp + '" value="' + hp + '"></progress></div>' +
       (p.rank ? '<div class="sf-rumble-rank"><span>최종 등수</span><strong>' + p.rank + '<small>위</small></strong></div>' : '<p class="sf-note">생존 중에는 등수를 집계하고 있습니다.</p>') +
       '<p class="sf-personal-verdict" role="status">' + esc(eliminationText(p,s.room)) + '</p>' + statLine(ball,p.level) + '<p class="sf-core-skill">' + esc(ball.trigger || '') + '</p>');
@@ -267,7 +267,7 @@ export class Broadcast {
       }
       const personal = balls.find(p => p.id === s.me.id);
       const selected = balls.length <= 2 ? balls : personal ? [personal] : [];
-      const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(who(s.room,p.id,p.name)) + '</b> Lv.' + effectiveDisplayLevel(p) + ' ' + esc(p.ballName||ballOf(p).name) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
+      const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(who(s.room,p.id,p.name)) + '</b> Lv.' + displayLevelText(p) + ' ' + esc(p.ballName||ballOf(p).name) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
       insertIfChanged(entry.info,(hud ? '<span>' + hud + '</span>' : '') + '<span>' + esc(entry.log.join(' · ')) + '</span>');
     }
   }

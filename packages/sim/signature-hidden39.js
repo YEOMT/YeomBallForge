@@ -23,7 +23,7 @@ function strike(c, e, kind, budget, direct, push, delay, z, u) {
   const {nx, ny, x, y, contactEpisodeId} = e;
   if (e.body) {
     direct*=root.scale;
-    Object.assign(e.body, {kind, nx, ny, x, y, push, signatureDirect:direct, signatureLimit:c.D+direct, power: e.body.power + direct / c.b.atk});
+    Object.assign(e.body, {kind, nx, ny, x, y, push, signatureDirect:direct, signatureLimit:root.bodyAllocated+direct, power: e.body.power + direct / c.b.atk});
   } else {
     c.hit(root, kind, direct, {nx, ny, x, y, push, signatureLimit:direct*root.scale});
   }

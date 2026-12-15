@@ -53,7 +53,7 @@ function setup(mode='ranking',count=2) {
   }
   const send=(m,s=p)=>room.dispatch(s,m,now);
   const command=(type,fields,s,id)=>send(packet(type,fields,s,id),s);
-  const assign=(classId,level,s=p,id=0)=>Object.assign(slot(id,s),signaturePreset(classId,Math.min(19,level),'abc','b',Math.max(0,level-19)));
+  const assign=(classId,level,s=p,id=0)=>Object.assign(slot(id,s),signaturePreset(classId,Math.min(19,level),'abc','b',Math.max(0,level-19),level===22?'a':null));
   function roll(draws=[0,.5],protect=false,id=0,s=p){
     const input=[...draws];
     room.signatureDraw=()=>{assert.ok(input.length,'unexpected RNG call');return input.shift();};
@@ -81,7 +81,7 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
     assert.equal(p.inventory.tickets,10);
     p.inventory.tickets=100;
     let paid=0;
-    for(let lv=2;lv<=22;lv++){
+    for(let lv=2;lv<=23;lv++){
       const hidden=row.hidden&&!slot().hidden&&lv===5;
       const draws=hidden?[0,0,(HIDDEN_CLASSES.indexOf(row.id)+.5)/10]:lv<5||slot().hidden?[0]:[0,.2];
       const result=roll(draws);
@@ -119,6 +119,10 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
         assert.equal(slot().pendingChoice,'awakening');
         assert.throws(()=>command('chooseAwakening',{pick:'c'}));
         command('chooseAwakening',{pick:'b'});
+      }else if(lv===23){
+        assert.equal(slot().pendingChoice,'bulk');
+        assert.equal(buildReady(slot()),false);
+        command('chooseBulk',{pick:'c'});
       }else assert.equal(slot().pendingChoice,null);
       assert.ok(buildReady(slot()));
       if(slot().hidden||!row.hidden)assert.equal(slot().classId,row.id);
@@ -129,7 +133,7 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
     }
     assert.equal(slot().ballName,row.n[4]);
     assert.equal(activeSignature(slot()).picks.at(-1).id,'v3:'+row.id+':20:a');
-    assert.equal(forgeQuote(slot()).targetDisplayLevel,23);assert.equal(p.inventory.tickets,100-paid);
+    assert.equal(forgeQuote(slot()).available,false);assert.throws(()=>roll([]));assert.equal(p.inventory.tickets,100-paid);
   }
 });
 
@@ -189,7 +193,7 @@ test('E02 · final user thresholds, both sides of every late paid roll and a rep
 });
 
 test('E01/N04 · unavailable, capped and stale quotes fail before spending or drawing',()=>{
-  for(const [lv,protect] of [[1,true],[2,true],[17,false]]){
+  for(const [lv,protect] of [[1,true],[2,true],[23,true],[23,false],[17,false]]){
     const {assign,slot,command,p,room}=setup();
     if(lv>1)assign('mace',lv-1);
     const quote=forgeQuote(slot(),protect);
