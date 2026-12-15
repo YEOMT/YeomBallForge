@@ -1,0 +1,211 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "layouts": [
+    {
+      "name": "opening-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "settings-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "lobby-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "lobby-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "lobby-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "forge-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "forge-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "teams-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "teams-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "teams-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "live-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "live-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "live-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "points-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "points-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "points-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "settled-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "final-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "final-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "final-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "replay-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    }
+  ],
+  "matches": [
+    {
+      "kind": "regular",
+      "value": 1,
+      "winner": "black",
+      "score": {
+        "black": 1,
+        "white": 0
+      }
+    },
+    {
+      "kind": "regular",
+      "value": 1,
+      "winner": "black",
+      "score": {
+        "black": 2,
+        "white": 0
+      }
+    },
+    {
+      "kind": "vice2",
+      "value": 4,
+      "winner": "white",
+      "score": {
+        "black": 2,
+        "white": 4
+      }
+    },
+    {
+      "kind": "vice1",
+      "value": 3,
+      "winner": "white",
+      "score": {
+        "black": 2,
+        "white": 7
+      }
+    },
+    {
+      "kind": "captain",
+      "value": 5,
+      "winner": "black",
+      "score": {
+        "black": 7,
+        "white": 7
+      }
+    }
+  ],
+  "replayChunks": 38,
+  "clock": "accelerated between captures",
+  "artFailureProbe": [
+    "/assets/ui/team-clash-opening.webp",
+    "/assets/ui/black-white-lobby.webp",
+    "/assets/ui/black-white-victory.webp"
+  ],
+  "mobileCheer": true,
+  "rematch": true,
+  "done": true
+}
