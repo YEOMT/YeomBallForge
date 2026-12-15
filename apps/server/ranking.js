@@ -6,9 +6,9 @@ import { ensure, PREPARATION } from '../../packages/protocol/index.js';
 import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
 import { INVENTORY_SLOTS,createInventory, fundInventory, inventoryBuild, createBall, ensureInventoryCore, resetInventoryBall, deleteBall, setStorageLock, mutateBall,selectBall,selectBattleBall } from '../../packages/content/inventory.js';
 import {signatureResetQuote} from '../../packages/content/signature-economy.js';
-import {signatureBuild,validateSignatureRef,expireSignatureOffer,signatureCombatFields} from '../../packages/content/signature-build.js';
+import {signatureHiddenEligible,signatureBuild,validateSignatureRef,expireSignatureOffer,signatureCombatFields} from '../../packages/content/signature-build.js';
 import {choiceSlots,entryPreview,forgetSlot,freezeEntry,needsChoice,rememberEntry} from './tournament-entry.js';
-import {STREAK_MILESTONES} from '../../packages/content/signature-economy.js';
+import {streakReward} from '../../packages/content/signature-economy.js';
 import { buildReady, finalizeBuild } from '../../packages/content/forge.js';
 import { createArena, stepArena, arenaSnapshot, RULESET_VERSION } from '../../packages/sim/index.js';
 import {summarizeEvents,claritySummary} from '../../packages/sim/replay.js';
@@ -58,6 +58,7 @@ export class RankingSession {
     this.signature=signatureBuild(room);
     this.versions=this.signature?{...room.versions,rulesetVersion:room.versions.combatVersion}:{};
     this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
+      ...(this.signature?{growth:{success:0,eligible:0,offers:0,accepted:0},streakBonuses:0}:{}),
       reached:Array(this.signature?23:20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
     this.featured=new FeaturedMatches();
     this.bankOrder=shuffle(room.bank.items);
@@ -73,7 +74,7 @@ export class RankingSession {
     p.wins=0;p.losses=0;p.review=new Map();
     if(this.tournament||this.finalTournament)p.completeEntries=[];
     p.queue=null;p.currentMatch=null;p.recentMatches=[];p.recentOpponents=[];p.quizLedger=new Map();p.answerHistory=[];p.rankingQuestion=null;
-    if(this.signature){p.quizStreak=0;p.claimedStreakMilestones=[];}
+    if(this.signature){p.quizStreak=0;p.streakBonusTotal=0;}
     p.quizOrder=shuffle(this.bankOrder);p.quizCursor=0;p.correct=0;p.answered=0;p.lastAnswer=null;
     p.initialCorrect=0;p.initialAnswered=0;p.initialQuestionCount=this.bankOrder.length;p.initialRank=null;p.initialRating=null;p.initialLevel=null;p.initialBuilds=null;
     if(!this.initialOrder.includes(p.id)){this.initialOrder.push(p.id);if(!this.seeded)this.initialOrder.sort((a,b)=>this.seedOrder(a).localeCompare(this.seedOrder(b)));}
@@ -131,10 +132,9 @@ export class RankingSession {
     let streakBonus=0;
     if(this.signature){
       p.quizStreak=correct?p.quizStreak+1:0;
-      if(STREAK_MILESTONES.includes(p.quizStreak)&&!p.claimedStreakMilestones.includes(p.quizStreak)){
-        p.claimedStreakMilestones.push(p.quizStreak);
-        streakBonus=1;
-      }
+      streakBonus=streakReward(p.quizStreak);
+      p.streakBonusTotal+=streakBonus;
+      this.learning.streakBonuses+=streakBonus;
     }
     const awarded=correct?TICKETS_PER_CORRECT+streakBonus:0;
     if(correct){p.correct++;p.inventory.tickets+=awarded;}
@@ -145,7 +145,7 @@ export class RankingSession {
     p.quizLedger.set(q.id,{at:this.clockMs,serial:p.answered});p.rankingQuestion=null;
     p.lastAnswer={questionId:q.id,attemptId:q.attemptId,correct,correctText:q.correctAnswer.text,
       explanation:q.explanation||`정답은 ${q.correctAnswer.text}입니다. 문제와 보기를 다시 비교해 보세요.`,awarded,
-      ...(this.signature?{streak:p.quizStreak,streakBonus,claimedMilestones:[...p.claimedStreakMilestones]}:{})};
+      ...(this.signature?{streak:p.quizStreak,streakBonus,streakBonusTotal:p.streakBonusTotal}:{})};
     this.nextQuestion(p);return clone(p.lastAnswer);
   }
   wrongAnswers(p){
@@ -381,6 +381,12 @@ export class RankingSession {
     if(msg.type==='enhance'){
       this.learning[msg.protect?'protectedAttempts':'normalAttempts']++;
       if(!result.success)this.learning.failures++;
+      else if(this.signature){
+        const g=this.learning.growth;
+        g.success++;
+        if(signatureHiddenEligible(before,result.quote,true))g.eligible++;
+        if(p.inventory.slots[slotId].hiddenOffer)g.offers++;
+      }
       if(result.reset){this.learning.resets++;p.growthRecovering[slotId]=true;}
       if(result.success){this.learning.reached[(result.displayLevel??result.level+1)-1]++;if(p.growthRecovering[slotId]&&result.level>=10){this.learning.recoveries++;p.growthRecovering[slotId]=false;}}
     }
@@ -394,6 +400,7 @@ export class RankingSession {
     if(this.tournament||this.finalTournament)rememberEntry(p,before,current);
     if(this.signature&&msg.type==='hidden'&&lastForge?.resolvedOffer?.decision==='accepted'&&
        lastForge.resolvedOffer.offerId===msg.offerId&&current.classId===lastForge.resolvedOffer.classId){
+      this.learning.growth.accepted++;
       // Kept on this room's participant only, across rematches and reconnects.
       if(!p.acceptedHidden.includes(current.classId))p.acceptedHidden.push(current.classId);
       p.discoveredHidden=[...new Set([...(p.discoveredHidden??[]),current.classId])];
@@ -579,12 +586,16 @@ export class RankingSession {
     this.room.phase='DRAINING';this.room.phaseRevision++;this.drainStartAt=boundary??this.clockMs;
     this.drainAt=this.drainStartAt+RANKING_RULES.drainMs;
     this.room.deadline=now+Math.max(0,this.drainAt-this.clockMs);
-    for(const p of this.room.active())if(p.queue)this.cancel(p);
+    for(const p of this.room.active()){
+      if(p.queue)this.cancel(p);
+      if(this.signature&&p.rankingQuestion){p.rankingQuestion=null;p.quizStreak=0;}
+    }
   }
   finish() {
     this.invites.end();
     for(const m of [...this.active.values()])this.settle(m,true,'종료 정리 시간 초과: 무효 경기');
     for(const p of this.room.active()) {
+      if(this.signature&&p.rankingQuestion){p.rankingQuestion=null;p.quizStreak=0;}
       p.autoFinalized=[];
       if(!this.signature)for(const [slotId,b] of p.inventory.slots.entries())if(b) {
         if(b.lastForge&&!b.lastForge.acknowledged)b.lastForge.acknowledged=true;
@@ -749,7 +760,7 @@ export class RankingSession {
       }:{}),
       pendingForge:selected?.lastForge??null,question:['QUIZ','ACTIVE'].includes(this.room.phase)?publicQuestion(p.rankingQuestion):null,
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,
-      ...(this.signature?{quizStreak:p.quizStreak,claimedStreakMilestones:[...p.claimedStreakMilestones]}:{}),
+      ...(this.signature?{quizStreak:p.quizStreak,streakBonusTotal:p.streakBonusTotal}:{}),
       initialQuizComplete:p.initialAnswered===p.initialQuestionCount,initialAnswered:p.initialAnswered,initialQuestionCount:p.initialQuestionCount,initialCorrect:p.initialCorrect,
       initialRank:p.initialRank,initialRating:p.initialRating,initialLevel:p.initialLevel,initialBuilds:p.initialBuilds?.map(initialBuildSummary)??null,tournamentSelection:p.tournamentSelection??null,
       ...(this.tournament||this.room.settings.mode==='tournament'?publicBuild(p.build):{}),

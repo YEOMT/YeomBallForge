@@ -153,7 +153,7 @@
     "sharedAcrossSlots": true
   },
   "hidden": {
-    "threshold": 0.03,
+    "threshold": 0.035,
     "fromDisplayLevel": 5,
     "offerMs": 30000,
     "uniform": [
@@ -174,7 +174,8 @@
     "tickets": 10,
     "reward": 2,
     "streakMilestones": [3, 5, 7, 10],
-    "firstStreakBonus": 1,
+    "streakBonus": 1,
+    "streakPeriod": 10,
     "slotCount": 2,
     "quizSec": 60,
     "firstForgeSec": 60,

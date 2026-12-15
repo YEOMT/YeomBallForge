@@ -229,7 +229,7 @@ test('v3.4 E01 / E02 · every D price, threshold and insufficient wallet through
       assert.deepEqual(p.inventory,before);
       p.inventory.tickets++;
       const trial=chancePct/100+step*Number.EPSILON;
-      const rng=step<0&&to>=5?[trial,.03]:[trial];
+      const rng=step<0&&to>=5?[trial,.035]:[trial];
       const receipt=roll(rng,protect);
       assert.equal(receipt.success,step<0);
       assert.equal(receipt.ticketCost,cost);
@@ -347,7 +347,7 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
   for(const protect of [false,true])for(const decision of ['accepted','declined','expired']){
     const {p,room,slot,assign,roll,command,send,packet,ack,advance}=setup();
     assign('crimson',15);p.inventory.changePasses=1;
-    const r=roll([0,.029999,.18],protect);
+    const r=roll([0,.034999,.18],protect);
     const raw=slot().hiddenOffer;
     assert.equal(raw.classId,'gravity');
     assert.equal(room.state(p,0).me.inventory.slots[0].hiddenOffer,null);
@@ -383,14 +383,14 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
 test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three legacy classes',()=>{
   assert.deepEqual(LEGACY_HIDDEN,['prism','gravity','hourglass']);
   assert.deepEqual(HIDDEN_CLASSES,['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire']);
-  assert.equal(SIGNATURE_ECONOMY.hiddenChance,.03);
+  assert.equal(SIGNATURE_ECONOMY.hiddenChance,.035);
   assert.equal(SIGNATURE_ECONOMY.hiddenFromDisplayLevel,5);
   for(const [index,expected] of HIDDEN_CLASSES.entries())for(const v of [index/10,(index+1)/10-Number.EPSILON]){
-    const rng=[.029999,v];
+    const rng=[.034999,v];
     assert.equal(drawHiddenClass(()=>rng.shift()),expected);
     assert.equal(rng.length,0);
   }
-  for(const u of [.03,.999999]){
+  for(const u of [.035,.999999]){
     const rng=[u];
     assert.equal(drawHiddenClass(()=>rng.shift()),null);
     assert.equal(rng.length,0);
@@ -406,7 +406,7 @@ test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three
     const id=drawHiddenClass(()=>rng.shift());
     if(id)counts[HIDDEN_CLASSES.indexOf(id)]++;
   }
-  assert.deepEqual(counts,Array(10).fill(300));
+  assert.deepEqual(counts,Array(10).fill(350));
   const kinds=Array(10).fill(0);
   for(let i=0;i<100000;i++){
     const rng=[0,i/100000];
@@ -423,10 +423,10 @@ test('v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw excl
     assert.equal(roll([0],protect).displayLevel,4);ack();
     assert.equal(roll([.99],protect).success,false);ack();
     if(!protect){assert.equal(roll([0]).displayLevel,4);ack();}
-    assert.equal(roll([0,.03],protect).displayLevel,5);ack();
+    assert.equal(roll([0,.035],protect).displayLevel,5);ack();
     assert.equal(slot().hiddenOffer,null);
     assert.equal(roll([.99]).displayLevel,4);ack();
-    const target=roll([0,.029999,3/10],protect);
+    const target=roll([0,.034999,3/10],protect);
     assert.equal(target.displayLevel,5);
     assert.equal(target.ticketCost,protect?2:1);
     assert.equal(slot().hiddenOffer.classId,'gomu_pirate');
@@ -453,7 +453,7 @@ test('v3.2 · accepting a new job removes the dormant domain until a new choice 
   assert.equal(activeSignature(slot()).domain,null);
   assert.equal(slot().awakeningPick,'b');
   for(let lv=11;lv<16;lv++){
-    assert.equal(roll([0,.03]).displayLevel,lv);ack();
+    assert.equal(roll([0,.035]).displayLevel,lv);ack();
     assert.equal(slot().pendingChoice,null);
     assert.equal(activeSignature(slot()).domain,null);
   }
@@ -784,7 +784,7 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
   };
   for(const [i,p] of students.entries()){
     assign('seed',3,p);
-    roll(p===none?[0,.03]:[0,.029999,i/10],false,0,p);
+    roll(p===none?[0,.035]:[0,.034999,i/10],false,0,p);
   }
   checkPrivate();
   advance(500);
@@ -796,6 +796,7 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
   }
   checkPrivate();
   advance(31000);
+  assert.deepEqual(room.ranking.learning.growth,{success:4,eligible:4,offers:3,accepted:1});
   assert.equal(slot(0,expired).hiddenOffer,null);
   assert.equal(slot(0,expired).lastForge.resolvedOffer.decision,'expired');
   room.advance(now());checkPrivate();
@@ -870,7 +871,7 @@ test('signature-v3 · real WebSocket reconnect replays one receipt and excludes 
       await resumed.until(peer=>current(peer).pendingChoice===null);
     }
   }
-  const draws=[0,.029999,(index+.5)/10];
+  const draws=[0,.034999,(index+.5)/10];
   room.signatureDraw=()=>draws.shift();
   const next=current(resumed);
   const upgrade={...signatureRef(next),protect:false,quote:forgeQuote(next)};

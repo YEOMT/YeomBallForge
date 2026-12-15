@@ -114,7 +114,7 @@ test('R02 · no winners without a valid duel and only the owner sees the latest 
   assert.deepEqual(answer(true),wrong[1]);
   assert.deepEqual(answer(true),wrong[2]);
   assert.equal(state(p).me.inventory.tickets,17);
-  assert.deepEqual(state(p).me.claimedStreakMilestones,[3]);
+  assert.deepEqual(state(p).me.streakBonusTotal,1);
   cmd(host,'endSession',{confirm:true});at(1);
   const record=state(p).me.wrongAnswers;
   assert.deepEqual(record,[wrong[4],wrong[3]]);

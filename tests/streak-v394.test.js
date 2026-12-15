@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {streakReward,nextStreakReward} from '../packages/content/signature-economy.js';
 import {registerHooks} from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,7 +42,7 @@ for(const mode of ['ranking','tournament'])test(mode+' awards 24 tickets for 10 
   assert.equal(p.inventory.slots.length,2);
   assert.equal(p.quizLedger.size,10);
   assert.equal(p.answered,10);
-  assert.deepEqual(room.state(p,0).me.claimedStreakMilestones,[3,5,7,10]);
+  assert.deepEqual(room.state(p,0).me.streakBonusTotal,4);
   assert.equal(room.state(p,0).me.quizStreak,10);
   assert.equal(room.state(other,0).me.quizStreak,0);
   assert.ok(!JSON.stringify(room.state(other,0)).includes('[3,5,7,10]'));
@@ -56,15 +58,15 @@ test('wrong answer breaks only the current streak, new run resets all claims',()
   assert.equal(receipt.streakBonus,1);
   const wrong=answer(false);
   assert.deepEqual([wrong.streak,wrong.streakBonus,wrong.awarded],[0,0,0]);
-  for(let i=1;i<=10;i++)assert.equal(answer().streakBonus,[5,7,10].includes(i)?1:0);
+  for(let i=1;i<=10;i++)assert.equal(answer().streakBonus,[3,5,7,10].includes(i)?1:0);
   assert.deepEqual(send(third),receipt);
-  assert.deepEqual(receipt.claimedMilestones,[3]);
-  assert.equal(p.inventory.tickets,40);
+  assert.deepEqual(receipt.streakBonusTotal,1);
+  assert.equal(p.inventory.tickets,41);
   const old=room.runId;
   room.setPhase('RESULTS',0);room.reset(0);room.startQuiz(0);
   assert.notEqual(old,room.runId);
   assert.throws(()=>send({...third,runId:old}),/이전 경기/);
-  assert.equal(p.quizStreak,0);assert.deepEqual(p.claimedStreakMilestones,[]);
+  assert.equal(p.quizStreak,0);assert.deepEqual(p.streakBonusTotal,0);
   answer();answer();assert.equal(answer().streakBonus,1);
   assert.equal(p.inventory.tickets,17);
 });
@@ -81,9 +83,9 @@ for(const close of ['deadline','teacher'])test('QUIZ '+close+' expires pending a
   assert.equal(room.phase,'ACTIVE');
   assert.throws(()=>send(pending,at),/첫 제출/);
   const rewards=Array.from({length:5},()=>answer(true,at).awarded);
-  assert.deepEqual(rewards,[2,2,2,2,3]);
-  assert.deepEqual(p.claimedStreakMilestones,[3,5]);
-  assert.equal(p.inventory.tickets,28);
+  assert.deepEqual(rewards,[2,2,3,2,3]);
+  assert.deepEqual(p.streakBonusTotal,3);
+  assert.equal(p.inventory.tickets,29);
 });
 
 test('ACTIVE repeats after 90 seconds count, while pause, tab changes and reconnect keep the attempt',()=>{
@@ -117,7 +119,7 @@ test('legacy classrooms keep their original payouts',()=>{
   assert.equal(p.quizStreak,undefined);
 });
 
-test('quiz feedback follows the server receipt and next unclaimed target, keeping practice separate',async()=>{
+test('quiz feedback follows the server receipt and next cyclic target, keeping practice separate',async()=>{
   const mount=new URL('../public/packages/',import.meta.url).href;
   const hooks=registerHooks({resolve(name,ctx,next){
     if(name.startsWith('./packages/')&&new URL(name,ctx.parentURL).href.startsWith(mount))
@@ -132,11 +134,42 @@ test('quiz feedback follows the server receipt and next unclaimed target, keepin
     const feedback=answer();
     const args={q,number:3,correct:3,tickets:p.inventory.tickets};
     const html=quizMarkup({...args,feedback});
-    assert.match(html,/3연속! 추가 \+1장 \(총 \+3장\)/);
+    assert.match(html,/정답 \+2장 · 연속 정답 3회! 보너스 \+1장/);
     assert.match(html,/다음 5연속 \+1장/);
     assert.match(html,/강화권 17장/);
     const practice=quizMarkup({...args,feedback:{correct:true}});
     assert.match(practice,/정답 \+2장/);
     assert.doesNotMatch(practice,/연속/);
   }finally{hooks.deregister();}
+});
+
+test('REV B · every receipt on the 40-row reference, retries and reconnects keep one ledger',()=>{
+  const rows=readFileSync(new URL('./fixtures/streak-v310.csv',import.meta.url),'utf8').trim().split('\n').slice(1);
+  assert.equal(rows.length,40);
+  const bank=Array.from({length:45},(_,i)=>'단어'+i+'|정답|오답1|오답2|오답3').join('\n');
+  for(const mode of ['ranking','tournament']){
+    const {room,p,send}=classroom({mode,bank}),hit=[];
+    for(const row of rows){
+      const [s,base,bonus,awarded]=row.split(',').map(Number);
+      const msg={...packet(p),commandId:'repeat'+s};
+      const ack=send(msg);
+      assert.deepEqual([ack.streak,ack.awarded-ack.streakBonus,ack.streakBonus,ack.awarded],[s,base,bonus,awarded]);
+      if(bonus)hit.push(s);
+      if(s===13){p.socket.close();p.epoch++;p.socket={readyState:1};}
+      assert.deepEqual(send(msg),ack);
+      assert.throws(()=>send({...msg,commandId:'retry'+s}),/첫 제출/);
+      const me=room.state(p,0).me;
+      assert.equal(me.inventory.tickets,10+2*s+hit.length);
+      assert.equal(me.quizStreak,s);
+      assert.equal(me.streakBonusTotal,hit.length);
+      if(s%10===0)assert.equal(me.inventory.tickets-10,s/10*24);
+    }
+    assert.deepEqual(hit,[3,5,7,10,13,15,17,20,23,25,27,30,33,35,37,40]);
+    assert.equal(p.quizLedger.size,40);
+    assert.equal(room.ranking.learning.streakBonuses,16);
+  }
+  assert.equal(nextStreakReward(10),13);
+  assert.equal(nextStreakReward(10000),10003);
+  assert.equal(streakReward(10000),1);
+  assert.equal(streakReward(10001),0);
 });

@@ -151,6 +151,8 @@ function receiptId(){
   // Browser practice can run from an insecure LAN origin without randomUUID.
   return Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
 }
+export const signatureHiddenEligible=(b,q,success)=>Boolean(success&&q.totalCost>0&&
+  q.targetDisplayLevel>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel&&b.classLocked&&normalClass(b.classId));
 function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   ensure(signatureReady(b),'먼저 결과 확인과 공 선택을 마치세요.');
   ensure(typeof msg.protect==='boolean'&&msg.buyMissing===undefined,'강화 방식을 확인하세요.');
@@ -159,8 +161,7 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   ensure(q.version===b.economyVersion&&msg.quote&&Object.keys(q).every(k=>msg.quote[k]===q[k]),'최신 강화 견적을 확인하세요. 새로고침 후 다시 선택해 주세요.');
   ensure(Number.isSafeInteger(b.tickets)&&b.tickets>=q.totalCost,'강화권이 부족합니다.');
   const success=unitDraw(draw)<q.chance/100;
-  const eligible=success&&q.totalCost>0&&q.targetDisplayLevel>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel&&
-    b.classLocked&&normalClass(b.classId);
+  const eligible=signatureHiddenEligible(b,q,success);
   const offered=eligible?drawHiddenClass(hiddenDraw):null;
   const before=snapshot(b),resultId=unique();
   const level=success?q.targetLevel:q.failureLevel;

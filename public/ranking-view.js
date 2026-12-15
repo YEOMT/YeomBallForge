@@ -202,7 +202,7 @@ export class RankingView{
     if(!q){
       const done=initial&&m.initialQuizComplete;
       patch(this.nodes.main,`<section class="sf-panel sf-wait"><h3>${done?'모두 풀었어요':'다음 문제 준비 중'}</h3>
-        ${done?`<p>강화권 ${inv.tickets}장${m.claimedStreakMilestones?.length?' · 연속 보상 +'+m.claimedStreakMilestones.length+'장 포함':''}</p>`:''}
+        ${done?`<p>강화권 ${inv.tickets}장${m.streakBonusTotal?' · 연속 보상 +'+m.streakBonusTotal+'장 포함':''}</p>`:''}
         ${initial?'강화까지 <time data-quiz-clock></time>':(m.quizWaitMs>0?'<p>약 '+Math.ceil(m.quizWaitMs/1000)+'초 뒤 다시 풀 수 있어요</p>':'')+btn('rankTab','강화로 이동','forge',false,'sf-primary')}</section>`);
       return;
     }
@@ -215,7 +215,7 @@ export class RankingView{
     const scroll=old?.parentElement.dataset.questionKey===key?old.scrollTop:0;
     patch(panel,quizMarkup({q,feedback:f,answerAction:'rankAnswer',nextAction:'rankNext',
       active:enabled&&this.waitingAttempt!==key,number:number+(!f&&q===m.question?1:0),
-      total:initial?m.initialQuestionCount:null,correct:m.correct||0,tickets:inv.tickets,streak:m.quizStreak,claimedMilestones:m.claimedStreakMilestones}));
+      total:initial?m.initialQuestionCount:null,correct:m.correct||0,tickets:inv.tickets,streak:m.quizStreak}));
     const content=panel.querySelector('.quiz-content');
     if(scroll&&content!==old)content.scrollTop=scroll;
   }

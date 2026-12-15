@@ -1,0 +1,367 @@
+{
+  "version": "signature-economy-v3.10.0",
+  "max": 23,
+  "hiddenChance": 0.035,
+  "seeds": [
+    310001,
+    310111,
+    310211,
+    310311,
+    310411
+  ],
+  "table": [
+    {
+      "to": 2,
+      "chancePct": 90,
+      "normal": 1,
+      "protectedTotal": null
+    },
+    {
+      "to": 3,
+      "chancePct": 87,
+      "normal": 1,
+      "protectedTotal": null
+    },
+    {
+      "to": 4,
+      "chancePct": 84,
+      "normal": 1,
+      "protectedTotal": 2
+    },
+    {
+      "to": 5,
+      "chancePct": 81,
+      "normal": 1,
+      "protectedTotal": 2
+    },
+    {
+      "to": 6,
+      "chancePct": 78,
+      "normal": 1,
+      "protectedTotal": 2
+    },
+    {
+      "to": 7,
+      "chancePct": 75,
+      "normal": 2,
+      "protectedTotal": 4
+    },
+    {
+      "to": 8,
+      "chancePct": 72,
+      "normal": 2,
+      "protectedTotal": 4
+    },
+    {
+      "to": 9,
+      "chancePct": 69,
+      "normal": 2,
+      "protectedTotal": 4
+    },
+    {
+      "to": 10,
+      "chancePct": 65,
+      "normal": 2,
+      "protectedTotal": 4
+    },
+    {
+      "to": 11,
+      "chancePct": 60,
+      "normal": 2,
+      "protectedTotal": 4
+    },
+    {
+      "to": 12,
+      "chancePct": 55,
+      "normal": 2,
+      "protectedTotal": 5
+    },
+    {
+      "to": 13,
+      "chancePct": 50,
+      "normal": 2,
+      "protectedTotal": 5
+    },
+    {
+      "to": 14,
+      "chancePct": 45,
+      "normal": 2,
+      "protectedTotal": 5
+    },
+    {
+      "to": 15,
+      "chancePct": 40,
+      "normal": 2,
+      "protectedTotal": 5
+    },
+    {
+      "to": 16,
+      "chancePct": 35,
+      "normal": 2,
+      "protectedTotal": 5
+    },
+    {
+      "to": 17,
+      "chancePct": 25,
+      "normal": 2,
+      "protectedTotal": 6
+    },
+    {
+      "to": 18,
+      "chancePct": 20,
+      "normal": 2,
+      "protectedTotal": 6
+    },
+    {
+      "to": 19,
+      "chancePct": 15,
+      "normal": 2,
+      "protectedTotal": 7
+    },
+    {
+      "to": 20,
+      "chancePct": 10,
+      "normal": 3,
+      "protectedTotal": 8
+    },
+    {
+      "to": 21,
+      "chancePct": 8,
+      "normal": 3,
+      "protectedTotal": 8
+    },
+    {
+      "to": 22,
+      "chancePct": 6,
+      "normal": 3,
+      "protectedTotal": 8
+    },
+    {
+      "to": 23,
+      "chancePct": 4,
+      "normal": 3,
+      "protectedTotal": 8
+    }
+  ],
+  "rows": [
+    {
+      "answers": 10,
+      "strategy": "normal",
+      "budget": 34,
+      "bonus": 4,
+      "runs": 10000,
+      "reached16": 83,
+      "reached20": 0,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 333675,
+      "lostLevels": 65173,
+      "failed": 56742,
+      "unaffordable": 10000,
+      "success": 149639,
+      "eligible": 113673,
+      "offers": 3915,
+      "accepted": 0,
+      "avgSpent": 33.3675,
+      "avgLoss": 6.5173
+    },
+    {
+      "answers": 10,
+      "strategy": "safe9",
+      "budget": 34,
+      "bonus": 4,
+      "runs": 10000,
+      "reached16": 0,
+      "reached20": 0,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 323206,
+      "lostLevels": 24933,
+      "failed": 40743,
+      "unaffordable": 10000,
+      "success": 123488,
+      "eligible": 87585,
+      "offers": 3031,
+      "accepted": 0,
+      "avgSpent": 32.3206,
+      "avgLoss": 2.4933
+    },
+    {
+      "answers": 10,
+      "strategy": "safe20",
+      "budget": 34,
+      "bonus": 4,
+      "runs": 10000,
+      "reached16": 83,
+      "reached20": 0,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 333675,
+      "lostLevels": 65173,
+      "failed": 56742,
+      "unaffordable": 10000,
+      "success": 149639,
+      "eligible": 113673,
+      "offers": 3915,
+      "accepted": 0,
+      "avgSpent": 33.3675,
+      "avgLoss": 6.5173
+    },
+    {
+      "answers": 40,
+      "strategy": "normal",
+      "budget": 106,
+      "bonus": 16,
+      "runs": 10000,
+      "reached16": 843,
+      "reached20": 3,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 1054294,
+      "lostLevels": 295150,
+      "failed": 192910,
+      "unaffordable": 10000,
+      "success": 377906,
+      "eligible": 341608,
+      "offers": 11754,
+      "accepted": 0,
+      "avgSpent": 105.4294,
+      "avgLoss": 29.515
+    },
+    {
+      "answers": 40,
+      "strategy": "safe9",
+      "budget": 106,
+      "bonus": 16,
+      "runs": 10000,
+      "reached16": 8074,
+      "reached20": 19,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 1035055,
+      "lostLevels": 25784,
+      "failed": 123294,
+      "unaffordable": 10000,
+      "success": 180054,
+      "eligible": 144286,
+      "offers": 4969,
+      "accepted": 0,
+      "avgSpent": 103.5055,
+      "avgLoss": 2.5784
+    },
+    {
+      "answers": 40,
+      "strategy": "safe20",
+      "budget": 106,
+      "bonus": 16,
+      "runs": 10000,
+      "reached16": 848,
+      "reached20": 3,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 1054290,
+      "lostLevels": 295032,
+      "failed": 192917,
+      "unaffordable": 10000,
+      "success": 377873,
+      "eligible": 341562,
+      "offers": 11754,
+      "accepted": 0,
+      "avgSpent": 105.429,
+      "avgLoss": 29.5032
+    },
+    {
+      "answers": 150,
+      "strategy": "normal",
+      "budget": 370,
+      "bonus": 60,
+      "runs": 10000,
+      "reached16": 3095,
+      "reached20": 5,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 3694966,
+      "lostLevels": 1135289,
+      "failed": 688732,
+      "unaffordable": 10000,
+      "success": 1217884,
+      "eligible": 1180230,
+      "offers": 41147,
+      "accepted": 0,
+      "avgSpent": 369.4966,
+      "avgLoss": 113.5289
+    },
+    {
+      "answers": 150,
+      "strategy": "safe9",
+      "budget": 370,
+      "bonus": 60,
+      "runs": 10000,
+      "reached16": 10000,
+      "reached20": 8614,
+      "reached22": 2591,
+      "reached23": 664,
+      "spent": 3632838,
+      "lostLevels": 25331,
+      "failed": 430909,
+      "unaffordable": 9336,
+      "success": 222830,
+      "eligible": 187064,
+      "offers": 6406,
+      "accepted": 0,
+      "avgSpent": 363.2838,
+      "avgLoss": 2.5331
+    },
+    {
+      "answers": 150,
+      "strategy": "safe20",
+      "budget": 370,
+      "bonus": 60,
+      "runs": 10000,
+      "reached16": 3083,
+      "reached20": 5,
+      "reached22": 0,
+      "reached23": 0,
+      "spent": 3694965,
+      "lostLevels": 1135050,
+      "failed": 688712,
+      "unaffordable": 10000,
+      "success": 1217574,
+      "eligible": 1179932,
+      "offers": 41138,
+      "accepted": 0,
+      "avgSpent": 369.4965,
+      "avgLoss": 113.505
+    }
+  ],
+  "buckets": {
+    "prism": 3506,
+    "gravity": 3494,
+    "hourglass": 3670,
+    "gomu_pirate": 3417,
+    "muhahan": 3574,
+    "sig_one_punch": 3506,
+    "sig_balloon": 3512,
+    "sig_warlord": 3480,
+    "sig_golden_spin": 3549,
+    "sig_vampire": 3491
+  },
+  "exposure": [
+    {
+      "eligible": 10,
+      "old": 0.2625758731050719,
+      "current": 0.2997177258468856
+    },
+    {
+      "eligible": 20,
+      "old": 0.456205657073253,
+      "current": 0.5096047365069423
+    },
+    {
+      "eligible": 30,
+      "old": 0.5989929314568425,
+      "current": 0.6565848896471658
+    }
+  ],
+  "safe20Cost": 433.33333333333337
+}

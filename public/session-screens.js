@@ -93,7 +93,7 @@ export function quiz(s) {
   const count = room.settings.questionCount;
   const answered = me.answered || 0;
   if (!q) return title("QUIZ", "퀴즈를 모두 풀었습니다") + '<div class="sf-panel sf-wait"><div class="sf-large-symbol">✓</div><h3>정답 ' +
-    me.correct + '개</h3><p>' + (me.claimedStreakMilestones?.length?'연속 보상 +'+me.claimedStreakMilestones.length+'장 포함 · ':'') +
+    me.correct + '개</h3><p>' + (me.streakBonusTotal?'연속 보상 +'+me.streakBonusTotal+'장 포함 · ':'') +
     '<b>강화권 ' + (me.inventory?.tickets ?? BASE_TICKETS + me.correct * TICKETS_PER_CORRECT) + '장</b>으로 시작합니다.</p></div>';
   const ix = Math.min(count, feed?.index || answered + 1);
   return title("", "문제를 풀어 강화권을 모아요") + '<section class="sf-panel sf-quiz" data-question-key="'+esc(q.attemptId||q.id)+'"><div class="sf-quiz-meta"><b>문항 ' + numbered(ix) +

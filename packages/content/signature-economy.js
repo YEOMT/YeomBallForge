@@ -32,12 +32,17 @@ export const SIGNATURE_LEVELS=Object.freeze([
 const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
 
 export const STREAK_MILESTONES=Object.freeze([3,5,7,10]);
+export const streakReward=s=>Number(Number.isSafeInteger(s)&&s>=3&&STREAK_MILESTONES.includes(1+(s-1)%10));
+export function nextStreakReward(s){
+  const cycle=Math.floor(s/10)*10;
+  return cycle+STREAK_MILESTONES.find(mark=>mark>s%10);
+}
 export const SIGNATURE_ECONOMY = Object.freeze({
   version:SIGNATURE_META.economyVersion,
   targetChance:Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row.chancePct]))),
   failurePolicy:Object.freeze({holdThrough:2,dropOneThrough:8,dropTwoThrough:10,returnTenThrough:16,maxLoss:10}),
   firstForgeSafeguard:Object.freeze({enabled:true,floor:9}),
-  hiddenFromDisplayLevel:5,hiddenChance:0.03,hiddenOfferMs:30000,
+  hiddenFromDisplayLevel:5,hiddenChance:0.035,hiddenOfferMs:30000,
   resetRefundRate:0.6
 });
 

@@ -151,7 +151,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       feedback:f?{...f,choice:f.answer,correctText:q.answers[f.correctAnswer]}:null,
       answerAction:'growthAnswer',nextAction:'growthQuestion',number:lesson.answered+(f?0:1),
       total:lesson.phase==='QUIZ'?lesson.initialCount:null,correct:lesson.correct,
-      tickets:lesson.inventory.tickets,clock:clock(lesson.deadline-Date.now())
+      streak:lesson.quizStreak,tickets:lesson.inventory.tickets,clock:clock(lesson.deadline-Date.now())
     });
   }
   function reviewClock(){return state.lesson.phase!=='ACTIVE'?'신규 보상 지급이 종료됐습니다.':state.reviewAt?'다음 보상 문항까지 '+Math.max(0,Math.ceil((state.reviewAt-Date.now())/1000))+'초':'다른 문항 응답 조건을 먼저 완료하세요.';}
