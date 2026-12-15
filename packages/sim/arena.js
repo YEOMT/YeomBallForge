@@ -43,7 +43,7 @@ const strengthOf = energy => Math.min(1, Math.sqrt(2 * energy) / 280);
 const roundedStrength = energy => Math.round(strengthOf(energy) * 100) / 100;
 import {contactDrive} from './signature-growth391.js';
 import {BODY_RESTITUTION,configureExpansion,prepareExpansion,dispatch,held,
-  expansionContact,expansionObjects,closeExpansion,reserveContactDamage} from './signature-expansion.js';
+  prepareContactArmor,expansionContact,expansionObjects,closeExpansion,reserveContactDamage} from './signature-expansion.js';
 const DRIVE_WALL_RESTITUTION = .99;
 const KICK_WALL_RESTITUTION = .50;
 const FLINCH_IMMUNITY = 15;
@@ -320,7 +320,12 @@ export function createArena(builds, options = {}) {
     if(b.classId==='sig_pure_basic'&&b.level===19&&b.sig?.public.ultimateId)
       startArmor(a,b,'pure-lv20',a.id+':passive:'+b.id,null);
   }
-  if(a.sig)configureExpansion(a,mechanics);
+  if(a.sig){
+    a.armorEvent=(b,kind,state)=>emit(a,'armor',kind,b,null,b.x,b.y,{
+      rootAttackId:state.root,reason:state.reason,fromTick:state.fromTick,
+      untilTick:kind==='armor-start'?state.untilTick:a.tick,procDepth:1});
+    configureExpansion(a,mechanics);
+  }
   if(options.limitTicks)a.limitTicks=Math.min(a.limitTicks,Math.max(1,Math.trunc(options.limitTicks)));
   if (balls.length === 1) finish(a, '단독 출전');
   return a;
@@ -843,6 +848,11 @@ function collide(a, b, c) {
   if (a.impact && approach>0 && measuredClosing>0) noteContact(a,b,c,measuredClosing,nx,ny);
   const overlap = Math.max(0, min - length);
   const totalInverse = 1 / b.cl.mass + 1 / c.cl.mass;
+  if(a.expansion&&!a.expansion.touching&&approach>0&&measuredClosing>0){
+    const j=(1+BODY_RESTITUTION)*approach/totalInverse;
+    prepareContactArmor(a,b,nx,ny,j);
+    prepareContactArmor(a,c,-nx,-ny,j);
+  }
   const left=!!activeArmor(a,b),right=!!activeArmor(a,c);
   const unequal=left!==right;
   const inv=unequal?1/(left?c:b).cl.mass:totalInverse;

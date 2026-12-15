@@ -25,7 +25,7 @@ function strike(c, e, kind, budget, direct, push, delay, z, u) {
     direct*=root.scale;
     Object.assign(e.body, {kind, nx, ny, x, y, push, signatureDirect:direct, signatureLimit:c.D+direct, power: e.body.power + direct / c.b.atk});
   } else {
-    c.hit(root, kind, direct, {nx, ny, x, y, push, signatureLimit:direct});
+    c.hit(root, kind, direct, {nx, ny, x, y, push, signatureLimit:direct*root.scale});
   }
   const readyAt = c.s.state.readyAt = c.tick + delay;
   c.note(kind, {x, y, nx, ny, contactEpisodeId, readyAt, rootAttackId: root.id,
@@ -138,7 +138,7 @@ function wallRider(c, phase, e) {
     state.readyAt=Math.max(rider.born+Math.ceil(390*.70),state.readyAt-30);
   }
   if (amount>0) c.hit(rider.root, 'wallslam', amount, {reactive:true, wallContact:true,
-    impactOriginTick:rider.born, signatureLimit:rider.root.used+amount, x:e.x, y:e.y, nx:e.nx, ny:e.ny});
+    impactOriginTick:rider.born, signatureLimit:rider.root.used+amount*rider.root.scale, x:e.x, y:e.y, nx:e.nx, ny:e.ny});
 }
 
 export function hidden39(c, phase, e) {

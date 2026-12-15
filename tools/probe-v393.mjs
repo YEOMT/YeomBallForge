@@ -69,7 +69,7 @@ if(isMainThread){
         for(const e of a.tickEvents){
           if(e.sourceId!==b.id)continue;
           if(e.type==='signature'&&e.kind==='transcend')t.ults++;
-          if(e.kind==='brawler-start'||e.kind==='rail-ride'||e.kind==='punch-contact'||e.kind==='taichi-store')t.starts++;
+          if(e.type==='skill'&&['brawler-start','rail-slide','punch-contact','taichi-store'].includes(e.kind))t.starts++;
           if(e.kind==='rail-launch')t.shots++;
           if(e.kind==='taichi-release')t.returns++;
           if(e.type!=='hit'||e.damage<=0)continue;

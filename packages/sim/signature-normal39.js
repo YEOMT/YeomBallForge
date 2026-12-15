@@ -1,5 +1,6 @@
 // Contact-only signature profiles. Damage is flat D from the server context,
 // and push is momentum (before mass). No target steering or combat RNG draws.
+import {startArmor,endArmor} from './unstoppable-v393.js';
 import {randomStream} from './random.js';
 import {COMBAT} from '../content/classes.js';
 
@@ -49,6 +50,7 @@ function openCombo(c,e,s){
   const reach=2.5+(p(6)==='c'?.15:0)+(p(12)==='c'?.15:0)+(ult==='c'?.4:0);
   const punch=s.punch39={root,zone,extra,ult,count,share,ordinary,budget,awakened,reach,
     nx:e.nx,ny:e.ny,index:0,hits:0};
+  if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'brawler',root.id,10);
   next(s,tick,168-(p(6)==='a'?9:0)-(major&&p(12)==='a'?6:0));
   resist(b,e,(p(3)==='c'?.08:0)+(p(15)==='c'?.06:0)+(extra==='c'?.06:0)+(ult==='c'?.12:0));
   s.recover=p(9)==='c';
@@ -149,9 +151,9 @@ function taichi(c,phase,e,s){
     c.note('taichi-store',{q,spin,x:e.x,y:e.y,expiresAtTick:s.stored.until,rootAttackId:e.rootAttackId});
     return;
   }
-  if(tick<s.ready)return;
+  if(tick<s.ready||!(s.stored.q>0))return;
   const ult=c.use();
-  const q=Math.min(1,s.stored.q*(ult==='c'?1.35:1));
+  const q=Math.min(1,s.stored.q);
   s.stored=null;next(s,tick,180-(p(6)==='b'?12:0));
   const budget=.60*D*q*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
     (q===1&&p(15)==='b'?.08:0)+(extra==='b'?.10:0)+(zone==='a'?.05:zone==='b'?.12:0)+
@@ -163,7 +165,7 @@ function taichi(c,phase,e,s){
   resist(b,e,(p(12)==='a'?.08:0)+(zone==='a'?.1:0)+(ult==='a'?.20:0));
   c.note('taichi-release',{x:e.x,y:e.y,q,angle,spin,rootAttackId:root.id});
   c.hit(root,'taichi-counter',budget,{nx:direction.vx,ny:direction.vy,x:e.x,y:e.y,
-    push:J*q*(.5+(zone==='b'?.30:0)+(ult==='b'?.30:0))});
+    push:J*q*(.5+(zone==='b'?.30:0)+(ult==='b'?.30:ult==='c'?.12:0))});
   if(p(12)==='c')s.recoil={rootId:root.id,nx,ny};
 }
 
@@ -171,7 +173,7 @@ function taichi(c,phase,e,s){
 // adjacent wall can replace it. Elapsed time and distance never reset.
 function startRide(c,s,e){
   const {b,p,tick}=c;
-  const zone=c.zone(e),ult=c.use();
+  const zone=c.zone(e);
   let {nx,ny}=e;
   if(nx&&ny){
     if(Math.abs(e.incomingX)>=Math.abs(e.incomingY))ny=0;else nx=0;
@@ -183,18 +185,22 @@ function startRide(c,s,e){
   const duration=Math.round(60*Math.max(.12,(zone==='a'?.14:zone==='b'?.28:.22)-(p(3)==='c'?.03:0)));
   const root=c.root(0); // reserve identity only until the actual body contact
   const ride=s.rail39={sliding:true,until:tick+duration,speed:Math.min(CAP,Math.max(b.cl.speed*.75,e.speed)),
-    remaining:2*R,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),ult,root};
+    remaining:2*R,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
+  if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'rail',root.id,duration+24);
   next(s,tick,198-(p(9)==='a'?12:0));
   c.note('rail-slide',{durationTicks:duration,nx,ny,x:e.x,y:e.y,rootAttackId:ride.root.id});
 }
 
 function launch(c,r){
   const {b,p,tick}=c;
+  r.ult=c.use();
+  if(r.ult)r.root.abilityId=c.s.ultimate.id;
+  if(b.armor?.root===r.root.id)b.armor.untilTick=tick+24;
   const live=r.zone&&c.zone()===r.zone;
   const angle=clamp(40+(p(6)==='c'?5:0)+(p(12)==='c'?5:0),25,55)*DEG;
   const gain=Math.min(.35,.2+(p(3)==='a'?.04:0)+(p(12)==='a'?.04:0)+
     (live&&r.zone==='a'?.08:0)+(live&&r.extra==='a'?.05:0)+(r.ult==='a'?.08:0));
-  const duration=Math.round(60*Math.min(1.47,1.15+(p(6)==='a'?.1:0)+(p(15)==='a'?.1:0)+
+  const duration=Math.round(60*Math.min(1.47,(b.level===19?1.30:1.15)+(p(6)==='a'?.1:0)+(p(15)==='a'?.1:0)+
     (r.ult==='a'?.12:0)-(live&&r.zone==='a'?.1:0)));
   const nx=r.tx*Math.cos(angle)-r.nx*Math.sin(angle);
   const ny=r.ty*Math.cos(angle)-r.ny*Math.sin(angle);
@@ -232,7 +238,11 @@ function rail(c,phase,e,s){
   }
   if(!r)return;
   if(phase==='before'){
-    if(b.teleportedAt===tick||!b.alive||b.flinchUntil>=tick&&r.sliding){s.rail39=null;return;}
+    if(b.teleportedAt===tick||!b.alive||b.flinchUntil>=tick&&r.sliding){
+      s.rail39=null;
+      if(b.armor?.root===r.root.id)endArmor(c.a,b);
+      return;
+    }
     if(!r.sliding&&tick>=r.until)miss();
   }
   if(phase==='motor'&&r.sliding){
@@ -250,7 +260,7 @@ function rail(c,phase,e,s){
       (r.ult==='a'?.10:r.ult==='b'?.2:r.ult==='c'?.08:0)+(extra?.1:0));
     const push=c.J*(.35+(p(6)==='b'?.06:0)+(p(15)==='b'?.08:0)+(r.ult==='b'?.20:0));
     if(p(9)==='b')resist(b,e,.08);
-    const impact=c.root(budget,{...e,rootAttackId:r.root.id});
+    const impact=c.root(budget,{...e,rootAttackId:r.root.id,committedUlt:r.ult});
     impact.abilityId=r.root.abilityId;
     c.hit(impact,'rail-ram',budget,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push});
   }

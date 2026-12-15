@@ -10,8 +10,8 @@ const build=(id,name,pattern='abc',domain='a')=>[id,'sig_'+name,19,pattern,domai
 
 // Real server context, contact and wall hooks. Remove unrelated passives to
 // isolate a single card even when earlier tiers have different directions.
-function fixture(name,picks={},domain,ult){
-  const a=contactArena([build('me',name,ult||'a',domain||'a'),build('them','brawler')],{seed:'normal39'});
+function fixture(name,picks={},domain,ult,level=20){
+  const a=contactArena([['me','sig_'+name,level-1,ult||'a',domain||'a'],build('them','brawler')],{seed:'normal39'});
   const b=a.index.get('me'),t=a.index.get('them'),c=b.sig.adapter;
   const s=b.sig.state;
   // Isolate the individual card coefficients at 1D. The separate growth
@@ -117,14 +117,14 @@ test('sig_brawler:18:c',()=>{
 });
 test('sig_brawler:20:a',()=>{
   const f=punch({},null,'a');const {hits,total}=combo(f);
-  assert.equal(hits.length,6);near(total,.52*1.18);assert.equal(f.c.ult,undefined);
+  assert.equal(hits.length,6);near(total,.52*1.18*1.06);assert.equal(f.c.ult,undefined);
 });
 test('sig_brawler:20:b',()=>{
   const f=punch({},'b','b'),{last}=combo(f);
-  near(last.power,.52*.7);near(last.push,.8*f.c.J);
+  near(last.power,.52*.7*1.23);near(last.push,.8*f.c.J);
 });
 test('sig_brawler:20:c',()=>{
-  const f=punch({},null,'c');near(f.b.vx,-88);near(combo(f,82).total,.52*1.08);
+  const f=punch({},null,'c');near(f.b.vx,-88);near(combo(f,82).total,.52*1.08*1.15);
 });
 
 function charge(picks,domain,ult,q=1){
@@ -183,20 +183,21 @@ test('sig_taichi:18:c',()=>{
 });
 test('sig_taichi:20:a',()=>{
   const f=charge({},null,'a'),h=counter(f);
-  near(h.nx,Math.cos(35*Math.PI/180));near(f.b.vx,-80);near(h.power,.6*1.1);
+  near(h.nx,Math.cos(35*Math.PI/180));near(f.b.vx,-80);near(h.power,.6*1.1*1.13);
 });
 test('sig_taichi:20:b',()=>{
-  const f=charge({},null,'b',.5);near(counter(f).power,.3*1.1);
+  const f=charge({},null,'b',.5);near(counter(f).power,.3*1.1*1.08);
 });
 test('sig_taichi:20:c',()=>{
-  const f=charge({},null,'c');assert.equal(f.a.pending.length,0);near(f.s.stored.q,1);near(counter(f).power,.6);
+  const f=charge({},null,'c');assert.equal(f.a.pending.length,0);near(f.s.stored.q,1);const full=counter(f);near(full.power,.6*1.24);near(full.push,.62*f.c.J);
   const g=charge({},null,null,.5);
   g.b.sig.ultimate={id:'test',direction:'c'};g.b.sig.charged=true;
-  near(counter(g).power,.6*.675);
+  const half=counter(g);near(half.power,.6*.5*1.24);near(half.push,.31*g.c.J);
 });
 
 function ride(picks,domain,ult){
-  const f=fixture('rail',picks,domain,ult);
+  const level=ult?20:Math.max(domain?16:2,...Object.keys(picks??{}).map(Number));
+  const f=fixture('rail',picks,domain,ult,level);
   f.wall();
   return f;
 }
@@ -239,7 +240,9 @@ test('sig_rail:12:c',()=>near(launch(ride({12:'c'})).b.vx,172*1.2*Math.SQRT1_2))
 test('sig_rail:15:a',()=>assert.equal(flight(launch(ride({15:'a'}))),75));
 test('sig_rail:15:b',()=>{const f=ride({15:'b'});near(ram(f).push,.43*f.c.J);});
 test('sig_rail:15:c',()=>{
-  const f=ride({15:'c'});
+  // Test the Lv.15 brace before Lv.20 slide armor supersedes the push.
+  const f=fixture('rail',{15:'c'},null,null,15);
+  f.wall();
   f.t.x=f.t.px=200;
   f.b.sig.adapter.hit(f.c.root(10),'test-recoil',10,{source:f.t,target:f.b,push:100,nx:-1,ny:0});
   stepArena(f.a);
@@ -265,15 +268,15 @@ test('sig_rail:18:c',()=>{
   const f=launch(ride({18:'c'},'b'));f.wall();f.wall();assert.equal(f.s.ready,386);
 });
 test('sig_rail:20:a',()=>{
-  const f=launch(ride({},null,'a'));assert.equal(flight(f),76);
-  near(speed(f.b),172*1.28);f.contact();near(f.a.pending[0].power,.66);
+  const f=launch(ride({},null,'a'));assert.equal(flight(f),85);
+  near(speed(f.b),172*1.28);f.contact();near(f.a.pending[0].power,.66*1.13);
 });
 test('sig_rail:20:b',()=>{
-  const f=ride({},null,'b'),h=ram(f);near(h.power,.72);near(h.push,.55*f.c.J);
+  const f=ride({},null,'b'),h=ram(f);near(h.power,.72*1.06);near(h.push,.55*f.c.J);
 });
 test('sig_rail:20:c',()=>{
-  const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),69);
-  f.contact();near(f.a.pending[0].power,.648);
+  const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),78);
+  f.contact();near(f.a.pending[0].power,.648*1.15);
   const g=launch(ride({},null,'c'));g.wall();g.wall();g.wall();assert.equal(g.s.rail39,null);
 });
 

@@ -174,6 +174,7 @@ test('3.9.1 · Taichi C cannot spend READY without a real impulse and a fresh se
   assert.equal(p.sig.charged,false);
   assert.equal(events(a,'taichi-release').length,1);
   assert.equal(events(a,'taichi-counter').length,1);
-  assert.ok(events(a,'taichi-release')[0].q>stored.q);
+  // C now rewards the return directly, preserving the measured impulse.
+  assert.equal(events(a,'taichi-release')[0].q,stored.q);
   assert.equal(events(a,'taichi-counter')[0].abilityId,p.sig.ultimate.id);
 });

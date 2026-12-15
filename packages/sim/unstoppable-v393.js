@@ -7,6 +7,7 @@ export function activeArmor(a,b){
 export function endArmor(a,b){
   if(!b.armor)return;
   a.traceArmor?.(b,'end',{...b.armor,endTick:a.tick});
+  if(b.armor.mode==='window')a.armorEvent?.(b,'armor-end',b.armor);
   delete b.armor;
 }
 export function startArmor(a,b,reason,root,ticks){
@@ -16,6 +17,7 @@ export function startArmor(a,b,reason,root,ticks){
   b.armorRoot=root;
   b.armor={active:true,mode:ticks==null?'permanent':'window',reason,root,fromTick:a.tick,
     untilTick:ticks==null?null:a.tick+ticks};
+  if(ticks!==null)a.armorEvent?.(b,'armor-start',b.armor);
   a.traceArmor?.(b,'start',b.armor);
   return true;
 }

@@ -92,7 +92,13 @@ function measure(job,lv,inWindow=true){
   near(last.bodySpent,D);
   near(last.skillSpent,last.skillAllocated);
   near(hits.reduce((sum,h)=>sum+h.actualHpLost,0),D+last.skillSpent);
-  assert.ok(last.limit<=.68*p.maxHp,'equal-level root cap '+last.limit/p.maxHp);
+  const rewarded=lv>=20&&['brawler','taichi','one_punch','rail'].includes(job);
+  // The four committed Lv.20+ roots have their own finite skill budget.
+  // H0 remains separate and the whole root must still be nonlethal.
+  if(rewarded){
+    assert.ok(last.skillAllocated<=(inWindow?14:10)*D);
+    assert.ok(last.limit<p.maxHp,'equal-level one-shot '+last.limit/p.maxHp);
+  }else assert.ok(last.limit<=.68*p.maxHp,'equal-level root cap '+last.limit/p.maxHp);
   const ultimates=a.events.filter(e=>e.type==='signature'&&e.kind==='transcend');
   assert.equal(ultimates.length,Number(lv>=20&&inWindow));
   if(ultimates.length)assert.equal(ultimates[0].abilityId,p.sig.ultimate.id);

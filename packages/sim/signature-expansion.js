@@ -1,4 +1,6 @@
-import {deniesMotion} from './unstoppable-v393.js';
+import {contactScale} from './contact-budget393.js';
+import {untouchable} from './signature-grab39.js';
+import {deniesMotion,startArmor,endArmor} from './unstoppable-v393.js';
 import {contactGain} from './signature-growth391.js';
 import {COMBAT} from '../content/classes.js';
 import {inside} from './signature-primitives.js';
@@ -52,11 +54,8 @@ function context(a,b,m,run){
   }
   function root(budget,e){
     if(!Number.isFinite(budget)||budget<0)throw RangeError('잘못된 공격 예산');
-    // Compress only the extreme tail of stacked bonuses. Even when all
-    // riders land B stays below 8.35D, yet every earned bonus still adds
-    // damage. Use the same ratio for a direct strike and all its riders.
-    const excess=budget/D-8;
-    const scale=excess>0?(8+.35*excess/(.35+excess))*D/budget:1;
+    const lane=e?.committedUlt??(s.spentAt===a.tick?s.ultimate.direction:undefined);
+    const scale=contactScale(b,D,budget,lane);
     budget*=scale;
     const r={scale,id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
       bodyAllocated:e?.body?D:0,bodySpent:0,skillAllocated:budget,skillSpent:0,
@@ -101,7 +100,13 @@ export function expansionObjects(b){
 }
 export function dispatch(b,phase,e){
   const c=b?.sig?.adapter;
-  if(c)c.run(c,phase,e);
+  if(!c)return;
+  c.run(c,phase,e);
+  if(phase==='post'&&b.armor){
+    const state=c.s.state;
+    if((b.armor.reason==='rail'&&!state.rail39)||(b.armor.reason==='brawler'&&!state.punch39))
+      endArmor(c.a,b);
+  }
 }
 export function held(a,b){return a.expansion&&holdHidden39(a,b);}
 export function prepareExpansion(a,m){
@@ -125,6 +130,20 @@ export function prepareExpansion(a,m){
     }
     dispatch(owner,'before');
   }
+}
+
+// Called only for new, physically closing contacts. Use the incoming
+// two-body impulse so a protected motor cannot qualify its own strike.
+export function prepareContactArmor(a,b,nx,ny,j){
+  const c=b.sig?.adapter;
+  if(!c||b.level!==19||!c.s.ultimate)return;
+  const s=c.s.state;
+  const root=a.id+':contact:'+(a.expansion.serial+1)+':'+b.tie;
+  if(b.classId==='sig_taichi'&&s.stored?.q>0&&a.tick>=s.ready)
+    startArmor(a,b,'taichi',root,8);
+  if(b.classId==='sig_one_punch'&&a.tick>=(s.readyAt??0)&&!untouchable(c.t,a.tick)&&
+      j>=.85*c.J&&Math.abs((b.vy+b.ky)*nx-(b.vx+b.kx)*ny)<=110)
+    startArmor(a,b,'one-punch',root,8);
 }
 
 export function expansionContact(a,b,t,nx,ny,impulse,start){
