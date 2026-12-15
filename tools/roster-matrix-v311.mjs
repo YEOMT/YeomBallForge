@@ -1,6 +1,6 @@
 // Fixed-seat mirrors. No routing via matchmaking and no randomness outside battle/profile selection.
 import assert from 'node:assert/strict';
-import {writeFileSync} from 'node:fs';
+import {writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {isMainThread,workerData,parentPort,Worker} from 'node:worker_threads';
 import {createArena,stepArena} from '../packages/sim/arena.js';
@@ -44,15 +44,29 @@ function duel(pair,n,k,lv,seed,mirror){
       b.damage.toFixed(2),r.tech.toFixed(2),b.maxHp.toFixed(2),t.maxHp.toFixed(2),b.hp.toFixed(2),t.hp.toFixed(2)];
   });
 }
+function revised([left,right]){
+  return [left,right].some(id=>id==='sig_bomb_reborn'||id==='sig_mason'||id==='sig_pendulum');
+}
 if(isMainThread){
-  const [mode='main',out='artifacts/v311/main',workers='5']=process.argv.slice(2);
+  const [mode='main',out='artifacts/v311/main',workers='5',prior]=process.argv.slice(2);
   assert.ok(Object.hasOwn(modes,mode)&&+workers>0&&+workers<=12);
   const began=performance.now(),usage=process.cpuUsage();
   const blocks=await Promise.all(Array.from({length:+workers},(_,slot)=>new Promise((resolve,reject)=>{
-    const w=new Worker(new URL(import.meta.url),{workerData:{slot,count:+workers,mode}});
+    const w=new Worker(new URL(import.meta.url),{workerData:{slot,count:+workers,mode,prior:!!prior}});
     w.once('error',reject).once('message',resolve);
   })));
-  const rows=blocks.flatMap(x=>x.rows).sort((a,b)=>a[3]-b[3]||a[4]-b[4]||ids.indexOf(a[0])-ids.indexOf(b[0]));
+  // Optional reuse is specific to the 1bc6ec4 -> 2c42cf7 diff. Keep both
+  // seats only if neither contestant has any changed simulation code.
+  const combined=blocks.flatMap(x=>x.rows);
+  const recomputed=combined.length/2;
+  if(prior){
+    for(const line of readFileSync(prior,'utf8').trim().split(/\r?\n/).slice(1)){
+      const row=line.split(',');
+      if(!revised(row))combined.push(row.map((v,i)=>i>=2&&i<=4||i>=8&&i<=14?+v:v));
+    }
+  }
+  const rows=combined.sort((a,b)=>a[3]-b[3]||a[4]-b[4]||ids.indexOf(a[0])-ids.indexOf(b[0]));
+  assert.equal(rows.length/2,(mode==='hidden'?pairs.filter(pair=>pair.some(id=>C[id].hidden)).length:pairs.length)*2*modes[mode].reduce((a,b)=>a+b));
   const table={};
   for(const id of fresh){
     const own=rows.filter(r=>r[0]===id&&(mode==='hidden'?C[r[1]].hidden:!C[r[1]].hidden));
@@ -64,15 +78,16 @@ if(isMainThread){
   }
   const dt=blocks.flatMap(x=>x.dt).sort((a,b)=>a-b);
   const time=process.cpuUsage(usage);
-  const stats={mode,duels:rows.length/2,workers:+workers,elapsedMs:performance.now()-began,cpuMs:(time.user+time.system)/1000,rssPeak:Math.max(...blocks.map(x=>x.peak)),pMs:[.5,.95,.99].map(x=>dt[Math.floor(dt.length*x)]),table};
+  const stats={mode,recomputed,duels:rows.length/2,workers:+workers,elapsedMs:performance.now()-began,cpuMs:(time.user+time.system)/1000,rssPeak:Math.max(...blocks.map(x=>x.peak)),pMs:[.5,.95,.99].map(x=>dt[Math.floor(dt.length*x)]),table};
   console.log(JSON.stringify(stats));
   const csv=['class,opponent,level,seed,seat,build,awakening,bulk,win,ko,tick,contacts,hits,nonbodyHits,casts,damage,nonbodyDamage,maxHp,enemyMaxHp,hp,enemyHp',...rows.map(r=>r.join(','))].join('\n')+'\n';
   writeFileSync(out+'.csv',csv);
   writeFileSync(out+'.json',JSON.stringify(stats,null,2)+'\n');
 }else{
-  const {slot,count,mode}=workerData,rows=[],dt=[];let peak=0;
+  const {slot,count,mode,prior}=workerData,rows=[],dt=[];let peak=0;
   for(let n=slot;n<pairs.length;n+=count){
     const pair=pairs[n];
+    if(prior&&!revised(pair))continue;
     // Top up only the hidden opponent cohort. The primary vs-normal
     // holdout is untouched, including the seat mirrors it already contains.
     if(mode==='hidden'&&!pair.some(id=>C[id].hidden))continue;
