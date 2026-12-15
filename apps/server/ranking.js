@@ -340,7 +340,14 @@ export class RankingSession {
       }
     }
     if(msg.type==='selectSlot') {selectBall(p.inventory,msg.slotId);return {};}
-    if(msg.type==='selectBattleSlot'){ensure(!p.queue&&!p.currentMatch,'이미 대기하거나 경기 중입니다.');selectBattleBall(p.inventory,msg.slotId,msg.instanceId,msg.buildRevision);p.battleSelectionMade=true;p.battleSelectionInstanceId=msg.instanceId;
+    if(msg.type==='selectBattleSlot'){
+      ensure(!p.queue&&!p.currentMatch,'이미 대기하거나 경기 중입니다.');
+      if(msg.soleEntry){
+        const usable=p.inventory.slots.filter(b=>b&&!b.locked&&!b.storageLocked&&buildReady(b)&&(!b.lastForge||b.lastForge.acknowledged));
+        ensure(this.signature&&active&&!p.battleSelectionMade&&p.inventory.battleSlotId==null&&
+          usable.length===1&&usable[0]===p.inventory.slots[msg.slotId],'출전 공을 다시 선택하세요.');
+      }
+      selectBattleBall(p.inventory,msg.slotId,msg.instanceId,msg.buildRevision);p.battleSelectionMade=true;p.battleSelectionInstanceId=msg.instanceId;
       p.battleSelectionSlotId=msg.slotId;p.battleSelectionGeneration=msg.generation;return {};}
     if(msg.type==='queue'){ensure(active&&this.room.settings.mode==='ranking','자유시간에 랭킹 도전을 시작하세요.');this.queue(p,msg.slotId,msg.instanceId,msg.buildRevision);this.matchWaiting();return {};}
     if(msg.type==='challenge'){ensure(active&&this.room.settings.mode==='ranking','리그 진행 중에 도전할 수 있습니다.');return this.challenge(p,msg);}
@@ -733,7 +740,7 @@ export class RankingSession {
     if(!inv)return {ranking,me:{waiting:true}};
     const slots=inv.slots.map(publicBuild),selected=slots[inv.selectedSlotId];
     return {ranking,me:{...this.invites.privateState(p),inventory:{slots,
-      ...(this.signature?{rulesetId:inv.rulesetId,generations:[...inv.generations],safeguardUsed:inv.safeguardUsed}:{}),
+      ...(this.signature?{rulesetId:inv.rulesetId,...(p.battleSelectionMade?{battleSelectionMade:true}:{}),generations:[...inv.generations],safeguardUsed:inv.safeguardUsed}:{}),
       selectedSlotId:inv.selectedSlotId,growSlotId:inv.growSlotId,battleSlotId:inv.battleSlotId,tickets:inv.tickets,funded:inv.funded,highestBuild:publicBuild(inv.highestBuild)},
       ...(this.signature?{
         choiceSlots:['FORGE','ACTIVE','DRAINING'].includes(this.room.phase)?choiceSlots(p,this.room.choiceOnly):[],

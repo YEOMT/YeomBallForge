@@ -1,0 +1,46 @@
+✔ bubble_crafter: actual Lv20 fixed warning resolves inside its window, with no fabricated object or HP (80.4227ms)
+✔ thread_puppet: actual Lv20 fixed warning resolves inside its window, with no fabricated object or HP (23.1431ms)
+✔ ember_pact: actual Lv20 fixed warning resolves inside its window, with no fabricated object or HP (19.4464ms)
+✔ bubble needs one actual living bubble and enough original life; no replacement or free HP on signature (5.4476ms)
+✔ bubble destruction cancels the large warning but retains its original small pop (2.9764ms)
+✔ bubble end restores ordinary movement/HP/lifetime; large added reach cannot survive end (2.9907ms)
+✔ puppet warning retains a real cuttable tether and a severing projectile cancels the crossing (10.6381ms)
+✔ puppet actual crossed paths can miss their bounding box, cancel on expiry, and never duplicate a target (11.9419ms)
+✔ ember release keeps its fixed aim and normal contract/cost, but cannot fire after end or KO (9.4179ms)
+✔ enemy damage alone cannot grant an unpaid contract or release; paid expired contract retains the old 120-tick re-entry (2.408ms)
+✔ bubble foreign territory clips only added reach and retains the ordinary smaller pop (7.6792ms)
+✔ puppet actual HP destruction and owner KO cancel its fixed cross without replacing the object (5.7893ms)
+✔ portal real late-domain action resolves its fixed unique finisher (74.7528ms)
+✔ seed real late-domain action resolves its fixed unique finisher (24.2828ms)
+✔ rewind real late-domain action resolves its fixed unique finisher (19.6484ms)
+✔ portal finisher can miss and never follows the target after its warning (9.1499ms)
+✔ seed finisher can miss and never follows the target after its warning (3.3413ms)
+✔ rewind finisher can miss and never follows the target after its warning (3.8588ms)
+✔ portal cancels only its finisher after elapsed (5.4341ms)
+✔ portal cancels only its finisher after ko (4.1193ms)
+✔ portal cancels only its finisher after outside (6.2928ms)
+✔ seed cancels only its finisher after elapsed (3.7652ms)
+✔ seed cancels only its finisher after ko (1.2082ms)
+✔ seed cancels only its finisher after outside (4.5659ms)
+✔ rewind cancels only its finisher after elapsed (3.3686ms)
+✔ rewind cancels only its finisher after ko (1.6368ms)
+✔ rewind cancels only its finisher after outside (4.4767ms)
+✔ portal final danger is two short exit lines, with safe diagonal and no whole-teleport-route hit (3.4162ms)
+✔ seed selects the oldest existing seed once without adding a seed or extending either lifetime (5.2222ms)
+✔ rewind keeps exactly the original one recovery while adding an independently avoidable echo (13.3897ms)
+✔ a seed early normal bloom survives its pending warning, while a forced final bloom cannot leak early ordinary damage across the border (4.8413ms)
+✔ backlogged cup suppresses replaceable samples but preserves controls, restart and KO in order (3.7923ms)
+✔ shared public frame does not share contact history across students (1.0501ms)
+✔ anonymous and student galleries reveal only discovered hidden portraits and names (9.32ms)
+✔ v395 keeps paid economy, locks one release per root and replays legal action sequences (5603.7448ms)
+✔ one-tap selection never guesses between balls or overrides a prior choice (17.3392ms)
+✔ two independent references, queue ACK and retransmission are idempotent (4.601ms)
+✔ first physical interruption refunds only a next-wall opportunity, never a ram or a charge (632.084ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10252.4261

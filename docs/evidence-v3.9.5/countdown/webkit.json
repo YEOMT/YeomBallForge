@@ -1,0 +1,31 @@
+{
+  "engine": "webkit",
+  "version": "18.4",
+  "errors": [],
+  "slow": {
+    "preloaded": true,
+    "delayed": 1,
+    "before": [
+      "ball_pure_basic_core.png"
+    ],
+    "after": [
+      "ball_pure_basic_core.png",
+      "ball_rail_transcend_core.png"
+    ],
+    "decodedTick": 0,
+    "liveTick": 11
+  },
+  "corrupt": {
+    "preloaded": true,
+    "delayed": 1,
+    "before": [
+      "ball_pure_basic_core.png"
+    ],
+    "after": [
+      "ball_pure_basic_core.png",
+      "ball_rail_transcend_card.png"
+    ],
+    "decodedTick": 0,
+    "liveTick": 12
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "layouts": [
+    {
+      "lcp": 1020,
+      "interactive": 674.0999999642372,
+      "fps": 13,
+      "width": 1366,
+      "height": 768,
+      "doc": 1366,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 560,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 364,
+      "interactive": 542.5,
+      "fps": 60,
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 569,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 296,
+      "interactive": 532.5,
+      "fps": 61,
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 597,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 236,
+      "interactive": 491.69999998807907,
+      "fps": 62,
+      "width": 430,
+      "height": 932,
+      "doc": 430,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 632,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 240,
+      "interactive": 512.8000000119209,
+      "fps": 61,
+      "width": 768,
+      "height": 1024,
+      "doc": 768,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 800,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 264,
+      "interactive": 566.5,
+      "fps": 61,
+      "width": 844,
+      "height": 390,
+      "doc": 844,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 321,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 340,
+      "interactive": 534.3000000119209,
+      "fps": 62,
+      "width": 1024,
+      "height": 768,
+      "doc": 1024,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 527,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 236,
+      "interactive": 521.7999999523163,
+      "fps": 61,
+      "width": 1280,
+      "height": 720,
+      "doc": 1280,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 535,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    },
+    {
+      "lcp": 300,
+      "interactive": 563.4000000357628,
+      "fps": 62,
+      "width": 1920,
+      "height": 1080,
+      "doc": 1920,
+      "small": [],
+      "collisions": [],
+      "actionBottom": 677,
+      "centered": true,
+      "assets": [
+        "ball_rail_awaken_card.png",
+        "ball_prism_transcend_card.png",
+        "ball_golden_spin_icon.png",
+        "ball_golden_spin_part_steelball.png",
+        "ball_vampire_icon.png",
+        "ball_vampire_part_bat_open.png",
+        "ball_brawler_awaken_icon.png",
+        "ball_lightning_icon.png"
+      ]
+    }
+  ],
+  "controls1366": true,
+  "controls360": true,
+  "fallback": "card failure → same class icon",
+  "reduced": "none",
+  "passed": true
+}

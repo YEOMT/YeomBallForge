@@ -6,7 +6,7 @@ const point=(x,y)=>({x,y});
 // window. Separate casts and the other fighter never share a lock.
 const burstWindows=Object.freeze({
   ambush:8,'rift-salvo':8,'cluster-fall':8,airborne:12,assemble:6,eject:8,
-  eclipse:8,'clock-echo':7,rewind:7
+  'shard-storm':6,eclipse:8,'clock-echo':7,rewind:7
 });
 const radial=(p,angle,r)=>point(p.x+Math.cos(angle)*r,p.y+Math.sin(angle)*r);
 const towards=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x);
@@ -103,7 +103,7 @@ export function runFinisher(ctx,pick,s,events){
       break;
     case 'mace':
       if(A&&!n){
-        for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,21,'head',17,{r:31,knockback:175});
+        for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,27,'head',17,{r:31,knockback:175});
       }else if(B&&!n){
         for(let i=0;i<2;i++)burst('titan-mace',clip(radial(b,b.angle+i*Math.PI,66)),29,23,
           {part:'head',orbit:66,angle:b.angle+i*Math.PI,spin:.15,life:98,interval:22,knockback:201});
@@ -200,7 +200,7 @@ export function runFinisher(ctx,pick,s,events){
         const center=n?lead(.12):P;
         for(let k=0;k<2;k++)converge('twelve-moons',around(n+k*6,12,74,center),center,10,'crescent',11,{r:14});
       }
-      if(B&&!n)shot('full-moon',edge(0,e),edge(1,e),26,'crescent',{r:42,bounces:2,interval:17,pierce:true,life:94,homing:0});
+      if(B&&!n)shot('full-moon',edge(0,e),edge(1,e),32,'crescent',{r:42,bounces:2,interval:14,pierce:true,life:94,homing:0});
       if(!A&&!B){
         if(!n)lance('draw',S,P,14,20);
         if(n===3)for(const p of cast.history.slice(-5))lance('shadow-cut',p,e,8,13,{delay:8,life:13});
@@ -240,7 +240,11 @@ export function runFinisher(ctx,pick,s,events){
     case 'crystal':
       if(A&&!n){
         ctx.shield(16,78);
-        for(let i=0;i<4;i++)line('backflow',edge(i),P,14,16,{life:19,delay:11});
+        for(let i=0;i<4;i++){
+          // Each edge reaches through the focal point to the opposite quarter.
+          const end=edge(i^1);
+          line('backflow',edge(i),point(.5*(P.x+end.x),.5*(P.y+end.y)),14,18,{life:s.domain?.direction==='a'?31:19,delay:11});
+        };
       }
       if(B&&!n)for(let i=0;i<6;i++)
         shot('shard-storm',C,radial(C,i*TAU/6,90),14,'reflector',{homing:.085,bounces:2,r:14,delay:10});
@@ -250,7 +254,7 @@ export function runFinisher(ctx,pick,s,events){
       }
       break;
     case 'beam':
-      if(A&&!n)lance('star-core',S,P,27,74,{life:26,delay:11,knockback:232});
+      if(A&&!n)lance('star-core',S,P,27,69,{life:43,interval:24,delay:11,knockback:232});
       if(B&&n<5){
         const y=(n+.5)*h/5;
         line('horizon',point(0,y),point(w,y),27,24,{life:23,delay:7,interval:18});
@@ -262,10 +266,10 @@ export function runFinisher(ctx,pick,s,events){
         for(const i of [[-3,-2],[0],[-1,1],[],[2,3]][n]??[])
           shot('spectrum',S,radial(S,theta+i*.23,160),18,'shard',{r:15,life:28,homing:.09});
       }else if(B){
-        if(!n)for(let i=0;i<4;i++)converge('converge',edge(i),P,6,'shard',22);
-        if(n===3)burst('white-star',P,109,53,{knockback:216});
+        if(!n)for(let i=0;i<4;i++)converge('converge',edge(i),P,9,'shard',15);
+        if(n===2)burst('white-star',P,109,60,{knockback:216});
       }else{
-        for(let i=n;i<7;i+=6)line('chroma-cage',around(i,7,67),around(i+1,7,67),14,16,{slow:22,life:34});
+        for(let i=n;i<7;i+=6)line('chroma-cage',around(i,7,67),around(i+1,7,67),14,20,{slow:22,life:45});
       }
       break;
     case 'gravity':
@@ -281,12 +285,13 @@ export function runFinisher(ctx,pick,s,events){
         for(const p of last)line('return-time',clip(p),e,16,Math.min(65,62/last.length+(p.damage??0)*.2),{life:18,delay:9,damageCopy:p.damage>0});
       }
       if(!A){
-        // Rewind keeps two fixed imprints rather than chasing the victim.
+        // The second fixed imprint pays more only on a real crossing.
+        // The first three waves and same-root cooldown stay unchanged.
         if(n===3)cast.imprint=point(e.x,e.y);
         const mark=cast.imprint??P;
         for(const i of [n,n+6]){
-          if(B)burst('clock-echo',around(i,12,43,mark),34,11,{part:'gear',delay:6,life:12});
-          else line('rewind',around(i,12,135,mark),mark,12,10,{delay:7,life:12,slow:18});
+          if(B)burst('clock-echo',around(i,12,43,mark),34,n>=3?15:11,{part:'gear',delay:6,life:12});
+          else line('rewind',around(i,12,135,mark),mark,12,n>=3?18:10,{delay:7,life:12,slow:18});
         }
       }
       break;

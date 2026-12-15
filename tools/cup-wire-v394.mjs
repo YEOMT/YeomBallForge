@@ -1,5 +1,7 @@
 // Run node tools/cup-wire-v394.mjs [--fast]. Synthetic local classroom, no live access.
 // --fast accelerates only Date.now() (4x). ACK latency/resource clocks are real.
+import {channel} from 'node:diagnostics_channel';
+import {Worker} from 'node:worker_threads';
 import {monitorEventLoopDelay} from 'node:perf_hooks';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -370,12 +372,28 @@ async function trial() {
 
 function distribution(values){
   const sorted=[...values].sort((a,b)=>a-b);
-  return {n:sorted.length,p95:sorted[Math.ceil(sorted.length*.95)-1],max:sorted.at(-1)};
+  return {n:sorted.length,p50:sorted[Math.ceil(sorted.length*.5)-1],p95:sorted[Math.ceil(sorted.length*.95)-1],max:sorted.at(-1)};
 }
+// Opt-in local telemetry. No packet contents, student identities or command IDs.
+const writes={},serialization=[],delays=channel('ballforge.delivery');
+let skipped=0,loadDuels=0;
+function profile({kind,ms,serializeMs}){
+  if(kind==='skip'){skipped++;return;}
+  if(serializeMs!=null)serialization.push(serializeMs);
+  (writes[kind]??=[]).push(ms);
+}
+delays.subscribe(profile);
+const workers=Array.from({length:process.argv.includes('--load')?6:0},()=>{
+  const w=new Worker(new URL('duel-load-v395.mjs',import.meta.url));
+  w.on('message',()=>loadDuels++);return w;
+});
 const timer=setInterval(sample,50);
 try {
   await trial();
   report.ackMs=Object.fromEntries(Object.entries(timings).map(([key,v])=>[key,distribution(v)]));
+  report.delivery={loadWorkers:workers.length,loadDuels,skipped,
+    encodeMs:distribution(serialization),writeMs:Object.fromEntries(Object.entries(writes).map(([k,v])=>[k,distribution(v)]))};
+  if(workers.length)assert.ok(loadDuels>0);
   report.elapsedMs=Math.ceil(performance.now()-started);
   const used=process.cpuUsage(cpu);
   const last=process.memoryUsage();
@@ -392,7 +410,8 @@ try {
   throw error;
 } finally {
   Date.now=actualNow;
-  lag.disable();
+  lag.disable();delays.unsubscribe(profile);
+  await Promise.all(workers.map(w=>w.terminate()));
   closing=true;clearInterval(timer);
   for(const peer of peers)peer.disconnect();
   await app.close();

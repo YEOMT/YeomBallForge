@@ -1,0 +1,115 @@
+{
+  "engine": "webkit",
+  "version": "18.4",
+  "errors": [],
+  "messages": [
+    "selectBattleSlot",
+    "queue",
+    "cancelQueue",
+    "challenge",
+    "challengeCancel",
+    "challengeRespond",
+    "challenge",
+    "queue",
+    "cancelQueue"
+  ],
+  "sizes": [
+    {
+      "width": 360,
+      "height": 800,
+      "box": {
+        "x": 21,
+        "y": 308,
+        "width": 318,
+        "height": 58
+      },
+      "doc": 360,
+      "scroll": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "box": {
+        "x": 21,
+        "y": 308,
+        "width": 348,
+        "height": 58
+      },
+      "doc": 390,
+      "scroll": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "box": {
+        "x": 21,
+        "y": 308,
+        "width": 388,
+        "height": 58
+      },
+      "doc": 430,
+      "scroll": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "box": {
+        "x": 92,
+        "y": 353,
+        "width": 584,
+        "height": 58
+      },
+      "doc": 768,
+      "scroll": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "box": {
+        "x": 39,
+        "y": 158,
+        "width": 380,
+        "height": 58
+      },
+      "doc": 844,
+      "scroll": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "box": {
+        "x": 220,
+        "y": 367.15625,
+        "width": 584,
+        "height": 58
+      },
+      "doc": 1024,
+      "scroll": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "box": {
+        "x": 244,
+        "y": 397.9375,
+        "width": 584,
+        "height": 58
+      },
+      "doc": 1366,
+      "scroll": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "box": {
+        "x": 521,
+        "y": 407,
+        "width": 584,
+        "height": 58
+      },
+      "doc": 1920,
+      "scroll": 0
+    }
+  ],
+  "done": true
+}
