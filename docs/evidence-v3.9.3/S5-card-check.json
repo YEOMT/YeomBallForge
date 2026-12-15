@@ -1,0 +1,48 @@
+{
+  "checked": 4374,
+  "sample": [
+    {
+      "pattern": "aaaaaaa",
+      "zone": "a",
+      "hp": 1071.0176400000003,
+      "body": 70.62110000000001,
+      "mass": 1.8354,
+      "speed": 179.45,
+      "bounce": 0.5
+    },
+    {
+      "pattern": "aaaaaab",
+      "zone": "a",
+      "hp": 1006.1074800000001,
+      "body": 70.62110000000001,
+      "mass": 1.7249999999999999,
+      "speed": 188.70000000000002,
+      "bounce": 0.6
+    },
+    {
+      "pattern": "aaaaaac",
+      "zone": "a",
+      "hp": 1046.6763300000002,
+      "body": 73.8606,
+      "mass": 1.7802,
+      "speed": 179.45,
+      "bounce": 0.5
+    }
+  ],
+  "ties": [
+    {
+      "draw": false,
+      "winnerId": "opp",
+      "reason": "decision_time",
+      "tieRule": "seeded_order",
+      "tolerance": 1e-10
+    },
+    {
+      "draw": false,
+      "winnerId": "opp",
+      "reason": "decision_double_ko",
+      "tieRule": "seeded_order",
+      "tolerance": 1e-10
+    }
+  ]
+}

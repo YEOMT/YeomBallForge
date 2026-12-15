@@ -18,7 +18,7 @@ if(isMainThread){
   for(const v of cfg.versions)for(const [job,levels] of Object.entries(cfg.jobs))
     for(const lv of levels)tasks.push({job,lv,v});
   const cursor=new SharedArrayBuffer(4),out=[];
-  await Promise.all(Array.from({length:Math.min(7,tasks.length)},()=>new Promise((res,rej)=>{
+  await Promise.all(Array.from({length:Math.min(cfg.workers??7,tasks.length)},()=>new Promise((res,rej)=>{
     const th=new Worker(new URL(import.meta.url),{workerData:{cfg,cursor,tasks}});
     th.on('message',rows=>out.push(...rows)).on('error',rej).on('exit',code=>code?rej(Error('worker '+code)):res());
   })));
