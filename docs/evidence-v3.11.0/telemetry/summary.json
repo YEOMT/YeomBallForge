@@ -11,19 +11,19 @@
   "classes": {
     "sig_bomb_reborn": {
       "matches": 140,
-      "ko": 120,
+      "ko": 123,
       "noContact": 0,
       "zeroSkillHits": 0,
-      "ultimateUses": 164,
+      "ultimateUses": 162,
       "skills": {
-        "bomb311-attach": 632,
-        "bomb311-fused": 633
+        "bomb311-attach": 629,
+        "bomb311-fused": 626
       },
       "hits": {
-        "bomb311-blast": 633
+        "bomb311-blast": 626
       },
       "damage": {
-        "bomb311-blast": 35521.79999999994
+        "bomb311-blast": 34869.59999999993
       }
     },
     "sig_current": {
@@ -35,15 +35,15 @@
       "skills": {
         "current311-launch": 1403,
         "current311-return": 1440,
-        "current311-end": 1314
+        "current311-end": 1315
       },
       "hits": {
         "current311-out": 926,
         "current311-back": 443
       },
       "damage": {
-        "current311-out": 28318.899999999867,
-        "current311-back": 12817.500000000022
+        "current311-out": 28322.899999999867,
+        "current311-back": 12820.400000000021
       }
     },
     "sig_dice": {
@@ -62,52 +62,52 @@
         "dice311-shock": 224
       },
       "damage": {
-        "dice311-slam": 14768.100000000004,
-        "dice311-flurry": 11871.800000000005,
+        "dice311-slam": 14774.000000000004,
+        "dice311-flurry": 11885.000000000005,
         "dice311-shock": 11810.599999999984
       }
     },
     "sig_mason": {
       "matches": 140,
-      "ko": 119,
+      "ko": 123,
       "noContact": 1,
       "zeroSkillHits": 0,
-      "ultimateUses": 224,
+      "ultimateUses": 229,
       "skills": {
         "mason311-preview": 1586,
-        "mason311-installed": 965,
-        "mason311-body": 1695,
-        "mason311-break": 893,
-        "mason311-projectile": 187
+        "mason311-installed": 962,
+        "mason311-body": 1687,
+        "mason311-break": 886,
+        "mason311-projectile": 186
       },
       "hits": {
-        "mason311-impact": 754,
-        "mason311-shard": 24
+        "mason311-impact": 752,
+        "mason311-shard": 26
       },
       "damage": {
-        "mason311-impact": 28703.700000000066,
-        "mason311-shard": 495.90000000000003
+        "mason311-impact": 29198.70000000007,
+        "mason311-shard": 540.8000000000001
       }
     },
     "sig_pendulum": {
       "matches": 140,
-      "ko": 118,
+      "ko": 120,
       "noContact": 0,
-      "zeroSkillHits": 4,
-      "ultimateUses": 129,
+      "zeroSkillHits": 5,
+      "ultimateUses": 124,
       "skills": {
-        "pendulum311-contact": 981,
-        "pendulum311-arc": 41
+        "pendulum311-contact": 985,
+        "pendulum311-arc": 39
       },
       "hits": {
-        "pendulum311-apex": 487,
+        "pendulum311-apex": 477,
         "pendulum311-echo": 9,
-        "pendulum311-resonance": 41
+        "pendulum311-resonance": 39
       },
       "damage": {
-        "pendulum311-apex": 24738.400000000067,
+        "pendulum311-apex": 24200.500000000065,
         "pendulum311-echo": 800,
-        "pendulum311-resonance": 2422.6
+        "pendulum311-resonance": 2259.1
       }
     },
     "sig_sporearmor": {
@@ -133,20 +133,20 @@
     }
   },
   "bomb": {
-    "cancelBeforeFirst": 46,
-    "peakRawPerRoot": 155.49584450400005,
-    "peakActualPerRoot": 158.54997559858384,
-    "roots": 578,
-    "single": 523,
+    "cancelBeforeFirst": 52,
+    "peakRawPerRoot": 153.62302346819996,
+    "peakActualPerRoot": 156.64037003662318,
+    "roots": 571,
+    "single": 516,
     "double": 55,
     "overBudget": 0,
-    "attached": 632,
-    "fused": 578,
-    "exploded": 633,
-    "actualDamage": 35520.58718501081,
-    "cancelledByKO": 55,
-    "detonationRate": 0.91456,
-    "settledAfterKOCancellation": 0.98635
+    "attached": 629,
+    "fused": 571,
+    "exploded": 626,
+    "actualDamage": 34864.32440207418,
+    "cancelledByKO": 58,
+    "detonationRate": 0.90779,
+    "settledAfterKOCancellation": 0.9896
   },
   "current": {
     "bothPaid": 406,
@@ -160,8 +160,8 @@
     "returnHit": 443,
     "bothHit": 382,
     "onlyReturn": 35,
-    "outDamage": 28312.921338703894,
-    "backDamage": 12816.285579143392
+    "outDamage": 28316.85196535082,
+    "backDamage": 12819.229954143393
   },
   "dice": {
     "natural": [
@@ -198,11 +198,11 @@
     ],
     "hpLost": [
       6110.425731210474,
-      5762.966414083558,
+      5776.170370333559,
       5624.800439598467,
       6187.968645081521,
       6941.426256983817,
-      7826.933324253198
+      7832.833324253198
     ],
     "wonWhenUsed": [
       128,
@@ -226,7 +226,7 @@
       {
         "face": 2,
         "hitRate": 0.45946,
-        "meanDamagePerUse": 22.25084,
+        "meanDamagePerUse": 22.30182,
         "winRatePerUse": 0.53282
       },
       {
@@ -250,17 +250,17 @@
       {
         "face": 6,
         "hitRate": 0.40711,
-        "meanDamagePerUse": 30.9365,
+        "meanDamagePerUse": 30.95982,
         "winRatePerUse": 0.55731
       }
     ]
   },
   "mason": {
-    "actualBodyWallCollision": 1695,
-    "projectileWallHit": 187,
-    "ownerHit": 442,
-    "protectedPassage": 965,
-    "terminalInstalls": 4,
+    "actualBodyWallCollision": 1687,
+    "projectileWallHit": 186,
+    "ownerHit": 449,
+    "protectedPassage": 962,
+    "terminalInstalls": 3,
     "overlapSpawn": 0,
     "maxStuckTicks": 0,
     "duplicateWallDamage": 0,
@@ -274,20 +274,20 @@
       0.68
     ],
     "peakTangentialSpeed": 414.13632,
-    "arcContacts": 981,
-    "central": 487,
+    "arcContacts": 985,
+    "central": 477,
     "teleportLikeCorrection": 0,
     "wallExit": 0,
     "zoneCastingWhenAnchorOutside": 0,
     "maxStep": 7.082726106398718,
     "anchorChanges": 0,
-    "reverse": 3091,
-    "pendulumReplayHash": "6bbf57078f8ca7fc192cb4f296961b0822e8d364019170e0f8998af1ba60fdab",
-    "arcContactRate": 0.49643,
+    "reverse": 3143,
+    "pendulumReplayHash": "3bf8792369caa716977426ac4c1c5403481a96471cffb1dbfced3418bdedf5d1",
+    "arcContactRate": 0.48426,
     "noContactMatchRate": 0
   },
   "spore": {
-    "directHitBlocked": 8236.394339102011,
+    "directHitBlocked": 8236.902160000102,
     "cloudContact": 670,
     "dotApplied": 2494,
     "dotRoots": 603,
@@ -314,22 +314,22 @@
     "budget": 0,
     "nonterminal": 0
   },
-  "rssPeak": 382083072,
+  "rssPeak": 373694464,
   "performance": {
     "sampleSize": 840,
     "duelMs": {
       "n": 840,
-      "p50": 155.797,
-      "p95": 397.088,
-      "p99": 490.929
+      "p50": 181.278,
+      "p95": 474.213,
+      "p99": 615.505
     },
     "limitTickMs": {
-      "n": 46,
-      "p50": 178.821,
-      "p95": 407.559,
-      "p99": 567.712
+      "n": 44,
+      "p50": 189.747,
+      "p95": 585.169,
+      "p99": 1010.029
     },
-    "cpuMs": 85688,
-    "elapsedMs": 152707
+    "cpuMs": 85640,
+    "elapsedMs": 178301
   }
 }

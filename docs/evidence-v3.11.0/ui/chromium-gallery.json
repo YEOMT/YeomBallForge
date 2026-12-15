@@ -1,0 +1,79 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "intake": {
+    "offers": [
+      "prism",
+      "gravity",
+      "hourglass",
+      "gomu_pirate",
+      "muhahan",
+      "sig_one_punch",
+      "sig_balloon",
+      "sig_warlord",
+      "sig_golden_spin",
+      "sig_vampire",
+      "sig_pendulum",
+      "sig_sporearmor"
+    ],
+    "secrets": 12,
+    "discovered": 32,
+    "bodies": 54,
+    "effects": [
+      "sig_bomb_reborn",
+      "sig_current",
+      "sig_dice",
+      "sig_mason",
+      "sig_pendulum",
+      "sig_sporearmor",
+      "sig_brawler",
+      "sig_taichi",
+      "sig_rail",
+      "sig_one_punch",
+      "sig_balloon",
+      "sig_warlord",
+      "sig_golden_spin",
+      "sig_vampire"
+    ],
+    "checks": 1512,
+    "before": {
+      "loaded": 110,
+      "failed": 0,
+      "decodedBytes": 28835840,
+      "decodeMs": 3564.1,
+      "requests": 110,
+      "cacheSize": 110,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0
+    },
+    "after": {
+      "loaded": 110,
+      "failed": 0,
+      "decodedBytes": 28835840,
+      "decodeMs": 3564.1,
+      "requests": 110,
+      "cacheSize": 110,
+      "pending": 0,
+      "listeners": 0,
+      "portraits": 0
+    },
+    "decoded": 127,
+    "decodeMedianMs": 0.20000004768371582,
+    "decodeP95Ms": 17.400000035762787
+  },
+  "fallback": {
+    "file": "ball_bomb_reborn_transcend_card.png",
+    "failed": 1
+  },
+  "visibility": {
+    "simulated": true,
+    "start": 0,
+    "hidden": true,
+    "stopped": 0,
+    "resumed": 240,
+    "rewound": 120
+  },
+  "done": true
+}

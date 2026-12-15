@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "node": "v24.24.0",
+  "version": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.11.0",
+    "contentVersion": "3.11.0",
+    "combatVersion": "3.11.0",
+    "economyVersion": "signature-economy-v3.11.0",
+    "abilityRevision": 16
+  },
+  "scope": "Isolated in-process synthetic 40 s duels, no network. 128x HP, alternating initial 36% / 100%. Not representative of production TTK or latency.",
+  "duels": 160,
+  "seeds": [
+    31143000,
+    31143159
+  ],
+  "level": 23,
+  "ticks": 384000,
+  "recordedFrames": 64160,
+  "events": 99617,
+  "casts": 2766,
+  "backwardForwardDecoded": 800,
+  "quantiles": "nearest rank; includes warm-up",
+  "tickMs": {
+    "n": 384000,
+    "p50": 0.066,
+    "p95": 0.572,
+    "p99": 5.31,
+    "max": 62.944
+  },
+  "simulationOnlyMs": {
+    "n": 160,
+    "p50": 688.909,
+    "p95": 1150.751,
+    "p99": 1412.318,
+    "max": 1805.794
+  },
+  "withValidationAndRecordingMs": {
+    "n": 160,
+    "p50": 1648.152,
+    "p95": 2492.698,
+    "p99": 3023.109,
+    "max": 3768.572
+  },
+  "cpuPerDuelMs": {
+    "n": 160,
+    "p50": 719,
+    "p95": 1109,
+    "p99": 1296,
+    "max": 1329
+  },
+  "process": {
+    "elapsedMs": 280789.6738,
+    "cpuMs": 123219,
+    "startRss": 76877824,
+    "peakRss": 365694976,
+    "sampledRss": {
+      "n": 160,
+      "p50": 322637824,
+      "p95": 350748672,
+      "p99": 359464960,
+      "max": 359665664
+    },
+    "gcBetweenRounds": true,
+    "sweeps": [
+      {
+        "duels": 16,
+        "heapUsed": 15999512,
+        "rss": 300068864
+      },
+      {
+        "duels": 32,
+        "heapUsed": 16287272,
+        "rss": 302702592
+      },
+      {
+        "duels": 48,
+        "heapUsed": 16994440,
+        "rss": 298045440
+      },
+      {
+        "duels": 64,
+        "heapUsed": 16549944,
+        "rss": 331976704
+      },
+      {
+        "duels": 80,
+        "heapUsed": 17634112,
+        "rss": 338415616
+      },
+      {
+        "duels": 96,
+        "heapUsed": 17945120,
+        "rss": 344633344
+      },
+      {
+        "duels": 112,
+        "heapUsed": 18626128,
+        "rss": 346574848
+      },
+      {
+        "duels": 128,
+        "heapUsed": 18346096,
+        "rss": 342745088
+      },
+      {
+        "duels": 144,
+        "heapUsed": 18490960,
+        "rss": 341098496
+      },
+      {
+        "duels": 160,
+        "heapUsed": 18486584,
+        "rss": 345989120
+      }
+    ]
+  },
+  "limits": {
+    "recordBytes": 2097152,
+    "responseBytes": 2228224,
+    "frames": 402,
+    "events": 40000,
+    "ticks": 2400,
+    "cachedFrames": 2
+  },
+  "workingBytesPeak": 1555825,
+  "decodedFramePeak": 8624,
+  "tally": {
+    "crimson": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1285
+    },
+    "frost": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1070
+    },
+    "bolt": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 722
+    },
+    "mace": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 638
+    },
+    "seed": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1006
+    },
+    "blade": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1231
+    },
+    "portal": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 804
+    },
+    "summoner": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1261
+    },
+    "crystal": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 725
+    },
+    "beam": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1072
+    },
+    "cue_master": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 745
+    },
+    "scrap_mech": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 717
+    },
+    "prism": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1284
+    },
+    "gravity": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 921
+    },
+    "hourglass": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1058
+    },
+    "gomu_pirate": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1548
+    },
+    "muhahan": {
+      "duels": 10,
+      "casts": 110,
+      "hits": 1550
+    },
+    "sig_brawler": {
+      "duels": 10,
+      "casts": 55,
+      "hits": 401
+    },
+    "sig_taichi": {
+      "duels": 10,
+      "casts": 54,
+      "hits": 197
+    },
+    "sig_rail": {
+      "duels": 10,
+      "casts": 62,
+      "hits": 145
+    },
+    "sig_pure_basic": {
+      "duels": 10,
+      "casts": 0,
+      "hits": 135
+    },
+    "sig_one_punch": {
+      "duels": 10,
+      "casts": 46,
+      "hits": 166
+    },
+    "sig_balloon": {
+      "duels": 10,
+      "casts": 60,
+      "hits": 126
+    },
+    "sig_warlord": {
+      "duels": 10,
+      "casts": 61,
+      "hits": 259
+    },
+    "sig_golden_spin": {
+      "duels": 10,
+      "casts": 83,
+      "hits": 299
+    },
+    "sig_vampire": {
+      "duels": 10,
+      "casts": 83,
+      "hits": 233
+    },
+    "sig_bomb_reborn": {
+      "duels": 10,
+      "casts": 45,
+      "hits": 178
+    },
+    "sig_current": {
+      "duels": 10,
+      "casts": 94,
+      "hits": 311
+    },
+    "sig_dice": {
+      "duels": 10,
+      "casts": 90,
+      "hits": 258
+    },
+    "sig_mason": {
+      "duels": 10,
+      "casts": 64,
+      "hits": 208
+    },
+    "sig_pendulum": {
+      "duels": 10,
+      "casts": 38,
+      "hits": 214
+    },
+    "sig_sporearmor": {
+      "duels": 10,
+      "casts": 61,
+      "hits": 550
+    }
+  },
+  "failed": []
+}
