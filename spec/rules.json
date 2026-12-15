@@ -1,9 +1,9 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.9.2",
-  "baseCommit": "711f93a943fe27c6f9d3dbd7ea20cc29da94fcbd",
+  "version": "3.9.3",
+  "baseCommit": "95ac5d7ad338a3255df56de2c05a63bd6e48e701",
   "rulesetId": "signature-v3",
-  "abilityRevision": 11,
+  "abilityRevision": 12,
   "economyVersion": "signature-economy-v3.9.2",
   "proposed": true,
   "levelUnit": "displayTarget",

@@ -1,3 +1,4 @@
+import {deniesMotion} from './unstoppable-v393.js';
 import {contactGain} from './signature-growth391.js';
 import {COMBAT} from '../content/classes.js';
 import {inside} from './signature-primitives.js';
@@ -72,6 +73,7 @@ function context(a,b,m,run){
     });
   }
   function kick(target,nx,ny,impulse){
+    if(deniesMotion(a,target,b,'kick'))return 0;
     return m.addKick(target,nx,ny,Math.max(-1.4*J,Math.min(1.4*J,impulse))/target.cl.mass);
   }
   function room(field=false,n=1){

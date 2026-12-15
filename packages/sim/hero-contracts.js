@@ -1,3 +1,4 @@
+import {deniesMotion} from './unstoppable-v393.js';
 // Small deterministic contracts shared by hero mechanics. No wall-clock time,
 // network state or cosmetic settings may participate in authoritative decisions.
 export const HERO_LIMITS = Object.freeze({field:30,projectile:120,proxy:120,fieldOwner:3,projectileOwner:6,proxyOwner:4,retryTicks:6,intentTicks:120,controlWindow:180,controlTicks:18,controlImmunity:120,swapImmunity:30});
@@ -60,6 +61,7 @@ export function heroContractMetrics(a){const s=state(a);return {owners:Object.fr
 // remain in their normal bounded velocity accumulators, with no release burst.
 export function applyHardControl(a,target,{duration,family='time',ownerId=null}={}){
   if(a.done||!alive(target)||!Number.isInteger(duration)||duration<=0)return 0;
+  if(deniesMotion(a,target,ownerId,family))return 0;
   const s=target.heroControl??={until:-1,intervals:[],immune:{}};
   s.intervals=s.intervals.filter(x=>x.end>a.tick-HERO_LIMITS.controlWindow);
   if(s.until>a.tick||(s.immune[family]??-1)>a.tick)return 0;
@@ -67,7 +69,8 @@ export function applyHardControl(a,target,{duration,family='time',ownerId=null}=
   const granted=Math.max(0,Math.min(duration,HERO_LIMITS.controlTicks-used));if(!granted)return 0;
   s.until=a.tick+granted;s.ownerId=ownerId;s.family=family;s.intervals.push({start:a.tick,end:s.until});s.immune[family]=s.until+HERO_LIMITS.controlImmunity;return granted;
 }
-export const isMotionFrozen=(a,target)=>alive(target)&&(target.heroControl?.until??-1)>a.tick;
+export const isMotionFrozen=(a,target)=>alive(target)&&(target.heroControl?.until??-1)>a.tick&&
+  !deniesMotion(a,target,target.heroControl.ownerId,'active-control');
 
 const CONTACT_PRIORITY=Object.freeze({cut:0,capture:1,reflect:2,clash:3,part:4,body:5});
 // Unknown/missing tags deny by default. Ownership changes only on reflection.
@@ -127,6 +130,7 @@ export function flushAtomicSwaps(a,{isLegal=legalHeroPosition}={}){
   const rank=new Map(orderedOwners(a).map((id,i)=>[id,i])),swaps=s.swaps.splice(0).sort((a,b)=>(rank.get(a.source.id)??999)-(rank.get(b.source.id)??999));
   for(const q of swaps){const {source,left,right,options}=q;let reason=null;
     if(a.done||q.tick!==a.tick||!alive(source)||!alive(left)||!alive(right))reason='inactive';
+    else if(deniesMotion(a,left,source,'swap')||deniesMotion(a,right,source,'swap'))reason='super-armor';
     else if((left.relocatedUntil??-1)>a.tick||(right.relocatedUntil??-1)>a.tick||left.teleportedAt===a.tick||right.teleportedAt===a.tick)reason='immune';
     else if(Math.hypot(left.x-right.x,left.y-right.y)>(options.range??Infinity))reason='range';
     let chosen=null;const from={left:{x:left.x,y:left.y},right:{x:right.x,y:right.y}};

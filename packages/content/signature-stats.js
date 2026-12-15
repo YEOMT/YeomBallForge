@@ -31,7 +31,7 @@ export function signatureProfile(classId,internalLevel,build={}){
     return {...profile,bodyPower:profile.bodyPower*1.04};
   if(classId!=='sig_pure_basic')return profile;
   // Grow the starting profile with normal levels. Prestige only changes
-  // the shared base stats. Final passive caps apply to every combination.
+  // the shared base stats. Apply every earned bonus before physical speed limits.
   const growth=Math.max(0,Math.min(1,(levelOf(internalLevel)-2)/13));
   const spawn=profile.spawn;
   const value=k=>spawn?spawn[k]+growth*(profile[k]-spawn[k]):profile[k];
@@ -42,8 +42,8 @@ export function signatureProfile(classId,internalLevel,build={}){
     choices['abc'.indexOf(pick)]?.forEach((delta,i)=>sum[i]+=delta);
   }
   const [hp,mass,body,drive,kick,wall]=sum.map(x=>x/100);
-  return {...profile,hpScale:Math.min(1.85,value('hpScale')*hp),mass:Math.min(1.60,value('mass')*mass),
-    bodyPower:Math.min(2.10,value('bodyPower')*body),speed:Math.min(210,value('speed')*drive),
+  return {...profile,hpScale:value('hpScale')*hp,mass:value('mass')*mass,
+    bodyPower:value('bodyPower')*body,speed:value('speed')*drive,
     kickFactor:Math.max(.88,kick),kickBounce:Math.min(.78,wall)};
 }
 

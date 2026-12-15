@@ -1,3 +1,4 @@
+import {deniesMotion} from './unstoppable-v393.js';
 import {domainSourceAllowed} from './domains.js';
 import {domainContains,domainShapeContains} from '../content/domain-geometry.js';
 import {interactionAllowed} from './hero-contracts.js';
@@ -70,7 +71,7 @@ export function tickLegacyMotion(a,b,c){
     const t=b.tether,q=t.target;
     if(q.alive&&t.until-a.tick<=3&&!t.domainReleased&&domainContains(a.domain,b,q)){
       const distance=Math.hypot(q.x-b.x,q.y-b.y);
-      if(distance<=b.cl.range*1.35){const angle=Math.atan2(q.y-b.y,q.x-b.x);q.kx+=Math.cos(angle)*22;q.ky+=Math.sin(angle)*22;t.domainReleased=true;note(a,b,c,'domain-chain-release',{targetId:q.id,impulse:22});}
+      if(distance<=b.cl.range*1.35&&!deniesMotion(a,q,b,'chain')){const angle=Math.atan2(q.y-b.y,q.x-b.x);q.kx+=Math.cos(angle)*22;q.ky+=Math.sin(angle)*22;t.domainReleased=true;note(a,b,c,'domain-chain-release',{targetId:q.id,impulse:22});}
     }
   }
 }
@@ -162,6 +163,7 @@ export function objectLegacyMotion(a,o,c){
   if(b.classId==='gravity'&&o.kind==='gravity'){
     const radius=Math.min(38,o.r),allowed=p=>domainContains(a.domain,b,p)&&Math.hypot(p.x-o.x,p.y-o.y)<=radius;
     for(const q of c.nearby(a,o,radius,b,3).filter(allowed)){
+      if(deniesMotion(a,q,b,'gravity-core'))continue;
       const [nx,ny]=c.unit(o.x-q.x,o.y-q.y);q.vx+=nx*.7;q.vy+=ny*.7;
       if(d.grade>=19){const outward=-(q.kx*nx+q.ky*ny);if(outward>0){q.kx+=nx*Math.min(1.5,outward*.06);q.ky+=ny*Math.min(1.5,outward*.06);}}
     }

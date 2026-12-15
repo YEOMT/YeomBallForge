@@ -44,6 +44,18 @@ for(const version of ['3.7.0','3.8.0']){
     await read(saved('evidence-v3.9.2/archive/'+version),version,expected);
   });
 }
+const v392='evidence-v3.9.2/replays/';
+for(const entry of JSON.parse(bytes(v392+'index.json'))){
+  test('v3.9.2 original '+entry.classId+' replays revision 11 without new movement state',async()=>{
+    const record=saved(v392+entry.classId);
+    assert.equal(entry.revision,11);
+    const frame=await read(record,'3.9.2',entry);
+    assert.ok(frame.balls.every(b=>!b.superArmor));
+    const hit=record.events.find(e=>e.tick===entry.tick&&e.kind===entry.kind&&e.rootAttackId===entry.rootAttackId);
+    assert.equal(hit.damage,entry.damage);
+    assert.equal(attackName(hit,record.snapshot.frozenBuilds),entry.name);
+  });
+}
 for(const version of ['3.9.0','3.9.1']){
   const base='evidence-v'+version+'/replays/';
   for(const entry of JSON.parse(bytes(base+'index.json'))){

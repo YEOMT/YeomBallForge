@@ -1,4 +1,4 @@
-import {SIGNATURE_META} from './signature-v3.js';
+import {SIGNATURE_META,SIGNATURE_CLASSES} from './signature-v3.js';
 import {effectiveDisplayLevel} from './economy.js';
 import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
@@ -34,8 +34,20 @@ function finalizePracticeInventory(lesson){
     if(lesson.receipts[slotId])Object.assign(lesson.receipts[slotId],{acknowledged:true,automatic:true});
   }
 }
+// The only resumable growth state is the private, in-memory practice lesson.
+// Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
+// a running match or a replay. Receipts and hidden offers keep their clocks.
+function resumePracticeSlot(b){
+  if(!signatureBuild(b)||b.locked||b.storageLocked||b.abilityRevision!==11||
+    b.buildVersion!=='3.9.2'||b.contentVersion!=='3.9.2'||b.combatVersion!=='3.9.2'||
+    b.economyVersion!==SIGNATURE_META.economyVersion||
+    (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
+  Object.assign(b,SIGNATURE_META);
+}
+
 export function tickPracticeLesson(lesson,now){
   ensure(Number.isFinite(now)&&now>=lesson.clockAt,'연습 시계를 확인하세요.');lesson.clockAt=now;
+  if(signatureBuild(lesson.inventory))for(const b of lesson.inventory.slots)resumePracticeSlot(b);
   for(const b of lesson.inventory.slots)if(signatureBuild(b)&&b.hiddenOffer&&now>=b.hiddenOffer.expiresAt)
     mutateBall(lesson.inventory,b.slotId,copy=>expireSignatureOffer(copy,now));
   if(lesson.phase==='QUIZ'&&now>=lesson.deadline)startPracticeForge(lesson,lesson.deadline);

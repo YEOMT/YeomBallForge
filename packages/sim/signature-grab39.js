@@ -1,3 +1,4 @@
+import {deniesMotion} from './unstoppable-v393.js';
 import { applyHardControl, HERO_LIMITS, isMotionFrozen } from './hero-contracts.js';
 
 const clamp = (value,lo,hi) => Math.max(lo, Math.min(hi,value));
@@ -19,6 +20,7 @@ export function untouchable(b,tick) {
 function invalid(c, active) {
   const {b,t,a,tick} = c;
   if (a.done || !alive(b) || !alive(t)) return 'ended';
+  if (deniesMotion(a,t,b,'grab')) return 'super-armor';
   if (b.teleportedAt===tick || t.teleportedAt===tick) return 'teleport';
   if (untouchable(t,tick) || untouchable(b,tick)) return 'invulnerable';
   if (b.controlImmuneUntil>tick || t.controlImmuneUntil>tick || b.controlImmune || t.controlImmune ||
@@ -69,7 +71,10 @@ function direction({a,t,b}, angle, rotation) {
 
 function prepare(c, e) {
   const {p,b,t,tick,s,ult:u} = c;
-  if (tick<(s.state.readyAt??0) || e.J_actual<=0 || invalid(c,false)) return;
+  if (tick<(s.state.readyAt??0) || e.J_actual<=0) return;
+  const reason=invalid(c,false);
+  if(reason==='super-armor')c.note('grab-cancel',{motionPhase:'end',cancelReason:reason,rootAttackId:e.rootAttackId});
+  if(reason)return;
   const z = c.zone(e);
   const base = .90 * c.skillUnit;
   const budget = base * (1 + (p(3)==='a' ? .05 : 0) + (p(12)==='a' ? .08 : 0) +
