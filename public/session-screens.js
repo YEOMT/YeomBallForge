@@ -1,4 +1,5 @@
 import {attendance,studentLink,who} from './classroom-live.js';
+import {finalLabels,finalModeFor,isTeamRoom} from './team-settings.js';
 export {who};
 import {displayLevelText} from './packages/content/economy.js';
 import {SIGNATURE_RULESET} from './packages/content/signature-v3.js';
@@ -31,20 +32,35 @@ export function roster(s, allowRemove = false) {
       (allowRemove?remove:'')+'</li>';
   }).join('')+'</ul>';
   const summary='등록 '+active.length+'명 · 접속 '+online.length+'명 · 재접속 대기 '+offline.length+'명';
-  const note=allowRemove&&active.length&&!online.length?'<p class="sf-attendance-note">학생이 한 명 이상 접속하면 시작할 수 있어요.</p>':'';
+  const note=allowRemove&&isTeamRoom(room)&&active.length<2?
+    '<p class="sf-attendance-note">흑백 팀 결정전은 학생 2명부터 시작할 수 있어요.</p>':
+    allowRemove&&active.length&&!online.length?'<p class="sf-attendance-note">학생이 한 명 이상 접속하면 시작할 수 있어요.</p>':'';
   return '<section class="sf-panel sf-people"><header class="sf-section-heading"><h3>참가자</h3><span>'+summary+'</span></header>'+
     note+(active.length?list([...offline,...online]):'<div class="sf-empty">첫 번째 학생을 기다리고 있습니다.</div>')+
     (waiting.length?'<h4>다음 판 대기 '+waiting.length+'명</h4>'+list(waiting):'')+'</section>';
 }
 
+function schedule(cfg){
+  const final=finalLabels[finalModeFor(cfg)];
+  return '<div class="sf-schedule"><span>문제 <b>60초</b></span><span>강화 <b>60초</b></span><span>'+
+    (cfg.mode==='ranking'?'리그 <b>'+Number(cfg.sessionMinutes)+'분</b> → '+final:'대진표 · 결승')+'</span></div>';
+}
+const teamNote='<p class="sf-team-note" role="status"><span><strong>1개의 볼만 육성</strong>리그 순위로 흑팀과 백팀을 편성해요.</span></p>';
+
 function settings(s) {
   const { room } = s;
-  const cfg = s.settingsDraft || room.settings;
+  const cfg = {...room.settings,...s.settingsDraft};
+  const final=finalModeFor(cfg);
   const bank = room.bank || {};
   const numeric = (key, label, min, max) => '<label>' + label + '<input type="number" name="' + key + '" value="' + esc(cfg[key]) + '" min="' + min + '" max="' + max + '" required></label>';
   return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings"><label>경기 방식<select name="mode">' +
     Object.entries(modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
-    '</select></label>'+numeric("sessionMinutes","리그 제한시간 (분)",1,60)+'<label>리그 시간 종료 후<select name="finalTournament"><option value="true"'+(String(cfg.finalTournament)==='true'?' selected':'')+'>최종 토너먼트</option><option value="false"'+(String(cfg.finalTournament)!=='true'?' selected':'')+'>리그 순위로 마무리</option></select></label><p class="sf-note">준비 2분은 별도입니다. 리그 종료 후 진행 중인 경기를 마치고, 선택한 방식으로 우승자를 정해요.</p>' +
+    '</select></label>'+(cfg.mode==='ranking'?
+      numeric('sessionMinutes','리그 제한시간 (분)',1,60)+
+      '<label>리그 종료 후<select name="finalMode">'+Object.entries(finalLabels).map(([id,label])=>
+        '<option value="'+id+'"'+(id===final?' selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
+      (final==='black_white'?teamNote:'<p class="sf-note">준비 2분은 별도입니다. 리그 종료 후 진행 중인 경기를 마치고, 선택한 방식으로 우승자를 정해요.</p>'):
+      '<p class="sf-note">문제와 강화 후 바로 개인 토너먼트를 시작해요.</p>') +
     '<button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
     '<div class="sf-rule"></div><h4>문제은행 관리</h4>' +
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
@@ -61,14 +77,15 @@ export function lobby(s) {
   qr.searchParams.set("url", url.toString());
   const bankLabel=room.bankIsDefault?'중3~고1 영단어 · 50문항 문제은행':
     (room.bank?.filename||'교사 문제은행')+' · '+Number(room.bank?.count||0)+'문항';
+  const team=isTeamRoom(room),theme=team?' bw-lobby':'';
   if (!s.teacher) return title("", me.waiting ? "다음 판을 기다리고 있어요" : "참가 완료") +
-    '<div class="sf-grid"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 문제가 나와요</p>'+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
-  return '<div class="sf-grid sf-host-lobby"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code bf-copyable">' +
-    esc(String(room.code).slice(0,3)) + '<span>' + esc(String(room.code).slice(3)) + '</span>' + '</strong><p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
+    '<div class="sf-grid'+theme+'"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 문제가 나와요</p>'+schedule(room.settings)+(team?teamNote:'')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
+  return '<div class="sf-grid sf-host-lobby'+theme+'"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code bf-copyable">' +
+    esc(String(room.code).slice(0,3)) + '<span>' + esc(String(room.code).slice(3)) + '</span>' + '</strong>' +
+    (team?'<p class="sf-format-label">흑백 팀 결정전 · 공 1개</p>':'')+'<p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
     button("copy","참가 링크 복사","",false,url.toString()) + '</div><p hidden data-qr-error>QR을 불러오지 못했어요. 코드나 링크로 참가하세요.</p><img data-qr alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
     '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3>' +
-    '<div class="sf-schedule"><span>문제 <b>60초</b></span><span>강화 <b>60초</b></span><span>'+
-    (room.settings.mode==='ranking'?'리그 <b>'+Number(room.settings.sessionMinutes)+'분</b>'+(room.settings.finalTournament?' → 최종 토너먼트':''):'대진표 · 결승')+'</span></div>' +
+    schedule(room.settings) +
     '<p class="sf-bank-label">'+esc(bankLabel)+'</p><details open><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>'+
     roster(s,true) + '</div>';
 }

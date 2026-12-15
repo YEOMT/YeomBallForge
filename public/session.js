@@ -17,6 +17,9 @@ import {ForegroundReceipt,forgeChoiceAllowed,forgeDisplayMs,classroomClock} from
 import {fillIcons} from './icons.js';
 import {teacherPrep,TeacherCast,teacherControls,affectedCount,nextAction} from './teacher-v331.js';
 import {reviewIds} from './signature-lab.js';
+import {isTeamRoom} from './team-settings.js';
+import {loadTeamArt} from './team-art.js';
+import {teamResults,teamStageLabel} from './team-finals.js';
 import {classResults} from './results-v331.js';
 
 export { getSavedSession };
@@ -104,7 +107,7 @@ export class SessionUI {
     this.change = e => { this.onChange(e).catch(err => this.notify(err.message)); };
     this.input = e => {
       const form = e.target.closest('[data-form="settings"]');
-      if (form) this.settingsDraft = Object.fromEntries(new FormData(form));
+      if (form) this.settingsDraft = {...this.room.settings,...this.settingsDraft,...Object.fromEntries(new FormData(form))};
     };
     this.submit = e => { this.onSubmit(e).catch(err => this.notify(err.message)); };
   }
@@ -178,12 +181,14 @@ export class SessionUI {
     this.me = message.me;
     if(this.resultsClock){
       if(old?.runId!==this.room.runId||this.room.phase!=='RESULTS')this.resultsClock.cancel();
-      else if(old?.phase!=='RESULTS')retainResult(this,old,this.resultsClock);
+      else if(!this.room.teamFinal&&old?.phase!=='RESULTS')retainResult(this,old,this.resultsClock);
     }
     if(this.attached&&old){
       const dialog=this.root.querySelector('dialog');
       if(!samePhase(old,this.room)&&dialog.querySelector('button[value="ok"]')&&dialog.open)dialog.close('cancel');
-      if(matchChanged&&dialog.open&&dialog.querySelector('[data-replay-pending],.sf-replay')){
+      const teamStage=this.room.teamFinal?.stage;
+      const teamStarted=teamStage&&teamStage!==old.teamFinal?.stage&&['countdown','live','holding'].includes(teamStage);
+      if((matchChanged||teamStarted)&&dialog.open&&dialog.querySelector('[data-replay-pending],.sf-replay')){
         this.connection.cancelReplay?.();
         closeLab(dialog);
       }
@@ -271,18 +276,22 @@ export class SessionUI {
       toolbar.append(head,shell.querySelector('[data-ops]'));
     }
     const hasClock = !['LOBBY','RESULTS'].includes(room.phase);
-    const phaseLabel=room.battle?.cupPresentation&&room.phase!=='RESULTS'?'토너먼트':room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
-    const phaseKey=[room.runId,room.phase,room.choiceOnly,room.paused,me.waiting].join(':');
+    const team=isTeamRoom(room),tf=room.teamFinal;
+    const modeLabel=team?'리그 → 흑백 팀 결정전':room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode];
+    if(room.phase==='LOBBY'&&(team||isTeamRoom({settings:this.settingsDraft||room.settings})))loadTeamArt('teamLobby');
+    shell.classList.toggle('is-team-final',!!tf);
+    const phaseLabel=tf?teamStageLabel(tf.stage):room.battle?.cupPresentation&&room.phase!=='RESULTS'?'토너먼트':room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
+    const phaseKey=[room.runId,room.phase,room.choiceOnly,room.paused,me.waiting,modeLabel,tf?.stage].join(':');
     if(this.phaseAnnouncementKey!==phaseKey){
       this.phaseAnnouncementKey=phaseKey;
-      nodeWith(this.root,'[data-phase-announcement]',esc(modes[room.settings.mode]+' · '+(room.paused?'잠시 멈췄어요':me.waiting?'다음 판 대기':phaseLabel)));
+      nodeWith(this.root,'[data-phase-announcement]',esc(modeLabel+' · '+(room.paused?'잠시 멈췄어요':me.waiting?'다음 판 대기':phaseLabel)));
     }
     const {online,waiting:late}=attendance(room);
     const role = this.teacher ? '접속 '+online.length+'명'+(late.length?' · 다음 판 대기 '+late.length+'명':'') :
       me.waiting ? "관전자" : esc(who(room,me.id,me.name||this.identity?.name||'학생'));
-    nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode]) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
+    nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modeLabel) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
       esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
-    const news=this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
+    const news=tf||this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
     nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier+(x.prestige??0))+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
     const body = this.root.querySelector("[data-body]");
     const liveRank=room.settings.mode==='ranking' && ['ACTIVE','DRAINING'].includes(room.phase);
@@ -295,7 +304,7 @@ export class SessionUI {
       this.broadcast?.destroy();this.broadcast=null;
       if(!this.ranking){body._html=null;this.ranking=new RankingView(body,this);}
       this.ranking.update();
-    } else if (room.phase === "BATTLE" || room.phase==="LOCKED"&&room.battle?.cupPresentation) {
+    } else if (room.phase === "BATTLE" || room.phase==="LOCKED"&&(tf||room.battle?.cupPresentation)) {
       this.ranking?.destroy();this.ranking=null;
       if (!this.broadcast) {
         body._html = null;
@@ -306,7 +315,7 @@ export class SessionUI {
       this.ranking?.destroy();this.ranking=null;
       this.broadcast?.destroy();
       this.broadcast = null;
-      const screen = this.teacher&&prep ? teacherPrep : me.waiting && !["RESULTS","LOBBY"].includes(room.phase) ? waiting : screens[room.phase];
+      const screen = tf&&room.phase==='RESULTS'?teamResults:this.teacher&&prep ? teacherPrep : me.waiting && !["RESULTS","LOBBY"].includes(room.phase) ? waiting : screens[room.phase];
       if(screen)this.renderScreen(body,screen);
     }
     // The first arrival (or last disconnect) changes the Start button but
@@ -325,7 +334,7 @@ export class SessionUI {
     const focused=body.contains(document.activeElement)?document.activeElement:null;
     const scrolls=[...body.querySelectorAll('.ct-roster ul,.sf-roster')].map(el=>el.scrollTop);
     const hostLobby=this.teacher&&room.phase==='LOBBY';
-    const key=hostLobby&&JSON.stringify([room.runId,room.settings,room.bank,room.bankIsDefault,this.bankError,this.busy]);
+    const key=hostLobby&&JSON.stringify([room.runId,room.settings,room.bank,room.bankIsDefault,this.bankError,this.busy,this.settingsDraft?.mode,this.settingsDraft?.finalMode]);
     const people=hostLobby&&body.querySelector('.sf-people');
     if(people&&key===this.lobbyKey){
       // A number field may be mid-edit, including native composition/caret
@@ -343,7 +352,7 @@ export class SessionUI {
       const open=[...body.querySelectorAll('details')].map(el=>el.open);
       if(!nodeWith(this.root,'[data-body]',screen(this)))return;
       const field=focused?.name;
-      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalTournament'].includes(field))
+      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode'].includes(field))
         body.querySelector('[name="'+field+'"]')?.focus({preventScroll:true});
       if(same)body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
       const canvas=body.querySelector('canvas[data-emblem]');
@@ -461,6 +470,7 @@ export class SessionUI {
       bindGuide(this.root.querySelector('dialog'),known);
       return closed;
     }
+    if(action.startsWith('team')&&this.broadcast?.team)return this.broadcast.team.action(action,value);
     if(action.startsWith('cup')&&this.broadcast?.cup){
       const cast=this.broadcast,board=cast.cup,cp=cast.latest.cupPresentation;
       if(action==='cupDetail'){
@@ -508,10 +518,10 @@ export class SessionUI {
       case 'endRanking':
       case 'advance': {
         if(!this.teacher||this.busy||r.paused)break;
-        const label=action==='advance'?nextAction(r):r.settings.finalTournament?'리그 마감 · 토너먼트 시작':'수업 종료';
+        const label=action==='advance'?nextAction(r):isTeamRoom(r)?'리그 마감 · 팀 편성':r.settings.finalTournament?'리그 마감 · 토너먼트 시작':'수업 종료';
         if(!label)break;
         const copy='<p>남은 시간 '+formatClock(this.remaining())+' · 영향받는 학생 '+affectedCount(r)+'명</p>'+
-          (action==='endRanking'?'<p>진행 중인 경기와 선택을 마친 뒤 '+(r.settings.finalTournament?'리그 순위로 최종 토너먼트를 시작합니다.':'시상으로 넘어갑니다.')+'</p>':'');
+          (action==='endRanking'?'<p>진행 중인 경기와 선택을 마친 뒤 '+(isTeamRoom(r)?'리그 순위와 출전 공을 확정하고 흑백 팀을 편성합니다.':r.settings.finalTournament?'리그 순위로 최종 토너먼트를 시작합니다.':'시상으로 넘어갑니다.')+'</p>':'');
         if(!await this.modal(label+'?',copy,label))break;
         // The class may already have advanced while the teacher checked the timer.
         if(this.room.phaseRevision!==r.phaseRevision||this.room.runId!==r.runId||this.room.phase!==r.phase||
@@ -603,6 +613,9 @@ export class SessionUI {
   async onChange(event) {
     if(this.locked||this.busy)return;
     if(event.target.matches('[data-forge-protect]')&&!this.ranking){this.protect=event.target.checked;this.render();return;}
+    if(this.teacher&&this.room.phase==='LOBBY'&&event.target.matches('[data-form=settings] select:is([name=mode],[name=finalMode])')){
+      this.input(event);this.render();return;
+    }
     if (event.target.dataset.file !== "bank") return;
     const file = event.target.files?.[0];
     if(!file||!this.teacher||this.room.phase!=='LOBBY')return;
@@ -626,7 +639,7 @@ export class SessionUI {
     event.preventDefault();
     if(this.locked||!this.teacher||this.room.phase!=='LOBBY')return;
     const cfg = Object.fromEntries(new FormData(event.target));
-    if('finalTournament' in cfg)cfg.finalTournament=cfg.finalTournament==='true';
+    if(cfg.mode==='tournament'){delete cfg.sessionMinutes;delete cfg.finalMode;}
     for (const k of ["quizSeconds","forgeSeconds","questionCount","sessionMinutes"]) if(k in cfg)cfg[k] = Number(cfg[k]);
     await this.cmd("settings",cfg,() => { this.settingsDraft = null; this.notify("수업 설정을 저장했습니다."); });
   }

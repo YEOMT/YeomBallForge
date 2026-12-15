@@ -1,0 +1,20 @@
+.sf-host-lobby .sf-settings select[name=finalMode]{width:100%}
+.sf-host-lobby .sf-team-note,.sf-wait .sf-team-note{
+  display:flex;align-items:center;gap:10px;line-height:1.5;font-size:.92rem;
+  background:#14202b;color:#eff7fc;border:1px solid #42566b;border-radius:10px;
+  padding:10px 12px;word-break:keep-all;margin:0;
+}
+.sf-host-lobby .sf-team-note strong,.sf-wait .sf-team-note strong{display:block;color:#ffe097}
+.sf-team-note::before{
+  content:"";width:20px;height:20px;flex:0 0 auto;border-radius:50%;
+  background:linear-gradient(120deg,#241e38 48%,#f0b86c 49% 51%,#eeffff 52%);
+  border:1px solid #ebc08d;box-shadow:0 2px 6px #03070b88;
+}
+.sf-wait .sf-team-note{text-align:left}
+.bw-lobby .sf-wait .sf-schedule{justify-content:center}
+.bw-lobby .sf-invite .sf-format-label{font-size:.82rem;color:#ffe097;font-weight:800;line-height:1.45;margin:.4rem 0}
+.sf-host-lobby .sf-settings label:has([name=finalMode]):has([value=black_white]:checked) select{border-color:#eaba79}
+@media(max-width:520px){
+  .sf-host-lobby .sf-settings select[name=finalMode]{font-size:1rem}
+  .bw-lobby .sf-invite .sf-format-label{font-size:.78rem}
+}

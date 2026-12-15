@@ -33,7 +33,7 @@ try{
   await teacher.locator('[name=password]').fill(password);
   await teacher.locator('.entry-form [type=submit]').click();
   await teacher.locator('[name=sessionMinutes]').waitFor();
-  assert.equal(await teacher.locator('[name=finalTournament]').inputValue(),'true');
+  assert.equal(await teacher.locator('[name=finalMode]').inputValue(),'individual_tournament');
   await teacher.locator('[name=sessionMinutes]').fill('1');
   await teacher.locator('[data-form=settings] [type=submit]').click();
   await teacher.waitForFunction(()=>document.querySelector('.sf-schedule')?.textContent.includes('1분'));

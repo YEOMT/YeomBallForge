@@ -292,6 +292,7 @@ export function createGameServer(options = {}) {
       user.seen.clear();
     }
     room.competition = null;
+    room.teamFinal = null;
     room.ranking = null;
   }
   wss.on('connection', (ws, req) => {
@@ -346,8 +347,7 @@ export function createGameServer(options = {}) {
             let code;
             do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
             const created = new Room(code, now, rulesetId);
-            ensure(msg.finalTournament===undefined||typeof msg.finalTournament==='boolean','최종 토너먼트 설정을 확인하세요.');
-            if(msg.finalTournament!==undefined)created.settings.finalTournament=msg.finalTournament;
+            created.teacherAction({type:'settings',finalTournament:msg.finalTournament,finalMode:msg.finalMode},now);
             rooms.set(code, created);
             data = attach(created, created.teacher);
           } else {
@@ -459,7 +459,7 @@ export function createGameServer(options = {}) {
             if(p.socket.bufferedAmount>STALE_BUFFER&&!outputStates.get(p.socket)?.replay)p.socket.close(1013,'slow connection');
             continue;
           }
-          const focus=tournament?'cup:'+p.role+':'+(room.cup?.playbackId(p)??room.focus(p)):
+          const focus=room.teamFinal?'team':tournament?'cup:'+p.role+':'+(room.cup?.playbackId(p)??room.focus(p)):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
           if (!cache.has(focus)) {
             const packet=room.battlePacket(p);

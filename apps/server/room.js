@@ -1,7 +1,8 @@
+import {TeamFinal,TEAM_COMMANDS} from './team-finals.js';
 import {championship} from './championship.js';
 import {resultLedger} from '../../packages/sim/replay.js';
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
-import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
+import { DEFAULTS, finalSettings, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
 import { tierOf, ECONOMY_VERSION, ECONOMY_RULES } from '../../packages/content/economy.js';
 import { createCompetition, stepCompetition, competitionSnapshot, arenaSnapshot } from '../../packages/sim/index.js';
 import {SIGNATURE_RULESET,SIGNATURE_META,signatureName} from '../../packages/content/signature-v3.js';
@@ -18,7 +19,7 @@ import {CLASSES} from '../../packages/content/classes.js';
 import {FeaturedMatches} from './broadcast.js';
 import { defaultBank, parseBank, bankPreview, publicQuestion } from './quiz.js';
 
-const TEACHER_COMMANDS = new Set(['settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession','watchMode']);
+const TEACHER_COMMANDS = new Set([...TEAM_COMMANDS,'settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession','watchMode']);
 const modes = new Set(CLASSROOM_MODES);
 const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
@@ -66,6 +67,7 @@ export class Room {
     this.left = 0;
     this.competition = null;
     this.cup=null;
+    this.teamFinal=null;
     this.ranking = null;
     this.lastBroadcast = null;
     this.broadcastHoldUntilTick=0;
@@ -92,6 +94,7 @@ export class Room {
   active() { return [...this.students.values()].filter(p => !p.waiting); }
   startQuiz(now) {
     ensure(this.phase === 'LOBBY', '로비에서 시작할 수 있습니다.');
+    if(this.settings.finalMode==='black_white')ensure(signatureBuild(this)&&this.active().length>=2,'흑백 팀 결정전은 학생 2명 이상이 필요합니다.');
     ensure(this.students.size, '참가 학생이 한 명 이상 필요합니다.');
     ensure(this.active().some(p=>p.socket?.readyState===1), '접속 중인 학생이 한 명 이상 필요합니다.');
     ensure(modes.has(this.settings.mode),'랭킹 도전 또는 토너먼트를 선택하세요.');
@@ -109,7 +112,7 @@ export class Room {
       const cup=this.competition?.done?this.competition.results.tournament:null;
       this.awards=championship(league,cup);
     }
-    if(phase==='RESULTS'&&this.competition?.done&&signatureBuild(this)){
+    if(phase==='RESULTS'&&(this.competition?.done||this.teamFinal||this.ranking?.teamMode)&&signatureBuild(this)){
       // Keep the frozen tournament build intact. The mutable inventory slot
       // (if this was not the temporary core) no longer belongs to a match.
       for(const p of this.active()){
@@ -130,6 +133,7 @@ export class Room {
     this.accumulator = 0;
   }
   advance(now) {
+    ensure(!this.teamFinal,'팀 결선 진행 버튼을 사용하세요.');
     if(this.cup&&['LOCKED','BATTLE'].includes(this.phase))return this.cup.advance(now,true);
     switch (this.phase) {
       case 'LOBBY': return this.startQuiz(now);
@@ -140,6 +144,11 @@ export class Room {
         return this.setPhase(this.competition.done ? 'RESULTS' : 'BATTLE', now);
       default: throw new Error('현재 단계에서는 다음 단계로 넘길 수 없습니다.');
     }
+  }
+  startTeamFinal(now,standings){
+    ensure(this.ranking?.teamMode&&!this.teamFinal&&!this.competition,'팀 결정전이 이미 시작됐습니다.');
+    this.teacher.focus=this.teacher.pinnedMatchId=null;
+    this.teamFinal=new TeamFinal(this,standings,now);
   }
   startTournament(now,seedOrder=null){
         ensure(this.settings.mode==='tournament'||this.ranking?.finalsStarted,'새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
@@ -157,6 +166,7 @@ export class Room {
   tick(now) {
     if(this.ranking&&!this.closed&&['QUIZ','FORGE','ACTIVE','DRAINING'].includes(this.phase))return this.ranking.tick(now);
     if (this.closed || this.paused) return false;
+    if(this.teamFinal)return this.teamFinal.tick(now);
     const previousStage=this.cup?.stageId;
     if(this.cup&&['LOCKED','BATTLE'].includes(this.phase)&&this.cup.beforeTick(now))
       return this.cup.stageId!==previousStage;
@@ -209,6 +219,7 @@ export class Room {
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
     this.cup=null;
+    this.teamFinal=null;
     this.ranking = null;
     this.lastBroadcast = null;this.broadcastHoldUntilTick=0;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
@@ -260,7 +271,7 @@ export class Room {
       ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
       result = this.teacherAction(msg, now);
     } else if (msg.type === 'watch') {
-      ensure(!this.paused,'일시정지 중에는 중계 경기를 변경할 수 없습니다.');
+      ensure(!this.teamFinal&&!this.paused,'팀 결선 또는 일시정지 중에는 중계 경기를 변경할 수 없습니다.');
       if(this.ranking&&!this.competition) {
         ensure(p.role==='teacher'||msg.matchId===p.currentMatch,'학생은 자신의 경기를 관전할 수 있습니다.');
         ensure(msg.matchId===null||this.ranking.active.has(msg.matchId)||this.ranking.records.has(msg.matchId),'현재 경기 또는 보존된 결과를 선택하세요.');
@@ -282,6 +293,7 @@ export class Room {
       }
       }
     } else if(msg.type==='replay'&&this.ranking&&this.settings.mode==='ranking') {
+      if(this.teamFinal?.records.has(msg.matchId))return this.teamFinal.replay(msg.matchId);
       return this.ranking.replay(p,msg.matchId);
     } else if (msg.type === 'cheer') {
       ensure(this.phase === 'BATTLE' && !this.paused && EMOJI.includes(msg.emoji) && now - p.lastCheer >= 2400, '잠시 뒤 다시 응원하세요.');
@@ -330,6 +342,10 @@ export class Room {
   }
   announcementsAt(now){return this.announcements.filter(x=>now-x.at<6500).slice(-2);}
   teacherAction(msg, now) {
+    if(TEAM_COMMANDS.includes(msg.type)){
+      ensure(this.teamFinal,'팀 결선이 아닙니다.');
+      return this.teamFinal.command(msg,now);
+    }
     switch (msg.type) {
       case 'settings': {
         ensure(this.phase === 'LOBBY', '로비에서만 설정할 수 있습니다.');
@@ -338,6 +354,8 @@ export class Room {
         ensure(modes.has(next.mode) && intIn(next.questionCount, 1, 1500) &&
           next.quizSeconds===DEFAULTS.quizSeconds && next.forgeSeconds===DEFAULTS.forgeSeconds && intIn(next.sessionMinutes,1,60) &&
           typeof next.finalTournament==='boolean'&&getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 60초와 리그 시간(1~60분)을 확인하세요.');
+        Object.assign(next,finalSettings(next,msg));
+        ensure(next.finalMode!=='black_white'||signatureBuild(this),'흑백 팀 결정전은 최신 수업에서만 가능합니다.');
         next.questionCount=this.bank.count;
         this.settings = next;
         break;
@@ -364,6 +382,7 @@ export class Room {
       }
       case 'start': this.startQuiz(now); break;
       case 'watchMode':
+        ensure(!this.teamFinal,'팀 결선은 한 경기씩 함께 봅니다.');
         if(this.cup)return this.cup.watch(msg);
         ensure(typeof msg.enabled==='boolean','자동 중계 설정을 확인하세요.');
         this.teacher.autoWatch=msg.enabled;this.teacher.pinnedMatchId=null;
@@ -378,6 +397,10 @@ export class Room {
       case 'endSession':
         ensure(msg.confirm===true,'수업 종료를 확인하세요.');
         ensure(!this.choiceOnly,'선택 마무리 시간입니다.');
+        if(this.teamFinal?.stage==='void'){
+          this.teamFinal.validate(msg);
+          this.teamFinal.abort(now,'무효 경기로 팀 결선을 종료했습니다.');break;
+        }
         ensure(this.ranking&&['QUIZ','FORGE','ACTIVE'].includes(this.phase),'준비 또는 자유시간에 종료할 수 있습니다.');
         if(this.phase==='ACTIVE')this.ranking.end(now);else this.ranking.finish();break;
       case 'pause':
@@ -392,7 +415,7 @@ export class Room {
         ensure(this.paused, '이미 진행 중입니다.');
         this.paused = false;
         this.phaseRevision++;
-        this.deadline = this.phase === 'BATTLE' ? null : now + this.left;
+        this.deadline = this.teamFinal || this.phase === 'BATTLE' ? null : now + this.left;
         this.lastTickAt = now;
         if(this.ranking)this.ranking.lastAt=now;
         break;
@@ -402,6 +425,7 @@ export class Room {
     return {};
   }
   focus(p) {
+    if(this.teamFinal)return this.teamFinal.currentMatchId;
     if(this.cup)return this.cup.focus(p);
     if(this.ranking&&!this.competition)return this.ranking.focus(p);
     const active = this.competition?.active ?? [];
@@ -433,6 +457,7 @@ export class Room {
     if(selected?.done && (this.lastBroadcast?.id!==selected.id||this.lastBroadcast?.tick!==selected.tick))this.lastBroadcast=arenaSnapshot(selected);
   }
   resultsFor(p) {
+    if(this.teamFinal)return {league:this.ranking.leagueStandings,team:this.teamFinal.result??null};
     if (!this.competition) return null;
     const results = this.competition.results;
     if(this.ranking?.finalsStarted)return {...results,league:this.ranking.leagueStandings};
@@ -453,6 +478,7 @@ export class Room {
       cause: result?.cause ?? ball.cause ?? null };
   }
   frame(p,includeEnding=true) {
+    if(this.teamFinal)return this.teamFinal.frame();
     if(this.ranking&&!this.competition)return this.ranking.frame(p,includeEnding);
     const c = this.competition;
     if (!c) return null;
@@ -496,13 +522,14 @@ export class Room {
           .map(m=>({...m,result:m.winnerId===p.id?'win':'loss',opponent:m.players.find(x=>x.id!==p.id)}));
       }
       return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
-        serverTime:now,remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
+        serverTime:now,remainingMs:this.teamFinal?this.teamFinal.remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
         choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,
         ...(isTeacher&&this.choiceOnly?{pendingStudents:this.ranking.pendingStudents()}:{}),
+        ...(this.teamFinal?{teamFinal:this.teamFinal.view(isTeacher)}:{}),
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?
-          {...(this.competition?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}),
+          {...(this.competition||this.teamFinal?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}),
             ...(this.awards?{awards:this.awards}:{})}:null,
-        cheers:this.competition&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
+        cheers:(this.competition||this.teamFinal)&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
         announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
