@@ -155,7 +155,9 @@ function taichi(c,phase,e,s){
   const ult=c.use();
   const q=Math.min(1,s.stored.q);
   s.stored=null;next(s,tick,180-(p(6)==='b'?12:0));
-  const budget=.60*D*q*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
+  // Spend only the impulse measured on the first contact. The Lv.20
+  // increase applies to a committed return, including between ultimates.
+  const budget=(b.level===19 ? .66 : .60)*D*q*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
     (q===1&&p(15)==='b'?.08:0)+(extra==='b'?.10:0)+(zone==='a'?.05:zone==='b'?.12:0)+
     (ult==='a'?.10:ult==='b'?.20*q:0));
   const root=c.root(budget,e);
@@ -169,8 +171,19 @@ function taichi(c,phase,e,s){
   if(p(12)==='c')s.recoil={rootId:root.id,nx,ny};
 }
 
-// Each ride chooses a tangent from the inbound velocity alone. At most one
-// adjacent wall can replace it. Elapsed time and distance never reset.
+// Choose using the incoming motion, available wall and previous miss only.
+// Distances are world units. The corner path still has one total time budget.
+const RAIL_SECONDS=.42, RAIL_LENGTH=75, RAIL_CUE=9, RAIL_ARMOR=48;
+function railDirection(c,r){
+  const {p,b,a}=c;
+  const angle=(40+(p(6)==='c'?5:0)+(p(12)==='c'?5:0))*DEG;
+  // Commit the inward diagonal before takeoff. Use the remaining wall to
+  // avoid bouncing immediately back into the same corner. Never sample rivals.
+  const ahead=(a.width/2-b.x)*r.tx+(a.height/2-b.y)*r.ty;
+  const along=ahead<r.remaining?-1:1;
+  const tangent=along*Math.cos(angle);
+  return {nx:r.tx*tangent-r.nx*Math.sin(angle),ny:r.ty*tangent-r.ny*Math.sin(angle)};
+}
 function startRide(c,s,e){
   const {b,p,tick}=c;
   const zone=c.zone(e);
@@ -182,28 +195,41 @@ function startRide(c,s,e){
   let spin=sign(c,'ride',tangent);
   if(nx&&e.ny)spin=-e.ny*nx;
   if(ny&&e.nx)spin=e.nx*ny;
-  const duration=Math.round(60*Math.max(.12,(zone==='a'?.14:zone==='b'?.28:.22)-(p(3)==='c'?.03:0)));
+  const duration=Math.round(60*(RAIL_SECONDS+(zone==='a'?-.08:zone==='b'?.06:0)-(p(3)==='c'?.03:0)));
+  const previous=s.railMiss;
+  if(previous?.nx===nx&&previous.ny===ny)spin=-previous.spin;
+  const speed=Math.min(CAP,Math.max(b.cl.speed*.75,e.speed));
+  let length=Math.min(RAIL_LENGTH,speed*(duration-1)/60);
+  // Start toward the nearer corner. Keep enough runway for the tell.
+  if(!previous)spin=nx?nx*Math.sign(b.y-c.a.height/2||1):-ny*Math.sign(b.x-c.a.width/2||1);
+  const available=nx?(nx*spin>0?c.a.height-b.y:b.y):(-ny*spin>0?c.a.width-b.x:b.x);
+  // B may take one early corner before the cue, without resetting the timer.
+  const runway=available-c.a.inset-b.r;
+  if(zone!=='b'||runway>length*.4){
+    if(runway<length*.35)spin*=-1;
+    else length=Math.min(length,runway-1);
+  }
   const root=c.root(0); // reserve identity only until the actual body contact
-  const ride=s.rail39={sliding:true,until:tick+duration,speed:Math.min(CAP,Math.max(b.cl.speed*.75,e.speed)),
-    remaining:2*R,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
-  if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'rail',root.id,duration+24);
+  const ride=s.rail39={sliding:true,until:tick+duration,speed,origin:{nx,ny,spin},
+    remaining:length,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
+  if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'rail',root.id,Math.min(RAIL_ARMOR,duration+24));
   next(s,tick,198-(p(9)==='a'?12:0));
-  c.note('rail-slide',{durationTicks:duration,nx,ny,x:e.x,y:e.y,rootAttackId:ride.root.id});
+  c.note('rail-slide',{durationTicks:duration,nx,ny,tx:ride.tx,ty:ride.ty,x:e.x,y:e.y,rootAttackId:ride.root.id});
 }
 
 function launch(c,r){
   const {b,p,tick}=c;
   r.ult=c.use();
   if(r.ult)r.root.abilityId=c.s.ultimate.id;
-  if(b.armor?.root===r.root.id)b.armor.untilTick=tick+24;
+  if(b.armor?.root===r.root.id)b.armor.untilTick=Math.min(b.armor.untilTick,tick+24);
   const live=r.zone&&c.zone()===r.zone;
-  const angle=clamp(40+(p(6)==='c'?5:0)+(p(12)==='c'?5:0),25,55)*DEG;
   const gain=Math.min(.35,.2+(p(3)==='a'?.04:0)+(p(12)==='a'?.04:0)+
     (live&&r.zone==='a'?.08:0)+(live&&r.extra==='a'?.05:0)+(r.ult==='a'?.08:0));
-  const duration=Math.round(60*Math.min(1.47,(b.level===19?1.30:1.15)+(p(6)==='a'?.1:0)+(p(15)==='a'?.1:0)+
+  // Extend only the validity of the first paid contact. No speed boost,
+  // extra banks, extra hits or refresh at the wall. Card durations stack as before.
+  const duration=(b.level===19?39:15)+Math.round(60*Math.min(1.47,(b.level===19?1.30:1.15)+(p(6)==='a'?.1:0)+(p(15)==='a'?.1:0)+
     (r.ult==='a'?.12:0)-(live&&r.zone==='a'?.1:0)));
-  const nx=r.tx*Math.cos(angle)-r.nx*Math.sin(angle);
-  const ny=r.ty*Math.cos(angle)-r.ny*Math.sin(angle);
+  const {nx,ny}=r.direction??railDirection(c,r);
   const v=r.speed*(1+gain);
   // Carry earned knockback through launch. Only the drive is re-aimed.
   redirect(b,nx*v+b.kx,ny*v+b.ky);
@@ -215,6 +241,7 @@ function rail(c,phase,e,s){
   const {b,tick,p}=c;
   const r=s.rail39;
   function miss(){
+    s.railMiss=r.origin;
     if(p(9)==='c')refund(s,12,198);
     if(r.extra==='c'&&c.zone()===r.zone)refund(s,12,198);
     s.rail39=null;
@@ -225,12 +252,16 @@ function rail(c,phase,e,s){
       return;
     }
     if(r.sliding){
-      if(r.zone==='b'&&c.zone(e)==='b'&&!r.turned&&r.remaining>0){
+      if(r.zone==='b'&&c.zone(e)==='b'&&!r.turned&&!r.direction&&r.remaining>0){
         [r.tx,r.ty,r.nx,r.ny]=[-r.nx,-r.ny,r.tx,r.ty];
         r.turned=true;
+        c.note('rail-turn',{durationTicks:r.until-tick,nx:r.nx,ny:r.ny,tx:r.tx,ty:r.ty,rootAttackId:r.root.id});
       }else{
         // At the end of a wall the tangent must face back into the arena.
-        r.tx*=-1;r.ty*=-1;launch(c,r);
+        if(r.tx*e.nx+r.ty*e.ny>0){
+          r.tx*=-1;r.ty*=-1;
+          c.note('rail-turn',{durationTicks:r.until-tick,nx:r.nx,ny:r.ny,tx:r.tx,ty:r.ty,rootAttackId:r.root.id});
+        }
       }
     }else if((r.banks??0)<(r.ult==='c'?2:1))r.banks=(r.banks??0)+1;
     else miss();
@@ -240,6 +271,7 @@ function rail(c,phase,e,s){
   if(phase==='before'){
     if(b.teleportedAt===tick||!b.alive||b.flinchUntil>=tick&&r.sliding){
       s.rail39=null;
+      if(r.sliding)c.note('rail-cancel',{rootAttackId:r.root.id});
       if(b.armor?.root===r.root.id)endArmor(c.a,b);
       return;
     }
@@ -247,6 +279,10 @@ function rail(c,phase,e,s){
   }
   if(phase==='motor'&&r.sliding){
     if(tick>=r.until||r.remaining<=1e-5){launch(c,r);return;}
+    if(!r.direction&&r.until-tick<=RAIL_CUE){
+      r.direction=railDirection(c,r);
+      c.note('rail-warning',{...r.direction,durationTicks:r.until-tick,rootAttackId:r.root.id});
+    }
     const v=Math.min(r.speed,r.remaining*60/(r.until-tick));
     b.vx=r.tx*v;b.vy=r.ty*v;b.heading=Math.atan2(r.ty,r.tx);
     r.remaining-=v/60;
@@ -254,7 +290,8 @@ function rail(c,phase,e,s){
   if(phase==='contact'){
     // A body interrupts the ride without awarding a pre-launch ram.
     s.rail39=null;
-    if(r.sliding)return;
+    if(r.sliding){c.note('rail-cancel',{rootAttackId:r.root.id});return;}
+    s.railMiss=null;
     const extra=r.extra==='b'&&c.zone(e)===r.zone;
     const budget=.60*c.skillUnit*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
       (r.ult==='a'?.10:r.ult==='b'?.2:r.ult==='c'?.08:0)+(extra?.1:0));

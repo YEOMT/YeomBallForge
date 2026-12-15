@@ -1,0 +1,130 @@
+{
+  "engine": "webkit",
+  "version": "18.4",
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 768,
+      "doc": 1366,
+      "arena": [
+        28,
+        167,
+        917,
+        592
+      ],
+      "bottom": 759,
+      "distortion": 0.00008518903446752546,
+      "ratio": 0.699,
+      "tiny": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "doc": 1920,
+      "arena": [
+        91,
+        167,
+        1221,
+        904
+      ],
+      "bottom": 1071,
+      "distortion": 0.0003326084175514499,
+      "ratio": 0.702,
+      "tiny": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "doc": 1024,
+      "arena": [
+        21,
+        167,
+        684,
+        592
+      ],
+      "bottom": 759,
+      "distortion": 0.00006853539853346469,
+      "ratio": 0.696,
+      "tiny": []
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "arena": [
+        11,
+        144,
+        338,
+        452
+      ],
+      "bottom": 596,
+      "distortion": 0,
+      "ratio": 0.994,
+      "tiny": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "arena": [
+        11,
+        144,
+        368,
+        482
+      ],
+      "bottom": 626,
+      "distortion": 0,
+      "ratio": 0.995,
+      "tiny": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "doc": 430,
+      "arena": [
+        11,
+        144,
+        408,
+        522
+      ],
+      "bottom": 666,
+      "distortion": 0,
+      "ratio": 0.995,
+      "tiny": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "doc": 768,
+      "arena": [
+        16,
+        144,
+        735,
+        743
+      ],
+      "bottom": 887,
+      "distortion": 0.00031876235204109094,
+      "ratio": 0.997,
+      "tiny": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "doc": 844,
+      "arena": [
+        18,
+        105,
+        518,
+        276
+      ],
+      "bottom": 381,
+      "distortion": 0.00045225676123872294,
+      "ratio": 0.64,
+      "tiny": []
+    }
+  ],
+  "pauseResume": true,
+  "watchedAndRestarted": true,
+  "manualAdvance": true
+}

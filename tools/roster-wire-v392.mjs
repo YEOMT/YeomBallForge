@@ -48,6 +48,7 @@ lag.enable();
 const started=performance.now(), peers=[], timings={}, leagueViews=new Map(),cupViews=new Set();
 const finalViews=new Set(),cupIntro=new Set(),manualViews=new Set(),roster=new Map();
 let room,closing=false,invalidView=false;
+import {cupFields} from './cup-controls.mjs';
 async function wait(check,label,seconds=50) {
   const deadline=performance.now()+seconds*1000;
   while(!check()){
@@ -77,21 +78,20 @@ function inspect(p,raw) {
   if(arena.balls.some(b=>b.classId!==roster.get(b.id)?.classId ||
     effectiveDisplayLevel(b)!==roster.get(b.id)?.level))invalidView=true;
   if(cup?.watchMode==='manual' && cup.selectedMatchId===arena.id)manualViews.add(p.id);
-  // The sole final is public to students even before the teacher switches
-  // from the bracket to the live view (CupPresentation.focus).
+  // Final spectators follow the selected public broadcast.
   const final=cup?.roundSize===2&&battle.matches.length===1&&battle.matches[0].id===arena.id;
   if(final)finalViews.add(p.id);
   if(p.host) return;
   const own=arena.balls.some(b=>b.id===p.id);
   if(own && cup)cupViews.add(p.id);
   if(own && !cup)leagueViews.set(p.id,arena.id);
-  if(!own&&!final&&(!cup||arena.id!==cup.selectedMatchId))invalidView=true;
+  if(!own&&(!cup||arena.id!==cup.selectedMatchId))invalidView=true;
 }
 
 async function send(p,type,fields={},commandId=randomUUID()) {
   const at=performance.now();
   report.commands++;
-  const result=await p.send(type,{...fields,phaseRevision:p.state?.room.phaseRevision,
+  const result=await p.send(type,{...(p.state?cupFields(p.state.room):{}),...fields,phaseRevision:p.state?.room.phaseRevision,
     connectionEpoch:p.epoch},commandId,45000);
   report.acks++;
   (timings[type]??=[]).push(Math.ceil(performance.now()-at));
@@ -369,6 +369,14 @@ async function trial() {
   await wait(()=>teacher.state.room.battle.cupPresentation.watchMode==='auto' &&
      teacher.state.room.battle.arenas[0]?.id===auto.selectedMatchId,'automatic broadcast');
   report.auto=true;
+  async function advanceResults(round){
+    await wait(()=>{
+      const cp=teacher.state.room.battle?.cupPresentation;
+      return cp?.round===round&&cp.stage==='round-results'&&cp.canAdvance;
+    },'round '+round+' settlements',240);
+    await send(teacher,'advance',{confirm:true});
+  }
+  for(let round=1;round<5;round++)await advanceResults(round);
   await wait(()=>{
     const cup=teacher.state.room.battle?.cupPresentation;
     return cup?.roundSize===2&&cup.stage==='round-live';
@@ -376,6 +384,7 @@ async function trial() {
   await send(teacher,'watchMode',{enabled:true});
   await wait(()=>finalViews.size===31,'public final');
   report.finalViewers=finalViews.size;
+  await advanceResults(5);
   await wait(()=>peers.every(p=>p.state.room.phase==='RESULTS'),'complete tournament and awards',90);
   const table=teacher.state.room.results.tournament;
   assert.equal(table.length,30);

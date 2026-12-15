@@ -1,0 +1,7 @@
+job,lv,sample,boost,games,wins,winPct,hits,damage,reached,ko,seconds
+sig_one_punch,20,primary,0,400,149,37.25,610,127516.4,396,363,10.377
+sig_one_punch,20,holdout,0,100,43,43,166,32903.4,100,91,9.042
+sig_one_punch,20,primary,4,400,156,39,610,129236.1,396,360,10.354
+sig_one_punch,20,holdout,4,100,44,44,166,33126.9,100,91,8.951
+sig_one_punch,20,primary,8,400,160,40,609,130841.5,396,362,10.325
+sig_one_punch,20,holdout,8,100,44,44,166,33323.3,100,92,8.941

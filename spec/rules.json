@@ -1,10 +1,10 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.9.3",
-  "baseCommit": "95ac5d7ad338a3255df56de2c05a63bd6e48e701",
+  "version": "3.9.4",
+  "baseCommit": "33c00e60507f897d4002596c78df5ec0688c2c93",
   "rulesetId": "signature-v3",
-  "abilityRevision": 12,
-  "economyVersion": "signature-economy-v3.9.2",
+  "abilityRevision": 13,
+  "economyVersion": "signature-economy-v3.9.4",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -140,7 +140,9 @@
     "holdThrough": 2,
     "dropOneThrough": 8,
     "dropTwoThrough": 10,
-    "returnTo": 2,
+    "returnTenThrough": 16,
+    "source17To": 9,
+    "maxLoss": 10,
     "safeguardFloor": 9,
     "sharedAcrossSlots": true
   },
@@ -165,6 +167,8 @@
   "room": {
     "tickets": 10,
     "reward": 2,
+    "streakMilestones": [3, 5, 7, 10],
+    "firstStreakBonus": 1,
     "slotCount": 2,
     "quizSec": 60,
     "firstForgeSec": 60,
@@ -461,12 +465,11 @@
     }
   ],
   "refund": {
-    "rate": 0.5,
+    "rate": 0.6,
     "rounding": "floor",
-    "basis": "paid enhancement spend since last refunded reset per ball",
+    "basis": "paid enhancement spend since last reset or accepted hidden transition per ball",
     "on": [
-      "manual reset to Lv.1",
-      "unprotected failure to Lv.2 without safeguard"
+      "manual reset to Lv.2"
     ],
     "ledgerClearedOnRefund": true,
     "deletePaysRefund": false

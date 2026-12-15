@@ -41,6 +41,7 @@ const report={node:process.version,handshake:SIGNATURE_HANDSHAKE,transport:'TLS 
 const started=performance.now(), peers=[], timings={}, leagueViews=new Map(),cupViews=new Set();
 const cupIntro=new Set(),manualViews=new Set(),roster=new Map();
 let room,closing=false,invalidView=false;
+import {cupFields} from './cup-controls.mjs';
 async function wait(check,label,seconds=50) {
   const deadline=performance.now()+seconds*1000;
   while(!check()){
@@ -74,7 +75,7 @@ function inspect(p,raw) {
 async function send(p,type,fields={}) {
   const at=performance.now();
   report.commands++;
-  const result=await p.send(type,{...fields,phaseRevision:p.state?.room.phaseRevision,
+  const result=await p.send(type,{...(p.state?cupFields(p.state.room):{}),...fields,phaseRevision:p.state?.room.phaseRevision,
     connectionEpoch:p.epoch},randomUUID(),45000);
   report.acks++;
   (timings[type]??=[]).push(Math.ceil(performance.now()-at));

@@ -38,7 +38,7 @@ test('Local v3 lesson carries pending choices and duplicate-safe receipts across
   assert.equal(buildReady(inv.slots[0]),true);
   assert.throws(()=>practiceForge(l,0,'chooseClass',{classId:'bolt'},60700));
   assert.equal(inv.slots[0].classId,'seed');
-  assert.equal(inv.changePasses,0);
+  assert.equal(inv.changePasses,undefined);
   assert.throws(()=>practiceForge(l,0,'changeClass',{classId:'bolt',confirm:true},60800));
   createBall(inv,1);selectBall(inv,1);
   assert.equal(inv.slots[1].classId,'basic');
@@ -104,8 +104,8 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   assert.equal(inv.tickets,7,'expiry and choices have no currency reward');
   resetInventoryBall(inv,0);
   assert.equal(practiceReceipt(l,0),null);
-  assert.equal(inv.changePasses,0);
-  assert.equal(inv.tickets,9,'manual reset refunds half of the five paid tickets, rounded down');
+  assert.equal(inv.changePasses,undefined);
+  assert.equal(inv.tickets,10,'manual reset refunds 60% of the five paid tickets, rounded down');
   assert.equal(inv.slots[0].investedTickets,0);
 });
 

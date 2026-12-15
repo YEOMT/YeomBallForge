@@ -1,4 +1,6 @@
 import {htmlEsc as esc} from './ball-ui.js';
+import {TICKETS_PER_CORRECT} from './packages/content/economy.js';
+import {STREAK_MILESTONES} from './packages/content/signature-economy.js';
 
 const key='ballforge-auto-next';
 let auto=true;
@@ -70,7 +72,12 @@ export class QuizAdvance{
   }
 }
 
-export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock}){
+export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock,streak,claimedMilestones}){
+  const claimed=claimedMilestones??f?.claimedMilestones;
+  const next=claimed&&STREAK_MILESTONES.find(n=>!claimed.includes(n));
+  const goal=next?` · ${esc(streak??f?.streak??0)}연속 · 다음 ${next}연속 +1장`:claimed?' · 연속 보상 완료':'';
+  const reward=f?.streakBonus?`${esc(f.streak)}연속! 추가 +${esc(f.streakBonus)}장 (총 +${esc(f.awarded)}장)`:
+    `✓ 정답 +${esc(f?.awarded??TICKETS_PER_CORRECT)}장`;
   const long=q.text.length>26||q.answers.some(a=>a.text.length>13);
   const answers=q.answers.map(({id,text},i)=>{
     const right=f&&text===f.correctText,wrong=f&&!f.correct&&String(id)===String(f.choice);
@@ -84,12 +91,12 @@ export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,num
   return `<section class="sf-quiz clear-quiz${long?' is-long':''}" data-question-key="${esc(q.attemptId??q.id)}">
     <header><strong data-quiz-count>문제 ${number}${total?' / '+total:''}</strong><time data-quiz-clock>${esc(clock??'')}</time><b>강화권 ${tickets}장</b></header>
     <div class="quiz-content">
-      <div class="quiz-word"><h3>${esc(q.text)}</h3><small>정답 ${correct}개</small></div>
+      <div class="quiz-word"><h3>${esc(q.text)}</h3><small>정답 ${correct}개${goal}</small></div>
       <div class="sf-answers">${answers}</div>
       ${extra?'<details class="quiz-explanation"><summary>해설</summary>'+esc(explanation)+'</details>':''}
     </div>
     <div data-answer-feedback>
-      ${f?'<div class="sf-feedback"><strong role="status">'+(f.correct?'✓ 정답 +2장':'오답 · 다시 기억해 봐요')+'</strong><button type="button" class="sf-button sf-primary" data-action="'+nextAction+'" data-value="'+esc(q.attemptId??q.id)+'" '+(!active?'disabled':'')+'>다음 문제 →</button></div>':''}
+      ${f?'<div class="sf-feedback"><strong role="status">'+(f.correct?reward:'오답 · 다시 기억해 봐요')+'</strong><button type="button" class="sf-button sf-primary" data-action="'+nextAction+'" data-value="'+esc(q.attemptId??q.id)+'" '+(!active?'disabled':'')+'>다음 문제 →</button></div>':''}
       <button type="button" class="quiz-auto" data-action="quizAuto" aria-pressed="${auto}">정답 자동 넘김 · ${auto?'켬':'끔'}</button>
     </div>
   </section>`;

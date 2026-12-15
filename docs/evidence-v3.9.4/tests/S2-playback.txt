@@ -1,0 +1,24 @@
+✔ probe sends no personal fields, accepts only a compatible ACK, cleans up on timeout or abort (14.4877ms)
+✔ initial ACK then interruption resumes the reserved seat; a battle or foreign snapshot cannot unlock it (5.6639ms)
+✔ timeout keeps a paid action pending, one read-only lookup follows the entire state and precedes unlock (4.0801ms)
+✔ a fresh page looks up only saved command IDs and rejects unprocessed commands without reapplying (2.8389ms)
+✔ v3.8 · lost consent is queried once, old ACKs, old challenges and stale bracket frames cannot rewind a seat (2.3313ms)
+✔ new run invalidates old operations; ordinary ACK alone cannot release an action (2.2545ms)
+✔ replay restarts from chunk zero, stale chunks are ignored and cancellation prevents restart (3.3666ms)
+✔ terminal 4001 stops retries (0.91ms)
+✔ terminal 4002 stops retries (0.7124ms)
+✔ terminal 4003 stops retries (0.7169ms)
+✔ terminal VERSION_MISMATCH stops retries (0.8838ms)
+✔ a new playback epoch discards all cached arena events even on an immediate same-match rewind (3.931ms)
+✔ only an explicit teacher restart can rewind and each command carries both stage and channel versions (1.911ms)
+✔ replay pause preserves both effect time and the unmodified KO scene age (9.2439ms)
+✔ cupPlayback pause preserves both effect time and the unmodified KO scene age (0.7955ms)
+✔ a record decoded in a hidden tab paints tick zero on return while the countdown stays frozen (0.8906ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1413.0767

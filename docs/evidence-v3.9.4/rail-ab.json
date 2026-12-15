@@ -1,0 +1,492 @@
+{
+  "source": "33c00e6 with candidate rail only, 25 opponents × 2 seats × 8 seeds; paid ram requires positive HP loss. Distances in world units, times in seconds. Consecutive misses count adjacent unpaid launches from the same wall.",
+  "seeds": [
+    390001,
+    390002,
+    390003,
+    390004,
+    390005,
+    390006,
+    390007,
+    390008
+  ],
+  "patterns": [
+    "a",
+    "b",
+    "c",
+    "abc",
+    "bca",
+    "cab",
+    "acb",
+    "bac"
+  ],
+  "configs": {
+    "old": null,
+    "A": [
+      0.42,
+      75,
+      0
+    ],
+    "B": [
+      0.5,
+      85,
+      0
+    ],
+    "L": [
+      0.42,
+      75,
+      39
+    ],
+    "N": [
+      0.5,
+      85,
+      39
+    ],
+    "selected": [
+      0.42,
+      75,
+      15
+    ]
+  },
+  "rows": [
+    {
+      "name": "selected",
+      "lv": 3,
+      "games": 400,
+      "wins": 211,
+      "slides": 3325,
+      "launches": 3096,
+      "rams": 1452,
+      "sameWall": 804,
+      "consecutiveMissPairs": 281,
+      "turned": 0,
+      "byWall": {
+        "0/1": 707,
+        "1/0": 824,
+        "0/-1": 951,
+        "-1/0": 843
+      },
+      "angles": {
+        "40": 3091,
+        "50": 5
+      },
+      "warned": 3096,
+      "early": 0,
+      "noContact": 0,
+      "winPct": 52.75,
+      "ramPct": 46.899,
+      "meanSlideSeconds": 0.408,
+      "meanDistance": 60.001,
+      "meanFirstContact": 3.333,
+      "meanLongestGap": 9.219,
+      "meanDamagePerLaunch": 14.432,
+      "meanDuration": 30.508
+    },
+    {
+      "name": "old",
+      "lv": 9,
+      "games": 400,
+      "wins": 163,
+      "slides": 2546,
+      "launches": 2487,
+      "rams": 920,
+      "sameWall": 725,
+      "consecutiveMissPairs": 398,
+      "turned": 0,
+      "byWall": {
+        "0/1": 549,
+        "0/-1": 694,
+        "-1/0": 675,
+        "1/0": 628
+      },
+      "angles": {
+        "40": 1544,
+        "45": 938,
+        "50": 5
+      },
+      "warned": 0,
+      "early": 0,
+      "noContact": 0,
+      "winPct": 40.75,
+      "ramPct": 36.992,
+      "meanSlideSeconds": 0.182,
+      "meanDistance": 28.278,
+      "meanFirstContact": 3.526,
+      "meanLongestGap": 8.397,
+      "meanDamagePerLaunch": 24.712,
+      "meanDuration": 22.411
+    },
+    {
+      "name": "L",
+      "lv": 9,
+      "games": 400,
+      "wins": 237,
+      "slides": 2318,
+      "launches": 2124,
+      "rams": 1090,
+      "sameWall": 501,
+      "consecutiveMissPairs": 165,
+      "turned": 0,
+      "byWall": {
+        "0/1": 514,
+        "1/0": 581,
+        "0/-1": 667,
+        "-1/0": 556
+      },
+      "angles": {
+        "40": 1333,
+        "45": 791
+      },
+      "warned": 2124,
+      "early": 0,
+      "noContact": 0,
+      "winPct": 59.25,
+      "ramPct": 51.318,
+      "meanSlideSeconds": 0.408,
+      "meanDistance": 60.394,
+      "meanFirstContact": 3.573,
+      "meanLongestGap": 7.838,
+      "meanDamagePerLaunch": 33.654,
+      "meanDuration": 20.479
+    },
+    {
+      "name": "selected",
+      "lv": 9,
+      "games": 400,
+      "wins": 220,
+      "slides": 2352,
+      "launches": 2158,
+      "rams": 1048,
+      "sameWall": 507,
+      "consecutiveMissPairs": 177,
+      "turned": 0,
+      "byWall": {
+        "0/1": 515,
+        "1/0": 585,
+        "0/-1": 685,
+        "-1/0": 567
+      },
+      "angles": {
+        "40": 1351,
+        "45": 807
+      },
+      "warned": 2158,
+      "early": 0,
+      "noContact": 0,
+      "winPct": 55,
+      "ramPct": 48.563,
+      "meanSlideSeconds": 0.408,
+      "meanDistance": 60.387,
+      "meanFirstContact": 3.573,
+      "meanLongestGap": 7.915,
+      "meanDamagePerLaunch": 32.072,
+      "meanDuration": 20.799
+    },
+    {
+      "name": "selected",
+      "lv": 16,
+      "games": 400,
+      "wins": 229,
+      "slides": 1692,
+      "launches": 1536,
+      "rams": 738,
+      "sameWall": 401,
+      "consecutiveMissPairs": 152,
+      "turned": 24,
+      "byWall": {
+        "0/1": 390,
+        "-1/0": 437,
+        "0/-1": 458,
+        "1/0": 407
+      },
+      "angles": {
+        "40": 713,
+        "45": 623,
+        "50": 200
+      },
+      "warned": 1536,
+      "early": 0,
+      "noContact": 1,
+      "winPct": 57.25,
+      "ramPct": 48.047,
+      "meanSlideSeconds": 0.408,
+      "meanDistance": 60.635,
+      "meanFirstContact": 3.32,
+      "meanLongestGap": 6.61,
+      "meanDamagePerLaunch": 68.178,
+      "meanDuration": 14.474
+    },
+    {
+      "name": "old",
+      "lv": 20,
+      "games": 400,
+      "wins": 153,
+      "slides": 1214,
+      "launches": 1178,
+      "rams": 535,
+      "sameWall": 276,
+      "consecutiveMissPairs": 128,
+      "turned": 38,
+      "byWall": {
+        "0/1": 251,
+        "0/-1": 358,
+        "-1/0": 283,
+        "1/0": 322
+      },
+      "angles": {
+        "40": 580,
+        "45": 447,
+        "50": 151
+      },
+      "warned": 0,
+      "early": 0,
+      "noContact": 9,
+      "winPct": 38.25,
+      "ramPct": 45.416,
+      "meanSlideSeconds": 0.189,
+      "meanDistance": 28.495,
+      "meanFirstContact": 3.105,
+      "meanLongestGap": 5.288,
+      "meanDamagePerLaunch": 99.992,
+      "meanDuration": 9.724
+    },
+    {
+      "name": "A",
+      "lv": 20,
+      "games": 400,
+      "wins": 118,
+      "slides": 1241,
+      "launches": 1085,
+      "rams": 484,
+      "sameWall": 244,
+      "consecutiveMissPairs": 91,
+      "turned": 21,
+      "byWall": {
+        "0/1": 271,
+        "0/-1": 388,
+        "1/0": 321,
+        "-1/0": 261
+      },
+      "angles": {
+        "40": 541,
+        "45": 420,
+        "50": 124
+      },
+      "warned": 1081,
+      "early": 22,
+      "noContact": 8,
+      "winPct": 29.5,
+      "ramPct": 44.608,
+      "meanSlideSeconds": 0.404,
+      "meanDistance": 66.382,
+      "meanFirstContact": 3.439,
+      "meanLongestGap": 5.467,
+      "meanDamagePerLaunch": 100.648,
+      "meanDuration": 10.19
+    },
+    {
+      "name": "B",
+      "lv": 20,
+      "games": 400,
+      "wins": 98,
+      "slides": 1270,
+      "launches": 1079,
+      "rams": 432,
+      "sameWall": 237,
+      "consecutiveMissPairs": 109,
+      "turned": 27,
+      "byWall": {
+        "0/1": 300,
+        "1/0": 331,
+        "0/-1": 369,
+        "-1/0": 270
+      },
+      "angles": {
+        "40": 562,
+        "45": 398,
+        "50": 119
+      },
+      "warned": 1077,
+      "early": 28,
+      "noContact": 9,
+      "winPct": 24.5,
+      "ramPct": 40.037,
+      "meanSlideSeconds": 0.487,
+      "meanDistance": 79.812,
+      "meanFirstContact": 3.716,
+      "meanLongestGap": 5.665,
+      "meanDamagePerLaunch": 91.303,
+      "meanDuration": 10.532
+    },
+    {
+      "name": "L",
+      "lv": 20,
+      "games": 400,
+      "wins": 193,
+      "slides": 1153,
+      "launches": 1051,
+      "rams": 600,
+      "sameWall": 208,
+      "consecutiveMissPairs": 59,
+      "turned": 25,
+      "byWall": {
+        "0/1": 236,
+        "1/0": 303,
+        "0/-1": 350,
+        "-1/0": 264
+      },
+      "angles": {
+        "40": 521,
+        "45": 413,
+        "50": 117
+      },
+      "warned": 1051,
+      "early": 0,
+      "noContact": 10,
+      "winPct": 48.25,
+      "ramPct": 57.088,
+      "meanSlideSeconds": 0.407,
+      "meanDistance": 59.663,
+      "meanFirstContact": 2.634,
+      "meanLongestGap": 5.173,
+      "meanDamagePerLaunch": 123.007,
+      "meanDuration": 9.208
+    },
+    {
+      "name": "N",
+      "lv": 20,
+      "games": 400,
+      "wins": 167,
+      "slides": 1135,
+      "launches": 1003,
+      "rams": 561,
+      "sameWall": 179,
+      "consecutiveMissPairs": 50,
+      "turned": 41,
+      "byWall": {
+        "0/1": 245,
+        "1/0": 291,
+        "0/-1": 326,
+        "-1/0": 273
+      },
+      "angles": {
+        "40": 495,
+        "45": 390,
+        "50": 118
+      },
+      "warned": 1003,
+      "early": 0,
+      "noContact": 8,
+      "winPct": 41.75,
+      "ramPct": 55.932,
+      "meanSlideSeconds": 0.492,
+      "meanDistance": 68.987,
+      "meanFirstContact": 2.942,
+      "meanLongestGap": 5.09,
+      "meanDamagePerLaunch": 122.419,
+      "meanDuration": 9.186
+    },
+    {
+      "name": "selected",
+      "lv": 20,
+      "games": 400,
+      "wins": 193,
+      "slides": 1153,
+      "launches": 1051,
+      "rams": 600,
+      "sameWall": 208,
+      "consecutiveMissPairs": 59,
+      "turned": 25,
+      "byWall": {
+        "0/1": 236,
+        "1/0": 303,
+        "0/-1": 350,
+        "-1/0": 264
+      },
+      "angles": {
+        "40": 521,
+        "45": 413,
+        "50": 117
+      },
+      "warned": 1051,
+      "early": 0,
+      "noContact": 10,
+      "winPct": 48.25,
+      "ramPct": 57.088,
+      "meanSlideSeconds": 0.407,
+      "meanDistance": 59.663,
+      "meanFirstContact": 2.634,
+      "meanLongestGap": 5.173,
+      "meanDamagePerLaunch": 123.007,
+      "meanDuration": 9.208
+    },
+    {
+      "name": "old",
+      "lv": 22,
+      "games": 400,
+      "wins": 154,
+      "slides": 1225,
+      "launches": 1189,
+      "rams": 538,
+      "sameWall": 281,
+      "consecutiveMissPairs": 127,
+      "turned": 37,
+      "byWall": {
+        "0/1": 253,
+        "0/-1": 360,
+        "-1/0": 287,
+        "1/0": 325
+      },
+      "angles": {
+        "40": 588,
+        "45": 449,
+        "50": 152
+      },
+      "warned": 0,
+      "early": 0,
+      "noContact": 9,
+      "winPct": 38.5,
+      "ramPct": 45.248,
+      "meanSlideSeconds": 0.189,
+      "meanDistance": 28.501,
+      "meanFirstContact": 3.105,
+      "meanLongestGap": 5.31,
+      "meanDamagePerLaunch": 103.716,
+      "meanDuration": 9.832
+    },
+    {
+      "name": "selected",
+      "lv": 22,
+      "games": 400,
+      "wins": 194,
+      "slides": 1168,
+      "launches": 1064,
+      "rams": 603,
+      "sameWall": 212,
+      "consecutiveMissPairs": 62,
+      "turned": 25,
+      "byWall": {
+        "0/1": 240,
+        "1/0": 306,
+        "0/-1": 354,
+        "-1/0": 268
+      },
+      "angles": {
+        "40": 528,
+        "45": 417,
+        "50": 119
+      },
+      "warned": 1064,
+      "early": 0,
+      "noContact": 10,
+      "winPct": 48.5,
+      "ramPct": 56.673,
+      "meanSlideSeconds": 0.407,
+      "meanDistance": 59.68,
+      "meanFirstContact": 2.634,
+      "meanLongestGap": 5.216,
+      "meanDamagePerLaunch": 127.346,
+      "meanDuration": 9.378
+    }
+  ]
+}

@@ -8,7 +8,8 @@ import {isDeepStrictEqual,parseArgs} from 'node:util';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {SIGNATURE_HANDSHAKE as handshake} from '../packages/protocol/index.js';
 import {signatureRef} from '../packages/content/signature-build.js';
-import {signatureQuote,SIGNATURE_ECONOMY} from '../packages/content/signature-economy.js';
+import {cupFields} from './cup-controls.mjs';
+import {signatureQuote,STREAK_MILESTONES} from '../packages/content/signature-economy.js';
 import {BASE_TICKETS,TICKETS_PER_CORRECT} from '../packages/content/economy.js';
 import {validateReplayRecord} from '../packages/replay/frame-codec.js';
 import {TestPeer} from './ws-client.js';
@@ -93,10 +94,10 @@ function classroom(endpoint,size,mode,round) {
       const focus=battle.arenas[0],own=battle.matches.find(m=>!m.done&&m.ids.includes(id));
       if(own&&cup.stage==='round-live'&&own.id!==focus?.id)problems.push('missing-own');
       if(problems.includes('foreign-arena')&&battle.arenas.length===1&&!own&&
-         battle.matches.some(m=>m.id===focus.id&&(m.id===cup.selectedMatchId||cup.roundSize===2)&&
+         battle.matches.some(m=>m.id===focus.id&&m.id===cup.selectedMatchId&&
            m.ids.length===2&&m.ids.every(pid=>focus.balls.some(b=>b.id===pid))))
         problems.splice(problems.indexOf('foreign-arena'),1);
-      if(['round-intro','round-results','finished'].includes(cup.stage)&&focus)problems.push('unexpected-stage-arena');
+      if(['round-intro','finished'].includes(cup.stage)&&focus)problems.push('unexpected-stage-arena');
     }
     if(packet.room?.players?.some(r=>['review','pendingSlots','wrongAnswers','acceptedHidden'].some(k=>k in r)))problems.push('private-roster');
     if(problems.length){a.privacy+=problems.length;fatal(problems[0]);}
@@ -142,7 +143,7 @@ function classroom(endpoint,size,mode,round) {
       throw Error('check:command-'+type);
     }
   }
-  const control=type=>send(teacher,type,{confirm:true,phaseRevision:view(teacher).phaseRevision});
+  const control=type=>send(teacher,type,{confirm:true,phaseRevision:view(teacher).phaseRevision,...cupFields(view(teacher))});
   async function join(type,fields,host=false){
     const p=await TestPeer.connect(endpoint.url,{...endpoint.options,handshakeTimeout:10000,
       rejectUnauthorized:true,followRedirects:false,perMessageDeflate:true});
@@ -179,10 +180,13 @@ function classroom(endpoint,size,mode,round) {
     return next;
   }
   async function quiz(p){
-    const {question:q,answered,inventory}=me(p);
+    const {question:q,answered,inventory,quizStreak,claimedStreakMilestones}=me(p);
     const result=await send(p,'answer',{questionId:q.id,attemptId:q.attemptId,answerId:q.answers[0].id});
     await wait(p,x=>me(x).answered>answered,'quiz');
-    const reward=result.correct?TICKETS_PER_CORRECT:0;
+    const streak=result.correct?quizStreak+1:0;
+    const bonus=Number(STREAK_MILESTONES.includes(streak)&&!claimedStreakMilestones.includes(streak));
+    const reward=result.correct?TICKETS_PER_CORRECT+bonus:0;
+    ledger(result.streak===streak&&result.streakBonus===bonus,'incorrectAwards','quiz-streak');
     ledger(result.awarded===reward&&me(p).answered===answered+1&&me(p).inventory.tickets===inventory.tickets+reward,'incorrectAwards','quiz-award');
   }
   async function enhance(p,i,index=0){
@@ -202,7 +206,7 @@ function classroom(endpoint,size,mode,round) {
     }
   }
   async function watch(matchId){
-    await send(teacher,'watch',{matchId});
+    await send(teacher,'watch',{matchId,...cupFields(view(teacher))});
     await wait(teacher,p=>showing(p,matchId),'watch');
   }
   async function replayWave(){
@@ -285,7 +289,7 @@ function classroom(endpoint,size,mode,round) {
       ledger((row?.wins??0)===user.wins&&(row?.losses??0)===user.losses&&
         user.wins+user.losses===user.achievements.matches&&row?.rating===rank?.rating&&
         (!row||user.rating===row.rating),'duplicateSettlements','ranking-account');
-      ledger(user.inventory.changePasses===(row?SIGNATURE_ECONOMY.changePasses:0),'incorrectAwards','ranking-pass');
+      ledger(!('changePasses' in user.inventory),'incorrectAwards','ranking-pass');
     }
     a.matches=matches.size;
     await replayWave();
@@ -301,12 +305,12 @@ function classroom(endpoint,size,mode,round) {
       ledger(!me(p).wins&&!me(p).inventory.changePasses,'incorrectAwards','bye-award');
     }
     await phase('BATTLE');
-    const [first]=frame.matches,last=frame.matches.at(-1);
+    const matches=view(teacher).battle.matches,[first]=matches,last=matches.at(-1);
     const playing=await restore(peers.find(p=>p.id===first.ids[0]));
     await wait(playing,x=>showing(x,first.id),'live-restored');
     check(!frame.arenas.length&&frame.cupPresentation.stage==='round-intro','initial-bracket');
     await watch(first.id);await watch(last.id);
-    const waiting=peers.find(p=>!frame.matches.some(m=>m.ids.includes(p.id)));
+    const waiting=peers.find(p=>!matches.some(m=>m.ids.includes(p.id)));
     if(waiting)await wait(waiting,p=>p.lastFrame?.broadcast?.id===last.id&&p.lastFrame.arenas[0]?.id===last.id,'broadcast');
     await control('pause');await wait(teacher,p=>view(p).paused,'pause');
     await restore(teacher);check(view(teacher).paused,'teacher-paused');
@@ -317,12 +321,21 @@ function classroom(endpoint,size,mode,round) {
       check(me(guest).waiting&&!me(guest).inventory,'late-join');
       a.lateWaiting=true;
     }
+    async function nextRound(number){
+      await wait(teacher,p=>{
+        const cp=view(p).battle?.cupPresentation;
+        return cp?.round===number&&cp.stage==='round-results'&&cp.canAdvance;
+      },'round '+number+' results',240000);
+      await control('advance');
+    }
+    await nextRound(1);
     await wait(teacher,p=>view(p).battle.round>=2,'second-round',360000);
     const retired=view(teacher).battle.bracket.find(m=>m.done&&!m.bye);
     const eliminated=peers.find(p=>retired.ids.includes(p.id)&&retired.winnerId!==p.id);
     await send(eliminated,'cheer',{emoji:'🔥'});
     await Promise.all(everyone().map(p=>wait(p,x=>view(x).cheers?.length===1,'cheer')));
     a.cheerRecipients=everyone().length;
+    for(let i=2;i<=Math.ceil(Math.log2(size));i++)await nextRound(i);
     await phase('RESULTS',720000);
     const final=view(teacher).results.tournament,bracket=view(teacher).battle.bracket;
     const real=bracket.filter(m=>!m.bye);
@@ -332,7 +345,7 @@ function classroom(endpoint,size,mode,round) {
     for(const p of peers){
       const wins=real.filter(m=>m.winnerId===p.id).length;
       ledger(wins===final.find(r=>r.id===p.id)?.wins,'duplicateSettlements','tournament-wins');
-      ledger(me(p).inventory.changePasses===SIGNATURE_ECONOMY.changePasses,'incorrectAwards','tournament-pass');
+      ledger(!('changePasses' in me(p).inventory),'incorrectAwards','tournament-pass');
       ledger(isDeepStrictEqual(view(p).results.tournament,final)&&!slot(p).locked&&me(p).recentMatches.length>0,'mismatches','tournament-final');
       for(const m of me(p).recentMatches){
         const b=real.find(x=>x.id===m.matchId);
@@ -354,13 +367,12 @@ function classroom(endpoint,size,mode,round) {
     if(tournament)await all(p=>send(p,'selectBattleSlot',signatureRef(slot(p))));
     await control('advance');
     if(tournament)await elimination();else await ranking();
-    const passes=new Map(peers.map(p=>[p.id,me(p).inventory.changePasses]));
     await send(teacher,'rematch');await phase('LOBBY');
     check(everyone().every(p=>view(p).runId!==runId&&!me(p).waiting),'rematch');
     await send(teacher,'start');await phase('QUIZ');
     for(const p of [...peers,...guest?[guest]:[]]){
       const u=me(p);
-      check(u.inventory.changePasses===(passes.get(p.id)??0)&&u.inventory.tickets===BASE_TICKETS&&
+      check(!('changePasses' in u.inventory)&&!u.quizStreak&&!u.claimedStreakMilestones.length&&u.inventory.tickets===BASE_TICKETS&&
         !u.answered&&!u.recentMatches.length&&!u.wins&&!u.losses&&!slot(p).locked,'rematch-reset');
     }
     a.rematch=true;closing=true;

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Room} from '../tools/connected-room.js';
+import {cupFields} from '../tools/cup-controls.mjs';
 import {SIGNATURE_RULESET,signatureName} from '../packages/content/signature-v3.js';
 import {signaturePreset,signatureRef} from '../packages/content/signature-build.js';
 import {signatureQuote} from '../packages/content/signature-economy.js';
@@ -9,7 +10,7 @@ function tournament(size){
   const room=new Room('330001',0,SIGNATURE_RULESET);
   const players=Array.from({length:size},(_,i)=>room.add('학생'+i));
   let now=0,seq=0;
-  const command=(actor,type,args={})=>room.dispatch(actor,{runId:room.runId,type,commandId:'tx'+(++seq),...args},now);
+  const command=(actor,type,args={})=>room.dispatch(actor,{runId:room.runId,type,commandId:'tx'+(++seq),...cupFields(room),...args},now);
   command(room.teacher,'settings',{mode:'tournament'});
   const tick=ms=>room.tick(now+=ms);
   const state=viewer=>room.state(viewer,now);
@@ -66,13 +67,16 @@ test('v3.3 · tournament preparation isolates choices and freezes the selected s
   assert.equal(r.build.classId,'basic');assert.equal(r.tournamentSelection.slotId,null);
   assert.equal(r.inventory.slots[0].pendingChoice,'class');
   tick(5000);assert.equal(room.phase,'BATTLE');
-  for(let i=0;i<500&&room.phase!=='RESULTS';i++)tick(250);
+  for(let i=0;i<500&&room.phase!=='RESULTS';i++){
+    tick(250);
+    if(room.cup.stage==='round-results')command(room.teacher,'advance',{confirm:true});
+  }
   assert.equal(room.phase,'RESULTS');
   assert.equal(room.completedDuels.size,2);
   assert.equal(p.inventory.slots[1].locked,false);
   assert.equal(r.inventory.slots[0].pendingChoice,'class');
   assert.equal(state(p).room.results.tournament.find(x=>x.id===p.id).ballName,signatureName('crimson',15));
-  for(const pupil of [p,q,r])assert.equal(pupil.inventory.changePasses,1);
+  for(const pupil of [p,q,r])assert.equal(pupil.inventory.changePasses,undefined);
   const before=structuredClone(room.resultsFor(p));
   tick(2000);assert.deepEqual(room.resultsFor(p),before);
   command(room.teacher,'rematch');
@@ -80,7 +84,7 @@ test('v3.3 · tournament preparation isolates choices and freezes the selected s
   assert.equal(room.completedDuels.size,0);
   command(room.teacher,'start');
   assert.equal(room.active().length,4);
-  assert.equal(p.inventory.changePasses,1);
+  assert.equal(p.inventory.changePasses,undefined);
   assert.equal(p.inventory.slots[0].locked,false);
 });
 
@@ -111,6 +115,7 @@ test('v3.7 · recommendation, reconnect and pause preserve a match until its end
     if(!chosen.done||room.cup.holding(chosen.id))assert.equal(frame.arenas[0].id,chosen.id);
     assert.ok(frame.featured.every(x=>wave.find(a=>a.id===x.matchId&&!a.done)));
     tick(250);
+    if(room.cup.stage==='round-results')command(room.teacher,'advance',{confirm:true});
   }
   assert.equal(room.competition.round,2);
   assert.equal(room.completedDuels.size,4);
@@ -133,6 +138,6 @@ test('v3.3 · single tournament entrant wins without a fabricated duel or a free
   assert.equal(room.phase,'RESULTS');
   assert.equal(state(p).room.results.tournament[0].id,p.id);
   assert.equal(p.inventory.slots[0].locked,false);
-  assert.equal(p.inventory.changePasses,0);
+  assert.equal(p.inventory.changePasses,undefined);
   assert.equal(room.completedDuels.size,0);
 });

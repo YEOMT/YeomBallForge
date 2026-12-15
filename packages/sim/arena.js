@@ -1,4 +1,5 @@
 import {stageReward} from './tuning-v393.js';
+import {middleReward} from './middle-rewards394.js';
 import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
@@ -115,7 +116,8 @@ export function signatureSkillMultiplier(a,h){
   const job=h.source.classId;
   if(job==='bolt'&&['burn','poison','residualheat'].includes(h.kind))return 1;
   const base=Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
-  return base*skillWindow(h)*(h.source.sig?stageReward(job,h.source.level+1,h.kind):1);
+  const level=h.source.level+1;
+  return base*skillWindow(h)*(h.source.sig?middleReward(job,level,h.kind)*stageReward(job,level,h.kind):1);
 }
 function maceWallFactor(b){
   if(b.classId!=='mace')return 1;

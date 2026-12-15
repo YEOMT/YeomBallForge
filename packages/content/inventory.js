@@ -33,7 +33,7 @@ function freshBall(inv, slotId) {
 export function createInventory(prefix = 'ball',rulesetId='legacy-v2') {
   const inv = {prefix:String(prefix), slots:Array(INVENTORY_SLOTS).fill(null), selectedSlotId:0,growSlotId:0,battleSlotId:0,
     tickets:0, funded:false, hiddenLedger:Array(INVENTORY_SLOTS).fill(false), generations:Array(INVENTORY_SLOTS).fill(0),highestBuild:null};
-  if(rulesetId===SIGNATURE_RULESET)Object.assign(inv,{rulesetId,safeguardUsed:false,changePasses:0});
+  if(rulesetId===SIGNATURE_RULESET)Object.assign(inv,{rulesetId,safeguardUsed:false});
   inv.slots[0] = freshBall(inv, 0);
   return inv;
 }
@@ -46,7 +46,7 @@ export function fundInventory(inv) {
 export function inventoryBuild(inv, slotId = inv.selectedSlotId) {
   const ball = slot(inv, slotId);
   return {...structuredClone(ball), tickets:inv.tickets, funded:inv.funded,
-    ...(signatureBuild(inv)?{safeguardUsed:inv.safeguardUsed,changePasses:inv.changePasses}:
+    ...(signatureBuild(inv)?{safeguardUsed:inv.safeguardUsed}:
       {awakeningRolled:Boolean(ball.awakeningRolled || inv.hiddenLedger[slotId])})};
 }
 export function mutateBall(inv, slotId, transition) {
@@ -62,8 +62,7 @@ export function mutateBall(inv, slotId, transition) {
   next.revision = current.revision + 1;
   if(signatureBuild(inv)){
     ensure(signatureBuild(next)&&next.generation===current.generation,'다른 규칙 또는 슬롯의 공입니다.');
-    ensure(next.changePasses===inv.changePasses||next.changePasses===0,'변경권 수를 확인하세요.');
-    inv.changePasses=next.changePasses;delete next.changePasses;
+    delete next.changePasses;
     // The first safety floor is consumed across both slots. Any old quote
     // on the other slot now carries a stale safeguardUsed bit and is rejected.
     inv.safeguardUsed ||= next.safeguardUsed;
@@ -105,7 +104,7 @@ export function resetInventoryBall(inv, slotId) {
 export function deleteBall(inv, slotId) {
   const ball = slot(inv, slotId);
   ensure(!ball.locked && !ball.storageLocked, '출전 또는 보관 잠금을 먼저 해제하세요.');
-  ensure(!ball.lastForge||ball.lastForge.acknowledged,'강화 결과부터 확인하세요.');
+  ensure((!ball.lastForge||ball.lastForge.acknowledged)&&!ball.hiddenOffer&&!ball.resetChoiceId,'강화 결과와 공 선택부터 확인하세요.');
   inv.hiddenLedger[slotId] ||= Boolean(ball.awakeningRolled);
   inv.slots[slotId] = null;
   if (inv.selectedSlotId === slotId) inv.growSlotId=inv.selectedSlotId = inv.slots.findIndex(Boolean);

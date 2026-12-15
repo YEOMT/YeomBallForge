@@ -1,3 +1,5 @@
+import {preloadCores} from './visual-assets.js';
+import {countdownMarkup} from './classroom-playback.js';
 import {button,esc,roundName,who} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
@@ -47,19 +49,53 @@ export function treeMarkup(room,viewer,frame){
   }).join('');
 }
 
-function channelCards(s,frame){
+const replayStages=new Set(['round-live','last-ko-hold','round-results']);
+const watchLabels={unwatched:'미시청',playing:'재생 중',watched:'시청 완료'};
+const blocked=s=>s.busy||s.room.paused||s.networkMessage||s.connection?.ready===false;
+
+export function channelCards(s,frame){
   const cp=frame.cupPresentation;
-  const options=frame.bracket.filter(m=>m.round===cp.round&&m.state==='playing'&&!m.done);
-  const locked=frame.arenas.some(a=>a.done&&a.id===cp.selectedMatchId);
+  if(!s.teacher||!replayStages.has(cp.stage))return '';
+  const options=frame.bracket.filter(m=>m.round===cp.round&&!m.bye);
   return options.map(m=>{
+    // A double tap on a newly selected card must never restart playback.
+    // Restart is a separate, explicit control outside this list.
     const selected=cp.selectedMatchId===m.id;
     const pair=m.ids.map(id=>s.room.players.find(p=>p.id===id));
+    const names=m.ids.map(id=>who(s.room,id)).join(' 대 ');
+    const state=watchLabels[m.viewState]??'미시청';
+    const action=selected?'중계 중':m.canWatch?'처음부터 보기':'경기 준비 중';
     return `<button type="button" data-action="cupWatch" data-value="${esc(m.id)}" aria-pressed="${selected}"
-      aria-label="${title(m)} 중계 · ${esc(m.ids.map(id=>who(s.room,id)).join(' 대 '))}" ${s.busy||s.room.paused||locked?'disabled':''}>
-      <span class="cup-num">${number(m)}<small>${selected?'중계 중':'중계'}</small></span>
-      <span class="cup-duo">${pair.map(p=>`<span>${portrait(p,'cup-face')}<b>${esc(who(s.room,p.id))}</b><small>Lv.${effectiveDisplayLevel(p)} ${esc(p.ballName||ballOf(p).name)}</small></span>`).join('')}</span>
+      aria-label="${title(m)} · ${esc(names)} · ${state} · ${action}" ${blocked(s)||!m.canWatch||selected?'disabled':''}>
+      <span class="cup-num">${number(m)}<small>${state}</small></span>
+      <span class="cup-duo">${pair.map(p=>p?`<span>${portrait(p,'cup-face')}<b>${esc(who(s.room,p.id))}</b><small>Lv.${effectiveDisplayLevel(p)}</small></span>`:'').join('')}</span>
+      <span class="cup-pick">${action}</span>
     </button>`;
   }).join('');
+}
+
+export function cupControls(s,cp){
+  if(!s.teacher)return '';
+  const off=blocked(s);
+  const intro=cp.stage==='round-intro';
+  const advance=intro?'경기 시작':cp.roundSize<=2?'시상 보기':'다음 라운드';
+  let controls=button('cupAdvance',advance,'sf-primary',off||!cp.canAdvance);
+  if(replayStages.has(cp.stage)){
+    if(cp.selectedMatchId)controls+=button('cupRestart','처음부터 보기','',off,cp.selectedMatchId);
+    controls+=button('cupAuto',cp.watchMode==='auto'?'자동 중계 끄기':'자동 중계 켜기',cp.watchMode==='auto'?'sf-selected':'',off);
+    if(cp.selectedMatchId)controls+=button('cupBracket','대진표로 전환','',off);
+  }
+  return controls;
+}
+
+function nowMarkup(s,frame,arena){
+  const cp=frame.cupPresentation;
+  const match=frame.bracket.find(row=>row.id===arena?.id);
+  if(!match)return '';
+  const next=frame.bracket.find(row=>row.round===cp.round+1&&row.pair===Math.floor(match.pair/2));
+  const names=match.ids.map(id=>esc(who(s.room,id))).join(' · ');
+  const onward=next?'다음 · '+title(next):'결승';
+  return `<div><strong>${title(match)}</strong><small>${onward}</small></div><b>${names}</b>`;
 }
 
 export class CupBoard{
@@ -67,22 +103,42 @@ export class CupBoard{
     this.cast=cast;
     const {root}=cast;
     root.innerHTML=`<section class="cup-board">
-      <header class="cup-heading"><div><h2 data-cup-title></h2><span data-cup-progress></span></div>
-        <strong data-cup-time role="status"></strong><div data-cup-actions></div></header>
-      <nav data-cup-channels aria-label="진행 중인 경기"></nav>
-      <div class="cup-body"><div class="cup-screen" hidden><div class="cup-tools"></div>
-        <div class="sf-stages" data-stages><button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button></div>
+      <div class="cup-screen" hidden>
+        <div class="sf-stages" data-stages>
+          <div class="match-countdown" data-match-countdown hidden></div>
+          <button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button>
+        </div>
       </div>
+      <aside class="cup-panel">
+        <header class="cup-heading"><div><h2 data-cup-title></h2><span data-cup-progress></span></div>
+          <strong data-cup-time role="status"></strong></header>
+        <div data-cup-now></div>
+        <div data-cup-actions></div>
+        <div class="cup-tools"></div>
+        <div class="cup-cheers"><div data-react></div><div data-cheers aria-live="polite"></div></div>
+        <nav data-cup-channels aria-label="이번 라운드 중계 선택"></nav>
+      </aside>
       <div class="cup-map"><nav data-cup-tabs aria-label="라운드 이동"></nav>
         <div class="cup-scroll" role="region" tabindex="0" aria-label="전체 대진표"><div class="cup-tree"></div></div>
-      </div></div>
-      <div class="cup-cheers"><div data-react></div><div data-cheers aria-live="polite"></div></div></section>`;
+      </div></section>`;
     const get=q=>root.querySelector(q);
     this.board=get('.cup-board');
     this.scroll=get('.cup-scroll');this.map=get('.cup-map');this.tree=get('.cup-tree');
+    this.countdown=get('[data-match-countdown]');
     this.screen=get('.cup-screen');this.tools=get('.cup-tools');
-    for(const k of ['title','time','progress','actions','channels','tabs'])this[k]=get('[data-cup-'+k+']');
+    for(const k of ['title','time','now','progress','actions','channels','tabs'])this[k]=get('[data-cup-'+k+']');
     for(const k of ['stages','cheers','react'])cast[k]=get('[data-'+k+']');
+    const warm=e=>{
+      const card=e.target.closest('[data-action=cupWatch]');
+      if(card&&!card.disabled)this.preloadPair(cast.latest?.bracket.find(m=>m.id===card.dataset.value));
+    };
+    this.channels.addEventListener('pointerdown',warm);
+    this.channels.addEventListener('focusin',warm);
+  }
+  preloadPair(match){
+    if(!match||match.bye||this.cast.s.options?.skin==='orb')return;
+    const {room}=this.cast.s;
+    void preloadCores(match.ids.map(id=>room.players.find(p=>p.id===id)).filter(Boolean));
   }
   go(round,manual=false){
     const col=this.tree.querySelector('[data-round-col="'+round+'"]');
@@ -99,44 +155,46 @@ export class CupBoard{
     const cast=this.cast,s=cast.s,room=s.room,cp=frame.cupPresentation;
     const rows=frame.bracket.filter(m=>m.round===cp.round),done=rows.filter(m=>m.done).length;
     const matches=rows.filter(m=>!m.bye),byes=rows.length-matches.length;
-    const live=cp.stage==='round-live',intro=cp.stage==='round-intro',result=cp.stage==='round-results';
-    const channel=frame.arenas.find(a=>a.id===cp.selectedMatchId);
-    const own=frame.arenas.find(a=>a.balls.some(b=>b.id===s.me.id));
-    const arena=own??channel??(!s.teacher&&cp.roundSize===2?frame.arenas[0]:null);
-    const onAir=!!arena,locked=room.paused||s.busy||!!channel?.done;
+    const intro=cp.stage==='round-intro',result=cp.stage==='round-results';
+    // The server already chose a single timeline. A pupil can be watching their
+    // own *completed* match again via the host so identity is not a view mode.
+    const arena=frame.arenas[0],onAir=!!arena;
     const stageChanged=this.stageId!==cp.stageId;
-    if(stageChanged)this.split=false;
+    if(stageChanged&&intro)this.preloadPair(s.teacher?matches[0]:matches.find(m=>m.ids.includes(s.me.id)));
+    if(this.airRound!==cp.round)this.split=false;
+    this.airRound=cp.round;
     this.stageId=cp.stageId;
     this.board.dataset.stage=cp.stage;
     this.board.dataset.mode=cp.watchMode;
+    this.board.dataset.view=cp.view;
     const name=cp.roundSize===1?'단독 출전':roundName(cp.roundSize);
-    set(this.title,name+' <span>'+ (result&&cp.roundSize===2?'결승 결과':phases[cp.stage])+'</span>');
+    const label=onAir?(cp.view==='own'?'자기 경기 시청':'교사 중계'):
+      result&&cp.roundSize===2?'결승 결과':phases[cp.stage];
+    set(this.title,name+' <span>'+label+'</span>');
     set(this.progress,rows.length?`<progress value="${done}" max="${rows.length}" aria-label="대진 진행률"></progress>${matches.length}경기 중 ${done-byes}경기 완료${byes?' · 부전승 '+byes+'명':''}`:'');
-    const seconds=cp.remainingMs||(!onAir&&live&&frame.waitTicks?frame.waitTicks*1000/60:0);
-    set(this.time,room.paused?'일시정지':seconds?Math.ceil(seconds/1000)+'초':onAir?own?'내 경기':'중계 중':'');
-    let controls='';
-    if(s.teacher&&live){
-      controls=button('cupBracket','전체 대진표',cp.watchMode==='bracket'?'sf-selected':'',locked)+
-        button('cupSelect','선택 경기 중계',cp.watchMode==='manual'?'sf-selected':'',locked||!rows.some(m=>m.state==='playing'))+
-        button('cupAuto','자동 중계',cp.watchMode==='auto'?'sf-selected':'',locked);
-    }else if(s.teacher&&(intro||result)){
-      controls=button('cupAdvance',intro?'경기 시작':cp.roundSize===2?'시상 보기':'다음 라운드','sf-primary',!cp.canAdvance||s.busy);
-    }
+    set(this.time,room.paused?'일시정지':intro&&cp.remainingMs?Math.ceil(cp.remainingMs/1000)+'초':'');
+    set(this.now,nowMarkup(s,frame,arena));
+    const countdown=onAir?countdownMarkup(frame,room.paused):'';
+    set(this.countdown,countdown);this.countdown.hidden=!countdown;
+    let controls=cupControls(s,cp);
     const overview=!onAir&&frame.bracket.length>=15;
     this.board.classList.toggle('cup-overview',overview&&!this.detail);
     if(overview)controls=button('cupDetail',this.detail?'한눈에 보기':'상세 대진')+controls;
     set(this.actions,controls);
-    const channelKey=[cp.bracketRevision,s.busy,room.paused,live].join('/');
+    const channelKey=[cp.stageId,cp.channelRevision,cp.bracketRevision,blocked(s)].join('/');
     if(this.channelKey!==channelKey){
       this.channelKey=channelKey;
-      set(this.channels,s.teacher&&live?channelCards(s,frame):'');
+      set(this.channels,channelCards(s,frame));
     }
     this.screen.hidden=!onAir;
     this.map.hidden=onAir&&!this.split;
+    this.channels.hidden=onAir&&this.split;
+    this.board.classList.toggle('cup-air',onAir);
+    this.board.classList.toggle('cup-list',!!this.channels.childElementCount);
     this.board.classList.toggle('cup-split',onAir&&this.split);
     if(!onAir&&document.fullscreenElement===cast.stages)document.exitFullscreen().catch(()=>{});
     set(this.tools,onAir?
-      (s.teacher?button('cupSplit',this.split?'경기만 보기':'대진표 함께 보기'):'')+
+      button('cupSplit',this.split?'대진표 접기':'대진표 함께 보기')+
       (document.fullscreenEnabled?button('fullscreen','전체 화면'):'')+
       button('audio',s.options.sound?'소리 켜짐':'소리 꺼짐')+
       button('shake',s.options.shake?'흔들림 켜짐':'흔들림 꺼짐')+
@@ -157,8 +215,9 @@ export class CupBoard{
     if(onAir&&arena.id!==this.onAirId)window.scrollTo({top:0,behavior:'instant'});
     this.onAirId=arena?.id;
     this.mapHidden=this.map.hidden;
-    this.board.querySelector('.cup-cheers').hidden=!live;
-    set(cast.react,live?['🔥','👏','⚡','💫'].map(e=>button('cheer',e,'sf-emoji',!!room.paused||Date.now()<(s.cheerUntil||0),e)).join(''):'');
+    const cheer=onAir&&replayStages.has(cp.stage);
+    this.board.querySelector('.cup-cheers').hidden=!cheer;
+    set(cast.react,cheer?['🔥','👏','⚡','💫'].map(e=>button('cheer',e,'sf-emoji',!!room.paused||Date.now()<(s.cheerUntil||0),e)).join(''):'');
     for(const b of cast.react.children)b.setAttribute('aria-label',b.textContent+' 응원');
     cast.refreshCheers();
   }

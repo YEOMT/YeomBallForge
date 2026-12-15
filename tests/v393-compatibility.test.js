@@ -8,7 +8,7 @@ import {signaturePreset,validateSignatureRef,signatureRef} from '../packages/con
 import {createBall} from '../packages/content/inventory.js';
 import {entryReady} from '../apps/server/tournament-entry.js';
 
-const old={...SIGNATURE_META,buildVersion:'3.9.2',combatVersion:'3.9.2',contentVersion:'3.9.2',abilityRevision:11};
+const old={...SIGNATURE_META,buildVersion:'3.9.2',combatVersion:'3.9.2',contentVersion:'3.9.2',abilityRevision:11,economyVersion:'signature-economy-v3.9.2'};
 const fixture=()=>{
   const lesson=createPracticeLesson([['meaning',['a','b'],1]],'saved',{rulesetId:'signature-v3'});
   const inv=lesson.inventory;
@@ -27,8 +27,8 @@ test('3.9.2 online packets and mutable loadouts cannot opt into a new server by 
   const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)));
   assert.equal(rules.version,pkg.version);
   assert.equal(rules.version,SIGNATURE_META.buildVersion);
-  assert.equal(rules.abilityRevision,12);
-  assert.equal(rules.economyVersion,'signature-economy-v3.9.2');
+  assert.equal(rules.abilityRevision,13);
+  assert.equal(rules.economyVersion,'signature-economy-v3.9.4');
   assert.throws(()=>checkCompatibility({...old,version:6},{}),e=>e.code==='VERSION_MISMATCH'&&e.message.includes('새로고침'));
   assert.equal(checkCompatibility(SIGNATURE_HANDSHAKE,{}),'signature-v3');
   const b=fixture().inventory.slots[0];
@@ -52,7 +52,7 @@ test('v3.9.2 practice updates only metadata once and defers locked, stored and f
     assert.equal(inv.slots[1].abilityRevision,11);
     inv.slots[1].economyVersion=old.economyVersion;
     tickPracticeLesson(lesson,4);
-    assert.equal(inv.slots[1].abilityRevision,12);
+    assert.equal(inv.slots[1].abilityRevision,13);
   }
 });
 

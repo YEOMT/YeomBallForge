@@ -1,7 +1,7 @@
 import {InvitePanel,invited} from './duel-invites.js';
 import {countdownMarkup,canAutoQueue} from './classroom-playback.js';
-import {signatureResetRefund} from './packages/content/signature-economy.js';
-import {isSignature,reference,signatureDraft,signatureCommand,pending,buildDetails,riskKey,eligibleEntry} from './signature-forge.js';
+import {signatureResetQuote} from './packages/content/signature-economy.js';
+import {isSignature,resetSummary,installOfferGuard,reference,signatureDraft,signatureCommand,pending,buildDetails,riskKey,eligibleEntry} from './signature-forge.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {ArenaView,drawEmblem} from './arena.js';
 import {highlightButtons} from './broadcast-ui.js';
@@ -63,6 +63,7 @@ export class RankingView{
     this.invite=new InvitePanel(session,root);
     this.auto=new QuizAdvance(root);
     this.nodes=Object.fromEntries(['overview','tabs','inventory','main','standings'].map(k=>[k,root.querySelector(`[data-rank-${k}]`)]));
+    this.offerGuard=installOfferGuard(this.nodes.main);
     this.change=e=>{if(!this.s.networkMessage&&this.s.connection?.ready!==false&&e.target.matches('[data-forge-protect]')){this.protect=e.target.checked;this.update();}};root.addEventListener('change',this.change);
     this.ack=new ForegroundReceipt(()=>{const s=this.s,b=this.selected(),receipt=b?.lastForge;return {eligible:!s.teacher&&this.tab==='forge'&&!s.busy&&!s.networkMessage&&s.connection?.ready!==false&&receipt&&!receipt.acknowledged&&forgeChoiceAllowed(s.room,b,Date.now()+(s.serverOffset||0)),node:root.querySelector('[data-result-id]'),key:[s.room.runId,b?.slotId,receipt?.resultId].join(':'),slotId:b?.slotId,resultId:receipt?.resultId,delay:forgeDisplayMs(receipt,s.options?.reduced)};},c=>this.s.cmd('ackForge',{...reference(this.selected()),slotId:c.slotId,resultId:c.resultId}));
   }
@@ -93,7 +94,6 @@ export class RankingView{
     }
     this.closing=r.choiceOnly;
     if(r.choiceOnly||r.phase==='DRAINING'){
-      this.draft=this.draft?.kind==='change'?null:this.draft;
       this.tab=m.currentMatch||r.phase==='DRAINING'&&next<0?'live':'forge';
       if(next>=0&&next!==this.localSlot){this.ack.cancel();this.localSlot=next;}
     }
@@ -109,7 +109,7 @@ export class RankingView{
     if(this.confirmRisk&&(entered||!forgeOpen||s.busy||s.networkMessage||this.tab!=='forge'||this.confirmRisk!==riskKey(own)))this.confirmRisk=null;
     app.dataset.activity=this.tab;
     if(this.tab!=='live')app.classList.remove('cp-fighting');
-    app.classList.toggle('cp-deciding',!!own&&this.tab==='forge'&&(pending(own)||this.draft?.kind==='change'));
+    app.classList.toggle('cp-deciding',!!own&&this.tab==='forge'&&pending(own));
     app.classList.toggle('cp-closing',!!r.choiceOnly||r.phase==='DRAINING');
     const inQuiz=this.tab==='quiz',title=r.choiceOnly?(queue.length?'선택 마무리':'출전 준비 완료'):
       r.phase==='FORGE'?'첫 강화':r.phase==='DRAINING'?esc(drainingText(rank)):'자유시간';
@@ -146,9 +146,9 @@ export class RankingView{
         clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>this.update(),forgeDisplayMs(receipt,s.options?.reduced)+1);
       }
       const isEntry=entrySlot(m)===own.slotId,solo=inv.slots.filter(Boolean).length===1;
-      const model={...s,me:own,isEntry,confirmRisk:this.confirmRisk,draft:this.draft,changePasses:inv.changePasses,editTrait:this.editTrait,
+      const model={...s,me:own,isEntry,confirmRisk:this.confirmRisk,draft:this.draft,resetBlocked:!!(m.currentMatch||m.queue||invited(m)), editTrait:this.editTrait,
         receiptReady:!receipt||!s.networkMessage&&s.connection?.ready!==false&&performance.now()-(this.receiptSeen.get(receipt.resultId)||0)>=forgeDisplayMs(receipt,s.options?.reduced),protect:this.protect,allCandidates:this.allCandidates};
-      const open=!pending(own)&&this.draft?.kind!=='change'&&forgeOpen;
+      const open=!pending(own)&&forgeOpen;
       const toBattle=open&&r.phase==='ACTIVE'&&own.level===19?
         (inv.battleSlotId===own.slotId?btn('rankTab','대결하기','live',false,'sf-primary'):btn('selectBattleSlot','출전 공 지정',own.slotId,!!m.queue||!!m.currentMatch||s.busy,'sf-primary')):'';
       const picker=open&&r.phase==='FORGE'&&!(solo&&isEntry&&eligibleEntry(own))?this.battlePickerMarkup():'';
@@ -158,6 +158,7 @@ export class RankingView{
         this.nodes.main.querySelector('[data-decision]')?.scrollIntoView({block:'nearest',behavior:'instant'});
       }
       this.previousStage=stage;
+      this.offerGuard.sync();
       const canvas=this.nodes.main.querySelector('[data-emblem]');
       if(canvas&&!canvas.dataset.drawn){canvas.dataset.drawn='true';drawEmblem(canvas,own);}
     }
@@ -167,7 +168,7 @@ export class RankingView{
   renderInventory(own,active){
     const s=this.s,m=s.me,inv=m.inventory;
     if(!inv)return;
-    patch(this.nodes.inventory,`<section class="sf-panel"><header class="sf-section-heading"><h3>내 공</h3><span>${inv.changePasses?'직업 변경권 1장':'두 슬롯'}</span></header><div class="rank-slots">${inv.slots.map((b,i)=>b?`<article class="rank-slot ${own?.slotId===i?'selected':''}">${btn('selectSlot',`${portrait(ballOf(b),'ball-portrait-small')}<span><small>슬롯 ${i+1} · Lv.${effectiveDisplayLevel(b)}</small><strong>${esc(ballOf(b).profileName||ballOf(b).name)}</strong></span>`,i,false)}<small>${b.locked?'경기 잠금':!eligibleEntry(b)?task(b)+' 필요':b.storageLocked?'보관 잠금':own?.slotId===i?'키우는 공':'보관'}${entrySlot(m)===i&&eligibleEntry(b)?' · 출전 중':''}</small><details class="slot-menu"><summary aria-label="슬롯 ${i+1} 관리">관리</summary>${btn('storageLock',b.storageLocked?'잠금 해제':'보관 잠금',i,s.busy||b.locked||!active)}${btn('resetBall','Lv.1 초기화',i,s.busy||b.locked||b.storageLocked||!active)}${btn('deleteBall','슬롯 비우기',i,s.busy||b.locked||b.storageLocked||!active)}</details></article>`:`<article class="rank-slot rank-empty"><span>빈 슬롯 ${i+1}</span>${btn('createBall','+ 새 공',i,s.busy||!active)}</article>`).join('')}</div></section>`);
+    patch(this.nodes.inventory,`<section class="sf-panel"><header class="sf-section-heading"><h3>내 공</h3><span>두 슬롯</span></header><div class="rank-slots">${inv.slots.map((b,i)=>b?`<article class="rank-slot ${own?.slotId===i?'selected':''}">${btn('selectSlot',`${portrait(ballOf(b),'ball-portrait-small')}<span><small>슬롯 ${i+1} · Lv.${effectiveDisplayLevel(b)}</small><strong>${esc(ballOf(b).profileName||ballOf(b).name)}</strong></span>`,i,false)}<small>${b.locked?'경기 잠금':!eligibleEntry(b)?task(b)+' 필요':b.storageLocked?'보관 잠금':own?.slotId===i?'키우는 공':'보관'}${entrySlot(m)===i&&eligibleEntry(b)?' · 출전 중':''}</small><details class="slot-menu"><summary aria-label="슬롯 ${i+1} 관리">관리</summary>${btn('storageLock',b.storageLocked?'잠금 해제':'보관 잠금',i,s.busy||b.locked||!active)}${isSignature(b)?'':btn('resetBall','Lv.1 초기화',i,s.busy||b.locked||b.storageLocked||!active)}${btn('deleteBall','슬롯 비우기',i,s.busy||b.locked||b.storageLocked||!active)}</details></article>`:`<article class="rank-slot rank-empty"><span>빈 슬롯 ${i+1}</span>${btn('createBall','+ 새 공',i,s.busy||!active)}</article>`).join('')}</div></section>`);
   }
   boardMarkup(rank,m){
     const rows=rank.standings??rank.top10??[];
@@ -200,6 +201,7 @@ export class RankingView{
     if(!q){
       const done=initial&&m.initialQuizComplete;
       patch(this.nodes.main,`<section class="sf-panel sf-wait"><h3>${done?'모두 풀었어요':'다음 문제 준비 중'}</h3>
+        ${done?`<p>강화권 ${inv.tickets}장${m.claimedStreakMilestones?.length?' · 연속 보상 +'+m.claimedStreakMilestones.length+'장 포함':''}</p>`:''}
         ${initial?'강화까지 <time data-quiz-clock></time>':(m.quizWaitMs>0?'<p>약 '+Math.ceil(m.quizWaitMs/1000)+'초 뒤 다시 풀 수 있어요</p>':'')+btn('rankTab','강화로 이동','forge',false,'sf-primary')}</section>`);
       return;
     }
@@ -212,7 +214,7 @@ export class RankingView{
     const scroll=old?.parentElement.dataset.questionKey===key?old.scrollTop:0;
     patch(panel,quizMarkup({q,feedback:f,answerAction:'rankAnswer',nextAction:'rankNext',
       active:enabled&&this.waitingAttempt!==key,number:number+(!f&&q===m.question?1:0),
-      total:initial?m.initialQuestionCount:null,correct:m.correct||0,tickets:inv.tickets}));
+      total:initial?m.initialQuestionCount:null,correct:m.correct||0,tickets:inv.tickets,streak:m.quizStreak,claimedMilestones:m.claimedStreakMilestones}));
     const content=panel.querySelector('.quiz-content');
     if(scroll&&content!==old)content.scrollTop=scroll;
   }
@@ -313,17 +315,16 @@ export class RankingView{
       if(!valid){this.update();return true;}
       action='enhance';
     }else if(action==='enhance'&&riskKey(b))return true;
-    else if(action==='sigChange'||action==='selectSlot')this.confirmRisk=null;
-    if(['sigChange','sigCancel','sigPreview','sigConfirm'].includes(action)){
+    else if(action==='selectSlot')this.confirmRisk=null;
+    if(['sigPreview','sigConfirm'].includes(action)){
       if(!isSignature(b)||s.busy)return true;
       if(action==='sigConfirm'){
         const command=signatureCommand(b,this.draft);
         if(command)await s.cmd(...command,()=>{this.draft=null;});
         return true;
       }
-      this.draft=action==='sigCancel'?null:signatureDraft(b,action,value,this.draft);
+      this.draft=signatureDraft(b,action,value);
       this.update();
-      if(action==='sigChange')this.nodes.main.scrollIntoView({block:'start'});
       return true;
     }
     if(['acceptInvite','declineInvite','cancelInvite'].includes(action)){
@@ -391,7 +392,24 @@ export class RankingView{
     if(action==='selectSlot'){this.draft=null;this.editTrait=false;this.allCandidates=false;this.ack.cancel();this.localSlot=Number(value);if(['FORGE','ACTIVE'].includes(s.room.phase)&&!s.room.paused&&!s.networkMessage)await s.cmd('selectSlot',{...reference(m.inventory.slots[Number(value)]),slotId:Number(value)});this.tab='forge';this.update();return true;}
     if(action==='createBall'){await s.cmd(action,{slotId:Number(value),generation:m.inventory.generations?.[Number(value)]},()=>{this.localSlot=Number(value);this.draft=null;});return true;}
     if(action==='storageLock'){const x=m.inventory.slots[Number(value)];await s.cmd(action,{...reference(x),slotId:Number(value),enabled:!x.storageLocked});return true;}
-    if(action==='resetBall'||action==='deleteBall'){const selected=m.inventory.battleSlotId===Number(value),refund=action==='resetBall'?signatureResetRefund(m.inventory.slots[Number(value)]):0;if(await s.modal(action==='resetBall'?'이 공을 Lv.1으로 초기화할까요?':'이 공을 삭제할까요?',`<p>이 공의 성장과 선택이 사라집니다.</p>${action==='resetBall'?`<p>이번 성장에 사용한 강화권의 50%인 <strong>${refund}장</strong>을 돌려받아요. 소수점 이하는 버려요.</p>`:'<p>슬롯 삭제는 강화권을 돌려주지 않습니다.</p>'}${selected?'<p><strong>출전 선택한 공입니다. 출전 공을 다시 선택해야 합니다.</strong></p>':''}`,action==='resetBall'?'초기화':'삭제'))await s.cmd(action,{...reference(m.inventory.slots[Number(value)]),slotId:Number(value)},()=>{this.localSlot=null;this.draft=null;});return true;}
+    if(action==='resetBall'||action==='deleteBall'){
+      const id=Number(value),target=m.inventory.slots[id],reset=action==='resetBall';
+      if(!target||target.locked||target.storageLocked||s.busy)return true;
+      if(reset&&isSignature(target)){
+        if(id!==slotId||!target.classLocked||pending(target)||m.currentMatch||m.queue||invited(m)||
+          !['ACTIVE','FORGE'].includes(s.room.phase)||s.room.paused||s.room.choiceOnly)return true;
+        const fields={...reference(target),slotId:id,confirm:true,quote:signatureResetQuote(target)};
+        const content='<div class="sig-reset-info">'+resetSummary(target).map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>';
+        if(await s.modal('Lv.2로 초기화할까요?',content,'초기화 확정'))
+          await s.cmd(action,fields,()=>{this.localSlot=id;this.draft=null;this.confirmRisk=null;});
+        return true;
+      }
+      const loss='<p>이 공의 성장과 선택이 사라집니다.</p>'+(reset?'':'<p>슬롯 삭제는 강화권을 돌려주지 않습니다.</p>');
+      const notice=m.inventory.battleSlotId===id?'<p><strong>출전 공을 다시 선택해야 합니다.</strong></p>':'';
+      if(await s.modal(reset?'이 공을 Lv.1으로 초기화할까요?':'이 공을 삭제할까요?',loss+notice,reset?'초기화':'삭제'))
+        await s.cmd(action,{...reference(target),slotId:id},()=>{this.localSlot=null;this.draft=null;});
+      return true;
+    }
     if(action==='queue'||action==='cancelQueue'){if(action==='cancelQueue'){this.autoMatches=false;clearTimeout(this.autoQueueTimer);this.autoQueueTimer=null;}if(s.busy||action==='cancelQueue'&&!m.queue)return true;const chosen=this.battleSelected();if(action==='queue'&&!chosen){this.pickBattle=true;this.update();return true;}await s.cmd(action,action==='queue'?{...reference(chosen),slotId:chosen.slotId,instanceId:chosen.instanceId,buildRevision:chosen.revision}:{});return true;}
     if(action==='quizAuto'){toggleAuto();this.update();return true;}
     if(action==='rankAnswer'){
@@ -421,6 +439,7 @@ export class RankingView{
       if(action==='choosePath')fields.pathId=value;
       if(action==='chooseBall')fields.ballId=value;
       if(action==='chooseTrait')fields.traitId=value;
+      if(action==='hidden'&&isSignature(b)&&(!b.hiddenOffer||s.busy||!['yes','no'].includes(value)))return true;
       if(action==='hidden'){fields.accept=value==='yes';if(isSignature(b))fields.offerId=b.hiddenOffer?.offerId;}
       if(action==='ackForge')fields.resultId=value;
       if(action==='enhance'||action==='protectedEnhance'){fields.protect=action==='protectedEnhance';fields.quote=quote;}
@@ -450,7 +469,7 @@ export class RankingView{
       if(!accepted){this.autoAwaiting=false;this.autoMatches=false;this.update();}
     },delay);
   }
-  destroy(){this.invite.destroy();this.destroyed=true;clearTimeout(this.autoQueueTimer);this.auto.destroy();this.ending.cancel();clearTimeout(this.receiptTimer);clearTimeout(this.seedTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
+  destroy(){this.offerGuard.destroy();this.invite.destroy();this.destroyed=true;clearTimeout(this.autoQueueTimer);this.auto.destroy();this.ending.cancel();clearTimeout(this.receiptTimer);clearTimeout(this.seedTimer);this.ack.destroy();this.view?.destroy();this.root.removeEventListener('change',this.change);}
 }
 export function summaryLines(summary){
   if(!summary)return [];

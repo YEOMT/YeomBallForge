@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Room} from '../tools/connected-room.js';
+import {cupFields} from '../tools/cup-controls.mjs';
 import {SIGNATURE_RULESET,SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
 
@@ -10,7 +11,7 @@ function setup(size,seeded){
   const pupils=Array.from({length:size},(_,i)=>room.add('참가자'+(i+1)));
   let time=0,id=0;
   const command=(type,fields={},p=host)=>room.dispatch(p,{runId:room.runId,connectionEpoch:p.epoch,
-    commandId:'cup'+(++id),phaseRevision:room.phaseRevision,type,...fields},time);
+    commandId:'cup'+(++id),phaseRevision:room.phaseRevision,...cupFields(room),type,...fields},time);
   const advance=ms=>room.tick(time+=ms);
   const snapshot=(p=host)=>room.state(p,time).room.battle;
   command('settings',{mode:seeded?'ranking':'tournament',finalTournament:seeded});
@@ -79,6 +80,10 @@ for(const size of [1,2,3,4,15,20,25,30])test('B9–15 · full authoritative tree
     assert.equal(snapshot().arenas.length,0);
     pause();advance(3999);assert.equal(cup.stage,'round-results');
     assert.equal(room.phase,'BATTLE');advance(1);
+    // The announcement clock is cosmetic; even a disconnected host owns the next step.
+    advance(60000);
+    assert.equal(cup.stage,'round-results');
+    command('advance',{confirm:true});
   }
   if(slots===32)assert.equal(checkedWave,size-16>4);
   assert.equal(peak,Math.min(4,Math.floor(size/2)));
@@ -97,6 +102,71 @@ for(const size of [1,2,3,4,15,20,25,30])test('B9–15 · full authoritative tree
     assert.equal(c.totals.get(p.id).wins,wins);
   }
   command('rematch');assert.equal(room.cup,null);assert.equal(room.teacher.focus,null);
+});
+
+test('v3.9.4 · independent timelines start from zero, ignore duplicates and retain a single settlement',()=>{
+  const {room,host,c,cup,command,advance,snapshot}=setup(8,false);
+  advance(4000);
+  const [a,b]=c.active;
+  const player=room.students.get(a.balls[0].id);
+  assert.throws(()=>command('watch',{matchId:a.id,channelRevision:null}));
+  assert.throws(()=>command('watch',{matchId:c.bracket.at(-1).id}));
+  assert.throws(()=>command('advance',{confirm:true}));
+  for(let i=0;i<8;i++)advance(250);
+  const own=snapshot(player);
+  assert.equal(own.cupPresentation.view,'own');
+  const watch={matchId:a.id,restart:true,commandId:'select-1'};
+  const ack=command('watch',watch);
+  const start=snapshot();
+  assert.equal(start.arenas[0].tick,0);
+  assert.equal(start.countdownRemainingMs,3000);
+  assert.equal(start.cupPresentation.view,'host');
+  assert.notEqual(start.cupPresentation.playbackId,own.cupPresentation.playbackId);
+  advance(250);
+  assert.deepEqual(command('watch',watch),ack);
+  assert.equal(snapshot().countdownRemainingMs,2750);
+  assert.ok(snapshot(player).arenas[0].tick>own.arenas[0].tick);
+  command('watch',{matchId:b.id});
+  assert.equal(snapshot().arenas[0].tick,0);
+  assert.throws(()=>command('watch',{matchId:a.id,channelRevision:ack.channelRevision}));
+  command('watch',{matchId:a.id});
+  assert.equal(snapshot().arenas[0].tick,0);
+  for(let i=0;i<14;i++)advance(250);
+  const prior=snapshot();
+  assert.equal(prior.arenas[0].tick,30);
+  command('pause');advance(60000);command('resumeGame');
+  assert.equal(snapshot().arenas[0].tick,30);
+  assert.equal(snapshot().cupPresentation.playbackId,prior.cupPresentation.playbackId);
+  host.epoch++;
+  assert.throws(()=>command('watch',{matchId:b.id,connectionEpoch:host.epoch-1}));
+  command('watch',{matchId:a.id,restart:true});
+  assert.equal(snapshot().arenas[0].tick,0);
+  assert.notEqual(snapshot().cupPresentation.playbackId,prior.cupPresentation.playbackId);
+  for(let i=0;i<200&&cup.stage==='round-live';i++)advance(250);
+  assert.equal(cup.stage,'last-ko-hold');
+  advance(4500);
+  const settled=JSON.stringify([...room.duelReports]),tick=c.tick;
+  command('watch',{matchId:b.id,restart:true});
+  assert.equal(snapshot().arenas[0].tick,0);
+  assert.equal(snapshot(player).cupPresentation.playbackId,snapshot().cupPresentation.playbackId);
+  assert.equal(snapshot(player).cupPresentation.view,'host');
+  const rec=cup.recordings.get(b.id);
+  assert.throws(()=>{rec.read(0).balls[0].hp=0;},TypeError);
+  assert.ok(Object.isFrozen(rec.builds[0]));
+  assert.ok(rec.frames.every(Object.isFrozen));
+  advance(3000+Math.ceil(b.tick*1000/60));
+  assert.equal(snapshot().arenas[0].outcome.winnerId,b.outcome.winnerId);
+  assert.equal(c.tick,tick);
+  assert.equal(JSON.stringify([...room.duelReports]),settled);
+  assert.equal(room.completedDuels.size,4);
+  const fields=cupFields(room);
+  command('advance',{confirm:true,commandId:'advance-once'});
+  command('advance',{confirm:true,commandId:'advance-once'});
+  assert.equal(c.round,2);
+  assert.equal(cup.recordings.size,0);
+  assert.throws(()=>command('advance',{confirm:true,...fields}));
+  advance(4000);
+  assert.throws(()=>command('watch',{matchId:b.id}));
 });
 
 test('B12/13 · broadcast #2 survives other KOs, pause and stale controls, then returns to bracket',()=>{
@@ -118,9 +188,15 @@ test('B12/13 · broadcast #2 survives other KOs, pause and stale controls, then 
   for(let i=0;i<200&&!second.done;i++){
     room.cacheBroadcast();assert.equal(snapshot().arenas[0].id,second.id);advance(250);
   }
-  assert.ok(second.done);assert.throws(()=>command('watch',{matchId:second.id}));
-  advance(4499);assert.equal(snapshot().arenas[0].id,second.id);
-  advance(1);assert.equal(snapshot().cupPresentation.selectedMatchId,null);
+  assert.ok(second.done);
+  const channel=cup.channelRevision;
+  command('watch',{matchId:second.id});
+  assert.equal(cup.channelRevision,channel,'same match is not an implicit restart');
+  for(let i=0;i<200&&!snapshot().arenas[0]?.done;i++)advance(50);
+  assert.equal(snapshot().arenas[0].outcome.winnerId,second.outcome.winnerId);
+  advance(4400);assert.equal(snapshot().arenas[0].id,second.id);
+  advance(100);assert.equal(snapshot().cupPresentation.selectedMatchId,null);
+  assert.equal(snapshot().bracket.find(m=>m.id===second.id).viewState,'watched');
   assert.equal(snapshot().cupPresentation.watchMode,'bracket');
   assert.equal(snapshot().arenas.length,0);
 });

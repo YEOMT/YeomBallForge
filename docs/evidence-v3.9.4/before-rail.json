@@ -1,0 +1,77 @@
+{
+  "sha": "33c00e60507f897d4002596c78df5ec0688c2c93",
+  "method": "v3.9.3 distinct 25 opponents x 8 fixed seeds x 2 seats, positive HP loss required. Consecutive misses = two launches from the same starting wall without a paid ram.",
+  "seeds": [
+    390001,
+    390002,
+    390003,
+    390004,
+    390005,
+    390006,
+    390007,
+    390008
+  ],
+  "rows": [
+    {
+      "id": "sig_rail",
+      "lv": 20,
+      "games": 400,
+      "wins": 153,
+      "slides": 1214,
+      "launches": 1178,
+      "rams": 535,
+      "sameWall": 276,
+      "consecutiveMissPairs": 128,
+      "sawBackToBackMiss": {
+        "seed": 390002,
+        "other": "crimson",
+        "side": 0,
+        "rides": [
+          {
+            "wall": "0/1",
+            "start": 28,
+            "x": 203.88211955229622,
+            "y": 227,
+            "ticks": 9,
+            "distance": 23.118
+          },
+          {
+            "wall": "1/0",
+            "start": 230,
+            "x": 227,
+            "y": 93.94785518345041,
+            "ticks": 17,
+            "distance": 34.652
+          },
+          {
+            "wall": "1/0",
+            "start": 501,
+            "x": 227,
+            "y": 81.59468580218345,
+            "ticks": 17,
+            "distance": 31.508
+          },
+          {
+            "wall": "1/0",
+            "start": 735,
+            "x": 227,
+            "y": 128.45259780896643,
+            "ticks": 13,
+            "distance": 34.047
+          }
+        ]
+      },
+      "winPct": 38.25,
+      "ramPct": 45.415959252971135,
+      "meanSlideSeconds": 0.1890916808149406,
+      "meanStartToLaunchDistance": 28.577638370118837
+    },
+    {
+      "id": "scrap_mech",
+      "lv": 16,
+      "games": 400,
+      "wins": 135,
+      "winPct": 33.75
+    }
+  ]
+}

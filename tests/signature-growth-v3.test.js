@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {Room} from '../tools/connected-room.js';
+import {continueCup,cupFields} from '../tools/cup-controls.mjs';
 import {unpackFrame} from '../apps/server/replay-record.js';
 import {createGameServer} from '../apps/server/index.js';
 import {TestPeer} from '../tools/ws-client.js';
@@ -29,7 +30,7 @@ test('v3 replay ACK reassembles within 128 KiB per packet and rejects a gap, dup
 import {SIGNATURE_CLASSES, SIGNATURE_META, SIGNATURE_RULESET, AUGMENT_LEVELS, activeSignature,
   SIGNATURE_HIDDEN_CLASSES as HIDDEN_CLASSES} from '../packages/content/signature-v3.js';
 import {signaturePreset, signatureRef, signatureCombatFields} from '../packages/content/signature-build.js';
-import {SIGNATURE_LEVELS,SIGNATURE_ECONOMY,drawHiddenClass,signatureFailure} from '../packages/content/signature-economy.js';
+import {SIGNATURE_LEVELS,SIGNATURE_ECONOMY,drawHiddenClass,signatureFailure,signatureResetQuote} from '../packages/content/signature-economy.js';
 import {buildReady,forgeQuote} from '../packages/content/forge.js';
 import {HIDDEN_CLASSES as LEGACY_HIDDEN} from '../packages/content/economy.js';
 import {forgeDisplayMs,sameEntry} from '../public/classroom-flow.js';
@@ -47,7 +48,8 @@ function setup(mode='ranking',count=2) {
     const b=slot(id,s);
     return {runId:room.runId,commandId:'m'+(++seq),type,
       ...(b?signatureRef(b):{slotId:id,generation:s.inventory.generations[id]}),
-      resultId:b?.lastForge?.resultId,...fields};
+      resultId:b?.resetChoiceId??b?.lastForge?.resultId,
+      ...(type==='resetBall'&&b?{confirm:true,quote:signatureResetQuote(b)}:{}),...fields};
   }
   const send=(m,s=p)=>room.dispatch(s,m,now);
   const command=(type,fields,s,id)=>send(packet(type,fields,s,id),s);
@@ -63,7 +65,10 @@ function setup(mode='ranking',count=2) {
   }
   function ack(id=0){advance(800);command('ackForge',{},p,id);}
   function waitForEnd(){
-    for(let i=0;i<550&&(room.phase==='BATTLE'||room.ranking.active.size);i++)advance(100);
+    for(let i=0;i<550&&(room.phase==='BATTLE'||room.ranking.active.size);i++){
+      advance(100);
+      continueCup(room,now);
+    }
   }
   return {room,p,q,students,slot,assign,command,roll,ack,send,packet,advance,waitForEnd,now:()=>now};
 }
@@ -128,6 +133,48 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
   }
 });
 
+test('v394 · reset issues one owner-bound choice, cancels entry and returns 24 of 40 only once',()=>{
+  const {p,q,slot,command,assign,packet,send,room}=setup();
+  command('createBall',{},p,1);
+  assign('seed',9,p,1).investedTickets=90;
+  const b=assign('sig_vampire',17);
+  Object.assign(b,{investedTickets:40,best:19,safeguardUsed:true});
+  p.inventory.safeguardUsed=slot(1).safeguardUsed=true;
+  command('selectBattleSlot');
+  const before=structuredClone(slot(1));
+  const quote=signatureResetQuote(b);
+  assert.equal(quote.refundedTickets,24);
+  for(const payload of [{confirm:false},{resultId:'stale'},{quote:{...quote,investedTickets:41}},
+    {quote:{...quote,refundedTickets:25}},{generation:100},{buildRevision:999},{instanceId:'fake'}]){
+    assert.throws(()=>command('resetBall',payload));
+  }
+  assert.throws(()=>command('chooseClass',{classId:'mace'}));
+  const req=packet('resetBall'),result=send(req);
+  assert.deepEqual(send(req),result);
+  assert.equal(result.refundedTickets,24);
+  assert.equal(p.inventory.tickets,34);
+  assert.equal(p.inventory.battleSlotId,null);
+  assert.deepEqual(slot(1),before);
+  assert.deepEqual([slot().level,slot().classId,slot().classLocked,slot().pendingChoice,slot().lastForge],
+    [1,'basic',false,'class',null]);
+  assert.deepEqual([slot().investedTickets,slot().best,slot().safeguardUsed,slot().awakeningPick],[0,19,true,null]);
+  assert.deepEqual(slot().augmentPicks,{});
+  assert.ok(!slot().hidden&&!buildReady(slot()));
+  assert.ok(slot().resetChoiceId&&!JSON.stringify(room.state(q,0)).includes(slot().resetChoiceId));
+  for(const type of ['resetBall','deleteBall','selectBattleSlot','queue','changeClass','enhance']){
+    assert.throws(()=>command(type,{protect:false,quote:type==='enhance'?forgeQuote(slot()):signatureResetQuote(slot())}));
+  }
+  assert.throws(()=>command('chooseClass',{classId:'mace',resultId:'fake'}));
+  assert.throws(()=>command('chooseClass',{classId:'gravity'}));
+  const choose=packet('chooseClass',{classId:'mace'});
+  const answer=send(choose);assert.deepEqual(send(choose),answer);
+  assert.throws(()=>send({...choose,commandId:'again'}));
+  assert.ok(buildReady(slot()));assert.equal(slot().classId,'mace');
+  assert.equal(p.inventory.tickets,34);
+  assert.throws(()=>send({...req,commandId:'old'}));
+  assert.equal(signatureResetQuote({...slot(),investedTickets:undefined}).refundedTickets,0);
+});
+
 test('E02 · final user thresholds, both sides of every late paid roll and a replayed command',()=>{
   for(const [target,rate] of [[17,.20],[18,.15],[19,.10],[20,.05],[21,.03],[22,.02]]){
     for(const protect of [false,true])for(const success of [true,false]){
@@ -135,7 +182,7 @@ test('E02 · final user thresholds, both sides of every late paid roll and a rep
       assign('mace',target-2);
       const receipt=roll(success?[rate-.000001,.04]:[rate],protect);
       assert.equal(receipt.success,success);
-      assert.equal(receipt.displayLevel,success?target:protect?target-1:9);
+      assert.equal(receipt.displayLevel,success?target:protect?target-1:[10,9,9,9,10,11][target-17]);
       assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8,8,8][target-17]:target>=20?3:2));
     }
   }
@@ -224,15 +271,15 @@ test('signature-v3 · every failure level, protection cost, one shared safety an
       assert.equal(q.chance,chances[level]);
       if(protect&&level<2){assert.equal(q.available,false);assert.equal(q.totalCost,null);assert.throws(()=>roll([],true));continue;}
       assert.equal(q.totalCost,protect?[null,null,2,2,2,4,4,4,4,4,5,5,5,5,5,6,6,7,8][level]:cost);
-      const target=protect?level:level<=1?level:level<8?level-1:!used?8:level<10?level-2:1;
+      const drop=[0,1,1,2,3,4,5,6,6,7,9,9,9,9,9,9,8,7,8][level];
+      const target=protect?level:!used&&level>=8?Math.max(8,drop):drop;
       assert.equal(q.failureDisplayLevel,target+1);
       const previous=structuredClone(b.augmentPicks);
       const result=roll([.99],protect);
       assert.equal(result.displayLevel,target+1);
       assert.equal(result.ticketCost,q.totalCost);
-      const refund=!protect&&used&&level>=10?Math.floor(q.totalCost/2):0;
-      assert.equal(result.refundedTickets,refund);
-      assert.equal(p.inventory.tickets,10-q.totalCost+refund);
+      assert.equal(result.refundedTickets,0);
+      assert.equal(p.inventory.tickets,10-q.totalCost);
       assert.deepEqual(slot().augmentPicks,previous);
       assert.equal(slot().classId,level?'mace':'basic');
       assert.equal(p.inventory.safeguardUsed,used||q.safeguard);
@@ -241,25 +288,26 @@ test('signature-v3 · every failure level, protection cost, one shared safety an
   const {p,slot,assign,command,roll,ack}=setup();
   p.inventory.tickets=100;
   command('createBall',{},p,1);
-  assign('blade',18);assign('frost',10,p,1);
+  assign('blade',17);assign('frost',10,p,1);
   const stale=forgeQuote(slot(1));
   roll([.99]);ack();assert.equal(slot().level,8);
   assert.equal(slot().awakeningPick,'b');
   assert.equal(signatureCombatFields(slot()).awakeningPick,null);
   assert.deepEqual(Object.keys(signatureCombatFields(slot()).augmentPicks),['3','6','9']);
   assert.throws(()=>command('enhance',{quote:stale,protect:false},p,1));
-  roll([.99],false,1);ack(1);assert.equal(slot(1).level,1);
+  roll([.99],false,1);ack(1);assert.equal(slot(1).level,9);
   for(let lv=10;lv<=19;lv++){roll();ack();assert.ok(buildReady(slot()));}
   assert.equal(activeSignature(slot()).domain.id,'v3:blade:domain:b');
   assert.equal(activeSignature(slot()).picks.length,6);
-  const tickets=p.inventory.tickets,resetRefund=Math.floor(slot().investedTickets/2);
+  const tickets=p.inventory.tickets,resetRefund=Math.floor(slot().investedTickets*.6);
   assert.ok(resetRefund>0);
-  command('resetBall');assert.equal(slot().level,0);assert.equal(slot().classLocked,false);
+  command('resetBall');assert.equal(slot().level,1);assert.equal(slot().classLocked,false);
   assert.equal(slot().awakeningPick,null);assert.deepEqual(slot().augmentPicks,{});
+  command('chooseClass',{classId:'mace'});
   command('deleteBall');command('createBall');
   assert.equal(slot().safeguardUsed,true);
   assert.equal(p.inventory.tickets,tickets+resetRefund);
-  assert.equal(signatureFailure(14,slot().safeguardUsed,false).failureLevel,1);
+  assert.equal(signatureFailure(14,slot().safeguardUsed,false).failureLevel,9);
 });
 
 test('signature-v3 · stale generation, forged result, rapid retry, lock and malformed random draw cannot spend',()=>{
@@ -268,7 +316,7 @@ test('signature-v3 · stale generation, forged result, rapid retry, lock and mal
   command('deleteBall');command('createBall');
   assert.throws(()=>send(stale));
   const q=forgeQuote(slot());
-  for(const field of ['totalCost','chance','sourceLevel','targetLevel','generation','instanceId','failureDisplayLevel']){
+  for(const field of ['totalCost','chance','sourceLevel','targetLevel','generation','instanceId','failureDisplayLevel','investedTickets']){
     assert.throws(()=>command('enhance',{protect:false,quote:{...q,[field]:null}}));
   }
   for(const field of ['success','classId','level','prestige','displayLevel','hiddenChance','augmentPicks']){
@@ -397,10 +445,10 @@ test('v3.2 · accepting a new job removes the dormant domain until a new choice 
   p.inventory.tickets=30;
   assign('seed',15);
   assert.equal(activeSignature(slot()).domain.id,'v3:seed:domain:b');
-  assert.equal(roll([.99]).displayLevel,9);ack();
+  assert.equal(roll([.99]).displayLevel,10);ack();
   assert.equal(activeSignature(slot()).domain,null);
   assert.equal(slot().awakeningPick,'b');
-  for(let lv=10;lv<16;lv++){
+  for(let lv=11;lv<16;lv++){
     assert.equal(roll([0,.03]).displayLevel,lv);ack();
     assert.equal(slot().pendingChoice,null);
     assert.equal(activeSignature(slot()).domain,null);
@@ -578,7 +626,7 @@ test('signature-v3 · teacher and students see the selected tournament entrant e
   }
 });
 
-test('signature-v3 · official results grant one pass to both, preserve all picks and block farming',()=>{
+test('signature-v3 · official results grant no class passes, preserve all picks and block farming',()=>{
   for(const mode of ['ranking','tournament']){
     const {p,q,room,command,slot,assign,waitForEnd,students,now,advance}=setup(mode);
     assign('mace',15);assign('blade',15,q);
@@ -587,13 +635,13 @@ test('signature-v3 · official results grant one pass to both, preserve all pick
       for(const s of students)command('queue',{},s);
       const match=[...room.ranking.active.values()][0];
       room.ranking.settle(match,true,'void');
-      assert.equal(p.inventory.changePasses,0);
+      assert.equal(p.inventory.changePasses,undefined);
       for(const s of students)command('queue',{},s);
       assert.throws(()=>command('resetBall'));
       assert.throws(()=>command('changeClass',{classId:'frost',confirm:true}));
     }else advance(4000);
     waitForEnd();
-    for(const s of students)assert.equal(s.inventory.changePasses,1);
+    for(const s of students)assert.equal(s.inventory.changePasses,undefined);
     if(mode==='ranking'){
       const record=room.ranking.replay(p,p.recentMatches[0]);
       for(const [key,value] of Object.entries(SIGNATURE_META))assert.equal(record.snapshot[key],value);
@@ -603,27 +651,24 @@ test('signature-v3 · official results grant one pass to both, preserve all pick
       assert.throws(()=>command('changeClass',{classId:'mace',confirm:true}));
       for(const classId of HIDDEN_CLASSES)assert.throws(()=>command('changeClass',{classId,confirm:true}));
       assert.throws(()=>command('changeClass',{classId:'bolt',confirm:false}));
-      command('changeClass',{classId:'bolt',confirm:true});
-      assert.equal(slot().classId,'bolt');assert.deepEqual(slot().augmentPicks,before);
-      assert.equal(activeSignature(slot()).domain.id,'v3:bolt:domain:b');
+      assert.throws(()=>command('changeClass',{classId:'bolt',confirm:true}));
+      assert.equal(slot().classId,'mace');assert.deepEqual(slot().augmentPicks,before);
+      assert.equal(activeSignature(slot()).domain.id,'v3:mace:domain:b');
       assert.equal(frozen.classId,'mace');
       room.ranking.replay(p,p.recentMatches[0]);
-      assert.equal(p.inventory.changePasses,0);
+      assert.equal(p.inventory.changePasses,undefined);
       assert.throws(()=>command('changeClass',{classId:'mace',confirm:true}));
       for(const s of students)command('queue',{},s);
       waitForEnd();
-      assert.equal(p.inventory.changePasses,0);
+      assert.equal(p.inventory.changePasses,undefined);
       room.ranking.finish();
     }
     room.reset(now());room.startQuiz(now());
-    assert.equal(q.inventory.changePasses,1);
-    assert.equal(p.inventory.changePasses,mode==='ranking'?0:1);
-    room.ranking.awardChangePass(p);
-    assert.equal(p.inventory.changePasses,mode==='ranking'?0:1);
+    for(const s of students)assert.equal(s.inventory.changePasses,undefined);
   }
   const solo=setup('tournament',1);
   solo.room.advance(0);solo.advance(4000);
-  assert.equal(solo.p.inventory.changePasses,0);
+  assert.equal(solo.p.inventory.changePasses,undefined);
 });
 
 test('v3.2 · both new careers enter ranking and tournament after accepting independent Lv.16 offers',()=>{
@@ -655,10 +700,10 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     if(mode==='ranking')for(const student of [p,q])command('queue',{},student);
     else {
       advance(4000);
-      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',type:'watchMode',enabled:true},now());
+      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',...cupFields(room),type:'watchMode',enabled:true},now());
     }
-    // Ranking has a 3-second entrance countdown before the same 3.4s combat.
-    for(let i=0;i<(mode==='ranking'?64:34);i++)advance(100);
+    // Both the ranking entrance and a newly chosen cup replay count down for 3 s.
+    for(let i=0;i<64;i++)advance(100);
     const jobs=['gomu_pirate','muhahan'];
     const host=room.state(room.teacher,now()).room;
     const featured=mode==='ranking'?host.ranking.featured:host.battle.featured;
@@ -672,7 +717,13 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     assert.equal(zones[1].left,zones[0].right);
     for(const student of [p,q]){
       const live=room.state(student,now()).room.battle.arenas[0];
-      assert.deepEqual(live,visible);
+      if(mode==='ranking')assert.deepEqual(live,visible);
+      else{
+        const recording=room.cup.recordings.get(live.id);
+        assert.deepEqual(live,recording.read());
+        assert.deepEqual(visible,recording.read(visible.tick));
+        assert.ok(live.tick>visible.tick,'personal view leads the teacher replay');
+      }
     }
     waitForEnd();
     if(mode==='tournament'){

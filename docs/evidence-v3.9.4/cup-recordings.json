@@ -1,0 +1,155 @@
+{
+  "scenario": "Accelerated in-memory Room. Lv.22, rotating classes, 250 ms per call, no sockets. Base64 body lengths exclude headers, builds, decoded cache and VM overhead. RSS sampled across scenarios, not isolated.",
+  "evidence": [
+    {
+      "size": 2,
+      "rounds": [
+        {
+          "round": 1,
+          "matches": 1,
+          "base64Bytes": 281120
+        }
+      ],
+      "watchFromZero": 2,
+      "replayAfterKO": 1,
+      "largestBattle": 19775,
+      "largestState": 15473,
+      "peakRoundPayload": 281120,
+      "peakMatchPayload": 281120,
+      "peakMatches": 1,
+      "peakRss": 84439040,
+      "byes": 0,
+      "settled": 1
+    },
+    {
+      "size": 3,
+      "rounds": [
+        {
+          "round": 1,
+          "matches": 1,
+          "base64Bytes": 198076
+        },
+        {
+          "round": 2,
+          "matches": 1,
+          "base64Bytes": 220304
+        }
+      ],
+      "watchFromZero": 4,
+      "replayAfterKO": 2,
+      "largestBattle": 15899,
+      "largestState": 15915,
+      "peakRoundPayload": 220304,
+      "peakMatchPayload": 220304,
+      "peakMatches": 1,
+      "peakRss": 101646336,
+      "byes": 1,
+      "settled": 2
+    },
+    {
+      "size": 8,
+      "rounds": [
+        {
+          "round": 1,
+          "matches": 4,
+          "base64Bytes": 958568
+        },
+        {
+          "round": 2,
+          "matches": 2,
+          "base64Bytes": 485388
+        },
+        {
+          "round": 3,
+          "matches": 1,
+          "base64Bytes": 163340
+        }
+      ],
+      "watchFromZero": 14,
+      "replayAfterKO": 7,
+      "largestBattle": 22617,
+      "largestState": 25536,
+      "peakRoundPayload": 958568,
+      "peakMatchPayload": 333108,
+      "peakMatches": 4,
+      "peakRss": 168951808,
+      "byes": 0,
+      "settled": 7
+    },
+    {
+      "size": 16,
+      "rounds": [
+        {
+          "round": 1,
+          "matches": 8,
+          "base64Bytes": 2189740
+        },
+        {
+          "round": 2,
+          "matches": 4,
+          "base64Bytes": 1121092
+        },
+        {
+          "round": 3,
+          "matches": 2,
+          "base64Bytes": 498632
+        },
+        {
+          "round": 4,
+          "matches": 1,
+          "base64Bytes": 220004
+        }
+      ],
+      "watchFromZero": 25,
+      "replayAfterKO": 15,
+      "largestBattle": 27207,
+      "largestState": 41065,
+      "peakRoundPayload": 2189740,
+      "peakMatchPayload": 340884,
+      "peakMatches": 4,
+      "peakRss": 297033728,
+      "byes": 0,
+      "settled": 15
+    },
+    {
+      "size": 30,
+      "rounds": [
+        {
+          "round": 1,
+          "matches": 14,
+          "base64Bytes": 3973808
+        },
+        {
+          "round": 2,
+          "matches": 8,
+          "base64Bytes": 1979184
+        },
+        {
+          "round": 3,
+          "matches": 4,
+          "base64Bytes": 1073144
+        },
+        {
+          "round": 4,
+          "matches": 2,
+          "base64Bytes": 519952
+        },
+        {
+          "round": 5,
+          "matches": 1,
+          "base64Bytes": 192060
+        }
+      ],
+      "watchFromZero": 42,
+      "replayAfterKO": 29,
+      "largestBattle": 36758,
+      "largestState": 63160,
+      "peakRoundPayload": 3973808,
+      "peakMatchPayload": 469780,
+      "peakMatches": 4,
+      "peakRss": 338694144,
+      "byes": 2,
+      "settled": 29
+    }
+  ]
+}

@@ -60,9 +60,80 @@ export function drawCharge(c,o,creator,owner,tick,opts){
   c.restore();
 }
 
+
+// Interpolate only the clock and ball position. The server commits both
+// wall tangent and takeoff heading. The renderer never aims at another ball.
+export function railView(b,tick,events=[]){
+  const s=b.signature;
+  if(b.classId!=='sig_rail'||b.abilityRevision<13||!s||!b.alive)return;
+  let normal=s.railNormal,tangent=s.railTangent,until=s.railUntil,warning=s.railWarning,root=s.railRoot;
+  for(const e of events){
+    if(e.sourceId!==b.id||e.tick>tick||e.type!=='skill')continue;
+    if(e.kind==='rail-slide'||e.kind==='rail-turn'){
+      normal=[e.nx,e.ny];tangent=[e.tx,e.ty];until=e.tick+e.durationTicks;
+      if(root!==e.rootAttackId)warning=null;
+      root=e.rootAttackId;
+    }else if(e.rootAttackId===root){
+      if(e.kind==='rail-cancel'||e.kind==='rail-launch'){normal=null;warning=null;}
+      else if(e.kind==='rail-warning')warning={nx:e.nx,ny:e.ny};
+    }
+  }
+  if(!normal||!tangent||tick>=until)return;
+  return {normal,tangent,warning,until,root};
+}
+
+function drawRail(c,b,state,tick,still){
+  const {normal:[nx,ny],tangent:[tx,ty],warning,until}=state;
+  const r=b.r;
+  c.save();
+  c.translate(nx*r*.86,ny*r*.86);c.rotate(Math.atan2(ty,tx));
+  const length=r*1.9;
+  line(c,-length,0,r*.55,0,'#112747',5);
+  line(c,-length,0,r*.55,0,'#50eddf',1.4);
+  const offset=still?0:(tick*.95)%7;
+  for(let x=-length+offset;x<0;x+=7)line(c,x-1,-2.6,x+1,2.6,'#cefdf4',1.45);
+  c.restore();
+  c.save();
+  c.rotate(Math.atan2(ny,nx));c.translate(r,0);
+  attachedPart(c,b,'shoe');
+  c.restore();
+  if(!warning)return;
+  const remaining=until-tick;
+  const to=r*(still?3.3:3.55-.055*Math.min(10,remaining));
+  c.rotate(Math.atan2(warning.ny,warning.nx));
+  c.lineCap='round';
+  line(c,r+3,0,to,0,'#122542',4.3);
+  line(c,r+3,0,to,0,'#86fff3',1.65);
+  for(const x of [to-8,to]){
+    for(const sign of [-1,1]){
+      line(c,x-5,sign*4.5,x,0,'#183046',4.5);
+      line(c,x-5,sign*4.5,x,0,x===to?'#fff5ae':'#65f4ef',2.1);
+    }
+  }
+}
+
+function drawRailRelease(c,r,age,still){
+  // A short elastic snap from the recorded origin. No contact flash, hit
+  // number or projection along the entire attack path before a paid impact.
+  const u=age/170;
+  c.globalAlpha*=1-u*u;
+  const radius=r*(still?.97:.68+u*.63);
+  arc(c,radius,2.16,4.12,'#cffff5',still?1.5:2.7-u*1.5);
+  if(!still){
+    for(const side of [-1,1]){
+      line(c,0,side*r*.56,-r*(1+u),side*r*(.65+u*.36),'#50f7dd',1.8);
+      line(c,-r*.42,side*r*.62,-r*(1+u*.45),side*r*.72,'#fff1a8',.9);
+    }
+    for(let i=-2;i<=2;i++){
+      const angle=Math.PI+i*.42,dx=Math.cos(angle),dy=Math.sin(angle);
+      line(c,dx*(radius+3),dy*(radius+3),dx*(radius+9),dy*(radius+9),i%2?'#8bfbe7':'#fff2af',1.25);
+    }
+  }
+}
+
 // Persistent parts use snapshot positions, including mid-grab joins and
 // corner changes. No event-based hold is allowed to outlive its controller.
-export function drawContactState(c,b,t,tick,opts,fx){
+export function drawContactState(c,b,t,tick,opts,fx,events=fx){
   const s=b.signature;
   if(!s||b.abilityRevision<9||!b.alive||!t?.alive)return;
   const still=quiet(opts),r=b.r,angle=Math.atan2(t.y-b.y,t.x-b.x);
@@ -81,6 +152,9 @@ export function drawContactState(c,b,t,tick,opts,fx){
     // A cocked fist is tucked against the side, well short of an attack.
     c.rotate(Math.atan2(b.vy,b.vx));c.translate(r*.55,-r*.8);
     attachedPart(c,b,'fist',{point:'pivot',scale:.34});
+  }else if(b.classId==='sig_rail'&&b.abilityRevision>=13){
+    const slide=railView(b,tick,events);
+    if(slide)drawRail(c,b,slide,tick,still);
   }else if(b.classId==='sig_rail'){
     const note=fx.findLast(e=>e.sourceId===b.id&&(e.kind==='rail-launch'||e.kind==='rail-slide'));
     const normal=note?.kind==='rail-launch'?null:s.railNormal??(note?.kind==='rail-slide'&&tick<note.tick+note.durationTicks?[note.nx,note.ny]:null);
@@ -138,6 +212,8 @@ export function drawContactSkill(c,e,b,age,tick,opts){
     c.rotate(-.7*progress);
     c.translate(2,0);attachedPart(c,b,'guard',{scale:1.1});
     if(!still)arc(c,3+progress*12,-1.4,1.4,'#90fff3',1.5*(1-t));
+  }else if(note&&e.kind==='rail-launch'&&b.abilityRevision>=13&&age<170){
+    drawRailRelease(c,r,age,still);
   }else if(note&&e.kind==='rail-launch'&&age<160){
     for(const side of [-1,1])line(c,-r*.3,side*4,-r*(1+progress*1.9),side*4,'#7dffe5',1.45);
   }else if(note&&e.kind==='bomb-explode'&&age<170&&e.r>0){

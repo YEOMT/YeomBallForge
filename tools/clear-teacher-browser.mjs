@@ -286,8 +286,9 @@ async function tournament(count){
   // Lv.2 is a paid roll. A miss must consume the receipt and allow a real retry.
   await Promise.all(pupils.map(async p=>{
     for(let attempt=0;attempt<10;attempt++){
+      const before=p.state.me.inventory.tickets;
       await act(p,'enhance').click();
-      await until(()=>p.state?.me.pendingForge?.resultId&&p.state.me.inventory.tickets===10+p.state.me.correct*2-attempt-1,'receipt');
+      await until(()=>p.state?.me.pendingForge?.resultId&&p.state.me.inventory.tickets===before-1,'receipt');
       const pick=p.locator('[data-action=sigPreview],[data-action=enhance]').first();
       await pick.waitFor({timeout:10000});
       if(await act(p,'sigPreview').isVisible())return;

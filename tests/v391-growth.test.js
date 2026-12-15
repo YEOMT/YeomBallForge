@@ -46,7 +46,7 @@ function measure(job,lv,inWindow=true){
   if(job==='rail'){
     place(p,p.r+.1,100,-210,70);place(q,180,167,-100);
     tick();
-    for(let i=0;i<18&&p.sig.state.rail39?.sliding;i++)tick();
+    for(let i=0;i<30&&p.sig.state.rail39?.sliding;i++)tick();
     assert.ok(a.events.some(e=>e.kind==='rail-launch'));
   }
   if(job==='taichi'){

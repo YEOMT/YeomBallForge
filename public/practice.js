@@ -1,6 +1,6 @@
 import {SIGNATURE_META,SIGNATURE_RULESET,SIGNATURE_CLASSES} from './packages/content/signature-v3.js';
 import {signaturePreset,migrateRetiredBomb} from './packages/content/signature-build.js';
-import {signatureCommand,signatureDraft,refreshOfferClock,pending,riskKey,eligibleEntry} from './signature-forge.js';
+import {installOfferGuard,resetSummary,signatureCommand,signatureDraft,refreshOfferClock,pending,riskKey,eligibleEntry} from './signature-forge.js';
 import {signatureSide,labBuild,labPreview,reviewIds} from './signature-lab.js';
 import {quizMarkup,QuizAdvance,toggleAuto} from './quiz-v331.js';
 import {ForegroundReceipt,forgeDisplayMs} from './classroom-flow.js';
@@ -157,7 +157,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
   function reviewClock(){return state.lesson.phase!=='ACTIVE'?'신규 보상 지급이 종료됐습니다.':state.reviewAt?'다음 보상 문항까지 '+Math.max(0,Math.ceil((state.reviewAt-Date.now())/1000))+'초':'다른 문항 응답 조건을 먼저 완료하세요.';}
   function growthInventory(){
     const inv=state.lesson.inventory,active=['FORGE','ACTIVE'].includes(state.lesson.phase);
-    return '<div class="practice-slot-bar">'+inv.slots.map((b,i)=>'<section class="sf-panel"><h3>슬롯 '+(i+1)+(inv.growSlotId===i?' · 육성':'')+'</h3>'+(b?ballCard(ballOf(b),{compact:true,discovery:true})+'<p>'+esc(b.locked?'CPU 경기 출전 중':b.storageLocked?'보관 잠금 중':'육성 가능')+'</p><div class="sf-actions">'+button('growthSlot','육성하기','sf-primary',false,i)+button('growthStore',b.storageLocked?'보관 잠금 해제':'주력 공 보관','',b.locked||!active||!buildReady(b),i)+button('growthReset','이 공 Lv.1 초기화','',b.locked||b.storageLocked||!active,i)+button('growthDelete','슬롯 비우기','',b.locked||b.storageLocked||!active,i)+'</div>': '<p>무료 Lv.1 공을 만들 수 있습니다. 티켓을 추가 지급하지 않습니다.</p>'+button('growthCreate','+ 새 공','sf-primary',!active,i))+'</section>').join('')+'</div>';
+    return '<div class="practice-slot-bar">'+inv.slots.map((b,i)=>'<section class="sf-panel"><h3>슬롯 '+(i+1)+(inv.growSlotId===i?' · 육성':'')+'</h3>'+(b?ballCard(ballOf(b),{compact:true,discovery:true})+'<p>'+esc(b.locked?'CPU 경기 출전 중':b.storageLocked?'보관 잠금 중':'육성 가능')+'</p><div class="sf-actions">'+button('growthSlot','육성하기','sf-primary',false,i)+button('growthStore',b.storageLocked?'보관 잠금 해제':'주력 공 보관','',b.locked||!active||!buildReady(b),i)+button('growthDelete','슬롯 비우기','',b.locked||b.storageLocked||!active,i)+'</div>': '<p>무료 Lv.1 공을 만들 수 있습니다. 티켓을 추가 지급하지 않습니다.</p>'+button('growthCreate','+ 새 공','sf-primary',!active,i))+'</section>').join('')+'</div>';
   }
   function growthBattleEntry(){
     const inv=state.lesson.inventory,id=inv.battleSlotId,b=Number.isInteger(id)?inv.slots[id]:null,active=state.lesson.phase==='ACTIVE',receipt=b?practiceReceipt(state.lesson,id):null;
@@ -231,6 +231,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       (lesson.phase==='RESULTS'?button('restartPractice','새 연습 수업','sf-primary'):'');
     if(state.growthTab==='forge'&&selected){
       refreshOfferClock(root,Date.now());
+      offerGuard.sync();
       const canvas=root.querySelector('[data-emblem]');
       if(canvas)drawEmblem(canvas,selected);
     }
@@ -400,7 +401,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
         else if(action==='growthBattleSlot'){const x=inv.slots[Number(value)];selectBattleBall(inv,Number(value),x.instanceId,x.revision);if(lesson.phase==='ACTIVE')state.growthTab='battle';}
         else if(action==='growthSlot'){state.draft=null;selectBall(inv,Number(value));state.growthTab='forge';}
         else if(action==='sigPreview'){
-          state.draft=signatureDraft(inv.slots[slotId],action,value,state.draft);
+          state.draft=signatureDraft(inv.slots[slotId],action,value);
         }else if(action==='sigConfirm'){
           const command=signatureCommand(inv.slots[slotId],state.draft);
           if(command)practiceForge(lesson,slotId,...command,Date.now());
@@ -411,11 +412,12 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
         }else if(action==='growthStore'){
           if(!['FORGE','ACTIVE'].includes(lesson.phase))throw Error('지금은 공을 관리할 수 없습니다.');
           setStorageLock(inv,Number(value),!inv.slots[Number(value)].storageLocked);
-        }else if(action==='growthReset'||action==='growthDelete'){
+        }else if(action==='resetBall'||action==='growthDelete'){
+          if(action==='resetBall'&&Number(value)!==slotId)return;
           if(!['FORGE','ACTIVE'].includes(lesson.phase))throw Error('지금은 공을 관리할 수 없습니다.');
           if(practiceReceipt(lesson,Number(value))&&!practiceReceipt(lesson,Number(value)).acknowledged)throw Error('강화 결과부터 확인하세요.');
-          if(!confirm(action==='growthReset'?'이 공만 Lv.1으로 초기화할까요? 지갑과 다른 공은 유지됩니다.':'이 슬롯의 공을 삭제할까요? 다시 만들어도 히든 판정은 초기화되지 않습니다.'))return;
-          if(action==='growthReset')resetInventoryBall(inv,Number(value));else deleteBall(inv,Number(value));
+          if(!confirm(action==='resetBall'?['Lv.2로 초기화할까요?',...resetSummary(inv.slots[slotId])].join('\n'):'이 슬롯의 공을 삭제할까요? 다시 만들어도 히든 판정은 초기화되지 않습니다.'))return;
+          if(action==='resetBall'){resetInventoryBall(inv,slotId);state.draft=null;}else deleteBall(inv,Number(value));
           delete lesson.receipts[Number(value)];
         }else if(action==='growthBattle'){startGrowthBattle();return;}
         else if(action==='growthReplay'){await openReplay(labDialog,state.history[Number(value)],{...options,allowLocalPractice:true});return;}
@@ -481,10 +483,11 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       render();
     }
   },250);
+  const offerGuard=installOfferGuard(root);
   root.addEventListener('click',onClick);root.addEventListener('change',onChange);
   reset();
   return ()=>{
-    destroyed=true;cancelAnimationFrame(refresh);autoNext.destroy();ack.destroy();
+    destroyed=true;offerGuard.destroy();cancelAnimationFrame(refresh);autoNext.destroy();ack.destroy();
     stopBattle();closeLab(labDialog);labDialog.remove();clearInterval(timer);clearTimeout(fxTimer);
     root.removeEventListener('click',onClick);root.removeEventListener('change',onChange);
     root.replaceChildren();root.classList.remove('practice-app','sf-session');

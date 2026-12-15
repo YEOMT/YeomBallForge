@@ -1,5 +1,22 @@
 import {coreImage,resolveBallVisual} from './visual-assets.js';
 
+// Loading crest for a current roster ball. Preserve its hit radius and
+// class color while the approved same-stage PNG chain decodes. Explicit orb
+// skins and historical art have a separate renderer.
+export function paintCorePlaceholder(ctx,ball,x,y,r){
+  const art=resolveBallVisual(ball);
+  if(!art.coreSources||!(r>0))return false;
+  ctx.save();
+  ctx.translate(x,y);ctx.scale(r,r);
+  ctx.fillStyle='#0e192b';ctx.strokeStyle=art.accent;ctx.lineWidth=.07;
+  ctx.beginPath();ctx.arc(0,0,.96,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.lineCap='round';ctx.lineWidth=.13;
+  for(const dx of [-.32,0,.32]){
+    ctx.beginPath();ctx.moveTo(dx-.1,.29);ctx.lineTo(dx+.1,-.29);ctx.stroke();
+  }
+  ctx.restore();return true;
+}
+
 // The original 896px body sits within a 928px mask. Use a little extra rim
 // for small displays. This scale is purely visual; b.r stays authoritative.
 export function paintCore(ctx,ball,x,y,r){

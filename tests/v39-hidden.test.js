@@ -89,14 +89,14 @@ selections(punch,{
   15:[i=>strike(i,.83*1.10),i=>time(i,57),i=>recovery(i,342)],
   16:[i=>{punchForce(i,.25);follow(i,.35*1.10);},i=>{punchForce(i,.08);strike(i,.90*1.10*1.12);}],
   18:[i=>strike(i,.75*1.10),i=>punchForce(i,.35),i=>recovery(i,315)],
-  20:[i=>strike(i,.75*1.10*1.20*1.06),i=>{
+  20:[i=>strike(i,.75*1.10*1.20*1.06*1.08),i=>{
     // A protected body transfers the whole separation impulse. A large
     // J_actual floors the residual at zero before lane B adds its push.
     const residual=Math.max(0,2-i.first.J_actual/i.J);
     force(i,Math.min(1.4,residual+.25));
-    follow(i,.45*1.10*1.24);
+    follow(i,.45*1.10*1.24*1.08);
   },i=>{
-    strike(i,1.10*1.08*1.15);recovery(i,321);advance(i.a,56);
+    strike(i,1.10*1.08*1.15*1.08);recovery(i,321);advance(i.a,56);
     assert.equal(event(i.a,'wallslam','hit'),undefined);
   }]
 });

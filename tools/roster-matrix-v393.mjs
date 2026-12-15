@@ -39,8 +39,11 @@ const {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_HIDDEN_CLASSES}=await import(c
 assert.deepEqual([...roster].sort(),Object.keys(SIGNATURE_CLASSES).sort());
 assert.equal(roster.length,26);
 assert.deepEqual(SIGNATURE_HIDDEN_CLASSES,reference.hidden);
-assert.equal(SIGNATURE_META.abilityRevision,12);
-assert.equal(SIGNATURE_META.economyVersion,reference.version.economyVersion);
+const approved={
+  '3.9.3':[12,reference.version.economyVersion],
+  '3.9.4':[13,'signature-economy-v3.9.4']
+};
+assert.deepEqual([SIGNATURE_META.abilityRevision,SIGNATURE_META.economyVersion],approved[SIGNATURE_META.combatVersion]);
 const hidden=id=>SIGNATURE_HIDDEN_CLASSES.includes(id);
 const {signaturePreset}=await import(cfg.engine+'/packages/content/signature-build.js');
 const {createArena,stepArena}=await import(cfg.engine+'/packages/sim/arena.js');

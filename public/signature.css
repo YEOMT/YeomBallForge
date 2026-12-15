@@ -66,7 +66,20 @@
 .sig-compare p{color:#bdcbc9;font-size:13px;margin-block:6px}
 .sig-rare,.sig-receipt{text-align:center;padding-block:26px;display:grid;justify-items:center;gap:10px}
 .sig-rare{border-color:#bfe1ff;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%),#1e2035}
-.sig-rare .sig-actions{margin:5px 0;width:min(100%,390px)}
+.sig-current .sig-reset{min-height:50px;display:grid;gap:2px;padding:8px 12px;line-height:1.25;white-space:normal}
+.sig-current .sig-reset small{color:var(--lime)}
+.sig-reset-info{display:grid;gap:8px;word-break:keep-all}
+.sig-reset-info p:nth-child(2){padding:10px 12px;border-radius:8px;background:#29371e;color:#d4ff87;font-weight:800}
+.sig-rare .sig-rare-head,.sig-rare .sig-rare-keep{display:grid;justify-items:center;gap:8px}
+.sig-rare .ball-portrait-hero{width:96px;height:96px}
+.sig-rare time{font-variant-numeric:tabular-nums;color:var(--lime)}
+.sig-rare .sf-button{min-height:48px;touch-action:manipulation;white-space:normal}
+.sig-rare .sf-primary{width:min(100%,360px);margin-top:6px;font-size:17px}
+.sig-rare .sig-rare-terms{display:grid;align-content:space-evenly;width:min(100%,360px);gap:8px;padding-block:8px}
+.sig-rare .sig-rare-terms strong{color:#e4d1ff}
+.sig-rare .sig-rare-keep{width:min(100%,360px);margin-top:8px;border-top:1px solid #65708c75;padding-top:16px}
+.sig-rare .sig-rare-keep button{min-width:150px;color:#e1e4ee;border:1px solid #697995;background:#222b43}
+@media(max-width:540px){.sig-current .sig-reset{flex:1 1 100%}}
 .sig-rare .sig-kicker{color:#e9c7ff;letter-spacing:.06em}
 .sig-rare p,.sig-receipt p{color:#cedbdc;font-size:15px}
 .sig-receipt .sf-result-tier{font-size:42px;line-height:1.1;color:#ffad8a}

@@ -37,7 +37,9 @@ function punch(c, e) {
   const {p, J, skillUnit:D, b, s, tick} = c;
   const z = c.zone(e), u = c.use();
   const headOn = e.J_actual >= .85 * J && Math.abs(e.tangent) <= 110;
-  const base = 1.10 * D;
+  // Reward a consumed transcendence on actual contact. Keep the same
+  // direct / wall split, one root, impulse and charge recovery.
+  const base = 1.10 * D * (u ? 1.08 : 1);
   const ordinary = 1 + (p(3)==='a' ? .05 : 0) + (p(9)==='a' ? .06 : 0) +
     (p(12)==='a' && headOn ? .06 : 0) + (u==='a' ? .20 : u==='c' ? .08 : 0);
   const split = region => {

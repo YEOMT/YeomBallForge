@@ -25,7 +25,7 @@ const STALE_BUFFER = 1024 * 1024;
 // A private command during free play leaves peers' views unchanged. The
 // teacher's progress counters are refreshed on the regular one-second summary.
 const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','chooseClass',
-  'chooseAugment','chooseAwakening','hidden','changeClass']);
+  'chooseAugment','chooseAwakening','hidden']);
 // A recorded match is bounded separately from live packets. The extra 128 KiB
 // covers JSON separators, frozen builds, summary/highlights and the ACK envelope.
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
@@ -35,7 +35,7 @@ const contentPaths = new Set([
   '/packages/sim/signature-expansion.js','/packages/sim/signature-grab39.js',
   '/packages/sim/signature-normal39.js','/packages/sim/signature-hidden39.js',
   '/packages/sim/signature-growth391.js','/packages/sim/signature-fang392.js','/packages/sim/signature-steel392.js',
-  '/packages/sim/unstoppable-v393.js','/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js',
+  '/packages/sim/unstoppable-v393.js','/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js','/packages/sim/middle-rewards394.js',
   '/packages/content/signature-v3.js','/packages/content/signature-stats.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
   '/packages/sim/signature-v3.js','/packages/sim/signature-hidden.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
   '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
@@ -70,12 +70,15 @@ function liveArena(packet) {
 const idleCups=new WeakMap();
 export function sendCupSnapshot(ws,packet){
   const b=packet.battle;
-  if(b.arenas.length){
-    idleCups.delete(ws);
-    return output(ws,packet,true);
-  }
+  const cp=b.cupPresentation,arena=b.arenas[0];
+  // One immutable film frame can span multiple sends (especially the 3s
+  // countdown and 4.5s KO). Do not queue redundant compression ahead of
+  // controls. A new playback, changed bracket or countdown digit must pass.
+  if(arena&&!cp){idleCups.delete(ws);return output(ws,packet,true);}
   const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
-    b.matches,b.broadcast,b.cupPresentation?.bracketRevision,Math.ceil((b.cupPresentation?.remainingMs??0)/1000)]);
+    b.matches,b.broadcast,cp?.playbackId,cp?.stageId,cp?.canAdvance,cp?.bracketRevision,
+    Math.ceil((cp?.remainingMs??0)/1000),Math.ceil((b.countdownRemainingMs??0)/1000),
+    arena?.id,arena?.tick,arena?.done]);
   if(idleCups.get(ws)===key)return false;
   if(!output(ws,packet,true))return false;
   idleCups.set(ws,key);
@@ -107,7 +110,9 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   if(frame&&ws.bufferedAmount>MAX_BUFFER)return false;
   ensure(!replay||!state.replay,'리플레이를 전송 중입니다. 완료 후 다시 열어 주세요.');
   const arena=typeof packet==='object'&&!replay ? liveArena(packet) : null;
-  if(arena?.contacts?.length)packet=contactDelta(packet,arena,state.contactCursor);
+  const playbackId=arena&&(packet.battle??packet.room.battle).cupPresentation?.playbackId;
+  if(arena?.contacts?.length&&state.contactCursor?.playbackId===playbackId)
+    packet=contactDelta(packet,arena,state.contactCursor);
   const text=typeof packet==='string'?packet:JSON.stringify(packet),bytes=Buffer.byteLength(text);
   if(replay){
     const record=packet?.data;
@@ -141,7 +146,7 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     return true;
   }
   try{ws.send(text,finish);}catch(error){finish(error);return false;}
-  if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick};
+  if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick,playbackId};
   return true;
 }
 
@@ -400,13 +405,13 @@ export function createGameServer(options = {}) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;
           // A personal summary must never share another student's cached packet.
-          const tournament=room.ranking?.tournament&&p.role==='student';
+          const tournament=!!room.cup||room.ranking?.tournament&&p.role==='student';
           // Tournament students with the same arena see identical public
           // brackets. Never share a teacher, ranked or personal summary.
           // Drop only replaceable deltas under backpressure. Full states
           // (including settlement) always use sendState above.
           if(tournament&&p.socket.bufferedAmount>64*1024)continue;
-          const focus=tournament?'cup:'+room.focus(p):
+          const focus=tournament?'cup:'+p.role+':'+(room.cup?.playbackId(p)??room.focus(p)):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
           if (!cache.has(focus)) {
             const packet=room.battlePacket(p);

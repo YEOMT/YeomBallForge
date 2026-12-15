@@ -1,0 +1,22 @@
+{
+  "version": "signature-economy-v3.9.2",
+  "changed": {
+    "lv": 18,
+    "classId": "mace",
+    "wallet": 10,
+    "picks": {
+      "3": "b",
+      "6": "a",
+      "9": "c",
+      "12": "b",
+      "15": "a",
+      "18": "c"
+    }
+  },
+  "failed": 2,
+  "autoRefund": 21,
+  "reset": {
+    "lv": 1,
+    "manualRefund": 20
+  }
+}

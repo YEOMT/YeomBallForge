@@ -182,7 +182,6 @@ export class Room {
           winnerId:a.outcome.winnerId,tieRule:a.outcome.tieRule,durationTicks:a.tick,clarity:ledger.finish(a.tick),
           players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};
         this.duelReports.set(a.id,report);
-        for(const b of a.balls)this.ranking.awardChangePass(this.students.get(b.id));
       }
       this.accumulator -= 1000;
       this.cup?.afterStep();
@@ -207,17 +206,14 @@ export class Room {
     this.lastBroadcast = null;this.broadcastHoldUntilTick=0;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
     for (const p of this.members()) {
-      // Slot resets and a new run in the same room must not mint a second pass
-      // or restore a consumed safety floor. Unused passes and discoveredHidden
-      // remain with the same pupil in this room.
+      // Starting another run does not replenish this pupil's safety floor.
       if(signatureBuild(this)&&p.inventory){
-        p.savedPasses=p.inventory.changePasses;
         p.safeguardUsed=p.inventory.safeguardUsed;
       }
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, pinnedMatchId:null,watchHoldUntil:0,matchReadyAt:0,lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','quizStreak','claimedStreakMilestones','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);
@@ -370,7 +366,7 @@ export class Room {
       case 'advance':
         ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');
         ensure(!this.paused&&!this.choiceOnly,'일시정지 또는 선택 마무리 중입니다.');
-        if(this.cup)ensure(msg.stageId===undefined||msg.stageId===this.cup.stageId,'라운드가 바뀌었습니다.');
+        if(this.cup)this.cup.validate(msg);
         this.advance(now);break;
       case 'endSession':
         ensure(msg.confirm===true,'수업 종료를 확인하세요.');
@@ -461,9 +457,9 @@ export class Room {
         aliveCount: c.active[0]?.balls.filter(b => b.alive).length ?? 0, totalCount: c.builds.length,
         personal: this.personalRumble(p), results: this.resultsFor(p) };
     }
-    const frame=competitionSnapshot(c, this.focus(p));
-    if(this.cup)frame.cupPresentation=this.cup.snapshot();
-    if(this.ranking?.tournament){
+    const frame=competitionSnapshot(c, this.cup?null:this.focus(p));
+    if(this.cup)this.cup.present(frame,p);
+    else if(this.ranking?.tournament){
       const broadcast=c.active.find(a=>a.id===this.focus(this.teacher));
       frame.broadcast=broadcast?{id:broadcast.id,players:broadcast.balls.map(b=>({
         id:b.id,name:b.name,hp:Math.max(0,Math.round(b.hp*10)/10),maxHp:b.maxHp
