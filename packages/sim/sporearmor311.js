@@ -66,7 +66,7 @@ function release(c,s,h,offense){
       trigger:offense?'body':'direct',duration});
   }
   s.counterUntil=-1;
-  s.ready=tick+145-(p(6)==='b'?8:0)-(p(15)==='c'?10:0)-(z==='b'?16:0);
+  s.ready=tick+151-(p(6)==='b'?8:0)-(p(15)==='c'?10:0)-(z==='b'?16:0);
 }
 
 function expire(c,s,cloud){

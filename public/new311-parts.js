@@ -135,16 +135,30 @@ function pendulum(c,b,s,extras){
   }
   c.save();c.translate(ax,top);c.rotate(Math.atan2(ey-top,ex-ax)-Math.PI/2);
   const distance=Math.hypot(ex-ax,ey-top);
+  // Old recordings have no motion field and keep their straight chain.
+  // A loose rope bows between the fixed pivot and the actual body socket.
+  const loose=s.motion==='held'||s.motion==='flight'||s.motion==='return';
+  const sag=loose?clamp((s.length-distance)*.24,0,Math.min(17,distance*.3)):0;
+  const offset=t=>4*sag*t*(1-t);
   const chain=partImage(b,'pendulum_chain');
   if(chain){
     // Repeat short links along the exact two end points; never stretch
     // a single link section to the length of the entire rope.
     const [start,end]=anchors.pendulum_chain.endpoints;
     const count=clamp(Math.round(distance/23),1,16),segment=distance/count;
-    const size=segment/(end[1]-start[1]);
-    for(let i=0;i<count;i++)c.drawImage(chain,-size*start[0],i*segment-size*start[1],size,size);
+    for(let i=0;i<count;i++){
+      const x=offset(i/count),dx=offset((i+1)/count)-x;
+      const size=Math.hypot(dx,segment)/(end[1]-start[1]);
+      if(!sag)c.drawImage(chain,-size*start[0],i*segment-size*start[1],size,size);
+      else{
+        c.save();c.translate(x,i*segment);c.rotate(-Math.atan2(dx,segment));
+        c.drawImage(chain,-size*start[0],-size*start[1],size,size);c.restore();
+      }
+    }
   }else{
-    c.strokeStyle='#ffcd70';c.lineWidth=1.8;c.beginPath();c.moveTo(0,0);c.lineTo(0,distance);c.stroke();
+    c.strokeStyle='#ffcd70';c.lineWidth=1.8;c.beginPath();c.moveTo(0,0);
+    if(sag)c.quadraticCurveTo(2*sag,distance/2,0,distance);else c.lineTo(0,distance);
+    c.stroke();
   }
   c.restore();
   if(!stamp(c,b,'pendulum_anchor',ax,top+anchorSize*(.5-attachment[1]),anchorSize))

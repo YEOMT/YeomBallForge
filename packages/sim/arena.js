@@ -3,7 +3,7 @@ import {middleReward} from './middle-rewards394.js';
 import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
 import {sixSnapshot} from './signature-new311.js';
-import {movePendulum311,constrainPendulum311} from './pendulum-constraint311.js';
+import {movePendulum311,constrainPendulum311,pendulumKick311} from './pendulum-constraint311.js';
 import {masonBodies311,masonShot311} from './mason-walls311.js';
 import {sporeDefend311} from './sporearmor311.js';
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
@@ -676,7 +676,8 @@ function onTimer(a, b) {
 function move(a, b) {
   const { cl } = b;
   if(held(a,b)||isMotionFrozen(a,b)){b.px=b.x;b.py=b.y;return;}
-  if(b.classId==='sig_pendulum'&&b.sig?.adapter)return movePendulum311(a,b,movementSlow(a,b));
+  const pendulum=b.sig?.state.pendulum;
+  if(pendulum&&movePendulum311(a,b,movementSlow(a,b)))return;
   // Close-range identities need a reachable contact window against autonomous
   // ranged fire. This is bounded turning, never a positional snap or a hit.
   const flinching = a.tick <= (b.flinchUntil ?? -1)&&!activeArmor(a,b);
@@ -687,7 +688,7 @@ function move(a, b) {
   const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (a.expansion?contactDrive(b,a.tick):1)) * factor;
   // During the brief local flinch the motor coasts. Earned momentum still
   // integrates and active ability clocks advance at their normal tick rate.
-  const nextSpeed = flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
+  const nextSpeed = pendulum?.motion==='return'?speed:flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
     clamp(speed + (desired - speed) * .075, cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
   const [nx, ny] = unit(b.vx, b.vy);
   b.vx = nx * nextSpeed; b.vy = ny * nextSpeed;
@@ -885,6 +886,13 @@ function collide(a, b, c) {
     actual=impulse;
     const protectedOrb=unequal?(left?b:c):null;
     const heading=protectedOrb&&Math.atan2(protectedOrb.vy,protectedOrb.vx);
+    if(a.pendulum311&&!a.expansion?.touching&&measuredClosing>0){
+      // Only a fast incoming body can dislodge the pendulum. Exclude its
+      // own downswing, glancing taps and repeated overlap correction.
+      const rush=.7*rules.speedCap;
+      if(protectedOrb!==b&&-(c.vx+c.kx)*nx-(c.vy+c.ky)*ny>=rush)pendulumKick311(a,b,impulse/b.cl.mass);
+      if(protectedOrb!==c&&(b.vx+b.kx)*nx+(b.vy+b.ky)*ny>=rush)pendulumKick311(a,c,impulse/c.cl.mass);
+    }
     if(protectedOrb!==b){b.vx-=impulse*nx/b.cl.mass;b.vy-=impulse*ny/b.cl.mass;}
     if(protectedOrb!==c){c.vx+=impulse*nx/c.cl.mass;c.vy+=impulse*ny/c.cl.mass;}
     if(inflated||left||right)for(const orb of [b,c]){
@@ -1101,7 +1109,7 @@ function applyDamage(a) {
     const requested=source?source.atk*h.power:h.power;
     const split=h.signatureRoot?.bodyAllocated!=null;
     const basis=split?reserveContactDamage(h,requested):requested;
-    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? basis * advantage(h.frozenElement??source.element, target.element) * signatureSkillMultiplier(a,h) : basis)*hostileDamageMultiplier(a,h)));
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? basis * advantage(h.frozenElement??source.element, target.element, !!a.sig) * signatureSkillMultiplier(a,h) : basis)*hostileDamageMultiplier(a,h)));
     // The original 17 jobs use post-modifier flat caps, including reflected hits.
     if(h.signatureRoot&&!split){
       raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));
@@ -1144,6 +1152,7 @@ function applyDamage(a) {
       const prior = a.impact && actualPush>0 ? motion(target) : null;
       const denied=actualPush!==0&&deniesMotion(a,target,h.source,'kick');
       const kick=denied?0:addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
+      if(a.pendulum311&&h.source&&h.source!==target&&actualPush>0)pendulumKick311(a,target,kick);
       if(target.armor&&amount>0&&h.source&&h.source!==target){
         a.traceArmor?.(target,'incoming',{kind:h.kind,damage:amount});
         if(kick)a.traceArmor?.(target,'acceptedEnemyKick',{kick});

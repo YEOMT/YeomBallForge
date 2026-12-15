@@ -1,6 +1,6 @@
-# v3.11.0 수업 운영과 승인 후 배포·복구
+# v3.11.1 수업 운영과 승인 후 배포·복구
 
-[공식 화면](https://yeomt.github.io/YeomBallForge/)은 GitHub Pages의 정적 클라이언트다. 수업은 기존 BALL FORGE 전용 Lightsail의 Node 프로세스가 판정한다. Caddy가 HTTPS와 WSS를 처리한다. **v3.11.0은 검토용이며 운영 서버와 Pages에 배포하지 않았다.** [로컬 검증 결과](evidence-v3.11.0/README.md)와 [중계 지연 및 메모리 측정값](evidence-v3.11.0/classroom.md)을 확인한다. 아래 절차는 승인 후 점검 시간에 사용한다.
+[공식 화면](https://yeomt.github.io/YeomBallForge/)은 GitHub Pages의 정적 클라이언트다. 수업은 기존 BALL FORGE 전용 Lightsail의 Node 프로세스가 판정한다. Caddy가 HTTPS와 WSS를 처리한다. **v3.11.1은 검토용이며 운영 서버와 Pages에 배포하지 않았다.** [핫픽스 검증 결과](evidence-v3.11.1/README.md)와 [v3.11.0 중계 지연 및 메모리 측정값](evidence-v3.11.0/classroom.md)을 확인한다. 아래 절차는 승인 후 점검 시간에 사용한다.
 
 ## 수업 직전
 
@@ -43,7 +43,7 @@
 | 연습용 정적 빌드 | 주소 없이 `npm run build`하면 `dist/config.js`에 `requiresBackend=true`와 빈 주소가 기록된다. 하위 경로와 정적 파일을 유지한다. |
 | Pages | 기존 저장소 변수 `BALLFORGE_WS_URL`은 Publish arena의 빌드 단계에서 읽는다. `BALLFORGE_PAGES_BUILD=1`에서 빈 값, 잘못된 프로토콜·경로, 자격증명, 쿼리, 해시가 있으면 업로드 전에 빌드가 실패한다. 공개 엔드포인트 형식은 `wss://<수업 서버>/ws`다. |
 | Node | 실제 배포 방식에 맞춰 기존 비공개 환경의 `NODE_ENV=production`, 교사용 `TEACHER_PASSWORD` 12자 이상, `ALLOWED_ORIGINS=https://yeomt.github.io`와 내부 바인딩을 확인한다. 공개 출처를 일괄 허용하지 않는다. Caddy는 `/ws` Upgrade, `/api/qr`, `/health`를 같은 서비스로 전달해야 한다. |
-| 버전 | 프로토콜 6, `signature-v3`, build/content/combat `3.11.0`, economy `signature-economy-v3.11.0`, abilityRevision `16`이다. 교사 진단과 실제 입장은 전체 호환 필드를 검사한다. `protocol:6`만 같아서는 충분하지 않다. |
+| 버전 | 프로토콜 6, `signature-v3`, build/content/combat `3.11.1`, economy `signature-economy-v3.11.0`, abilityRevision `17`이다. 교사 진단과 실제 입장은 전체 호환 필드를 검사한다. `protocol:6`만 같아서는 충분하지 않다. |
 | 출처 추적 | Pages는 `GITHUB_SHA`, 서버는 승인된 배포 시 실제로 실행하는 소스의 전체 40자리 SHA를 `BALLFORGE_BUILD_SHA`로 제공한다. `buildSha`가 없거나 형식이 다르면 null이다. SHA는 운영 대조용이며 미확인 SHA만으로 같은 소스라고 단정하지 않는다. |
 
 예전 v2.5 문서의 40문항·30초 강화·배포 예시는 과거 버전에만 해당한다. 이 절차는 새 인스턴스 생성, DNS 변경, 별도 서비스 설치를 요구하지 않는다.
@@ -59,7 +59,7 @@
 
 ## 배포 점검 시간의 순서
 
-`main`에 병합하면 Publish arena가 자동으로 Pages를 게시한다. 이 워크플로는 AWS 서버를 교체하지 않는다. **3.11.0 화면과 3.10.0 서버가 혼재하면 교사 생성·학생 참가·기존 좌석 복귀가 막힌다.** 서버와 Pages를 같은 릴리스로 함께 배포해야 한다.
+`main`에 병합하면 Publish arena가 자동으로 Pages를 게시한다. 이 워크플로는 AWS 서버를 교체하지 않는다. **3.11.1 화면과 3.11.0 서버가 혼재하면 교사 생성·학생 참가·기존 좌석 복귀가 막힌다.** 서버와 Pages를 같은 릴리스로 함께 배포해야 한다.
 
 1. **병합 전** 활성 수업·대기실이 모두 비었는지 확인한다. 실제 서비스 관리 방식, 실행 경로와 대상 프로세스를 확인한다. 공개 `config.js`의 버전·주소·SHA, 기존 서버의 버전·SHA, 양쪽 산출물과 복구 방법을 기록한다. 이전 서버의 상태 응답에 SHA가 없으면 실행 소스 또는 배포 기록과 대조한다. 미확인인 채로 교체하지 않는다. 비밀값은 서버 밖에 복사하지 않는다.
 2. **사전 확인** 분리된 환경에서 동일 커밋 서버와 정적 빌드를 함께 검증한다. [v3.11.0 로컬 통신 검사](evidence-v3.11.0/README.md)의 재현 범위와 기본 시나리오를 점검한다. 운영 서버에 부하 실행기를 연결하지 않는다.

@@ -3,9 +3,9 @@ import {expansionData} from './signature-expansion.js';
 import {roster392} from './signature-roster392.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.11.0';
+export const SIGNATURE_VERSION='3.11.1';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=16;
+export const ABILITY_REVISION=17;
 // The order defines the twelve equiprobable intervals for signature offers.
 // Legacy forge rooms still use the three classes from economy.js.
 export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire','sig_pendulum','sig_sporearmor']);
@@ -26,7 +26,13 @@ const archived=expansionData.find(c=>c.id==='sig_bomb');
 export const SIGNATURE_ARCHIVE=freeze({sig_bomb:record(archived)});
 const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]:c),...roster392.slice(1),...six311];
 export const SIGNATURE_CLASSES=freeze(Object.fromEntries(active.map(c=>[c.id,record(c)])));
+// The inventory and upgrade receipts preserve the five distinct form
+// titles. Class labels in the forge, broadcast and new results can be fixed.
 export function signatureName(classId,internalLevel){
+  const cl=SIGNATURE_CLASSES[classId];
+  return cl?.fixedName&&internalLevel>0?cl.n[0]:signatureFormName(classId,internalLevel);
+}
+export function signatureFormName(classId,internalLevel){
   const cl=SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId];
   return cl?.n&&internalLevel>0?cl.n[internalLevel>=19?4:internalLevel>=15?3:internalLevel>=9?2:internalLevel>=4?1:0]:'기본 공';
 }

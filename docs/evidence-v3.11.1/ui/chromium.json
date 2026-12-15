@@ -1,0 +1,45 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "btnBottom": 658.03125,
+      "btnHeight": 46,
+      "btnActive": true,
+      "activeVisible": true,
+      "cols": 4,
+      "gridWidth": 350,
+      "gridHeight": 390,
+      "shortest": 73,
+      "count": 20,
+      "new": 4,
+      "overflow": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "doc": 1366,
+      "btnBottom": 661.71875,
+      "btnHeight": 46,
+      "btnActive": true,
+      "activeVisible": true,
+      "cols": 5,
+      "gridWidth": 824,
+      "gridHeight": 409,
+      "shortest": 94,
+      "count": 20,
+      "new": 4,
+      "overflow": []
+    }
+  ],
+  "selected": "sig_dice",
+  "guide": [
+    "주사볼",
+    "포자볼"
+  ],
+  "done": true
+}

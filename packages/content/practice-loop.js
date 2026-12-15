@@ -1,4 +1,4 @@
-import {SIGNATURE_META,SIGNATURE_CLASSES} from './signature-v3.js';
+import {SIGNATURE_META,SIGNATURE_CLASSES,signatureFormName} from './signature-v3.js';
 import {placementRating} from './league.js';
 import {streakReward} from './signature-economy.js';
 import {effectiveDisplayLevel,TICKETS_PER_CORRECT} from './economy.js';
@@ -42,14 +42,15 @@ function finalizePracticeInventory(lesson){
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
 function resumePracticeSlot(b){
-  const previous=b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
+  const previous=b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
   if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
     b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==previous||
-    b.economyVersion!==(b.abilityRevision===15?'signature-economy-v3.10.0':b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
+    b.economyVersion!==(b.abilityRevision===16?'signature-economy-v3.11.0':b.abilityRevision===15?'signature-economy-v3.10.0':b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
     (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
   // A pending, locally owned v3.10 choice has already been paid for.
   if(b.abilityRevision===15&&b.lastForge?.version===b.economyVersion&&b.pendingChoice==='bulk')
     b.lastForge.version=SIGNATURE_META.economyVersion;
+  if(SIGNATURE_CLASSES[b.classId]?.fixedName)b.ballName=signatureFormName(b.classId,b.level);
   Object.assign(b,SIGNATURE_META);
 }
 
