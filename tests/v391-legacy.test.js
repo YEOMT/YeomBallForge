@@ -23,7 +23,8 @@ for(const [id,kind,first,last,factor] of [
         (id==='crimson'&&kind==='signature-heat'&&lv===20);
       const landed=(id==='scrap_mech'&&lv>=3&&lv<=16)||
         (id==='gravity'&&lv>=3&&lv<12);
-      const expected=original*(stacked?.90:landed?1.10:1);
+      const middle=(id==='scrap_mech'&&lv>=16&&lv<20)||(id==='gravity'&&lv>=9&&lv<12);
+      const expected=original*(stacked?.90:landed?1.10:1)*(middle?1.15:1);
       assert.ok(Math.abs(ratio(id,lv,kind)-expected)<1e-10);
       assert.equal(ratio(id,lv,'unrelated'),1);
     }

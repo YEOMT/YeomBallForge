@@ -1,0 +1,14 @@
+✔ shared film suppresses redundant countdown, tick and KO only on the same connection (13.3737ms)
+✔ A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies, retry and read-only recovery (5198.7678ms)
+ℹ {"invites":15,"fullStates":31,"decodedBytes":651345,"meanBytesPerPair":43423,"peakStateBytes":26492}
+✔ C22 · dropped cup frames never suppress authoritative state or a changed round (5.9524ms)
+✔ a new playback epoch discards all cached arena events even on an immediate same-match rewind (14.8574ms)
+✔ only an explicit teacher restart can rewind and each command carries both stage and channel versions (13.8475ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15450.1817

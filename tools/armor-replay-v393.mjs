@@ -1,5 +1,6 @@
 // node tools/armor-replay-v393.mjs > docs/evidence-v3.9.3/tests/S5-replay.json
-// Repeat each ordered duel on one worker, then three. Swapping seats is a
+// v3.9.4: node tools/armor-replay-v393.mjs --full-codec --workers=2
+// Repeat each ordered duel on one worker, then a pool. Swapping seats is a
 // distinct trial, not a requirement that the opposite seat wins.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -15,6 +16,9 @@ const roster=Object.keys(SIGNATURE_CLASSES).sort();
 const anchors=['sig_pure_basic','sig_one_punch','sig_taichi','sig_brawler','sig_rail'];
 const levels=[3,9,16,20,22],patterns=['aaaaaaa','bbbbbbb','ccccccc','acbacba','bbccacb','cabbaac'];
 const digest=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
+const fullCodec=isMainThread?process.argv.includes('--full-codec'):workerData.fullCodec;
+const pool=Number(process.argv.find(arg=>arg.startsWith('--workers='))?.split('=')[1]??3);
+assert.ok(Number.isInteger(pool)&&pool>=2&&pool<=8);
 const jobs=[];
 for(const [i,classId] of roster.entries())for(const [j,level] of levels.entries()){
   const anchor=anchors[(i+j)%anchors.length];
@@ -26,20 +30,44 @@ for(const [i,classId] of roster.entries())for(const [j,level] of levels.entries(
         name:id,id:String(side)};
     });
     if(mirror)builds.reverse();
-    jobs.push({index:jobs.length,builds,level,seed,mirror,codec:level===20&&i<anchors.length});
+    jobs.push({index:jobs.length,builds,level,seed,mirror,codec:fullCodec||level===20&&i<anchors.length});
   }
 }
 async function measure({index,builds,seed,codec}){
   const a=createArena(builds,{seed,id:'armor-'+seed,mode:'duel',outcomePolicy:'ranking',limitTicks:RANKING_RULES.recordMaxTicks});
-  assert.equal(a.abilityRevision,12);
+  assert.equal(a.abilityRevision,SIGNATURE_META.abilityRevision);
+  const warnings=new Map(),critical=[];
+  let launches=0,warningCount=0,knockouts=0;
   const events=[],frames=[],frameHashes=[],active=new Set(),reasons=new Set();
   let previous;
   for(;;){
     for(const e of a.tickEvents){
       events.push(e);
-      if(e.type!=='armor')continue;
       const key=e.sourceId+'/'+e.rootAttackId;
       assert.equal(e.tick,a.tick);
+      if(e.type==='ko'){
+        assert.ok(a.done,'KO belongs to the terminal tick');
+        knockouts++;
+        critical.push(e);
+      }
+      if(a.abilityRevision>=13&&e.type==='skill'){
+        if(e.kind==='rail-warning'){
+          assert.ok(!warnings.has(key));
+          assert.ok(e.durationTicks>0&&Math.abs(Math.hypot(e.nx,e.ny)-1)<1e-6);
+          warnings.set(key,e);
+          warningCount++;critical.push(e);
+        }else if(e.kind==='rail-cancel')warnings.delete(key);
+        else if(e.kind==='rail-launch'){
+          const cue=warnings.get(key);
+          assert.ok(cue,'missing warning for '+key);
+          assert.equal(e.tick,cue.tick+cue.durationTicks);
+          assert.equal(e.nx,cue.nx);
+          assert.equal(e.ny,cue.ny);
+          warnings.delete(key);
+          launches++;critical.push(e);
+        }
+      }
+      if(e.type!=='armor')continue;
       if(e.kind==='armor-start'){
         assert.ok(!active.has(key));
         active.add(key);
@@ -50,6 +78,16 @@ async function measure({index,builds,seed,codec}){
     }
     if(a.done||a.tick%RANKING_RULES.frameEveryTicks===0){
       const frame=arenaSnapshot(a,{sinceTick:previous});
+      // Match the control events from the official step stream against
+      // the exact payload that would be displayed at this recording tick.
+      for(const e of critical)assert.deepEqual(frame.events.find(x=>x.seq===e.seq),e);
+      critical.length=0;
+      if(a.done){
+        assert.ok(frame.done);
+        assert.equal(frame.tick,a.tick);
+        assert.deepEqual(frame.outcome,a.outcome);
+        if(a.outcome.reason==='ko')assert.ok(knockouts>0);
+      }
       frame.events=[];
       previous=frame.tick;
       for(const b of frame.balls)if(b.superArmor){
@@ -76,7 +114,9 @@ async function measure({index,builds,seed,codec}){
   assert.equal(events.length,a.seq);
   assert.ok(['0','1'].includes(a.outcome.winnerId));
   if(codec){
-    const reader=createReplayFrameReader({frames,events,frameEncoding:REPLAY_FRAME_ENCODING});
+    const stored=JSON.parse(JSON.stringify({frames,events,frameEncoding:REPLAY_FRAME_ENCODING}));
+    assert.equal(digest(stored.events),digest(events));
+    const reader=createReplayFrameReader(stored);
     try{
       await reader.get(reader.length-1);
       for(let i=0;i<frames.length;i++){
@@ -85,13 +125,13 @@ async function measure({index,builds,seed,codec}){
       }
     }finally{reader.close();}
   }
-  return {index,reasons:[...reasons],events:events.length,frames:frameHashes.length,decoded:frames.length,
+  return {index,warningCount,launches,knockouts,reasons:[...reasons],events:events.length,frames:frameHashes.length,decoded:frames.length,
     hashes:{event:digest(events),frame:digest(frameHashes),result:digest([a.outcome,a.results])}};
 }
 
 async function run(workers){
   const groups=await Promise.all(Array.from({length:workers},(_,offset)=>new Promise((resolve,reject)=>{
-    const worker=new Worker(new URL(import.meta.url),{workerData:{workers,offset}});
+    const worker=new Worker(new URL(import.meta.url),{workerData:{workers,offset,fullCodec}});
     let rows;
     worker.on('message',data=>{rows=data;});
     worker.on('error',reject);
@@ -106,17 +146,20 @@ if(!isMainThread){
   parentPort.postMessage(rows);
 }else{
   assert.equal(roster.length,26);
-  const one=await run(1),three=await run(3);
+  const one=await run(1),parallel=await run(pool);
   assert.equal(one.length,jobs.length);
-  assert.equal(three.length,jobs.length);
-  for(const [i,x] of one.entries())assert.deepEqual(three[i],x,'determinism trial '+i);
+  assert.equal(parallel.length,jobs.length);
+  for(const [i,x] of one.entries())assert.deepEqual(parallel[i],x,'determinism trial '+i);
   const sum=key=>one.reduce((total,x)=>total+x[key],0);
   const reasons=[...new Set(one.flatMap(x=>x.reasons))].sort();
   assert.deepEqual(reasons,['brawler','one-punch','pure-lv20','rail','taichi']);
-  console.log(JSON.stringify({status:'PASS',version:SIGNATURE_META,workers:[1,3],
+  if(fullCodec)assert.equal(sum('frames'),sum('decoded'));
+  if(SIGNATURE_META.abilityRevision>=13)assert.ok(sum('launches')>0&&sum('knockouts')>0);
+  console.log(JSON.stringify({status:'PASS',version:SIGNATURE_META,workers:[1,pool],
     roster,anchors,patterns,levels,seeds:[jobs[0].seed,jobs.at(-1).seed],fixturesSHA256:digest(jobs),
     orderedDuels:one.length,mirroredPairs:one.length/2,identical:one.length,
     perRun:{ticksPerFrame:RANKING_RULES.frameEveryTicks,events:sum('events'),frames:sum('frames'),
+      railWarnings:sum('warningCount'),railLaunches:sum('launches'),terminalKoEvents:sum('knockouts'),
       readerAndServerDecodedDuels:one.filter(r=>r.decoded).length,decodedFrames:sum('decoded'),reasons},
     sha256:Object.fromEntries(['event','frame','result'].map(k=>[k,digest(one.map(r=>r.hashes[k]))]))
   },null,2));

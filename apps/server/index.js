@@ -70,12 +70,15 @@ function liveArena(packet) {
 const idleCups=new WeakMap();
 export function sendCupSnapshot(ws,packet){
   const b=packet.battle;
-  if(b.arenas.length){
-    idleCups.delete(ws);
-    return output(ws,packet,true);
-  }
+  const cp=b.cupPresentation,arena=b.arenas[0];
+  // One immutable film frame can span multiple sends (especially the 3s
+  // countdown and 4.5s KO). Do not queue redundant compression ahead of
+  // controls. A new playback, changed bracket or countdown digit must pass.
+  if(arena&&!cp){idleCups.delete(ws);return output(ws,packet,true);}
   const key=JSON.stringify([packet.runId,b.battleId,b.round,b.done,Math.ceil(b.waitTicks/60),
-    b.matches,b.broadcast,b.cupPresentation?.playbackId,b.countdownRemainingMs,b.cupPresentation?.bracketRevision,Math.ceil((b.cupPresentation?.remainingMs??0)/1000)]);
+    b.matches,b.broadcast,cp?.playbackId,cp?.stageId,cp?.canAdvance,cp?.bracketRevision,
+    Math.ceil((cp?.remainingMs??0)/1000),Math.ceil((b.countdownRemainingMs??0)/1000),
+    arena?.id,arena?.tick,arena?.done]);
   if(idleCups.get(ws)===key)return false;
   if(!output(ws,packet,true))return false;
   idleCups.set(ws,key);
@@ -402,13 +405,13 @@ export function createGameServer(options = {}) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;
           // A personal summary must never share another student's cached packet.
-          const tournament=room.ranking?.tournament&&p.role==='student';
+          const tournament=!!room.cup||room.ranking?.tournament&&p.role==='student';
           // Tournament students with the same arena see identical public
           // brackets. Never share a teacher, ranked or personal summary.
           // Drop only replaceable deltas under backpressure. Full states
           // (including settlement) always use sendState above.
           if(tournament&&p.socket.bufferedAmount>64*1024)continue;
-          const focus=tournament?'cup:'+(room.cup?.playbackId(p)??room.focus(p)):
+          const focus=tournament?'cup:'+p.role+':'+(room.cup?.playbackId(p)??room.focus(p)):
             privateRumble||room.ranking?p.role+':'+p.id+':'+room.focus(p):room.focus(p);
           if (!cache.has(focus)) {
             const packet=room.battlePacket(p);

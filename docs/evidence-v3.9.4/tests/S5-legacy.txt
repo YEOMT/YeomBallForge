@@ -1,0 +1,26 @@
+✔ conditional landed hits only · scrap_mech (5.1241ms)
+✔ conditional landed hits only · gravity (1.0848ms)
+✔ crimson burn changes only its earned window (2.1386ms)
+✔ crimson signature-heat changes only its earned window (0.2835ms)
+✔ gomu_pirate signature-piston-burst changes only its earned window (0.1839ms)
+✔ gomu_pirate signature-knuckle changes only its earned window (0.1377ms)
+✔ prism signature-core changes only its earned window (0.2013ms)
+✔ prism signature-concave changes only its earned window (0.2641ms)
+✔ prism signature-refract changes only its earned window (0.4333ms)
+✔ prism signature-bend changes only its earned window (0.1894ms)
+✔ prism signature-intersect changes only its earned window (0.2244ms)
+✔ scrap_mech scrap_mech changes only its earned window (0.3178ms)
+✔ gravity collapse changes only its earned window (0.1805ms)
+✔ frost icewave changes only its earned window (0.1273ms)
+✔ frost signature-shatter changes only its earned window (0.1266ms)
+✔ summoner signature-flank changes only its earned window (0.2909ms)
+✔ summoner signature-mirror-shadow changes only its earned window (0.2791ms)
+✔ beam center and two actual cue rebounds are required (0.476ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1196.0986
