@@ -1,0 +1,43 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "touch": {
+    "before": {
+      "x": 21,
+      "y": 448.265625,
+      "width": 155,
+      "height": 80
+    },
+    "no": {
+      "x": 21,
+      "y": 459.1875,
+      "width": 154,
+      "height": 48
+    },
+    "yes": {
+      "x": 185,
+      "y": 459.1875,
+      "width": 154,
+      "height": 48
+    },
+    "point": {
+      "x": 98.5,
+      "y": 488.265625
+    },
+    "overlapNo": true,
+    "overlapYes": false,
+    "samePointSelected": true
+  },
+  "countdown": {
+    "text": "DS\nBALL FORGE\n♪ 음악 켜기\n도감\n환경 설정\n랭킹 도전 · 1:1 · 랭킹\n문제\n강화\n대결\n자동 대전 켜기\n직접 도전하거나 빠른 매칭을 선택하세요.\n대결 준비\n1",
+    "art": [
+      "/assets/ball-v32/classes/pure_basic/ball_pure_basic_core.png",
+      "/assets/ball-v32/classes/pure_basic/ball_pure_basic_icon.png",
+      "/assets/ball-v32/classes/vampire/ball_vampire_card.png",
+      "/assets/ball-v32/classes/rail/ball_rail_transcend_icon.png",
+      "/assets/ball-v32/classes/rail/ball_rail_transcend_core.png",
+      "/assets/ball-v32/classes/rail/parts/ball_rail_part_shoe.png"
+    ]
+  }
+}
