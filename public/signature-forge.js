@@ -8,6 +8,7 @@ import {forgeChoiceAllowed} from './classroom-flow.js';
 import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
 import {choiceInfo,passiveStage} from './signature-choice.js';
 
+const newcomers=new Set(['sig_bomb_reborn','sig_current','sig_dice','sig_mason']);
 const normal=Object.values(classes).filter(row=>!row.hidden);
 const indexOf=letter=>'abc'.indexOf(letter);
 const btn=(action,label,off=false,value='',style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
@@ -88,7 +89,7 @@ function choicePanel(b,draft,off,mode){
     </section>`;
   }
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
-    portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong>`,row.c,off)):
+    (newcomers.has(row.id)?'<b class="sig-new">NEW</b>':'')+portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong>`,row.c,off)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
       const {name,description,trigger=''}=mode==='bulk'?FINAL_BULK[pick]:choiceInfo(c,b.level+1,pick);
       return tile('sigPreview',pick,selected,

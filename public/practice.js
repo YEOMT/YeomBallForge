@@ -227,6 +227,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     const tabs=lesson.phase==='ACTIVE'?'<nav class="rank-tabs" aria-label="연습 활동">'+
       [['quiz','문제'],['forge','강화'],['battle','대결']].map(([id,name])=>
         button('growthTab',name,'rank-tab-'+id+(state.growthTab===id?' sf-selected':''),false,id)).join('')+'</nav>':'';
+    const choiceScroll=root.querySelector('.sig-classes')?.scrollTop;
     root.innerHTML=header()+tabs+body+(state.notice?'<p class="practice-notice" role="status">'+esc(state.notice)+'</p>':'')+
       (lesson.phase==='RESULTS'?button('restartPractice','새 연습 수업','sf-primary'):'');
     if(state.growthTab==='forge'&&selected){
@@ -238,6 +239,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     const view=[lesson.phase,state.growthTab,selected?.instanceId,root.querySelector('[data-decision]')?.dataset.decision,
       root.querySelector('[data-result-id]')?.dataset.resultId,practiceArena?.done].join('/');
     if(view!==state.view)root.closest('#dialog-content')?.scrollTo(0,0);
+    if(view===state.view&&choiceScroll)root.querySelector('.sig-classes')?.scrollTo(0,choiceScroll);
     state.view=view;
     if(state.growthTab==='battle'&&practiceArena&&!practiceArena.done){broadcast=new Broadcast(root.querySelector('.practice-broadcast'),state.session);updateGrowthBattle();}
   }

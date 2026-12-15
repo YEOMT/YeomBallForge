@@ -78,12 +78,11 @@
 }
 @media(max-width:520px){
   .practice-app .practice-label{padding:6px 10px;margin-bottom:6px}
-  .practice-app .sig-classes{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(min-width:690px) and (max-height:480px){
   .practice-app:has(.sig-classes) .practice-label{padding:6px 12px;margin-bottom:6px}
-  .practice-app .sig-pane:has(.sig-classes){padding:8px 10px}
+  .practice-app .sig-pane:has(.sig-classes){padding:8px 10px;max-height:calc(100dvh - 110px)}
   .practice-app .sig-forge .sig-pane .sig-classes{gap:4px}
   .practice-app .sig-forge .sig-classes .sig-card{
     min-height:46px;display:flex;flex-direction:row;align-items:center;gap:4px;padding:4px 1px

@@ -1,0 +1,22 @@
+✔ G1 · guide keeps twelve mysteries and separates bomb history from all selectable cards (28.9844ms)
+✔ G1 · 207 server names reach lab and growth, with hidden classes gated by personal discovery (112.5914ms)
+✔ G2 · passive selections appear in stats without a zone, skill, cooldown or warning (63.5454ms)
+✔ three visual stages and replay picks include the eight approved effect sets (13.6023ms)
+✔ S5 · local server serves the classroom and arena module graphs, without exposing server files (3749.77ms)
+✔ anonymous and student galleries reveal only discovered hidden portraits and names (25.815ms)
+✔ v3.2–3.9.2 source identities, 234 + 70 + 32 PNGs and the active / archived allowlists agree (1050.0729ms)
+✔ 32 active + 1 archived class × 11 levels × A/B × A/B/C always use the current stage, including demotion and restoration (132.7541ms)
+✔ active pair decodes only its current stage and relevant effects, once per asset (28.1703ms)
+✔ decode errors try the same stage first, then the basic stage and same-class legacy assets (40.1543ms)
+✔ late asynchronous work cannot repaint an older level, even if the canvas is reused twice (23.8847ms)
+✔ lazy HTML cards and icons advance through a bounded allowlist, without changing class (39.6272ms)
+✔ v3.11 | every approved PNG resolves, decodes and matches its manifest digest (4072.7683ms)
+✔ v3.11 | all 31 attached objects are reachable, missing PNGs keep collision cues and pivots centre each body (39.6435ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19225.4184

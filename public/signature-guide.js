@@ -27,7 +27,13 @@ const concepts={
   sig_balloon:'부풀었다 튕겨 나가며 반격하는 탄성형 볼',
   sig_warlord:'상대를 붙잡아 내리꽂는 힘의 투사',
   sig_golden_spin:'회전을 모은 철구로 궤도를 비트는 투척수',
-  sig_vampire:'송곳니로 상대를 물어 생명력을 되찾는 흡혈형 볼'
+  sig_vampire:'송곳니로 상대를 물어 생명력을 되찾는 흡혈형 볼',
+  sig_bomb_reborn:'맞부딪친 상대에게 시한폭탄을 붙이는 폭파 전문가',
+  sig_current:'밀려갔다 돌아오는 파도로 두 번 노리는 파도꾼',
+  sig_dice:'주사위 눈에 따라 공격이 달라지는 승부사',
+  sig_mason:'벽을 세워 공과 투사체를 튕겨 내는 연성술사',
+  sig_pendulum:'천장에 매달려 큰 호를 그리며 내리치는 시계추',
+  sig_sporearmor:'공격을 받아 내고 독구름을 퍼뜨리는 포자 갑옷'
 };
 const stages=[[2,'기본'],[16,'각성'],[20,'초월']];
 const unknown='<span class="sg-mystery" aria-label="미발견">???</span>';
@@ -49,7 +55,7 @@ function archive(){
   const {id,n}=SIGNATURE_ARCHIVE.sig_bomb;
   return `<details class="sig-guide sg-archive"><summary>퇴역 기록 · ${esc(n[0])}</summary>
     <div class="sg-info"><div>${[2,16,20].map(lv=>portrait({classId:id,level:lv-1})).join('')}</div></div>
-    <p>이전 경기의 모습이에요. 새 경기에서는 기본볼을 선택할 수 있어요.</p></details>`;
+    <p>이전 경기에서 사용하던 폭탄볼의 모습이에요.</p></details>`;
 }
 
 // The lobby has no discovery state. Retired artwork stays in its own archive there.

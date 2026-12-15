@@ -14,9 +14,72 @@ function playerText(text){
     .replaceAll('범위를 넓혀 화면을 덮는 초월이 아니다.','')
     .replaceAll('기본 쿨타임을 우회하는 새 즉시 시전은 없다.','').trim();
 }
+// New classes keep the original balance contract in content. Convert the
+// engineering terms for cards, keeping the authored numbers in one place.
+function sixDescription(text){
+  return text
+    .replace('두 눈의 약화 효과를 하나의 원루트 피해 예산에서 조합','두 눈의 효과를 조금씩 약하게 합쳐 공격')
+    .replace('불법 위치일 때 동일 시드 후보 1개 더 시도(미설치 페널티 금지)','설치할 수 없으면 다른 위치 1개 더 확인')
+    .replace('상대 보호막에 적중해도 정상 피해 예산 소모, ','보호막에도 적용. ')
+    .replace('목표 재조준 금지','처음 정한 방향 유지')
+    .replace('폭발 범위 연출 좁게, 피해','작은 폭발로 피해')
+    .replace('원예산 공유','남은 피해량만큼')
+    .replace('다음 유효 포자 강화/잔여예산 소멸폭산','다음 포자 강화. 사라질 때 남은 독 피해만큼 폭발')
+    .replace('두 기폭에 배분','비율로 나눠 두 번 폭발')
+    .replace('유효 θ최대','최대 진폭')
+    .replace('θ 진폭','진폭')
+    .replace('시점 고정','방향 고정')
+    .replace('각 루트의','포자 한 발의')
+    .replace('같은 루트','추가 피해')
+    .replace('루트당','발동당')
+    .replace('다음 역방향 실제 재충돌에만 후속','반대로 돌아올 때 다시 부딪치면 후속타')
+    .replace('반발 방향의 벽쪽 편향','벽을 향한 반발 각도')
+    .replace('실제 벽 후속 1회 상한 안에서','벽 충돌 1회')
+    .replace('벽과 공 중앙 여유 보존','벽과의 거리 유지')
+    .replace('왕복 주파수','왕복 속도')
+    .replace('주파수','왕복 속도')
+    .replace('아웃바운드','나가는 물결')
+    .replace('쿨다운',' 대기시간')
+    .replace('실적중','적중')
+    .replace('직접타','직접 공격')
+    .replace('첫 진짜 벽 충돌','첫 벽 충돌')
+    .replace('실중앙','중앙')
+    .replace('보장, 해당 1회 공격 예산','확정, 해당 공격 1회 피해 ')
+    .replace('다음 두 번 유지','두 번 더 유지')
+    .replace('영역안 굴림 눈','영역 안에서 나온 눈')
+    .replace('영역내','영역 안')
+    .replace('출발/귀환','밀물/썰물')
+    .replace('독+','독 피해 +')
+    .replace('좁은 반경증가','독 범위 소폭 증가')
+    .replace('합계 총예산 공유','두 벽이 피해량을 나눠 사용')
+    .replace('독예산','독 피해')
+    .replace('기폭예산','폭발 피해')
+    .replace('DOT 총예산','총 독 피해')
+    .replace('총예산','총 피해')
+    .replace('예산','피해')
+    .replace('DOT','지속 피해')
+    .replace('지속 피해 피해','지속 피해')
+    .replace('유한 보호와 포자 반격','잠시 보호 후 포자로 반격')
+    .replace('영역 내 합법 파도','영역 안 물결')
+    .replace('동시수 2개 유지','동시 최대 2개')
+    .replace('절대 상한 유지','최대 길이 제한')
+    .replace('총 폭 상한 준수','최대 폭 제한')
+    .replace('최대 angular speed 준수','최대 회전 속도 제한')
+    .replace('서버 고정','방향 고정')
+    .replace('벽 clearance 재검증','벽과의 거리 유지')
+    .replace('(영역 종료 시 강제 경계 검사)','')
+    .replace(' (순간이동 금지)','')
+    .replace('실접촉','충돌')
+    .replace('실제 ','')
+    .replace('유효 ','')
+    .replace('적격 ','')
+    .replace('총+','총 피해 +')
+    .replace(/ +/g,' ').trim();
+}
 // Present the same figures without exposing server bookkeeping or QA notes.
 // Keep the original contracts untouched for content audits and old recordings.
 function descriptionFor(row,text,level){
+  if(row.pickNames&&row.base)return sixDescription(text);
   if(row.id==='sig_pure_basic'&&level===20)
     return text.replace(/^상시 패시브\. /,'').replace('초월 시전·추가 타격 없음.','초월 시전 없음.');
   if(!row.pickNames)return row.ult?playerText(text):text;
@@ -58,7 +121,7 @@ export function choiceInfo(row,level,direction){
   if(row.ult)return {name:row.pickNames?.[level]?.[i]??(level===20?row.ult[i]:row.u[i][0]),
     description:descriptionFor(row,row.u[i][1+AUGMENT_LEVELS.indexOf(level)],level),
     trigger:passive?passiveStage(level):
-      row.pickNames?(level===20?'초월':level===18?'각성 중':row.id==='sig_golden_spin'?'회전 강화':'흡혈 강화'):
+      row.pickNames?(level===20?'초월':level===18?'각성 중':row.id==='sig_golden_spin'?'회전 강화':row.id==='sig_vampire'?'흡혈 강화':row.base??'기본기 강화'):
       level===20?'준비 후 다음 기술':level===18?'각성 영역 안에서':'기본기 강화'};
   const line=row.u[i],move=signatureStyle('v3:'+row.id+':'+level+':'+direction)?.move;
   const key=augmentTrigger(row.id,level,direction),cd=signatureCooldown(row.id,level,direction);

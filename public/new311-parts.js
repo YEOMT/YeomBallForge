@@ -1,0 +1,190 @@
+// Project bounded snapshot state only. No local attacks, extra timers or RNG.
+import {partImage,resolveBallVisual} from './visual-assets.js';
+
+const tau=2*Math.PI;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function circle(c,x,y,r,color,width=1){
+  c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.arc(x,y,r,0,tau);c.stroke();
+}
+function stamp(c,b,key,x,y,size,opacity=1,angle=0){
+  const img=partImage(b,key);
+  if(!img||!(size>0&&opacity>0))return false;
+  c.save();c.translate(x,y);c.rotate(angle);c.globalAlpha*=opacity;
+  c.drawImage(img,-size/2,-size/2,size,size);c.restore();
+  return true;
+}
+function fuse(c,b,s,tick,extras,enemy){
+  const m=s.attached;
+  if(extras&&s.blast){
+    const {x,y,at,r}=s.blast,t=(tick-at)/14;
+    if(t>=0&&t<1&&!stamp(c,b,'bomb_blast_ring',x,y,r*(1+t),1-t))circle(c,x,y,r*.9,'#ff862e');
+  }
+  if(!m||tick>=m.until)return;
+  // The fuse sits on the target, including between two broadcast samples.
+  const x=(enemy?.x??m.x)-m.r*.68,y=(enemy?.y??m.y)-m.r*.66;
+  const size=m.r*.98;
+  if(!stamp(c,b,'bomb_attach',x,y,size))circle(c,x,y,size*.4,'#ff9846',2);
+  stamp(c,b,'bomb_fuse',x+size*.19,y-size*.56,size*.62);
+  const remaining=m.until-tick;
+  c.strokeStyle=remaining>12?'#ffd66f':'#ff6936';c.lineWidth=1.1;
+  c.beginPath();c.arc(x,y,size*.59,-Math.PI/2,tau*clamp(remaining/48,0,1)-Math.PI/2);c.stroke();
+  if(extras&&remaining<15)stamp(c,b,'bomb_warning',x,y,size*1.8,.9-remaining*.03);
+}
+function current(c,b,s,tick,extras,next,t){
+  if(s.vortex&&extras){
+    const {x,y,r,at}=s.vortex,age=tick-at;
+    if(age>=0&&age<12)stamp(c,b,'current_vortex',x,y,r*2.6,1-age/12,age*.19);
+  }
+  for(const [i,w] of s.waves.entries()){
+    const n=next?.waves?.[i];
+    const mix=n&&n.returning===w.returning&&Math.hypot(w.x-n.x,w.y-n.y)<40?t:0;
+    const r=w.r;
+    c.save();
+    c.translate(mix?w.x+(n.x-w.x)*mix:w.x,mix?w.y+(n.y-w.y)*mix:w.y);c.rotate(w.angle);
+    if(extras)stamp(c,b,'current_trail',-r*1.8,0,r*3.1,.45);
+    const image=partImage(b,w.returning?'current_return_wave':'current_wave');
+    // Both tips point along the actual velocity. The return art faces left.
+    if(image){
+      if(w.returning)c.scale(-1,1);
+      const d=r*3.6;
+      c.drawImage(image,-d+.86*r,-d/2,d,d);
+    }else{
+      c.strokeStyle='#90f5ff';c.lineWidth=2;
+      c.beginPath();c.moveTo(-r,-r);c.quadraticCurveTo(r*2,0,-r,r);c.stroke();
+    }
+    c.restore();
+  }
+}
+function die(c,b,s,tick,extras){
+  if(!s.face||tick<s.rollAt||tick>=s.releaseAt+14)return;
+  const forecast=tick<s.releaseAt;
+  const faces=s.second?[s.face,s.second]:[s.face];
+  const {x,y}=s.origin;
+  c.save();c.translate(x,y);c.rotate(s.angle);
+  if(forecast)c.setLineDash([3,2]);
+  for(const [i] of faces.entries()){
+    const length=i?s.secondRange:s.range,r=i?s.secondR:s.r;
+    c.fillStyle=forecast?'#d8a1ff17':'#e395ff43';
+    c.strokeStyle=forecast?'#dfc1ffaf':'#ffe4ac';c.lineWidth=.9;
+    c.fillRect(0,-r,length,r*2);c.strokeRect(0,-r,length,r*2);
+    if(!forecast&&extras)stamp(c,b,'dice_pip',length,0,r*2.2,.94);
+  }
+  c.restore();
+  if(extras)stamp(c,b,forecast?'dice_roll_fx':'dice_halo',x,y,b.r*3,.68,(tick-s.rollAt)*.14);
+}
+// Keep the rolled pips above the body, aura and contact flashes. The attack
+// lane itself stays behind the contestants to avoid obscuring their faces.
+export function drawDiceFace(c,b,tick,frame){
+  const s=b.six;
+  if(!s?.face||b.abilityRevision<16||!b.alive||tick<s.rollAt||tick>=s.releaseAt+14)return;
+  const faces=s.second?[s.face,s.second]:[s.face];
+  const cy=b.y>b.r+27?b.y-b.r-15:b.y+b.r+15;
+  c.save();
+  for(const [i,face] of faces.entries()){
+    const cx=clamp(b.x,faces.length*12,frame.width-faces.length*12)+(i-(faces.length-1)/2)*21;
+    c.beginPath();c.arc(cx,cy,8.4,0,tau);c.fillStyle='#221643';c.fill();
+    stamp(c,b,'dice_result_fx',cx,cy,24);
+    if(!stamp(c,b,'dice_pips_'+face,cx,cy,17)){
+      c.font='bold 11px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';
+      c.fillText(String(face),cx,cy);
+    }
+  }
+  c.restore();
+}
+function wall(c,b,w,tick,extras){
+  if(tick>=w.until)return;
+  const len=w.length,short=len<46;
+  c.save();c.translate(w.x,w.y);c.rotate(w.angle);
+  if(!w.active){
+    if(extras)stamp(c,b,'mason_circle',0,0,25,.55,tick*.06);
+    if(!stamp(c,b,'mason_wall_preview',0,0,len*1.06,.84)){
+      c.setLineDash([4,3]);c.strokeStyle='#a4fafa';c.lineWidth=1.2;c.strokeRect(-len/2,-4,len,8);
+    }
+  }else{
+    const img=partImage(b,short?'mason_wall_short':'mason_wall_long');
+    if(!img){
+      c.fillStyle='#d29b53';c.fillRect(-len/2,-4,len,8);
+      c.strokeStyle='#faf0b0';c.strokeRect(-len/2,-4,len,8);
+    }else{
+      // Three-slice the central masonry to fit. The gold end caps keep
+      // their original aspect at the eight-unit collider thickness.
+      const source=img.naturalWidth/512,cap=short?44:22,height=short?131:60;
+      const unit=8/height,edge=cap*unit;
+      const slice=(sx,sw,x,width)=>c.drawImage(img,sx*source,(256-height/2)*source,
+        sw*source,height*source,x,-4,width,8);
+      slice(32,cap,-len/2,edge);
+      slice(32+cap,448-2*cap,-len/2+edge,len-2*edge);
+      slice(480-cap,cap,len/2-edge,edge);
+    }
+  }
+  c.restore();
+}
+function pendulum(c,b,s,extras){
+  const visual=resolveBallVisual(b);
+  if(!visual.suspension)return;
+  const {ax,ay}=s;
+  const span=b.r*1.9/visual.bodyDiameter;
+  const ex=b.x+span*(visual.suspension[0]-visual.pivot[0]);
+  const ey=b.y+span*(visual.suspension[1]-visual.pivot[1]);
+  const anchors=visual.anchors,attachment=anchors.pendulum_anchor.attachment;
+  const anchorSize=24,top=Math.max(ay,anchorSize*(attachment[1]-137/512));
+  if(extras&&s.active){
+    const pivot=anchors.pendulum_arc_fx.pivot,d=s.length/(370/512-pivot[1]);
+    stamp(c,b,'pendulum_arc_fx',ax,ay+d*(.5-pivot[1]),d,.53);
+    stamp(c,b,'pendulum_axis',ax,top+4,28,.81);
+  }
+  c.save();c.translate(ax,top);c.rotate(Math.atan2(ey-top,ex-ax)-Math.PI/2);
+  const distance=Math.hypot(ex-ax,ey-top);
+  const chain=partImage(b,'pendulum_chain');
+  if(chain){
+    // Repeat short links along the exact two end points; never stretch
+    // a single link section to the length of the entire rope.
+    const [start,end]=anchors.pendulum_chain.endpoints;
+    const count=clamp(Math.round(distance/23),1,16),segment=distance/count;
+    const size=segment/(end[1]-start[1]);
+    for(let i=0;i<count;i++)c.drawImage(chain,-size*start[0],i*segment-size*start[1],size,size);
+  }else{
+    c.strokeStyle='#ffcd70';c.lineWidth=1.8;c.beginPath();c.moveTo(0,0);c.lineTo(0,distance);c.stroke();
+  }
+  c.restore();
+  if(!stamp(c,b,'pendulum_anchor',ax,top+anchorSize*(.5-attachment[1]),anchorSize))
+    circle(c,ax,top,4,'#ffe198',2);
+}
+function spores(c,b,s,tick,extras,enemy){
+  for(const {x,y,r,until} of s.clouds){
+    if(tick>=until)continue;
+    c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle='#bdff4521';c.fill();
+    c.strokeStyle='#c8fe72bf';c.lineWidth=.9;c.stroke();
+    stamp(c,b,'spore_cloud',x,y,r*2.26,.85);
+  }
+  if(s.nodes&&!stamp(c,b,'spore_node',b.x-b.r*.8,b.y+b.r*.72,b.r*.89))
+    circle(c,b.x-b.r*.8,b.y+b.r*.72,b.r*.26,'#c6ff5a');
+  for(const [i,m] of s.marks.entries())if(tick<m.until){
+    circle(c,(enemy?.x??m.x)+i*5-3,(enemy?.y??m.y)-b.r-2,1.8,'#ceff3a',1.6);
+  }
+  if(extras)for(const key of ['scatter','burst']){
+    const mark=s[key];
+    if(!mark||tick<mark.at||tick>=mark.at+20)continue;
+    const t=(tick-mark.at)/20;
+    stamp(c,b,'spore_'+key,mark.x,mark.y,mark.r*(1+t*1.4),.92*(1-t));
+  }
+}
+export function drawSixParts(c,b,enemy,tick,opts,frame,next,t){
+  const s=b.six;
+  if(!s||b.abilityRevision<16||!b.alive)return;
+  const extras=opts.effects!==false&&!opts.low&&!opts.reduced;
+  c.save();
+  switch(b.classId){
+    case 'sig_bomb_reborn':fuse(c,b,s,tick,extras,enemy);break;
+    case 'sig_current':current(c,b,s,tick,extras,next?.six,t);break;
+    case 'sig_dice':die(c,b,s,tick,extras);break;
+    case 'sig_mason':
+      for(const w of s.walls)wall(c,b,w,tick,extras);
+      if(extras&&s.break&&tick>=s.break.at&&tick<s.break.at+20)
+        stamp(c,b,'mason_break',s.break.x,s.break.y,46,1-(tick-s.break.at)/20);
+      break;
+    case 'sig_pendulum':pendulum(c,b,s,extras);break;
+    case 'sig_sporearmor':spores(c,b,s,tick,extras,enemy);break;
+  }
+  c.restore();
+}
