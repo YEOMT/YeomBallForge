@@ -1,0 +1,20 @@
+✔ 60s quiz and 60s forge commit at receive-time boundaries, seed once and reject stale mutations (184.1486ms)
+✔ one completed pupil waits; disconnected pupils do not count as completed; all initial answers award 110 tickets (42.8605ms)
+✔ pause preserves prep deadlines and every clock, teacher advance/end require explicit confirmation (17.4818ms)
+✔ fixed initial rankings use owned Lv12/Lv12/Lv9/Lv1, correct count, and seed order; history/growth never reseeds (11.2717ms)
+✔ equal seeded students retain seed-derived tie order independent of names and current slot selection (9.6509ms)
+✔ late ranking preparation joins share remaining time, active joins start fresh and empty inventory recovers without funds (9.8606ms)
+✔ tournament freezes explicitly selected owned ball, invalidated selection falls back to highest current owned ball (24.0366ms)
+✔ one-student tournament terminates as a single entrant without a phantom duel (81.8989ms)
+✔ retired settings/start, malformed upload and out-of-range inventory slots cannot mutate a new run (30.9881ms)
+✔ normal Elo always has a minimum one-point zero-sum transfer at extreme rating differences (0.6563ms)
+✔ 31 real sockets share authoritative prep, hide private state, run 15 duels and restore the same locked inventory (6922.6477ms)
+✔ S5 · local server serves the classroom and arena module graphs, without exposing server files (2788.5268ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17568.8005

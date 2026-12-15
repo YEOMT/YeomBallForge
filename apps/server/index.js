@@ -39,7 +39,7 @@ const contentPaths = new Set([
   '/packages/sim/unstoppable-v393.js','/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js','/packages/sim/middle-rewards394.js',
   '/packages/content/signature-v3.js','/packages/content/signature-stats.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
   '/packages/sim/signature-v3.js','/packages/sim/signature-hidden.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
-  '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
+  '/packages/content/league.js', '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
   '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
@@ -422,11 +422,17 @@ export function createGameServer(options = {}) {
       if (!frameDue) continue;
       const cupChange=room.cup&&room.sentCupStage!==room.cup.stageId;
       if(cupChange)room.sentCupStage=room.cup.stageId;
-      const stateDue = dirty.delete(room)||cupChange||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
+      const changed=dirty.delete(room)||cupChange;
+      const stateDue = changed||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
       const cache = new Map(),prepared=room.cup?new Map():null;
       for (const p of room.members()) {
         if (!p.socket) continue;
-        if (stateDue || room.ranking?.pendingEndings.has(p.id)||room.ranking?.invites.dirty.has(p.id)) {
+        const personal=room.ranking?.pendingEndings.has(p.id)||room.ranking?.invites.dirty.has(p.id);
+        // Only a periodic refresh of an unchanged cup can wait behind earlier
+        // writes. Stage, user, result, ACK and terminal deliveries never wait.
+        if(room.cup&&room.phase==='BATTLE'&&!changed&&!personal&&stateDue&&
+          outputStates.get(p.socket)?.ordinaryBytes>MAX_BUFFER)continue;
+        if (stateDue || personal) {
           const hasLiveArena=sendState(room,p,now);
           // A full state already contains this viewer's live duel at this
           // tick. Avoid submitting a duplicate job to the compression pool.

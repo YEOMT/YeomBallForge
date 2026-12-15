@@ -1,0 +1,106 @@
+{
+  "sig_pure_basic": {
+    "lv22": {
+      "matches": 150,
+      "wins": 66,
+      "ko": 133,
+      "winPct": 44
+    },
+    "a": {
+      "matches": 150,
+      "wins": 70,
+      "ko": 131,
+      "winPct": 46.67
+    },
+    "b": {
+      "matches": 150,
+      "wins": 76,
+      "ko": 133,
+      "winPct": 50.67
+    },
+    "c": {
+      "matches": 150,
+      "wins": 77,
+      "ko": 139,
+      "winPct": 51.33
+    }
+  },
+  "sig_taichi": {
+    "lv22": {
+      "matches": 150,
+      "wins": 71,
+      "ko": 127,
+      "winPct": 47.33
+    },
+    "a": {
+      "matches": 150,
+      "wins": 70,
+      "ko": 136,
+      "winPct": 46.67
+    },
+    "b": {
+      "matches": 150,
+      "wins": 70,
+      "ko": 131,
+      "winPct": 46.67
+    },
+    "c": {
+      "matches": 150,
+      "wins": 64,
+      "ko": 133,
+      "winPct": 42.67
+    }
+  },
+  "blade": {
+    "lv22": {
+      "matches": 150,
+      "wins": 85,
+      "ko": 148,
+      "winPct": 56.67
+    },
+    "a": {
+      "matches": 150,
+      "wins": 79,
+      "ko": 149,
+      "winPct": 52.67
+    },
+    "b": {
+      "matches": 150,
+      "wins": 82,
+      "ko": 149,
+      "winPct": 54.67
+    },
+    "c": {
+      "matches": 150,
+      "wins": 81,
+      "ko": 146,
+      "winPct": 54
+    }
+  },
+  "sig_one_punch": {
+    "lv22": {
+      "matches": 150,
+      "wins": 65,
+      "ko": 139,
+      "winPct": 43.33
+    },
+    "a": {
+      "matches": 150,
+      "wins": 63,
+      "ko": 137,
+      "winPct": 42
+    },
+    "b": {
+      "matches": 150,
+      "wins": 61,
+      "ko": 134,
+      "winPct": 40.67
+    },
+    "c": {
+      "matches": 150,
+      "wins": 65,
+      "ko": 136,
+      "winPct": 43.33
+    }
+  }
+}

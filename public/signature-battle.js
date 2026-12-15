@@ -53,6 +53,10 @@ export function combatName(b){
   return b.ballName||(b.signature?signatureName(b.classId,b.level):null);
 }
 export function loadoutLabel(b,width=Infinity){
+  const label=abilityLabel(b,width),bulk=b.signature?.finalBulkPick;
+  return label&&bulk&&b.prestige===3?label+(width<195?' 체':' · 체급 ')+bulk.toUpperCase():label;
+}
+function abilityLabel(b,width){
   const s=b.signature,c=SIGNATURE_CLASSES[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!s||!c)return '';
   const picks=s.augmentPicks||{};

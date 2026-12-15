@@ -31,6 +31,7 @@ function certificate() {
   return {key,cert};
 }
 
+const prestigeRun=process.argv.includes('--v310');
 const actualNow=Date.now, epoch=actualNow(), speed=process.argv.includes('--fast')?4:1;
 let base=epoch, reference=base;
 function pace(factor){
@@ -45,7 +46,7 @@ const {key,cert}=certificate();
 const tls=createServer({key,cert});
 tls.on('upgrade',(req,socket,head)=>app.server.emit('upgrade',req,socket,head));
 const report={node:process.version,handshake:SIGNATURE_HANDSHAKE,transport:'TLS loopback',
-  fixture:'one process, 31 WSS, synthetic correct keys, Lv.20-22 slot 0 presets',clockMultiplierWhileWaiting:speed,interactionMultiplier:1,
+  fixture:prestigeRun?'31 WSS · 13 answers each, Lv.23 A/B/C slot 0 presets':'one process, 31 WSS, synthetic correct keys, Lv.20-22 slot 0 presets',clockMultiplierWhileWaiting:speed,interactionMultiplier:1,
   packetLimit:MAX_PAYLOAD,expectedRejections:0,restores:0,replayChunks:0,commands:0,acks:0,shortFrames:0,
   unexpectedDisconnects:0,maxPacketBytes:0,maxBufferedBytes:0,archiveBytesPeak:0,reservedBytesPeak:0,
   archiveLimit:RANKING_RULES.maxArchiveBytes,recordLimit:RANKING_RULES.maxRecordBytes};
@@ -116,7 +117,12 @@ async function connect(host,fields) {
     {origin,ca:cert,rejectUnauthorized:true,followRedirects:false,handshakeTimeout:30000,perMessageDeflate:speed===1});
   peers.push(p);p.host=host;
   p.ws.on('message',raw=>inspect(p,raw));
-  p.ws.on('close',()=>{if(!closing&&!p.plannedDrop)report.unexpectedDisconnects++;});
+  p.ws.on('close',(code,reason)=>{
+    if(!closing&&!p.plannedDrop){
+      report.unexpectedDisconnects++;
+      console.error('close',code,reason.toString().slice(0,50),report.maxBufferedBytes,report.maxPacketBytes);
+    }
+  });
   const info=await send(p,fields.token?'resume':host?'create':'join',{...SIGNATURE_HANDSHAKE,...fields});
   p.id=info.playerId;p.epoch=info.connectionEpoch;p.token=info.token;
   await wait(()=>p.state?.me.id===p.id,'identity');
@@ -161,26 +167,36 @@ async function trial() {
   assert.equal(report.sockets,31);
   await send(teacher,'start');
   await phase('QUIZ');
-  // One genuine answer per participant. Read correct options only on the
+  // Read correct options only on the
   // server side of this synthetic classroom, never from public state.
-  await Promise.all(students.map(async p=>{
+  const answers=prestigeRun?13:1;
+  for(let n=1;n<=answers;n++)await Promise.all(students.map(async p=>{
     const {question,inventory}=p.state.me;
     const answerId=room.students.get(p.id).rankingQuestion.correctAnswer.id;
     const result=await send(p,'answer',{questionId:question.id,attemptId:question.attemptId,answerId});
     assert.ok(result.correct&&result.awarded>0);
+    if(prestigeRun){
+      assert.equal(result.streak,n);
+      assert.equal(result.awarded,[3,5,7,10,13].includes(n)?3:2);
+    }
     await wait(()=>p.state.me.inventory.tickets===inventory.tickets+result.awarded,'ticket award');
   }));
   report.correct=room.ranking.learning.correct;
-  assert.equal(report.correct,30);
+  assert.equal(report.correct,30*answers);
+  if(prestigeRun){
+    report.streakBonuses=room.ranking.learning.streakBonuses;
+    assert.equal(report.streakBonuses,150);
+    assert.ok(students.every(p=>p.state.me.inventory.tickets===41));
+  }
   await send(teacher,'advance',{confirm:true});
   await phase('FORGE');
   const jobs=Object.keys(SIGNATURE_CLASSES);
   assert.equal(new Set(jobs).size,26);
   assert.ok(!jobs.includes('sig_bomb'));
   students.forEach((p,i)=>{
-    const classId=jobs[i%jobs.length],extra=i%3;
+    const classId=jobs[i%jobs.length],extra=prestigeRun?3:i%3;
     const build=room.students.get(p.id).inventory.slots[0];
-    Object.assign(build,signaturePreset(classId,19,'abc'[i%3],'ab'[i%2],extra),{revision:build.revision+1});
+    Object.assign(build,signaturePreset(classId,19,'abc'[i%3],'ab'[i%2],extra,prestigeRun?'abc'[i%3]:null),{revision:build.revision+1});
     roster.set(p.id,{classId,level:20+extra});
   });
   report.classes=jobs;
@@ -227,6 +243,13 @@ async function trial() {
     const frame=unpackFrame(record.frames.at(-1));
     assert.equal(record.events.length,record.events.at(-1).seq);
     assert.equal(frame.outcome.winnerId,result.winnerId);
+    if(prestigeRun){
+      for(const b of frame.balls){
+        assert.equal(b.finalBulkPick,'abc'[students.findIndex(s=>s.id===b.id)%3]);
+        assert.equal(b.signature.finalBulkPick,b.finalBulkPick);
+      }
+      assert.ok(record.summary.players.every(s=>s.activityDelta===3&&s.leagueDelta===s.delta+3));
+    }
     const hash=createHash('sha256').update(JSON.stringify({frame,events:record.events,outcome:frame.outcome})).digest('hex');
     assert.equal(hash,result.finalHash);
     assert.equal(hash,record.finalHash);
@@ -350,6 +373,15 @@ async function trial() {
   const replay=await send(students[0],'replay',{matchId:awardsReplay.matchId});
   assert.equal(replay.finalHash,awardsReplay.finalHash);
   report.replayedAfterCup=true;
+  if(prestigeRun){
+    const {awards,league}=teacher.state.room.results;
+    assert.deepEqual(league.map(p=>p.id),room.competition.seedOrder);
+    assert.ok(league.every(p=>p.officialLeagueMatches===1&&p.activityPoints===3&&p.leagueScore===p.rating+3));
+    for(const p of peers)assert.deepEqual(p.state.room.results.awards,awards);
+    report.podiumSizes=Object.values(awards).map(a=>a.length);
+    assert.deepEqual(report.podiumSizes,[3,4,3]);
+    report.cupHash=createHash('sha256').update(JSON.stringify({league,table,awards})).digest('hex');
+  }
   const oldRun=teacher.state.room.runId;
   await send(teacher,'rematch');
   await phase('LOBBY');
@@ -405,6 +437,7 @@ try {
   };
   console.log(JSON.stringify({...report,status:'PASS'},null,2));
 } catch(error) {
+  console.error('limits',report.maxPacketBytes,report.maxBufferedBytes,report.rssPeak);
   console.error('views',peers.map(p=>p.f?.cupPresentation.view).join(' '));
   console.error('Failed phase',room?.phase,'commands',Object.keys(timings),'round',room?.cup?.snapshot().round,'after ms',Math.round(performance.now()-started));
   throw error;

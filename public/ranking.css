@@ -69,3 +69,8 @@
 .league-self{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px}
 .league-self strong{font-size:1.15rem;color:var(--sf-lime)}
 .league-change{margin-block:5px}
+.ct-leaders .rank-board li:has(.league-parts){row-gap:0}
+.ct-leaders .rank-board .league-parts{grid-column:2/-1}
+.sig-final-bulk{display:grid;gap:4px;padding:12px 14px;border:1px solid #afeb674d;border-radius:12px;background:#b6fa750b}
+.sig-final-bulk strong{color:var(--sf-lime)}
+.sig-final-bulk small{color:#d5e5ec}

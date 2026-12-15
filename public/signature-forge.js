@@ -175,7 +175,7 @@ export function signatureForge(s){
       <div class="sig-attempt">${btn('cancelRisk','취소')}
         <button type="button" class="sf-button" data-action="riskPay" data-quote="${esc(JSON.stringify(normal))}">일반 계속 · ${normal.totalCost}장</button>
       </div></div>`:`<div class="sig-attempt">${choice(normal,false)}${safe.available?choice(safe,true):''}</div>`;
-  const options=lv===23?'<button type="button" class="sf-button" disabled>Lv.23 MAX · '+(FINAL_BULK[b.finalBulkPick]?.name??'체급 선택 대기')+'</button>':
+  const options=lv===23?'<div class="sig-final-bulk"><strong>Lv.23 MAX · '+(FINAL_BULK[b.finalBulkPick]?.name??'체급 선택 대기')+'</strong><small>'+(FINAL_BULK[b.finalBulkPick]?.description??'')+'</small></div>':
     `<div class="sig-heading"><strong>Lv.${lv} → Lv.${lv+1}</strong><span>성공 ${normal.chance}%</span></div>
     ${lv>=20?'<small>Lv.20 대비 체력 +'+((lv-19)*2.5)+'% · 공격력 +'+((lv-19)*1.5)+'%'+(lv===22?' · 최종 체급 선택':'')+'</small>':''}
     ${short}${payment}`;

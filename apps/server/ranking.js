@@ -743,6 +743,9 @@ export class RankingSession {
     const results=this.room.phase==='RESULTS';
     const standings=this.finalStandings??this.standings();
     const publicStandings=this.seeded?standings.map(row=>{
+        // No challenge controls or live availability during finals. Seeding
+        // and medals share the same immutable rows for all viewers.
+        if(this.finalsStarted)return row;
         // Only an official completed match can supply the portrait. Never
         // publish a pending offer, a private inventory or a replay token.
         const participant=this.room.students.get(row.id),availability=this.availability(participant);

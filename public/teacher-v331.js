@@ -89,7 +89,7 @@ export class TeacherCast {
       '<aside class="sf-panel ct-schedule"><h3>경기 중계</h3><div data-watch-controls></div><p data-traffic></p><div data-live-selector></div><div data-live-featured></div></aside>'+
       '<main class="ct-window" data-rank-live><div class="match-countdown" data-match-countdown hidden></div><canvas hidden class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas>'+
       '<div class="sf-panel ct-progress" data-live-entry></div></main>'+
-      '<aside class="sf-panel ct-leaders"><h3>실시간 전체 순위 · 리그점수</h3><ol class="rank-board"></ol></aside></section>';
+      '<aside class="sf-panel ct-leaders"><h3>실시간 리그점수</h3><ol class="rank-board"></ol></aside></section>';
     this.canvas=root.querySelector('canvas');
     this.nodes=Object.fromEntries(['traffic','live-selector','live-featured','live-entry','watch-controls','match-countdown'].map(id=>[id,root.querySelector('[data-'+id+']')]));
     this.board=root.querySelector('.rank-board');
@@ -109,7 +109,7 @@ export class TeacherCast {
   update(){
     const rank=this.s.room.ranking;
     patch(this.board,(rank.standings??rank.top10??[]).map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
-      '<span>'+esc(who(this.s.room,p.id,p.name))+scoreParts(p)+'</span></strong><b>'+leagueTotal(p)+'</b></li>').join(''));
+      esc(who(this.s.room,p.id,p.name))+'</strong><b>'+leagueTotal(p)+'</b>'+scoreParts(p)+'</li>').join(''));
     this.updateFrame(this.s.lastFrame);
   }
   updateFrame(frame){

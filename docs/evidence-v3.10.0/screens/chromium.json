@@ -1,0 +1,139 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "layouts": [
+    {
+      "stage": "bonus",
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "cards": []
+    },
+    {
+      "stage": "forge22",
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "cards": []
+    },
+    {
+      "stage": "bulk",
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "cards": []
+    },
+    {
+      "stage": "forge23",
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "cards": []
+    },
+    {
+      "stage": "league-360",
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "cards": []
+    },
+    {
+      "stage": "league-844",
+      "width": 844,
+      "height": 390,
+      "doc": 844,
+      "cards": []
+    },
+    {
+      "stage": "league-768",
+      "width": 768,
+      "height": 1024,
+      "doc": 768,
+      "cards": []
+    },
+    {
+      "stage": "league-390",
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "cards": []
+    },
+    {
+      "stage": "duel",
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "cards": []
+    },
+    {
+      "stage": "change",
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "cards": []
+    },
+    {
+      "stage": "teacher",
+      "width": 1366,
+      "height": 768,
+      "doc": 1366,
+      "cards": []
+    },
+    {
+      "stage": "seeds",
+      "width": 1366,
+      "height": 768,
+      "doc": 1366,
+      "cards": []
+    },
+    {
+      "stage": "podium-pc",
+      "width": 1366,
+      "height": 768,
+      "doc": 1366,
+      "cards": [
+        [
+          41,
+          130,
+          420
+        ],
+        [
+          473,
+          130,
+          420
+        ],
+        [
+          905,
+          130,
+          420
+        ]
+      ]
+    },
+    {
+      "stage": "podium-phone",
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "cards": [
+        [
+          16,
+          130,
+          358
+        ],
+        [
+          16,
+          386,
+          358
+        ],
+        [
+          16,
+          664,
+          358
+        ]
+      ]
+    }
+  ],
+  "streak": 13,
+  "done": true
+}
