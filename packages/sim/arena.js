@@ -2,6 +2,10 @@ import {stageReward} from './tuning-v393.js';
 import {middleReward} from './middle-rewards394.js';
 import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
+import {sixSnapshot} from './signature-new311.js';
+import {movePendulum311,constrainPendulum311} from './pendulum-constraint311.js';
+import {masonBodies311,masonShot311} from './mason-walls311.js';
+import {sporeDefend311} from './sporearmor311.js';
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
 import {signatureObjects,absorbSignature,reserveLegacy,interceptWard} from './signature-primitives.js';
 import {SIGNATURE_META,SIGNATURE_RULESET} from '../content/signature-v3.js';
@@ -672,6 +676,7 @@ function onTimer(a, b) {
 function move(a, b) {
   const { cl } = b;
   if(held(a,b)||isMotionFrozen(a,b)){b.px=b.x;b.py=b.y;return;}
+  if(b.classId==='sig_pendulum'&&b.sig?.adapter)return movePendulum311(a,b,movementSlow(a,b));
   // Close-range identities need a reachable contact window against autonomous
   // ranged fire. This is bounded turning, never a positional snap or a hit.
   const flinching = a.tick <= (b.flinchUntil ?? -1)&&!activeArmor(a,b);
@@ -899,7 +904,7 @@ function collide(a, b, c) {
   if (ready(b, 'body/' + c.id, a.tick, rules.bodyCooldown)) {
     if(!heroB)contact(a, b, c);if(!heroC)contact(a, c, b);
   }
-  if(a.expansion&&actual>0&&measuredClosing>0)expansionContact(a,b,c,nx,ny,actual,pendingStart);
+  if(a.expansion&&actual>0&&measuredClosing>0)expansionContact(a,b,c,nx,ny,actual,pendingStart,measuredClosing);
   const energy = kineticEnergy(1 / totalInverse, measuredClosing);
   const pair = a.impact?.pair;
   if (pair) pair.energy = energy;
@@ -1016,6 +1021,10 @@ function advanceObjects(a, live) {
       }
     }
     const x = o.x + o.vx / rules.hz, y = o.y + o.vy / rules.hz;
+    if(a.mason311&&masonShot311(a,o,o.x,o.y,x,y)){
+      if(o.cancelled||a.tick>=o.expires)expired.add(o);
+      continue;
+    }
     if((a.sig&&interceptWard(a,mechanics,o,o.x,o.y,x,y))||
        heroProjectilePart(a,o,x,y,mechanics)){expired.add(o);continue;}
     for (const target of live) {
@@ -1105,6 +1114,10 @@ function applyDamage(a) {
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
     h.value = source ? defend(a, h, guarded) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
+    if(target.classId==='sig_sporearmor'&&target.sig?.adapter){
+      h.value=sporeDefend311(a,h,h.value);
+      h.blocked=Math.max(0,raw-h.value);
+    }
     if (h.status && h.value > 0) dot(target, source, h.status, a.tick, h.attackId);
     if (h.slowTicks && h.value > 0) {
       applyDomainAwareSlow(a,target,{ticks:h.slowTicks,factor:h.slowFactor??.62,domainId:h.domainId,source,point:h.domainSource??source,ordinary:h.domainOrdinarySlow??(h.domainNormal?.slowTicks?{ticks:h.domainNormal.slowTicks,factor:h.domainNormal.slowFactor??.62}:undefined)});
@@ -1239,9 +1252,12 @@ export function stepArena(a) {
   for (const b of live) onTimer(a, b);
   flushHeroSpawns(a);
   for (const b of live) move(a, b);
+  if(a.mason311)masonBodies311(a);
   for (let i = 0; i < live.length; i++) {
     for (let j = i + 1; j < live.length; j++) collide(a, live[i], live[j]);
   }
+  if(a.mason311)masonBodies311(a);
+  if(a.pendulum311)constrainPendulum311(a);
   for (const b of live) {
     const edge = a.inset + b.r;
     b.x = clamp(b.x, edge, a.width - edge); b.y = clamp(b.y, edge, a.height - edge);
@@ -1262,6 +1278,8 @@ export function stepArena(a) {
   if(a.expansion)for(const b of live)dispatch(b,'step');
   applyDamage(a);
   if(a.expansion)for(const b of live)dispatch(b,'post');
+  if(a.mason311)masonBodies311(a);
+  if(a.pendulum311)constrainPendulum311(a);
   if (a.impact) resolveContact(a);
   const left = live.filter(b => b.hp > 0).length;
   for (const b of live) if (b.hp === 0) { b.alive = false; b.rank = left + 1; }
@@ -1299,6 +1317,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
     return { id: b.id, name: b.name, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, element: b.element, classId: b.classId,
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
+      ...(b.sig?.sixView?{six:sixSnapshot(b)}:{}),
       ...(activeArmor(a,b)?{superArmor:{...b.armor}}:{}),
       resource:heroResource(a,b)??newResource(a,b),hero:heroSnapshot(b),tacticResource:tacticResource(a,b),evolution:evolutionSnapshot(a,b),awakeningState:awakeningSnapshot(a,b),renderMode:b.cl.renderMode??'hybrid',awakening:b.awakeningUntil>=a.tick,
       x: round(b.x), y: round(b.y), vx: round(b.vx), vy: round(b.vy),kx:round(b.kx),ky:round(b.ky),r: b.r, hp: round(b.hp), maxHp: b.maxHp,

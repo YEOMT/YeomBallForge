@@ -211,6 +211,7 @@ function crack(a,m,o,p,nx,ny){
 
 // Only a real, approaching damaging projectile can spend this charge.
 // Cancel that object instead of reflecting or synthesizing a second attack.
+import {masonShot311} from './mason-walls311.js';
 export function interceptWard(a,m,shot,x,y,qx,qy){
   const b=shot.owner.sig?.enemy;
   if(b?.classId!=='muhahan'||shot.cancelled||shot.hit?.has(b.id)||
@@ -267,6 +268,7 @@ export function advanceSignatures(a,m){
         o.x=clamp(o.x,0,a.width);o.y=clamp(o.y,0,a.height);
       }
     }
+    if(a.mason311&&(o.vx||o.vy)&&masonShot311(a,o,x,y,o.x,o.y))return !o.cancelled;
     if((o.vx||o.vy)&&(!zone||inside(zone,o))&&interceptWard(a,m,o,x,y,o.x,o.y))return false;
     if(zone&&!inside(zone,t))return true;
     if((o.barrier?dist(t.x-o.x,t.y-o.y):pointDistance(o,t,x,y))>o.r+t.r)return true;

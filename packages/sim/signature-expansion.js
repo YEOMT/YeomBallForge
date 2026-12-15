@@ -1,3 +1,4 @@
+import {sixAdapter} from './signature-new311.js';
 import {contactScale} from './contact-budget393.js';
 import {untouchable} from './signature-grab39.js';
 import {deniesMotion,startArmor,endArmor} from './unstoppable-v393.js';
@@ -83,16 +84,17 @@ function context(a,b,m,run){
     return a.objects.filter(mine).length+a.sig.objects.filter(mine).length+
       expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+n<=limit;
   }
-  return {a,b,t,s,m,p,D,skillUnit:D*contactGain(b.classId,b.level),J,zone,note,use,root,hit,kick,room,run,
+  return {a,b,t,s,m,p,D,skillUnit:D*(b.cl.technique??contactGain(b.classId,b.level)),J,zone,note,use,root,hit,kick,room,run,
     get tick(){return a.tick;},get ult(){return s.charged?s.ultimate.direction:undefined;}};
 }
 
 export function configureExpansion(a,m){
   for(const b of a.balls){
-    const run=b.classId==='sig_golden_spin'?golden392:b.classId==='sig_vampire'?vampire392:normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:null;
+    const run=b.classId==='sig_golden_spin'?golden392:b.classId==='sig_vampire'?vampire392:normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:sixAdapter(b.classId);
     if(!run||!b.sig.enemy)continue;
     a.expansion??={serial:0,touching:false};
     b.sig.adapter=context(a,b,m,run);
+    if(sixAdapter(b.classId))b.sig.sixView=true;
     dispatch(b,'init');
   }
 }
@@ -148,7 +150,7 @@ export function prepareContactArmor(a,b,nx,ny,j){
     startArmor(a,b,'one-punch',root,8);
 }
 
-export function expansionContact(a,b,t,nx,ny,impulse,start){
+export function expansionContact(a,b,t,nx,ny,impulse,start,measuredClosing){
   if(a.expansion.touching)return;
   a.expansion.touching=true;
   const id=a.id+':contact:'+(++a.expansion.serial);
@@ -161,7 +163,7 @@ export function expansionContact(a,b,t,nx,ny,impulse,start){
     if(!c)return;
     const rootAttackId=id+':'+owner.tie;
     if(own)Object.assign(own,{contactEpisodeId:id,attackId:rootAttackId,J_actual:impulse});
-    const e={x,y,nx:nx*sign,ny:ny*sign,J_actual:impulse,J_ref:c.J,
+    const e={x,y,nx:nx*sign,ny:ny*sign,J_actual:impulse,J_ref:c.J,measuredClosing,
       tangent:sign*((owner.vy+owner.ky)*nx-(owner.vx+owner.kx)*ny),
       body:own,incoming,contactEpisodeId:id,rootAttackId};
     dispatch(owner,'contact',e);

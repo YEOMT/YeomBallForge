@@ -32,7 +32,15 @@ const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
 const outputStates = new WeakMap();
 const contentPaths = new Set([
+  '/packages/content/signature-new311.js',
   '/packages/content/signature-expansion.js','/packages/content/signature-roster392.js',
+  '/packages/sim/signature-new311.js',
+  '/packages/sim/bomb311.js',
+  '/packages/sim/current311.js',
+  '/packages/sim/dice311.js',
+  '/packages/sim/mason-walls311.js',
+  '/packages/sim/pendulum-constraint311.js',
+  '/packages/sim/sporearmor311.js',
   '/packages/sim/signature-expansion.js','/packages/sim/signature-grab39.js',
   '/packages/sim/signature-normal39.js','/packages/sim/signature-hidden39.js',
   '/packages/sim/signature-growth391.js','/packages/sim/signature-fang392.js','/packages/sim/signature-steel392.js',
