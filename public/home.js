@@ -221,19 +221,38 @@ if(previewOnly){const primary=document.querySelector('.hero-play');primary.datas
 const opening=document.querySelector('[data-opening]');
 if(opening){
   const cast=[
-    ['center','sig_pure_basic'],['gold','sig_golden_spin','steelball'],['vamp','sig_vampire','bat_open'],
-    ['ember','sig_brawler'],['light','prism']
+    ['rail','sig_rail',15],['prism','prism',19],
+    ['gold','sig_golden_spin',1,'steelball'],['vamp','sig_vampire',1,'bat_open'],
+    ['brawl','sig_brawler',15],['bolt','bolt',1]
   ];
-  opening.innerHTML=cast.map(([place,classId,part],i)=>{
-    const ball={classId,level:1,abilityRevision:ABILITY_REVISION};
-    const v=resolveBallVisual(ball),main=i<3;
+  // Transparent effects share the 96:70 arena coordinates. The two leading
+  // portraits meet at (480,364); no character art is baked into this layer.
+  const trails=`<svg viewBox="0 0 960 700" class="opening-fx" fill="none">
+    <path fill="#ffbd54" d="M40 534L438 392 74 489zM160 513L400 408 182 486zM106 372L312 384 84 399z"/>
+    <path fill="#40eaff" d="M944 180L536 334 884 192zM913 261L608 342 884 242zM770 132L599 264 744 134z"/>
+    <path stroke="#f7ffec" stroke-width="4" d="M73 449L307 396M100 561L330 461M730 258L880 201M820 317L928 292"/>
+    <g transform="translate(480 364) rotate(-17)">
+      <ellipse rx="78" ry="212" stroke="#bdfaff" stroke-width="7" opacity=".78"/>
+      <ellipse rx="95" ry="241" stroke="#cefbff" stroke-width="2" stroke-dasharray="128 36"/>
+    </g>
+  </svg>`;
+  const flash=`<svg class="opening-fx opening-contact" viewBox="0 0 960 700">
+    <g transform="translate(480 364) rotate(-15)">
+      <path fill="#ffbb32" d="M0 -213L18 -58 71 -106 33 -28 123 -23 44 2 76 61 22 35 6 201 -15 57 -65 116 -31 26 -112 17 -35 -8 -77 -66 -13 -40Z"/>
+      <path fill="white" d="M0 -184L10 -35 53 -79 21 -14 95 -20 24 3 59 47 14 22 5 170 -7 28 -49 87 -18 17 -98 14 -16 -4 -49 -42 -7 -20Z"/>
+      <path fill="#fff7b8" d="M-72 -107l-52 -87 36 32zM75 107l40 72 -37 -38zM-58 135l-22 56 3 -42zM73 -130l38 -61 -9 42z"/>
+    </g>
+  </svg>`;
+  opening.innerHTML=trails+cast.map(([place,classId,level,part],i)=>{
+    const ball={classId,level,abilityRevision:ABILITY_REVISION};
+    const v=resolveBallVisual(ball),main=i<2;
     const art=portraitUrl(ball,main);
     const image='<img data-ball-fallback="'+classId+'" data-ball-stage="'+v.stage+'" data-ball-kind="'+(main?'card':'icon')+
       '" alt="" decoding="async" '+(main?'loading="eager" fetchpriority="high"':'loading="lazy" fetchpriority="low"')+' src="'+htmlEsc(art)+'">';
     const prop=part?'<img class="opening-prop" alt="" decoding="async" fetchpriority="low" src="'+htmlEsc(v.parts[part])+'">':'';
     return '<div class="opening-ball opening-'+place+'" style="--accent:'+v.accent+'">'+
       '<span class="opening-body">'+image+'<b>'+htmlEsc(classes[classId].n[0])+'</b></span>'+prop+'</div>';
-  }).join('');
+  }).join('')+flash;
   for(const part of opening.querySelectorAll('.opening-prop'))part.addEventListener('error',()=>part.hidden=true,{once:true});
   const effects=()=>{const p=preferences();opening.classList.toggle('still',!!(p.low||p.reduced));};
   window.addEventListener('forge-settings',effects);effects();
