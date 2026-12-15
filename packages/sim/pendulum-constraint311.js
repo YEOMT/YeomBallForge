@@ -1,4 +1,4 @@
-// Position is an integral of one angular coordinate. The rope is never
+// During a swing, integrate one angular coordinate. The rope is never
 // entered in a damage map, a projectile list, or the body-pair broad phase.
 import {COMBAT} from '../content/classes.js';
 
@@ -27,7 +27,7 @@ function configure(c){
   const speed=-side*(75+20*Math.abs(Math.sin(b.heading)));
   const state=c.s.state.pendulum={L,ax,ay,theta,omega:speed/L,speed,
     hard,cap:Math.min(2.6,COMBAT.speedCap/L),direction:-side,arcUntil:-1,
-    restore:0,angularScale:1};
+    restore:0,angularScale:1,motion:'swing'};
   a.pendulum311=true;
   sync(b,state);
   b.px=b.x;b.py=b.y;
@@ -46,11 +46,72 @@ function project(b,p){
   }
 }
 
+// The magnitude is measured on the external velocity channel after mass,
+// resistance and control immunity. Ordinary elastic exchanges use vx/vy.
+const BREAK_SPEED=100, FREE_TICKS=30, MIN_CATCH=60;
+const MAX_REEL_SPEED=235, REEL_ACCEL=1440;
+
+function fly(p,tick){
+  p.motion='flight';
+  p.releasedAt=tick;
+  p.arcUntil=-1;
+}
+
+// Never let an old kick tail restart the flight clock. A new, paid blow
+// during recovery can interrupt the reel, just like a second throw.
+export function pendulumKick311(a,b,accepted){
+  const p=b.sig?.state.pendulum;
+  if(p&&accepted>=BREAK_SPEED&&p.motion!=='held')fly(p,a.tick);
+}
+
+function checkRelease(a,b,p){
+  // Include accumulated and scripted kicks only on a taut rope. During
+  // flight the decaying tail of the same hit must not reset releasedAt.
+  if(p.motion==='held'||(p.motion==='swing'&&Math.hypot(b.kx,b.ky)>=BREAK_SPEED))fly(p,a.tick);
+}
+
+function reel(a,b,p,slow){
+  const dx=b.x-p.ax,dy=b.y-p.ay,r=Math.hypot(dx,dy);
+  const angle=Math.atan2(dx,dy);
+  const vx=b.vx+b.kx,vy=b.vy+b.ky;
+  const tangent=Math.cos(angle)*vx-Math.sin(angle)*vy;
+  const radial=Math.sin(angle)*vx+Math.cos(angle)*vy;
+  const age=a.tick-p.releasedAt,dt=1/COMBAT.hz;
+  const step=REEL_ACCEL*dt*slow;
+  // Reattach only after the normal integrator actually reached the arc.
+  // An intervening pair separation, wall or hit can veto a catch.
+  if(age>=MIN_CATCH&&Math.abs(r-p.L)<1e-6&&Math.abs(angle)<p.hard&&
+      Math.abs(radial)<=step&&Math.abs(tangent)<=p.cap*p.L){
+    p.theta=angle;p.angularScale=slow;p.speed=tangent;
+    p.omega=capOmega(p,tangent/(p.L*Math.max(.01,slow)));
+    p.motion='swing';p.restore=1;
+    return true;
+  }
+  // Aim one tangential step ahead on the nearest legal arc. Limit the
+  // change in velocity as well as the requested speed. The ordinary mover
+  // still integrates position, kick decay, walls and swept contacts.
+  const edge=p.hard-.045;
+  const coast=clamp(tangent*.96,-148*slow,148*slow);
+  const theta=clamp(angle,-edge,edge);
+  const nearest=tip(p,theta),next=tip(p,clamp(theta+coast*dt/p.L,-edge,edge));
+  const x=nearest.x-b.x,y=nearest.y-b.y;
+  const approach=Math.hypot(x,y)<=.35?COMBAT.hz:10;
+  let ux=x*approach+(next.x-nearest.x)/dt,uy=y*approach+(next.y-nearest.y)/dt;
+  const limit=Math.min(1,MAX_REEL_SPEED*slow/Math.max(1,Math.hypot(ux,uy)));
+  ux*=limit;uy*=limit;
+  const f=Math.min(1,step/Math.max(1e-9,Math.hypot(ux-vx,uy-vy)));
+  b.vx+=(ux-vx)*f;b.vy+=(uy-vy)*f;
+  return false;
+}
+
 export function movePendulum311(a,b,slow=1){
   const c=b.sig.adapter,p=c.s.state.pendulum;
   const z=c.zone(),pick=c.p;
+  checkRelease(a,b,p);
+  if(p.motion==='flight'&&a.tick-p.releasedAt>FREE_TICKS)p.motion='return';
+  if(p.motion==='flight'||(p.motion==='return'&&!reel(a,b,p,slow)))return false;
   project(b,p);
-  // A portal, a grab or a force field can alter momentum but never move
+  // A portal or a force field can alter momentum but never move
   // the anchor. Start this sweep from the last point on the rope.
   sync(b,p);b.px=b.x;b.py=b.y;b.previousAngle=b.angle;
   const freq=1+(pick(3)==='a'?.03:0)+(pick(9)==='a'?.03:0)+(pick(15)==='a'?.04:0)
@@ -84,6 +145,7 @@ export function movePendulum311(a,b,slow=1){
   p.incoming=p.speed;
   b.angle=p.theta;
   sync(b,p);
+  return true;
 }
 
 // The generic solver separates bodies along the normal. Only a small
@@ -93,6 +155,14 @@ export function constrainPendulum311(a){
   for(const b of a.balls){
     const p=b.sig?.state.pendulum;
     if(!p)continue;
+    // The two-body grip owns both centres until release. The throw sets
+    // the velocity before the end-of-tick constraint runs.
+    if(a.sig.grip39?.owner===b.sig.enemy){
+      p.motion='held';p.arcUntil=-1;
+      continue;
+    }
+    checkRelease(a,b,p);
+    if(p.motion!=='swing')continue;
     project(b,p);
     const expected=tip(p,p.theta);
     const dx=b.x-expected.x,dy=b.y-expected.y;
@@ -168,7 +238,7 @@ function contact(c,e,p){
 export function pendulum311(c,phase,e){
   if(phase==='init')return configure(c);
   const p=c.s.state.pendulum;
-  if(phase==='contact')contact(c,e,p);
+  if(phase==='contact'&&p.motion==='swing')contact(c,e,p);
   if(phase==='before'&&p.echo&&p.echo.until<=c.tick)delete p.echo;
   if(phase==='step'&&p.arc&&p.arc.due<=c.tick){
     const {angle,amount,root}=p.arc,t=c.t;
@@ -185,6 +255,8 @@ export function pendulum311(c,phase,e){
 
 export function pendulumSnapshot(b){
   const p=b.sig.state.pendulum;
-  return {ax:p.ax,ay:p.ay,angle:p.theta,omega:p.omega*p.angularScale,length:p.L,
-    active:p.arcUntil>=b.sig.adapter.tick};
+  const swinging=p.motion==='swing';
+  const angle=swinging?p.theta:Math.atan2(b.x-p.ax,b.y-p.ay);
+  return {ax:p.ax,ay:p.ay,angle,omega:swinging?p.omega*p.angularScale:0,length:p.L,
+    motion:p.motion,active:swinging&&p.arcUntil>=b.sig.adapter.tick};
 }

@@ -5,6 +5,7 @@ import {crc32,inflateRawSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync,statSync} from 'node:fs';
 import {dirname,join,basename} from 'node:path';
+import {SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {PNG} from 'pngjs';
 
 const zip=process.argv[2],dest='public/assets/ball-v32',out='docs/evidence-v3.11.0/art';
@@ -112,7 +113,7 @@ const manifest=JSON.parse(files.get('manifest.json')),effects=JSON.parse(files.g
 assert.deepEqual(manifest.counts,{body:18,object:31,domain_symbol:14,aura:14,ultimate_overlay:14});
 const art=[],colors={bomb_reborn:'#ff783c',current:'#4aeaff',dice:'#dc9dff',mason:'#27ebdb',pendulum:'#adb0ff',sporearmor:'#adff50'};
 const roster=Object.entries(colors).map(([visualId,accent])=>({
-  classId:'sig_'+visualId,visualId,name:effects[visualId==='bomb_reborn'?'bomb':visualId].name,accent,
+  classId:'sig_'+visualId,visualId,name:SIGNATURE_CLASSES['sig_'+visualId].n[0],accent,
   images:{},parts:{},effects:{},anchors:{},pivots:{},diameters:{},suspension:{}
 }));
 const byId=new Map(roster.map(c=>[c.visualId,c]));

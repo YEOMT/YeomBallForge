@@ -10,7 +10,7 @@ const {SIGNATURE_RULESET,SIGNATURE_META:previous}=await load('signature-v3');
 const {signaturePreset}=await load('signature-build');
 const {forgeQuote}=await load('forge');
 assert.equal(previous.abilityRevision,15);
-assert.equal(SIGNATURE_META.abilityRevision,16);
+assert.equal(SIGNATURE_META.abilityRevision,17);
 for(const pick of 'abc'){
   const lesson=old.createPracticeLesson([['Test',['yes','no'],0]],'transfer',{rulesetId:SIGNATURE_RULESET,draw:()=>.2});
   const q=old.practiceQuestion(lesson,0);
@@ -25,7 +25,7 @@ for(const pick of 'abc'){
   assert.equal(inv.tickets,9);
   const copy=structuredClone(inv.slots[0]);
   tickPracticeLesson(lesson,800);
-  assert.equal(inv.slots[0].abilityRevision,16);
+  assert.equal(inv.slots[0].abilityRevision,17);
   assert.equal(inv.slots[0].lastForge.version,SIGNATURE_META.economyVersion);
   assert.equal(copy.abilityRevision,15);
   practiceForge(lesson,0,'chooseBulk',{pick},900);

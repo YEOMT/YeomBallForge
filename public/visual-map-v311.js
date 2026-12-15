@@ -151,7 +151,7 @@ export const six=[
   {
     "classId": "sig_dice",
     "visualId": "dice",
-    "name": "주사위볼",
+    "name": "주사볼",
     "accent": "#dc9dff",
     "images": {
       "card": "classes/dice/ball_dice_card.png",
@@ -449,7 +449,7 @@ export const six=[
   {
     "classId": "sig_sporearmor",
     "visualId": "sporearmor",
-    "name": "포자복",
+    "name": "포자볼",
     "accent": "#adff50",
     "images": {
       "card": "classes/sporearmor/ball_sporearmor_card.png",

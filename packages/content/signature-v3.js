@@ -3,9 +3,9 @@ import {expansionData} from './signature-expansion.js';
 import {roster392} from './signature-roster392.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.11.0';
+export const SIGNATURE_VERSION='3.11.1';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=16;
+export const ABILITY_REVISION=17;
 // The order defines the twelve equiprobable intervals for signature offers.
 // Legacy forge rooms still use the three classes from economy.js.
 export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire','sig_pendulum','sig_sporearmor']);
@@ -28,6 +28,7 @@ const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]
 export const SIGNATURE_CLASSES=freeze(Object.fromEntries(active.map(c=>[c.id,record(c)])));
 export function signatureName(classId,internalLevel){
   const cl=SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId];
+  if(cl?.fixedName&&internalLevel>0)return cl.n[0];
   return cl?.n&&internalLevel>0?cl.n[internalLevel>=19?4:internalLevel>=15?3:internalLevel>=9?2:internalLevel>=4?1:0]:'기본 공';
 }
 

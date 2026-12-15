@@ -35,24 +35,24 @@ sig_current,조류볼,15,augment,c,해류 보존,첫 자연 벽 반사에서 속
 sig_current,조류볼,18,augment,a,영역 밀물,영역 안 나가는 첫 적중 피해 +10%
 sig_current,조류볼,18,augment,b,영역 썰물,영역 안 귀환 적중 피해 +10%
 sig_current,조류볼,18,augment,c,영역 조석,영역 내 합법 파도 폭 +8%
-sig_dice,주사위볼,3,augment,a,안정된 리듬,1·2눈의 세 타격 길이 +5%
-sig_dice,주사위볼,3,augment,b,기초 반발,3·4눈 밀어내기 +0.04J
-sig_dice,주사위볼,3,augment,c,큰눈 집중,5·6눈 피해 +6%
-sig_dice,주사위볼,6,augment,a,재빠른 눈,1·2눈의 다음 주기 -7틱
-sig_dice,주사위볼,6,augment,b,벽의 주사위,3·4눈 실제 벽 후속 1회 상한 안에서 반발 +0.04J
-sig_dice,주사위볼,6,augment,c,빛나는 눈,"5·6눈 예고 -2틱, 최소 12틱"
-sig_dice,주사위볼,9,augment,a,쌍연타,1·2눈의 마지막 타 명중 반발 +0.04J
-sig_dice,주사위볼,9,augment,b,중력 방향,3·4눈 첫 밀어내기 각도 +5°
-sig_dice,주사위볼,9,augment,c,정면의 육면체,5·6눈 정면 피해 +7%
-sig_dice,주사위볼,12,augment,a,안정 루트,1·2눈 2타 이상 실적중 시 다음 기본쿨다운 -9틱
-sig_dice,주사위볼,12,augment,b,큰 충격,3·4눈 피해 +6%
-sig_dice,주사위볼,12,augment,c,한방 확률,5·6눈 피해 +8%
-sig_dice,주사위볼,15,augment,a,연타 완성,1·2눈 총예산 +8% (타수 불변)
-sig_dice,주사위볼,15,augment,b,벽 뒤집기,3·4눈 유효 충격 1회의 반발 +0.08J
-sig_dice,주사위볼,15,augment,c,최고의 눈,"5·6눈 명중 시 작은 추가 압력, 같은 루트 +6% 이내"
-sig_dice,주사위볼,18,augment,a,영역 리듬,영역 내 1·2눈 실제 적중 총예산 +10%
-sig_dice,주사위볼,18,augment,b,영역 충격,영역 내 3·4눈 밀어내기 +0.08J
-sig_dice,주사위볼,18,augment,c,영역 강운,영역 내 5·6눈 직접 피해 +10%
+sig_dice,주사볼,3,augment,a,안정된 리듬,1·2눈의 세 타격 길이 +5%
+sig_dice,주사볼,3,augment,b,기초 반발,3·4눈 밀어내기 +0.04J
+sig_dice,주사볼,3,augment,c,큰눈 집중,5·6눈 피해 +6%
+sig_dice,주사볼,6,augment,a,재빠른 눈,1·2눈의 다음 주기 -7틱
+sig_dice,주사볼,6,augment,b,벽의 주사위,3·4눈 실제 벽 후속 1회 상한 안에서 반발 +0.04J
+sig_dice,주사볼,6,augment,c,빛나는 눈,"5·6눈 예고 -2틱, 최소 12틱"
+sig_dice,주사볼,9,augment,a,쌍연타,1·2눈의 마지막 타 명중 반발 +0.04J
+sig_dice,주사볼,9,augment,b,중력 방향,3·4눈 첫 밀어내기 각도 +5°
+sig_dice,주사볼,9,augment,c,정면의 육면체,5·6눈 정면 피해 +7%
+sig_dice,주사볼,12,augment,a,안정 루트,1·2눈 2타 이상 실적중 시 다음 기본쿨다운 -9틱
+sig_dice,주사볼,12,augment,b,큰 충격,3·4눈 피해 +6%
+sig_dice,주사볼,12,augment,c,한방 확률,5·6눈 피해 +8%
+sig_dice,주사볼,15,augment,a,연타 완성,1·2눈 총예산 +8% (타수 불변)
+sig_dice,주사볼,15,augment,b,벽 뒤집기,3·4눈 유효 충격 1회의 반발 +0.08J
+sig_dice,주사볼,15,augment,c,최고의 눈,"5·6눈 명중 시 작은 추가 압력, 같은 루트 +6% 이내"
+sig_dice,주사볼,18,augment,a,영역 리듬,영역 내 1·2눈 실제 적중 총예산 +10%
+sig_dice,주사볼,18,augment,b,영역 충격,영역 내 3·4눈 밀어내기 +0.08J
+sig_dice,주사볼,18,augment,c,영역 강운,영역 내 5·6눈 직접 피해 +10%
 sig_mason,연성볼,3,augment,a,석벽 확장,길이 +5%(통로 상한)
 sig_mason,연성볼,3,augment,b,충격 반사,첫 실제 상대 벽충돌 예산 +5%
 sig_mason,연성볼,3,augment,c,빠른 연성,"설치 예고 -2틱, 최소 12틱"
@@ -89,24 +89,24 @@ sig_pendulum,진자볼,15,augment,c,금빛 추,정중앙 실제 충돌 예산 +7
 sig_pendulum,진자볼,18,augment,a,영역 속진,영역 안 각속도 효율 +5%
 sig_pendulum,진자볼,18,augment,b,영역 장진,영역 안 θ 진폭 +0.03rad
 sig_pendulum,진자볼,18,augment,c,영역 추격,영역 내 중앙 실제 적중 뒤 작은 반동 +0.08J
-sig_sporearmor,포자복,3,augment,a,독성 증폭,실적중 포자 DOT 총예산 +5%
-sig_sporearmor,포자복,3,augment,b,껍질 경화,방어 포자의 유효 첫 방어량 +5%
-sig_sporearmor,포자복,3,augment,c,흩날림,구름 수명 +8틱
-sig_sporearmor,포자복,6,augment,a,진한 포자,"독 유효시간 +8틱, 중첩 상한 불변"
-sig_sporearmor,포자복,6,augment,b,반응 갑주,기본 반격 포자 대기 -8틱
-sig_sporearmor,포자복,6,augment,c,넓은 갓,구름 반경 +5%
-sig_sporearmor,포자복,9,augment,a,균사독,포자 DOT 예산 +6%
-sig_sporearmor,포자복,9,augment,b,포자 복구,보호막 재충전 시간 -8틱
-sig_sporearmor,포자복,9,augment,c,오래 남는 향,구름 수명 +10틱
-sig_sporearmor,포자복,12,augment,a,독의 응축,각 루트의 마지막 유효 DOT +7%
-sig_sporearmor,포자복,12,augment,b,방패 겹,첫 유효 직접타 방어 +4%p (총 상한)
-sig_sporearmor,포자복,12,augment,c,균사 낙하,구름이 소멸할 때 피해 없는 잔상 분산(추가 생성 없음)
-sig_sporearmor,포자복,15,augment,a,심층 독성,DOT 예산 +8%
-sig_sporearmor,포자복,15,augment,b,철갑 균사,첫 적격 타격 방어 +5%
-sig_sporearmor,포자복,15,augment,c,균사 재생,유효 포자 발생 뒤 다음 재사용 -10틱
-sig_sporearmor,포자복,18,augment,a,영역 맹독,영역에서 생성한 포자 DOT +10%
-sig_sporearmor,포자복,18,augment,b,영역 갑주,영역 안 첫 유효 직접타 방어 +6%
-sig_sporearmor,포자복,18,augment,c,영역 군락,"영역 내 구름 범위 +7%, 동시수 2개 유지"
+sig_sporearmor,포자볼,3,augment,a,독성 증폭,실적중 포자 DOT 총예산 +5%
+sig_sporearmor,포자볼,3,augment,b,껍질 경화,방어 포자의 유효 첫 방어량 +5%
+sig_sporearmor,포자볼,3,augment,c,흩날림,구름 수명 +8틱
+sig_sporearmor,포자볼,6,augment,a,진한 포자,"독 유효시간 +8틱, 중첩 상한 불변"
+sig_sporearmor,포자볼,6,augment,b,반응 갑주,기본 반격 포자 대기 -8틱
+sig_sporearmor,포자볼,6,augment,c,넓은 갓,구름 반경 +5%
+sig_sporearmor,포자볼,9,augment,a,균사독,포자 DOT 예산 +6%
+sig_sporearmor,포자볼,9,augment,b,포자 복구,보호막 재충전 시간 -8틱
+sig_sporearmor,포자볼,9,augment,c,오래 남는 향,구름 수명 +10틱
+sig_sporearmor,포자볼,12,augment,a,독의 응축,각 루트의 마지막 유효 DOT +7%
+sig_sporearmor,포자볼,12,augment,b,방패 겹,첫 유효 직접타 방어 +4%p (총 상한)
+sig_sporearmor,포자볼,12,augment,c,균사 낙하,구름이 소멸할 때 피해 없는 잔상 분산(추가 생성 없음)
+sig_sporearmor,포자볼,15,augment,a,심층 독성,DOT 예산 +8%
+sig_sporearmor,포자볼,15,augment,b,철갑 균사,첫 적격 타격 방어 +5%
+sig_sporearmor,포자볼,15,augment,c,균사 재생,유효 포자 발생 뒤 다음 재사용 -10틱
+sig_sporearmor,포자볼,18,augment,a,영역 맹독,영역에서 생성한 포자 DOT +10%
+sig_sporearmor,포자볼,18,augment,b,영역 갑주,영역 안 첫 유효 직접타 방어 +6%
+sig_sporearmor,포자볼,18,augment,c,영역 군락,"영역 내 구름 범위 +7%, 동시수 2개 유지"
 sig_bomb_reborn,폭탄볼,16,domain,a,속성 도화선,"영역내 부착 도화 -12틱, 쿨다운 -15%, 피해 -10%"
 sig_bomb_reborn,폭탄볼,16,domain,b,압축 화약고,"도화 +8틱, 기폭예산 +20%"
 sig_bomb_reborn,폭탄볼,20,transcend,a,완전 기폭,다음 유효 부착 피해 +30%
@@ -117,11 +117,11 @@ sig_current,조류볼,16,domain,b,대썰물,"영역내 출발/귀환 피해 35/6
 sig_current,조류볼,20,transcend,a,급류관통,"빠르고 좁은 왕복, 총+18%"
 sig_current,조류볼,20,transcend,b,갈래해류,"물결 2분기, 총 1.2배 이내"
 sig_current,조류볼,20,transcend,c,대해일,"넓고 느린 단일 물결, 총+15%"
-sig_dice,주사위볼,16,domain,a,운명 고정,영역안 굴림 눈 다음 두 번 유지
-sig_dice,주사위볼,16,domain,b,쌍주사위,두 눈의 약화 효과를 하나의 원루트 피해 예산에서 조합
-sig_dice,주사위볼,20,transcend,a,연타의 운명,"1/2눈 계열 보장, 해당 1회 공격 예산+18%"
-sig_dice,주사위볼,20,transcend,b,충격의 운명,"3/4눈 계열 보장, 해당 1회 공격 예산+18%"
-sig_dice,주사위볼,20,transcend,c,강타의 운명,"5/6눈 계열 보장, 해당 1회 공격 예산+18%"
+sig_dice,주사볼,16,domain,a,운명 고정,영역안 굴림 눈 다음 두 번 유지
+sig_dice,주사볼,16,domain,b,쌍주사위,두 눈의 약화 효과를 하나의 원루트 피해 예산에서 조합
+sig_dice,주사볼,20,transcend,a,연타의 운명,"1/2눈 계열 보장, 해당 1회 공격 예산+18%"
+sig_dice,주사볼,20,transcend,b,충격의 운명,"3/4눈 계열 보장, 해당 1회 공격 예산+18%"
+sig_dice,주사볼,20,transcend,c,강타의 운명,"5/6눈 계열 보장, 해당 1회 공격 예산+18%"
 sig_mason,연성볼,16,domain,a,요새연성,영역내 긴 벽 한 개
 sig_mason,연성볼,16,domain,b,이중연성,"영역내 짧은 벽 2개, 합계 총예산 공유"
 sig_mason,연성볼,20,transcend,a,불멸석벽,다음 설치벽 내구/수명·첫 충격 강화
@@ -132,8 +132,8 @@ sig_pendulum,진자볼,16,domain,b,장진 진자,"진폭 확대, 왕복 느림, 
 sig_pendulum,진자볼,20,transcend,a,절정의 추,다음 중앙 실제 몸통충돌 강화
 sig_pendulum,진자볼,20,transcend,b,쌍진 반향,다음 역방향 실제 재충돌에만 후속
 sig_pendulum,진자볼,20,transcend,c,공명 충격,실제 중앙 충돌 후 작은 원호 충격파 한 번
-sig_sporearmor,포자복,16,domain,a,맹독 군락,"영역내 독+15%, 좁은 반경증가"
-sig_sporearmor,포자복,16,domain,b,균사 갑주,"영역내 첫 방어 상승, 독예산 일부 감소"
-sig_sporearmor,포자복,20,transcend,a,대포자 개화,다음 유효 포자 강화/잔여예산 소멸폭산
-sig_sporearmor,포자복,20,transcend,b,불멸의 균갑,유한 보호와 포자 반격
-sig_sporearmor,포자복,20,transcend,c,군체 확산,"두 구름으로 분산, 합계 DOT 예산 1.15배 이내"
+sig_sporearmor,포자볼,16,domain,a,맹독 군락,"영역내 독+15%, 좁은 반경증가"
+sig_sporearmor,포자볼,16,domain,b,균사 갑주,"영역내 첫 방어 상승, 독예산 일부 감소"
+sig_sporearmor,포자볼,20,transcend,a,대포자 개화,다음 유효 포자 강화/잔여예산 소멸폭산
+sig_sporearmor,포자볼,20,transcend,b,불멸의 균갑,유한 보호와 포자 반격
+sig_sporearmor,포자볼,20,transcend,c,군체 확산,"두 구름으로 분산, 합계 DOT 예산 1.15배 이내"

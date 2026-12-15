@@ -1,0 +1,26 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "read": {
+    "count": 52,
+    "cached": 2,
+    "events": 14
+  },
+  "states": [
+    "held",
+    "flight",
+    "return",
+    "swing"
+  ],
+  "parts": [
+    "pendulum_chain.png",
+    "pendulum_anchor.png",
+    "ball_pendulum_aura.png",
+    "ball_pendulum_transcend_core.png",
+    "ball_warlord_aura.png",
+    "ball_warlord_transcend_core.png",
+    "ball_warlord_part_grip_open.png",
+    "ball_warlord_part_grip_closed.png"
+  ]
+}

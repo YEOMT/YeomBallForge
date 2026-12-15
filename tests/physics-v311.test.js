@@ -211,7 +211,7 @@ test('pendulum · three charged attacks require real contact and keep their root
   }
 });
 
-test('pendulum · no snap after forced movement, zero speed restart and bounded 40-second oscillation',()=>{
+test('pendulum · weak kicks, portal correction, zero speed restart and bounded 40-second oscillation',()=>{
   const {a,b,v}=swing('','',0,0);
   const anchor=[v.ax,v.ay,v.L];
   let swings=0,last=0,peak=0;
@@ -219,10 +219,10 @@ test('pendulum · no snap after forced movement, zero speed restart and bounded 
     const x=b.x,y=b.y;
     a.tick++;movePendulum311(a,b,i>500&&i<580?.52:1);
     if(i===400){b.x=15;b.y=13;b.teleportedAt=a.tick;}
-    if(i===840){b.kx=999;b.ky=-999;}
+    if(i===840){b.kx=35;b.ky=-24;}
     constrainPendulum311(a);
     const d=Math.hypot(b.x-v.ax,b.y-v.ay);
-    near(d,v.L);
+    assert.equal(v.motion,'swing');near(d,v.L);
     assert.ok(Math.abs(v.theta)<=.68&&Math.hypot(b.x-x,b.y-y)<=425/60+.001);
     if(Math.abs(v.theta)>.20&&Math.sign(v.theta)!==last){swings++;last=Math.sign(v.theta);}
     peak=Math.max(peak,Math.abs(v.theta));
@@ -239,6 +239,17 @@ function shield(pick='',zone='',ultimate='',offset=0){
   c.run(c,'hurt',{h,amount:12-blocked});c.run(c,'step');
   return {a,b,c,state,h,blocked,cloud:state.clouds[0],mark:state.marks[0]};
 }
+
+test('sporearmor · defensive cloud reopens at tick 151, not tick 150',()=>{
+  const {a,c,h,state}=shield();
+  assert.equal(state.ready-a.tick,151);
+  a.tick+=150;c.run(c,'step');
+  c.run(c,'hurt',{h,amount:9});
+  assert.equal(state.clouds.length,0);
+  a.tick++;c.run(c,'hurt',{h,amount:9});
+  assert.equal(state.clouds.length,1);
+  assert.equal(state.ready-a.tick,151);
+});
 
 test('sporearmor · finite direct defense, 18 augments, both domains and no recursive triggers',()=>{
   const base=shield();
@@ -306,7 +317,8 @@ test('six · real mirrors, capsules against rope, portals, steel, grabs, no ille
         for(const b of a.balls){
           assert.ok(b.x>=b.r-.001&&b.y>=b.r-.001&&b.x<=a.width-b.r+.001&&b.y<=a.height-b.r+.001);
           const p=b.sig.state.pendulum;
-          if(p)near(Math.hypot(b.x-p.ax,b.y-p.ay),p.L);
+          if(p?.motion==='swing')near(Math.hypot(b.x-p.ax,b.y-p.ay),p.L);
+          else if(p)assert.ok(['held','flight','return'].includes(p.motion)&&Number.isFinite(b.x+b.y+b.vx+b.vy));
           for(const w of a.mason311??[])if(w.active){
             const dx=b.x-w.x,dy=b.y-w.y;
             const d=Math.max(-w.length/2,Math.min(w.length/2,dx*w.tx+dy*w.ty));

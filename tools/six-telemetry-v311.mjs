@@ -62,16 +62,18 @@ function walls(a,b,stuck){
 }
 function arc(a,b,prev){
   const p=b.sig.state.pendulum,v=Math.abs(p.speed);
-  ceilUpdate(pendulum,'lengthErrorMax',Math.abs(Math.hypot(b.x-p.ax,b.y-p.ay)-p.L));
-  pendulum.thetaBounds[0]=Math.min(pendulum.thetaBounds[0],p.theta);
-  pendulum.thetaBounds[1]=Math.max(pendulum.thetaBounds[1],p.theta);
-  ceilUpdate(pendulum,'peakTangentialSpeed',v);
+  if(p.motion==='swing'){
+    ceilUpdate(pendulum,'lengthErrorMax',Math.abs(Math.hypot(b.x-p.ax,b.y-p.ay)-p.L));
+    pendulum.thetaBounds[0]=Math.min(pendulum.thetaBounds[0],p.theta);
+    pendulum.thetaBounds[1]=Math.max(pendulum.thetaBounds[1],p.theta);
+    ceilUpdate(pendulum,'peakTangentialSpeed',v);
+    if(prev.speed*p.speed<0)pendulum.reverse++;
+  }
   if(prev.ax!==p.ax||prev.ay!==p.ay)pendulum.anchorChanges++;
-  if(prev.speed*p.speed<0)pendulum.reverse++;
   const step=Math.hypot(b.x-prev.x,b.y-prev.y);
   ceilUpdate(pendulum,'maxStep',step);
   if(step>p.L*(p.cap/60+.018)+1e-6)pendulum.teleportLikeCorrection++;
-  prev.x=b.x;prev.y=b.y;prev.speed=p.speed;
+  prev.x=b.x;prev.y=b.y;prev.speed=p.motion==='swing'?p.speed:0;
   if(a.tick%6===0||a.done)hash.update(JSON.stringify(arenaSnapshot(a,{sinceTick:a.tick-6})));
 }
 function trackEvent(a,b,e,k,st,meta){
