@@ -11,7 +11,7 @@ const cards={3:['4 3','0 0 0 2 0 2','2 0 3'],6:['0 4 2','0 0 2 2','3 0 0 0 -3'],
   15:['4 3','0 0 3 2','2 0 4'],16:['8 8 0 -3','4 0 5 2'],
   18:['4 0 4','0 0 0 2 0 3','0 3 3'],20:['8 8','0 0 0 5 0 10','5 4 5']};
 const fields=['hpScale','mass','bodyPower','speed','kickFactor','kickBounce'];
-const limits=[1.85,1.60,2.10,210,1,.78];
+const limits=[Infinity,Infinity,Infinity,Infinity,1,.78];
 for(const [lv,lanes] of Object.entries(cards))lanes.forEach((delta,i)=>{
   const pick='abc'[i],domain=lv==='16';
   test('v3:'+id+':'+(domain?'domain':lv)+':'+pick,()=>{

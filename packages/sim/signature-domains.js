@@ -371,13 +371,13 @@ export function runDomain(ctx,pick,s,events){
       }
       break;
     case 'prism': {
-      const period=b.level<19?80:69;
+      const period=b.level<19?88:69;
       if(A&&elapsed(period)){
         const i=Math.floor((age-12)/period)%4;
         const p=i<2?{x:i?right:left,y:z.y}:{x:z.x,y:i===2?8:z.bottom-8};
         for(let j=-1;j<=1;j++)shot('rainbow',p,{x:target.x+(i<2?0:j*42),y:target.y+(i<2?j*42:0)},6,'shard',{bounces:1,wave:i});
       }
-      if(!A&&elapsed(b.level<19?120:105)){
+      if(!A&&elapsed(b.level<19?132:105)){
         for(let i=0;i<3;i++){
           const p=edge(i);
           shot('bleach',p,z,4,'shard',{life:30,delay:6,vx:(z.x-p.x)*2,vy:(z.y-p.y)*2,pierce:true});

@@ -1,0 +1,24 @@
+{
+  "versions": [
+    "F7",
+    "F9",
+    "G8",
+    "G14"
+  ],
+  "jobs": {
+    "sig_taichi": [
+      20,
+      22
+    ],
+    "sig_rail": [
+      20,
+      22
+    ],
+    "sig_one_punch": [
+      20,
+      22
+    ]
+  },
+  "seeds": 4,
+  "start": 390001
+}

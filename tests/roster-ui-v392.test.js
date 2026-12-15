@@ -83,9 +83,15 @@ test('G2 · passive selections appear in stats without a zone, skill, cooldown o
   for(const pick of [...SIGNATURE_DOMAINS,...SIGNATURE_AUGMENTS].filter(c=>c.classId===id)){
     const info=choiceInfo(job,pick.level,pick.direction);
     assert.match(info.trigger,/상시/);
+    if(pick.level===20){
+      assert.match(info.description,/초월 시전 없음/);
+      assert.ok(info.description.includes('상시 저지불가: 피해는 받지만 상대 공격에 밀리거나 경직되지 않음.'));
+      assert.ok(panel.includes(info.description));
+    }else assert.doesNotMatch(info.description,/저지불가/);
     assert.equal(signatureSignal({type:'signature-warning',abilityId:pick.id}),undefined);
     const me={...signaturePreset(id,pick.level-1),pendingChoice:pick.level===16?'awakening':'augment'};
     assert.ok(signatureForge({me,room}).includes(info.trigger));
+    assert.ok(signatureForge({me,room}).includes(info.description));
   }
   for(const lane of ['a','b','c','bac'])for(const awakening of ['a','b'])for(const prestige of [0,1,2]){
     const me=signaturePreset(id,19,lane,awakening,prestige);

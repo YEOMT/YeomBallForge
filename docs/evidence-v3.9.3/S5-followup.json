@@ -1,0 +1,25 @@
+{
+  "versions": [
+    "U2",
+    "P1"
+  ],
+  "jobs": {
+    "muhahan": [
+      16
+    ],
+    "scrap_mech": [
+      16
+    ],
+    "gravity": [
+      9
+    ],
+    "sig_taichi": [
+      20,
+      22
+    ]
+  },
+  "seeds": 4,
+  "start": 885110,
+  "matrixOrder": true,
+  "workers": 3
+}

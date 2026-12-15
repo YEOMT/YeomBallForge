@@ -1,3 +1,4 @@
+import {drawSuperArmor} from './super-armor.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
 import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
@@ -274,6 +275,13 @@ export class ArenaView{
     let strongest=null,personalImpact=null;
     const sounds=[];
     for(const e of events){
+      if(e.type==='armor'){
+        // Guard is a state cue. It must not queue a hit reaction or pause the camera.
+        if(this.options.sound&&next.abilityRevision>=12&&e.kind==='armor-start'&&tick<e.untilTick&&
+          !events.some(x=>x.kind==='armor-end'&&x.sourceId===e.sourceId&&x.rootAttackId===e.rootAttackId))
+          sounds.push({...e,abilityRevision:next.abilityRevision});
+        continue;
+      }
       const signal=next.abilityRevision>=2&&e.abilityId?signatureSignal(e,next.abilityRevision):null;
       if(e.type==='signature-spawn'||(e.type==='signature'&&e.kind==='augment'&&(!signal||signal.phase==='setup')))continue;
       const fx={...e,abilityRevision:next.abilityRevision,at:displayTime,sourceClassId:next.balls.find(b=>b.id===e.sourceId)?.classId,presentationTier:eventEffectTier(e,levels)};
@@ -508,6 +516,7 @@ export class ArenaView{
       if(spin)c.rotate(spin);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       if(spin)c.rotate(-spin);
+      if(f.abilityRevision>=12)drawSuperArmor(c,b,sample.tick,f.tick,sample.next.events);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
         const rim=b.classId==='gravity'?'#FFCD74':b.classId==='muhahan'?'#76D8FF':'#C9E5FF';
         circle(c,0,0,b.r+.4,null,rim+'CE',.72);

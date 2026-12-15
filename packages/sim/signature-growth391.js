@@ -3,11 +3,11 @@
 // modifies the active domain only. Prestige retains the Lv.20 coefficient.
 const growth={
   sig_brawler:[3.8,5.15,6.7,7.8,8.6,9.25,10.85],
-  sig_taichi:[5.9,7.5,9.1,9.6,10.3,10.85,11.4],
-  sig_rail:[4.5,5.12,6.3,7.2,8.15,8.9,9.85],
+  sig_taichi:[5.9,7.5,9.1,9.6,10.3,10.85,12.996],
+  sig_rail:[4.5,5.12,6.93,7.92,8.965,9.79,11.23],
   sig_bomb:[6.3,7.2,8.3,8.7,9.25,9.8,10.45],
-  sig_one_punch:[2.6,3.45,4.35,4.65,4.95,5.35,5.65],
-  sig_balloon:[3.4,4.5,6,7.4,8.35,8.95,10.45],
+  sig_one_punch:[2.6,3.45,4.35,4.65,4.95,5.35,6.44],
+  sig_balloon:[3.57,4.5,6,7.4,8.35,8.95,10.45],
   sig_warlord:[2.65,3.5,4.35,4.9,5.45,5.95,6.85],
 };
 export function contactGain(id,internalLevel){

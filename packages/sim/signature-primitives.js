@@ -1,3 +1,5 @@
+import {applyDomainAwareSlow} from './domain-control.js';
+import {deniesMotion} from './unstoppable-v393.js';
 import {COMBAT as rules} from '../content/classes.js';
 
 // V3 objects are resolved separately so a legacy projectile cannot be
@@ -122,24 +124,27 @@ export function makeContext(a,self,enemy,m){
     },
     impulse(b,vx,vy){
       if(![vx,vy].every(Number.isFinite))throw Error('invalid impulse');
+      if(deniesMotion(a,b,self,'impulse'))return;
       const oldX=b.kx,oldY=b.ky;
       b.kx=clamp(b.kx+vx,-320,320);b.ky=clamp(b.ky+vy,-320,320);ctx.effects++;
       if(a.sig.monitor)ctx.audit(b===self?'velocityChange':'knockback',dist(b.kx-oldX,b.ky-oldY));
     },
     launch(b,x,y,speed){
+      if(deniesMotion(a,b,self,'launch'))return;
       const angle=Math.atan2(y-b.y,x-b.x),v=clamp(speed,30,rules.speedCap);
       if(a.sig.monitor)ctx.audit('velocityChange',dist(Math.cos(angle)*v-b.vx,Math.sin(angle)*v-b.vy));
       b.vx=Math.cos(angle)*v;b.vy=Math.sin(angle)*v;b.heading=angle;ctx.effects++;
     },
     teleport(b,x,y){
+      if(deniesMotion(a,b,self,'teleport'))return;
       if(a.sig.monitor)ctx.audit('effectiveDistance',dist(clamp(x,b.r,a.width-b.r)-b.x,clamp(y,b.r,a.height-b.r)-b.y));
       b.x=b.px=clamp(x,b.r,a.width-b.r);b.y=b.py=clamp(y,b.r,a.height-b.r);b.teleportedAt=a.tick;ctx.effects++;
     },
     slow(b,duration,factor=.65){
       const previous=Math.max(a.tick,b.slowUntil||0);
-      b.slowUntil=Math.max(b.slowUntil,a.tick+clamp(duration,1,80));
+      if(applyDomainAwareSlow(a,b,{ticks:clamp(duration,1,80),factor:clamp(factor,.4,1),source:self})===false)return;
       ctx.audit('slowTicks',Math.max(0,b.slowUntil-previous));
-      b.slowFactor=Math.min(b.slowFactor,clamp(factor,.4,1));ctx.effects++;
+      ctx.effects++;
     },
     shield(amount,duration=70){
       const gain=clamp(amount,0,Math.min(27-sig.guard,LIMITS.maxShielded-sig.absorbed-sig.guard));
@@ -277,10 +282,12 @@ export function advanceSignatures(a,m){
       const motor=Math.max(0,-nx*t.vx-ny*t.vy),kick=Math.max(0,-nx*t.kx-ny*t.ky);
       // Partial restitution keeps the motor nonzero on head-on contact.
       const factor=1.12*closing/(motor+kick);
-      t.vx+=nx*factor*motor;t.vy+=ny*factor*motor;
-      t.kx+=nx*factor*kick;t.ky+=ny*factor*kick;
+      if(!deniesMotion(a,t,b,'barrier')){
+        t.vx+=nx*factor*motor;t.vy+=ny*factor*motor;
+        t.kx+=nx*factor*kick;t.ky+=ny*factor*kick;
+        a.sig.monitor?.(b.id,o.abilityId,'control',closing,a.tick);
+      }
       crack(a,m,o,t,nx,ny);
-      a.sig.monitor?.(b.id,o.abilityId,'control',closing,a.tick);
     }
     let radial=Math.atan2(t.y-o.y,t.x-o.x);
     if(o.kind==='blue-fold'){
@@ -289,8 +296,10 @@ export function advanceSignatures(a,m){
       const rx=t.x-o.x-u*dx,ry=t.y-o.y-u*dy;
       radial=Math.atan2(ry,rx);
       const force=Math.min(o.pull,dist(rx,ry)*2);
-      t.kx-=Math.cos(radial)*force;t.ky-=Math.sin(radial)*force;
-    }else if(o.pull){
+      if(!deniesMotion(a,t,b,'blue-fold')){
+        t.kx-=Math.cos(radial)*force;t.ky-=Math.sin(radial)*force;
+      }
+    }else if(o.pull&&!deniesMotion(a,t,b,'gravity')){
       const angle=Math.atan2(o.y-t.y,o.x-t.x);
       t.kx+=Math.cos(angle)*o.pull;t.ky+=Math.sin(angle)*o.pull;
     }

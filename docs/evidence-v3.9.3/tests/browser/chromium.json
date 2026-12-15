@@ -1,0 +1,301 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "layouts": [
+    {
+      "width": 360,
+      "height": 800,
+      "boxes": [
+        {
+          "w": 314,
+          "h": 127,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 314,
+          "h": 147,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 314,
+          "h": 147,
+          "overflow": 0,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "boxes": [
+        {
+          "w": 344,
+          "h": 127,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 344,
+          "h": 127,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 344,
+          "h": 127,
+          "overflow": 0,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "boxes": [
+        {
+          "w": 259,
+          "h": 141,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 259,
+          "h": 141,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 259,
+          "h": 141,
+          "overflow": 0,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "boxes": [
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "boxes": [
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "boxes": [
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        },
+        {
+          "w": 265,
+          "h": 212,
+          "overflow": 0,
+          "reachable": true
+        }
+      ]
+    }
+  ],
+  "duels": [
+    {
+      "width": 360,
+      "id": "sig_brawler",
+      "drawn": 31,
+      "shown": 5,
+      "paid": 7,
+      "cues": 1,
+      "reduced": true,
+      "from": 55,
+      "to": 60,
+      "end": 72,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 360,
+      "id": "sig_taichi",
+      "drawn": 37,
+      "shown": 8,
+      "paid": 1,
+      "cues": 1,
+      "reduced": true,
+      "from": 76,
+      "to": 84,
+      "end": 96,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 360,
+      "id": "sig_rail",
+      "drawn": 60,
+      "shown": 34,
+      "paid": 2,
+      "cues": 1,
+      "reduced": true,
+      "from": 22,
+      "to": 57,
+      "end": 66,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 360,
+      "id": "sig_one_punch",
+      "drawn": 37,
+      "shown": 8,
+      "paid": 1,
+      "cues": 1,
+      "reduced": true,
+      "from": 580,
+      "to": 588,
+      "end": 600,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 1366,
+      "id": "sig_brawler",
+      "drawn": 32,
+      "shown": 6,
+      "paid": 7,
+      "cues": 1,
+      "reduced": false,
+      "from": 55,
+      "to": 60,
+      "end": 72,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 1366,
+      "id": "sig_taichi",
+      "drawn": 37,
+      "shown": 8,
+      "paid": 1,
+      "cues": 1,
+      "reduced": false,
+      "from": 76,
+      "to": 84,
+      "end": 96,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 1366,
+      "id": "sig_rail",
+      "drawn": 61,
+      "shown": 34,
+      "paid": 2,
+      "cues": 1,
+      "reduced": false,
+      "from": 22,
+      "to": 57,
+      "end": 66,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    },
+    {
+      "width": 1366,
+      "id": "sig_one_punch",
+      "drawn": 39,
+      "shown": 11,
+      "paid": 1,
+      "cues": 1,
+      "reduced": false,
+      "from": 580,
+      "to": 588,
+      "end": 600,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": []
+    }
+  ],
+  "errors": [],
+  "student": {
+    "transport": "loopback WS",
+    "presetLevel": 19,
+    "fixedDraws": 2,
+    "protectedCost": 8,
+    "selected": "c",
+    "consent": true,
+    "classId": "sig_pure_basic",
+    "maxHp": 916.8560100000001,
+    "armor": "pure-lv20"
+  },
+  "audio": [
+    {
+      "width": 360,
+      "voicesStarted": 1,
+      "liveNodes": 2,
+      "afterMute": 1,
+      "afterRelease": 0
+    },
+    {
+      "width": 1366,
+      "voicesStarted": 1,
+      "liveNodes": 2,
+      "afterMute": 1,
+      "afterRelease": 0
+    }
+  ],
+  "passed": true
+}

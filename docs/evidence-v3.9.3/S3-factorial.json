@@ -1,0 +1,47 @@
+{
+  "versions": [
+    "S2",
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+  ],
+  "jobs": {
+    "sig_brawler": [
+      19,
+      20
+    ],
+    "sig_taichi": [
+      19,
+      20
+    ],
+    "sig_rail": [
+      19,
+      20
+    ],
+    "sig_one_punch": [
+      19,
+      20
+    ]
+  },
+  "seeds": 3,
+  "start": 390002,
+  "opponents": [
+    "mace",
+    "sig_brawler",
+    "beam",
+    "prism",
+    "scrap_mech",
+    "muhahan",
+    "crimson",
+    "crystal",
+    "gravity",
+    "sig_pure_basic"
+  ]
+}

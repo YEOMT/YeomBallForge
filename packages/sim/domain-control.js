@@ -1,3 +1,4 @@
+import {deniesMotion} from './unstoppable-v393.js';
 import {domainContains} from '../content/domain-geometry.js';
 
 const permitted=(a,e,target)=>{const owner=a.index.get(e.ownerId);return !a.done&&owner?.alive&&owner.hp>0&&owner.domainState?.status==='active'&&a.tick<owner.domainState.endsAt&&domainContains(a.domain,owner,target)&&domainContains(a.domain,owner,e.point);};
@@ -7,11 +8,33 @@ function applyLayers(a,target,state){
   target.slowFactor=ordinary?state.baseFactor:1;
   for(const e of state.effects){target.slowUntil=Math.max(target.slowUntil,e.until);target.slowFactor=Math.min(target.slowFactor,e.factor);}
 }
+// Slow timers stay on the simulation clock when armor starts mid-effect.
+// Cache the non-hostile component separately so a self-slow is never erased.
+export function movementSlow(a,target){
+  if(target.slowUntil<a.tick)return 1;
+  if(target.hostileSlow!=null&&deniesMotion(a,target,target.hostileSlow,'active-slow')){
+    const own=target.personalSlow;
+    return own?.until>=a.tick?own.factor:1;
+  }
+  return target.slowFactor;
+}
 // Preserve the ordinary slow as a separate layer. Ending an area must never
 // remove an earlier (or later) ordinary slow, or retain the area's extra one.
 export function applyDomainAwareSlow(a,target,{ticks,factor=.62,domainId,source,point=source,replaceFactor=false,ordinary}){
   if(!(ticks>0))return;
-  if(domainId&&ordinary?.ticks>0)applyDomainAwareSlow(a,target,ordinary);
+  if(deniesMotion(a,target,source,'slow'))return false;
+  if(domainId&&ordinary?.ticks>0)applyDomainAwareSlow(a,target,{...ordinary,source});
+  if(target.sig){
+    if(source&&source!==target&&source.id!==target.id){
+      if(target.hostileSlow==null&&target.slowUntil>=a.tick)
+        target.personalSlow={until:target.slowUntil,factor:target.slowFactor};
+      target.hostileSlow=source.id;
+    }else{
+      const prev=target.personalSlow;
+      target.personalSlow={until:Math.max(prev?.until??-1,a.tick+ticks),
+        factor:replaceFactor||!(prev?.until>=a.tick)?factor:Math.min(factor,prev.factor)};
+    }
+  }
   let state=target.domainSlows;
   if(domainId){
     if(!source?.domainState||!point)return;

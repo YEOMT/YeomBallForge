@@ -1,0 +1,53 @@
+✔ A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies, retry and read-only recovery (1315.7695ms)
+ℹ {"invites":15,"fullStates":53,"decodedBytes":1143764,"meanBytesPerPair":76251,"peakStateBytes":28564}
+✔ C22 · dropped cup frames never suppress authoritative state or a changed round (2.4977ms)
+✔ live client crosses forge cutoff with one protected receipt at four interruption points (7262.2036ms)
+✔ health and WSS probe expose only public version fields, no room allocation, QR round trips a zero-prefixed code (3502.8319ms)
+✔ start requires an eligible connection, roster removal and stale teacher confirmation cannot cross revisions (267.36ms)
+✔ journal is scoped to one player, epoch and run, even after a phase change and lost answer ACK (461.4945ms)
+✔ closing a queued socket releases it, replacing a paired socket restores exactly one existing match (410.383ms)
+✔ two independent classes with identical names retain private banks, offers, answers, tokens and match history (2207.3023ms)
+✔ probe sends no personal fields, accepts only a compatible ACK, cleans up on timeout or abort (27.5879ms)
+✔ initial ACK then interruption resumes the reserved seat; a battle or foreign snapshot cannot unlock it (7.2715ms)
+✔ timeout keeps a paid action pending, one read-only lookup follows the entire state and precedes unlock (5.4165ms)
+✔ a fresh page looks up only saved command IDs and rejects unprocessed commands without reapplying (3.347ms)
+✔ v3.8 · lost consent is queried once, old ACKs, old challenges and stale bracket frames cannot rewind a seat (17.5881ms)
+✔ new run invalidates old operations; ordinary ACK alone cannot release an action (3.4445ms)
+✔ replay restarts from chunk zero, stale chunks are ignored and cancellation prevents restart (4.1777ms)
+✔ terminal 4001 stops retries (1.288ms)
+✔ terminal 4002 stops retries (1.0238ms)
+✔ terminal 4003 stops retries (1.2543ms)
+✔ terminal VERSION_MISMATCH stops retries (1.383ms)
+✔ original 3.7.0 remains readable without resimulation (308.0309ms)
+✔ original 3.8.0 remains readable without resimulation (108.3788ms)
+✔ v3.9.2 original sig_pure_basic replays revision 11 without new movement state (245.194ms)
+✔ v3.9.2 original sig_golden_spin replays revision 11 without new movement state (61.2956ms)
+✔ v3.9.2 original sig_vampire replays revision 11 without new movement state (247.0376ms)
+✔ preserved 3.9.0 sig_brawler frames, events and retired bomb identity (333.0111ms)
+✔ preserved 3.9.0 sig_taichi frames, events and retired bomb identity (267.8352ms)
+✔ preserved 3.9.0 sig_rail frames, events and retired bomb identity (191.7904ms)
+✔ preserved 3.9.0 sig_bomb frames, events and retired bomb identity (241.8251ms)
+✔ preserved 3.9.0 sig_one_punch frames, events and retired bomb identity (293.7038ms)
+✔ preserved 3.9.0 sig_balloon frames, events and retired bomb identity (311.8771ms)
+✔ preserved 3.9.0 sig_warlord frames, events and retired bomb identity (202.9361ms)
+✔ preserved 3.9.1 sig_brawler frames, events and retired bomb identity (76.9666ms)
+✔ preserved 3.9.1 sig_taichi frames, events and retired bomb identity (73.7347ms)
+✔ preserved 3.9.1 sig_rail frames, events and retired bomb identity (100.2607ms)
+✔ preserved 3.9.1 sig_bomb frames, events and retired bomb identity (50.6543ms)
+✔ preserved 3.9.1 sig_one_punch frames, events and retired bomb identity (37.5945ms)
+✔ preserved 3.9.1 sig_balloon frames, events and retired bomb identity (57.8328ms)
+✔ preserved 3.9.1 sig_warlord frames, events and retired bomb identity (65.7812ms)
+✔ 3.9.2 online packets and mutable loadouts cannot opt into a new server by sending old metadata (27.5913ms)
+✔ v3.9.2 practice updates only metadata once and defers locked, stored and foreign slots (5.8497ms)
+✔ v3.9.2 practice keeps outstanding receipt and hidden offer until accept (3.4915ms)
+✔ v3.9.2 practice keeps outstanding receipt and hidden offer until decline (1.0054ms)
+✔ v3.9.2 practice keeps outstanding receipt and hidden offer until expire (0.9619ms)
+✔ v3.9.2 handshake cannot enter a v3.9.3 room or replace a live session (259.6819ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28531.0258

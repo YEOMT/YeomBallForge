@@ -1,0 +1,108 @@
+{
+  "workers": 4,
+  "ticks": 366613,
+  "maxEvents": 14,
+  "meanTickUs": 21.9249,
+  "p95TickUsUpper": 49,
+  "peakRssMiB": 885.3789,
+  "maxWorkerHeapMiB": 115.0332,
+  "cpuUs": {
+    "user": 14782000,
+    "system": 1063000
+  },
+  "elapsedSeconds": 2.4506,
+  "version": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.3",
+    "contentVersion": "3.9.3",
+    "combatVersion": "3.9.3",
+    "economyVersion": "signature-economy-v3.9.2",
+    "abilityRevision": 12
+  },
+  "node": "v24.24.0",
+  "fresh": false,
+  "balanced": false,
+  "levels": [
+    3,
+    9,
+    16,
+    20,
+    22
+  ],
+  "seeds": [
+    390001
+  ],
+  "roster": [
+    "crimson",
+    "frost",
+    "bolt",
+    "mace",
+    "seed",
+    "blade",
+    "portal",
+    "summoner",
+    "crystal",
+    "beam",
+    "cue_master",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_rail",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord",
+    "sig_pure_basic",
+    "sig_golden_spin",
+    "sig_vampire"
+  ],
+  "hidden": [
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord",
+    "sig_golden_spin",
+    "sig_vampire"
+  ],
+  "patterns": [
+    "a",
+    "b",
+    "c",
+    "abc",
+    "bca",
+    "cab",
+    "acb",
+    "bac"
+  ],
+  "only": [
+    "sig_pure_basic",
+    "sig_brawler",
+    "sig_one_punch",
+    "sig_taichi",
+    "sig_rail"
+  ],
+  "against": [
+    "crimson",
+    "sig_vampire",
+    "sig_rail",
+    "sig_taichi",
+    "sig_warlord"
+  ],
+  "audit": true,
+  "games": 240,
+  "ko": 190,
+  "earlyKO": 0,
+  "preContactKO": 0,
+  "koPct": 79.1667,
+  "meanSec": 25.4592,
+  "medianSec": 26.2,
+  "matrixSHA256": "c5b8b0f135adc2e71eeb2a56fb0aa86501fa8272337f1ea9f64cd461d63221a6"
+}
