@@ -64,12 +64,12 @@ test('v3.2–3.9.2 source identities, 234 + 70 + 32 PNGs and the active / archiv
   }
 });
 
-test('26 active + 1 archived class × 10 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
+test('26 active + 1 archived class × 11 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
   assert.deepEqual(displayLevels,Array.from({length:20},(_,i)=>publicLevel(i)));
   for(const row of all){
     const {classId,visualId}=row;
     assert.equal(resolveBallVisual({classId,level:0}).classId,'basic');
-    for(const lv of [2,5,10,15,16,18,19,20,21,22]){
+    for(const lv of [2,5,10,15,16,18,19,20,21,22,23]){
       const stage=lv>=20?'transcend':lv>=16?'awaken':'base';
       const prefix=stage==='base'?'':stage+'_';
       for(const awakeningPick of ['a','b'])for(const pick of ['a','b','c']){

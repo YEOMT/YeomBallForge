@@ -35,3 +35,13 @@ const additions=[
 ];
 export const visualArchive=original.filter(row=>row.classId==='sig_bomb');
 export const roster=[...original.map(row=>row.classId==='sig_bomb'?additions[0]:row),...additions.slice(1)];
+
+// Work delivery contract, not a URL allowlist. Activate a class only after
+// all three approved files have shipped. An absent effect must never fetch.
+export const approvedDomainArt=Object.freeze([]);
+const pendingDomains=new Set(['sig_brawler','sig_taichi','sig_rail','sig_one_punch',
+  'sig_balloon','sig_warlord','sig_golden_spin','sig_vampire']);
+export const domainArtPaths=Object.freeze(Object.fromEntries(roster.filter(v=>pendingDomains.has(v.classId))
+  .map(({classId,visualId:id})=>[classId,Object.freeze(Object.fromEntries(
+    ['aura','domain_symbol','ultimate_overlay'].map(k=>[k,`classes/${id}/ball_${id}_${k}.png`])
+  ))])));
