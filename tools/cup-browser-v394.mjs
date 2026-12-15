@@ -1,4 +1,4 @@
-// Real local teacher + pupil Chromium sessions, three additional headless WS peers.
+// Real local teacher + pupil browser sessions, three additional headless WS peers.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -44,7 +44,12 @@ const act=(p,key)=>p.locator('[data-action="'+key+'"]:visible').first();
 const submit=p=>p.locator('.entry-form [type=submit]').click();
 const approve=async(p,key)=>{await act(p,key).click();await p.locator('dialog[open] [value=ok]').click();};
 async function size(p,width,height){
-  await p.setViewportSize({width,height});await wait(220);
+  await p.setViewportSize({width,height});
+  // Playwright WebKit can acknowledge rotation before the browser has
+  // delivered the new layout to ResizeObserver. Observe the target viewport
+  // and two paint opportunities, even with the battle timeline paused.
+  await p.waitForFunction(([w,h])=>innerWidth===w&&innerHeight===h,[width,height],{timeout:2000});
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   const layout=await p.evaluate(()=>{
     const box=s=>document.querySelector(s).getBoundingClientRect();
     const arena=box('.cup-board canvas'),board=box('.cup-board'),canvas=document.querySelector('.cup-board canvas');

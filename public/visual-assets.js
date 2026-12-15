@@ -106,6 +106,14 @@ async function loadFirst(sources){
   }
   return null;
 }
+// Warm only the two confirmed competitors. Never request an entire classroom
+// of cores, attachments or future levels while the bracket is on screen.
+export function preloadCores(balls){
+  return Promise.all(balls.map(ball=>{
+    const v=resolveBallVisual(ball);
+    return loadFirst(v.coreSources??[v.coreUrl||v.fallbackPortraitUrl]);
+  }));
+}
 export function preloadVisuals(balls){
   return Promise.all(balls.flatMap(ball=>{
     const v=resolveBallVisual(ball);

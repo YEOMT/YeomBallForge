@@ -1,3 +1,4 @@
+import {preloadCores} from './visual-assets.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {button,esc,roundName,who} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
@@ -127,6 +128,17 @@ export class CupBoard{
     this.screen=get('.cup-screen');this.tools=get('.cup-tools');
     for(const k of ['title','time','now','progress','actions','channels','tabs'])this[k]=get('[data-cup-'+k+']');
     for(const k of ['stages','cheers','react'])cast[k]=get('[data-'+k+']');
+    const warm=e=>{
+      const card=e.target.closest('[data-action=cupWatch]');
+      if(card&&!card.disabled)this.preloadPair(cast.latest?.bracket.find(m=>m.id===card.dataset.value));
+    };
+    this.channels.addEventListener('pointerdown',warm);
+    this.channels.addEventListener('focusin',warm);
+  }
+  preloadPair(match){
+    if(!match||match.bye||this.cast.s.options?.skin==='orb')return;
+    const {room}=this.cast.s;
+    void preloadCores(match.ids.map(id=>room.players.find(p=>p.id===id)).filter(Boolean));
   }
   go(round,manual=false){
     const col=this.tree.querySelector('[data-round-col="'+round+'"]');
@@ -148,6 +160,7 @@ export class CupBoard{
     // own *completed* match again via the host so identity is not a view mode.
     const arena=frame.arenas[0],onAir=!!arena;
     const stageChanged=this.stageId!==cp.stageId;
+    if(stageChanged&&intro)this.preloadPair(s.teacher?matches[0]:matches.find(m=>m.ids.includes(s.me.id)));
     if(this.airRound!==cp.round)this.split=false;
     this.airRound=cp.round;
     this.stageId=cp.stageId;

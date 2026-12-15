@@ -3,8 +3,9 @@ import {SIGNATURE_LEVELS,SIGNATURE_ECONOMY} from './packages/content/signature-e
 import {bindGuide,guideMarkup} from './signature-guide.js';
 import {fillIcons} from './icons.js';
 import {unlockAudio} from './arena.js';
-import {portrait, htmlEsc} from './ball-ui.js';
-import {SIGNATURE_CLASSES as classes} from './packages/content/signature-v3.js';
+import {resolveBallVisual} from './visual-assets.js';
+import {portraitUrl, htmlEsc} from './ball-ui.js';
+import {SIGNATURE_CLASSES as classes,ABILITY_REVISION} from './packages/content/signature-v3.js';
 import {probeServer,getSavedSession} from './session-network.js';
 import {closeLab} from './replay-lab.js';
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
@@ -215,8 +216,28 @@ fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'
 const connectionStatus=document.querySelector('[data-connection-status]');
 if(connectionStatus)connectionStatus.textContent=previewOnly?'서버 설정 필요':'선생님의 방 코드로 참가하세요';
 if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
-const rosterPreview=document.querySelector('[data-roster-preview]');
-if(rosterPreview)rosterPreview.innerHTML=['crimson','blade','portal','summoner'].map(classId=>'<button class="home-ball" data-open="codex">'+portrait({classId,level:1})+'<span>'+htmlEsc(classes[classId].n[0])+'</span><small>'+htmlEsc(classes[classId].desc)+'</small></button>').join('');
+// Reuse the shipped roster and external parts. All actions, the title and
+// connection state remain real controls above the independent arena layer.
+const opening=document.querySelector('[data-opening]');
+if(opening){
+  const cast=[
+    ['center','sig_pure_basic'],['gold','sig_golden_spin','steelball'],['vamp','sig_vampire','bat_open'],
+    ['ember','sig_brawler'],['light','prism']
+  ];
+  opening.innerHTML=cast.map(([place,classId,part],i)=>{
+    const ball={classId,level:1,abilityRevision:ABILITY_REVISION};
+    const v=resolveBallVisual(ball),main=i<3;
+    const art=portraitUrl(ball,main);
+    const image='<img data-ball-fallback="'+classId+'" data-ball-stage="'+v.stage+'" data-ball-kind="'+(main?'card':'icon')+
+      '" alt="" decoding="async" '+(main?'loading="eager" fetchpriority="high"':'loading="lazy" fetchpriority="low"')+' src="'+htmlEsc(art)+'">';
+    const prop=part?'<img class="opening-prop" alt="" decoding="async" fetchpriority="low" src="'+htmlEsc(v.parts[part])+'">':'';
+    return '<div class="opening-ball opening-'+place+'" style="--accent:'+v.accent+'">'+
+      '<span class="opening-body">'+image+'<b>'+htmlEsc(classes[classId].n[0])+'</b></span>'+prop+'</div>';
+  }).join('');
+  for(const part of opening.querySelectorAll('.opening-prop'))part.addEventListener('error',()=>part.hidden=true,{once:true});
+  const effects=()=>{const p=preferences();opening.classList.toggle('still',!!(p.low||p.reduced));};
+  window.addEventListener('forge-settings',effects);effects();
+}
 for(const b of document.querySelectorAll('[data-open]')) b.onclick=()=>actions[b.dataset.open]();
 document.querySelector('#dismiss').onclick=()=>dialog.close();
 document.querySelector('#nav-lobby').onclick=()=>window.scrollTo(0,0);

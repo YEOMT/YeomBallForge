@@ -42,7 +42,7 @@ function polygon(ctx,r,sides,angle,inner=r){
   ctx.closePath();
 }
 import {assetLoadStats,legacyImage,refreshEmblem,preloadVisuals} from './visual-assets.js';
-import {paintCore} from './painted-core.js';
+import {paintCore,paintCorePlaceholder} from './painted-core.js';
 import {drawVisualPart,drawVisualEventPart} from './visual-parts.js';
 import {drawDamageLayer,rememberLabel,labelCount,LABEL_LIMIT} from './damage-ink.js';
 // Low mode uses DPR 1. Reuse a bounded text sprite instead of shaping and
@@ -60,7 +60,7 @@ function lowDamageLabel(c,text,x,y,size,color,font){
 export function renderDiagnostics(){return {portraits:assetLoadStats().portraits,damageLabels:labelCount(),damageLabelLimit:LABEL_LIMIT};}
 function colorOf(b){const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;return cl.hidden||b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;}
 function sprite(ctx,b,x,y,r,mode='painted-core'){
-  if(mode==='painted-core'&&paintCore(ctx,b,x,y,r))return;
+  if(mode==='painted-core'&&(paintCore(ctx,b,x,y,r)||paintCorePlaceholder(ctx,b,x,y,r)))return;
   const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic,color=colorOf(b),img=mode==='orb'?null:legacyImage(b);
   if(mode!=='portrait'){
     drawOrb(ctx,b,x,y,r);
@@ -167,8 +167,7 @@ export class ArenaView{
       this.bounds=entries[0].contentRect;
       // A paused cast has no animation loop. Redraw the exact frozen sample
       // on resize, without consuming a tick, playing audio or advancing the KO.
-      if(this.options.cupPlayback&&this.playbackPausedAt!=null&&this.lastPaint&&this.current)
-        this.paintSample(this.lastPaint.sample,this.lastPaint.time,true);
+      this.redrawFrozen();
     });
     this.observer.observe(canvas);
     canvas.classList?.add('bf-game-canvas');
@@ -197,11 +196,20 @@ export class ArenaView{
     trimEffects(this.fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
     audioOptions(this,this.options);
   }
+  redrawFrozen(){
+    if(this.playbackPausedAt!=null&&this.lastPaint&&this.current)
+      this.paintSample(this.lastPaint.sample,this.lastPaint.time,true);
+  }
   update(next){
     if(!next)return;
     next=withArtRevision(next);
     const same=this.latest?.id===next.id&&this.latest?.runId===next.runId;
-    if(!same&&(!this.options.skin||this.options.skin==='painted-core'))void preloadVisuals(next.balls);
+    if(!same&&(!this.options.skin||this.options.skin==='painted-core')){
+      const {id,runId}=next;
+      void preloadVisuals(next.balls).then(()=>{
+        if(this.latest?.id===id&&this.latest?.runId===runId)this.redrawFrozen();
+      });
+    }
     if(!this.options.reduced&&!this.options.low&&next.balls.some(b=>effectTier(b.level)>0))void milestoneAssetsReady();
     if(same&&!this.options.replay&&this.latest.done){
       if(next.done&&next.skipEndAnimation&&!this.latest.skipEndAnimation)this.cancelFinish();
@@ -381,7 +389,7 @@ export class ArenaView{
       }
       if(personalImpact)playCombatHaptics(personalImpact,this);
     }
-    if(this.options.cupPlayback)this.lastPaint={sample,time:realNow};
+    if(this.options.cupPlayback||this.options.replay)this.lastPaint={sample,time:realNow};
     this.paintSample(sample,realNow);
   }
   paintSample(sample,realNow,repaint=false){

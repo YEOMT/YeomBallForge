@@ -1,5 +1,6 @@
 import {portrait,ballOf,htmlEsc as esc} from './ball-ui.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
+import {preloadCores} from './visual-assets.js';
 import {who} from './classroom-live.js';
 
 export const invited=m=>m.incomingChallenge??m.outgoingChallenge;
@@ -53,6 +54,10 @@ export class InvitePanel {
     const id=inv?.inviteId,accepted=inv?.status==='accepted',receive=inv&&m.incomingChallenge&&!accepted;
     const name=inv?esc(who(s.room,inv.opponent.id,inv.opponent.name)):'';
     if(!receive||id!==this.current?.inviteId)this.dismiss();
+    if(inv&&id!==this.current?.inviteId&&s.options?.skin!=='orb'){
+      const own=m.inventory?.slots?.[m.inventory.battleSlotId];
+      void preloadCores([own,inv.opponent].filter(b=>b?.classId));
+    }
     this.current=inv;
     if(receive&&!this.modal.open){
       const b=inv.opponent;
