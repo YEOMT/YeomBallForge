@@ -34,8 +34,11 @@ function* tasks(mode,targets,levels){
         for(let k=0;k<(level===16?2:6);k++){
           const player=offset=>{
             const p=k+pair+3*offset,h=mode==='holdout';
-            const c=at(combos,p+3);
-            return [offset?y:x,h?at(mixed,p+2*pair+offset).slice(0,6)+c[1]:at(uniform,p),h?c[0]:p%2?'a':'b'];
+            // Permute opponents by pair. Each side covers all six choices
+            // (both domains at 16) without locking both players to one ult.
+            const q=offset?5*k+pair*3+Math.floor(pair/5):k+pair;
+            const c=at(combos,q);
+            return [offset?y:x,h?at(mixed,p+2*pair+offset).slice(0,6)+c[1]:at(uniform,p),h?(level===16?at(sides,q):c[0]):p%2?'a':'b'];
           };
           yield [level,mode,(mode==='holdout'?951301:793301)+k,player(0),player(1),2];
         }
@@ -44,7 +47,7 @@ function* tasks(mode,targets,levels){
   }
 }
 function empty(){
-  return {games:0,wins:0,ko:0,soloKO1:0,secs:0,gap:0,contacts:0,hp:0,enemyHp:0,warns:0,
+  return {games:0,wins:0,ko:0,noContact:0,gap8:0,soloKO1:0,secs:0,gap:0,contacts:0,hp:0,enemyHp:0,warns:0,
     diedPending:0,releases:0,used:0,paidCasts:0,paidGames:0,hits:0,damage:0,wall:0,heal:0,
     slides:0,cancels:0,launches:0,rams:0,grabs:0,throws:0,armorStart:0,armorEnd:0,burn:0};
 }
@@ -135,9 +138,9 @@ if(isMainThread){
       const i=index^seat,b=a.balls[i],enemy=a.balls[1-i],r=stats[i],p=inputs[i];
       Object.assign(r,{games:1,wins:+(b.id===a.outcome.winnerId),ko:+(!b.hp||!enemy.hp),
         soloKO1:+(a.tick<=60&&!!b.hp!==!!enemy.hp),secs:a.tick/60,gap:Math.max(gap,a.tick-previous)/60,
-        contacts,hp:b.hp/b.maxHp,enemyHp:enemy.hp/enemy.maxHp,used:+!!r.releases,paidGames:+!!r.hits,
+        noContact:+!contacts,gap8:+(Math.max(gap,a.tick-previous)>=480),contacts,hp:b.hp/b.maxHp,enemyHp:enemy.hp/enemy.maxHp,used:+!!r.releases,paidGames:+!!r.hits,
         diedPending:+(!b.hp&&r.warns>r.releases)});
-      assert.ok(Number.isFinite(r.hp+r.enemyHp)&&!b.armor);
+      assert.ok(Number.isFinite(r.hp+r.enemyHp)&&!b.armor&&r.armorStart===r.armorEnd);
       rows.push([group,b.classId,lv,p.awakeningPick+(p.augmentPicks[20]??''),enemy.classId,r]);
     }
   }

@@ -103,7 +103,7 @@ export function runFinisher(ctx,pick,s,events){
       break;
     case 'mace':
       if(A&&!n){
-        for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,21,'head',17,{r:31,knockback:175});
+        for(let i=0;i<4;i++)converge('wall-crush',edge(i),P,27,'head',17,{r:31,knockback:175});
       }else if(B&&!n){
         for(let i=0;i<2;i++)burst('titan-mace',clip(radial(b,b.angle+i*Math.PI,66)),29,23,
           {part:'head',orbit:66,angle:b.angle+i*Math.PI,spin:.15,life:98,interval:22,knockback:201});
@@ -285,12 +285,13 @@ export function runFinisher(ctx,pick,s,events){
         for(const p of last)line('return-time',clip(p),e,16,Math.min(65,62/last.length+(p.damage??0)*.2),{life:18,delay:9,damageCopy:p.damage>0});
       }
       if(!A){
-        // Rewind keeps two fixed imprints rather than chasing the victim.
+        // The second fixed imprint pays more only on a real crossing.
+        // The first three waves and same-root cooldown stay unchanged.
         if(n===3)cast.imprint=point(e.x,e.y);
         const mark=cast.imprint??P;
         for(const i of [n,n+6]){
-          if(B)burst('clock-echo',around(i,12,43,mark),34,11,{part:'gear',delay:6,life:12});
-          else line('rewind',around(i,12,135,mark),mark,12,10,{delay:7,life:12,slow:18});
+          if(B)burst('clock-echo',around(i,12,43,mark),34,n>=3?15:11,{part:'gear',delay:6,life:12});
+          else line('rewind',around(i,12,135,mark),mark,12,n>=3?18:10,{delay:7,life:12,slow:18});
         }
       }
       break;

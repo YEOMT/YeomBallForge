@@ -12,6 +12,18 @@ const art=read(prev+'assets.csv','utf8').trim().split(/\r?\n/).slice(1);
 assert.equal(art.length,234);
 for(const row of art){const cols=row.split(',');assert.equal(hash(cols[4]),cols.at(-1));}
 const report={SIGNATURE_HANDSHAKE,roster,verifiedHashes:art.length,bgm:hash('assets/audio/ball-forge.mp3'),arena:hash('assets/arena-v394.svg')};
+if(process.argv.includes('--verify')){
+  const baseline=JSON.parse(read(out+'before.json'));
+  const {SIGNATURE_CLASSES}=await import('../packages/content/signature-v3.js');
+  assert.deepEqual(Object.keys(SIGNATURE_CLASSES).sort(),[...baseline.roster].sort());
+  for(const k of ['verifiedHashes','bgm','arena'])assert.equal(report[k],baseline[k]);
+  assert.equal(JSON.parse(read('package.json')).version,'3.9.5');
+  assert.deepEqual({...SIGNATURE_HANDSHAKE},{...baseline.SIGNATURE_HANDSHAKE,
+    buildVersion:'3.9.5',contentVersion:'3.9.5',combatVersion:'3.9.5',abilityRevision:14});
+  writeFileSync(out+'release.json',JSON.stringify({...report,status:'PASS'},null,2)+'\n');
+  process.exit(0);
+}
+assert.equal(SIGNATURE_HANDSHAKE.buildVersion,'3.9.4','Use --verify on the release branch');
 const balanced=['aaaaaaa','cccccca','bbbbbbb','aaaaaab','ccccccc','bbbbbbc'];
 const counts={prism:['ab',18],crystal:['aa',8],sig_balloon:['bb',10],sig_warlord:['ac',12],sig_one_punch:['bb',18]};
 const wins=Object.fromEntries(Object.keys(counts).map(k=>[k,0]));

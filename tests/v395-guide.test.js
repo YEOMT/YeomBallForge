@@ -10,11 +10,6 @@ const hooks=registerHooks({resolve(specifier,ctx,next){
   return next(specifier,ctx);
 }});
 const {guideMarkup}=await import('../public/signature-guide.js');
-const {signatureSide,labBuild}=await import('../public/signature-lab.js');
-const {signatureCommand,signatureDraft,signatureForge}=await import('../public/signature-forge.js');
-const {choiceInfo}=await import('../public/signature-choice.js');
-const {ballOf,ballStats,weightLine,ballCard}=await import('../public/ball-ui.js');
-const {combatName,loadoutLabel,signatureLabel,drawSignatureGround,drawSignatureAura}=await import('../public/signature-battle.js');
 hooks.deregister();
 
 test('anonymous and student galleries reveal only discovered hidden portraits and names',()=>{

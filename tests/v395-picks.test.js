@@ -9,7 +9,8 @@ test('v395 keeps paid economy, locks one release per root and replays legal acti
   assert.equal(SIGNATURE_META.economyVersion,'signature-economy-v3.9.4');
   for(const [id,lane,kind] of [['crystal','b','signature-shard-storm'],['sig_warlord','c','grab-release'],
     ['sig_balloon','b','balloon-contact'],['prism','b','signature-white-star'],['beam','a','signature-star-core'],
-    ['blade','b','signature-full-moon']]){
+    ['blade','b','signature-full-moon'],['mace','a','signature-wall-crush'],
+    ['hourglass','b','signature-clock-echo'],['hourglass','c','signature-rewind']]){
     let paid=0;
     function run(seed){
       const players=[id,'seed'].map((job,i)=>({...signaturePreset(job,19,'abcabc'+lane,'b'),id:String(i),name:job}));
