@@ -27,8 +27,8 @@ test('v394 S1 · only one quoted reset, disabled with locks, pending decisions o
     assert.match(signatureForge({me,room,...extra}),/data-action="resetBall"[^>]*disabled/);
   resetSignature(me);
   const select=signatureForge({me,room});
-  assert.equal(select.match(/data-action="sigPreview"/g)?.length,16);
-  assert.doesNotMatch(select,/sig_vampire|data-action="resetBall"|data-action="enhance"/);
+  assert.equal(select.match(/data-action="sigPreview"/g)?.length,20);
+  assert.doesNotMatch(select,/sig_vampire|sig_pendulum|sig_sporearmor|data-action="resetBall"|data-action="enhance"/);
   assert.equal(signatureCommand(me,signatureDraft(me,'sigPreview','sig_vampire')),null);
   const draft=signatureDraft(me,'sigPreview','sig_rail');
   const [cmd,args]=signatureCommand(me,draft);
