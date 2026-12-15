@@ -20,7 +20,7 @@ for(const classId of legacyKeys){
 const url32=path=>new URL('./assets/ball-v32/'+path,import.meta.url).href;
 const urls=paths=>Object.freeze(Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,url32(path)])));
 const stages=new Map(),visualClasses=new Map();
-for(const {classId,visualId,accent,images,effects,parts,anchors,diameters} of [...signatureArt,...visualArchive]){
+for(const {classId,visualId,accent,images,effects,parts,anchors,diameters,pivots,suspension} of [...signatureArt,...visualArchive]){
   const legacy=byClass.get(classId),src=urls(images);
   const approved=approvedDomainArt.includes(classId)?domainArtPaths[classId]:effects;
   const art={classId,visualId,accent,effects:urls(approved),parts:urls(parts),anchors,
@@ -30,6 +30,7 @@ for(const {classId,visualId,accent,images,effects,parts,anchors,diameters} of [.
     const coreUrl=src[prefix+'core'],cardUrl=src[prefix+'card'],iconUrl=src[prefix+'icon'];
     const chain=(...order)=>Object.freeze([...new Set([...order,legacy?.coreUrl,legacy?.iconUrl,art.fallbackPortraitUrl].filter(Boolean))]);
     variants.set(stage,Object.freeze({...art,stage,coreUrl,cardUrl,iconUrl,bodyDiameter:diameters?.[stage],
+      pivot:pivots?.[stage],suspension:suspension?.[stage],
       coreSources:chain(coreUrl,cardUrl,iconUrl,src.core,src.card,src.icon),
       cardSources:chain(cardUrl,iconUrl,coreUrl,src.card,src.icon,src.core),
       iconSources:chain(iconUrl,cardUrl,coreUrl,src.icon,src.card,src.core)

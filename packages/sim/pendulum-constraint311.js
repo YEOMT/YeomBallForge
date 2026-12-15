@@ -1,0 +1,190 @@
+// Position is an integral of one angular coordinate. The rope is never
+// entered in a damage map, a projectile list, or the body-pair broad phase.
+import {COMBAT} from '../content/classes.js';
+
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const toward=(p,v)=>Math.cos(p.theta)*v.x-Math.sin(p.theta)*v.y;
+const tip=(p,angle)=>({x:p.ax+p.L*Math.sin(angle),y:p.ay+p.L*Math.cos(angle)});
+const capOmega=(p,v)=>clamp(v,-p.cap,p.cap);
+function sync(b,p){
+  const c=Math.cos(p.theta),s=Math.sin(p.theta);
+  b.x=p.ax+p.L*s;
+  b.y=p.ay+p.L*c;
+  b.vx=p.speed*c;
+  b.vy=-p.speed*s;
+  b.kx=b.ky=0;
+  b.heading=Math.atan2(b.vy,b.vx);
+}
+
+function configure(c){
+  const {a,b,p}=c;
+  const L=Math.min(a.height-b.r-4,.64*a.height*(p(6)==='b'?1.02:1));
+  // The seeded spawn cell chooses the half arc. A small per-seat offset
+  // avoids aligning both pivots exactly in a mirror match.
+  const side=b.x<a.width/2?-1:1,ax=a.width/2+side*2,ay=1;
+  const hard=Math.min(.68,Math.asin(clamp((Math.min(ax,a.width-ax)-b.r-1)/L,0,1)));
+  const theta=side*Math.min(hard,.39+.10*(.5+.5*Math.cos(b.heading)));
+  const speed=-side*(75+20*Math.abs(Math.sin(b.heading)));
+  const state=c.s.state.pendulum={L,ax,ay,theta,omega:speed/L,speed,
+    hard,cap:Math.min(2.6,COMBAT.speedCap/L),direction:-side,arcUntil:-1,
+    restore:0,angularScale:1};
+  a.pendulum311=true;
+  sync(b,state);
+  b.px=b.x;b.py=b.y;
+}
+
+function project(b,p){
+  // All free-body impulses have already been divided by mass. Reject the
+  // radial component and retain their signed angular momentum / (m L²).
+  const v=toward(p,{x:b.vx+b.kx,y:b.vy+b.ky});
+  if(!Number.isFinite(v))return;
+  const dv=v-p.speed;
+  if(Math.abs(dv)>.00001){
+    p.omega=capOmega(p,p.omega+dv/p.L);
+    p.restore=1;
+    p.speed=p.omega*p.L*p.angularScale;
+  }
+}
+
+export function movePendulum311(a,b,slow=1){
+  const c=b.sig.adapter,p=c.s.state.pendulum;
+  const z=c.zone(),pick=c.p;
+  project(b,p);
+  // A portal, a grab or a force field can alter momentum but never move
+  // the anchor. Start this sweep from the last point on the rope.
+  sync(b,p);b.px=b.x;b.py=b.y;b.previousAngle=b.angle;
+  const freq=1+(pick(3)==='a'?.03:0)+(pick(9)==='a'?.03:0)+(pick(15)==='a'?.04:0)
+    +(z==='a'?.15:z==='b'?-.07:0)+(z&&pick(18)==='a'?.05:0);
+  const target=Math.min(p.hard-.01,.51+(pick(3)==='b'?.02:0)+(pick(12)==='b'?.02:0)
+    +(pick(15)==='b'?.02:0)+(z==='b'?.065:z==='a'?-.045:0)+(z&&pick(18)==='b'?.03:0));
+  const g=1100*freq*freq,gravity=g/p.L;
+  const drag=.29*(pick(6)==='a'?.96:1);
+  const abs=Math.abs(p.theta);
+  // Restore missing mechanical energy with torque, never by editing theta
+  // or assigning a desired velocity. A weak launch from rest avoids stalling.
+  const energyError=gravity*(Math.cos(p.theta)-Math.cos(target))-.5*p.omega*p.omega;
+  if(Math.abs(p.omega)>.02)p.direction=Math.sign(p.omega);
+  else if(abs>.025)p.direction=-Math.sign(p.theta);
+  // Compress the impulse recovery window without losing its motor assistance.
+  const recovery=pick(12)==='a'?46:50;
+  const gain=1.45*(abs>target*.68&&pick(9)==='b'?1.04:1)
+    *(1+.28*p.restore*50/recovery);
+  const motor=clamp(gain*energyError,-2.65,2.65)*p.direction;
+  p.restore=Math.max(0,p.restore-1/recovery);
+  const stop=Math.max(0,abs-p.hard+.07);
+  const brake=Math.sign(p.theta)*stop*130;
+  p.angularScale=clamp(slow,0,1);
+  const dt=p.angularScale/60;
+  p.omega=capOmega(p,p.omega+(-gravity*Math.sin(p.theta)-drag*p.omega+motor-brake)*dt);
+  p.previousTheta=p.theta;p.movedAt=a.tick;
+  const next=p.theta+p.omega*dt;
+  if(Math.abs(next)>p.hard)p.omega*=-.38;
+  p.theta=clamp(next,-p.hard,p.hard);
+  p.speed=p.omega*p.L*p.angularScale;
+  p.incoming=p.speed;
+  b.angle=p.theta;
+  sync(b,p);
+}
+
+// The generic solver separates bodies along the normal. Only a small
+// tangential correction is admissible and only once per physical tick.
+// Long relocations (swap, grab, teleport) cannot become a sweep attack.
+export function constrainPendulum311(a){
+  for(const b of a.balls){
+    const p=b.sig?.state.pendulum;
+    if(!p)continue;
+    project(b,p);
+    const expected=tip(p,p.theta);
+    const dx=b.x-expected.x,dy=b.y-expected.y;
+    if((Math.abs(dx)+Math.abs(dy)>.00001)&&p.corrected!==a.tick&&p.movedAt===a.tick&&
+      Math.hypot(dx,dy)<b.r&&b.teleportedAt!==a.tick&&!a.sig.grip39){
+      const delta=toward(p,{x:dx,y:dy})/p.L;
+      const maxTravel=COMBAT.speedCap/(p.L*60);
+      p.theta=clamp(p.theta+clamp(delta,-.018,.018),
+        Math.max(-p.hard,p.previousTheta-maxTravel),Math.min(p.hard,p.previousTheta+maxTravel));
+      p.corrected=a.tick;
+    }
+    // The free-body projection of a capsule hit need not lie on the
+    // rope. Solve the rope/capsule intersection on this tick's arc.
+    if(a.mason311?.length){
+      const safe=theta=>{
+        const q=tip(p,theta);
+        return !a.mason311.some(w=>{
+          if(!w.active)return false;
+          const dx=q.x-w.x,dy=q.y-w.y;
+          const d=clamp(dx*w.tx+dy*w.ty,-w.length/2,w.length/2);
+          return Math.hypot(dx-d*w.tx,dy-d*w.ty)<w.thickness/2+b.r;
+        });
+      };
+      if(!safe(p.theta)&&p.previousTheta!=null&&safe(p.previousTheta)){
+        let free=p.previousTheta,inside=p.theta;
+        for(let i=0;i<20;i++){
+          const mid=(free+inside)/2;
+          if(safe(mid))free=mid;else inside=mid;
+        }
+        if((inside-free)*p.omega>0){
+          p.omega*=-.91;
+          p.speed=p.omega*p.L*p.angularScale;
+        }
+        p.theta=free;
+      }
+    }
+    sync(b,p);
+  }
+}
+
+function contact(c,e,p){
+  const {tick,b,J,skillUnit:D}=c;
+  const pick=c.p,dir=Math.sign(p.incoming),center=Math.abs(p.theta)<=.30;
+  if(!e.body||e.J_actual<=0)return;
+  const z=c.zone(),precise=Math.abs(p.theta)<=.18;
+  if(p.echo&&tick>p.echo.at&&dir===-p.echo.dir){
+    const {root,amount}=p.echo;
+    c.hit(root,'pendulum311-echo',amount,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push:.35*J});
+    delete p.echo;
+  }
+  c.note('pendulum311-contact',{x:e.x,y:e.y,rootAttackId:e.rootAttackId,central:center});
+  if(!center)return;
+  const ult=c.use();
+  const gain=1+(pick(3)==='c'?.05:0)+(precise&&pick(9)==='c'?.06:0)
+    +(precise&&pick(15)==='c'?.07:0);
+  const direct=D*.45*(gain+(ult==='a'?.85:0));
+  const follow=D*(ult==='b'?.61:ult==='c'?.40:0);
+  const root=c.root(direct+follow,e);
+  const impulse=J*(.22+(z==='b'?.15:0)+(pick(6)==='c'?.04:0)
+    +(pick(18)==='c'&&z?.08:0)+(ult==='a'?.42:0));
+  c.hit(root,'pendulum311-apex',direct,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push:impulse});
+  if(pick(12)==='c'){
+    // Preserve a small share of the pre-collision tangent.
+    const loss=p.incoming-toward(p,{x:b.vx+b.kx,y:b.vy+b.ky});
+    b.vx+=.06*loss*Math.cos(p.theta);
+    b.vy-=.06*loss*Math.sin(p.theta);
+  }
+  p.arcUntil=tick+17;
+  if(ult==='b')p.echo={root,dir,amount:follow,at:tick,until:tick+178};
+  if(ult==='c')p.arc={root,angle:p.theta,amount:follow,due:tick+3};
+}
+
+export function pendulum311(c,phase,e){
+  if(phase==='init')return configure(c);
+  const p=c.s.state.pendulum;
+  if(phase==='contact')contact(c,e,p);
+  if(phase==='before'&&p.echo&&p.echo.until<=c.tick)delete p.echo;
+  if(phase==='step'&&p.arc&&p.arc.due<=c.tick){
+    const {angle,amount,root}=p.arc,t=c.t;
+    delete p.arc;
+    const nearest=clamp(Math.atan2(t.x-p.ax,t.y-p.ay),angle-.19,angle+.19);
+    const {x,y}=tip(p,nearest);
+    const d=Math.hypot(x-t.x,y-t.y);
+    c.note('pendulum311-arc',{x,y,rootAttackId:root.id,abilityId:root.abilityId});
+    if(d<=t.r+24)c.hit(root,'pendulum311-resonance',amount,{x,y,
+      nx:(t.x-x)/(d||1),ny:(t.y-y)/(d||1),push:.15*c.J});
+  }
+  if(phase==='end'){delete p.arc;delete p.echo;}
+}
+
+export function pendulumSnapshot(b){
+  const p=b.sig.state.pendulum;
+  return {ax:p.ax,ay:p.ay,angle:p.theta,omega:p.omega*p.angularScale,length:p.L,
+    active:p.arcUntil>=b.sig.adapter.tick};
+}

@@ -1,0 +1,31 @@
+✔ 311 bomb • physical-only contact, one charge, late ownership and cancellation (8.8071ms)
+✔ 311 bomb • six rows of fuse, explosive and pressure picks (13.7234ms)
+✔ 311 bomb • arming location controls the domain, only detonation consumes charge (4.3495ms)
+✔ 311 current • two capped legs, genuine misses, one return point and bounded lifetime (15.3035ms)
+✔ 311 current • six outbound, return and width controls (17.2343ms)
+✔ 311 current • 6 domain/ultimate crosses preserve a capped shared budget (9.7105ms)
+✔ 311 dice • show one committed face then attack along the announced line (12.9371ms)
+✔ 311 dice • each speciality changes the corresponding real cast, wall and rhythm (7.6423ms)
+✔ 311 dice • no reroll, charge used once, two domain effects expire correctly (4.6025ms)
+✔ 311 server • real physical events, bounded attack ledgers, playback, same seed (836.6945ms)
+✔ 311 physical barrier • no back-face damage through a solid wall, preview passes (8.5605ms)
+✔ mason · telegraph, clearance, invalid activation, continuous body and end cap collision (88.5781ms)
+✔ mason · 18 modifiers, A/B installations and finite C shatter (51.3293ms)
+✔ mason · mirror has one charge, pierce passes, normal projectile spends a bounce or expires (5.8402ms)
+✔ pendulum · constrained motion, all 18 augments, zone clipping and center-only bonus (59.9631ms)
+✔ pendulum · three charged attacks require real contact and keep their root (9.6928ms)
+✔ pendulum · no snap after forced movement, zero speed restart and bounded 40-second oscillation (33.3057ms)
+✔ sporearmor · finite direct defense, 18 augments, both domains and no recursive triggers (33.3122ms)
+✔ sporearmor · charge A requires exposure, B does not negate a hit, C caps two marks and one budget (8.0707ms)
+✔ six · real mirrors, capsules against rope, portals, steel, grabs, no illegal overlap or stale mark after KO (3230.1743ms)
+✔ sporearmor · a paid outgoing contact can trigger the smaller cloud, sharing cooldown with defense (8.7905ms)
+✔ S1 · 138 approved labels, independent lanes and actual growth references (12.2989ms)
+✔ S2 · no retired bomb alias or hidden class at Lv.2 and no preselected fourth form (213.7798ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8954.8141

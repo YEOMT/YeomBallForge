@@ -211,6 +211,7 @@ function crack(a,m,o,p,nx,ny){
 
 // Only a real, approaching damaging projectile can spend this charge.
 // Cancel that object instead of reflecting or synthesizing a second attack.
+import {masonShot311} from './mason-walls311.js';
 export function interceptWard(a,m,shot,x,y,qx,qy){
   const b=shot.owner.sig?.enemy;
   if(b?.classId!=='muhahan'||shot.cancelled||shot.hit?.has(b.id)||
@@ -267,6 +268,7 @@ export function advanceSignatures(a,m){
         o.x=clamp(o.x,0,a.width);o.y=clamp(o.y,0,a.height);
       }
     }
+    if(a.mason311&&(o.vx||o.vy)&&masonShot311(a,o,x,y,o.x,o.y))return !o.cancelled;
     if((o.vx||o.vy)&&(!zone||inside(zone,o))&&interceptWard(a,m,o,x,y,o.x,o.y))return false;
     if(zone&&!inside(zone,t))return true;
     if((o.barrier?dist(t.x-o.x,t.y-o.y):pointDistance(o,t,x,y))>o.r+t.r)return true;
@@ -333,7 +335,9 @@ export function advanceSignatures(a,m){
 }
 export function signatureObjects(a){
   return a.sig.objects.filter(o=>!o.retired).map(o=>({
-    signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
+    signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,
+    ...(o.reflected&&o.damageOwnerId!=null?{damageOwnerId:o.damageOwnerId}:{}),
+    abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
     part:o.part,x:round(o.x),y:round(o.y),r:round(o.r),x2:o.x2,y2:o.y2,angle:round(o.angle),wave:o.wave,
     ...(o.owner.sig.base||o.from>a.tick&&(o.vx||o.vy)?{vx:round(o.vx),vy:round(o.vy)}:{}),
     warning:o.from>a.tick,readyAt:o.from,expires:o.expires,priority:o.priority

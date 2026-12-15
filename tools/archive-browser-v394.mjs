@@ -63,7 +63,11 @@ try{
           row.ticks.push(frame.tick);
           if(index===Math.floor(record.frames.length/2)){
             const image=engine+'-'+(i+1)+'.png';
-            await page.locator('dialog[open]').screenshot({path:out+'/'+image,animations:'disabled'});
+            // The paused frame and dialog are already visible and verified.
+            // WebKit can stall in locator auto-scroll on a busy headless host.
+            const clip=await page.locator('dialog[open]').boundingBox();
+            assert.ok(clip?.width>0&&clip.height>0);
+            await page.screenshot({path:out+'/'+image,clip,animations:'disabled',timeout:30000});
             row.image=image;
           }
         }
@@ -76,4 +80,4 @@ try{
     }finally{await browser.close();}
   }
   await writeFile(out+'/archive.json',JSON.stringify(report,null,2)+'\n');
-}finally{await app.close();}
+}finally{app.server.closeAllConnections();await app.close();}

@@ -34,14 +34,11 @@ const additions=[
   {"classId":"sig_vampire","visualId":"vampire","name":"흡혈볼","accent":"#ff5068","images":{"core":"classes/vampire/ball_vampire_core.png","card":"classes/vampire/ball_vampire_card.png","icon":"classes/vampire/ball_vampire_icon.png","awaken_core":"classes/vampire/ball_vampire_awaken_core.png","awaken_card":"classes/vampire/ball_vampire_awaken_card.png","awaken_icon":"classes/vampire/ball_vampire_awaken_icon.png","transcend_core":"classes/vampire/ball_vampire_transcend_core.png","transcend_card":"classes/vampire/ball_vampire_transcend_card.png","transcend_icon":"classes/vampire/ball_vampire_transcend_icon.png"},"effects":{},"parts":{"bat_open":"classes/vampire/parts/ball_vampire_part_bat_open.png","bat_closed":"classes/vampire/parts/ball_vampire_part_bat_closed.png"},"anchors":{"bat_open":{"pivot":[0.5,0.5],"pivotOpaqueRequired":true,"bodyDiameterNormalized":null,"scale":1},"bat_closed":{"pivot":[0.5,0.5],"pivotOpaqueRequired":true,"bodyDiameterNormalized":null,"scale":1}},"diameters":{"base":0.8440505,"awaken":0.8441197,"transcend":0.8431968}}
 ];
 export const visualArchive=original.filter(row=>row.classId==='sig_bomb');
-export const roster=[...original.map(row=>row.classId==='sig_bomb'?additions[0]:row),...additions.slice(1)];
+import {six,previousEffects} from './visual-map-v311.js';
 
-// Work delivery contract, not a URL allowlist. Activate a class only after
-// all three approved files have shipped. An absent effect must never fetch.
-export const approvedDomainArt=Object.freeze([]);
-const pendingDomains=new Set(['sig_brawler','sig_taichi','sig_rail','sig_one_punch',
-  'sig_balloon','sig_warlord','sig_golden_spin','sig_vampire']);
-export const domainArtPaths=Object.freeze(Object.fromEntries(roster.filter(v=>pendingDomains.has(v.classId))
-  .map(({classId,visualId:id})=>[classId,Object.freeze(Object.fromEntries(
-    ['aura','domain_symbol','ultimate_overlay'].map(k=>[k,`classes/${id}/ball_${id}_${k}.png`])
-  ))])));
+// The archived bomb keeps its original art. Its replacement has a distinct ID.
+export const approvedDomainArt=Object.freeze(Object.keys(previousEffects));
+export const domainArtPaths=Object.freeze(previousEffects);
+const live=[...original.map(row=>row.classId==='sig_bomb'?additions[0]:row),...additions.slice(1)];
+export const roster=[...live.map(row=>Object.hasOwn(domainArtPaths,row.classId)?
+  {...row,effects:domainArtPaths[row.classId]}:row),...six];

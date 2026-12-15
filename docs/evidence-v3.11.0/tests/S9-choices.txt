@@ -1,0 +1,15 @@
+✔ Local v3 lesson carries pending choices and duplicate-safe receipts across the first 60s (41.6519ms)
+✔ Practice offers the same twelve candidates only after confirmation of a paid Lv.5 success (119.9037ms)
+✔ Local hidden expiry returns to the same pending augment, with no new roll or wallet credit (14.7628ms)
+✔ Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.23 (7.4464ms)
+✔ v394 S1 · only one quoted reset, disabled with locks, pending decisions or connection loss (64.8069ms)
+✔ v394 S1 · failure levels and high-risk checks use the shared quote, including prestige and safeguard (24.0084ms)
+✔ v394 S1 · hidden offer choices and terms are separate from manual reset (6.1494ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2698.4942

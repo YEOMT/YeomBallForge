@@ -27,6 +27,14 @@ export function paintCore(ctx,ball,x,y,r){
   ctx.save();
   try{
     ctx.translate(x,y);
+    if(art.pivot){
+      // The fuse, eyelet and crown belong outside the collision circle.
+      // Normalise the ball itself, never the full alpha bounds.
+      const side=2*radius;
+      ctx.imageSmoothingEnabled=true;
+      ctx.drawImage(image,-art.pivot[0]*side,-art.pivot[1]*side,side,side);
+      return true;
+    }
     ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.clip();
     ctx.fillStyle='#142037';ctx.fillRect(-r,-r,2*r,2*r);
     ctx.imageSmoothingEnabled=true;

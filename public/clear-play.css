@@ -120,7 +120,6 @@
 .ranking-app .rank-entry>.sf-actions:has(>button:nth-child(3)) button{padding-inline:4px}
 .sig-short button{flex:none;min-height:44px}
 .sig-preview-line{font-size:14px;text-align:center;min-height:2.7em;margin:8px 0 0;line-height:1.35;color:#c6deec;word-break:keep-all}
-.ranking-app .rank-main .sig-forge .sig-classes,.practice-app .sig-forge .sig-pane .sig-classes{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sig-forge .sig-classes .sig-card{min-height:88px;justify-content:center;padding:6px 3px}
 .sig-forge .sig-pane[data-decision] .sig-actions{position:static;margin:6px auto 0;padding:0;background:none}
 .sig-forge .sig-pane[data-decision] .sig-actions button{min-height:48px}
@@ -160,7 +159,6 @@
  .ranking-app .rank-main .rank-live,.ranking-app .sig-pane{padding:10px}
  .ranking-app .sig-current{gap:6px}
  .ranking-app .sig-current button{padding:6px}
- .ranking-app .rank-main .sig-forge .sig-classes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
  .ranking-app .sig-forge .sig-classes .sig-card{min-height:70px;padding:5px 2px}
  .ranking-app .sig-forge .sig-classes .sig-card .sig-icon{width:40px;height:40px}
  .ranking-app .sig-forge .sig-classes .sig-card strong{font-size:14px}

@@ -1,3 +1,5 @@
+import {masonShot311,wallCast311} from './mason-walls311.js';
+
 // A cast locks one heading and handedness. Only the swept intersection reads
 // the opponent after that point. The spiral artwork has no collision shape.
 const rad=Math.PI/180,life=72,radius=8;
@@ -96,6 +98,20 @@ function fly(c,o){
     const vx=Math.cos(o.angle)*o.speed/60,vy=Math.sin(o.angle)*o.speed/60;
     const wall=(v,pos,bound)=>Math.abs(v)<1e-10?Infinity:Math.max(0,((v<0?radius:bound-radius)-pos)/v);
     const ix=wall(vx,o.x,c.a.width),iy=wall(vy,o.y,c.a.height),dt=Math.min(1-time,ix,iy);
+    if(c.a.mason311){
+      const x=o.x+dt*vx,y=o.y+dt*vy;
+      const wall=wallCast311(c.a,o.x,o.y,x,y,radius);
+      if(wall){
+        // Only a target in front of the capsule can win this tick.
+        if(segment(c,o,time,dt*wall.t,vx,vy))return false;
+        const shot={owner:c.b,bounces:stats.bounces-o.bounces,r:radius,vx,vy};
+        masonShot311(c.a,shot,o.x,o.y,x,y);
+        if(shot.cancelled)return false;
+        o.x=shot.x;o.y=shot.y;o.angle=shot.angle;
+        o.bounces++;o.speed*=stats.retention;
+        return c.tick-o.born<life;
+      }
+    }
     if(segment(c,o,time,dt,vx,vy))return false;
     o.x+=dt*vx;o.y+=dt*vy;time+=dt;
     if(dt<ix&&dt<iy)break;

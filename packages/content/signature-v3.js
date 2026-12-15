@@ -1,16 +1,17 @@
+import {six311} from './signature-new311.js';
 import {expansionData} from './signature-expansion.js';
 import {roster392} from './signature-roster392.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.10.0';
+export const SIGNATURE_VERSION='3.11.0';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=15;
-// The order defines the ten equiprobable intervals for signature offers.
+export const ABILITY_REVISION=16;
+// The order defines the twelve equiprobable intervals for signature offers.
 // Legacy forge rooms still use the three classes from economy.js.
-export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire']);
+export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire','sig_pendulum','sig_sporearmor']);
 export const AUGMENT_LEVELS=Object.freeze([3,6,9,12,15,18,20]);
 export const SIGNATURE_META=Object.freeze({rulesetId:SIGNATURE_RULESET,buildVersion:SIGNATURE_VERSION,
-  contentVersion:SIGNATURE_VERSION,combatVersion:SIGNATURE_VERSION,economyVersion:'signature-economy-v3.10.0',abilityRevision:ABILITY_REVISION});
+  contentVersion:SIGNATURE_VERSION,combatVersion:SIGNATURE_VERSION,economyVersion:'signature-economy-v3.11.0',abilityRevision:ABILITY_REVISION});
 const artwork={crimson:'fire',frost:'ice',bolt:'lightning',mace:'mace',seed:'seed',blade:'moon',portal:'dimension',
   summoner:'summon',crystal:'crystal',beam:'wave',cue_master:'billiard',scrap_mech:'robot',prism:'prism',gravity:'gravity',hourglass:'hourglass',
   gomu_pirate:'gomu_pirate',muhahan:'muhahan'};
@@ -23,7 +24,7 @@ const record=c=>({...c,visualId:artwork[c.id]??c.id.slice(4),hidden:SIGNATURE_HI
 // builds into the queue, class change, hidden draw or fresh local presets.
 const archived=expansionData.find(c=>c.id==='sig_bomb');
 export const SIGNATURE_ARCHIVE=freeze({sig_bomb:record(archived)});
-const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]:c),...roster392.slice(1)];
+const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]:c),...roster392.slice(1),...six311];
 export const SIGNATURE_CLASSES=freeze(Object.fromEntries(active.map(c=>[c.id,record(c)])));
 export function signatureName(classId,internalLevel){
   const cl=SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId];
@@ -34,10 +35,10 @@ const augmentRows=cl=>AUGMENT_LEVELS.flatMap((level,i)=>cl.u.map(([lane,...rows]
   const direction='abc'[j],classId=cl.id;
   const name=cl.pickNames?.[level]?.[j]??(cl.ult?(level===20?cl.ult[j]:lane+' Lv.'+level):lane);
   return {id:'v3:'+classId+':'+level+':'+direction,classId,level,direction,name,summary:rows[i],
-    effectType:level===20?'transcend':'augment'};
+    ...(cl.base?{trigger:(level===18?'영역 안 · ':'')+cl.base+' · '+lane}:{}),effectType:level===20?'transcend':'augment'};
 }));
 const domainRows=cl=>cl.a.map(([name,summary],i)=>({id:'v3:'+cl.id+':domain:'+'ab'[i],classId:cl.id,level:16,
-  direction:'ab'[i],name,summary,effectType:'domain'}));
+  direction:'ab'[i],name,summary,...(cl.base?{trigger:'영역 전개'}:{}),effectType:'domain'}));
 export const SIGNATURE_AUGMENTS=freeze(active.flatMap(augmentRows));
 export const SIGNATURE_DOMAINS=freeze(active.flatMap(domainRows));
 const abilities=new Map([...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS,

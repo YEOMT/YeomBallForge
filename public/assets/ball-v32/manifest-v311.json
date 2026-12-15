@@ -1,0 +1,2423 @@
+{
+  "version": "3.11.0",
+  "source": "BALL_FORGE_Six_Art.zip",
+  "zipSHA256": "d833e9aa917e56ae26bd63b8a133a94ddbfdc37b2a2e9c088d8017b6fb029e93",
+  "verified": 104,
+  "sourceBytes": 36187707,
+  "outputBytes": 11512230,
+  "assets": [
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_base.png",
+      "sourceSHA256": "7abcbf053732d4d5da9097d91bec6370236a91a07d2b116575679e697ad1c789",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_card.png",
+      "stage": "base",
+      "role": "card",
+      "pivot": [
+        0.5,
+        0.58212083984375
+      ],
+      "bodyDiameter": 0.688116328125,
+      "sha256": "7abcbf053732d4d5da9097d91bec6370236a91a07d2b116575679e697ad1c789",
+      "bytes": 185861,
+      "width": 512,
+      "height": 512,
+      "margin": 31
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_base.png",
+      "sourceSHA256": "7abcbf053732d4d5da9097d91bec6370236a91a07d2b116575679e697ad1c789",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_core.png",
+      "stage": "base",
+      "role": "core",
+      "pivot": [
+        0.5,
+        0.58212083984375
+      ],
+      "bodyDiameter": 0.688116328125,
+      "sha256": "6965bbe16be9a98962a0d64136bb5509197104bedba47fa62d2b474b7a876188",
+      "bytes": 64285,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_base.png",
+      "sourceSHA256": "7abcbf053732d4d5da9097d91bec6370236a91a07d2b116575679e697ad1c789",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_icon.png",
+      "stage": "base",
+      "role": "icon",
+      "pivot": [
+        0.5,
+        0.58212083984375
+      ],
+      "bodyDiameter": 0.688116328125,
+      "sha256": "3c96dd126df385fab7776031d1f9bd91c1c204262d675ac0f8f06642540f0b63",
+      "bytes": 21367,
+      "width": 128,
+      "height": 128,
+      "margin": 5
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_awakened.png",
+      "sourceSHA256": "8a40632877c28246567b784706d1e0da2764f6a7694c860d19a82945c9912ef8",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_awaken_card.png",
+      "stage": "awaken",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.58044609375
+      ],
+      "bodyDiameter": 0.68810697265625,
+      "sha256": "8a40632877c28246567b784706d1e0da2764f6a7694c860d19a82945c9912ef8",
+      "bytes": 230172,
+      "width": 512,
+      "height": 512,
+      "margin": 36
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_awakened.png",
+      "sourceSHA256": "8a40632877c28246567b784706d1e0da2764f6a7694c860d19a82945c9912ef8",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_awaken_core.png",
+      "stage": "awaken",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.58044609375
+      ],
+      "bodyDiameter": 0.68810697265625,
+      "sha256": "77b458030700b68913d9c1978ee65ca88299dc6241e11c6ea421552abd524c63",
+      "bytes": 75740,
+      "width": 256,
+      "height": 256,
+      "margin": 16
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_awakened.png",
+      "sourceSHA256": "8a40632877c28246567b784706d1e0da2764f6a7694c860d19a82945c9912ef8",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_awaken_icon.png",
+      "stage": "awaken",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.58044609375
+      ],
+      "bodyDiameter": 0.68810697265625,
+      "sha256": "5c2347fad9c12f219c37f86770b72d7a258d00c4a071f82df2bd5c48c78774b3",
+      "bytes": 23854,
+      "width": 128,
+      "height": 128,
+      "margin": 7
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_transcendent.png",
+      "sourceSHA256": "c3c4ed8b003554810f7ee12acb11c6f8fa3d307bac74a3badfcc4503bb83d7d2",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_transcend_card.png",
+      "stage": "transcend",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.5806022265625
+      ],
+      "bodyDiameter": 0.6884451171875,
+      "sha256": "c3c4ed8b003554810f7ee12acb11c6f8fa3d307bac74a3badfcc4503bb83d7d2",
+      "bytes": 257694,
+      "width": 512,
+      "height": 512,
+      "margin": 37
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_transcendent.png",
+      "sourceSHA256": "c3c4ed8b003554810f7ee12acb11c6f8fa3d307bac74a3badfcc4503bb83d7d2",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_transcend_core.png",
+      "stage": "transcend",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.5806022265625
+      ],
+      "bodyDiameter": 0.6884451171875,
+      "sha256": "9abcf41433173506a94359cd425a31eff196f74735af06d791183b03c2573b63",
+      "bytes": 80437,
+      "width": 256,
+      "height": 256,
+      "margin": 16
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/bodies/bomb_transcendent.png",
+      "sourceSHA256": "c3c4ed8b003554810f7ee12acb11c6f8fa3d307bac74a3badfcc4503bb83d7d2",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_transcend_icon.png",
+      "stage": "transcend",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.5806022265625
+      ],
+      "bodyDiameter": 0.6884451171875,
+      "sha256": "621bbc23c25c7d250982fda56cda1f2c18380376fc17b3d4caa03bcf82328403",
+      "bytes": 24461,
+      "width": 128,
+      "height": 128,
+      "margin": 7
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/objects/bomb/bomb_attach.png",
+      "sourceSHA256": "66d83c3c05ed023fe2347ed85d13d773717885e1ea56c5742fc647e5df78766d",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/parts/bomb_attach.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "a8f7854fa1baef7417a70c4dcc3fd450111a1000645c20c2fb09398dc008087e",
+      "bytes": 71083,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/objects/bomb/bomb_fuse.png",
+      "sourceSHA256": "e4128d0812218118ceeda9d98e3e4f68212d52f566d7cedd504f7c41a9b232b2",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/parts/bomb_fuse.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "cc9676c7b251cb137d9adc0556a948695ad957d6855ea1a6a7774b97fe93cd40",
+      "bytes": 39297,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/objects/bomb/bomb_blast_ring.png",
+      "sourceSHA256": "e15f1971ae9af5a53b0e82c57c7047240a5303a51157fafb494fa9a783713f6f",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/parts/bomb_blast_ring.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "9fcac1c0179ccb09bad8a5cdf2fd9529481a62c99726efd3ce6c18f90235d7d6",
+      "bytes": 73632,
+      "width": 256,
+      "height": 256,
+      "margin": 6
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/objects/bomb/bomb_warning.png",
+      "sourceSHA256": "2b9e5911b2ade3fddf40225393a9e9e613e28bd51123b7516cd4400b391d5567",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/parts/bomb_warning.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "b2ea52408508c40db0779f0f3216ffa5d77411ccdc4d7f48640f9586235ad1ac",
+      "bytes": 68843,
+      "width": 256,
+      "height": 256,
+      "margin": 12
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/classes/bomb/ball_bomb_domain_symbol.png",
+      "sourceSHA256": "ebf0afb59fee2c2f767e517551f3565f3c51cbc4659e0e09f3e58ee5917dad10",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "3305cac73a41910ed7ac3ac8f4712b8282b65651e7d1b6bc0851cf8c597bc6d9",
+      "bytes": 109426,
+      "width": 256,
+      "height": 256,
+      "margin": 2
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/classes/bomb/ball_bomb_aura.png",
+      "sourceSHA256": "2279597baae5addc90116bcd8993617a97870d0e17b63b260c827a6b8b5a2fd5",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "f5559aabf983b2fb4ce2122f2b6d760849ebf40ae679a5207d0dabbef309bd7b",
+      "bytes": 98891,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "visualId": "bomb_reborn",
+      "sourcePath": "ball-forge-six/classes/bomb/ball_bomb_ultimate_overlay.png",
+      "sourceSHA256": "37a0c58a9165c2711804449d053ecb35e77509ad037aab6d01d294cf36fe48cb",
+      "outputPath": "public/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "20eb9983b7aa52058ea02fd54e073e8520efd92308efbce7bbec84ac0af3b030",
+      "bytes": 91238,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_base.png",
+      "sourceSHA256": "9f16157f673b2da182c86b76914a0b9d92c1be800e477b27309634e4d1dbd7ae",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_card.png",
+      "stage": "base",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.50023005859375
+      ],
+      "bodyDiameter": 0.81558916015625,
+      "sha256": "9f16157f673b2da182c86b76914a0b9d92c1be800e477b27309634e4d1dbd7ae",
+      "bytes": 220439,
+      "width": 512,
+      "height": 512,
+      "margin": 35
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_base.png",
+      "sourceSHA256": "9f16157f673b2da182c86b76914a0b9d92c1be800e477b27309634e4d1dbd7ae",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_core.png",
+      "stage": "base",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.50023005859375
+      ],
+      "bodyDiameter": 0.81558916015625,
+      "sha256": "5995c8ee08893c3ae69815a33551c43e638c428c43161f6788d0bb349c7556e8",
+      "bytes": 75227,
+      "width": 256,
+      "height": 256,
+      "margin": 16
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_base.png",
+      "sourceSHA256": "9f16157f673b2da182c86b76914a0b9d92c1be800e477b27309634e4d1dbd7ae",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_icon.png",
+      "stage": "base",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.50023005859375
+      ],
+      "bodyDiameter": 0.81558916015625,
+      "sha256": "29304f41f59e80812a3e4e26735534bcfcafa28c1a4f4f53f69ddde25c6d1da3",
+      "bytes": 24751,
+      "width": 128,
+      "height": 128,
+      "margin": 7
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_awakened.png",
+      "sourceSHA256": "4b831e9a97f8be3ba5859f588f15525530e46c3e71b1e60128a16c10bdb10734",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_awaken_card.png",
+      "stage": "awaken",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.5000454296875
+      ],
+      "bodyDiameter": 0.81621150390625,
+      "sha256": "4b831e9a97f8be3ba5859f588f15525530e46c3e71b1e60128a16c10bdb10734",
+      "bytes": 256562,
+      "width": 512,
+      "height": 512,
+      "margin": 36
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_awakened.png",
+      "sourceSHA256": "4b831e9a97f8be3ba5859f588f15525530e46c3e71b1e60128a16c10bdb10734",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_awaken_core.png",
+      "stage": "awaken",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.5000454296875
+      ],
+      "bodyDiameter": 0.81621150390625,
+      "sha256": "097080c61dace9803750281c4fe5158c7a97d2ecc467081b6866eee4239e2d4b",
+      "bytes": 84810,
+      "width": 256,
+      "height": 256,
+      "margin": 16
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_awakened.png",
+      "sourceSHA256": "4b831e9a97f8be3ba5859f588f15525530e46c3e71b1e60128a16c10bdb10734",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_awaken_icon.png",
+      "stage": "awaken",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.5000454296875
+      ],
+      "bodyDiameter": 0.81621150390625,
+      "sha256": "9ae10ffb7c7075aca26f948095c383931443011dc08df230a81fa1e024480d77",
+      "bytes": 26615,
+      "width": 128,
+      "height": 128,
+      "margin": 7
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_transcendent.png",
+      "sourceSHA256": "4167dcc82c61e529f314dd5f446bf14e64cbaf36350bf8c43d91888b904ba97a",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_transcend_card.png",
+      "stage": "transcend",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.499445234375
+      ],
+      "bodyDiameter": 0.8164155078125,
+      "sha256": "4167dcc82c61e529f314dd5f446bf14e64cbaf36350bf8c43d91888b904ba97a",
+      "bytes": 317218,
+      "width": 512,
+      "height": 512,
+      "margin": 19
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_transcendent.png",
+      "sourceSHA256": "4167dcc82c61e529f314dd5f446bf14e64cbaf36350bf8c43d91888b904ba97a",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_transcend_core.png",
+      "stage": "transcend",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.499445234375
+      ],
+      "bodyDiameter": 0.8164155078125,
+      "sha256": "6e666757b09b5aac8386f15c708113d0f860d626d05824227fc54f88d28a0a16",
+      "bytes": 98245,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/bodies/current_transcendent.png",
+      "sourceSHA256": "4167dcc82c61e529f314dd5f446bf14e64cbaf36350bf8c43d91888b904ba97a",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_transcend_icon.png",
+      "stage": "transcend",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.499445234375
+      ],
+      "bodyDiameter": 0.8164155078125,
+      "sha256": "434aafb657dc0c565100e46e474fe935a9c54351a3a1b658e553f134b9cb2f51",
+      "bytes": 29405,
+      "width": 128,
+      "height": 128,
+      "margin": 2
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/objects/current/current_wave.png",
+      "sourceSHA256": "4ee3c8ed664a80def893924421834ecdc34ca80e9f7ed554d8d92e7d706b314e",
+      "outputPath": "public/assets/ball-v32/classes/current/parts/current_wave.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "7e580d08c6d2d574f0277b6194cc3b31e88412e4619248c8491f28b3671abe3d",
+      "bytes": 20931,
+      "width": 256,
+      "height": 256,
+      "margin": 14
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/objects/current/current_return_wave.png",
+      "sourceSHA256": "7f5cff763853eea8edd6044e8c0bdf5f61e6bd73e9f78d83b2cb75a6825ab246",
+      "outputPath": "public/assets/ball-v32/classes/current/parts/current_return_wave.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "f9ef17c678d874eb2887cca0197f6896403e3872db9d3102332f7d20212d69d0",
+      "bytes": 46566,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/objects/current/current_trail.png",
+      "sourceSHA256": "32034b7165c0af9f56713dd996edfcf4132c401b1e17e7165042ed33d03f34a4",
+      "outputPath": "public/assets/ball-v32/classes/current/parts/current_trail.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "d64c25fe36c841f1df6915eeae1209691edea8a0299aee012d8848d0934a7b73",
+      "bytes": 26837,
+      "width": 256,
+      "height": 256,
+      "margin": 12
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/objects/current/current_vortex.png",
+      "sourceSHA256": "4cc87b277372db64394af6f3d7e60353dfc9c6c8863d4164e9247e3c20c53b47",
+      "outputPath": "public/assets/ball-v32/classes/current/parts/current_vortex.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "d7f624314d3b5a666a149372db8adaceccf506ee82c01442773fd33a766e2bf7",
+      "bytes": 89049,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/classes/current/ball_current_domain_symbol.png",
+      "sourceSHA256": "e1774f8078592e307e9e5d67014ba6b0a3bd1bb8d8104ae9bd353edf3b5de0d6",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "cc005c530ac9e0f345c3f49f679ca359589b6f30d94a716f1893bb723ea43f6e",
+      "bytes": 96602,
+      "width": 256,
+      "height": 256,
+      "margin": 5
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/classes/current/ball_current_aura.png",
+      "sourceSHA256": "ea72bc462ca6589fbff68385f40240e14b9dc74da10ab3f4183de0a9b41f897b",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "3f9b69a160e541a2038380755077e21ba487447aa8af36f0e2784be06af5562d",
+      "bytes": 71105,
+      "width": 256,
+      "height": 256,
+      "margin": 4
+    },
+    {
+      "classId": "sig_current",
+      "visualId": "current",
+      "sourcePath": "ball-forge-six/classes/current/ball_current_ultimate_overlay.png",
+      "sourceSHA256": "f963eb49ab4fde3724453d143a18c03712b3bab848d022cce5aa6eb3670881c4",
+      "outputPath": "public/assets/ball-v32/classes/current/ball_current_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "3d9d1392b67809231f610423d90beef11e3da55548a335490bbad4ccabfb740a",
+      "bytes": 61382,
+      "width": 256,
+      "height": 256,
+      "margin": 8
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_base.png",
+      "sourceSHA256": "c42e86d5958ba17d92f437bc5abb3f0e190ff30f210aafc5aa5b25956d4ef336",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_card.png",
+      "stage": "base",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.50116712890625
+      ],
+      "bodyDiameter": 0.81590681640625,
+      "sha256": "c42e86d5958ba17d92f437bc5abb3f0e190ff30f210aafc5aa5b25956d4ef336",
+      "bytes": 200115,
+      "width": 512,
+      "height": 512,
+      "margin": 34
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_base.png",
+      "sourceSHA256": "c42e86d5958ba17d92f437bc5abb3f0e190ff30f210aafc5aa5b25956d4ef336",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_core.png",
+      "stage": "base",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.50116712890625
+      ],
+      "bodyDiameter": 0.81590681640625,
+      "sha256": "3c9f4fbda37099bc0066386f803a9cd831a43a17b4c2440c852ee479f8a1c854",
+      "bytes": 69902,
+      "width": 256,
+      "height": 256,
+      "margin": 15
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_base.png",
+      "sourceSHA256": "c42e86d5958ba17d92f437bc5abb3f0e190ff30f210aafc5aa5b25956d4ef336",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_icon.png",
+      "stage": "base",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.50116712890625
+      ],
+      "bodyDiameter": 0.81590681640625,
+      "sha256": "b193a66597590b2d9e205ebe60ef7bce432924bff4187f0bb1d02c71b6bc36d1",
+      "bytes": 23470,
+      "width": 128,
+      "height": 128,
+      "margin": 6
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_awakened.png",
+      "sourceSHA256": "c7529a19c233e71b70c61b9a06faa352e75cf34e33dd3cdd3f81805da354f2a0",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_awaken_card.png",
+      "stage": "awaken",
+      "role": "card",
+      "pivot": [
+        0.5,
+        0.49884474609375
+      ],
+      "bodyDiameter": 0.81632486328125,
+      "sha256": "c7529a19c233e71b70c61b9a06faa352e75cf34e33dd3cdd3f81805da354f2a0",
+      "bytes": 262650,
+      "width": 512,
+      "height": 512,
+      "margin": 30
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_awakened.png",
+      "sourceSHA256": "c7529a19c233e71b70c61b9a06faa352e75cf34e33dd3cdd3f81805da354f2a0",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_awaken_core.png",
+      "stage": "awaken",
+      "role": "core",
+      "pivot": [
+        0.5,
+        0.49884474609375
+      ],
+      "bodyDiameter": 0.81632486328125,
+      "sha256": "3b7842e74bc6107bc64fab8bfbc7f806ecb0fb55f1890d4638496fe55e752557",
+      "bytes": 86928,
+      "width": 256,
+      "height": 256,
+      "margin": 14
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_awakened.png",
+      "sourceSHA256": "c7529a19c233e71b70c61b9a06faa352e75cf34e33dd3cdd3f81805da354f2a0",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_awaken_icon.png",
+      "stage": "awaken",
+      "role": "icon",
+      "pivot": [
+        0.5,
+        0.49884474609375
+      ],
+      "bodyDiameter": 0.81632486328125,
+      "sha256": "bab6c229f1c09ba4249eb4bbcd3cc9d5a49b7be58e129734463a6565a8393c95",
+      "bytes": 27157,
+      "width": 128,
+      "height": 128,
+      "margin": 5
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_transcendent.png",
+      "sourceSHA256": "e3744159e171d70405fbaa9897eb4cd83fd106dc9ca5232c26401c67f3e992be",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_transcend_card.png",
+      "stage": "transcend",
+      "role": "card",
+      "pivot": [
+        0.4990234375,
+        0.499473203125
+      ],
+      "bodyDiameter": 0.81678966796875,
+      "sha256": "e3744159e171d70405fbaa9897eb4cd83fd106dc9ca5232c26401c67f3e992be",
+      "bytes": 330376,
+      "width": 512,
+      "height": 512,
+      "margin": 27
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_transcendent.png",
+      "sourceSHA256": "e3744159e171d70405fbaa9897eb4cd83fd106dc9ca5232c26401c67f3e992be",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_transcend_core.png",
+      "stage": "transcend",
+      "role": "core",
+      "pivot": [
+        0.4990234375,
+        0.499473203125
+      ],
+      "bodyDiameter": 0.81678966796875,
+      "sha256": "5d5aa5562689be558d939582366f62524281192fd0c0dfea7b20366bdf7789f1",
+      "bytes": 101236,
+      "width": 256,
+      "height": 256,
+      "margin": 11
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/bodies/dice_transcendent.png",
+      "sourceSHA256": "e3744159e171d70405fbaa9897eb4cd83fd106dc9ca5232c26401c67f3e992be",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_transcend_icon.png",
+      "stage": "transcend",
+      "role": "icon",
+      "pivot": [
+        0.4990234375,
+        0.499473203125
+      ],
+      "bodyDiameter": 0.81678966796875,
+      "sha256": "41033aacc3efa75d5381aa850ea59acfc6d2759ddb4b8fe6d8b295cad00723cb",
+      "bytes": 30343,
+      "width": 128,
+      "height": 128,
+      "margin": 4
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_roll_fx.png",
+      "sourceSHA256": "49d5572d04ca57506140426c10fa4f47e412a618d88f599a1af6e9211045c7b0",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_roll_fx.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "8ba709bcbc817d2d1a5a611374af021087057df49275c0b8177a2a90c93da3e0",
+      "bytes": 58536,
+      "width": 256,
+      "height": 256,
+      "margin": 8
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_result_fx.png",
+      "sourceSHA256": "6777bbbce74533d78ef9676313fd1af69628a6aabdb8409d52c2bd3432ff1b60",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_result_fx.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "337933eb1a5a893050a222176a0c1c7e3b1094c76d2dcc9fdfd43fedc147c38d",
+      "bytes": 60801,
+      "width": 256,
+      "height": 256,
+      "margin": 8
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pip.png",
+      "sourceSHA256": "0918a19330789d8b2fac19eb01289d55462b7448faa23ee51f5995ff283e5043",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pip.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2bfe254860b3285d6ac6cdc7edcb456b504008707bf8754565134e6c1f7d8bde",
+      "bytes": 60423,
+      "width": 256,
+      "height": 256,
+      "margin": 11
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_halo.png",
+      "sourceSHA256": "df3c9edea388471a5c2758fb02391d96745cc39fe786386ffd0ecbdca59644e8",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_halo.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "f9f537263d33a72a0156116da0a83d4b4abfc56ecc7c529dd5112d91bdaf9c0c",
+      "bytes": 76909,
+      "width": 256,
+      "height": 256,
+      "margin": 10
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pips_1.png",
+      "sourceSHA256": "f7354433211acdea6f15fe96241311839f02390a4362efc6d504664b68f116e7",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pips_1.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "3dc20537bf418eaf744ba90c0d13dcf635ada6166fd57db27e0f9f5128c25322",
+      "bytes": 14575,
+      "width": 256,
+      "height": 256,
+      "margin": 85
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pips_2.png",
+      "sourceSHA256": "3f184c4ef92c69a62eaee76e4aac8826855b16c6edd770977c279b2f2716b0c4",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pips_2.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "8a198f5871828e06ef448290488ef6d595d3475ded275c42c82c6caee69d636c",
+      "bytes": 18444,
+      "width": 256,
+      "height": 256,
+      "margin": 44
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pips_3.png",
+      "sourceSHA256": "b472e5e7eee188b602275f4cba0d95e2a7cf1b42eaff3d4fac2a7ace3e80c545",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pips_3.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "ddb4b40bd52b8c9f1e45b5f67eee1a22f3534cb25011a865bdb4ede4d938d610",
+      "bytes": 20403,
+      "width": 256,
+      "height": 256,
+      "margin": 49
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pips_4.png",
+      "sourceSHA256": "40153ae9d63e207952a9ebb2eee0ab6de479368f40f79f03b14aecaad1764c8d",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pips_4.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "43f6df1cabc03ed8d62fefec56751937eb3b580fde3b4616739bb38e439b3014",
+      "bytes": 26547,
+      "width": 256,
+      "height": 256,
+      "margin": 49
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pips_5.png",
+      "sourceSHA256": "ddb4e4e9817693bd92e7f788e67bab4394c498dee83b846bffb21f0d9b1133a2",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pips_5.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "669e21f5fe26240b64f128f12a78cd97fa47bd7067bcd9a5d370744bb114fb37",
+      "bytes": 33017,
+      "width": 256,
+      "height": 256,
+      "margin": 49
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/objects/dice/dice_pips_6.png",
+      "sourceSHA256": "107bde711de8a69c4bb315161c163871dbbf678a90b77d099fdf18c405d5168d",
+      "outputPath": "public/assets/ball-v32/classes/dice/parts/dice_pips_6.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "567853caf3b037710c3a317a3a803fdbb4cbaae9678d99079f112f6e02ed8922",
+      "bytes": 39126,
+      "width": 256,
+      "height": 256,
+      "margin": 49
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/classes/dice/ball_dice_domain_symbol.png",
+      "sourceSHA256": "7da082891b1b823131e09e7d785577b891ebbb9e4d02f81900fdb0aa9c7b89c6",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "40fa94a271582260d747a4dae6e15516ef0fa1224b94cd0b48631dedf2aba016",
+      "bytes": 108432,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/classes/dice/ball_dice_aura.png",
+      "sourceSHA256": "ddc5029e806e6e0a50c12645feeb7146f7a80a925312288c0394eb9089c46a1f",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "e02c08d43927978a92b84b7c5c0741fc126866ba64a9403c3a9bca43fd798f21",
+      "bytes": 75771,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_dice",
+      "visualId": "dice",
+      "sourcePath": "ball-forge-six/classes/dice/ball_dice_ultimate_overlay.png",
+      "sourceSHA256": "475ed50eab60ff8713a50e94933ccb06c1645a031bbebe6be5cc34fa83cdb6dc",
+      "outputPath": "public/assets/ball-v32/classes/dice/ball_dice_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "d0e33d24e0a8b131af94f06b6d8a5384e2a2fe68f136522e4694a0d7a3079d65",
+      "bytes": 73751,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_base.png",
+      "sourceSHA256": "c6b4a918ea5d1a012e52aea2e25452c6ef9e48f072704ca7f1cdea4b2a09a4cc",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_card.png",
+      "stage": "base",
+      "role": "card",
+      "pivot": [
+        0.5,
+        0.51846201171875
+      ],
+      "bodyDiameter": 0.79730623046875,
+      "sha256": "c6b4a918ea5d1a012e52aea2e25452c6ef9e48f072704ca7f1cdea4b2a09a4cc",
+      "bytes": 245771,
+      "width": 512,
+      "height": 512,
+      "margin": 42
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_base.png",
+      "sourceSHA256": "c6b4a918ea5d1a012e52aea2e25452c6ef9e48f072704ca7f1cdea4b2a09a4cc",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_core.png",
+      "stage": "base",
+      "role": "core",
+      "pivot": [
+        0.5,
+        0.51846201171875
+      ],
+      "bodyDiameter": 0.79730623046875,
+      "sha256": "a17fa62528cb03ed53d4885e7def1d73d32eaa8ab9fa8573b5d037e2ef20848d",
+      "bytes": 80304,
+      "width": 256,
+      "height": 256,
+      "margin": 18
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_base.png",
+      "sourceSHA256": "c6b4a918ea5d1a012e52aea2e25452c6ef9e48f072704ca7f1cdea4b2a09a4cc",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_icon.png",
+      "stage": "base",
+      "role": "icon",
+      "pivot": [
+        0.5,
+        0.51846201171875
+      ],
+      "bodyDiameter": 0.79730623046875,
+      "sha256": "99f0e4823337c650f4eefd7b5560c63da35ce7062444f71fcc03c2357eb07c0e",
+      "bytes": 25292,
+      "width": 128,
+      "height": 128,
+      "margin": 8
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_awakened.png",
+      "sourceSHA256": "9d3aabf1d9c9405715691e0ecce26c5f12b531cba0ad3828db5f5d2431bfa5af",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_awaken_card.png",
+      "stage": "awaken",
+      "role": "card",
+      "pivot": [
+        0.5,
+        0.51886236328125
+      ],
+      "bodyDiameter": 0.79756283203125,
+      "sha256": "9d3aabf1d9c9405715691e0ecce26c5f12b531cba0ad3828db5f5d2431bfa5af",
+      "bytes": 294152,
+      "width": 512,
+      "height": 512,
+      "margin": 39
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_awakened.png",
+      "sourceSHA256": "9d3aabf1d9c9405715691e0ecce26c5f12b531cba0ad3828db5f5d2431bfa5af",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_awaken_core.png",
+      "stage": "awaken",
+      "role": "core",
+      "pivot": [
+        0.5,
+        0.51886236328125
+      ],
+      "bodyDiameter": 0.79756283203125,
+      "sha256": "f94d5e5716ec5753330ba36461b1dc33b483f9bc94177c915012c2438866009f",
+      "bytes": 93135,
+      "width": 256,
+      "height": 256,
+      "margin": 17
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_awakened.png",
+      "sourceSHA256": "9d3aabf1d9c9405715691e0ecce26c5f12b531cba0ad3828db5f5d2431bfa5af",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_awaken_icon.png",
+      "stage": "awaken",
+      "role": "icon",
+      "pivot": [
+        0.5,
+        0.51886236328125
+      ],
+      "bodyDiameter": 0.79756283203125,
+      "sha256": "729dd1036142b827f48fd1302f06e420a0642ee15ac59bd098765499852d6e65",
+      "bytes": 28144,
+      "width": 128,
+      "height": 128,
+      "margin": 7
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_transcendent.png",
+      "sourceSHA256": "8d30904bd3afeb69f41d01dc087b1d51678167075606d33c1418bc6024d9c66c",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_transcend_card.png",
+      "stage": "transcend",
+      "role": "card",
+      "pivot": [
+        0.5,
+        0.5178804296875
+      ],
+      "bodyDiameter": 0.7974698046875,
+      "sha256": "8d30904bd3afeb69f41d01dc087b1d51678167075606d33c1418bc6024d9c66c",
+      "bytes": 331023,
+      "width": 512,
+      "height": 512,
+      "margin": 19
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_transcendent.png",
+      "sourceSHA256": "8d30904bd3afeb69f41d01dc087b1d51678167075606d33c1418bc6024d9c66c",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_transcend_core.png",
+      "stage": "transcend",
+      "role": "core",
+      "pivot": [
+        0.5,
+        0.5178804296875
+      ],
+      "bodyDiameter": 0.7974698046875,
+      "sha256": "c6906400df413afb35438f0d9afa49fc2dd9fed5e1d02037128285d712b2ece8",
+      "bytes": 101606,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/bodies/mason_transcendent.png",
+      "sourceSHA256": "8d30904bd3afeb69f41d01dc087b1d51678167075606d33c1418bc6024d9c66c",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_transcend_icon.png",
+      "stage": "transcend",
+      "role": "icon",
+      "pivot": [
+        0.5,
+        0.5178804296875
+      ],
+      "bodyDiameter": 0.7974698046875,
+      "sha256": "16668eb213cf0a94e39a1960192aece577d7b553c92753f62cd274901db913d2",
+      "bytes": 30149,
+      "width": 128,
+      "height": 128,
+      "margin": 2
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/objects/mason/mason_wall_short.png",
+      "sourceSHA256": "89ec1fad44c092f62855ce78f433bc81acfd06075aa27039258252fe4c2734cc",
+      "outputPath": "public/assets/ball-v32/classes/mason/parts/mason_wall_short.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "f49f14fc2b54c31e2ae5144a634c681683640b7c338ba4d58701d033b1321ef2",
+      "bytes": 30349,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/objects/mason/mason_wall_long.png",
+      "sourceSHA256": "7935879933743ef4082b0c1daa8159fc8f04a0ab41324c0f3b467bc5809846ae",
+      "outputPath": "public/assets/ball-v32/classes/mason/parts/mason_wall_long.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "1cdfa29da7ea4c8fe1e710e162c97c670ebf27ebf29f62d78ec170901ff09d36",
+      "bytes": 16588,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/objects/mason/mason_circle.png",
+      "sourceSHA256": "c037845b56b1e35af7f6c3f0e0f2cb56bcc6ce6954b5782ec3d62e6587df597f",
+      "outputPath": "public/assets/ball-v32/classes/mason/parts/mason_circle.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "aa100ed1202c169bc2e820d1a639edf6a4840ffc069f6f4d93a32da5a187b466",
+      "bytes": 105812,
+      "width": 256,
+      "height": 256,
+      "margin": 8
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/objects/mason/mason_wall_preview.png",
+      "sourceSHA256": "79ef5a8a754989279573a6e61e1c0539b1590d0a1be4716e87a2d40dea8ff246",
+      "outputPath": "public/assets/ball-v32/classes/mason/parts/mason_wall_preview.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "bed94537863775bf042a6383aaadabc121a6ea919fc44d27341c7c55893cb45c",
+      "bytes": 23351,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/objects/mason/mason_break.png",
+      "sourceSHA256": "702a7c82d4e88bce2e19a10c5f91ab2bcf64f9284626cc44cd3a2a3a6a0fa854",
+      "outputPath": "public/assets/ball-v32/classes/mason/parts/mason_break.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "04f1d9e07ecb0194ea99cdc803f8d442e9a98584493cb0703fdc8af7de9f3379",
+      "bytes": 43418,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/classes/mason/ball_mason_domain_symbol.png",
+      "sourceSHA256": "a00b68fb02b26e16e4d28041b348980e062029385fb728be26c0488872ef2b70",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "0e56ebaff29c485491863c847f7fac7d7ec890d715989d3dfebc6d9afa09bed1",
+      "bytes": 104138,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/classes/mason/ball_mason_aura.png",
+      "sourceSHA256": "3552d471c0caec0349fb8da5f96cda90ab14999169d0f910ae9c4b092f192fc5",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "03a832f1589697c422d5d91b4db8a4b63d01f1dbcae92afdeea4e943c2080d2d",
+      "bytes": 86323,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_mason",
+      "visualId": "mason",
+      "sourcePath": "ball-forge-six/classes/mason/ball_mason_ultimate_overlay.png",
+      "sourceSHA256": "d06b2741f7fa672db65af3f4b09d617c5652fa5aa41e77766aa78bafb39c157b",
+      "outputPath": "public/assets/ball-v32/classes/mason/ball_mason_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "461ef56f7415533a9f08490aada1e3766ba2d45f56dc2eea5eb16cbc00b7e258",
+      "bytes": 69639,
+      "width": 256,
+      "height": 256,
+      "margin": 9
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_base.png",
+      "sourceSHA256": "a38cfe8b13232677c88c2702b0b5a45fbaa378e75093ccc00657120ea340b53f",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_card.png",
+      "stage": "base",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.61166140625
+      ],
+      "bodyDiameter": 0.652812109375,
+      "sha256": "a38cfe8b13232677c88c2702b0b5a45fbaa378e75093ccc00657120ea340b53f",
+      "bytes": 172147,
+      "width": 512,
+      "height": 512,
+      "margin": 27
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_base.png",
+      "sourceSHA256": "a38cfe8b13232677c88c2702b0b5a45fbaa378e75093ccc00657120ea340b53f",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_core.png",
+      "stage": "base",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.61166140625
+      ],
+      "bodyDiameter": 0.652812109375,
+      "sha256": "ad9a62b7c4da1f5932b2283a120c0960070cc9b52a90d632084662d6b7e5c66c",
+      "bytes": 57750,
+      "width": 256,
+      "height": 256,
+      "margin": 11
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_base.png",
+      "sourceSHA256": "a38cfe8b13232677c88c2702b0b5a45fbaa378e75093ccc00657120ea340b53f",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_icon.png",
+      "stage": "base",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.61166140625
+      ],
+      "bodyDiameter": 0.652812109375,
+      "sha256": "74de54ca5f3bca17c885cb4c7f4e1879ec9961c0e53a9215857309badeb0a8b8",
+      "bytes": 18899,
+      "width": 128,
+      "height": 128,
+      "margin": 4
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_awakened.png",
+      "sourceSHA256": "56fd6a3092151286c02adbbba9401ce56765eeb5f68b986aa219de260b797185",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_awaken_card.png",
+      "stage": "awaken",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.61129638671875
+      ],
+      "bodyDiameter": 0.65269953125,
+      "sha256": "56fd6a3092151286c02adbbba9401ce56765eeb5f68b986aa219de260b797185",
+      "bytes": 203762,
+      "width": 512,
+      "height": 512,
+      "margin": 30
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_awakened.png",
+      "sourceSHA256": "56fd6a3092151286c02adbbba9401ce56765eeb5f68b986aa219de260b797185",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_awaken_core.png",
+      "stage": "awaken",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.61129638671875
+      ],
+      "bodyDiameter": 0.65269953125,
+      "sha256": "41c35ee937a1f719a22e482a76e2544eb436b34f3ceae80db533491c144e737a",
+      "bytes": 65523,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_awakened.png",
+      "sourceSHA256": "56fd6a3092151286c02adbbba9401ce56765eeb5f68b986aa219de260b797185",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_awaken_icon.png",
+      "stage": "awaken",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.61129638671875
+      ],
+      "bodyDiameter": 0.65269953125,
+      "sha256": "5a91dc161dce128a6ff40b7ed09e7aefa1a4747d2bc60880da439f9467fcd329",
+      "bytes": 20552,
+      "width": 128,
+      "height": 128,
+      "margin": 5
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_transcendent.png",
+      "sourceSHA256": "46b895b6dd29ee3c8f1abc6360045c0e51797bb2bebe81524aa92d461fee50cd",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_transcend_card.png",
+      "stage": "transcend",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.611391015625
+      ],
+      "bodyDiameter": 0.65252689453125,
+      "sha256": "46b895b6dd29ee3c8f1abc6360045c0e51797bb2bebe81524aa92d461fee50cd",
+      "bytes": 240157,
+      "width": 512,
+      "height": 512,
+      "margin": 30
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_transcendent.png",
+      "sourceSHA256": "46b895b6dd29ee3c8f1abc6360045c0e51797bb2bebe81524aa92d461fee50cd",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_transcend_core.png",
+      "stage": "transcend",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.611391015625
+      ],
+      "bodyDiameter": 0.65252689453125,
+      "sha256": "55846058770baa11ca8b709228cadcaf017fd1128b2154ea646e6b3091f347a5",
+      "bytes": 73503,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/bodies/pendulum_transcendent.png",
+      "sourceSHA256": "46b895b6dd29ee3c8f1abc6360045c0e51797bb2bebe81524aa92d461fee50cd",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_transcend_icon.png",
+      "stage": "transcend",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.611391015625
+      ],
+      "bodyDiameter": 0.65252689453125,
+      "sha256": "77bb23c47a08de01cf20a87bf32ddac022017a06454d52485954c7e8cb9968cc",
+      "bytes": 21760,
+      "width": 128,
+      "height": 128,
+      "margin": 5
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/objects/pendulum/pendulum_anchor.png",
+      "sourceSHA256": "4631aa25cb937bb80fd19761d01d6fb0bc41cb3017503df794aa473651fdbb63",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/parts/pendulum_anchor.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "f4f73688d227bf270fdec3d7d58960483d4c5b0929b45145bf6e2e8dd6917275",
+      "bytes": 34063,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/objects/pendulum/pendulum_chain.png",
+      "sourceSHA256": "93aa06e2957d86fb5f185197b6b906c9a0cbf64c24976146bfb4c0ba3357f87f",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/parts/pendulum_chain.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "c02cb800ec5672e0a37b7319e1ff2a2c72b2590db4e47e06b006832a02c879d6",
+      "bytes": 21475,
+      "width": 256,
+      "height": 256,
+      "margin": 18
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/objects/pendulum/pendulum_arc_fx.png",
+      "sourceSHA256": "9daa08ffa336bc5315da16bfefe292e5f3fa2f26aba3fb820d3dcb432dce2aa2",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/parts/pendulum_arc_fx.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        -0.0458984375
+      ],
+      "bodyDiameter": null,
+      "sha256": "ac987506bd99594fd325fb5ea05b80a2a118afb85783ee12829862f417db49a9",
+      "bytes": 27312,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/objects/pendulum/pendulum_axis.png",
+      "sourceSHA256": "520a2ab04fc803612522898c40e354568505539ba3f42e52bed0e00bbe92a07a",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/parts/pendulum_axis.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "349e0652471f137d933dce1a3ad3de0fba20e0b72530b0a550188ca9385ea2dc",
+      "bytes": 64713,
+      "width": 256,
+      "height": 256,
+      "margin": 15
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/classes/pendulum/ball_pendulum_domain_symbol.png",
+      "sourceSHA256": "527bf781995f4fae11e38363a302ec3e7f62b7108dd70b8c5b3a94d27e6adab1",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "bf58a8519a9e57ab6b996925ce3f99af5895beb6dde263ca06b2408cbc4d1f01",
+      "bytes": 106758,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/classes/pendulum/ball_pendulum_aura.png",
+      "sourceSHA256": "abfcb3f2c344e5c3eb898e71f68136081df062f952cbc3613fe9665ec0ad1357",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "61ff794c234f6dce2c8dded243cbb6007da4d6a789d35b9027a71c8ffc0a7880",
+      "bytes": 84407,
+      "width": 256,
+      "height": 256,
+      "margin": 6
+    },
+    {
+      "classId": "sig_pendulum",
+      "visualId": "pendulum",
+      "sourcePath": "ball-forge-six/classes/pendulum/ball_pendulum_ultimate_overlay.png",
+      "sourceSHA256": "5c26cd8a0ce423c59ad257f25347f4fdfc1edabe273d445072f632c357888418",
+      "outputPath": "public/assets/ball-v32/classes/pendulum/ball_pendulum_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "f7bb82ebc98d24586d763d2a86e75bcd7fa1f465622799d0bfb1e4ccd00772d7",
+      "bytes": 65494,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_base.png",
+      "sourceSHA256": "73618e2588393a0c86616bb653ecaa926320a0645b7e19c50189df619d4fe676",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_card.png",
+      "stage": "base",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.50020501953125
+      ],
+      "bodyDiameter": 0.8167024609375,
+      "sha256": "73618e2588393a0c86616bb653ecaa926320a0645b7e19c50189df619d4fe676",
+      "bytes": 231805,
+      "width": 512,
+      "height": 512,
+      "margin": 40
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_base.png",
+      "sourceSHA256": "73618e2588393a0c86616bb653ecaa926320a0645b7e19c50189df619d4fe676",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_core.png",
+      "stage": "base",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.50020501953125
+      ],
+      "bodyDiameter": 0.8167024609375,
+      "sha256": "68c4bd4842595a2e991915e5986f0a3f8d6c15ef08bae95a382a4015696d1ad4",
+      "bytes": 78723,
+      "width": 256,
+      "height": 256,
+      "margin": 17
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_base.png",
+      "sourceSHA256": "73618e2588393a0c86616bb653ecaa926320a0645b7e19c50189df619d4fe676",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_icon.png",
+      "stage": "base",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.50020501953125
+      ],
+      "bodyDiameter": 0.8167024609375,
+      "sha256": "ea684c0cc201f87ddf11742c4cb52f0d0be76360f49c4ae123228138396a95b3",
+      "bytes": 25332,
+      "width": 128,
+      "height": 128,
+      "margin": 7
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_awakened.png",
+      "sourceSHA256": "cef3181dd8e6cbdedcc49d68cfd1a541f8a8b99ce8ea9e4179b9732cf9ecdd0b",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_awaken_card.png",
+      "stage": "awaken",
+      "role": "card",
+      "pivot": [
+        0.5009765625,
+        0.49915857421875
+      ],
+      "bodyDiameter": 0.81723455078125,
+      "sha256": "cef3181dd8e6cbdedcc49d68cfd1a541f8a8b99ce8ea9e4179b9732cf9ecdd0b",
+      "bytes": 297661,
+      "width": 512,
+      "height": 512,
+      "margin": 21
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_awakened.png",
+      "sourceSHA256": "cef3181dd8e6cbdedcc49d68cfd1a541f8a8b99ce8ea9e4179b9732cf9ecdd0b",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_awaken_core.png",
+      "stage": "awaken",
+      "role": "core",
+      "pivot": [
+        0.5009765625,
+        0.49915857421875
+      ],
+      "bodyDiameter": 0.81723455078125,
+      "sha256": "11cea376501f95bb99c866282b0989799d20f8c171b406fde4d6a706ef12f53d",
+      "bytes": 96117,
+      "width": 256,
+      "height": 256,
+      "margin": 9
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_awakened.png",
+      "sourceSHA256": "cef3181dd8e6cbdedcc49d68cfd1a541f8a8b99ce8ea9e4179b9732cf9ecdd0b",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_awaken_icon.png",
+      "stage": "awaken",
+      "role": "icon",
+      "pivot": [
+        0.5009765625,
+        0.49915857421875
+      ],
+      "bodyDiameter": 0.81723455078125,
+      "sha256": "eb26743aed2c4ee9bc50a3dea7729f8bf5a878522cb3c3b5a4239b64eb792eae",
+      "bytes": 29569,
+      "width": 128,
+      "height": 128,
+      "margin": 3
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_transcendent.png",
+      "sourceSHA256": "a6152563a583a453bfbe0808598470fdbd6d3edcfc3e0de989e1a77ec6a9fa35",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_transcend_card.png",
+      "stage": "transcend",
+      "role": "card",
+      "pivot": [
+        0.5,
+        0.49971673828125
+      ],
+      "bodyDiameter": 0.81645318359375,
+      "sha256": "a6152563a583a453bfbe0808598470fdbd6d3edcfc3e0de989e1a77ec6a9fa35",
+      "bytes": 324623,
+      "width": 512,
+      "height": 512,
+      "margin": 32
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_transcendent.png",
+      "sourceSHA256": "a6152563a583a453bfbe0808598470fdbd6d3edcfc3e0de989e1a77ec6a9fa35",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_transcend_core.png",
+      "stage": "transcend",
+      "role": "core",
+      "pivot": [
+        0.5,
+        0.49971673828125
+      ],
+      "bodyDiameter": 0.81645318359375,
+      "sha256": "2dca09a6f1439525233c9c0fd32e3894f40b2f4ee3e056c70f88fc7f2d0dbf9a",
+      "bytes": 101155,
+      "width": 256,
+      "height": 256,
+      "margin": 14
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/bodies/sporearmor_transcendent.png",
+      "sourceSHA256": "a6152563a583a453bfbe0808598470fdbd6d3edcfc3e0de989e1a77ec6a9fa35",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_transcend_icon.png",
+      "stage": "transcend",
+      "role": "icon",
+      "pivot": [
+        0.5,
+        0.49971673828125
+      ],
+      "bodyDiameter": 0.81645318359375,
+      "sha256": "e89e3d6dc2976a87c3cb39e2976aebf595e2e0595ae6637c1db4f5b73eeebacc",
+      "bytes": 30549,
+      "width": 128,
+      "height": 128,
+      "margin": 6
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/objects/sporearmor/spore_cloud.png",
+      "sourceSHA256": "614eb271ad0e9c1670c4b26c40e9a2d2b23b385f270f511a27d7f051a734673d",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/parts/spore_cloud.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "80beaa8d433e28ed491f52d15ccc9f38bbdd34d8f0fc79a54fc2ef48c05a8b59",
+      "bytes": 36694,
+      "width": 256,
+      "height": 256,
+      "margin": 14
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/objects/sporearmor/spore_node.png",
+      "sourceSHA256": "17a9a15e7df5b5ae12b8653967961f87420314eac6bd114ad84dee3f48f3ae62",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/parts/spore_node.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "00a38ebc09f3a80bd57b86ac52683e7a2a95d8d7c1bb95267946670a9495391f",
+      "bytes": 72374,
+      "width": 256,
+      "height": 256,
+      "margin": 14
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/objects/sporearmor/spore_scatter.png",
+      "sourceSHA256": "048dfb4b4f484bbc9ab6ffdd2b4dd7f7c8468d1afd231905c53f0270352ebedb",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/parts/spore_scatter.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "918b5a5a9570d931c615bbaada5b771ffdb0e263f8f9490f81e3ecc9e3f19dfa",
+      "bytes": 79015,
+      "width": 256,
+      "height": 256,
+      "margin": 12
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/objects/sporearmor/spore_burst.png",
+      "sourceSHA256": "3763b37d69007dda0eaa9628d248a8e667551d16cbcd3a05417441a291424154",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/parts/spore_burst.png",
+      "stage": null,
+      "role": "object",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "4ce0aa88dff651db2a345c22e113268afb708e79e8f02140b10585e095b2bf15",
+      "bytes": 85596,
+      "width": 256,
+      "height": 256,
+      "margin": 13
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/classes/sporearmor/ball_sporearmor_domain_symbol.png",
+      "sourceSHA256": "0b452f131661ddf89342c7d538d6d49d3516507599b50f254147638343877561",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "360b0154046c8b4eb007684aa67e60358c2fc36d15f879f4969e0fe459bc96c8",
+      "bytes": 93895,
+      "width": 256,
+      "height": 256,
+      "margin": 6
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/classes/sporearmor/ball_sporearmor_aura.png",
+      "sourceSHA256": "f7306d9f9761da5c94f266dc852114a16eee1a9dddedbf3ad883d47f96a0f336",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "edce4335b8198ec4830b08c1930f24fa60fb81f877e4f7e673b8b3b5eab38611",
+      "bytes": 77377,
+      "width": 256,
+      "height": 256,
+      "margin": 8
+    },
+    {
+      "classId": "sig_sporearmor",
+      "visualId": "sporearmor",
+      "sourcePath": "ball-forge-six/classes/sporearmor/ball_sporearmor_ultimate_overlay.png",
+      "sourceSHA256": "accf1aa5f1c4aebc9623a29305996191cd0b0b302c8ed11c811e7a9b5a11c3c5",
+      "outputPath": "public/assets/ball-v32/classes/sporearmor/ball_sporearmor_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "59cf1e386ca9a7ef40fb12031bfc76f96e1cb2cc1bfcea5ae54373d158032727",
+      "bytes": 83090,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_brawler",
+      "visualId": "brawler",
+      "sourcePath": "ball-forge-six/classes/brawler/ball_brawler_domain_symbol.png",
+      "sourceSHA256": "425c3ddfa6b4a8728be7a884940f500e61ddb15e69f8224a44d170cae2c91b96",
+      "outputPath": "public/assets/ball-v32/classes/brawler/ball_brawler_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "4d67d9441bf89b89451627a95a9696464a2534e9625c7d171ff7b6b560d2d41e",
+      "bytes": 95635,
+      "width": 256,
+      "height": 256,
+      "margin": 10
+    },
+    {
+      "classId": "sig_brawler",
+      "visualId": "brawler",
+      "sourcePath": "ball-forge-six/classes/brawler/ball_brawler_aura.png",
+      "sourceSHA256": "7f0fb853fc002c942ce354ee6d6992b638417cd977fb9cdf17c93920dcf1fadd",
+      "outputPath": "public/assets/ball-v32/classes/brawler/ball_brawler_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "0905c39348d7965e06717ac0b85c3e4b53eb14b370a1297cf3f46d9c1cca7fe4",
+      "bytes": 79716,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_brawler",
+      "visualId": "brawler",
+      "sourcePath": "ball-forge-six/classes/brawler/ball_brawler_ultimate_overlay.png",
+      "sourceSHA256": "862a9bfda78c4125b6d40d371e6e68d0b4337b8f54546b72507e21629e04f719",
+      "outputPath": "public/assets/ball-v32/classes/brawler/ball_brawler_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "b65fa0f0dfcaba17c22c6cc5805fe864e9a3490c3431c298bb1dd3a2047406f9",
+      "bytes": 73703,
+      "width": 256,
+      "height": 256,
+      "margin": 8
+    },
+    {
+      "classId": "sig_taichi",
+      "visualId": "taichi",
+      "sourcePath": "ball-forge-six/classes/taichi/ball_taichi_domain_symbol.png",
+      "sourceSHA256": "a27fc1abfa9d71f6a4c207dcc19b074249db1da52bf15b970fbf3de39e292e19",
+      "outputPath": "public/assets/ball-v32/classes/taichi/ball_taichi_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "e52c0693c0a1877f38c4a09cff692799424b1867a2f0fdd0718e604e0825ab79",
+      "bytes": 100261,
+      "width": 256,
+      "height": 256,
+      "margin": 6
+    },
+    {
+      "classId": "sig_taichi",
+      "visualId": "taichi",
+      "sourcePath": "ball-forge-six/classes/taichi/ball_taichi_aura.png",
+      "sourceSHA256": "323a9afcfdadd7a4ddc40eb7a8d267189f07351bc87844eacabf0719bcb0e510",
+      "outputPath": "public/assets/ball-v32/classes/taichi/ball_taichi_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "302c4893b741c6da8373c5f6d4ed3ff385ea663c8a8358b9921b480aaa677435",
+      "bytes": 80670,
+      "width": 256,
+      "height": 256,
+      "margin": 6
+    },
+    {
+      "classId": "sig_taichi",
+      "visualId": "taichi",
+      "sourcePath": "ball-forge-six/classes/taichi/ball_taichi_ultimate_overlay.png",
+      "sourceSHA256": "932e78603c70ebb32beeb4f68ee11a2bb7bb6cc07fdabde0085fead49885c2f7",
+      "outputPath": "public/assets/ball-v32/classes/taichi/ball_taichi_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2702e3162b42054ff0bae129bf1e35740dbfdfb11b9df6792177a29d51083cc7",
+      "bytes": 76105,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_rail",
+      "visualId": "rail",
+      "sourcePath": "ball-forge-six/classes/rail/ball_rail_domain_symbol.png",
+      "sourceSHA256": "e1e1fdd6813c2190b097d91c289117d443b4adb67399f51166431bdfe8d38b28",
+      "outputPath": "public/assets/ball-v32/classes/rail/ball_rail_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "450419f7276c651b3dd2d808341bd135334fca38d91f6694ce49b954034ffa44",
+      "bytes": 89299,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_rail",
+      "visualId": "rail",
+      "sourcePath": "ball-forge-six/classes/rail/ball_rail_aura.png",
+      "sourceSHA256": "c79a4c6b8ac26fac7f017357361fde22759e0f279f69445fa84a2cb2dbfe4ff5",
+      "outputPath": "public/assets/ball-v32/classes/rail/ball_rail_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "88d4494d4aa465edbb90ff4a7e3799d653fc652e640ff456e17db4e1fb02602d",
+      "bytes": 76024,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_rail",
+      "visualId": "rail",
+      "sourcePath": "ball-forge-six/classes/rail/ball_rail_ultimate_overlay.png",
+      "sourceSHA256": "7e2d1e3678fe463c6c711454003f6f318f14f1b788da9473a18db49a5674552b",
+      "outputPath": "public/assets/ball-v32/classes/rail/ball_rail_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "ca4539c4b7108c47d5a3bbfa4669a2cdb327be8d9fc49d74661fb6555a3ad5ec",
+      "bytes": 48954,
+      "width": 256,
+      "height": 256,
+      "margin": 24
+    },
+    {
+      "classId": "sig_one_punch",
+      "visualId": "one_punch",
+      "sourcePath": "ball-forge-six/classes/one_punch/ball_one_punch_domain_symbol.png",
+      "sourceSHA256": "3b85d121d4edf9fa58b60015e3300aa1621760c48e726e6c545176c06659c94a",
+      "outputPath": "public/assets/ball-v32/classes/one_punch/ball_one_punch_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2c5d551160efadfbc30190ce2f7e254cb9f75bfb5c98ca0841d641e683232696",
+      "bytes": 94190,
+      "width": 256,
+      "height": 256,
+      "margin": 1
+    },
+    {
+      "classId": "sig_one_punch",
+      "visualId": "one_punch",
+      "sourcePath": "ball-forge-six/classes/one_punch/ball_one_punch_aura.png",
+      "sourceSHA256": "1370ef35de873b5ca7fa61b9cec413f806bf331b512b5f092c1679f18e168fe0",
+      "outputPath": "public/assets/ball-v32/classes/one_punch/ball_one_punch_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2d2ac3bd85131eb86d2792c26c61718c1f67c99562ec820e5f5f0cb2fc53ac66",
+      "bytes": 63155,
+      "width": 256,
+      "height": 256,
+      "margin": 5
+    },
+    {
+      "classId": "sig_one_punch",
+      "visualId": "one_punch",
+      "sourcePath": "ball-forge-six/classes/one_punch/ball_one_punch_ultimate_overlay.png",
+      "sourceSHA256": "44600e553022fab4146f1306a5e953bb2817002e40f6d3688e0d03ec7068ab4a",
+      "outputPath": "public/assets/ball-v32/classes/one_punch/ball_one_punch_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "e880faa18545fddcee631cbf345febebb1d6a999e3b4f91a17f710b7866fd297",
+      "bytes": 66177,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_balloon",
+      "visualId": "balloon",
+      "sourcePath": "ball-forge-six/classes/balloon/ball_balloon_domain_symbol.png",
+      "sourceSHA256": "b086c9958ff65442437d1e7370bbbb9c2d05e1f1f63a531f3777f7d243d0f8e2",
+      "outputPath": "public/assets/ball-v32/classes/balloon/ball_balloon_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2594588e947761c813b6f704a0dac775cbe26a2e13e531030a7b87ae383c1219",
+      "bytes": 87940,
+      "width": 256,
+      "height": 256,
+      "margin": 14
+    },
+    {
+      "classId": "sig_balloon",
+      "visualId": "balloon",
+      "sourcePath": "ball-forge-six/classes/balloon/ball_balloon_aura.png",
+      "sourceSHA256": "aaed63ac4121a963222a33493cdcc7e199ddd013b7544772c2e75b995e59965a",
+      "outputPath": "public/assets/ball-v32/classes/balloon/ball_balloon_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "a225af12467b6cb17ab2775685c0aad7c4357926edb8d7b2404f4e628f9f118c",
+      "bytes": 76750,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_balloon",
+      "visualId": "balloon",
+      "sourcePath": "ball-forge-six/classes/balloon/ball_balloon_ultimate_overlay.png",
+      "sourceSHA256": "1b5e7abca5021f09017a7c5a97b0c7e8c296ef342309e0c8fd312f13d151db3d",
+      "outputPath": "public/assets/ball-v32/classes/balloon/ball_balloon_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2aca1d69aaca82a8fadd916d450e4b4f23610479874ea6374b910f531d1ad1f1",
+      "bytes": 79288,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_warlord",
+      "visualId": "warlord",
+      "sourcePath": "ball-forge-six/classes/warlord/ball_warlord_domain_symbol.png",
+      "sourceSHA256": "47e9ab498a8ea07784308dbc9f1d45faf7d04e2c544f447ef97fdacb51f4028e",
+      "outputPath": "public/assets/ball-v32/classes/warlord/ball_warlord_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "b6c8a9c0ded7eba88d7b0d86b212110d70415457ef26bf65a162adcc5b2178d7",
+      "bytes": 107741,
+      "width": 256,
+      "height": 256,
+      "margin": 10
+    },
+    {
+      "classId": "sig_warlord",
+      "visualId": "warlord",
+      "sourcePath": "ball-forge-six/classes/warlord/ball_warlord_aura.png",
+      "sourceSHA256": "ddefd745372f7eadc02db80db59355dcf23be8d912663d145472fd99f157f278",
+      "outputPath": "public/assets/ball-v32/classes/warlord/ball_warlord_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "19f955151dcf96d1f594c33f16847d241fc70e9ea039544e81eeb78312d5500c",
+      "bytes": 71556,
+      "width": 256,
+      "height": 256,
+      "margin": 7
+    },
+    {
+      "classId": "sig_warlord",
+      "visualId": "warlord",
+      "sourcePath": "ball-forge-six/classes/warlord/ball_warlord_ultimate_overlay.png",
+      "sourceSHA256": "0dd47c16317ace4efe35d40776d94cfa2778a3411dd5b7bd595c50246aed1a87",
+      "outputPath": "public/assets/ball-v32/classes/warlord/ball_warlord_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "05e5f6110c840096c1887ab571ed13ae315e25cfa4fe1333cbc0e200959fdc42",
+      "bytes": 73550,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "sourcePath": "ball-forge-six/classes/golden_spin/ball_golden_spin_domain_symbol.png",
+      "sourceSHA256": "c1583aff707ef31beb9b66a19af202f9fe93f44f7de0d563d886640fe1344f48",
+      "outputPath": "public/assets/ball-v32/classes/golden_spin/ball_golden_spin_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "db7f1fd1e5a5a633d582d2880cd86f52fe94c8afd81aaedc686c24828956174a",
+      "bytes": 86277,
+      "width": 256,
+      "height": 256,
+      "margin": 5
+    },
+    {
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "sourcePath": "ball-forge-six/classes/golden_spin/ball_golden_spin_aura.png",
+      "sourceSHA256": "600ab8b586f8a86a5d218cbdc45598e207afe66401a45bf0537cbf230e1f8569",
+      "outputPath": "public/assets/ball-v32/classes/golden_spin/ball_golden_spin_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "01c9046789cf9f51ef1345c0c7593d6f20da6c5693bd6bedc2c8faf09483956f",
+      "bytes": 86805,
+      "width": 256,
+      "height": 256,
+      "margin": 5
+    },
+    {
+      "classId": "sig_golden_spin",
+      "visualId": "golden_spin",
+      "sourcePath": "ball-forge-six/classes/golden_spin/ball_golden_spin_ultimate_overlay.png",
+      "sourceSHA256": "26f27cf79784dd1f6bef2d5fa262a786dc82daf4f41cca1887eb67ac4e7fa14e",
+      "outputPath": "public/assets/ball-v32/classes/golden_spin/ball_golden_spin_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "1711c667ba015e378cf666db4d35953758ffd2c4439b64e81f9db647580cd42d",
+      "bytes": 73917,
+      "width": 256,
+      "height": 256,
+      "margin": 10
+    },
+    {
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "sourcePath": "ball-forge-six/classes/vampire/ball_vampire_domain_symbol.png",
+      "sourceSHA256": "f2562a5b1704923ac21305cb6616e2fbbb75a27fb6002d274770fef15da3c1db",
+      "outputPath": "public/assets/ball-v32/classes/vampire/ball_vampire_domain_symbol.png",
+      "stage": null,
+      "role": "domain_symbol",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "5a0bf13d438f6da0d6d25c156da09494a2870421b5cd830a4300addbe0e76a02",
+      "bytes": 90908,
+      "width": 256,
+      "height": 256,
+      "margin": 5
+    },
+    {
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "sourcePath": "ball-forge-six/classes/vampire/ball_vampire_aura.png",
+      "sourceSHA256": "9385faa942a93609c2c54f63db8294a712ae9f167da7f961a9aad2385b32f6d4",
+      "outputPath": "public/assets/ball-v32/classes/vampire/ball_vampire_aura.png",
+      "stage": null,
+      "role": "aura",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "2cb4c7ef73bd0c5db5bf43b8d4c0102db994ecc7a9b57da8855898cc8a7d1546",
+      "bytes": 76729,
+      "width": 256,
+      "height": 256,
+      "margin": 3
+    },
+    {
+      "classId": "sig_vampire",
+      "visualId": "vampire",
+      "sourcePath": "ball-forge-six/classes/vampire/ball_vampire_ultimate_overlay.png",
+      "sourceSHA256": "0a52f0f2162cb9fb374c7c9c082bbad9617df3a0029116a36aa74cd5135f7710",
+      "outputPath": "public/assets/ball-v32/classes/vampire/ball_vampire_ultimate_overlay.png",
+      "stage": null,
+      "role": "ultimate_overlay",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "bodyDiameter": null,
+      "sha256": "70c07542a505b2c5d963b832071a06dd1c4d0ec38b8e4069b3ba6d9233b8e474",
+      "bytes": 64899,
+      "width": 256,
+      "height": 256,
+      "margin": 12
+    }
+  ]
+}

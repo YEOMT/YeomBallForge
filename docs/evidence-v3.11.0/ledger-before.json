@@ -1,0 +1,13 @@
+{
+  "version": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.10.0",
+    "contentVersion": "3.10.0",
+    "combatVersion": "3.10.0",
+    "economyVersion": "signature-economy-v3.10.0",
+    "abilityRevision": 15
+  },
+  "duels": 20800,
+  "hash": "135d48a5eca40ff7cd2f5a90d5f64ab8e586c9ddff881faa6d38b38fab5cd0c5",
+  "ko": 19977
+}

@@ -1,4 +1,5 @@
 import {drawSuperArmor} from './super-armor.js';
+import {drawSixParts,drawDiceFace} from './new311-parts.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
 import {beforeCore,drawReturn,drawGate,drawInfall,impactMotif} from './impact-motifs.js';
@@ -481,6 +482,9 @@ export class ArenaView{
       }
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
+        for(const b of players)if(b.six&&b.classId!=='sig_bomb_reborn'){
+          drawSixParts(c,b,players.find(p=>p.id!==b.id),sample.tick,this.options,f,nextBalls.get(b.id),t);
+        }
         for(const o of f.objects){
           if(o.kind==='steelball'){
             drawSteelball(c,byId.get(o.ownerId),o,nextObjects.get(o.id),f.tick,sample.next.tick,
@@ -571,6 +575,10 @@ export class ArenaView{
       if(b.classId==='beam'&&b.charge){
         c.save();c.setLineDash([5,4]);line(c,b.x,b.y,b.x+Math.cos(b.aim||0)*310,b.y+Math.sin(b.aim||0)*310,b.color+'88',.8);c.restore();
       }
+    }
+    if(!final)for(const b of players)if(b.six){
+      if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,players.find(p=>p.id!==b.id),sample.tick,this.options,f);
+      if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f);
     }
     if(!final&&f.abilityRevision>=9&&this.options.effects!==false){
       for(const b of players)if(b.classId.startsWith('sig_')){

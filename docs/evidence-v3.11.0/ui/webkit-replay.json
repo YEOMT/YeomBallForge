@@ -1,0 +1,172 @@
+{
+  "engine": "webkit",
+  "version": "18.4",
+  "errors": [],
+  "matches": [
+    {
+      "pair": [
+        "sig_bomb_reborn",
+        "sig_sporearmor"
+      ],
+      "seed": 3111000,
+      "feature": 6,
+      "domain": 28,
+      "winner": "1",
+      "reason": "ko",
+      "count": 319,
+      "cached": 2,
+      "events": 179,
+      "shots": {
+        "feature": 36,
+        "domain": 168,
+        "ko": 1903
+      },
+      "profile": {
+        "samples": 107,
+        "paintP50Ms": 52,
+        "paintP95Ms": 125,
+        "paintP99Ms": 266
+      },
+      "drawn": [
+        "spore_cloud.png",
+        "ball_bomb_reborn_aura.png",
+        "ball_bomb_reborn_transcend_core.png",
+        "ball_sporearmor_aura.png",
+        "ball_sporearmor_transcend_core.png",
+        "bomb_attach.png",
+        "bomb_fuse.png",
+        "spore_node.png",
+        "ball_bomb_reborn_domain_symbol.png",
+        "ball_sporearmor_domain_symbol.png",
+        "bomb_warning.png",
+        "spore_scatter.png",
+        "ball_sporearmor_ultimate_overlay.png",
+        "ball_bomb_reborn_ultimate_overlay.png",
+        "bomb_blast_ring.png"
+      ],
+      "stats": {
+        "loaded": 16,
+        "failed": 0,
+        "decodedBytes": 4194304,
+        "decodeMs": 7654,
+        "requests": 16,
+        "cacheSize": 16,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    },
+    {
+      "pair": [
+        "sig_pendulum",
+        "sig_mason"
+      ],
+      "seed": 3111001,
+      "feature": 173,
+      "domain": 28,
+      "winner": "0",
+      "reason": "ko",
+      "count": 291,
+      "cached": 2,
+      "events": 131,
+      "shots": {
+        "feature": 1038,
+        "domain": 168,
+        "ko": 1737
+      },
+      "profile": {
+        "samples": 97,
+        "paintP50Ms": 60,
+        "paintP95Ms": 84,
+        "paintP99Ms": 194
+      },
+      "drawn": [
+        "pendulum_arc_fx.png",
+        "pendulum_axis.png",
+        "pendulum_chain.png",
+        "pendulum_anchor.png",
+        "mason_wall_long.png",
+        "ball_pendulum_aura.png",
+        "ball_pendulum_ultimate_overlay.png",
+        "ball_pendulum_transcend_core.png",
+        "ball_mason_aura.png",
+        "ball_mason_transcend_core.png",
+        "ball_pendulum_domain_symbol.png",
+        "ball_mason_domain_symbol.png",
+        "mason_circle.png",
+        "mason_wall_preview.png",
+        "ball_mason_ultimate_overlay.png",
+        "mason_break.png"
+      ],
+      "stats": {
+        "loaded": 33,
+        "failed": 0,
+        "decodedBytes": 8650752,
+        "decodeMs": 16116,
+        "requests": 33,
+        "cacheSize": 33,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    },
+    {
+      "pair": [
+        "sig_current",
+        "sig_dice"
+      ],
+      "seed": 3111002,
+      "feature": 119,
+      "domain": 28,
+      "winner": "1",
+      "reason": "ko",
+      "count": 171,
+      "cached": 2,
+      "events": 125,
+      "shots": {
+        "feature": 714,
+        "domain": 168,
+        "ko": 1018
+      },
+      "profile": {
+        "samples": 57,
+        "paintP50Ms": 55,
+        "paintP95Ms": 80,
+        "paintP99Ms": 104
+      },
+      "drawn": [
+        "current_trail.png",
+        "current_return_wave.png",
+        "ball_current_aura.png",
+        "ball_current_transcend_core.png",
+        "ball_dice_aura.png",
+        "ball_dice_transcend_core.png",
+        "dice_roll_fx.png",
+        "dice_result_fx.png",
+        "dice_pips_5.png",
+        "current_wave.png",
+        "ball_current_ultimate_overlay.png",
+        "ball_current_domain_symbol.png",
+        "ball_dice_domain_symbol.png",
+        "dice_pips_6.png",
+        "dice_pip.png",
+        "dice_halo.png",
+        "ball_dice_ultimate_overlay.png",
+        "current_vortex.png",
+        "dice_pips_1.png"
+      ],
+      "stats": {
+        "loaded": 55,
+        "failed": 0,
+        "decodedBytes": 14417920,
+        "decodeMs": 32086,
+        "requests": 55,
+        "cacheSize": 55,
+        "pending": 0,
+        "listeners": 0,
+        "portraits": 0
+      }
+    }
+  ],
+  "done": true
+}

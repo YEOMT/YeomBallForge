@@ -1,0 +1,40 @@
+// Run with the path of a local v3.10.0 Git archive. Never load real student data.
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import {practiceForge,tickPracticeLesson} from '../packages/content/practice-loop.js';
+import {SIGNATURE_META} from '../packages/content/signature-v3.js';
+const load=name=>import(pathToFileURL(resolve(process.argv[2],'packages/content',name+'.js')));
+const old=await load('practice-loop');
+const {SIGNATURE_RULESET,SIGNATURE_META:previous}=await load('signature-v3');
+const {signaturePreset}=await load('signature-build');
+const {forgeQuote}=await load('forge');
+assert.equal(previous.abilityRevision,15);
+assert.equal(SIGNATURE_META.abilityRevision,16);
+for(const pick of 'abc'){
+  const lesson=old.createPracticeLesson([['Test',['yes','no'],0]],'transfer',{rulesetId:SIGNATURE_RULESET,draw:()=>.2});
+  const q=old.practiceQuestion(lesson,0);
+  old.practiceAnswer(lesson,q.attemptId,q.answerOrder.indexOf(0),1);
+  const inv=lesson.inventory;
+  Object.assign(inv.slots[0],signaturePreset('mace',19,'bacbacb','a',2));
+  const draws=[.039999,.5];
+  const quote=forgeQuote(old.practiceForgeView(lesson,0));
+  const receipt=old.practiceForge(lesson,0,'enhance',{quote},10,()=>draws.shift());
+  old.acknowledgePracticeForge(lesson,0,receipt.resultId,receipt.readyAt);
+  assert.equal(inv.slots[0].pendingChoice,'bulk');
+  assert.equal(inv.tickets,9);
+  const copy=structuredClone(inv.slots[0]);
+  tickPracticeLesson(lesson,800);
+  assert.equal(inv.slots[0].abilityRevision,16);
+  assert.equal(inv.slots[0].lastForge.version,SIGNATURE_META.economyVersion);
+  assert.equal(copy.abilityRevision,15);
+  practiceForge(lesson,0,'chooseBulk',{pick},900);
+  assert.throws(()=>practiceForge(lesson,0,'chooseBulk',{pick},910));
+  assert.deepEqual(inv.slots[0].augmentPicks,copy.augmentPicks);
+  assert.equal(inv.slots[0].finalBulkPick,pick);
+  assert.equal(inv.tickets,9);
+  tickPracticeLesson(lesson,60001);
+  assert.equal(lesson.initialLevel,23);
+  assert.equal(lesson.initialRating,1110);
+  console.log(previous.combatVersion,'->',SIGNATURE_META.combatVersion,'Lv.23',pick,'PASS');
+}

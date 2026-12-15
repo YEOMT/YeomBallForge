@@ -1,0 +1,643 @@
+{
+  "zipSHA256": "d833e9aa917e56ae26bd63b8a133a94ddbfdc37b2a2e9c088d8017b6fb029e93",
+  "checked": 104,
+  "sources": [
+    {
+      "path": "bodies/bomb_base.png",
+      "bytes": 185861,
+      "sha256": "7abcbf053732d4d5da9097d91bec6370236a91a07d2b116575679e697ad1c789",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "bodies/bomb_awakened.png",
+      "bytes": 230172,
+      "sha256": "8a40632877c28246567b784706d1e0da2764f6a7694c860d19a82945c9912ef8",
+      "side": 512,
+      "margin": 36
+    },
+    {
+      "path": "bodies/bomb_transcendent.png",
+      "bytes": 257694,
+      "sha256": "c3c4ed8b003554810f7ee12acb11c6f8fa3d307bac74a3badfcc4503bb83d7d2",
+      "side": 512,
+      "margin": 37
+    },
+    {
+      "path": "objects/bomb/bomb_attach.png",
+      "bytes": 211103,
+      "sha256": "66d83c3c05ed023fe2347ed85d13d773717885e1ea56c5742fc647e5df78766d",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "objects/bomb/bomb_fuse.png",
+      "bytes": 108107,
+      "sha256": "e4128d0812218118ceeda9d98e3e4f68212d52f566d7cedd504f7c41a9b232b2",
+      "side": 512,
+      "margin": 29
+    },
+    {
+      "path": "objects/bomb/bomb_blast_ring.png",
+      "bytes": 208659,
+      "sha256": "e15f1971ae9af5a53b0e82c57c7047240a5303a51157fafb494fa9a783713f6f",
+      "side": 512,
+      "margin": 13
+    },
+    {
+      "path": "objects/bomb/bomb_warning.png",
+      "bytes": 150107,
+      "sha256": "2b9e5911b2ade3fddf40225393a9e9e613e28bd51123b7516cd4400b391d5567",
+      "side": 512,
+      "margin": 25
+    },
+    {
+      "path": "classes/bomb/ball_bomb_domain_symbol.png",
+      "bytes": 561859,
+      "sha256": "ebf0afb59fee2c2f767e517551f3565f3c51cbc4659e0e09f3e58ee5917dad10",
+      "side": 1024,
+      "margin": 19
+    },
+    {
+      "path": "classes/bomb/ball_bomb_aura.png",
+      "bytes": 1065627,
+      "sha256": "2279597baae5addc90116bcd8993617a97870d0e17b63b260c827a6b8b5a2fd5",
+      "side": 1024,
+      "margin": 13
+    },
+    {
+      "path": "classes/bomb/ball_bomb_ultimate_overlay.png",
+      "bytes": 1016207,
+      "sha256": "37a0c58a9165c2711804449d053ecb35e77509ad037aab6d01d294cf36fe48cb",
+      "side": 1024,
+      "margin": 30
+    },
+    {
+      "path": "bodies/current_base.png",
+      "bytes": 220439,
+      "sha256": "9f16157f673b2da182c86b76914a0b9d92c1be800e477b27309634e4d1dbd7ae",
+      "side": 512,
+      "margin": 35
+    },
+    {
+      "path": "bodies/current_awakened.png",
+      "bytes": 256562,
+      "sha256": "4b831e9a97f8be3ba5859f588f15525530e46c3e71b1e60128a16c10bdb10734",
+      "side": 512,
+      "margin": 36
+    },
+    {
+      "path": "bodies/current_transcendent.png",
+      "bytes": 317218,
+      "sha256": "4167dcc82c61e529f314dd5f446bf14e64cbaf36350bf8c43d91888b904ba97a",
+      "side": 512,
+      "margin": 19
+    },
+    {
+      "path": "objects/current/current_wave.png",
+      "bytes": 55965,
+      "sha256": "4ee3c8ed664a80def893924421834ecdc34ca80e9f7ed554d8d92e7d706b314e",
+      "side": 512,
+      "margin": 32
+    },
+    {
+      "path": "objects/current/current_return_wave.png",
+      "bytes": 126858,
+      "sha256": "7f5cff763853eea8edd6044e8c0bdf5f61e6bd73e9f78d83b2cb75a6825ab246",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "objects/current/current_trail.png",
+      "bytes": 66423,
+      "sha256": "32034b7165c0af9f56713dd996edfcf4132c401b1e17e7165042ed33d03f34a4",
+      "side": 512,
+      "margin": 24
+    },
+    {
+      "path": "objects/current/current_vortex.png",
+      "bytes": 259235,
+      "sha256": "4cc87b277372db64394af6f3d7e60353dfc9c6c8863d4164e9247e3c20c53b47",
+      "side": 512,
+      "margin": 32
+    },
+    {
+      "path": "classes/current/ball_current_domain_symbol.png",
+      "bytes": 505846,
+      "sha256": "e1774f8078592e307e9e5d67014ba6b0a3bd1bb8d8104ae9bd353edf3b5de0d6",
+      "side": 1024,
+      "margin": 30
+    },
+    {
+      "path": "classes/current/ball_current_aura.png",
+      "bytes": 641800,
+      "sha256": "ea72bc462ca6589fbff68385f40240e14b9dc74da10ab3f4183de0a9b41f897b",
+      "side": 1024,
+      "margin": 25
+    },
+    {
+      "path": "classes/current/ball_current_ultimate_overlay.png",
+      "bytes": 585247,
+      "sha256": "f963eb49ab4fde3724453d143a18c03712b3bab848d022cce5aa6eb3670881c4",
+      "side": 1024,
+      "margin": 40
+    },
+    {
+      "path": "bodies/dice_base.png",
+      "bytes": 200115,
+      "sha256": "c42e86d5958ba17d92f437bc5abb3f0e190ff30f210aafc5aa5b25956d4ef336",
+      "side": 512,
+      "margin": 34
+    },
+    {
+      "path": "bodies/dice_awakened.png",
+      "bytes": 262650,
+      "sha256": "c7529a19c233e71b70c61b9a06faa352e75cf34e33dd3cdd3f81805da354f2a0",
+      "side": 512,
+      "margin": 30
+    },
+    {
+      "path": "bodies/dice_transcendent.png",
+      "bytes": 330376,
+      "sha256": "e3744159e171d70405fbaa9897eb4cd83fd106dc9ca5232c26401c67f3e992be",
+      "side": 512,
+      "margin": 27
+    },
+    {
+      "path": "objects/dice/dice_roll_fx.png",
+      "bytes": 131038,
+      "sha256": "49d5572d04ca57506140426c10fa4f47e412a618d88f599a1af6e9211045c7b0",
+      "side": 512,
+      "margin": 16
+    },
+    {
+      "path": "objects/dice/dice_result_fx.png",
+      "bytes": 151857,
+      "sha256": "6777bbbce74533d78ef9676313fd1af69628a6aabdb8409d52c2bd3432ff1b60",
+      "side": 512,
+      "margin": 16
+    },
+    {
+      "path": "objects/dice/dice_pip.png",
+      "bytes": 132043,
+      "sha256": "0918a19330789d8b2fac19eb01289d55462b7448faa23ee51f5995ff283e5043",
+      "side": 512,
+      "margin": 22
+    },
+    {
+      "path": "objects/dice/dice_halo.png",
+      "bytes": 208438,
+      "sha256": "df3c9edea388471a5c2758fb02391d96745cc39fe786386ffd0ecbdca59644e8",
+      "side": 512,
+      "margin": 20
+    },
+    {
+      "path": "objects/dice/dice_pips_1.png",
+      "bytes": 24848,
+      "sha256": "f7354433211acdea6f15fe96241311839f02390a4362efc6d504664b68f116e7",
+      "side": 512,
+      "margin": 171
+    },
+    {
+      "path": "objects/dice/dice_pips_2.png",
+      "bytes": 42030,
+      "sha256": "3f184c4ef92c69a62eaee76e4aac8826855b16c6edd770977c279b2f2716b0c4",
+      "side": 512,
+      "margin": 88
+    },
+    {
+      "path": "objects/dice/dice_pips_3.png",
+      "bytes": 49258,
+      "sha256": "b472e5e7eee188b602275f4cba0d95e2a7cf1b42eaff3d4fac2a7ace3e80c545",
+      "side": 512,
+      "margin": 98
+    },
+    {
+      "path": "objects/dice/dice_pips_4.png",
+      "bytes": 34546,
+      "sha256": "40153ae9d63e207952a9ebb2eee0ab6de479368f40f79f03b14aecaad1764c8d",
+      "side": 512,
+      "margin": 98
+    },
+    {
+      "path": "objects/dice/dice_pips_5.png",
+      "bytes": 49861,
+      "sha256": "ddb4e4e9817693bd92e7f788e67bab4394c498dee83b846bffb21f0d9b1133a2",
+      "side": 512,
+      "margin": 98
+    },
+    {
+      "path": "objects/dice/dice_pips_6.png",
+      "bytes": 50034,
+      "sha256": "107bde711de8a69c4bb315161c163871dbbf678a90b77d099fdf18c405d5168d",
+      "side": 512,
+      "margin": 98
+    },
+    {
+      "path": "classes/dice/ball_dice_domain_symbol.png",
+      "bytes": 539281,
+      "sha256": "7da082891b1b823131e09e7d785577b891ebbb9e4d02f81900fdb0aa9c7b89c6",
+      "side": 1024,
+      "margin": 61
+    },
+    {
+      "path": "classes/dice/ball_dice_aura.png",
+      "bytes": 749970,
+      "sha256": "ddc5029e806e6e0a50c12645feeb7146f7a80a925312288c0394eb9089c46a1f",
+      "side": 1024,
+      "margin": 19
+    },
+    {
+      "path": "classes/dice/ball_dice_ultimate_overlay.png",
+      "bytes": 728479,
+      "sha256": "475ed50eab60ff8713a50e94933ccb06c1645a031bbebe6be5cc34fa83cdb6dc",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "bodies/mason_base.png",
+      "bytes": 245771,
+      "sha256": "c6b4a918ea5d1a012e52aea2e25452c6ef9e48f072704ca7f1cdea4b2a09a4cc",
+      "side": 512,
+      "margin": 42
+    },
+    {
+      "path": "bodies/mason_awakened.png",
+      "bytes": 294152,
+      "sha256": "9d3aabf1d9c9405715691e0ecce26c5f12b531cba0ad3828db5f5d2431bfa5af",
+      "side": 512,
+      "margin": 39
+    },
+    {
+      "path": "bodies/mason_transcendent.png",
+      "bytes": 331023,
+      "sha256": "8d30904bd3afeb69f41d01dc087b1d51678167075606d33c1418bc6024d9c66c",
+      "side": 512,
+      "margin": 19
+    },
+    {
+      "path": "objects/mason/mason_wall_short.png",
+      "bytes": 92387,
+      "sha256": "89ec1fad44c092f62855ce78f433bc81acfd06075aa27039258252fe4c2734cc",
+      "side": 512,
+      "margin": 32
+    },
+    {
+      "path": "objects/mason/mason_wall_long.png",
+      "bytes": 50283,
+      "sha256": "7935879933743ef4082b0c1daa8159fc8f04a0ab41324c0f3b467bc5809846ae",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "objects/mason/mason_circle.png",
+      "bytes": 299262,
+      "sha256": "c037845b56b1e35af7f6c3f0e0f2cb56bcc6ce6954b5782ec3d62e6587df597f",
+      "side": 512,
+      "margin": 17
+    },
+    {
+      "path": "objects/mason/mason_wall_preview.png",
+      "bytes": 46094,
+      "sha256": "79ef5a8a754989279573a6e61e1c0539b1590d0a1be4716e87a2d40dea8ff246",
+      "side": 512,
+      "margin": 15
+    },
+    {
+      "path": "objects/mason/mason_break.png",
+      "bytes": 115276,
+      "sha256": "702a7c82d4e88bce2e19a10c5f91ab2bcf64f9284626cc44cd3a2a3a6a0fa854",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "classes/mason/ball_mason_domain_symbol.png",
+      "bytes": 585951,
+      "sha256": "a00b68fb02b26e16e4d28041b348980e062029385fb728be26c0488872ef2b70",
+      "side": 1024,
+      "margin": 23
+    },
+    {
+      "path": "classes/mason/ball_mason_aura.png",
+      "bytes": 828294,
+      "sha256": "3552d471c0caec0349fb8da5f96cda90ab14999169d0f910ae9c4b092f192fc5",
+      "side": 1024,
+      "margin": 19
+    },
+    {
+      "path": "classes/mason/ball_mason_ultimate_overlay.png",
+      "bytes": 693413,
+      "sha256": "d06b2741f7fa672db65af3f4b09d617c5652fa5aa41e77766aa78bafb39c157b",
+      "side": 1024,
+      "margin": 44
+    },
+    {
+      "path": "bodies/pendulum_base.png",
+      "bytes": 172147,
+      "sha256": "a38cfe8b13232677c88c2702b0b5a45fbaa378e75093ccc00657120ea340b53f",
+      "side": 512,
+      "margin": 27
+    },
+    {
+      "path": "bodies/pendulum_awakened.png",
+      "bytes": 203762,
+      "sha256": "56fd6a3092151286c02adbbba9401ce56765eeb5f68b986aa219de260b797185",
+      "side": 512,
+      "margin": 30
+    },
+    {
+      "path": "bodies/pendulum_transcendent.png",
+      "bytes": 240157,
+      "sha256": "46b895b6dd29ee3c8f1abc6360045c0e51797bb2bebe81524aa92d461fee50cd",
+      "side": 512,
+      "margin": 30
+    },
+    {
+      "path": "objects/pendulum/pendulum_anchor.png",
+      "bytes": 100269,
+      "sha256": "4631aa25cb937bb80fd19761d01d6fb0bc41cb3017503df794aa473651fdbb63",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "objects/pendulum/pendulum_chain.png",
+      "bytes": 39853,
+      "sha256": "93aa06e2957d86fb5f185197b6b906c9a0cbf64c24976146bfb4c0ba3357f87f",
+      "side": 512,
+      "margin": 40
+    },
+    {
+      "path": "objects/pendulum/pendulum_arc_fx.png",
+      "bytes": 72314,
+      "sha256": "9daa08ffa336bc5315da16bfefe292e5f3fa2f26aba3fb820d3dcb432dce2aa2",
+      "side": 512,
+      "margin": 14
+    },
+    {
+      "path": "objects/pendulum/pendulum_axis.png",
+      "bytes": 177025,
+      "sha256": "520a2ab04fc803612522898c40e354568505539ba3f42e52bed0e00bbe92a07a",
+      "side": 512,
+      "margin": 30
+    },
+    {
+      "path": "classes/pendulum/ball_pendulum_domain_symbol.png",
+      "bytes": 522186,
+      "sha256": "527bf781995f4fae11e38363a302ec3e7f62b7108dd70b8c5b3a94d27e6adab1",
+      "side": 1024,
+      "margin": 22
+    },
+    {
+      "path": "classes/pendulum/ball_pendulum_aura.png",
+      "bytes": 842681,
+      "sha256": "abfcb3f2c344e5c3eb898e71f68136081df062f952cbc3613fe9665ec0ad1357",
+      "side": 1024,
+      "margin": 34
+    },
+    {
+      "path": "classes/pendulum/ball_pendulum_ultimate_overlay.png",
+      "bytes": 651418,
+      "sha256": "5c26cd8a0ce423c59ad257f25347f4fdfc1edabe273d445072f632c357888418",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "bodies/sporearmor_base.png",
+      "bytes": 231805,
+      "sha256": "73618e2588393a0c86616bb653ecaa926320a0645b7e19c50189df619d4fe676",
+      "side": 512,
+      "margin": 40
+    },
+    {
+      "path": "bodies/sporearmor_awakened.png",
+      "bytes": 297661,
+      "sha256": "cef3181dd8e6cbdedcc49d68cfd1a541f8a8b99ce8ea9e4179b9732cf9ecdd0b",
+      "side": 512,
+      "margin": 21
+    },
+    {
+      "path": "bodies/sporearmor_transcendent.png",
+      "bytes": 324623,
+      "sha256": "a6152563a583a453bfbe0808598470fdbd6d3edcfc3e0de989e1a77ec6a9fa35",
+      "side": 512,
+      "margin": 32
+    },
+    {
+      "path": "objects/sporearmor/spore_cloud.png",
+      "bytes": 106715,
+      "sha256": "614eb271ad0e9c1670c4b26c40e9a2d2b23b385f270f511a27d7f051a734673d",
+      "side": 512,
+      "margin": 31
+    },
+    {
+      "path": "objects/sporearmor/spore_node.png",
+      "bytes": 212261,
+      "sha256": "17a9a15e7df5b5ae12b8653967961f87420314eac6bd114ad84dee3f48f3ae62",
+      "side": 512,
+      "margin": 32
+    },
+    {
+      "path": "objects/sporearmor/spore_scatter.png",
+      "bytes": 225387,
+      "sha256": "048dfb4b4f484bbc9ab6ffdd2b4dd7f7c8468d1afd231905c53f0270352ebedb",
+      "side": 512,
+      "margin": 25
+    },
+    {
+      "path": "objects/sporearmor/spore_burst.png",
+      "bytes": 246062,
+      "sha256": "3763b37d69007dda0eaa9628d248a8e667551d16cbcd3a05417441a291424154",
+      "side": 512,
+      "margin": 30
+    },
+    {
+      "path": "classes/sporearmor/ball_sporearmor_domain_symbol.png",
+      "bytes": 512461,
+      "sha256": "0b452f131661ddf89342c7d538d6d49d3516507599b50f254147638343877561",
+      "side": 1024,
+      "margin": 36
+    },
+    {
+      "path": "classes/sporearmor/ball_sporearmor_aura.png",
+      "bytes": 744279,
+      "sha256": "f7306d9f9761da5c94f266dc852114a16eee1a9dddedbf3ad883d47f96a0f336",
+      "side": 1024,
+      "margin": 40
+    },
+    {
+      "path": "classes/sporearmor/ball_sporearmor_ultimate_overlay.png",
+      "bytes": 815327,
+      "sha256": "accf1aa5f1c4aebc9623a29305996191cd0b0b302c8ed11c811e7a9b5a11c3c5",
+      "side": 1024,
+      "margin": 21
+    },
+    {
+      "path": "classes/brawler/ball_brawler_domain_symbol.png",
+      "bytes": 496820,
+      "sha256": "425c3ddfa6b4a8728be7a884940f500e61ddb15e69f8224a44d170cae2c91b96",
+      "side": 1024,
+      "margin": 50
+    },
+    {
+      "path": "classes/brawler/ball_brawler_aura.png",
+      "bytes": 765049,
+      "sha256": "7f0fb853fc002c942ce354ee6d6992b638417cd977fb9cdf17c93920dcf1fadd",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "classes/brawler/ball_brawler_ultimate_overlay.png",
+      "bytes": 693618,
+      "sha256": "862a9bfda78c4125b6d40d371e6e68d0b4337b8f54546b72507e21629e04f719",
+      "side": 1024,
+      "margin": 39
+    },
+    {
+      "path": "classes/taichi/ball_taichi_domain_symbol.png",
+      "bytes": 521281,
+      "sha256": "a27fc1abfa9d71f6a4c207dcc19b074249db1da52bf15b970fbf3de39e292e19",
+      "side": 1024,
+      "margin": 35
+    },
+    {
+      "path": "classes/taichi/ball_taichi_aura.png",
+      "bytes": 760189,
+      "sha256": "323a9afcfdadd7a4ddc40eb7a8d267189f07351bc87844eacabf0719bcb0e510",
+      "side": 1024,
+      "margin": 31
+    },
+    {
+      "path": "classes/taichi/ball_taichi_ultimate_overlay.png",
+      "bytes": 702555,
+      "sha256": "932e78603c70ebb32beeb4f68ee11a2bb7bb6cc07fdabde0085fead49885c2f7",
+      "side": 1024,
+      "margin": 38
+    },
+    {
+      "path": "classes/rail/ball_rail_domain_symbol.png",
+      "bytes": 489000,
+      "sha256": "e1e1fdd6813c2190b097d91c289117d443b4adb67399f51166431bdfe8d38b28",
+      "side": 1024,
+      "margin": 36
+    },
+    {
+      "path": "classes/rail/ball_rail_aura.png",
+      "bytes": 736298,
+      "sha256": "c79a4c6b8ac26fac7f017357361fde22759e0f279f69445fa84a2cb2dbfe4ff5",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "classes/rail/ball_rail_ultimate_overlay.png",
+      "bytes": 460250,
+      "sha256": "7e2d1e3678fe463c6c711454003f6f318f14f1b788da9473a18db49a5674552b",
+      "side": 1024,
+      "margin": 104
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_domain_symbol.png",
+      "bytes": 509632,
+      "sha256": "3b85d121d4edf9fa58b60015e3300aa1621760c48e726e6c545176c06659c94a",
+      "side": 1024,
+      "margin": 13
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_aura.png",
+      "bytes": 553310,
+      "sha256": "1370ef35de873b5ca7fa61b9cec413f806bf331b512b5f092c1679f18e168fe0",
+      "side": 1024,
+      "margin": 19
+    },
+    {
+      "path": "classes/one_punch/ball_one_punch_ultimate_overlay.png",
+      "bytes": 624812,
+      "sha256": "44600e553022fab4146f1306a5e953bb2817002e40f6d3688e0d03ec7068ab4a",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "classes/balloon/ball_balloon_domain_symbol.png",
+      "bytes": 410184,
+      "sha256": "b086c9958ff65442437d1e7370bbbb9c2d05e1f1f63a531f3777f7d243d0f8e2",
+      "side": 1024,
+      "margin": 65
+    },
+    {
+      "path": "classes/balloon/ball_balloon_aura.png",
+      "bytes": 776678,
+      "sha256": "aaed63ac4121a963222a33493cdcc7e199ddd013b7544772c2e75b995e59965a",
+      "side": 1024,
+      "margin": 22
+    },
+    {
+      "path": "classes/balloon/ball_balloon_ultimate_overlay.png",
+      "bytes": 733593,
+      "sha256": "1b5e7abca5021f09017a7c5a97b0c7e8c296ef342309e0c8fd312f13d151db3d",
+      "side": 1024,
+      "margin": 38
+    },
+    {
+      "path": "classes/warlord/ball_warlord_domain_symbol.png",
+      "bytes": 570642,
+      "sha256": "47e9ab498a8ea07784308dbc9f1d45faf7d04e2c544f447ef97fdacb51f4028e",
+      "side": 1024,
+      "margin": 51
+    },
+    {
+      "path": "classes/warlord/ball_warlord_aura.png",
+      "bytes": 682546,
+      "sha256": "ddefd745372f7eadc02db80db59355dcf23be8d912663d145472fd99f157f278",
+      "side": 1024,
+      "margin": 37
+    },
+    {
+      "path": "classes/warlord/ball_warlord_ultimate_overlay.png",
+      "bytes": 710445,
+      "sha256": "0dd47c16317ace4efe35d40776d94cfa2778a3411dd5b7bd595c50246aed1a87",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_domain_symbol.png",
+      "bytes": 471093,
+      "sha256": "c1583aff707ef31beb9b66a19af202f9fe93f44f7de0d563d886640fe1344f48",
+      "side": 1024,
+      "margin": 30
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_aura.png",
+      "bytes": 885804,
+      "sha256": "600ab8b586f8a86a5d218cbdc45598e207afe66401a45bf0537cbf230e1f8569",
+      "side": 1024,
+      "margin": 28
+    },
+    {
+      "path": "classes/golden_spin/ball_golden_spin_ultimate_overlay.png",
+      "bytes": 766721,
+      "sha256": "26f27cf79784dd1f6bef2d5fa262a786dc82daf4f41cca1887eb67ac4e7fa14e",
+      "side": 1024,
+      "margin": 47
+    },
+    {
+      "path": "classes/vampire/ball_vampire_domain_symbol.png",
+      "bytes": 475444,
+      "sha256": "f2562a5b1704923ac21305cb6616e2fbbb75a27fb6002d274770fef15da3c1db",
+      "side": 1024,
+      "margin": 31
+    },
+    {
+      "path": "classes/vampire/ball_vampire_aura.png",
+      "bytes": 748885,
+      "sha256": "9385faa942a93609c2c54f63db8294a712ae9f167da7f961a9aad2385b32f6d4",
+      "side": 1024,
+      "margin": 20
+    },
+    {
+      "path": "classes/vampire/ball_vampire_ultimate_overlay.png",
+      "bytes": 606746,
+      "sha256": "0a52f0f2162cb9fb374c7c9c082bbad9617df3a0029116a36aa74cd5135f7710",
+      "side": 1024,
+      "margin": 55
+    }
+  ]
+}

@@ -51,6 +51,18 @@ for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = 
 // Keep the 78-profile pre-signature catalogue and its replay IDs unchanged.
 // These two profiles use the signature clock and its shared damage budgets.
 export const SIGNATURE_PROFILES = Object.freeze({
+  sig_bomb_reborn: ball('sig_bomb_reborn','폭탄볼','neutral','✸',
+    '부딪친 상대에게 작은 폭탄을 붙입니다.','부착 기폭','접촉 전에 거리를 벌리기',{hpScale:1,mass:1,bodyPower:0.88,speed:172,color:'#FF8148'}),
+  sig_current: ball('sig_current','조류볼','water','≈',
+    '앞으로 나아간 물결이 다시 돌아옵니다.','밀물과 썰물','돌아오는 물길을 피하기',{hpScale:0.98,mass:0.97,bodyPower:0.86,speed:182,color:'#35CDFF'}),
+  sig_dice: ball('sig_dice','주사위볼','neutral','⚄',
+    '주사위 눈이 다음 공격을 정합니다.','운명의 1~6','눈이 뜨면 공격선에서 이탈',{hpScale:1,mass:1,bodyPower:0.88,speed:174,color:'#FFCA79'}),
+  sig_mason: ball('sig_mason','연성볼','earth','▦',
+    '짧은 돌벽을 세워 공의 궤도를 바꿉니다.','임시 연성벽','벽이 완성되기 전 통과',{hpScale:1.06,mass:1.07,bodyPower:0.82,speed:160,color:'#FFC970'}),
+  sig_pendulum: ball('sig_pendulum','진자볼','neutral','◈',
+    '천장에 매달려 큰 호를 그리며 왕복합니다.','천장 진자운동','호의 끝에서 접근',{hpScale:1.07,mass:1.07,bodyPower:1.02,speed:172,color:'#FFE36E'},true),
+  sig_sporearmor: ball('sig_sporearmor','포자복','nature','♣',
+    '피격을 견디며 포자를 흩뿌립니다.','방어 포자갑옷','구름에서 이탈 · 화염',{hpScale:1.1,mass:1.04,bodyPower:0.76,speed:163,color:'#A5E872'},true),
   sig_pure_basic: ball('sig_pure_basic','기본볼','neutral','●',
     '고유 공격 없이 몸통 충돌로 싸운다.','상시 패시브','접촉을 피하는 원거리 공격',
     {spawn:{hpScale:1.3344,bodyPower:1.61,mass:1.21,speed:180},

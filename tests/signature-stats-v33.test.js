@@ -13,7 +13,7 @@ const duel=(job,level,other='blade',right=1)=>createArena([build(job,level,'p'),
 const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,actual+' / '+expected);
 const round=x=>Math.round(x*10)/10;
 
-test('signature stats match the published table, user-visible scale and all 26 real combat profiles',()=>{
+test('signature stats match the published table, user-visible scale and all 32 real combat profiles',()=>{
   for(const [level,maxHp,baseAttack] of [[1,200,10],[5,234,13],[10,295,17.8],[15,376,23.8],[16,395,25.2],[20,477,31]]){
     assert.deepEqual(signatureBaseStats(level-1),{maxHp,baseAttack});
   }

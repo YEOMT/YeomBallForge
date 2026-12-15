@@ -11,7 +11,7 @@ const fx=(patch={})=>{
   e.signal=signatureSignal(e);e.notice=noticeFor(e);
   return e;
 };
-test('v3.9.2 feedback covers 546 selections and 52 awakenings without conflating level and lane',()=>{
+test('v3.11 feedback covers 672 selections and 64 awakenings without conflating level and lane',()=>{
   const signals=new Set(),steps=new Set();
   for(const pick of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const style=signatureStyle(pick.id);
@@ -28,9 +28,9 @@ test('v3.9.2 feedback covers 546 selections and 52 awakenings without conflating
       signals.add(style.job+'-'+style.move);
     }
   }
-  assert.equal(signals.size,234);
-  assert.equal(steps.size,546);
-  assert.equal(SIGNATURE_DOMAINS.length,52);
+  assert.equal(signals.size,288);
+  assert.equal(steps.size,672);
+  assert.equal(SIGNATURE_DOMAINS.length,64);
   assert.equal(signatureStyle('v3:mace:domain:c'),undefined);
   assert.equal(signatureStyle('v3:unknown:20:a'),undefined);
 });
