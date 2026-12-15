@@ -1,0 +1,150 @@
+[
+  {
+    "seed": 395000,
+    "start": 0,
+    "n": 678,
+    "tick": 1677,
+    "events": [
+      {
+        "kind": "rail-slide",
+        "tick": 61
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 77
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 86
+      },
+      {
+        "kind": "rail-ram",
+        "tick": 96
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 267
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 283
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 292
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 478
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 494
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 503
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 724
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 740
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 749
+      },
+      {
+        "kind": "rail-ram",
+        "tick": 803
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 956
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 972
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 981
+      },
+      {
+        "kind": "rail-ram",
+        "tick": 1005
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 1204
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 1220
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 1229
+      },
+      {
+        "kind": "rail-ram",
+        "tick": 1229
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 1403
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 1419
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 1428
+      },
+      {
+        "kind": "rail-slide",
+        "tick": 1635
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 1651
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 1660
+      },
+      {
+        "kind": "rail-ram",
+        "tick": 1677
+      }
+    ]
+  },
+  {
+    "seed": 395001,
+    "start": 678,
+    "n": 720,
+    "tick": 101.77999999999993,
+    "events": [
+      {
+        "kind": "rail-slide",
+        "tick": 11
+      },
+      {
+        "kind": "rail-warning",
+        "tick": 27
+      },
+      {
+        "kind": "rail-launch",
+        "tick": 36
+      },
+      {
+        "kind": "rail-ram",
+        "tick": 88
+      }
+    ]
+  }
+]

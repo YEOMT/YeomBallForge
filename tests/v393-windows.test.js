@@ -111,7 +111,7 @@ test('S3 · a glancing touch cannot enable a frontal punch window',()=>{
   assert.equal(f.events('armor-start').length,0);
 });
 
-test('S3 · a body interrupt during rail slide keeps READY, cooldown and no unearned ram',()=>{
+test('S3 · a first slide interruption keeps READY and schedules one next-wall opportunity without a ram',()=>{
   const f=trial('rail',{u:'c'});
   f.startSlide();
   const {p,q,s,a}=f,t=a.tick,ready=s.ready;
@@ -121,7 +121,8 @@ test('S3 · a body interrupt during rail slide keeps READY, cooldown and no unea
   place(q,p.x,p.y+direction*(p.r+q.r),0,-165*direction);
   f.tick();
   assert.equal(s.rail39,null);
-  assert.equal(s.ready,ready);
+  assert.ok(s.ready<ready);
+  assert.equal(s.ready,a.tick+48);
   assert.equal(p.sig.charged,true);
   assert.equal(f.events('transcend','signature').length,0);
   assert.equal(f.events('rail-cancel').length,1);

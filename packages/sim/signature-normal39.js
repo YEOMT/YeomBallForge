@@ -205,12 +205,17 @@ function startRide(c,s,e){
   const available=nx?(nx*spin>0?c.a.height-b.y:b.y):(-ny*spin>0?c.a.width-b.x:b.x);
   // B may take one early corner before the cue, without resetting the timer.
   const runway=available-c.a.inset-b.r;
-  if(zone!=='b'||runway>length*.4){
+  // On a grazing first entry keep the incoming momentum around a near
+  // corner once. Never extend the timer or turn after the cue.
+  const first=!s.railTried;
+  const corner=first&&runway<length*.35&&Math.abs(tangent)>Math.abs(nx*e.incomingX+ny*e.incomingY);
+  if(!corner&&(zone!=='b'||runway>length*.4)){
     if(runway<length*.35)spin*=-1;
     else length=Math.min(length,runway-1);
   }
   const root=c.root(0); // reserve identity only until the actual body contact
-  const ride=s.rail39={sliding:true,until:tick+duration,speed,origin:{nx,ny,spin},
+  s.railTried=true;
+  const ride=s.rail39={first,corner,sliding:true,until:tick+duration,speed,origin:{nx,ny,spin},
     remaining:length,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
   if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'rail',root.id,Math.min(RAIL_ARMOR,duration+24));
   next(s,tick,198-(p(9)==='a'?12:0));
@@ -252,7 +257,7 @@ function rail(c,phase,e,s){
       return;
     }
     if(r.sliding){
-      if(r.zone==='b'&&c.zone(e)==='b'&&!r.turned&&!r.direction&&r.remaining>0){
+      if((r.corner||r.zone==='b'&&c.zone(e)==='b')&&!r.turned&&!r.direction&&r.remaining>0){
         [r.tx,r.ty,r.nx,r.ny]=[-r.nx,-r.ny,r.tx,r.ty];
         r.turned=true;
         c.note('rail-turn',{durationTicks:r.until-tick,nx:r.nx,ny:r.ny,tx:r.tx,ty:r.ty,rootAttackId:r.root.id});
@@ -271,7 +276,7 @@ function rail(c,phase,e,s){
   if(phase==='before'){
     if(b.teleportedAt===tick||!b.alive||b.flinchUntil>=tick&&r.sliding){
       s.rail39=null;
-      if(r.sliding)c.note('rail-cancel',{rootAttackId:r.root.id});
+      if(r.sliding)c.note('rail-cancel',{rootAttackId:r.root.id,cancelReason:b.teleportedAt===tick?'teleport':!b.alive?'ko':'flinch'});
       if(b.armor?.root===r.root.id)endArmor(c.a,b);
       return;
     }
@@ -290,7 +295,14 @@ function rail(c,phase,e,s){
   if(phase==='contact'){
     // A body interrupts the ride without awarding a pre-launch ram.
     s.rail39=null;
-    if(r.sliding){c.note('rail-cancel',{rootAttackId:r.root.id});return;}
+    if(r.sliding){
+      // No launch, spending or bonus on this body contact. The first
+      // interruption can recover once, only at a new legal wall contact.
+      if(r.first)s.ready=tick+48;
+      c.note('rail-cancel',{rootAttackId:r.root.id,cancelReason:'contact',
+        ...(r.first?{retryAt:s.ready}:{})});
+      return;
+    }
     s.railMiss=null;
     const extra=r.extra==='b'&&c.zone(e)===r.zone;
     const budget=.60*c.skillUnit*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+

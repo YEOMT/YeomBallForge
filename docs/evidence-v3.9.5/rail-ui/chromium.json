@@ -1,0 +1,84 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "seed": 39489,
+  "result": [
+    {
+      "width": 1366,
+      "voices": 1,
+      "afterMute": 1,
+      "sounds": [
+        "rail-slide",
+        "rail-warning",
+        "rail-launch"
+      ],
+      "seen": [
+        65.58,
+        66.6,
+        67.62,
+        68.64,
+        69.66,
+        70.68,
+        71.7,
+        72.72,
+        73.74
+      ],
+      "angleError": 2.482534153247273e-16,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": [],
+      "reduced": false
+    },
+    {
+      "width": 360,
+      "voices": 1,
+      "afterMute": 1,
+      "sounds": [
+        "rail-slide",
+        "rail-warning",
+        "rail-launch"
+      ],
+      "seen": [
+        65.58,
+        66.6,
+        67.62,
+        68.64,
+        69.66,
+        70.68,
+        71.7,
+        72.72,
+        73.74
+      ],
+      "angleError": 2.482534153247273e-16,
+      "unchanged": true,
+      "failed": 0,
+      "unknown": [],
+      "reduced": true
+    }
+  ],
+  "notes": [
+    {
+      "kind": "rail-slide",
+      "tick": 49,
+      "rootAttackId": "rail-test:skill:1:1",
+      "nx": 0,
+      "ny": -1
+    },
+    {
+      "kind": "rail-warning",
+      "tick": 65,
+      "rootAttackId": "rail-test:skill:1:1",
+      "nx": -0.766044443118978,
+      "ny": 0.6427876096865393
+    },
+    {
+      "kind": "rail-launch",
+      "tick": 74,
+      "rootAttackId": "rail-test:skill:1:1",
+      "nx": -0.766044443118978,
+      "ny": 0.6427876096865393
+    }
+  ],
+  "passed": true
+}
