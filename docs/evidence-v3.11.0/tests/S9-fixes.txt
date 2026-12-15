@@ -1,0 +1,36 @@
+✔ 311 bomb • physical-only contact, one charge, late ownership and cancellation (11.9998ms)
+✔ 311 bomb • six rows of fuse, explosive and pressure picks (11.0325ms)
+✔ 311 bomb • arming location controls the domain, only detonation consumes charge (3.6294ms)
+✔ 311 current • two capped legs, genuine misses, one return point and bounded lifetime (8.9368ms)
+✔ 311 current • six outbound, return and width controls (12.4272ms)
+✔ 311 current • 6 domain/ultimate crosses preserve a capped shared budget (11.5854ms)
+✔ 311 dice • show one committed face then attack along the announced line (10.8786ms)
+✔ 311 dice • each speciality changes the corresponding real cast, wall and rhythm (8.9856ms)
+✔ 311 dice • no reroll, charge used once, two domain effects expire correctly (3.9286ms)
+✔ 311 server • real physical events, bounded attack ledgers, playback, same seed (887.9415ms)
+✔ 311 physical barrier • no back-face damage through a solid wall, preview passes (6.0108ms)
+✔ mason · telegraph, clearance, invalid activation, continuous body and end cap collision (104.4927ms)
+✔ mason · 18 modifiers, A/B installations and finite C shatter (47.8753ms)
+✔ mason · mirror has one charge, pierce passes, normal projectile spends a bounce or expires (7.7585ms)
+✔ mason · extended wall must keep its exit lane when the domain closes (2.759ms)
+✔ pendulum · constrained motion, all 18 augments, zone clipping and center-only bonus (47.4452ms)
+✔ pendulum · three charged attacks require real contact and keep their root (8.6774ms)
+✔ pendulum · no snap after forced movement, zero speed restart and bounded 40-second oscillation (39.2737ms)
+✔ sporearmor · finite direct defense, 18 augments, both domains and no recursive triggers (33.0931ms)
+✔ sporearmor · charge A requires exposure, B does not negate a hit, C caps two marks and one budget (5.4072ms)
+✔ six · real mirrors, capsules against rope, portals, steel, grabs, no illegal overlap or stale mark after KO (3870.4821ms)
+✔ sporearmor · a paid outgoing contact can trigger the smaller cloud, sharing cooldown with defense (5.5008ms)
+✔ S1 · 138 approved labels, independent lanes and actual growth references (16.7406ms)
+✔ S2 · no retired bomb alias or hidden class at Lv.2 and no preselected fourth form (263.8164ms)
+✔ Local v3 lesson carries pending choices and duplicate-safe receipts across the first 60s (39.6308ms)
+✔ Practice offers the same twelve candidates only after confirmation of a paid Lv.5 success (94.4104ms)
+✔ Local hidden expiry returns to the same pending augment, with no new roll or wallet credit (11.9494ms)
+✔ Practice carries the highest prestige to the 60s standing and cannot pay to go above Lv.23 (10.2885ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11024.2168

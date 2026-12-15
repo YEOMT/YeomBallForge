@@ -207,6 +207,7 @@ function activate(c,s,w){
   w.damage=g.budget*(g.ult==='c'?.7:1)/g.count;
   w.remainingDurability=2.5*(1+(p(6)==='a'?.10:0)+(p(15)==='a'?.10:0)+
     (zone&&p(18)==='a'?.15:0)+(zone==='a'?.25:0)+(g.ult==='a'?.42:0))/g.count;
+  w.checkOnExit=!!zone&&p(18)==='c';
   w.expireTick=tick+108+(p(9)==='a'?10:0)+(zone&&p(18)==='c'?12:0)+(g.ult==='a'?26:0);
   c.note('mason311-installed',{x:w.x,y:w.y,rootAttackId:g.root.id,duration:w.expireTick-tick});
 }
@@ -246,6 +247,17 @@ export function mason311(c,phase){
   for(const w of [...a.mason311]){
     if(w.c!==c)continue;
     if(w.active){
+      // Extended walls keep their original lifetime only while safe, even if
+      // a radius changed during the domain. Recheck both ends just once.
+      if(w.checkOnExit&&!c.zone(w)){
+        w.checkOnExit=false;
+        const edge=w.thickness/2+8+2*Math.max(c.b.r,c.t.r);
+        if(Math.min(w.ax,w.bx,w.ay,w.by,a.width-w.ax,a.width-w.bx,
+          a.height-w.ay,a.height-w.by)<edge-1e-6||!legal(c,w)){
+          remove(c,s,w);
+          continue;
+        }
+      }
       if(w.expireTick<=c.tick||w.remainingDurability<=0)remove(c,s,w);
     }else if(w.activeTick<=c.tick){
       if(!legal(c,w)||w.zone&&!c.zone(w))remove(c,s,w);

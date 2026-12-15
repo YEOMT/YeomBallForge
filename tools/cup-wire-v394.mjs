@@ -31,7 +31,8 @@ function certificate() {
   return {key,cert};
 }
 
-const prestigeRun=process.argv.includes('--v310');
+const sixRun=process.argv.includes('--v311');
+const prestigeRun=sixRun||process.argv.includes('--v310');
 const actualNow=Date.now, epoch=actualNow(), speed=process.argv.includes('--fast')?4:1;
 let base=epoch, reference=base;
 function pace(factor){
@@ -191,7 +192,11 @@ async function trial() {
   await send(teacher,'advance',{confirm:true});
   await phase('FORGE');
   const jobs=Object.keys(SIGNATURE_CLASSES);
-  assert.equal(new Set(jobs).size,26);
+  assert.equal(new Set(jobs).size,32);
+  // Put all six newcomers into the 30-player fixture. Rotate the two
+  // omitted legacy jobs on a second pass to cover the complete roster.
+  if(sixRun)jobs.unshift(...jobs.splice(26));
+  if(sixRun&&process.argv.includes('--rotate'))jobs.unshift(...jobs.splice(30));
   assert.ok(!jobs.includes('sig_bomb'));
   students.forEach((p,i)=>{
     const classId=jobs[i%jobs.length],extra=prestigeRun?3:i%3;
@@ -199,7 +204,8 @@ async function trial() {
     Object.assign(build,signaturePreset(classId,19,'abc'[i%3],'ab'[i%2],extra,prestigeRun?'abc'[i%3]:null),{revision:build.revision+1});
     roster.set(p.id,{classId,level:20+extra});
   });
-  report.classes=jobs;
+  report.classes=[...new Set([...roster.values()].map(b=>b.classId))];
+  if(sixRun)assert.ok(Object.keys(SIGNATURE_CLASSES).slice(26).every(id=>report.classes.includes(id)));
   report.levels=[...new Set([...roster.values()].map(b=>b.level))];
   await send(teacher,'advance',{confirm:true});
   await phase('ACTIVE');

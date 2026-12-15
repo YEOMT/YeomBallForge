@@ -4,6 +4,8 @@ import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
 import {pathToFileURL} from 'node:url';
+import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {signaturePreset} from '../packages/content/signature-build.js';
 import {createGameServer} from '../apps/server/index.js';
 
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.11.0/ui';
@@ -115,8 +117,38 @@ try{
   assert.equal(report.fallback.file,'ball_bomb_reborn_transcend_card.png');
   assert.equal(report.fallback.failed,1);
   assert.deepEqual(report.errors,[]);
-  report.done=true;console.log(report.intake,report.fallback);
+  // Headless engines may keep all pages visible. Exercise visibility handling
+  // explicitly and separately from the native browser/tab tests.
+  const actors=['sig_pendulum','sig_mason'].map((id,i)=>({
+    ...signaturePreset(id,19,'acbcacc',i?'a':'b',3,'a'),id:String(i),name:['해솔','하늘'][i]}));
+  const a=createArena(actors,{id:'resume',seed:3111001,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
+  const frames=[arenaSnapshot(a)];
+  for(let n=1;n<=240;n++){stepArena(a);if(n===120||n===240)frames.push(arenaSnapshot(a));}
+  report.visibility=await p.evaluate(async frames=>{
+    const {ArenaView}=await import('./arena.js');
+    const canvas=document.createElement('canvas');document.body.replaceChildren(canvas);
+    canvas.width=600;canvas.height=720;canvas.style.cssText='display:block;width:600px;height:720px';
+    const view=new ArenaView(canvas,{replay:true,sound:false,low:true});
+    const tick=()=>{cancelAnimationFrame(view.frameId);view.frame(performance.now());cancelAnimationFrame(view.frameId);};
+    const visibility=hidden=>{
+      Object.defineProperty(document,'hidden',{value:hidden,configurable:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    try{
+      view.update(frames[0]);tick();
+      const start=view.current?.tick;
+      visibility(true);view.update(frames[1]);tick();view.update(frames[2]);tick();
+      const hidden=view.wasHidden,stopped=view.current?.tick;
+      visibility(false);tick();
+      const resumed=view.current?.tick;
+      view.update(frames[1]);tick();
+      return {simulated:true,start,hidden,stopped,resumed,rewound:view.current?.tick};
+    }finally{delete document.hidden;view.destroy();}
+  },frames);
+  assert.deepEqual(report.visibility,{simulated:true,start:0,hidden:true,stopped:0,resumed:240,rewound:120});
+  assert.deepEqual(report.errors,[]);
+  report.done=true;console.log(report.intake,report.fallback,report.visibility);
 }finally{
-  await browser.close();await game.close();
+  await browser.close();game.server.closeAllConnections();await game.close();
   await writeFile(out+'/'+engine+'-gallery.json',JSON.stringify(report,null,2)+'\n');
 }

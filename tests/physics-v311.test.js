@@ -4,6 +4,7 @@ import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {masonBodies311,masonShot311,wallCast311} from '../packages/sim/mason-walls311.js';
 import {movePendulum311,constrainPendulum311} from '../packages/sim/pendulum-constraint311.js';
+import {signatureObjects} from '../packages/sim/signature-primitives.js';
 import {sporeDefend311} from '../packages/sim/sporearmor311.js';
 
 const ids=['sig_mason','sig_pendulum','sig_sporearmor'];
@@ -128,8 +129,24 @@ test('mason · mirror has one charge, pierce passes, normal projectile spends a 
   assert.ok(shoot({reflected:1}).cancelled);
   const reflected=shoot();
   assert.equal(reflected.owner,c.b);assert.equal(reflected.reflected,1);assert.ok(reflected.vy<0);
+  const [saved]=signatureObjects({tick:a.tick,sig:{objects:[{...reflected,ownerId:c.t.id,root:{id:'bolt'}}]}});
+  assert.equal(saved.ownerId,c.t.id);
+  assert.equal(saved.damageOwnerId,c.b.id);
   assert.ok(shoot().cancelled);
   const bounce=shoot({bounces:1});assert.ok(bounce.vy<0);assert.equal(bounce.bounces,0);
+});
+
+test('mason · extended wall must keep its exit lane when the domain closes',()=>{
+  for(const unsafe of [true,false]){
+    const {a,w,c}=wall('18c','a');
+    assert.ok(w.checkOnExit);
+    if(unsafe)w.ax=0;
+    c.b.sig.zone=null;
+    a.tick++;
+    c.run(c,'before');
+    assert.equal(w.checkOnExit,false);
+    assert.equal(a.mason311.includes(w),!unsafe);
+  }
 });
 
 function swing(pick='',zone='',theta=.32,speed=160,ult=''){
@@ -156,6 +173,8 @@ test('pendulum · constrained motion, all 18 augments, zone clipping and center-
   const base=drive();
   near(swing('6b').v.L,swing().v.L*1.02);
   assert.ok(drive('12a').restore<base.restore);
+  // Same energy deficit after a hit. A shorter boost must also restore speed faster.
+  assert.ok(drive('12a','',0,95).omega>drive('','',0,95).omega);
   for(const pick of ['3a','6a','9a','15a'])assert.notEqual(drive(pick).theta,base.theta);
   for(const pick of ['3b','9b','12b','15b'])assert.notEqual(drive(pick,'',.42,-68).omega,drive('','',.42,-68).omega);
   near(strike('3c').h.power/strike().h.power,1.05);

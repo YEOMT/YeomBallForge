@@ -65,10 +65,12 @@ export function movePendulum311(a,b,slow=1){
   const energyError=gravity*(Math.cos(p.theta)-Math.cos(target))-.5*p.omega*p.omega;
   if(Math.abs(p.omega)>.02)p.direction=Math.sign(p.omega);
   else if(abs>.025)p.direction=-Math.sign(p.theta);
+  // Compress the impulse recovery window without losing its motor assistance.
+  const recovery=pick(12)==='a'?46:50;
   const gain=1.45*(abs>target*.68&&pick(9)==='b'?1.04:1)
-    *(1+.28*p.restore);
+    *(1+.28*p.restore*50/recovery);
   const motor=clamp(gain*energyError,-2.65,2.65)*p.direction;
-  p.restore=Math.max(0,p.restore-1/(pick(12)==='a'?46:50));
+  p.restore=Math.max(0,p.restore-1/recovery);
   const stop=Math.max(0,abs-p.hard+.07);
   const brake=Math.sign(p.theta)*stop*130;
   p.angularScale=clamp(slow,0,1);

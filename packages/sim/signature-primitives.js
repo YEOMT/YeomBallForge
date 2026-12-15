@@ -335,7 +335,9 @@ export function advanceSignatures(a,m){
 }
 export function signatureObjects(a){
   return a.sig.objects.filter(o=>!o.retired).map(o=>({
-    signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
+    signature:true,id:o.id,kind:o.kind,ownerId:o.ownerId,
+    ...(o.reflected&&o.damageOwnerId!=null?{damageOwnerId:o.damageOwnerId}:{}),
+    abilityId:o.abilityId,rootAttackId:o.root.id,domainId:o.domainId,
     part:o.part,x:round(o.x),y:round(o.y),r:round(o.r),x2:o.x2,y2:o.y2,angle:round(o.angle),wave:o.wave,
     ...(o.owner.sig.base||o.from>a.tick&&(o.vx||o.vy)?{vx:round(o.vx),vy:round(o.vy)}:{}),
     warning:o.from>a.tick,readyAt:o.from,expires:o.expires,priority:o.priority
