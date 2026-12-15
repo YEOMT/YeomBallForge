@@ -1,0 +1,43 @@
+{
+  "SIGNATURE_HANDSHAKE": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.5",
+    "contentVersion": "3.9.5",
+    "combatVersion": "3.9.5",
+    "economyVersion": "signature-economy-v3.9.4",
+    "abilityRevision": 14
+  },
+  "roster": [
+    "crimson",
+    "frost",
+    "bolt",
+    "mace",
+    "seed",
+    "blade",
+    "portal",
+    "summoner",
+    "crystal",
+    "beam",
+    "cue_master",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_rail",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord",
+    "sig_pure_basic",
+    "sig_golden_spin",
+    "sig_vampire"
+  ],
+  "verifiedHashes": 234,
+  "bgm": "81ed3089ad6cbde51973ec8e9309141c51d71eefb4c36cfa15c70341edc27ec3",
+  "arena": "ac1ab3555cce9d11f93be7557d069e2102d6da69d97659b73fb79edb8aeb4983",
+  "status": "PASS"
+}
