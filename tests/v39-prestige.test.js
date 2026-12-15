@@ -4,7 +4,7 @@ import {Room} from '../tools/connected-room.js';
 import {createArena,arenaSnapshot} from '../packages/sim/arena.js';
 import {SIGNATURE_RULESET,SIGNATURE_CLASSES,activeSignature} from '../packages/content/signature-v3.js';
 import {signatureRef,signaturePreset,signatureReady} from '../packages/content/signature-build.js';
-import {signatureQuote} from '../packages/content/signature-economy.js';
+import {signatureQuote,signatureResetQuote} from '../packages/content/signature-economy.js';
 import {effectiveDisplayLevel,MAX_LEVEL,tierOf} from '../packages/content/economy.js';
 import {createBall} from '../packages/content/inventory.js';
 import {unpackFrame} from '../apps/server/replay-record.js';
@@ -23,7 +23,7 @@ function lesson(mode='ranking') {
   const send=(type,fields={},id=0,who=p,commandId='act'+(++count))=>{
     const b=slot(id,who);
     return room.dispatch(who,{type,commandId,runId:room.runId,phaseRevision:room.phaseRevision,
-      connectionEpoch:who.epoch,...signatureRef(b),resultId:b.lastForge?.resultId,...fields},now);
+      connectionEpoch:who.epoch,...signatureRef(b),resultId:b.lastForge?.resultId,...(type==='resetBall'?{confirm:true,quote:signatureResetQuote(b)}:{}),...fields},now);
   };
   const enhance=(rng,protect=false,id=0)=>{
     const msg={quote:signatureQuote(slot(id),protect),protect};
@@ -68,14 +68,14 @@ test('Prestige in all 26 arenas affects HP and attack exactly once, never skills
   }
 });
 
-test('Protected prestige holds and destructive failures debit/refund their slot exactly once',()=>{
+test('Protected prestige holds and ordinary failures remove prestige and debit their slot exactly once',()=>{
   for(const extra of [0,1])for(const used of [false,true])for(const protect of [false,true]) {
     const {p,slot,send,enhance}=lesson();
     Object.assign(slot(),prestige('sig_rail',extra),{investedTickets:32,safeguardUsed:used});
     p.inventory.safeguardUsed=used;
     p.inventory.tickets=40;
     Object.assign(createBall(p.inventory,1),prestige('mace',1),{investedTickets:500});
-    const price=protect?8:3, destructive=used&&!protect;
+    const price=protect?8:3;
     const q=signatureQuote(slot(),protect);
     const original=structuredClone(slot().augmentPicks);
     for(const fields of [{sourceDisplayLevel:2},{targetDisplayLevel:2},{generation:-1},{instanceId:'invalid'},{buildRevision:99}]) {
@@ -83,19 +83,19 @@ test('Protected prestige holds and destructive failures debit/refund their slot 
     }
     const r=enhance([extra?.02:.03],protect);
     assert.equal(r.success,false);
-    assert.equal(r.displayLevel,protect?20+extra:used?2:9);
+    assert.equal(r.displayLevel,protect?20+extra:10+extra);
     assert.equal(slot().prestige,protect?extra:0);
     assert.equal(r.ticketCost,price);
-    assert.equal(r.refundedTickets,destructive?17:0);
+    assert.equal(r.refundedTickets,0);
     assert.equal(p.inventory.tickets,40-price+r.refundedTickets);
-    assert.equal(slot().investedTickets,destructive?0:32+price);
+    assert.equal(slot().investedTickets,32+price);
     assert.deepEqual(slot().augmentPicks,original);
-    assert.equal(p.inventory.safeguardUsed,used||!protect);
+    assert.equal(p.inventory.safeguardUsed,used);
     assert.equal(slot(1).investedTickets,500);
     assert.equal(effectiveDisplayLevel(slot(1)),21);
-    if (destructive) {
+    if (!protect) {
       send('resetBall');
-      assert.equal(p.inventory.tickets,40-3+17);
+      assert.equal(p.inventory.tickets,40-3+21);
     }
   }
 });
@@ -153,7 +153,7 @@ test('A paid Lv.21 or Lv.22 offers one job. Acceptance starts an empty ledger, e
     assert.equal(slot().investedTickets,4);
     send('resetBall');
     assert.equal(p.inventory.tickets,70); // 72 - 4 + 2
-    send('resetBall');
+    assert.throws(()=>send('resetBall'));
     assert.equal(p.inventory.tickets,70);
   }
 });

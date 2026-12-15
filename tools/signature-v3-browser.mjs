@@ -412,7 +412,7 @@ try{
       await act(pupil,'hidden','yes').tap();
       await until(()=>slot().classId===offer.classId,'hidden transfer');
       assert.equal(slot().awakeningPick,'b');
-      assert.equal(student.inventory.changePasses,0);
+      assert.equal(student.inventory.changePasses,undefined);
       await until(()=>pupil.state.me.achievements?.discovered.includes('gomu_pirate'),'confirmed discovery');
       await guideAudit(pupil,['gomu_pirate'],report,'accepted',out);
       await guideAudit(peer,[],report,'other',out);
@@ -480,7 +480,7 @@ try{
   await pupil.reload();
   await pupil.locator('.rank-canvas:visible').waitFor();
   await until(()=>!student.currentMatch,'settlement',75000);
-  assert.equal(student.inventory.changePasses,1);assert.equal(other.inventory.changePasses,1);
+  assert.equal(student.inventory.changePasses,undefined);assert.equal(other.inventory.changePasses,undefined);
   const before={tickets:student.inventory.tickets,rating:student.rating};
   await guideAudit(pupil,['gomu_pirate'],report,'after-match',out);
   await guideAudit(peer,['muhahan'],report,'second-owner',out);
@@ -521,7 +521,7 @@ try{
   await act(pupil,'sigConfirm').click();
   await until(()=>slot().classId==='seed','class change');
   assert.deepEqual(slot().augmentPicks,picks);assert.equal(slot().awakeningPick,'b');
-  assert.equal(student.inventory.changePasses,0);
+  assert.equal(student.inventory.changePasses,undefined);
   assert.equal(student.inventory.tickets,before.tickets);
   report.rank={reconnected:true,transfer:true,noReplayRewards:true,secondSlotUnaffected:student.inventory.slots[1].classId==='basic'};
   assert.ok(report.rank.secondSlotUnaffected);

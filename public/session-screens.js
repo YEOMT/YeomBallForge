@@ -3,7 +3,7 @@ export {who};
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {renderForge} from './forge-view.js';
-import { BASE_TICKETS } from "./packages/content/economy.js";
+import { BASE_TICKETS, TICKETS_PER_CORRECT } from "./packages/content/economy.js";
 import { ballOf, portrait, weightLine } from "./ball-ui.js";
 
 export const phases = { ACTIVE:"랭킹", DRAINING:"대결 마무리 중", LOBBY:"시작 대기", QUIZ:"문제 시간", FORGE:"강화 시간", LOCKED:"출전 준비", BATTLE:"자동 대결", RESULTS:"수업 결과" };
@@ -93,14 +93,15 @@ export function quiz(s) {
   const count = room.settings.questionCount;
   const answered = me.answered || 0;
   if (!q) return title("QUIZ", "퀴즈를 모두 풀었습니다") + '<div class="sf-panel sf-wait"><div class="sf-large-symbol">✓</div><h3>정답 ' +
-    me.correct + '개</h3><p>기본 ' + BASE_TICKETS + '장 + 정답 ' + me.correct + '개 × 2장 = <b>강화권 ' + (BASE_TICKETS + me.correct * 2) + '장</b>으로 시작합니다.</p></div>';
+    me.correct + '개</h3><p>' + (me.claimedStreakMilestones?.length?'연속 보상 +'+me.claimedStreakMilestones.length+'장 포함 · ':'') +
+    '<b>강화권 ' + (me.inventory?.tickets ?? BASE_TICKETS + me.correct * TICKETS_PER_CORRECT) + '장</b>으로 시작합니다.</p></div>';
   const ix = Math.min(count, feed?.index || answered + 1);
   return title("", "문제를 풀어 강화권을 모아요") + '<section class="sf-panel sf-quiz" data-question-key="'+esc(q.attemptId||q.id)+'"><div class="sf-quiz-meta"><b>문항 ' + numbered(ix) +
     ' <span>/ ' + numbered(count) + '</span></b><span>정답 ' + me.correct + '개</span></div><progress aria-label="제출한 문항" value="' + answered + '" max="' + count + '"></progress>' +
     '<h3>' + esc(q.text) + '</h3><div class="sf-answers">' + q.answers.map((a,i) =>
       button("answer", '<span>' + 'ABCD'[i] + '</span>' + esc(a.text), 'sf-answer' + (feed?.correctText === a.text ? ' sf-correct' : feed?.choice === a.id ? ' sf-wrong' : ''),
         s.busy || room.paused || !!feed, a.id)).join('') + '</div>' + (feed ? '<p class="sf-feedback" role="status"><b>' +
-    (feed.correct ? '정답! +2' : '정답은 ' + esc(feed.correctText) + '입니다.') + '</b> ' + esc(feed.explanation === '정답은 ‘' + feed.correctText + '’입니다.' ? '' : feed.explanation || "") + '</p>'+button('quizNext','다음 문제','sf-primary',room.paused) :
+    (feed.correct ? '정답! +' + (feed.awarded??TICKETS_PER_CORRECT) : '정답은 ' + esc(feed.correctText) + '입니다.') + '</b> ' + esc(feed.explanation === '정답은 ‘' + feed.correctText + '’입니다.' ? '' : feed.explanation || "") + '</p>'+button('quizNext','다음 문제','sf-primary',room.paused) :
     '<p class="sf-note">문항별로 한 번만 답을 제출할 수 있습니다.</p>') + '</section>';
 }
 

@@ -30,13 +30,14 @@ export const SIGNATURE_LEVELS=Object.freeze([
 ].map(([to,chancePct,normal,protectedTotal])=>Object.freeze({to,chancePct,normal,protectedTotal})));
 const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
 
+export const STREAK_MILESTONES=Object.freeze([3,5,7,10]);
 export const SIGNATURE_ECONOMY = Object.freeze({
   version:SIGNATURE_META.economyVersion,
   targetChance:Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row.chancePct]))),
-  failurePolicy:Object.freeze({holdThrough:2,dropOneThrough:8,dropTwoThrough:10,returnTo:2}),
+  failurePolicy:Object.freeze({holdThrough:2,dropOneThrough:8,dropTwoThrough:10,returnTenThrough:16,maxLoss:10}),
   firstForgeSafeguard:Object.freeze({enabled:true,floor:9}),
-  hiddenFromDisplayLevel:5,hiddenChance:0.03,hiddenOfferMs:30000,changePasses:1,
-  resetRefundRate:0.5
+  hiddenFromDisplayLevel:5,hiddenChance:0.03,hiddenOfferMs:30000,
+  resetRefundRate:0.6
 });
 
 // This is money actually spent on this ball since its last refunded reset,
@@ -50,16 +51,24 @@ export function signatureInvestedTickets(build) {
 export function signatureResetRefund(build) {
   return Math.floor(signatureInvestedTickets(build)*SIGNATURE_ECONOMY.resetRefundRate);
 }
-export const signatureDestructiveFailure=quote=>Boolean(!quote.protect&&!quote.safeguard&&
-  quote.sourceDisplayLevel>=11&&quote.failureDisplayLevel===2);
+export function signatureResetQuote(build){
+  return {economyVersion:SIGNATURE_ECONOMY.version,slotId:build.slotId,instanceId:build.instanceId,
+    generation:build.generation,buildRevision:build.revision,sourceDisplayLevel:effectiveDisplayLevel(build),
+    classId:build.classId,investedTickets:signatureInvestedTickets(build),refundedTickets:signatureResetRefund(build),
+    resultId:build.lastForge?.resultId??null};
+}
 
-export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY) {
-  const current=publicLevel(level), policy=rules.failurePolicy, safety=rules.firstForgeSafeguard;
+// Level is zero-based. Use display units until after the loss and safety
+// floor are resolved, including the shared 19 + 1/2 prestige representation.
+export function signatureFailure(level,used,protect,rules=SIGNATURE_ECONOMY,prestige=0) {
+  const current=effectiveDisplayLevel({level,prestige}), policy=rules.failurePolicy, safety=rules.firstForgeSafeguard;
   const drop=protect||current<=policy.holdThrough?current
     :current<=policy.dropOneThrough?current-1
-    :current<=policy.dropTwoThrough?current-2:policy.returnTo;
+    :current<=policy.dropTwoThrough?current-2
+    :current<=policy.returnTenThrough?10
+    :current===17?9:current-policy.maxLoss;
   const safeguard=Boolean(safety.enabled&&!used&&current>=safety.floor&&drop<safety.floor);
-  return {failureLevel:(safeguard?safety.floor:drop)-1,safeguard};
+  return {failureLevel:Math.min(MAX_LEVEL,(safeguard?safety.floor:drop)-1),safeguard};
 }
 
 export const signatureChance=(level,prestige=0)=>SIGNATURE_ECONOMY.targetChance[effectiveDisplayLevel({level,prestige})+1]??0;
@@ -70,18 +79,17 @@ export function signatureQuote(build,protect=false) {
   const row=byTarget[sourceDisplayLevel+1];
   const totalCost=(protect?row?.protectedTotal:row?.normal)??null;
   const available=totalCost!==null;
-  const {failureLevel,safeguard}=signatureFailure(sourceLevel,build.safeguardUsed,protect);
-  const investedTickets=signatureInvestedTickets(build)+(available?totalCost:0);
-  ensure(Number.isSafeInteger(investedTickets),'공의 강화권 사용 기록을 확인하세요.');
-  const failureRefundTickets=available&&!protect&&!safeguard&&publicLevel(sourceLevel)>=11&&publicLevel(failureLevel)===2
-    ?Math.floor(investedTickets*SIGNATURE_ECONOMY.resetRefundRate):0;
+  const {failureLevel,safeguard}=signatureFailure(sourceLevel,build.safeguardUsed,protect,SIGNATURE_ECONOMY,build.prestige);
+  const investedTickets=signatureInvestedTickets(build);
+  ensure(Number.isSafeInteger(investedTickets+(available?totalCost:0)),'공의 강화권 사용 기록을 확인하세요.');
+  const failureRefundTickets=0;
   return {
     version:SIGNATURE_ECONOMY.version,economyVersion:SIGNATURE_ECONOMY.version,
     sourceLevel,targetLevel,sourceDisplayLevel,targetDisplayLevel:row?.to??sourceDisplayLevel,
     slotId:build.slotId??null,instanceId:build.instanceId??null,generation:build.generation,buildRevision:build.revision,
     chance:row?.chancePct??0,protect:Boolean(protect),available,attemptCost:row?.normal??0,totalCost,
     failureLevel,failureDisplayLevel:protect?sourceDisplayLevel:publicLevel(failureLevel),safeguard,safeguardUsed:Boolean(build.safeguardUsed),
-    failureRefundTickets
+    investedTickets,failureRefundTickets
   };
 }
 

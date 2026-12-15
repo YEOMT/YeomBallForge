@@ -1,0 +1,89 @@
+{
+  "engine": "chromium",
+  "version": "157.0.8103.81",
+  "errors": [],
+  "touch": {
+    "width": 360,
+    "point": {
+      "x": 98.5,
+      "y": 545.359375
+    },
+    "no": {
+      "x": 105,
+      "y": 601.359375,
+      "width": 150,
+      "height": 48
+    },
+    "yes": {
+      "x": 21,
+      "y": 315.1875,
+      "width": 318,
+      "height": 48
+    },
+    "expires": 30947,
+    "overflow": false,
+    "after": {
+      "classId": "sig_vampire",
+      "level": 2
+    }
+  },
+  "mouse": {
+    "width": 1366,
+    "point": {
+      "x": 589.8046875,
+      "y": 328.03125
+    },
+    "no": {
+      "x": 608,
+      "y": 558.03125,
+      "width": 150,
+      "height": 48
+    },
+    "yes": {
+      "x": 503,
+      "y": 378.03125,
+      "width": 360,
+      "height": 48
+    },
+    "expires": 30832,
+    "overflow": false,
+    "after": {
+      "classId": "sig_pure_basic",
+      "level": 5
+    }
+  },
+  "keyboard": {
+    "width": 390,
+    "point": {
+      "x": 106,
+      "y": 545.359375
+    },
+    "no": {
+      "x": 120,
+      "y": 601.359375,
+      "width": 150,
+      "height": 48
+    },
+    "yes": {
+      "x": 21,
+      "y": 315.1875,
+      "width": 348,
+      "height": 48
+    },
+    "expires": 30741,
+    "overflow": false,
+    "resumed": true,
+    "after": {
+      "classId": "sig_pure_basic",
+      "level": 5
+    }
+  },
+  "reset": {
+    "width": 360,
+    "summary": "Lv.2로 초기화할까요?\n\n혈월의 귀족 · Lv.18 · 히든 공\n\n이 공에 사용한 강화권 40장 중 24장 환급 (60%, 소수점 버림)\n\n현재 직업과 히든, 증강·각성·초월, Lv.21~22 보너스를 포기해요.\n\nLv.2에서 일반 공을 새로 고르고 출전 공을 다시 지정하세요.\n\n취소\n초기화 확정",
+    "resumed": true,
+    "refunded": 24,
+    "choices": 16,
+    "after": "sig_pure_basic"
+  }
+}

@@ -1,7 +1,7 @@
 import {ensure} from '../protocol/index.js';
 import {publicLevel,effectiveDisplayLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
 import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName} from './signature-v3.js';
-import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass,signatureInvestedTickets,signatureResetRefund,signatureDestructiveFailure} from './signature-economy.js';
+import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass,signatureInvestedTickets,signatureResetRefund} from './signature-economy.js';
 
 export const signatureBuild=b=>b?.rulesetId===SIGNATURE_RULESET;
 export const signatureRef=b=>({slotId:b.slotId,instanceId:b.instanceId,generation:b.generation,buildRevision:b.revision});
@@ -95,23 +95,27 @@ export function signatureCombatFields(b){
 }
 
 export function resetSignature(b) {
+  ensure(b.level>=1&&signatureReady(b)&&!b.locked&&!b.storageLocked,'공 선택과 결과 확인을 마친 뒤 초기화하세요.');
+  // This capability belongs to the owner of the new revision only. It is
+  // never a paid upgrade receipt and cannot acknowledge an old forge.
+  const resetChoiceId=receiptId();
   const investedTickets=signatureInvestedTickets(b),refundedTickets=signatureResetRefund(b);
   ensure(!refundedTickets||Number.isSafeInteger(b.tickets)&&b.tickets>=0,'지갑 잔액을 확인하세요.');
   if(Object.hasOwn(b,'tickets'))ensure(Number.isSafeInteger(b.tickets+refundedTickets),'지갑 잔액을 확인하세요.');
   const keep={};
-  for(const key of ['instanceId','slotId','generation','revision','tickets','funded','best','packId','safeguardUsed','changePasses']){
+  for(const key of ['instanceId','slotId','generation','revision','tickets','funded','best','packId','safeguardUsed']){
     if(Object.hasOwn(b,key))keep[key]=b[key];
   }
   if(Object.hasOwn(keep,'tickets'))keep.tickets+=refundedTickets;
   for(const key of Object.keys(b))delete b[key];
-  return Object.assign(b,initialSignature(),keep,
-    {lastResetRefund:{reason:'manual',investedTickets,refundedTickets}});
+  return refresh(Object.assign(b,initialSignature(),keep,{level:1,resetChoiceId,
+    lastResetRefund:{reason:'manual',investedTickets,refundedTickets}}));
 }
 
 function chooseClass(b,classId){
   ensure(validClass(classId)&&classId!==b.classId,'다른 공을 선택하세요.');
   b.classLocked=true;b.classId=classId;
-  // Old and new classes share exactly seven direction slots and two domains.
+  delete b.resetChoiceId;
   refresh(b);
 }
 
@@ -156,23 +160,21 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   const offered=eligible?drawHiddenClass(hiddenDraw):null;
   const before=snapshot(b),resultId=unique();
   const level=success?q.targetLevel:q.failureLevel;
-  const reset=!success&&signatureDestructiveFailure(q);
   const investedTickets=signatureInvestedTickets(b)+q.totalCost;
-  const refundedTickets=reset?q.failureRefundTickets:0;
   const readyAt=now+(success&&[16,20].includes(q.targetDisplayLevel)?750:400);
   const offer=offered?{offerId:unique(),classId:offered,createdAt:now,expiresAt:readyAt+SIGNATURE_ECONOMY.hiddenOfferMs}:null;
-  b.tickets=b.tickets-q.totalCost+refundedTickets;b.level=level;b.best=Math.max(b.best,level);
+  b.tickets-=q.totalCost;b.level=level;b.best=Math.max(b.best,level);
   b.prestige=Math.max(0,(success?q.targetDisplayLevel:q.failureDisplayLevel)-20);
-  b.investedTickets=reset?0:investedTickets;
-  b.lastResetRefund=reset?{reason:'failure',investedTickets,refundedTickets}:null;
+  b.investedTickets=investedTickets;
+  b.lastResetRefund=null;
   b.safeguardUsed ||= !success&&q.safeguard;
   b.hiddenOffer=offer;
   refresh(b);
   const record={version:q.version,commandId:msg.commandId,resultId,before,after:snapshot(b),
     previous:q.sourceLevel,level,previousTier:tierOf(q.sourceLevel),tier:tierOf(level),
-    success,protect:q.protect,protected:!success&&q.protect,reset,safeguard:!success&&q.safeguard,
+    success,protect:q.protect,protected:!success&&q.protect,reset:false,safeguard:!success&&q.safeguard,
     chanceApplied:q.chance,sourceDisplayLevel:q.sourceDisplayLevel,prestige:b.prestige,displayLevel:effectiveDisplayLevel(b),
-    quote:q,ticketCost:q.totalCost,refundedTickets,refundBaseTickets:reset?investedTickets:0,refundReason:reset?'failure':null,
+    quote:q,ticketCost:q.totalCost,refundedTickets:0,refundBaseTickets:0,refundReason:null,
     walletAfter:{tickets:b.tickets},createdAt:now,readyAt,acknowledged:false,
     pendingChoice:b.pendingChoice,immutableCandidates:signatureCandidates(b)};
   b.lastForge=structuredClone(record);
@@ -191,6 +193,7 @@ export function signatureCandidates(b){
 // Keep the server-side decision record out of both live and practice views.
 export function signatureOwnerView(build){
   const visible=structuredClone(build);
+  delete visible.changePasses;
   if(!visible.lastForge?.acknowledged)visible.hiddenOffer=null;
   if(visible.lastForge)delete visible.lastForge.resolvedOffer;
   return visible;
@@ -200,19 +203,22 @@ export function signatureOwnerView(build){
 // RNG, time and identifiers are injected by the authority, never by packets.
 export function signatureAction(b,msg,now,options={}){
   validateSignatureRef(b,msg);
-  ensure((['chooseClass','changeClass'].includes(msg.type)||msg.classId===undefined)&&
+  ensure((msg.type==='chooseClass'||msg.classId===undefined)&&
     ['level','prestige','displayLevel','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick',
-      'investedTickets','refundedTickets','lastResetRefund','failureRefundTickets','refundBaseTickets']
+      'investedTickets','refundedTickets','lastResetRefund','resetChoiceId','changePasses','failureRefundTickets','refundBaseTickets']
       .every(k=>msg[k]===undefined),'강화 결과와 공 정보는 서버에서 결정합니다.');
   ensure(!b.locked&&!b.storageLocked,'출전·보관 잠금을 먼저 해제하세요.');
   const receipt=b.lastForge;
-  if(msg.type==='enhance'||msg.type==='changeClass'){
-    ensure(options.allowNew!==false,'정리 시간에는 새 강화나 전직이 불가능합니다.');
-    if(msg.type==='enhance')return forge(b,msg,now,options);
-    ensure(msg.confirm===true&&normalClass(msg.classId)&&b.level>0&&signatureReady(b)&&b.changePasses===1,'직업 변경 조건을 확인하세요.');
+  if(msg.type==='enhance'){
+    ensure(options.allowNew!==false,'정리 시간에는 새 강화가 불가능합니다.');
+    return forge(b,msg,now,options);
+  }
+  if(b.resetChoiceId){
+    ensure(msg.type==='chooseClass'&&msg.resultId===b.resetChoiceId&&b.pendingChoice==='class'&&
+      !receipt&&b.level===1&&!b.classLocked&&b.classId==='basic'&&normalClass(msg.classId),
+      '초기화한 슬롯의 일반 공을 다시 선택하세요.');
     chooseClass(b,msg.classId);
-    b.changePasses=0;
-    return {ready:true,classId:b.classId};
+    return {resultId:msg.resultId,ready:signatureReady(b),walletAfter:{tickets:b.tickets}};
   }
   ensure(receipt&&receipt.resultId===msg.resultId&&receipt.level===b.level&&(receipt.prestige??0)===(b.prestige??0),'해당 강화 결과가 없습니다.');
   if(msg.type==='ackForge'){

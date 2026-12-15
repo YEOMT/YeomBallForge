@@ -72,7 +72,7 @@ test('v3.3 · tournament preparation isolates choices and freezes the selected s
   assert.equal(p.inventory.slots[1].locked,false);
   assert.equal(r.inventory.slots[0].pendingChoice,'class');
   assert.equal(state(p).room.results.tournament.find(x=>x.id===p.id).ballName,signatureName('crimson',15));
-  for(const pupil of [p,q,r])assert.equal(pupil.inventory.changePasses,1);
+  for(const pupil of [p,q,r])assert.equal(pupil.inventory.changePasses,undefined);
   const before=structuredClone(room.resultsFor(p));
   tick(2000);assert.deepEqual(room.resultsFor(p),before);
   command(room.teacher,'rematch');
@@ -80,7 +80,7 @@ test('v3.3 · tournament preparation isolates choices and freezes the selected s
   assert.equal(room.completedDuels.size,0);
   command(room.teacher,'start');
   assert.equal(room.active().length,4);
-  assert.equal(p.inventory.changePasses,1);
+  assert.equal(p.inventory.changePasses,undefined);
   assert.equal(p.inventory.slots[0].locked,false);
 });
 
@@ -133,6 +133,6 @@ test('v3.3 · single tournament entrant wins without a fabricated duel or a free
   assert.equal(room.phase,'RESULTS');
   assert.equal(state(p).room.results.tournament[0].id,p.id);
   assert.equal(p.inventory.slots[0].locked,false);
-  assert.equal(p.inventory.changePasses,0);
+  assert.equal(p.inventory.changePasses,undefined);
   assert.equal(room.completedDuels.size,0);
 });

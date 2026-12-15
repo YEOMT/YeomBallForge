@@ -29,7 +29,7 @@ test('26 active jobs and 69 distinct contracts match the source table',()=>{
 const retired=()=>({...signaturePreset('sig_pure_basic',19,'cab','b',2),classId:'sig_bomb',profileId:'sig_bomb',
   slotId:1,instanceId:'private',revision:9,changePasses:1,safeguardUsed:true,tickets:13,investedTickets:42,
   abilityRevision:10,contentVersion:'3.9.1',lastForge:{resultId:'receipt',acknowledged:true}});
-test('archive cannot enter combat, change pass only buys active normal jobs',()=>{
+test('archive cannot enter combat, legacy pass cannot buy any job',()=>{
   const b=retired();
   assert.throws(()=>signaturePreset('sig_bomb',1));
   assert.throws(()=>signatureCombatFields(b));
@@ -40,8 +40,8 @@ test('archive cannot enter combat, change pass only buys active normal jobs',()=
   const change=classId=>signatureAction(other,{...signatureRef(other),type:'changeClass',classId,confirm:true},1);
   for(const id of ['sig_bomb','sig_golden_spin','sig_vampire','vampire'])assert.throws(()=>change(id));
   assert.equal(other.changePasses,1);
-  assert.equal(change('sig_pure_basic').classId,'sig_pure_basic');
-  assert.equal(other.changePasses,0);
+  assert.throws(()=>change('sig_pure_basic'));
+  assert.equal(other.classId,'crimson');
 });
 test('local retirement is explicit, idempotent and preserves historical choices, wallet and receipt',()=>{
   const b=retired(),old=structuredClone(b);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Room} from '../tools/connected-room.js';
 import {SIGNATURE_RULESET} from '../packages/content/signature-v3.js';
 import {signaturePreset,signatureRef} from '../packages/content/signature-build.js';
-import {signatureQuote} from '../packages/content/signature-economy.js';
+import {signatureQuote,signatureResetQuote} from '../packages/content/signature-economy.js';
 import {COMBAT} from '../packages/content/classes.js';
 
 function session(mode='tournament',size=2) {
@@ -120,7 +120,7 @@ test('T03 · explicit generations win until reset or deletion and replacement',(
     const {r,p,host,at,set,act,attempt,state,slot}=session();
     at(60000);set(op==='tie'?9:['base','pendingClass'].includes(op)?1:7);set(9,1);
     if(!['auto','tie'].includes(op))act('selectBattleSlot');
-    if(op==='reset')act('resetBall');
+    if(op==='reset')act('resetBall',{confirm:true,quote:signatureResetQuote(slot())});
     if(op==='delete'){act('deleteBall');set(2);}
     if(op==='pendingClass')attempt(0);
     if(op==='version')slot().economyVersion='signature-economy-v3.3.0';

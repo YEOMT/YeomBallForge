@@ -5,6 +5,7 @@ import {Room} from '../tools/connected-room.js';
 import {defaultBank,publicQuestion,shuffle,assignQuestions} from '../apps/server/quiz.js';
 import {DEFAULTS} from '../packages/protocol/index.js';
 import {DEFAULT_PRACTICE_QUESTIONS} from '../packages/content/default-quiz.js';
+import {signatureResetQuote} from '../packages/content/signature-economy.js';
 import {signaturePreset,signatureRef} from '../packages/content/signature-build.js';
 import {forgeQuote} from '../packages/content/forge.js';
 import {SIGNATURE_CLASSES,SIGNATURE_HIDDEN_CLASSES,signatureName,SIGNATURE_RULESET} from '../packages/content/signature-v3.js';
@@ -107,7 +108,7 @@ test('v3.3 server owns discoveries across refusal, reset, new round and room cha
       assert.deepEqual(known(b),[]);
       assert.ok(!JSON.stringify(room.state(b,now)).includes(offer.offerId));
     }
-    room.advance(now);send(command('resetBall'));
+    room.advance(now);send(command('resetBall',{confirm:true,quote:signatureResetQuote(slot())}));
     assert.deepEqual(known(a),[id]);
     room.ranking.finish();room.reset(++now);
     assert.deepEqual(known(a),[id]);

@@ -38,9 +38,10 @@ function finalizePracticeInventory(lesson){
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
 function resumePracticeSlot(b){
-  if(!signatureBuild(b)||b.locked||b.storageLocked||b.abilityRevision!==11||
-    b.buildVersion!=='3.9.2'||b.contentVersion!=='3.9.2'||b.combatVersion!=='3.9.2'||
-    b.economyVersion!==SIGNATURE_META.economyVersion||
+  const previous=b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
+  if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
+    b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==previous||
+    b.economyVersion!=='signature-economy-v3.9.2'||
     (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
   Object.assign(b,SIGNATURE_META);
 }
@@ -107,7 +108,7 @@ function applyLocal(lesson,slotId,msg,now,draw=lesson.draw){
     const settle=b.classId==='sig_bomb'&&['ackForge','hidden'].includes(msg.type);
     const draft=settle?{...b,...SIGNATURE_META}:b;
     const result=signatureAction(draft,{
-      ...signatureRef(b),resultId:b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
+      ...signatureRef(b),resultId:b.resetChoiceId??b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
     },now,{draw,allowNew:lesson.phase!=='DRAINING'});
     if(settle){
       if(draft.classId==='sig_bomb')for(const k of Object.keys(SIGNATURE_META))draft[k]=b[k];

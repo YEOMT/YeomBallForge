@@ -46,7 +46,7 @@ export function check(room,replay,ledger){
   assert.ok(Math.max(maxima.student,maxima.teacher,maxima.request)<=MAX_PAYLOAD,'WS message exceeds 128 KiB');
   assert.ok(maxima.studentBattle>0&&maxima.teacherBattle>0);
   for(const [key,value] of Object.entries(SIGNATURE_META))assert.equal(replay.snapshot[key],value);
-  assert.ok(room.active().every(p=>p.inventory.changePasses===1));
+  assert.ok(room.active().every(p=>p.inventory.changePasses===undefined));
   ledger.check(room);
   const summaries=ledger.snapshot();
   assert.equal(summaries.length,30);

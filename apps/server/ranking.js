@@ -5,9 +5,10 @@ import { deflateSync, inflateSync } from 'node:zlib';
 import { ensure, PREPARATION } from '../../packages/protocol/index.js';
 import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
 import { INVENTORY_SLOTS,createInventory, fundInventory, inventoryBuild, createBall, ensureInventoryCore, resetInventoryBall, deleteBall, setStorageLock, mutateBall,selectBall,selectBattleBall } from '../../packages/content/inventory.js';
+import {signatureResetQuote} from '../../packages/content/signature-economy.js';
 import {signatureBuild,validateSignatureRef,expireSignatureOffer,signatureCombatFields} from '../../packages/content/signature-build.js';
 import {choiceSlots,entryPreview,forgetSlot,freezeEntry,needsChoice,rememberEntry} from './tournament-entry.js';
-import {SIGNATURE_ECONOMY} from '../../packages/content/signature-economy.js';
+import {STREAK_MILESTONES} from '../../packages/content/signature-economy.js';
 import { buildReady, finalizeBuild } from '../../packages/content/forge.js';
 import { createArena, stepArena, arenaSnapshot, RULESET_VERSION } from '../../packages/sim/index.js';
 import {summarizeEvents,claritySummary} from '../../packages/sim/replay.js';
@@ -66,13 +67,13 @@ export class RankingSession {
     if(p.inventory)return;
     p.waiting=false;p.inventory=createInventory(p.id,this.room.rulesetId);fundInventory(p.inventory);
     if(this.signature){
-      p.inventory.changePasses=p.savedPasses??0;
       p.inventory.safeguardUsed=p.inventory.slots[0].safeguardUsed=Boolean(p.safeguardUsed);
     }p.rating=1000;p.ratingDelta=0;p.bestRating=1000;
     p.inventory.packId=this.room.settings.packId;p.inventory.slots[0].packId=this.room.settings.packId;
     p.wins=0;p.losses=0;p.review=new Map();
     if(this.tournament||this.finalTournament)p.completeEntries=[];
     p.queue=null;p.currentMatch=null;p.recentMatches=[];p.recentOpponents=[];p.quizLedger=new Map();p.answerHistory=[];p.rankingQuestion=null;
+    if(this.signature){p.quizStreak=0;p.claimedStreakMilestones=[];}
     p.quizOrder=shuffle(this.bankOrder);p.quizCursor=0;p.correct=0;p.answered=0;p.lastAnswer=null;
     p.initialCorrect=0;p.initialAnswered=0;p.initialQuestionCount=this.bankOrder.length;p.initialRank=null;p.initialRating=null;p.initialLevel=null;p.initialBuilds=null;
     if(!this.initialOrder.includes(p.id)){this.initialOrder.push(p.id);if(!this.seeded)this.initialOrder.sort((a,b)=>this.seedOrder(a).localeCompare(this.seedOrder(b)));}
@@ -81,11 +82,7 @@ export class RankingSession {
     p.achievements={profiles:[],discovered:['basic',...(p.discoveredHidden??[])],guardRiposte:false,matches:0};
     p.combatRecords={firstDomain:null,maxHit:null,wallSlams:0,usedProfiles:[]};p.growthRecovering=Array(INVENTORY_SLOTS).fill(false);this.nextQuestion(p);
   }
-  awardChangePass(p){
-    if(!this.signature||!p?.inventory||p.changePassGranted)return;
-    p.changePassGranted=true;
-    p.inventory.changePasses=SIGNATURE_ECONOMY.changePasses;
-  }
+
   advanceClock(now) {
     const delta=Math.max(0,now-this.lastAt);this.lastAt=Math.max(this.lastAt,now);
     if(!this.room.paused)this.clockMs+=delta;
@@ -130,14 +127,25 @@ export class RankingSession {
     ensure(q&&msg.questionId===q.id&&msg.attemptId===q.attemptId,'현재 문항의 첫 제출만 인정됩니다.');
     ensure(q.answers.some(a=>a.id===msg.answerId),'보기 중 하나를 선택하세요.');
     const correct=q.correctAnswer.id===msg.answerId;
-    p.answered++;p.answerHistory.push(q.id);if(correct){p.correct++;p.inventory.tickets+=TICKETS_PER_CORRECT;}
+    p.answered++;p.answerHistory.push(q.id);
+    let streakBonus=0;
+    if(this.signature){
+      p.quizStreak=correct?p.quizStreak+1:0;
+      if(STREAK_MILESTONES.includes(p.quizStreak)&&!p.claimedStreakMilestones.includes(p.quizStreak)){
+        p.claimedStreakMilestones.push(p.quizStreak);
+        streakBonus=1;
+      }
+    }
+    const awarded=correct?TICKETS_PER_CORRECT+streakBonus:0;
+    if(correct){p.correct++;p.inventory.tickets+=awarded;}
     if(this.room.phase==='QUIZ'){p.initialAnswered++;if(correct)p.initialCorrect++;}
     this.learning.answers++;if(correct)this.learning.correct++;
     // Last attempt only. The payout ledger retains its own repeat clock.
     if(this.signature)p.review.set(q.id,{correct,order:p.answered});
     p.quizLedger.set(q.id,{at:this.clockMs,serial:p.answered});p.rankingQuestion=null;
     p.lastAnswer={questionId:q.id,attemptId:q.attemptId,correct,correctText:q.correctAnswer.text,
-      explanation:q.explanation||`정답은 ${q.correctAnswer.text}입니다. 문제와 보기를 다시 비교해 보세요.`,awarded:correct?TICKETS_PER_CORRECT:0};
+      explanation:q.explanation||`정답은 ${q.correctAnswer.text}입니다. 문제와 보기를 다시 비교해 보세요.`,awarded,
+      ...(this.signature?{streak:p.quizStreak,streakBonus,claimedMilestones:[...p.claimedStreakMilestones]}:{})};
     this.nextQuestion(p);return clone(p.lastAnswer);
   }
   wrongAnswers(p){
@@ -161,7 +169,7 @@ export class RankingSession {
       p.closingIds=p.inventory.slots.map(b=>{
         if(!needsChoice(b))return null;
         if(b.hiddenOffer)b.hiddenOffer.expiresAt=Math.min(b.hiddenOffer.expiresAt,this.phaseEndAt);
-        return b.lastForge?.resultId??null;
+        return b.resetChoiceId??b.lastForge?.resultId??null;
       });
     }
   }
@@ -217,6 +225,12 @@ export class RankingSession {
     ensure(!(manual&&this.room.choiceOnly),'이미 선택 마무리 시간입니다.');
     this.advanceClock(now);const boundary=manual?this.clockMs:this.phaseEndAt;
     if(this.room.phase==='QUIZ'){
+      // An unanswered attempt expires at either quiz cutoff, including a
+      // teacher skip. A completed bank has no unanswered attempt to expire.
+      if(this.signature)for(const p of this.room.active())if(p.rankingQuestion){
+        p.quizStreak=0;
+        p.rankingQuestion=null;
+      }
       this.phaseEndAt=boundary+PREPARATION.forgeMs;this.room.setPhase('FORGE',now);
       this.room.deadline=now+Math.max(0,this.phaseEndAt-this.clockMs);
     }else if(this.room.phase==='FORGE'){
@@ -334,7 +348,21 @@ export class RankingSession {
     const slotId=msg.slotId??p.inventory.selectedSlotId;
     if(msg.type==='createBall'){ensure(validSlot(slotId),'슬롯 번호를 확인하세요.');createBall(p.inventory,slotId).packId=this.room.settings.packId;forgetSlot(p,slotId);selectBall(p.inventory,slotId);return {};}
     this.selected(p,slotId);
-    if(msg.type==='resetBall'){resetInventoryBall(p.inventory,slotId);forgetSlot(p,slotId);return {};}
+    if(msg.type==='resetBall'){
+      if(this.signature){
+        ensure((active||forge)&&!p.queue&&!p.currentMatch&&!this.invites.has(p)&&p.socket?.readyState===1,
+          '연결과 출전 상태를 확인한 후 초기화하세요.');
+        const quote=signatureResetQuote(p.inventory.slots[slotId]);
+        ensure(msg.confirm===true&&(msg.resultId===undefined||msg.resultId===quote.resultId)&&msg.quote&&Object.keys(quote).every(k=>quote[k]===msg.quote[k])&&
+          ['refundedTickets','investedTickets','classId','resetChoiceId'].every(k=>msg[k]===undefined),
+          '초기화할 공과 환급액을 다시 확인하세요.');
+      }
+      const after=resetInventoryBall(p.inventory,slotId);
+      forgetSlot(p,slotId);
+      if(!this.signature)return {};
+      this.learning.resets++;
+      return {...after.lastResetRefund,resultId:after.resetChoiceId,level:after.level,walletAfter:{tickets:p.inventory.tickets}};
+    }
     if(msg.type==='deleteBall'){deleteBall(p.inventory,slotId);forgetSlot(p,slotId);return {};}
     if(msg.type==='storageLock'){ensure(!msg.enabled||!p.inventory.slots[slotId].lastForge||p.inventory.slots[slotId].lastForge.acknowledged,'강화 결과를 먼저 확인하세요.');setStorageLock(p.inventory,slotId,msg.enabled);return {};}
     ensure(FORGE_COMMANDS.has(msg.type)&&msg.type!=='lock','알 수 없는 학생 명령입니다.');
@@ -363,7 +391,7 @@ export class RankingSession {
       if(!p.acceptedHidden.includes(current.classId))p.acceptedHidden.push(current.classId);
       p.discoveredHidden=[...new Set([...(p.discoveredHidden??[]),current.classId])];
     }
-    if(['chooseBall','hidden','chooseClass','changeClass'].includes(msg.type)&&
+    if(['chooseBall','hidden','chooseClass'].includes(msg.type)&&
         (!this.signature||!current.hidden||p.discoveredHidden?.includes(current.classId))){
       p.achievements.discovered=[...new Set([...p.achievements.discovered,current.classId])];
     }
@@ -502,7 +530,7 @@ export class RankingSession {
       p.recentMatches=[m.id,...p.recentMatches].slice(0,3);
       if(!voided){
         if(p.id===winnerId)p.wins++;else p.losses++;
-        this.awardChangePass(p);p.achievements.matches++;p.achievements.profiles=[...new Set([...p.achievements.profiles,m.builds[i].classId])];
+        p.achievements.matches++;p.achievements.profiles=[...new Set([...p.achievements.profiles,m.builds[i].classId])];
         const own=m.events.filter(e=>e.sourceId===p.id),records=p.combatRecords;
         const domain=own.find(e=>e.type==='domain-start');
         if(domain&&!records.firstDomain)records.firstDomain={matchId:m.id,tick:domain.tick,domainId:domain.domainId};
@@ -705,7 +733,7 @@ export class RankingSession {
     if(!inv)return {ranking,me:{waiting:true}};
     const slots=inv.slots.map(publicBuild),selected=slots[inv.selectedSlotId];
     return {ranking,me:{...this.invites.privateState(p),inventory:{slots,
-      ...(this.signature?{rulesetId:inv.rulesetId,generations:[...inv.generations],safeguardUsed:inv.safeguardUsed,changePasses:inv.changePasses}:{}),
+      ...(this.signature?{rulesetId:inv.rulesetId,generations:[...inv.generations],safeguardUsed:inv.safeguardUsed}:{}),
       selectedSlotId:inv.selectedSlotId,growSlotId:inv.growSlotId,battleSlotId:inv.battleSlotId,tickets:inv.tickets,funded:inv.funded,highestBuild:publicBuild(inv.highestBuild)},
       ...(this.signature?{
         choiceSlots:['FORGE','ACTIVE','DRAINING'].includes(this.room.phase)?choiceSlots(p,this.room.choiceOnly):[],
@@ -714,6 +742,7 @@ export class RankingSession {
       }:{}),
       pendingForge:selected?.lastForge??null,question:['QUIZ','ACTIVE'].includes(this.room.phase)?publicQuestion(p.rankingQuestion):null,
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,
+      ...(this.signature?{quizStreak:p.quizStreak,claimedStreakMilestones:[...p.claimedStreakMilestones]}:{}),
       initialQuizComplete:p.initialAnswered===p.initialQuestionCount,initialAnswered:p.initialAnswered,initialQuestionCount:p.initialQuestionCount,initialCorrect:p.initialCorrect,
       initialRank:p.initialRank,initialRating:p.initialRating,initialLevel:p.initialLevel,initialBuilds:p.initialBuilds?.map(initialBuildSummary)??null,tournamentSelection:p.tournamentSelection??null,
       ...(this.tournament||this.room.settings.mode==='tournament'?publicBuild(p.build):{}),

@@ -182,7 +182,6 @@ export class Room {
           winnerId:a.outcome.winnerId,tieRule:a.outcome.tieRule,durationTicks:a.tick,clarity:ledger.finish(a.tick),
           players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};
         this.duelReports.set(a.id,report);
-        for(const b of a.balls)this.ranking.awardChangePass(this.students.get(b.id));
       }
       this.accumulator -= 1000;
       this.cup?.afterStep();
@@ -207,17 +206,14 @@ export class Room {
     this.lastBroadcast = null;this.broadcastHoldUntilTick=0;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
     for (const p of this.members()) {
-      // Slot resets and a new run in the same room must not mint a second pass
-      // or restore a consumed safety floor. Unused passes and discoveredHidden
-      // remain with the same pupil in this room.
+      // Starting another run does not replenish this pupil's safety floor.
       if(signatureBuild(this)&&p.inventory){
-        p.savedPasses=p.inventory.changePasses;
         p.safeguardUsed=p.inventory.safeguardUsed;
       }
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, pinnedMatchId:null,watchHoldUntil:0,matchReadyAt:0,lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','quizStreak','claimedStreakMilestones','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);

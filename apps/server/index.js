@@ -25,7 +25,7 @@ const STALE_BUFFER = 1024 * 1024;
 // A private command during free play leaves peers' views unchanged. The
 // teacher's progress counters are refreshed on the regular one-second summary.
 const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','chooseClass',
-  'chooseAugment','chooseAwakening','hidden','changeClass']);
+  'chooseAugment','chooseAwakening','hidden']);
 // A recorded match is bounded separately from live packets. The extra 128 KiB
 // covers JSON separators, frozen builds, summary/highlights and the ACK envelope.
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
