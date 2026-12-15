@@ -80,7 +80,7 @@ function balloon(c, e) {
   const z = c.zone(e), u = c.use();
   const bonus = (p(3)==='a' ? .04 : 0) + (p(6)==='a' && t.r<b.r ? .05 : 0) +
     (p(12)==='a' ? .08 : 0) + (z==='a' ? .10 : 0) + (z && p(18)==='a' ? .10 : 0) +
-    (u==='a' ? .20 : u==='c' ? .10 : 0);
+    (u==='a' ? .20 : u==='b' ? .17 : u==='c' ? .18 : 0);
   const damage = .50 * D * (1 + bonus);
   const both = p(15)==='b' ? .06 : 0;
   const out = .45 + both + (p(3)==='b' ? .06 : 0) + (p(12)==='b' ? .08 : 0) +
@@ -105,7 +105,7 @@ function balloonWall(c, e) {
   const {root, born, z, u} = bounce;
   // A real first rebound earns recovery, bounded by the same 30% floor.
   if(b.level>=2&&tick-born<=54){
-    s.state.readyAt=Math.max(born+Math.ceil(198*.7),s.state.readyAt-(z==='b'&&c.zone(e)===z?24:15));
+    s.state.readyAt=Math.max(born+Math.ceil(198*.7),s.state.readyAt-(z==='b'&&c.zone(e)===z?24:15)-(u==='b'?24:0));
   }
   const saving = (p(9)==='b' && tick-born<=48 ? .05 : 0) +
     (z==='b' && c.zone(e)===z ? .20 : 0);

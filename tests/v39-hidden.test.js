@@ -133,8 +133,8 @@ selections(balloon,{
   }],
   18:[i=>strike(i,.60),i=>force(i,.70),i=>recovery(i,147)],
   20:[i=>{force(i,.55);strike(i,.60);},i=>{
-    force(i,.65);near(recoil(i),.35);bounce(i);assert.equal(event(i.a,'balloon-bounce').ultimate,'b');
-  },i=>{strike(i,.55);force(i,.57);near(recoil(i),.10);recovery(i,147);}]
+    force(i,.65);strike(i,.585);near(recoil(i),.35);bounce(i);assert.equal(event(i.a,'balloon-bounce').ultimate,'b');
+  },i=>{strike(i,.59);force(i,.57);near(recoil(i),.10);recovery(i,147);}]
 });
 
 selections(grip,{
@@ -156,7 +156,7 @@ selections(grip,{
   18:[i=>toss(i,.45),i=>grabTime(i,8),i=>{thrown(i);follow(i,.90*.75);}],
   20:[i=>{assert.equal(i.grip.duration,9);toss(i,1.20*.60);},i=>{
     assert.equal(i.grip.duration,11);tossPower(i,1.13);near(recoil(i),.30);
-  },i=>{tossPower(i,1.18);follow(i,.90*.75);}]
+  },i=>{tossPower(i,1.18);follow(i,.90*1.18*.68);}]
 });
 
 function forceWall(k) {

@@ -78,7 +78,7 @@ function prepare(c, e) {
   const z = c.zone(e);
   const base = .90 * c.skillUnit;
   const budget = base * (1 + (p(3)==='a' ? .05 : 0) + (p(12)==='a' ? .08 : 0) +
-    (p(15)==='a' && t.r>b.r ? .06 : 0) + (u==='a' ? .20 : u==='b' ? .12 : 0));
+    (p(15)==='a' && t.r>b.r ? .06 : 0) + (u==='a' ? .20 : u==='b' ? .12 : u==='c' ? .18 : 0));
   const extra = z && ['a','c'].includes(p(18)) ? base*.10 : 0;
   const root = c.root(budget + extra,e);
   if (e.body) e.body.signatureLimit = c.D;
@@ -145,7 +145,7 @@ function release(c, g) {
   const {root,u,budget,extra} = g;
   const nx = Math.cos(g.angle+g.turn), ny = Math.sin(g.angle+g.turn);
   const z = g.z && c.zone(t)===g.z ? g.z : undefined;
-  const split = region => u==='a' ? .60 : u==='c' ? .25 : region ? (region==='a' ? .35 : .55) :
+  const split = region => u==='a' ? .60 : u==='c' ? .32 : region ? (region==='a' ? .35 : .55) :
     .35 + (p(6)==='a' ? .08 : 0) - (p(9)==='c' ? .08 : 0);
   const direct = budget*split(z) + (z && p(18)==='a' ? extra : 0);
   const wall = budget*(1-split(z)) + (z && p(18)==='c' ? extra : 0);
