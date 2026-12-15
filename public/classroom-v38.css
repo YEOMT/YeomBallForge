@@ -123,7 +123,10 @@
 .on-air .cup-card-head span,.cup-row.is-winner b,.cup-row.is-winner strong {color:var(--lit)}
 .cup-row {gap:6px;min-height:34px;line-height:1.15}
 .cup-row+.cup-row {border-top:1px solid #ffffff12}
-.cup-row i {width:16px;text-align:center;color:#a4b4af;font-size:.65rem;font-style:normal}
+.cup-row i.cup-seed {width:28px;flex:none;text-align:center;color:#d4f491;font-size:.78rem;line-height:1.1;font-weight:800;font-style:normal}
+.cup-seed span {display:block;font-size:.61rem;color:#adc0cb}
+.cup-overview [data-pairs="16"] .cup-row i.cup-seed {width:21px;font-size:.7rem}
+.cup-overview [data-pairs="16"] .cup-row i.cup-seed span {display:none}
 .cup-row>div {min-width:0;flex:1}
 .cup-row b {font-size:.84rem}
 .cup-row small,.cup-row strong {font-size:.69rem;color:#b2c1ba}

@@ -1,0 +1,19 @@
+✔ eligibility is distinct from seeds and cup medals, ties use frozen ranks then stable id (6.9828ms)
+✔ 2 entrants · drain, frozen seeds and wins through every round (701.0332ms)
+✔ 3 entrants · drain, frozen seeds and wins through every round (665.9481ms)
+✔ 5 entrants · drain, frozen seeds and wins through every round (711.4422ms)
+✔ 8 entrants · drain, frozen seeds and wins through every round (1277.5176ms)
+✔ 15 entrants · drain, frozen seeds and wins through every round (1733.6589ms)
+✔ 16 entrants · drain, frozen seeds and wins through every round (1527.0168ms)
+✔ 29 entrants · drain, frozen seeds and wins through every round (2763.7708ms)
+✔ 30 entrants · drain, frozen seeds and wins through every round (3344.733ms)
+✔ ranking standalone omits phantom titles (7.278ms)
+✔ tournament standalone omits phantom titles (8.7539ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13676.727

@@ -19,6 +19,25 @@ function resultsList(room,me,rows,tournament,limit){
     (tournament&&extras>0?'<details><summary>남은 대진 결과</summary><ol class="ct-list">'+entries(rows.slice(list.length))+'</ol></details>':'');
 }
 
+function awardsMarkup(room,awards){
+  const titles={league:'리그',tournament:'토너먼트',combined:'통합'};
+  const kinds=Object.keys(titles).filter(k=>awards[k]);
+  const cards=kinds.map(kind=>{
+    const rows=awards[kind],title=titles[kind]+' 우승';
+    const hero=rows[0],name=v=>esc(who(room,v.id,v.name));
+    const info=v=>kind==='league'?points(v.leagueScore):
+      kind==='tournament'?v.wins+'승':`리그 ${v.leagueRank}위 + 결선 ${v.tournamentRank}위 = ${v.sum}`;
+    const bronze=rows.filter(v=>v.rank===3).length>1;
+    const entries=rows.slice(1).map(v=>`<li><span>${bronze&&v.rank===3?'공동 ':''}${v.rank}위</span>
+      <b>${name(v)}</b><small>${info(v)}</small></li>`).join('');
+    return `<section class="sf-panel ct-podium title-${kind}" aria-label="${title}">
+      <h3>${title}</h3>${hero?`<h2>${name(hero)}</h2><p>${info(hero)}</p>${scoreParts(hero)}
+      <ol>${entries}</ol>`:'<p class="no-medal">공식 리그 경기 기록 없음</p>'}
+    </section>`;
+  });
+  return '<section class="class-awards" aria-label="챔피언십">'+cards.join('')+'</section>';
+}
+
 function podium(room,rows,tournament){
   const winner=rows[0];
   if(!winner)return '<section class="sf-panel ct-podium"><p>수업 종료</p><h2>오늘의 학습 결과</h2></section>';
@@ -88,8 +107,10 @@ export function classResults({room,me,teacher}){
   const rows=room.results?.[tournament?'tournament':'ranking']||[];
   const table=rows.length?'<section class="sf-panel ct-finals"><h3>'+(tournament?'토너먼트 순위':'최종 리그 순위')+'</h3>'+
     resultsList(room,me,rows,tournament,10)+'</section>':'';
-  return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'"><div>'+
-    (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+podium(room,rows,tournament)+
+  const awards=room.results?.awards;
+  return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'">'+
+    (awards?awardsMarkup(room,awards):'')+'<div>'+
+    (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+(awards?'':podium(room,rows,tournament))+
     (teacher?learning(room):'')+records(room,me)+'</div><div>'+table+
     (room.results?.league?.length?'<details class="sf-panel ct-finals"><summary>토너먼트 시드 · 리그 최종 순위</summary>'+resultsList(room,me,room.results.league,false,30)+'</details>':'')+'</div></div>';
 }
