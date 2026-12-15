@@ -1,10 +1,10 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.10.0",
-  "baseCommit": "dcb7be6ab00d53f2f37d35aa89dfccaa1e823399",
+  "version": "3.11.0",
+  "baseCommit": "363b289fe4bad6388f453ebf41d2f130308a586b",
   "rulesetId": "signature-v3",
-  "abilityRevision": 15,
-  "economyVersion": "signature-economy-v3.10.0",
+  "abilityRevision": 16,
+  "economyVersion": "signature-economy-v3.11.0",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -166,7 +166,9 @@
       "sig_balloon",
       "sig_warlord",
       "sig_golden_spin",
-      "sig_vampire"
+      "sig_vampire",
+      "sig_pendulum",
+      "sig_sporearmor"
     ],
     "allowRepeatPaidSuccess": true
   },
@@ -471,7 +473,13 @@
       "face": "heavy",
       "motif": "송곳니",
       "example": "혈월의 포식"
-    }
+    },
+    {"id":"sig_bomb_reborn","name":"폭탄볼","color":"#FF8148","outline":"#612934","face":"heavy","motif":"부착 기폭","example":"완전 기폭"},
+    {"id":"sig_current","name":"조류볼","color":"#35CDFF","outline":"#104567","face":"round","motif":"밀물과 썰물","example":"급류관통"},
+    {"id":"sig_dice","name":"주사위볼","color":"#FFCA79","outline":"#642847","face":"heavy","motif":"운명의 1~6","example":"연타의 운명"},
+    {"id":"sig_mason","name":"연성볼","color":"#FFC970","outline":"#593521","face":"heavy","motif":"임시 연성벽","example":"불멸석벽"},
+    {"id":"sig_pendulum","name":"진자볼","color":"#FFE36E","outline":"#573716","face":"heavy","motif":"천장 진자운동","example":"절정의 추"},
+    {"id":"sig_sporearmor","name":"포자복","color":"#A5E872","outline":"#224631","face":"round","motif":"방어 포자갑옷","example":"대포자 개화"}
   ],
   "refund": {
     "rate": 0.6,

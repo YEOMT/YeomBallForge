@@ -1,0 +1,139 @@
+class_id,display_name,level,category,direction,pick_name,effect_contract
+sig_bomb_reborn,폭탄볼,3,augment,a,빠른 점화,도화 -3틱
+sig_bomb_reborn,폭탄볼,3,augment,b,장약 충전,폭발 피해 +5%
+sig_bomb_reborn,폭탄볼,3,augment,c,압력 고리,폭발 반발 +0.04J
+sig_bomb_reborn,폭탄볼,6,augment,a,재장전,기본 쿨다운 -10틱
+sig_bomb_reborn,폭탄볼,6,augment,b,고밀도 폭약,피해 +6%
+sig_bomb_reborn,폭탄볼,6,augment,c,반발각,반발 방향의 벽쪽 편향 +5° (시점 고정)
+sig_bomb_reborn,폭탄볼,9,augment,a,짧은 도화,"도화 -4틱, 합계 최소 30틱"
+sig_bomb_reborn,폭탄볼,9,augment,b,폭심 집중,"폭발 범위 연출 좁게, 피해 +8%"
+sig_bomb_reborn,폭탄볼,9,augment,c,벽 압박,실제 폭발 뒤 첫 벽충돌 반발 +0.05J (동일 공격 1회)
+sig_bomb_reborn,폭탄볼,12,augment,a,연속 부착 숙련,부착 뒤 다음 기본 쿨다운 -8틱
+sig_bomb_reborn,폭탄볼,12,augment,b,철갑 폭약,"상대 보호막에 적중해도 정상 피해 예산 소모, 직접 피해 +7%"
+sig_bomb_reborn,폭탄볼,12,augment,c,강한 폭압,반발 +0.06J
+sig_bomb_reborn,폭탄볼,15,augment,a,초단 심지,도화 -5틱
+sig_bomb_reborn,폭탄볼,15,augment,b,압축층,유효 기폭 피해 +8%
+sig_bomb_reborn,폭탄볼,15,augment,c,도탄 자세,기폭 충돌 뒤 자신 반동 -8% (첫 1회)
+sig_bomb_reborn,폭탄볼,18,augment,a,영역 점화,영역 안 생성 폭탄 도화 -4틱
+sig_bomb_reborn,폭탄볼,18,augment,b,영역 폭심,영역 안 실제 기폭 피해 +10%
+sig_bomb_reborn,폭탄볼,18,augment,c,영역 압박,영역 안 실제 기폭 반발 +0.08J
+sig_current,조류볼,3,augment,a,첫 파도,아웃바운드 피해 +6%
+sig_current,조류볼,3,augment,b,되돌아오는 힘,귀환 피해 +6%
+sig_current,조류볼,3,augment,c,넓은 물길,물결 폭 +5%
+sig_current,조류볼,6,augment,a,밀물 가속,나가는 속도 +5%
+sig_current,조류볼,6,augment,b,빠른 귀환,귀환 속도 +5%
+sig_current,조류볼,6,augment,c,물결 안정,경로 최대 거리 +6%
+sig_current,조류볼,9,augment,a,전방 수압,나가는 파도의 첫 적중 밀어내기 +0.04J
+sig_current,조류볼,9,augment,b,반류 충격,귀환 첫 적중 밀어내기 +0.04J
+sig_current,조류볼,9,augment,c,물마루 정리,"발사 방향 허용 폭 +5%, 목표 재조준 금지"
+sig_current,조류볼,12,augment,a,고압 물줄기,나가는 구간 피해 +7%
+sig_current,조류볼,12,augment,b,조석 리듬,한 세트 종료 뒤 쿨다운 -10틱
+sig_current,조류볼,12,augment,c,파도 확장,"물결 폭 +6%, 총 폭 상한 준수"
+sig_current,조류볼,15,augment,a,밀물의 벽,나가는 첫 적중 피해 +8%
+sig_current,조류볼,15,augment,b,썰물 응집,귀환 첫 적중 피해 +8%
+sig_current,조류볼,15,augment,c,해류 보존,첫 자연 벽 반사에서 속도 손실 -8% (루트당 1회)
+sig_current,조류볼,18,augment,a,영역 밀물,영역 안 나가는 첫 적중 피해 +10%
+sig_current,조류볼,18,augment,b,영역 썰물,영역 안 귀환 적중 피해 +10%
+sig_current,조류볼,18,augment,c,영역 조석,영역 내 합법 파도 폭 +8%
+sig_dice,주사위볼,3,augment,a,안정된 리듬,1·2눈의 세 타격 길이 +5%
+sig_dice,주사위볼,3,augment,b,기초 반발,3·4눈 밀어내기 +0.04J
+sig_dice,주사위볼,3,augment,c,큰눈 집중,5·6눈 피해 +6%
+sig_dice,주사위볼,6,augment,a,재빠른 눈,1·2눈의 다음 주기 -7틱
+sig_dice,주사위볼,6,augment,b,벽의 주사위,3·4눈 실제 벽 후속 1회 상한 안에서 반발 +0.04J
+sig_dice,주사위볼,6,augment,c,빛나는 눈,"5·6눈 예고 -2틱, 최소 12틱"
+sig_dice,주사위볼,9,augment,a,쌍연타,1·2눈의 마지막 타 명중 반발 +0.04J
+sig_dice,주사위볼,9,augment,b,중력 방향,3·4눈 첫 밀어내기 각도 +5°
+sig_dice,주사위볼,9,augment,c,정면의 육면체,5·6눈 정면 피해 +7%
+sig_dice,주사위볼,12,augment,a,안정 루트,1·2눈 2타 이상 실적중 시 다음 기본쿨다운 -9틱
+sig_dice,주사위볼,12,augment,b,큰 충격,3·4눈 피해 +6%
+sig_dice,주사위볼,12,augment,c,한방 확률,5·6눈 피해 +8%
+sig_dice,주사위볼,15,augment,a,연타 완성,1·2눈 총예산 +8% (타수 불변)
+sig_dice,주사위볼,15,augment,b,벽 뒤집기,3·4눈 유효 충격 1회의 반발 +0.08J
+sig_dice,주사위볼,15,augment,c,최고의 눈,"5·6눈 명중 시 작은 추가 압력, 같은 루트 +6% 이내"
+sig_dice,주사위볼,18,augment,a,영역 리듬,영역 내 1·2눈 실제 적중 총예산 +10%
+sig_dice,주사위볼,18,augment,b,영역 충격,영역 내 3·4눈 밀어내기 +0.08J
+sig_dice,주사위볼,18,augment,c,영역 강운,영역 내 5·6눈 직접 피해 +10%
+sig_mason,연성볼,3,augment,a,석벽 확장,길이 +5%(통로 상한)
+sig_mason,연성볼,3,augment,b,충격 반사,첫 실제 상대 벽충돌 예산 +5%
+sig_mason,연성볼,3,augment,c,빠른 연성,"설치 예고 -2틱, 최소 12틱"
+sig_mason,연성볼,6,augment,a,석재 단단함,벽 내구 +10%
+sig_mason,연성볼,6,augment,b,탄성 석벽,벽과 공의 실제 반발 계수 +0.04
+sig_mason,연성볼,6,augment,c,안정된 진,재사용 -9틱
+sig_mason,연성볼,9,augment,a,요새 건축,벽 수명 +10틱
+sig_mason,연성볼,9,augment,b,압력 회수,상대의 첫 진짜 벽 충돌 넉백 +0.05J
+sig_mason,연성볼,9,augment,c,정확한 배치,불법 위치일 때 동일 시드 후보 1개 더 시도(미설치 페널티 금지)
+sig_mason,연성볼,12,augment,a,이음매 강화,길이 +5%(절대 상한 유지)
+sig_mason,연성볼,12,augment,b,기울어진 벽,반사 각도 +6°(서버 고정)
+sig_mason,연성볼,12,augment,c,재연성,"유효 벽 소멸 뒤 쿨다운 -10틱, 루트당 1회"
+sig_mason,연성볼,15,augment,a,장성 강화,벽 내구 +10%
+sig_mason,연성볼,15,augment,b,벽꿍 위력,첫 유효 상대 충돌 예산 +8%
+sig_mason,연성볼,15,augment,c,연성 가속,"준비 -2틱, 재사용 -6틱"
+sig_mason,연성볼,18,augment,a,영역 성벽,영역 안 생성 벽 내구 +15%
+sig_mason,연성볼,18,augment,b,영역 반사,영역 안 첫 유효 벽 접촉 반발 +0.08J
+sig_mason,연성볼,18,augment,c,영역 지속,영역 안 생성 벽 수명 +12틱(영역 종료 시 강제 경계 검사)
+sig_pendulum,진자볼,3,augment,a,가벼운 진동,왕복 주파수 +3%
+sig_pendulum,진자볼,3,augment,b,넓은 호,유효 θ최대 +0.02rad (전장 상한)
+sig_pendulum,진자볼,3,augment,c,중앙 강타,실제 중앙 진입 충돌 피해 +5%
+sig_pendulum,진자볼,6,augment,a,황동 축,왕복 에너지 손실 -4%
+sig_pendulum,진자볼,6,augment,b,긴 현,줄 길이 +2%(벽 clearance 재검증)
+sig_pendulum,진자볼,6,augment,c,관성 전달,실중앙 충돌 반발 +0.04J
+sig_pendulum,진자볼,9,augment,a,주기 조율,주파수 +3%
+sig_pendulum,진자볼,9,augment,b,호의 끝,끝점에서 재가속 효율 +4% (순간이동 금지)
+sig_pendulum,진자볼,9,augment,c,절정 타격,중앙 ±0.18rad 실접촉에 피해 +6%
+sig_pendulum,진자볼,12,augment,a,흔들림 유지,외부 타격 후 정상 주기 회복 시간 -8%
+sig_pendulum,진자볼,12,augment,b,장진 스윙,진폭 +0.02rad
+sig_pendulum,진자볼,12,augment,c,묵직한 반동,중심 실제 충돌의 자신 튕김 손실 -6%
+sig_pendulum,진자볼,15,augment,a,정교한 진자,"주파수 +4%, 최대 angular speed 준수"
+sig_pendulum,진자볼,15,augment,b,궤도 확장,"진폭 +0.02rad, 벽과 공 중앙 여유 보존"
+sig_pendulum,진자볼,15,augment,c,금빛 추,정중앙 실제 충돌 예산 +7%
+sig_pendulum,진자볼,18,augment,a,영역 속진,영역 안 각속도 효율 +5%
+sig_pendulum,진자볼,18,augment,b,영역 장진,영역 안 θ 진폭 +0.03rad
+sig_pendulum,진자볼,18,augment,c,영역 추격,영역 내 중앙 실제 적중 뒤 작은 반동 +0.08J
+sig_sporearmor,포자복,3,augment,a,독성 증폭,실적중 포자 DOT 총예산 +5%
+sig_sporearmor,포자복,3,augment,b,껍질 경화,방어 포자의 유효 첫 방어량 +5%
+sig_sporearmor,포자복,3,augment,c,흩날림,구름 수명 +8틱
+sig_sporearmor,포자복,6,augment,a,진한 포자,"독 유효시간 +8틱, 중첩 상한 불변"
+sig_sporearmor,포자복,6,augment,b,반응 갑주,기본 반격 포자 대기 -8틱
+sig_sporearmor,포자복,6,augment,c,넓은 갓,구름 반경 +5%
+sig_sporearmor,포자복,9,augment,a,균사독,포자 DOT 예산 +6%
+sig_sporearmor,포자복,9,augment,b,포자 복구,보호막 재충전 시간 -8틱
+sig_sporearmor,포자복,9,augment,c,오래 남는 향,구름 수명 +10틱
+sig_sporearmor,포자복,12,augment,a,독의 응축,각 루트의 마지막 유효 DOT +7%
+sig_sporearmor,포자복,12,augment,b,방패 겹,첫 유효 직접타 방어 +4%p (총 상한)
+sig_sporearmor,포자복,12,augment,c,균사 낙하,구름이 소멸할 때 피해 없는 잔상 분산(추가 생성 없음)
+sig_sporearmor,포자복,15,augment,a,심층 독성,DOT 예산 +8%
+sig_sporearmor,포자복,15,augment,b,철갑 균사,첫 적격 타격 방어 +5%
+sig_sporearmor,포자복,15,augment,c,균사 재생,유효 포자 발생 뒤 다음 재사용 -10틱
+sig_sporearmor,포자복,18,augment,a,영역 맹독,영역에서 생성한 포자 DOT +10%
+sig_sporearmor,포자복,18,augment,b,영역 갑주,영역 안 첫 유효 직접타 방어 +6%
+sig_sporearmor,포자복,18,augment,c,영역 군락,"영역 내 구름 범위 +7%, 동시수 2개 유지"
+sig_bomb_reborn,폭탄볼,16,domain,a,속성 도화선,"영역내 부착 도화 -12틱, 쿨다운 -15%, 피해 -10%"
+sig_bomb_reborn,폭탄볼,16,domain,b,압축 화약고,"도화 +8틱, 기폭예산 +20%"
+sig_bomb_reborn,폭탄볼,20,transcend,a,완전 기폭,다음 유효 부착 피해 +30%
+sig_bomb_reborn,폭탄볼,20,transcend,b,이중 폭심,총+12%를 45/55 두 기폭에 배분
+sig_bomb_reborn,폭탄볼,20,transcend,c,폭압왕,총+8% 및 반발+20%
+sig_current,조류볼,16,domain,a,대밀물,"영역내 출발/귀환 피해 65/35, 총 +8%"
+sig_current,조류볼,16,domain,b,대썰물,"영역내 출발/귀환 피해 35/65, 귀환 넉백 소폭 강화"
+sig_current,조류볼,20,transcend,a,급류관통,"빠르고 좁은 왕복, 총+18%"
+sig_current,조류볼,20,transcend,b,갈래해류,"물결 2분기, 총 1.2배 이내"
+sig_current,조류볼,20,transcend,c,대해일,"넓고 느린 단일 물결, 총+15%"
+sig_dice,주사위볼,16,domain,a,운명 고정,영역안 굴림 눈 다음 두 번 유지
+sig_dice,주사위볼,16,domain,b,쌍주사위,두 눈의 약화 효과를 하나의 원루트 피해 예산에서 조합
+sig_dice,주사위볼,20,transcend,a,연타의 운명,"1/2눈 계열 보장, 해당 1회 공격 예산+18%"
+sig_dice,주사위볼,20,transcend,b,충격의 운명,"3/4눈 계열 보장, 해당 1회 공격 예산+18%"
+sig_dice,주사위볼,20,transcend,c,강타의 운명,"5/6눈 계열 보장, 해당 1회 공격 예산+18%"
+sig_mason,연성볼,16,domain,a,요새연성,영역내 긴 벽 한 개
+sig_mason,연성볼,16,domain,b,이중연성,"영역내 짧은 벽 2개, 합계 총예산 공유"
+sig_mason,연성볼,20,transcend,a,불멸석벽,다음 설치벽 내구/수명·첫 충격 강화
+sig_mason,연성볼,20,transcend,b,거울성벽,첫 비관통 투사체 한 번 반사
+sig_mason,연성볼,20,transcend,c,붕괴연성,"파괴 후 균열파편 한 번, 원예산 공유"
+sig_pendulum,진자볼,16,domain,a,속진 진자,주기 단축 및 진폭 축소
+sig_pendulum,진자볼,16,domain,b,장진 진자,"진폭 확대, 왕복 느림, 중앙 충돌 강화"
+sig_pendulum,진자볼,20,transcend,a,절정의 추,다음 중앙 실제 몸통충돌 강화
+sig_pendulum,진자볼,20,transcend,b,쌍진 반향,다음 역방향 실제 재충돌에만 후속
+sig_pendulum,진자볼,20,transcend,c,공명 충격,실제 중앙 충돌 후 작은 원호 충격파 한 번
+sig_sporearmor,포자복,16,domain,a,맹독 군락,"영역내 독+15%, 좁은 반경증가"
+sig_sporearmor,포자복,16,domain,b,균사 갑주,"영역내 첫 방어 상승, 독예산 일부 감소"
+sig_sporearmor,포자복,20,transcend,a,대포자 개화,다음 유효 포자 강화/잔여예산 소멸폭산
+sig_sporearmor,포자복,20,transcend,b,불멸의 균갑,유한 보호와 포자 반격
+sig_sporearmor,포자복,20,transcend,c,군체 확산,"두 구름으로 분산, 합계 DOT 예산 1.15배 이내"

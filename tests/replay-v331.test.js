@@ -10,8 +10,8 @@ const strike={type:'hit',sourceId:'p',targetId:'q',kind:'signature',damage:1.04,
 const hit=(id,extra={})=>({...strike,tick:id,eventId:'hit-'+id,...extra});
 
 test('saved skill labels match all 546 build choices and 52 awakenings',()=>{
-  assert.equal(SIGNATURE_AUGMENTS.length,546);
-  assert.equal(SIGNATURE_DOMAINS.length,52);
+  assert.equal(SIGNATURE_AUGMENTS.length,672);
+  assert.equal(SIGNATURE_DOMAINS.length,64);
   for(const card of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const dir=card.id.split(':').at(-1),domain=card.level===16;
     const owner={id:'p',...signaturePreset(card.classId,19,dir,domain?dir:'a')};

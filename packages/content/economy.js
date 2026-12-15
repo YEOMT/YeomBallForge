@@ -18,6 +18,7 @@ export const NORMAL_ELEMENTS = Object.freeze({
   blade: 'neutral', trinity: 'neutral', ninja: 'neutral', elastic: 'neutral', beam: 'neutral',
   frost: 'water', portal: 'neutral', summoner: 'neutral', chain: 'neutral', idol: 'neutral',
   star: 'neutral', berserk: 'neutral',
+  sig_bomb_reborn: 'neutral', sig_current: 'water', sig_dice: 'neutral', sig_mason: 'earth', sig_pendulum: 'neutral', sig_sporearmor: 'nature',
 });
 export const HIDDEN_CLASSES = Object.freeze(['prism', 'gravity', 'hourglass']);
 export const nextChance = level => SUCCESS_PERCENT[level + 1] ?? 0;

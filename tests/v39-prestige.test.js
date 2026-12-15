@@ -106,7 +106,7 @@ test('A paid Lv.21 or Lv.22 offers one job. Acceptance starts an empty ledger, e
     Object.assign(slot(),prestige('sig_pure_basic',extra),{investedTickets:37,safeguardUsed:true});
     Object.assign(p.inventory,{changePasses:1,safeguardUsed:true,tickets:80,highestBuild:structuredClone(slot())});
     const original=structuredClone(slot());
-    const r=enhance([0,.029999,.999999],true);
+    const r=enhance([0,.029999,9.5/12],true);
     assert.equal(r.displayLevel,21+extra);
     const {offerId,classId}=slot().hiddenOffer;
     assert.equal(classId,'sig_vampire');

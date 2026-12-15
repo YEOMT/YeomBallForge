@@ -6,11 +6,11 @@ import {signatureReady,signaturePreset,signatureCombatFields,signatureRef,signat
   migrateRetiredBomb,signatureCandidates} from '../packages/content/signature-build.js';
 import {createArena} from '../packages/sim/arena.js';
 
-test('26 active jobs and 69 distinct contracts match the source table',()=>{
+test('32 active jobs and 69 distinct contracts match the source table',()=>{
   const normal=signatureCandidates({pendingChoice:'class'}).classes;
-  assert.equal(normal.length,16);
+  assert.equal(normal.length,20);
   assert.ok(normal.includes('sig_pure_basic'));
-  assert.equal(Object.keys(SIGNATURE_CLASSES).length,26);
+  assert.equal(Object.keys(SIGNATURE_CLASSES).length,32);
   for(const id of ['sig_bomb','vampire','basic','fuse_bomber'])assert.ok(!SIGNATURE_CLASSES[id]);
   assert.ok(SIGNATURE_ARCHIVE.sig_bomb&&signatureName('sig_bomb',1).includes('폭탄'));
   const csv=readFileSync(new URL('../spec/data/abilities-v392.csv',import.meta.url),'utf8');

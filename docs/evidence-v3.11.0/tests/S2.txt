@@ -1,0 +1,10 @@
+✔ S1 · 138 approved labels, independent lanes and actual growth references (27.3728ms)
+✔ S2 · no retired bomb alias or hidden class at Lv.2 and no preselected fourth form (286.8195ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1482.4766

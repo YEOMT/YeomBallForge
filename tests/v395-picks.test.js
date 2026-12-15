@@ -5,8 +5,8 @@ import {signaturePreset} from '../packages/content/signature-build.js';
 import {SIGNATURE_META} from '../packages/content/signature-v3.js';
 
 test('v395 keeps paid economy, locks one release per root and replays legal action sequences',()=>{
-  assert.equal(SIGNATURE_META.abilityRevision,15);
-  assert.equal(SIGNATURE_META.economyVersion,'signature-economy-v3.10.0');
+  assert.equal(SIGNATURE_META.abilityRevision,16);
+  assert.equal(SIGNATURE_META.economyVersion,'signature-economy-v3.11.0');
   for(const [id,lane,kind] of [['crystal','b','signature-shard-storm'],['sig_warlord','c','grab-release'],
     ['sig_balloon','b','balloon-contact'],['prism','b','signature-white-star'],['beam','a','signature-star-core'],
     ['blade','b','signature-full-moon'],['mace','a','signature-wall-crush'],
