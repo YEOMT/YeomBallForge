@@ -1,5 +1,7 @@
 import {SIGNATURE_META,SIGNATURE_CLASSES} from './signature-v3.js';
-import {effectiveDisplayLevel} from './economy.js';
+import {placementRating} from './league.js';
+import {streakReward} from './signature-economy.js';
+import {effectiveDisplayLevel,TICKETS_PER_CORRECT} from './economy.js';
 import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
@@ -22,7 +24,9 @@ export function createPracticeLesson(questions,prefix='practice',{now=0,draw=Mat
     initialAnswered:0,initialCorrect:0,initialCount:questions.length,seeded:false,
     current:null,answers:{},history:[],ledger:questions.map(()=>({lastAt:null,lastOrdinal:-1})),receipts:{}};
 }
-function startPracticeForge(lesson,at){lesson.phase='FORGE';lesson.phaseStartedAt=at;lesson.deadline=at+PREPARATION.forgeMs;}
+function startPracticeForge(lesson,at){
+  if(signatureBuild(lesson.inventory)&&lesson.current&&!lesson.current.result)lesson.quizStreak=0;
+  lesson.phase='FORGE';lesson.phaseStartedAt=at;lesson.deadline=at+PREPARATION.forgeMs;}
 function finalizePracticeInventory(lesson){
   ensureInventoryCore(lesson.inventory);
   // V3 never picks a class on behalf of a student at a phase boundary.
@@ -38,10 +42,10 @@ function finalizePracticeInventory(lesson){
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
 function resumePracticeSlot(b){
-  const previous=b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
+  const previous=b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
   if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
     b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==previous||
-    b.economyVersion!=='signature-economy-v3.9.2'||
+    b.economyVersion!==(b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
     (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
   Object.assign(b,SIGNATURE_META);
 }
@@ -55,7 +59,7 @@ export function tickPracticeLesson(lesson,now){
   if(lesson.phase==='FORGE'&&now>=lesson.deadline){
     finalizePracticeInventory(lesson);
     const best=lesson.inventory.slots.filter(Boolean).sort((a,b)=>effectiveDisplayLevel(b)-effectiveDisplayLevel(a)||a.slotId-b.slotId)[0];
-    lesson.initialLevel=effectiveDisplayLevel(best);lesson.initialRating=1000+8*(lesson.initialLevel-1);lesson.initialRank=1;
+    lesson.initialLevel=effectiveDisplayLevel(best);lesson.initialRating=placementRating(lesson.initialLevel,signatureBuild(lesson.inventory));lesson.initialRank=1;
     lesson.initialSnapshot=structuredClone(best);lesson.seeded=true;
     lesson.phase='ACTIVE';lesson.phaseStartedAt=lesson.deadline;lesson.deadline+=lesson.freeMs;
   }
@@ -90,9 +94,13 @@ export function practiceAnswer(lesson,attemptId,answer,now) {
   ensure(current&&current.attemptId===attemptId&&!current.result,'현재 연습 문항을 확인하세요.');
   ensure(Number.isInteger(answer)&&answer>=0&&answer<current.answers.length,'답안을 선택하세요.');
   const q=lesson.questions[current.index],correct=current.answerOrder[answer]===q[2];
-  const result={attemptId,correct,answer,correctAnswer:current.answerOrder.indexOf(q[2]),explanation:q[3],ticketsAwarded:correct?2:0};
+  const local=signatureBuild(lesson.inventory);
+  if(local)lesson.quizStreak=correct?(lesson.quizStreak??0)+1:0;
+  const bonus=local?streakReward(lesson.quizStreak):0;
+  const result={attemptId,correct,answer,correctAnswer:current.answerOrder.indexOf(q[2]),explanation:q[3],
+    ticketsAwarded:correct?TICKETS_PER_CORRECT+bonus:0,...(local?{streak:lesson.quizStreak,streakBonus:bonus}:{})};
   lesson.history.push(current.index);lesson.ledger[current.index]={lastAt:now,lastOrdinal:lesson.history.length-1};
-  lesson.answered++;if(correct){lesson.correct++;lesson.inventory.tickets+=2;}
+  lesson.answered++;if(correct){lesson.correct++;lesson.inventory.tickets+=result.ticketsAwarded;}
   current.result=result;lesson.answers[attemptId]=result;
   if(lesson.phase==='QUIZ'){lesson.initialAnswered++;if(correct)lesson.initialCorrect++;if(lesson.initialAnswered===lesson.initialCount)startPracticeForge(lesson,now);}
   return result;

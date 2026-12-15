@@ -1,3 +1,4 @@
+import {signatureReady} from '../content/signature-build.js';
 import {activeSignature,signatureName,SIGNATURE_RULESET,SIGNATURE_META,SIGNATURE_CLASSES} from '../content/signature-v3.js';
 import {runAugment} from './signature-augments.js';
 import {makeContext,advanceSignatures,rememberLink} from './signature-primitives.js';
@@ -14,14 +15,15 @@ export function configureSignature(a,builds){
   for(const [i,b] of a.balls.entries()){
     const build=builds[i];
     const {picks,domain}=activeSignature(build);
-    if(![0,1,2].includes(build.prestige??0)||(build.prestige&&b.level!==19)||
+    if((build.prestige===3?!signatureReady(build):build.finalBulkPick!=null)||
+      ![0,1,2,3].includes(build.prestige??0)||(build.prestige&&b.level!==19)||
       (b.level>0&&!Object.hasOwn(SIGNATURE_CLASSES,build.classId))||
       (b.level===0&&b.classId!=='basic')||build.pendingChoice||
       (build.abilityRevision!=null&&build.abilityRevision!==SIGNATURE_META.abilityRevision))
       throw Error('미완성 시그니처 빌드');
     b.ballName=signatureName(b.classId,b.level);
     b.sig={enemy:a.balls[1-i],base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
-      public:{picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
+      public:{...(build.prestige===3?{finalBulkPick:build.finalBulkPick}:{}),picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
         awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
       damageScale:signatureDamageScale(b.level,b.prestige),
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,

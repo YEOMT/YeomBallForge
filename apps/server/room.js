@@ -1,3 +1,4 @@
+import {championship} from './championship.js';
 import {resultLedger} from '../../packages/sim/replay.js';
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { DEFAULTS, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
@@ -103,6 +104,11 @@ export class Room {
     this.ranking=new RankingSession(this,now);
   }
   setPhase(phase, now, seconds = 0) {
+    if(phase==='RESULTS'&&signatureBuild(this)&&this.ranking&&!this.awards){
+      const league=this.settings.mode==='ranking'?this.ranking.finalStandings:null;
+      const cup=this.competition?.done?this.competition.results.tournament:null;
+      this.awards=championship(league,cup);
+    }
     if(phase==='RESULTS'&&this.competition?.done&&signatureBuild(this)){
       // Keep the frozen tournament build intact. The mutable inventory slot
       // (if this was not the temporary core) no longer belongs to a match.
@@ -198,6 +204,7 @@ export class Room {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
     this.runGeneration++;
+    this.awards=null;
     this.teacher.autoWatch=true;
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
@@ -213,7 +220,7 @@ export class Room {
       Object.assign(p, { build: {...(signatureBuild(this)?initialSignature():initialBuild()),instanceId:randomUUID(),slotId:0}, waiting: false, questions: [], correct: 0,
         answered: 0, lastAnswer: null, focus: null, pinnedMatchId:null,watchHoldUntil:0,matchReadyAt:0,lastCheer: 0 });
       p.seen.clear();p.lastCheer=0;p.focus=null;
-      for(const key of ['inventory','rating','ratingDelta','bestRating','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','quizStreak','claimedStreakMilestones','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
+      for(const key of ['inventory','rating','ratingDelta','bestRating','leagueOpponents','activityPoints','queue','queueCancelled','currentMatch','recentMatches','recentOpponents','quizLedger','quizStreak','streakBonusTotal','answerHistory','rankingQuestion','autoFinalized','acceptedHidden','achievements','combatRecords','growthRecovering','quizOrder','initialCorrect','initialAnswered','initialQuestionCount','initialRank','initialRating','initialLevel','initialBuilds','battleSelectionMade','battleSelectionInstanceId','battleSelectionSlotId','battleSelectionGeneration','tournamentSelection',
         'closingIds','completeEntries','review','wins','losses'])delete p[key];
     }
     this.setPhase('LOBBY', now);
@@ -493,12 +500,13 @@ export class Room {
         choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,
         ...(isTeacher&&this.choiceOnly?{pendingStudents:this.ranking.pendingStudents()}:{}),
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?
-          (this.competition?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}):null,
+          {...(this.competition?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}),
+            ...(this.awards?{awards:this.awards}:{})}:null,
         cheers:this.competition&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
         announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,
         players:[...this.students.values()].map(s=>({id:s.id,name:s.name,connected:Boolean(s.socket),waiting:s.waiting,
-          rating:s.rating??1000,queued:Boolean(s.queue),currentMatch:s.currentMatch,
+          rating:s.rating??1000,...(s.activityPoints!=null?{activityPoints:s.activityPoints,leagueScore:s.rating+s.activityPoints}:{}),queued:Boolean(s.queue),currentMatch:s.currentMatch,
           ...(isTeacher?{correct:s.correct,answered:s.answered,
             initialAnswered:s.initialAnswered,initialQuestionCount:s.initialQuestionCount,initialCorrect:s.initialCorrect,
             initialQuizComplete:s.initialQuestionCount>0&&s.initialAnswered===s.initialQuestionCount,

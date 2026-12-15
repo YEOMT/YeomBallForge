@@ -77,7 +77,7 @@ function describe(p,{ball,source,automatic}){
   const position=slotNumber===null?'기본 공 Lv.1':slotNumber+'번 Lv.'+(effectiveDisplayLevel(ball));
   const choice=p.inventory.slots[choiceSlots(p,true)[0]];
   const type=choice?.pendingChoice;
-  const decision=type==='awakening'?'각성 선택':type==='augment'?(choice.level===19?'초월 선택':'증강 선택'):
+  const decision=type==='bulk'?'최종 체급 선택':type==='awakening'?'각성 선택':type==='augment'?(choice.level===19?'초월 선택':'증강 선택'):
     type==='hidden-offer'?'히든 결정':'직업 선택';
   const reason=source==='temporary'?'완성된 공 없음':source==='previous'?'직전 완성 공':
     source==='decline'?'현재 직업 유지':automatic?'가장 높은 레벨':'직접 지정';
@@ -98,7 +98,7 @@ export function freezeEntry(p){
   }
   p.build=snapshot(ball);
   p.inventory.battleSlotId=slotId;
-  const position=slotId===null?'기본 공 Lv.1':(slotId+1)+'번 Lv.'+preview.displayLevel;
+  const position=slotId===null?'기본 공 Lv.1':(slotId+1)+'번 Lv.'+preview.displayLevel+(preview.displayLevel===23?' MAX':'');
   preview.label=(automatic?'자동 출전':'직접 지정')+' · '+position;
   preview.pending=false;
   p.tournamentSelection={slotId,automatic,ballId:ball.ballId,level:ball.level,...(ball.prestige?{prestige:ball.prestige}:{}),preview};

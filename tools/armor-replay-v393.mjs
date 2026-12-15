@@ -14,19 +14,20 @@ import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
 
 const roster=Object.keys(SIGNATURE_CLASSES).sort();
 const anchors=['sig_pure_basic','sig_one_punch','sig_taichi','sig_brawler','sig_rail'];
-const levels=[3,9,16,20,22],patterns=['aaaaaaa','bbbbbbb','ccccccc','acbacba','bbccacb','cabbaac'];
+const bulk=isMainThread?process.argv.includes('--v310'):workerData.bulk;
+const levels=bulk?[23]:[3,9,16,20,22],patterns=['aaaaaaa','bbbbbbb','ccccccc','acbacba','bbccacb','cabbaac'];
 const digest=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const fullCodec=isMainThread?process.argv.includes('--full-codec'):workerData.fullCodec;
 const pool=Number(process.argv.find(arg=>arg.startsWith('--workers='))?.split('=')[1]??3);
 assert.ok(Number.isInteger(pool)&&pool>=2&&pool<=8);
 const jobs=[];
-for(const [i,classId] of roster.entries())for(const [j,level] of levels.entries()){
+for(const [i,classId] of roster.entries())for(const [j,level] of levels.entries())for(const pick of bulk?['a','b','c']:[null]){
   const anchor=anchors[(i+j)%anchors.length];
   const seed=393501+i*levels.length+j;
   for(const mirror of [false,true]){
     const builds=[classId,anchor].map((id,side)=>{
       const k=i+j+side*3;
-      return {...signaturePreset(id,Math.min(19,level-1),patterns[k%patterns.length],k%2?'a':'b',Math.max(0,level-20)),
+      return {...signaturePreset(id,Math.min(19,level-1),patterns[k%patterns.length],k%2?'a':'b',Math.max(0,level-20),pick),
         name:id,id:String(side)};
     });
     if(mirror)builds.reverse();
@@ -131,7 +132,7 @@ async function measure({index,builds,seed,codec}){
 
 async function run(workers){
   const groups=await Promise.all(Array.from({length:workers},(_,offset)=>new Promise((resolve,reject)=>{
-    const worker=new Worker(new URL(import.meta.url),{workerData:{workers,offset,fullCodec}});
+    const worker=new Worker(new URL(import.meta.url),{workerData:{workers,offset,fullCodec,bulk}});
     let rows;
     worker.on('message',data=>{rows=data;});
     worker.on('error',reject);
@@ -152,7 +153,7 @@ if(!isMainThread){
   for(const [i,x] of one.entries())assert.deepEqual(parallel[i],x,'determinism trial '+i);
   const sum=key=>one.reduce((total,x)=>total+x[key],0);
   const reasons=[...new Set(one.flatMap(x=>x.reasons))].sort();
-  assert.deepEqual(reasons,['brawler','one-punch','pure-lv20','rail','taichi']);
+  if(!bulk)assert.deepEqual(reasons,['brawler','one-punch','pure-lv20','rail','taichi']);
   if(fullCodec)assert.equal(sum('frames'),sum('decoded'));
   if(SIGNATURE_META.abilityRevision>=13)assert.ok(sum('launches')>0&&sum('knockouts')>0);
   console.log(JSON.stringify({status:'PASS',version:SIGNATURE_META,workers:[1,pool],

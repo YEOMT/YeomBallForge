@@ -81,7 +81,6 @@ function prepare(c, e) {
     (p(15)==='a' && t.r>b.r ? .06 : 0) + (u==='a' ? .20 : u==='b' ? .12 : u==='c' ? .18 : 0));
   const extra = z && ['a','c'].includes(p(18)) ? base*.10 : 0;
   const root = c.root(budget + extra,e);
-  if (e.body) e.body.signatureLimit = c.D;
   const window = 51 + (p(3)==='c' ? 6 : 0) + (p(12)==='c' ? 6 : 0);
   const quick = (p(3)==='b' ? 1 : 0) + (p(15)==='b' ? 1 : 0) + (z && p(18)==='b' ? 1 : 0);
   const duration = clamp(Math.min(u==='a' ? 9 : 13, z==='a' ? 9 : z==='b' ? 13 : 11) - quick, 7, 18);

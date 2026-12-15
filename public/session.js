@@ -1,6 +1,6 @@
 import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
-import {effectiveDisplayLevel} from './packages/content/economy.js';
+import {displayLevelText} from './packages/content/economy.js';
 import { GameConnection, getSavedSession } from "./session-network.js";
 import { lobby, roster, quiz, forge, locked, waiting, phases, modes, esc, button, who } from "./session-screens.js";
 import {EndPresentation,retainResult} from './end-presentation.js';
@@ -540,9 +540,9 @@ export class SessionUI {
         await this.cmd('enhance',{protect:action==='protectedEnhance',quote:control.dataset.quote?JSON.parse(control.dataset.quote):null},data => {
           if (this.room.phase !== "FORGE") return;
           const big = data.success && [10,15,17,19].includes(data.level);
-          const extra = data.prestige?' · 체력·공격력 상승':{2:" · 볼 선택 개방",10:" · 성장 경로 개방",15:" · 고급 성장",17:" · 영역 각성 해금",19:" · 최종 완성"}[data.level];
+          const extra = data.prestige===3?' · 최종 체급 선택':data.prestige?' · 체력·공격력 상승':{2:" · 볼 선택 개방",10:" · 성장 경로 개방",15:" · 고급 성장",17:" · 영역 각성 해금",19:" · 최종 완성"}[data.level];
           this.forgeFx = {style:big ? "sf-big-success" : data.success ? "sf-success" : "sf-fail",
-            label:data.success ? 'Lv.' + effectiveDisplayLevel(data) + ' 강화 성공' + (extra || '') : data.protected ? "보호 강화 · 레벨 유지" : '강화 실패 · 현재 Lv.' + effectiveDisplayLevel(data)};
+            label:data.success ? 'Lv.' + displayLevelText(data) + ' 강화 성공' + (extra || '') : data.protected ? "보호 강화 · 레벨 유지" : '강화 실패 · 현재 Lv.' + displayLevelText(data)};
           clearTimeout(this.fxTimer);
           this.fxTimer = setTimeout(() => { this.forgeFx = null; this.render(); },big ? 1100 : 700);
         });
@@ -568,7 +568,7 @@ export class SessionUI {
         }
         break;
       case "lock":
-        if (await this.modal('Lv.' + effectiveDisplayLevel(m) + ' 출전 확정','<p>현재 레벨의 공으로 출전합니다. 확정하면 이번 판의 강화를 마칩니다.</p>' +
+        if (await this.modal('Lv.' + displayLevelText(m) + ' 출전 확정','<p>현재 레벨의 공으로 출전합니다. 확정하면 이번 판의 강화를 마칩니다.</p>' +
           (m.pendingChoice ? '<p>아직 고르지 않은 공은 첫 번째 후보로 확정됩니다.</p>' : '') + (m.level >= 10 && !m.path ? '<p>성장 경로는 화염으로 자동 선택됩니다.</p>' : '') + (m.hiddenOffer && m.hiddenDecision == null ? '<p>미응답 히든 제안은 거절됩니다.</p>' : ''),"출전 확정")) await this.cmd(action);
         break;
       case "watch":

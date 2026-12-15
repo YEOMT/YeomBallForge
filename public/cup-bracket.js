@@ -2,7 +2,7 @@ import {preloadCores} from './visual-assets.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {button,esc,roundName,who} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
-import {effectiveDisplayLevel} from './packages/content/economy.js';
+import {displayLevelText} from './packages/content/economy.js';
 
 const phases={'round-intro':'대진 발표','round-live':'경기 진행 중','last-ko-hold':'마지막 경기 종료','round-results':'라운드 결과'};
 const number=m=>String(m.pair+1).padStart(2,'0');
@@ -19,9 +19,9 @@ function entrant(room,viewer,m,index,prev){
   if(!player)return '<div class="cup-row cup-empty">'+(m.bye?'부전승':source?title(source)+' 승자':'대기')+'</div>';
   const name=who(room,id),win=id===m.winnerId;
   return `<div class="cup-row ${win?'is-winner':''} ${id===viewer?'is-mine':''}">
-    <i aria-label="${player.seed}번 시드">${player.seed??''}</i>${portrait(player,'cup-face')}
-    <div><b title="${esc(name)} · Lv.${effectiveDisplayLevel(player)} ${esc(player.ballName||ballOf(player).name)}">${id===viewer?'나 · ':''}${esc(name)}</b>
-    <small>Lv.${effectiveDisplayLevel(player)} ${esc(player.ballName||ballOf(player).name)}</small></div>
+    <i class="cup-seed" aria-label="${player.seed}번 시드" title="#${player.seed} 시드">${player.seed?'#'+player.seed:''}<span> 시드</span></i>${portrait(player,'cup-face')}
+    <div><b title="${esc(name)} · Lv.${displayLevelText(player)} ${esc(player.ballName||ballOf(player).name)}">${id===viewer?'나 · ':''}${esc(name)}</b>
+    <small>Lv.${displayLevelText(player)} ${esc(player.ballName||ballOf(player).name)}</small></div>
     ${win?'<strong>'+(m.bye?'진출':m.roundSize===2?'우승':'승')+'</strong>':m.done?'<small>패</small>':''}
   </div>`;
 }
@@ -68,7 +68,7 @@ export function channelCards(s,frame){
     return `<button type="button" data-action="cupWatch" data-value="${esc(m.id)}" aria-pressed="${selected}"
       aria-label="${title(m)} · ${esc(names)} · ${state} · ${action}" ${blocked(s)||!m.canWatch||selected?'disabled':''}>
       <span class="cup-num">${number(m)}<small>${state}</small></span>
-      <span class="cup-duo">${pair.map(p=>p?`<span>${portrait(p,'cup-face')}<b>${esc(who(s.room,p.id))}</b><small>Lv.${effectiveDisplayLevel(p)}</small></span>`:'').join('')}</span>
+      <span class="cup-duo">${pair.map(p=>p?`<span>${portrait(p,'cup-face')}<b>${esc(who(s.room,p.id))}</b><small>Lv.${displayLevelText(p)}</small></span>`:'').join('')}</span>
       <span class="cup-pick">${action}</span>
     </button>`;
   }).join('');

@@ -86,7 +86,7 @@ test('queue snapshot locks one slot, allows quiz and another slot, cancel loses 
   assert.equal(a.rating+b.rating,2000);assert.ok(Math.abs(a.ratingDelta)<=16);const rating=a.rating;
   f.room.ranking.settle(match);assert.equal(a.rating,rating);assert.equal(a.inventory.slots[0].level,0);
   assert.equal(a.inventory.slots[0].locked,false);assert.equal(a.inventory.slots[0].storageLocked,true);
-  assert.equal(eloDelta(1000,1000,1),16);assert.equal(eloDelta(1000,1000,0),-16);assert.equal(eloDelta(1000,1000,.5),0);
+  assert.equal(eloDelta(1000,1000,1),20);assert.equal(eloDelta(1000,1000,0),-20);assert.equal(eloDelta(1000,1000,.5),0);
   assert.equal(f.room.teacher.focus,match.id);assert.ok(f.room.frame(f.room.teacher).selectedResult);
 });
 test('15 simultaneous duels are private, Top10 exposes no wallets and each student retains own rank',()=>{

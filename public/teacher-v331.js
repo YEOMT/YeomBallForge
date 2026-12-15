@@ -1,3 +1,4 @@
+import {leagueTotal,scoreParts,scoreChange} from './league-score.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {attendance,drainingText,voidText} from './classroom-live.js';
@@ -88,7 +89,7 @@ export class TeacherCast {
       '<aside class="sf-panel ct-schedule"><h3>경기 중계</h3><div data-watch-controls></div><p data-traffic></p><div data-live-selector></div><div data-live-featured></div></aside>'+
       '<main class="ct-window" data-rank-live><div class="match-countdown" data-match-countdown hidden></div><canvas hidden class="rank-canvas" width="960" height="640" aria-label="선택한 실시간 경기"></canvas>'+
       '<div class="sf-panel ct-progress" data-live-entry></div></main>'+
-      '<aside class="sf-panel ct-leaders"><h3>실시간 전체 순위</h3><ol class="rank-board"></ol></aside></section>';
+      '<aside class="sf-panel ct-leaders"><h3>실시간 리그점수</h3><ol class="rank-board"></ol></aside></section>';
     this.canvas=root.querySelector('canvas');
     this.nodes=Object.fromEntries(['traffic','live-selector','live-featured','live-entry','watch-controls','match-countdown'].map(id=>[id,root.querySelector('[data-'+id+']')]));
     this.board=root.querySelector('.rank-board');
@@ -108,7 +109,7 @@ export class TeacherCast {
   update(){
     const rank=this.s.room.ranking;
     patch(this.board,(rank.standings??rank.top10??[]).map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
-      esc(who(this.s.room,p.id,p.name))+'</strong><b>'+p.rating+'</b></li>').join(''));
+      esc(who(this.s.room,p.id,p.name))+'</strong><b>'+leagueTotal(p)+'</b>'+scoreParts(p)+'</li>').join(''));
     this.updateFrame(this.s.lastFrame);
   }
   updateFrame(frame){
@@ -154,7 +155,7 @@ export class TeacherCast {
     if(current){
       title=current.status==='void'?voidText(current):who(room,current.winnerId)+' 승리';
       extra=(matches.length&&!automatic?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):automatic?'<p>다음 경기를 자동으로 이어 봅니다.</p>':'')+
-        (current.status==='void'?'':'<details><summary>방금 경기 기록</summary>'+button('replay','원본 재생','',false,current.matchId)+highlightButtons(current.matchId,current.highlights)+'</details>');
+        (current.status==='void'?'':'<details><summary>방금 경기 기록</summary>'+(current.players??[]).map(p=>'<div>'+esc(who(room,p.id))+scoreChange(p)+'</div>').join('')+button('replay','원본 재생','',false,current.matchId)+highlightButtons(current.matchId,current.highlights)+'</details>');
     }
     patch(this.nodes['live-entry'],'<p>'+(finished?'마무리':'자유시간')+'</p><h2>'+esc(title)+'</h2>'+extra);
   }

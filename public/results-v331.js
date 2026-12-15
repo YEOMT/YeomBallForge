@@ -1,3 +1,4 @@
+import {scoreParts,scoreChange} from './league-score.js';
 import {voidText} from './classroom-live.js';
 import {button,esc,who,roundName} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
@@ -13,9 +14,28 @@ function resultsList(room,me,rows,tournament,limit){
   const extras=rows.length-list.length;
   const entries=rows=>rows.map(p=>'<li'+(p.id===me.id?' class="ct-me"':'')+'><b>'+p.rank+'위</b><span>'+
     esc(who(room,p.id,p.name))+(p.id===me.id?' · 나':'')+'</span><strong>'+
-    (tournament?(p.wins||0)+'승':points(p.rating))+'</strong></li>').join('');
+    (tournament?(p.wins||0)+'승':points(p.leagueScore??p.rating))+'</strong></li>').join('');
   return '<ol class="ct-list">'+entries(list)+'</ol>'+
     (tournament&&extras>0?'<details><summary>남은 대진 결과</summary><ol class="ct-list">'+entries(rows.slice(list.length))+'</ol></details>':'');
+}
+
+function awardsMarkup(room,awards){
+  const titles={league:'리그',tournament:'토너먼트',combined:'통합'};
+  const kinds=Object.keys(titles).filter(k=>awards[k]);
+  const cards=kinds.map(kind=>{
+    const rows=awards[kind],title=titles[kind]+' 우승';
+    const hero=rows[0],name=v=>esc(who(room,v.id,v.name));
+    const info=v=>kind==='league'?points(v.leagueScore):
+      kind==='tournament'?v.wins+'승':`리그 ${v.leagueRank}위 + 결선 ${v.tournamentRank}위 = ${v.sum}`;
+    const bronze=rows.filter(v=>v.rank===3).length>1;
+    const entries=rows.slice(1).map(v=>`<li><span>${bronze&&v.rank===3?'공동 ':''}${v.rank}위</span>
+      <b>${name(v)}</b><small>${info(v)}</small></li>`).join('');
+    return `<section class="sf-panel ct-podium title-${kind}" aria-label="${title}">
+      <h3>${title}</h3>${hero?`<h2>${name(hero)}</h2><p>${info(hero)}</p>${scoreParts(hero)}
+      <ol>${entries}</ol>`:'<p class="no-medal">공식 리그 경기 기록 없음</p>'}
+    </section>`;
+  });
+  return '<section class="class-awards" aria-label="챔피언십">'+cards.join('')+'</section>';
 }
 
 function podium(room,rows,tournament){
@@ -25,10 +45,10 @@ function podium(room,rows,tournament){
   const art=champ?.ballId?portrait(ballOf(champ),'ball-portrait-hero'):'';
   const top=tournament?rows.filter(p=>p.rank<=3):rows.slice(0,3);
   const peers=top.slice(1).map(p=>'<div><span>'+p.rank+'위</span> <strong>'+esc(who(room,p.id,p.name))+'</strong><small>'+
-    (tournament?(p.wins||0)+'승':points(p.rating))+'</small></div>').join('');
+    (tournament?(p.wins||0)+'승':points(p.leagueScore??p.rating))+'</small></div>').join('');
   return '<section class="sf-panel ct-podium"><p>'+(tournament?'토너먼트':'우리 반')+' 우승</p>'+
     '<div class="sf-champion">'+art+'<h2>'+esc(who(room,winner.id,winner.name))+'</h2><p>'+
-    (tournament?esc(winner.ballName||champ?.ballName||''):points(winner.rating))+'</p></div>'+
+    (tournament?esc(winner.ballName||champ?.ballName||''):points(winner.leagueScore??winner.rating))+'</p></div>'+
     (peers?'<div class="ct-runners">'+peers+'</div>':'')+'</section>';
 }
 
@@ -43,7 +63,7 @@ function records(room,me){
     const moment=matchMoment(match,me.role==='teacher'?match.winnerId:me.id,digits);
     const outcome=me.role==='teacher'?'':match.result==='win'?'승리':match.result==='loss'?'패배':'';
     return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:esc(voidText(match)))+'</strong>'+
-      (valid?'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+
+      (valid?scoreChange(match.players?.find(p=>p.id===me.id))+'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+
         clarityReport(match,me.role==='teacher'?match.winnerId:me.id)+
         (tournament||match.replayAvailable===false?'':'<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>'):'')+'</article>';
   }).join('');
@@ -72,7 +92,7 @@ function personal(room,me,rows,tournament){
   }
   const wrong=(me.wrongAnswers||[]).slice(0,3);
   return '<section class="sf-panel ct-personal"><h2>'+esc(who(room,me.id,me.name))+' · 최종 결과</h2>'+
-    '<strong>'+rank+'</strong>'+(tournament?'':'<b>'+points(me.rating)+'</b>')+
+    '<strong>'+rank+'</strong>'+(tournament?'':'<b>'+(me.leagueScore==null?'':'리그점수 ')+points(me.leagueScore??me.rating)+'</b>'+scoreParts(me))+
     '<dl><div><dt>'+(tournament?'진출 단계':'내 전적')+'</dt><dd>'+esc(line)+'</dd></div>'+
     '<div><dt>정답</dt><dd>'+(me.correct||0)+' / '+(me.answered||0)+'</dd></div></dl>'+
     (reviewIds(me.acceptedHidden).length?button('reviewHidden','연습해 보기','sf-primary'):'')+
@@ -87,8 +107,10 @@ export function classResults({room,me,teacher}){
   const rows=room.results?.[tournament?'tournament':'ranking']||[];
   const table=rows.length?'<section class="sf-panel ct-finals"><h3>'+(tournament?'토너먼트 순위':'최종 리그 순위')+'</h3>'+
     resultsList(room,me,rows,tournament,10)+'</section>':'';
-  return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'"><div>'+
-    (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+podium(room,rows,tournament)+
+  const awards=room.results?.awards;
+  return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'">'+
+    (awards?awardsMarkup(room,awards):'')+'<div>'+
+    (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+(awards?'':podium(room,rows,tournament))+
     (teacher?learning(room):'')+records(room,me)+'</div><div>'+table+
     (room.results?.league?.length?'<details class="sf-panel ct-finals"><summary>토너먼트 시드 · 리그 최종 순위</summary>'+resultsList(room,me,room.results.league,false,30)+'</details>':'')+'</div></div>';
 }

@@ -5,8 +5,8 @@ import {createGameServer} from '../apps/server/index.js';
 import {SIGNATURE_HANDSHAKE as current} from '../packages/protocol/index.js';
 import {TestPeer} from '../tools/ws-client.js';
 
-for(const [version,revision] of [['3.9.2',11],['3.9.3',12],['3.9.4',13]])
-test('v'+version+' handshake cannot enter a v3.9.5 room or replace a live session',async t=>{
+for(const [version,revision] of [['3.9.2',11],['3.9.3',12],['3.9.4',13],['3.9.5',14]])
+test('v'+version+' handshake cannot enter a v3.10.0 room or replace a live session',async t=>{
   const password='test-loopback-room',app=createGameServer({password,production:false,origins:[]});
   const peers=[];
   t.after(async()=>{
@@ -21,7 +21,7 @@ test('v'+version+' handshake cannot enter a v3.9.5 room or replace a live sessio
     return p;
   };
   const old={...current,buildVersion:version,contentVersion:version,combatVersion:version,
-    economyVersion:revision===13?current.economyVersion:'signature-economy-v3.9.2',abilityRevision:revision};
+    economyVersion:revision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2',abilityRevision:revision};
   const stale=await connect(),replies=[];
   stale.ws.on('message',raw=>{
     const msg=JSON.parse(raw);
@@ -41,5 +41,5 @@ test('v'+version+' handshake cannot enter a v3.9.5 room or replace a live sessio
   await denied('resume',{code,token});
   assert.equal(room.students.get(playerId).epoch,connectionEpoch);
   assert.deepEqual(replies,Array.from({length:4},()=>['VERSION_MISMATCH','refresh']));
-  assert.equal((await student.send('probe',current)).abilityRevision,14);
+  assert.equal((await student.send('probe',current)).abilityRevision,15);
 });

@@ -1,5 +1,5 @@
 import {roster,legacyKeys} from './visual-map.js';
-import {roster as signatureArt,visualArchive,displayLevels} from './visual-map-v32.js';
+import {roster as signatureArt,visualArchive,displayLevels,approvedDomainArt,domainArtPaths} from './visual-map-v32.js';
 
 // Only shipped class IDs can select artwork. Neither a replay nor a server
 // message supplies URLs, and upgrading never substitutes a different class.
@@ -22,7 +22,8 @@ const urls=paths=>Object.freeze(Object.fromEntries(Object.entries(paths).map(([k
 const stages=new Map(),visualClasses=new Map();
 for(const {classId,visualId,accent,images,effects,parts,anchors,diameters} of [...signatureArt,...visualArchive]){
   const legacy=byClass.get(classId),src=urls(images);
-  const art={classId,visualId,accent,effects:urls(effects),parts:urls(parts),anchors,
+  const approved=approvedDomainArt.includes(classId)?domainArtPaths[classId]:effects;
+  const art={classId,visualId,accent,effects:urls(approved),parts:urls(parts),anchors,
     fallbackPortraitUrl:legacy?.fallbackPortraitUrl??null};
   const variants=new Map();
   for(const [stage,prefix] of [['base',''],['awaken','awaken_'],['transcend','transcend_']]){

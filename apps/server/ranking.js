@@ -6,9 +6,10 @@ import { ensure, PREPARATION } from '../../packages/protocol/index.js';
 import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
 import { INVENTORY_SLOTS,createInventory, fundInventory, inventoryBuild, createBall, ensureInventoryCore, resetInventoryBall, deleteBall, setStorageLock, mutateBall,selectBall,selectBattleBall } from '../../packages/content/inventory.js';
 import {signatureResetQuote} from '../../packages/content/signature-economy.js';
-import {signatureBuild,validateSignatureRef,expireSignatureOffer,signatureCombatFields} from '../../packages/content/signature-build.js';
+import {signatureHiddenEligible,signatureBuild,validateSignatureRef,expireSignatureOffer,signatureCombatFields} from '../../packages/content/signature-build.js';
 import {choiceSlots,entryPreview,forgetSlot,freezeEntry,needsChoice,rememberEntry} from './tournament-entry.js';
-import {STREAK_MILESTONES} from '../../packages/content/signature-economy.js';
+import {LEAGUE_RULES,placementRating} from '../../packages/content/league.js';
+import {streakReward} from '../../packages/content/signature-economy.js';
 import { buildReady, finalizeBuild } from '../../packages/content/forge.js';
 import { createArena, stepArena, arenaSnapshot, RULESET_VERSION } from '../../packages/sim/index.js';
 import {summarizeEvents,claritySummary} from '../../packages/sim/replay.js';
@@ -20,7 +21,7 @@ import { forgeAction, FORGE_COMMANDS, CHOICE_COMMANDS, publicBuild } from './for
 import {packFrame,recordedFrames} from './replay-record.js';
 import {REPLAY_FRAME_ENCODING,validateReplayRecord,REPLAY_CODEC_LIMITS} from '../../packages/replay/frame-codec.js';
 
-export const RANKING_RULES=Object.freeze({version:'2.6.0',initialRating:1000,k:32,quizRepeatMs:90000,drainMs:45000,
+export const RANKING_RULES=Object.freeze({version:'2.6.0',initialRating:1000,k:LEAGUE_RULES.k,quizRepeatMs:90000,drainMs:45000,
   maxMatches:15,frameEveryTicks:6,recentMatches:3,recordMaxTicks:2400,recordMaxEvents:40000,
   maxRecordBytes:2*1024*1024,maxArchiveBytes:64*1024*1024,maxCommands:8192});
 const clone=v=>structuredClone(v);
@@ -33,7 +34,18 @@ const initialBuildSummary=b=>b?{...signatureCombatFields(b),slotId:b.slotId,inst
   traitId:b.traitId??null,hiddenClass:b.hiddenClass??null}:null;
 const validSlot=id=>Number.isInteger(id)&&id>=0&&id<INVENTORY_SLOTS;
 const round=v=>Math.round(v*100)/100;
-export function eloDelta(a,b,score){const delta=Math.round(RANKING_RULES.k*(score-1/(1+10**((b-a)/400))));return score===1?Math.max(1,delta):score===0?Math.min(-1,delta):delta;}
+export function eloDelta(a,b,score,k=RANKING_RULES.k){const delta=Math.round(k*(score-1/(1+10**((b-a)/400))));return score===1?Math.max(1,delta):score===0?Math.min(-1,delta):delta;}
+
+// Project the exact same values for the replay and rankAfter. Mutate neither
+// participant until the complete record (including its summary) fits.
+function projectActivity(p,opponent,valid){
+  const prior=p.leagueOpponents.get(opponent.id)??0;
+  const credit=valid&&prior<LEAGUE_RULES.perOpponent&&p.activityPoints<LEAGUE_RULES.perMatch*LEAGUE_RULES.maxCredits;
+  return p.activityPoints+(credit?LEAGUE_RULES.perMatch:0);
+}
+const leagueFields=(p,rating=p.rating,activityPoints=p.activityPoints)=>({
+  activityPoints,leagueScore:rating+activityPoints,officialLeagueMatches:p.wins+p.losses
+});
 
 export class RankingSession {
   constructor(room,now) {
@@ -58,7 +70,8 @@ export class RankingSession {
     this.signature=signatureBuild(room);
     this.versions=this.signature?{...room.versions,rulesetVersion:room.versions.combatVersion}:{};
     this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
-      reached:Array(this.signature?22:20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
+      ...(this.signature?{growth:{success:0,eligible:0,offers:0,accepted:0},streakBonuses:0}:{}),
+      reached:Array(this.signature?23:20).fill(0),selectionMs:{count:0,total:0,max:0,under1000:0,under3000:0,under10000:0,over10000:0}};
     this.featured=new FeaturedMatches();
     this.bankOrder=shuffle(room.bank.items);
     for(const p of room.active())this.join(p);
@@ -73,7 +86,7 @@ export class RankingSession {
     p.wins=0;p.losses=0;p.review=new Map();
     if(this.tournament||this.finalTournament)p.completeEntries=[];
     p.queue=null;p.currentMatch=null;p.recentMatches=[];p.recentOpponents=[];p.quizLedger=new Map();p.answerHistory=[];p.rankingQuestion=null;
-    if(this.signature){p.quizStreak=0;p.claimedStreakMilestones=[];}
+    if(this.signature){p.quizStreak=0;p.streakBonusTotal=0;p.leagueOpponents=new Map();p.activityPoints=0;}
     p.quizOrder=shuffle(this.bankOrder);p.quizCursor=0;p.correct=0;p.answered=0;p.lastAnswer=null;
     p.initialCorrect=0;p.initialAnswered=0;p.initialQuestionCount=this.bankOrder.length;p.initialRank=null;p.initialRating=null;p.initialLevel=null;p.initialBuilds=null;
     if(!this.initialOrder.includes(p.id)){this.initialOrder.push(p.id);if(!this.seeded)this.initialOrder.sort((a,b)=>this.seedOrder(a).localeCompare(this.seedOrder(b)));}
@@ -131,10 +144,9 @@ export class RankingSession {
     let streakBonus=0;
     if(this.signature){
       p.quizStreak=correct?p.quizStreak+1:0;
-      if(STREAK_MILESTONES.includes(p.quizStreak)&&!p.claimedStreakMilestones.includes(p.quizStreak)){
-        p.claimedStreakMilestones.push(p.quizStreak);
-        streakBonus=1;
-      }
+      streakBonus=streakReward(p.quizStreak);
+      p.streakBonusTotal+=streakBonus;
+      this.learning.streakBonuses+=streakBonus;
     }
     const awarded=correct?TICKETS_PER_CORRECT+streakBonus:0;
     if(correct){p.correct++;p.inventory.tickets+=awarded;}
@@ -145,7 +157,7 @@ export class RankingSession {
     p.quizLedger.set(q.id,{at:this.clockMs,serial:p.answered});p.rankingQuestion=null;
     p.lastAnswer={questionId:q.id,attemptId:q.attemptId,correct,correctText:q.correctAnswer.text,
       explanation:q.explanation||`정답은 ${q.correctAnswer.text}입니다. 문제와 보기를 다시 비교해 보세요.`,awarded,
-      ...(this.signature?{streak:p.quizStreak,streakBonus,claimedMilestones:[...p.claimedStreakMilestones]}:{})};
+      ...(this.signature?{streak:p.quizStreak,streakBonus,streakBonusTotal:p.streakBonusTotal}:{})};
     this.nextQuestion(p);return clone(p.lastAnswer);
   }
   wrongAnswers(p){
@@ -207,9 +219,9 @@ export class RankingSession {
       }
     }
     participants.sort((a,b)=>b.initialLevel-a.initialLevel||b.initialCorrect-a.initialCorrect||this.initialOrder.indexOf(a.id)-this.initialOrder.indexOf(b.id));
-    participants.forEach((p,i)=>{p.initialRank=i+1;p.initialRating=1000+8*(p.initialLevel-1);p.rating=p.bestRating=p.initialRating;p.ratingDelta=0;});
+    participants.forEach((p,i)=>{p.initialRank=i+1;p.initialRating=placementRating(p.initialLevel,this.signature);p.rating=p.bestRating=p.initialRating;p.ratingDelta=0;});
     this.nextInitialRank=participants.length+1;this.seeded=true;this.seededAt=boundary;this.version++;
-    this.initialStandings=participants.map(p=>({id:p.id,name:p.name,rank:p.initialRank,rating:p.initialRating,level:p.initialLevel}));
+    this.initialStandings=participants.map(p=>({id:p.id,name:p.name,rank:p.initialRank,rating:p.initialRating,level:p.initialLevel,...(this.signature?leagueFields(p):{})}));
     if(this.room.settings.mode==='ranking'){
       this.endAt=boundary+this.room.settings.sessionMinutes*60000;this.phaseEndAt=null;
       this.room.setPhase('ACTIVE',now);this.room.deadline=now+Math.max(0,this.endAt-this.clockMs);
@@ -315,7 +327,7 @@ export class RankingSession {
     const forge=this.room.phase==='FORGE'&&!this.room.choiceOnly&&this.clockMs<this.phaseEndAt;
     const grace=this.room.choiceOnly&&this.clockMs<this.phaseEndAt;
     if(grace){
-      ensure(['ackForge','chooseClass','hidden','chooseAugment','chooseAwakening'].includes(msg.type)&&
+      ensure(['ackForge','chooseClass','hidden','chooseAugment','chooseAwakening','chooseBulk'].includes(msg.type)&&
         validSlot(msg.slotId)&&msg.resultId&&p.closingIds?.[msg.slotId]===msg.resultId&&
         needsChoice(p.inventory.slots[msg.slotId]),'마감 전에 남은 선택만 마칠 수 있습니다.');
     }
@@ -381,11 +393,17 @@ export class RankingSession {
     if(msg.type==='enhance'){
       this.learning[msg.protect?'protectedAttempts':'normalAttempts']++;
       if(!result.success)this.learning.failures++;
+      else if(this.signature){
+        const g=this.learning.growth;
+        g.success++;
+        if(signatureHiddenEligible(before,result.quote,true))g.eligible++;
+        if(p.inventory.slots[slotId].hiddenOffer)g.offers++;
+      }
       if(result.reset){this.learning.resets++;p.growthRecovering[slotId]=true;}
       if(result.success){this.learning.reached[(result.displayLevel??result.level+1)-1]++;if(p.growthRecovering[slotId]&&result.level>=10){this.learning.recoveries++;p.growthRecovering[slotId]=false;}}
     }
     const lastForge=p.inventory.slots[slotId].lastForge;
-    if(['chooseBall','hidden','chooseTrait','chooseClass','chooseAugment','chooseAwakening'].includes(msg.type)&&lastForge&&!lastForge.selectionRecorded&&buildReady(p.inventory.slots[slotId])){
+    if(['chooseBall','hidden','chooseTrait','chooseClass','chooseAugment','chooseAwakening','chooseBulk'].includes(msg.type)&&lastForge&&!lastForge.selectionRecorded&&buildReady(p.inventory.slots[slotId])){
       const elapsed=this.clockMs-lastForge.createdAt;lastForge.selectionRecorded=true;
       const timing=this.learning.selectionMs;timing.count++;timing.total+=elapsed;timing.max=Math.max(timing.max,elapsed);
       timing[elapsed<1000?'under1000':elapsed<3000?'under3000':elapsed<10000?'under10000':'over10000']++;
@@ -394,6 +412,7 @@ export class RankingSession {
     if(this.tournament||this.finalTournament)rememberEntry(p,before,current);
     if(this.signature&&msg.type==='hidden'&&lastForge?.resolvedOffer?.decision==='accepted'&&
        lastForge.resolvedOffer.offerId===msg.offerId&&current.classId===lastForge.resolvedOffer.classId){
+      this.learning.growth.accepted++;
       // Kept on this room's participant only, across rematches and reconnects.
       if(!p.acceptedHidden.includes(current.classId))p.acceptedHidden.push(current.classId);
       p.discoveredHidden=[...new Set([...(p.discoveredHidden??[]),current.classId])];
@@ -493,13 +512,17 @@ export class RankingSession {
     const winnerId=draw?null:(outcome?.winnerId??m.arena.results[0]?.id);
     if(!voided&&(draw||!players.some(p=>p.id===winnerId))){voided=true;reason='단독 승자 판정 오류: 무효 경기';}
     const score=draw ? 0.5 : winnerId===players[0].id?1:0;
-    let delta=voided?0:eloDelta(m.ratings[0],m.ratings[1],score);
+    let delta=voided?0:eloDelta(m.ratings[0],m.ratings[1],score,this.signature?LEAGUE_RULES.k:32);
     const rankBefore=new Map(this.standings().map(p=>[p.id,p.rank]));
     const frames=recordedFrames(m.frames),finalFrame=frames.at(-1);
     const finalHash=createHash('sha256').update(JSON.stringify({frame:finalFrame,events:m.events,outcome})).digest('hex');
     const assemble=()=>{
     const settledRatings=new Map(players.map((p,i)=>[p.id,p.rating+(i===0?delta:-delta)]));
-    const rankAfter=new Map(this.standings(settledRatings).map(p=>[p.id,p.rank]));
+    const activity=new Map();
+    if(this.signature)for(const [i,p] of players.entries()){
+      activity.set(p.id,projectActivity(p,players[1-i],!voided));
+    }
+    const rankAfter=new Map(this.standings(settledRatings,activity).map(p=>[p.id,p.rank]));
     m.status=voided?'void':'complete';
     m.summary={matchId:m.id,status:m.status,winnerId:voided?null:winnerId,draw:false,reason:reason||m.arena.reason,
       reasonCode:voided?'technical_void':outcome?.reason??'ko',tieRule:voided?null:outcome?.tieRule??null,
@@ -510,6 +533,10 @@ export class RankingSession {
         ...(this.signature?{...signatureCombatFields(m.builds[i]),classId:m.builds[i].classId,generation:m.builds[i].generation,
           ...(!voided?{hp:Math.max(0,Math.round(m.arena.balls[i].hp*10)/10),maxHp:m.arena.balls[i].maxHp}:{})}:{}),
         ballId:m.builds[i].ballId,level:m.builds[i].level,traitId:m.builds[i].traitId,path:m.builds[i].path,
+        ...(this.signature?{activityBefore:p.activityPoints,activityAfter:activity.get(p.id),
+          activityDelta:activity.get(p.id)-p.activityPoints,
+          leagueBefore:m.ratings[i]+p.activityPoints,leagueAfter:settledRatings.get(p.id)+activity.get(p.id),
+          leagueDelta:settledRatings.get(p.id)+activity.get(p.id)-m.ratings[i]-p.activityPoints}:{}),
         ratingBefore:m.ratings[i],ratingAfter:settledRatings.get(p.id),delta:i===0?delta:-delta,rankBefore:rankBefore.get(p.id),rankAfter:rankAfter.get(p.id),rankDelta:rankBefore.get(p.id)-rankAfter.get(p.id),...(voided?{}:summarizeEvents(m.events,p.id,m.builds))}))};
     return {matchId:m.id,snapshot:{matchId:m.id,participants:m.builds.map(b=>b.id),frozenBuilds:m.builds,seed:m.seed,
       rulesetVersion:RULESET_VERSION,contentVersion:CONTENT_VERSION,economyVersion:ECONOMY_VERSION,...this.versions,packId:this.room.settings.packId,status:m.status,startTick:0,outcomePolicy:'ranking'},
@@ -536,6 +563,11 @@ export class RankingSession {
       p.recentOpponents=[...p.recentOpponents,players[1-i].id].slice(-3);
       p.recentMatches=[m.id,...p.recentMatches].slice(0,3);
       if(!voided){
+        if(this.signature){
+          const opponent=players[1-i].id;
+          p.leagueOpponents.set(opponent,(p.leagueOpponents.get(opponent)??0)+1);
+          p.activityPoints=m.summary.players[i].activityAfter;
+        }
         if(p.id===winnerId)p.wins++;else p.losses++;
         p.achievements.matches++;p.achievements.profiles=[...new Set([...p.achievements.profiles,m.builds[i].classId])];
         const own=m.events.filter(e=>e.sourceId===p.id),records=p.combatRecords;
@@ -579,12 +611,16 @@ export class RankingSession {
     this.room.phase='DRAINING';this.room.phaseRevision++;this.drainStartAt=boundary??this.clockMs;
     this.drainAt=this.drainStartAt+RANKING_RULES.drainMs;
     this.room.deadline=now+Math.max(0,this.drainAt-this.clockMs);
-    for(const p of this.room.active())if(p.queue)this.cancel(p);
+    for(const p of this.room.active()){
+      if(p.queue)this.cancel(p);
+      if(this.signature&&p.rankingQuestion){p.rankingQuestion=null;p.quizStreak=0;}
+    }
   }
   finish() {
     this.invites.end();
     for(const m of [...this.active.values()])this.settle(m,true,'종료 정리 시간 초과: 무효 경기');
     for(const p of this.room.active()) {
+      if(this.signature&&p.rankingQuestion){p.rankingQuestion=null;p.quizStreak=0;}
       p.autoFinalized=[];
       if(!this.signature)for(const [slotId,b] of p.inventory.slots.entries())if(b) {
         if(b.lastForge&&!b.lastForge.acknowledged)b.lastForge.acknowledged=true;
@@ -603,7 +639,7 @@ export class RankingSession {
       this.pruneRecords();return;
     }
     if(this.signature&&this.room.settings.mode==='ranking'&&!this.finalStandings){
-      // Live Elo and tie order remain unchanged. Eligibility is applied once,
+      // Live league score and tie order remain unchanged. Eligibility is applied once,
       // after all draining matches have settled, never to the recent-three list.
       this.finalStandings=Object.freeze(this.standings().filter(row=>{
         const p=this.room.students.get(row.id);
@@ -693,12 +729,23 @@ export class RankingSession {
   matchInfo(m){return {id:m.id,ids:m.builds.map(b=>b.id),names:m.builds.map(b=>b.name),done:false,
     kind:m.kind,countdownRemainingMs:Math.max(0,m.playAt-this.clockMs),countdownUntil:m.playAt};}
   matchList(){return [...this.active.values()].map(m=>this.matchInfo(m));}
-  standings(ratings=new Map()) {return this.room.active().map(p=>({id:p.id,name:p.name,rating:ratings.get(p.id)??p.rating,delta:p.ratingDelta,initialRank:p.initialRank,connected:Boolean(p.socket)})).sort((a,b)=>b.rating-a.rating||(a.initialRank??Infinity)-(b.initialRank??Infinity)||this.initialOrder.indexOf(a.id)-this.initialOrder.indexOf(b.id)).map((p,i)=>({...p,rank:i+1}));}
+  standings(ratings=new Map(),activity=new Map()) {
+    return this.room.active().map(p=>{
+      const rating=ratings.get(p.id)??p.rating;
+      return {id:p.id,name:p.name,rating,delta:p.ratingDelta,initialRank:p.initialRank,connected:Boolean(p.socket),
+        ...(this.signature?leagueFields(p,rating,activity.get(p.id)):{})};
+    }).sort((a,b)=>(b.leagueScore??b.rating)-(a.leagueScore??a.rating)||
+      (a.initialRank??Infinity)-(b.initialRank??Infinity)||this.initialOrder.indexOf(a.id)-this.initialOrder.indexOf(b.id))
+      .map((p,i)=>({...p,rank:i+1}));
+  }
   state(p) {
     const preparation=['QUIZ','FORGE'].includes(this.room.phase),end=preparation?this.phaseEndAt:this.room.phase==='DRAINING'?this.drainAt:this.endAt;
     const results=this.room.phase==='RESULTS';
     const standings=this.finalStandings??this.standings();
     const publicStandings=this.seeded?standings.map(row=>{
+        // No challenge controls or live availability during finals. Seeding
+        // and medals share the same immutable rows for all viewers.
+        if(this.finalsStarted)return row;
         // Only an official completed match can supply the portrait. Never
         // publish a pending offer, a private inventory or a replay token.
         const participant=this.room.students.get(row.id),availability=this.availability(participant);
@@ -749,12 +796,12 @@ export class RankingSession {
       }:{}),
       pendingForge:selected?.lastForge??null,question:['QUIZ','ACTIVE'].includes(this.room.phase)?publicQuestion(p.rankingQuestion):null,
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,
-      ...(this.signature?{quizStreak:p.quizStreak,claimedStreakMilestones:[...p.claimedStreakMilestones]}:{}),
+      ...(this.signature?{quizStreak:p.quizStreak,streakBonusTotal:p.streakBonusTotal}:{}),
       initialQuizComplete:p.initialAnswered===p.initialQuestionCount,initialAnswered:p.initialAnswered,initialQuestionCount:p.initialQuestionCount,initialCorrect:p.initialCorrect,
       initialRank:p.initialRank,initialRating:p.initialRating,initialLevel:p.initialLevel,initialBuilds:p.initialBuilds?.map(initialBuildSummary)??null,tournamentSelection:p.tournamentSelection??null,
       ...(this.tournament||this.room.settings.mode==='tournament'?publicBuild(p.build):{}),
       queueCancelled:!!p.queueCancelled,queue:p.queue?{slotId:p.queue.slotId,queuedAt:p.queue.queuedAt}:null,currentMatch:p.currentMatch,
-      rating:p.rating,rank:this.seeded?standings.find(r=>r.id===p.id)?.rank??null:null,ratingDelta:p.ratingDelta,bestRating:p.bestRating,
+      ...(this.signature?leagueFields(p):{}),rating:p.rating,rank:this.seeded?standings.find(r=>r.id===p.id)?.rank??null:null,ratingDelta:p.ratingDelta,bestRating:p.bestRating,
       recentMatches:p.recentMatches.map(id=>{const record=this.records.get(id),r=record?.summary;if(!r)return null;const own=r.players?.find(x=>x.id===p.id);return {...r,replayAvailable:record.bytes?.length>0,
         ...(this.signature&&own?{entryIdentity:{slotId:own.slotId,instanceId:own.instanceId,generation:own.generation}}:{}),
         opponent:r.participants?.find(x=>x.id!==p.id)??null,result:r.status==='void'?'void':r.draw?'draw':r.winnerId?r.winnerId===p.id?'win':'loss':'unknown',

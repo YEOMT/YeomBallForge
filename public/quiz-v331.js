@@ -1,6 +1,6 @@
 import {htmlEsc as esc} from './ball-ui.js';
 import {TICKETS_PER_CORRECT} from './packages/content/economy.js';
-import {STREAK_MILESTONES} from './packages/content/signature-economy.js';
+import {nextStreakReward} from './packages/content/signature-economy.js';
 
 const key='ballforge-auto-next';
 let auto=true;
@@ -72,11 +72,10 @@ export class QuizAdvance{
   }
 }
 
-export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock,streak,claimedMilestones}){
-  const claimed=claimedMilestones??f?.claimedMilestones;
-  const next=claimed&&STREAK_MILESTONES.find(n=>!claimed.includes(n));
-  const goal=next?` · ${esc(streak??f?.streak??0)}연속 · 다음 ${next}연속 +1장`:claimed?' · 연속 보상 완료':'';
-  const reward=f?.streakBonus?`${esc(f.streak)}연속! 추가 +${esc(f.streakBonus)}장 (총 +${esc(f.awarded)}장)`:
+export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock,streak}){
+  const count=streak??f?.streak;
+  const goal=Number.isSafeInteger(count)?` · ${count}연속 · 다음 ${nextStreakReward(count)}연속 +1장`:'';
+  const reward=f?.streakBonus?`정답 +${TICKETS_PER_CORRECT}장 · 연속 정답 ${esc(f.streak)}회! 보너스 +${esc(f.streakBonus)}장`:
     `✓ 정답 +${esc(f?.awarded??TICKETS_PER_CORRECT)}장`;
   const long=q.text.length>26||q.answers.some(a=>a.text.length>13);
   const answers=q.answers.map(({id,text},i)=>{

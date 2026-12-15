@@ -1,6 +1,6 @@
 import {attendance,studentLink,who} from './classroom-live.js';
 export {who};
-import {effectiveDisplayLevel} from './packages/content/economy.js';
+import {displayLevelText} from './packages/content/economy.js';
 import {SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {renderForge} from './forge-view.js';
 import { BASE_TICKETS, TICKETS_PER_CORRECT } from "./packages/content/economy.js";
@@ -23,7 +23,7 @@ export function roster(s, allowRemove = false) {
   const {online,offline,active,waiting}=attendance(room);
   const list=players=>'<ul class="sf-roster">'+players.map(p=>{
     const name=who(room,p.id,p.name);
-    const info=!p.connected?'재접속 대기':p.waiting?'다음 판 대기':p.locked?ballOf(p).name+' · Lv.'+effectiveDisplayLevel(p):'참가 완료';
+    const info=!p.connected?'재접속 대기':p.waiting?'다음 판 대기':p.locked?ballOf(p).name+' · Lv.'+displayLevelText(p):'참가 완료';
     const remove='<button type="button" class="sf-button sf-link" data-action="remove" data-value="'+esc(p.id)+
       '" aria-label="'+esc(name)+' 제외"'+disabled(s.busy)+'>제외</button>';
     return '<li'+(!p.connected?' class="sf-offline"':'')+'>'+portrait(ballOf(p),'ball-portrait-small')+
@@ -93,7 +93,7 @@ export function quiz(s) {
   const count = room.settings.questionCount;
   const answered = me.answered || 0;
   if (!q) return title("QUIZ", "퀴즈를 모두 풀었습니다") + '<div class="sf-panel sf-wait"><div class="sf-large-symbol">✓</div><h3>정답 ' +
-    me.correct + '개</h3><p>' + (me.claimedStreakMilestones?.length?'연속 보상 +'+me.claimedStreakMilestones.length+'장 포함 · ':'') +
+    me.correct + '개</h3><p>' + (me.streakBonusTotal?'연속 보상 +'+me.streakBonusTotal+'장 포함 · ':'') +
     '<b>강화권 ' + (me.inventory?.tickets ?? BASE_TICKETS + me.correct * TICKETS_PER_CORRECT) + '장</b>으로 시작합니다.</p></div>';
   const ix = Math.min(count, feed?.index || answered + 1);
   return title("", "문제를 풀어 강화권을 모아요") + '<section class="sf-panel sf-quiz" data-question-key="'+esc(q.attemptId||q.id)+'"><div class="sf-quiz-meta"><b>문항 ' + numbered(ix) +
@@ -109,7 +109,7 @@ export function forge(s) { return s.teacher ? teacherProgress(s) : renderForge(s
 
 export const roundName = n => n>2?n+'강':'결승';
 const entrantName = p => p.ballName || ballOf(p).name;
-const describe = p => 'Lv.'+effectiveDisplayLevel(p)+' '+entrantName(p);
+const describe = p => 'Lv.'+displayLevelText(p)+' '+entrantName(p);
 
 function entrantCard(p,me,room) {
   const ball=ballOf(p);

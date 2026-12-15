@@ -53,7 +53,7 @@ function setup(mode='ranking',count=2) {
   }
   const send=(m,s=p)=>room.dispatch(s,m,now);
   const command=(type,fields,s,id)=>send(packet(type,fields,s,id),s);
-  const assign=(classId,level,s=p,id=0)=>Object.assign(slot(id,s),signaturePreset(classId,Math.min(19,level),'abc','b',Math.max(0,level-19)));
+  const assign=(classId,level,s=p,id=0)=>Object.assign(slot(id,s),signaturePreset(classId,Math.min(19,level),'abc','b',Math.max(0,level-19),level===22?'a':null));
   function roll(draws=[0,.5],protect=false,id=0,s=p){
     const input=[...draws];
     room.signatureDraw=()=>{assert.ok(input.length,'unexpected RNG call');return input.shift();};
@@ -81,7 +81,7 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
     assert.equal(p.inventory.tickets,10);
     p.inventory.tickets=100;
     let paid=0;
-    for(let lv=2;lv<=22;lv++){
+    for(let lv=2;lv<=23;lv++){
       const hidden=row.hidden&&!slot().hidden&&lv===5;
       const draws=hidden?[0,0,(HIDDEN_CLASSES.indexOf(row.id)+.5)/10]:lv<5||slot().hidden?[0]:[0,.2];
       const result=roll(draws);
@@ -119,6 +119,10 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
         assert.equal(slot().pendingChoice,'awakening');
         assert.throws(()=>command('chooseAwakening',{pick:'c'}));
         command('chooseAwakening',{pick:'b'});
+      }else if(lv===23){
+        assert.equal(slot().pendingChoice,'bulk');
+        assert.equal(buildReady(slot()),false);
+        command('chooseBulk',{pick:'c'});
       }else assert.equal(slot().pendingChoice,null);
       assert.ok(buildReady(slot()));
       if(slot().hidden||!row.hidden)assert.equal(slot().classId,row.id);
@@ -129,7 +133,7 @@ test('signature-v3 · all 26 jobs can grow through the same server transaction w
     }
     assert.equal(slot().ballName,row.n[4]);
     assert.equal(activeSignature(slot()).picks.at(-1).id,'v3:'+row.id+':20:a');
-    assert.throws(()=>roll([]));assert.equal(p.inventory.tickets,100-paid);
+    assert.equal(forgeQuote(slot()).available,false);assert.throws(()=>roll([]));assert.equal(p.inventory.tickets,100-paid);
   }
 });
 
@@ -176,20 +180,20 @@ test('v394 · reset issues one owner-bound choice, cancels entry and returns 24 
 });
 
 test('E02 · final user thresholds, both sides of every late paid roll and a replayed command',()=>{
-  for(const [target,rate] of [[17,.20],[18,.15],[19,.10],[20,.05],[21,.03],[22,.02]]){
+  for(const [target,rate] of [[17,.25],[18,.20],[19,.15],[20,.10],[21,.08],[22,.06],[23,.04]]){
     for(const protect of [false,true])for(const success of [true,false]){
       const {assign,roll,p}=setup();
       assign('mace',target-2);
       const receipt=roll(success?[rate-.000001,.04]:[rate],protect);
       assert.equal(receipt.success,success);
-      assert.equal(receipt.displayLevel,success?target:protect?target-1:[10,9,9,9,10,11][target-17]);
-      assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8,8,8][target-17]:target>=20?3:2));
+      assert.equal(receipt.displayLevel,success?target:protect?target-1:[10,9,9,9,10,11,12][target-17]);
+      assert.equal(p.inventory.tickets,10-(protect?[6,6,7,8,8,8,8][target-17]:target>=20?3:2));
     }
   }
 });
 
 test('E01/N04 · unavailable, capped and stale quotes fail before spending or drawing',()=>{
-  for(const [lv,protect] of [[1,true],[2,true],[22,true],[22,false],[17,false]]){
+  for(const [lv,protect] of [[1,true],[2,true],[23,true],[23,false],[17,false]]){
     const {assign,slot,command,p,room}=setup();
     if(lv>1)assign('mace',lv-1);
     const quote=forgeQuote(slot(),protect);
@@ -225,7 +229,7 @@ test('v3.4 E01 / E02 · every D price, threshold and insufficient wallet through
       assert.deepEqual(p.inventory,before);
       p.inventory.tickets++;
       const trial=chancePct/100+step*Number.EPSILON;
-      const rng=step<0&&to>=5?[trial,.03]:[trial];
+      const rng=step<0&&to>=5?[trial,.035]:[trial];
       const receipt=roll(rng,protect);
       assert.equal(receipt.success,step<0);
       assert.equal(receipt.ticketCost,cost);
@@ -261,7 +265,7 @@ test('v3.4 E02 · concurrent slot requests spend the same wallet at most once an
 });
 
 test('signature-v3 · every failure level, protection cost, one shared safety and dormant choices',()=>{
-  const chances=[90,87,84,81,78,75,72,69,60,55,50,45,40,35,30,20,15,10,5];
+  const chances=[90,87,84,81,78,75,72,69,65,60,55,50,45,40,35,25,20,15,10];
   for(let level=0;level<19;level++){
     for(const used of [true,false])for(const protect of [false,true]){
       const {slot,assign,p,roll}=setup();
@@ -343,7 +347,7 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
   for(const protect of [false,true])for(const decision of ['accepted','declined','expired']){
     const {p,room,slot,assign,roll,command,send,packet,ack,advance}=setup();
     assign('crimson',15);p.inventory.changePasses=1;
-    const r=roll([0,.029999,.18],protect);
+    const r=roll([0,.034999,.18],protect);
     const raw=slot().hiddenOffer;
     assert.equal(raw.classId,'gravity');
     assert.equal(room.state(p,0).me.inventory.slots[0].hiddenOffer,null);
@@ -379,14 +383,14 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
 test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three legacy classes',()=>{
   assert.deepEqual(LEGACY_HIDDEN,['prism','gravity','hourglass']);
   assert.deepEqual(HIDDEN_CLASSES,['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire']);
-  assert.equal(SIGNATURE_ECONOMY.hiddenChance,.03);
+  assert.equal(SIGNATURE_ECONOMY.hiddenChance,.035);
   assert.equal(SIGNATURE_ECONOMY.hiddenFromDisplayLevel,5);
   for(const [index,expected] of HIDDEN_CLASSES.entries())for(const v of [index/10,(index+1)/10-Number.EPSILON]){
-    const rng=[.029999,v];
+    const rng=[.034999,v];
     assert.equal(drawHiddenClass(()=>rng.shift()),expected);
     assert.equal(rng.length,0);
   }
-  for(const u of [.03,.999999]){
+  for(const u of [.035,.999999]){
     const rng=[u];
     assert.equal(drawHiddenClass(()=>rng.shift()),null);
     assert.equal(rng.length,0);
@@ -402,7 +406,7 @@ test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three
     const id=drawHiddenClass(()=>rng.shift());
     if(id)counts[HIDDEN_CLASSES.indexOf(id)]++;
   }
-  assert.deepEqual(counts,Array(10).fill(300));
+  assert.deepEqual(counts,Array(10).fill(350));
   const kinds=Array(10).fill(0);
   for(let i=0;i<100000;i++){
     const rng=[0,i/100000];
@@ -419,10 +423,10 @@ test('v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw excl
     assert.equal(roll([0],protect).displayLevel,4);ack();
     assert.equal(roll([.99],protect).success,false);ack();
     if(!protect){assert.equal(roll([0]).displayLevel,4);ack();}
-    assert.equal(roll([0,.03],protect).displayLevel,5);ack();
+    assert.equal(roll([0,.035],protect).displayLevel,5);ack();
     assert.equal(slot().hiddenOffer,null);
     assert.equal(roll([.99]).displayLevel,4);ack();
-    const target=roll([0,.029999,3/10],protect);
+    const target=roll([0,.034999,3/10],protect);
     assert.equal(target.displayLevel,5);
     assert.equal(target.ticketCost,protect?2:1);
     assert.equal(slot().hiddenOffer.classId,'gomu_pirate');
@@ -449,7 +453,7 @@ test('v3.2 · accepting a new job removes the dormant domain until a new choice 
   assert.equal(activeSignature(slot()).domain,null);
   assert.equal(slot().awakeningPick,'b');
   for(let lv=11;lv<16;lv++){
-    assert.equal(roll([0,.03]).displayLevel,lv);ack();
+    assert.equal(roll([0,.035]).displayLevel,lv);ack();
     assert.equal(slot().pendingChoice,null);
     assert.equal(activeSignature(slot()).domain,null);
   }
@@ -780,7 +784,7 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
   };
   for(const [i,p] of students.entries()){
     assign('seed',3,p);
-    roll(p===none?[0,.03]:[0,.029999,i/10],false,0,p);
+    roll(p===none?[0,.035]:[0,.034999,i/10],false,0,p);
   }
   checkPrivate();
   advance(500);
@@ -792,6 +796,7 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
   }
   checkPrivate();
   advance(31000);
+  assert.deepEqual(room.ranking.learning.growth,{success:4,eligible:4,offers:3,accepted:1});
   assert.equal(slot(0,expired).hiddenOffer,null);
   assert.equal(slot(0,expired).lastForge.resolvedOffer.decision,'expired');
   room.advance(now());checkPrivate();
@@ -866,7 +871,7 @@ test('signature-v3 · real WebSocket reconnect replays one receipt and excludes 
       await resumed.until(peer=>current(peer).pendingChoice===null);
     }
   }
-  const draws=[0,.029999,(index+.5)/10];
+  const draws=[0,.034999,(index+.5)/10];
   room.signatureDraw=()=>draws.shift();
   const next=current(resumed);
   const upgrade={...signatureRef(next),protect:false,quote:forgeQuote(next)};

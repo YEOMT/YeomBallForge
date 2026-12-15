@@ -1,0 +1,13 @@
+{
+  "duels": 260,
+  "frames": 50177,
+  "versionFields": [
+    "buildVersion",
+    "contentVersion",
+    "combatVersion",
+    "economyVersion",
+    "abilityRevision"
+  ],
+  "raw": "b1ece0451bd25f39742927898b5686e936810903bc5bbc622bbcace27cf6fc05",
+  "normalized": "95538f0865282c18cf1323a5b0e9a1c30bde953c3f64b3fd702664034b977bdf"
+}
