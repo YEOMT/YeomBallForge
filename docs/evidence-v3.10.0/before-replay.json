@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "version": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.9.5",
+    "contentVersion": "3.9.5",
+    "combatVersion": "3.9.5",
+    "economyVersion": "signature-economy-v3.9.4",
+    "abilityRevision": 14
+  },
+  "workers": [
+    1,
+    2
+  ],
+  "roster": [
+    "beam",
+    "blade",
+    "bolt",
+    "crimson",
+    "crystal",
+    "cue_master",
+    "frost",
+    "gomu_pirate",
+    "gravity",
+    "hourglass",
+    "mace",
+    "muhahan",
+    "portal",
+    "prism",
+    "scrap_mech",
+    "seed",
+    "sig_balloon",
+    "sig_brawler",
+    "sig_golden_spin",
+    "sig_one_punch",
+    "sig_pure_basic",
+    "sig_rail",
+    "sig_taichi",
+    "sig_vampire",
+    "sig_warlord",
+    "summoner"
+  ],
+  "anchors": [
+    "sig_pure_basic",
+    "sig_one_punch",
+    "sig_taichi",
+    "sig_brawler",
+    "sig_rail"
+  ],
+  "patterns": [
+    "aaaaaaa",
+    "bbbbbbb",
+    "ccccccc",
+    "acbacba",
+    "bbccacb",
+    "cabbaac"
+  ],
+  "levels": [
+    3,
+    9,
+    16,
+    20,
+    22
+  ],
+  "seeds": [
+    393501,
+    393630
+  ],
+  "fixturesSHA256": "c690073cb72f4f5fbee5a2809c8d392c8251e8d2dcc00293ebe083be9c66fd5b",
+  "orderedDuels": 260,
+  "mirroredPairs": 130,
+  "identical": 260,
+  "perRun": {
+    "ticksPerFrame": 6,
+    "events": 39176,
+    "frames": 50177,
+    "railWarnings": 299,
+    "railLaunches": 295,
+    "terminalKoEvents": 274,
+    "readerAndServerDecodedDuels": 260,
+    "decodedFrames": 50177,
+    "reasons": [
+      "brawler",
+      "one-punch",
+      "pure-lv20",
+      "rail",
+      "taichi"
+    ]
+  },
+  "sha256": {
+    "event": "681dba0b23683d334e56501d9d984a89ad930f22d804950cb1edc0841e733371",
+    "frame": "95538f0865282c18cf1323a5b0e9a1c30bde953c3f64b3fd702664034b977bdf",
+    "result": "09079e020707b20ee9325b169cbfe7671822d15583d61447f0cb680aae45c9fc"
+  }
+}
