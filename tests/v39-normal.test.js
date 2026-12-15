@@ -128,7 +128,8 @@ test('sig_brawler:20:c',()=>{
 });
 
 function charge(picks,domain,ult,q=1){
-  const f=fixture('taichi',picks,domain,ult);
+  const level=ult?20:Math.max(domain?16:2,...Object.keys(picks??{}).map(Number));
+  const f=fixture('taichi',picks,domain,ult,level);
   f.capture=f.contact(q);
   return f;
 }
@@ -183,16 +184,15 @@ test('sig_taichi:18:c',()=>{
 });
 test('sig_taichi:20:a',()=>{
   const f=charge({},null,'a'),h=counter(f);
-  near(h.nx,Math.cos(35*Math.PI/180));near(f.b.vx,-80);near(h.power,.6*1.1*1.13);
+  near(h.nx,Math.cos(35*Math.PI/180));near(f.b.vx,-80);near(h.power,.66*1.1*1.13);
 });
 test('sig_taichi:20:b',()=>{
-  const f=charge({},null,'b',.5);near(counter(f).power,.3*1.1*1.08);
+  const f=charge({},null,'b',.5);near(counter(f).power,.33*1.1*1.08);
 });
 test('sig_taichi:20:c',()=>{
-  const f=charge({},null,'c');assert.equal(f.a.pending.length,0);near(f.s.stored.q,1);const full=counter(f);near(full.power,.6*1.24);near(full.push,.62*f.c.J);
-  const g=charge({},null,null,.5);
-  g.b.sig.ultimate={id:'test',direction:'c'};g.b.sig.charged=true;
-  const half=counter(g);near(half.power,.6*.5*1.24);near(half.push,.31*g.c.J);
+  const f=charge({},null,'c');assert.equal(f.a.pending.length,0);near(f.s.stored.q,1);const full=counter(f);near(full.power,.66*1.24);near(full.push,.62*f.c.J);
+  const g=charge({},null,'c',.5);
+  const half=counter(g);near(half.power,.66*.5*1.24);near(half.push,.31*g.c.J);
 });
 
 function ride(picks,domain,ult){
@@ -212,7 +212,7 @@ function speed(o){return Math.hypot(o.vx,o.vy);}
 function flight(f){return f.s.rail39.until-f.a.tick;}
 test('sig_rail:2:base',()=>{
   const f=ride();
-  assert.equal(flight(f),13);
+  assert.equal(flight(f),25);
   const h=ram(f);
   near(h.power,.6);near(h.push,.35*f.c.J);near(speed(f.b),172*1.2);
   f.contact();assert.equal(f.a.pending.length,1);
@@ -222,8 +222,8 @@ test('sig_rail:2:base',()=>{
 });
 test('sig_rail:3:a',()=>near(speed(launch(ride({3:'a'})).b),172*1.24));
 test('sig_rail:3:b',()=>near(ram(ride({3:'b'})).power,.6*1.06));
-test('sig_rail:3:c',()=>assert.equal(flight(ride({3:'c'})),11));
-test('sig_rail:6:a',()=>assert.equal(flight(launch(ride({6:'a'}))),75));
+test('sig_rail:3:c',()=>assert.equal(flight(ride({3:'c'})),23));
+test('sig_rail:6:a',()=>assert.equal(flight(launch(ride({6:'a'}))),90));
 test('sig_rail:6:b',()=>{const f=ride({6:'b'});near(ram(f).push,.41*f.c.J);});
 test('sig_rail:6:c',()=>near(launch(ride({6:'c'})).b.vx,172*1.2*Math.SQRT1_2));
 test('sig_rail:9:a',()=>assert.equal(ride({9:'a'}).s.ready,386));
@@ -231,13 +231,13 @@ test('sig_rail:9:b',()=>{
   const f=launch(ride({9:'b'}));f.b.vx=-100;f.contact();near(f.b.vx,-92);
 });
 test('sig_rail:9:c',()=>{
-  const f=launch(ride({9:'c'}));f.a.tick+=69;f.run('before');f.run('before');
+  const f=launch(ride({9:'c'}));f.a.tick+=84;f.run('before');f.run('before');
   assert.equal(f.s.ready,386);assert.equal(f.s.rail39,null);
 });
 test('sig_rail:12:a',()=>near(speed(launch(ride({12:'a'})).b),172*1.24));
 test('sig_rail:12:b',()=>near(ram(ride({12:'b'})).power,.6*1.08));
 test('sig_rail:12:c',()=>near(launch(ride({12:'c'})).b.vx,172*1.2*Math.SQRT1_2));
-test('sig_rail:15:a',()=>assert.equal(flight(launch(ride({15:'a'}))),75));
+test('sig_rail:15:a',()=>assert.equal(flight(launch(ride({15:'a'}))),90));
 test('sig_rail:15:b',()=>{const f=ride({15:'b'});near(ram(f).push,.43*f.c.J);});
 test('sig_rail:15:c',()=>{
   // Test the Lv.15 brace before Lv.20 slide armor supersedes the push.
@@ -250,13 +250,13 @@ test('sig_rail:15:c',()=>{
   near(hit.impulse,90);assert.ok(hit.damage>0);
 });
 test('sig_rail:16:a',()=>{
-  const f=ride({},'a');assert.equal(flight(f),8);launch(f);
-  near(speed(f.b),172*1.28);assert.equal(flight(f),63);
+  const f=ride({},'a');assert.equal(flight(f),20);launch(f);
+  near(speed(f.b),172*1.28);assert.equal(flight(f),78);
 });
 test('sig_rail:16:b',()=>{
-  const f=ride({},'b');assert.equal(flight(f),17);
+  const f=ride({},'b');assert.equal(flight(f),29);
   f.wall();assert.ok(f.s.rail39.turned);
-  f.wall();assert.equal(f.s.rail39.sliding,false);
+  f.wall();assert.equal(f.s.rail39.sliding,true);launch(f);assert.equal(f.s.rail39.sliding,false);
   assert.equal(f.a.events.filter(e=>e.kind==='rail-launch').length,1);
 });
 test('sig_rail:18:a',()=>near(speed(launch(ride({18:'a'},'b')).b),172*1.25));
@@ -268,14 +268,14 @@ test('sig_rail:18:c',()=>{
   const f=launch(ride({18:'c'},'b'));f.wall();f.wall();assert.equal(f.s.ready,386);
 });
 test('sig_rail:20:a',()=>{
-  const f=launch(ride({},null,'a'));assert.equal(flight(f),85);
+  const f=launch(ride({},null,'a'));assert.equal(flight(f),124);
   near(speed(f.b),172*1.28);f.contact();near(f.a.pending[0].power,.66*1.13);
 });
 test('sig_rail:20:b',()=>{
   const f=ride({},null,'b'),h=ram(f);near(h.power,.72*1.06);near(h.push,.55*f.c.J);
 });
 test('sig_rail:20:c',()=>{
-  const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),78);
+  const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),117);
   f.contact();near(f.a.pending[0].power,.648*1.15);
   const g=launch(ride({},null,'c'));g.wall();g.wall();g.wall();assert.equal(g.s.rail39,null);
 });
@@ -420,7 +420,7 @@ test('v39 axis and corner impacts launch one locked rail at the velocity cap',()
     const f=fixture('rail');
     Object.assign(f.b,{x:18,y:corner?18:100,vx:corner?-300:-425,vy:corner?-300:0});
     f.t.x=200;f.t.y=175;
-    for(let i=0;i<17;i++){
+    for(let i=0;i<33;i++){
       stepArena(f.a);
       assert.ok(f.b.x>=17&&f.b.y>=17&&f.b.x<=227&&f.b.y<=227);
       assert.ok(speed(f.b)<=425+1e-6);

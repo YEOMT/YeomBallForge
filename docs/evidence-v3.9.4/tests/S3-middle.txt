@@ -1,0 +1,26 @@
+✔ conditional landed hits only · scrap_mech (1.4501ms)
+✔ conditional landed hits only · gravity (0.3907ms)
+✔ S5 · local server serves the classroom and arena module graphs, without exposing server files (530.7352ms)
+✔ 3.9.3 stage reward crimson / blaze (2.1671ms)
+✔ 3.9.3 stage reward crimson / signature-corona (0.2748ms)
+✔ 3.9.3 stage reward muhahan / signature-fold (0.2714ms)
+✔ 3.9.3 stage reward prism / signature-intersect (0.2151ms)
+✔ 3.9.3 stage reward crystal / shard (0.2196ms)
+✔ 3.9.3 stage reward crystal / signature-shard-storm (0.1563ms)
+✔ 3.9.3 stage reward portal / portalstrike (0.1592ms)
+✔ 3.9.3 stage reward mace / mace (0.1735ms)
+✔ 3.9.3 stage reward mace / wallslam (0.2997ms)
+✔ 3.9.3 stage reward scrap_mech / scrap_mech (0.4083ms)
+✔ 3.9.3 stage reward gravity / collapse (0.2248ms)
+✔ 3.9.3 stage reward blade / signature-split (0.2141ms)
+✔ 3.9.3 stage reward blade / signature-lunar-dance (0.1551ms)
+✔ 3.9.3 stage reward beam / signature-lens (0.1898ms)
+✔ 3.9.3 keeps primary finishers and the Lv.20 rail timing separate (0.3783ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2043.1799

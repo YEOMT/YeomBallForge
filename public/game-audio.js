@@ -13,6 +13,8 @@ export const SOUND_RECIPES=Object.freeze({
   jab:[[250,78,.047,'triangle',.032],[1150,580,.026,'noise',.012]],
   haymaker:[[126,24,.22,'sine',.112],[1480,183,.095,'noise',.039]],
   skid:[[1060,255,.13,'noise',.022],[430,730,.094,'triangle',.015]],
+  'rail-tension':[[420,980,.119,'triangle',.019]],
+  'rail-spring':[[1580,1075,.164,'sine',.041],[192,65,.079,'triangle',.048]],
   swing:[[460,125,.11,'noise',.028],[195,47,.145,'sine',.069]],
   windup:[[171,634,.34,'sine',.025],[392,784,.26,'triangle',.017]],
   release:[[384,140,.13,'triangle',.038],[670,1960,.10,'noise',.017]],
@@ -149,6 +151,8 @@ export function soundCategory(e){
     if(e.sourceClassId==='sig_vampire'&&e.kind==='fang-warning')return 'windup';
     if(e.kind==='grab-start')return 'relock';
     if(e.kind==='rail-slide')return 'skid';
+    if(e.abilityRevision>=13&&e.kind==='rail-warning')return 'rail-tension';
+    if(e.abilityRevision>=13&&e.kind==='rail-launch')return 'rail-spring';
     if(e.kind==='taichi-store')return 'guard';
     if(e.kind==='bomb-retake')return 'ricochet';
     if(e.kind==='punch-ready')return 'charge';

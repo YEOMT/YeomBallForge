@@ -87,10 +87,11 @@ export function signatureStep(a,m){
   advanceSignatures(a,m);
 }
 export function signatureSnapshot(b){
-  const s=b.sig;
+  const s=b.sig,r=s.state.rail39;
   return {...s.public,status:s.status,
     ...(s.adapter&&s.ultimate?{charged:!!s.charged}:{}),
-    ...(s.state.rail39?.sliding?{railNormal:[s.state.rail39.nx,s.state.rail39.ny]}:{}),
+    ...(r?.sliding?{railNormal:[r.nx,r.ny],railTangent:[r.tx,r.ty],railUntil:r.until,railRoot:r.root.id,
+      ...(r.direction?{railWarning:{...r.direction}}:{})}:{}),
     ...(s.state.stored?.q!=null?{storedQi:s.state.stored.q,storedUntil:s.state.stored.until,spin:s.state.stored.spin}:{}),
     ...(s.state.fangBase?{frenzy:b.hp<b.maxHp*.4,fangAim:s.state.fangAim??undefined}:{}),
     ...(s.state.steel?{spinCharge:s.state.spinCharge,spinAim:s.state.spinAim??undefined}:{}),

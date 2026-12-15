@@ -293,6 +293,12 @@ export class ArenaView{
       if(e.type==='signature-spawn'||(e.type==='signature'&&e.kind==='augment'&&(!signal||signal.phase==='setup')))continue;
       const fx={...e,abilityRevision:next.abilityRevision,at:displayTime,sourceClassId:next.balls.find(b=>b.id===e.sourceId)?.classId,presentationTier:eventEffectTier(e,levels)};
       if(signal){fx.signal=signal;fx.notice=noticeFor(fx);}
+      if(e.type==='skill'&&(e.kind==='rail-warning'||e.kind==='rail-turn'||e.kind==='rail-cancel')){
+        // A heading cue has no contact impulse. Draw from the recorded state
+        // instead of allowing the generic impact budget to discard it.
+        if(this.options.sound&&e.kind==='rail-warning'&&tick<e.tick+e.durationTicks)sounds.push(fx);
+        continue;
+      }
       if(e.joined){
         // Keep original attack receipts, guard text, HUD and damage ownership.
         if(e.type==='hit'&&this.options.effects!==false)retainEffect(this.fx,fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
@@ -560,7 +566,7 @@ export class ArenaView{
     }
     if(!final&&f.abilityRevision>=9&&this.options.effects!==false){
       for(const b of players)if(b.classId.startsWith('sig_')){
-        drawContactState(c,b,players.find(t=>t.id!==b.id),sample.tick,this.options,this.fx);
+        drawContactState(c,b,players.find(t=>t.id!==b.id),sample.tick,this.options,this.fx,sample.next.events);
       }
     }
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick,trail:f.abilityRevision>=5?.7:1};

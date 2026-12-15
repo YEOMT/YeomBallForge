@@ -31,7 +31,7 @@ function rail(ultimate,targetY){
   place(q,194,targetY,-80);
   stepArena(a);
   assert.equal(s.rail39.sliding,true);
-  for(let i=0;i<20&&s.rail39.sliding;i++)stepArena(a);
+  for(let i=0;i<30&&s.rail39.sliding;i++)stepArena(a);
   assert.equal(s.rail39.sliding,false);
   assert.equal(events(a,'rail-launch').length,1);
   if(ultimate)assert.equal(s.rail39.ult,'c');

@@ -66,7 +66,7 @@ export const SIGNATURE_PROFILES = Object.freeze({
   sig_taichi: ball('sig_taichi', '태극볼', 'neutral', '☯',
     '실제 몸 충돌의 충격 저장 → 다음 새로운 몸 충돌에서 저장한 충격을 비틀어 반환.', '충격 저장 후 재접촉', '충격을 모으기 전에 견제', {color:'#72deff'}),
   sig_rail: ball('sig_rail', '레일볼', 'neutral', '➤',
-    '벽과 실제 접촉 → 벽을 0.22초 정도 짧게 미끄러짐 → 고정된 각도로 튀어나옴 → 첫 실제 몸 충돌에서 충각.', '벽 활주 후 발사', '고정된 발사선 이탈', {color:'#12e8ca'}),
+    '벽을 따라 약 0.42초 활주 → 0.15초 전 발사 방향 예고 → 고정 각도로 튕겨 나와 첫 몸 충돌에 충각.', '벽 활주 후 발사', '고정된 발사선 이탈', {color:'#12e8ca'}),
   sig_bomb: ball('sig_bomb', '폭탄볼', 'neutral', '✸',
     '실제 몸 충돌 → 접촉 지점 옆으로 작은 폭탄 하나가 굴러 나옴 → 공·벽에 튕김 → 되치면 소유 색이 바뀜 → 짧은 도화 끝에 한 번 꽝.', '접촉으로 폭탄 생성', '도화가 끝나기 전에 되치기', {color:'#ff9739'}),
   sig_one_punch: ball('sig_one_punch', '일격볼', 'neutral', '★',

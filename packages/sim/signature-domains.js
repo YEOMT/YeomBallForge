@@ -116,11 +116,13 @@ export function runDomain(ctx,pick,s,events){
         }
       }
       break;
-    case 'muhahan':
-      if(A&&elapsed(86)){
+    case 'muhahan':{
+      // Give the opponent a longer gap between folds before transcendence.
+      const period=b.level<19?92:86;
+      if(A&&elapsed(period)){
         // Alternate horizontal and vertical folds. Both endpoints stay
         // inside this owner's current allocation of the arena.
-        const horizontal=elapsed(172);
+        const horizontal=elapsed(period*2);
         const p=horizontal?{x:left,y:target.y}:{x:target.x,y:6};
         const q=horizontal?{x:right,y:target.y}:{x:target.x,y:z.bottom-6};
         line('seam-entry',p,q,17,3,{part:'pull',knockback:-98,delay:8,life:10});
@@ -129,10 +131,11 @@ export function runDomain(ctx,pick,s,events){
       if(!A&&elapsed(112)){
         for(const side of [-1,1]){
           const p={x:z.x,y:z.y+side*51};
-          blob('absolute-gap',p,35,4,{part:'barrier',barrier:true,delay:7,life:b.level<19?78:92,interval:40,knockback:54,pierce:true});
+          blob('absolute-gap',p,35,4,{part:'barrier',barrier:true,delay:7,life:b.level<19?68:92,interval:40,knockback:54,pierce:true});
         }
       }
       break;
+    }
     case 'mace':
       if(A&&invading&&enemyWall&&!f.rebounded&&inside(z,wallPoint(enemyWall))){
         const head={x:b.x+Math.cos(b.angle)*b.cl.orbit,y:b.y+Math.sin(b.angle)*b.cl.orbit};

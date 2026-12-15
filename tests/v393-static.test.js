@@ -21,7 +21,7 @@ test('S5 · local server serves the classroom and arena module graphs, without e
   }
   assert.deepEqual(missing,[]);
   for(const path of ['/super-armor.js','/packages/sim/unstoppable-v393.js',
-    '/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js','/packages/content/signature-roster392.js'])
+    '/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js','/packages/sim/middle-rewards394.js','/packages/content/signature-roster392.js'])
     assert.ok(queue.has(path),path);
   for(const path of ['/apps/server/index.js','/packages/sim/package.json','/.env','/spec/rules.json'])
     assert.equal((await fetch(url+path)).status,404,path);

@@ -29,7 +29,7 @@ function trial(job,{level=20,u='a',reverse=false,ready=true}={}){
   const startSlide=()=>{place(p,p.r+.1,100,-220,70);place(q,190,169,-85);tick();assert.equal(s.rail39.sliding,true);};
   const launch=()=>{
     startSlide();
-    for(let i=0;i<20&&s.rail39?.sliding;i++)tick();
+    for(let i=0;i<30&&s.rail39?.sliding;i++)tick();
     assert.equal(s.rail39.sliding,false);
   };
   const wall=()=>{place(p,65,120,-90);place(q,a.width-q.r-.1,120,285);tick();};
@@ -117,18 +117,20 @@ test('S3 · a body interrupt during rail slide keeps READY, cooldown and no unea
   const {p,q,s,a}=f,t=a.tick,ready=s.ready;
   assert.ok(p.armor);
   assert.equal(p.sig.charged,true);
-  place(q,p.x,p.y+p.r+q.r,0,-165);
+  const direction=s.rail39.ty;
+  place(q,p.x,p.y+direction*(p.r+q.r),0,-165*direction);
   f.tick();
   assert.equal(s.rail39,null);
   assert.equal(s.ready,ready);
   assert.equal(p.sig.charged,true);
   assert.equal(f.events('transcend','signature').length,0);
+  assert.equal(f.events('rail-cancel').length,1);
   assert.equal(f.events('rail-launch').length,0);
   assert.equal(f.events('rail-ram').length,0);
   single(f,'rail',t,t+1);
 });
 
-test('S3 · rail spends at launch, ends at the first ram or after 24 ticks, never extends flight',()=>{
+test('S3 · rail spends at launch, armor ends on ram, 24 flight ticks or 48 total ticks',()=>{
   for(const early of [true,false]){
     const f=trial('rail',{u:'c'});
     f.launch();
@@ -136,7 +138,8 @@ test('S3 · rail spends at launch, ends at the first ram or after 24 ticks, neve
     const start=f.events('rail-slide')[0];
     assert.equal(p.sig.charged,false);
     assert.deepEqual(f.events('transcend','signature').map(e=>e.tick),[t]);
-    assert.equal(p.armor.untilTick,t+24);
+    const cutoff=Math.min(start.tick+48,t+24);
+    assert.equal(p.armor.untilTick,cutoff);
     if(!early){
       for(let i=0;i<24;i++)f.apart();
       assert.equal(s.rail39.until,deadline);
@@ -146,7 +149,7 @@ test('S3 · rail spends at launch, ends at the first ram or after 24 ticks, neve
     assert.equal(s.rail39,null);
     assert.equal(f.events('rail-ram','hit').length,1);
     assert.equal(f.events('rail-ram','hit')[0].abilityId,p.sig.ultimate.id);
-    single(f,'rail',start.tick,early?t+1:t+24);
+    single(f,'rail',start.tick,early?t+1:cutoff);
   }
 });
 
