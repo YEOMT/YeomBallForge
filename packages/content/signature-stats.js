@@ -32,9 +32,29 @@ export const pureBonuses={
   18:[[4,0,4],[0,0,0,2,0,3],[0,3,3]],
   20:[[8,8],[0,0,0,5,0,10],[5,4,5]]
 };
+// Same-level trials against the normal cohort. Only the six new profiles
+// have a curve. Columns are HP at Lv.10/16/20, mature body coefficient,
+// then technique units per D at Lv.10/16/20. No enemy or match state inputs.
+const growth311={
+  sig_bomb_reborn: [1.5, 1.53, 1.73, 1.26, 2.32, 2.81, 3.7],
+  sig_current: [1.29, 1.27, 1.4, 1.11, 1.82, 2.19, 3],
+  sig_dice: [1.32, 1.35, 1.5, 1.17, 2.04, 2.52, 3.64],
+  sig_mason: [1.49, 1.55, 1.875, 1.4, 3.22, 3.82, 5.94],
+  sig_pendulum: [1.56, 1.68, 1.89, 1.53, 2.42, 2.59, 3.39],
+  sig_sporearmor: [1.3, 1.36, 1.51, 1.09, 1.55, 1.93, 2.79]
+};
+function profile311(base,level,row){
+  const [hp10,hp16,hp20,body,skill10,skill16,skill20]=row;
+  const sample=(at2,at10,at16,at20)=>level<=10?at2+(at10-at2)*(level-2)/8:
+    level<=16?at10+(at16-at10)*(level-10)/6:at16+(at20-at16)*(level-16)/4;
+  return {...base,hpScale:sample(base.hpScale,hp10,hp16,hp20),
+    bodyPower:base.bodyPower+(body-base.bodyPower)*(level-2)/18,
+    technique:sample(1,skill10,skill16,skill20)};
+}
 export function signatureProfile(classId,internalLevel,build={}){
   const profile=Object.hasOwn(SIGNATURE_PROFILES,classId)?SIGNATURE_PROFILES[classId]:
     Object.hasOwn(CLASSES,classId)?CLASSES[classId]:CLASSES.basic;
+  if(Object.hasOwn(growth311,classId))return profile311(profile,levelOf(internalLevel)+1,growth311[classId]);
   if(classId==='sig_golden_spin'&&internalLevel>=14&&build.augmentPicks?.[15]==='c')
     return {...profile,bodyPower:profile.bodyPower*1.04};
   if(classId!=='sig_pure_basic')return profile;
