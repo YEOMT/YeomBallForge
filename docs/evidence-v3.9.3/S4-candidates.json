@@ -1,0 +1,75 @@
+{
+  "versions": [
+    "S3",
+    "T5",
+    "T10"
+  ],
+  "jobs": {
+    "muhahan": [
+      16
+    ],
+    "prism": [
+      16
+    ],
+    "crimson": [
+      16,
+      20
+    ],
+    "crystal": [
+      3,
+      20
+    ],
+    "mace": [
+      9,
+      16
+    ],
+    "portal": [
+      3
+    ],
+    "scrap_mech": [
+      3,
+      9,
+      16
+    ],
+    "gravity": [
+      3,
+      9
+    ],
+    "beam": [
+      9
+    ],
+    "blade": [
+      9,
+      16
+    ],
+    "sig_balloon": [
+      3
+    ],
+    "sig_rail": [
+      9,
+      16
+    ],
+    "sig_pure_basic": [
+      20,
+      22
+    ]
+  },
+  "opponents": [
+    "frost",
+    "bolt",
+    "seed",
+    "summoner",
+    "cue_master",
+    "hourglass",
+    "gomu_pirate",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_one_punch",
+    "sig_warlord",
+    "sig_golden_spin",
+    "sig_vampire"
+  ],
+  "seeds": 5,
+  "start": 390001,
+  "matrixOrder": true
+}

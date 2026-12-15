@@ -14,6 +14,7 @@ const tasks=[],cols=['variant','job','lv','lane','games','winPct','koPct','secon
   'oneSecKo','starts','shots','returns','strikes','budgetD','ultBudgetD','peakD','hp','maxEvents'];
 if(isMainThread){
   const cfg=JSON.parse(readFileSync(dir+process.argv[2]+'.json'));
+  cfg.snapshot=process.argv[2];
   for(const v of cfg.versions)for(const [job,levels] of Object.entries(cfg.jobs))
     for(const lv of levels)tasks.push({job,lv,v});
   const cursor=new SharedArrayBuffer(4),out=[];
@@ -30,13 +31,16 @@ if(isMainThread){
     const task=tasks[Atomics.add(new Int32Array(cursor),0,1)];
     if(!task)break;
     const {job,lv,v}=task;
-    const root=pathToFileURL(resolve(v==='current'?'.':base+v)).href;
+    const target=cfg.snapshot;
+    const version=v!=='current'?v:target==='S2-selected'?'S2':v;
+    const root=pathToFileURL(resolve(version==='current'?'.':base+version)).href;
     const {signaturePreset}=await import(root+'/packages/content/signature-build.js');
     const {createArena,stepArena}=await import(root+'/packages/sim/arena.js');
     const by={};
     const arm=(job,p,seat)=>({...signaturePreset(job,Math.min(lv-1,19),patterns[p%8],p%2?'a':'b',Math.max(0,lv-20)),id:String(seat),name:job});
     for(const opp of cfg.opponents??enemies)if(opp!==job)for(let i=0;i<cfg.seeds;i++)for(const side of [0,1]){
-      const team=[arm(opp,i,side),arm(job,i+3,1-side)];
+      const first=cfg.matrixOrder&&enemies.indexOf(job)<enemies.indexOf(opp);
+      const team=[arm(opp,first?i+3:i,side),arm(job,first?i:i+3,1-side)];
       const a=createArena(side?team.reverse():team,{seed:cfg.start+i});
       const b=a.index.get(String(1-side)),lane=lv>=20?b.sig.public.augmentPicks[20]:'-';
       const t=Object.fromEntries(cols.map(k=>[k,0]));

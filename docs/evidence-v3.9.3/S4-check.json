@@ -1,0 +1,35 @@
+{
+  "versions": [
+    "S3",
+    "T5",
+    "T10"
+  ],
+  "jobs": {
+    "sig_pure_basic": [
+      20,
+      22
+    ],
+    "sig_rail": [
+      9,
+      16
+    ],
+    "sig_taichi": [
+      20
+    ],
+    "muhahan": [
+      16
+    ],
+    "prism": [
+      16
+    ],
+    "crimson": [
+      20
+    ],
+    "scrap_mech": [
+      16
+    ]
+  },
+  "matrixOrder": true,
+  "seeds": 3,
+  "start": 799037
+}

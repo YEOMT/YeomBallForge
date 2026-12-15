@@ -1,3 +1,4 @@
+import {stageReward} from './tuning-v393.js';
 import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
@@ -114,11 +115,12 @@ export function signatureSkillMultiplier(a,h){
   const job=h.source.classId;
   if(job==='bolt'&&['burn','poison','residualheat'].includes(h.kind))return 1;
   const base=Object.hasOwn(SKILL_MULTIPLIERS,job)?SKILL_MULTIPLIERS[job]:1;
-  return base*skillWindow(h);
+  return base*skillWindow(h)*(h.source.sig?stageReward(job,h.source.level+1,h.kind):1);
 }
 function maceWallFactor(b){
   if(b.classId!=='mace')return 1;
-  return b.sig&&b.level>=8&&b.level<14 ? 1.68 : 1.4;
+  const original=b.sig&&b.level>=8&&b.level<14?1.68:1.4;
+  return b.sig?original*stageReward('mace',b.level+1,'wallslam'):original;
 }
 const ENGAGE_AFTER_TICKS = 150;
 

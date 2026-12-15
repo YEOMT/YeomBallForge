@@ -1,0 +1,22 @@
+{
+  "versions": [
+    "S3",
+    "T10",
+    "U1",
+    "U2"
+  ],
+  "jobs": {
+    "prism": [
+      16
+    ],
+    "scrap_mech": [
+      16
+    ],
+    "muhahan": [
+      16
+    ]
+  },
+  "seeds": 5,
+  "start": 390001,
+  "matrixOrder": true
+}

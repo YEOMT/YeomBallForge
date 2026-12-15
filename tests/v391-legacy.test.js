@@ -18,7 +18,13 @@ for(const [id,kind,first,last,factor] of [
 ]){
   test(id+' '+kind+' changes only its earned window',()=>{
     for(let lv=1;lv<=20;lv++){
-      assert.ok(Math.abs(ratio(id,lv,kind)-(lv>=first&&lv<=last?factor:1))<1e-10);
+      const original=lv>=first&&lv<=last?factor:1;
+      const stacked=(id==='prism'&&lv>=16&&lv<20)||
+        (id==='crimson'&&kind==='signature-heat'&&lv===20);
+      const landed=(id==='scrap_mech'&&lv>=3&&lv<=16)||
+        (id==='gravity'&&lv>=3&&lv<12);
+      const expected=original*(stacked?.90:landed?1.10:1);
+      assert.ok(Math.abs(ratio(id,lv,kind)-expected)<1e-10);
       assert.equal(ratio(id,lv,'unrelated'),1);
     }
     for(const flag of ['damageCopy','reflected','normalized']){
