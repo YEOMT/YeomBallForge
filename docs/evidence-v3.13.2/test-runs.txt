@@ -1,0 +1,95 @@
+[pre]
+ℹ tests 1740
+ℹ pass 1740
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3120958.2553
+[integrated]
+✖ C · 3.13.0 keeps protocol and rejects old economy and client releases (3.4651ms)
+✖ 311 current • six outbound, return and width controls (0.8207ms)
+✖ 311 current • 6 domain/ultimate crosses preserve a capped shared budget (0.5547ms)
+✖ G1 · 299 server names reach lab and growth, with hidden classes gated by personal discovery (17.6497ms)
+✖ v3.13.0 handshake isolates old clients and preserves signature choice IDs (2.1178ms)
+✖ practice v3.11.1 keeps class, pending choices, slot IDs and the combat revision (5.8918ms)
+✖ 3.9.1 · brawler pays real growth on one contact root and prestige changes only stats (75.8284ms)
+✖ gravity collapse changes only its earned window (10.7692ms)
+✖ beam center and two actual cue rebounds are required (1.5515ms)
+✖ 36 active jobs and 69 distinct contracts match the source table (15.9791ms)
+✖ S3 · brawler pays each real A/B/C root once, preserving the capped allocation through shields and burning (5.2702ms)
+ℹ tests 1741
+ℹ pass 1730
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 360498.2535
+[verify]
+✖ the giant fruit consumes exactly three separate contacts, including a mixed-build pickup (31.8331ms)
+✖ every Lv3..18 choice has an isolated mechanical effect and a gated replayable fixture (227.8118ms)
+ℹ tests 1755
+ℹ pass 1753
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 384275.1517
+[seed-bank]
+ℹ tests 26
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1176.9129
+[final]
+✔ 3132 dice • 6 / 66 / 666 use one primary draw per cast. Held and ultimate sixes break the chain (13.2325ms)
+✔ 3132 waves • return of another split cannot manufacture a double hit (0.4385ms)
+✔ four walls 0.382 / -1 with both launch directions and four starting walls (136.0527ms)
+✔ four walls 0.382 / 1 with both launch directions and four starting walls (26.6098ms)
+✔ four walls 0.618 / -1 with both launch directions and four starting walls (14.0498ms)
+✔ four walls 0.618 / 1 with both launch directions and four starting walls (7.9955ms)
+✔ phi rewards only the first two paid body episodes, and never adds B twice (1.8921ms)
+✔ a real moving velocity bends in the steel handedness, resisted or constrained motion does not (3.2651ms)
+✔ hourglass skips occupied past, never restores HP or resources and splits an existing counter once (9.6467ms)
+✔ unique spectrum colors, one focused volley with a shared budget, and no self-refill (1.377ms)
+✔ growth changes age only, atomically harvested seeds cannot burst (113.7656ms)
+✔ balloon compression and release are absolute transforms, with unchanged collision radius (0.9954ms)
+✔ a cue only counts a real bank, including a single simultaneous corner, and keeps the last three (75.6189ms)
+✔ live steel rotates actual movement while passive armor allows damage without rotation (15.9654ms)
+✔ the giant fruit consumes exactly three separate contacts, including a mixed-build pickup (39.1143ms)
+✔ signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · sig_golden_spin (2037.7011ms)
+✔ No grab after contact KO, invulnerability or active control, shields alone allow grips (5.4751ms)
+✔ 3.9.1 · a held charge outlasts two global warnings and its next windup waits for actual use (135.7929ms)
+✔ v3.9.2 original sig_golden_spin replays revision 11 without new movement state (44.3906ms)
+✔ v3:sig_golden_spin:3:a (3.0894ms)
+✔ v3:sig_golden_spin:3:b (1.6851ms)
+✔ v3:sig_golden_spin:3:c (0.2794ms)
+✔ v3:sig_golden_spin:6:a (0.3839ms)
+✔ v3:sig_golden_spin:6:b (0.3192ms)
+✔ v3:sig_golden_spin:6:c (0.1318ms)
+✔ v3:sig_golden_spin:9:a (0.099ms)
+✔ v3:sig_golden_spin:9:b (0.1052ms)
+✔ v3:sig_golden_spin:9:c (0.1589ms)
+✔ v3:sig_golden_spin:12:a (0.2291ms)
+✔ v3:sig_golden_spin:12:b (0.126ms)
+✔ v3:sig_golden_spin:12:c (0.0986ms)
+✔ v3:sig_golden_spin:15:a (0.0982ms)
+✔ v3:sig_golden_spin:15:b (0.0568ms)
+✔ v3:sig_golden_spin:15:c (0.1462ms)
+✔ v3:sig_golden_spin:18:a (0.1174ms)
+✔ v3:sig_golden_spin:18:b (0.1358ms)
+✔ v3:sig_golden_spin:18:c (0.0722ms)
+✔ v3:sig_golden_spin:domain:a (0.1656ms)
+✔ v3:sig_golden_spin:domain:b (108.9127ms)
+✔ v3:sig_golden_spin:20:a (0.3017ms)
+✔ v3:sig_golden_spin:20:b (0.1354ms)
+✔ v3:sig_golden_spin:20:c (0.2009ms)
+ℹ tests 1757
+ℹ pass 1757
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 424924.0643
