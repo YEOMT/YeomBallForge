@@ -26,6 +26,6 @@ test('ranking settings normalize old booleans and team mode gates the sole activ
     assert.throws(()=>r.ranking.action(p,{type,slotId:0},60000),/유일한/);
   assert.equal(p.inventory.slots.length,2);assert.equal(p.inventory.slots[1],null);
   assert.ok(!r.state(p,60000).me.goals.some(g=>g.id==='two-profiles'));
-  assert.deepEqual([meta.buildVersion,meta.combatVersion,meta.abilityRevision],['3.13.0','3.13.0',18]);
+  assert.deepEqual([meta.buildVersion,meta.combatVersion,meta.abilityRevision],['3.13.2','3.13.2',19]);
   assert.throws(()=>checkCompatibility({...meta,buildVersion:'3.11.1',contentVersion:'3.11.1'},{}));
 });

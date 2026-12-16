@@ -46,20 +46,29 @@ function thrown(info) {
 // Each assertion uses a real solver contact in a build with the other tiers set
 // to C, so A and B cannot depend on matching lower-tier picks. Damage checks
 // allow for the public event feed's one-decimal rounding.
-const strike=(i,scale)=>near(i.first.damage,i.D+i.b.sig.adapter.skillUnit*scale,.051);
-const punchForce=(i,bonus)=>near((i.first.impulse+i.first.J_actual)/i.J,2+bonus);
+// Expected card contributions are in original units. Level bonuses do not scale H0.
+const band=({b})=>b.classId===punch?(b.level===19?1.22:b.level>=15?1.05:1):
+  b.level===19?(b.classId===balloon?.575/.50:1.062/.90):1;
+function grabScale(i){
+  // Lv.20 A/C now cross the existing smooth 8D knee, shared by both halves.
+  const amount=i.grip.budget+i.grip.extra,unit=i.b.sig.adapter.D;
+  const excess=amount/unit-8;
+  return excess>0?(8+.35*excess/(.35+excess))*unit/amount:1;
+}
+const strike=(i,scale)=>near(i.first.damage,i.D+i.b.sig.adapter.skillUnit*scale*band(i),.051);
+const punchForce=(i,bonus)=>near((i.first.impulse+i.first.J_actual)/i.J,2.16+bonus);
 const force=(i,weight)=>near(i.first.impulse/i.J,weight);
 const recoil=i=>Math.hypot(i.b.kx,i.b.ky)*i.b.cl.mass/i.J;
 const recovery=(i,delay)=>assert.equal(i.delay,delay);
 const time=(i,window)=>near(i.s.rider.until-i.a.tick,window);
 const grabTime=(i,ticks)=>assert.equal(thrown(i).tick-event(i.a,'grab-start').tick,ticks);
-const toss=(i,fraction)=>near(thrown(i).damage,i.b.sig.adapter.skillUnit*.90*fraction,.051);
+const toss=(i,fraction)=>near(thrown(i).damage,i.b.sig.adapter.skillUnit*.90*fraction*band(i)*grabScale(i),.051);
 const tossPower=(i,power)=>near(thrown(i).impulse/i.J,power);
 const follow=(i,scale)=>{
   advance(i.a,56);
   const wall=event(i.a,'wallslam','hit');
   assert.equal(wall.rootAttackId,i.first.rootAttackId);
-  near(wall.damage,i.b.sig.adapter.skillUnit*scale,.051);
+  near(wall.damage,i.b.sig.adapter.skillUnit*scale*band(i)*(i.grip?grabScale(i):1),.051);
 };
 const selections=(kind,rows)=>{
   for (const [lv,checks] of Object.entries(rows)) {
@@ -93,7 +102,7 @@ selections(punch,{
     // A protected body transfers the whole separation impulse. A large
     // J_actual floors the residual at zero before lane B adds its push.
     const residual=Math.max(0,2-i.first.J_actual/i.J);
-    force(i,Math.min(1.4,residual+.25));
+    force(i,Math.min(1.4,residual+.25+.16));
     follow(i,.45*1.10*1.24*1.08);
   },i=>{
     strike(i,1.10*1.08*1.15*1.08);recovery(i,321);advance(i.a,56);
@@ -231,7 +240,7 @@ test('A last-tick domain adds no extra wall share outside the active window',()=
   assert.equal(b.sig.state.rider.z,'a');
   forceWall({a,t});
   assert.equal(b.sig.zone,null);
-  near(event(a,'wallslam','hit').damage,b.sig.adapter.skillUnit*1.10*.25,.051);
+  near(event(a,'wallslam','hit').damage,b.sig.adapter.skillUnit*1.10*1.05*.25,.051);
 });
 
 test('Large balloon colliders stay round through corners and do not heal',()=>{

@@ -24,7 +24,7 @@ for(const [id,kind,first,last,factor] of [
       const landed=(id==='scrap_mech'&&lv>=3&&lv<=16)||
         (id==='gravity'&&lv>=3&&lv<12);
       const middle=(id==='scrap_mech'&&lv>=16&&lv<20)||(id==='gravity'&&lv>=9&&lv<12);
-      const expected=original*(stacked?.90:landed?1.10:1)*(middle?1.15:1);
+      const expected=original*(stacked?.90:landed?1.10:1)*(middle?1.15:1)*(id==='gravity'&&lv>=16&&lv<20?1.12:1);
       assert.ok(Math.abs(ratio(id,lv,kind)-expected)<1e-10);
       assert.equal(ratio(id,lv,'unrelated'),1);
     }
@@ -34,12 +34,12 @@ for(const [id,kind,first,last,factor] of [
   });
 }
 
-test('beam center and two actual cue rebounds are required',()=>{
+test('beam center and progressive cue rebounds use the correct level band',()=>{
   for(const lv of [3,9,16,20]){
     assert.equal(ratio('beam',lv,'beam',{target:{x:120,y:12}}),lv===9?1:1.16);
     assert.equal(ratio('beam',lv,'beam',{target:{x:120,y:-12.01}}),1);
     for(const bounces of [0,1,2,3]){
-      assert.equal(ratio('cue_master',lv,'hero-cue',{heroEntity:{bounces}}),lv>=16&&bounces>=2?1.12:1);
+      assert.equal(ratio('cue_master',lv,'hero-cue',{heroEntity:{bounces}}),lv>=16?[1,1.08,1.18,1.35][bounces]:1);
     }
   }
 });

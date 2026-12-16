@@ -14,7 +14,7 @@ import {signatureRef} from '../packages/content/signature-build.js';
 import {validateReplayRecord} from '../packages/replay/frame-codec.js';
 import {TestPeer} from './ws-client.js';
 
-const output=new URL('../docs/evidence-v3.13.0/ws/',import.meta.url);
+const output=new URL(process.env.BALLFORGE_WS_EVIDENCE??'../docs/evidence-v3.13.0/ws/',import.meta.url);
 const originalNow=Date.now;
 let now=originalNow();
 const slot=p=>p.state.me.inventory.slots[0],ref=p=>signatureRef(slot(p));

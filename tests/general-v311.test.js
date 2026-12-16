@@ -157,7 +157,7 @@ test('311 current • six outbound, return and width controls',()=>{
     const i=Number(k==='b');
     near(wave(current(one(l,k))).speed[i],wave(current()).speed[i]*1.05);
     const c=current(one(9,k));c.step(130);
-    near(c.hits[i].push,20);near(c.hits[1-i].push,16);
+    near(c.hits[i].push,12);near(c.hits[1-i].push,8);
   }
   const refund=current({12:'b'});refund.step(130);assert.equal(refund.s.state.current311.ready,146);
   near(wave(current({3:'c'})).r,17*1.05);
@@ -189,7 +189,7 @@ test('311 current • 6 domain/ultimate crosses preserve a capped shared budget'
     assert.equal(c.hits.length,2);
     assert.equal(new Set(c.hits.map(h=>h.kind)).size,2);
     near(c.roots[0].spent,total);
-    near(c.hits[1].push,z==='a'?16:22);
+    near(c.hits[1].push,z==='a'?8:14);
   }
 });
 
@@ -199,6 +199,27 @@ function dice(face,picks={},zone,ult,extraDraws=[]){
 }
 const die=c=>c.s.state.dice311;
 const release=c=>{c.step(die(c).cast.releaseAt+7);return c;};
+
+test('3132 dice • 6 / 66 / 666 use one primary draw per cast. Held and ultimate sixes break the chain',()=>{
+  const c=dice(6,{},null,null,[.99,.99]);
+  const single=die(c).cast.arms[0].scale;
+  assert.equal(die(c).cast.double,false);
+  c.step(166);assert.equal(die(c).cast.double,true);near(die(c).cast.arms[0].scale,1.25*single);
+  c.step(304);near(die(c).cast.arms[0].scale,single);
+  assert.equal(c.notes.filter(v=>v.kind==='double-six').length,1);
+  const held=dice(6,{},'a',null,[.99]);held.step(166);held.s.zone=null;held.step(304);
+  assert.equal(die(held).stats.held,1);assert.equal(die(held).cast.double,false);
+  const forced=dice(6,{},null,'c',[.99]);forced.step(166);
+  assert.equal(die(forced).cast.double,false);
+});
+
+test('3132 waves • return of another split cannot manufacture a double hit',()=>{
+  const c=current({},'b','b'),[a,b]=wave(c).streams;
+  const pay=(wave,final)=>current311(c,'hit',{h:{wave,final,kind:final?'current311-back':'current311-out'},amount:2});
+  pay(a,false);pay(b,true);assert.ok(!a.combined&&!b.combined);
+  pay(a,true);pay(a,true);assert.ok(a.combined);
+  assert.equal(c.notes.filter(v=>v.kind==='current311-whirl').length,1);
+});
 
 test('311 dice • show one committed face then attack along the announced line',()=>{
   for(let face=1;face<=6;face++){

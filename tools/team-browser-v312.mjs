@@ -24,7 +24,7 @@ const report={engine,version:browser.version(),errors:[],layouts:[],matches:[],r
 const shot=async(p,name)=>p.screenshot({path:out+'/'+engine+'-'+name+'.png',scale:'css',animations:'disabled'});
 async function page(width,height,path=''){
   const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:width<900?2:1,
-    isMobile:width<900,hasTouch:width<900,reducedMotion:width===390?"reduce":"no-preference",serviceWorkers:'block'});
+    isMobile:width<900,hasTouch:width<=1024,reducedMotion:width===390?"reduce":"no-preference",serviceWorkers:'block'});
   p.setDefaultTimeout(12000);
   p.on('websocket',socket=>socket.on('framereceived',({payload})=>{
     if(typeof payload!=='string')return;
@@ -108,7 +108,7 @@ async function preparePeer(p,classId){
   await send('chooseClass',{resultId,classId:ball().classOffer.candidates.includes(classId)?classId:'sig_rebound'});
 }
 try{
-  const h=await page(1366,768);pages.push(h);
+  const h=await page(1280,720);pages.push(h);
   await h.locator('[data-open=create]').waitFor();
   await checkArtFallback(h);await capture(h,'opening');
   await h.locator('[data-open=create]').click();
@@ -122,7 +122,7 @@ try{
   await h.locator('.sf-team-note').waitFor();await capture(h,'settings');
   await h.locator('[data-form=settings] [type=submit]').click();
   await until(()=>h.packet.room.settings.finalMode==='black_white','settings');
-  const [a,t]=await Promise.all([[390,844,'작은별번개돌이'],[768,1024,'달리는푸른고래']].map(async([w,height,name])=>{
+  const [a,t]=await Promise.all([[390,844,'작은별번개돌이'],[1024,768,'달리는푸른고래']].map(async([w,height,name])=>{
     const p=await page(w,height,'?code='+code);
     await p.locator('.entry-form [name=name]').fill(name);
     await submit(p);await p.locator('.bw-lobby .sf-team-note').waitFor();return p;
@@ -210,6 +210,17 @@ try{
       await h.locator('.bw-cheers span').first().waitFor();
       report.mobileCheer=true;
       await resized(h,'skip',[[768,1024],[390,844],[360,740]]);
+    }
+    if(index>=1&&index<=3&&process.env.BALLFORGE_REJOIN){
+      const p=[null,a,t,h][index];
+      const score=view(h).score,id=current(h).matchId;
+      p.packet=null;
+      await p.reload();
+      await until(()=>view(p)?.stage==='live','reconnect');
+      assert.equal(current(p).matchId,id);
+      assert.deepEqual(view(p).score,score);
+      await p.locator('.bw-screen canvas:visible').first().waitFor();
+      await wait(400);await capture(p,'reconnect');
     }
     assert.equal(await act(a,'teamSkipResult').count(),0);
     await act(h,'teamSkipResult').click();
