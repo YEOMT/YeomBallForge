@@ -32,6 +32,9 @@ export const SOUND_RECIPES=Object.freeze({
   'victory-high':[[587.33,587.33,.57,'sine',.051],[784,784,.64,'sine',.037]],
   body:[[175,55,.07,'sine',.065],[470,180,.025,'triangle',.012]],
   slash:[[1450,370,.055,'triangle',.034],[3100,900,.035,'noise',.013]],
+  bank:[[1580,620,.039,'triangle',.074],[690,350,.078,'sine',.039]],
+  golden:[[523,784,.12,'sine',.045],[1046,1568,.18,'triangle',.022]],
+  reverseClock:[[165,650,.15,'triangle',.029],[1700,630,.09,'noise',.009]],
   heavy:[[105,27,.25,'sine',.108],[760,145,.085,'triangle',.047]],
   blast:[[135,42,.20,'sawtooth',.045],[1350,240,.12,'noise',.022]],
   wallslam:[[92,25,.26,'sine',.105],[520,95,.16,'noise',.039]],
@@ -250,6 +253,12 @@ export function playCombatSound(e,owner=currentOwner(),arenaWidth){
     else if(e.type==='hit'&&e.sourceClassId==='blade')material='slash';
     else if(e.type==='hit'&&e.sourceClassId==='bolt')material='electric';
     else if(e.type==='hit'&&e.sourceClassId==='mace'&&e.feedback?.heavy)material='heavy';
+  }
+  if(e.abilityRevision>=19){
+    if(e.kind==='hero-cue'&&e.type==='hit'&&e.cushions>=3)material='bank';
+    if(e.kind==='phi-complete'||e.kind==='double-six')material='golden';
+    if(e.kind==='time-rewind')material='reverseClock';
+    if(e.kind==='punch-contact'&&e.contact||e.kind==='grab-release'&&e.type==='hit')material='heavy';
   }
   const recipe=SOUND_RECIPES[material];if(!recipe||material==='dot')return;
   const now=performance.now(),key=`${e.matchId||''}/${material==='jab'?e.seq:e.rootAttackId||e.eventId||e.seq}/${material}`;

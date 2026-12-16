@@ -93,6 +93,7 @@ export function signatureSnapshot(b){
   const s=b.sig,r=s.state.rail39;
   return {...s.public,status:s.status,
     ...(b.classId==='mace'&&b.state.wallCharge?{walls:b.state.wallCharge}:{}),
+    ...(s.state.compression?{compression:s.state.compression}:{}),
     ...(s.state.spectrumMask!=null?{spectrumMask:s.state.spectrumMask,white:s.state.white}:{}),
     ...(s.state.clock?.view?{rewind:{...s.state.clock.view}}:{}),
     ...(s.adapter&&s.ultimate?{charged:!!s.charged}:{}),

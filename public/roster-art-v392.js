@@ -38,7 +38,7 @@ export function drawSpin(c,b,tick,opts){
   const energy=clamp(s.spinCharge??0);
   const motion=!still(opts),angle=motion?energy*tau+tick*.051:0;
   c.save();c.translate(b.x,b.y);
-  if(warning||energy>=.6&&opts.effects!==false&&!opts.low){
+  if(b.abilityRevision<19&&(warning||energy>=.6&&opts.effects!==false&&!opts.low)){
     c.save();c.globalAlpha*=warning?.95:.46;
     // G06 already contains the exact golden rectangle with a clear center.
     stamp(c,b,'golden_ratio',r*(warning?5.1:4.5));
@@ -91,6 +91,10 @@ export function drawSteelball(c,b,o,next,from,to,tick,events,opts){
   // would reverse the texture during a 5–12 tick packet interval.
   const angle=o.angle+delta*clamp((tick-from)/(to-from||1));
   c.save();c.translate(pos.x,pos.y);
+  if(o.dir&&!still(opts)){
+    c.save();c.rotate(o.heading);c.beginPath();c.moveTo(-4,0);
+    c.lineTo(-14,0);c.lineTo(-24,o.dir*5);c.strokeStyle='#ffdf80bd';c.lineWidth=1.6;c.stroke();c.restore();
+  }
   if(!opts.reduced)c.rotate(angle);
   if(!stamp(c,b,o.upgraded?'steelball_transcend':'steelball',2*o.r)){
     // A missing part still has a real, visible footprint.
