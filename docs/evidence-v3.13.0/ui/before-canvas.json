@@ -1,0 +1,70 @@
+{
+  "errors": [],
+  "views": [
+    {
+      "width": 1366,
+      "height": 768,
+      "sizes": [
+        [
+          "fuse",
+          682,
+          440
+        ],
+        [
+          "terminal",
+          682,
+          440
+        ],
+        [
+          "elastic",
+          682,
+          440
+        ],
+        [
+          "dot",
+          682,
+          440
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "terminal-audit",
+      "name": "fuse",
+      "seed": 3,
+      "tick": 265,
+      "l": "sig_bomb_reborn",
+      "r": "sig_pure_basic",
+      "level": 19
+    },
+    {
+      "id": "terminal-audit",
+      "name": "terminal",
+      "seed": 3,
+      "tick": 1465,
+      "l": "sig_bomb_reborn",
+      "r": "sig_pure_basic",
+      "level": 19
+    },
+    {
+      "id": "clarity",
+      "name": "elastic",
+      "seed": 1,
+      "tick": 94,
+      "l": "sig_balloon",
+      "r": "sig_sporearmor",
+      "level": 19
+    },
+    {
+      "id": "clarity",
+      "name": "dot",
+      "seed": 1,
+      "tick": 125,
+      "l": "sig_balloon",
+      "r": "sig_sporearmor",
+      "level": 19
+    }
+  ],
+  "version": "159.0.8154.59"
+}

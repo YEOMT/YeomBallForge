@@ -86,6 +86,9 @@ export class CupPresentation {
     this.transition('round-intro',CUP_TIME.intro);
   }
   select(mode,id=null){
+    this.skipping=null;
+    this.skipHold=false;
+    this.delayedResults=null;
     this.mode=mode;
     const t=this.room.teacher;
     t.autoWatch=mode==='auto';
@@ -103,7 +106,36 @@ export class CupPresentation {
     ensure(msg.stageId===this.stageId,'라운드가 바뀌었습니다.');
     ensure(msg.phaseRevision===this.room.phaseRevision&&msg.channelRevision===this.channelRevision,'중계 선택이 변경되었습니다.');
   }
+  canSkip(){
+    const rec=this.recordings.get(this.room.teacher.focus);
+    return !!rec&&rec.round===this.c.round&&!this.room.paused&&!this.skipping&&!this.skipHold&&
+      this.playMs>=0&&(rec.result?this.playMs<rec.head*1000/60:this.stage==='round-live');
+  }
+  skip(msg){
+    this.validate(msg);
+    ensure(this.canSkip()&&this.room.phase==='BATTLE'&&msg.runId===this.room.runId&&
+      msg.matchId===this.room.teacher.focus&&msg.round===this.c.round,'진행 중인 현재 중계를 확인하세요.');
+    if(!this.recordings.get(msg.matchId).result)this.delayedResults=new Set(this.c.bracket
+      .filter(m=>m.round===this.c.round&&!m.done&&!m.bye&&m.id!==msg.matchId).map(m=>m.id));
+    this.skipping=msg.matchId;
+    this.mode='manual';
+    this.room.teacher.autoWatch=false;
+    this.room.teacher.pinnedMatchId=msg.matchId;
+    this.channelRevision++;
+    this.revision++;
+    this.finishSkip();
+    return {matchId:msg.matchId,skipping:!!this.skipping};
+  }
+  finishSkip(){
+    const rec=this.recordings.get(this.skipping);
+    if(!rec?.result)return;
+    this.playMs=rec.head*1000/60;
+    this.skipping=null;
+    this.skipHold=true;
+    this.revision++;
+  }
   watch(msg){
+    ensure(!this.skipping&&!this.skipHold,'현재 경기의 결과를 확인하고 있습니다.');
     this.validate(msg);
     ensure(!this.room.paused&&['round-live','last-ko-hold','round-results'].includes(this.stage),'경기 진행 중에 중계를 선택하세요.');
     if(msg.type==='watchMode'){
@@ -129,7 +161,7 @@ export class CupPresentation {
     const end=rec.head*1000/60;
     // A stalled or unfinished official game cannot be fast-forwarded.
     if(!rec.result){this.playMs=Math.min(this.playMs,end);return;}
-    if(this.playMs<end+CUP_TIME.hold)return;
+    if(this.playMs<end+(this.skipHold?1800:CUP_TIME.hold))return;
     this.watched.add(rec.id);
     this.select(this.mode==='auto'?'auto':'bracket');
     this.follow();
@@ -150,19 +182,28 @@ export class CupPresentation {
       remainingMs:Math.max(0,this.until-this.clock),bracketRevision:this.revision,
       selectedMatchId:this.room.teacher.focus,watchMode:this.mode,channelRevision:this.channelRevision,
       playbackId:this.playbackId(p),view:this.ownRecording(p)?'own':this.room.teacher.focus?'host':'bracket',
-      canAdvance:!this.room.paused&&(this.stage==='round-results'||
+      skipping:!!this.skipping,skipHold:this.skipHold,canSkip:p===this.room.teacher&&this.canSkip(),
+      canAdvance:!this.skipping&&!this.skipHold&&!this.room.paused&&(this.stage==='round-results'||
         this.stage==='round-intro'&&this.clock-this.started>=CUP_TIME.minimum)};
   }
   present(frame,p){
     const cp=frame.cupPresentation=this.snapshot(p);
     const own=this.ownRecording(p),channel=this.recordings.get(cp.selectedMatchId);
-    const broadcast=channel?.read(Math.max(0,this.playMs*.06));
+    const broadcast=channel?.read(this.skipHold?channel.head:Math.max(0,this.playMs*.06));
     const arena=own?.read()??broadcast;
     frame.countdownRemainingMs=!own&&broadcast?Math.max(0,-this.playMs):0;
     frame.arenas=arena?[arena]:[];
     frame.broadcast=broadcast?{id:broadcast.id,players:broadcast.balls.map(({id,name,hp,maxHp})=>({
       id,name,hp:Math.max(0,Math.round(hp*10)/10),maxHp
     }))}:null;
+    // The shared competition advances all concurrent bouts. Hide new, unrelated
+    // results on this channel until its victory hold ends. Keep each student's own view.
+    if(this.delayedResults?.size){
+      for(const m of frame.bracket){
+        if(!m.done||!this.delayedResults.has(m.id)||m.ids.includes(p.id))continue;
+        m.done=false;m.state='playing';delete m.winnerId;
+      }
+    }
     frame.matches=[];
     for(const m of frame.bracket){
       if(m.round!==this.c.round||m.bye)continue;
@@ -222,6 +263,7 @@ export class CupPresentation {
   afterStep(){
     const c=this.c;
     this.record();
+    this.finishSkip();
     this.follow();
     if(!c.active.every(a=>a.done))return;
     // The inter-wave wait stays in stepCompetition. Only the last wave can

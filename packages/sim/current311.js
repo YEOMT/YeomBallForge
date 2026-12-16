@@ -17,7 +17,7 @@ function launch(c,s){
   const streams=[];
   for(let i=0;i<count;i++){
     const theta=angle+(count===1?0:i===0?-.20:.20);
-    streams.push({x:b.x,y:b.y,angle:theta,travel:0,returning:false,loss:1});
+    streams.push({streamId:root.id+':'+i,x:b.x,y:b.y,angle:theta,travel:0,returning:false,loss:1});
   }
   s.cast={root,streams,r,amount,gain,zone,started:tick,hit:[false,false],preserved:false,
     distance:145*(p(6)==='c'?1.06:1),speed:[340*speed*(p(6)==='a'?1.05:1),
@@ -132,6 +132,6 @@ export function current311(c,phase,e){
 export function currentSnapshot(b){
   const {cast,vortex}=b.sig.state.current311;
   if(!cast&&!vortex)return;
-  return {waves:cast?cast.streams.map(({x,y,angle,returning})=>({x,y,angle,returning,r:cast.r})):[],
+  return {waves:cast?cast.streams.map(({streamId,x,y,angle,returning})=>({streamId,x,y,angle,returning,r:cast.r})):[],
     ...(vortex?{vortex:{...vortex}}:{})};
 }

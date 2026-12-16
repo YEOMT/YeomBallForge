@@ -42,7 +42,7 @@ export function signatureSide(state,side){
       return lv===16?c.a[i]:[lv===20&&c.ult?c.ult[i]:c.u[i][0],c.u[i][AUGMENT_LEVELS.indexOf(lv)+1]];
     });
     const pick=state[side+lv]||'a';
-    const stage=c.id==='sig_pure_basic'?passiveStage(lv):lv===16?'각성':lv===20?'초월':'증강';
+    const stage=['sig_pure_basic','sig_rebound'].includes(c.id)?passiveStage(lv):lv===16?'각성':lv===20?'초월':'증강';
     return select('Lv.'+lv+' '+stage,side+lv,pick,
       options.map(([name,desc],i)=>['abc'[i],'ABC'[i]+' · '+name,desc]));
   }).join('');

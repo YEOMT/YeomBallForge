@@ -481,6 +481,7 @@ export class SessionUI {
       if(action==='cupSplit'){board.split=!board.split;return cast.update(cast.latest);}
       if(!this.teacher||r.paused||this.busy)return;
       const controlRef={phaseRevision:r.phaseRevision,stageId:cp.stageId,channelRevision:cp.channelRevision};
+      if(action==='cupSkipResult'&&cp.canSkip)return this.cmd(action,{...controlRef,runId:r.runId,round:cp.round,matchId:cp.selectedMatchId});
       if(action==='cupAdvance'&&cp.canAdvance)return this.cmd('advance',{confirm:true,...controlRef});
       if(action==='cupAuto')return this.cmd('watchMode',{enabled:cp.watchMode!=='auto',...controlRef});
       if(action==='cupBracket')return this.cmd('watch',{matchId:null,...controlRef});

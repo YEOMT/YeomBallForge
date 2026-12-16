@@ -99,9 +99,9 @@ test('v3.11 | all 31 attached objects are reachable, missing PNGs keep collision
   const n=assetLoadStats().requests;
   const lean=context();project(lean,{effects:false,low:true,reduced:true});
   const files=new Set(lean.images.map(a=>a[0]));
-  for(const key of ['bomb_attach','current_wave','pendulum_chain','spore_cloud','dice_pips_4','mason_wall_short'])
+  for(const key of ['bomb_attach','bomb_blast_ring','current_wave','pendulum_chain','spore_cloud','dice_pips_4','mason_wall_short'])
     assert.ok(files.has(key+'.png'),key);
-  for(const key of ['bomb_blast_ring','pendulum_arc_fx','spore_scatter','dice_halo','mason_break'])
+  for(const key of ['pendulum_arc_fx','spore_scatter','dice_halo','mason_break'])
     assert.ok(!files.has(key+'.png'),key);
   assert.equal(assetLoadStats().requests,n);
 });

@@ -22,19 +22,22 @@ test('v394 S1 · only one quoted reset, disabled with locks, pending decisions o
   assert.equal(html.match(/data-action="resetBall"/g)?.length,1);
   assert.match(html,/예상 환급 \+24장/);
   assert.doesNotMatch(html,/직업 변경|변경권/);
-  assert.match(resetSummary(me).join(' '),/Lv\.18 · 히든.*40장 중 24장.*초월.*Lv\.2에서 일반/);
+  assert.match(resetSummary(me).join(' '),/Lv\.18 · 히든.*40장 중 24장.*초월.*Lv\.1로 돌아갑니다/);
   for(const extra of [{busy:true},{resetBlocked:true},{connection:{ready:false}},{me:{...me,storageLocked:true}},{me:{...me,locked:true}}])
     assert.match(signatureForge({me,room,...extra}),/data-action="resetBall"[^>]*disabled/);
   resetSignature(me);
+  assert.equal(me.level,0);assert.doesNotMatch(signatureForge({me,room}),/sigPreview/);
+  Object.assign(me,{level:1,pendingChoice:'class',lastForge:{resultId:'paid',acknowledged:true},
+    classOffer:{offerId:'chosen',candidates:['sig_pure_basic','sig_rail','bolt','seed','mace']}});
   const select=signatureForge({me,room});
-  assert.equal(select.match(/data-action="sigPreview"/g)?.length,20);
+  assert.equal(select.match(/data-action="sigPreview"/g)?.length,5);
   assert.doesNotMatch(select,/sig_vampire|sig_pendulum|sig_sporearmor|data-action="resetBall"|data-action="enhance"/);
   assert.equal(signatureCommand(me,signatureDraft(me,'sigPreview','sig_vampire')),null);
   const draft=signatureDraft(me,'sigPreview','sig_rail');
   const [cmd,args]=signatureCommand(me,draft);
-  assert.equal(cmd,'chooseClass');assert.equal(args.resultId,me.resetChoiceId);
+  assert.equal(cmd,'chooseClass');assert.equal(args.resultId,'paid');
   assert.equal(args.slotId,1);assert.equal(args.classId,'sig_rail');
-  assert.equal(signatureCommand({...me,resetChoiceId:'another'},draft),null);
+  assert.equal(signatureCommand({...me,classOffer:{...me.classOffer,offerId:'another'}},draft),null);
 });
 test('v394 S1 · failure levels and high-risk checks use the shared quote, including prestige and safeguard',()=>{
   for(const [lv,target] of [[14,10],[15,10],[17,9],[18,8],[19,9],[20,10],[21,11]]){
@@ -58,6 +61,6 @@ test('v394 S1 · hidden offer choices and terms are separate from manual reset',
     hiddenOffer:{classId:'sig_vampire',offerId:'offer-a',expiresAt:31000}};
   const html=signatureForge({me,room});
   assert.match(html,/data-offer-id="offer-a"/);assert.match(html,/data-offer-end="31000"/);
-  assert.match(html,/히든 전직 수락 · Lv\.2로 시작[\s\S]+강화권 9장 유지[\s\S]+환급되지 않아요[\s\S]+현재 공 유지/);
+  assert.match(html,/히든 전직 찬스![\s\S]+Lv\.2로 시작[\s\S]+강화권 9장 유지[\s\S]+환급되지 않아요[\s\S]+현재 공 유지/);
   assert.doesNotMatch(html,/60%|data-action="resetBall"|autofocus/);
 });

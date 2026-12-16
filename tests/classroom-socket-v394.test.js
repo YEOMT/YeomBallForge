@@ -39,7 +39,7 @@ test('a private wallet, streak and reset choice survive actual socket replacemen
     assert.equal(receipt.streak,i);
     assert.deepEqual(await current.send('answer',msg,'q'+i),receipt);
   }
-  assert.equal(student.inventory.tickets,34);
+  assert.equal(student.inventory.tickets,49);
   await host.send('advance',{confirm:true});
   await current.until(p=>p.state.room.phase==='FORGE');
   // Inject a paid loadout on the test server only. The resumed browser
@@ -53,11 +53,11 @@ test('a private wallet, streak and reset choice survive actual socket replacemen
   await reconnect();
   assert.deepEqual(await current.send('resetBall',req,'reset-1'),result);
   const after=current.state.me.inventory.slots[0];
-  assert.equal(after.resetChoiceId,result.resultId);
-  assert.equal(current.state.me.inventory.tickets,58);
+  assert.equal(after.lastResetRefund.resultId,result.resultId);
+  assert.equal(current.state.me.inventory.tickets,73);
   assert.ok(!JSON.stringify(room.state(room.teacher,room.lastTickAt)).includes(result.resultId));
   await assert.rejects(current.send('changeClass',{...signatureRef(after),classId:'mace',confirm:true}));
-  await current.send('chooseClass',{...signatureRef(after),classId:'mace',resultId:result.resultId});
-  await current.until(p=>p.state.me.inventory.slots[0].classId==='mace');
-  assert.equal(student.inventory.tickets,58);
+  assert.equal(after.level,0);assert.equal(after.pendingChoice,null);
+  await assert.rejects(current.send('chooseClass',{...signatureRef(after),classId:'mace',resultId:result.resultId}));
+  assert.equal(student.inventory.tickets,73);
 });

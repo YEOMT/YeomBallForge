@@ -19,7 +19,7 @@ function stamp(c,img,r,alpha,rotation=0){
 
 // Called inside the authoritative ownership clip, translated to zone centre.
 export function zoneArt(c,b,width,height,tick,opts,opening=false){
-  if(b.classId==='sig_pure_basic'||!(b.abilityRevision>=3)||!b.signature?.zone)return;
+  if(['sig_pure_basic','sig_rebound'].includes(b.classId)||!(b.abilityRevision>=3)||!b.signature?.zone)return;
   // Their moving targets are identified by the separate live silhouettes.
   if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId))return;
   const side=b.signature.awakeningPick==='a'?1:-1;
@@ -28,7 +28,7 @@ export function zoneArt(c,b,width,height,tick,opts,opening=false){
 }
 
 export function auraArt(c,b,tick,opts){
-  if(b.classId==='sig_pure_basic'||!(b.abilityRevision>=3)||b.level<15||!b.signature)return;
+  if(['sig_pure_basic','sig_rebound'].includes(b.classId)||!(b.abilityRevision>=3)||b.level<15||!b.signature)return;
   const s=b.signature;
   const compact=still(opts),r=b.r*1024/896;
   if(b.abilityRevision>=5&&b.classId==='muhahan'){

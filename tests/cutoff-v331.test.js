@@ -22,7 +22,7 @@ function session(mode='tournament',size=2) {
     Object.assign(slot(i,a),signaturePreset('blade',lv-1));
   };
   const attempt=(roll,protect=false,hidden=false,i=0)=>{
-    const draws=[roll,hidden?0:.8,4.5/12];r.signatureDraw=()=>draws.shift();
+    const draws=[roll,hidden?0:.8,4.5/14];r.signatureDraw=()=>draws.shift();
     return act('enhance',{protect,quote:signatureQuote(slot(i),protect)},i);
   };
   cmd(host,'settings',{mode});cmd(host,'start');
@@ -57,7 +57,7 @@ for(const manual of [false,true])test('T01 '+(manual?'manual':'clock')+' · cuto
       at(T+4999);assert.ok(!r.competition);
       if(pick){
         act('ackForge');
-        if(hidden)act('hidden',{offerId:slot().hiddenOffer.offerId,accept:true});
+        if(hidden)act('hidden',{offerId:slot().hiddenOffer.offerId,accept:true,classId:slot().hiddenOffer.candidates[0]});
         else act(lv===15?'chooseAwakening':'chooseAugment',{pick:'b'});
       }else at(T+5000);
     }
@@ -95,10 +95,10 @@ test('T02 · exact T boundaries and pause protect one grace period for both slot
   assert.equal(offer.expiresAt,125000);
   cmd(host,'pause');at(140000);
   assert.equal(state(p).room.remainingMs,4000);
-  assert.throws(()=>act('hidden',{accept:true,offerId:offer.offerId},1));
+  assert.throws(()=>act('hidden',{accept:true,classId:offer.candidates[0],offerId:offer.offerId},1));
   cmd(host,'resumeGame');p.epoch++;
   assert.equal(state(p).me.inventory.slots[1].hiddenOffer.offerId,offer.offerId);
-  act('hidden',{accept:true,offerId:offer.offerId},1);
+  act('hidden',{accept:true,classId:offer.candidates[0],offerId:offer.offerId},1);
   assert.equal(slot(1).classId,'muhahan');
   at(143999);assert.equal(r.phase,'FORGE');
   at(144000);assert.throws(()=>act('chooseAugment',{pick:'a'},1));

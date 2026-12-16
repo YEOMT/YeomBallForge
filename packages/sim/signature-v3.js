@@ -29,7 +29,7 @@ export function configureSignature(a,builds){
       state:{},queue:[],history:[],wounds:[],links:[],field:{},status:domain?'charging':'locked',zone:null,
       guard:0,guardUntil:0,absorbed:0,healed:0,left:b.domainState.side==='left'};
     // Keep the public selection IDs for skins/replays, never arm a passive.
-    if(b.classId==='sig_pure_basic')Object.assign(b.sig,{picks:[],domain:null,ultimate:null,status:'passive'});
+    if(b.classId==='sig_pure_basic'||b.classId==='sig_rebound')Object.assign(b.sig,{picks:[],domain:null,ultimate:null,status:'passive'});
   }
 }
 

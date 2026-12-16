@@ -13,21 +13,34 @@ function stamp(c,b,key,x,y,size,opacity=1,angle=0){
   c.drawImage(img,-size/2,-size/2,size,size);c.restore();
   return true;
 }
-function fuse(c,b,s,tick,extras,enemy){
-  const m=s.attached;
-  if(extras&&s.blast){
-    const {x,y,at,r}=s.blast,t=(tick-at)/14;
-    if(t>=0&&t<1&&!stamp(c,b,'bomb_blast_ring',x,y,r*(1+t),1-t))circle(c,x,y,r*.9,'#ff862e');
+export function blast(c,b,{x,y,r},age,reduced=false){
+  if(age<0||age>=230)return;
+  const phase=age/230,alpha=1-phase;
+  c.save();c.globalAlpha*=alpha;
+  const radius=r*(reduced?1.16:.75+phase*.88);
+  if(!stamp(c,b,'bomb_blast_ring',x,y,radius*2.15))circle(c,x,y,radius,'#ff862e',3);
+  // These six fragments show detonation even when the centre is behind the KO silhouette.
+  c.strokeStyle='#ffb24a';c.lineWidth=2;c.beginPath();
+  for(let i=0;i<6;i++){
+    const a=(i+.25)*tau/6,u=Math.cos(a)*radius,v=Math.sin(a)*radius;
+    c.moveTo(x+u*.92,y+v*.92);c.lineTo(x+u*1.35,y+v*1.35);
   }
+  c.stroke();c.fillStyle='#fff1a9';c.beginPath();c.arc(x,y,radius*.32*alpha,0,tau);c.fill();
+  c.restore();
+}
+function fuse(c,b,s,tick,extras,enemy,frame){
+  const m=s.attached;
+  if(s.blast)blast(c,b,s.blast,(tick-s.blast.at)*1000/60,!extras);
   if(!m||tick>=m.until)return;
   // The fuse sits on the target, including between two broadcast samples.
-  const x=(enemy?.x??m.x)-m.r*.68,y=(enemy?.y??m.y)-m.r*.66;
-  const size=m.r*.98;
+  const size=m.r*1.42,cx=enemy?.x??m.x,cy=enemy?.y??m.y;
+  const x=clamp(cx+(cx<size*1.5?1:-1)*m.r*.74,size*.62,frame.width-size*.62);
+  const y=clamp(cy+(cy<size*1.5?1:-1)*m.r*.73,size*.88,frame.height-size*.62);
   if(!stamp(c,b,'bomb_attach',x,y,size))circle(c,x,y,size*.4,'#ff9846',2);
   stamp(c,b,'bomb_fuse',x+size*.19,y-size*.56,size*.62);
   const remaining=m.until-tick;
   c.strokeStyle=remaining>12?'#ffd66f':'#ff6936';c.lineWidth=1.1;
-  c.beginPath();c.arc(x,y,size*.59,-Math.PI/2,tau*clamp(remaining/48,0,1)-Math.PI/2);c.stroke();
+  c.beginPath();c.arc(x,y,size*.59,-Math.PI/2,tau*clamp(remaining/Math.max(1,m.until-(m.start??m.until-48)),0,1)-Math.PI/2);c.stroke();
   if(extras&&remaining<15)stamp(c,b,'bomb_warning',x,y,size*1.8,.9-remaining*.03);
 }
 function current(c,b,s,tick,extras,next,t){
@@ -36,12 +49,14 @@ function current(c,b,s,tick,extras,next,t){
     if(age>=0&&age<12)stamp(c,b,'current_vortex',x,y,r*2.6,1-age/12,age*.19);
   }
   for(const [i,w] of s.waves.entries()){
-    const n=next?.waves?.[i];
+    const n=w.streamId?next?.waves?.find(n=>n.streamId===w.streamId):next?.waves?.[i];
     const mix=n&&n.returning===w.returning&&Math.hypot(w.x-n.x,w.y-n.y)<40?t:0;
     const r=w.r;
     c.save();
     c.translate(mix?w.x+(n.x-w.x)*mix:w.x,mix?w.y+(n.y-w.y)*mix:w.y);c.rotate(w.angle);
     if(extras)stamp(c,b,'current_trail',-r*1.8,0,r*3.1,.45);
+    c.strokeStyle=w.returning?'#97ffce':'#9be7ff';c.lineWidth=1.6;
+    c.beginPath();c.moveTo(r*.98,-r*.43);c.lineTo(r*1.39,0);c.lineTo(r*.98,r*.43);c.stroke();
     const image=partImage(b,w.returning?'current_return_wave':'current_wave');
     // Both tips point along the actual velocity. The return art faces left.
     if(image){
@@ -67,6 +82,15 @@ function die(c,b,s,tick,extras){
     c.fillStyle=forecast?'#d8a1ff17':'#e395ff43';
     c.strokeStyle=forecast?'#dfc1ffaf':'#ffe4ac';c.lineWidth=.9;
     c.fillRect(0,-r,length,r*2);c.strokeRect(0,-r,length,r*2);
+    // Show the meaning of the rolled face along the real lane, even with FX off.
+    const face=faces[i];
+    c.strokeStyle=face<3?'#b0caff':face<5?'#9dffdc':'#ffc26e';
+    c.lineWidth=face>=5?3:1.4;c.beginPath();
+    if(face<3)for(const k of [.50,.67,.84]){c.moveTo(k*length,-r*.3);c.lineTo(k*length,r*.3);}
+    else if(face<5)for(const k of [.55,.74]){
+      c.moveTo(k*length,-r*.4);c.lineTo(k*length+r*.4,0);c.lineTo(k*length,r*.4);
+    }else{c.moveTo(length,-r*.65);c.lineTo(length,r*.65);}
+    c.stroke();
     if(!forecast&&extras)stamp(c,b,'dice_pip',length,0,r*2.2,.94);
   }
   c.restore();
@@ -189,7 +213,7 @@ export function drawSixParts(c,b,enemy,tick,opts,frame,next,t){
   const extras=opts.effects!==false&&!opts.low&&!opts.reduced;
   c.save();
   switch(b.classId){
-    case 'sig_bomb_reborn':fuse(c,b,s,tick,extras,enemy);break;
+    case 'sig_bomb_reborn':fuse(c,b,s,tick,extras,enemy,frame);break;
     case 'sig_current':current(c,b,s,tick,extras,next?.six,t);break;
     case 'sig_dice':die(c,b,s,tick,extras);break;
     case 'sig_mason':

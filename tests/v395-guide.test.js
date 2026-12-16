@@ -14,17 +14,17 @@ hooks.deregister();
 
 test('anonymous and student galleries reveal only discovered hidden portraits and names',()=>{
   const anon=guideMarkup(),hidden=Object.values(classes).filter(c=>c.hidden);
-  assert.equal(hidden.length,12);
+  assert.equal(hidden.length,14);
   for(const c of hidden){
     const personal=guideMarkup([c.id]);
     for(const text of [c.n[0],c.id,'/classes/'+c.visualId+'/']){
       assert.ok(!anon.includes(text),text);assert.ok(personal.includes(text),text);
     }
-    assert.equal((personal.match(/sg-mystery/g)||[]).length,11);
+    assert.equal((personal.match(/sg-mystery/g)||[]).length,13);
     assert.doesNotMatch(personal,/퇴역 기록|data-size|data-paper|undefined|상성|Lv\.|쿨타임|기술과|<select/);
   }
   const all=guideMarkup(hidden.map(c=>c.id));
-  assert.equal((all.match(/data-guide-job=/g)||[]).length,32);
+  assert.equal((all.match(/data-guide-job=/g)||[]).length,36);
   assert.equal((all.match(/data-stage=/g)||[]).length,3);
   assert.doesNotMatch(all,/sg-mystery|undefined/);
   for(const c of Object.values(classes))assert.ok(all.includes(c.n[0]));

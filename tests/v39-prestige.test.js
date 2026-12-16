@@ -106,13 +106,13 @@ test('A paid Lv.21 or Lv.22 offers one job. Acceptance starts an empty ledger, e
     Object.assign(slot(),prestige('sig_pure_basic',extra),{investedTickets:37,safeguardUsed:true});
     Object.assign(p.inventory,{changePasses:1,safeguardUsed:true,tickets:80,highestBuild:structuredClone(slot())});
     const original=structuredClone(slot());
-    const r=enhance([0,.029999,9.5/12],true);
+    const r=enhance([0,.029999,9.5/14],true);
     assert.equal(r.displayLevel,21+extra);
-    const {offerId,classId}=slot().hiddenOffer;
+    const {offerId,candidates:[classId]}=slot().hiddenOffer;
     assert.equal(classId,'sig_vampire');
     assert.equal(p.inventory.tickets,72);
     assert.equal(slot().investedTickets,45);
-    const decide=()=>send('hidden',{offerId,accept:decision==='accepted'},0,p,'choice');
+    const decide=()=>send('hidden',{offerId,accept:decision==='accepted',...(decision==='accepted'?{classId}:{})},0,p,'choice');
     if (decision==='expired') {
       tick(30001);
       assert.throws(decide);
@@ -174,7 +174,7 @@ test('An alternate-slot offer cannot replace a queued or playing entry and inter
     }
     enhance([0,.001,.65],false,1);
     const offerId=slot(1).hiddenOffer.offerId;
-    const accept=()=>send('hidden',{offerId,accept:true},1);
+    const accept=()=>send('hidden',{offerId,accept:true,classId:slot(1).hiddenOffer.candidates[0]},1);
     if (phase==='queued'||phase==='playing') {
       assert.throws(accept,/대결/);
       assert.equal(slot(1).classId,'mace');

@@ -99,9 +99,9 @@ test('v3.3 server owns discoveries across refusal, reset, new round and room cha
       send(command('enhance',{quote:forgeQuote(slot()),protect:false}));
       now+=900;send(command('ackForge'));
       const offer=slot().hiddenOffer;
-      assert.equal(offer.classId,id);
+      assert.equal(offer.candidates[0],id);
       assert.deepEqual(known(a),[]);
-      const decision=command('hidden',{offerId:offer.offerId,accept});
+      const decision=command('hidden',{offerId:offer.offerId,accept,...(accept?{classId:id}:{})});
       const receipt=send(decision);
       assert.deepEqual(send(decision),receipt);
       assert.deepEqual(known(a),accept?[id]:[]);

@@ -54,7 +54,7 @@ test('v3.9.4 ordinary failure retains investment and preserves class choices',()
   assert.equal(inv.slots[0].classId,'mace');assert.deepEqual(inv.slots[0].augmentPicks,picks);
   resetInventoryBall(inv,0);assert.throws(()=>resetInventoryBall(inv,0));
   assert.equal(inv.tickets,95,'manual resets cannot claim the same investment again');
-  assert.equal(inv.slots[0].level,1);assert.equal(inv.slots[0].classId,'basic');
+  assert.equal(inv.slots[0].level,0);assert.equal(inv.slots[0].classId,'basic');
   assert.deepEqual(inv.slots[0].augmentPicks,{});
 });
 
@@ -79,7 +79,7 @@ test('v3.9.4 manual refund rounds down, is per slot and deletion/creation never 
   const wallet=inv.tickets;
   resetInventoryBall(inv,0);
   assert.equal(inv.tickets,wallet+1);
-  assert.deepEqual(inv.slots[0].lastResetRefund,{reason:'manual',investedTickets:3,refundedTickets:1});
+  assert.deepEqual(inv.slots[0].lastResetRefund,{resultId:inv.slots[0].lastResetRefund.resultId,reason:'manual',investedTickets:3,refundedTickets:1});
   assert.equal(inv.slots[1].investedTickets,2);
   deleteBall(inv,1);createBall(inv,1);
   assert.equal(inv.tickets,wallet+1);

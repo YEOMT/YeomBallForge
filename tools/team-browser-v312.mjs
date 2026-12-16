@@ -12,7 +12,7 @@ import {signatureQuote} from '../packages/content/signature-economy.js';
 import {SIGNATURE_HANDSHAKE as meta} from '../packages/protocol/index.js';
 import {TestPeer} from './ws-client.js';
 
-const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.12.0/ui';
+const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.13.0/ui';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
 
@@ -86,6 +86,15 @@ async function capture(p,label){
   assert.ok(layout.scrollWidth<=layout.width+1,name+' horizontal overflow');
   assert.deepEqual(layout.broken,[],name+' broken images');
 }
+async function resized(p,label,targets){
+  const origin=p.viewportSize();
+  for(const [width,height] of targets){
+    await p.setViewportSize({width,height});await wait(160);
+    await capture(p,label);
+    if(label==='skip')assert.equal(await act(p,'teamSkipResult').isVisible(),true);
+  }
+  await p.setViewportSize(origin);await wait(160);
+}
 const all=label=>Promise.all(pages.map(p=>capture(p,label)));
 async function preparePeer(p,classId){
   const ball=()=>p.state.me.inventory.slots[0];
@@ -96,7 +105,7 @@ async function preparePeer(p,classId){
   const {resultId}=await send('enhance',{quote:signatureQuote(ball()),protect:false});
   await wait(500);
   await send('ackForge',{resultId});
-  await send('chooseClass',{resultId,classId});
+  await send('chooseClass',{resultId,classId:ball().classOffer.candidates.includes(classId)?classId:'sig_rebound'});
 }
 try{
   const h=await page(1366,768);pages.push(h);
@@ -129,21 +138,45 @@ try{
   await h.evaluate(()=>window.scrollTo(0,0));await wait(250);
   await all('lobby');console.log('Lobby');
   await act(h,'start').click();await until(()=>room.phase==='QUIZ','quiz');
-  room.signatureDraw=()=>0;
+  room.signatureDraw=()=>0;room.signatureCandidateDraw=()=>.999;
   await approve(h,'advance');
   await until(()=>peers.every(p=>p.state?.room.phase==='FORGE'),'forge peers');
   await Promise.all([
     ...peers.map((p,i)=>preparePeer(p,['sig_mason','sig_current','sig_rail','crimson','blade','sig_dice','sig_mason','crimson','sig_current'][i])),
     ...[a,t].map(async p=>{
       await act(p,'enhance').tap();
-      await p.locator('.sig-classes [data-value=sig_dice]').tap();await act(p,'sigConfirm').tap();
-      await until(()=>p.packet.me.inventory.slots[0]?.classId==='sig_dice','choose class');
+      await p.locator('.sig-classes [data-value=sig_shooter]').waitFor();
+      await capture(p,'normal');
+      if(p===a)await resized(p,'normal',[[360,740],[1366,768]]);
+      if(p===t){
+        await act(p,'rerollClass').tap();
+        await p.locator('[data-action=rerollClass]').waitFor({state:'detached'});
+        await capture(p,'reroll');
+        await resized(p,'reroll',[[360,740],[390,844],[1366,768]]);
+      }
+      const id=p===a?'sig_shooter':'sig_pure_basic';
+      await p.locator('.sig-classes [data-value='+id+']').tap();await act(p,'sigConfirm').tap();
+      await until(()=>p.packet.me.inventory.slots[0]?.classId===id,'choose class');
       assert.equal(p.packet.me.inventory.slots[1],null);
       await p.locator('.sig-current').waitFor();
       assert.equal(await p.locator('[data-action=createBall],[data-action=deleteBall],[data-action=selectSlot],[data-action=selectBattleSlot]').count(),0);
       await wait(320);await capture(p,'forge');
     })
   ]);console.log('Forge');
+  for(const p of [a,t]){
+    await act(p,'enhance').tap();
+    await act(p,'sigPreview').tap();await act(p,'sigConfirm').tap();
+    await act(p,'enhance').tap();
+    await until(()=>p.packet.me.inventory.slots[0].level===3,'Lv4');
+    await act(p,'enhance').tap();
+    await p.locator('.rare-picks').waitFor();
+    assert.equal(await p.locator('.rare-pick').count(),3);
+    await wait(900);await capture(p,'hidden');
+    if(p===a)await resized(p,'hidden',[[360,740],[1366,768]]);
+    const id=p===a?'sig_daldong':'sig_twin_shadow';
+    await p.locator('[data-action=hidden][data-value='+id+']').tap();
+    await until(()=>p.packet.me.inventory.slots[0].classId===id,'hidden selection');
+  }
   await approve(h,'advance');
   await until(()=>pages.every(p=>p.packet.room.phase==='ACTIVE'),'league',100);
   await approve(h,'endRanking');
@@ -176,8 +209,11 @@ try{
       await act(a,'cheer').tap();
       await h.locator('.bw-cheers span').first().waitFor();
       report.mobileCheer=true;
+      await resized(h,'skip',[[768,1024],[390,844],[360,740]]);
     }
-    await stage('holding',460);await stage('result',230);
+    assert.equal(await act(a,'teamSkipResult').count(),0);
+    await act(h,'teamSkipResult').click();
+    await stage('holding',60);await stage('result',230);
     const result=current(h);
     assert.equal(result.points,value);
     assert.ok(result.winnerTeam);

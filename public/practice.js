@@ -402,7 +402,9 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
         else if(action==='rankTab'){if(['QUIZ','FORGE'].includes(lesson.phase))return;state.growthTab=value==='live'?'battle':value;}
         else if(action==='growthBattleSlot'){const x=inv.slots[Number(value)];selectBattleBall(inv,Number(value),x.instanceId,x.revision);if(lesson.phase==='ACTIVE')state.growthTab='battle';}
         else if(action==='growthSlot'){state.draft=null;selectBall(inv,Number(value));state.growthTab='forge';}
-        else if(action==='sigPreview'){
+        else if(action==='rerollClass'){
+          practiceForge(lesson,slotId,action,{},Date.now());state.draft=null;
+        }else if(action==='sigPreview'){
           state.draft=signatureDraft(inv.slots[slotId],action,value);
         }else if(action==='sigConfirm'){
           const command=signatureCommand(inv.slots[slotId],state.draft);
@@ -418,7 +420,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
           if(action==='resetBall'&&Number(value)!==slotId)return;
           if(!['FORGE','ACTIVE'].includes(lesson.phase))throw Error('지금은 공을 관리할 수 없습니다.');
           if(practiceReceipt(lesson,Number(value))&&!practiceReceipt(lesson,Number(value)).acknowledged)throw Error('강화 결과부터 확인하세요.');
-          if(!confirm(action==='resetBall'?['Lv.2로 초기화할까요?',...resetSummary(inv.slots[slotId])].join('\n'):'이 슬롯의 공을 삭제할까요? 다시 만들어도 히든 판정은 초기화되지 않습니다.'))return;
+          if(!confirm(action==='resetBall'?['Lv.1로 초기화할까요?',...resetSummary(inv.slots[slotId])].join('\n'):'이 슬롯의 공을 삭제할까요? 다시 만들어도 히든 판정은 초기화되지 않습니다.'))return;
           if(action==='resetBall'){resetInventoryBall(inv,slotId);state.draft=null;}else deleteBall(inv,Number(value));
           delete lesson.receipts[Number(value)];
         }else if(action==='growthBattle'){startGrowthBattle();return;}
@@ -428,7 +430,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
           openComparison(labDialog,state.history[0],inventoryBuild(inv,slotId),'practice-me',options);return;
         }else if(action==='ackForge'){acknowledgePracticeForge(lesson,slotId,value,Date.now());state.notice='';}
         else if(action==='hidden'){
-          practiceForge(lesson,slotId,'hidden',{accept:value==='yes',offerId:inv.slots[slotId].hiddenOffer?.offerId},Date.now());
+          practiceForge(lesson,slotId,'hidden',{accept:value!=='no',...(value==='no'?{}:{classId:value}),offerId:inv.slots[slotId].hiddenOffer?.offerId},Date.now());
           state.notice='';state.draft=null;
         }
         else if(['enhance','protectedEnhance'].includes(action)){

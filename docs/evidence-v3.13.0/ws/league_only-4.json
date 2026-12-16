@@ -1,0 +1,49 @@
+{
+  "mode": "league_only",
+  "students": 4,
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.13.0",
+    "contentVersion": "3.13.0",
+    "combatVersion": "3.13.0",
+    "economyVersion": "signature-economy-v3.13.0",
+    "abilityRevision": 18
+  },
+  "transport": "WebSocket 127.0.0.1, no compression, stepped Date.now, production tick loop",
+  "commands": 22,
+  "rejections": [
+    {
+      "label": "cannot switch after start",
+      "role": "teacher",
+      "type": "settings",
+      "message": "로비에서만 설정할 수 있습니다."
+    },
+    {
+      "label": "draining",
+      "role": "student",
+      "type": "enhance",
+      "message": "지금은 강화하거나 대결할 수 없습니다."
+    }
+  ],
+  "maxPacketBytes": 19944,
+  "replayChunks": 0,
+  "battlePackets": 1267,
+  "connections": 5,
+  "twoSlots": true,
+  "league": "1 consented duel settled during DRAINING",
+  "awards": [
+    "league"
+  ],
+  "rematch": true,
+  "elapsedMs": 8876,
+  "performance": {
+    "cpuMs": 1266,
+    "sampledPeakRssMiB": 209.1328125,
+    "commands": 20,
+    "p95AckMs": 7.560400000002119,
+    "maxAckMs": 7.7431999999971595
+  },
+  "status": "PASS"
+}

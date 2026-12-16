@@ -48,11 +48,11 @@ function lowestEffect(effects){let lowest=0;for(let i=1;i<effects.length;i++)if(
 export function trimEffects(effects,limit){while(effects.length>limit)effects.splice(lowestEffect(effects),1);}
 export function retainEffect(effects,event,limit){trimEffects(effects,limit);if(effects.length>=limit){const lowest=lowestEffect(effects);if(effectPriority(effects[lowest])>effectPriority(event))return false;effects.splice(lowest,1);}effects.push(event);return true;}
 export function impactCategory(e){
-  if(e.kind==='pressure'||['poison','burn'].includes(e.kind))return 'dot';
+  if(e.kind==='pressure'||['poison','burn','spore311-dot'].includes(e.kind))return 'dot';
   if(e.type==='ko')return 'ko';
   if(e.kind==='wallslam')return 'wallslam';
   if(e.kind==='balloon-contact')return 'pop';
-  if(e.kind==='bomb-blast')return 'blast';
+  if(['bomb-blast','bomb311-blast'].includes(e.kind))return 'blast';
   if(['punch-contact','grab-release','rail-ram'].includes(e.kind))return 'heavy';
   if(e.type==='block')return e.kind==='absorb'?'absorb':'guard';
   if(e.type==='wall')return 'bounce';

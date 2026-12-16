@@ -1,0 +1,316 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.59",
+  "errors": [],
+  "layouts": [
+    {
+      "name": "opening-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "settings-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "lobby-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "lobby-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "lobby-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "normal-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "normal-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "reroll-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "normal-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "reroll-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "normal-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "reroll-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "reroll-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "forge-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "forge-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "hidden-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "hidden-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "hidden-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "hidden-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "teams-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "teams-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "teams-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "live-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "live-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "live-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "skip-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "skip-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "skip-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "points-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "points-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "points-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "settled-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "final-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "final-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "final-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "replay-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    }
+  ],
+  "matches": [
+    {
+      "kind": "regular",
+      "value": 1,
+      "winner": "black",
+      "score": {
+        "black": 1,
+        "white": 0
+      }
+    },
+    {
+      "kind": "regular",
+      "value": 1,
+      "winner": "black",
+      "score": {
+        "black": 2,
+        "white": 0
+      }
+    },
+    {
+      "kind": "vice2",
+      "value": 4,
+      "winner": "black",
+      "score": {
+        "black": 6,
+        "white": 0
+      }
+    },
+    {
+      "kind": "vice1",
+      "value": 3,
+      "winner": "black",
+      "score": {
+        "black": 9,
+        "white": 0
+      }
+    },
+    {
+      "kind": "captain",
+      "value": 5,
+      "winner": "white",
+      "score": {
+        "black": 9,
+        "white": 5
+      }
+    }
+  ],
+  "replayChunks": 38,
+  "clock": "accelerated between captures",
+  "artFailureProbe": [
+    "/assets/ui/team-clash-opening.webp",
+    "/assets/ui/black-white-lobby.webp",
+    "/assets/ui/black-white-victory.webp"
+  ],
+  "mobileCheer": true,
+  "rematch": true,
+  "done": true
+}

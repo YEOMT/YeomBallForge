@@ -183,3 +183,36 @@
 .sig-forge .sig-rare p{max-width:36em;text-wrap:balance;word-break:keep-all}
 .sig-rare p strong{color:var(--lime)}
 .sig-forge .sig-options:not(.sig-classes) .sig-card>span:last-child{line-height:1.45;text-wrap:pretty}
+
+/* The choice pane can sit inside a single column even on wide screens. */
+.sig-pane .rare-picks{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rare-picks .rare-pick.sf-button{display:flex;align-items:center;flex-direction:column;gap:6px;background:#17132d;border:1px solid #ae91ef;border-radius:16px;white-space:normal;min-width:0;width:100%;height:auto;padding:12px 5px;color:#f5edff;word-break:keep-all}
+.rare-picks .rare-pick:is(:hover,:focus-visible){background:#382760;outline:2px solid #dbc3ff}
+.rare-pick .sig-icon{width:clamp(40px,12vw,75px);height:auto;aspect-ratio:1}
+.rare-pick small{font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.sig-pane .sig-actions{flex-wrap:wrap}
+@media(max-width:520px){
+ .sig-pane.sig-rare{padding:12px;gap:8px}
+ .sig-pane .rare-picks{grid-template-columns:minmax(0,1fr)}
+ .rare-picks .rare-pick.sf-button{display:grid;grid-template-columns:48px 1fr;text-align:left;padding:8px 12px;gap:2px 8px}
+ .rare-pick .sig-icon{grid-row:span 2}
+}
+
+.sig-forge .sig-classes .sig-style{font-size:12px;color:#bad2da;line-height:1.25;word-break:keep-all}
+.sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{
+  display:flex;flex-wrap:wrap;justify-content:center
+}
+.sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{
+  flex:0 0 calc(20% - 8px);min-width:0;min-height:114px
+}
+.sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card .sig-icon{width:50px;height:50px}
+@container (max-width:500px){
+  .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{flex-basis:calc(33.333% - 7px)}
+}
+@media(max-width:520px){
+  .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{flex-basis:calc(33.333% - 7px)}
+}
+@media(max-height:480px){
+  .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{min-height:66px}
+  .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card .sig-icon{width:34px;height:34px}
+}

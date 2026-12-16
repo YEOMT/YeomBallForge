@@ -1,10 +1,11 @@
 import {ensure} from '../protocol/index.js';
 import {publicLevel,effectiveDisplayLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
 import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName,signatureFormName} from './signature-v3.js';
-import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenClass,signatureInvestedTickets,signatureResetRefund} from './signature-economy.js';
+import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenOffer,sampleClasses,signatureInvestedTickets,signatureResetRefund} from './signature-economy.js';
 
 export const signatureBuild=b=>b?.rulesetId===SIGNATURE_RULESET;
-export const signatureRef=b=>({slotId:b.slotId,instanceId:b.instanceId,generation:b.generation,buildRevision:b.revision});
+export const signatureRef=b=>({slotId:b.slotId,instanceId:b.instanceId,generation:b.generation,buildRevision:b.revision,
+  ...(b.classOffer&&b.lastForge?.acknowledged?{offerId:b.classOffer.offerId}:{})});
 export function validateSignatureRef(b,msg){
   ensure(signatureBuild(b)&&Object.keys(SIGNATURE_META).every(k=>b[k]===SIGNATURE_META[k]),'성장 버전이 다릅니다.');
   const ref=signatureRef(b);
@@ -12,6 +13,7 @@ export function validateSignatureRef(b,msg){
 }
 const validClass=id=>typeof id==='string'&&Object.hasOwn(SIGNATURE_CLASSES,id);
 const normalClass=id=>validClass(id)&&!SIGNATURE_CLASSES[id].hidden;
+const fixed='sig_pure_basic';
 const classCandidates=Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden).map(c=>c.id);
 const validPick=p=>p==='a'||p==='b'||p==='c';
 const validArea=p=>p==='a'||p==='b';
@@ -100,9 +102,7 @@ export function signatureCombatFields(b){
 
 export function resetSignature(b) {
   ensure(b.level>=1&&signatureReady(b)&&!b.locked&&!b.storageLocked,'공 선택과 결과 확인을 마친 뒤 초기화하세요.');
-  // This capability belongs to the owner of the new revision only. It is
-  // never a paid upgrade receipt and cannot acknowledge an old forge.
-  const resetChoiceId=receiptId();
+  const resultId=receiptId();
   const investedTickets=signatureInvestedTickets(b),refundedTickets=signatureResetRefund(b);
   ensure(!refundedTickets||Number.isSafeInteger(b.tickets)&&b.tickets>=0,'지갑 잔액을 확인하세요.');
   if(Object.hasOwn(b,'tickets'))ensure(Number.isSafeInteger(b.tickets+refundedTickets),'지갑 잔액을 확인하세요.');
@@ -112,18 +112,18 @@ export function resetSignature(b) {
   }
   if(Object.hasOwn(keep,'tickets'))keep.tickets+=refundedTickets;
   for(const key of Object.keys(b))delete b[key];
-  return refresh(Object.assign(b,initialSignature(),keep,{level:1,resetChoiceId,
-    lastResetRefund:{reason:'manual',investedTickets,refundedTickets}}));
+  return refresh(Object.assign(b,initialSignature(),keep,{
+    lastResetRefund:{resultId,reason:'manual',investedTickets,refundedTickets}}));
 }
 
 function chooseClass(b,classId){
   ensure(validClass(classId)&&classId!==b.classId,'다른 공을 선택하세요.');
   b.classLocked=true;b.classId=classId;
-  delete b.resetChoiceId;
+  delete b.classOffer;
   refresh(b);
 }
 
-function closeOffer(b,now,decision) {
+function closeOffer(b,now,decision,classId) {
   const offer=b.hiddenOffer;
   b.lastForge.resolvedOffer={...offer,decision,resolvedAt:now};
   b.hiddenOffer=null;
@@ -134,7 +134,8 @@ function closeOffer(b,now,decision) {
   b.lastForge.resolvedOffer.refundedTickets=0;
   Object.assign(b,{level:1,prestige:0,augmentPicks:{},awakeningPick:null,finalBulkPick:null,
     investedTickets:0,lastResetRefund:null,path:null,traitId:null});
-  chooseClass(b,offer.classId);
+  b.lastForge.resolvedOffer.classId=classId;
+  chooseClass(b,classId);
   b.lastForge.resolvedOffer.after=snapshot(b);
 }
 export function expireSignatureOffer(b,now) {
@@ -153,7 +154,24 @@ function receiptId(){
 }
 export const signatureHiddenEligible=(b,q,success)=>Boolean(success&&q.totalCost>0&&
   q.targetDisplayLevel>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel&&b.classLocked&&normalClass(b.classId));
-function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
+const randomCandidate=()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32;
+function issueClasses(b,originResultId,now,draw,unique,prior){
+  const pool=classCandidates.filter(id=>id!==fixed&&!prior?.candidates.includes(id));
+  b.classOffer={offerId:unique(),originResultId,createdAt:now,slotId:b.slotId,instanceId:b.instanceId,
+    generation:b.generation,rerollsRemaining:prior?0:1,candidates:[fixed,...sampleClasses(pool,4,draw)]};
+}
+// Only a locally stored paid, pending selection may be upgraded on resume.
+export function resumeOffers(b,now,draw){
+  if(b.resetChoiceId&&b.pendingChoice==='class'){
+    delete b.resetChoiceId;
+    b.level=0;refresh(b);
+  }else if(b.pendingChoice==='class'&&!b.classOffer&&b.lastForge?.success){
+    issueClasses(b,b.lastForge.resultId,now,draw,receiptId);
+    b.lastForge.immutableCandidates=signatureCandidates(b);
+  }
+  if(b.hiddenOffer?.classId&&!b.hiddenOffer.candidates)b.hiddenOffer.candidates=[b.hiddenOffer.classId];
+}
+function forge(b,msg,now,{draw,hiddenDraw=draw,candidateDraw=randomCandidate,unique=receiptId}){
   ensure(signatureReady(b),'먼저 결과 확인과 공 선택을 마치세요.');
   ensure(typeof msg.protect==='boolean'&&msg.buyMissing===undefined,'강화 방식을 확인하세요.');
   const q=signatureQuote(b,msg.protect);
@@ -162,18 +180,20 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
   ensure(Number.isSafeInteger(b.tickets)&&b.tickets>=q.totalCost,'강화권이 부족합니다.');
   const success=unitDraw(draw)<q.chance/100;
   const eligible=signatureHiddenEligible(b,q,success);
-  const offered=eligible?drawHiddenClass(hiddenDraw):null;
+  const offered=eligible?drawHiddenOffer(hiddenDraw,candidateDraw):null;
   const before=snapshot(b),resultId=unique();
   const level=success?q.targetLevel:q.failureLevel;
   const investedTickets=signatureInvestedTickets(b)+q.totalCost;
   const readyAt=now+(success&&[16,20].includes(q.targetDisplayLevel)?750:400);
-  const offer=offered?{offerId:unique(),classId:offered,createdAt:now,expiresAt:readyAt+SIGNATURE_ECONOMY.hiddenOfferMs}:null;
+  const offer=offered?{offerId:unique(),originResultId:resultId,slotId:b.slotId,generation:b.generation,
+    instanceId:b.instanceId,candidates:offered,createdAt:now,expiresAt:readyAt+SIGNATURE_ECONOMY.hiddenOfferMs}:null;
   b.tickets-=q.totalCost;b.level=level;b.best=Math.max(b.best,level);
   b.prestige=Math.max(0,(success?q.targetDisplayLevel:q.failureDisplayLevel)-20);
   b.investedTickets=investedTickets;
   b.lastResetRefund=null;
   b.safeguardUsed ||= !success&&q.safeguard;
   b.hiddenOffer=offer;
+  if(success&&before.level===0&&!b.classLocked)issueClasses(b,resultId,now,candidateDraw,unique);
   refresh(b);
   const record={version:q.version,commandId:msg.commandId,resultId,before,after:snapshot(b),
     previous:q.sourceLevel,level,previousTier:tierOf(q.sourceLevel),tier:tierOf(level),
@@ -187,7 +207,7 @@ function forge(b,msg,now,{draw,hiddenDraw=draw,unique=receiptId}){
 }
 
 export function signatureCandidates(b){
-  if(b.pendingChoice==='class')return {classes:[...classCandidates]};
+  if(b.pendingChoice==='class')return {classes:[...(b.classOffer?.candidates??[])]};
   if(b.pendingChoice==='augment'||b.pendingChoice==='bulk')return {picks:['a','b','c']};
   if(b.pendingChoice==='awakening')return {picks:['a','b']};
   // The hidden identity belongs only to this student's acknowledged offer.
@@ -208,8 +228,8 @@ export function signatureOwnerView(build){
 // RNG, time and identifiers are injected by the authority, never by packets.
 export function signatureAction(b,msg,now,options={}){
   validateSignatureRef(b,msg);
-  ensure((msg.type==='chooseClass'||msg.classId===undefined)&&
-    ['level','prestige','displayLevel','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick','finalBulkPick',
+  ensure((msg.type==='chooseClass'||msg.type==='hidden'||msg.classId===undefined)&&
+    ['candidates','classOffer','hiddenOffer','rerollsRemaining','level','prestige','displayLevel','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick','finalBulkPick',
       'investedTickets','refundedTickets','lastResetRefund','resetChoiceId','changePasses','failureRefundTickets','refundBaseTickets']
       .every(k=>msg[k]===undefined),'강화 결과와 공 정보는 서버에서 결정합니다.');
   ensure(!b.locked&&!b.storageLocked,'출전·보관 잠금을 먼저 해제하세요.');
@@ -217,13 +237,6 @@ export function signatureAction(b,msg,now,options={}){
   if(msg.type==='enhance'){
     ensure(options.allowNew!==false,'정리 시간에는 새 강화가 불가능합니다.');
     return forge(b,msg,now,options);
-  }
-  if(b.resetChoiceId){
-    ensure(msg.type==='chooseClass'&&msg.resultId===b.resetChoiceId&&b.pendingChoice==='class'&&
-      !receipt&&b.level===1&&!b.classLocked&&b.classId==='basic'&&normalClass(msg.classId),
-      '초기화한 슬롯의 일반 공을 다시 선택하세요.');
-    chooseClass(b,msg.classId);
-    return {resultId:msg.resultId,ready:signatureReady(b),walletAfter:{tickets:b.tickets}};
   }
   ensure(receipt&&receipt.resultId===msg.resultId&&receipt.level===b.level&&(receipt.prestige??0)===(b.prestige??0),'해당 강화 결과가 없습니다.');
   if(msg.type==='ackForge'){
@@ -233,13 +246,29 @@ export function signatureAction(b,msg,now,options={}){
   }
   ensure(receipt.acknowledged&&receipt.success&&pending(b)===b.pendingChoice,'강화 결과부터 확인하세요.');
   switch(b.pendingChoice){
-    case 'class':
-      ensure(msg.type==='chooseClass'&&normalClass(msg.classId)&&b.level===1,'일반 공을 선택하세요.');
+    case 'class': {
+      const offer=b.classOffer;
+      ensure(offer&&offer.offerId===msg.offerId&&offer.originResultId===receipt.resultId&&b.level===1&&
+        ['slotId','generation','instanceId'].every(k=>offer[k]===b[k]),'현재 공의 제안을 다시 확인하세요.');
+      if(msg.type==='rerollClass'){
+        ensure(offer.rerollsRemaining===1,'다시 뽑기는 한 번만 가능합니다.');
+        issueClasses(b,receipt.resultId,now,options.candidateDraw??randomCandidate,options.unique??receiptId,offer);
+        break;
+      }
+      ensure(msg.type==='chooseClass'&&normalClass(msg.classId)&&offer.candidates.includes(msg.classId),'현재 후보 중 일반 공을 선택하세요.');
       chooseClass(b,msg.classId);break;
-    case 'hidden-offer':
+    }
+    case 'hidden-offer': {
+      const offer=b.hiddenOffer;
+      // A legacy single-card offer is still bound by its ball and acknowledged receipt.
+      if(offer.originResultId!=null)ensure(offer.originResultId===receipt.resultId&&
+        ['slotId','generation','instanceId'].every(k=>offer[k]===b[k]),'이 공의 히든 제안을 확인하세요.');
+      const ids=offer.candidates??[offer.classId];
       ensure(msg.type==='hidden'&&msg.offerId===b.hiddenOffer.offerId&&typeof msg.accept==='boolean'&&
-        now<b.hiddenOffer.expiresAt&&!b.hidden&&msg.classId===undefined,'유효한 히든 제안이 없습니다.');
-      closeOffer(b,now,msg.accept?'accepted':'declined');break;
+        now<b.hiddenOffer.expiresAt&&!b.hidden&&(msg.accept?validClass(msg.classId)&&SIGNATURE_CLASSES[msg.classId].hidden&&
+          ids.includes(msg.classId):msg.classId===undefined),'유효한 히든 제안이 없습니다.');
+      closeOffer(b,now,msg.accept?'accepted':'declined',msg.classId);break;
+    }
     case 'augment':
       ensure(msg.type==='chooseAugment'&&validPick(msg.pick),'증강 방향 하나를 선택하세요.');
       b.augmentPicks[publicLevel(b.level)]=msg.pick;refresh(b);break;

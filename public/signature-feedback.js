@@ -44,6 +44,10 @@ const supporting={
 // The renderer also runs standalone in replay tools. Keep these aliases
 // checked against every server card, including the six awakenings.
 const rosterLabels={
+  sig_twin_shadow:{"3":["든든한 그림자","조금 더 함께","가벼운 그림자"],"6":["넓은 어깨","맞잡은 힘","빠른 재회"],"9":["첫 번째 방패","합일의 첫 일격","맞물린 걸음"],"12":["질긴 그림자","오래 맞잡기","끊기지 않는 재회"],"15":["끝까지 지켜줄게","둘이 모은 힘","다시 하나로"],"16":["쌍영수호","영합회랑"],"18":["영역의 수호","영역의 합일","영역의 귀환"],"20":["쌍영일체","교대하는 그림자","수호의 응축"]},
+  sig_daldong:{"3":["밑간","앞치마 주머니","든든한 한 끼"],"6":["손끝 계량","빠른 장보기","단단한 집게"],"9":["진한 양념","재료 냄새","뜨거운 앞치마"],"12":["숙성의 시간","놓친 한 조각","장사의 내공"],"15":["비법 완성","마지막 장보기","불판 무게"],"16":["비법 양념장","사장님의 동선"],"18":["영역 손맛","영역 식재료","영역 장사"],"20":["사장님의 손맛","불판 삼연타","불판 뒤집기"]},
+  sig_shooter:{"3":["기초 사격","넓은 렌즈","손에 익은 탄창"],"6":["단단한 탄두","긴 호흡","빠른 노리쇠"],"9":["집중 사격","명료한 조준점","준비된 한 발"],"12":["강철 탄두","끝까지 감시","빈틈 없는 장전"],"15":["침착한 사수","큰 접안렌즈","연속 실패 보정"],"16":["정밀 사격장","감시 초소"],"18":["영역 탄두","영역 감시","영역 장전"],"20":["일점격파","더블 탭","교차 감시"]},
+  sig_rebound:{"3":["가벼운 발놀림","단단한 고무","질긴 고무"],"6":["빠른 가열","묵직한 가열","묵직한 중심"],"9":["달아오른 질주","뜨거운 정면승부","버티는 고무"],"12":["되살아나는 속도","고압 고무","충격 완화"],"15":["빨간 가속선","빨간 강타","단단한 중심"],"16":["가속체질","고압체질"],"18":["한계 가속","한계 압축","탄력 보존"],"20":["레드라인","고압단발","퀵리바운드"]},
   sig_bomb_reborn:{"16":["속성 도화선","압축 화약고"],"3":["빠른 점화","장약 충전","압력 고리"],"6":["재장전","고밀도 폭약","반발각"],"9":["짧은 도화","폭심 집중","벽 압박"],"12":["연속 부착 숙련","철갑 폭약","강한 폭압"],"15":["초단 심지","압축층","도탄 자세"],"18":["영역 점화","영역 폭심","영역 압박"],"20":["완전 기폭","이중 폭심","폭압왕"]},
   sig_current:{"16":["대밀물","대썰물"],"3":["첫 파도","되돌아오는 힘","넓은 물길"],"6":["밀물 가속","빠른 귀환","물결 안정"],"9":["전방 수압","반류 충격","물마루 정리"],"12":["고압 물줄기","조석 리듬","파도 확장"],"15":["밀물의 벽","썰물 응집","해류 보존"],"18":["영역 밀물","영역 썰물","영역 조석"],"20":["급류관통","갈래해류","대해일"]},
   sig_dice:{"16":["운명 고정","쌍주사위"],"3":["안정된 리듬","기초 반발","큰눈 집중"],"6":["재빠른 눈","벽의 주사위","빛나는 눈"],"9":["쌍연타","중력 방향","정면의 육면체"],"12":["안정 루트","큰 충격","한방 확률"],"15":["연타 완성","벽 뒤집기","최고의 눈"],"18":["영역 리듬","영역 충격","영역 강운"],"20":["연타의 운명","충격의 운명","강타의 운명"]},
@@ -55,6 +59,10 @@ const rosterLabels={
   sig_vampire:{"3":["첫 갈증","잔혈 흡수","야행 본능"],"6":["송곳니 연마","안정된 혈맥","급습"],"9":["깊은 이빨","진홍 맥동","피의 분노"],"12":["빠른 물기","응축 생명력","어둠의 발걸음"],"15":["사냥 본능","혈액 보존","광란의 송곳니"],"16":["불사의 혈족","혈귀의 광란"],"18":["혈색 추격","핏빛 축복","피의 공명"],"20":["혈월의 포식","심홍 광란","피의 균형"]},
 };
 const expansion={
+  sig_twin_shadow:["반가면의 수호",["수호","합체","재회"],["쌍영일체","교대하는 그림자","수호의 응축"]],
+  sig_daldong:["열네 가지 손맛",["손맛","장보기","내공"],["사장님의 손맛","불판 삼연타","불판 뒤집기"]],
+  sig_shooter:["고정 스코프",["정밀","감시","장전"],["일점격파","더블 탭","교차 감시"]],
+  sig_rebound:["벽 반사 열기",["가속","강타","탄력"],["레드라인","고압단발","퀵리바운드"]],
   sig_bomb_reborn:["부착 기폭",["도화","폭약","폭압"],["완전 기폭","이중 폭심","폭압왕"]],
   sig_current:["밀물과 썰물",["수압","회류","파폭"],["급류관통","갈래해류","대해일"]],
   sig_dice:["운명의 1~6",["연타","충격","강운"],["연타의 운명","충격의 운명","강타의 운명"]],
@@ -73,6 +81,7 @@ const expansion={
   sig_warlord:["잡아 메치기",["강완","회전","벽쇄"],["패왕메치기","천하회전","파성낙하"]]
 };
 const contacts={
+  sig_twin_shadow:'parry',sig_daldong:'organic',sig_shooter:'ricochet',sig_rebound:'rubber',
   sig_bomb_reborn:'blast',
   sig_current:'beam',
   sig_dice:'ricochet',
@@ -97,7 +106,7 @@ export function signatureStyle(id){
   const added=Object.hasOwn(expansion,job)&&expansion[job];
   if(prefix!=='v3'||fields.length!==4||!added&&!Object.hasOwn(moves,job))return;
   if(added&&stage==='base'&&side==='a'){
-    if(job==='sig_pure_basic')return;
+    if(job==='sig_pure_basic'||job==='sig_rebound')return;
     const style={job,level:2,lane:0,side,contactLabel:added[0],sound:contacts[job]};
     cache.set(id,style);return style;
   }
@@ -111,7 +120,7 @@ export function signatureStyle(id){
     const contactLabel=rosterLabels[job]?.[level]?.[lane]??(domain?undefined:level===20?added[2][lane]:added[1][lane]+' Lv.'+level);
     const move=offsets[level]!=null?contactLabel:undefined;
     const style={job,level,lane,side,domain,move,contactLabel,sound:contacts[job]};
-    if(job==='sig_pure_basic')style.passive=true;
+    if(job==='sig_pure_basic'||job==='sig_rebound')style.passive=true;
     cache.set(id,style);return style;
   }
   const move=moves[job][offsets[level]+lane];

@@ -1,0 +1,93 @@
+﻿ability_id,class_id,class_name,level,direction,name,trigger,effect,initial_tuning,status
+v3:sig_twin_shadow:3:a,sig_twin_shadow,쌍영볼,3,a,든든한 그림자,분신 최초 생성·재형성,분신 한 개의 내구도가 증가한다. 경기 전체 수호량은 그대로다.,초기 기준 분신 내구도 +10%; 25% ownerInitialMaxHP → 27.5%; 다른 내구 증가와 기준값에 가산,initial-not-balanced
+v3:sig_twin_shadow:3:b,sig_twin_shadow,쌍영볼,3,b,조금 더 함께,실제 본체·분신 접촉 합체,합체가 조금 더 오래 지속된다.,합체 주기 총 지속 +0.25초; 초월 B는 첫 합체에만 가산; 일반 합체 3.5초·강화 합체 4.2초 상한,initial-not-balanced
+v3:sig_twin_shadow:3:c,sig_twin_shadow,쌍영볼,3,c,가벼운 그림자,분리된 분신의 정상 이동,그림자가 조금 더 빠르게 움직인다.,분신 기준 목표 속도 +6%; 서버 공통 속도 상한 유지; 적 밀침·공격 없음,initial-not-balanced
+v3:sig_twin_shadow:6:a,sig_twin_shadow,쌍영볼,6,a,넓은 어깨,공격 경로와 분신의 실제 교차,분신이 조금 더 넓은 몸으로 공격을 받아낸다.,분신 반경 +5%; 본체 반경의 0.85 → 0.8925; 실루엣·실제 방어 반경 일치; 총 방어 한도 불변,initial-not-balanced
+v3:sig_twin_shadow:6:b,sig_twin_shadow,쌍영볼,6,b,맞잡은 힘,합체 중 유효 몸통 접촉,합체 중 몸통 공격이 강해진다.,합체 공격 증가량 +3%p; 기본 +25% → +28%; 같은 몸통 공격 root에 합산,initial-not-balanced
+v3:sig_twin_shadow:6:c,sig_twin_shadow,쌍영볼,6,c,빠른 재회,분신 파괴 후 재형성 대기,깨진 그림자가 조금 빨리 돌아온다.,재형성 대기 -0.4초; 기본 7.0 → 6.6초; 합산 후 최소 4.5초,initial-not-balanced
+v3:sig_twin_shadow:9:a,sig_twin_shadow,쌍영볼,9,a,첫 번째 방패,재형성 후 처음 실제 피해를 막았을 때,돌아온 그림자의 첫 방어는 내구도를 덜 소모한다.,해당 재형성당 1회; 개인 내구 소모계수 -0.10; 총 할인 후 최소 0.65; 전체 방어 한도는 실제 방어량 100% 소비; 합체 재분리로 재충전 금지,initial-not-balanced
+v3:sig_twin_shadow:9:b,sig_twin_shadow,쌍영볼,9,b,합일의 첫 일격,각 합체 주기의 첫 유효 몸통 접촉,합체 후 첫 충돌이 조금 더 강하다.,기준 몸통 공격의 +5%p를 첫 접촉 1회에 합산; 방어된 유효 접촉도 소비; 초월 B 2차 합체에 중복 생성 금지,initial-not-balanced
+v3:sig_twin_shadow:9:c,sig_twin_shadow,쌍영볼,9,c,맞물린 걸음,합체 종료 후 실제 재분리,다시 합체할 수 있는 준비가 빨라진다.,재합체 잠금 -0.25초; 기본 2.0 → 1.75초; 실제 분리 및 최소 0.6초 유지,initial-not-balanced
+v3:sig_twin_shadow:12:a,sig_twin_shadow,쌍영볼,12,a,질긴 그림자,분신 최초 생성·재형성,분신의 내구도를 더 높인다.,초기 기준 분신 내구도 +10%; Lv3 A와 합산 시 ownerInitialMaxHP의 30%; 개별 내구 상한 35%; 전체 한도 불변,initial-not-balanced
+v3:sig_twin_shadow:12:b,sig_twin_shadow,쌍영볼,12,b,오래 맞잡기,실제 본체·분신 접촉 합체,하나가 된 상태를 더 오래 유지한다.,합체 주기 총 지속 +0.25초; Lv3 B와 합산 +0.5초; 초월 B 첫 합체에만 가산; 일반 3.5초·강화 4.2초 상한,initial-not-balanced
+v3:sig_twin_shadow:12:c,sig_twin_shadow,쌍영볼,12,c,끊기지 않는 재회,분신 파괴 후 재형성 대기,분신이 파괴되어도 더 빠르게 다시 만난다.,재형성 대기 추가 -0.4초; Lv6 C와 합산 -0.8초; 최소 4.5초,initial-not-balanced
+v3:sig_twin_shadow:15:a,sig_twin_shadow,쌍영볼,15,a,끝까지 지켜줄게,경기 시작 시 전체 수호 한도 설정,한 경기 동안 분신이 대신 막아줄 수 있는 총량이 늘어난다.,경기 전체 방어 한도 +6%p; ownerInitialMaxHP의 60% → 66%; 개인 내구 할인과 무관하게 실제 방어량 100% 차감,initial-not-balanced
+v3:sig_twin_shadow:15:b,sig_twin_shadow,쌍영볼,15,b,둘이 모은 힘,합체 중 유효 몸통 접촉,합체한 본체의 몸통 공격을 더 높인다.,합체 공격 증가량 추가 +3%p; Lv6 B와 합산 +6%p; 기본 +25% → +31%,initial-not-balanced
+v3:sig_twin_shadow:15:c,sig_twin_shadow,쌍영볼,15,c,다시 하나로,합체 종료 후 실제 재분리,재합체 준비가 한 번 더 빨라진다.,재합체 잠금 추가 -0.25초; Lv9 C와 합산 -0.5초; 최소 0.6초 및 실제 분리 조건 유지,initial-not-balanced
+v3:sig_twin_shadow:domain:a,sig_twin_shadow,쌍영볼,16,a,쌍영수호,본체·분신이 자신의 유효 각성 영역 안에서 실제 방어,둘로 나뉜 그림자가 공격을 더 오래 받아낸다.,개인 내구 소모계수 -0.20; 전체 방어 한도는 실제 방어량 100% 소비; 할인 합산 후 최저 0.65; 수호력 0 잔영은 방어·공격 방해·쿨다운 점유 없음,initial-not-balanced
+v3:sig_twin_shadow:domain:b,sig_twin_shadow,쌍영볼,16,b,영합회랑,자신의 유효 각성 영역 안에서 분신 이동·실제 합체,그림자가 본체의 길로 돌아오고 실제로 만나면 합체가 길어진다.,본체 방향 완만한 선회 한도 +30%; 영역 안 합체 주기 총 지속 +0.3초; 초월 B 첫 합체에만 가산; 영역 종료 후 추가 이득 연장 금지,initial-not-balanced
+v3:sig_twin_shadow:18:a,sig_twin_shadow,쌍영볼,18,a,영역의 수호,본체·분신이 자신의 유효 각성 영역 안에서 실제 방어,영역 안에서는 그림자가 더 오래 버틴다.,개인 내구 소모계수 추가 -0.10; 모든 할인 합산 최저 0.65; 전체 방어 한도는 실제 방어량 100% 소비; 영역 종료·이탈 뒤 새 할인 없음,initial-not-balanced
+v3:sig_twin_shadow:18:b,sig_twin_shadow,쌍영볼,18,b,영역의 합일,자신의 유효 각성 영역 안에서 합체 시작,영역에서 만난 합체가 조금 더 오래 이어진다.,영역 한정 지속 보너스 +0.3초; 초월 B는 첫 합체에만 적용; 영역 종료 후 추가분 연장 금지; 일반 3.5초·강화 4.2초 상한,initial-not-balanced
+v3:sig_twin_shadow:18:c,sig_twin_shadow,쌍영볼,18,c,영역의 귀환,본체·분신이 자신의 유효 각성 영역 안에서 분리 이동,그림자가 본체 쪽으로 돌아오는 길을 더 잘 찾는다.,기존 본체 방향 완만한 선회 한도 +20%; 스냅·순간이동·적 방향 보정 없음; 실제 접촉 전 합체 금지,initial-not-balanced
+v3:sig_twin_shadow:20:a,sig_twin_shadow,쌍영볼,20,a,쌍영일체,초월 준비 뒤 실제 본체·분신 접촉,둘의 힘을 오래 모아 하나의 강한 본체가 된다.,charge 실제 합체에서 1회 소비; 기본 3.6초·몸통 공격 +35%; 지속 증강은 강화 합체 최대 4.2초; 분신 별도 공격 없음,initial-not-balanced
+v3:sig_twin_shadow:20:b,sig_twin_shadow,쌍영볼,20,b,교대하는 그림자,초월 준비 뒤 실제 합체 및 재분리 후 4초 안의 재접촉,합체했다가 잠시 나뉜 뒤 다시 만나면 한 번 더 합체한다.,1차 2.0초·공격 +25%; 종료 후 4.0초 내 실제 재접촉 시 2차 1.5초·공격 +25%; 최소 재접촉 잠금 0.6초; 지속 증강은 1차에만 가산; 2차 기회 1회·놓치면 소멸,initial-not-balanced
+v3:sig_twin_shadow:20:c,sig_twin_shadow,쌍영볼,20,c,수호의 응축,초월 준비 뒤 실제 합체; 직전 소비 이후 실제 방어량 참조,그림자가 막아낸 힘을 모아 더 강하게 합체한다.,"2.5초; 공격 +30% 기본, 실제 방어 1칸당 +5%p·최대3칸으로 +45%; 시작안 1칸=ownerInitialMaxHP의 10% 실제 방어; 소비 시 누적0; 과잉 피해·잔영 접촉·재분리 충전 금지",initial-not-balanced
+v3:sig_daldong:3:a,sig_daldong,달동볼,3,a,밑간,매 유효 재료 수집 후 다음 공격 root 생성,재료당 공격 증가량을 가산형으로 보강한다.,재료당 +0.15%p; 기본 2.00%p→2.15%p; D0 기준; root 생성 시 1회 산정,initial-not-balanced
+v3:sig_daldong:3:b,sig_daldong,달동볼,3,b,앞치마 주머니,본체와 자기 미수집 재료의 실제 겹침 검사,실제 수집 허용 여유를 넓힌다.,재료 판정 반경 7→9 월드단위(+2); 공의 물리 반경 불변; 수집 반경 합산 상한 16,initial-not-balanced
+v3:sig_daldong:3:c,sig_daldong,달동볼,3,c,든든한 한 끼,전투 초기 체급 확정,최대 HP와 최초 HP를 소폭 늘린다.,초기 최대 HP +5%; 전투 도중 재회복 없음,initial-not-balanced
+v3:sig_daldong:6:a,sig_daldong,달동볼,6,a,손끝 계량,3·6·9·12번째 재료 경계 통과 후 다음 유효 상대 접촉,다음 실제 접촉에 작은 손맛 보너스를 저장한다.,추가 0.05 Dcol/1회; 저장 상한 1; 여러 경계 원자 통과 시 1회만 저장; 기본 접촉과 같은 root,initial-not-balanced
+v3:sig_daldong:6:b,sig_daldong,달동볼,6,b,빠른 장보기,KO 정산 후 생존자의 유효 수집,잠깐 추진력이 높아져 다음 재료를 향한 동선을 넓힌다.,추진 +5%/90틱; 여러 수집은 지속시간만 갱신; 배율 중첩 금지; 전체 속도 상한 유지,initial-not-balanced
+v3:sig_daldong:6:c,sig_daldong,달동볼,6,c,단단한 집게,실제 상대 접촉의 충격량 산정,상대를 밀어내는 힘을 소폭 늘린다.,기본 유효 밀기 기준 +5%; 합산 후 공통 충격량 상한; 자기 반동에 중복 적용 금지,initial-not-balanced
+v3:sig_daldong:9:a,sig_daldong,달동볼,9,a,진한 양념,재료 7개 이상 상태에서 다음 공격 root 생성,절반 이상 모으면 고정 공격 보너스를 얻는다.,D0 기준 +4%p; count>=7에서 1회 가산; 수집 사건마다 반복 누적 금지,initial-not-balanced
+v3:sig_daldong:9:b,sig_daldong,달동볼,9,b,재료 냄새,미수집 4개 이하에서 실제 겹침 검사,남은 재료를 조금 더 쉽게 집는다.,추가 수집 여유 +3 월드단위; 기존 여유와 가산; 재료 반경 합산 상한 16,initial-not-balanced
+v3:sig_daldong:9:c,sig_daldong,달동볼,9,c,뜨거운 앞치마,KO 정산 후 생존자의 유효 수집,짧게 유지되는 유한 보호막을 받는다.,최대 HP의 2.5% 보호막/72틱; 동시 1개; 합산하지 않고 더 큰 잔량과 만료만 갱신; 원자 다중 수집도 1회,initial-not-balanced
+v3:sig_daldong:12:a,sig_daldong,달동볼,12,a,숙성의 시간,매 유효 재료 수집 후 다음 공격 root 생성,재료의 공격 효율을 다시 소폭 높인다.,재료당 +0.20%p 추가; D0 기준 가산; 밑간과 함께 선택하면 재료당 2.35%p,initial-not-balanced
+v3:sig_daldong:12:b,sig_daldong,달동볼,12,b,놓친 한 조각,10개 이상 수집 상태에서 미수집 시간이 기준 초과,마지막 재료 1개가 실제로 다가오는 보조를 조금 일찍 시작한다.,정체 기준 240→180틱; 한 번에 1개; 이동속도 기본 30 월드단위/초; 접촉 전 지급 금지,initial-not-balanced
+v3:sig_daldong:12:c,sig_daldong,달동볼,12,c,장사의 내공,상대 공격의 실제 밀기 적용,받는 밀어내기를 소폭 줄인다.,받는 충격량 -6%; 공통 제어·넉백 규칙 통과; 슈퍼아머·경직 무효 없음,initial-not-balanced
+v3:sig_daldong:15:a,sig_daldong,달동볼,15,a,비법 완성,14/14 완성 뒤 다음 공격 root 생성,완성 보상의 공격 증가량을 보강한다.,완성 추가 +30%p→+36%p; 단독 선택 기준 최종 1.64 D0; 다른 가산 증강과 합산,initial-not-balanced
+v3:sig_daldong:15:b,sig_daldong,달동볼,15,b,마지막 장보기,기본 또는 증강 완주 보조가 재료 1개를 이동시키는 동안,선택된 마지막 재료의 접근을 조금 빠르게 한다.,보조 이동속도 +25%; 30→37.5 월드단위/초; 1개 상한; 위치를 실제 이동하고 접촉해야 수집,initial-not-balanced
+v3:sig_daldong:15:c,sig_daldong,달동볼,15,c,불판 무게,14/14 완성 후 실제 상대 접촉,완성 이후 상대 밀어내기를 더 강하게 한다.,완성 밀기 +30%p→+38%p; 기본 충격량에 가산; 공통 상한 유지,initial-not-balanced
+v3:sig_daldong:domain:a,sig_daldong,달동볼,16,a,비법 양념장,자기 영역의 실제 접촉 root 생성,모은 재료의 손맛을 자기 영역에서 더 진하게 쓴다.,영역 추가 공격=0.006*count*D0; 14개 최대 0.084 D0; 영구 수집 배율과 별도 가산; 같은 보너스 후처리 중복 금지,initial-not-balanced
+v3:sig_daldong:domain:b,sig_daldong,달동볼,16,b,사장님의 동선,본체와 자기 미수집 재료가 모두 자기 영역 안에 존재,가까운 자기 재료 1개를 약하게 끌어 실제 수집을 돕는다. 완성 후에는 동선 보강으로 전환한다.,흡인 거리 <=본체 반경*2.5; 1개/소유자; 25 월드단위/초; 접촉 필요; 14/14 후 영역 안 추진 +5%; 다른 흡인과 중복 속도 합산 금지,initial-not-balanced
+v3:sig_daldong:18:a,sig_daldong,달동볼,18,a,영역 손맛,자기 영역 안의 유효 실제 접촉 root 생성,자기 영역의 실제 공격을 보강한다.,추가 0.05 Dcol; 해당 접촉 root에 1회; 영역 유효 조건 및 예산 상한 적용,initial-not-balanced
+v3:sig_daldong:18:b,sig_daldong,달동볼,18,b,영역 식재료,본체와 자기 재료가 자기 영역 안에 있는 수집 검사,자기 영역에서 실제 수집 여유를 넓힌다.,추가 수집 여유 +2 월드단위; 재료 반경 합산 상한 16; 영역 종료 시 이 여유만 종료,initial-not-balanced
+v3:sig_daldong:18:c,sig_daldong,달동볼,18,c,영역 장사,자기 영역 안에서 실제 피해를 받는 순간,영역 안에서 작은 피해 감소를 얻는다.,받는 피해 -5%; 기존 방어와 공통 최종 상한을 통과; 별도 무적·제어 면역 없음,initial-not-balanced
+v3:sig_daldong:20:a,sig_daldong,달동볼,20,a,사장님의 손맛,초월 충전 후 다음 유효 실제 상대 접촉,한 번의 손맛 강타에 추가 공격 예산을 집중한다. 14개 미완성에서도 발동한다.,추가 0.35 Dcol; root 생성 시 Dcol 동결; 기본 접촉과 합산 정산; 초월 소비 1회; 수집 배율 사후 재적용 금지,initial-not-balanced
+v3:sig_daldong:20:b,sig_daldong,달동볼,20,b,불판 삼연타,초월 충전 후 첫 유효 실제 상대 접촉,180틱 안 최대 3회의 별도 실제 접촉에 추가 예산을 나눈다. 자동 연타가 아니다.,추가 총 0.60 Dcol=0.20*3; Dcol은 최초 root 생성 시 동결; 각 contactEpisode 1회; 남은 예산 만료 소멸; 14개 미완성에서도 발동,initial-not-balanced
+v3:sig_daldong:20:c,sig_daldong,달동볼,20,c,불판 뒤집기,초월 충전 후 다음 유효 실제 상대 접촉,추가 피해와 강한 밀기·자기 반동으로 공간과 수집 동선을 만든다.,추가 0.20 Dcol; 해당 접촉 상대 밀기 +25%/자기 반동 +10%; Dcol 생성 시 동결; 공통 충격량·속도 cap; 14개 미완성에서도 발동,initial-not-balanced
+v3:sig_shooter:3:a,sig_shooter,사격볼,3,a,기초 사격,사격 cast/root 생성,유효 사격 1회의 예산을 조금 높인다.,S 기준 +5%; cast 생성 때 1회 합산; 발사와 명중 후처리에서 재배율 금지,initial-not-balanced
+v3:sig_shooter:3:b,sig_shooter,사격볼,3,b,넓은 렌즈,고정 스코프 생성,스코프 반경을 조금 넓힌다.,기본 r24 기준 +5%; 반경 증강끼리 가산; 전체 r<=34; 판정과 테두리 일치,initial-not-balanced
+v3:sig_shooter:3:c,sig_shooter,사격볼,3,c,손에 익은 탄창,스코프의 발사 또는 만료 후 재장전,재장전 시간을 조금 줄인다.,재장전 120-8틱; 전체 최소 72틱,initial-not-balanced
+v3:sig_shooter:6:a,sig_shooter,사격볼,6,a,단단한 탄두,유효 사격의 실제 명중,명중 탄의 제한된 밀어내기를 늘린다.,추가 0.04 J_ref; 공통 충격량 상한 적용; 더블 탭은 한 cast 총 추가량을 50/50 분할,initial-not-balanced
+v3:sig_shooter:6:b,sig_shooter,사격볼,6,b,긴 호흡,고정 스코프 생성,상대가 들어오기를 조금 더 오래 기다린다.,armed +8틱; 기본84→92; 전체 armed<=126; 종료시각 생성 때 고정,initial-not-balanced
+v3:sig_shooter:6:c,sig_shooter,사격볼,6,c,빠른 노리쇠,발사 없이 감시시간이 끝나 만료,빈 감시 후 재장전을 조금 빠르게 한다.,실패 재장전 -12틱; 방어·무적에 막힌 실제 발사는 실패로 재분류하지 않음; 전체 최소72틱,initial-not-balanced
+v3:sig_shooter:9:a,sig_shooter,사격볼,9,a,집중 사격,감시창의 후반에 첫 유효 진입,오래 기다린 끝의 실제 사격에 작은 보너스를 준다.,armed 경과>=생성시 armed/2일 때 S 기준 추가 +6%; 한 cast의 허용총예산 안에서1회; 초월 분할에 중복 적용 금지,initial-not-balanced
+v3:sig_shooter:9:b,sig_shooter,사격볼,9,b,명료한 조준점,고정 스코프 생성,스코프의 실제 감시 반경을 더 보강한다.,기본 r24 기준 +5%; 다른 반경 증강과 가산; 전체 r<=34,initial-not-balanced
+v3:sig_shooter:9:c,sig_shooter,사격볼,9,c,준비된 한 발,스코프 예고 시작,피해 없는 예고를 조금 줄이되 알아볼 시간을 남긴다.,preview 21-3=18틱; 전체 preview>=15틱; 예고 중 피해0,initial-not-balanced
+v3:sig_shooter:12:a,sig_shooter,사격볼,12,a,강철 탄두,사격 cast/root 생성,유효 사격 피해를 보강한다. 방어 무시 기능은 없다.,S 기준 +6%; cast 총예산에 1회 합산; 기존 쉴드·방어·면역 유지,initial-not-balanced
+v3:sig_shooter:12:b,sig_shooter,사격볼,12,b,끝까지 감시,고정 스코프 생성,고정 위치에서 더 오래 기다린다.,armed +10틱; 모든 감시시간 가산 후 <=126틱,initial-not-balanced
+v3:sig_shooter:12:c,sig_shooter,사격볼,12,c,빈틈 없는 장전,첫 유효 사격을 실제 발사한 뒤 재장전,발사 후의 재장전을 줄인다.,발사 후 재장전 -10틱; 피해0 방어도 발사로 처리; 전체 최소72틱,initial-not-balanced
+v3:sig_shooter:15:a,sig_shooter,사격볼,15,a,침착한 사수,각 cast의 첫 번째 실제 발사 정산,첫 발의 유효 피해를 강화한다.,첫 발 배정액 기준 +7%; 더블 탭이면 첫 0.5 배정에만 적용; root 생성 시 조건부 한도 예약; 나머지 발에 재적용 금지,initial-not-balanced
+v3:sig_shooter:15:b,sig_shooter,사격볼,15,b,큰 접안렌즈,고정 스코프 생성,감시 반경을 마지막으로 보강한다.,기본 r24 기준 +6%; 반경 증강끼리 가산; 각성 포함 최종 r<=34,initial-not-balanced
+v3:sig_shooter:15:c,sig_shooter,사격볼,15,c,연속 실패 보정,발사 없는 감시 만료가 2회 연속 발생,다음 재장전 하나만 단축한다. 랜덤 위치와 상대 추적은 바꾸지 않는다.,2연속 무발사 만료 뒤 해당 재장전 -10틱 1회; 적용 뒤 실패계수0; 실제 발사 시 실패계수0; 전체 최소72틱,initial-not-balanced
+v3:sig_shooter:domain:a,sig_shooter,사격볼,16,a,정밀 사격장,자기 영역에서 고정 스코프 생성,좁은 조준점으로 강한 사격을 준비한다.,반경*0.90; 사격 피해*1.18; cast 생성시 1회 확정; 생성 후 영역 출입으로 중심·반경 재설정 금지; 영역수명 계약 유지,initial-not-balanced
+v3:sig_shooter:domain:b,sig_shooter,사격볼,16,b,감시 초소,자기 영역에서 고정 스코프 생성,넓고 오래 유지되는 감시로 진입 기회를 늘린다.,반경*1.18; armed+15틱; 사격 피해*0.92; cast 생성시 1회 확정; 최종 r<=34/armed<=126; 영역수명 계약 유지,initial-not-balanced
+v3:sig_shooter:18:a,sig_shooter,사격볼,18,a,영역 탄두,자기 영역의 유효 사격 cast/root 생성,자기 영역에서 설치한 유효 사격 예산을 보강한다.,S 기준 +8%; 영역 유효 계약에 따라 1회 예약; 영역 종료 이후 보너스 누수와 후처리 이중 배율 금지,initial-not-balanced
+v3:sig_shooter:18:b,sig_shooter,사격볼,18,b,영역 감시,자기 영역에서 고정 스코프 생성,자기 영역에서의 감시 시간을 보강한다.,armed +8틱; 전체 <=126틱; 영역 종료를 넘는 추가 감시는 허용하지 않는 수명계약,initial-not-balanced
+v3:sig_shooter:18:c,sig_shooter,사격볼,18,c,영역 장전,자기 영역의 시전이 정상 발사 또는 만료,영역에서의 다음 재장전 시간을 소폭 줄인다.,해당 재장전 -8틱; 전체 최소72틱; 시전의 영역 자격을 한 번 판정하고 이중 적용 금지,initial-not-balanced
+v3:sig_shooter:20:a,sig_shooter,사격볼,20,a,일점격파,초월 충전 후 강화 스코프를 실제로 설치,고정 스코프에 들어온 상대에게 강한 한 발을 쏜다.,총 1.35 S; S=0.9*skillUnit; 충전은 설치 때 1회 소비; preview21/armed84/r24/reload120을 바탕으로 합법 증강 적용; 빗나감은0피해,initial-not-balanced
+v3:sig_shooter:20:b,sig_shooter,사격볼,20,b,더블 탭,"초월 충전 후 강화 스코프 설치, 이후 첫 유효 진입",같은 고정 스코프에서 2발. 둘째 발도 실제 현재 범위 안에 상대가 있어야 한다.,총 1.50 S를0.75 S/0.75 S; 간격10틱; 둘째발 재검사 실패 시 잔액 소멸; 하나의 root/초월소비/재장전; 첫발KO시둘째취소,initial-not-balanced
+v3:sig_shooter:20:c,sig_shooter,사격볼,20,c,교차 감시,초월 충전 후 비겹침 고정 스코프 2개를 실제 설치,먼저 유효 진입한 한 곳에서만 사격한 뒤 두 스코프가 함께 끝난다.,총 1.10 S 중 한 곳에서1발; 스코프당1.10 S 지급금지; 첫진입시각 우선/동률고정ID; 하나의 root/초월소비/재장전,initial-not-balanced
+v3:sig_rebound:3:a,sig_rebound,탄성볼,3,a,가벼운 발놀림,상시 패시브,기본 이동 속도가 빨라진다.,기준 목표 속도 +3%; 다른 기본 속도 증가와 가산; 세계 속도 cap 425 유지,initial-not-balanced
+v3:sig_rebound:3:b,sig_rebound,탄성볼,3,b,단단한 고무,상시 패시브,몸통 충돌의 기본 공격이 강해진다.,기준 몸통 공격 계수 +3%; 별도 타격·파동 생성 없음,initial-not-balanced
+v3:sig_rebound:3:c,sig_rebound,탄성볼,3,c,질긴 고무,상시 패시브,몸체가 더 튼튼해진다.,초기 최대 HP +5%; 경기 시작에 확정; 회복·슈퍼아머 없음,initial-not-balanced
+v3:sig_rebound:6:a,sig_rebound,탄성볼,6,a,빠른 가열,상시 패시브; 현재 열기 H로 목표 속도 계산,열기가 쌓일 때마다 조금 더 빨라진다.,열기 1당 속도 가산 +0.4%p; 기본 4.0% → 4.4%; H 가산식·반복 곱 금지,initial-not-balanced
+v3:sig_rebound:6:b,sig_rebound,탄성볼,6,b,묵직한 가열,상시 패시브; 실제 상대 충돌 때 열기 소비,열기 한 칸이 더 강한 충돌로 바뀐다.,열기 1당 몸통 공격 가산 +0.6%p; 기본 6.0% → 6.6%; 이번 타격에 적용한 뒤 H0,initial-not-balanced
+v3:sig_rebound:6:c,sig_rebound,탄성볼,6,c,묵직한 중심,상시 패시브,몸체의 중심이 조금 더 묵직해진다.,기준 질량 +3%; 초기 기준값에 가산; 고정·밀침 면역 없음,initial-not-balanced
+v3:sig_rebound:9:a,sig_rebound,탄성볼,9,a,달아오른 질주,상시 패시브; H 3 이상,충분히 달아오르면 더 빠르게 달린다.,H≥3이면 기준 목표 속도 +3% 추가; H0에서 즉시 가산 제거; 공통 속도 cap 유지,initial-not-balanced
+v3:sig_rebound:9:b,sig_rebound,탄성볼,9,b,뜨거운 정면승부,상시 패시브; H 3 이상에서 실제 충돌,열기를 충분히 모은 충돌이 더 강하다.,소비 전 H≥3이면 기준 몸통 공격 +5% 추가; 한 접촉 root에 합산; 소비 후 H0,initial-not-balanced
+v3:sig_rebound:9:c,sig_rebound,탄성볼,9,c,버티는 고무,상시 패시브,충돌을 버틸 체력이 늘어난다.,초기 최대 HP +5%; Lv3 C와 초기 기준에 합산 +10%; 회복·아머 없음,initial-not-balanced
+v3:sig_rebound:12:a,sig_rebound,탄성볼,12,a,되살아나는 속도,상시 패시브; 외곽 벽 반사 후 정상 추진 회복,벽을 튕긴 뒤 목표 속도에 더 빨리 도달한다.,모터의 속도 복원 rate +10%; 강제 조향·추가 순간 가속 없음; 각성 A와 rate 가산·공통 cap 유지,initial-not-balanced
+v3:sig_rebound:12:b,sig_rebound,탄성볼,12,b,고압 고무,상시 패시브; 실제 충돌 때 열기 소비,열기에서 얻는 공격이 더 커진다.,열기 1당 몸통 공격 가산 추가 +0.6%p; Lv6 B와 합산 +1.2%p; 이번 충돌 정산 후 H0,initial-not-balanced
+v3:sig_rebound:12:c,sig_rebound,탄성볼,12,c,충격 완화,상시 패시브; 실제 직접 피해 수신,직접 맞는 피해를 조금 줄인다.,직접 피해 -3%; DOT 제외; 넉백·잡기·제어 면역 없음; 기존 방어 정산 경로 사용,initial-not-balanced
+v3:sig_rebound:15:a,sig_rebound,탄성볼,15,a,빨간 가속선,상시 패시브,평소 움직임이 한 번 더 빨라진다.,기준 목표 속도 추가 +3%; Lv3 A와 합산 +6%; 반복 누적 곱 금지,initial-not-balanced
+v3:sig_rebound:15:b,sig_rebound,탄성볼,15,b,빨간 강타,상시 패시브,기본 몸통 충돌이 더 강해진다.,기준 몸통 공격 계수 추가 +3%; Lv3 B와 합산 +6%; 별도 추가 공격 없음,initial-not-balanced
+v3:sig_rebound:15:c,sig_rebound,탄성볼,15,c,단단한 중심,상시 패시브,몸체가 더 묵직하게 부딪힌다.,기준 질량 추가 +3%; Lv6 C와 합산 +6%; 슈퍼아머·무적 없음,initial-not-balanced
+v3:sig_rebound:domain:a,sig_rebound,탄성볼,16,a,가속체질,상시 패시브,열기에서 속도를 더 얻고 벽 반사 뒤 빠르게 회복한다.,열기 1당 속도 가산 +1%p; 모터 속도 복원 rate +10%; 영역·charge·새 공격 없음,initial-not-balanced
+v3:sig_rebound:domain:b,sig_rebound,탄성볼,16,b,고압체질,상시 패시브; 열기 기반 실제 몸통 충돌,모은 열기를 더 강한 충돌과 반발로 바꾼다.,열기 1당 몸통 가산 +1%p; 실제 자연 접촉의 유효 반발 임펄스 +8%; 기존 임펄스·속도 상한 준수; 영역·charge·아머 없음,initial-not-balanced
+v3:sig_rebound:18:a,sig_rebound,탄성볼,18,a,한계 가속,상시 패시브; 각 열기 단계,벽을 탈수록 얻는 속도가 더 커진다.,열기 1당 속도 가산 +0.5%p; 영역·charge 없음; 모든 증가를 H 식에 가산 후 425 cap,initial-not-balanced
+v3:sig_rebound:18:b,sig_rebound,탄성볼,18,b,한계 압축,상시 패시브; 실제 상대 충돌,모은 열기가 더 강한 몸통 공격이 된다.,열기 1당 몸통 공격 가산 +0.75%p; 영역·charge 없음; 한 root에 합산 후 H0,initial-not-balanced
+v3:sig_rebound:18:c,sig_rebound,탄성볼,18,c,탄력 보존,상시 패시브; 유효 외곽 벽 반사,벽에서 잃는 반발을 조금 줄인다.,"벽 반사 감쇠 손실 10% 감소; r=1−(1−rBase)×0.9, 최종 r≤1 및 속도 cap; 장식·영역 경계는 벽 아님",initial-not-balanced
+v3:sig_rebound:20:a,sig_rebound,탄성볼,20,a,레드라인,상시 패시브; 실제 외곽 벽 반사,벽을 더 타면 열기를 한 칸 더 모을 수 있다.,Hmax 5→6; 초과 누적 없음; 최고속도 425 유지; 상대 접촉 때 이번 타격에 적용 후 전부 H0; charge 없음,initial-not-balanced
+v3:sig_rebound:20:b,sig_rebound,탄성볼,20,b,고압단발,상시 패시브; 실제 상대 충돌,같은 열기로 더 강한 한 번의 몸통 공격을 한다.,열기 1당 몸통 가산 +2%p; Hmax5 유지; 기존 몸통 root 하나에 가산; 방어 무시·추가 폭발·charge 없음; 접촉 뒤 H0,initial-not-balanced
+v3:sig_rebound:20:c,sig_rebound,탄성볼,20,c,퀵리바운드,상시 패시브; 상대 충돌 뒤 처음 실제로 반사된 외곽 벽,상대와 부딪힌 뒤 새 벽을 만나면 빠르게 다시 달아오른다.,상대 유효 충돌 후 H0 및 firstWallPending=true; 다음 유효 외곽 벽에서 +2H 후 flag해제; 나머지 벽 +1H; 경기 시작 무료 +2 없음; Hmax5; 영역·charge 없음,initial-not-balanced

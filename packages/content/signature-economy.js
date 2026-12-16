@@ -32,17 +32,14 @@ export const SIGNATURE_LEVELS=Object.freeze([
 const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
 
 export const STREAK_MILESTONES=Object.freeze([3,5,7,10]);
-export const streakReward=s=>Number(Number.isSafeInteger(s)&&s>=3&&STREAK_MILESTONES.includes(1+(s-1)%10));
-export function nextStreakReward(s){
-  const cycle=Math.floor(s/10)*10;
-  return cycle+STREAK_MILESTONES.find(mark=>mark>s%10);
-}
+export const streakReward=s=>Number.isSafeInteger(s)?STREAK_MILESTONES.filter(n=>n<=s).length:0;
+export const nextStreakReward=s=>STREAK_MILESTONES.find(n=>n>s)??null;
 export const SIGNATURE_ECONOMY = Object.freeze({
   version:SIGNATURE_META.economyVersion,
   targetChance:Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row.chancePct]))),
   failurePolicy:Object.freeze({holdThrough:2,dropOneThrough:8,dropTwoThrough:10,returnTenThrough:16,maxLoss:10}),
   firstForgeSafeguard:Object.freeze({enabled:true,floor:9}),
-  hiddenFromDisplayLevel:5,hiddenChance:0.035,hiddenOfferMs:30000,
+  hiddenFromDisplayLevel:5,hiddenChance:0.04,hiddenOfferMs:30000,
   resetRefundRate:0.6
 });
 
@@ -103,6 +100,17 @@ export function unitDraw(draw) {
   const value=draw();
   ensure(Number.isFinite(value)&&value>=0&&value<1,'강화 난수 범위를 확인하세요.');
   return value;
+}
+
+export function sampleClasses(pool,count,draw){
+  const left=[...pool],out=[];
+  ensure(left.length>=count,'선택 가능한 공이 부족합니다.');
+  while(out.length<count)out.push(left.splice(Math.floor(unitDraw(draw)*left.length),1)[0]);
+  return out;
+}
+export function drawHiddenOffer(draw,sample=draw){
+  const first=drawHiddenClass(draw);
+  return first?[first,...sampleClasses(SIGNATURE_HIDDEN_CLASSES.filter(id=>id!==first),2,sample)]:null;
 }
 
 // A second independent draw chooses the offered identity. The first draw

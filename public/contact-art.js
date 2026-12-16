@@ -177,12 +177,12 @@ export function elasticPose(pose,b,hit,now,opts){
   if(b.classId!=='sig_balloon'||b.abilityRevision<9||!hit||!pose.power||
     !hit.elastic||opts.reduced||opts.effects===false)return pose;
   const t=Math.min(1,(now-hit.at)/hit.duration);
-  const spring=t<.48?Math.cos(t/.48*Math.PI/2):-.29*Math.sin((t-.48)/.52*Math.PI);
-  const amount=(hit.wall?.14:.22)*spring;
+  const spring=t<.34?Math.cos(t/.34*Math.PI/2):-.54*Math.sin((t-.34)/.66*Math.PI);
+  const amount=(hit.wall?.19:.26)*(hit.ultimate?1.27:hit.domain?1.12:1)*spring;
   return {...pose,sx:1-amount,sy:1+amount*.82};
 }
 
-export function drawContactSkill(c,e,b,age,tick,opts){
+export function drawContactSkill(c,e,b,age,tick,opts,frame){
   if(!b?.signature||b.abilityRevision<9||!Number.isFinite(e.x+e.y)||age<0||age>=285)return;
   const paid=e.type==='hit'&&e.damage>0,note=e.type==='skill';
   if(!paid&&!note)return;
@@ -190,7 +190,13 @@ export function drawContactSkill(c,e,b,age,tick,opts){
   c.save();c.translate(e.x,e.y);c.rotate(angle);
   const t=age/285,progress=still?0:t;
   c.globalAlpha*=Math.min(1,(1-t)*2);
-  if(note&&e.kind==='punch-contact'&&b.classId==='sig_one_punch'){
+  if(note&&e.kind==='grab-cancel'&&['immune','super-armor','invulnerable'].includes(e.cancelReason)){
+    c.rotate(-angle);c.font='bold 14px system-ui';c.textAlign='center';
+    const x=frame?Math.max(37,Math.min(frame.width-37,e.x))-e.x:0;
+    const y=e.y<r+50?r+30:-r-28;
+    c.strokeStyle='#081427';c.lineWidth=4;c.strokeText('잡기 저항',x,y);
+    c.fillStyle='#99f5ff';c.fillText('잡기 저항',x,y);
+  }else if(note&&e.kind==='punch-contact'&&b.classId==='sig_one_punch'){
     // The same contact can carry a paid receipt and a physical contact.
     // Only this single server note can place the oversized glove.
     c.translate(-r*progress*1.25,0);
