@@ -47,6 +47,7 @@ const contentPaths = new Set([
   '/packages/sim/signature-expansion.js','/packages/sim/signature-grab39.js',
   '/packages/sim/signature-normal39.js','/packages/sim/signature-hidden39.js',
   '/packages/sim/signature-growth391.js','/packages/sim/signature-fang392.js','/packages/sim/signature-steel392.js',
+  '/packages/sim/phi3132.js','/packages/sim/identity3132.js',
   '/packages/sim/unstoppable-v393.js','/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js','/packages/sim/middle-rewards394.js',
   '/packages/content/signature-v3.js','/packages/content/signature-stats.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
   '/packages/sim/signature-v3.js','/packages/sim/signature-hidden.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',

@@ -215,7 +215,8 @@ function gatherSeed(z){
   if(m.gatherAt===z.t)return true;
   if((m.gatherAfter??0)>z.t||m.gatherCheck===z.t)return false;
   m.gatherCheck=z.t;
-  const seed=owned(z,['seed','seedling','sprout','husk']).find(o=>!o.gathered&&dist(z.b,o)<=z.b.r+7);
+  const seed=owned(z,['seed','seedling','sprout','husk']).find(o=>!o.gathered&&
+    (o.kind!=='seed'||o.leftOwner)&&dist(z.b,o)<=z.b.r+7);
   const collected=seed||pickup(z,'pip','seed');
   if(!collected)return false;
   collected.gathered=true;

@@ -218,12 +218,14 @@ function contact(c,e,p){
   const ult=c.use();
   const gain=1+(pick(3)==='c'?.05:0)+(precise&&pick(9)==='c'?.06:0)
     +(precise&&pick(15)==='c'?.07:0);
-  const direct=D*.45*(gain+(ult==='a'?.85:0));
+  const degrees=Math.abs(p.theta)*180/Math.PI;
+  const precision=b.level!==19?1:degrees<=5?1.35:degrees<=10?1.15:1;
+  const direct=D*.45*(gain+(ult==='a'?.85:0))*precision;
   const follow=D*(ult==='b'?.61:ult==='c'?.40:0);
   const root=c.root(direct+follow,e);
   const impulse=J*(.22+(z==='b'?.15:0)+(pick(6)==='c'?.04:0)
     +(pick(18)==='c'&&z?.08:0)+(ult==='a'?.42:0));
-  c.hit(root,'pendulum311-apex',direct,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push:impulse});
+  c.hit(root,'pendulum311-apex',direct,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push:impulse*(precision===1.35?1.25:1),apexAngle:p.theta});
   if(pick(12)==='c'){
     // Preserve a small share of the pre-collision tangent.
     const loss=p.incoming-toward(p,{x:b.vx+b.kx,y:b.vy+b.ky});

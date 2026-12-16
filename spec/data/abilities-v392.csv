@@ -27,7 +27,7 @@ sig_golden_spin,golden_spin,hidden,3,augment,b,경쾌한 투척,철구 발사 �
 sig_golden_spin,golden_spin,hidden,3,augment,c,접선 전달,실제 철구 적중 시 추가 접선 충격 +0.05 J_ref.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,6,augment,a,골든 리듬,스핀 충전량 50% 이상에서 실제 적중한 철구 피해 +6%.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,6,augment,b,빠른 철구,"철구 발사 속도 +5%, 전장 속도 상한 준수.",proposed-for-test
-sig_golden_spin,golden_spin,hidden,6,augment,c,비틀린 일격,적중 시 접선 반발 방향 +4° (총 방향 변화 25° 상한).,proposed-for-test
+sig_golden_spin,golden_spin,hidden,6,augment,c,비틀린 일격,유효 회전 충격 시 이동 편향 +4° (최대 28°).,proposed-for-test
 sig_golden_spin,golden_spin,hidden,9,augment,a,회전 균형,첫 실제 벽 반사 후 철구 속도 손실 -8% (1회만).,proposed-for-test
 sig_golden_spin,golden_spin,hidden,9,augment,b,곡면의 호,"발사 시 고정된 곡선 궤도의 전체 편향 +4° (전체 20° 상한, 유도 금지).",proposed-for-test
 sig_golden_spin,golden_spin,hidden,9,augment,c,잔류 회전,철구 첫 유효 명중에 기술 예산 +6%; 후속 독립 공격 추가 금지.,proposed-for-test
@@ -36,15 +36,15 @@ sig_golden_spin,golden_spin,hidden,12,augment,b,재투척 숙련,"기본 철구 
 sig_golden_spin,golden_spin,hidden,12,augment,c,원심 반발,첫 유효 철구 적중의 접선 충격 +0.05 J_ref.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,15,augment,a,황금비 집중,스핀 충전량 50% 이상일 때 철구 유효 피해 +8%.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,15,augment,b,되튐 조절,실제 벽 반사 +1회(최대 2회). 두 번째 반사 이후 철구 피해 -10%. 당구처럼 매 벽 강화되지 않음.,proposed-for-test
-sig_golden_spin,golden_spin,hidden,15,augment,c,회전의 축,본체 일반 몸통 피해 계수 +4%. 신규 별도 회전 피해는 각성 B 이후만.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,15,augment,c,회전의 축,본체 일반 몸통 피해 계수 +4%. 각성 B 추가타는 별도 판정.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,18,augment,a,회전 증폭,활성 각성 영역 안 실제 철구 명중에 피해 +12%. 영역 밖은 미적용.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,18,augment,b,연속 박자,활성 각성 영역 안 유효 철구 적중 후 다음 기본 쿨다운 -10틱(발동 1회).,proposed-for-test
 sig_golden_spin,golden_spin,hidden,18,augment,c,파장 전달,활성 각성 영역 안 실제 철구 명중의 접선 충격 +0.06 J_ref.,proposed-for-test
-sig_golden_spin,golden_spin,hidden,16,awakening,a,황금장방형,각성 8초/유효 영역: 철구 유효 명중 피해 +18% 및 충전 시 정확한 φ 황금장방형 오버레이. 철구는 유도하지 않음.,proposed-for-test
-sig_golden_spin,golden_spin,hidden,16,awakening,b,회전일체,"각성 8초/유효 영역: 본체 실제 몸통 충돌 때 추가 회전 피해 0.45×기본 공격력, 120틱 재사용·기존 몸통 root와 공유. 가짜 접촉·추적·지속 접촉 피해 금지.",proposed-for-test
-sig_golden_spin,golden_spin,hidden,20,transcend,a,완전한 황금회전,"다음 정상 철구 발사 1회를 강화: 기술 예산 +35%, 회전 충격 명확히 강화. 초월 파츠 사용, 새 발사 6회 금지.",proposed-for-test
-sig_golden_spin,golden_spin,hidden,20,transcend,b,쌍철구의 기적,"다음 정상 발사 때 10틱 간격의 철구 두 개. 공유 총 기술 예산 최대 기본 샷의 1.65배, 각 탄은 별도 실제 궤적·판정, 자동 추적 금지.",proposed-for-test
-sig_golden_spin,golden_spin,hidden,20,transcend,c,무한회전의 계승,다음 정상 철구가 실제 적중하면 0.25초 뒤 같은 대상에 한정된 회전 여운 추가 피해(본 루트 기술 예산의 +30% 이내). 미명중·무효 적중이면 여운 없음.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,16,awakening,a,황금장방형,각성 8초/유효 영역: 철구 유효 명중 피해 +18% 및 황금장방형 표식 허용 폭 +4%p. 철구는 유도하지 않음.,proposed-for-test
+sig_golden_spin,golden_spin,hidden,16,awakening,b,회전일체,"각성 8초/유효 영역: 본체 실제 몸통 충돌 때 추가 회전 피해 0.45×기본 공격력, 120틱 재사용. 몸통 타격과 한도를 공유. 장방형 추가 피해와 겹치면 큰 쪽만 적용.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,20,transcend,a,완전한 황금회전,"다음 정상 철구 발사 1회를 강화: 기술 예산 +35%, 초월 철구 직접 피해 ×0.96.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,20,transcend,b,쌍철구의 기적,"다음 정상 발사 때 10틱 간격의 철구 두 개. 공유 총 기술 예산 최대 기본 샷의 1.65배, 직접 피해 ×0.96. 각 탄의 실제 궤적으로 판정.",proposed-for-test
+sig_golden_spin,golden_spin,hidden,20,transcend,c,무한회전의 계승,다음 정상 철구가 실제 적중하면 0.25초 뒤 같은 대상에 한정된 회전 여운 추가 피해(기본의 30% · 직접타만 ×0.96). 미명중·무효 적중이면 여운 없음.,proposed-for-test
 sig_vampire,vampire,hidden,3,augment,a,첫 갈증,송곳니 유효 직접 피해 +5%.,proposed-for-test
 sig_vampire,vampire,hidden,3,augment,b,잔혈 흡수,유효 송곳니 피해에서 회복하는 비율 +3%p; 경기 총회복 상한 유지.,proposed-for-test
 sig_vampire,vampire,hidden,3,augment,c,야행 본능,현재 HP 50% 미만일 때 기본 이동속도 +3%. 회복 후 조건 해제.,proposed-for-test

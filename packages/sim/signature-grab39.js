@@ -76,7 +76,7 @@ function prepare(c, e) {
   if(reason==='super-armor')c.note('grab-cancel',{motionPhase:'end',cancelReason:reason,rootAttackId:e.rootAttackId});
   if(reason)return;
   const z = c.zone(e);
-  const base = .90 * c.skillUnit;
+  const base = (c.b.level===19?1.062:.90) * c.skillUnit;
   const budget = base * (1 + (p(3)==='a' ? .05 : 0) + (p(12)==='a' ? .08 : 0) +
     (p(15)==='a' && t.r>b.r ? .06 : 0) + (u==='a' ? .20 : u==='b' ? .12 : u==='c' ? .18 : 0));
   const extra = z && ['a','c'].includes(p(18)) ? base*.10 : 0;
