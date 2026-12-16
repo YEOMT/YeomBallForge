@@ -27,7 +27,7 @@ function attach(c,s,e){
   const root=c.root(base*(scale+(p(18)==='b'?.10:0)),e);
   s.lastEpisode=e.contactEpisodeId;
   s.ready=tick+cooldown;
-  s.mark={root,nx,ny,base,scale,zone,ult,until:tick+fuse,second:false};
+  s.mark={root,nx,ny,base,scale,zone,ult,start:tick,until:tick+fuse,second:false};
   s.stats.attached++;
   c.note('bomb311-attach',{x:t.x,y:t.y,contactEpisodeId:e.contactEpisodeId,
     rootAttackId:root.id,duration:fuse,from:tick+fuse,nx,ny});
@@ -51,7 +51,7 @@ function explode(c,s,m){
   c.note('bomb311-fused',{rootAttackId:root.id,abilityId:root.abilityId,x:t.x,y:t.y,r});
   c.hit(root,'bomb311-blast',amount,{nx,ny,push,x:t.x,y:t.y,comboIndex:m.second?2:1,
     final:share!==.45});
-  if(share===.45){m.second=true;m.until=tick+11;}
+  if(share===.45){m.second=true;m.start=tick;m.until=tick+11;}
   else s.mark=null;
 }
 
@@ -94,6 +94,6 @@ export function bomb311(c,phase,e){
 export function bombSnapshot(b){
   const {bomb311:s}=b.sig.state,t=b.sig.enemy;
   if(!s.mark&&!s.blast)return;
-  return {...(s.mark?{attached:{x:t.x,y:t.y,until:s.mark.until,r:t.r}}:{}),
+  return {...(s.mark?{attached:{x:t.x,y:t.y,start:s.mark.start,until:s.mark.until,r:t.r,second:s.mark.second}}:{}),
     ...(s.blast?{blast:{...s.blast}}:{})};
 }

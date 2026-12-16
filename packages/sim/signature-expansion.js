@@ -1,3 +1,4 @@
+import {fourAdapters} from './four313.js';
 import {sixAdapter} from './signature-new311.js';
 import {contactScale} from './contact-budget393.js';
 import {untouchable} from './signature-grab39.js';
@@ -70,7 +71,7 @@ function context(a,b,m,run){
     const {source=b,target=t,...opts}=options;
     if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
     m.hit(a,source,target,kind,damage*r.scale/source.atk,source,{
-      ...opts,push:Math.min(1.4*J,opts.push??0),reactive:true,attackId:r.id,
+      ...opts,push:Math.min(1.4*J,opts.push??0),reactive:opts.reactive??true,attackId:r.id,
       abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
     });
   }
@@ -90,10 +91,11 @@ function context(a,b,m,run){
 
 export function configureExpansion(a,m){
   for(const b of a.balls){
-    const run=b.classId==='sig_golden_spin'?golden392:b.classId==='sig_vampire'?vampire392:normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:sixAdapter(b.classId);
+    const run=b.classId==='sig_golden_spin'?golden392:b.classId==='sig_vampire'?vampire392:normals.has(b.classId)?normal39:hidden.has(b.classId)?hidden39:sixAdapter(b.classId)??fourAdapters[b.classId];
     if(!run||!b.sig.enemy)continue;
     a.expansion??={serial:0,touching:false};
     b.sig.adapter=context(a,b,m,run);
+    if(fourAdapters[b.classId])b.sig.fourView=true;
     if(sixAdapter(b.classId))b.sig.sixView=true;
     dispatch(b,'init');
   }

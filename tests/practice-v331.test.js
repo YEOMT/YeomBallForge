@@ -25,7 +25,7 @@ test('classroom and local practice agree on paid rolls, receipt, wallet and pend
     assert.deepEqual(forgeQuote(practiceForgeView(lesson),protect),quote);
     if(!quote.available)continue;
     const seq=[roll,.029,.8],seq2=[...seq];
-    room.signatureDraw=()=>seq.shift();
+    room.signatureDraw=()=>seq.shift();room.signatureCandidateDraw=lesson.candidateDraw=()=>.11;
     const dispatch=(type,now,fields={})=>{
       const b=student.inventory.slots[0];
       return room.dispatch(student,{runId:room.runId,commandId:'same-'+type,type,
@@ -48,7 +48,7 @@ test('classroom and local practice agree on paid rolls, receipt, wallet and pend
     acknowledgePracticeForge(lesson,0,local().lastForge.resultId,at);
     assert.equal(local().level,server().level);
     assert.equal(local().pendingChoice,server().pendingChoice);
-    assert.equal(local().hiddenOffer?.classId,server().hiddenOffer?.classId);
+    assert.deepEqual(local().hiddenOffer?.candidates,server().hiddenOffer?.candidates);
     assert.equal(local().hiddenOffer?.expiresAt,server().hiddenOffer?.expiresAt);
     checked++;
   }

@@ -27,9 +27,10 @@ export function signatureLabel(b,tick,refined=false){
   if(!s)return '';
   const domain=signaturePick(b.classId,'domain',s.awakeningPick);
   const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
-  if(b.classId==='sig_pure_basic'){
+  if(['sig_pure_basic','sig_rebound'].includes(b.classId)){
     if(final&&b.level>=19)return '초월(상시) · '+final.name;
     if(domain&&b.level>=15)return '각성(상시) · '+domain.name;
+    if(b.classId==='sig_rebound'&&b.four)return '열기 '+b.four.heat+'/'+b.four.max+' · 벽 반사';
     return '패시브 · 고유 공격 없음';
   }
   if(final&&b.classId.startsWith('sig_')&&s.ultimateAt!=null){
@@ -60,7 +61,7 @@ function abilityLabel(b,width){
   const s=b.signature,c=SIGNATURE_CLASSES[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!s||!c)return '';
   const picks=s.augmentPicks||{};
-  const passive=b.classId==='sig_pure_basic';
+  const passive=['sig_pure_basic','sig_rebound'].includes(b.classId);
   const line=Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();
   const zone=s.awakeningPick?.toUpperCase(),final=picks[20]?.toUpperCase();
   if(width<195){
@@ -89,7 +90,7 @@ function paint(c,slot,key,build){
 export function drawSignatureGround(c,f,options){
   for(const b of f.balls){
     const s=b.signature,z=s?.zone;
-    if(!z||b.classId==='sig_pure_basic')continue;
+    if(!z||['sig_pure_basic','sig_rebound'].includes(b.classId))continue;
     const col=ink(b),width=z.right-z.left,clock=options.reduced?0:f.tick;
     c.save();clip(c,z);
     c.fillStyle=paint(c,z.left?'right':'left',col+'-'+z.left+'-'+z.right,()=>{
@@ -129,7 +130,7 @@ export function drawSignatureGround(c,f,options){
 
 export function drawSignatureAura(c,b,tick,options,refined=false){
   const s=b.signature;
-  if(!s||b.level<4||b.classId==='sig_pure_basic')return;
+  if(!s||b.level<4||['sig_pure_basic','sig_rebound'].includes(b.classId))return;
   const r=b.r,bright=glow(b),col=ink(b),angle=options.reduced?0:tick*.023;
   if(options.effects===false)return;
   c.save();
@@ -229,7 +230,11 @@ export function drawSignatureObject(c,o,b,tick,options,refined=false){
       if(img&&(!warning||o.kind==='drop'||o.kind==='sky-hammer'||o.kind==='fruit')){
         c.rotate(['crescent','shard','ember','spark','hook','armor'].includes(o.part)?o.angle||0:0);
         const size=Math.min(r,final?32:19);
-        if(o.part==='wisp'&&b.classId==='summoner')c.globalAlpha*=.62;
+        // Fade only the overlap with the owner. A detached attacker needs its silhouette.
+        if(['summoner','seed','scrap_mech'].includes(b.classId)){
+          const separation=Math.hypot(o.x-b.x,o.y-b.y);
+          c.globalAlpha*=separation<b.r+size*.35?.48:.96;
+        }
         if(warning)c.globalAlpha=.46;
         c.drawImage(img,-size,-size,size*2,size*2);
       }else if(!warning&&r<12){

@@ -1,0 +1,411 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "classId": "crimson",
+      "seed": 3130000,
+      "tick": 339,
+      "events": [
+        "corona",
+        "rekindle",
+        "augment",
+        "bounce",
+        "crater",
+        "signature-eclipse",
+        "tail",
+        "signature-corona"
+      ]
+    },
+    {
+      "classId": "frost",
+      "seed": 3130001,
+      "tick": 51,
+      "events": [
+        "transcend",
+        "rime",
+        "augment",
+        "signature-rime",
+        "icewave",
+        "icewall",
+        "evo-frost",
+        "chill"
+      ]
+    },
+    {
+      "classId": "bolt",
+      "seed": 3130002,
+      "tick": 357,
+      "events": [
+        "current",
+        "augment",
+        "charge",
+        "signature-pin",
+        "signature-current"
+      ]
+    },
+    {
+      "classId": "mace",
+      "seed": 3130003,
+      "tick": 150,
+      "events": [
+        "bounce",
+        "signature-titan-mace",
+        "mace-charge",
+        "mace",
+        "evo-mace",
+        "augment",
+        "twin-strike",
+        "maelstrom",
+        "maelstrom-head"
+      ]
+    },
+    {
+      "classId": "seed",
+      "seed": 3130004,
+      "tick": 330,
+      "events": [
+        "spiral-bloom",
+        "signature-thorn-maze",
+        "signature-spiral-bloom",
+        "seed",
+        "bloom",
+        "nettle",
+        "augment",
+        "evo-seed"
+      ]
+    },
+    {
+      "classId": "blade",
+      "seed": 3130005,
+      "tick": 492,
+      "events": [
+        "transcend",
+        "fork",
+        "augment",
+        "signature-eclipse-slash",
+        "swing",
+        "draw",
+        "bladecharge",
+        "eclipse-mark",
+        "signature-draw",
+        "signature-swing",
+        "crescent",
+        "signature-fork"
+      ]
+    },
+    {
+      "classId": "portal",
+      "seed": 3130006,
+      "tick": 234,
+      "events": [
+        "stored",
+        "augment",
+        "sensor",
+        "portal",
+        "collapse",
+        "portalstrike",
+        "evo-portal"
+      ]
+    },
+    {
+      "classId": "summoner",
+      "seed": 3130007,
+      "tick": 633,
+      "events": [
+        "fusion",
+        "augment",
+        "shadow",
+        "evo-summoner",
+        "signature-claw",
+        "signature-fusion"
+      ]
+    },
+    {
+      "classId": "crystal",
+      "seed": 3130008,
+      "tick": 684,
+      "events": [
+        "bounce",
+        "crystal",
+        "evo-crystal",
+        "shard",
+        "body",
+        "augment",
+        "chip",
+        "retrieve",
+        "reflected-ray",
+        "lens",
+        "signature-chip"
+      ]
+    },
+    {
+      "classId": "beam",
+      "seed": 3130009,
+      "tick": 396,
+      "events": [
+        "converge",
+        "pincer",
+        "augment",
+        "spare",
+        "signature-lens",
+        "signature-converge",
+        "signature-spare",
+        "beam",
+        "evo-beam"
+      ]
+    },
+    {
+      "classId": "cue_master",
+      "seed": 3130010,
+      "tick": 537,
+      "events": [
+        "break",
+        "signature-break"
+      ]
+    },
+    {
+      "classId": "scrap_mech",
+      "seed": 3130011,
+      "tick": 471,
+      "events": [
+        "hangar",
+        "recall-armor",
+        "signature-guard",
+        "scrap_mech",
+        "body",
+        "punch",
+        "augment",
+        "signature-recall-armor",
+        "magnet",
+        "signature-hangar",
+        "signature-punch"
+      ]
+    },
+    {
+      "classId": "prism",
+      "seed": 3130012,
+      "tick": 339,
+      "events": [
+        "signature-rainbow",
+        "concave",
+        "augment",
+        "bend"
+      ]
+    },
+    {
+      "classId": "gravity",
+      "seed": 3130013,
+      "tick": 519,
+      "events": [
+        "supernova",
+        "transcend",
+        "augment",
+        "bounce",
+        "reverse-well",
+        "outward",
+        "signature-outward",
+        "signature-supernova",
+        "eclipse",
+        "signature-eclipse"
+      ]
+    },
+    {
+      "classId": "hourglass",
+      "seed": 3130014,
+      "tick": 732,
+      "events": [
+        "signature-lastrecord",
+        "clock-echo",
+        "transcend",
+        "signature-trace"
+      ]
+    },
+    {
+      "classId": "gomu_pirate",
+      "seed": 3130015,
+      "tick": 879,
+      "events": [
+        "bounce",
+        "inflate",
+        "augment",
+        "knuckle",
+        "signature-piston",
+        "snap-back",
+        "piston-burst",
+        "signature-air-shot",
+        "signature-knuckle",
+        "signature-piston-burst"
+      ]
+    },
+    {
+      "classId": "muhahan",
+      "seed": 3130016,
+      "tick": 261,
+      "events": [
+        "gap-ward",
+        "gap-release",
+        "gap-crack",
+        "signature-fold",
+        "signature-gap-ward",
+        "repel",
+        "augment"
+      ]
+    },
+    {
+      "classId": "sig_brawler",
+      "seed": 3130017,
+      "tick": 186,
+      "events": [
+        "transcend",
+        "armor-start",
+        "brawler-start",
+        "body",
+        "brawler-fist"
+      ]
+    },
+    {
+      "classId": "sig_taichi",
+      "seed": 3130018,
+      "tick": 471,
+      "events": [
+        "bounce",
+        "armor-start",
+        "transcend",
+        "taichi-release",
+        "body",
+        "taichi-counter"
+      ]
+    },
+    {
+      "classId": "sig_rail",
+      "seed": 3130019,
+      "tick": 174,
+      "events": [
+        "v3:sig_rail:domain:b",
+        "rail-warning",
+        "transcend",
+        "rail-launch"
+      ]
+    },
+    {
+      "classId": "sig_pure_basic",
+      "seed": 3130020,
+      "tick": 48,
+      "events": [
+        "bounce"
+      ]
+    },
+    {
+      "classId": "sig_one_punch",
+      "seed": 3130021,
+      "tick": 516,
+      "events": [
+        "bounce",
+        "transcend",
+        "punch-contact"
+      ]
+    },
+    {
+      "classId": "sig_balloon",
+      "seed": 3130022,
+      "tick": 399,
+      "events": [
+        "transcend",
+        "balloon-contact",
+        "bounce",
+        "balloon-bounce"
+      ]
+    },
+    {
+      "classId": "sig_warlord",
+      "seed": 3130023,
+      "tick": 330,
+      "events": [
+        "bounce",
+        "grab-cancel",
+        "body"
+      ]
+    },
+    {
+      "classId": "sig_golden_spin",
+      "seed": 3130024,
+      "tick": 777,
+      "events": [
+        "transcend",
+        "steelball-release",
+        "steelball-impact"
+      ]
+    },
+    {
+      "classId": "sig_vampire",
+      "seed": 3130025,
+      "tick": 165,
+      "events": [
+        "v3:sig_vampire:domain:b",
+        "transcend",
+        "fang-warning"
+      ]
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "seed": 3130026,
+      "tick": 540,
+      "events": [
+        "bounce",
+        "transcend",
+        "bomb311-fused",
+        "bomb311-blast"
+      ]
+    },
+    {
+      "classId": "sig_current",
+      "seed": 3130027,
+      "tick": 411,
+      "events": [
+        "transcend",
+        "current311-launch",
+        "current311-out"
+      ]
+    },
+    {
+      "classId": "sig_dice",
+      "seed": 3130028,
+      "tick": 183,
+      "events": [
+        "transcend",
+        "dice311-release",
+        "dice311-shock"
+      ]
+    },
+    {
+      "classId": "sig_mason",
+      "seed": 3130029,
+      "tick": 540,
+      "events": [
+        "mason311-body",
+        "mason311-impact"
+      ]
+    },
+    {
+      "classId": "sig_pendulum",
+      "seed": 3130030,
+      "tick": 165,
+      "events": [
+        "v3:sig_pendulum:domain:a"
+      ]
+    },
+    {
+      "classId": "sig_sporearmor",
+      "seed": 3130031,
+      "tick": 165,
+      "events": [
+        "transcend",
+        "spore311-guard",
+        "body",
+        "spore311-cloud",
+        "spore311-mark",
+        "v3:sig_sporearmor:domain:b"
+      ]
+    }
+  ]
+}

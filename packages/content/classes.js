@@ -51,6 +51,14 @@ for (const profile of [...NEW_PROFILES,...HERO_PROFILES]) CLASSES[profile.id] = 
 // Keep the 78-profile pre-signature catalogue and its replay IDs unchanged.
 // These two profiles use the signature clock and its shared damage budgets.
 export const SIGNATURE_PROFILES = Object.freeze({
+  sig_twin_shadow: ball('sig_twin_shadow','쌍영볼','neutral','◐',
+    '분신이 먼저 맞은 공격을 막고, 본체와 만나면 합체해요.','반가면의 수호','합체가 풀릴 때 접근',{hpScale:1,mass:1.03,bodyPower:1.37,speed:181,color:'#54ECD6'},true),
+  sig_daldong: ball('sig_daldong','달동볼','neutral','✦',
+    '재료 14개를 모으면 더 강하게 튕겨내요.','열네 가지 손맛','재료를 모으기 전에 압박',{hpScale:1.09,mass:1.1,bodyPower:1.23,speed:185,color:'#F8AB4B'},true),
+  sig_shooter: ball('sig_shooter','사격볼','neutral','◎',
+    '조준 원 안으로 들어온 상대에게만 사격해요.','고정 스코프','감시 원 밖으로 빠져나가기',{hpScale:1.03,mass:1,bodyPower:1.17,speed:174,color:'#FFC645'}),
+  sig_rebound: ball('sig_rebound','탄성볼','neutral','●',
+    '벽을 튕기며 모은 열기를 다음 몸통 충돌에 쏟아요.','벽 반사 열기','열기가 낮을 때 충돌',{hpScale:1.045,mass:1.06,bodyPower:1.42,speed:194.4,color:'#FF494B'}),
   sig_bomb_reborn: ball('sig_bomb_reborn','폭탄볼','neutral','✸',
     '부딪친 상대에게 작은 폭탄을 붙입니다.','부착 기폭','접촉 전에 거리를 벌리기',{hpScale:1,mass:1,bodyPower:0.88,speed:172,color:'#FF8148'}),
   sig_current: ball('sig_current','조류볼','water','≈',

@@ -64,7 +64,7 @@ test('all 75 active finishers telegraph before the first wave or armed contact a
       for(const e of a.tickEvents)if(e.abilityId==='v3:'+c+':20:'+dir&&['signature-warning','signature'].includes(e.type))
         order.push([e.type,e.tick]);
     }
-    if(c==='sig_pure_basic'){
+    if(c==='sig_pure_basic'||c==='sig_rebound'){
       assert.deepEqual(order,[]);
       assert.equal(a.index.get('p').sig.status,'passive');
     }else if(c.startsWith('sig_')){

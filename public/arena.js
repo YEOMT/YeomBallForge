@@ -1,4 +1,5 @@
 import {drawSuperArmor} from './super-armor.js';
+import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
 import {drawCharge,drawContactState,drawContactSkill,elasticPose} from './contact-art.js';
@@ -325,7 +326,9 @@ export class ArenaView{
         if(!previous||displayTime-previous.at>=90||feedback.priority>=previous.priority||fx.secondary||
            next.abilityRevision>=7&&next.abilityRevision<8&&e.tick>previous.tick||
            next.abilityRevision>=8&&displayTime-previous.at>=70&&e.tick>previous.tick){
-          this.hits.set(id,{...feedback,direction:dir,tick:e.tick,at:displayTime,
+          const spring=next.balls.find(b=>b.id===id)?.classId==='sig_balloon'&&(e.contact||e.type==='wall'||e.kind==='wallslam');
+          const trigger=spring&&events.find(v=>v.sourceId===id&&v.tick===e.tick&&v.type==='skill'&&['balloon-contact','balloon-bounce'].includes(v.kind));
+          this.hits.set(id,{...feedback,...(spring?{duration:trigger?.ultimate?355:e.contact?316:270,ultimate:trigger?.ultimate,domain:trigger?.domain}:{}),direction:dir,tick:e.tick,at:displayTime,
             elastic:!!e.contact||e.type==='wall'||e.kind==='wallslam',wall:e.type==='wall'||e.kind==='wallslam',turn:(e.seq%2?1:-1)*(.025+feedback.weight*.29)});
         }
       };
@@ -338,7 +341,7 @@ export class ArenaView{
         if(e.sourceId&&e.sourceId!==e.targetId&&e.recoil>0)
           this.recoils.set(e.sourceId,{at:displayTime,direction:feedback.direction,amount:Math.min(4,e.recoil*.075)});
       }
-      if(this.options.effects!==false&&!['evo-charge','evo-consume','evo-expire','awakening-hit'].includes(e.type))retainEffect(this.fx,fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
+      if((this.options.effects!==false||e.kind==='grab-cancel')&&!['evo-charge','evo-consume','evo-expire','awakening-hit'].includes(e.type))retainEffect(this.fx,fx,this.options.low?FEEDBACK_LIMITS.lowEffects:FEEDBACK_LIMITS.normalEffects);
       if(feedback.priority>(strongest?.feedback.priority??0))strongest=fx;
       const affected=e.affected?.includes(this.options.playerId)??((e.type==='block'?e.sourceId:e.targetId)===this.options.playerId);
       if(affected&&feedback.priority>(personalImpact?.feedback.priority??0))personalImpact=fx;
@@ -474,6 +477,7 @@ export class ArenaView{
       });
     }else{
       this.domainPaint.draw(c,f,this.options);
+      for(const b of players)drawFour(c,b,players.find(p=>p.id!==b.id),sample.tick,f,nextBalls.get(b.id),t);
       if(this.options.effects!==false)for(const tail of this.afterglow.view(now)){
         c.save();c.globalAlpha=tail.opacity;
         if(tail.object.signature)drawSignatureObject(c,tail.object,tail.owner,sample.tick,this.options,true);
@@ -542,7 +546,11 @@ export class ArenaView{
       if(pose.sx!==1||pose.sy!==1){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
       }
-      if(b.signature)drawSignatureAura(c,b,sample.tick,this.options,f.abilityRevision>=2);
+      if(b.signature){
+        const nearPart=f.objects.some(o=>o.ownerId===b.id&&o.part&&Math.hypot(o.x-b.x,o.y-b.y)<b.r*3);
+        c.save();if(nearPart)c.globalAlpha*=.38;
+        drawSignatureAura(c,b,sample.tick,this.options,f.abilityRevision>=2);c.restore();
+      }
       if(spin)c.rotate(spin);
       sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       if(spin)c.rotate(-spin);
@@ -561,7 +569,7 @@ export class ArenaView{
       if(b.evolution?.ready||b.awakeningState?.status==='active'){c.save();c.setLineDash(b.awakeningState?.status==='active'?[3,1]:[1,3]);circle(c,0,0,b.r+1.5,null,b.awakeningState?.status==='active'?'#a47c1f':b.color,1.1);c.restore();}
       if(b.status?.includes('frost')){c.save();c.strokeStyle='#4cabc6';c.lineWidth=.9;for(let i=0;i<5;i++){const a=i*TAU/5,r=b.r*.78;line(c,Math.cos(a)*r,Math.sin(a)*r,Math.cos(a)*(r+2),Math.sin(a)*(r+2),'#b1e5ed',1.2);}c.restore();}
       // A short, local T1 entrance; never covers the quiz or delays the match.
-      if(b.level===19&&f.tick<90&&b.classId!=='sig_pure_basic'){
+      if(b.level===19&&f.tick<90&&!['sig_pure_basic','sig_rebound'].includes(b.classId)){
         const entrance=1-f.tick/90;
         c.save();c.globalAlpha=entrance;
         circle(c,0,0,b.r+5+(this.options.reduced?0:(1-entrance)*17),null,'#b68a20',1.7);
@@ -576,6 +584,7 @@ export class ArenaView{
         c.save();c.setLineDash([5,4]);line(c,b.x,b.y,b.x+Math.cos(b.aim||0)*310,b.y+Math.sin(b.aim||0)*310,b.color+'88',.8);c.restore();
       }
     }
+    if(final)terminalCue(c,f,end.age,this.options);
     if(!final)for(const b of players)if(b.six){
       if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,players.find(p=>p.id!==b.id),sample.tick,this.options,f);
       if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f);
@@ -626,7 +635,7 @@ export class ArenaView{
       if(source?.classId==='sig_vampire')drawFangHit(c,e,age,this.options);
       if(e.type==='skill'&&source?.classId.startsWith('sig_')){
         if(e.kind!=='brawler-start'||!this.fx.some(hit=>hit.type==='hit'&&hit.rootAttackId===e.rootAttackId&&hit.kind==='brawler-fist'))
-          drawContactSkill(c,e,source,age,sample.tick,this.options);
+          drawContactSkill(c,e,source,age,sample.tick,this.options,f);
         continue;
       }
       if(source?.signature&&source.classId==='portal'&&(e.kind==='portal'||e.kind==='portal-warning'))continue;
@@ -641,7 +650,7 @@ export class ArenaView{
           sprite(c,down,e.x,e.y,down.r*(1-age/820),this.options.skin||'painted-core');c.restore();
         }
       }
-      if(e.type==='hit'&&source?.classId.startsWith('sig_'))drawContactSkill(c,e,source,age,sample.tick,this.options);
+      if(e.type==='hit'&&source?.classId.startsWith('sig_'))drawContactSkill(c,e,source,age,sample.tick,this.options,f);
       else if(e.type!=='hit'&&!e.contact||detailed.has(e))impactMotif(c,e,source,age,this.options);
       const u=age/440,color=colors.get(e.sourceId)||'#64748b',category=e.feedback?.category;
       c.save();c.globalAlpha=1-u;

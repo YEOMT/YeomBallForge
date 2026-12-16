@@ -1,7 +1,7 @@
 class_id,display_name,level,category,direction,pick_name,effect_contract
-sig_bomb_reborn,폭탄볼,3,augment,a,빠른 점화,도화 -3틱
+sig_bomb_reborn,폭탄볼,3,augment,a,빠른 점화,폭탄이 더 빨리 터짐 (3틱 단축)
 sig_bomb_reborn,폭탄볼,3,augment,b,장약 충전,폭발 피해 +5%
-sig_bomb_reborn,폭탄볼,3,augment,c,압력 고리,폭발 반발 +0.04J
+sig_bomb_reborn,폭탄볼,3,augment,c,압력 고리,폭발할 때 상대가 더 멀리 튕겨 나감
 sig_bomb_reborn,폭탄볼,6,augment,a,재장전,기본 쿨다운 -10틱
 sig_bomb_reborn,폭탄볼,6,augment,b,고밀도 폭약,피해 +6%
 sig_bomb_reborn,폭탄볼,6,augment,c,반발각,반발 방향의 벽쪽 편향 +5° (시점 고정)

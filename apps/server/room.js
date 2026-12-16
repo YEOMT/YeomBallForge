@@ -1,3 +1,4 @@
+import {skipBudget} from './skip-budget.js';
 import {TeamFinal,TEAM_COMMANDS} from './team-finals.js';
 import {championship} from './championship.js';
 import {resultLedger} from '../../packages/sim/replay.js';
@@ -19,7 +20,7 @@ import {CLASSES} from '../../packages/content/classes.js';
 import {FeaturedMatches} from './broadcast.js';
 import { defaultBank, parseBank, bankPreview, publicQuestion } from './quiz.js';
 
-const TEACHER_COMMANDS = new Set([...TEAM_COMMANDS,'settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession','watchMode']);
+const TEACHER_COMMANDS = new Set([...TEAM_COMMANDS,'cupSkipResult','settings', 'bank', 'bankPreview', 'remove', 'start', 'advance', 'pause', 'resumeGame', 'rematch', 'close','endSession','watchMode']);
 const modes = new Set(CLASSROOM_MODES);
 const intIn = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
@@ -163,10 +164,14 @@ export class Room {
         }
         return this.setPhase('LOCKED', now, 5);
   }
-  tick(now) {
+  tick(now,scheduled=true) {
     if(this.ranking&&!this.closed&&['QUIZ','FORGE','ACTIVE','DRAINING'].includes(this.phase))return this.ranking.tick(now);
     if (this.closed || this.paused) return false;
-    if(this.teamFinal)return this.teamFinal.tick(now);
+    if((this.teamFinal?.skipping||this.cup?.skipping)&&this.teacher.epoch&&!this.teacher.socket){
+      this.lastTickAt=now;
+      return false;
+    }
+    if(this.teamFinal)return this.teamFinal.tick(now,scheduled);
     const previousStage=this.cup?.stageId;
     if(this.cup&&['LOCKED','BATTLE'].includes(this.phase)&&this.cup.beforeTick(now))
       return this.cup.stageId!==previousStage;
@@ -180,7 +185,8 @@ export class Room {
     this.accumulator += Math.min(250, Math.max(0, now - this.lastTickAt)) * 60;
     this.lastTickAt = now;
     this.cacheBroadcast();
-    while (this.accumulator >= 1000 && !this.competition.done) {
+    const extra=skipBudget(scheduled&&this.cup?.skipping);
+    while (!this.competition.done&&(this.accumulator>=1000||this.cup?.skipping&&extra())) {
       stepCompetition(this.competition);
       if(signatureBuild(this))for(const a of this.competition.active){
         if(a.balls.length!==2||this.completedDuels.has(a.id))continue;
@@ -199,7 +205,7 @@ export class Room {
           players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};
         this.duelReports.set(a.id,report);
       }
-      this.accumulator -= 1000;
+      this.accumulator=Math.max(0,this.accumulator-1000);
       this.cup?.afterStep();
       if(this.cup&&this.cup.stageId!==previousStage)return true;
       this.cacheBroadcast();
@@ -259,7 +265,7 @@ export class Room {
       ensure(old.type === msg.type, '명령 번호가 이미 사용되었습니다.');
       return structuredClone(old.result);
     }
-    const advanced=this.tick(now);
+    const advanced=this.tick(now,false);
     ensure(!(advanced&&['advance','pause'].includes(msg.type)),'단계가 변경되었습니다. 현재 단계를 확인하세요.');
     if(msg.phase!==undefined)ensure(msg.phase===this.phase,'단계가 변경되었습니다.');
     if((TEACHER_COMMANDS.has(msg.type)||['challenge','challengeRespond','challengeCancel','watch'].includes(msg.type))&&msg.phaseRevision!==undefined)
@@ -381,6 +387,9 @@ export class Room {
         break;
       }
       case 'start': this.startQuiz(now); break;
+      case 'cupSkipResult':
+        ensure(this.cup&&!this.teamFinal,'개인 결선이 아닙니다.');
+        return this.cup.skip(msg);
       case 'watchMode':
         ensure(!this.teamFinal,'팀 결선은 한 경기씩 함께 봅니다.');
         if(this.cup)return this.cup.watch(msg);

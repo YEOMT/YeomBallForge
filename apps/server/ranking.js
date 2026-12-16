@@ -183,7 +183,7 @@ export class RankingSession {
       p.closingIds=p.inventory.slots.map(b=>{
         if(!needsChoice(b))return null;
         if(b.hiddenOffer)b.hiddenOffer.expiresAt=Math.min(b.hiddenOffer.expiresAt,this.phaseEndAt);
-        return b.resetChoiceId??b.lastForge?.resultId??null;
+        return b.lastForge?.resultId??null;
       });
     }
   }
@@ -242,8 +242,7 @@ export class RankingSession {
       // An unanswered attempt expires at either quiz cutoff, including a
       // teacher skip. A completed bank has no unanswered attempt to expire.
       if(this.signature)for(const p of this.room.active())if(p.rankingQuestion){
-        p.quizStreak=0;
-        p.rankingQuestion=null;
+        p.rankingQuestion=null; // Phase transitions expire the attempt, never a correct streak.
       }
       this.phaseEndAt=boundary+PREPARATION.forgeMs;this.room.setPhase('FORGE',now);
       this.room.deadline=now+Math.max(0,this.phaseEndAt-this.clockMs);
@@ -333,7 +332,7 @@ export class RankingSession {
     const forge=this.room.phase==='FORGE'&&!this.room.choiceOnly&&this.clockMs<this.phaseEndAt;
     const grace=this.room.choiceOnly&&this.clockMs<this.phaseEndAt;
     if(grace){
-      ensure(['ackForge','chooseClass','hidden','chooseAugment','chooseAwakening','chooseBulk'].includes(msg.type)&&
+      ensure(['ackForge','rerollClass','chooseClass','hidden','chooseAugment','chooseAwakening','chooseBulk'].includes(msg.type)&&
         validSlot(msg.slotId)&&msg.resultId&&p.closingIds?.[msg.slotId]===msg.resultId&&
         needsChoice(p.inventory.slots[msg.slotId]),'마감 전에 남은 선택만 마칠 수 있습니다.');
     }
@@ -388,7 +387,7 @@ export class RankingSession {
       if(this.teamMode)p.inventory.battleSlotId=0;
       if(!this.signature)return {};
       this.learning.resets++;
-      return {...after.lastResetRefund,resultId:after.resetChoiceId,level:after.level,walletAfter:{tickets:p.inventory.tickets}};
+      return {...after.lastResetRefund,level:after.level,walletAfter:{tickets:p.inventory.tickets}};
     }
     if(msg.type==='deleteBall'){deleteBall(p.inventory,slotId);forgetSlot(p,slotId);return {};}
     if(msg.type==='storageLock'){ensure(!msg.enabled||!p.inventory.slots[slotId].lastForge||p.inventory.slots[slotId].lastForge.acknowledged,'강화 결과를 먼저 확인하세요.');setStorageLock(p.inventory,slotId,msg.enabled);return {};}
@@ -397,7 +396,7 @@ export class RankingSession {
       ensure(!p.currentMatch&&!p.queue&&!this.invites.has(p),'대결이 끝난 후 히든 전직을 결정하세요.');
     const before=p.inventory.slots[slotId];
     let result;
-    mutateBall(p.inventory,slotId,b=>{result=forgeAction(b,msg,this.clockMs,{allowNew:active||forge,draw:this.room.signatureDraw});});
+    mutateBall(p.inventory,slotId,b=>{result=forgeAction(b,msg,this.clockMs,{allowNew:active||forge,draw:this.room.signatureDraw,candidateDraw:this.room.signatureCandidateDraw});});
     if(msg.type==='enhance'){
       this.learning[msg.protect?'protectedAttempts':'normalAttempts']++;
       if(!result.success)this.learning.failures++;

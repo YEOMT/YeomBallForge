@@ -13,7 +13,7 @@ function lesson(){
   practiceAnswer(l,q.attemptId,q.answerOrder.indexOf(0),1);
   assert.equal(l.phase,'FORGE');
   assert.equal(l.inventory.tickets,12);
-  return l;
+  l.candidateDraw=()=>.11;return l;
 }
 const grow=(l,at,draw)=>{
   const quote=forgeQuote(practiceForgeView(l,0));
@@ -45,8 +45,8 @@ test('Local v3 lesson carries pending choices and duplicate-safe receipts across
   assert.equal(inv.slots[0].classId,'seed');
 });
 
-test('Practice offers the same twelve candidates only after confirmation of a paid Lv.5 success',()=>{
-  const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire','sig_pendulum','sig_sporearmor'];
+test('Practice offers the same fourteen candidates only after confirmation of a paid Lv.5 success',()=>{
+  const jobs=['prism','gravity','hourglass','gomu_pirate','muhahan','sig_one_punch','sig_balloon','sig_warlord','sig_golden_spin','sig_vampire','sig_pendulum','sig_sporearmor','sig_twin_shadow','sig_daldong'];
   for(const [index,classId] of jobs.entries()){
     const l=lesson(),inv=l.inventory;
     const draws=[0,0,0,0,.029999,(index+.5)/jobs.length];
@@ -63,9 +63,9 @@ test('Practice offers the same twelve candidates only after confirmation of a pa
     assert.equal(practiceForgeView(l).hiddenOffer,null);
     acknowledgePracticeForge(l,0,r.resultId,r.readyAt);
     const offer=practiceForgeView(l).hiddenOffer;
-    assert.equal(offer.classId,classId);
+    assert.equal(offer.candidates[0],classId);
     assert.equal(offer.expiresAt,r.readyAt+30000);
-    const answer={offerId:offer.offerId,accept:true};
+    const answer={offerId:offer.offerId,accept:true,classId:offer.candidates[0]};
     practiceForge(l,0,'hidden',answer,r.readyAt+1);
     assert.throws(()=>practiceForge(l,0,'hidden',answer,r.readyAt+2));
     assert.equal(inv.slots[0].classId,classId);
@@ -87,10 +87,10 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   practiceForge(l,0,'chooseAugment',{pick:'a'},840);
   grow(l,850);
   grow(l,1260);
-  const draws=[.1,.034999,3.5/12];
+  const draws=[.1,.034999,3.5/14];
   const r=grow(l,1670,()=>draws.shift());
   const offer=inv.slots[0].hiddenOffer;
-  assert.equal(offer.classId,'gomu_pirate');
+  assert.equal(offer.candidates[0],'gomu_pirate');
   assert.equal(offer.expiresAt,r.readyAt+30000);
   assert.equal(inv.slots[0].pendingChoice,'hidden-offer');
   assert.equal(draws.length,0);
@@ -98,7 +98,7 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   assert.equal(inv.slots[0].classId,'seed');
   assert.equal(inv.slots[0].pendingChoice,'augment');
   assert.equal(practiceReceipt(l,0).resultId,r.resultId);
-  assert.throws(()=>practiceForge(l,0,'hidden',{offerId:offer.offerId,accept:true},offer.expiresAt));
+  assert.throws(()=>practiceForge(l,0,'hidden',{offerId:offer.offerId,accept:true,classId:offer.candidates[0]},offer.expiresAt));
   practiceForge(l,0,'chooseAugment',{pick:'b'},offer.expiresAt+1);
   assert.deepEqual(inv.slots[0].augmentPicks,{3:'a',6:'b'});
   assert.equal(inv.tickets,7,'expiry and choices have no currency reward');

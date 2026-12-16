@@ -2,6 +2,8 @@ import {stageReward} from './tuning-v393.js';
 import {middleReward} from './middle-rewards394.js';
 import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
+import {fourView,defendFour} from './four313.js';
+import {bodyRemainder,guardRay,shieldContact} from './shadow313.js';
 import {sixSnapshot} from './signature-new311.js';
 import {movePendulum311,constrainPendulum311,pendulumKick311} from './pendulum-constraint311.js';
 import {masonBodies311,masonShot311} from './mason-walls311.js';
@@ -199,7 +201,8 @@ function bounceAxis(b, drive, kick, normal) {
   const motorOut = Math.max(0, motor), kickOut = Math.max(0, external);
   const fraction = motorOut / (motorOut + kickOut);
   const restitution = fraction * DRIVE_WALL_RESTITUTION + (1 - fraction) * (b.cl.kickBounce??KICK_WALL_RESTITUTION);
-  const impulse = (1 + restitution) * closing * normal;
+  const retain=b.classId==='sig_rebound'&&b.sig?.public.augmentPicks[18]==='c'?1-(1-restitution)*.90:restitution;
+  const impulse = (1 + retain) * closing * normal;
   b[drive] -= impulse * fraction;
   b[kick] -= impulse * (1 - fraction);
 }
@@ -575,8 +578,13 @@ function onTimer(a, b) {
           const x = target.x - b.x, y = target.y - b.y, along = x * dx + y * dy;
           return along >= 0 && along <= range && Math.abs(x * dy - y * dx) <= target.r + (cl.beamR ?? 9)*combatScale(b,'beamR')*(b.trait?.id==='pulse_focus'?b.trait.params.width:1);
         }).sort((p, q) => dist2(p, b) - dist2(q, b) || p.tie - q.tie).slice(0, cl.maxTargets ?? 4);
-        candidates.forEach((target, i) => hit(a, b, target, 'beam', (cl.power ?? 1.45) * .88 ** i, b,
-          { fromX: round(b.x), fromY: round(b.y), push: 75 }));
+        const foe=b.sig?.enemy;
+        const guarded=foe?.sig.state.shadow?guardRay(foe,b.x,b.y,b.x+dx*range,b.y+dy*range,cl.beamR??9,
+          (cl.power??1.45)*b.atk,a.id+':'+b.id+':'+a.tick+':beam'):0;
+        candidates.forEach((target,i)=>{
+          const power=(cl.power??1.45)*.88**i-guarded/b.atk;
+          if(power>1e-8)hit(a,b,target,'beam',power,b,{fromX:round(b.x),fromY:round(b.y),push:75});
+        });
         domainBeamRelease(a,b,candidates,mechanics);
         emit(a, 'skill', 'beam', b, null, b.x, b.y,
           { endX: round(b.x + dx * range), endY: round(b.y + dy * range), angle: b.aim,r:(cl.beamR??9)*combatScale(b,'beamR')*(b.trait?.id==='pulse_focus'?b.trait.params.width:1) });
@@ -685,11 +693,11 @@ function move(a, b) {
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
   const factor = movementSlow(a,b) * (b.rageUntil >= a.tick ? 1.18 : 1);
-  const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (a.expansion?contactDrive(b,a.tick):1)) * factor;
+  const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (b.sig?.fourView?(b.sig.state.drive??1):a.expansion?contactDrive(b,a.tick):1)) * factor;
   // During the brief local flinch the motor coasts. Earned momentum still
   // integrates and active ability clocks advance at their normal tick rate.
   const nextSpeed = pendulum?.motion==='return'?speed:flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
-    clamp(speed + (desired - speed) * .075, cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
+    clamp(speed + (desired - speed) * .075*(b.sig?.state.recovery??1), cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
   const [nx, ny] = unit(b.vx, b.vy);
   b.vx = nx * nextSpeed; b.vy = ny * nextSpeed;
   if(b.classId==='sig_rail')dispatch(b,'motor');
@@ -746,6 +754,13 @@ function move(a, b) {
 function contact(a, b, other) {
   const { cl } = b;
   const from = { x: b.px, y: b.py };
+  if(other.sig?.state.shadow){
+    const rest=bodyRemainder(a,b,other);
+    if(rest){
+      if(rest.remaining>1e-8)hit(a,b,other,'body',rest.remaining/b.atk,from,{attackId:rest.root,reactive:true});
+      return;
+    }
+  }
   if(heroContact(a,b,other,mechanics))return;
   if(newContact(a,b,other,mechanics))return;
   if (b.classId === 'crimson' && b.charge) {
@@ -1029,6 +1044,11 @@ function advanceObjects(a, live) {
       }
     }
     const x = o.x + o.vx / rules.hz, y = o.y + o.vy / rules.hz;
+    const enemy=b.sig?.enemy;
+    if(enemy?.sig.state.shadow&&o.power>0&&!o.hit.has(enemy.id)){
+      o.power-=guardRay(enemy,o.x,o.y,x,y,o.r,o.power*b.atk,o.rootAttackId??o.id)/b.atk;
+      if(o.power<=1e-8){expired.add(o);continue;}
+    }
     if(a.mason311&&masonShot311(a,o,o.x,o.y,x,y)){
       if(o.cancelled||a.tick>=o.expires)expired.add(o);
       continue;
@@ -1122,6 +1142,10 @@ function applyDamage(a) {
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
     h.value = source ? defend(a, h, guarded) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
+    if(target.sig?.fourView){
+      h.value=defendFour(target,h,h.value);
+      h.blocked=Math.max(0,raw-h.value);
+    }
     if(target.classId==='sig_sporearmor'&&target.sig?.adapter){
       h.value=sporeDefend311(a,h,h.value);
       h.blocked=Math.max(0,raw-h.value);
@@ -1262,6 +1286,7 @@ export function stepArena(a) {
   flushHeroSpawns(a);
   for (const b of live) move(a, b);
   if(a.mason311)masonBodies311(a);
+  if(a.expansion)for(const b of live)if(b.sig.state.shadow)shieldContact(b.sig.adapter);
   for (let i = 0; i < live.length; i++) {
     for (let j = i + 1; j < live.length; j++) collide(a, live[i], live[j]);
   }
@@ -1326,6 +1351,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
     return { id: b.id, name: b.name, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, element: b.element, classId: b.classId,
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
+      ...(b.sig?.fourView?{four:fourView(b)}:{}),
       ...(b.sig?.sixView?{six:sixSnapshot(b)}:{}),
       ...(activeArmor(a,b)?{superArmor:{...b.armor}}:{}),
       resource:heroResource(a,b)??newResource(a,b),hero:heroSnapshot(b),tacticResource:tacticResource(a,b),evolution:evolutionSnapshot(a,b),awakeningState:awakeningSnapshot(a,b),renderMode:b.cl.renderMode??'hybrid',awakening:b.awakeningUntil>=a.tick,
@@ -1345,7 +1371,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
 }
 
 function impactOf(h,damage,target){
-  const impactKind=!h.source||['burn','poison','residualheat'].includes(h.kind)?'dot':h.kind==='wallslam'?'wall':HEAVY_HITS.has(h.kind)?'heavy':['blade','trinity','saw','thorn','crescent','jab'].includes(h.kind)?'cut':['beam','thermal','arc','dash','snipe'].includes(h.kind)?'energy':h.projectile?.summon?'summon':'body';
+  const impactKind=!h.source||['burn','poison','residualheat','spore311-dot'].includes(h.kind)?'dot':h.kind==='wallslam'?'wall':HEAVY_HITS.has(h.kind)?'heavy':['blade','trinity','saw','thorn','crescent','jab'].includes(h.kind)?'cut':['beam','thermal','arc','dash','snipe'].includes(h.kind)?'energy':h.projectile?.summon?'summon':'body';
   const impactGrade=damage<=0||impactKind==='dot'?0:Math.min(3,Math.max(1,Math.ceil(Math.max(damage/Math.max(1,target.maxHp)*12,Math.abs(h.push??0)/100))));
   return {impactKind,impactGrade};
 }

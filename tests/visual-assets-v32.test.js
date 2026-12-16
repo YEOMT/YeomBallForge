@@ -20,11 +20,11 @@ test('v3.2–3.9.2 source identities, 234 + 70 + 32 PNGs and the active / archiv
   assert.equal(manifest.sourceManifestSha256,'ad46784be34898351c56668cef023c4e548a294a06c7747cc16b8af167b29556');
   assert.equal(manifest.collection,'v3.2');
   assert.equal(extra.sourceManifestSha256,'433dcd39f9bd0488a450425f6321892fe2618d6debabe21b0ba41c753cbf9f21');
-  const previous=all.filter(r=>!['sig_bomb_reborn','sig_current','sig_dice','sig_mason','sig_pendulum','sig_sporearmor'].includes(r.classId))
+  const previous=all.filter(r=>!['sig_bomb_reborn','sig_current','sig_dice','sig_mason','sig_pendulum','sig_sporearmor','sig_twin_shadow','sig_daldong','sig_shooter','sig_rebound'].includes(r.classId))
     .map(r=>['brawler','taichi','rail','one_punch','balloon','warlord','golden_spin','vampire'].includes(r.visualId)?{...r,effects:{}}:r);
   assert.deepEqual(Object.fromEntries([...manifest.roster,...extra.roster].map(r=>[r.classId,r])),
     Object.fromEntries(previous.map(r=>[r.classId,r])));
-  assert.equal(roster.length,32);
+  assert.equal(roster.length,36);
   assert.deepEqual(visualArchive.map(r=>r.classId),['sig_bomb']);
   assert.equal(manifest.expansion.sourceManifestSha256,'2468d585773e33f68c63bd0c9ed5fae4e75e8732357d8ef3ec69c560969a985b');
   assert.deepEqual(new Set(roster.map(r=>r.classId)),new Set(Object.keys(SIGNATURE_CLASSES)));

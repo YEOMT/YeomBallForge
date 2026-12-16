@@ -14,7 +14,7 @@ import {signatureRef} from '../packages/content/signature-build.js';
 import {validateReplayRecord} from '../packages/replay/frame-codec.js';
 import {TestPeer} from './ws-client.js';
 
-const output=new URL('../docs/evidence-v3.12.0/ws/',import.meta.url);
+const output=new URL('../docs/evidence-v3.13.0/ws/',import.meta.url);
 const originalNow=Date.now;
 let now=originalNow();
 const slot=p=>p.state.me.inventory.slots[0],ref=p=>signatureRef(slot(p));
@@ -25,6 +25,7 @@ const fields=p=>({matchId:view(p).currentMatchId,stageRevision:view(p).stageRevi
   phaseRevision:p.state.room.phaseRevision,runId:p.state.room.runId});
 
 async function run(mode,count){
+  const cpu=process.cpuUsage(),memory=[],latency=[];
   const team=mode==='black_white',standalone=mode==='tournament';
   const password=randomUUID(),app=createGameServer({password,production:false,origins:[]});
   const peers=new Set(),students=[],start=performance.now();
@@ -33,6 +34,7 @@ async function run(mode,count){
     commands:0,rejections:[],maxPacketBytes:0,replayChunks:0,battlePackets:0};
   let teacher,room,code,closing=false,interrupted;
   async function wait(check,label,ms=100){
+    memory.push(process.memoryUsage.rss()/1048576);
     const limit=performance.now()+20000;
     while(!check()){
       if(interrupted)throw interrupted;
@@ -46,7 +48,9 @@ async function run(mode,count){
   const stage=(name,step=125)=>wait(()=>every(p=>view(p)?.stage===name),'stage '+name,step);
   async function send(p,type,data={},id=randomUUID()){
     log.commands++;
+    const start=performance.now();
     const result=await p.send(type,{phaseRevision:p.state?.room.phaseRevision,connectionEpoch:p.epoch,...data},id,10000);
+    latency.push(performance.now()-start);
     if(!['replay','close'].includes(type)){
       await p.until(()=>p.acks.has(id),10000);
       p.acks.delete(id);
@@ -150,19 +154,19 @@ async function run(mode,count){
 
   async function growth(p){
     // Deterministic success and hidden offer. No fixtures replace slot or combat data.
-    room.signatureDraw=()=>0;
+    room.signatureDraw=()=>0;room.signatureCandidateDraw=()=>.999;
     for(let i=2;i<=5;i++){
       const receipt=await send(p,'enhance',{...ref(p),quote:signatureQuote(slot(p)),protect:false});
       assert.equal(receipt.displayLevel,i);assert.ok(receipt.success);
       const {resultId}=receipt;
       now+=500;
       await send(p,'ackForge',{...ref(p),resultId});
-      if(i===2)await send(p,'chooseClass',{...ref(p),resultId,classId:'sig_dice'});
+      if(i===2)await send(p,'chooseClass',{...ref(p),resultId,classId:'sig_shooter'});
       if(i===3)await send(p,'chooseAugment',{...ref(p),resultId,pick:'b'});
       if(i===5){
-        const {offerId,classId}=slot(p).hiddenOffer;
+        const {offerId,candidates:[,,classId]}=slot(p).hiddenOffer;
         await reject(p,'resetBall',{...ref(p),confirm:true,quote:signatureResetQuote(slot(p))},'hidden decision pending');
-        await send(p,'hidden',{...ref(p),resultId,offerId,accept:true});
+        await send(p,'hidden',{...ref(p),resultId,offerId,accept:true,classId});
         assert.ok(slot(p).hidden&&slot(p).classId===classId&&slot(p).level===1);
         log.hiddenAccepted=classId;
       }
@@ -179,10 +183,20 @@ async function run(mode,count){
     const reset=await send(p,'resetBall',data,commandId);
     assert.deepEqual(await send(p,'resetBall',data,commandId),reset);
     assert.equal(p.state.me.inventory.tickets,before+quote.refundedTickets);
-    await send(p,'chooseClass',{...ref(p),resultId:reset.resultId,classId:'sig_dice'});
-    assert.equal(slot(p).classId,'sig_dice');log.resetRefund=quote.refundedTickets;
+    assert.equal(slot(p).level,0);
+    await reject(p,'chooseClass',{...ref(p),resultId:reset.resultId,classId:'sig_shooter'},'reset is not a paid offer');
+    const paid=await send(p,'enhance',{...ref(p),quote:signatureQuote(slot(p)),protect:false});
+    now+=500;await send(p,'ackForge',{...ref(p),resultId:paid.resultId});
+    const initial=slot(p).classOffer;
+    const reroll={...ref(p),resultId:paid.resultId};
+    const key=randomUUID(),rolled=await send(p,'rerollClass',reroll,key);
+    assert.deepEqual(await send(p,'rerollClass',reroll,key),rolled);
+    assert.equal(initial.candidates.filter(id=>slot(p).classOffer.candidates.includes(id)).length,1);
+    await reject(p,'rerollClass',{...ref(p),resultId:paid.resultId},'one reroll');
+    await send(p,'chooseClass',{...ref(p),resultId:paid.resultId,classId:slot(p).classOffer.candidates[1]});
+    log.resetRefund=quote.refundedTickets;
     // Different normal classes and mirror candidates via the real selection command.
-    const jobs=['sig_mason','sig_current','sig_dice','sig_rail','crimson','blade'];
+    const jobs=['sig_rebound','sig_shooter','sig_mason','sig_dice','sig_pure_basic'];
     const others=students.slice(1,-1);
     const receipts=await Promise.all(others.map(s=>send(s,'enhance',{...ref(s),quote:signatureQuote(slot(s)),protect:false})));
     now+=500;
@@ -200,7 +214,7 @@ async function run(mode,count){
 
   async function closeLeague(){
     await phase('ACTIVE');
-    const [p,q]=students.slice(1,3);
+    const [p,q]=count===2?students:students.slice(1,3);
     const invite=await send(p,'challenge',{...ref(p),targetId:q.id});
     await wait(()=>q.state.me.incomingChallenge?.inviteId===invite.inviteId,'private invite');
     assert.equal(room.ranking.active.size,0);
@@ -224,6 +238,17 @@ async function run(mode,count){
       await phase('BATTLE');
       const cp=()=>teacher.battle?.cupPresentation;
       log.rounds=[];
+      await wait(()=>cp()?.stage==='round-live','cup live',80);
+      const start=cp(),matchId=teacher.battle.matches[0].id;
+      await send(teacher,'watch',{stageId:start.stageId,channelRevision:start.channelRevision,matchId});
+      await wait(()=>cp()?.canSkip&&cp().selectedMatchId===matchId,'cup ready for skip',100);
+      const control={stageId:cp().stageId,channelRevision:cp().channelRevision,round:cp().round,matchId,runId:room.runId};
+      await reject(students[0],'cupSkipResult',control,'student skip');
+      const key=randomUUID(),ack=await send(teacher,'cupSkipResult',control,key);
+      assert.deepEqual(await send(teacher,'cupSkipResult',control,key),ack);
+      await wait(()=>cp()?.skipHold,'official hold',60);
+      assert.equal(teacher.battle.arenas[0].id,matchId);
+      assert.ok(teacher.battle.arenas[0].done);log.selectedSkip=true;
       while(phaseOf(teacher)==='BATTLE'){
         await wait(()=>cp()?.stage==='round-results'&&cp().canAdvance,'cup round',200);
         const {stageId,channelRevision,round}=cp();
@@ -281,7 +306,7 @@ async function run(mode,count){
       assert.equal(captain.role,'captain');
       const others=eligible.filter(r=>r!==captain);
       assert.equal(others[0].role,'vice1');
-      assert.equal(others[1].role,'vice2');
+      assert.equal(others[1].role,m===3?'regular':'vice2');
       assert.deepEqual(matches.map(r=>r[id+'Id']),[...others.reverse(),captain].map(r=>r.id));
     }
     assert.equal(matches.length,m);
@@ -312,7 +337,7 @@ async function run(mode,count){
       played.add(blackId);played.add(whiteId);
       const changes=[points];
       if(i===0){
-        await reject(teacher,'teamSetPoints',{...fields(teacher),points:2},'regular fixed');
+        if(kind==='regular')await reject(teacher,'teamSetPoints',{...fields(teacher),points:2},'regular fixed');
         for(const [key,value] of Object.entries({runId:'old',matchId:'wrong',phaseRevision:-1,stageRevision:-1})){
           await reject(teacher,'teamStartMatch',{...fields(teacher),[key]:value},'stale '+key);
           await reject(teacher,'teamStartMatch',{...fields(teacher),[key]:undefined},'missing '+key);
@@ -383,7 +408,12 @@ async function run(mode,count){
         log.liveReconnect={student:true,teacher:true,pausedTick:tick,pausedMs:5000};
         await send(teacher,'resumeGame');
       }
-      await stage('holding',650);
+      await reject(students[0],'teamSkipResult',fields(students[0]),'teacher only');
+      const skipData=fields(teacher),skipKey=randomUUID();
+      const skip=await send(teacher,'teamSkipResult',skipData,skipKey);
+      assert.deepEqual(await send(teacher,'teamSkipResult',skipData,skipKey),skip);
+      await reject(teacher,'teamSkipResult',skipData,'stale skip');
+      await stage('holding',100);
       const terminal=teacher.battle.arenas[0];
       assert.ok(terminal.done);
       const winning=terminal.outcome.winnerId;
@@ -458,8 +488,12 @@ async function run(mode,count){
     if(interrupted)throw interrupted;
     assert.ok(log.maxPacketBytes<=MAX_PAYLOAD);
     log.elapsedMs=Math.round(performance.now()-start);
+    const usage=process.cpuUsage(cpu);
+    latency.sort((a,b)=>a-b);
+    log.performance={cpuMs:(usage.user+usage.system)/1000,sampledPeakRssMiB:Math.max(...memory),
+      commands:latency.length,p95AckMs:latency[Math.ceil(latency.length*.95)-1],maxAckMs:latency.at(-1)};
     log.status='PASS';
-    const file=team?'team-'+count:mode;
+    const file=team?'team-'+count:mode+'-'+count;
     await mkdir(output,{recursive:true});
     await writeFile(new URL(file+'.json',output),JSON.stringify(log,null,2)+'\n');
     console.log(file,log.status,log.elapsedMs+'ms',log.maxPacketBytes+'B',log.matches?.length??log.rounds,log.final??log.awards);
@@ -478,10 +512,11 @@ const args=process.argv.slice(2);
 try{
   Date.now=()=>now;
   for(const opt of args.length?args:['modes','20','21','30']){
-    if(opt==='modes'){
+    if(opt==='2')await run('individual_tournament',2);
+    else if(opt==='modes'){
       for(const route of ['tournament','individual_tournament','league_only'])await run(route,4);
     }else{
-      assert.ok(['20','21','30'].includes(opt));
+      assert.ok(['6','20','21','30'].includes(opt));
       await run('black_white',Number(opt));
     }
   }

@@ -1,0 +1,419 @@
+{
+  "errors": [],
+  "views": [
+    {
+      "width": 1366,
+      "height": 768,
+      "sizes": [
+        [
+          "fuse",
+          682,
+          440
+        ],
+        [
+          "terminal",
+          682,
+          440
+        ],
+        [
+          "elastic",
+          682,
+          440
+        ],
+        [
+          "dot",
+          682,
+          440
+        ],
+        [
+          "scope",
+          682,
+          440
+        ],
+        [
+          "fusion",
+          682,
+          440
+        ],
+        [
+          "strike",
+          682,
+          440
+        ],
+        [
+          "ingredients",
+          682,
+          440
+        ],
+        [
+          "heat",
+          682,
+          440
+        ],
+        [
+          "complete",
+          682,
+          440
+        ]
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "sizes": [
+        [
+          "fuse",
+          383,
+          247
+        ],
+        [
+          "terminal",
+          383,
+          247
+        ],
+        [
+          "elastic",
+          383,
+          247
+        ],
+        [
+          "dot",
+          383,
+          247
+        ],
+        [
+          "scope",
+          383,
+          247
+        ],
+        [
+          "fusion",
+          383,
+          247
+        ],
+        [
+          "strike",
+          383,
+          247
+        ],
+        [
+          "ingredients",
+          383,
+          247
+        ],
+        [
+          "heat",
+          383,
+          247
+        ],
+        [
+          "complete",
+          383,
+          247
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "sizes": [
+        [
+          "fuse",
+          390,
+          252
+        ],
+        [
+          "terminal",
+          390,
+          252
+        ],
+        [
+          "elastic",
+          390,
+          252
+        ],
+        [
+          "dot",
+          390,
+          252
+        ],
+        [
+          "scope",
+          390,
+          252
+        ],
+        [
+          "fusion",
+          390,
+          252
+        ],
+        [
+          "strike",
+          390,
+          252
+        ],
+        [
+          "ingredients",
+          390,
+          252
+        ],
+        [
+          "heat",
+          390,
+          252
+        ],
+        [
+          "complete",
+          390,
+          252
+        ]
+      ]
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "sizes": [
+        [
+          "fuse",
+          360,
+          232
+        ],
+        [
+          "terminal",
+          360,
+          232
+        ],
+        [
+          "elastic",
+          360,
+          232
+        ],
+        [
+          "dot",
+          360,
+          232
+        ],
+        [
+          "scope",
+          360,
+          232
+        ],
+        [
+          "fusion",
+          360,
+          232
+        ],
+        [
+          "strike",
+          360,
+          232
+        ],
+        [
+          "ingredients",
+          360,
+          232
+        ],
+        [
+          "heat",
+          360,
+          232
+        ],
+        [
+          "complete",
+          360,
+          232
+        ]
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "sizes": [
+        [
+          "fuse",
+          421,
+          271
+        ],
+        [
+          "terminal",
+          421,
+          271
+        ],
+        [
+          "elastic",
+          421,
+          271
+        ],
+        [
+          "dot",
+          421,
+          271
+        ],
+        [
+          "scope",
+          421,
+          271
+        ],
+        [
+          "fusion",
+          421,
+          271
+        ],
+        [
+          "strike",
+          421,
+          271
+        ],
+        [
+          "ingredients",
+          421,
+          271
+        ],
+        [
+          "heat",
+          421,
+          271
+        ],
+        [
+          "complete",
+          421,
+          271
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "terminal-audit",
+      "name": "fuse",
+      "seed": 3,
+      "tick": 265,
+      "l": "sig_bomb_reborn",
+      "r": "sig_pure_basic",
+      "level": 19
+    },
+    {
+      "id": "terminal-audit",
+      "name": "terminal",
+      "seed": 3,
+      "tick": 1465,
+      "l": "sig_bomb_reborn",
+      "r": "sig_pure_basic",
+      "level": 19
+    },
+    {
+      "id": "clarity",
+      "name": "elastic",
+      "seed": 1,
+      "tick": 94,
+      "l": "sig_balloon",
+      "r": "sig_sporearmor",
+      "level": 19
+    },
+    {
+      "id": "clarity",
+      "name": "dot",
+      "seed": 1,
+      "tick": 125,
+      "l": "sig_balloon",
+      "r": "sig_sporearmor",
+      "level": 19
+    },
+    {
+      "id": "reunion",
+      "name": "scope",
+      "seed": 8,
+      "tick": 29,
+      "l": "sig_twin_shadow",
+      "r": "sig_shooter",
+      "level": 19
+    },
+    {
+      "id": "reunion",
+      "name": "fusion",
+      "seed": 8,
+      "tick": 188,
+      "l": "sig_twin_shadow",
+      "r": "sig_shooter",
+      "level": 19
+    },
+    {
+      "id": "reunion",
+      "name": "strike",
+      "seed": 8,
+      "tick": 693,
+      "l": "sig_twin_shadow",
+      "r": "sig_shooter",
+      "level": 19
+    },
+    {
+      "id": "collect",
+      "name": "ingredients",
+      "seed": 1,
+      "tick": 12,
+      "l": "sig_daldong",
+      "r": "sig_rebound",
+      "level": 19
+    },
+    {
+      "id": "collect",
+      "name": "heat",
+      "seed": 1,
+      "tick": 196,
+      "l": "sig_daldong",
+      "r": "sig_rebound",
+      "level": 19
+    },
+    {
+      "id": "collect",
+      "name": "complete",
+      "seed": 1,
+      "tick": 1068,
+      "l": "sig_daldong",
+      "r": "sig_rebound",
+      "level": 19
+    }
+  ],
+  "version": "18.4",
+  "decoded": {
+    "count": 56,
+    "decodeAndReadbackMs": 20825
+  },
+  "cupControls": [
+    {
+      "width": 1366,
+      "buttons": 1,
+      "visible": true,
+      "students": 0,
+      "pending": 1
+    },
+    {
+      "width": 768,
+      "buttons": 1,
+      "visible": true,
+      "students": 0,
+      "pending": 1
+    },
+    {
+      "width": 390,
+      "buttons": 1,
+      "visible": true,
+      "students": 0,
+      "pending": 1
+    },
+    {
+      "width": 360,
+      "buttons": 1,
+      "visible": true,
+      "students": 0,
+      "pending": 1
+    },
+    {
+      "width": 844,
+      "buttons": 1,
+      "visible": true,
+      "students": 0,
+      "pending": 1
+    }
+  ]
+}

@@ -467,7 +467,7 @@ export class RankingView{
           !['ACTIVE','FORGE'].includes(s.room.phase)||s.room.paused||s.room.choiceOnly)return true;
         const fields={...reference(target),slotId:id,confirm:true,quote:signatureResetQuote(target)};
         const content='<div class="sig-reset-info">'+resetSummary(target,isTeamRoom(s.room)).map(line=>'<p>'+esc(line)+'</p>').join('')+'</div>';
-        if(await s.modal('Lv.2로 초기화할까요?',content,'초기화 확정'))
+        if(await s.modal('Lv.1로 초기화할까요?',content,'초기화 확정'))
           await s.cmd(action,fields,()=>{this.localSlot=id;this.draft=null;this.confirmRisk=null;});
         return true;
       }
@@ -505,13 +505,13 @@ export class RankingView{
       if(s.room.phase==='ACTIVE')await receiveReplay(s,action,value,this);
       return true;
     }
-    if(['enhance','protectedEnhance','ackForge','choosePath','chooseBall','hidden','chooseTrait'].includes(action)){
+    if(['enhance','protectedEnhance','ackForge','rerollClass','choosePath','chooseBall','hidden','chooseTrait'].includes(action)){
       const fields={...reference(b),slotId,resultId};
       if(action==='choosePath')fields.pathId=value;
       if(action==='chooseBall')fields.ballId=value;
       if(action==='chooseTrait')fields.traitId=value;
-      if(action==='hidden'&&isSignature(b)&&(!b.hiddenOffer||s.busy||!['yes','no'].includes(value)))return true;
-      if(action==='hidden'){fields.accept=value==='yes';if(isSignature(b))fields.offerId=b.hiddenOffer?.offerId;}
+      if(action==='hidden'&&isSignature(b)&&(!b.hiddenOffer||s.busy||(value!=='no'&&!(b.hiddenOffer.candidates??[b.hiddenOffer.classId]).includes(value))))return true;
+      if(action==='hidden'){fields.accept=value==='yes';if(isSignature(b)){fields.offerId=b.hiddenOffer.offerId;fields.accept=value!=='no';if(fields.accept)fields.classId=value;}}
       if(action==='ackForge')fields.resultId=value;
       if(action==='enhance'||action==='protectedEnhance'){fields.protect=action==='protectedEnhance';fields.quote=quote;}
       await s.cmd(action==='protectedEnhance'?'enhance':action,fields,()=>{if(action==='chooseTrait')this.editTrait=false;if(['choosePath','chooseBall'].includes(action))this.allCandidates=false;if(['enhance','protectedEnhance'].includes(action)&&this.tab==='forge')requestAnimationFrame(()=>this.nodes.main.querySelector('[data-result-id]')?.scrollIntoView({block:'center',behavior:'instant'}));});return true;

@@ -27,8 +27,8 @@ test('3.9.2 online packets and mutable loadouts cannot opt into a new server by 
   const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)));
   assert.equal(rules.version,pkg.version);
   assert.equal(rules.version,SIGNATURE_META.buildVersion);
-  assert.equal(rules.abilityRevision,17);
-  assert.equal(rules.economyVersion,'signature-economy-v3.11.0');
+  assert.equal(rules.abilityRevision,18);
+  assert.equal(rules.economyVersion,'signature-economy-v3.13.0');
   assert.throws(()=>checkCompatibility({...old,version:6},{}),e=>e.code==='VERSION_MISMATCH'&&e.message.includes('새로고침'));
   assert.equal(checkCompatibility(SIGNATURE_HANDSHAKE,{}),'signature-v3');
   const b=fixture().inventory.slots[0];
@@ -52,7 +52,7 @@ test('v3.9.2 practice updates only metadata once and defers locked, stored and f
     assert.equal(inv.slots[1].abilityRevision,11);
     inv.slots[1].economyVersion=old.economyVersion;
     tickPracticeLesson(lesson,4);
-    assert.equal(inv.slots[1].abilityRevision,17);
+    assert.equal(inv.slots[1].abilityRevision,18);
   }
 });
 
@@ -61,13 +61,13 @@ for(const decision of ['accept','decline','expire'])test('v3.9.2 practice keeps 
   const slot=()=>inv.slots[1];
   Object.assign(slot(),{lastForge:{readyAt:now+400,resultId:'r',success:true,level:4,acknowledged:false},
     hiddenOffer:{offerId:'h',classId:'sig_vampire',expiresAt:now+30400},pendingChoice:'hidden-offer'});
-  const expected=structuredClone(slot());
+  const expected=structuredClone(slot());expected.hiddenOffer.candidates=['sig_vampire'];
   tickPracticeLesson(lesson,now);
   assert.deepEqual(slot(),{...expected,...SIGNATURE_META});
   acknowledgePracticeForge(lesson,1,'r',now+400);
   assert.deepEqual(slot().hiddenOffer,expected.hiddenOffer);
   if(decision==='expire')tickPracticeLesson(lesson,now+30400);
-  else practiceForge(lesson,1,'hidden',{offerId:'h',accept:decision==='accept'},now+401);
+  else practiceForge(lesson,1,'hidden',{offerId:'h',accept:decision==='accept',...(decision==='accept'?{classId:'sig_vampire'}:{})},now+401);
   assert.equal(slot().hiddenOffer,null);
   assert.equal(slot().classId,decision==='accept'?'sig_vampire':'sig_rail');
   assert.equal(slot().investedTickets,decision==='accept'?0:4);

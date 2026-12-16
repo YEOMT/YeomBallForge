@@ -1,12 +1,12 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.12.0",
-  "combatVersion": "3.11.1",
+  "version": "3.13.0",
+  "combatVersion": "3.13.0",
   "finalModes": ["individual_tournament", "black_white", "league_only"],
-  "baseCommit": "746fb802f917f896c2f585ed918507800b7210cb",
+  "baseCommit": "e03c01fcc6ccaf570ead6a30186e51b5c0a84a1e",
   "rulesetId": "signature-v3",
-  "abilityRevision": 17,
-  "economyVersion": "signature-economy-v3.11.0",
+  "abilityRevision": 18,
+  "economyVersion": "signature-economy-v3.13.0",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -155,7 +155,8 @@
     "sharedAcrossSlots": true
   },
   "hidden": {
-    "threshold": 0.035,
+    "threshold": 0.04,
+    "candidateCount": 3,
     "fromDisplayLevel": 5,
     "offerMs": 30000,
     "uniform": [
@@ -170,7 +171,9 @@
       "sig_golden_spin",
       "sig_vampire",
       "sig_pendulum",
-      "sig_sporearmor"
+      "sig_sporearmor",
+      "sig_twin_shadow",
+      "sig_daldong"
     ],
     "allowRepeatPaidSuccess": true
   },
@@ -178,8 +181,8 @@
     "tickets": 10,
     "reward": 2,
     "streakMilestones": [3, 5, 7, 10],
-    "streakBonus": 1,
-    "streakPeriod": 10,
+    "streakBonus": [1, 2, 3, 4],
+    "classOffer": {"fixed":"sig_pure_basic","random":4,"freeRerolls":1},
     "slotCount": 2,
     "quizSec": 60,
     "firstForgeSec": 60,
@@ -483,14 +486,18 @@
     {"id":"sig_dice","name":"주사볼","color":"#FFCA79","outline":"#642847","face":"heavy","motif":"운명의 1~6","example":"연타의 운명"},
     {"id":"sig_mason","name":"연성볼","color":"#FFC970","outline":"#593521","face":"heavy","motif":"임시 연성벽","example":"불멸석벽"},
     {"id":"sig_pendulum","name":"진자볼","color":"#FFE36E","outline":"#573716","face":"heavy","motif":"천장 진자운동","example":"절정의 추"},
-    {"id":"sig_sporearmor","name":"포자볼","color":"#A5E872","outline":"#224631","face":"round","motif":"방어 포자갑옷","example":"대포자 개화"}
+    {"id":"sig_sporearmor","name":"포자볼","color":"#A5E872","outline":"#224631","face":"round","motif":"방어 포자갑옷","example":"대포자 개화"},
+    {"id":"sig_twin_shadow","name":"쌍영볼","color":"#5BF1DF","outline":"#183A49","face":"edge","motif":"반가면의 수호","example":"쌍영일체"},
+    {"id":"sig_daldong","name":"달동볼","color":"#FFD371","outline":"#572619","face":"round","motif":"열네 가지 손맛","example":"불판 삼연타"},
+    {"id":"sig_shooter","name":"사격볼","color":"#FFE088","outline":"#523111","face":"edge","motif":"고정 스코프","example":"일점격파"},
+    {"id":"sig_rebound","name":"탄성볼","color":"#FF8885","outline":"#511423","face":"heavy","motif":"벽 반사 열기","example":"레드라인"}
   ],
   "refund": {
     "rate": 0.6,
     "rounding": "floor",
     "basis": "paid enhancement spend since last reset or accepted hidden transition per ball",
     "on": [
-      "manual reset to Lv.2"
+      "manual reset to Lv.1"
     ],
     "ledgerClearedOnRefund": true,
     "deletePaysRefund": false

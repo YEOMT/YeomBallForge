@@ -196,9 +196,57 @@ for(const tie of [true,false])test(tie?'3–3 tie waits for award and uses capta
 test('practice v3.11.1 keeps class, pending choices, slot IDs and the combat revision',()=>{
   const lesson=createPracticeLesson([['word',['a','b'],1]],'old',{rulesetId:'signature-v3'});
   const b=lesson.inventory.slots[0];
-  Object.assign(b,signaturePreset('sig_sporearmor',19),{contentVersion:'3.11.1',buildVersion:'3.11.1',
+  Object.assign(b,signaturePreset('sig_sporearmor',19),{contentVersion:'3.11.1',buildVersion:'3.11.1',abilityRevision:17,combatVersion:'3.11.1',economyVersion:'signature-economy-v3.11.0',
     pendingChoice:'bulk',lastForge:{resultId:'paid',readyAt:500}});
   const expected=structuredClone(b);
   tickPracticeLesson(lesson,1);
-  assert.deepEqual(b,{...expected,contentVersion:'3.12.0',buildVersion:'3.12.0'});
+  assert.deepEqual(b,{...expected,contentVersion:'3.13.0',buildVersion:'3.13.0',combatVersion:'3.13.0',abilityRevision:18,economyVersion:'signature-economy-v3.13.0'});
+});
+
+test('v313 · scheduled skip preserves locked points, frame hashes, events and retry seed',()=>{
+  const f=classroom(2,players=>players.forEach((p,i)=>Object.assign(p.inventory.slots[0],
+    signaturePreset(i?'sig_daldong':'sig_shooter',19,'acbcacc',i?'a':'b',3,'a'))));
+  const {room,players,cmd,tick,fields}=f;
+  reveal(f);
+  const t=room.teamFinal,m=t.current;
+  cmd('teamSetPoints',{points:5});cmd('teamStartMatch');
+  const seed=m.seed;
+  assert.throws(()=>cmd('teamSkipResult'));tick(3000);
+  assert.throws(()=>cmd('teamSkipResult',{},players[0]));
+  for(const bad of [{matchId:'stale'},{stageRevision:0},{phaseRevision:0},{runId:'old'}])
+    assert.throws(()=>cmd('teamSkipResult',bad));
+  cmd('teamSkipResult');t.record.storageBytes=3000000;tick(200);
+  assert.equal(t.stage,'void');assert.equal(t.records.size,0);
+  assert.deepEqual(t.score,{black:0,white:0});
+  cmd('teamStartMatch');tick(3000);
+  assert.equal(m.seed,seed);
+  const req={...fields(),commandId:'skip'},ack=cmd('teamSkipResult',req);
+  for(let i=0;i<10;i++)assert.deepEqual(cmd('teamSkipResult',req),ack);
+  assert.throws(()=>cmd('teamSkipResult'));
+  assert.equal(t.arena.tick,0);
+  cmd('pause');tick(5000);assert.equal(t.arena.tick,0);cmd('resumeGame');
+  room.teacher.epoch=1;tick(2000);assert.equal(t.arena.tick,0);room.teacher.epoch=0;
+  for(let i=0;i<2400&&t.stage==='live';i++){
+    const a=t.arena,start=a.tick;tick(17);
+    assert.ok(a.tick-start<=122);
+  }
+  assert.equal(t.stage,'holding');
+  assert.throws(()=>cmd('teamNext'));tick(1799);assert.equal(t.stage,'holding');
+  tick(1);tick(60000);assert.equal(t.stage,'result');assert.equal(t.records.size,1);
+  assert.throws(()=>cmd('teamSkipResult'));
+  assert.equal(t.score[m.winnerTeam],5);
+  const rec=cmd('replay',{matchId:m.matchId},players[1]);
+  assert.equal(rec.team.score[m.winnerTeam],5);
+  const a=createArena(rec.snapshot.frozenBuilds,{id:m.matchId,seed,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
+  const events=[];
+  let sinceTick;
+  for(const packed of rec.frames){
+    while(a.tick<packed.tick&&!a.done){stepArena(a);events.push(...a.tickEvents);}
+    // Each record carries contacts since the preceding sample, not the live 12-tick tail.
+    const expected={...arenaSnapshot(a,{sinceTick}),events:[]};
+    assert.deepEqual(unpackFrame(packed),JSON.parse(JSON.stringify(expected)));
+    sinceTick=packed.tick;
+  }
+  assert.equal(a.done,true);
+  assert.deepEqual(rec.events,JSON.parse(JSON.stringify(events)));
 });

@@ -36,6 +36,10 @@ export const pureBonuses={
 // have a curve. Columns are HP at Lv.10/16/20, mature body coefficient,
 // then technique units per D at Lv.10/16/20. No enemy or match state inputs.
 const growth311={
+  sig_twin_shadow:[1.48,1.75,2.25,2.25,1,1,1],
+  sig_daldong:[1.37,1.59,1.92,1.86,1,1,1],
+  sig_shooter:[1.28,1.37,1.62,1.43,1.7,2.1,2.62],
+  sig_rebound:[1.22,1.41,1.83,2.11,1,1,1],
   sig_bomb_reborn: [1.46, 1.505, 1.71, 1.255, 2.27, 2.78, 3.67],
   sig_current: [1.29, 1.27, 1.4, 1.11, 1.82, 2.19, 3],
   sig_dice: [1.32, 1.35, 1.5, 1.17, 2.04, 2.52, 3.64],
@@ -54,7 +58,19 @@ function profile311(base,level,row){
 export function signatureProfile(classId,internalLevel,build={}){
   const profile=Object.hasOwn(SIGNATURE_PROFILES,classId)?SIGNATURE_PROFILES[classId]:
     Object.hasOwn(CLASSES,classId)?CLASSES[classId]:CLASSES.basic;
-  if(Object.hasOwn(growth311,classId))return profile311(profile,levelOf(internalLevel)+1,growth311[classId]);
+  if(Object.hasOwn(growth311,classId)){
+    const result=profile311(profile,levelOf(internalLevel)+1,growth311[classId]);
+    const has=lv=>internalLevel+1>=lv&&build.augmentPicks?.[lv]==='c'?1:0;
+    if(classId==='sig_daldong'){
+      result.hpScale*=1+.05*has(3);
+      if(has(12))result.kickFactor=.94;
+    }
+    if(classId==='sig_rebound'){
+      result.hpScale*=1+.05*(has(3)+has(9));
+      result.mass*=1+.03*(has(6)+has(15));
+    }
+    return result;
+  }
   if(classId==='sig_golden_spin'&&internalLevel>=14&&build.augmentPicks?.[15]==='c')
     return {...profile,bodyPower:profile.bodyPower*1.04};
   if(classId!=='sig_pure_basic')return profile;

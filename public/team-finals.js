@@ -98,6 +98,8 @@ function controls(s,tf,m){
   if(!s.teacher)return '';
   if(tf.stage==='void')return button('teamStartMatch','같은 경기 재시도','sf-primary',off||!tf.canStart)+
     button('teamStop','리그 결과로 종료','sf-danger',off);
+  if(tf.stage==='live')return button('teamSkipResult',tf.skipping?'스킵 처리 중…':'현재 경기 결과 바로 보기','',off||!tf.canSkip);
+  if(tf.stage==='holding')return '<strong role="status">승리 판정 확정</strong>';
   if(tf.stage==='result')return button('teamNext',m.kind==='captain'?'시상 진행':'다음 경기','sf-primary',off||!tf.canNext);
   if(tf.stage!=='ready')return '';
   const values=m.kind==='captain'?[2,3,4,5]:[1,2,3,4];
@@ -182,7 +184,7 @@ export class TeamBoard {
       fields.points=Number(value);
       if(fields.points===matchOf(tf)?.points)return;
     }else if(!(action==='teamReveal'&&['reveal-ready','revealing'].includes(tf.stage))&&
-             !(action==='teamStartMatch'&&tf.canStart)&&!(action==='teamNext'&&tf.canNext))return;
+             !(action==='teamSkipResult'&&tf.canSkip)&&!(action==='teamStartMatch'&&tf.canStart)&&!(action==='teamNext'&&tf.canNext))return;
     return s.cmd(action,fields);
   }
 

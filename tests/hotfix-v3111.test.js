@@ -202,7 +202,7 @@ test('dice and spore · roster, growth, broadcast, result and v3.11.0 local iden
     }
     const build=signaturePreset(id,1),slot=lesson.inventory.slots[i];
     Object.assign(slot,build,{combatVersion:'3.11.0',contentVersion:'3.11.0',buildVersion:'3.11.0',
-      abilityRevision:16,ballName:i?'포자복':'주사위볼',lastForge:{resultId:'paid'+i}});
+      abilityRevision:16,economyVersion:'signature-economy-v3.11.0',ballName:i?'포자복':'주사위볼',lastForge:{resultId:'paid'+i}});
     return {...signaturePreset(id,19),id,name:id};
   });
   const original=lesson.inventory.slots.map(s=>[s.instanceId,s.classId,s.ballId,s.lastForge.resultId]);

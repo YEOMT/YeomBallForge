@@ -76,11 +76,13 @@ export function channelCards(s,frame){
 
 export function cupControls(s,cp){
   if(!s.teacher)return '';
-  const off=blocked(s);
+  const off=blocked(s)||cp.skipping||cp.skipHold;
   const intro=cp.stage==='round-intro';
   const advance=intro?'경기 시작':cp.roundSize<=2?'시상 보기':'다음 라운드';
   let controls=button('cupAdvance',advance,'sf-primary',off||!cp.canAdvance);
   if(replayStages.has(cp.stage)){
+    if(cp.skipping||cp.skipHold)controls+='<strong role="status">'+(cp.skipping?'스킵 처리 중…':'승리 판정 확정')+'</strong>';
+    if(cp.canSkip)controls+=button('cupSkipResult','현재 경기 결과 바로 보기','',off);
     if(cp.selectedMatchId)controls+=button('cupRestart','처음부터 보기','',off,cp.selectedMatchId);
     controls+=button('cupAuto',cp.watchMode==='auto'?'자동 중계 끄기':'자동 중계 켜기',cp.watchMode==='auto'?'sf-selected':'',off);
     if(cp.selectedMatchId)controls+=button('cupBracket','대진표로 전환','',off);
@@ -181,7 +183,7 @@ export class CupBoard{
     this.board.classList.toggle('cup-overview',overview&&!this.detail);
     if(overview)controls=button('cupDetail',this.detail?'한눈에 보기':'상세 대진')+controls;
     set(this.actions,controls);
-    const channelKey=[cp.stageId,cp.channelRevision,cp.bracketRevision,blocked(s)].join('/');
+    const channelKey=[cp.stageId,cp.channelRevision,cp.bracketRevision,cp.canSkip,cp.skipping,cp.skipHold,blocked(s)].join('/');
     if(this.channelKey!==channelKey){
       this.channelKey=channelKey;
       set(this.channels,channelCards(s,frame));

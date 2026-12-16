@@ -9,7 +9,8 @@ import {recordedFrames} from './replay-record.js';
 import {ensure} from '../../packages/protocol/index.js';
 import {CUP_TIME} from './cup-presentation.js';
 
-export const TEAM_COMMANDS=['teamReveal','teamSetPoints','teamStartMatch','teamNext'];
+import {skipBudget} from './skip-budget.js';
+export const TEAM_COMMANDS=['teamSkipResult','teamReveal','teamSetPoints','teamStartMatch','teamNext'];
 const REVEAL_MS=3000;
 const active=new Set(['countdown','live','holding']);
 
@@ -57,6 +58,7 @@ export class TeamFinal {
   get current(){return this.matches[this.index];}
   get currentMatchId(){return this.current?.matchId??null;}
   transition(stage,ms=0){
+    this.skipping=false;
     this.stage=stage;
     this.remainingMs=ms;
     this.stageRevision++;
@@ -98,6 +100,11 @@ export class TeamFinal {
       case 'teamStartMatch':
         ensure(this.stage==='ready'||this.stage==='void','시작할 수 있는 경기가 없습니다.');
         this.start(now);
+        break;
+      case 'teamSkipResult':
+        ensure(r.phase==='BATTLE'&&this.stage==='live'&&!this.skipping&&!m.resultCommitted,'진행 중인 경기만 바로 볼 수 있습니다.');
+        this.skipping=true;
+        this.stageRevision++;
         break;
       case 'teamNext':
         ensure(this.stage==='result'&&m.resultCommitted,'승리 연출이 끝난 뒤 진행하세요.');
@@ -178,9 +185,9 @@ export class TeamFinal {
     Object.assign(m,{winnerTeam,winnerId,reason:a.reason,reasonCode:a.outcome.reason,finalHash,
       resultCommitted:true,status:'holding'});
     this.record=null;
-    this.transition('holding',CUP_TIME.hold);
+    this.transition('holding',this.skipping?1800:CUP_TIME.hold);
   }
-  tick(now){
+  tick(now,scheduled=true){
     const r=this.room,revision=this.stageRevision;
     let delta=Math.max(0,now-r.lastTickAt);
     r.lastTickAt=Math.max(now,r.lastTickAt);
@@ -195,8 +202,9 @@ export class TeamFinal {
     if(this.stage==='live'){
       r.accumulator+=Math.min(1000,delta)*60;
       try{
-        while(r.accumulator>=1000&&this.stage==='live'){
-          r.accumulator-=1000;
+        const extra=skipBudget(this.skipping&&scheduled);
+        while(this.stage==='live'&&(r.accumulator>=1000||extra())){
+          r.accumulator=Math.max(0,r.accumulator-1000);
           const a=this.arena;
           stepArena(a);
           if(!a.balls.every(b=>[b.hp,b.x,b.y,b.vx,b.vy,b.kx,b.ky].every(Number.isFinite))){this.invalidate();return true;}
@@ -232,6 +240,7 @@ export class TeamFinal {
     return {stage:this.stage,stageRevision:this.stageRevision,frozenAt:this.frozenAt,freezeRevision:this.freezeRevision,
       revealed,teams:visible?this.teams:[],matches,currentMatchId:this.currentMatchId,
       remainingMs:this.remainingMs,score:this.score,error:this.error,
+      skipping:this.skipping,canSkip:control&&this.stage==='live'&&!this.skipping,
       canStart:control&&['ready','void'].includes(this.stage),
       canSetPoints:control&&this.stage==='ready'&&this.current.kind!=='regular',
       canNext:control&&this.stage==='result',...this.result};

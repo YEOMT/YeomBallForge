@@ -16,11 +16,11 @@ for(const decision of ['accept','decline','expire'])test('retired local receipt 
   acknowledgePracticeForge(lesson,0,'paid',at+400);
   assert.equal(migrateRetiredBomb(slot(),at+401),'');
   if(decision==='expire')tickPracticeLesson(lesson,at+30400);
-  else practiceForge(lesson,0,'hidden',{offerId:'transfer',accept:decision==='accept'},at+402);
+  else practiceForge(lesson,0,'hidden',{offerId:'transfer',accept:decision==='accept',...(decision==='accept'?{classId:'prism'}:{})},at+402);
   migrateRetiredBomb(slot(),at+30401);
   assert.equal(slot().classId,decision==='accept'?'prism':'sig_pure_basic');
   assert.equal(slot().level,decision==='accept'?1:4);
-  assert.equal(slot().abilityRevision,17);
+  assert.equal(slot().abilityRevision,18);
   assert.equal(slot().lastForge.resolvedOffer.decision,decision==='accept'?'accepted':decision==='expire'?'expired':'declined');
   assert.equal(inv.tickets,wallet);
   assert.ok(signatureReady(slot()));

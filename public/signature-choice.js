@@ -113,7 +113,7 @@ function descriptionFor(row,text,level){
 export const passiveStage=level=>level===16?'각성(상시)':level===20?'초월(상시)':'상시 패시브';
 export function choiceInfo(row,level,direction){
   const i='abc'.indexOf(direction);
-  const passive=row.id==='sig_pure_basic';
+  const passive=row.id==='sig_pure_basic'||row.id==='sig_rebound';
   if(level===16){
     const [name,description]=row.a[i];
     return {name,description:descriptionFor(row,description),trigger:passive?passiveStage(level):'영역 전개'};

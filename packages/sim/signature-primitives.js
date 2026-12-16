@@ -211,6 +211,7 @@ function crack(a,m,o,p,nx,ny){
 
 // Only a real, approaching damaging projectile can spend this charge.
 // Cancel that object instead of reflecting or synthesizing a second attack.
+import {guardRay} from './shadow313.js';
 import {masonShot311} from './mason-walls311.js';
 export function interceptWard(a,m,shot,x,y,qx,qy){
   const b=shot.owner.sig?.enemy;
@@ -225,6 +226,7 @@ export function interceptWard(a,m,shot,x,y,qx,qy){
     if(ward.domainId&&!inside(b.sig.zone,{x:qx,y:qy}))continue;
     if(ward.follow){ward.x=b.x;ward.y=b.y;}
     shot.cancelled=true;
+    if(shot.scope)shot.intercept={x:pos.x,y:pos.y,r:ward.r};
     crack(a,m,ward,{x:qx,y:qy},dx/r,dy/r);
     a.sig.monitor?.(b.id,ward.abilityId,'contacts',1,a.tick);
     return true;
@@ -270,6 +272,17 @@ export function advanceSignatures(a,m){
     }
     if(a.mason311&&(o.vx||o.vy)&&masonShot311(a,o,x,y,o.x,o.y))return !o.cancelled;
     if((o.vx||o.vy)&&(!zone||inside(zone,o))&&interceptWard(a,m,o,x,y,o.x,o.y))return false;
+    if(t.sig.state.shadow&&o.damage>0&&(o.vx||o.vy||o.x2!=null)&&(!zone||inside(zone,t.sig.state.shadow))){
+      const scale=b.sig.damageScale;
+      const ceiling=(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)*scale;
+      const available=Math.min(o.damage*scale,ceiling-o.root.used);
+      const absorbed=guardRay(t,x,y,o.x2??o.x,o.y2??o.y,o.r,available,o.root.id);
+      if(absorbed){
+        o.root.used+=absorbed;
+        o.damage-=absorbed/scale;
+        if(o.damage<=1e-8)return false;
+      }
+    }
     if(zone&&!inside(zone,t))return true;
     if((o.barrier?dist(t.x-o.x,t.y-o.y):pointDistance(o,t,x,y))>o.r+t.r)return true;
     // A gap ward clips only the incoming component of the defender's

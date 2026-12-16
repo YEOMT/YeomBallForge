@@ -2,7 +2,7 @@ import {SIGNATURE_META,SIGNATURE_CLASSES,signatureFormName} from './signature-v3
 import {placementRating} from './league.js';
 import {streakReward} from './signature-economy.js';
 import {effectiveDisplayLevel,TICKETS_PER_CORRECT} from './economy.js';
-import {signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
+import {resumeOffers,signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
 import {ensure,PREPARATION} from '../protocol/index.js';
@@ -25,7 +25,6 @@ export function createPracticeLesson(questions,prefix='practice',{now=0,draw=Mat
     current:null,answers:{},history:[],ledger:questions.map(()=>({lastAt:null,lastOrdinal:-1})),receipts:{}};
 }
 function startPracticeForge(lesson,at){
-  if(signatureBuild(lesson.inventory)&&lesson.current&&!lesson.current.result)lesson.quizStreak=0;
   lesson.phase='FORGE';lesson.phaseStartedAt=at;lesson.deadline=at+PREPARATION.forgeMs;}
 function finalizePracticeInventory(lesson){
   ensureInventoryCore(lesson.inventory);
@@ -42,16 +41,17 @@ function finalizePracticeInventory(lesson){
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
 function resumePracticeSlot(b){
-  const previous=b?.abilityRevision===17&&b.buildVersion==='3.11.1'?'3.11.1':b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
+  const previous=b?.abilityRevision===17&&['3.12.0','3.11.1'].includes(b.buildVersion)?b.buildVersion:b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
   if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
-    b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==previous||
+    b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==(previous==='3.12.0'?'3.11.1':previous)||
     b.economyVersion!==(b.abilityRevision>=16?'signature-economy-v3.11.0':b.abilityRevision===15?'signature-economy-v3.10.0':b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
     (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
   // A pending, locally owned v3.10 choice has already been paid for.
-  if(b.abilityRevision===15&&b.lastForge?.version===b.economyVersion&&b.pendingChoice==='bulk')
+  if(b.abilityRevision>=15&&b.lastForge?.version===b.economyVersion&&b.pendingChoice==='bulk')
     b.lastForge.version=SIGNATURE_META.economyVersion;
   if(SIGNATURE_CLASSES[b.classId]?.fixedName)b.ballName=signatureFormName(b.classId,b.level);
   Object.assign(b,SIGNATURE_META);
+  resumeOffers(b,Date.now(),Math.random);
 }
 
 export function tickPracticeLesson(lesson,now){
@@ -120,8 +120,8 @@ function applyLocal(lesson,slotId,msg,now,draw=lesson.draw){
     const settle=b.classId==='sig_bomb'&&['ackForge','hidden'].includes(msg.type);
     const draft=settle?{...b,...SIGNATURE_META}:b;
     const result=signatureAction(draft,{
-      ...signatureRef(b),resultId:b.resetChoiceId??b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
-    },now,{draw,allowNew:lesson.phase!=='DRAINING'});
+      ...signatureRef(b),resultId:b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
+    },now,{draw,candidateDraw:lesson.candidateDraw,allowNew:lesson.phase!=='DRAINING'});
     if(settle){
       if(draft.classId==='sig_bomb')for(const k of Object.keys(SIGNATURE_META))draft[k]=b[k];
       Object.assign(b,draft);

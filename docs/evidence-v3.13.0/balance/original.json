@@ -1,0 +1,450 @@
+[
+  {
+    "l": "crimson",
+    "r": "gravity",
+    "level": 20,
+    "seed": 31200,
+    "result": [
+      "a",
+      367,
+      "마지막 생존",
+      1.845512820512801,
+      0,
+      "6a535561ed5851fe49961a817285901261036a3fecf141d1ea5f1612d1002763"
+    ]
+  },
+  {
+    "l": "frost",
+    "r": "hourglass",
+    "level": 23,
+    "seed": 31201,
+    "result": [
+      "a",
+      557,
+      "마지막 생존",
+      0,
+      208.40582810256424,
+      "4c77bd022286d805aa1e7858d1139f4d79972dd27c6e1ac758680ddcf98e4044"
+    ]
+  },
+  {
+    "l": "bolt",
+    "r": "gomu_pirate",
+    "level": 20,
+    "seed": 31202,
+    "result": [
+      "a",
+      418,
+      "마지막 생존",
+      112.73282051282054,
+      0,
+      "07e48508b200dd4a5e0254ffe2f49e1d772eccf7561cf2c2274fb19ab0d15c92"
+    ]
+  },
+  {
+    "l": "mace",
+    "r": "muhahan",
+    "level": 23,
+    "seed": 31203,
+    "result": [
+      "b",
+      727,
+      "마지막 생존",
+      48.50586310256428,
+      0,
+      "125da0982d82859b6dc092a3910a8cdce27768c8a30cb0f95427ac44b73568fe"
+    ]
+  },
+  {
+    "l": "seed",
+    "r": "sig_brawler",
+    "level": 20,
+    "seed": 31204,
+    "result": [
+      "b",
+      365,
+      "마지막 생존",
+      0,
+      174.54532051282044,
+      "638dc951ba60ea64a5fdb4e6c9d07b0250b65a6a084556527e8f864ee648f2d9"
+    ]
+  },
+  {
+    "l": "blade",
+    "r": "sig_taichi",
+    "level": 23,
+    "seed": 31205,
+    "result": [
+      "a",
+      684,
+      "마지막 생존",
+      0,
+      240.94128955963276,
+      "a32bc60ced4a5826e16bf7f5af4458edd12278cea432148a229518bce4def234"
+    ]
+  },
+  {
+    "l": "portal",
+    "r": "sig_rail",
+    "level": 20,
+    "seed": 31206,
+    "result": [
+      "a",
+      458,
+      "마지막 생존",
+      95.3201464,
+      0,
+      "a50a7e7d428671845d32ab612022818b332064d04449a0d4e0857030e94591f7"
+    ]
+  },
+  {
+    "l": "summoner",
+    "r": "sig_pure_basic",
+    "level": 23,
+    "seed": 31207,
+    "result": [
+      "b",
+      990,
+      "마지막 생존",
+      206.21594774999997,
+      0,
+      "783c97048bc4a940fc778abccd2f7bc8976cdfb71ffa390f4ffd3ed036ba16f9"
+    ]
+  },
+  {
+    "l": "crystal",
+    "r": "sig_one_punch",
+    "level": 20,
+    "seed": 31208,
+    "result": [
+      "a",
+      625,
+      "마지막 생존",
+      82.78997319999979,
+      0,
+      "a417de9120d7695ab2a51086ad97078045956ec9baa9fde3eeb3bee6d89fbbfa"
+    ]
+  },
+  {
+    "l": "beam",
+    "r": "sig_balloon",
+    "level": 23,
+    "seed": 31209,
+    "result": [
+      "a",
+      530,
+      "마지막 생존",
+      0,
+      308.0298500000001,
+      "30c534eb142f3bf0a5b8a6e6635b7ec5928460c75c24a4af15c4aa84e97130b7"
+    ]
+  },
+  {
+    "l": "cue_master",
+    "r": "sig_warlord",
+    "level": 20,
+    "seed": 31210,
+    "result": [
+      "b",
+      491,
+      "마지막 생존",
+      0,
+      189.12923076923065,
+      "820d51e865a73ead9df259049defdbf681530308722174b4317536903ff10295"
+    ]
+  },
+  {
+    "l": "scrap_mech",
+    "r": "sig_golden_spin",
+    "level": 23,
+    "seed": 31211,
+    "result": [
+      "b",
+      477,
+      "마지막 생존",
+      156.10139813461552,
+      0,
+      "353ca09b390db14bcbafb3bda5dea1e1152bfd607a964f9e1545b87b3aed70a2"
+    ]
+  },
+  {
+    "l": "prism",
+    "r": "sig_vampire",
+    "level": 20,
+    "seed": 31212,
+    "result": [
+      "a",
+      578,
+      "마지막 생존",
+      74.91450000000002,
+      0,
+      "36dfead3c4dc0c9941d6cf9b48ddb721cae4840af84ebddfb6b2db24ee4b67ff"
+    ]
+  },
+  {
+    "l": "gravity",
+    "r": "sig_bomb_reborn",
+    "level": 23,
+    "seed": 31213,
+    "result": [
+      "a",
+      1094,
+      "마지막 생존",
+      0,
+      11.862827826906113,
+      "91fa06b5d53a4d973291369ba6fa3b467023367c7772f02aff607e3c1b7c6e78"
+    ]
+  },
+  {
+    "l": "hourglass",
+    "r": "sig_current",
+    "level": 20,
+    "seed": 31214,
+    "result": [
+      "b",
+      1069,
+      "마지막 생존",
+      0,
+      92.18564102564113,
+      "9a9ae19e62d2ef76e2ed10471e3eda47f2482c3e3fa97241fcf4c5d53e6aa80e"
+    ]
+  },
+  {
+    "l": "gomu_pirate",
+    "r": "sig_dice",
+    "level": 23,
+    "seed": 31215,
+    "result": [
+      "a",
+      925,
+      "마지막 생존",
+      0,
+      237.33761058000005,
+      "6a3232bd053ea5cbb43cde7fce532e4f7c07fb5a0159995ed2a26181bc770234"
+    ]
+  },
+  {
+    "l": "muhahan",
+    "r": "sig_mason",
+    "level": 20,
+    "seed": 31216,
+    "result": [
+      "a",
+      1355,
+      "마지막 생존",
+      127.75709999999995,
+      0,
+      "8a456cf769b87ca28b25f8044684fe7fd787a88fdf676810ecfe3c521c338eac"
+    ]
+  },
+  {
+    "l": "sig_brawler",
+    "r": "sig_pendulum",
+    "level": 23,
+    "seed": 31217,
+    "result": [
+      "b",
+      623,
+      "마지막 생존",
+      445.47879597400015,
+      0,
+      "90988de7644854d3d5612b72f89555d7fd9d4cc6cc430a10d8c1fbba195d15f3"
+    ]
+  },
+  {
+    "l": "sig_taichi",
+    "r": "sig_sporearmor",
+    "level": 20,
+    "seed": 31218,
+    "result": [
+      "b",
+      624,
+      "마지막 생존",
+      0,
+      92.39199583371195,
+      "6b2edc59db7bb6e57b5eb44c33ed2d544e0ea67a8ea5edc060ab01868b00e019"
+    ]
+  },
+  {
+    "l": "sig_rail",
+    "r": "crimson",
+    "level": 23,
+    "seed": 31219,
+    "result": [
+      "b",
+      705,
+      "동시 타격 판정 · 치명타 직전 체력",
+      0,
+      0,
+      "b0449a5fcf441f9566c7d13cb87656f93c41f64159f4a31fb1c8a9b8d08f5ca9"
+    ]
+  },
+  {
+    "l": "sig_pure_basic",
+    "r": "frost",
+    "level": 20,
+    "seed": 31220,
+    "result": [
+      "b",
+      932,
+      "마지막 생존",
+      0,
+      65.94899999999993,
+      "9fd6a1602073b906eaf10850ab42242ebca80953b720e7b798e4da4145161c99"
+    ]
+  },
+  {
+    "l": "sig_one_punch",
+    "r": "bolt",
+    "level": 23,
+    "seed": 31221,
+    "result": [
+      "b",
+      375,
+      "마지막 생존",
+      126.83684020000008,
+      0,
+      "91a03c3f307244fa42da395808c78a41724a8066f5e5cd07785575433539b830"
+    ]
+  },
+  {
+    "l": "sig_balloon",
+    "r": "mace",
+    "level": 20,
+    "seed": 31222,
+    "result": [
+      "b",
+      304,
+      "마지막 생존",
+      0,
+      253.02499999999998,
+      "c3161b7f60aa1802a45975218667c62628b6b411931b59c889112830e61c9008"
+    ]
+  },
+  {
+    "l": "sig_warlord",
+    "r": "seed",
+    "level": 23,
+    "seed": 31223,
+    "result": [
+      "a",
+      439,
+      "마지막 생존",
+      0,
+      288.4999569358974,
+      "25d9bc4efd99baf94925ca2416b57cf131a2da0604968b7bbf50a9ae15b268e2"
+    ]
+  },
+  {
+    "l": "sig_golden_spin",
+    "r": "blade",
+    "level": 20,
+    "seed": 31224,
+    "result": [
+      "a",
+      491,
+      "마지막 생존",
+      2.8892307692305117,
+      0,
+      "2f47aa27439646080fe6c5d445d21ac83fde3b800efd58d9e726ad163948b739"
+    ]
+  },
+  {
+    "l": "sig_vampire",
+    "r": "portal",
+    "level": 23,
+    "seed": 31225,
+    "result": [
+      "a",
+      485,
+      "마지막 생존",
+      0,
+      187.80430117179478,
+      "e95daffd58efe58e6989a8c564d382bc3732e90f30ac768edd2824eaa3b536c5"
+    ]
+  },
+  {
+    "l": "sig_bomb_reborn",
+    "r": "summoner",
+    "level": 20,
+    "seed": 31226,
+    "result": [
+      "b",
+      1214,
+      "마지막 생존",
+      0,
+      144.97078644800004,
+      "00ef2f1730197027e3397ad69e8c6534829093139ba98622f976164508586374"
+    ]
+  },
+  {
+    "l": "sig_current",
+    "r": "crystal",
+    "level": 23,
+    "seed": 31227,
+    "result": [
+      "a",
+      1054,
+      "마지막 생존",
+      0,
+      82.38751076923107,
+      "03b846f0b1e2deef25f0a30323e24b70e1ef84304a2631275aab61deabecae16"
+    ]
+  },
+  {
+    "l": "sig_dice",
+    "r": "beam",
+    "level": 20,
+    "seed": 31228,
+    "result": [
+      "b",
+      642,
+      "마지막 생존",
+      0,
+      130.4771395968001,
+      "3c5af2a8a1b929f6411a95d48053f310695e474fa864624e43ded3b551dfcb6f"
+    ]
+  },
+  {
+    "l": "sig_mason",
+    "r": "cue_master",
+    "level": 23,
+    "seed": 31229,
+    "result": [
+      "b",
+      1243,
+      "마지막 생존",
+      86.88465528750002,
+      0,
+      "158ef41315a1200bc9c30b6eb807324a2063a0f28a81d372d2fddf93e9e3cee1"
+    ]
+  },
+  {
+    "l": "sig_pendulum",
+    "r": "scrap_mech",
+    "level": 20,
+    "seed": 31230,
+    "result": [
+      "b",
+      1007,
+      "마지막 생존",
+      0,
+      66.71457475000003,
+      "fd26e005535435754ad603236cd56ad8547d3f8953b0071df20ef2badadb229c"
+    ]
+  },
+  {
+    "l": "sig_sporearmor",
+    "r": "prism",
+    "level": 23,
+    "seed": 31231,
+    "result": [
+      "a",
+      829,
+      "마지막 생존",
+      0,
+      226.72170263060906,
+      "4e8efa07ccb5cd7fb10eca2b344903badc7afb10efd8cc1c02d3bf428f6670ab"
+    ]
+  }
+]

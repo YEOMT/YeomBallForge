@@ -1,0 +1,4 @@
+{"id":"sig_twin_shadow","normal":33.8,"hidden":25,"levels":[55,30,45,31.7,22.5],"stats":{"guards":1547,"absorbed":32435,"merges":982}}
+{"id":"sig_daldong","normal":85,"hidden":78.1,"levels":[85,85,85,88.3,80],"stats":{"complete":161,"meanSeconds":18.05393374741201,"lostBefore":18}}
+{"id":"sig_shooter","normal":88.8,"hidden":83.3,"levels":[60,100,85,93.3,92.5],"stats":{"installed":1544,"shots":663,"miss":803,"blocks":7}}
+{"id":"sig_rebound","normal":69.4,"hidden":62.5,"levels":[90,85,80,63.3,55],"stats":{"ticksByHeat":[60373,62208,63082,44330,32035,77883,13084],"spent":1912,"postSpeed":200.47561142571286}}
