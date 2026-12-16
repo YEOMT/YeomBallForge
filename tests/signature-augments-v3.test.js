@@ -27,7 +27,10 @@ function collector(id){
 }
 test('the giant fruit consumes exactly three separate contacts, including a mixed-build pickup',()=>{
   const {arena,owner,object,run}=collector('seed');
-  object('seed',110);
+  const planted=object('seed',110);
+  assert.equal(run(90,15,'c'),false);
+  assert.ok(!planted.gathered); // planting under the owner is not a return trip
+  planted.leftOwner=true;
   assert.equal(run(91,15,'c'),false);
   assert.equal(run(132,15,'c'),false);
   const carrier=arena.sig.objects.find(o=>o.kind==='pip');
@@ -36,7 +39,7 @@ test('the giant fruit consumes exactly three separate contacts, including a mixe
   carrier.x=owner.x;
   assert.equal(run(133,15,'c'),false);
   assert.equal(owner.sig.state.augments.harvested,2);
-  object('seed',108);
+  object('seed',108).leftOwner=true;
   assert.equal(run(174,15,'c'),true);
   assert.equal(owner.sig.state.augments.harvested,0);
   assert.equal(arena.sig.objects.filter(o=>o.kind==='fruit').length,1);

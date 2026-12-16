@@ -1,0 +1,61 @@
+{
+  "mode": "individual_tournament",
+  "students": 2,
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.13.2",
+    "contentVersion": "3.13.2",
+    "combatVersion": "3.13.2",
+    "economyVersion": "signature-economy-v3.13.0",
+    "abilityRevision": 19
+  },
+  "transport": "WebSocket 127.0.0.1, no compression, stepped Date.now, production tick loop",
+  "commands": 23,
+  "rejections": [
+    {
+      "label": "cannot switch after start",
+      "role": "teacher",
+      "type": "settings",
+      "message": "로비에서만 설정할 수 있습니다."
+    },
+    {
+      "label": "draining",
+      "role": "student",
+      "type": "enhance",
+      "message": "지금은 강화하거나 대결할 수 없습니다."
+    },
+    {
+      "label": "student skip",
+      "role": "student",
+      "type": "cupSkipResult",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    }
+  ],
+  "maxPacketBytes": 21650,
+  "replayChunks": 0,
+  "battlePackets": 860,
+  "connections": 3,
+  "twoSlots": true,
+  "league": "1 consented duel settled during DRAINING",
+  "rounds": [
+    1
+  ],
+  "selectedSkip": true,
+  "awards": [
+    "league",
+    "tournament",
+    "combined"
+  ],
+  "rematch": true,
+  "elapsedMs": 13954,
+  "performance": {
+    "cpuMs": 3204,
+    "sampledPeakRssMiB": 134.87109375,
+    "commands": 20,
+    "p95AckMs": 34.92509999999993,
+    "maxAckMs": 64.05430000000001
+  },
+  "status": "PASS"
+}

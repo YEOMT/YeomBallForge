@@ -4,6 +4,8 @@ import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from '.
 import {movementSlow} from './domain-control.js';
 import {fourView,defendFour} from './four313.js';
 import {bodyRemainder,guardRay,shieldContact} from './shadow313.js';
+import {recordTime,considerRewind,resolveRewind,splitSpectrum,collectColor,growSeed} from './identity3132.js';
+import {bendImpact} from './phi3132.js';
 import {sixSnapshot} from './signature-new311.js';
 import {movePendulum311,constrainPendulum311,pendulumKick311} from './pendulum-constraint311.js';
 import {masonBodies311,masonShot311} from './mason-walls311.js';
@@ -77,6 +79,11 @@ function reflectedPower(h){
 function skillWindow(h) {
   const b=h.source, lv=b.level+1, k=h.kind;
   if(!b.sig)return 1;
+  if(lv>=16&&lv<20){
+    if(b.classId==='crimson'&&k==='blaze')return 1.06;
+    if(b.classId==='bolt'&&k==='dash')return 1.08;
+    if(b.classId==='gravity'&&k==='collapse')return 1.12;
+  }
   switch(b.classId){
     case 'crimson':
       if(lv<6&&(k==='burn'||k==='signature-heat'))return .78;
@@ -91,6 +98,9 @@ function skillWindow(h) {
       if(lv>=16&&lv<20&&(k==='signature-intersect'||k==='signature-bend'))return .85;
       break;
     case 'scrap_mech':
+      if(lv>=16&&lv<20&&(h.heroEntity?.kind==='hero-scrap-blade'||
+        ['signature-plate','signature-hunter','signature-booster','signature-reverse'].includes(k)))
+        return (lv<18&&k==='scrap_mech'?1.10:1)*1.12;
       if(lv<18&&k==='scrap_mech')return 1.10;
       break;
     case 'gravity':
@@ -108,7 +118,7 @@ function skillWindow(h) {
       if(lv>=9&&lv<20&&k==='signature-shatter')return 1.15;
       break;
     case 'cue_master':
-      if(lv>=16&&k==='hero-cue'&&h.heroEntity?.bounces>=2)return 1.12;
+      if(lv>=16&&k==='hero-cue')return [1,1.08,1.18,1.35][Math.min(3,h.heroEntity?.bounces??0)];
       break;
     case 'summoner':
       if(lv>=9&&lv<20&&(k==='signature-flank'||k==='signature-mirror-shadow'))return 1.12;
@@ -466,9 +476,22 @@ function onTimer(a, b) {
       dot.next += 30;
     }
   }
-  if (b.delayed && b.delayed.at <= t) {
+  const state=b.sig?.state,clock=state?.clock;
+  if(state?.focus?.at===t){
+    const f=state.focus;delete state.focus;
+    shoot(a,b,'prism',f.angle,{...cl,...f,power:cl.power*.6,projectile:{white:true,focus:true}});
+    emit(a,'skill','spectrum-focus',b,b.sig.enemy,f.origin.x,f.origin.y,{angle:f.angle,rootAttackId:f.rootAttackId});
+  }
+  if(clock?.rift?.at===t){
+    const r=clock.rift;delete clock.rift;
+    const target=b.sig.enemy;
+    emit(a,'skill','time-rift',b,target,r.x,r.y,{r:38,rootAttackId:r.root});
+    if(target?.alive&&Math.hypot(target.x-r.x,target.y-r.y)<=38+target.r)
+      hit(a,b,target,'echo',cl.power*r.share,r,{reactive:true,attackId:r.root,timeRift:true});
+  }
+  if (b.delayed && b.delayed.at <= t&&clock?.request?.echo!==b.delayed) {
     const { target } = b.delayed;
-    if (target.alive) hit(a, b, target, 'echo', cl.power, b, { reactive: true,attackId:b.delayed.rootAttackId });
+    if (target.alive) hit(a, b, target, 'echo', cl.power*(b.delayed.share??1), b, { reactive: true,attackId:b.delayed.rootAttackId });
     b.delayed = null;
   }
   if (b.classId === 'tide' && b.charge >= 2 && !(b.awakeningState?.ready&&t-b.awakeningState.readyAt<18)) {
@@ -529,7 +552,8 @@ function onTimer(a, b) {
       if (target) {
         action(a,b,'prism');
         const angle = Math.atan2(target.y - b.y, target.x - b.x);
-        for (const delta of [-.17, 0, .17]) shoot(a, b, 'prism', angle + delta*combatScale(b,'spread'));
+        if(b.sig)splitSpectrum(a,b,angle,combatScale(b,'spread'),shoot,emit);
+        else for (const delta of [-.17, 0, .17]) shoot(a, b, 'prism', angle + delta*combatScale(b,'spread'));
       }
       b.next = t + cl.cooldown;
       break;
@@ -692,7 +716,7 @@ function move(a, b) {
   const approach=a.impact && b.classId==='mace' ? IMPACT_MACE : ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!flinching&&(!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase));
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
-  const factor = movementSlow(a,b) * (b.rageUntil >= a.tick ? 1.18 : 1);
+  const factor = movementSlow(a,b) * (b.sig?.state.phi?.left?1.12:1) * (b.rageUntil >= a.tick ? 1.18 : 1);
   const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (b.sig?.fourView?(b.sig.state.drive??1):a.expansion?contactDrive(b,a.tick):1)) * factor;
   // During the brief local flinch the motor coasts. Earned momentum still
   // integrates and active ability clocks advance at their normal tick rate.
@@ -714,6 +738,12 @@ function move(a, b) {
   if ((b.x < lo && b.vx+b.kx < 0) || (b.x > right && b.vx+b.kx > 0)) { wallNx=b.x<lo?-1:1;bounceAxis(b,'vx','kx',wallNx);wall=true; }
   if ((b.y < lo && b.vy+b.ky < 0) || (b.y > bottom && b.vy+b.ky > 0)) { wallNy=b.y<lo?-1:1;bounceAxis(b,'vy','ky',wallNy);wall=true; }
   b.x = clamp(b.x, lo, right); b.y = clamp(b.y, lo, bottom);
+  // Credit only the actual tangent displacement, before a corner changes the tangent.
+  const ride=b.sig?.state.rail39;
+  if(ride?.sliding&&b.teleportedAt!==a.tick){
+    ride.covered=Math.min(ride.goal,ride.covered+Math.max(0,(b.x-b.px)*ride.tx+(b.y-b.py)*ride.ty));
+    ride.remaining=ride.goal-ride.covered;
+  }
   b.previousAngle=b.angle;
   if(!(b.classId==='saw'&&(b.state.overheatUntil??-1)>=a.tick))b.angle = (b.angle + (cl.spin || .032)*combatScale(b,'spin')) % TAU;
   if (!wall) return;
@@ -727,7 +757,8 @@ function move(a, b) {
   if (impact && impact.until >= a.tick && !b.wallRoots?.has(impact.attackId) &&
       impact.nx*wallNx+impact.ny*wallNy>.25 && impactKx*wallNx+impactKy*wallNy>35) {
     (b.wallRoots??=new Set()).add(impact.attackId);
-    hit(a, impact.source, b, 'wallslam', impact.power??impact.source.cl.wallPower, impact.source, { reactive: true, attackId: impact.attackId,awakeningId:impact.awakeningId,evolutionId:impact.evolutionId,
+    const crush=impact.wallFullyCharged&&impact.source.sig&&impact.source.classId==='mace';
+    hit(a, impact.source, b, 'wallslam', (impact.power??impact.source.cl.wallPower)*(crush?1.2:1), impact.source, { reactive: true, attackId: impact.attackId,awakeningId:impact.awakeningId,evolutionId:impact.evolutionId,
       nx:wallNx,ny:wallNy,x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,impactOriginTick:impact.at,wallContact:true,contactEnergy:wallEnergy,wallFullyCharged:impact.wallFullyCharged,domainId:impact.domainId,heroBudgetIds:impact.heroBudgetIds,heroAttackCap:impact.heroAttackCap });
   }
   b.wallHit = null;
@@ -972,8 +1003,9 @@ function orbitHits(a, b, live) {
       const finisher = trinity && b.combo === 0;
       const charged=b.classId==='mace'&&(b.state.wallCharge??0)>=3;
       const sawPower=b.classId==='saw'?1+(b.state.heat??0)*.12:1;
-      hit(a, b, target, w.kind, b.cl.power * (finisher ? 1.8 : charged?1.25:sawPower), w,
-        { push: finisher ? 150 : (b.cl.push || 0)*(charged?1.25:1), wall: w.kind === 'mace', wallCharged:(b.state.wallCharge??0)>0,wallFullyCharged:charged,status: w.kind === 'thorn' ? 'poison' : null });
+      const mace=b.sig&&b.classId==='mace';
+      hit(a, b, target, w.kind, b.cl.power * (mace?1.10:1) * (finisher ? 1.8 : charged?(mace?1.45:1.25):sawPower), w,
+        { push: finisher ? 150 : (b.cl.push || 0)*(charged?(mace?1.40:1.25):1), wall: w.kind === 'mace', wallCharged:(b.state.wallCharge??0)>0,wallFullyCharged:charged,status: w.kind === 'thorn' ? 'poison' : null });
       if(charged){b.state.wallCharge=0;emit(a,'skill','mace-charge',b,target,w.x,w.y);}
       if (finisher) emit(a, 'skill', 'triad', b, target, target.x, target.y, { r: 28 });
     }
@@ -1012,10 +1044,12 @@ function advanceObjects(a, live) {
           expired.add(o);
         }
       } else if (o.kind === 'seed') {
+        if(b.sig&&o.gathered){expired.add(o);continue;}
+        const bloom=b.sig&&growSeed(o,a.tick)===2&&b.level>=15&&b.level<19;
         if(resolveDomainSeed(a,o,mechanics,expired))continue;
         const armed = a.tick >= o.born + cl.armTicks;
         if (a.tick >= o.expires || (armed && nearby(a, o, cl.triggerRange, b, 1).length)) {
-          pulse(a, b, 'bloom', o, o.mythicRange??cl.range*(o.evoRange??1), cl.power, cl.maxTargets);
+          pulse(a, b, 'bloom', o, o.mythicRange??cl.range*(o.evoRange??1), cl.power*(bloom?1.15:1), cl.maxTargets);
           expired.add(o);
         }
       } else if (o.kind === 'gravity' && a.tick >= o.expires) {
@@ -1140,7 +1174,7 @@ function applyDamage(a) {
       ...h.signatureRoot,rawBeforeModifiers:basis,rawAfterModifiers:raw,rootCapped:basis+1e-8<requested
     };
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
-    h.value = source ? defend(a, h, guarded) : guarded;h.blocked=Math.max(0,raw-h.value);
+    h.value = source ? defend(a, h, guarded*(target.sig?.state.clock?.guardUntil>=a.tick?.90:1)) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
     if(target.sig?.fourView){
       h.value=defendFour(target,h,h.value);
@@ -1166,6 +1200,8 @@ function applyDamage(a) {
       const amount = h.value * fraction;
       if(h.audit)a.traceContactDamage({...h.audit,kind:h.kind,tick:a.tick,source:h.source.id,
         actualHpLost:amount,burning:h.burningMultiplier,blocked:h.blocked});
+      if(amount>0&&target.sig?.state.clock)considerRewind(a,h,amount);
+      if(amount>0&&h.source?.sig&&h.kind==='prism')collectColor(h.source.sig.state,h.projectile);
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
       const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
@@ -1176,6 +1212,7 @@ function applyDamage(a) {
       const prior = a.impact && actualPush>0 ? motion(target) : null;
       const denied=actualPush!==0&&deniesMotion(a,target,h.source,'kick');
       const kick=denied?0:addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
+      if(h.spin&&kick>0&&!a.sig.grip39&&!isMotionFrozen(a,target))bendImpact(target,prior,motion(target),h.spin,kick);
       if(a.pendulum311&&h.source&&h.source!==target&&actualPush>0)pendulumKick311(a,target,kick);
       if(target.armor&&amount>0&&h.source&&h.source!==target){
         a.traceArmor?.(target,'incoming',{kind:h.kind,damage:amount});
@@ -1202,8 +1239,15 @@ function applyDamage(a) {
         ...impactOf(h,amount,target), ...reaction,
         ...(bodyContact?{bodyContact:true}:{}),
         ...(h.contactEpisodeId?{contactEpisodeId:h.contactEpisodeId,J_actual:h.J_actual}:{}),
-        ...(h.comboIndex!=null?{comboIndex:h.comboIndex,final:h.final}:{}),
+        ...(h.comboIndex!=null?{comboIndex:h.comboIndex,paidIndex:h.paidIndex,final:h.final}:{}),
         ...(h.frozenElement?{element:h.frozenElement,creatorId:h.creatorId}:{}),
+        ...(h.spin&&kick>0?{spinSign:h.spin.dir,outAngle:Math.atan2(target.vy+target.ky,target.vx+target.kx)}:{}),
+        ...(h.apexAngle!=null?{apexAngle:h.apexAngle}:{}),
+        ...(h.fullRide?{fullRide:true}:{}),
+        ...(h.kind==='hero-cue'?{cushions:h.heroEntity?.bounces,
+          ...(h.heroEntity?.bounces>=3?{cushionPoints:h.heroEntity.bankPoints}:{})}:{}),
+        ...(h.diceFace?{face:h.diceFace}:{}),
+        ...(h.projectile?.colorIndex!=null?{colorIndex:h.projectile.colorIndex}:{}),
         ...(prior?{accelerated:motion(target).speed>prior.speed+.01}:{}),
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
       });
@@ -1279,7 +1323,10 @@ export function stepArena(a) {
     a.inset = Math.min(a.width, a.height) * .30 * progress;
   }
   const live = a.balls.filter(b => b.alive);
-  for(const b of live)b.stepStartHpRatio=b.hp/b.maxHp;
+  for(const b of live){
+    b.stepStartHpRatio=b.hp/b.maxHp;
+    if(b.classId==='hourglass'&&b.sig&&b.level>=15)recordTime(b,a.tick);
+  }
   if(a.expansion)prepareExpansion(a,mechanics);
   domainTick(a,mechanics);
   for (const b of live) onTimer(a, b);
@@ -1311,6 +1358,7 @@ export function stepArena(a) {
   if(a.sig)signatureStep(a,mechanics);
   if(a.expansion)for(const b of live)dispatch(b,'step');
   applyDamage(a);
+  for(const b of live)if(b.sig?.state.clock?.request)resolveRewind(a,b,emit);
   if(a.expansion)for(const b of live)dispatch(b,'post');
   if(a.mason311)masonBodies311(a);
   if(a.pendulum311)constrainPendulum311(a);
@@ -1325,6 +1373,8 @@ export function stepArena(a) {
 export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
   const contacts = a.impact?.contacts.filter(c=>c.tick>sinceTick && c.tick>a.tick-12);
   const objects = [...a.objects,...(a.heroProxies??[]).filter(p=>p.active)].map(o => ({ id: o.id, kind: o.kind, ownerId: o.owner.id, x: round(o.x), y: round(o.y), r: o.r,dangerR:o.kind==='gravity'?(o.mythicRange??o.owner.cl.coreRange*(o.coreScale??1)):o.kind==='seed'?(o.mythicRange??o.owner.cl.range*(o.evoRange??1)):undefined,
+    ...(o.seedStage!=null?{seedStage:o.seedStage}:{}),
+    ...(o.colorIndex!=null||o.focus?{colorIndex:o.colorIndex,white:o.white,focus:o.focus}:{}),
     angle: round(o.angle ?? Math.atan2(o.vy ?? 0, o.vx ?? 1)),x2:o.x2,y2:o.y2,ready:o.ready,hp:o.hp,maxHp:o.maxHp,returning:o.returning,warning:o.warning??false,upgraded:o.upgraded??false,greaterUntil:o.greaterUntil,currentPower:o.currentPower,mythicFinal:o.mythicFinal,evolutionId:o.evolutionId,awakeningId:o.awakeningId,hero:o.hero,phase:o.phase,expires:o.expires,halfAngle:o.halfAngle,innerR:o.innerR,lineR:o.lineR??(o.kind==='mycelium'||o.kind==='lighttrail'?2:undefined),domainId:o.domainId??o.domainPop?.domainId??o.domainCross?.domainId,domainSeedFinisher:o.domainSeedFinisher&&domainSourceAllowed(a,o.owner,o)?{...o.domainSeedFinisher}:undefined,shape:o.shape,segments:o.segments,readyAt:o.readyAt,creatorId:o.creatorId,damageOwnerId:o.damageOwnerId,teleportedAt:o.teleportedAt,energy:o.energy,bounces:o.bounces,polarity:o.polarity,growth:o.growth,chargeAt:o.chargeAt,fireAt:o.fireAt,waypoints:o.waypoints,waypoint:o.waypoint,tipReach:o.tipReach }));
   if(a.sig)objects.push(...signatureObjects(a));
   if(a.expansion)for(const b of a.balls)objects.push(...expansionObjects(b));

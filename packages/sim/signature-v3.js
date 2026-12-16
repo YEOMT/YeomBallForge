@@ -1,3 +1,4 @@
+import {phiView} from './phi3132.js';
 import {signatureReady} from '../content/signature-build.js';
 import {activeSignature,signatureName,SIGNATURE_RULESET,SIGNATURE_META,SIGNATURE_CLASSES} from '../content/signature-v3.js';
 import {runAugment} from './signature-augments.js';
@@ -91,12 +92,16 @@ export function signatureStep(a,m){
 export function signatureSnapshot(b){
   const s=b.sig,r=s.state.rail39;
   return {...s.public,status:s.status,
+    ...(b.classId==='mace'&&b.state.wallCharge?{walls:b.state.wallCharge}:{}),
+    ...(s.state.compression?{compression:s.state.compression}:{}),
+    ...(s.state.spectrumMask!=null?{spectrumMask:s.state.spectrumMask,white:s.state.white}:{}),
+    ...(s.state.clock?.view?{rewind:{...s.state.clock.view}}:{}),
     ...(s.adapter&&s.ultimate?{charged:!!s.charged}:{}),
-    ...(r?.sliding?{railNormal:[r.nx,r.ny],railTangent:[r.tx,r.ty],railUntil:r.until,railRoot:r.root.id,
+    ...(r?.sliding?{railNormal:[r.nx,r.ny],railTangent:[r.tx,r.ty],railUntil:r.until,railProgress:r.covered/r.goal,railRoot:r.root.id,
       ...(r.direction?{railWarning:{...r.direction}}:{})}:{}),
     ...(s.state.stored?.q!=null?{storedQi:s.state.stored.q,storedUntil:s.state.stored.until,spin:s.state.stored.spin}:{}),
     ...(s.state.fangBase?{frenzy:b.hp<b.maxHp*.4,fangAim:s.state.fangAim??undefined}:{}),
-    ...(s.state.steel?{spinCharge:s.state.spinCharge,spinAim:s.state.spinAim??undefined}:{}),
+    ...(s.state.steel?{phi:phiView(s.state.phi),spinCharge:s.state.spinCharge,spinAim:s.state.spinAim??undefined}:{}),
     ...(s.state.readyAt!=null?{readyAt:s.state.readyAt}:{}),
     ...(s.state.grabUntil!=null?{grabUntil:s.state.grabUntil}:{}),zone:s.zone?{...s.zone}:null,
     shield:Math.round(s.guard*10)/10,ultimateAt:s.ultimateAt,castUntil:s.castUntil,releasedAt:s.releasedAt};

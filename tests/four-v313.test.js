@@ -223,9 +223,9 @@ test('rebound · corner cap, real pre-spend heat, growth, mitigation, first wall
   const proxy=c.t.sig.state.shadow;
   cross(proxy,130,150);proxy.state='echo';
   shieldContact(c.t.sig.adapter);assert.equal(c.s.state.heat,6);
-  approx(contact(c),c.D*(c.b.contactScale??1)*1.36);assert.equal(c.s.state.heat,0);
+  approx(contact(c),c.D*(c.b.contactScale??1)*1.396);assert.equal(c.s.state.heat,0);
   const f=duel(heat,'b','b','b');walls(f,6);
-  approx(reboundPower(f),1.11+5*.1095);
+  approx(reboundPower(f),1.11+5*.1095*1.10);
   const g=duel(heat,'c','b','c');walls(g,3);
   approx(g.b.cl.mass/c.b.cl.mass,1.06);approx(g.b.cl.hpScale/c.b.cl.hpScale,1.10);
   approx(defendFour(g.b,{kind:'body'},100),97);approx(defendFour(g.b,{kind:'spore311-dot'},100),100);

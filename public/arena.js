@@ -1,3 +1,4 @@
+import {pathInk,statusInk,objectInk,receipts} from './identity-ink.js';
 import {drawSuperArmor} from './super-armor.js';
 import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
@@ -320,7 +321,8 @@ export class ArenaView{
       }
       const previousHit=this.hits.get(e.targetId);
       if(e.type==='ko'&&previousHit){fx.nx=Math.cos(previousHit.direction);fx.ny=Math.sin(previousHit.direction);}
-      const feedback=fx.feedback=feedbackFor(fx);
+      const fist=next.abilityRevision>=19&&e.contact&&events.some(h=>h.tick===e.tick&&h.kind==='punch-contact'&&h.type==='hit'&&h.damage>0);
+      const feedback=fx.feedback=fist?{...feedbackFor(fx),stopMs:55}:feedbackFor(fx);
       const react=(id,dir)=>{
         const previous=this.hits.get(id);
         if(!previous||displayTime-previous.at>=90||feedback.priority>=previous.priority||fx.secondary||
@@ -382,7 +384,7 @@ export class ArenaView{
       this.readout?.accept({...pending,readoutTick:tick});
       collect(this.consume(pending,tick,now));
     }
-    for(const e of sounds)playCombatSound(e,this,sample.frame.width);
+    for(const e of sounds)if(tick-e.tick<=12)playCombatSound(e,this,sample.frame.width);
     if(this.impactPulse&&now-this.impactPulse.at>=280)this.impactPulse=null;
     if(strongest&&!this.options.reduced&&this.options.effects!==false&&sample.frame.mode!=='rumble'){
       const previous=this.impactPulse;
@@ -486,6 +488,7 @@ export class ArenaView{
       }
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
+        if(f.abilityRevision>=19)for(const b of players)pathInk(c,b,f,sample.tick,this.options.reduced||this.options.effects===false);
         for(const b of players)if(b.six&&b.classId!=='sig_bomb_reborn'){
           drawSixParts(c,b,players.find(p=>p.id!==b.id),sample.tick,this.options,f,nextBalls.get(b.id),t);
         }
@@ -504,6 +507,7 @@ export class ArenaView{
             drawCharge(c,painted,byId.get(o.creatorId),owner,sample.tick,this.options);
             continue;
           }
+          if(f.abilityRevision>=19)objectInk(c,painted,owner,sample.tick,this.options.reduced);
           drawSignatureObject(c,painted,owner,sample.tick,this.options,f.abilityRevision>=2);
           if(f.abilityRevision>=7&&o.part==='wisp'&&owner?.classId==='summoner'&&
              sample.tick>=o.readyAt&&sample.tick<o.expires&&!o.domainId)
@@ -580,6 +584,7 @@ export class ArenaView{
       if(b.charge)circle(c,0,0,b.r+2,null,b.color,1.2);
       if(b.status?.length){const status=b.status.includes('frost')?'#56c9ed':b.status.includes('poison')?'#65a30d':b.status.includes('rage')?'#dc2626':'#ea580c';circle(c,b.r*.72,-b.r*.72,3,status,'#fff',1);}
       c.restore();
+      if(!final&&f.abilityRevision>=19)statusInk(c,b,f,sample.tick,hit,now,reduced);
       if(b.classId==='beam'&&b.charge){
         c.save();c.setLineDash([5,4]);line(c,b.x,b.y,b.x+Math.cos(b.aim||0)*310,b.y+Math.sin(b.aim||0)*310,b.color+'88',.8);c.restore();
       }
@@ -610,6 +615,7 @@ export class ArenaView{
       const end=next&&Number.isFinite(obj.x2)&&Number.isFinite(obj.y2)&&Number.isFinite(next.x2)&&Number.isFinite(next.y2)?next.teleportedAt>prevTick?{x2:next.x2,y2:next.y2}:{x2:obj.x2+(next.x2-obj.x2)*t,y2:obj.y2+(next.y2-obj.y2)*t}:{};
       const painted={...obj,x:pos.x,y:pos.y,...end,teleportedAt:next&&next.teleportedAt>prevTick?next.teleportedAt:obj.teleportedAt};
       const textured=drawObject(c,painted,b,sample.tick,false,this.options);
+      if(f.abilityRevision>=19)objectInk(c,painted,owner,sample.tick,this.options.reduced);
       drawSkillTelegraph(c,painted,owner,{...quality,painted:!!textured,tier:effectTier(owner?.level),from:next&&next!==obj?obj:this.oldObjects.get(obj.id)});
     }
     this.fx=this.fx.filter(e=>now-e.at<760);
@@ -694,6 +700,7 @@ export class ArenaView{
       else if(!warning&&e.halfAngle==null&&!['beam','thermal'].includes(e.kind)&&!['absorb','guard'].includes(category))circle(c,e.x,e.y,r,null,e.type==='block'?'#0e7490':color,1.3);
       c.restore();
     }
+    if(!final&&f.abilityRevision>=19)receipts(c,this.fx,byId,f,now,this.options);
     c.restore();drawWalls(c,f);
     c.setTransform(d,0,0,d,0,0);
     const burning=f.burning&&!f.done&&f.tick-(f.burningStartTick??1800)<54;

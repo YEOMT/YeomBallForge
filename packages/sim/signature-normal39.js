@@ -46,9 +46,17 @@ function openCombo(c,e,s){
   const budget=.52*D*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
     (ult==='a'?.18:ult==='c'?.08:0));
   const awakened=zone==='a'?.52*D*.12:0;
-  const root=c.root(budget+awakened+(extra==='b'?.52*D*.08*share:0),e);
+  // Reserve the strongest possible sequence once. A miss never earns a step.
+  const finisher=extra==='b'?.52*D*.08*share:0;
+  const initial=budget+awakened+finisher;
+  // Weight the planned shares, including the finisher, so even a 70% last
+  // fist cannot move the full attack outside the +20% envelope.
+  const beforeLast=(1+1.10+1.20+(count-4)*1.35)/(count-1);
+  const ceiling=b.level!==19?initial:(budget+awakened)*((1-share)*beforeLast+share*1.35)+finisher*1.35;
+  const ratio=Math.min(1,1.20*initial/ceiling);
+  const root=c.root(ceiling*ratio,e);
   const reach=2.5+(p(6)==='c'?.15:0)+(p(12)==='c'?.15:0)+(ult==='c'?.4:0);
-  const punch=s.punch39={root,zone,extra,ult,count,share,ordinary,budget,awakened,reach,
+  const punch=s.punch39={root,zone,extra,ult,count,share,ordinary,budget,awakened,reach,ratio,
     nx:e.nx,ny:e.ny,index:0,hits:0};
   if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'brawler',root.id,10);
   next(s,tick,168-(p(6)==='a'?9:0)-(major&&p(12)==='a'?6:0));
@@ -64,7 +72,7 @@ function swing(c,s,f){
   const {nx,ny,count,root}=f,final=++f.index===count;
   const dx=t.x-b.x,dy=t.y-b.y,dist=Math.hypot(dx,dy);
   const zone=f.zone&&c.zone(point(b,nx,ny))===f.zone;
-  const reach=R*Math.min(3,f.reach+(zone&&f.zone==='a'?.3:0)+(zone&&f.extra==='c'?.2:0));
+  const reach=R*(b.level===19&&final?1.10:1)*Math.min(3,f.reach+(zone&&f.zone==='a'?.3:0)+(zone&&f.extra==='c'?.2:0));
   // Swept glove capsule along a fixed launch normal. Handedness only offsets
   // the line of travel, never turns the arm to point at the current enemy.
   const hand=f.index%2?1:-1,wide=f.ult==='c';
@@ -77,11 +85,12 @@ function swing(c,s,f){
       Math.hypot(x-t.x,y-t.y)<=t.r+(wide?.55:.28)*R){
     const live=zone&&c.zone({x,y})===f.zone;
     const extra=live&&f.extra==='b'&&final;
-    const damage=(f.budget+(live?f.awakened:0)+(extra?.52*D*.08:0))*
+    const combo=b.level===19?[1,1.10,1.20,1.35][Math.min(3,f.hits)]:1;
+    const damage=f.ratio*combo*(f.budget+(live?f.awakened:0)+(extra?.52*D*.08:0))*
       (final?(live?f.share:f.ordinary):(1-f.share)/(count-1));
-    const push=final?J*(.30+(p(9)==='b'?.08:0)+(extra?.08:0)+
+    const push=final?J*(b.level===19&&f.hits>=2?1.15:1)*(.30+(p(9)==='b'?.08:0)+(extra?.08:0)+
       (live&&f.zone==='b'?.2:0)+(f.ult==='b'?.30:0)):0;
-    c.hit(root,'brawler-fist',damage,{nx,ny,x,y,push,comboIndex:f.index,final});
+    c.hit(root,'brawler-fist',damage,{nx,ny,x,y,push,comboIndex:f.index,paidIndex:f.hits+1,final});
   }
   if(final)s.punch39=null;
 }
@@ -216,7 +225,7 @@ function startRide(c,s,e){
   const root=c.root(0); // reserve identity only until the actual body contact
   s.railTried=true;
   const ride=s.rail39={first,corner,sliding:true,until:tick+duration,speed,origin:{nx,ny,spin},
-    remaining:length,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
+    goal:length,covered:0,remaining:length,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
   if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'rail',root.id,Math.min(RAIL_ARMOR,duration+24));
   next(s,tick,198-(p(9)==='a'?12:0));
   c.note('rail-slide',{durationTicks:duration,nx,ny,tx:ride.tx,ty:ride.ty,x:e.x,y:e.y,rootAttackId:ride.root.id});
@@ -238,8 +247,9 @@ function launch(c,r){
   const v=r.speed*(1+gain);
   // Carry earned knockback through launch. Only the drive is re-aimed.
   redirect(b,nx*v+b.kx,ny*v+b.ky);
+  r.full=r.covered+1e-5>=r.goal;
   r.sliding=false;r.until=tick+duration;r.launched=tick;
-  c.note('rail-launch',{nx,ny,expiresAtTick:r.until,rootAttackId:r.root.id});
+  c.note('rail-launch',{nx,ny,fullRide:r.full,expiresAtTick:r.until,rootAttackId:r.root.id});
 }
 
 function rail(c,phase,e,s){
@@ -290,7 +300,7 @@ function rail(c,phase,e,s){
     }
     const v=Math.min(r.speed,r.remaining*60/(r.until-tick));
     b.vx=r.tx*v;b.vy=r.ty*v;b.heading=Math.atan2(r.ty,r.tx);
-    r.remaining-=v/60;
+    // move() credits only clamped movement along the current rail.
   }
   if(phase==='contact'){
     // A body interrupts the ride without awarding a pre-launch ram.
@@ -305,13 +315,14 @@ function rail(c,phase,e,s){
     }
     s.railMiss=null;
     const extra=r.extra==='b'&&c.zone(e)===r.zone;
-    const budget=.60*c.skillUnit*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
+    const fullRide=b.level===19&&r.full;
+    const budget=(b.level===19?.69:.60)*(fullRide?1.15:1)*c.skillUnit*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
       (r.ult==='a'?.10:r.ult==='b'?.2:r.ult==='c'?.08:0)+(extra?.1:0));
-    const push=c.J*(.35+(p(6)==='b'?.06:0)+(p(15)==='b'?.08:0)+(r.ult==='b'?.20:0));
+    const push=c.J*(fullRide?1.20:1)*(.35+(p(6)==='b'?.06:0)+(p(15)==='b'?.08:0)+(r.ult==='b'?.20:0));
     if(p(9)==='b')resist(b,e,.08);
     const impact=c.root(budget,{...e,rootAttackId:r.root.id,committedUlt:r.ult});
     impact.abilityId=r.root.abilityId;
-    c.hit(impact,'rail-ram',budget,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push});
+    c.hit(impact,'rail-ram',budget,{fullRide,nx:e.nx,ny:e.ny,x:e.x,y:e.y,push});
   }
 }
 

@@ -39,7 +39,8 @@ function fixture(name,picks={},domain,ult,level=20){
 }
 
 function punch(picks,domain,ult){
-  const f=fixture('brawler',picks,domain,ult);
+  // Exercise non-transcendent cards before the Lv.20 paid-hit ramp.
+  const f=fixture('brawler',picks,domain,ult,ult?20:18);
   f.contact();
   return f;
 }
@@ -117,14 +118,14 @@ test('sig_brawler:18:c',()=>{
 });
 test('sig_brawler:20:a',()=>{
   const f=punch({},null,'a');const {hits,total}=combo(f);
-  assert.equal(hits.length,6);near(total,.52*1.18*1.06);assert.equal(f.c.ult,undefined);
+  assert.equal(hits.length,6);near(total,.52*1.18*1.06*1.20);assert.equal(f.c.ult,undefined);
 });
 test('sig_brawler:20:b',()=>{
   const f=punch({},'b','b'),{last}=combo(f);
-  near(last.power,.52*.7*1.23);near(last.push,.8*f.c.J);
+  near(last.power,.52*.7*1.23*1.35*1.20/(.3*1.1+.7*1.35));near(last.push,.8*1.15*f.c.J);
 });
 test('sig_brawler:20:c',()=>{
-  const f=punch({},null,'c');near(f.b.vx,-88);near(combo(f,82).total,.52*1.08*1.15);
+  const f=punch({},null,'c');near(f.b.vx,-88);near(combo(f,82).total,.52*1.08*1.15*(1+1.1+1.2+1.35)/4);
 });
 
 function charge(picks,domain,ult,q=1){
@@ -269,14 +270,14 @@ test('sig_rail:18:c',()=>{
 });
 test('sig_rail:20:a',()=>{
   const f=launch(ride({},null,'a'));assert.equal(flight(f),124);
-  near(speed(f.b),172*1.28);f.contact();near(f.a.pending[0].power,.66*1.13);
+  near(speed(f.b),172*1.28);f.contact();near(f.a.pending[0].power,.69*1.10*1.13);
 });
 test('sig_rail:20:b',()=>{
-  const f=ride({},null,'b'),h=ram(f);near(h.power,.72*1.06);near(h.push,.55*f.c.J);
+  const f=ride({},null,'b'),h=ram(f);near(h.power,.69*1.2*1.06);near(h.push,.55*f.c.J);
 });
 test('sig_rail:20:c',()=>{
   const f=launch(ride({},null,'c'));f.wall();assert.equal(flight(f),117);
-  f.contact();near(f.a.pending[0].power,.648*1.15);
+  f.contact();near(f.a.pending[0].power,.69*1.08*1.15);
   const g=launch(ride({},null,'c'));g.wall();g.wall();g.wall();assert.equal(g.s.rail39,null);
 });
 

@@ -1,3 +1,5 @@
+import {untouchable} from './signature-grab39.js';
+import {outerBounce,phiTick} from './phi3132.js';
 import {masonShot311,wallCast311} from './mason-walls311.js';
 
 // A cast locks one heading and handedness. Only the swept intersection reads
@@ -66,12 +68,12 @@ function impact(c,o,nx,ny){
   const zone=c.zone(o),u=steelStats(c,charge,zone,ult);
   const firstOnly=c.p(9)==='c'&&cast.paid?.06:0;
   const power=unit*(u.multiplier-firstOnly)*(o.bounces===2?.9:1);
-  const direct=power*(u.budget-u.echo)/u.count;
+  const direct=power*(u.budget-u.echo)/u.count*(ult?.96:1);
   const normal=ult==='a'?1.05:.78;
   const angle=Math.atan2(ny,nx)+dir*Math.min(25*rad,Math.atan2(u.tangent,normal)+u.turn*rad);
   c.hit(root,'steelball-impact',direct,{x,y,nx:Math.cos(angle),ny:Math.sin(angle),
     push:c.J*Math.hypot(normal,u.tangent),signatureDomain:zone?c.s.zone.id:undefined,
-    spin:{cast,cadence:u.cadence,echo:power*u.echo},fromX:o.x-Math.cos(o.angle)*8,fromY:o.y-Math.sin(o.angle)*8});
+    spin:{cast,dir,tangent:u.tangent,angle:o.angle,turn:u.turn,cadence:u.cadence,echo:power*u.echo},fromX:o.x-Math.cos(o.angle)*8,fromY:o.y-Math.sin(o.angle)*8});
 }
 // Solve |relative position + u * relative travel| = r1+r2 on the
 // current subsegment. Split the integration at the exact wall time.
@@ -85,7 +87,7 @@ function segment(c,o,time,dt,vx,vy){
   if(u<0||u>dt)return false;
   o.x+=u*vx;o.y+=u*vy;
   const angle=Math.atan2(y+u*ay,x+u*ax);
-  impact(c,o,Math.cos(angle),Math.sin(angle));
+  if(!untouchable(t,c.tick))impact(c,o,Math.cos(angle),Math.sin(angle));
   return true;
 }
 function fly(c,o){
@@ -126,11 +128,26 @@ export function golden392(c,phase,e){
   const {b,s,tick,t}=c,q=s.state;
   if(phase==='init')Object.assign(q,{steel:[],spinCharge:0,readyAt:18,bodyAt:0});
   if(phase==='before'&&tick>=q.readyAt&&!q.spinAim&&!q.twin&&!q.steel.length)warn(c,q);
-  if(phase==='contact'&&e.body&&tick>=q.bodyAt&&c.zone(e)==='b'){
-    const damage=.45*b.atk,root=c.root(damage,e);
-    root.abilityId=s.domain.id;
-    c.hit(root,'spin-body-hit',damage,{x:e.x,y:e.y,nx:e.nx,ny:e.ny,push:.22*c.J,signatureDomain:s.domain.id});
-    q.bodyAt=tick+120;
+  if(phase==='init'||phase==='before'||phase==='post'||phase==='end')phiTick(c,phase);
+  if(phase==='wall')outerBounce(c,e);
+  if(phase==='contact'&&e.body&&!untouchable(t,tick)){
+    const bonus=q.phi.left===2?.60:q.phi.left===1?.25:0;
+    const domain=tick>=q.bodyAt&&c.zone(e)==='b';
+    if(domain)q.bodyAt=tick+120;
+    if(bonus){
+      e.body.phi=true;
+      e.body.push=(e.body.push??0)+.35*e.J_actual;
+    }
+    // Only the larger additive share survives. B still starts its cooldown.
+    if(domain&&.45>e.body.power*bonus){
+      const damage=.45*b.atk,root=c.root(damage,e);
+      root.abilityId=s.domain.id;
+      c.hit(root,'spin-body-hit',damage,{x:e.x,y:e.y,nx:e.nx,ny:e.ny,push:.22*c.J,signatureDomain:s.domain.id});
+    }else if(bonus)e.body.power*=1+bonus;
+  }
+  if(phase==='hit'&&e.h.phi&&q.phi.left){
+    c.note('phi-impact',{rootAttackId:e.h.attackId,x:e.h.x,y:e.h.y,first:q.phi.left===2,lane:s.ultimate?.direction});
+    if(!--q.phi.left){delete q.phi;phiTick(c,'spent')}
   }
   if(phase==='step'){
     if(b.teleportedAt!==tick){
@@ -158,5 +175,5 @@ export function golden392(c,phase,e){
 }
 export function steelObjects(b){
   return b.sig.state.steel.map(o=>({id:o.id,kind:'steelball',ownerId:b.id,x:o.x,y:o.y,
-    angle:o.spin,r:radius,upgraded:!!o.cast.ult,...tag(o.cast.root)}));
+    angle:o.spin,dir:o.dir,heading:o.angle,r:radius,upgraded:!!o.cast.ult,...tag(o.cast.root)}));
 }

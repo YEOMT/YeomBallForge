@@ -3,7 +3,7 @@ import {bodyBudget} from './geometry313.js';
 export const heatCap=c=>c.p(20)==='a'?6:5;
 export function reboundPower(c){
   const {s,p}=c,h=s.state.heat;
-  return 1+.03*((p(3)==='b')+(p(15)==='b'))+(h>=3&&p(9)==='b'?.05:0)+h*(
+  return 1+.03*((p(3)==='b')+(p(15)==='b'))+(h>=3&&p(9)==='b'?.05:0)+h*(c.b?.level===19&&h===heatCap(c)?1.10:1)*(
     .06+.006*((p(6)==='b')+(p(12)==='b'))+(s.public.awakeningPick==='b'?.01:0)+
     (p(18)==='b'?.0075:0)+(p(20)==='b'?.02:0));
 }

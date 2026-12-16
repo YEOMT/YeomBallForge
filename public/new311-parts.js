@@ -25,25 +25,37 @@ export function blast(c,b,{x,y,r},age,reduced=false){
     const a=(i+.25)*tau/6,u=Math.cos(a)*radius,v=Math.sin(a)*radius;
     c.moveTo(x+u*.92,y+v*.92);c.lineTo(x+u*1.35,y+v*1.35);
   }
-  c.stroke();c.fillStyle='#fff1a9';c.beginPath();c.arc(x,y,radius*.32*alpha,0,tau);c.fill();
+  c.stroke();
+  if(!reduced)for(let i=0;i<7;i++){
+    const a=i*tau/7,d=(.29+phase*.73)*r;
+    c.fillStyle=phase<.56?(i%2?'#ff6d24':'#ffd355'):'#9a8e96a0';
+    c.beginPath();c.arc(x+Math.cos(a)*d,y+Math.sin(a)*d-4*phase,r*(.12+.09*phase),0,tau);c.fill();
+  }
+  c.fillStyle='#fff1a9';c.beginPath();c.arc(x,y,radius*.32*alpha,0,tau);c.fill();
   c.restore();
 }
 function fuse(c,b,s,tick,extras,enemy,frame){
   const m=s.attached;
   if(s.blast)blast(c,b,s.blast,(tick-s.blast.at)*1000/60,!extras);
-  if(!m||tick>=m.until)return;
-  // The fuse sits on the target, including between two broadcast samples.
-  const size=m.r*1.42,cx=enemy?.x??m.x,cy=enemy?.y??m.y;
-  const x=clamp(cx+(cx<size*1.5?1:-1)*m.r*.74,size*.62,frame.width-size*.62);
-  const y=clamp(cy+(cy<size*1.5?1:-1)*m.r*.73,size*.88,frame.height-size*.62);
-  if(!stamp(c,b,'bomb_attach',x,y,size))circle(c,x,y,size*.4,'#ff9846',2);
-  stamp(c,b,'bomb_fuse',x+size*.19,y-size*.56,size*.62);
+  if(!m||tick>=m.until||enemy?.alive===false||enemy?.hp===0)return;
   const remaining=m.until-tick;
+  const size=m.r*1.20*(1+.35*clamp((6-remaining)/6,0,1)),cx=enemy?.x??m.x,cy=enemy?.y??m.y;
+  const heading=Math.atan2(enemy?.vy??-1,enemy?.vx??1);
+  const x=clamp(cx+Math.cos(heading)*m.r*.94,size*.67,frame.width-size*.67);
+  const y=clamp(cy+Math.sin(heading)*m.r*.94,size*.91,frame.height-size*.67);
+  circle(c,x,y,size*.48,'#160d21',3);
+  if(!stamp(c,b,'bomb_attach',x,y,size))circle(c,x,y,size*.4,'#ff9846',2);
+  if(!stamp(c,b,'bomb_fuse',x+size*.19,y-size*.56,size*.62))circle(c,x+size*.19,y-size*.56,2,'#ffed89',2);
+  if(remaining<14)circle(c,x,y,size*.51,extras&&Math.floor(remaining/3)%2?'#fff4a3':'#ff443b',1.9);
   c.strokeStyle=remaining>12?'#ffd66f':'#ff6936';c.lineWidth=1.1;
   c.beginPath();c.arc(x,y,size*.59,-Math.PI/2,tau*clamp(remaining/Math.max(1,m.until-(m.start??m.until-48)),0,1)-Math.PI/2);c.stroke();
   if(extras&&remaining<15)stamp(c,b,'bomb_warning',x,y,size*1.8,.9-remaining*.03);
 }
 function current(c,b,s,tick,extras,next,t){
+  if(s.foam&&extras){
+    const {x,y,at}=s.foam;
+    for(let i=0;i<4;i++)circle(c,x+5*i-8,y-(tick-at)*.65+3*(i%2),1.6,'#c7fff3',.8);
+  }
   if(s.vortex&&extras){
     const {x,y,r,at}=s.vortex,age=tick-at;
     if(age>=0&&age<12)stamp(c,b,'current_vortex',x,y,r*2.6,1-age/12,age*.19);
@@ -86,10 +98,12 @@ function die(c,b,s,tick,extras){
     const face=faces[i];
     c.strokeStyle=face<3?'#b0caff':face<5?'#9dffdc':'#ffc26e';
     c.lineWidth=face>=5?3:1.4;c.beginPath();
-    if(face<3)for(const k of [.50,.67,.84]){c.moveTo(k*length,-r*.3);c.lineTo(k*length,r*.3);}
-    else if(face<5)for(const k of [.55,.74]){
-      c.moveTo(k*length,-r*.4);c.lineTo(k*length+r*.4,0);c.lineTo(k*length,r*.4);
-    }else{c.moveTo(length,-r*.65);c.lineTo(length,r*.65);}
+    if(face===1)for(const k of [.50,.67,.84]){c.moveTo(k*length,-r*.3);c.lineTo(k*length,r*.3);}
+    if(face===2)for(const side of [-1,1]){c.moveTo(length*.4,0);c.lineTo(length*.9,side*r*.5);}
+    if(face===3){c.moveTo(length*.6,-r*.55);c.lineTo(length*.9,0);c.lineTo(length*.6,r*.55);c.closePath();}
+    if(face===4)c.rect(length*.64,-r*.48,r*.96,r*.96);
+    if(face===5)for(const side of [-1,1]){c.moveTo(length*.45,side*r*.58);c.lineTo(length*.86,0);}
+    if(face===6)c.arc(length-r*.62,0,r*.57,0,tau);
     c.stroke();
     if(!forecast&&extras)stamp(c,b,'dice_pip',length,0,r*2.2,.94);
   }
@@ -101,13 +115,14 @@ function die(c,b,s,tick,extras){
 export function drawDiceFace(c,b,tick,frame){
   const s=b.six;
   if(!s?.face||b.abilityRevision<16||!b.alive||tick<s.rollAt||tick>=s.releaseAt+14)return;
-  const faces=s.second?[s.face,s.second]:[s.face];
+  const faces=s.double?[6,6]:s.second?[s.face,s.second]:[s.face];
   const cy=b.y>b.r+27?b.y-b.r-15:b.y+b.r+15;
   c.save();
   for(const [i,face] of faces.entries()){
     const cx=clamp(b.x,faces.length*12,frame.width-faces.length*12)+(i-(faces.length-1)/2)*21;
     c.beginPath();c.arc(cx,cy,8.4,0,tau);c.fillStyle='#221643';c.fill();
     stamp(c,b,'dice_result_fx',cx,cy,24);
+    if(s.double)circle(c,cx,cy,9.6,'#ffe36e',1.7);
     if(!stamp(c,b,'dice_pips_'+face,cx,cy,17)){
       c.font='bold 11px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';
       c.fillText(String(face),cx,cy);

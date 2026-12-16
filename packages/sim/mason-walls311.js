@@ -94,6 +94,11 @@ export function masonShot311(a,o,x0,y0,x1,y1){
   return true;
 }
 
+export function insideWall(a,p,r){
+  return a.mason311?.some(w=>w.active&&w.remainingDurability>0&&
+    dist(nearest(w,p.x,p.y),p)<r+w.thickness/2+.01);
+}
+
 function clear(b,w){
   const n=nearest(w,b.x,b.y),d=dist(n,b),R=b.r+w.thickness/2+.01;
   if(d>=R)return;

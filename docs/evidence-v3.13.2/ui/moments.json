@@ -1,0 +1,499 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "classId": "crimson",
+      "seed": 313200,
+      "tick": 289,
+      "events": [
+        "bounce",
+        "crater",
+        "evo-crimson",
+        "blaze"
+      ]
+    },
+    {
+      "classId": "frost",
+      "seed": 313201,
+      "tick": 293,
+      "events": [
+        "ice-break",
+        "avalanche",
+        "transcend",
+        "icewave",
+        "evo-frost"
+      ]
+    },
+    {
+      "classId": "bolt",
+      "seed": 313202,
+      "tick": 895,
+      "events": [
+        "dash",
+        "evo-bolt"
+      ]
+    },
+    {
+      "classId": "mace",
+      "seed": 313203,
+      "tick": 272,
+      "events": [
+        "transcend",
+        "submace",
+        "augment",
+        "mace-charge",
+        "mace",
+        "evo-mace"
+      ]
+    },
+    {
+      "classId": "seed",
+      "seed": 313204,
+      "tick": 566,
+      "events": [
+        "bounce",
+        "body",
+        "spiral-bloom",
+        "bloom",
+        "blossom",
+        "evo-seed"
+      ]
+    },
+    {
+      "classId": "blade",
+      "seed": 313205,
+      "tick": 256,
+      "events": [
+        "swing",
+        "augment",
+        "bladecharge",
+        "draw",
+        "signature-draw",
+        "crescent",
+        "signature-swing"
+      ]
+    },
+    {
+      "classId": "portal",
+      "seed": 313206,
+      "tick": 258,
+      "events": [
+        "portal-warning",
+        "augment",
+        "bounce",
+        "portal",
+        "collapse",
+        "portalstrike",
+        "evo-portal",
+        "signature-sensor"
+      ]
+    },
+    {
+      "classId": "summoner",
+      "seed": 313207,
+      "tick": 193,
+      "events": [
+        "signature-claw",
+        "shadow",
+        "evo-summoner"
+      ]
+    },
+    {
+      "classId": "crystal",
+      "seed": 313208,
+      "tick": 296,
+      "events": [
+        "bounce",
+        "shard-storm",
+        "transcend",
+        "signature-guard",
+        "crystal",
+        "evo-crystal",
+        "shard",
+        "body",
+        "augment"
+      ]
+    },
+    {
+      "classId": "beam",
+      "seed": 313209,
+      "tick": 411,
+      "events": [
+        "sidelens",
+        "augment",
+        "beam",
+        "beam-trace",
+        "evo-beam"
+      ]
+    },
+    {
+      "classId": "cue_master",
+      "seed": 313210,
+      "tick": 222,
+      "events": [
+        "cue-bank",
+        "rail-charge",
+        "cushion",
+        "augment"
+      ]
+    },
+    {
+      "classId": "scrap_mech",
+      "seed": 313211,
+      "tick": 198,
+      "events": [
+        "scrap_mech",
+        "body"
+      ]
+    },
+    {
+      "classId": "prism",
+      "seed": 313212,
+      "tick": 853,
+      "events": [
+        "evo-prism",
+        "white-light",
+        "prism"
+      ]
+    },
+    {
+      "classId": "gravity",
+      "seed": 313213,
+      "tick": 84,
+      "events": [
+        "signature-well",
+        "signature-supernova",
+        "collapse",
+        "evo-gravity"
+      ]
+    },
+    {
+      "classId": "hourglass",
+      "seed": 313214,
+      "tick": 187,
+      "events": [
+        "yesterday",
+        "body",
+        "time-rewind"
+      ]
+    },
+    {
+      "classId": "gomu_pirate",
+      "seed": 313215,
+      "tick": 177,
+      "events": [
+        "v3:gomu_pirate:domain:a",
+        "bounce",
+        "spring-deck",
+        "deck-kick",
+        "inflate",
+        "augment",
+        "knuckle",
+        "signature-spring-deck",
+        "signature-knuckle"
+      ]
+    },
+    {
+      "classId": "muhahan",
+      "seed": 313216,
+      "tick": 182,
+      "events": [
+        "seam-entry",
+        "seam-exit",
+        "gap-crack"
+      ]
+    },
+    {
+      "classId": "sig_brawler",
+      "seed": 313217,
+      "tick": 401,
+      "events": [
+        "transcend",
+        "armor-start",
+        "brawler-start",
+        "body",
+        "brawler-fist"
+      ]
+    },
+    {
+      "classId": "sig_taichi",
+      "seed": 313218,
+      "tick": 336,
+      "events": [
+        "bounce",
+        "armor-start",
+        "transcend",
+        "taichi-release",
+        "taichi-counter"
+      ]
+    },
+    {
+      "classId": "sig_rail",
+      "seed": 313219,
+      "tick": 356,
+      "events": [
+        "body",
+        "rail-ram"
+      ]
+    },
+    {
+      "classId": "sig_pure_basic",
+      "seed": 313220,
+      "tick": 250,
+      "events": [
+        "body"
+      ]
+    },
+    {
+      "classId": "sig_one_punch",
+      "seed": 313221,
+      "tick": 152,
+      "events": [
+        "armor-start",
+        "transcend",
+        "punch-contact"
+      ]
+    },
+    {
+      "classId": "sig_balloon",
+      "seed": 313222,
+      "tick": 210,
+      "events": [
+        "transcend",
+        "balloon-contact"
+      ]
+    },
+    {
+      "classId": "sig_warlord",
+      "seed": 313223,
+      "tick": 30,
+      "events": [
+        "body",
+        "grab-start",
+        "grab-release"
+      ]
+    },
+    {
+      "classId": "sig_golden_spin",
+      "seed": 313424,
+      "tick": 439,
+      "events": [
+        "bounce",
+        "phi-complete"
+      ]
+    },
+    {
+      "classId": "sig_vampire",
+      "seed": 313225,
+      "tick": 186,
+      "events": [
+        "transcend",
+        "fang-warning",
+        "fang-impact",
+        "vampire-heal"
+      ]
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "seed": 313226,
+      "tick": 123,
+      "events": [
+        "v3:sig_bomb_reborn:domain:a"
+      ]
+    },
+    {
+      "classId": "sig_current",
+      "seed": 313227,
+      "tick": 204,
+      "events": [
+        "bounce",
+        "current311-back",
+        "current311-whirl"
+      ]
+    },
+    {
+      "classId": "sig_dice",
+      "seed": 313228,
+      "tick": 165,
+      "events": [
+        "v3:sig_dice:domain:a",
+        "dice311-roll"
+      ]
+    },
+    {
+      "classId": "sig_mason",
+      "seed": 313429,
+      "tick": 516,
+      "events": [
+        "transcend",
+        "mason311-installed",
+        "mason311-body",
+        "mason311-impact"
+      ]
+    },
+    {
+      "classId": "sig_pendulum",
+      "seed": 313230,
+      "tick": 766,
+      "events": [
+        "pendulum311-contact",
+        "body",
+        "pendulum311-echo",
+        "pendulum311-apex"
+      ]
+    },
+    {
+      "classId": "sig_sporearmor",
+      "seed": 313231,
+      "tick": 170,
+      "events": [
+        "v3:sig_sporearmor:domain:a",
+        "spore311-dot"
+      ]
+    },
+    {
+      "classId": "sig_twin_shadow",
+      "seed": 313232,
+      "tick": 400,
+      "events": [
+        "bounce",
+        "shadow-guard"
+      ]
+    },
+    {
+      "classId": "sig_daldong",
+      "seed": 313233,
+      "tick": 657,
+      "events": [
+        "v3:sig_daldong:domain:a",
+        "transcend",
+        "pantry-b",
+        "body",
+        "pantry-pick"
+      ]
+    },
+    {
+      "classId": "sig_shooter",
+      "seed": 313234,
+      "tick": 338,
+      "events": [
+        "scope-shot"
+      ]
+    },
+    {
+      "classId": "sig_rebound",
+      "seed": 313235,
+      "tick": 47,
+      "events": [
+        "heat-release",
+        "body"
+      ]
+    }
+  ],
+  "sequences": [
+    {
+      "classId": "sig_one_punch",
+      "seed": 313221,
+      "ticks": [
+        143,
+        147,
+        152,
+        165
+      ],
+      "events": [
+        [
+          "punch-contact",
+          147
+        ],
+        [
+          "wallslam",
+          163
+        ]
+      ]
+    },
+    {
+      "classId": "sig_balloon",
+      "seed": 313222,
+      "ticks": [
+        198,
+        202,
+        210,
+        220
+      ],
+      "events": [
+        [
+          "balloon-contact",
+          202
+        ],
+        [
+          "balloon-bounce",
+          218
+        ]
+      ]
+    },
+    {
+      "classId": "sig_warlord",
+      "seed": 313223,
+      "ticks": [
+        17,
+        23,
+        30,
+        50
+      ],
+      "events": [
+        [
+          "grab-start",
+          20
+        ],
+        [
+          "grab-release",
+          30
+        ],
+        [
+          "wallslam",
+          50
+        ]
+      ]
+    },
+    {
+      "classId": "sig_golden_spin",
+      "seed": 313424,
+      "ticks": [
+        432,
+        439,
+        449,
+        453
+      ],
+      "events": [
+        [
+          "phi-complete",
+          438
+        ],
+        [
+          "phi-impact",
+          449
+        ]
+      ]
+    },
+    {
+      "classId": "sig_bomb_reborn",
+      "seed": 313226,
+      "ticks": [
+        76,
+        82,
+        123,
+        127
+      ],
+      "events": [
+        [
+          "bomb311-attach",
+          80
+        ],
+        [
+          "bomb311-fused",
+          125
+        ]
+      ]
+    }
+  ]
+}

@@ -24,6 +24,9 @@ function roll(c,s){
     s.stats.rolls[face-1]++;
     if(domain==='a')s.lock=face;
   }
+  const six=face===6&&!held&&!ult;
+  const double=!!(s.six&&six);
+  s.six=six&&!double;
   const faces=[face];
   if(domain==='b'){
     // There are exactly four equally likely faces outside the first family.
@@ -32,10 +35,10 @@ function roll(c,s){
     s.stats.twins++;
   }
   const origin={x:b.x,y:b.y},angle=Math.atan2(t.y-b.y,t.x-b.x);
-  const arms=faces.map(f=>{
+  const arms=faces.map((f,index)=>{
     const i=family(f);
     return {face:f,i,range:length(p,i),r:width[i],hits:0,
-      scale:D*base[i]*(ult?1.18:1)/faces.length};
+      scale:D*base[i]*(double&&!index?1.25:1)*(ult?1.18:1)/faces.length};
   });
   const uses=k=>faces.some(f=>lane(f)===k);
   const releaseAt=tick+Math.max(12,18-(p(6)==='c'&&uses('c')?2:0));
@@ -44,7 +47,8 @@ function roll(c,s){
   s.ready=tick+138-(minor?1:0)-(uses('a')&&p(6)==='a'?7:0);
   const budget=arms.reduce((sum,arm)=>sum+arm.scale*multiplier(c,arm.i,true,true),0);
   const root=c.root(budget);
-  s.cast={arms,origin,angle,rollAt:tick,releaseAt,root,ult};
+  s.cast={arms,origin,angle,rollAt:tick,releaseAt,root,ult,double};
+  if(double)c.note('double-six',{rootAttackId:root.id,angle,from:releaseAt});
   c.note('dice311-roll',{face,second:faces[1]??0,held,forced:!!ult,angle,from:releaseAt,rootAttackId:root.id});
 }
 
@@ -122,6 +126,6 @@ export function diceSnapshot(b){
   if(!cast)return;
   const {arms,origin,angle,rollAt,releaseAt}=cast;
   const [primary,second]=arms;
-  return {face:primary.face,...(second?{second:second.face,secondRange:second.range,secondR:second.r}:{}),
+  return {face:primary.face,...(cast.double?{double:true}:{}),...(second?{second:second.face,secondRange:second.range,secondR:second.r}:{}),
     rollAt,releaseAt,angle,origin:{...origin},range:primary.range,r:primary.r};
 }

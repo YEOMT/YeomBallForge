@@ -45,7 +45,7 @@ function connector(c,o,b,link) {
 }
 
 function seed(c,o,b,image) {
-  if(!stamp(c,image,o.x,o.y,Math.min(8,o.r*.29)))return false;
+  if(!stamp(c,image,o.x,o.y,o.seedStage===2?11:o.seedStage===0?6:Math.min(8,o.r*.29)))return false;
   const col=b.color||'#2d9057';
   c.save();
   c.beginPath();c.arc(o.x,o.y,o.r,0,TAU);
@@ -88,7 +88,7 @@ export function drawVisualPart(c,o,b,detached=false,load=partImage) {
       return b.classId==='scrap_mech' && point(b) &&
         stamp(c,load(b,'armor'),o.x,o.y,o.r,bearing(b,o)+Math.PI/2);
     case 'seed':
-      return b.classId==='seed' && seed(c,o,b,load(b,'bud'));
+      return b.classId==='seed' && seed(c,o,b,load(b,o.seedStage===2?'bloom':o.seedStage===0?'seed':'bud'));
     case 'crystal':
       return b.classId==='crystal' && o.ready===true && reflector(c,o,b,load(b,'reflector'));
     case 'crescent':

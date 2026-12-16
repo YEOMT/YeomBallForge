@@ -89,7 +89,11 @@ function drawRail(c,b,state,tick,still){
   c.translate(nx*r*.86,ny*r*.86);c.rotate(Math.atan2(ty,tx));
   const length=r*1.9;
   line(c,-length,0,r*.55,0,'#112747',5);
-  line(c,-length,0,r*.55,0,'#50eddf',1.4);
+  const stage=b.signature?.railProgress??0;
+  line(c,-length,0,r*.55,0,stage>=2/3?'#ff6545':stage>=1/3?'#fff975':'#50dfff',2);
+  if(stage>=1/3&&!still){
+    for(let i=0;i<5;i++)line(c,-length+i*6,i%2?2:-2,-length+6+i*6,i%2?-2:2,'#adfaff',.95);
+  }
   const offset=still?0:(tick*.95)%7;
   for(let x=-length+offset;x<0;x+=7)line(c,x-1,-2.6,x+1,2.6,'#cefdf4',1.45);
   c.restore();
@@ -143,9 +147,24 @@ export function drawContactState(c,b,t,tick,opts,fx,events=fx){
     // that interval immediately suppresses the previous frame's grip.
     const start=fx.findLast(e=>e.kind?.startsWith('grab-')&&e.sourceId===b.id);
     const holding=start?start.kind==='grab-start'&&tick<start.tick+start.duration:tick<s.grabUntil;
-    if(!holding){c.restore();return;}
+    if(!holding){
+      if(b.abilityRevision>=19&&tick>=(s.readyAt??0)){
+        c.rotate(angle);
+        for(const side of [-1,1]){
+          c.save();c.translate(r*.63,side*r*.74);
+          if(!attachedPart(c,b,'grip_open',{point:'pivot',mirror:side<0,scale:.62}))
+            arc(c,r*.4,-1.4,1.4,'#ffd578',2);
+          c.restore();
+        }
+      }
+      c.restore();return;
+    }
     c.rotate(angle);c.translate(r*.76,-r*.58);
     const open=start&&tick<start.tick+2;
+    if(b.abilityRevision>=19){
+      arc(c,r*1.34,-2.1,.5,'#ffcc72',1.3);
+      c.save();c.translate(0,r*1.16);attachedPart(c,b,'grip_closed',{point:'pivot',mirror:true,scale:.83});c.restore();
+    }
     attachedPart(c,b,open?'grip_open':'grip_closed',{point:'pivot'});
   }else if(b.classId==='sig_one_punch'&&tick>=(s.readyAt??1)&&
       !fx.some(e=>e.kind==='punch-contact'&&e.sourceId===b.id&&tick<e.readyAt)){
@@ -176,6 +195,11 @@ export function drawContactState(c,b,t,tick,opts,fx,events=fx){
 export function elasticPose(pose,b,hit,now,opts){
   if(b.classId!=='sig_balloon'||b.abilityRevision<9||!hit||!pose.power||
     !hit.elastic||opts.reduced||opts.effects===false)return pose;
+  if(b.abilityRevision>=19){
+    const frame=Math.max(0,(now-hit.at)*.06);
+    const u=frame<=3?0:Math.min(1,(frame-3)/6),v=Math.min(1,Math.max(0,(frame-9)/6));
+    return {...pose,sx:.70+.45*u-.15*v,sy:1.20-.30*u+.10*v};
+  }
   const t=Math.min(1,(now-hit.at)/hit.duration);
   const spring=t<.34?Math.cos(t/.34*Math.PI/2):-.54*Math.sin((t-.34)/.66*Math.PI);
   const amount=(hit.wall?.19:.26)*(hit.ultimate?1.27:hit.domain?1.12:1)*spring;
@@ -200,9 +224,10 @@ export function drawContactSkill(c,e,b,age,tick,opts,frame){
     // The same contact can carry a paid receipt and a physical contact.
     // Only this single server note can place the oversized glove.
     c.translate(-r*progress*1.25,0);
-    const scale=still?.72:1-.6*progress**1.4;
+    const scale=still?.72:(b.abilityRevision>=19?1.23:1)-.6*progress**1.4;
     c.globalAlpha*=.92;
-    attachedPart(c,b,'fist',{scale,squash:still?1:.74+.26*Math.min(1,progress*4)});
+    if(!attachedPart(c,b,'fist',{scale,squash:still?1:.74+.26*Math.min(1,progress*4)}))
+      arc(c,r*.72,0,TAU,'#fff3aa',3);
   }else if(note&&e.kind==='brawler-start'&&age<45){
     c.translate(-r*.24,r*.53);
     attachedPart(c,b,'fist',{scale:.85});
@@ -210,6 +235,10 @@ export function drawContactSkill(c,e,b,age,tick,opts,frame){
     const u=age/(e.final?158:85);
     c.translate(-r*(still?0:u*.73),0);
     c.globalAlpha*=1-u*u;
+    if(e.final&&!still&&b.abilityRevision>=19)for(const side of [-1,1]){
+      c.save();c.globalAlpha*=.38;c.translate(-r*(.6+u),side*7*(1-u));
+      attachedPart(c,b,'fist',{mirror:side<0});c.restore();
+    }
     attachedPart(c,b,'fist',{mirror:e.comboIndex%2===0,scale:e.final?1.33:1,squash:still?1:.77+u*.23});
   }else if(note&&e.kind==='taichi-store'&&tick<e.expiresAtTick){
     c.rotate(e.spin*.7*progress);c.translate(-progress*4,0);

@@ -1,3 +1,5 @@
+import {deniesMotion} from './unstoppable-v393.js';
+import {isMotionFrozen} from './hero-contracts.js';
 import {wallCast311} from './mason-walls311.js';
 
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
@@ -34,7 +36,7 @@ function startReturn(c,s,cast,w){
   w.returning=true;
   w.angle=Math.atan2(b.y-w.y,b.x-w.x);
   w.remaining=Math.hypot(b.x-w.x,b.y-w.y);
-  s.vortex={x:w.x,y:w.y,r:cast.r,at:tick};
+  s.foam={x:w.x,y:w.y,r:cast.r,at:tick};
   c.note('current311-return',{rootAttackId:cast.root.id,abilityId:cast.root.abilityId,
     x:w.x,y:w.y,angle:w.angle});
 }
@@ -52,8 +54,8 @@ function tryHit(c,cast,w,x,y,nx,ny){
   cast.hit[i]=true;
   const k=i?'b':'a';
   const damage=cast.amount[i]*(cast.gain[i]+(p(18)===k&&c.zone(t)?.1:0));
-  const push=J*(.16+(p(9)===k?.04:0)+(i&&cast.zone==='b'?.06:0));
-  c.hit(cast.root,i?'current311-back':'current311-out',damage,{nx,ny,push,
+  const push=J*(.08+(p(9)===k?.04:0)+(i&&cast.zone==='b'?.06:0));
+  c.hit(cast.root,i?'current311-back':'current311-out',damage,{nx,ny,push,wave:w,
     x:t.x-nx*t.r,y:t.y-ny*t.r,fromX:x,fromY:y,comboIndex:i+1,final:!!i});
 }
 
@@ -115,6 +117,7 @@ export function current311(c,phase,e){
   }
   const s=c.s.state.current311;
   if(phase==='step'){
+    if(s.foam&&c.tick-s.foam.at>=12)s.foam=null;
     if(s.vortex&&c.tick-s.vortex.at>=12)s.vortex=null;
     if(!s.cast&&c.tick>=s.ready)launch(c,s);
     const v=s.cast;
@@ -124,14 +127,33 @@ export function current311(c,phase,e){
     }
     if(!v.streams.length||c.tick-v.started>=LIFE)finish(c,s);
   }else if(phase==='hit'){
+    const {h}=e,w=h.wave;
+    if(w){
+      w.paid=(w.paid??0)|(h.final?2:1);
+      if(w.paid===3&&!w.combined){
+        w.combined=true;
+        const {a,t,b,tick}=c;
+        s.vortex={x:t.x,y:t.y,r:24,at:tick};
+        c.note('current311-whirl',{rootAttackId:h.attackId,streamId:w.streamId,x:t.x,y:t.y});
+        if(Math.hypot(t.vx+t.kx,t.vy+t.ky)>0&&!a.sig?.grip39&&!isMotionFrozen(a,t)&&!t.sig?.state.pendulum&&!deniesMotion(a,t,b,'kick')){
+          const d=Math.atan2(h.ny,h.nx)-Math.atan2(t.vy+t.ky,t.vx+t.kx);
+          const max=Math.PI/15*(t.trait?.params?.impulse??1);
+          const turn=clamp(Math.atan2(Math.sin(d),Math.cos(d)),-max,max);
+          for(const [x,y] of [['vx','vy'],['kx','ky']]){
+            const u=t[x],v=t[y];
+            t[x]=u*Math.cos(turn)-v*Math.sin(turn);t[y]=v*Math.cos(turn)+u*Math.sin(turn);
+          }
+        }
+      }
+    }
     if(e.h.kind==='current311-out'){s.stats.outgoingHit++;s.stats.outDamage+=e.amount;}
     if(e.h.kind==='current311-back'){s.stats.returnHit++;s.stats.backDamage+=e.amount;}
-  }else if(phase==='end'){s.cast=s.vortex=null;}
+  }else if(phase==='end'){s.cast=s.vortex=s.foam=null;}
 }
 
 export function currentSnapshot(b){
-  const {cast,vortex}=b.sig.state.current311;
-  if(!cast&&!vortex)return;
+  const {cast,vortex,foam}=b.sig.state.current311;
+  if(!cast&&!vortex&&!foam)return;
   return {waves:cast?cast.streams.map(({streamId,x,y,angle,returning})=>({streamId,x,y,angle,returning,r:cast.r})):[],
-    ...(vortex?{vortex:{...vortex}}:{})};
+    ...(foam?{foam:{...foam}}:{}),...(vortex?{vortex:{...vortex}}:{})};
 }

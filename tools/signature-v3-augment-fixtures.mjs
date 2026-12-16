@@ -90,7 +90,7 @@ function fixture(pick){
     case 'seed-9c':
     case 'seed-15c':
       m.harvested=2;
-      a.objects.push({id:'seed3',kind:'seed',owner:b,x:35,y:84,r:7,vx:0,vy:0});
+      a.objects.push({id:'seed3',kind:'seed',leftOwner:true,owner:b,x:35,y:84,r:7,vx:0,vy:0});
       break;
     case 'portal-9c':m.hurt=T-1;break; // no projectile, one beat after a body hit
     case 'portal-12a':attack='portal-warning';b.state.portalExit=point(a.width/2,53);break;

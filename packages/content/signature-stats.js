@@ -36,7 +36,7 @@ export const pureBonuses={
 // have a curve. Columns are HP at Lv.10/16/20, mature body coefficient,
 // then technique units per D at Lv.10/16/20. No enemy or match state inputs.
 const growth311={
-  sig_twin_shadow:[1.48,1.75,2.25,2.25,1,1,1],
+  sig_twin_shadow:[1.48,1.63,2.25,2.25,1,1,1],
   sig_daldong:[1.37,1.59,1.92,1.86,1,1,1],
   sig_shooter:[1.28,1.37,1.62,1.43,1.7,2.1,2.62],
   sig_rebound:[1.22,1.41,1.83,2.11,1,1,1],
@@ -86,8 +86,8 @@ export function signatureProfile(classId,internalLevel,build={}){
     choices['abc'.indexOf(pick)]?.forEach((delta,i)=>sum[i]+=delta);
   }
   const [hp,mass,body,drive,kick,wall]=sum.map(x=>x/100);
-  return {...profile,hpScale:value('hpScale')*hp*(internalLevel===19?1.05:1),mass:value('mass')*mass,
-    bodyPower:value('bodyPower')*body*(internalLevel===19?1.10:1),speed:value('speed')*drive,
+  return {...profile,hpScale:value('hpScale')*hp*(internalLevel===19?1.071:1),mass:value('mass')*mass*(internalLevel===19?1.03:1),
+    bodyPower:value('bodyPower')*body*(internalLevel===19?1.166:1),speed:value('speed')*drive,
     kickFactor:Math.max(.88,kick),kickBounce:Math.min(.78,wall)};
 }
 
