@@ -10,13 +10,15 @@ import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
 import {choiceInfo,passiveStage} from './signature-choice.js';
 
 const playStyle={
+  hourglass:'시간 되감기',prism:'빛 굴절',sig_pendulum:'진자 타격',sig_twin_shadow:'분신 수호',
+  sig_sporearmor:'포자 반격',sig_fencing:'급소 찌르기',
   sig_pure_basic:'몸통 승부',crimson:'벽 점화',frost:'얼음 장벽',bolt:'번개 돌진',mace:'회전 철퇴',
   seed:'씨앗 성장',blade:'초승달 베기',portal:'공간 이동',summoner:'혼령 소환',crystal:'수정 반사',
   beam:'직선 포격',cue_master:'쿠션 샷',scrap_mech:'장갑 분리',sig_brawler:'연속 주먹',sig_taichi:'힘 모아 반격',
   sig_rail:'벽 활주',sig_bomb_reborn:'부착 폭탄',sig_current:'왕복 파도',sig_dice:'주사위 한 방',
   sig_mason:'벽 세우기',sig_shooter:'조준경 감시',sig_rebound:'반사 가속'
 };
-const newcomers=new Set(['sig_shooter','sig_rebound']);
+const newcomers=new Set(['sig_fencing']);
 const candidates=b=>(b.classOffer?.candidates??[]).map(id=>classes[id]).filter(row=>row&&!row.hidden);
 const indexOf=letter=>'abc'.indexOf(letter);
 const btn=(action,label,off=false,value='',style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;

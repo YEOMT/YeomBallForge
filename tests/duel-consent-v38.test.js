@@ -170,10 +170,10 @@ test('A8 · 30 seats bound both directions, rate windows, public availability an
   assert.equal(r.invites.entries.size,0);
 });
 
-test('C · 3.13.2 keeps protocol and rejects old economy and client releases',()=>{
-  assert.deepEqual([SIGNATURE_HANDSHAKE.version,SIGNATURE_HANDSHAKE.abilityRevision,SIGNATURE_HANDSHAKE.economyVersion],[6,19,'signature-economy-v3.13.0']);
+test('C · 3.14.0 keeps protocol and rejects old economy and client releases',()=>{
+  assert.deepEqual([SIGNATURE_HANDSHAKE.version,SIGNATURE_HANDSHAKE.abilityRevision,SIGNATURE_HANDSHAKE.economyVersion],[6,20,'signature-economy-v3.14.0']);
   for(const key of ['buildVersion','combatVersion','contentVersion']){
-    assert.equal(SIGNATURE_HANDSHAKE[key],'3.13.2');
+    assert.equal(SIGNATURE_HANDSHAKE[key],'3.14.0');
     assert.throws(()=>checkCompatibility({...SIGNATURE_HANDSHAKE,[key]:'3.7.0'},{}),e=>e.code==='VERSION_MISMATCH');
   }
   for(const type of ['challenge','challengeRespond','challengeCancel'])checkEnvelope({commandId:'m',type});

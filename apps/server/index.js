@@ -32,6 +32,7 @@ const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
 const outputStates = new WeakMap();
 const contentPaths = new Set([
+  '/packages/content/signature-four314.js','/packages/sim/four314.js','/packages/sim/paint314.js',
   '/packages/content/signature-four313.js',
   '/packages/sim/four313.js','/packages/sim/shadow313.js','/packages/sim/geometry313.js',
   '/packages/sim/rebound313.js','/packages/sim/scope313.js','/packages/sim/pantry313.js',

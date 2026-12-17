@@ -27,8 +27,8 @@ test('3.9.2 online packets and mutable loadouts cannot opt into a new server by 
   const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)));
   assert.equal(rules.version,pkg.version);
   assert.equal(rules.version,SIGNATURE_META.buildVersion);
-  assert.equal(rules.abilityRevision,19);
-  assert.equal(rules.economyVersion,'signature-economy-v3.13.0');
+  assert.equal(rules.abilityRevision,20);
+  assert.equal(rules.economyVersion,'signature-economy-v3.14.0');
   assert.throws(()=>checkCompatibility({...old,version:6},{}),e=>e.code==='VERSION_MISMATCH'&&e.message.includes('새로고침'));
   assert.equal(checkCompatibility(SIGNATURE_HANDSHAKE,{}),'signature-v3');
   const b=fixture().inventory.slots[0];
@@ -52,7 +52,7 @@ test('v3.9.2 practice updates only metadata once and defers locked, stored and f
     assert.equal(inv.slots[1].abilityRevision,11);
     inv.slots[1].economyVersion=old.economyVersion;
     tickPracticeLesson(lesson,4);
-    assert.equal(inv.slots[1].abilityRevision,19);
+    assert.equal(inv.slots[1].abilityRevision,20);
   }
 });
 

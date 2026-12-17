@@ -1,0 +1,11 @@
+{
+  "checks": 15120,
+  "matches": 18720,
+  "node": "v24.24.0",
+  "workers": 6,
+  "cpuMs": 1425578,
+  "elapsedMs": 307562,
+  "rssMedian": 1964417024,
+  "rssP95": 2072928256,
+  "peakRss": 2076999680
+}

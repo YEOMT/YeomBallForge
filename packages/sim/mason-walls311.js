@@ -103,6 +103,7 @@ function clear(b,w){
   const n=nearest(w,b.x,b.y),d=dist(n,b),R=b.r+w.thickness/2+.01;
   if(d>=R)return;
   const sign=dot(b.px-n.x,b.py-n.y,-w.ty,w.tx)<0?-1:1;
+  b.correctedAt=w.c.tick;
   b.x=n.x+R*(d?(b.x-n.x)/d:-sign*w.ty);
   b.y=n.y+R*(d?(b.y-n.y)/d:sign*w.tx);
 }
@@ -118,7 +119,7 @@ export function masonBodies311(a){
       const impact=-dot(b.vx+b.kx,b.vy+b.ky,nx,ny);
       if(impact>0){
         const enemy=b!==c.b,valid=enemy&&!w.spent&&w.last!==a.tick-1;
-        b.x=x+nx*.01;b.y=y+ny*.01;
+        b.correctedAt=a.tick;b.x=x+nx*.01;b.y=y+ny*.01;
         b.vx+=b.kx;b.vy+=b.ky;b.kx=b.ky=0;
         reflect(b,nx,ny,w.restitution,w.tilt);
         b.heading=Math.atan2(b.vy,b.vx);

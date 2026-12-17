@@ -1,0 +1,122 @@
+// Only the sampled frame defines danger, equipped shields and attack forms.
+// Effects are transient receipts. Joining halfway needs no previous frame.
+import {partImage} from './visual-assets.js';
+const half=Math.PI/2,deg=Math.PI/180;
+function sprite(c,b,key,x,y,w,h=w,angle=0,opacity=1){
+  const img=partImage(b,key);
+  if(!img)return;
+  c.save();c.translate(x,y);c.rotate(angle);c.globalAlpha*=opacity;
+  c.drawImage(img,-w/2,-h/2,w,h);c.restore();
+}
+function stroke(c,color,width){
+  c.lineWidth=width+2;c.strokeStyle='#101428';c.stroke();
+  c.lineWidth=width;c.strokeStyle=color;c.stroke();
+}
+function opening(c,b,o,d,tick,f){
+  const axis=d.axis*half,r=o.r+4,z=b.signature.zone;
+  const band=(angles,bright)=>{
+    for(const key of ['outer','center']){
+      const a=angles[key]*deg;
+      c.beginPath();c.arc(o.x,o.y,r,axis-a,axis+a);
+      stroke(c,key==='outer'?'#ffba38':'#fffad1',key==='outer'?2:bright?5:3.5);
+    }
+  };
+  c.save();
+  if(d.zone&&z){
+    c.beginPath();c.rect(0,0,f.width,f.height);c.rect(z.left,0,z.right-z.left,z.bottom);
+    c.clip('evenodd');band(d,false);c.restore();c.save();
+    c.beginPath();c.rect(z.left,0,z.right-z.left,z.bottom);c.clip();band(d.zone,true);
+  }else band(d,false);
+  c.restore();
+  const x=o.x,y=o.y+d.axis*r;
+  sprite(c,b,'fencing_weak_wedge',x,y,24,15,axis+half);
+  sprite(c,b,'fencing_precision_diamond',x,y,d.mark>=tick?20:14);
+}
+function silk(c,b,d,tick){
+  const {x,y,r}=b;
+  if(d.phase==='shell'){
+    sprite(c,b,'eclosion_cocoon',x,y,r*3,r*3,0,.9);
+    c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*d.shell/100);stroke(c,'#a3fff3',2);
+    c.beginPath();c.moveTo(x-5,y-r);c.lineTo(x+2,y-r*.5);c.lineTo(x-4,y-3);
+    c.globalAlpha*=Math.max(0,1-Math.min(d.shell/100,(d.end-tick)/48));stroke(c,'white',1);
+  }else if(d.wings){
+    if(d.wings===2)sprite(c,b,'eclosion_wing_left',x-r*1.13,y-r*.26,r*1.8);
+    sprite(c,b,'eclosion_wing_right',x+r*1.13,y-r*.26,r*1.8);
+  }else if(tick>=d.ready)sprite(c,b,'eclosion_wing_eye',x,y-r,14);
+}
+function shield(c,b,d,tick,f){
+  const {x,y,r}=b,side=x>f.width/2?-1:1;
+  const dx=x+side*r*.91,dy=y+(y<2*r?1:-1)*r*.65;
+  if(d.interlock)sprite(c,b,'polarity_interlock_ready',x,y,r*3.15);
+  sprite(c,b,'polarity_'+d.guard+'_shield',dx,dy,r*1.38,r*1.38,0,!d.remaining?.28:tick<d.lock?.6:1);
+  if(d.pair){c.beginPath();c.arc(dx,dy+10,3,0,Math.PI*2);stroke(c,'white',1.8)}
+}
+const stamps=['drop','flower','diamond'];
+function strips(c,b,o,d,tick,f){
+  const ink=d.stamp;
+  if(ink&&tick>=ink.from&&tick<ink.until)sprite(c,b,'paint_stamp_'+stamps[ink.pattern],o.x,o.y+(o.y>2*o.r?-o.r:o.r),18);
+  for(const l of d.strips){
+    if(tick>=l.end)continue;
+    const m=(l.lo+l.hi)*.5,len=l.hi-l.lo,live=tick>=l.arm;
+    const x=[m,f.width,m,0][l.side],y=[0,m,f.height,m][l.side];
+    const key='paint_brush_strip'+['','_flower','_diamond'][l.pattern];
+    c.save();c.translate(x,y);c.rotate(l.side*half);
+    if(d.fringe&&ink&&tick>=ink.from&&tick<ink.until&&live&&l.kind!=='repeat'){
+      c.save();c.setLineDash([1.5,2]);c.lineWidth=2;c.strokeStyle='#fff';
+      for(const sign of [-1,1]){
+        const limit=(l.side%2?f.height:f.width);
+        const direction=sign*(l.side>1?-1:1);
+        const fringe=Math.min(14,direction>0?limit-l.hi:l.lo);
+        c.beginPath();c.moveTo(sign*len/2,5);c.lineTo(sign*(len/2+fringe),5);c.stroke();
+      }
+      c.restore();
+    }
+    c.beginPath();c.rect(-len/2,0,len,19);c.clip();
+    sprite(c,b,key,0,8,len,18,0,live?1:.38);
+    if(!live){
+      c.beginPath();
+      for(let X=-len/2-5;X<len/2;X+=7){c.moveTo(X,12);c.lineTo(X+6,2)}
+      stroke(c,'#ffffff',1.2);
+    }else{
+      if(l.kind!=='original')c.setLineDash(l.kind==='repeat'?[2,3]:[8,4]);
+      c.beginPath();c.moveTo(-len/2,4);c.lineTo(len/2,4);stroke(c,'#fff',1.8);
+    }
+    c.restore();
+  }
+}
+export function render314(c,f,players,fx,now,opts,final){
+  if(!final)for(const b of players){
+    const d=b.four,o=players.find(p=>p!==b);
+    if(!d||!o)continue;
+    c.save();
+    if(d.axis)opening(c,b,o,d,f.tick,f);
+    if(d.phase)silk(c,b,d,f.tick);
+    if(d.guard)shield(c,b,d,f.tick,f);
+    if(d.strips)strips(c,b,o,d,f.tick,f);
+    c.restore();
+  }
+  if(opts.effects===false)return;
+  for(const e of fx){
+    if(e.type!=='skill'||!/^((fencing|eclosion|polarity|paint)-)/.test(e.kind))continue;
+    const u=(now-e.at)/240;
+    if(u<0||u>=1)continue;
+    const b=players.find(p=>p.id===e.sourceId);if(!b)continue;
+    c.save();c.globalAlpha*=1-u*u;c.translate(e.x,e.y);
+    const a=Math.atan2(e.ny||0,e.nx||0),w=34+24*u;
+    switch(e.kind){
+      case 'fencing-touch':
+        c.rotate(a);
+        if(!opts.low)sprite(c,b,'fencing_rapier_trail',-15,0,48,22);
+        sprite(c,b,'fencing_rapier',-10+4*u,0,36,36,Math.PI/4);
+        sprite(c,b,'fencing_hit_flash',0,0,e.precise?w*1.3:w);break;
+      case 'eclosion-graze':sprite(c,b,'eclosion_graze_crescent',0,0,e.large?w*1.65:w,w,u);break;
+      case 'eclosion-rupture':sprite(c,b,'eclosion_silk_rupture',0,0,1.5*w);break;
+      case 'polarity-switch':sprite(c,b,'polarity_switch_arc',0,0,w,w,u*Math.PI);break;
+      case 'polarity-wave':sprite(c,b,'polarity_interlock_wave',0,0,1.5*w,1.5*w,a);break;
+      case 'paint-pop':
+        c.rotate(a-half);
+        sprite(c,b,e.perfect?'paint_perfect_print':'paint_burst',0,-w*.36,e.perfect?w*1.6:w,w);break;
+    }
+    c.restore();
+  }
+}

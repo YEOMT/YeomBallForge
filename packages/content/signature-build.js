@@ -162,6 +162,23 @@ function issueClasses(b,originResultId,now,draw,unique,prior){
 }
 // Only a locally stored paid, pending selection may be upgraded on resume.
 export function resumeOffers(b,now,draw){
+  // Restore only the live slot. Receipts, investment history and replays retain their old identity.
+  if(!signatureBuild(b)||b.classId==='sig_bomb')return;
+  if(b.classLocked&&validClass(b.classId)){
+    b.hidden=SIGNATURE_CLASSES[b.classId].hidden;
+    b.hiddenClass=b.hidden?b.classId:null;
+  }
+  const pendingIds=b.hiddenOffer?.candidates??[b.hiddenOffer?.classId];
+  if(b.hiddenOffer&&(b.hidden||!Array.isArray(pendingIds)||!pendingIds.length||pendingIds.some(id=>!validClass(id)||!SIGNATURE_CLASSES[id].hidden)
+    ||new Set(pendingIds).size!==pendingIds.length)){
+    if(b.lastForge)closeOffer(b,now,'expired');
+    else {b.hiddenOffer=null;refresh(b);}
+  }
+  const pool=b.classOffer?.candidates;
+  if(b.classOffer&&(!Array.isArray(pool)||pool.length!==5||!pool.includes('sig_pure_basic')||
+    new Set(pool).size!==5||pool.some(id=>!normalClass(id)))){
+    delete b.classOffer;
+  }
   if(b.resetChoiceId&&b.pendingChoice==='class'){
     delete b.resetChoiceId;
     b.level=0;refresh(b);
@@ -265,7 +282,9 @@ export function signatureAction(b,msg,now,options={}){
         ['slotId','generation','instanceId'].every(k=>offer[k]===b[k]),'이 공의 히든 제안을 확인하세요.');
       const ids=offer.candidates??[offer.classId];
       ensure(msg.type==='hidden'&&msg.offerId===b.hiddenOffer.offerId&&typeof msg.accept==='boolean'&&
-        now<b.hiddenOffer.expiresAt&&!b.hidden&&(msg.accept?validClass(msg.classId)&&SIGNATURE_CLASSES[msg.classId].hidden&&
+        now<b.hiddenOffer.expiresAt&&!b.hidden&&
+          (normalClass(b.classId)||options.retiredPractice&&b.classId==='sig_bomb')&&
+          ids.every(id=>validClass(id)&&SIGNATURE_CLASSES[id].hidden)&&new Set(ids).size===ids.length&&(msg.accept?validClass(msg.classId)&&SIGNATURE_CLASSES[msg.classId].hidden&&
           ids.includes(msg.classId):msg.classId===undefined),'유효한 히든 제안이 없습니다.');
       closeOffer(b,now,msg.accept?'accepted':'declined',msg.classId);break;
     }

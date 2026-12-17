@@ -404,7 +404,7 @@ function aimTarget(a,b,range=Infinity,origin=b){
 function hit(a, source, target, kind, power, origin = source, options = {}) {
   if(!target.alive||target.hp<=0)return;
   const [nx, ny] = unit(target.x - origin.x, target.y - origin.y);
-  const h={ source, target, kind, power, nx, ny, x: target.x - nx * target.r,
+  const h={ channel:'skill',source, target, kind, power, nx, ny, x: target.x - nx * target.r,
     y: target.y - ny * target.r, ...(origin.ownerId&&Number.isFinite(origin.angle)?{weaponAngle:origin.angle}:{}),...options,attackId:options.attackId??`${a.id}:${source?.id??'world'}:${a.tick}:${kind}` };
   h.contactEnergy ??= movingHitEnergy(origin, h);
   if(source&&!options.abilityId){action(a,source,kind,{target,rootAttackId:h.attackId,heroBudgetIds:h.heroBudgetIds??h.projectile?.budgetIds??[]});h._basePush=h.push;evolutionHit(a,h,mechanics);if(h.slowTicks&&!h.domainId&&!h.awakeningId&&!h.projectile?.awakeningId&&!kind.startsWith('mythic-'))h.domainOrdinarySlow={ticks:h.slowTicks,factor:h.slowFactor??.62};awakeningHit(a,h,mechanics);}
@@ -472,7 +472,7 @@ function onTimer(a, b) {
   for (const [key, dot] of b.dots) {
     if (t > dot.end) { b.dots.delete(key); continue; }
     if (t >= dot.next) {
-      hit(a, dot.owner, b, dot.kind, dot.power * dot.stacks, dot.owner, { reactive: true, attackId: dot.attackId });
+      hit(a, dot.owner, b, dot.kind, dot.power * dot.stacks, dot.owner, { reactive: true, channel:'dot', attackId: dot.attackId });
       dot.next += 30;
     }
   }
@@ -799,7 +799,7 @@ function contact(a, b, other) {
     b.charge = 0;
   } else if (['bolt', 'ninja'].includes(b.classId) && b.dashUntil >= a.tick) {
     hit(a, b, other, b.classId === 'ninja' ? 'shadowdash' : 'dash', cl.power, from);
-  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.contactScale??1) * (b.rageUntil >= a.tick ? 1.19 : 1), from);
+  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.contactScale??1) * (b.rageUntil >= a.tick ? 1.19 : 1), from,{channel:'body'});
 }
 
 // Presentation has a six-tick stream per consumer. Keep one small ring so a
@@ -1173,6 +1173,12 @@ function applyDamage(a) {
     if(split&&a.traceContactDamage)h.audit={
       ...h.signatureRoot,rawBeforeModifiers:basis,rawAfterModifiers:raw,rootCapped:basis+1e-8<requested
     };
+    if(target.sig?.state.v314){
+      // Preserve the actual split after the shared root budget, before elemental/guard scaling.
+      const hostile=source&&source!==target&&!h.wallContact&&!h.damageCopy&&!h.reflected&&!h.projectile?.reflected;
+      h.share314=hostile&&basis>0?(h.signatureBody?1-Math.min(1,(h.signatureDirect??0)/basis):
+        h.channel==='body'?1:h.channel==='skill'?0:null):null;
+    }
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
     h.value = source ? defend(a, h, guarded*(target.sig?.state.clock?.guardUntil>=a.tick?.90:1)) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
@@ -1231,6 +1237,7 @@ function applyDamage(a) {
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         nx: round(h.nx), ny: round(h.ny), damage: h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
+        ...(h.block314?{guard314:h.block314}:{}),
         impulse:denied?0:actualPush,...(denied?{motionRejected:true}:{}),burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
           phase:amount>0?'impact':'resolve',

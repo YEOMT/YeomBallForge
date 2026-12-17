@@ -1,0 +1,30 @@
+[
+  {
+    "run": "same",
+    "count": 936,
+    "before": 0,
+    "after": 2,
+    "different": 1
+  },
+  {
+    "run": "independent",
+    "count": 936,
+    "before": 0,
+    "after": 1,
+    "different": 0
+  },
+  {
+    "level": 20,
+    "count": 3470,
+    "different": 47,
+    "armed": 1649,
+    "repeatHits": 77
+  },
+  {
+    "level": 23,
+    "count": 3470,
+    "different": 51,
+    "armed": 1678,
+    "repeatHits": 88
+  }
+]

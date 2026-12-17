@@ -200,7 +200,7 @@ test('practice v3.11.1 keeps class, pending choices, slot IDs and the combat rev
     pendingChoice:'bulk',lastForge:{resultId:'paid',readyAt:500}});
   const expected=structuredClone(b);
   tickPracticeLesson(lesson,1);
-  assert.deepEqual(b,{...expected,contentVersion:'3.13.2',buildVersion:'3.13.2',combatVersion:'3.13.2',abilityRevision:19,economyVersion:'signature-economy-v3.13.0'});
+  assert.deepEqual(b,{...expected,contentVersion:'3.14.0',buildVersion:'3.14.0',combatVersion:'3.14.0',abilityRevision:20,economyVersion:'signature-economy-v3.14.0'});
 });
 
 test('v313 · scheduled skip preserves locked points, frame hashes, events and retry seed',()=>{

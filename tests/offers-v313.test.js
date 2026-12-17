@@ -42,19 +42,19 @@ test('paid first upgrade · one free, disjoint replacement set, same choice on r
   assert.equal(b.classId,next.candidates[2]);assert.ok(!b.classOffer);
 });
 
-test('hidden · one 4% gate, 14 equiprobable first selections, ordered distinct triples',()=>{
+test('hidden · one 4% gate, 12 equiprobable first selections, ordered distinct triples',()=>{
   let n=0;
   assert.equal(drawHiddenOffer(()=>{n++;return .04;}),null);assert.equal(n,1);
   const outcomes=new Set(),counts=new Map();
-  for(let i=0;i<14;i++)for(let j=0;j<13;j++)for(let k=0;k<12;k++){
-    const rolls=[.039999,(i+.5)/14,(j+.5)/13,(k+.5)/12];
+  for(let i=0;i<12;i++)for(let j=0;j<11;j++)for(let k=0;k<10;k++){
+    const rolls=[.039999,(i+.5)/12,(j+.5)/11,(k+.5)/10];
     const ids=drawHiddenOffer(()=>rolls.shift());
     assert.equal(rolls.length,0);assert.equal(new Set(ids).size,3);
     outcomes.add(ids.join('/'));
     for(const id of ids){assert.ok(classes[id].hidden);counts.set(id,(counts.get(id)??0)+1);}
   }
-  assert.equal(outcomes.size,2184);assert.equal(counts.size,14);
-  assert.deepEqual(new Set(counts.values()),new Set([468]));
+  assert.equal(outcomes.size,1320);assert.equal(counts.size,12);
+  assert.deepEqual(new Set(counts.values()),new Set([330]));
 });
 
 test('ack, decline, expiry, forged identity and replay of accepted offer',()=>{

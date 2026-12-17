@@ -12,7 +12,7 @@ import {signatureQuote} from '../packages/content/signature-economy.js';
 import {SIGNATURE_HANDSHAKE as meta} from '../packages/protocol/index.js';
 import {TestPeer} from './ws-client.js';
 
-const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.13.0/ui';
+const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.14.0/ui';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
 
@@ -20,7 +20,7 @@ await mkdir(out,{recursive:true});
 const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
 game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/',ws=base.replace('http:','ws:')+'ws';
-const report={engine,version:browser.version(),errors:[],layouts:[],matches:[],replayChunks:0,clock:"accelerated between captures"};
+const report={engine,version:browser.version(),entry:[],errors:[],layouts:[],matches:[],replayChunks:0,clock:"accelerated between captures"};
 const shot=async(p,name)=>p.screenshot({path:out+'/'+engine+'-'+name+'.png',scale:'css',animations:'disabled'});
 async function page(width,height,path=''){
   const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:width<900?2:1,
@@ -116,6 +116,15 @@ try{
   await h.locator('[name=password]').fill(password);await submit(h);
   await h.locator('[data-qr]').waitFor();
   const code=h.packet.room.code,room=game.rooms.get(code);
+  const {PNG}=await import('pngjs'),{default:jsQR}=await import('jsqr');
+  const qr=await h.locator('img[data-qr]').first().evaluate(async img=>{
+    await img.decode();
+    const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    canvas.getContext('2d').drawImage(img,0,0);return canvas.toDataURL().split(',')[1];
+  });
+  const png=PNG.sync.read(Buffer.from(qr,'base64'));
+  const url=new URL(jsQR(new Uint8ClampedArray(png.data),png.width,png.height).data);
+  assert.equal(url.searchParams.get('code'),code);report.qrDecoded=true;
   const final=h.locator('[name=finalMode]');
   assert.equal(await final.inputValue(),'individual_tournament');
   await final.selectOption('black_white');
@@ -123,7 +132,12 @@ try{
   await h.locator('[data-form=settings] [type=submit]').click();
   await until(()=>h.packet.room.settings.finalMode==='black_white','settings');
   const [a,t]=await Promise.all([[390,844,'작은별번개돌이'],[1024,768,'달리는푸른고래']].map(async([w,height,name])=>{
-    const p=await page(w,height,'?code='+code);
+    const p=await page(w,height,w===390?url.search:'');
+    if(w===1024){
+      await p.locator('[data-open=join]').click();
+      await p.locator('.entry-form [name=code]').fill(code);
+      report.entry.push('manual code');
+    }else report.entry.push('decoded QR');
     await p.locator('.entry-form [name=name]').fill(name);
     await submit(p);await p.locator('.bw-lobby .sf-team-note').waitFor();return p;
   }));
@@ -142,7 +156,7 @@ try{
   await approve(h,'advance');
   await until(()=>peers.every(p=>p.state?.room.phase==='FORGE'),'forge peers');
   await Promise.all([
-    ...peers.map((p,i)=>preparePeer(p,['sig_mason','sig_current','sig_rail','crimson','blade','sig_dice','sig_mason','crimson','sig_current'][i])),
+    ...peers.map((p,i)=>preparePeer(p,['sig_fencing','sig_twin_shadow','sig_rail','crimson','blade','sig_dice','sig_mason','crimson','sig_current'][i])),
     ...[a,t].map(async p=>{
       await act(p,'enhance').tap();
       await p.locator('.sig-classes [data-value=sig_shooter]').waitFor();
@@ -154,7 +168,7 @@ try{
         await capture(p,'reroll');
         await resized(p,'reroll',[[360,740],[390,844],[1366,768]]);
       }
-      const id=p===a?'sig_shooter':'sig_pure_basic';
+      const id=p===a?'sig_fencing':'sig_pure_basic';
       await p.locator('.sig-classes [data-value='+id+']').tap();await act(p,'sigConfirm').tap();
       await until(()=>p.packet.me.inventory.slots[0]?.classId===id,'choose class');
       assert.equal(p.packet.me.inventory.slots[1],null);
@@ -173,7 +187,7 @@ try{
     assert.equal(await p.locator('.rare-pick').count(),3);
     await wait(900);await capture(p,'hidden');
     if(p===a)await resized(p,'hidden',[[360,740],[1366,768]]);
-    const id=p===a?'sig_daldong':'sig_twin_shadow';
+    const id=p===a?'sig_polarity':'sig_paint';
     await p.locator('[data-action=hidden][data-value='+id+']').tap();
     await until(()=>p.packet.me.inventory.slots[0].classId===id,'hidden selection');
   }

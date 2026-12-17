@@ -14,7 +14,7 @@ import {signatureRef} from '../packages/content/signature-build.js';
 import {validateReplayRecord} from '../packages/replay/frame-codec.js';
 import {TestPeer} from './ws-client.js';
 
-const output=new URL(process.env.BALLFORGE_WS_EVIDENCE??'../docs/evidence-v3.13.0/ws/',import.meta.url);
+const output=new URL(process.env.BALLFORGE_WS_EVIDENCE??'../docs/evidence-v3.14.0/ws/',import.meta.url);
 const originalNow=Date.now;
 let now=originalNow();
 const slot=p=>p.state.me.inventory.slots[0],ref=p=>signatureRef(slot(p));
@@ -196,7 +196,7 @@ async function run(mode,count){
     await send(p,'chooseClass',{...ref(p),resultId:paid.resultId,classId:slot(p).classOffer.candidates[1]});
     log.resetRefund=quote.refundedTickets;
     // Different normal classes and mirror candidates via the real selection command.
-    const jobs=['sig_rebound','sig_shooter','sig_mason','sig_dice','sig_pure_basic'];
+    const jobs=['sig_rebound','sig_shooter','sig_fencing','sig_twin_shadow','sig_pure_basic'];
     const others=students.slice(1,-1);
     const receipts=await Promise.all(others.map(s=>send(s,'enhance',{...ref(s),quote:signatureQuote(slot(s)),protect:false})));
     now+=500;
