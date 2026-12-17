@@ -47,9 +47,11 @@ function install(c,f,e){
     l.hi=Math.max(l.hi,Math.min(ext.hi,e.side%2?e.max:zone.right));
   }
   // A linked copy cannot outlive its group. Folded paint belongs to the old group.
-  if(f.copy?.kind!=='fold')f.copy=null;
+  // A second impression is a separate, highest-priority reissue. A new
+  // original can coexist with it without spending or erasing its 96 ticks.
+  if(f.copy?.kind!=='fold'&&f.copy?.kind!=='repeat')f.copy=null;
   if(ult==='b')f.copy={...l,kind:'opposite',side:(l.side+2)%4,...span(e.coord,length(l)*.85,e.max)};
-  else{
+  else if(f.copy?.kind!=='repeat'){
     const mirror=z==='b'&&copyDomain(l,c.s.zone);
     if(mirror)f.copy=mirror;
     else if(p(15)==='b'&&other&&old&&old.kind!=='repeat'&&tick>=old.arm&&old.ult!=='b'){
@@ -88,7 +90,7 @@ function burst(c,f,e){
     if(f.original?.group===l.group){
       f.original=null;f.misses=0;
       if(primary&&l.ult==='c'&&!repeat){
-        f.original={...l,kind:'repeat',arm:tick+12,end:tick+108,repeatPower:normal*.7,left:3.10-units};
+        f.copy={...l,kind:'repeat',arm:tick+12,end:tick+108,repeatPower:normal*.7,left:3.10-units};
       }
     }
     return;

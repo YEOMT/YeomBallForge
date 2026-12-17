@@ -175,14 +175,18 @@ test('314 · wet stamp, matched print, linked impressions, protected overwrite, 
       dispatch(b,'enemy-wall',{x:100,y:a.height,nx:0,ny:1});
     }else wall(b,100,true);
     step(b);assert.equal(a.pending.length,1);assert.equal(a.pending[0].kind,'paint-print');
-    assert.ok(!d.copy&&!d.stamp);
+    assert.ok(!d.stamp);
+    if(lane!=='c')assert.ok(!d.copy);
     if(lane==='c'){
-      assert.equal(d.original.kind,'repeat');
+      assert.equal(d.copy.kind,'repeat');
       enter(c,24);wall(b,100,true);step(b);assert.equal(a.pending.length,1);
-      enter(c,25);wall(b,100,true);step(b);assert.equal(a.pending.length,2);
+      enter(c,40);dispatch(b,'wall',{x:154,y:a.height,nx:0,ny:1});step(b);
+      assert.equal(d.copy.kind,'repeat');assert.equal(d.original.side,2);
+      enter(c,41);wall(b,100,true);step(b);assert.equal(a.pending.length,2);
+      assert.equal(d.copy,null);assert.equal(d.original.side,2);
       assert.ok(a.pending.reduce((sum,h)=>sum+h.power*b.atk,0)<=3.10*c.skillUnit+1e-7);
     }
-    assert.ok(!d.original);
+    if(lane!=='c')assert.ok(!d.original);
   }
   for(const area of ['a','b']){
     const {c,d,b}=fixture(3,16,'a',area);zone(c);wall(b,64);step(b);
