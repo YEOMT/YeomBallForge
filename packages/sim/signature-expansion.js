@@ -174,6 +174,9 @@ export function expansionContact(a,b,t,nx,ny,impulse,start,measuredClosing){
     }
   }
   episode(b,1,left,right);episode(t,-1,right,left);
+  // Settle footwork after both contact candidates, even on body cooldown.
+  if(b.sig.state.v314?.slipApply===a.tick)b.sig.adapter.kick(b,nx,ny,.15*impulse);
+  if(t.sig.state.v314?.slipApply===a.tick)t.sig.adapter.kick(t,-nx,-ny,.15*impulse);
 }
 
 export function closeExpansion(a){
@@ -181,6 +184,7 @@ export function closeExpansion(a){
     dispatch(b,'end');
     const s=b.sig;
     s.charged=false;s.queue.length=0;
+    if(s.state.v314)dispatch(b,'init');
     // Cancel a pending warning in the terminal snapshot. Keep releasedAt
     // so a consuming KO retains its actual release animation in replays.
     s.ultimateAt=s.castUntil=s.spentAt=undefined;

@@ -1,0 +1,93 @@
+id,class_id,grade,level,type,direction,name,trigger,summary
+v3:sig_fencing:3:a,sig_fencing,normal,3,augment,a,바늘끝,투셰 · 정밀,중앙 반각 +4°
+v3:sig_fencing:3:b,sig_fencing,normal,3,augment,b,넓은 스텝,투셰 · 발놀림,외곽 반각 +5°
+v3:sig_fencing:3:c,sig_fencing,normal,3,augment,c,침착,투셰 · 리포스트,첫 실패부터 다음 성공 +0.07배 위력 예약 1회
+v3:sig_fencing:6:a,sig_fencing,normal,6,augment,a,날 세우기,투셰 · 정밀,모든 급소 +0.05배 위력
+v3:sig_fencing:6:b,sig_fencing,normal,6,augment,b,사뿐한 발,투셰 · 발놀림,"급소 성공 뒤 42틱 목표속도 +6%, 갱신만"
+v3:sig_fencing:6:c,sig_fencing,normal,6,augment,c,칼받이,투셰 · 리포스트,실패 에피소드의 상대 몸통 피해만 -6%
+v3:sig_fencing:9:a,sig_fencing,normal,9,augment,a,명중의 결,투셰 · 정밀,연속 성공 두 번째부터 중앙 +0.17배 위력
+v3:sig_fencing:9:b,sig_fencing,normal,9,augment,b,반걸음,투셰 · 발놀림,성공 뒤 다음 접촉 1회만 반각 +10°
+v3:sig_fencing:9:c,sig_fencing,normal,9,augment,c,관찰,투셰 · 리포스트,폭 보정 발동 실패 2회→1회
+v3:sig_fencing:12:a,sig_fencing,normal,12,augment,a,점 찌르기,투셰 · 정밀,중앙 +0.12배 위력
+v3:sig_fencing:12:b,sig_fencing,normal,12,augment,b,이탈,투셰 · 발놀림,성공 시 자신에게만 접촉 반대방향 0.10배 충격
+v3:sig_fencing:12:c,sig_fencing,normal,12,augment,c,흘리기,투셰 · 리포스트,"실패 뒤 54틱 내 다음 몸통 밀기만 -15%, 1회"
+v3:sig_fencing:15:a,sig_fencing,normal,15,augment,a,마침표,투셰 · 정밀,중앙 뒤 다음 유효 접촉이 150틱 안의 급소면 +0.22배 위력. 소비 타격으로 재예약 불가
+v3:sig_fencing:15:b,sig_fencing,normal,15,augment,b,엇박자,투셰 · 발놀림,"성공 뒤 100틱 내 다시 성공 +0.13배 위력, 두 번씩 한 쌍으로 계산"
+v3:sig_fencing:15:c,sig_fencing,normal,15,augment,c,역전 찌르기,투셰 · 리포스트,연속 2실패 뒤 첫 급소 +0.24배 위력
+v3:sig_fencing:18:a,sig_fencing,normal,18,augment,a,금별,영역 안 · 투셰 · 정밀,영역 안 중앙 반각 +7°
+v3:sig_fencing:18:b,sig_fencing,normal,18,augment,b,무도회,영역 안 · 투셰 · 발놀림,"영역 안 성공 뒤 다음 영역 내 접촉 외곽 반각 +8°, 종료 시 제거"
+v3:sig_fencing:18:c,sig_fencing,normal,18,augment,c,봉쇄 해제,영역 안 · 투셰 · 리포스트,"영역 안 실패 뒤 첫 영역 내 성공 +0.16배 위력, 1회 비중첩"
+v3:sig_fencing:20:a,sig_fencing,normal,20,transcend,a,일점관통,투셰 · 정밀,다음 급소를 강하게 찔러요. 중앙이면 더 강해요.
+v3:sig_fencing:20:b,sig_fencing,normal,20,transcend,b,교대 연무,투셰 · 발놀림,급소 뒤 150틱 안에 반대쪽을 찌르면 연속 보상을 받아요.
+v3:sig_fencing:20:c,sig_fencing,normal,20,transcend,c,다시 앙가르드,투셰 · 리포스트,첫 실패 후 180틱 동안 다음 한 번은 급소를 반원으로 넓히고 강하게 찔러요.
+v3:sig_eclosion:3:a,sig_eclosion,hidden,3,augment,a,첫 실,고치와 두 날개 · 비단,고치 한도 +최대 체력의 1.2%
+v3:sig_eclosion:3:b,sig_eclosion,hidden,3,augment,b,눈 뜬 날개,고치와 두 날개 · 비늘가루,작은 스침 +0.05배 위력
+v3:sig_eclosion:3:c,sig_eclosion,hidden,3,augment,c,가벼운 허물,고치와 두 날개 · 활공,기본 속도 +3%
+v3:sig_eclosion:6:a,sig_eclosion,hidden,6,augment,a,촘촘한 실,고치와 두 날개 · 비단,고치 부담률 +5%p
+v3:sig_eclosion:6:b,sig_eclosion,hidden,6,augment,b,은빛 테두리,고치와 두 날개 · 비늘가루,두 형태 폭 모두 +0.06배 반경
+v3:sig_eclosion:6:c,sig_eclosion,hidden,6,augment,c,재정비,고치와 두 날개 · 활공,작은 스침 재무장 -12틱
+v3:sig_eclosion:9:a,sig_eclosion,hidden,9,augment,a,이른 잠,고치와 두 날개 · 비단,발동 체력 39%
+v3:sig_eclosion:9:b,sig_eclosion,hidden,9,augment,b,얇은 칼날,고치와 두 날개 · 비늘가루,대형 스침 각각 +0.10배 위력
+v3:sig_eclosion:9:c,sig_eclosion,hidden,9,augment,c,비켜 날기,고치와 두 날개 · 활공,"스침 뒤 18틱 목표속도 +9%, 비중첩"
+v3:sig_eclosion:12:a,sig_eclosion,hidden,12,augment,a,한 겹 더,고치와 두 날개 · 비단,고치 한도 +최대 체력의 1.4%
+v3:sig_eclosion:12:b,sig_eclosion,hidden,12,augment,b,접힌 독니,고치와 두 날개 · 비늘가루,"작은 스침 뒤 60틱 내 첫 몸통 +0.16배 위력, 1회"
+v3:sig_eclosion:12:c,sig_eclosion,hidden,12,augment,c,긴 활공,고치와 두 날개 · 활공,대형 날개 유지 +60틱
+v3:sig_eclosion:15:a,sig_eclosion,hidden,15,augment,a,탈피 본능,고치와 두 날개 · 비단,고치 필요 -6틱
+v3:sig_eclosion:15:b,sig_eclosion,hidden,15,augment,b,마지막 깃,고치와 두 날개 · 비늘가루,마지막 대형 스침 +0.20배 위력. 고치 파손 시 파손 보상에 대신 적용
+v3:sig_eclosion:15:c,sig_eclosion,hidden,15,augment,c,나비걸음,고치와 두 날개 · 활공,"대형 재무장 -6틱, 소형 -10틱"
+v3:sig_eclosion:18:a,sig_eclosion,hidden,18,augment,a,영역의 베틀,영역 안 · 고치와 두 날개 · 비단,영역 안 고치의 보호량 차감은 흡수치의 85%
+v3:sig_eclosion:18:b,sig_eclosion,hidden,18,augment,b,영역의 인분,영역 안 · 고치와 두 날개 · 비늘가루,영역 스침 +0.12배 위력
+v3:sig_eclosion:18:c,sig_eclosion,hidden,18,augment,c,영역의 바람,영역 안 · 고치와 두 날개 · 활공,영역 스침 폭 +0.10배 반경
+v3:sig_eclosion:20:a,sig_eclosion,hidden,20,transcend,a,월광 절단,고치와 두 날개 · 비단,다음 스침이 더 아프고 멀리 밀어요.
+v3:sig_eclosion:20:b,sig_eclosion,hidden,20,transcend,b,두 나래의 춤,고치와 두 날개 · 비늘가루,첫 스침 뒤 120틱 안에 다시 스치면 피해가 커져요.
+v3:sig_eclosion:20:c,sig_eclosion,hidden,20,transcend,c,허물 가르기,고치와 두 날개 · 활공,고치 밖에서 부딪친 뒤 반동으로 떨어졌다가 스치면 더 넓고 강해요.
+v3:sig_polarity:3:a,sig_polarity,hidden,3,augment,a,두꺼운 철심,주먹과 별 · 철심,1회 한도 +최대 체력의 0.8%
+v3:sig_polarity:3:b,sig_polarity,hidden,3,augment,b,빠른 반전,주먹과 별 · 정류,성공 잠금 -3틱
+v3:sig_polarity:3:c,sig_polarity,hidden,3,augment,c,전류 한 줄,주먹과 별 · 교차,맞물림 +0.08배 위력
+v3:sig_polarity:6:a,sig_polarity,hidden,6,augment,a,받침판,주먹과 별 · 철심,주먹 감면율 +5%p
+v3:sig_polarity:6:b,sig_polarity,hidden,6,augment,b,정류핀,주먹과 별 · 정류,자동 반전 대기 -18틱
+v3:sig_polarity:6:c,sig_polarity,hidden,6,augment,c,긴 이음,주먹과 별 · 교차,방어 연결창 +36틱
+v3:sig_polarity:9:a,sig_polarity,hidden,9,augment,a,별의 껍질,주먹과 별 · 철심,별 감면율 +5%p
+v3:sig_polarity:9:b,sig_polarity,hidden,9,augment,b,전환 완충,주먹과 별 · 정류,"성공 잠금 중 별개 직접 루트 한 번만 -8%, 최대 최대 체력의 1.2%. 총한도 차감, 교대 없음"
+v3:sig_polarity:9:c,sig_polarity,hidden,9,augment,c,전하 유지,주먹과 별 · 교차,맞물림 보유 +42틱
+v3:sig_polarity:12:a,sig_polarity,hidden,12,augment,a,긴 수명,주먹과 별 · 철심,경기 한도 +최대 체력의 3.5%
+v3:sig_polarity:12:b,sig_polarity,hidden,12,augment,b,정류 회로,주먹과 별 · 정류,자동 반전 잠금 -4틱/대기 -12틱
+v3:sig_polarity:12:c,sig_polarity,hidden,12,augment,c,교차 반발,주먹과 별 · 교차,맞물림 밀기 +0.12배 충격
+v3:sig_polarity:15:a,sig_polarity,hidden,15,augment,a,겹철심,주먹과 별 · 철심,두 감면율 +4%p
+v3:sig_polarity:15:b,sig_polarity,hidden,15,augment,b,마지막 정렬,주먹과 별 · 정류,"경기 첫 자동 반전만 불일치 1회로 충족, 대기 유지"
+v3:sig_polarity:15:c,sig_polarity,hidden,15,augment,c,강전류,주먹과 별 · 교차,맞물림 +0.15배 위력
+v3:sig_polarity:18:a,sig_polarity,hidden,18,augment,a,영역의 철갑,영역 안 · 주먹과 별 · 철심,영역 안 1회 한도 +최대 체력의 1.2%
+v3:sig_polarity:18:b,sig_polarity,hidden,18,augment,b,영역의 정류,영역 안 · 주먹과 별 · 정류,영역 안 성공 잠금 -4틱
+v3:sig_polarity:18:c,sig_polarity,hidden,18,augment,c,영역의 교차,영역 안 · 주먹과 별 · 교차,영역 안 맞물림 몸통 +0.16배 위력
+v3:sig_polarity:20:a,sig_polarity,hidden,20,transcend,a,양극 방벽,주먹과 별 · 철심,처음 받은 직격의 종류에 맞춰 강하게 막고 반대로 전환해요.
+v3:sig_polarity:20:b,sig_polarity,hidden,20,transcend,b,순환 전류,주먹과 별 · 정류,첫 충돌 후 120틱 안에 막고 다시 부딪치면 보너스 피해를 줘요.
+v3:sig_polarity:20:c,sig_polarity,hidden,20,transcend,c,극점 충돌,주먹과 별 · 교차,다음 충돌을 강화하고 맞물림도 함께 쓰면 위력이 더 커져요.
+v3:sig_paint:3:a,sig_paint,hidden,3,augment,a,원색,스탬프 인쇄 · 발색,모든 파열 +0.08배 위력
+v3:sig_paint:3:b,sig_paint,hidden,3,augment,b,넓적붓,스탬프 인쇄 · 붓질,길이 +10
+v3:sig_paint:3:c,sig_paint,hidden,3,augment,c,잉크 자국,스탬프 인쇄 · 도장,도장 +36틱
+v3:sig_paint:6:a,sig_paint,hidden,6,augment,a,겹칠,스탬프 인쇄 · 발색,"같은 벽 연속 설치, 두 띠가 짧은 띠 기준 절반 이상 겹치면 새 띠 +0.12배 위력, 비누적"
+v3:sig_paint:6:b,sig_paint,hidden,6,augment,b,속건,스탬프 인쇄 · 붓질,예고 12→9틱
+v3:sig_paint:6:c,sig_paint,hidden,6,augment,c,전사,스탬프 인쇄 · 도장,"예고 중 도장만 가능, 파열은 여전히 불가"
+v3:sig_paint:9:a,sig_paint,hidden,9,augment,a,깊은 색,스탬프 인쇄 · 발색,활성 60틱 이후 띠 +0.18배 위력
+v3:sig_paint:9:b,sig_paint,hidden,9,augment,b,롤러,스탬프 인쇄 · 붓질,다른 벽에 새로 칠하면 길이 +16
+v3:sig_paint:9:c,sig_paint,hidden,9,augment,c,번지기,스탬프 인쇄 · 도장,"도장 있는 상대가 끝 바깥 14 이내 반사하면 일반 파열만(도장 불소비), 확장 점선 표시"
+v3:sig_paint:12:a,sig_paint,hidden,12,augment,a,진한 밑칠,스탬프 인쇄 · 발색,일반 파열 +0.14배 위력
+v3:sig_paint:12:b,sig_paint,hidden,12,augment,b,느린 건조,스탬프 인쇄 · 붓질,활성 +30틱
+v3:sig_paint:12:c,sig_paint,hidden,12,augment,c,맞춤 잉크,스탬프 인쇄 · 도장,"도장 ID당 원본 설치 한 번은 순환 대신 도장색 복제, 순환 인덱스 그대로"
+v3:sig_paint:15:a,sig_paint,hidden,15,augment,a,색의 메아리,스탬프 인쇄 · 발색,"못 터뜨리고 덧칠 2회 연속 뒤 다음 원본 +0.28배 위력, 이후 초기화"
+v3:sig_paint:15:b,sig_paint,hidden,15,augment,b,접어 그리기,스탬프 인쇄 · 붓질,"다른 벽에 덧칠 시 이전 활성 띠 길이 절반, 잔여 최대 54틱으로 복사 유지"
+v3:sig_paint:15:c,sig_paint,hidden,15,augment,c,실크스크린,스탬프 인쇄 · 도장,"완전 인쇄 +0.34배 위력, 새 도장은 부여하지 않음"
+v3:sig_paint:18:a,sig_paint,hidden,18,augment,a,금분,영역 안 · 스탬프 인쇄 · 발색,영역 안 실제 파열 +0.14배 위력
+v3:sig_paint:18:b,sig_paint,hidden,18,augment,b,대형 팔레트,영역 안 · 스탬프 인쇄 · 붓질,"영역 안 설치 뒤 다음 설치 대기 36→24틱, 다음 설치도 영역 안이어야 적용"
+v3:sig_paint:18:c,sig_paint,hidden,18,augment,c,무지개 인장,영역 안 · 스탬프 인쇄 · 도장,"영역에서 처음 한 번은 다른 문양도 완전 인쇄, 도장 소비. 점선 제외"
+v3:sig_paint:20:a,sig_paint,hidden,20,transcend,a,한 방울의 우주,스탬프 인쇄 · 발색,다음 띠가 조금 짧아지고 강해져요. 활성 후 90틱간 유지돼요.
+v3:sig_paint:20:b,sig_paint,hidden,20,transcend,b,대칭 판화,스탬프 인쇄 · 붓질,맞은편 벽에도 칠해 먼저 닿은 쪽이 강하게 터져요.
+v3:sig_paint:20:c,sig_paint,hidden,20,transcend,c,두 번째 인쇄,스탬프 인쇄 · 도장,원본 적중 후 같은 자리에 다시 칠해 한 번 더 터질 수 있어요.
+v3:sig_fencing:domain:a,sig_fencing,normal,16,domain,a,왕실 검로,영역 전개,영역 안에서 중앙을 찌르면 추가 피해를 줘요.
+v3:sig_fencing:domain:b,sig_fencing,normal,16,domain,b,겹달 결투장,영역 전개,영역과 겹친 급소 양 끝을 15°씩 넓혀요.
+v3:sig_eclosion:domain:a,sig_eclosion,hidden,16,domain,a,비단 정원,영역 전개,영역에서 고치가 더 많이 막고 작은 스침 후 다음 직격을 완화해요.
+v3:sig_eclosion:domain:b,sig_eclosion,hidden,16,domain,b,인분의 회랑,영역 전개,영역에서 스침이 넓어지고 다음 스침이 빨라져요.
+v3:sig_polarity:domain:a,sig_polarity,hidden,16,domain,a,철심 자기장,영역 전개,영역에서 몸통을 더 많이 막고 추가 밀기를 줄여요.
+v3:sig_polarity:domain:b,sig_polarity,hidden,16,domain,b,성광 자기장,영역 전개,영역에서 기술을 더 많이 막고 다음 전환이 빨라져요.
+v3:sig_paint:domain:a,sig_paint,hidden,16,domain,a,거대한 붓,영역 전개,영역 안에 칠한 띠를 영역 안에서만 32만큼 늘려요.
+v3:sig_paint:domain:b,sig_paint,hidden,16,domain,b,쌍붓 공방,영역 전개,영역 안 같은 벽 반대편에도 겹치지 않는 사본을 만들어요.

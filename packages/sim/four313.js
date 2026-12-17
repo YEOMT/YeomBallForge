@@ -1,11 +1,13 @@
+import {adapters314,view314,guard314} from './four314.js';
 import {shadow,shadowView} from './shadow313.js';
 import {pantry,pantryView} from './pantry313.js';
 import {scope,scopeView} from './scope313.js';
 import {rebound,heatCap} from './rebound313.js';
 
-export const fourAdapters=Object.freeze({sig_twin_shadow:shadow,sig_daldong:pantry,sig_shooter:scope,sig_rebound:rebound});
+export const fourAdapters=Object.freeze({sig_twin_shadow:shadow,sig_daldong:pantry,sig_shooter:scope,sig_rebound:rebound,...adapters314});
 export function fourView(b){
   const c=b.sig.adapter,state=b.sig.state;
+  if(state.v314)return view314(c);
   if(state.shadow)return {shadow:shadowView(b,state.shadow)};
   if(state.pantry)return {pantry:pantryView(state.pantry)};
   if(state.scope)return {scope:scopeView(state.scope,c.tick)};
@@ -13,6 +15,7 @@ export function fourView(b){
 }
 export function defendFour(b,h,value){
   const c=b.sig.adapter,d=b.sig.state.pantry;
+  if(b.sig.state.v314)return guard314(c,h,value);
   if(d){
     if(c.zone()&&c.p(18)==='c')value*=.95;
     if(d.shield>0){

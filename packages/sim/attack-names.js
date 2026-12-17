@@ -64,6 +64,10 @@ const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',k
 const legacy=Object.assign({},...Object.values(attacks));
 const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
 const expansionNames={
+  sig_fencing:"투셰",
+  sig_eclosion:"고치와 두 날개",
+  sig_polarity:"주먹과 별",
+  sig_paint:"스탬프 인쇄",
   sig_twin_shadow:'반가면의 수호',sig_daldong:'열네 가지 손맛',sig_shooter:'고정 스코프',sig_rebound:'벽 반사 열기',
   sig_bomb_reborn:'부착 기폭',
   sig_current:'밀물과 썰물',

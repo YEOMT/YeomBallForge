@@ -1,5 +1,6 @@
 import {pathInk,statusInk,objectInk,receipts} from './identity-ink.js';
 import {drawSuperArmor} from './super-armor.js';
+import {render314} from './parts314.js';
 import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
@@ -700,6 +701,7 @@ export class ArenaView{
       else if(!warning&&e.halfAngle==null&&!['beam','thermal'].includes(e.kind)&&!['absorb','guard'].includes(category))circle(c,e.x,e.y,r,null,e.type==='block'?'#0e7490':color,1.3);
       c.restore();
     }
+    if(f.abilityRevision>=20)render314(c,f,players,this.fx,now,this.options,final);
     if(!final&&f.abilityRevision>=19)receipts(c,this.fx,byId,f,now,this.options);
     c.restore();drawWalls(c,f);
     c.setTransform(d,0,0,d,0,0);

@@ -20,21 +20,24 @@ for(const classId of legacyKeys){
 const url32=path=>new URL('./assets/ball-v32/'+path,import.meta.url).href;
 const urls=paths=>Object.freeze(Object.fromEntries(Object.entries(paths).map(([k,path])=>[k,url32(path)])));
 const stages=new Map(),visualClasses=new Map();
-for(const {classId,visualId,accent,images,effects,parts,anchors,diameters,pivots,suspension} of [...signatureArt,...visualArchive]){
-  const legacy=byClass.get(classId),src=urls(images);
+for(const {classId,visualId,accent,images,forms,effects,parts,anchors,diameters,pivots,suspension} of [...signatureArt,...visualArchive]){
+  const legacy=byClass.get(classId);
   const approved=approvedDomainArt.includes(classId)?domainArtPaths[classId]:effects;
   const art={classId,visualId,accent,effects:urls(approved),parts:urls(parts),anchors,
     fallbackPortraitUrl:legacy?.fallbackPortraitUrl??null};
   const variants=new Map();
-  for(const [stage,prefix] of [['base',''],['awaken','awaken_'],['transcend','transcend_']]){
-    const coreUrl=src[prefix+'core'],cardUrl=src[prefix+'card'],iconUrl=src[prefix+'icon'];
-    const chain=(...order)=>Object.freeze([...new Set([...order,legacy?.coreUrl,legacy?.iconUrl,art.fallbackPortraitUrl].filter(Boolean))]);
-    variants.set(stage,Object.freeze({...art,stage,coreUrl,cardUrl,iconUrl,bodyDiameter:diameters?.[stage],
-      pivot:pivots?.[stage],suspension:suspension?.[stage],
-      coreSources:chain(coreUrl,cardUrl,iconUrl,src.core,src.card,src.icon),
-      cardSources:chain(cardUrl,iconUrl,coreUrl,src.card,src.icon,src.core),
-      iconSources:chain(iconUrl,cardUrl,coreUrl,src.icon,src.card,src.core)
-    }));
+  for(const [form,paths] of Object.entries(forms??{defense:images})){
+    const src=urls(paths);
+    for(const [stage,prefix] of [['base',''],['awaken','awaken_'],['transcend','transcend_']]){
+      const coreUrl=src[prefix+'core'],cardUrl=src[prefix+'card'],iconUrl=src[prefix+'icon'];
+      const chain=(...order)=>Object.freeze([...new Set([...order,legacy?.coreUrl,legacy?.iconUrl,art.fallbackPortraitUrl].filter(Boolean))]);
+      variants.set(form==='attack'?'attack-'+stage:stage,Object.freeze({...art,form,stage,coreUrl,cardUrl,iconUrl,bodyDiameter:diameters?.[stage],
+        pivot:pivots?.[stage],suspension:suspension?.[stage],
+        coreSources:chain(coreUrl,cardUrl,iconUrl,src.core,src.card,src.icon),
+        cardSources:chain(cardUrl,iconUrl,coreUrl,src.card,src.icon,src.core),
+        iconSources:chain(iconUrl,cardUrl,coreUrl,src.icon,src.card,src.core)
+      }));
+    }
   }
   stages.set(classId,variants);
   visualClasses.set(visualId,classId);
@@ -50,7 +53,8 @@ export function resolveBallVisual(ball){
     return byClass.get(classId)??variants.get('base');
   const level=ball.targetDisplayLevel??displayLevels[Math.max(0,Math.min(displayLevels.length-1,Math.trunc(ball.level)||0))];
   if(level<2)return byClass.get('basic');
-  return variants.get(level>=20?'transcend':level>=16?'awaken':'base');
+  const stage=level>=20?'transcend':level>=16?'awaken':'base';
+  return variants.get(classId==='sig_polarity'&&ball.four?.interlock?'attack-'+stage:stage);
 }
 export function getCoreVariant(visualId,options={}){
   const classId=visualClasses.get(visualId);
@@ -121,7 +125,8 @@ export function preloadVisuals(balls){
     const v=resolveBallVisual(ball);
     if(!v.coreSources)return [request(v.coreUrl||v.fallbackPortraitUrl)?.ready];
     const extra=Object.values(v.parts);
-    if(v.stage!=='base')extra.push(v.effects.aura,v.effects.domain_symbol);
+    if(ball.classId==='sig_polarity')extra.push(stages.get(ball.classId).get((v.form==='attack'?'':'attack-')+v.stage).coreUrl);
+    if(v.stage!=='base')extra.push(v.effects.aura,v.effects.domain_symbol,v.effects.domain_symbol_b);
     if(v.stage==='transcend')extra.push(v.effects.ultimate_overlay);
     return [loadFirst(v.coreSources),...extra.filter(Boolean).map(path=>request(path)?.ready)];
   }));
@@ -133,6 +138,7 @@ export function coreImage(ball){
 export function effectImage(ball,key){
   const {effects,stage}=resolveBallVisual(ball);
   if(stage==='base'||(key==='ultimate_overlay'&&stage!=='transcend'))return null;
+  if(key==='domain_symbol'&&effects.domain_symbol_b&&(ball.signature?.awakeningPick??ball.awakeningPick)==='b')key='domain_symbol_b';
   return Object.hasOwn(effects,key)?request(effects[key])?.image??null:null;
 }
 export function partImage(owner,key){

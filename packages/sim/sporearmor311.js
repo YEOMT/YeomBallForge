@@ -96,7 +96,7 @@ function update(c,s){
   for(const mark of s.marks)if(tick===mark.due&&tick<=mark.until){
     const final=++mark.index===4;
     c.hit(mark.root,'spore311-dot',mark.base*(final?1+mark.last:1),
-      {x:t.x,y:t.y,comboIndex:mark.index,final});
+      {x:t.x,y:t.y,channel:'dot',comboIndex:mark.index,final});
     mark.due+=30;
   }
   if(s.marks.length)s.marks=s.marks.filter(m=>tick<m.until);
