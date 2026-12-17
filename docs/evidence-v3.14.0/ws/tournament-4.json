@@ -1,0 +1,53 @@
+{
+  "mode": "tournament",
+  "students": 4,
+  "node": "v24.24.0",
+  "handshake": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.14.0",
+    "contentVersion": "3.14.0",
+    "combatVersion": "3.14.0",
+    "economyVersion": "signature-economy-v3.14.0",
+    "abilityRevision": 20
+  },
+  "transport": "WebSocket 127.0.0.1, no compression, stepped Date.now, production tick loop",
+  "commands": 24,
+  "rejections": [
+    {
+      "label": "cannot switch after start",
+      "role": "teacher",
+      "type": "settings",
+      "message": "로비에서만 설정할 수 있습니다."
+    },
+    {
+      "label": "student skip",
+      "role": "student",
+      "type": "cupSkipResult",
+      "message": "교사만 사용할 수 있는 기능입니다."
+    }
+  ],
+  "maxPacketBytes": 18946,
+  "replayChunks": 0,
+  "battlePackets": 649,
+  "connections": 5,
+  "twoSlots": true,
+  "rounds": [
+    1,
+    2
+  ],
+  "selectedSkip": true,
+  "awards": [
+    "tournament"
+  ],
+  "rematch": true,
+  "elapsedMs": 11993,
+  "performance": {
+    "cpuMs": 3312,
+    "sampledPeakRssMiB": 221.0703125,
+    "commands": 22,
+    "p95AckMs": 7.019899999999325,
+    "maxAckMs": 21.831099999999424
+  },
+  "status": "PASS"
+}

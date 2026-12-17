@@ -1,0 +1,240 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "id": "sig_fencing",
+      "seed": 31400,
+      "goal": "fencing-touch",
+      "domain": "a",
+      "ult": "a",
+      "tick": 346,
+      "state": {
+        "axis": 1,
+        "outer": 60,
+        "center": 22,
+        "zone": {
+          "outer": 60,
+          "center": 22
+        },
+        "misses": 0,
+        "mark": 0
+      }
+    },
+    {
+      "id": "sig_fencing",
+      "seed": 32400,
+      "goal": "fencing-miss",
+      "domain": "b",
+      "ult": "b",
+      "tick": 423,
+      "state": {
+        "axis": -1,
+        "outer": 75,
+        "center": 22,
+        "zone": {
+          "outer": 90,
+          "center": 22
+        },
+        "misses": 2,
+        "mark": 0
+      }
+    },
+    {
+      "id": "sig_fencing",
+      "seed": 33400,
+      "goal": "fencing-touch",
+      "domain": "a",
+      "ult": "c",
+      "tick": 767,
+      "state": {
+        "axis": 1,
+        "outer": 60,
+        "center": 22,
+        "misses": 0,
+        "mark": 0
+      }
+    },
+    {
+      "id": "sig_eclosion",
+      "seed": 31500,
+      "goal": "shell",
+      "domain": "a",
+      "ult": "a",
+      "tick": 1374,
+      "state": {
+        "phase": "shell",
+        "wings": 0,
+        "ready": 1156,
+        "end": 1422,
+        "shell": 100
+      }
+    },
+    {
+      "id": "sig_eclosion",
+      "seed": 32500,
+      "goal": "wings",
+      "domain": "b",
+      "ult": "b",
+      "tick": 1448,
+      "state": {
+        "phase": "adult",
+        "wings": 2,
+        "ready": 1449,
+        "end": 1448,
+        "flightEnd": 1688,
+        "shell": 0
+      }
+    },
+    {
+      "id": "sig_eclosion",
+      "seed": 33500,
+      "goal": "eclosion-graze",
+      "domain": "a",
+      "ult": "c",
+      "tick": 687,
+      "state": {
+        "phase": "larva",
+        "wings": 0,
+        "ready": 777,
+        "shell": 0
+      }
+    },
+    {
+      "id": "sig_polarity",
+      "seed": 31600,
+      "goal": "polarity-switch",
+      "domain": "a",
+      "ult": "a",
+      "tick": 223,
+      "state": {
+        "guard": "fist",
+        "lock": 241,
+        "pair": true,
+        "interlock": false,
+        "remaining": 327
+      }
+    },
+    {
+      "id": "sig_polarity",
+      "seed": 32634,
+      "goal": "interlock",
+      "domain": "b",
+      "ult": "b",
+      "tick": 175,
+      "state": {
+        "guard": "fist",
+        "lock": 106,
+        "pair": false,
+        "interlock": true,
+        "until": 220,
+        "remaining": 310
+      }
+    },
+    {
+      "id": "sig_polarity",
+      "seed": 33613,
+      "goal": "polarity-wave",
+      "domain": "a",
+      "ult": "c",
+      "tick": 406,
+      "state": {
+        "guard": "fist",
+        "lock": 409,
+        "pair": true,
+        "interlock": false,
+        "until": 0,
+        "remaining": 296
+      }
+    },
+    {
+      "id": "sig_paint",
+      "seed": 31700,
+      "goal": "strips",
+      "domain": "a",
+      "ult": "a",
+      "tick": 239,
+      "state": {
+        "strips": [
+          {
+            "lo": 107.39290035143011,
+            "hi": 219.39290035143011,
+            "side": 0,
+            "pattern": 2,
+            "arm": 248,
+            "end": 458,
+            "kind": "original",
+            "group": 3
+          }
+        ],
+        "stamp": {
+          "pattern": 1,
+          "from": 145,
+          "until": 295
+        },
+        "fringe": true
+      }
+    },
+    {
+      "id": "sig_paint",
+      "seed": 32700,
+      "goal": "stamp",
+      "domain": "b",
+      "ult": "b",
+      "tick": 563,
+      "state": {
+        "strips": [
+          {
+            "lo": 88.27532869192143,
+            "hi": 184.27532869192143,
+            "side": 0,
+            "pattern": 1,
+            "arm": 538,
+            "end": 748,
+            "kind": "original",
+            "group": 8
+          },
+          {
+            "lo": 163.20865729448022,
+            "hi": 211.20865729448022,
+            "side": 2,
+            "pattern": 0,
+            "arm": 468,
+            "end": 583,
+            "kind": "fold",
+            "group": 7
+          }
+        ],
+        "stamp": {
+          "pattern": 1,
+          "from": 563,
+          "until": 713
+        },
+        "fringe": true
+      }
+    },
+    {
+      "id": "sig_paint",
+      "seed": 33700,
+      "goal": "paint-pop",
+      "domain": "a",
+      "ult": "c",
+      "tick": 351,
+      "state": {
+        "strips": [
+          {
+            "lo": 148,
+            "hi": 244,
+            "side": 0,
+            "pattern": 1,
+            "arm": 326,
+            "end": 536,
+            "kind": "original",
+            "group": 5
+          }
+        ],
+        "fringe": true
+      }
+    }
+  ],
+  "assets": 85
+}

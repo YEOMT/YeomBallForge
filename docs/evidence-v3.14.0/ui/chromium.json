@@ -1,0 +1,342 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.59",
+  "entry": [
+    "decoded QR",
+    "manual code"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "name": "opening-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "settings-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "lobby-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "lobby-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "lobby-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "normal-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "normal-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "normal-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "reroll-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "normal-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "reroll-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "reroll-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "reroll-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "forge-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "forge-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "hidden-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "hidden-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "hidden-1366",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "broken": []
+    },
+    {
+      "name": "hidden-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "teams-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "teams-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "teams-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "live-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "live-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "live-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "skip-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "skip-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "skip-360",
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "reconnect-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "points-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "points-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "points-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "reconnect-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "settled-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "reconnect-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "final-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    },
+    {
+      "name": "final-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "final-1280",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    {
+      "name": "replay-1024",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "broken": []
+    }
+  ],
+  "matches": [
+    {
+      "kind": "regular",
+      "value": 1,
+      "winner": "black",
+      "score": {
+        "black": 1,
+        "white": 0
+      }
+    },
+    {
+      "kind": "regular",
+      "value": 1,
+      "winner": "black",
+      "score": {
+        "black": 2,
+        "white": 0
+      }
+    },
+    {
+      "kind": "vice2",
+      "value": 4,
+      "winner": "black",
+      "score": {
+        "black": 6,
+        "white": 0
+      }
+    },
+    {
+      "kind": "vice1",
+      "value": 3,
+      "winner": "black",
+      "score": {
+        "black": 9,
+        "white": 0
+      }
+    },
+    {
+      "kind": "captain",
+      "value": 5,
+      "winner": "white",
+      "score": {
+        "black": 9,
+        "white": 5
+      }
+    }
+  ],
+  "replayChunks": 33,
+  "clock": "accelerated between captures",
+  "artFailureProbe": [
+    "/assets/ui/team-clash-opening.webp",
+    "/assets/ui/black-white-lobby.webp",
+    "/assets/ui/black-white-victory.webp"
+  ],
+  "qrDecoded": true,
+  "mobileCheer": true,
+  "rematch": true,
+  "done": true
+}
