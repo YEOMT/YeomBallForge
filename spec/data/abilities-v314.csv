@@ -48,7 +48,7 @@ v3:sig_polarity:6:a,sig_polarity,hidden,6,augment,a,받침판,주먹과 별 · �
 v3:sig_polarity:6:b,sig_polarity,hidden,6,augment,b,정류핀,주먹과 별 · 정류,자동 반전 대기 -18틱
 v3:sig_polarity:6:c,sig_polarity,hidden,6,augment,c,긴 이음,주먹과 별 · 교차,방어 연결창 +36틱
 v3:sig_polarity:9:a,sig_polarity,hidden,9,augment,a,별의 껍질,주먹과 별 · 철심,별 감면율 +5%p
-v3:sig_polarity:9:b,sig_polarity,hidden,9,augment,b,전환 완충,주먹과 별 · 정류,"성공 잠금 중 별개 직접 루트 한 번만 -8%, 최대 최대 체력의 1.2%. 총한도 차감, 교대 없음"
+v3:sig_polarity:9:b,sig_polarity,hidden,9,augment,b,전환 완충,주먹과 별 · 정류,"성공 잠금 중 별개 직접 루트 한 번만 -8%, 최대 체력의 1.2%까지. 총한도 차감, 교대 없음"
 v3:sig_polarity:9:c,sig_polarity,hidden,9,augment,c,전하 유지,주먹과 별 · 교차,맞물림 보유 +42틱
 v3:sig_polarity:12:a,sig_polarity,hidden,12,augment,a,긴 수명,주먹과 별 · 철심,경기 한도 +최대 체력의 3.5%
 v3:sig_polarity:12:b,sig_polarity,hidden,12,augment,b,정류 회로,주먹과 별 · 정류,자동 반전 잠금 -4틱/대기 -12틱

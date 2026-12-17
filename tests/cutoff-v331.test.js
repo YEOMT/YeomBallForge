@@ -22,7 +22,7 @@ function session(mode='tournament',size=2) {
     Object.assign(slot(i,a),signaturePreset('blade',lv-1));
   };
   const attempt=(roll,protect=false,hidden=false,i=0)=>{
-    const draws=[roll,hidden?0:.8,4.5/14];r.signatureDraw=()=>draws.shift();
+    const draws=[roll,hidden?0:.8,2.5/12];r.signatureDraw=()=>draws.shift();
     return act('enhance',{protect,quote:signatureQuote(slot(i),protect)},i);
   };
   cmd(host,'settings',{mode});cmd(host,'start');
