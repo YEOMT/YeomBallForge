@@ -27,9 +27,8 @@ export function closeDomain(a,b,m,reason){
 }
 export function updateZones(a,m){
   const {warning,start,duration}=DOMAIN_TIMING;
-  let count=0;
   for(const b of a.balls){
-    const s=b.sig;if(!s.domain)continue;
+    const s=b.sig;if(!s.domain||!b.alive)continue;
     const offset=s.offset??0;
     if(a.tick===warning+offset){
       s.status='warning';event(a,b,m,'domain-warning',{from:start+offset});
@@ -41,15 +40,28 @@ export function updateZones(a,m){
     }
     if(s.status==='active'&&a.tick>=s.until)closeDomain(a,b,m,'elapsed');
     if(s.status==='active'){
-      count++;
       if(a.tick===s.until-13&&b.classId==='mace'&&s.public.augmentPicks[18]==='c')
         s.queue.push({kind:'landfall-warning',tick:a.tick});
       if(a.tick===s.until-20)s.queue.push({kind:'domain-end',tick:a.tick});
     }
   }
-  for(const b of a.balls){
+  partitionZones(a);
+}
+export function partitionZones(a){
+  const active=a.balls.filter(b=>b.alive&&b.sig.status==='active');
+  const count=active.length;
+  for(const b of active){
     const s=b.sig;
-    if(s.status!=='active')continue;
+    if(a.duo){
+      const mid=a.width/2,half=a.height/2;
+      const split=active.some(t=>t!==b&&b.teamId===t.teamId);
+      const left=b.teamId==='A'?0:mid,right=left+mid;
+      const top=split&&b.seat%2?half:0,bottom=split?top+half:a.height;
+      s.zone={id:s.domain.id,ownerId:b.id,teamId:b.teamId,x:(left+right)/2,y:(top+bottom)/2,
+        left,right,top,bottom,xMin:left,xMax:right,yMin:top,yMax:bottom,
+        rightClosed:right===a.width,bottomClosed:bottom===a.height,until:s.until};
+      continue;
+    }
     const left=count===2&&!s.left?a.width/2:0,right=count===2&&s.left?a.width/2:a.width;
     s.zone={id:s.domain.id,x:(left+right)/2,y:a.height/2,left,right,rightClosed:right===a.width,top:0,bottom:a.height,until:s.until};
   }
@@ -60,7 +72,7 @@ export function updateZones(a,m){
 function segment(zone,p,q){
   const dx=q.x-p.x,dy=q.y-p.y;
   let lo=0,hi=1;
-  for(const [v,w] of [[-dx,p.x-zone.left],[dx,zone.right-p.x],[-dy,p.y],[dy,zone.bottom-p.y]]){
+  for(const [v,w] of [[-dx,p.x-zone.left],[dx,zone.right-p.x],[-dy,p.y-zone.top],[dy,zone.bottom-p.y]]){
     if(!v&&w<0)return;
     if(v<0)lo=Math.max(lo,w/v);
     if(v>0)hi=Math.min(hi,w/v);
@@ -86,7 +98,7 @@ export function runDomain(ctx,pick,s,events){
   const enemyWall=events.find(q=>q.kind==='enemy-wall');
   const A=pick.direction==='a',left=z.left+6,right=z.right-6;
   const target={x:Math.max(left,Math.min(right,e.x)),y:e.y};
-  const edge=i=>({x:i%2?right:left,y:i%4<2?8:z.bottom-8});
+  const edge=i=>({x:i%2?right:left,y:i%4<2?z.top+8:z.bottom-8});
   const blob=(kind,p,r,damage,extra={})=>ctx.spawn({kind,x:p.x,y:p.y,r,damage,life:10,delay:10,...extra});
   const line=(kind,p,q,r,d,extra)=>{
     const ends=segment(z,p,q);
@@ -323,7 +335,7 @@ export function runDomain(ctx,pick,s,events){
           if(o.from===t){aim(o,f.mark,307);continue;}
           o.phaseAngle+=.072;
           o.x=Math.max(left,Math.min(right,f.mark.x+Math.cos(o.phaseAngle)*50));
-          o.y=Math.max(6,Math.min(z.bottom-6,f.mark.y+Math.sin(o.phaseAngle)*50));
+          o.y=Math.max(z.top+6,Math.min(z.bottom-6,f.mark.y+Math.sin(o.phaseAngle)*50));
           o.angle=Math.atan2(f.mark.y-o.y,f.mark.x-o.x);
         }
       }
@@ -335,7 +347,7 @@ export function runDomain(ctx,pick,s,events){
         if(!f.mirrors||f.reflected)break;
         // Only a real non-derived projectile may be intercepted. A melee hit
         // cannot manufacture a reflected missile in a projectile-free fight.
-        const incoming=ctx.objects.find(o=>o.owner===e&&!o.signature&&inside(z,o)&&!o.field&&!o.retired&&!o.cancelled&&
+        const incoming=ctx.objects.find(o=>(o.owner===e||b.teamId&&o.owner?.teamId!==b.teamId)&&!o.signature&&inside(z,o)&&!o.field&&!o.retired&&!o.cancelled&&
           !o.derived&&!o.reflected&&!o.hero&&!o.procDepth&&o.vx&&f.mirrors.some(m=>
             active(m,t)&&m.from<=t&&pointDistance(m,o)<=m.r+o.r&&(m.x<z.x?o.vx<0:o.vx>0)));
         if(incoming){
@@ -377,7 +389,7 @@ export function runDomain(ctx,pick,s,events){
       const period=b.level<19?88:69;
       if(A&&elapsed(period)){
         const i=Math.floor((age-12)/period)%4;
-        const p=i<2?{x:i?right:left,y:z.y}:{x:z.x,y:i===2?8:z.bottom-8};
+        const p=i<2?{x:i?right:left,y:z.y}:{x:z.x,y:i===2?z.top+8:z.bottom-8};
         for(let j=-1;j<=1;j++)shot('rainbow',p,{x:target.x+(i<2?0:j*42),y:target.y+(i<2?j*42:0)},6,'shard',{bounces:1,wave:i});
       }
       if(!A&&elapsed(b.level<19?132:105)){
@@ -391,12 +403,12 @@ export function runDomain(ctx,pick,s,events){
     }
     case 'gravity':
       if(A&&elapsed(114))blob('well',z,111,4,{life:106,delay:8,pull:13,interval:50});
-      if(!A&&invading&&Math.min(e.x-left,right-e.x,e.y,z.bottom-e.y)<35&&(f.next??0)<=t){
+      if(!A&&invading&&Math.min(e.x-left,right-e.x,e.y-z.top,z.bottom-e.y)<35&&(f.next??0)<=t){
         f.next=t+42;
         const p=point(e);
-        const sides=[e.x-left,right-e.x,e.y,z.bottom-e.y];
+        const sides=[e.x-left,right-e.x,e.y-z.top,z.bottom-e.y];
         const side=sides.indexOf(Math.min(...sides));
-        if(side<2)p.x=side?right:left;else p.y=side===2?0:z.bottom;
+        if(side<2)p.x=side?right:left;else p.y=side===2?z.top:z.bottom;
         blob('reverse-well',p,41,7,{life:15,delay:8,pull:-19,bank:true,knockback:178});
       }
       break;

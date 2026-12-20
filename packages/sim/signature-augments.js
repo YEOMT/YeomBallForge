@@ -6,7 +6,7 @@ import {bankAngle} from './signature-primitives.js';
 const PI=Math.PI, TAU=PI*2;
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
 const pos=o=>({x:o.x,y:o.y});
-const inZone=(z,p)=>p.x>=z.zone.left&&(z.zone.rightClosed?p.x<=z.zone.right:p.x<z.zone.right);
+const inZone=(z,p)=>p.x>=z.zone.left&&(z.zone.rightClosed?p.x<=z.zone.right:p.x<z.zone.right)&&p.y>=(z.zone.top??0)&&(z.zone.bottomClosed===false?p.y<z.zone.bottom:p.y<=z.zone.bottom);
 const atBoundary=(z,p,gap)=>inZone(z,p)&&Math.min(p.x-z.zone.left,z.zone.right-p.x)<gap;
 const dist=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y);
 const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x);
@@ -1017,7 +1017,7 @@ const recipes={
       skill('portal',100,z=>z.launch(z.b,offset(z.b,z.m.beforeGate??heading(z.b),74),253)),
       skill('portal',116,z=>z.burst('widegate',z.m.entry??z.past,53,6,1,{part:'portal',pull:7,life:18})),
       every(1,96,z=>{
-        const incoming=z.ctx.objects.find(o=>o.owner===z.e&&!o.signature&&!o.field&&!o.summon&&
+        const incoming=z.ctx.objects.find(o=>(o.owner===z.e||z.b.teamId&&o.owner?.teamId!==z.b.teamId)&&!o.signature&&!o.field&&!o.summon&&
           !o.reflected&&!o.cancelled&&o.hit?.size===0&&o.tags?.includes('reflectable')&&dist(z.b,o)<47);
         if(!incoming&&z.t-z.m.hurt!==1)return;
         const origin=z.m.exit??z.b;

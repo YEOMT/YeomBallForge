@@ -1,3 +1,4 @@
+import {areaHit} from './area-hit.js';
 // Spore damage goes through the same root as its cloud. A mark represents
 // earned ticks of exposure, never an independently seeking projectile.
 const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
@@ -75,16 +76,19 @@ function expire(c,s,cloud){
   if(!cloud.bloom)return;
   s.burst=point(cloud,c.tick);
   c.note('spore311-burst',{x,y,r,rootAttackId:root.id,abilityId:root.abilityId});
-  if(distance(cloud,c.t)<=r+c.t.r)c.hit(root,'spore311-bloom',cloud.each*.20,{x,y});
+  for(const t of c.a.duo?c.b.foes:[c.t])if(t.alive&&distance(cloud,t)<=r+t.r)
+    areaHit(c,root,'spore311-bloom',cloud.each*.20,t,{x,y});
 }
 
 function apply(c,s,cloud){
-  if(cloud.used||s.marks.length>=2||distance(cloud,c.t)>cloud.r+c.t.r)return;
+  const index=c.t.seat??0;
+  if((cloud.victims??0)&1<<index||s.marks.filter(m=>m.target===c.t).length>=2||distance(cloud,c.t)>cloud.r+c.t.r)return;
+  cloud.victims=(cloud.victims??0)|(1<<index);
   cloud.used=true;
   const {x,y,root,poison,each,last}=cloud;
-  cloud.bloom=cloud.charged&&c.ult==='a'&&c.use();
+  cloud.bloom=cloud.bloom||cloud.charged&&c.ult==='a'&&c.use();
   if(cloud.bloom)root.abilityId=c.s.ultimate.id;
-  s.marks.push({root,base:each*(cloud.bloom?1.30:1)/4,last,
+  s.marks.push({root,target:c.t,base:each*(cloud.bloom?1.30:1)/4,last,
     due:c.tick+30,until:c.tick+poison,index:0});
   c.note('spore311-mark',{x,y,rootAttackId:root.id,abilityId:root.abilityId,stacks:s.marks.length,duration:poison});
 }
@@ -93,16 +97,23 @@ function update(c,s){
   const {tick,t}=c;
   if(s.scatter&&tick>s.scatter.at+20)delete s.scatter;
   if(s.burst&&tick>s.burst.at+20)delete s.burst;
-  for(const mark of s.marks)if(tick===mark.due&&tick<=mark.until){
+  for(const mark of s.marks)if(mark.target.alive&&tick===mark.due&&tick<=mark.until){
     const final=++mark.index===4;
-    c.hit(mark.root,'spore311-dot',mark.base*(final?1+mark.last:1),
-      {x:t.x,y:t.y,channel:'dot',comboIndex:mark.index,final});
+    areaHit(c,mark.root,'spore311-dot',mark.base*(final?1+mark.last:1),mark.target,
+      {x:mark.target.x,y:mark.target.y,channel:'dot',comboIndex:mark.index,final});
     mark.due+=30;
   }
-  if(s.marks.length)s.marks=s.marks.filter(m=>tick<m.until);
+  if(s.marks.length)s.marks=s.marks.filter(m=>tick<m.until&&m.target.alive);
   if(s.clouds.length)s.clouds=s.clouds.filter(cloud=>{
     if(tick>=cloud.until){expire(c,s,cloud);return false;}
-    apply(c,s,cloud);return true;
+    if(c.a.duo){
+      for(const victim of c.b.foes.filter(t=>t.alive).sort((x,y)=>distance(x,cloud)-distance(y,cloud))){
+        c.s.eventTarget=victim;
+        apply(c,s,cloud);
+      }
+      c.s.eventTarget=null;
+    }else apply(c,s,cloud);
+    return true;
   });
 }
 
@@ -129,6 +140,6 @@ export function sporearmor311(c,phase,e){
 export function sporearmorSnapshot(b){
   const {state:{spore:s},adapter:c}=b.sig;
   return {clouds:s.clouds.map(({x,y,r,until})=>({x,y,r,until})),
-    marks:s.marks.map(({until})=>({x:c.t.x,y:c.t.y,until})),nodes:s.guardAt<=c.tick?1:0,
+    marks:s.marks.map(({until,target})=>({x:target.x,y:target.y,until})),nodes:s.guardAt<=c.tick?1:0,
     ...(s.scatter?{scatter:s.scatter}:{}),...(s.burst?{burst:s.burst}:{})};
 }

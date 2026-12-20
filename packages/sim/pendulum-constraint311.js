@@ -157,7 +157,7 @@ export function constrainPendulum311(a){
     if(!p)continue;
     // The two-body grip owns both centres until release. The throw sets
     // the velocity before the end-of-tick constraint runs.
-    if(a.sig.grip39?.owner===b.sig.enemy){
+    if(b.grip||a.sig.grip39?.owner===b.sig.enemy){
       p.motion='held';p.arcUntil=-1;
       continue;
     }
@@ -167,7 +167,7 @@ export function constrainPendulum311(a){
     const expected=tip(p,p.theta);
     const dx=b.x-expected.x,dy=b.y-expected.y;
     if((Math.abs(dx)+Math.abs(dy)>.00001)&&p.corrected!==a.tick&&p.movedAt===a.tick&&
-      Math.hypot(dx,dy)<b.r&&b.teleportedAt!==a.tick&&!a.sig.grip39){
+      Math.hypot(dx,dy)<b.r&&b.teleportedAt!==a.tick&&!a.sig.grip39&&!b.grip){
       const delta=toward(p,{x:dx,y:dy})/p.L;
       const maxTravel=COMBAT.speedCap/(p.L*60);
       p.theta=clamp(p.theta+clamp(delta,-.018,.018),

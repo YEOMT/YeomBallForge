@@ -38,19 +38,20 @@ const hidden=new Set(['sig_one_punch','sig_balloon','sig_warlord']);
 // A single owner context lives as long as the match. Never serialized. New
 // recipes operate in body-damage units, not legacy scaled flat damage.
 function context(a,b,m,run){
-  const s=b.sig,t=s.enemy,D=b.atk*b.cl.bodyPower;
-  const J=(1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/t.cl.mass);
+  const s=b.sig,D=b.atk*b.cl.bodyPower;
+  const enemy=()=>s.eventTarget??s.enemy;
+  const force=()=> (1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/enemy().cl.mass);
   const base='v3:'+b.classId+':base:a';
   const p=level=>s.public.augmentPicks[level];
   const zone=(point=b)=>inside(s.zone,point)?s.domain?.direction:undefined;
   function note(kind,extra={}){
-    m.emit(a,'skill',kind,b,t,extra.x??b.x,extra.y??b.y,{
+    m.emit(a,'skill',kind,b,enemy(),extra.x??b.x,extra.y??b.y,{
       abilityId:s.spentAt===a.tick?s.ultimate.id:base,procDepth:1,...extra});
   }
   function use(){
-    if(!s.charged||!s.ultimate||a.done||!b.alive||!t.alive)return;
+    if(!s.charged||!s.ultimate||a.done||!b.alive||!enemy().alive)return;
     s.charged=false;s.spentAt=s.releasedAt=a.tick;
-    m.emit(a,'signature','transcend',b,t,b.x,b.y,{
+    m.emit(a,'signature','transcend',b,enemy(),b.x,b.y,{
       abilityId:s.ultimate.id,phase:'link',motionPhase:'release',procDepth:1});
     return s.ultimate.direction;
   }
@@ -68,16 +69,17 @@ function context(a,b,m,run){
     return r;
   }
   function hit(r,kind,damage,options={}){
-    const {source=b,target=t,...opts}=options;
+    const {source=b,target=enemy(),...opts}=options;
     if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
     m.hit(a,source,target,kind,damage*r.scale/source.atk,source,{
-      ...opts,push:Math.min(1.4*J,opts.push??0),reactive:opts.reactive??true,attackId:r.id,
+      ...opts,push:Math.min(1.4*force(),opts.push??0),reactive:opts.reactive??true,attackId:r.id,
       abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
     });
   }
   function kick(target,nx,ny,impulse){
-    if(deniesMotion(a,target,b,'kick'))return 0;
+    if(a.duo&&target!==b&&target.teamId===b.teamId||deniesMotion(a,target,b,'kick'))return 0;
     impulse*=(target.sig?.state.formResistance??1)*(target!==b?s.state.formPush??1:1);
+    const J=force();
     return m.addKick(target,nx,ny,Math.max(-1.4*J,Math.min(1.4*J,impulse))/target.cl.mass);
   }
   function room(field=false,n=1){
@@ -86,7 +88,7 @@ function context(a,b,m,run){
     return a.objects.filter(mine).length+a.sig.objects.filter(mine).length+
       expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+n<=limit;
   }
-  return {a,b,t,s,m,p,D,skillUnit:D*(b.cl.technique??contactGain(b.classId,b.level)),J,zone,note,use,root,hit,kick,room,run,
+  return {a,b,get t(){return enemy()},s,m,p,D,skillUnit:D*(b.cl.technique??contactGain(b.classId,b.level)),get J(){return force()},zone,note,use,root,hit,kick,room,run,
     get tick(){return a.tick;},get ult(){return s.charged?s.ultimate.direction:undefined;}};
 }
 
@@ -105,10 +107,18 @@ export function expansionObjects(b){
   if(b.classId==='sig_golden_spin'&&b.sig?.state.steel)return steelObjects(b);
   return normals.has(b.classId)?normalObjects39(b):[];
 }
-export function dispatch(b,phase,e){
+export function dispatch(b,phase,e,target){
   const c=b?.sig?.adapter;
   if(!c)return;
-  c.run(c,phase,e);
+  if(c.a.duo){
+    const s=b.sig,q=s.state;
+    const opponent=target??(phase==='hit'?e.h.target:phase==='hurt'?e.h.source:
+      b.grip?.target===b?b.grip.owner:b.grip?.target??q.offer?.target??q.punch39?.target);
+    if(opponent?.teamId===b.teamId)return;
+    const previous=s.eventTarget;
+    if(opponent&&opponent.teamId!==b.teamId)s.eventTarget=opponent;
+    try { c.run(c,phase,e); } finally { s.eventTarget=previous; }
+  }else c.run(c,phase,e);
   if(phase==='post'&&b.armor){
     const state=c.s.state;
     if((b.armor.reason==='rail'&&!state.rail39)||(b.armor.reason==='brawler'&&!state.punch39))
@@ -124,7 +134,7 @@ export function prepareExpansion(a,m){
   const {first,windup,interval}=ULTIMATE_RULES;
   for(const owner of a.balls){
     const s=owner.sig;
-    if(!s.adapter)continue;
+    if(!owner.alive||!s.adapter)continue;
     if(s.ultimate&&!s.charged){
       // Hold one charge until a legal class action commits it. Subsequent
       // cycles are anchored to consumption, never to a missed global wave.
@@ -141,21 +151,20 @@ export function prepareExpansion(a,m){
 
 // Called only for new, physically closing contacts. Use the incoming
 // two-body impulse so a protected motor cannot qualify its own strike.
-export function prepareContactArmor(a,b,nx,ny,j){
+export function prepareContactArmor(a,b,nx,ny,j,t){
   const c=b.sig?.adapter;
   if(!c||b.level!==19||!c.s.ultimate)return;
   const s=c.s.state;
   const root=a.id+':contact:'+(a.expansion.serial+1)+':'+b.tie;
   if(b.classId==='sig_taichi'&&s.stored?.q>0&&a.tick>=s.ready)
     startArmor(a,b,'taichi',root,8);
-  if(b.classId==='sig_one_punch'&&a.tick>=(s.readyAt??0)&&!untouchable(c.t,a.tick)&&
-      j>=.85*c.J&&Math.abs((b.vy+b.ky)*nx-(b.vx+b.kx)*ny)<=110)
+  if(b.classId==='sig_one_punch'&&a.tick>=(s.readyAt??0)&&!untouchable(t??c.t,a.tick)&&
+      j>=.85*(a.duo?(1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/t.cl.mass):c.J)&&Math.abs((b.vy+b.ky)*nx-(b.vx+b.kx)*ny)<=110)
     startArmor(a,b,'one-punch',root,8);
 }
 
 export function expansionContact(a,b,t,nx,ny,impulse,start,measuredClosing){
-  if(a.expansion.touching)return;
-  a.expansion.touching=true;
+  if(!a.duo){if(a.expansion.touching)return;a.expansion.touching=true;}
   const id=a.id+':contact:'+(++a.expansion.serial);
   const x=b.x+nx*b.r,y=b.y+ny*b.r;
   const hits=a.pending.slice(start);
@@ -166,10 +175,10 @@ export function expansionContact(a,b,t,nx,ny,impulse,start,measuredClosing){
     if(!c)return;
     const rootAttackId=id+':'+owner.tie;
     if(own)Object.assign(own,{contactEpisodeId:id,attackId:rootAttackId,J_actual:impulse});
-    const e={x,y,nx:nx*sign,ny:ny*sign,J_actual:impulse,J_ref:c.J,measuredClosing,
+    const e={x,y,nx:nx*sign,ny:ny*sign,J_actual:impulse,J_ref:a.duo?(1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/t.cl.mass):c.J,measuredClosing,
       tangent:sign*((owner.vy+owner.ky)*nx-(owner.vx+owner.kx)*ny),
       body:own,incoming,contactEpisodeId:id,rootAttackId};
-    dispatch(owner,'contact',e);
+    dispatch(owner,'contact',e,owner===b?t:b);
     if(own&&own.kind!=='body'&&own.signatureRoot){
       own.abilityId=own.signatureRoot.abilityId;own.normalized=true;
     }

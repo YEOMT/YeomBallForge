@@ -1,3 +1,5 @@
+import {DUO_SIDE,allied,aliveEnemies,initDuo,selectTargets,settleDuo,decideDuo,resultFields,resolveGoals} from './duo.js';
+import {partitionZones} from './signature-domains.js';
 import {stageReward} from './tuning-v393.js';
 import {goldenDecision,goldenScores} from './golden315.js';
 import {middleReward} from './middle-rewards394.js';
@@ -167,12 +169,12 @@ function engageOnBounce(a, b, nx, ny) {
   const soft = IMPACT_WALL && a.impact;
   const waiting = soft ? a.tick - soft.last < 300 || a.tick - soft.adjusted < 300 :
     a.tick - a.lastDuelDamage < ENGAGE_AFTER_TICKS;
-  if (a.mode === 'rumble' || a.balls.length !== 2 || waiting ||
+  if (a.mode === 'rumble' || !a.duo && a.balls.length !== 2 || waiting ||
       b.wallHit || b.dashUntil >= a.tick || b.teleportedAt === a.tick || b.flinchUntil >= a.tick ||
       Math.hypot(b.kx, b.ky) > 1 || b.tether || s.swing || s.aiming || s.sweeping ||
       s.bladeAim || s.punchAim || s.portalExit || b.hero && b.hero.phase !== 'idle' ||
       b.charge && ['beam','bolt','ninja'].includes(b.classId)) return;
-  const target = a.balls[0] === b ? a.balls[1] : a.balls[0];
+  const target = a.duo ? b.sig.enemy : a.balls[0] === b ? a.balls[1] : a.balls[0];
   if (!target.alive || target.hero?.phase === 'burrow') return;
   const point = projectedPoint(a, target, Math.min(.30, Math.sqrt(dist2(target, b)) / 360));
   const current = Math.atan2(b.vy, b.vx);
@@ -288,7 +290,7 @@ export function createArena(builds, options = {}) {
   // Offline archive regression fixture only. Network rooms do not pass tuning,
   // and signature builds always play on the current court.
   const impact = !rumble && !classic && builds.length===2 && builds.every(b=>b.rulesetId===SIGNATURE_RULESET);
-  const side=impact?IMPACT_SIDE:options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
+  const side=mode==='duo'?options.combatTuning?.duoSide??DUO_SIDE:impact?IMPACT_SIDE:options.combatTuning?.archived232===true&&!builds.some(b=>b.rulesetId===SIGNATURE_RULESET)?232:DUEL_SIDE;
   const width = rumble ? Math.max(304, columns * 89) : classic ? 290 : side;
   const height = rumble ? Math.max(226, rows * 85) : classic ? 218 : side;
   const random = randomStream(seed);
@@ -337,7 +339,8 @@ export function createArena(builds, options = {}) {
     // Local analysis fixtures only; network room builds never forward these.
     combatTuning:options.combatTuning?{...options.combatTuning}:undefined,
   };
-  if (impact) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,boostAt:-Infinity,contacts:[]};
+  if(mode==='duo')initDuo(a,builds);
+  if (impact||a.duo) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,boostAt:-Infinity,contacts:[]};
   configureDomains(a);
   configureSignature(a,builds);
   for(const b of a.balls){
@@ -360,6 +363,7 @@ function emit(a, type, kind, owner, target, x, y, extra = {}) {
   const event={ seq,matchId:a.id,eventId:`${a.id}:${seq}`,rootAttackId:extra.rootAttackId??extra.attackId??`${a.id}:event:${seq}`,tick:a.tick,type,kind,
     sourceId:owner?.id??null,targetId:target?.id??null,source:owner?.id??null,target:target?.id??null,
     x:round(x),y:round(y),damage:0,blocked:0,impulse:0,element:owner?.element??'neutral',reasonTags:[],procDepth:0,...extra };
+  if(a.duo&&owner)Object.assign(event,{ownerId:owner.id,teamId:owner.teamId});
   a.events.push(event);
   // Link the release and its contacts without changing the simulation's
   // attack budgets. Projectile/field emissions already carry their own root.
@@ -393,17 +397,17 @@ function action(a,b,kind,detail={}){
 
 function nearby(a, center, range, owner, cap, exclude) {
   const max = range * range;
-  return a.balls.filter(b => b.alive && b !== owner && !exclude?.has(b.id) && dist2(b, center) <= max)
+  return a.balls.filter(b => b.alive && b !== owner && !allied(b,owner) && !exclude?.has(b.id) && dist2(b, center) <= max)
     .sort((p, q) => dist2(p, center) - dist2(q, center) || p.tie - q.tie).slice(0, cap);
 }
 
 function aimTarget(a,b,range=Infinity,origin=b){
-  const candidates=[...nearby(a,origin,range,b,30).filter(q=>q.hero?.phase!=='burrow').slice(0,1),...a.objects.filter(o=>o.kind==='decoy'&&o.owner!==b&&o.hp>0&&o.expires>a.tick&&dist2(o,origin)<=range*range)];
+  const candidates=[...nearby(a,origin,range,b,30).filter(q=>q.hero?.phase!=='burrow').slice(0,1),...a.objects.filter(o=>o.kind==='decoy'&&o.owner!==b&&!allied(o.owner,b)&&o.hp>0&&o.expires>a.tick&&dist2(o,origin)<=range*range)];
   return candidates.sort((x,y)=>dist2(x,origin)-dist2(y,origin))[0];
 }
 
 function hit(a, source, target, kind, power, origin = source, options = {}) {
-  if(!target.alive||target.hp<=0)return;
+  if(!target.alive||target.hp<=0||a.duo&&source&&(!source.alive||source!==target&&allied(source,target)))return;
   const [nx, ny] = unit(target.x - origin.x, target.y - origin.y);
   const h={ channel:'skill',source, target, kind, power, nx, ny, x: target.x - nx * target.r,
     y: target.y - ny * target.r, ...(origin.ownerId&&Number.isFinite(origin.angle)?{weaponAngle:origin.angle}:{}),...options,attackId:options.attackId??`${a.id}:${source?.id??'world'}:${a.tick}:${kind}` };
@@ -432,7 +436,8 @@ function spawn(a, owner, kind, props, field = false) {
   }
   if(a.sig)reserveLegacy(a,owner,field);
   const tags=attackTags(kind);
-  const object={ tags,creatorId:owner.id,damageOwnerId:owner.id,id: 'o' + (++a.serial), owner, kind, field, x: owner.x, y: owner.y, born: a.tick, ...props };a.objects.push(object);
+  const object={ tags,creatorId:owner.id,damageOwnerId:owner.id,id: 'o' + (++a.serial), owner, kind, field, x: owner.x, y: owner.y, born: a.tick, ...props };if(a.duo)Object.assign(object,{teamId:owner.teamId,ownerId:owner.id,rootAttackId:object.rootAttackId??object.id});
+  a.objects.push(object);
   emit(a,field?'field':'shot',kind,owner,null,object.x,object.y,{objectId:object.id,
     ...(a.sig&&reflectedPower({projectile:object})?{reflected:true,creatorId:object.creatorId}:{}),
     rootAttackId:object.rootAttackId??object.id,r:object.r,angle:Math.atan2(object.vy??0,object.vx??1),expires:object.expires,summon:!!object.summon,evolutionId:object.evolutionId,awakeningId:object.awakeningId,reasonTags:[object.summon||kind==='familiar'||kind==='decoy'?'summon':field?'field':'projectile']});
@@ -485,7 +490,7 @@ function onTimer(a, b) {
   }
   if(clock?.rift?.at===t){
     const r=clock.rift;delete clock.rift;
-    const target=b.sig.enemy;
+    const target=a.duo?a.index.get(r.targetId):b.sig.enemy;
     emit(a,'skill','time-rift',b,target,r.x,r.y,{r:38,rootAttackId:r.root});
     if(target?.alive&&Math.hypot(target.x-r.x,target.y-r.y)<=38+target.r)
       hit(a,b,target,'echo',cl.power*r.share,r,{reactive:true,attackId:r.root,timeRift:true});
@@ -506,7 +511,7 @@ function onTimer(a, b) {
     case 'bolt':
     case 'ninja': {
       if (!b.charge) {
-        const target = nearby(a, b, Infinity, b, 1)[0];
+        const target = a.duo?b.sig.enemy:nearby(a, b, Infinity, b, 1)[0];
         if (!target) break;
         // Lv.15 signature link. Sample three ticks once, before showing
         // the charge line. The dash never follows a moving opponent.
@@ -599,15 +604,17 @@ function onTimer(a, b) {
         action(a,b,'beam');
         const range = cl.range ?? 310, dx = Math.cos(b.aim), dy = Math.sin(b.aim);
         const candidates = a.balls.filter(target => {
-          if (!target.alive || target === b) return false;
+          if (!target.alive || target === b || allied(target,b)) return false;
           const x = target.x - b.x, y = target.y - b.y, along = x * dx + y * dy;
           return along >= 0 && along <= range && Math.abs(x * dy - y * dx) <= target.r + (cl.beamR ?? 9)*combatScale(b,'beamR')*(b.trait?.id==='pulse_focus'?b.trait.params.width:1);
         }).sort((p, q) => dist2(p, b) - dist2(q, b) || p.tie - q.tie).slice(0, cl.maxTargets ?? 4);
         const foe=b.sig?.enemy;
-        const guarded=foe?.sig.state.shadow?guardRay(foe,b.x,b.y,b.x+dx*range,b.y+dy*range,cl.beamR??9,
+        const guarded=!a.duo&&foe?.sig.state.shadow?guardRay(foe,b.x,b.y,b.x+dx*range,b.y+dy*range,cl.beamR??9,
           (cl.power??1.45)*b.atk,a.id+':'+b.id+':'+a.tick+':beam'):0;
         candidates.forEach((target,i)=>{
-          const power=(cl.power??1.45)*.88**i-guarded/b.atk;
+          const absorbed=a.duo&&target.sig.state.shadow?guardRay(target,b.x,b.y,b.x+dx*range,b.y+dy*range,cl.beamR??9,
+            (cl.power??1.45)*b.atk,a.id+':'+b.id+':'+a.tick+':beam'):guarded;
+          const power=(cl.power??1.45)*.88**i-absorbed/b.atk;
           if(power>1e-8)hit(a,b,target,'beam',power,b,{fromX:round(b.x),fromY:round(b.y),push:75});
         });
         domainBeamRelease(a,b,candidates,mechanics);
@@ -774,7 +781,8 @@ function move(a, b) {
     const side=tx<=ty?(wallNx<0?'left':'right'):(wallNy<0?'top':'bottom');
     const e={nx:wallNx,ny:wallNy,incomingX,incomingY,speed:Math.hypot(incomingX,incomingY),x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,
       time,side,cx:b.px+time*incomingX/rules.hz,cy:b.py+time*incomingY/rules.hz,outgoingX:b.vx+b.kx,outgoingY:b.vy+b.ky};
-    dispatch(b,'wall',e);dispatch(b.sig.enemy,'enemy-wall',e);
+    dispatch(b,'wall',e);
+    if(a.duo)a.duo.walls.push({b,e});else dispatch(b.sig.enemy,'enemy-wall',e);
   }
   tacticWall(a,b,emit);
   if(b.classId==='mace')b.state.wallCharge=Math.min(3,(b.state.wallCharge??0)+1);
@@ -829,8 +837,7 @@ function constrained(a, b) {
 // The collision solver uses the end-of-step normal. Presentation instead
 // locates the first two touching surfaces on the swept segment, before
 // overlap resolution changes either center. No new physics or event roots.
-function noteContact(a, b, c, speed, nx, ny) {
-  const state = a.impact;
+function noteContact(a, b, c, speed, nx, ny, state=a.impact) {
   const repeat = a.tick - state.raw <= 5;
   state.raw = a.tick;
   if (repeat) return;
@@ -844,8 +851,8 @@ function noteContact(a, b, c, speed, nx, ny) {
   const ux = dist ? (x+t*dx)/dist : nx, uy = dist ? (y+t*dy)/dist : ny;
   const edge = (dist+b.r-c.r)/2;
   state.pair = {
-    x:round(b.px+t*(b.x-b.px)+ux*edge), y:round(b.py+t*(b.y-b.py)+uy*edge),
-    ux, uy, speed, nx, ny, before:[motion(b),motion(c)],
+    x:state.impactX??round(b.px+t*(b.x-b.px)+ux*edge), y:state.impactY??round(b.py+t*(b.y-b.py)+uy*edge),
+    ux:state.nx??ux, uy:state.ny??uy, speed, nx, ny, before:[motion(b),motion(c)],
     free:!constrained(a,b) && !constrained(a,c) && !(b.flinchUntil >= a.tick || c.flinchUntil >= a.tick),
     paid:0, hits:[]
   };
@@ -858,20 +865,21 @@ function headroom(x,y,nx,ny,cap) {
   return Math.sqrt(Math.max(0,cap*cap-tangent*tangent))-normal;
 }
 
-function resolveContact(a) {
-  const state = a.impact, pair = state.pair;
+function resolveContact(a,state=a.impact) {
+  const pair = state.pair;
+  const orbs=a.duo?[state.b,state.t]:a.balls;
   if (!pair) return;
   state.pair = null;
   const {nx,ny,before,hits,paid} = pair;
-  const after = a.balls.map(motion);
+  const after = orbs.map(motion);
   const delta = after.map((p,i)=>Math.abs((p.x-before[i].x)*nx+(p.y-before[i].y)*ny));
   const strength = roundedStrength(pair.energy);
   const j = delta[1] > delta[0] ? 1 : 0;
-  const victim = a.balls[j];
+  const victim = orbs[j];
   if (IMPACT_REBOUND && strength >= .60 && pair.free && (paid & (1<<j)) &&
       delta[j] > 0 && delta[j] >= delta[1-j]*1.15 && a.tick-state.boostAt >= rules.bodyCooldown &&
       hits.every(h=>h.kind==='body' && !h.blocked && !h.push) &&
-      !a.balls.some(b=>constrained(a,b))) {
+      !orbs.some(b=>constrained(a,b))) {
     const ux = j ? nx : -nx, uy = j ? ny : -ny;
     const v = after[j];
     const outward = ux*v.x+uy*v.y;
@@ -879,7 +887,7 @@ function resolveContact(a) {
     const extra = Math.min(Math.min(24,outward*IMPACT_REBOUND)*Math.min(1,resistance),
       headroom(victim.vx+victim.kx,victim.vy+victim.ky,ux,uy,rules.speedCap),
       headroom(victim.kx,victim.ky,ux,uy,rules.speedCap*.8));
-    if (extra > 0&&!deniesMotion(a,victim,a.balls[1-j],'kick')) {
+    if (extra > 0&&!deniesMotion(a,victim,orbs[1-j],'kick')) {
       victim.kx += extra*ux;
       victim.ky += extra*uy;
       state.boostAt = a.tick;
@@ -889,35 +897,88 @@ function resolveContact(a) {
   }
   state.contacts = state.contacts.filter(c=>c.tick>a.tick-12);
   state.contacts.push({
-    tick:a.tick,order:0,i:0,j:1,x:pair.x,y:pair.y,
+    tick:a.tick,order:state.order??0,i:state.i??0,j:state.j??1,x:pair.x,y:pair.y,
     nx:Math.round(pair.ux*10000)/10000, ny:Math.round(pair.uy*10000)/10000,
     speed:Math.max(.1,round(pair.speed)), strength, di:round(delta[0]), dj:round(delta[1]),
     ai:after[0].speed>before[0].speed+.01, aj:after[1].speed>before[1].speed+.01, paid
   });
 }
 
-function collide(a, b, c) {
+// Four fixed positional passes do not change velocities, trigger another
+// contact, bounce on the boundary or increment attack/charge state.
+function separateDuo(a){
+  for(let i=0;i<4;i++){
+    let separated=false;
+    for(const {b,t} of a.duo.pairs){
+      if(!b.alive||!t.alive||b.grip||t.grip)continue;
+      const dx=t.x-b.x,dy=t.y-b.y,min=b.r+t.r;
+      if(dx*dx+dy*dy>=min*min)continue;
+      const d=Math.hypot(dx,dy),nx=d?dx/d:1,ny=d?dy/d:0;
+      const p=(min-d)/(b.cl.mass+t.cl.mass);
+      b.x=clamp(b.x-p*nx*t.cl.mass,b.r,a.width-b.r);
+      b.y=clamp(b.y-p*ny*t.cl.mass,b.r,a.height-b.r);
+      t.x=clamp(t.x+p*nx*b.cl.mass,t.r,a.width-t.r);
+      t.y=clamp(t.y+p*ny*b.cl.mass,t.r,a.height-t.r);
+      separated=true;
+    }
+    if(!separated)return;
+  }
+}
+// Freeze the six swept segments before resolving any pair. Positional
+// correction or rebound from an earlier pair cannot manufacture damage.
+function collideDuo(a){
+  const contacts=[];
+  for(const r of a.duo.pairs){
+    const {b,t}=r;
+    if(!b.alive||!t.alive||b.grip||t.grip||b.teleportedAt===a.tick||t.teleportedAt===a.tick)continue;
+    const x=t.px-b.px,y=t.py-b.py,dx=t.x-b.x-x,dy=t.y-b.y-y;
+    const min=b.r+t.r, gap=x*x+y*y-min*min;
+    let time=0;
+    if(gap>0){
+      const dot=x*dx+y*dy,len=dx*dx+dy*dy,disc=dot*dot-len*gap;
+      if(dot>=0||disc<0||len<=0)continue;
+      time=(-dot-Math.sqrt(disc))/len;
+      if(time>1)continue;
+    }
+    const cx=x+time*dx,cy=y+time*dy,d=Math.hypot(cx,cy);
+    r.time=time;
+    r.nx=d?cx/d:1;r.ny=d?cy/d:0;
+    r.closing=-(dx*r.nx+dy*r.ny)*rules.hz;
+    const edge=(d+b.r-t.r)/2;
+    r.impactX=round(b.px+time*(b.x-b.px)+r.nx*edge);
+    r.impactY=round(b.py+time*(b.y-b.py)+r.ny*edge);
+    contacts.push(r);
+  }
+  for(const r of contacts.sort((l,r)=>l.time-r.time||l.order-r.order))collide(a,r.b,r.t,r);
+  separateDuo(a);
+}
+function collide(a, b, c, relation) {
+  const friendly=allied(b,c);
+  const touching=relation?relation.touching:a.expansion?.touching;
   if(held(a,b)||held(a,c))return;
   if(b.hero?.phase==='burrow'||c.hero?.phase==='burrow'||b.teleportedAt===a.tick||c.teleportedAt===a.tick)return;
   const min = b.r + c.r;
   const dx = c.x - b.x, dy = c.y - b.y;
   // Broad phase follows the actual swept movement, including special dashes.
-  const travel=Math.hypot(b.x-b.px,b.y-b.py)+Math.hypot(c.x-c.px,c.y-c.py);
-  if (Math.abs(dx) > min + travel || Math.abs(dy) > min + travel) return;
-  if (!swept(b.px, b.py, b.x, b.y, c, min)) return;
+  if(!relation){
+    const travel=Math.hypot(b.x-b.px,b.y-b.py)+Math.hypot(c.x-c.px,c.y-c.py);
+    if (Math.abs(dx) > min + travel || Math.abs(dy) > min + travel) return;
+    if (!swept(b.px, b.py, b.x, b.y, c, min)) return;
+  }
   const length = Math.hypot(dx, dy);
-  const [nx, ny] = length ? [dx / length, dy / length] : unit(c.px - b.px, c.py - b.py);
+  const [nx, ny] = relation?[relation.nx,relation.ny]:length ? [dx / length, dy / length] : unit(c.px - b.px, c.py - b.py);
   // Measure before overlap correction; stored velocity alone would credit a
   // frozen or scripted body for travel it never made this tick.
-  const measuredClosing = ((b.x-b.px-c.x+c.px)*nx + (b.y-b.py-c.y+c.py)*ny) * rules.hz;
+  const measuredClosing = relation?.closing??((b.x-b.px-c.x+c.px)*nx + (b.y-b.py-c.y+c.py)*ny) * rules.hz;
   const approach = (b.vx+b.kx-c.vx-c.kx)*nx+(b.vy+b.ky-c.vy-c.ky)*ny;
-  if (a.impact && approach>0 && measuredClosing>0) noteContact(a,b,c,measuredClosing,nx,ny);
+  if (a.impact && approach>0 && measuredClosing>0) noteContact(a,b,c,measuredClosing,nx,ny,relation);
+  if(relation&&relation.raw===a.tick)a.impact.last=a.tick;
   const overlap = Math.max(0, min - length);
   const totalInverse = 1 / b.cl.mass + 1 / c.cl.mass;
-  if(a.expansion&&!a.expansion.touching&&approach>0&&measuredClosing>0){
+  if(a.expansion&&!friendly&&!touching&&approach>0&&measuredClosing>0){
     const j=(1+BODY_RESTITUTION)*approach/totalInverse;
-    prepareContactArmor(a,b,nx,ny,j);
-    prepareContactArmor(a,c,-nx,-ny,j);
+    prepareContactArmor(a,b,nx,ny,j,c);
+    prepareContactArmor(a,c,-nx,-ny,j,b);
   }
   const left=!!activeArmor(a,b),right=!!activeArmor(a,c);
   const unequal=left!==right;
@@ -940,7 +1001,7 @@ function collide(a, b, c) {
     actual=impulse;
     const protectedOrb=unequal?(left?b:c):null;
     const heading=protectedOrb&&Math.atan2(protectedOrb.vy,protectedOrb.vx);
-    if(a.pendulum311&&!a.expansion?.touching&&measuredClosing>0){
+    if(a.pendulum311&&!touching&&measuredClosing>0){
       // Only a fast incoming body can dislodge the pendulum. Exclude its
       // own downswing, glancing taps and repeated overlap correction.
       const rush=.7*rules.speedCap;
@@ -960,6 +1021,12 @@ function collide(a, b, c) {
         {delta:Math.abs(Math.atan2(protectedOrb.vy,protectedOrb.vx)-heading)});
     }
   }
+  if(relation&&actual>0&&measuredClosing>0){
+    relation.touching=true;
+    const pair=relation.pair;
+    if(pair)pair.energy=kineticEnergy(1 / totalInverse, measuredClosing);
+  }
+  if(friendly||relation&&(touching||actual<=0||measuredClosing<=0))return;
   // A new dash is one attack root; an earlier ordinary body contact cannot consume its entire short window.
   const pendingStart = a.pending.length;
   const heroB=b.hero&&heroContact(a,b,c,mechanics),heroC=c.hero&&heroContact(a,c,b,mechanics);
@@ -968,14 +1035,14 @@ function collide(a, b, c) {
   }
   if(a.expansion&&actual>0&&measuredClosing>0)expansionContact(a,b,c,nx,ny,actual,pendingStart,measuredClosing);
   const energy = kineticEnergy(1 / totalInverse, measuredClosing);
-  const pair = a.impact?.pair;
+  const pair = relation?relation.pair:a.impact?.pair;
   if (pair) pair.energy = energy;
   for (let i = pendingStart; i < a.pending.length; i++) {
     const h = a.pending[i];
     if (!h.reactive && !h.field && !h.projectile &&
         ((h.source === b && h.target === c) || (h.source === c && h.target === b))) {
       h.contactEnergy = energy;
-      if (pair) pair.hits.push(h);
+      if (pair) {pair.hits.push(h);if(relation)h.duoPair=relation;}
     }
   }
 }
@@ -1003,7 +1070,7 @@ function orbitHits(a, b, live) {
   for (const w of weapons(b)) {
     heroCutWeapon(a,b,w,mechanics);
     for (const target of live) {
-      if (target === b || !swept(w.px, w.py, w.x, w.y, target, w.r + target.r)) continue;
+      if (target === b || allied(target,b) || !swept(w.px, w.py, w.x, w.y, target, w.r + target.r)) continue;
       const trinity = b.classId === 'trinity';
       if (!ready(b, (trinity ? 'triad' : w.id) + '/' + target.id, a.tick, b.cl.cooldown)) continue;
       action(a,b,'orbit',{target});
@@ -1027,9 +1094,9 @@ function advanceObjects(a, live) {
     domainObjectBefore(a,o,mechanics);
     const b = o.owner, cl = b.cl;
     if(advanceDomainObject(a,o,live,expired,mechanics))continue;
-    if(heroObject(a,o,live,expired,mechanics))continue;
+    if(heroObject(a,o,a.duo&&o.kind!=='hero-cue'?live.filter(t=>t===b||!allied(b,t)):live,expired,mechanics))continue;
     if(isMotionFrozen(a,o)){if(a.tick>=o.expires)expired.add(o);continue;}
-    if(newField(a,o,live,expired,mechanics))continue;
+    if(newField(a,o,a.duo?aliveEnemies(b):live,expired,mechanics))continue;
     if (o.field) {
       if (o.kind === 'familiar') {
         if (!b.alive || a.tick >= o.expires) { expired.add(o); continue; }
@@ -1074,7 +1141,7 @@ function advanceObjects(a, live) {
       }
       continue;
     }
-    if(newProjectile(a,o,live,expired,mechanics))continue;
+    if(newProjectile(a,o,a.duo?aliveEnemies(b):live,expired,mechanics))continue;
     if(o.refractAt&&a.tick>=o.refractAt){const angle=Math.atan2(o.vy,o.vx)+o.refractAngle,speed=Math.hypot(o.vx,o.vy);o.vx=Math.cos(angle)*speed;o.vy=Math.sin(angle)*speed;o.refractAt=null;}
     if (o.homing) {
       const target = nearby(a, o, 220, b, 1)[0];
@@ -1086,11 +1153,11 @@ function advanceObjects(a, live) {
       }
     }
     const x = o.x + o.vx / rules.hz, y = o.y + o.vy / rules.hz;
-    const enemy=b.sig?.enemy;
-    if(enemy?.sig.state.shadow&&o.power>0&&!o.hit.has(enemy.id)){
+    for(const enemy of a.duo?aliveEnemies(b):[b.sig?.enemy])if(enemy?.sig.state.shadow&&o.power>0&&!o.hit.has(enemy.id)){
       o.power-=guardRay(enemy,o.x,o.y,x,y,o.r,o.power*b.atk,o.rootAttackId??o.id)/b.atk;
-      if(o.power<=1e-8){expired.add(o);continue;}
+      if(o.power<=1e-8){expired.add(o);break;}
     }
+    if(expired.has(o))continue;
     if(a.mason311&&masonShot311(a,o,o.x,o.y,x,y)){
       if(o.cancelled||a.tick>=o.expires)expired.add(o);
       continue;
@@ -1098,7 +1165,7 @@ function advanceObjects(a, live) {
     if((a.sig&&interceptWard(a,mechanics,o,o.x,o.y,x,y))||
        heroProjectilePart(a,o,x,y,mechanics)){expired.add(o);continue;}
     for (const target of live) {
-      if (target === b || target.hero?.phase==='burrow' || o.hit.has(target.id) || !swept(o.x, o.y, x, y, target, o.r + target.r)) continue;
+      if (target === b || allied(target,b) || target.hero?.phase==='burrow' || o.hit.has(target.id) || !swept(o.x, o.y, x, y, target, o.r + target.r)) continue;
       o.hit.add(target.id);
       hit(a, b, target, o.kind, o.power, o, { projectile: o, push: o.push, reactive: o.reflected > 0, attackId: o.rootAttackId??o.id });
       // Reflection is resolved with this hit; a reflected hit cancels later pierces.
@@ -1166,6 +1233,15 @@ function applyDamage(a) {
   for (const h of a.pending) {
     if (h.projectile?.cancelled) continue;
     const { target, source } = h;
+    if(a.duo&&(!target.alive||source&&(!source.alive||source!==target&&allied(source,target))))continue;
+    if(a.duo&&source&&source!==target&&!h.duoArea&&!h.signatureBody&&h.channel!=='body'&&h.channel!=='dot'&&!h.wallContact&&h.kind!=='wallslam'){
+      // An attack retains one damage budget. Secondary victims of a real
+      // area/line get 70% of the first strike, never duplicate the cast.
+      const key=source.seat+':'+h.attackId+':'+h.kind;
+      const first=a.duo.areas.get(key);
+      if(!first)a.duo.areas.set(key,target);
+      else if(first!==target){h.power*=.70;h.secondary=true;}
+    }
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
     const requested=source?source.atk*h.power:h.power;
@@ -1190,6 +1266,7 @@ function applyDamage(a) {
     const guarded=a.sig?absorbSignature(a,h,raw,mechanics):raw;
     h.value = source ? defend(a, h, guarded*(target.sig?.state.clock?.guardUntil>=a.tick?.90:1)) : guarded;h.blocked=Math.max(0,raw-h.value);
     h.value=heroDamageBudget(a,h,awakeningDamageBudget(a,h,h.value),true);
+    if(a.duo&&source&&source!==target)target.sig.eventTarget=source;
     if(target.sig?.fourView){
       h.value=defendFour(target,h,h.value);
       h.blocked=Math.max(0,raw-h.value);
@@ -1198,6 +1275,7 @@ function applyDamage(a) {
       h.value=sporeDefend311(a,h,h.value);
       h.blocked=Math.max(0,raw-h.value);
     }
+    if(a.duo)target.sig.eventTarget=null;
     if (h.status && h.value > 0) dot(target, source, h.status, a.tick, h.attackId);
     if (h.slowTicks && h.value > 0) {
       applyDomainAwareSlow(a,target,{ticks:h.slowTicks,factor:h.slowFactor??.62,domainId:h.domainId,source,point:h.domainSource??source,ordinary:h.domainOrdinarySlow??(h.domainNormal?.slowTicks?{ticks:h.domainNormal.slowTicks,factor:h.domainNormal.slowFactor??.62}:undefined)});
@@ -1221,13 +1299,13 @@ function applyDamage(a) {
       const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
         (target.sig?.state.formResistance??1)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
-      const pair = a.impact?.pair;
+      const pair = h.duoPair?.pair??a.impact?.pair;
       const bodyContact = pair?.hits.includes(h);
-      if (bodyContact && amount>0) pair.paid |= target===a.balls[0] ? 1 : 2;
+      if (bodyContact && amount>0) pair.paid |= target===(h.duoPair?.b??a.balls[0]) ? 1 : 2;
       const prior = a.impact && actualPush>0 ? motion(target) : null;
       const denied=actualPush!==0&&deniesMotion(a,target,h.source,'kick');
       const kick=denied?0:addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
-      if(h.spin&&kick>0&&!a.sig.grip39&&!isMotionFrozen(a,target))bendImpact(target,prior,motion(target),h.spin,kick);
+      if(h.spin&&kick>0&&!(target.grip||a.sig.grip39)&&!isMotionFrozen(a,target))bendImpact(target,prior,motion(target),h.spin,kick);
       if(a.pendulum311&&h.source&&h.source!==target&&actualPush>0)pendulumKick311(a,target,kick);
       if(target.armor&&amount>0&&h.source&&h.source!==target){
         a.traceArmor?.(target,'incoming',{kind:h.kind,damage:amount});
@@ -1245,7 +1323,7 @@ function applyDamage(a) {
       if (amount > 0) bySource.set(h.source ?? null, (bySource.get(h.source ?? null) ?? 0) + amount);
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
-        nx: round(h.nx), ny: round(h.ny), damage: h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
+        ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         ...(h.block314?{guard314:h.block314}:{}),
         impulse:denied?0:actualPush,...(denied?{motionRejected:true}:{}),burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
@@ -1310,7 +1388,8 @@ function finish(a, reason) {
   domainFinish(a,mechanics);
   flushHeroSpawns(a);
   a.reason = reason;
-  if (a.mode !== 'rumble') {
+  if(a.duo)decideDuo(a);
+  else if (a.mode !== 'rumble') {
     const {sorted,outcome}=a.goldenDecided?goldenDecision(a):decideDuel(a.balls);
     if(a.balls.some(b=>b.classId==='sig_golden'&&b.sig?.state.v315)){
       outcome.goals=goldenScores(a);
@@ -1326,6 +1405,7 @@ function finish(a, reason) {
   }
   a.results = a.balls.map(b => ({ id: b.id, name: b.name, rank: b.rank, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, classId: b.classId,
     ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey,traitId:b.traitId,
+    ...(a.duo?resultFields(b):{}),
     ...(a.outcome?.goals?{goals:a.outcome.goals[b.id]}:{}),
     killedById: b.killedById, killedByName: b.killedByName, cause: b.cause,
     element: b.element, damage: round(b.damage), kills: b.kills, blocked: round(b.blocked),
@@ -1343,7 +1423,13 @@ export function stepArena(a) {
     const progress = (a.tick / rules.hz - rules.shrinkFrom) / (rules.rumbleSeconds - rules.shrinkFrom);
     a.inset = Math.min(a.width, a.height) * .30 * progress;
   }
-  const live = a.balls.filter(b => b.alive);
+  let live = a.balls.filter(b => b.alive);
+  if(a.duo){
+    a.duo.areas??=new Map();
+    a.duo.areas.clear();
+    selectTargets(a);
+    for(const r of a.duo.pairs)if(r.touching&&dist2(r.b,r.t)>(r.b.r+r.t.r+.01)**2)r.touching=false;
+  }
   for(const b of live){
     b.stepStartHpRatio=b.hp/b.maxHp;
     if(b.classId==='hourglass'&&b.sig&&b.level>=15)recordTime(b,a.tick);
@@ -1353,6 +1439,18 @@ export function stepArena(a) {
   for (const b of live) onTimer(a, b);
   flushHeroSpawns(a);
   for (const b of live) move(a, b);
+  if(a.duo&&a.duo.walls.length){
+    for(const {b,e} of a.duo.walls.sort((l,r)=>l.e.time-r.e.time||l.b.tie-r.b.tie))
+      for(const owner of b.foes)if(owner.alive)dispatch(owner,'enemy-wall',e,b);
+    a.duo.walls.length=0;
+    if(a.duo.goals.length){
+      resolveGoals(a,mechanics);
+      if(settleDuo(a,mechanics)){a.pending.length=0;return finish(a,'득점 탈락');}
+      live=live.filter(b=>b.alive);
+      partitionZones(a);
+      selectTargets(a);
+    }
+  }
   if(a.goldenDecided){
     // Both trajectories are resolved. No queued damage, fake KO or later
     // contact is allowed to override a valid third goal in this tick.
@@ -1360,8 +1458,19 @@ export function stepArena(a) {
     return finish(a,'3골 승리');
   }
   if(a.mason311)masonBodies311(a);
-  if(a.expansion)for(const b of live)if(b.sig.state.shadow)shieldContact(b.sig.adapter);
-  for (let i = 0; i < live.length; i++) {
+  if(a.expansion)for(const b of live)if(b.sig.state.shadow){
+    if(!a.duo)shieldContact(b.sig.adapter);
+    else {
+      for(const t of aliveEnemies(b)){
+        b.sig.eventTarget=t;
+        shieldContact(b.sig.adapter);
+      }
+      b.sig.eventTarget=null;
+    }
+  }
+  if(a.duo){
+    collideDuo(a);
+  }else for (let i = 0; i < live.length; i++) {
     for (let j = i + 1; j < live.length; j++) collide(a, live[i], live[j]);
   }
   if(a.mason311)masonBodies311(a);
@@ -1389,6 +1498,12 @@ export function stepArena(a) {
   if(a.expansion)for(const b of live)dispatch(b,'post');
   if(a.mason311)masonBodies311(a);
   if(a.pendulum311)constrainPendulum311(a);
+  if(a.duo){
+    for(const pair of a.duo.pairs)if(pair.pair)resolveContact(a,pair);
+    const over=settleDuo(a,mechanics);
+    if(over||a.tick>=a.limitTicks)finish(a,'');
+    return;
+  }
   if (a.impact) resolveContact(a);
   const left = live.filter(b => b.hp > 0).length;
   for (const b of live) if (b.hp === 0) { b.alive = false; b.rank = left + 1; }
@@ -1398,13 +1513,17 @@ export function stepArena(a) {
 }
 
 export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
-  const contacts = a.impact?.contacts.filter(c=>c.tick>sinceTick && c.tick>a.tick-12);
+  const contacts = a.duo?a.duo.pairs.flatMap(r=>r.contacts.filter(c=>c.tick>sinceTick&&c.tick>a.tick-12)).sort((x,y)=>x.tick-y.tick||x.order-y.order):a.impact?.contacts.filter(c=>c.tick>sinceTick && c.tick>a.tick-12);
   const objects = [...a.objects,...(a.heroProxies??[]).filter(p=>p.active)].map(o => ({ id: o.id, kind: o.kind, ownerId: o.owner.id, x: round(o.x), y: round(o.y), r: o.r,dangerR:o.kind==='gravity'?(o.mythicRange??o.owner.cl.coreRange*(o.coreScale??1)):o.kind==='seed'?(o.mythicRange??o.owner.cl.range*(o.evoRange??1)):undefined,
     ...(o.seedStage!=null?{seedStage:o.seedStage}:{}),
     ...(o.colorIndex!=null||o.focus?{colorIndex:o.colorIndex,white:o.white,focus:o.focus}:{}),
     angle: round(o.angle ?? Math.atan2(o.vy ?? 0, o.vx ?? 1)),x2:o.x2,y2:o.y2,ready:o.ready,hp:o.hp,maxHp:o.maxHp,returning:o.returning,warning:o.warning??false,upgraded:o.upgraded??false,greaterUntil:o.greaterUntil,currentPower:o.currentPower,mythicFinal:o.mythicFinal,evolutionId:o.evolutionId,awakeningId:o.awakeningId,hero:o.hero,phase:o.phase,expires:o.expires,halfAngle:o.halfAngle,innerR:o.innerR,lineR:o.lineR??(o.kind==='mycelium'||o.kind==='lighttrail'?2:undefined),domainId:o.domainId??o.domainPop?.domainId??o.domainCross?.domainId,domainSeedFinisher:o.domainSeedFinisher&&domainSourceAllowed(a,o.owner,o)?{...o.domainSeedFinisher}:undefined,shape:o.shape,segments:o.segments,readyAt:o.readyAt,creatorId:o.creatorId,damageOwnerId:o.damageOwnerId,teleportedAt:o.teleportedAt,energy:o.energy,bounces:o.bounces,polarity:o.polarity,growth:o.growth,chargeAt:o.chargeAt,fireAt:o.fireAt,waypoints:o.waypoints,waypoint:o.waypoint,tipReach:o.tipReach }));
   if(a.sig)objects.push(...signatureObjects(a));
-  if(a.expansion)for(const b of a.balls)objects.push(...expansionObjects(b));
+  if(a.expansion)for(const b of a.balls)if(!a.duo||b.alive)objects.push(...expansionObjects(b));
+  if(a.duo)for(const o of objects){
+    o.teamId=a.index.get(o.ownerId)?.teamId;
+    o.rootAttackId??=o.id;
+  }
   const balls = a.balls.map(b => {
     if (b.alive) {
       // Presentation-only projection of the current firing origin and locked
@@ -1427,6 +1546,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
     }
     return { id: b.id, name: b.name, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, element: b.element, classId: b.classId,
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
+      ...(a.duo?{...resultFields(b),targetId:b.alive&&b.sig.enemy?.alive?b.sig.enemy.id:null}:{}),
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
       ...(b.sig?.fourView?{four:fourView(b)}:{}),
       ...(b.sig?.sixView?{six:sixSnapshot(b)}:{}),
@@ -1441,7 +1561,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
         ...(b.rageUntil >= a.tick ? ['rage'] : [])], dash: b.dashUntil >= a.tick,
     };
   });
-  return { ...(a.sig?SIGNATURE_META:{}), ...(contacts?.length ? {contacts} : {}),id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:domainSnapshot(a),
+  return { ...(a.sig?SIGNATURE_META:{}), ...(contacts?.length ? {contacts} : {}),id: a.id, mode: a.mode, width: a.width, height: a.height, inset: round(a.inset), tick: a.tick,domain:a.duo?{mode:'duo',bounds:{left:0,top:0,right:a.width,bottom:a.height},regions:balls.flatMap(b=>b.signature.zone?[{...b.signature.zone,domainId:b.signature.zone.id}]:[])}:domainSnapshot(a),
     limitTicks: a.limitTicks,combatVersion:a.combatVersion,burningStartTick:a.burningStartTick,burning:burningMultiplier(a)>1,burningMultiplier:burningMultiplier(a),
     ...(a.mode==='rumble'?{pressureTick:a.pressureTick,pressure:a.tick>=a.pressureTick}:{}), balls, objects, events: a.events.filter(e => e.tick >= a.tick - 12),
     done: a.done, reason: a.reason,outcome:a.outcome??null };

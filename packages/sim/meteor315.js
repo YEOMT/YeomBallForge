@@ -27,8 +27,8 @@ export function touchesTail315(x,y,ex,ey,length,half,r){
 }
 function sweeping(c,f){
   const {b,t,tick}=c;
-  if(t.teleportedAt===tick||b.teleportedAt===tick||c.a.sig.grip39)return false;
-  const own=f.wall,other=f.opponentWall;
+  if(t.teleportedAt===tick||b.teleportedAt===tick||c.a.sig.grip39||b.grip||t.grip)return false;
+  const own=f.wall,other=c.a.duo?f.walls?.[t.seat]:f.opponentWall;
   const stops=[0,1];
   if(own)stops.push(own.time);
   if(other)stops.push(other.time);
@@ -76,6 +76,7 @@ function burst(c,f){
 function advance(c,f){
   const {p,tick,s}=c;
   f.wall=f.opponentWall=undefined;
+  if(f.walls)f.walls.length=0;
   if(tick>=f.end){
     switch(f.phase){
       case 'charge':f.phase='ignite';f.end=tick+15;break;
@@ -94,7 +95,7 @@ function advance(c,f){
 function front(c,f,e){
   const {p,tick}=c;
   if(!f.front||!(e.measuredClosing>0)||untouchable(c.t,tick))return;
-  f.front=false;f.frontAt=tick;
+  f.front=false;f.frontAt=tick;f.frontId=c.t.id;
   const units=.40+.06*(p(3)==='a')+.09*(p(9)==='a')+.18*(p(15)==='a'&&tick<f.bouncedUntil)
     +.12*(tick<f.fastUntil)+.12*!!(c.zone()&&p(18)==='a')+.95*(f.ult==='a');
   const damage=units*c.D*(f.repeat?.60:1),root=c.root(damage,e);
@@ -114,7 +115,7 @@ function front(c,f,e){
 }
 function tail(c,f){
   const {tick,p}=c;
-  if(f.frontAt===tick||tick<f.next||f.tailHits>=(f.repeat?2:3)||untouchable(c.t,tick)||!sweeping(c,f))return;
+  if(f.frontAt===tick&&(!c.a.duo||f.frontId===c.t.id)||tick<f.next||f.tailHits>=(f.repeat?2:3)||untouchable(c.t,tick)||!sweeping(c,f))return;
   f.next=tick+15;f.tailHits++;
   const units=.18+.02*(p(3)==='b')+.12*(f.tailHits===3&&p(15)==='b')+
     .035*!!(c.zone()&&p(18)==='b')+.28*(f.ult==='b');
@@ -139,7 +140,10 @@ export function meteor315(c,phase,e){
       f.ignited=true;f.end=Math.max(tick+1,f.end-10);
     }
   }
-  if(phase==='enemy-wall')f.opponentWall=e;
+  if(phase==='enemy-wall'){
+    if(c.a.duo)(f.walls??=[])[c.t.seat]=e;
+    else f.opponentWall=e;
+  }
   if(phase==='contact'&&f.phase==='burst')front(c,f,e);
   if(phase!=='step')return;
   const vx=b.vx+b.kx,vy=b.vy+b.ky;
@@ -149,6 +153,10 @@ export function meteor315(c,phase,e){
       f.extended=true;f.end+=10;
     }
     tail(c,f);
+    if(c.a.duo&&tick>=f.next){
+      const other=b.foes.find(t=>t.alive&&t!==c.t);
+      if(other){s.eventTarget=other;tail(c,f);s.eventTarget=null;}
+    }
   }
 }
 export function meteorView315(c){

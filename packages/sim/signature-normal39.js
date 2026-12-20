@@ -56,7 +56,7 @@ function openCombo(c,e,s){
   const ratio=Math.min(1,1.20*initial/ceiling);
   const root=c.root(ceiling*ratio,e);
   const reach=2.5+(p(6)==='c'?.15:0)+(p(12)==='c'?.15:0)+(ult==='c'?.4:0);
-  const punch=s.punch39={root,zone,extra,ult,count,share,ordinary,budget,awakened,reach,ratio,
+  const punch=s.punch39={target:c.t,root,zone,extra,ult,count,share,ordinary,budget,awakened,reach,ratio,
     nx:e.nx,ny:e.ny,index:0,hits:0};
   if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'brawler',root.id,10);
   next(s,tick,168-(p(6)==='a'?9:0)-(major&&p(12)==='a'?6:0));
