@@ -1,0 +1,142 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.108",
+  "errors": [],
+  "layouts": [
+    {
+      "lcp": 876,
+      "interactive": 1118.2000000476837,
+      "width": 1440,
+      "height": 900,
+      "doc": 1440,
+      "small": [],
+      "actionBottom": 695,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 280,
+      "interactive": 681.5999999046326,
+      "width": 390,
+      "height": 844,
+      "doc": 390,
+      "small": [],
+      "actionBottom": 667,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 252,
+      "interactive": 691.3999999761581,
+      "width": 320,
+      "height": 680,
+      "doc": 320,
+      "small": [],
+      "actionBottom": 556,
+      "assets": [
+        "duo-640.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 288,
+      "interactive": 682,
+      "width": 360,
+      "height": 800,
+      "doc": 360,
+      "small": [],
+      "actionBottom": 632,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 276,
+      "interactive": 663,
+      "width": 430,
+      "height": 932,
+      "doc": 430,
+      "small": [],
+      "actionBottom": 727,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 364,
+      "interactive": 830.6000000238419,
+      "width": 768,
+      "height": 1024,
+      "doc": 768,
+      "small": [],
+      "actionBottom": 908,
+      "assets": [
+        "duo-1440.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 304,
+      "interactive": 762.6999999284744,
+      "width": 844,
+      "height": 390,
+      "doc": 844,
+      "small": [],
+      "actionBottom": 350,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 280,
+      "interactive": 628.8999999761581,
+      "width": 1024,
+      "height": 768,
+      "doc": 1024,
+      "small": [],
+      "actionBottom": 581,
+      "assets": [
+        "duo-640.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 312,
+      "interactive": 701.1000000238419,
+      "width": 1280,
+      "height": 720,
+      "doc": 1280,
+      "small": [],
+      "actionBottom": 613,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    },
+    {
+      "lcp": 388,
+      "interactive": 829.3999999761581,
+      "width": 1920,
+      "height": 1080,
+      "doc": 1920,
+      "small": [],
+      "actionBottom": 801,
+      "assets": [
+        "duo-960.webp"
+      ],
+      "layers": 0
+    }
+  ],
+  "controls1440": true,
+  "controls360": true,
+  "fallback": "missing WebP → original opening",
+  "reduced": "none",
+  "passed": true
+}

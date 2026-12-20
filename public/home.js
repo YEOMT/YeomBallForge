@@ -9,7 +9,7 @@ import {portraitUrl, htmlEsc} from './ball-ui.js';
 import {SIGNATURE_CLASSES as classes,ABILITY_REVISION} from './packages/content/signature-v3.js';
 import {probeServer,getSavedSession} from './session-network.js';
 import {closeLab} from './replay-lab.js';
-loadTeamArt('opening');
+
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
 
@@ -218,10 +218,15 @@ fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'
 const connectionStatus=document.querySelector('[data-connection-status]');
 if(connectionStatus)connectionStatus.textContent=previewOnly?'서버 설정 필요':'선생님의 방 코드로 참가하세요';
 if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
-// Reuse the shipped roster and external parts. All actions, the title and
-// connection state remain real controls above the independent arena layer.
+// Use the old roster only if the browser could not decode the new season artwork.
 const opening=document.querySelector('[data-opening]');
-if(opening){
+const illustration=opening?.querySelector('img');
+if(illustration?.complete){if(!illustration.naturalWidth)restoreOpening();}
+else illustration?.addEventListener('error',restoreOpening,{once:true});
+function restoreOpening(){
+  delete opening.dataset.season;
+  opening.setAttribute('aria-hidden','true');
+  loadTeamArt('opening');
   const cast=[
     ['rail','sig_rail',15],['prism','prism',19],
     ['gold','sig_golden_spin',1,'steelball'],['vamp','sig_vampire',1,'bat_open'],
