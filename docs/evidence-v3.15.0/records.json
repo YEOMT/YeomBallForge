@@ -1,0 +1,904 @@
+{
+  "summary": {
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.15.0",
+    "contentVersion": "3.15.0",
+    "combatVersion": "3.15.0",
+    "economyVersion": "signature-economy-v3.15.0",
+    "abilityRevision": 21,
+    "level": 23,
+    "jobs": 45,
+    "matches": 45,
+    "unchangedPairs": 29,
+    "frames": 8037,
+    "events": 8458,
+    "invalid": 0,
+    "mismatches": 0,
+    "overflows": 0,
+    "workingLimit": 2097152,
+    "bytes": {
+      "eventBytes": {
+        "min": 27941,
+        "mean": 106058,
+        "max": 199819
+      },
+      "packedRecordBytes": {
+        "min": 177358,
+        "mean": 485119,
+        "max": 874707
+      },
+      "workingBytes": {
+        "min": 186182,
+        "mean": 496259,
+        "max": 883543
+      },
+      "archiveBytes": {
+        "min": 99628,
+        "mean": 268805,
+        "max": 537410
+      },
+      "maxDecodedFrameBytes": {
+        "min": 4073,
+        "mean": 5570,
+        "max": 8538
+      }
+    }
+  },
+  "records": [
+    {
+      "pair": [
+        "crimson",
+        "crystal"
+      ],
+      "seed": 31510000,
+      "unchangedPair": true,
+      "ticks": 560,
+      "winner": "crimson",
+      "reason": "ko",
+      "frames": 95,
+      "events": 227,
+      "eventBytes": 125135,
+      "packedRecordBytes": 367747,
+      "workingBytes": 383011,
+      "archiveBytes": 182003,
+      "maxDecodedFrameBytes": 7632,
+      "finalHash": "99fc5f8b139d71f1679ab875708228703283765be431358851f6b083d28ce10c"
+    },
+    {
+      "pair": [
+        "frost",
+        "beam"
+      ],
+      "seed": 31510001,
+      "unchangedPair": true,
+      "ticks": 517,
+      "winner": "frost",
+      "reason": "ko",
+      "frames": 88,
+      "events": 224,
+      "eventBytes": 127374,
+      "packedRecordBytes": 351331,
+      "workingBytes": 365291,
+      "archiveBytes": 169455,
+      "maxDecodedFrameBytes": 6980,
+      "finalHash": "59cf88449b7a85e179981fefd1eef77513a48751206246ae84e410094803baf5"
+    },
+    {
+      "pair": [
+        "bolt",
+        "cue_master"
+      ],
+      "seed": 31510002,
+      "unchangedPair": true,
+      "ticks": 505,
+      "winner": "cue_master",
+      "reason": "ko",
+      "frames": 86,
+      "events": 209,
+      "eventBytes": 113527,
+      "packedRecordBytes": 344909,
+      "workingBytes": 358891,
+      "archiveBytes": 174550,
+      "maxDecodedFrameBytes": 6991,
+      "finalHash": "491c929bad6a4161816113670de3307394189743e5058c88192adca235c64cc9"
+    },
+    {
+      "pair": [
+        "mace",
+        "scrap_mech"
+      ],
+      "seed": 31510003,
+      "unchangedPair": true,
+      "ticks": 453,
+      "winner": "mace",
+      "reason": "decision_double_ko",
+      "frames": 77,
+      "events": 164,
+      "eventBytes": 93520,
+      "packedRecordBytes": 307645,
+      "workingBytes": 321899,
+      "archiveBytes": 160723,
+      "maxDecodedFrameBytes": 7127,
+      "finalHash": "cca23f818f0dc1fffff96dec7befdee9304a26e0909d393b0398c6f7a7692f0a"
+    },
+    {
+      "pair": [
+        "seed",
+        "prism"
+      ],
+      "seed": 31510004,
+      "unchangedPair": true,
+      "ticks": 464,
+      "winner": "prism",
+      "reason": "ko",
+      "frames": 79,
+      "events": 279,
+      "eventBytes": 154504,
+      "packedRecordBytes": 370830,
+      "workingBytes": 386996,
+      "archiveBytes": 165622,
+      "maxDecodedFrameBytes": 8083,
+      "finalHash": "b6d790bf4cf945d39b9cab6a44695d523dd5a39aee43cc42f35b540adeff3d69"
+    },
+    {
+      "pair": [
+        "blade",
+        "gravity"
+      ],
+      "seed": 31510005,
+      "unchangedPair": true,
+      "ticks": 370,
+      "winner": "gravity",
+      "reason": "ko",
+      "frames": 63,
+      "events": 203,
+      "eventBytes": 115737,
+      "packedRecordBytes": 290903,
+      "workingBytes": 305837,
+      "archiveBytes": 132466,
+      "maxDecodedFrameBytes": 7467,
+      "finalHash": "5e248a54e149ff7b48cbf25d008c0d2bbcb2d97924c5d2fda0aded7fc99c8d9d"
+    },
+    {
+      "pair": [
+        "portal",
+        "hourglass"
+      ],
+      "seed": 31510006,
+      "unchangedPair": true,
+      "ticks": 447,
+      "winner": "portal",
+      "reason": "ko",
+      "frames": 76,
+      "events": 185,
+      "eventBytes": 104887,
+      "packedRecordBytes": 288935,
+      "workingBytes": 303607,
+      "archiveBytes": 137944,
+      "maxDecodedFrameBytes": 7336,
+      "finalHash": "01b69275cfd61b6dae593d9ca8af93804933309b2e727d745914b86117222165"
+    },
+    {
+      "pair": [
+        "summoner",
+        "gomu_pirate"
+      ],
+      "seed": 31510007,
+      "unchangedPair": true,
+      "ticks": 606,
+      "winner": "summoner",
+      "reason": "ko",
+      "frames": 102,
+      "events": 314,
+      "eventBytes": 185254,
+      "packedRecordBytes": 450860,
+      "workingBytes": 466172,
+      "archiveBytes": 204823,
+      "maxDecodedFrameBytes": 7656,
+      "finalHash": "14fa9343eef1c6a887ee2ccb9e1839b347620901d90456b080da6725d27dcd89"
+    },
+    {
+      "pair": [
+        "crystal",
+        "muhahan"
+      ],
+      "seed": 31510008,
+      "unchangedPair": true,
+      "ticks": 778,
+      "winner": "muhahan",
+      "reason": "ko",
+      "frames": 131,
+      "events": 338,
+      "eventBytes": 191663,
+      "packedRecordBytes": 518582,
+      "workingBytes": 535658,
+      "archiveBytes": 250605,
+      "maxDecodedFrameBytes": 8538,
+      "finalHash": "7c905b43f55ee23d1181ac67c37ebf63ba84e997325b472be6567bf97811cc94"
+    },
+    {
+      "pair": [
+        "beam",
+        "sig_brawler"
+      ],
+      "seed": 31510009,
+      "unchangedPair": true,
+      "ticks": 632,
+      "winner": "beam",
+      "reason": "ko",
+      "frames": 107,
+      "events": 171,
+      "eventBytes": 96714,
+      "packedRecordBytes": 339958,
+      "workingBytes": 352604,
+      "archiveBytes": 178796,
+      "maxDecodedFrameBytes": 6323,
+      "finalHash": "eaad404d426f32ac05b592db53dad9641fb25ef6e5d65048ea3426106551bc1a"
+    },
+    {
+      "pair": [
+        "cue_master",
+        "sig_taichi"
+      ],
+      "seed": 31510010,
+      "unchangedPair": true,
+      "ticks": 834,
+      "winner": "cue_master",
+      "reason": "ko",
+      "frames": 140,
+      "events": 221,
+      "eventBytes": 119619,
+      "packedRecordBytes": 452636,
+      "workingBytes": 464940,
+      "archiveBytes": 248078,
+      "maxDecodedFrameBytes": 6152,
+      "finalHash": "6adbc3233f4ff33d6b227acf79e7945fcea4c5c2a9ad9b109b853fab9373cbd7"
+    },
+    {
+      "pair": [
+        "scrap_mech",
+        "sig_rail"
+      ],
+      "seed": 31510011,
+      "unchangedPair": true,
+      "ticks": 349,
+      "winner": "sig_rail",
+      "reason": "ko",
+      "frames": 60,
+      "events": 97,
+      "eventBytes": 54626,
+      "packedRecordBytes": 204816,
+      "workingBytes": 217480,
+      "archiveBytes": 110508,
+      "maxDecodedFrameBytes": 6332,
+      "finalHash": "7d6591e360a186e45be22a97bf8e55cba4818937831615803d073cb171c6c001"
+    },
+    {
+      "pair": [
+        "prism",
+        "sig_pure_basic"
+      ],
+      "seed": 31510012,
+      "unchangedPair": true,
+      "ticks": 1010,
+      "winner": "sig_pure_basic",
+      "reason": "ko",
+      "frames": 170,
+      "events": 288,
+      "eventBytes": 156577,
+      "packedRecordBytes": 555665,
+      "workingBytes": 567309,
+      "archiveBytes": 303169,
+      "maxDecodedFrameBytes": 5822,
+      "finalHash": "9cb821b02fad903ca7bec5a6c953db035ff4d180e73c746ab3e7e06c4794233b"
+    },
+    {
+      "pair": [
+        "gravity",
+        "sig_one_punch"
+      ],
+      "seed": 31510013,
+      "unchangedPair": true,
+      "ticks": 591,
+      "winner": "sig_one_punch",
+      "reason": "ko",
+      "frames": 100,
+      "events": 142,
+      "eventBytes": 79376,
+      "packedRecordBytes": 302844,
+      "workingBytes": 312868,
+      "archiveBytes": 165636,
+      "maxDecodedFrameBytes": 5012,
+      "finalHash": "a97c98759e889e41123f4055c8167333d1415f15ecaea70bea185cbc312c345c"
+    },
+    {
+      "pair": [
+        "hourglass",
+        "sig_balloon"
+      ],
+      "seed": 31510014,
+      "unchangedPair": true,
+      "ticks": 886,
+      "winner": "sig_balloon",
+      "reason": "ko",
+      "frames": 149,
+      "events": 210,
+      "eventBytes": 115107,
+      "packedRecordBytes": 466718,
+      "workingBytes": 479972,
+      "archiveBytes": 261305,
+      "maxDecodedFrameBytes": 6627,
+      "finalHash": "dcbf8ae58dd33edce762704e20286fd78c8c9c949b63df4c782e6c289f55bb0d"
+    },
+    {
+      "pair": [
+        "gomu_pirate",
+        "sig_warlord"
+      ],
+      "seed": 31510015,
+      "unchangedPair": true,
+      "ticks": 413,
+      "winner": "sig_warlord",
+      "reason": "ko",
+      "frames": 70,
+      "events": 156,
+      "eventBytes": 96433,
+      "packedRecordBytes": 257549,
+      "workingBytes": 269423,
+      "archiveBytes": 121677,
+      "maxDecodedFrameBytes": 5937,
+      "finalHash": "e03972546a576f9976d98bf706a1fa0be2840439880be47a4a3b6689f20254f0"
+    },
+    {
+      "pair": [
+        "muhahan",
+        "sig_golden_spin"
+      ],
+      "seed": 31510016,
+      "unchangedPair": true,
+      "ticks": 809,
+      "winner": "sig_golden_spin",
+      "reason": "ko",
+      "frames": 136,
+      "events": 245,
+      "eventBytes": 146024,
+      "packedRecordBytes": 467982,
+      "workingBytes": 480394,
+      "archiveBytes": 245294,
+      "maxDecodedFrameBytes": 6206,
+      "finalHash": "d5c63f7fe71909bde31d4bae909bd854be4a5cdac829d1ec6effa0bce7afb551"
+    },
+    {
+      "pair": [
+        "sig_brawler",
+        "sig_vampire"
+      ],
+      "seed": 31510017,
+      "unchangedPair": true,
+      "ticks": 767,
+      "winner": "sig_brawler",
+      "reason": "ko",
+      "frames": 129,
+      "events": 76,
+      "eventBytes": 43860,
+      "packedRecordBytes": 289186,
+      "workingBytes": 297730,
+      "archiveBytes": 172235,
+      "maxDecodedFrameBytes": 4272,
+      "finalHash": "cbfaee7d41bfc8ea2e85bd7c14870e422dd4c5f5a7ed27cf2cd701c2c3ed4bdf"
+    },
+    {
+      "pair": [
+        "sig_taichi",
+        "sig_bomb_reborn"
+      ],
+      "seed": 31510018,
+      "unchangedPair": true,
+      "ticks": 861,
+      "winner": "sig_bomb_reborn",
+      "reason": "ko",
+      "frames": 145,
+      "events": 88,
+      "eventBytes": 50609,
+      "packedRecordBytes": 328854,
+      "workingBytes": 337686,
+      "archiveBytes": 189520,
+      "maxDecodedFrameBytes": 4416,
+      "finalHash": "532e0f1f0e4c99aa7b40140dddf738524f7d5453e5f2365dc8db67f060cd4042"
+    },
+    {
+      "pair": [
+        "sig_rail",
+        "sig_current"
+      ],
+      "seed": 31510019,
+      "unchangedPair": true,
+      "ticks": 385,
+      "winner": "sig_current",
+      "reason": "ko",
+      "frames": 66,
+      "events": 67,
+      "eventBytes": 40149,
+      "packedRecordBytes": 177358,
+      "workingBytes": 186182,
+      "archiveBytes": 99628,
+      "maxDecodedFrameBytes": 4412,
+      "finalHash": "7b5fda8a482ea02636e721d2ad9c967b5f121a1f4352a39b2c9684a4a6ad3dec"
+    },
+    {
+      "pair": [
+        "sig_pure_basic",
+        "sig_dice"
+      ],
+      "seed": 31510020,
+      "unchangedPair": true,
+      "ticks": 2125,
+      "winner": "sig_dice",
+      "reason": "ko",
+      "frames": 356,
+      "events": 168,
+      "eventBytes": 95278,
+      "packedRecordBytes": 760453,
+      "workingBytes": 769027,
+      "archiveBytes": 411629,
+      "maxDecodedFrameBytes": 4287,
+      "finalHash": "119ca0eece2cd3ca8caf2f71789984d37812eaf9a81706f13ffc917fe8814fe4"
+    },
+    {
+      "pair": [
+        "sig_one_punch",
+        "sig_mason"
+      ],
+      "seed": 31510021,
+      "unchangedPair": true,
+      "ticks": 740,
+      "winner": "sig_mason",
+      "reason": "ko",
+      "frames": 125,
+      "events": 93,
+      "eventBytes": 53105,
+      "packedRecordBytes": 305941,
+      "workingBytes": 314591,
+      "archiveBytes": 176285,
+      "maxDecodedFrameBytes": 4325,
+      "finalHash": "6a2a4eb1e1f63fb8a344ab1a70d68e08439edd7ac48ff48bfa4e6d9185440add"
+    },
+    {
+      "pair": [
+        "sig_balloon",
+        "sig_pendulum"
+      ],
+      "seed": 31510022,
+      "unchangedPair": true,
+      "ticks": 540,
+      "winner": "sig_pendulum",
+      "reason": "ko",
+      "frames": 91,
+      "events": 45,
+      "eventBytes": 27941,
+      "packedRecordBytes": 212281,
+      "workingBytes": 220903,
+      "archiveBytes": 128571,
+      "maxDecodedFrameBytes": 4311,
+      "finalHash": "6babc206acddac14243f666849ef3581bb7c65f0e051d350e5857f7aa49cf8a8"
+    },
+    {
+      "pair": [
+        "sig_warlord",
+        "sig_sporearmor"
+      ],
+      "seed": 31510023,
+      "unchangedPair": true,
+      "ticks": 1217,
+      "winner": "sig_warlord",
+      "reason": "ko",
+      "frames": 204,
+      "events": 119,
+      "eventBytes": 71306,
+      "packedRecordBytes": 462242,
+      "workingBytes": 470874,
+      "archiveBytes": 258635,
+      "maxDecodedFrameBytes": 4316,
+      "finalHash": "84e9d141448db93a363b487b259e4bb4050636019082c0b0a2957e8ae398098c"
+    },
+    {
+      "pair": [
+        "sig_golden_spin",
+        "sig_twin_shadow"
+      ],
+      "seed": 31510024,
+      "unchangedPair": true,
+      "ticks": 1157,
+      "winner": "sig_twin_shadow",
+      "reason": "ko",
+      "frames": 194,
+      "events": 111,
+      "eventBytes": 64889,
+      "packedRecordBytes": 474388,
+      "workingBytes": 483802,
+      "archiveBytes": 286129,
+      "maxDecodedFrameBytes": 4707,
+      "finalHash": "5f2c8512b82874f3d7ca583cc43510be430e9d8cc4a9c0015e1bc87d03869e9c"
+    },
+    {
+      "pair": [
+        "sig_vampire",
+        "sig_shooter"
+      ],
+      "seed": 31510025,
+      "unchangedPair": true,
+      "ticks": 635,
+      "winner": "sig_shooter",
+      "reason": "ko",
+      "frames": 107,
+      "events": 71,
+      "eventBytes": 41215,
+      "packedRecordBytes": 259266,
+      "workingBytes": 268136,
+      "archiveBytes": 153538,
+      "maxDecodedFrameBytes": 4435,
+      "finalHash": "1849248bada0b386b9bb2c332d515e422d909a71687276c1a3e666e6c2e953fb"
+    },
+    {
+      "pair": [
+        "sig_bomb_reborn",
+        "sig_rebound"
+      ],
+      "seed": 31510026,
+      "unchangedPair": true,
+      "ticks": 2400,
+      "winner": "sig_bomb_reborn",
+      "reason": "decision_time",
+      "frames": 401,
+      "events": 208,
+      "eventBytes": 112737,
+      "packedRecordBytes": 841554,
+      "workingBytes": 849752,
+      "archiveBytes": 493054,
+      "maxDecodedFrameBytes": 4099,
+      "finalHash": "afc9a74061ad5c1f7aebc1b7d6981efc0598acbf66961091b8c9633f699a1bd6"
+    },
+    {
+      "pair": [
+        "sig_current",
+        "sig_fencing"
+      ],
+      "seed": 31510027,
+      "unchangedPair": true,
+      "ticks": 1669,
+      "winner": "sig_current",
+      "reason": "ko",
+      "frames": 280,
+      "events": 158,
+      "eventBytes": 91221,
+      "packedRecordBytes": 626376,
+      "workingBytes": 635414,
+      "archiveBytes": 376258,
+      "maxDecodedFrameBytes": 4519,
+      "finalHash": "6b6042df19885a84c08ce96639e914ec44930086fba977e25c705b5186eb917c"
+    },
+    {
+      "pair": [
+        "sig_dice",
+        "sig_paint"
+      ],
+      "seed": 31510028,
+      "unchangedPair": true,
+      "ticks": 1762,
+      "winner": "sig_paint",
+      "reason": "ko",
+      "frames": 295,
+      "events": 192,
+      "eventBytes": 108570,
+      "packedRecordBytes": 684125,
+      "workingBytes": 692807,
+      "archiveBytes": 408823,
+      "maxDecodedFrameBytes": 4341,
+      "finalHash": "157ecc7159b937c992c1ffd1bbe8c2368132a0cb4550efc76e96189d351abd45"
+    },
+    {
+      "pair": [
+        "sig_mason",
+        "sig_potential"
+      ],
+      "seed": 31510029,
+      "unchangedPair": false,
+      "ticks": 1395,
+      "winner": "sig_mason",
+      "reason": "ko",
+      "frames": 234,
+      "events": 166,
+      "eventBytes": 96377,
+      "packedRecordBytes": 570499,
+      "workingBytes": 579519,
+      "archiveBytes": 333264,
+      "maxDecodedFrameBytes": 4510,
+      "finalHash": "ba5ff7f50d05d1f4784d1ec0e5e80d38e746364993fa3d89f258f21550654b05"
+    },
+    {
+      "pair": [
+        "sig_pendulum",
+        "sig_meteor"
+      ],
+      "seed": 31510030,
+      "unchangedPair": false,
+      "ticks": 1655,
+      "winner": "sig_pendulum",
+      "reason": "ko",
+      "frames": 277,
+      "events": 101,
+      "eventBytes": 60144,
+      "packedRecordBytes": 618091,
+      "workingBytes": 626897,
+      "archiveBytes": 380042,
+      "maxDecodedFrameBytes": 4403,
+      "finalHash": "dccda195fee02f63a6b9c09f0a4cacfa2c09335cbd5c37ad02c2facdceccd9db"
+    },
+    {
+      "pair": [
+        "sig_sporearmor",
+        "sig_daesong"
+      ],
+      "seed": 31510031,
+      "unchangedPair": false,
+      "ticks": 1870,
+      "winner": "sig_sporearmor",
+      "reason": "ko",
+      "frames": 313,
+      "events": 177,
+      "eventBytes": 103902,
+      "packedRecordBytes": 730719,
+      "workingBytes": 739701,
+      "archiveBytes": 432807,
+      "maxDecodedFrameBytes": 4491,
+      "finalHash": "bee80f9d9cc343f84662e1ea64d9ab377df77d7ed0e0049d045fd4eef3338432"
+    },
+    {
+      "pair": [
+        "sig_twin_shadow",
+        "sig_slot"
+      ],
+      "seed": 31510032,
+      "unchangedPair": false,
+      "ticks": 2400,
+      "winner": "sig_slot",
+      "reason": "decision_time",
+      "frames": 401,
+      "events": 167,
+      "eventBytes": 90046,
+      "packedRecordBytes": 874707,
+      "workingBytes": 883543,
+      "archiveBytes": 537410,
+      "maxDecodedFrameBytes": 4418,
+      "finalHash": "8aafcff8f38cc077769c56cead03e02590800881913c2c7e87dcee8689a8db67"
+    },
+    {
+      "pair": [
+        "sig_shooter",
+        "sig_golden"
+      ],
+      "seed": 31510033,
+      "unchangedPair": false,
+      "ticks": 2121,
+      "winner": "sig_golden",
+      "reason": "decision_double_ko",
+      "frames": 355,
+      "events": 180,
+      "eventBytes": 101204,
+      "packedRecordBytes": 819930,
+      "workingBytes": 829492,
+      "archiveBytes": 490498,
+      "maxDecodedFrameBytes": 4781,
+      "finalHash": "b2b5e2d234e0849acc5685486611f6b5e734e77b151d502958955ddace176123"
+    },
+    {
+      "pair": [
+        "sig_rebound",
+        "sig_polarity"
+      ],
+      "seed": 31510034,
+      "unchangedPair": false,
+      "ticks": 2165,
+      "winner": "sig_polarity",
+      "reason": "ko",
+      "frames": 362,
+      "events": 193,
+      "eventBytes": 105796,
+      "packedRecordBytes": 775923,
+      "workingBytes": 784069,
+      "archiveBytes": 411971,
+      "maxDecodedFrameBytes": 4073,
+      "finalHash": "23d3825ec466b6e75a8dfceb9cf4f5cc561476d959c309b8049837ad83f732a2"
+    },
+    {
+      "pair": [
+        "sig_fencing",
+        "sig_daldong"
+      ],
+      "seed": 31510035,
+      "unchangedPair": false,
+      "ticks": 2305,
+      "winner": "sig_daldong",
+      "reason": "ko",
+      "frames": 386,
+      "events": 182,
+      "eventBytes": 99609,
+      "packedRecordBytes": 839538,
+      "workingBytes": 848424,
+      "archiveBytes": 486403,
+      "maxDecodedFrameBytes": 4443,
+      "finalHash": "b7e93fc2219cd7191c77d19c65cf1cc536bed9395f2bcedd63244c2f73a93f0d"
+    },
+    {
+      "pair": [
+        "sig_paint",
+        "sig_eclosion"
+      ],
+      "seed": 31510036,
+      "unchangedPair": false,
+      "ticks": 2162,
+      "winner": "sig_paint",
+      "reason": "ko",
+      "frames": 362,
+      "events": 184,
+      "eventBytes": 98661,
+      "packedRecordBytes": 790701,
+      "workingBytes": 799289,
+      "archiveBytes": 470679,
+      "maxDecodedFrameBytes": 4294,
+      "finalHash": "6a513b1169734c1ef20099d4887d861dfec118cddac604743ac9aa5d0ea4a7ba"
+    },
+    {
+      "pair": [
+        "sig_potential",
+        "crimson"
+      ],
+      "seed": 31510037,
+      "unchangedPair": false,
+      "ticks": 770,
+      "winner": "crimson",
+      "reason": "decision_double_ko",
+      "frames": 130,
+      "events": 265,
+      "eventBytes": 146567,
+      "packedRecordBytes": 446581,
+      "workingBytes": 458003,
+      "archiveBytes": 228047,
+      "maxDecodedFrameBytes": 5711,
+      "finalHash": "0be4efbb602eba79c2a4b96d210a13d132ffca68be2eae354b1b1a00ff7a7f3a"
+    },
+    {
+      "pair": [
+        "sig_meteor",
+        "frost"
+      ],
+      "seed": 31510038,
+      "unchangedPair": false,
+      "ticks": 996,
+      "winner": "frost",
+      "reason": "ko",
+      "frames": 167,
+      "events": 249,
+      "eventBytes": 142459,
+      "packedRecordBytes": 536598,
+      "workingBytes": 548178,
+      "archiveBytes": 295252,
+      "maxDecodedFrameBytes": 5790,
+      "finalHash": "01cf603fe2e6764afc328d5effcd243947b6f34200c88a68f7820d0983c78956"
+    },
+    {
+      "pair": [
+        "sig_daesong",
+        "bolt"
+      ],
+      "seed": 31510039,
+      "unchangedPair": false,
+      "ticks": 350,
+      "winner": "sig_daesong",
+      "reason": "ko",
+      "frames": 60,
+      "events": 104,
+      "eventBytes": 59126,
+      "packedRecordBytes": 203796,
+      "workingBytes": 214112,
+      "archiveBytes": 105801,
+      "maxDecodedFrameBytes": 5158,
+      "finalHash": "7ae8d39068ad1ddab52a9e745ad240b882b37d0e986cd2fc35f41bf46e3cd396"
+    },
+    {
+      "pair": [
+        "sig_slot",
+        "mace"
+      ],
+      "seed": 31510040,
+      "unchangedPair": false,
+      "ticks": 1182,
+      "winner": "sig_slot",
+      "reason": "ko",
+      "frames": 198,
+      "events": 213,
+      "eventBytes": 119386,
+      "packedRecordBytes": 583871,
+      "workingBytes": 594767,
+      "archiveBytes": 345067,
+      "maxDecodedFrameBytes": 5448,
+      "finalHash": "a455485a56592f36aee3c54ab083346002098b72c4c42c1dae53d344f2b2ce7e"
+    },
+    {
+      "pair": [
+        "sig_golden",
+        "seed"
+      ],
+      "seed": 31510041,
+      "unchangedPair": false,
+      "ticks": 1057,
+      "winner": "sig_golden",
+      "reason": "ko",
+      "frames": 178,
+      "events": 301,
+      "eventBytes": 162352,
+      "packedRecordBytes": 602355,
+      "workingBytes": 615171,
+      "archiveBytes": 330131,
+      "maxDecodedFrameBytes": 6408,
+      "finalHash": "87838d3adccb50f415780354560f6ba3ed83c2edf88404d60acd735eb9d06ec4"
+    },
+    {
+      "pair": [
+        "sig_polarity",
+        "blade"
+      ],
+      "seed": 31510042,
+      "unchangedPair": false,
+      "ticks": 1009,
+      "winner": "blade",
+      "reason": "ko",
+      "frames": 170,
+      "events": 350,
+      "eventBytes": 199819,
+      "packedRecordBytes": 604420,
+      "workingBytes": 616550,
+      "archiveBytes": 309838,
+      "maxDecodedFrameBytes": 6065,
+      "finalHash": "9083b631e8cae6c3d92c9bb787abd71e61a4cf71a826def35b465572be807277"
+    },
+    {
+      "pair": [
+        "sig_daldong",
+        "portal"
+      ],
+      "seed": 31510043,
+      "unchangedPair": false,
+      "ticks": 900,
+      "winner": "sig_daldong",
+      "reason": "ko",
+      "frames": 151,
+      "events": 214,
+      "eventBytes": 119598,
+      "packedRecordBytes": 462582,
+      "workingBytes": 473562,
+      "archiveBytes": 255138,
+      "maxDecodedFrameBytes": 5490,
+      "finalHash": "3c315180d5ee8630f81a616e4cbed2a7ef78976627688b6623fe04bdf13d7605"
+    },
+    {
+      "pair": [
+        "sig_eclosion",
+        "summoner"
+      ],
+      "seed": 31510044,
+      "unchangedPair": false,
+      "ticks": 1016,
+      "winner": "summoner",
+      "reason": "ko",
+      "frames": 171,
+      "events": 343,
+      "eventBytes": 190604,
+      "packedRecordBytes": 608101,
+      "workingBytes": 621103,
+      "archiveBytes": 316938,
+      "maxDecodedFrameBytes": 6501,
+      "finalHash": "5455fc6488f2e90ae98ed7b3eddd86a766945b031d0058c916376456d4abadaf"
+    }
+  ]
+}

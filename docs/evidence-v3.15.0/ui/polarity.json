@@ -1,0 +1,146 @@
+[
+  {
+    "lv": 10,
+    "seed": 31516,
+    "tick": 136,
+    "form": "defense",
+    "remaining": 0,
+    "interlock": true,
+    "files": [
+      "ball_polarity_core.png",
+      "ball_polarity_core.png"
+    ]
+  },
+  {
+    "lv": 10,
+    "seed": 31516,
+    "tick": 137,
+    "form": "attack",
+    "remaining": 180,
+    "interlock": true,
+    "files": [
+      "ball_polarity_attack_core.png",
+      "ball_polarity_attack_core.png"
+    ]
+  },
+  {
+    "lv": 10,
+    "seed": 31516,
+    "tick": 187,
+    "form": "attack",
+    "remaining": 130,
+    "interlock": false,
+    "files": [
+      "ball_polarity_attack_core.png",
+      "ball_polarity_attack_core.png"
+    ]
+  },
+  {
+    "lv": 10,
+    "seed": 31516,
+    "tick": 317,
+    "form": "defense",
+    "remaining": 0,
+    "interlock": false,
+    "files": [
+      "ball_polarity_core.png",
+      "ball_polarity_core.png"
+    ]
+  },
+  {
+    "lv": 16,
+    "seed": 31514,
+    "tick": 114,
+    "form": "defense",
+    "remaining": 0,
+    "interlock": true,
+    "files": [
+      "ball_polarity_awaken_core.png",
+      "ball_polarity_awaken_core.png"
+    ]
+  },
+  {
+    "lv": 16,
+    "seed": 31514,
+    "tick": 115,
+    "form": "attack",
+    "remaining": 180,
+    "interlock": true,
+    "files": [
+      "ball_polarity_attack_awaken_core.png",
+      "ball_polarity_attack_awaken_core.png"
+    ]
+  },
+  {
+    "lv": 16,
+    "seed": 31514,
+    "tick": 190,
+    "form": "attack",
+    "remaining": 105,
+    "interlock": false,
+    "files": [
+      "ball_polarity_attack_awaken_core.png",
+      "ball_polarity_attack_awaken_core.png"
+    ]
+  },
+  {
+    "lv": 16,
+    "seed": 31514,
+    "tick": 295,
+    "form": "defense",
+    "remaining": 0,
+    "interlock": false,
+    "files": [
+      "ball_polarity_awaken_core.png",
+      "ball_polarity_awaken_core.png"
+    ]
+  },
+  {
+    "lv": 20,
+    "seed": 31514,
+    "tick": 78,
+    "form": "defense",
+    "remaining": 0,
+    "interlock": true,
+    "files": [
+      "ball_polarity_transcend_core.png",
+      "ball_polarity_transcend_core.png"
+    ]
+  },
+  {
+    "lv": 20,
+    "seed": 31514,
+    "tick": 79,
+    "form": "attack",
+    "remaining": 180,
+    "interlock": true,
+    "files": [
+      "ball_polarity_attack_transcend_core.png",
+      "ball_polarity_attack_transcend_core.png"
+    ]
+  },
+  {
+    "lv": 20,
+    "seed": 31514,
+    "tick": 95,
+    "form": "attack",
+    "remaining": 164,
+    "interlock": false,
+    "files": [
+      "ball_polarity_attack_transcend_core.png",
+      "ball_polarity_attack_transcend_core.png"
+    ]
+  },
+  {
+    "lv": 20,
+    "seed": 31514,
+    "tick": 259,
+    "form": "defense",
+    "remaining": 0,
+    "interlock": false,
+    "files": [
+      "ball_polarity_transcend_core.png",
+      "ball_polarity_transcend_core.png"
+    ]
+  }
+]
