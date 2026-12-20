@@ -11,7 +11,7 @@ const alive=b=>b.alive&&b.hp>0;
 // A late constraint repair can happen after an adapter's post callback. A
 // live shot must still see that change at the start of the following tick.
 const displaced=(c,b,from=c.tick)=>b.teleportedAt>=from||b.correctedAt>=from||b.forcedUntil>=from;
-const relocated=(c,shot)=>displaced(c,c.b,shot.at)||displaced(c,c.t,shot.at)||c.a.sig.grip39;
+const relocated=(c,shot)=>displaced(c,c.b,shot.at)||displaced(c,c.a.index.get(shot.targetId),shot.at)||c.a.sig.grip39||c.b.grip||c.a.index.get(shot.targetId)?.grip;
 
 function place(c){
   const f=state(c),{a,b,t,p}=c;
@@ -48,9 +48,9 @@ function miss(c,why){
 }
 function shoot(c,e){
   const f=state(c),{a,b,t,tick,p}=c;
-  if(f.shot)miss(c,'contact');
+  if(f.shot&&(!a.duo||f.shot.targetId===t.id))miss(c,'contact');
   if(tick<f.ready||!(e.measuredClosing>0)||displaced(c,b)||displaced(c,t)||
-    a.sig.grip39||isMotionFrozen(a,b)||isMotionFrozen(a,t)||untouchable(t,tick)||
+    a.sig.grip39||b.grip||t.grip||isMotionFrozen(a,b)||isMotionFrozen(a,t)||untouchable(t,tick)||
     deniesMotion(a,t,b,'kick')||Math.hypot(t.vx+t.kx,t.vy+t.ky)<1e-8)return;
   const z=c.zone(),ult=c.use();
   const span=vertical(f.goal.wall)?a.height:a.width;
@@ -67,6 +67,13 @@ function shoot(c,e){
     Object.assign(e.body,{kind:'golden-shot',signatureDirect:direct,signatureLimit:r.bodyAllocated+direct,
       power:e.body.power+direct/b.atk});
   }else if(damage)c.hit(r,'golden-shot',damage,{nx:e.nx,ny:e.ny,x:e.x,y:e.y});
+  if(a.duo){
+    for(const shooter of t.foes){
+      if(shooter.classId!=='sig_golden')continue;
+      const other=shooter.sig.state.v315;
+      if(other.shot?.targetId===t.id)other.shot=null;
+    }
+  }
   f.shot={goal,id:r.id,targetId:t.id,at:tick,ult,curve:ult==='b',pass:z==='b',startX:t.x,startY:t.y,
     until:tick+108+12*(p(3)==='c')+18*!!(z&&p(18)==='c')};
   f.ready=tick+90-8*(p(6)==='c');
@@ -87,10 +94,26 @@ function wallContact(c,e){
     return miss(c,'wall');
   }
   f.shot=null;
+  if(c.a.duo){
+    c.a.duo.goals.push({b,t,time:e.time,score(){
+      const prev=c.s.eventTarget;c.s.eventTarget=t;
+      try{commitGoal(c,shot,e);}finally{c.s.eventTarget=prev;}
+    }});
+  }else commitGoal(c,shot,e);
+}
+function commitGoal(c,shot,e){
+  const f=state(c),{b,t,tick,p}=c,g=shot.goal,wall=e.side;
   f.goals++;
+  if(c.a.duo)b.totalGoals++;
   f.lastGoal={...g,at:tick,impactX:vertical(wall)?g.x:e.cx,impactY:vertical(wall)?e.cy:g.y};
-  c.note('golden-goal',{rootAttackId:shot.id,x:f.lastGoal.impactX,y:f.lastGoal.impactY,goals:f.goals});
+  c.note('golden-goal',{rootAttackId:shot.id,x:f.lastGoal.impactX,y:f.lastGoal.impactY,goals:f.goals,...(c.a.duo?{totalGoals:b.totalGoals,shotId:shot.id}:{})});
   if(f.goals===3){
+    if(c.a.duo){
+      f.goals=0;
+      f.shield=0;f.shieldUntil=0;
+      place(c);
+      return;
+    }
     // Resolve only after both balls have moved so a mirror match does not
     // depend on iteration order. Do not manufacture a fatal damage packet.
     f.thirdAt=e.time;
@@ -123,7 +146,10 @@ export function golden315(c,phase,e){
   if(f.shot&&tick>=f.shot.until)miss(c,'expired');
   if(f.shot?.curve){
     if(tick>f.shot.at+24)f.shot.curve=false;
-    else if(!isMotionFrozen(a,t)&&!deniesMotion(a,t,b,'kick'))steer(t,f.shot.goal,1);
+    else {
+      const victim=a.index.get(f.shot.targetId);
+      if(victim?.alive&&!isMotionFrozen(a,victim)&&!deniesMotion(a,victim,b,'kick'))steer(victim,f.shot.goal,1);
+    }
   }
   s.state.drive=tick<f.boost?1.10:1;
 }
@@ -136,7 +162,7 @@ export function goldenGuard315(c,h,value){
 }
 export function goldenView315(c){
   const {goals,goal,shot,lastGoal,shield}=state(c);
-  return {kind:'golden',goals,goal:shot?.goal??goal,shield,lastGoal:lastGoal??null,
+  return {kind:'golden',goals,...(c.a.duo?{scorerId:c.b.id,cycleGoals:goals,totalGoals:c.b.totalGoals,goalEliminations:c.b.goalEliminations}:{}),goal:shot?.goal??goal,shield,lastGoal:lastGoal??null,
     shot:shot?{id:shot.id,targetId:shot.targetId,at:shot.at,until:shot.until,curve:shot.curve,pass:shot.pass,
       startX:shot.startX,startY:shot.startY,power:shot.ult==='a'}:null};
 }

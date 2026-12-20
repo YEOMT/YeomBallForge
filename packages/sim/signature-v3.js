@@ -10,7 +10,7 @@ import {signatureDamageScale} from '../content/signature-stats.js';
 
 export function configureSignature(a,builds){
   if(!builds.some(b=>b.rulesetId===SIGNATURE_RULESET))return;
-  if(builds.length>2||!builds.every(b=>b.rulesetId===SIGNATURE_RULESET))throw Error('혼합 규칙 대전 불가');
+  if(builds.length>2&&!a.duo||!builds.every(b=>b.rulesetId===SIGNATURE_RULESET))throw Error('혼합 규칙 대전 불가');
   Object.assign(a,SIGNATURE_META);
   a.sig={objects:[],serial:0};
   for(const [i,b] of a.balls.entries()){
@@ -23,7 +23,8 @@ export function configureSignature(a,builds){
       (build.abilityRevision!=null&&build.abilityRevision!==SIGNATURE_META.abilityRevision))
       throw Error('미완성 시그니처 빌드');
     b.ballName=signatureName(b.classId,b.level);
-    b.sig={enemy:a.balls[1-i],base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
+    const nearest=a.duo?b.foes.reduce((left,right)=>Math.hypot(left.x-b.x,left.y-b.y)<=Math.hypot(right.x-b.x,right.y-b.y)?left:right):a.balls[1-i];
+    b.sig={enemy:nearest,base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
       public:{...(build.prestige===3?{finalBulkPick:build.finalBulkPick}:{}),picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
         awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
       damageScale:signatureDamageScale(b.level,b.prestige),
@@ -39,24 +40,24 @@ export function configureSignature(a,builds){
 export function signatureSignal(a,e,owner,target){
   if(e.abilityId||e.kind?.startsWith('signature-'))return;
   if(e.procDepth>0&&e.kind!=='wallslam')return;
-  function send(b,kind){
+  function send(b,kind,other){
     if(!b?.sig||b.sig.queue.length>=24)return;
-    b.sig.queue.push({kind,tick:e.tick,attack:e.type==='block'?'block':e.kind,
+    b.sig.queue.push({kind,...(a.duo&&other?{otherId:other.id}:{}),tick:e.tick,attack:e.type==='block'?'block':e.kind,
       x:e.x,y:e.y,nx:e.nx??0,ny:e.ny??0,damage:e.damage,rootAttackId:e.rootAttackId,
       endX:e.endX??e.x2,endY:e.endY??e.y2,fromX:e.fromX,fromY:e.fromY,wallX:e.wallX,wallY:e.wallY});
   }
   if(e.type==='hit'&&e.damage>0){
-    send(owner,'hit');send(target,'hurt');
-    if(e.kind==='wallslam')send(owner,'slam');
-  }else if(e.type==='wall'){send(owner,'wall');send(owner?.sig?.enemy,'enemy-wall');}
-  else if(e.type==='block')send(owner,'hurt');
+    send(owner,'hit',target);send(target,'hurt',owner);
+    if(e.kind==='wallslam')send(owner,'slam',target);
+  }else if(e.type==='wall'){send(owner,'wall');if(a.duo){for(const b of owner.foes)if(b.alive&&b.sig.enemy===owner)send(b,'enemy-wall',owner);}else send(owner?.sig?.enemy,'enemy-wall');}
+  else if(e.type==='block')send(owner,'hurt',target);
   else if(e.type==='skill')send(owner,'skill');
 }
 export function signatureStep(a,m){
   if(!a.expansion)updateZones(a,m);
   for(const b of a.balls){
     const s=b.sig;
-    if(s.adapter||s.status==='passive'){s.queue.length=0;continue;}
+    if(!b.alive||s.adapter||s.status==='passive'){s.queue.length=0;continue;}
     if(!s.enemy?.alive)continue;
     if(s.guardUntil<=a.tick&&s.guard){s.guard=0;s.guards=[];}
     if(a.tick%10===1){
@@ -76,12 +77,15 @@ export function signatureStep(a,m){
     if(s.zone)runDomain(ctx.select(s.domain),s.domain,s,events);
     if(s.base)runHiddenBase(ctx.select(s.base),events);
     for(const event of events){
+      const actor=event.otherId!=null?a.index.get(event.otherId):null;
+      if(actor&&(!actor.alive||actor.teamId===b.teamId))continue;
+      const ctxForEvent=actor&&actor!==s.enemy?makeContext(a,b,actor,m):ctx;
       for(const pick of s.picks){
         if(pick.level===18&&!s.zone)continue;
-        if(runAugment(ctx.select(pick),pick,event)){
+        if(runAugment(ctxForEvent.select(pick),pick,event)){
           if(event.kind==='landfall-warning')continue;
-          const chain=rememberLink(ctx,pick);
-          ctx.note('signature','augment',{trigger:event.kind,parentAttackId:event.rootAttackId,chain,
+          const chain=rememberLink(ctxForEvent,pick);
+          ctxForEvent.note('signature','augment',{trigger:event.kind,parentAttackId:event.rootAttackId,chain,
             domainId:pick.level===18?s.zone.id:undefined});
         }
       }

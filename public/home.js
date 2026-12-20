@@ -1,3 +1,4 @@
+import {partySettings} from './duo316.js';
 import {loadTeamArt} from './team-art.js';
 import {startBackgroundMusic} from './background-music.js';
 import {SIGNATURE_LEVELS,SIGNATURE_ECONOMY} from './packages/content/signature-economy.js';
@@ -9,7 +10,7 @@ import {portraitUrl, htmlEsc} from './ball-ui.js';
 import {SIGNATURE_CLASSES as classes,ABILITY_REVISION} from './packages/content/signature-v3.js';
 import {probeServer,getSavedSession} from './session-network.js';
 import {closeLab} from './replay-lab.js';
-loadTeamArt('opening');
+
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
 
@@ -118,11 +119,13 @@ function entry(mode) {
   }
   overlay(student?'학생으로 참가':'교사 방 만들기','<form class="entry-form">'+(student?
     '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room"><span class="bf-copyable">수업 '+htmlEsc(queryCode)+'</span> <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label>':
-    '<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p role="status" data-server-status></p><button type="button" class="secondary" data-recheck hidden></button>')+
+    partySettings({})+'<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p role="status" data-server-status></p><button type="button" class="secondary" data-recheck hidden></button>')+
     '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'참가하기':'새 방 만들기')+'</button></form>');
   const form=body.querySelector('form');
   const submit=form.querySelector('[type=submit]');
   if(!student){
+    const party=form.elements.partyMode;
+    party.onchange=()=>{form.querySelector('.d316-intro').hidden=party.value!=='duo';};
     const status=form.querySelector('[data-server-status]'),retry=form.querySelector('[data-recheck]');
     const check=async()=>{
       const controller=diagnosis=new AbortController();
@@ -166,7 +169,7 @@ function entry(mode) {
   };
 }
 function guide() {
-  overlay('플레이 가이드','<div class="guide"><ol><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 문제 60초, 강화 60초를 진행하고 첫 순위를 발표합니다. 기본 10장으로 시작합니다. 정답은 2장, 3·5·7·10연속부터 각각 매번 3·4·5·6장을 받아요. 오답이면 연속 기록이 끝납니다. 자유시간에는 문제·강화·랭킹을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>내 공과 강화권</b><p>흑백 팀 결정전에서는 공 한 개를 키웁니다. 다른 모드에서는 두 칸의 공이 강화권을 함께 사용합니다. 빈 칸에 Lv.1 공을 무료로 만들 수 있어요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.23 MAX, 비용과 위험을 확인하세요</b><p>성공·실패 모두 표시된 강화권을 사용합니다. 보호 강화는 실패해도 레벨을 유지합니다. 일반 실패 시 최대 10레벨이 내려가며 직업과 선택은 남아 있습니다. 현재 Lv.9 이상에서 처음으로 Lv.9 아래로 떨어지면 안전장치가 작동해 Lv.9에서 멈춥니다. 한 학생당 한 번 적용됩니다.</p><details class="guide-prices"><summary>목표별 성공률과 강화권</summary><table><thead><tr><th>목표</th><th>성공률</th><th>일반</th><th>보호</th></tr></thead><tbody>'+SIGNATURE_LEVELS.map(row=>'<tr><td>Lv.'+row.to+'</td><td>'+row.chancePct+'%</td><td>'+row.normal+'장</td><td>'+(row.protectedTotal?row.protectedTotal+'장':'—')+'</td></tr>').join('')+'</tbody></table></details><p>보호 칸은 한 번에 내는 총액입니다.</p></li><li><b>내 공의 성장</b><p>Lv.2에 기본볼과 무작위 4종 중 선택합니다. 기본볼 외 4종을 무료로 한 번 다시 뽑을 수 있어요. Lv.3·6·9·12·15·18에는 세 방향의 증강을 섞어 고르고, Lv.16에 각성, Lv.20에 초월을 선택합니다. 기본볼은 고유 공격 없이 모든 선택이 상시 적용됩니다. Lv.21부터 체력과 공격력이 오르고 Lv.23 MAX에서는 철벽·강타·균형 중 하나를 선택합니다. 일반 공이 Lv.5 이상으로 강화에 성공하면 총 '+Number((SIGNATURE_ECONOMY.hiddenChance*100).toFixed(2))+'% 확률로 히든 공 '+Object.values(classes).filter(c=>c.hidden).length+'종 중 3개를 제안받아요. 현재 공을 유지하거나 하나를 고르세요. 전직하면 Lv.2부터 다시 성장합니다. 남은 강화권만 유지되고 투자한 강화권은 환급되지 않아요. 직업을 바꾸려면 Lv.1 초기화로 이 공에 투자한 강화권의 60%를 돌려받고 다시 강화하세요.</p></li><li><b>리그점수 = 실력 + 참가</b><p>공식 리그 경기를 마치면 두 사람 모두 참가 3점을 받습니다. 같은 상대는 5판, 전체 90점까지입니다. 강한 상대에게 이길수록 실력 점수가 더 오릅니다. 학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생에는 재화·승점이 없습니다. 개인 토너먼트에서는 두 공 중 하나를 골라 출전합니다.</p></li><li><b>흑백 팀 결정전</b><p>리그 순위에 따라 팀을 나눕니다. 팀에서 출전 공의 레벨이 가장 높은 사람이 대장입니다. 경기는 일반전부터 대장전까지 한 판씩 열리고 각 경기의 배점은 시작 전에 공개됩니다. 동점이면 대장전 승리 팀이 우승합니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
+  overlay('플레이 가이드','<div class="guide"><ol><li><b>듀오 · 짝과 함께 2대2</b><p>직접 짝을 정하거나 자동 배정을 기다려요. 문제와 강화권은 각자, 리그점수는 둘이 함께 모아요. 대전은 네 명 모두 수락해야 시작해요. 아군과 부딪혀도 체력이 줄지 않아요. 골든볼은 세 번째 골을 내준 상대 한 명만 탈락시켜요.</p></li><li><b>랭킹 수업: 문제와 전투를 자유롭게</b><p>교사가 시작하면 문제 60초, 강화 60초를 진행하고 첫 순위를 발표합니다. 기본 10장으로 시작합니다. 정답은 2장, 3·5·7·10연속부터 각각 매번 3·4·5·6장을 받아요. 오답이면 연속 기록이 끝납니다. 자유시간에는 문제·강화·랭킹을 오갈 수 있습니다. 같은 문항의 재보상에는 90초와 다른 문항 학습 조건이 있습니다.</p></li><li><b>내 공과 강화권</b><p>흑백 팀 결정전에서는 공 한 개를 키웁니다. 다른 모드에서는 두 칸의 공이 강화권을 함께 사용합니다. 빈 칸에 Lv.1 공을 무료로 만들 수 있어요. 패배해도 공은 파괴되지 않습니다.</p></li><li><b>Lv.1 → Lv.23 MAX, 비용과 위험을 확인하세요</b><p>성공·실패 모두 표시된 강화권을 사용합니다. 보호 강화는 실패해도 레벨을 유지합니다. 일반 실패 시 최대 10레벨이 내려가며 직업과 선택은 남아 있습니다. 현재 Lv.9 이상에서 처음으로 Lv.9 아래로 떨어지면 안전장치가 작동해 Lv.9에서 멈춥니다. 한 학생당 한 번 적용됩니다.</p><details class="guide-prices"><summary>목표별 성공률과 강화권</summary><table><thead><tr><th>목표</th><th>성공률</th><th>일반</th><th>보호</th></tr></thead><tbody>'+SIGNATURE_LEVELS.map(row=>'<tr><td>Lv.'+row.to+'</td><td>'+row.chancePct+'%</td><td>'+row.normal+'장</td><td>'+(row.protectedTotal?row.protectedTotal+'장':'—')+'</td></tr>').join('')+'</tbody></table></details><p>보호 칸은 한 번에 내는 총액입니다.</p></li><li><b>내 공의 성장</b><p>Lv.2에 기본볼과 무작위 5종 중 선택합니다. 기본볼 외 5종을 무료로 한 번 다시 뽑을 수 있어요. Lv.3·6·9·12·15·18에는 세 방향의 증강을 섞어 고르고, Lv.16에 각성, Lv.20에 초월을 선택합니다. 기본볼은 고유 공격 없이 모든 선택이 상시 적용됩니다. Lv.21부터 체력과 공격력이 오르고 Lv.23 MAX에서는 철벽·강타·균형 중 하나를 선택합니다. 일반 공이 Lv.5 이상으로 강화에 성공하면 총 '+Number((SIGNATURE_ECONOMY.hiddenChance*100).toFixed(2))+'% 확률로 히든 공 '+Object.values(classes).filter(c=>c.hidden).length+'종 중 3개를 제안받아요. 현재 공을 유지하거나 하나를 고르세요. 전직하면 Lv.2부터 다시 성장합니다. 남은 강화권만 유지되고 투자한 강화권은 환급되지 않아요. 직업을 바꾸려면 Lv.1 초기화로 이 공에 투자한 강화권의 60%를 돌려받고 다시 강화하세요.</p></li><li><b>리그점수 = 실력 + 참가</b><p>공식 리그 경기를 마치면 두 사람 모두 참가 3점을 받습니다. 같은 상대는 5판, 전체 90점까지입니다. 강한 상대에게 이길수록 실력 점수가 더 오릅니다. 학생은 자기 경기를, 교사는 선택 경기 하나를 관전합니다. 최근 3경기의 원본 재생에는 재화·승점이 없습니다. 개인 토너먼트에서는 두 공 중 하나를 골라 출전합니다.</p></li><li><b>흑백 팀 결정전</b><p>리그 순위에 따라 팀을 나눕니다. 팀에서 출전 공의 레벨이 가장 높은 사람이 대장입니다. 경기는 일반전부터 대장전까지 한 판씩 열리고 각 경기의 배점은 시작 전에 공개됩니다. 동점이면 대장전 승리 팀이 우승합니다.</p></li></ol><button id="practice" class="primary">혼자 연습하기</button></div>');
   document.querySelector('#practice').onclick=()=>practice();
 }
 function art(){
@@ -218,10 +221,15 @@ fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'
 const connectionStatus=document.querySelector('[data-connection-status]');
 if(connectionStatus)connectionStatus.textContent=previewOnly?'서버 설정 필요':'선생님의 방 코드로 참가하세요';
 if(previewOnly){const primary=document.querySelector('.hero-play');primary.dataset.open='practice';primary.textContent='혼자 연습하기';document.querySelector('.hero-practice-note').hidden=true;document.querySelector('.hero-create').textContent='교사 연결 안내';}
-// Reuse the shipped roster and external parts. All actions, the title and
-// connection state remain real controls above the independent arena layer.
+// Use the old roster only if the browser could not decode the new season artwork.
 const opening=document.querySelector('[data-opening]');
-if(opening){
+const illustration=opening?.querySelector('img');
+if(illustration?.complete){if(!illustration.naturalWidth)restoreOpening();}
+else illustration?.addEventListener('error',restoreOpening,{once:true});
+function restoreOpening(){
+  delete opening.dataset.season;
+  opening.setAttribute('aria-hidden','true');
+  loadTeamArt('opening');
   const cast=[
     ['rail','sig_rail',15],['prism','prism',19],
     ['gold','sig_golden_spin',1,'steelball'],['vamp','sig_vampire',1,'bat_open'],

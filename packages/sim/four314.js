@@ -38,8 +38,8 @@ function fencing(c,phase,e){
   const z=c.zone(e),{outer,center}=arc314(c,z);
   const dot=-e.ny*f.axis;
   const success=dot+1e-10>=Math.cos(outer*rad),precise=dot+1e-10>=Math.cos(center*rad);
-  const mark=warm(f.mark,tick),cadence=warm(f.rhythm,tick),second=warm(f.pair,tick),retry=warm(f.garde,tick);
-  f.mark=f.garde=undefined;f.step=false;
+  const mark=warm(c.a.duo?f.marks?.get(c.t.id):f.mark,tick),cadence=warm(f.rhythm,tick),second=warm(f.pair,tick),retry=warm(f.garde,tick);
+  f.marks?.delete(c.t.id);f.mark=f.garde=undefined;f.step=false;
   if(z)f.dance=false;
   const note={x:e.x,y:e.y,nx:e.nx,ny:e.ny,rootAttackId:e.rootAttackId,misses:f.fails,outer,precise};
   if(!success){
@@ -56,7 +56,7 @@ function fencing(c,phase,e){
     if(p(9)==='a'&&f.chain)u+=.17;
     if(p(12)==='a')u+=.12;
     if(z==='a')u+=.24;
-    if(p(15)==='a'&&!mark)f.mark=tick+150;
+    if(p(15)==='a'&&!mark){f.mark=tick+150;if(c.a.duo)(f.marks??=new Map()).set(c.t.id,f.mark);}
   }
   if(mark)u+=.22;
   if(p(15)==='b'){if(cadence)u+=.13;f.rhythm=cadence?undefined:tick+100}
@@ -122,7 +122,7 @@ function readyAt(g,tick){
 // A visit remains invalid through the clearance band after any real contact.
 function graze(c,g){
   const {a,b,t,p,tick}=c;
-  if(g.touch===tick||g.phase==='shell'||a.sig.grip39||
+  if(g.touch===tick||g.phase==='shell'||a.sig.grip39||b.grip||t.grip||
     [b,t].some(o=>o.teleportedAt===tick||o.correctedAt===tick||o.forcedUntil>=tick)){
     if(g.visit)c.note('graze-cancel');
     g.visit=null;g.outside=false;return;

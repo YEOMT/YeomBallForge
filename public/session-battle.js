@@ -259,8 +259,9 @@ export class Broadcast {
       if(this.cup||this.team)entry.view.setPlaybackPaused(!!s.room.paused||this.latest.countdownRemainingMs>0);
       const balls = a.balls || [];
       entry.card.dataset.duel=String(balls.length===2);
+      entry.card.dataset.duo=String(a.mode==='duo');
       const alive = balls.filter(x => x.alive).length;
-      const battleTitle = a.mode === "rumble" || balls.length > 2 ? "생존 " + alive + " / " + balls.length + "명" : balls.map(p=>who(s.room,p.id,p.name)).join(' vs ');
+      const battleTitle = a.mode==='duo'?'A팀 '+balls.filter(p=>p.teamId==='A'&&p.alive).length+' : '+balls.filter(p=>p.teamId==='B'&&p.alive).length+' B팀':a.mode === "rumble" || balls.length > 2 ? "생존 " + alive + " / " + balls.length + "명" : balls.map(p=>who(s.room,p.id,p.name)).join(' vs ');
       if (entry.title.textContent !== battleTitle) entry.title.textContent = battleTitle;
       entry.clock.textContent = a.done?'종료':(s.room.paused ? "일시정지 · " : "") + timeLeft(a) + "초";
       for (const e of a.events || []) {
@@ -269,7 +270,7 @@ export class Broadcast {
         if (e.type === "ko") entry.log = [...entry.log,who(s.room,e.targetId) + ' 탈락' + (e.sourceId || e.ownerId ? ' · ' + who(s.room,e.sourceId || e.ownerId) + ' 처치' : '')].slice(-3);
       }
       const personal = balls.find(p => p.id === s.me.id);
-      const selected = balls.length <= 2 ? balls : personal ? [personal] : [];
+      const selected = a.mode==='duo'?[]:balls.length <= 2 ? balls : personal ? [personal] : [];
       const hud = selected.map(p => '<span class="sf-battle-health"><b>' + esc(who(s.room,p.id,p.name)) + '</b> Lv.' + displayLevelText(p) + ' ' + esc(p.ballName||ballOf(p).name) + ' · <strong>HP ' + Math.max(0,Math.ceil(p.hp)) + '/' + Math.ceil(p.maxHp) + '</strong></span>').join("");
       insertIfChanged(entry.info,(hud ? '<span>' + hud + '</span>' : '') + '<span>' + esc(entry.log.join(' · ')) + '</span>');
     }

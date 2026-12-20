@@ -9,7 +9,7 @@ export const LIMITS=Object.freeze({maxProcDepth:1,maxActiveObjectsPerOwner:9,max
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 const round=n=>Math.round(n*10)/10;
 const dist=(x,y)=>Math.hypot(x,y);
-export const inside=(zone,p)=>!!zone&&p.x>=zone.left&&(zone.rightClosed?p.x<=zone.right:p.x<zone.right)&&p.y>=0&&p.y<=zone.bottom;
+export const inside=(zone,p)=>!!zone&&p.x>=zone.left&&(zone.rightClosed?p.x<=zone.right:p.x<zone.right)&&p.y>=(zone.top??0)&&(zone.bottomClosed===false?p.y<zone.bottom:p.y<=zone.bottom);
 export function pointDistance(o,t,x0=o.x,y0=o.y){
   const x1=o.x2??o.x,y1=o.y2??o.y,dx=x1-x0,dy=y1-y0;
   const u=clamp(((t.x-x0)*dx+(t.y-y0)*dy)/(dx*dx+dy*dy||1),0,1);
@@ -92,7 +92,7 @@ export function makeContext(a,self,enemy,m){
       const zone=spec.domain||ctx.pick.effectType==='domain'||ctx.pick.level===18?sig.zone:null;
       if((spec.domain||ctx.pick.effectType==='domain'||ctx.pick.level===18)&&!zone)return null;
       const px=clamp(x,zone?.left??0,(zone?.right??a.width)-(zone&&!zone.rightClosed ? .001 : 0));
-      const py=clamp(y,0,a.height);
+      const py=clamp(y,zone?.top??0,(zone?.bottom??a.height)-(zone?.bottomClosed===false?.001:0));
       const from=a.tick+clamp(Math.trunc(delay),0,120);
       const chain=ctx.rootFor().links;
       // A prior sweep keeps the same shape in play longer. A returning
@@ -116,6 +116,7 @@ export function makeContext(a,self,enemy,m){
         pull:clamp(spec.pull??0,-25,25),interval:Math.max(8,spec.interval??Infinity),
         knockback:clamp((spec.knockback??0)*(chain?.push?1.18:1),-240,300),slow:clamp(spec.slow??0,0,90),
         damage:clamp(damage,0,priority===3?74:28),next:from};
+      if(a.duo)Object.assign(o,{teamId:self.teamId,rootAttackId:root.id,targetId:enemy.id});
       if(spec.onClose)sig.closingStrike=o;
       a.sig.objects.push(o);ctx.effects++;
       ctx.audit('spawns');if(field)ctx.audit('activeFields');
@@ -214,7 +215,13 @@ function crack(a,m,o,p,nx,ny){
 import {guardRay} from './shadow313.js';
 import {masonShot311} from './mason-walls311.js';
 export function interceptWard(a,m,shot,x,y,qx,qy){
-  const b=shot.owner.sig?.enemy;
+  if(a.duo){
+    for(const t of shot.owner.foes)if(t.alive&&checkWard(a,m,shot,x,y,qx,qy,t))return true;
+    return false;
+  }
+  return checkWard(a,m,shot,x,y,qx,qy,shot.owner.sig?.enemy);
+}
+function checkWard(a,m,shot,x,y,qx,qy,b){
   if(b?.classId!=='muhahan'||shot.cancelled||shot.hit?.has(b.id)||
     !(shot.damage>0||shot.power>0))return false;
   for(const ward of a.sig.objects){
@@ -272,6 +279,24 @@ export function advanceSignatures(a,m){
     }
     if(a.mason311&&(o.vx||o.vy)&&masonShot311(a,o,x,y,o.x,o.y))return !o.cancelled;
     if((o.vx||o.vy)&&(!zone||inside(zone,o))&&interceptWard(a,m,o,x,y,o.x,o.y))return false;
+    if(a.duo){
+      if(zone&&!inside(zone,o)&&o.x2==null)return true;
+      const victims=b.foes.filter(t=>t.alive&&(!zone||inside(zone,t)));
+      if(victims.length===2){
+        const distance=t=>pointDistance(o,t,x,y);
+        if(distance(victims[1])<distance(victims[0]))victims.reverse();
+      }
+      for(const victim of victims){
+        if(!resolveShape(a,m,b,victim,zone,o,x,y))return false;
+        if(o.retired||o.spent)break;
+      }
+      return true;
+    }
+    return resolveShape(a,m,b,t,zone,o,x,y);
+  });
+}
+
+function resolveShape(a,m,b,t,zone,o,x,y){
     if(t.sig.state.shadow&&o.damage>0&&(o.vx||o.vy||o.x2!=null)&&(!zone||inside(zone,t.sig.state.shadow))){
       const scale=b.sig.damageScale;
       const ceiling=(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)*scale;
@@ -318,13 +343,23 @@ export function advanceSignatures(a,m){
       const angle=Math.atan2(o.y-t.y,o.x-t.x);
       t.kx+=Math.cos(angle)*o.pull;t.ky+=Math.sin(angle)*o.pull;
     }
-    if(o.next>a.tick)return true;
+    if(a.duo){
+      o.nextByTarget??=new Map();
+      if((o.nextByTarget.get(t.id)??o.from)>a.tick)return true;
+      o.nextByTarget.set(t.id,a.tick+o.interval);
+    }else if(o.next>a.tick)return true;
     o.contactTick=a.tick;o.contactX=t.x;o.contactY=t.y;
     a.sig.monitor?.(b.id,o.abilityId,'contacts',1,a.tick);
     o.next=a.tick+o.interval;
     if(o.burstWindow){
-      if(o.root.nextImpact>a.tick)return true;
-      o.root.nextImpact=a.tick+o.burstWindow;
+      if(a.duo){
+        const times=o.root.nextImpactByTarget??=new Map();
+        if(times.get(t.id)>a.tick)return true;
+        times.set(t.id,a.tick+o.burstWindow);
+      }else{
+        if(o.root.nextImpact>a.tick)return true;
+        o.root.nextImpact=a.tick+o.burstWindow;
+      }
     }
     // Apply the attack curve exactly once. The queue enforces this budget
     // again after matchup and burning, including siblings in the same tick.
@@ -342,9 +377,11 @@ export function advanceSignatures(a,m){
       reflected:o.reflected,creatorId:o.creatorId,damageCopy:o.damageCopy,
       nx:factor*Math.cos(angle),ny:factor*Math.sin(angle),push:Math.abs(o.knockback),slowTicks:o.slow,
       derived:true,procDepth:1,reasonTags:['signature',o.kind]});
-    if(!o.pierce&&o.interval===Infinity&&!o.pull)o.expires=Math.min(o.expires,a.tick+1);
+    if(!o.pierce&&o.interval===Infinity&&!o.pull){
+      o.expires=Math.min(o.expires,a.tick+1);
+      if(a.duo&&!o.field&&!o.x2&&(o.vx||o.vy||o.orbit))o.spent=true;
+    }
     return true;
-  });
 }
 export function signatureObjects(a){
   return a.sig.objects.filter(o=>!o.retired).map(o=>({

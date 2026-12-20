@@ -60,7 +60,7 @@ function punch(c, e) {
   const root = strike(c, e, 'punch-contact', direct + wall, direct, push, cooldown(390, saved), z, u);
   if (!wall) return;
   const window = Math.min(66, 51 + (p(6)==='b' ? 6 : 0) + (p(15)==='b' ? 6 : 0));
-  s.state.rider = {root, born:tick, until:tick + window, z, wall,
+  s.state.rider = {root,target:c.t, born:tick, until:tick + window, z, wall,
     ordinary:Math.min(wall, base * ordinary * (1 - split())), nx:e.nx, ny:e.ny};
 }
 
@@ -123,7 +123,7 @@ function balloonWall(c, e) {
 
 function wallRider(c, phase, e) {
   const state = c.s.state, rider = state.rider;
-  if (!rider) return;
+  if (!rider||c.a.duo&&c.t!==rider.target) return;
   if (c.tick > rider.until || c.t.teleportedAt===c.tick || untouchable(c.t,c.tick)) {
     state.rider = null;
     return;

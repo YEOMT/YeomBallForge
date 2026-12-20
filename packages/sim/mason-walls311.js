@@ -69,7 +69,7 @@ export function masonShot311(a,o,x0,y0,x1,y1){
   const h=wallCast311(a,x0,y0,x1,y1,o.r);
   if(!h)return false;
   const {wall:w,x,y,nx,ny}=h,c=w.c,g=w.group;
-  const mirror=g.mirror&&o.owner===c.t&&!o.reflected&&!o.damageCopy&&c.room();
+  const mirror=g.mirror&&(a.duo?o.owner.teamId!==c.b.teamId:o.owner===c.t)&&!o.reflected&&!o.damageCopy&&c.room();
   const bounced=solid||mirror||o.bounces>0;
   c.note('mason311-projectile',{x,y,nx,ny,rootAttackId:g.root.id,reflected:bounced});
   o.x=x+nx*.01;o.y=y+ny*.01;
@@ -85,6 +85,7 @@ export function masonShot311(a,o,x0,y0,x1,y1){
     if(!solid&&!o.domainId&&(o.hit instanceof Set||o.root&&o.abilityId)){
       o.creatorId??=o.owner.id;
       o.owner=c.b;
+      if(a.duo){o.ownerId=c.b.id;o.teamId=c.b.teamId;}
       o.damageOwnerId=c.b.id;
       o.homing=0;
     }
@@ -118,7 +119,7 @@ export function masonBodies311(a){
       const {wall:w,nx,ny,x,y}=h,c=w.c;
       const impact=-dot(b.vx+b.kx,b.vy+b.ky,nx,ny);
       if(impact>0){
-        const enemy=b!==c.b,valid=enemy&&!w.spent&&w.last!==a.tick-1;
+        const enemy=b!==c.b&&(!a.duo||b.teamId!==c.b.teamId),valid=enemy&&!w.spent&&w.last!==a.tick-1;
         b.correctedAt=a.tick;b.x=x+nx*.01;b.y=y+ny*.01;
         b.vx+=b.kx;b.vy+=b.ky;b.kx=b.ky=0;
         reflect(b,nx,ny,w.restitution,w.tilt);
@@ -130,7 +131,7 @@ export function masonBodies311(a){
           w.spent=true;
           const extra=w.zone&&c.zone({x,y})&&c.p(18)==='b'?.08:0;
           const push=c.J*(.22+(c.p(9)==='b'?.05:0)+extra);
-          c.hit(root,'mason311-impact',w.damage,{x,y,nx,ny,push});
+          c.hit(root,'mason311-impact',w.damage,{target:b,x,y,nx,ny,push});
         }
         w.last=a.tick;
       }
@@ -159,7 +160,9 @@ function site(c,s,length,zone,offset){
     const rx=Math.abs(tx)*length/2,ry=Math.abs(ty)*length/2;
     if(left+rx>right-rx||2*(edge+ry)>a.height)continue;
     const x=clamp(t.x+.56*t.vx+(k%2?17:-17),left+rx,right-rx);
-    const y=clamp(t.y+.56*t.vy+offset+(k>1?(-1)**k*44:0),edge+ry,a.height-edge-ry);
+    const top=zone&&a.duo?Math.max(edge,c.s.zone.top):edge,bottom=zone&&a.duo?Math.min(a.height-edge,c.s.zone.bottom):a.height-edge;
+    if(bottom-top<2*ry)continue;
+    const y=clamp(t.y+.56*t.vy+offset+(k>1?(-1)**k*44:0),top+ry,bottom-ry);
     const w={x,y,length,angle,tx,ty,thickness:THICKNESS,ax:x-tx*length/2,ay:y-ty*length/2,
       bx:x+tx*length/2,by:y+ty*length/2};
     if(!legal(c,w))continue;

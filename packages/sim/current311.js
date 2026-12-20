@@ -1,3 +1,4 @@
+import {areaHit} from './area-hit.js';
 import {deniesMotion} from './unstoppable-v393.js';
 import {isMotionFrozen} from './hero-contracts.js';
 import {wallCast311} from './mason-walls311.js';
@@ -45,17 +46,18 @@ function startReturn(c,s,cast,w){
 // not a homing steering function. Split streams share the same two hit bits.
 function tryHit(c,cast,w,x,y,nx,ny){
   const {p,t,J}=c,i=Number(w.returning);
-  if(cast.hit[i])return;
+  const bit=1<<((t.seat??0)*2+i);
+  if(cast.bits&bit)return;
   const vx=w.x-x,vy=w.y-y;
   const f=clamp(((t.x-x)*vx+(t.y-y)*vy)/(vx*vx+vy*vy||1),0,1);
   const px=x+f*vx,py=y+f*vy;
   const tolerance=!i&&p(9)==='c'?1.05:1;
   if(Math.hypot(px-t.x,py-t.y)>t.r+cast.r*tolerance)return;
-  cast.hit[i]=true;
+  cast.bits=(cast.bits??0)|bit;cast.hit[i]=true;
   const k=i?'b':'a';
   const damage=cast.amount[i]*(cast.gain[i]+(p(18)===k&&c.zone(t)?.1:0));
   const push=J*(.08+(p(9)===k?.04:0)+(i&&cast.zone==='b'?.06:0));
-  c.hit(cast.root,i?'current311-back':'current311-out',damage,{nx,ny,push,wave:w,
+  areaHit(c,cast.root,i?'current311-back':'current311-out',damage,t,{nx,ny,push,wave:w,
     x:t.x-nx*t.r,y:t.y-ny*t.r,fromX:x,fromY:y,comboIndex:i+1,final:!!i});
 }
 
@@ -75,7 +77,14 @@ function advance(c,s,cast,w){
   w.x=wall?wall.x:toX;
   w.y=wall?wall.y:toY;
   const travelled=wall?len*wall.t:len;
-  tryHit(c,cast,w,x,y,nx,ny);
+  if(a.duo){
+    const d=t=>(t.x-x)**2+(t.y-y)**2;
+    for(const t of c.b.foes.filter(t=>t.alive).sort((u,v)=>d(u)-d(v))){
+      c.s.eventTarget=t;
+      tryHit(c,cast,w,x,y,nx,ny);
+    }
+    c.s.eventTarget=null;
+  }else tryHit(c,cast,w,x,y,nx,ny);
   if(w.returning){
     w.remaining-=travelled;
     if(w.remaining<=1e-6)return false;
@@ -129,13 +138,14 @@ export function current311(c,phase,e){
   }else if(phase==='hit'){
     const {h}=e,w=h.wave;
     if(w){
-      w.paid=(w.paid??0)|(h.final?2:1);
-      if(w.paid===3&&!w.combined){
+      const shift=(h.target?.seat??0)*2;
+      w.paid=(w.paid??0)|((h.final?2:1)<<shift);
+      if((w.paid>>shift&3)===3&&!w.combined){
         w.combined=true;
         const {a,t,b,tick}=c;
         s.vortex={x:t.x,y:t.y,r:24,at:tick};
         c.note('current311-whirl',{rootAttackId:h.attackId,streamId:w.streamId,x:t.x,y:t.y});
-        if(Math.hypot(t.vx+t.kx,t.vy+t.ky)>0&&!a.sig?.grip39&&!isMotionFrozen(a,t)&&!t.sig?.state.pendulum&&!deniesMotion(a,t,b,'kick')){
+        if(Math.hypot(t.vx+t.kx,t.vy+t.ky)>0&&!a.sig?.grip39&&!t.grip&&!isMotionFrozen(a,t)&&!t.sig?.state.pendulum&&!deniesMotion(a,t,b,'kick')){
           const d=Math.atan2(h.ny,h.nx)-Math.atan2(t.vy+t.ky,t.vx+t.kx);
           const max=Math.PI/15*(t.trait?.params?.impulse??1);
           const turn=clamp(Math.atan2(Math.sin(d),Math.cos(d)),-max,max);

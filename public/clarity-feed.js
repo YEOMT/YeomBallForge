@@ -31,6 +31,7 @@ export class ClarityFeed{
     this.id=frame.id;this.seq=-1;
     this.revision=frame.abilityRevision;
     this.markers=new Map();
+    if(frame.mode==='duo')for(const b of frame.balls)this.markers.set(b.id,b.slot);
     if(frame.balls.length===2&&frame.balls[0].classId===frame.balls[1].classId){
       this.markers.set(frame.balls[0].id,'●');this.markers.set(frame.balls[1].id,'◆');
     }

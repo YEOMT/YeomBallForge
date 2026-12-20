@@ -9,7 +9,7 @@ function lay(c){
   const mirror=c.t.classId===b.classId;
   for(let id=0;id<14;id++){
     const cell=cells.splice(Math.floor(a.random()*cells.length),1)[0];
-    const fx=mirror?.23+b.tie*.36+a.random()*.17:.21+a.random()*.58;
+    const fx=a.duo?.12+.21*b.tie+a.random()*.13:mirror?.23+b.tie*.36+a.random()*.17:.21+a.random()*.58;
     items.push({id,x:a.width*(cell%4+fx)/4,y:a.height*(Math.floor(cell/4)+.23+a.random()*.54)/4});
   }
   return {items,count:0,mask:0,last:0,helpAt:0,season:false};

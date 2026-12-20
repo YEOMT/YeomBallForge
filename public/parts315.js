@@ -1,3 +1,4 @@
+import {combatTarget} from './duo-target.js';
 // No private combat clocks. All the moving components use simulation ticks and
 // the current owner snapshot. Only short impact sparks need an event receipt.
 import {resolveBallVisual,partImage} from './visual-assets.js';
@@ -90,7 +91,7 @@ export function drawReels315(c,f,players,tick,nextBalls,options){
     if(!d?.start||tick<d.start||tick-d.start>=126)continue;
     // The next packet can supply any stop already crossed by playback.
     const age=tick-d.start;
-    const size=Math.min(f.width*.38,6.3*b.r);
+    const size=Math.min(f.width*(f.mode==='duo'?.25:.38),6.3*b.r);
     const {x,y}=position(f,b,players,occupied,size,.41*size);
     occupied.push({x,y,size});
     c.save();c.setLineDash([1,2]);
@@ -311,7 +312,7 @@ export function court315(c,f,players,tick,opts,trails,finishAge){
     return;
   }
   for(const b of players){
-    const d=b.four,target=players.find(p=>p!==b);
+    const d=b.four,target=combatTarget(b,players,d?.shot?.targetId);
     if(!d||!target)continue;
     const mirror=target.classId===b.classId&&b.id!==f.balls[0].id;
     c.save();
@@ -359,7 +360,7 @@ export function contacts315(c,f,players,t,fx,o){
       gauntlets(c,b,b.four,t,o);c.restore();
     }
     if(b.classId==='sig_potential'&&b.four){
-      const target=players.find(p=>p!==b);
+      const target=combatTarget(b,players);
       if(!target)continue;
       const white=b.four.warnUntil>t||b.four.flashUntil>t;
       electrode(c,f,b,players,'potential_positive',white,false);

@@ -77,17 +77,30 @@ function impact(c,o,nx,ny){
 }
 // Solve |relative position + u * relative travel| = r1+r2 on the
 // current subsegment. Split the integration at the exact wall time.
-function segment(c,o,time,dt,vx,vy){
-  const t=c.t,dx=t.x-t.px,dy=t.y-t.py;
+function timeToHit(t,o,time,dt,vx,vy){
+  const dx=t.x-t.px,dy=t.y-t.py;
   const x=t.px+dx*time-o.x,y=t.py+dy*time-o.y;
   const ax=dx-vx,ay=dy-vy;
   const k=x*x+y*y-(radius+t.r)**2,b=x*ax+y*ay,a=ax*ax+ay*ay;
   const d=b*b-a*k;
   const u=k<=0?0:d>=0&&a>0?(-b-Math.sqrt(d))/a:Infinity;
-  if(u<0||u>dt)return false;
+  if(u<0||u>dt)return;
+  return {u,angle:Math.atan2(y+u*ay,x+u*ax),t};
+}
+function segment(c,o,time,dt,vx,vy){
+  let first;
+  for(const target of c.a.duo?c.b.foes:[c.t]){
+    if(!target.alive)continue;
+    const contact=timeToHit(target,o,time,dt,vx,vy);
+    if(contact&&(!first||contact.u<first.u))first=contact;
+  }
+  if(!first)return false;
+  const {u,angle,t}=first;
   o.x+=u*vx;o.y+=u*vy;
-  const angle=Math.atan2(y+u*ay,x+u*ax);
+  const previous=c.s.eventTarget;
+  c.s.eventTarget=t;
   if(!untouchable(t,c.tick))impact(c,o,Math.cos(angle),Math.sin(angle));
+  c.s.eventTarget=previous;
   return true;
 }
 function fly(c,o){
@@ -158,7 +171,7 @@ export function golden392(c,phase,e){
     if(q.twin?.at===tick){if(c.room())launch(c,q,q.twin.cast,1);q.twin=null;}
     q.steel=q.steel.filter(o=>fly(c,o));
     if(q.echo?.at===tick){
-      if(t.alive&&t===q.echo.target)c.hit(q.echo.root,'spin-echo',q.echo.damage);
+      if(q.echo.target.alive)c.hit(q.echo.root,'spin-echo',q.echo.damage,{target:q.echo.target});
       q.echo=null;
     }
   }

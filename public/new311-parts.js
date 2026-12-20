@@ -39,7 +39,7 @@ function fuse(c,b,s,tick,extras,enemy,frame){
   if(s.blast)blast(c,b,s.blast,(tick-s.blast.at)*1000/60,!extras);
   if(!m||tick>=m.until||enemy?.alive===false||enemy?.hp===0)return;
   const remaining=m.until-tick;
-  const size=m.r*1.20*(1+.35*clamp((6-remaining)/6,0,1)),cx=enemy?.x??m.x,cy=enemy?.y??m.y;
+  const size=m.r*1.20*(1+.35*clamp((6-remaining)/6,0,1)),cx=b.teamId?m.x:enemy?.x??m.x,cy=b.teamId?m.y:enemy?.y??m.y;
   const heading=Math.atan2(enemy?.vy??-1,enemy?.vx??1);
   const x=clamp(cx+Math.cos(heading)*m.r*.94,size*.67,frame.width-size*.67);
   const y=clamp(cy+Math.sin(heading)*m.r*.94,size*.91,frame.height-size*.67);
@@ -213,7 +213,7 @@ function spores(c,b,s,tick,extras,enemy){
   if(s.nodes&&!stamp(c,b,'spore_node',b.x-b.r*.8,b.y+b.r*.72,b.r*.89))
     circle(c,b.x-b.r*.8,b.y+b.r*.72,b.r*.26,'#c6ff5a');
   for(const [i,m] of s.marks.entries())if(tick<m.until){
-    circle(c,(enemy?.x??m.x)+i*5-3,(enemy?.y??m.y)-b.r-2,1.8,'#ceff3a',1.6);
+    circle(c,(b.teamId?m.x:enemy?.x??m.x)+i*5-3,(b.teamId?m.y:enemy?.y??m.y)-b.r-2,1.8,'#ceff3a',1.6);
   }
   if(extras)for(const key of ['scatter','burst']){
     const mark=s[key];

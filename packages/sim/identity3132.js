@@ -28,7 +28,7 @@ function legal(a,b,p){
 export function resolveRewind(a,b,emit){
   const clock=b.sig.state.clock,r=clock.request;
   if(!r)return;
-  const held=a.sig.grip39||isMotionFrozen(a,b)||b.tether||b.forcedUntil>=a.tick;
+  const held=b.grip||a.sig.grip39||isMotionFrozen(a,b)||b.tether||b.forcedUntil>=a.tick;
   if(held&&b.hp>0&&a.tick-r.at<30)return;
   delete clock.request;
   if(held||!b.hp||!b.sig.enemy?.hp)return;
@@ -46,7 +46,7 @@ export function resolveRewind(a,b,emit){
   if(r.echo&&r.echo===b.delayed){
     const share=lane==='b'?.35:.20;
     r.echo.share=1-share;
-    clock.rift={x:fromX,y:fromY,at:a.tick+24,share,root:r.root};
+    clock.rift={targetId:r.echo.target.id,x:fromX,y:fromY,at:a.tick+24,share,root:r.root};
   }
   clock.view={fromX,fromY,x:b.x,y:b.y,at:a.tick,rift:!!clock.rift};
   emit(a,'skill','time-rewind',b,b.sig.enemy,b.x,b.y,{fromX,fromY,rootAttackId:r.root,rift:!!clock.rift});

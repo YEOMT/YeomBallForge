@@ -18,7 +18,8 @@ export class EndPresentation {
     this.visibility = () => { if (this.doc.hidden) this.release(); };
   }
   start(frame, watchedId, receivedAt, runId='') {
-    if (!hasDuelResult(frame) || frame.skipEndAnimation || !watchedId || watchedId !== frame.id || this.doc?.hidden) return false;
+    const duo=frame?.done&&frame.mode==='duo'&&frame.outcome?.winnerTeamId;
+    if ((!duo&&!hasDuelResult(frame)) || frame.skipEndAnimation || !watchedId || watchedId !== frame.id || this.doc?.hidden) return false;
     const key=JSON.stringify([runId,frame.id,frame.tick]);
     if (this.key===key) return !!this.frame;
     this.cancel();

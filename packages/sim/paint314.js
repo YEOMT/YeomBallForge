@@ -10,7 +10,7 @@ function locate(c,e){
 }
 function copyDomain(a,zone){
   const {lo,hi}=a;
-  const l=a.side%2?0:zone.left,r=a.side%2?zone.bottom:zone.right;
+  const l=a.side%2?(zone.top??0):zone.left,r=a.side%2?zone.bottom:zone.right;
   const center=l+r-(lo+hi)/2;
   const base=span(center-l,60,r-l);
   const x=base.lo+l,y=base.hi+l;
@@ -21,7 +21,7 @@ function copyDomain(a,zone){
 function stamp(c,f){
   const l=f.original;
   if(!l||l.kind==='repeat'||(c.tick<l.arm&&c.p(6)!=='c'))return;
-  f.stamp={pattern:l.pattern,from:c.tick+1,until:c.tick+151+36*(c.p(3)==='c')};
+  f.stamp={targetId:c.t.id,pattern:l.pattern,from:c.tick+1,until:c.tick+151+36*(c.p(3)==='c')};
   c.note('paint-stamp',{pattern:l.pattern});
 }
 function install(c,f,e){
@@ -43,8 +43,8 @@ function install(c,f,e){
   if(z==='a'){
     const ext=span(e.coord,len+32,e.max),zone=c.s.zone;
     l.base=[l.lo,l.hi];
-    l.lo=Math.min(l.lo,Math.max(ext.lo,e.side%2?0:zone.left));
-    l.hi=Math.max(l.hi,Math.min(ext.hi,e.side%2?e.max:zone.right));
+    l.lo=Math.min(l.lo,Math.max(ext.lo,e.side%2?(zone.top??0):zone.left));
+    l.hi=Math.max(l.hi,Math.min(ext.hi,e.side%2?zone.bottom:zone.right));
   }
   // A linked copy cannot outlive its group. Folded paint belongs to the old group.
   // A second impression is a separate, highest-priority reissue. A new
@@ -64,7 +64,7 @@ function install(c,f,e){
 }
 function burst(c,f,e){
   const {tick,p}=c;
-  const ink=f.stamp?.from<=tick?f.stamp:null,z=c.zone(e);
+  const ink=f.stamp?.from<=tick&&f.stamp.targetId===c.t.id?f.stamp:null,z=c.zone(e);
   for(const l of [f.original,f.copy]){
     if(!l||l.arm>tick||l.side!==e.side)continue;
     const gap=Math.max(l.lo-e.coord,e.coord-l.hi);
@@ -110,13 +110,16 @@ export function paint(c,phase,e){
     }
   }
   if(phase==='wall'&&c.b.teleportedAt!==tick)f.wall??=locate(c,e);
-  if(phase==='enemy-wall'&&c.t.teleportedAt!==tick)f.enemy??=locate(c,e);
-  if(phase==='contact')f.contact=true;
+  if(phase==='enemy-wall'&&c.t.teleportedAt!==tick)(f.enemies??=[]).push({at:locate(c,e),target:c.t});
+  if(phase==='contact'&&!f.contact)f.contact=c.t;
   if(phase==='step'){
-    if(f.enemy)burst(c,f,f.enemy);
-    if(f.contact)stamp(c,f);
+    for(const {at,target} of f.enemies??[])if(target.alive){
+      s.eventTarget=target;burst(c,f,at);
+    }
+    if(f.contact){s.eventTarget=f.contact;stamp(c,f);}
+    s.eventTarget=null;
     if(f.wall)install(c,f,f.wall);
-    f.contact=false;f.enemy=f.wall=null;
+    f.contact=false;f.enemies=f.wall=null;
   }
 }
 export function paintView(c){

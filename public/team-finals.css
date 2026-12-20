@@ -228,3 +228,51 @@
 }
 @keyframes bw-deal{from{transform:translate(var(--bw-from,36px),-12px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes bw-medal{from{transform:translateY(-16px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+
+/* Paired seats must also be legible in portrait and on a classroom board. */
+.pair-faces,.pair-lineups,.pair-lineup>div{display:flex;align-items:center;gap:8px;justify-content:center}
+.pair-faces .ball-portrait{width:clamp(28px,4vw,48px);height:auto}
+.ct-podium .pair-faces .ball-portrait{width:clamp(70px,9vw,108px)}
+.pair-lineups{align-items:stretch}
+.pair-lineup{--side:#66d9ff;min-width:0;flex:1;display:grid;gap:12px;padding:14px;border:1px solid #364e67;border-top:4px solid var(--side);border-radius:14px;background:linear-gradient(145deg,#142947,#101b2c)}
+.pair-lineup>b{color:var(--side)}
+.pair-side-1{--side:#ffb270;background:linear-gradient(145deg,#302033,#181b2d)}
+.pair-lineup>div{justify-content:flex-start;line-height:1.3;overflow-wrap:anywhere}
+.pair-lineup small{display:block;font-size:.8rem;color:#b8cee4}
+.pair-lineup .ball-portrait{width:clamp(36px,5vw,74px);height:auto;flex:none}
+.bw-schedule.pair-schedule li{grid-template-columns:minmax(72px,auto) minmax(0,1fr) minmax(44px,auto);grid-template-rows:auto auto;gap:3px 10px}
+.pair-schedule li .bw-kind{grid-row:1 / 3;grid-column:1}
+.pair-bracket-seat{grid-column:2;overflow-wrap:anywhere;text-align:left;font-weight:700;line-height:1.35}
+.pair-bracket-seat.pair-win{color:#bcff52}
+.pair-bracket-seat.pair-win:before{content:"✓ "}
+.pair-schedule li>small{grid-area:1/3;text-align:center}
+.bw-schedule.pair-schedule li>button{grid-column:3;min-height:44px}
+.bw-controls .d316-consent{position:static;max-width:100%;width:100%;margin:0;transform:none}
+.bw-finals[data-stage="consent"] .bw-controls{white-space:normal;overflow-wrap:anywhere}
+.sf-shell.is-team-final .bw-screen .sf-arena[data-duo=true]>canvas{height:min(93vw,70svh);width:100%;object-fit:contain}
+@media(max-width:540px){
+ .pair-lineup{padding:10px 5px;gap:8px}
+ .pair-lineup>div{gap:4px;text-align:center;flex-direction:column}
+ .bw-schedule.pair-schedule li{grid-template-columns:65px minmax(0,1fr) auto;gap:5px}
+ .bw-finals .pair-faces{gap:1px}
+ .pair-schedule li .bw-kind{font-size:.78rem}
+}
+
+/* The four lifebars and match clock live inside the arena. */
+.bw-screen .sf-arena[data-duo=true]>:is(header,footer){display:none}
+.bw-finals[data-stage=live] .bw-personal{display:none}
+.bw-finals .bw-schedule.pair-schedule .bw-kind:after{content:none}
+.bw-replay-score{overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:540px){
+  .sf-shell.is-team-final:has(.bw-finals:is([data-stage=live],[data-stage=holding]) [data-duo=true])>:is(.sf-top,.sf-status){display:none}
+  .sf-session .sf-shell.is-team-final:has(.bw-finals [data-duo=true]) .sf-wrap{width:100%;padding:0 6px}
+  .bw-finals:is([data-stage=live],[data-stage=holding]):has([data-duo=true]){display:block}
+  .bw-board:has([data-duo=true]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:4px;align-items:center}
+  .bw-board:has([data-duo=true])>.bw-screen{grid-area:1/1/7/2}
+  .bw-board:has([data-duo=true])>:not(.bw-screen){grid-column:2;min-width:0}
+  .bw-finals .bw-board:has([data-duo=true]) :is(.bw-intro,.bw-heading){padding:2px;margin:0}
+  .bw-board:has([data-duo=true]) .bw-intro h2{font-size:1.05rem;margin:0}
+  .bw-board:has([data-duo=true]) .bw-intro p{margin:4px}
+  .sf-shell.is-team-final .bw-screen .sf-arena[data-duo=true]>canvas{height:calc(100svh - 66px);min-height:0;max-height:none}
+  .is-student.is-team-final .bw-screen .sf-arena[data-duo=true]>canvas{height:calc(100svh - 8px)}
+}

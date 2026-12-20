@@ -39,8 +39,8 @@ function shadow(c,b,d,next,t,tick,f){
   const w=r*2/(resolveBallVisual(b).bodyDiameter||.84);
   icon(c,coreImage(b),x,y,w,echo?.21:.76);
   c.beginPath();c.arc(x,y,r,0,turn);c.fillStyle=echo?'#6a70a824':'#26fff246';c.fill();
-  if(echo)c.setLineDash([3,4]);
-  arc(c,x,y,r+1,echo?'#929bba':'#54efe1');
+  if(echo||b.teamId)c.setLineDash([3,4]);
+  arc(c,x,y,r+1,b.teamId?(b.teamId==='A'?'#69ddff':'#ff967b'):echo?'#929bba':'#54efe1');
   if(!echo)arc(c,x,y,r+4,'#c4fff9',2,up,d.hp*turn);
   c.restore();
   if(d.flash>0&&tick-d.flash<14){
@@ -88,25 +88,31 @@ function announcement(f,side,occupied){
 }
 function pantry(c,b,d,next,t,tick,f,enemy,occupied){
   const keys=Object.keys(resolveBallVisual(b).parts).filter(k=>k.startsWith('ingredient_'));
-  const side=f.balls[0].id===b.id?1:-1;
+  const side=b.teamId?(b.teamId==='A'?1:-1):f.balls[0].id===b.id?1:-1;
+  const muted=b.teamId&&b.id!==f.viewerId;
   const accent=side===1?'#ffda72':'#80e7ff';
+  c.save();
+  if(muted)c.globalAlpha*=.38;
   for(const [id,x,y] of d.items){
     const item=next?.items.find(i=>i[0]===id);
     const px=item?mix(x,item[1],t):x,py=item?mix(y,item[2],t):y;
-    c.beginPath();c.arc(px,py,11,0,turn);c.fillStyle='#081328bc';c.fill();
-    arc(c,px,py,11,accent,d.guide===id?2.5:1);
-    icon(c,partImage(b,keys[id]),px,py,21);
-    if(d.guide===id)arc(c,px,py,15,'#fffbd7',2);
+    const radius=muted?5:11;
+    c.beginPath();c.arc(px,py,radius,0,turn);c.fillStyle='#081328bc';c.fill();
+    arc(c,px,py,radius,accent,d.guide===id?2.5:1);
+    icon(c,partImage(b,keys[id]),px,py,radius*1.91);
+    if(!muted&&d.guide===id)arc(c,px,py,15,'#fffbd7',2);
   }
+  c.restore();
   const y=side===1?18:f.height-18;
   const start=f.width/2-118;
-  for(let i=0;i<14;i++){
+  if(!b.teamId)for(let i=0;i<14;i++){
     const x=start+i*15,active=(d.mask>>i)&1;
     c.fillStyle=active?'#483630':'#181d2a';c.fillRect(x-7,y-7,14,14);
     if(active)icon(c,partImage(b,keys[i]),x,y,15);
     if(tick-d.last<14&&(d.fresh>>i)&1)arc(c,x,y,9,accent,2);
   }
-  tag(c,f,start+233,y,d.count+'/14',accent);
+  if(!b.teamId)tag(c,f,start+233,y,d.count+'/14',accent);
+  else if(!muted)tag(c,f,b.x,b.y+b.r+13,d.count+'/14',accent);
   const hot=f.abilityRevision>=21,age=tick-d.completed;
   if(d.completed!=null&&age>=0&&(hot||age<66)){
     if(hot){

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./opening.css">
   <link rel="stylesheet" href="./team-settings.css">
   <link rel="stylesheet" href="./team-finals.css">
+  <link rel="stylesheet" href="./duo316.css">
   <script src="./config.js"></script><script type="module" src="./home.js"></script>
 </head>
 <body>
@@ -33,11 +34,17 @@
     <main class="landing">
       <section class="hero" aria-labelledby="game-title">
         <div class="hero-content">
+          <div class="hero-kicker">DUO BATTLE</div>
           <h1 id="game-title">BALL <em>FORGE</em></h1>
-          <p>문제를 풀고, 공을 키워 자동 대결!</p>
+          <p>각자 키운 공으로, 친구와 함께 결승까지!</p>
           <div class="hero-actions"><button class="primary hero-play" data-open="join">참가하기</button><button class="secondary hero-create" data-open="create">방 만들기</button></div><p class="connection-status" data-connection-status role="status"></p><button class="text-btn hero-practice-note" data-open="practice">혼자 연습하기</button>
         </div>
-        <div class="opening" data-opening aria-hidden="true"></div>
+        <div class="opening" data-opening data-season>
+          <img width="1481" height="1062" fetchpriority="high" alt="대송볼과 전위볼이 메테오볼과 골든볼을 상대하고 전광판에서 슬롯볼이 응원해요"
+            sizes="(max-width:600px) 92vw, (max-width:840px) and (orientation:portrait) 92vw, (min-width:1566px) 878px, 56vw"
+            srcset="./assets/ui/duo-640.webp 640w, ./assets/ui/duo-960.webp 960w, ./assets/ui/duo-1440.webp 1440w"
+            src="./assets/ui/duo-960.webp">
+        </div>
       </section>
       <div id="restore" hidden><button class="secondary" id="resume"></button><span id="restore-msg" role="status"></span></div>
     </main>

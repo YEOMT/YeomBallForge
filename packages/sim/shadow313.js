@@ -86,24 +86,27 @@ export function shieldContact(c){
   d.mergeAt=tick>=d.lock?crossing(a,b,d,b.r+d.r):Infinity;
   const at=crossing(a,t,d,t.r+d.r);
   const body=crossing(a,t,b,t.r+b.r);
-  if(d.state==='guard'&&at<=1&&at<=d.mergeAt&&at<body&&!d.touch&&
-    !(d.untilBody>tick)&&!(t.immunity.get('body/'+b.id)>tick||b.immunity.get('body/'+t.id)>tick)){
+  const episodes=a.duo?(d.episodes??=[]):null;
+  const ep=episodes?(episodes[t.seat]??={}):d;
+  if(d.state==='guard'&&at<=1&&at<=d.mergeAt&&at<body&&!ep.touch&&
+    !(ep.untilBody>tick)&&!(t.immunity.get('body/'+b.id)>tick||b.immunity.get('body/'+t.id)>tick)){
     const elastic=t.classId==='sig_rebound'?t.sig.adapter:null;
     const power=t.atk*t.cl.bodyPower*(t.contactScale??1)*(elastic?reboundPower(elastic):1);
-    const root=a.id+':proxy:'+b.tie+':'+tick;
+    const root=a.id+':proxy:'+b.tie+':'+tick+(a.duo?':'+t.seat:'');
     const taken=absorbShadow(c,power,root);
-    d.body={root,remaining:power-taken};d.untilBody=tick+COMBAT.bodyCooldown;
+    ep.body={root,remaining:power-taken};ep.untilBody=tick+COMBAT.bodyCooldown;
     if(elastic)consumeHeat(elastic);
   }
-  d.touch=at<=1;
+  ep.touch=at<=1;
 }
 // Consume the shared body episode even if an owner is physically struck
 // shortly after their proxy. The opposing body still retaliates normally.
 export function bodyRemainder(a,b,t){
   const d=t.sig?.state.shadow;
-  if(!d||!(d.untilBody>a.tick))return false;
-  const {remaining,root}=d.body;
-  d.body.remaining=0;
+  const ep=a.duo?d?.episodes?.[b.seat]:d;
+  if(!ep||!(ep.untilBody>a.tick))return false;
+  const {remaining,root}=ep.body;
+  ep.body.remaining=0;
   if(remaining>1e-8)b.sig.adapter?.note('shadow-remainder',{rootAttackId:root});
   return {remaining,root};
 }

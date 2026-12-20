@@ -1,3 +1,4 @@
+import {partySettings,isDuo} from './duo316.js';
 import {attendance,studentLink,who} from './classroom-live.js';
 import {finalLabels,finalModeFor,isTeamRoom} from './team-settings.js';
 export {who};
@@ -53,8 +54,8 @@ function settings(s) {
   const final=finalModeFor(cfg);
   const bank = room.bank || {};
   const numeric = (key, label, min, max) => '<label>' + label + '<input type="number" name="' + key + '" value="' + esc(cfg[key]) + '" min="' + min + '" max="' + max + '" required></label>';
-  return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings"><label>경기 방식<select name="mode">' +
-    Object.entries(modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
+  return '<section class="sf-panel"><header class="sf-section-heading"><h3>수업 설정</h3></header><form class="sf-settings" data-form="settings">'+partySettings(cfg)+'<label>경기 방식<select name="mode">' +
+    Object.entries(isDuo({settings:cfg})?{ranking:'듀오 랭킹 · 2:2'}:modes).map(([id, name]) => '<option value="' + id + '"' + (id === cfg.mode ? ' selected' : '') + '>' + name + '</option>').join('') +
     '</select></label>'+(cfg.mode==='ranking'?
       numeric('sessionMinutes','리그 제한시간 (분)',1,60)+
       '<label>리그 종료 후<select name="finalMode">'+Object.entries(finalLabels).map(([id,label])=>
@@ -79,12 +80,12 @@ export function lobby(s) {
     (room.bank?.filename||'교사 문제은행')+' · '+Number(room.bank?.count||0)+'문항';
   const team=isTeamRoom(room),theme=team?' bw-lobby':'';
   if (!s.teacher) return title("", me.waiting ? "다음 판을 기다리고 있어요" : "참가 완료") +
-    '<div class="sf-grid'+theme+'"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>선생님이 시작하면 문제가 나와요</p>'+schedule(room.settings)+(team?teamNote:'')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
+    '<div class="sf-grid'+theme+'"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>'+(isDuo(room)?'선생님이 시작하면 같이할 친구를 선택해요.':'선생님이 시작하면 문제가 나와요')+'</p>'+schedule(room.settings)+(team?teamNote:'')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
   return '<div class="sf-grid sf-host-lobby'+theme+'"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code bf-copyable">' +
     esc(String(room.code).slice(0,3)) + '<span>' + esc(String(room.code).slice(3)) + '</span>' + '</strong>' +
     (team?'<p class="sf-format-label">흑백 팀 결정전 · 공 1개</p>':'')+'<p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
     button("copy","참가 링크 복사","",false,url.toString()) + '</div><p hidden data-qr-error>QR을 불러오지 못했어요. 코드나 링크로 참가하세요.</p><img data-qr alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
-    '<section class="sf-panel sf-lobby-setup"><h3>'+esc(modes[room.settings.mode])+'</h3>' +
+    '<section class="sf-panel sf-lobby-setup"><h3>'+esc(isDuo(room)?'듀오 랭킹 · 2:2':modes[room.settings.mode])+'</h3>' +
     schedule(room.settings) +
     '<p class="sf-bank-label">'+esc(bankLabel)+'</p><details open><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>'+
     roster(s,true) + '</div>';

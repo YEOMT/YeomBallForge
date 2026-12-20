@@ -10,7 +10,7 @@ export class FeaturedMatches{
     this.nextAt=now+750;
     const top=new Set(standings.slice(0,5).map(p=>p.id)),previous=new Set(this.rows.map(x=>x.matchId)),live=new Set();
     const rows=[];
-    for(const m of matches){const a=m.arena??m;if(a.done||a.mode==='rumble'||a.balls.length!==2)continue;live.add(a.id);const b=a.balls;
+    for(const m of matches){const a=m.arena??m;if(a.done||a.mode==='rumble'||a.balls.length!==2&&a.mode!=='duo')continue;live.add(a.id);const b=a.balls;
       const reasons=[],add=(score,text)=>reasons.push({score,text});
       if(b.some(x=>x.level===19))add(24,'Lv.'+Math.max(...b.map(effectiveDisplayLevel))+' 공 출전');
       if(b.some(x=>(x.sig||x.signature?SIGNATURE_CLASSES:CLASSES)[x.classId]?.hidden))add(14,'히든 공 출전');
@@ -19,7 +19,7 @@ export class FeaturedMatches{
       if(b.every(x=>x.sig?.zone||x.signature?.zone||x.domainState?.status==='active'))add(36,'두 영역 격돌');
       if(b.some(x=>x.awakeningState?.status==='active'))add(28,'영역 각성 발동 중');
       else if(b.some(x=>x.awakeningState?.ready))add(19,'고유 각성 준비');
-      const diff=b[0].hp/b[0].maxHp-b[1].hp/b[1].maxHp,old=this.history.get(a.id);
+      const diff=a.mode==='duo'?b.reduce((score,p)=>score+(p.alive?p.hp/p.maxHp:0)*(p.teamId==='A'?1:-1),0):b[0].hp/b[0].maxHp-b[1].hp/b[1].maxHp,old=this.history.get(a.id);
       const flipped=old&&Math.abs(diff)>.08&&Math.abs(old.diff)>.08&&Math.sign(diff)!==Math.sign(old.diff);
       const flipAt=flipped?a.tick:old?.flipAt??-1000;
       if(a.tick-flipAt<=240)add(22,'최근 HP 우세 역전');

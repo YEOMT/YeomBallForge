@@ -1,0 +1,81 @@
+{
+  "base": "e4c5bf76a8e38f4a381e3e5497e28b6e803b800d",
+  "code": "3f0c78b5d238a22b9cc9e3f3f72308cad218796a",
+  "node": "v24.24.0",
+  "platform": "win32",
+  "baseline": {
+    "tests": 1911,
+    "suites": 0,
+    "pass": 1911,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 299007.081
+  },
+  "all": {
+    "tests": 1970,
+    "suites": 0,
+    "pass": 1966,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 762225.9713,
+    "failures": [
+      "tests\\awakened-visuals-v32.test.js",
+      "retired local receipt → accept → active slot",
+      "retired local receipt → decline → active slot",
+      "retired local receipt → expire → active slot"
+    ]
+  },
+  "recheck": {
+    "tests": 5,
+    "suites": 0,
+    "pass": 5,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 722.2674
+  },
+  "release": {
+    "tests": 2028,
+    "suites": 0,
+    "pass": 2028,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 701112.8691,
+    "notes": "Local npm test. Additional first-frame preparation guard and fault injection covered separately in duo. See CI for final commit."
+  },
+  "duo": {
+    "tests": 117,
+    "suites": 0,
+    "pass": 117,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 7504.5605,
+    "command": "node --test tests/finals316.test.js tests/duo*.test.js"
+  },
+  "build": {
+    "baseline": "> ds-ball-forge@3.15.0 build\n> node tools/build-client.js\n\nBuilt DS Ball Forge 3.15.0 in dist/ · practice available, classroom server pending",
+    "release": "> ds-ball-forge@3.16.0 build\n> node tools/build-client.js\n\nBuilt DS Ball Forge 3.16.0 in dist/ · practice available, classroom server pending"
+  },
+  "ci": {
+    "url": "https://github.com/YEOMT/YeomBallForge/actions/runs/50634764162",
+    "code": "3f0c78b5d238a22b9cc9e3f3f72308cad218796a",
+    "os": "ubuntu-latest",
+    "tests": 2029,
+    "pass": 2029,
+    "fail": 0,
+    "skipped": 0,
+    "duration_ms": 97115.111394,
+    "build": "success",
+    "economy": "success",
+    "enhancement_balance_dp": "success"
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "students": 28,
+  "connections": 29,
+  "revision": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.16.0",
+    "contentVersion": "3.16.0",
+    "combatVersion": "3.16.0",
+    "economyVersion": "signature-economy-v3.15.0",
+    "abilityRevision": 22
+  },
+  "node": "v24.24.0",
+  "compressed": true,
+  "setup": "127.0.0.1, real WS, accelerated application time, isolated Lv.20/23 builds, shared server and clients process",
+  "commands": 165,
+  "expectedRejections": [
+    "duo.consent: 수업에 참가한 뒤 사용하세요."
+  ],
+  "maxPacket": 59640,
+  "bytes": 377888916,
+  "frames": 18957,
+  "league": [
+    {
+      "seed": 2921109150,
+      "seats": [
+        [
+          "sig_warlord",
+          23,
+          false
+        ],
+        [
+          "crimson",
+          23,
+          false
+        ],
+        [
+          "sig_meteor",
+          20,
+          false
+        ],
+        [
+          "sig_rebound",
+          20,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "decision_double_ko",
+      "tick": 790,
+      "archive": 176815
+    },
+    {
+      "seed": 2182081888,
+      "seats": [
+        [
+          "sig_slot",
+          23,
+          false
+        ],
+        [
+          "sig_potential",
+          23,
+          false
+        ],
+        [
+          "sig_twin_shadow",
+          20,
+          false
+        ],
+        [
+          "summoner",
+          20,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "tick": 1291,
+      "archive": 283194
+    },
+    {
+      "seed": 3674808453,
+      "seats": [
+        [
+          "sig_daldong",
+          23,
+          false
+        ],
+        [
+          "sig_daesong",
+          23,
+          false
+        ],
+        [
+          "summoner",
+          23,
+          false
+        ],
+        [
+          "sig_slot",
+          20,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "decision_double_ko",
+      "tick": 1555,
+      "archive": 368891
+    },
+    {
+      "seed": 1516885595,
+      "seats": [
+        [
+          "sig_daldong",
+          23,
+          false
+        ],
+        [
+          "sig_balloon",
+          23,
+          false
+        ],
+        [
+          "sig_potential",
+          20,
+          false
+        ],
+        [
+          "sig_meteor",
+          23,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "tick": 749,
+      "archive": 161561
+    },
+    {
+      "seed": 2186519750,
+      "seats": [
+        [
+          "sig_polarity",
+          23,
+          false
+        ],
+        [
+          "sig_paint",
+          23,
+          false
+        ],
+        [
+          "sig_golden",
+          20,
+          false
+        ],
+        [
+          "sig_twin_shadow",
+          23,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "tick": 1740,
+      "archive": 336619
+    },
+    {
+      "seed": 2752453999,
+      "seats": [
+        [
+          "sig_golden_spin",
+          23,
+          false
+        ],
+        [
+          "muhahan",
+          20,
+          false
+        ],
+        [
+          "gravity",
+          20,
+          false
+        ],
+        [
+          "sig_mason",
+          23,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "ko",
+      "tick": 588,
+      "archive": 163746
+    },
+    {
+      "seed": 1193443848,
+      "seats": [
+        [
+          "sig_pendulum",
+          23,
+          false
+        ],
+        [
+          "sig_daesong",
+          23,
+          false
+        ],
+        [
+          "sig_golden",
+          23,
+          false
+        ],
+        [
+          "sig_eclosion",
+          20,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "tick": 889,
+      "archive": 194441
+    }
+  ],
+  "finals": [
+    {
+      "seed": 4226878284,
+      "seats": [
+        [
+          "sig_meteor",
+          20,
+          false
+        ],
+        [
+          "sig_rebound",
+          20,
+          false
+        ],
+        [
+          "sig_twin_shadow",
+          20,
+          false
+        ],
+        [
+          "summoner",
+          20,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "decision_double_ko",
+      "decisionTick": 2119,
+      "score": {
+        "black": 0,
+        "white": 1
+      },
+      "viewerCount": 29,
+      "workingBytes": 793608
+    },
+    {
+      "seed": 1966525025,
+      "seats": [
+        [
+          "sig_golden",
+          20,
+          false
+        ],
+        [
+          "sig_twin_shadow",
+          23,
+          false
+        ],
+        [
+          "sig_potential",
+          20,
+          false
+        ],
+        [
+          "sig_meteor",
+          23,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "ko",
+      "decisionTick": 1730,
+      "score": {
+        "black": 0,
+        "white": 2
+      },
+      "viewerCount": 29,
+      "workingBytes": 658048
+    },
+    {
+      "seed": 1271346321,
+      "seats": [
+        [
+          "sig_golden_spin",
+          23,
+          false
+        ],
+        [
+          "muhahan",
+          20,
+          false
+        ],
+        [
+          "sig_golden",
+          23,
+          false
+        ],
+        [
+          "sig_eclosion",
+          20,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "ko",
+      "decisionTick": 1134,
+      "score": {
+        "black": 0,
+        "white": 3
+      },
+      "viewerCount": 29,
+      "workingBytes": 589302
+    },
+    {
+      "seed": 1129883115,
+      "seats": [
+        [
+          "sig_daldong",
+          23,
+          false
+        ],
+        [
+          "sig_daesong",
+          23,
+          false
+        ],
+        [
+          "summoner",
+          23,
+          false
+        ],
+        [
+          "sig_slot",
+          20,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "decisionTick": 1977,
+      "score": {
+        "black": 1,
+        "white": 3
+      },
+      "viewerCount": 29,
+      "workingBytes": 880974
+    },
+    {
+      "seed": 4171010521,
+      "seats": [
+        [
+          "sig_warlord",
+          23,
+          false
+        ],
+        [
+          "crimson",
+          23,
+          false
+        ],
+        [
+          "gravity",
+          20,
+          false
+        ],
+        [
+          "sig_mason",
+          23,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "decisionTick": 1143,
+      "score": {
+        "black": 3,
+        "white": 3
+      },
+      "viewerCount": 29,
+      "workingBytes": 555687
+    },
+    {
+      "seed": 407898654,
+      "seats": [
+        [
+          "sig_slot",
+          23,
+          false
+        ],
+        [
+          "sig_potential",
+          23,
+          false
+        ],
+        [
+          "sig_pendulum",
+          23,
+          false
+        ],
+        [
+          "sig_daesong",
+          23,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "ko",
+      "decisionTick": 1244,
+      "score": {
+        "black": 3,
+        "white": 5
+      },
+      "viewerCount": 29,
+      "workingBytes": 481877
+    },
+    {
+      "seed": 559717620,
+      "seats": [
+        [
+          "sig_polarity",
+          23,
+          false
+        ],
+        [
+          "sig_paint",
+          23,
+          false
+        ],
+        [
+          "sig_daldong",
+          23,
+          false
+        ],
+        [
+          "sig_balloon",
+          23,
+          false
+        ]
+      ],
+      "winner": "A",
+      "reason": "ko",
+      "decisionTick": 1535,
+      "score": {
+        "black": 8,
+        "white": 5
+      },
+      "viewerCount": 29,
+      "workingBytes": 519093
+    }
+  ],
+  "groups": {
+    "free": 1,
+    "duos": 14,
+    "bots": 0
+  },
+  "concurrency": 4,
+  "queued": 3,
+  "rejoinTick": 7,
+  "realTime": {
+    "wallMs": 4005.716,
+    "combatTicks": 239,
+    "frames": 1189,
+    "bytes": 17860284,
+    "wireBytes": 4805381,
+    "deliveryMs": {
+      "n": 1210,
+      "p50": 8.063,
+      "p95": 47.768,
+      "p99": 82.783,
+      "max": 110.867
+    },
+    "broadcastTicks": 42,
+    "notReceivedByOthers": 0
+  },
+  "finalBoard": {
+    "black": 8,
+    "white": 5,
+    "winnerTeam": "black",
+    "missedHostTicks": 39,
+    "hostTickComparisons": 4901
+  },
+  "wireBytes": 101213866,
+  "result": "PASS",
+  "durationSeconds": 74.882,
+  "ackMs": {
+    "n": 165,
+    "p50": 24.957,
+    "p95": 245.849,
+    "p99": 913.963,
+    "max": 1611.984
+  },
+  "deliveryMs": {
+    "n": 26802,
+    "p50": 20.435,
+    "p95": 699.086,
+    "p99": 2396.371,
+    "max": 2734.544
+  },
+  "leagueMsPerAdvancedTick": {
+    "n": 197,
+    "p50": 0.955,
+    "p95": 1.771,
+    "p99": 16.669,
+    "max": 57.404
+  },
+  "leagueTicksBehind": {
+    "n": 627,
+    "p50": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0
+  },
+  "finalMsPerAdvancedTick": {
+    "n": 581,
+    "p50": 0.409,
+    "p95": 1.661,
+    "p99": 4.429,
+    "max": 113.407
+  },
+  "sampledPeakRssMiB": 327.215
+}

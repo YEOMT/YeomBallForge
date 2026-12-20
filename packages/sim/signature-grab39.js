@@ -6,7 +6,7 @@ const degrees = Math.PI / 180;
 const alive = b => b.alive && b.hp>0;
 
 export function holdHidden39(a,b) {
-  if (!a.sig?.grip39) return false;
+  if (!a.sig?.grip39&&!b.grip) return false;
   b.px = b.x;
   b.py = b.y;
   b.previousAngle = b.angle;
@@ -27,7 +27,7 @@ function invalid(c, active) {
       t.relocatedUntil>tick || b.relocatedUntil>tick) return 'immune';
   if (isMotionFrozen(a,b) || (isMotionFrozen(a,t) && (!active ||
       t.heroControl.family!=='grab' || t.heroControl.ownerId!==b.id))) return 'frozen';
-  if (!active && (a.sig.grip39 || b.grabImmuneUntil>tick || t.grabImmuneUntil>tick ||
+  if (!active && (a.sig.grip39 || b.grip || t.grip || b.grabImmuneUntil>tick || t.grabImmuneUntil>tick ||
       t.heroControl?.immune?.grab>tick)) return 'immune';
 }
 
@@ -71,7 +71,7 @@ function direction({a,t,b}, angle, rotation) {
 
 function prepare(c, e) {
   const {p,b,t,tick,s,ult:u} = c;
-  if (tick<(s.state.readyAt??0) || e.J_actual<=0) return;
+  if (s.state.offer||tick<(s.state.readyAt??0) || e.J_actual<=0) return;
   const reason=invalid(c,false);
   if(reason==='super-armor')c.note('grab-cancel',{motionPhase:'end',cancelReason:reason,rootAttackId:e.rootAttackId});
   if(reason)return;
@@ -89,7 +89,7 @@ function prepare(c, e) {
   const impulse = .80 + (p(6)==='c' ? .08 : 0) + (p(9)==='a' ? .08 : 0) +
     (p(9)==='b' ? Math.min(.08, Math.abs(e.tangent)*b.cl.mass*.16/c.J) : 0) +
     (p(15)==='c' ? .10 : 0) + (u==='b' ? .15 : u==='c' ? .20 : 0);
-  s.state.offer = {angle,turn,owner:b,root,z,u,budget,extra,window,impulse,duration,
+  s.state.offer = {angle,turn,owner:b,target:t,root,z,u,budget,extra,window,impulse,duration,
     energy:e.J_actual,contactEpisodeId:e.contactEpisodeId,x:e.x,y:e.y};
 }
 
@@ -97,7 +97,7 @@ function start(c, g) {
   const {a,s,b,t,tick,p} = c;
   delete s.state.offer;
   if (invalid(c,false) || tick>=a.limitTicks) return;
-  const other = t.sig.state.offer;
+  const other = t.sig.state.offer?.target===b?t.sig.state.offer:null;
   // Solver energy then the arena's seed-shuffled physical tie index.
   if (other && (other.energy>g.energy || (other.energy===g.energy && b.tie>t.tie))) {
     s.state.readyAt = tick + 12;
@@ -117,7 +117,13 @@ function start(c, g) {
   if (!applyHardControl(a,t,{duration:g.duration,ownerId:b.id,family:'grab'})) return;
   if (c.use()) g.root.abilityId = s.ultimate.id;
   g.start = tick;
-  a.sig.grip39 = g;
+  if(a.duo){
+    b.grip=t.grip=g;
+    for(const player of a.balls)if(player.classId==='sig_golden'){
+      const f=player.sig.state.v315;
+      if(f.shot&&[player.id,f.shot.targetId].some(id=>id===b.id||id===t.id))f.shot=null;
+    }
+  }else a.sig.grip39 = g;
   s.state.grabUntil = tick + g.duration;
   s.state.readyAt = tick + (b.level>=19?252:b.level>=15?276:312) - (p(12)==='b' ? 18 : 0);
   c.note('grab-start',{rootAttackId:g.root.id,contactEpisodeId:g.contactEpisodeId,
@@ -127,7 +133,7 @@ function start(c, g) {
 
 function detach(c, g, cancelReason) {
   const {a,s,b,t,tick} = c;
-  delete a.sig.grip39;
+  if(a.duo){delete b.grip;delete t.grip;}else delete a.sig.grip39;
   delete s.state.grabUntil;
   if (t.heroControl?.family==='grab' && t.heroControl.ownerId===b.id) {
     t.heroControl.until = tick;
@@ -160,13 +166,13 @@ function release(c, g) {
   c.note('grab-release',{rootAttackId:root.id,motionPhase:'release',abilityId:root.abilityId,
     x:t.x,y:t.y,nx,ny,ultimate:u,domain:z});
   c.hit(root,'grab-release',direct,{x:t.x,y:t.y,nx,ny,push,signatureLimit:root.used+direct});
-  s.state.rider = {root,born:tick,until:tick+g.window,wall,nx,ny,z,
+  s.state.rider = {root,target:t,born:tick,until:tick+g.window,wall,nx,ny,z,
     ordinary:Math.min(wall,budget*(1-split()))};
 }
 
 export function processGrip(c,phase,e) {
   const {a,b,t,s,tick} = c;
-  const g = a.sig.grip39;
+  const g = b.grip??a.sig.grip39;
   if (phase==='contact') prepare(c,e);
   if (phase==='post' && s.state.offer) start(c,s.state.offer);
   if (phase==='end') delete s.state.offer;

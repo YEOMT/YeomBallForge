@@ -58,7 +58,7 @@ const contentPaths = new Set([
   '/packages/content/traits.js','/packages/content/new-profiles.js','/packages/content/packs.js','/packages/content/practice-loop.js','/packages/content/default-quiz.js','/packages/protocol/index.js',
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
   '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
-  '/packages/sim/index.js', '/packages/sim/arena.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/knockout.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/attack-names.js','/packages/sim/demo.js',
+  '/packages/sim/index.js', '/packages/sim/arena.js','/packages/sim/duo.js','/packages/sim/area-hit.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/knockout.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/attack-names.js','/packages/sim/demo.js',
   '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js','/packages/replay/frame-codec.js']);
 function localJoinOrigin(req, listener) {
   if (!req.headers.origin || !listener || typeof listener === 'string') return;
@@ -225,7 +225,7 @@ export function createGameServer(options = {}) {
   ensure(!prod || allowed.size > 0, '운영용 ALLOWED_ORIGINS를 설정하세요.');
   for (const origin of allowed) ensure(new URL(origin).origin === origin && (!prod || origin.startsWith('https://')), 'ALLOWED_ORIGINS에 정확한 웹 주소를 입력하세요.');
   const passHash = hash(password);
-  const source = options.buildSha ?? process.env.BALLFORGE_BUILD_SHA;
+  const source = options.buildSha ?? process.env.BALLFORGE_BUILD_SHA ?? process.env.GITHUB_SHA;
   const release = { ...SIGNATURE_HANDSHAKE, buildSha: /^[a-f0-9]{40}$/i.test(source) ? source : null };
   const rooms = new Map(), dirty = new Set(), authLimits = new Map(), connectLimits = new Map(), qrLimits = new Map();
   function originOK(req) {
@@ -314,6 +314,7 @@ export function createGameServer(options = {}) {
       // Replacement can beat the old close callback. Never requeue a disconnected
       // pupil, and never cancel a duel that has already been allocated.
       r.ranking?.invites.disconnect(p);
+      r.duo.disconnect(p);
       if (p.queue) r.ranking.cancel(p, true);
       room = r; user = p; p.epoch++; p.socket = ws; room.emptySince = null;
       clearTimeout(idle);
@@ -354,7 +355,8 @@ export function createGameServer(options = {}) {
             let code;
             do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
             const created = new Room(code, now, rulesetId);
-            created.teacherAction({type:'settings',finalTournament:msg.finalTournament,finalMode:msg.finalMode},now);
+            created.duoEnabled=options.duoEnabled??process.env.BALLFORGE_DUO!=='0';
+            created.teacherAction({type:'settings',partyMode:msg.partyMode,formationSeconds:msg.formationSeconds,finalTournament:msg.finalTournament,finalMode:msg.finalMode},now);
             rooms.set(code, created);
             data = attach(created, created.teacher);
           } else {
@@ -413,6 +415,7 @@ export function createGameServer(options = {}) {
       if (user?.socket !== ws) return;
       user.socket = null;
       room.ranking?.invites.disconnect(user);
+      room.duo.disconnect(user);
       if(room.ranking&&user.queue)room.ranking.cancel(user,true);
       if (!room.closed) {
         dirty.add(room);
@@ -438,7 +441,7 @@ export function createGameServer(options = {}) {
       const cupChange=room.cup&&room.sentCupStage!==room.cup.stageId;
       if(cupChange)room.sentCupStage=room.cup.stageId;
       const changed=dirty.delete(room)||cupChange;
-      const stateDue = changed||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
+      const stateDue = changed||(summaryDue&&room.duo.phase==='forming')||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
       const cache = new Map(),prepared=room.cup?new Map():null;
       for (const p of room.members()) {
         if (!p.socket) continue;
@@ -457,7 +460,7 @@ export function createGameServer(options = {}) {
           const privateRumble = room.isPrivateRumble(p);
           if (privateRumble && !stateDue) continue;
           // A personal summary must never share another student's cached packet.
-          const tournament=!!room.cup||room.ranking?.tournament&&p.role==='student';
+          const tournament=!!room.cup||!room.teamFinal&&room.ranking?.tournament&&p.role==='student';
           // Tournament students with the same arena see identical public
           // brackets. Never share a teacher, ranked or personal summary.
           // Drop only replaceable deltas under backpressure. Full states

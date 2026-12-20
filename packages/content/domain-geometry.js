@@ -3,6 +3,8 @@ export function domainBounds(arena){const i=arena.inset??arena.bounds?.left??0;r
 const inside=(p,b)=>p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom;
 export function domainOwnerAt(domain,point){
   if(!domain||!inside(point,domain.bounds)||!domain.regions.length)return null;
+  if(domain.mode==='duo')return domain.regions.find(r=>point.x>=r.left&&(r.rightClosed?point.x<=r.right:point.x<r.right)
+    &&point.y>=r.top&&(r.bottomClosed?point.y<=r.bottom:point.y<r.bottom))?.ownerId??null;
   if(domain.regions.length===1)return domain.regions[0].ownerId;
   if(domain.mode!=='rumble')return domain.regions.find(r=>r.side===(point.x<(domain.bounds.left+domain.bounds.right)/2?'left':'right'))?.ownerId??null;
   let best=null,distance=Infinity;
@@ -13,6 +15,7 @@ function clip(poly,nx,ny,c){const result=[];for(let i=0;i<poly.length;i++){const
 export function domainPolygon(domain,ownerId){
   const r=domain?.regions.find(r=>r.ownerId===ownerId);if(!r)return [];
   const b=domain.bounds;let polygon=[{x:b.left,y:b.top},{x:b.right,y:b.top},{x:b.right,y:b.bottom},{x:b.left,y:b.bottom}];
+  if(domain.mode==='duo')return [{x:r.left,y:r.top},{x:r.right,y:r.top},{x:r.right,y:r.bottom},{x:r.left,y:r.bottom}];
   if(domain.regions.length===1)return polygon;
   if(domain.mode!=='rumble')return clip(polygon,r.side==='left'?1:-1,0,(r.side==='left'?1:-1)*(b.left+b.right)/2);
   for(const other of domain.regions){if(other===r)continue;const nx=other.anchor.x-r.anchor.x,ny=other.anchor.y-r.anchor.y;if(nx*nx+ny*ny<1e-16){if(other.rank<r.rank)return [];continue;}polygon=clip(polygon,nx,ny,(other.anchor.x**2+other.anchor.y**2-r.anchor.x**2-r.anchor.y**2)/2);if(!polygon.length)break;}return polygon;

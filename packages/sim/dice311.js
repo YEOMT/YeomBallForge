@@ -1,3 +1,4 @@
+import {areaHit} from './area-hit.js';
 import {wallCast311} from './mason-walls311.js';
 
 const family=face=>Math.floor((face-1)/2);
@@ -75,7 +76,7 @@ function strike(c,cast,arm,index){
   const pressure=i===0?.06+(index===2&&p(9)==='a'?.04:0):
     i===1?.39+(p(3)==='b'?.04:0)+(p(15)==='b'?.08:0)+(live&&p(18)==='b'?.08:0):
     .26+(p(15)==='c'?.04:0);
-  c.hit(root,kind[i],damage,{x:t.x-nx*t.r,y:t.y-ny*t.r,nx:Math.cos(dir),ny:Math.sin(dir),
+  areaHit(c,root,kind[i],damage,t,{x:t.x-nx*t.r,y:t.y-ny*t.r,nx:Math.cos(dir),ny:Math.sin(dir),
     fromX:o.x,fromY:o.y,push:J*pressure/cast.arms.length,comboIndex:index+1,
     final:i!==0||index===2,diceFace:face});
 }
@@ -88,7 +89,11 @@ function release(c,cast){
       face:cast.arms[0].face,second:cast.arms[1]?.face??0,...cast.origin,angle:cast.angle});
   }
   if(elapsed<0||elapsed>6||elapsed%3)return;
-  for(const arm of cast.arms)if(!elapsed||arm.i===0)strike(c,cast,arm,elapsed/3);
+  for(const t of c.a.duo?c.b.foes.filter(t=>t.alive).sort((x,y)=>Math.hypot(x.x-cast.origin.x,x.y-cast.origin.y)-Math.hypot(y.x-cast.origin.x,y.y-cast.origin.y)):[c.t]){
+    c.s.eventTarget=t;
+    for(const arm of cast.arms)if(!elapsed||arm.i===0)strike(c,cast,arm,elapsed/3);
+  }
+  c.s.eventTarget=null;
 }
 
 export function dice311(c,phase,e){

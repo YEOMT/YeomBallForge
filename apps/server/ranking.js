@@ -1,3 +1,4 @@
+import {startDuoMatch,commitDuo,DUO_FRAME_INTERVAL} from './league316.js';
 import {effectiveDisplayLevel} from '../../packages/content/economy.js';
 import {DuelInvites} from './duel-invites.js';
 import { randomInt, randomUUID, createHash } from 'node:crypto';
@@ -50,6 +51,7 @@ const leagueFields=(p,rating=p.rating,activityPoints=p.activityPoints)=>({
 export class RankingSession {
   constructor(room,now) {
     this.invites=new DuelInvites(this);
+    this.paired=room.settings.partyMode==='duo';
     this.room=room;this.clockMs=0;this.lastAt=now;this.phaseEndAt=PREPARATION.quizMs;this.endAt=null;this.drainAt=null;
     this.tournament=room.settings.mode==='tournament'&&signatureBuild(room);
     this.teamMode=room.settings.mode==='ranking'&&room.settings.finalMode==='black_white'&&signatureBuild(room);
@@ -266,6 +268,7 @@ export class RankingSession {
       buildRevision:b.revision,buildVersion:b.buildVersion??'2.5.0'};
   }
   queue(p,slotId,instanceId,buildRevision) {
+    ensure(!this.paired,'듀오 대결을 선택하세요.');
     ensure(!this.invites.has(p),'도전장을 먼저 취소하거나 응답하세요.');
     this.selected(p,slotId);ensure(!p.queue&&!p.currentMatch,'이미 대기하거나 경기 중입니다.');
     ensure(p.inventory.battleSlotId===slotId,'대결 탭에서 출전할 공을 먼저 선택하세요.');
@@ -313,7 +316,7 @@ export class RankingSession {
     if(b.locked&&!p.queue)return {available:false,status:'locked',reason:'출전 공 확인 중'};
     return {available:true,status:'ready',reason:'도전 가능',slotId};
   }
-  challenge(p,msg){return this.invites.send(p,msg);}
+  challenge(p,msg){ensure(!this.paired,'듀오 대결을 선택하세요.');return this.invites.send(p,msg);}
   cancel(p,disconnected=false) {
     if(p.queue&&disconnected)p.queueCancelled=true;
     ensure(!p.currentMatch,'이미 경기가 배정되어 대기를 취소할 수 없습니다.');
@@ -326,6 +329,7 @@ export class RankingSession {
       ensure(msg.slotId===undefined||msg.slotId===0,'팀 결정전은 첫 번째 공만 사용할 수 있습니다.');
       ensure(!['createBall','deleteBall','storageLock'].includes(msg.type),'팀 결정전의 유일한 공은 추가·삭제·보관할 수 없습니다.');
     }
+    if(this.paired)ensure(!['queue','cancelQueue','challenge','challengeRespond','challengeCancel'].includes(msg.type),'듀오 대결을 선택하세요.');
     if(msg.type==='replay')return this.replay(p,msg.matchId);
     const active=this.room.phase==='ACTIVE'&&this.clockMs<this.endAt;
     const quiz=this.room.phase==='QUIZ'&&this.clockMs<this.phaseEndAt;
@@ -432,7 +436,9 @@ export class RankingSession {
     if(grace)this.finishGrace(now);
     return result;
   }
+  startDuoMatch(inv){return startDuoMatch(this,inv);}
   matchWaiting() {
+    if(this.paired)return;
     if(this.room.phase!=='ACTIVE'||this.room.paused||this.clockMs>=this.endAt)return;
     this.invites.check();
     this.invites.startApproved();
@@ -512,6 +518,7 @@ export class RankingSession {
     this.commitMatch(m,true,m.recordFailure+': 무효 경기',true);
   }
   commitMatch(m,voided,reason,corrupt=false) {
+    if(m.kind==='duo')return commitDuo(this,m,voided||corrupt,reason);
     if(!corrupt)this.recordFrame(m);
     if(m.recordLimited){voided=true;reason=(m.recordFailure??'경기 기록 상한 초과')+': 무효 경기';}
     const players=m.builds.map(b=>this.room.students.get(b.id));
@@ -618,6 +625,7 @@ export class RankingSession {
     // from this instant; the real time spent paused is never caught up.
     this.advanceClock(now);this.room.paused=false;this.room.left=0;
     this.invites.end();
+    this.room.duo.endLeague();
     this.room.phase='DRAINING';this.room.phaseRevision++;this.drainStartAt=boundary??this.clockMs;
     this.drainAt=this.drainStartAt+RANKING_RULES.drainMs;
     this.room.deadline=now+Math.max(0,this.drainAt-this.clockMs);
@@ -642,11 +650,20 @@ export class RankingSession {
       }
     }
     if((this.teamMode||this.finalTournament)&&this.seeded){
-      this.leagueStandings=Object.freeze(this.standings().map(row=>Object.freeze({...row})));
-      this.finalStandings=this.leagueStandings;
+      const ranked=this.standings();
       for(const p of this.room.active())freezeEntry(p);
+      // Keep earned scores and seeds. Auto-selected entries (including the AI)
+      // must show the very same balls in the bracket, replay and awards.
+      if(this.paired)this.room.duo.invalidateView();
+      const lineups=this.paired?new Map(this.standings().map(row=>[row.id,row])):null;
+      this.leagueStandings=Object.freeze(ranked.map(row=>{
+        const lineup=lineups?.get(row.id);
+        return Object.freeze(lineup?{...row,seats:lineup.seats,level:lineup.level}:{...row});
+      }));
+      this.finalStandings=this.leagueStandings;
       this.finalsStarted=true;this.phaseEndAt=null;this.pendingEndings.clear();
-      if(this.teamMode)this.room.startTeamFinal(this.lastAt,this.leagueStandings);
+      if(this.paired)this.room.startDuoFinal(this.lastAt,this.leagueStandings,!this.teamMode);
+      else if(this.teamMode)this.room.startTeamFinal(this.lastAt,this.leagueStandings);
       else{
         this.tournament=true;
         this.room.startTournament(this.lastAt,this.leagueStandings.map(row=>row.id));
@@ -657,6 +674,7 @@ export class RankingSession {
       // Live league score and tie order remain unchanged. Eligibility is applied once,
       // after all draining matches have settled, never to the recent-three list.
       this.finalStandings=Object.freeze(this.standings().filter(row=>{
+        if(this.paired)return row.officialLeagueMatches>0;
         const p=this.room.students.get(row.id);
         ensure(p.achievements.matches===p.wins+p.losses,'경기 정산 수가 일치하지 않습니다.');
         return p.achievements.matches>0;
@@ -699,7 +717,7 @@ export class RankingSession {
           if(!m.arena.balls.every(finiteBody)){this.voidCorruptMatch(m);continue;}
           this.recordEvents(m);
           if(!this.active.has(m.id))continue;
-          if(m.arena.tick%6===0)this.recordFrame(m);
+          if(m.arena.tick%(m.kind==='duo'?DUO_FRAME_INTERVAL:6)===0)this.recordFrame(m);
         }catch(error){
           if(this.completed.has(m.id))throw error;
           this.voidCorruptMatch(m);continue;
@@ -745,6 +763,7 @@ export class RankingSession {
     kind:m.kind,countdownRemainingMs:Math.max(0,m.playAt-this.clockMs),countdownUntil:m.playAt};}
   matchList(){return [...this.active.values()].map(m=>this.matchInfo(m));}
   standings(ratings=new Map(),activity=new Map()) {
+    if(this.paired)return this.room.duo.standings();
     return this.room.active().map(p=>{
       const rating=ratings.get(p.id)??p.rating;
       return {id:p.id,name:p.name,rating,delta:p.ratingDelta,initialRank:p.initialRank,connected:Boolean(p.socket),
@@ -753,14 +772,18 @@ export class RankingSession {
       (a.initialRank??Infinity)-(b.initialRank??Infinity)||this.initialOrder.indexOf(a.id)-this.initialOrder.indexOf(b.id))
       .map((p,i)=>({...p,rank:i+1}));
   }
-  state(p) {
+  state(p,partyView=null) {
     const choicesClosed=this.teamMode&&this.room.phase==='DRAINING'&&this.clockMs>=this.drainStartAt+5000;
     const preparation=['QUIZ','FORGE'].includes(this.room.phase),end=preparation?this.phaseEndAt:this.room.phase==='DRAINING'?this.drainAt:this.endAt;
     const results=this.room.phase==='RESULTS';
-    const standings=this.finalStandings??this.standings();
+    const standings=this.finalStandings??partyView?.duos??this.standings();
     const publicStandings=this.seeded?standings.map(row=>{
         // No challenge controls or live availability during finals. Seeding
         // and medals share the same immutable rows for all viewers.
+        if(this.paired){
+          const {id,name,rank,rating,wins,losses,activityPoints,leagueScore,officialLeagueMatches}=row;
+          return {id,name,rank,rating,wins,losses,activityPoints,leagueScore,officialLeagueMatches};
+        }
         if(this.finalsStarted)return row;
         // Only an official completed match can supply the portrait. Never
         // publish a pending offer, a private inventory or a replay token.
@@ -780,8 +803,8 @@ export class RankingSession {
       }):[];
     const ranking={version:this.version,phase:this.room.phase,preparation,seeded:this.seeded,seededAt:this.seededAt,
       finalTournament:this.finalTournament,finalsStarted:this.finalsStarted,tournament:this.tournament,
-      leagueStandings:this.leagueStandings,standings:publicStandings,
-      ...(p.role==='teacher'?{pendingInvites:this.invites.pending,approvedPairs:this.invites.approved.size,initialStandings:this.initialStandings,autoWatch:p.autoWatch!==false,pinnedMatchId:p.pinnedMatchId??null}:{}),top10:publicStandings.slice(0,10),matches:p.role==='teacher'?this.matchList():[],
+      leagueStandings:this.paired?null:this.leagueStandings,standings:this.paired&&this.finalsStarted?[]:publicStandings,
+      ...(p.role==='teacher'?{pendingInvites:this.invites.pending,approvedPairs:this.invites.approved.size,initialStandings:this.initialStandings,autoWatch:p.autoWatch!==false,pinnedMatchId:p.pinnedMatchId??null}:{}),top10:this.paired?[]:publicStandings.slice(0,10),matches:p.role==='teacher'?this.matchList():[],
       initialQuiz:{total:this.initialParticipants.length,complete:this.initialParticipants.filter(id=>{const s=this.room.students.get(id);return s?.initialAnswered===s?.initialQuestionCount;}).length},
       activeCount:this.active.size,pendingStudents:!choicesClosed&&this.room.phase==='DRAINING'?this.drainingStudents():0,
       queued:this.room.active().filter(p=>p.queue).length,clockMs:this.clockMs,draining:this.room.phase==='DRAINING',
@@ -801,6 +824,7 @@ export class RankingSession {
     }
     const inv=p.inventory;
     if(!inv)return {ranking,me:{waiting:true}};
+    const myTeam=this.paired&&standings.find(d=>d.seats.some(s=>s.id===p.id));
     const slots=inv.slots.map(publicBuild),selected=slots[inv.selectedSlotId];
     return {ranking,me:{...this.invites.privateState(p),inventory:{slots,
       ...(this.signature?{rulesetId:inv.rulesetId,...(p.battleSelectionMade?{battleSelectionMade:true}:{}),generations:[...inv.generations],safeguardUsed:inv.safeguardUsed}:{}),
@@ -814,13 +838,16 @@ export class RankingSession {
       quizWaitMs:this.waitMs(p),lastAnswer:p.lastAnswer,correct:p.correct,answered:p.answered,
       ...(this.signature?{quizStreak:p.quizStreak,streakBonusTotal:p.streakBonusTotal}:{}),
       initialQuizComplete:p.initialAnswered===p.initialQuestionCount,initialAnswered:p.initialAnswered,initialQuestionCount:p.initialQuestionCount,initialCorrect:p.initialCorrect,
-      initialRank:p.initialRank,initialRating:p.initialRating,initialLevel:p.initialLevel,initialBuilds:p.initialBuilds?.map(initialBuildSummary)??null,tournamentSelection:p.tournamentSelection??null,
+      initialRank:this.paired?null:p.initialRank,initialRating:this.paired?null:p.initialRating,initialLevel:p.initialLevel,initialBuilds:p.initialBuilds?.map(initialBuildSummary)??null,tournamentSelection:p.tournamentSelection??null,
       ...(this.tournament||this.room.settings.mode==='tournament'?publicBuild(p.build):{}),
       queueCancelled:!!p.queueCancelled,queue:p.queue?{slotId:p.queue.slotId,queuedAt:p.queue.queuedAt}:null,currentMatch:p.currentMatch,
       ...(this.signature?leagueFields(p):{}),rating:p.rating,rank:this.seeded?standings.find(r=>r.id===p.id)?.rank??null:null,ratingDelta:p.ratingDelta,bestRating:p.bestRating,
+      ...(myTeam?{duoId:myTeam.id,rank:this.seeded?myTeam.rank:null,rating:myTeam.rating,activityPoints:myTeam.activityPoints,
+        leagueScore:myTeam.leagueScore,wins:myTeam.wins,losses:myTeam.losses,officialLeagueMatches:myTeam.officialLeagueMatches}:{}),
       recentMatches:p.recentMatches.map(id=>{const record=this.records.get(id),r=record?.summary;if(!r)return null;const own=r.players?.find(x=>x.id===p.id);return {...r,replayAvailable:record.bytes?.length>0,
         ...(this.signature&&own?{entryIdentity:{slotId:own.slotId,instanceId:own.instanceId,generation:own.generation}}:{}),
-        opponent:r.participants?.find(x=>x.id!==p.id)??null,result:r.status==='void'?'void':r.draw?'draw':r.winnerId?r.winnerId===p.id?'win':'loss':'unknown',
+        opponent:r.participants?.find(x=>r.mode==='duo'?x.teamId!==own?.teamId:x.id!==p.id)??null,
+        result:r.status==='void'?'void':r.mode==='duo'?(r.winnerTeamId===own?.teamId?'win':'loss'):r.draw?'draw':r.winnerId?r.winnerId===p.id?'win':'loss':'unknown',
         ratingDelta:own?.delta??null,summary:own??null};}).filter(Boolean),
       autoFinalized:p.autoFinalized??[],achievements:clone(p.achievements),combatRecords:clone(p.combatRecords),goals:[
         ...(this.teamMode?[]:[{id:'two-profiles',name:'서로 다른 공 2종 출전',current:Math.min(2,p.achievements.profiles.length),target:2,complete:p.achievements.profiles.length>=2}]),

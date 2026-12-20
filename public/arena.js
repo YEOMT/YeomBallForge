@@ -1,3 +1,5 @@
+import {combatTarget} from './duo-target.js';
+import {drawDuoZones,drawDuoMarks,duoVerdict} from './duo-canvas.js';
 import {pathInk,statusInk,objectInk,receipts} from './identity-ink.js';
 import {drawSuperArmor} from './super-armor.js';
 import {court315,contacts315,drawReels315} from './parts315.js';
@@ -484,8 +486,8 @@ export class ArenaView{
     }else{
       this.domainPaint.draw(c,f,this.options);
       if(f.abilityRevision>=21)court315(c,f,players,sample.tick,this.options,this.motionTrails);
-      const board=players.some(b=>b.four?.pantry)?{...f,balls:players}:f;
-      for(const b of players)drawFour(c,b,players.find(p=>p.id!==b.id),sample.tick,board,nextBalls.get(b.id),t,reserved);
+      const board=players.some(b=>b.four?.pantry)?{...f,balls:players,viewerId:this.options.playerId}:f;
+      for(const b of players)drawFour(c,b,combatTarget(b,players),sample.tick,board,nextBalls.get(b.id),t,reserved);
       if(this.options.effects!==false)for(const tail of this.afterglow.view(now)){
         c.save();c.globalAlpha=tail.opacity;
         if(tail.object.signature)drawSignatureObject(c,tail.object,tail.owner,sample.tick,this.options,true);
@@ -494,9 +496,10 @@ export class ArenaView{
       }
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
+        if(f.mode==='duo')drawDuoZones(c,f);
         if(f.abilityRevision>=19)for(const b of players)pathInk(c,b,f,sample.tick,this.options.reduced||this.options.effects===false);
         for(const b of players)if(b.six&&b.classId!=='sig_bomb_reborn'){
-          drawSixParts(c,b,players.find(p=>p.id!==b.id),sample.tick,this.options,f,nextBalls.get(b.id),t);
+          drawSixParts(c,b,combatTarget(b,players),sample.tick,this.options,f,nextBalls.get(b.id),t);
         }
         for(const o of f.objects){
           if(o.kind==='steelball'){
@@ -599,12 +602,12 @@ export class ArenaView{
     }
     if(final)terminalCue(c,f,end.age,this.options);
     if(!final)for(const b of players)if(b.six){
-      if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,players.find(p=>p.id!==b.id),sample.tick,this.options,f);
+      if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,combatTarget(b,players),sample.tick,this.options,f);
       if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f);
     }
     if(!final&&f.abilityRevision>=9&&this.options.effects!==false){
       for(const b of players)if(b.classId.startsWith('sig_')){
-        drawContactState(c,b,players.find(t=>t.id!==b.id),sample.tick,this.options,this.fx,sample.next.events);
+        drawContactState(c,b,combatTarget(b,players),sample.tick,this.options,this.fx,sample.next.events);
       }
     }
     const quality={low:this.options.low,reduced:this.options.reduced,tick:sample.tick,trail:f.abilityRevision>=5?.7:1};
@@ -711,6 +714,7 @@ export class ArenaView{
     if(!final&&f.abilityRevision>=21)contacts315(c,f,players,sample.tick,this.fx,this.options);
     if(f.abilityRevision>=20)render314(c,f,players,this.fx,now,this.options,final);
     if(!final&&f.abilityRevision>=19)receipts(c,this.fx,byId,f,now,this.options);
+    if(f.mode==='duo')drawDuoMarks(c,f,players,this.options.playerId);
     c.restore();drawWalls(c,f);
     c.setTransform(d,0,0,d,0,0);
     const burning=f.burning&&!f.done&&f.tick-(f.burningStartTick??1800)<54;
@@ -766,6 +770,7 @@ export class ArenaView{
       }
     }
     if(final)drawFinishTitle(c,final,end,{x:ox,y:oy,width:f.width*scale,height:f.height*scale});
+    else if(f.mode==='duo')duoVerdict(c,f,w,h,hudHeight);
     else drawBattleOverlay(c,f,{width:w,height:h,hudHeight},now,this.fx,{...this.options,selected:this.selected});
   }
 }

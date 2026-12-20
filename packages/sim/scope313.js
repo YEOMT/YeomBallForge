@@ -3,7 +3,7 @@ import {interceptWard} from './signature-primitives.js';
 import {crossing,entry,round,clamp} from './geometry313.js';
 import {absorbShadow} from './shadow313.js';
 
-const fits=(z,x,y,r)=>z&&x-r>=z.left&&x+r<=z.right&&y-r>=0&&y+r<=z.bottom;
+const fits=(z,x,y,r)=>z&&x-r>=z.left&&x+r<=z.right&&y-r>=(z.top??0)&&y+r<=z.bottom;
 function reload(c,d,miss,zone){
   const {p,tick}=c;
   d.misses=miss?d.misses+1:0;
@@ -69,7 +69,7 @@ function shoot(c,d,o,at,second){
   c.note('scope-shot',{rootAttackId:d.root.id,abilityId:d.root.abilityId,objectId:o.id,endX,endY,index,reason:blocked});
   if(!blocked)c.hit(d.root,'scope-shot',amount,{push:c.J*(.12+(p(6)==='a'?.04:0))/(d.mode==='b'?2:1),
     reactive:false,fromX:b.x,fromY:b.y,endX,endY});
-  if(o.second&&!second){d.circles=[o];d.second=tick+10;}
+  if(o.second&&!second){d.circles=[o];d.second=tick+10;d.followId=t.id;}
   else reload(c,d,false,o.zone);
 }
 export function scope(c,phase){
@@ -87,17 +87,22 @@ export function scope(c,phase){
   if(d.second){
     const o=d.circles[0];
     if(tick===d.second){
-      if(Math.hypot(t.x-o.x,t.y-o.y)<=o.r+t.r)shoot(c,d,o,1,true);
+      const previous=a.index.get(d.followId);
+      if(previous?.alive&&Math.hypot(previous.x-o.x,previous.y-o.y)<=o.r+previous.r){
+        s.eventTarget=previous;shoot(c,d,o,1,true);s.eventTarget=null;
+      }
       else {c.note('scope-lost',{rootAttackId:d.root.id});reload(c,d,false,o.zone);}
     }
     return;
   }
-  let first,at=Infinity;
+  let first,target,at=Infinity;
   for(const o of d.circles)if(tick>=o.from){
-    const time=crossing(a,t,o,o.r+t.r,tick===o.from);
-    if(time<at){first=o;at=time;}
+    for(const foe of a.duo?c.b.foes:[t])if(foe.alive){
+      const time=crossing(a,foe,o,o.r+foe.r,tick===o.from);
+      if(time<at){first=o;at=time;target=foe;}
+    }
   }
-  if(first)shoot(c,d,first,at,false);
+  if(first){s.eventTarget=target;shoot(c,d,first,at,false);s.eventTarget=null;}
 }
 export function scopeView(d,tick){
   return {ready:d.ready,mode:d.mode,second:d.second,root:d.root?.id,

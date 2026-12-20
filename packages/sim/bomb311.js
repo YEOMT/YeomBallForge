@@ -1,3 +1,4 @@
+import {areaHit} from './area-hit.js';
 // A charge is a mark, never a second free-moving body. Its launch normal,
 // cooldown and initial domain are frozen at contact. The mark position and
 // region at each detonation are sampled from the authoritative target.
@@ -27,7 +28,7 @@ function attach(c,s,e){
   const root=c.root(base*(scale+(p(18)==='b'?.10:0)),e);
   s.lastEpisode=e.contactEpisodeId;
   s.ready=tick+cooldown;
-  s.mark={root,nx,ny,base,scale,zone,ult,start:tick,until:tick+fuse,second:false};
+  s.mark={target:t,root,nx,ny,base,scale,zone,ult,start:tick,until:tick+fuse,second:false};
   s.stats.attached++;
   c.note('bomb311-attach',{x:t.x,y:t.y,contactEpisodeId:e.contactEpisodeId,
     rootAttackId:root.id,duration:fuse,from:tick+fuse,nx,ny});
@@ -49,8 +50,14 @@ function explode(c,s,m){
   if(!m.second)s.stats.fused++;
   s.stats.exploded++;
   c.note('bomb311-fused',{rootAttackId:root.id,abilityId:root.abilityId,x:t.x,y:t.y,r});
-  c.hit(root,'bomb311-blast',amount,{nx,ny,push,x:t.x,y:t.y,comboIndex:m.second?2:1,
+  areaHit(c,root,'bomb311-blast',amount,t,{nx,ny,push,x:t.x,y:t.y,comboIndex:m.second?2:1,
     final:share!==.45});
+  if(c.a.duo)for(const other of c.b.foes){
+    if(other===t||!other.alive)continue;
+    const d=Math.hypot(other.x-t.x,other.y-t.y);
+    if(d<=other.r+r)areaHit(c,root,'bomb311-blast',amount,other,{x:t.x,y:t.y,
+      nx:(other.x-t.x)/(d||1),ny:(other.y-t.y)/(d||1),push,comboIndex:m.second?2:1,final:share!==.45});
+  }
   if(share===.45){m.second=true;m.start=tick;m.until=tick+11;}
   else s.mark=null;
 }
@@ -64,7 +71,12 @@ export function bomb311(c,phase,e){
   const s=c.s.state.bomb311;
   if(phase==='contact')attach(c,s,e);
   if(phase==='step'){
-    if(s.mark&&tick>=s.mark.until)explode(c,s,s.mark);
+    if(s.mark&&!s.mark.target.alive){s.mark=null;s.stats.cancelledByKO++;}
+    if(s.mark&&tick>=s.mark.until){
+      c.s.eventTarget=s.mark.target;
+      explode(c,s,s.mark);
+      c.s.eventTarget=null;
+    }
     if(s.blast&&tick-s.blast.at>=12)s.blast=null;
     if(s.wall&&s.wall.until<tick)s.wall=null;
   }
@@ -74,10 +86,10 @@ export function bomb311(c,phase,e){
     if(s.recoilId!==attackId){
       c.kick(b,-nx,-ny,J*.15*(p(15)==='c'?.92:1));
       s.recoilId=attackId;
-      if(p(9)==='c')s.wall={until:tick+30,nx,ny};
+      if(p(9)==='c')s.wall={target:t,until:tick+30,nx,ny};
     }
   }
-  if(phase==='enemy-wall'&&s.wall&&s.wall.until>=tick){
+  if(phase==='enemy-wall'&&s.wall&&s.wall.target===t&&s.wall.until>=tick){
     // One rebound, never a second damage claim against the burst budget.
     if(s.wall.nx*e.nx+s.wall.ny*e.ny>0){
       const n=Math.hypot(e.nx,e.ny)||1;
@@ -92,7 +104,7 @@ export function bomb311(c,phase,e){
 }
 
 export function bombSnapshot(b){
-  const {bomb311:s}=b.sig.state,t=b.sig.enemy;
+  const {bomb311:s}=b.sig.state,t=s.mark?.target??b.sig.enemy;
   if(!s.mark&&!s.blast)return;
   return {...(s.mark?{attached:{x:t.x,y:t.y,start:s.mark.start,until:s.mark.until,r:t.r,second:s.mark.second}}:{}),
     ...(s.blast?{blast:{...s.blast}}:{})};

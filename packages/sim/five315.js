@@ -75,7 +75,7 @@ function potential(c,phase,e){
   if(inside&&approach&&!f.entered){
     f.entered=true;
     if(tick>=f.nextRepel&&d>b.r+t.r&&b.teleportedAt!==tick&&t.teleportedAt!==tick&&
-       !a.sig.grip39&&!isMotionFrozen(a,b)&&!untouchable(t,tick)){
+       !(a.sig.grip39||b.grip||t.grip)&&!isMotionFrozen(a,b)&&!untouchable(t,tick)){
       const surge=c.ult==='c'&&c.use();
       const push=(.20+(p(3)==='c'?.05:0)+(surge?.22:0))*c.J;
       c.kick(t,dx/d,dy/d,push);
@@ -91,7 +91,7 @@ function potential(c,phase,e){
       c.note('potential-repel');
     }
   }
-  if(tick>=f.ready&&d>b.r+t.r+.01&&!a.sig.grip39){
+  if(tick>=f.ready&&d>b.r+t.r+.01&&!(a.sig.grip39||b.grip||t.grip)){
     const lo=p(6)==='b'?.16:.20,hi=p(3)==='b'?.55:.60;
     const ramp=Math.min(1,Math.max(0,(f.distance+(z==='a'?.10:0)-lo)/(hi-lo)));
     const rate=8+28*ramp+2*(p(3)==='a')+3*(f.distance>=.5&&p(12)==='b')+4*!!(z&&p(18)==='b');
@@ -191,7 +191,7 @@ function daesong(c,phase,e){
   }
   if(phase==='before'){
     s.state.drive=1;
-    if(a.sig.grip39||isMotionFrozen(a,b)||b.teleportedAt===tick){
+    if((a.sig.grip39||b.grip||t.grip)||isMotionFrozen(a,b)||b.teleportedAt===tick){
       if(f.phase!=='wait'){f.phase='wait';f.end=tick+120;}
       f.repeatAt=0;
       return;
@@ -208,7 +208,7 @@ function daesong(c,phase,e){
     if(f.phase==='chase')follow(c,f,dx,dy,d);
     return;
   }
-  if(phase!=='step'||tick<f.end||a.sig.grip39||isMotionFrozen(a,b))return;
+  if(phase!=='step'||tick<f.end||(a.sig.grip39||b.grip||t.grip)||isMotionFrozen(a,b))return;
   if(f.phase==='jab'){
     punch(c,f,false);f.jabIndex++;
     if(f.jabIndex>=f.jabs){f.phase='windup';f.end=tick+10;}
