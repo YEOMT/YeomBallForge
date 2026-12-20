@@ -157,7 +157,16 @@ export class DuoInvites {
       if(invalid){this.finish(inv,invalid);continue;}
       const teams=inv.duoIds.map(id=>c.duos.get(id));
       inv.ratings=teams.map(d=>d.rating??initialRating(this.room,d));
-      if(this.room.ranking.startDuoMatch(inv)===false)break;
+      const ranking=this.room.ranking;
+      try{
+        if(ranking.startDuoMatch(inv)===false)break;
+      }catch{
+        // Capacity waits. A failed arena or first frame must vacate all four
+        // seats and must never be retried by the next room tick.
+        ranking.metrics.duoPreparationFailures=(ranking.metrics.duoPreparationFailures??0)+1;
+        this.finish(inv,'경기 준비에 실패했어요. 다시 도전해 주세요.');
+        continue;
+      }
       teams.forEach((d,i)=>d.rating??=inv.ratings[i]);
       c.started=true;
       this.finish(inv,'',true);

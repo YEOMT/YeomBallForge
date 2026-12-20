@@ -221,3 +221,21 @@ test('new-class switch gates duo enrolment, preserves solo and does not interrup
   f.r.duoEnabled=false;
   assert.ok(f.final().tournament);
 });
+
+test('first frame failure frees all four seats without settling or retrying on the next room tick',()=>{
+  const {r,ps,cmd,tick,consent}=start(4,'league_only');
+  const [a,b]=[...r.duo.duos.values()];
+  for(const p of ps)Object.assign(p.inventory.slots[0],signaturePreset('sig_golden',19,'abc','b',3,'a'));
+  let attempts=0;
+  r.ranking.recordFrame=()=>{attempts++;throw Error('simulated codec failure');};
+  cmd('duo.challenge',{duoId:b.id},r.students.get(a.ids[0]));
+  consent();
+  tick(1000);
+  assert.equal(attempts,1);
+  assert.equal(r.ranking.metrics.duoPreparationFailures,1);
+  assert.equal(r.ranking.active.size,0);
+  assert.equal(r.duo.invites.ready.size,0);
+  assert.equal(r.duo.invites.bySeat.size,0);
+  assert.ok(ps.every(p=>!p.currentMatch&&!p.inventory.slots[0].locked));
+  assert.ok([a,b].every(d=>!d.officialMatches&&!d.activityPoints&&d.rating==null));
+});

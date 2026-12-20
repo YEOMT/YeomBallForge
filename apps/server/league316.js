@@ -19,8 +19,10 @@ export function startDuoMatch(r,inv){
     summary:null,rawBytes:8192,storageBytes:8192,maxDecodedFrameBytes:0,recordLimited:false};
   r.recordFrame(match);
   ensure(!match.recordLimited,'전투 기록을 준비하지 못했어요.');
+  const entries=inv.seats.map((p,i)=>p.ai?null:p.inventory.slots[builds[i].slotId]);
+  ensure(entries.every((b,i)=>inv.seats[i].ai||(b&&!b.locked)),'출전 공이 변경됐어요.');
   for(const [i,p] of inv.seats.entries())if(!p.ai){
-    const b=p.inventory.slots[builds[i].slotId];
+    const b=entries[i];
     b.locked=true;b.revision++;
     p.currentMatch=id;r.pendingEndings.delete(p.id);
   }
