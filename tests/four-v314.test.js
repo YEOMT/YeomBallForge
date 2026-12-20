@@ -89,7 +89,7 @@ test('314 · cocoon runs post-settlement once, respects double KO and the last d
     if(death!=='none'){assert.equal(d.phase,'larva');continue}
     const h={source:t};assert.equal(d.phase,'shell');near(guard314(c,h,10),10);
     a.tick=49;near(guard314(c,h,10),3.5);dispatch(b,'post');
-    assert.equal(d.wings,2);enter(c,290);assert.equal(d.wings,0);
+    assert.equal(d.wings,2);enter(c,290);assert.equal(d.wings,2);enter(c,410);assert.equal(d.wings,0);
     dispatch(b,'post');assert.equal(d.phase,'adult');
   }
   const {a,b,c,t,d}=fixture(1);b.hp=1;dispatch(b,'post');a.tick=49;
@@ -120,15 +120,16 @@ test('314 · graze is one swept near miss with clearance, not a collision, telep
 test('314 · mixed root only shields the matching share. No retrospective interlock, lock bypass or DoT',()=>{
   const {c,a,d}=fixture(2);
   const hit=(attackId,share314)=>guard314(c,{attackId,share314},20);
-  near(hit('dot',null),20);near(hit('first',.25),17.9);
+  near(hit('dot',null),20);near(hit('first',.25),17.25);
   near(hit('locked',0),20);enter(c,19);near(hit('first',.5),20);
-  near(hit('second',.25),13.7);assert.ok(view314(c).interlock);
+  near(hit('second',.25),11.75);assert.ok(view314(c).interlock);
   assert.equal(contact(c).signatureDirect,undefined);
   a.tick++;near(contact(c).signatureDirect,.32*c.skillUnit);
   assert.ok(!view314(c).interlock);
-  enter(c,40);near(hit('third',0),20);near(hit('fourth',0),20);
-  enter(c,138);assert.equal(d.guard,'fist');enter(c,139);assert.equal(d.guard,'star');
-  near(hit('fifth',0),20);assert.equal(d.lock,151);
+  enter(c,40);near(hit('vulnerable',0),23);assert.equal(view314(c).form,'attack');
+  enter(c,200);near(hit('third',0),20);near(hit('fourth',0),20);
+  assert.equal(d.guard,'fist');enter(c,201);assert.equal(d.guard,'star');
+  near(hit('fifth',0),20);assert.equal(d.lock,213);
 });
 test('314 · guard caps and expiry, actual absorbed type and no charge at zero budget',()=>{
   const {c,d,s}=fixture(2,20,'a');zone(c);s.charged=true;
@@ -136,7 +137,7 @@ test('314 · guard caps and expiry, actual absorbed type and no charge at zero b
   assert.ok(!s.charged);assert.equal(d.guard,'fist');near(d.used,c.b.maxHp*.1);
   enter(c,100);guard314(c,{attackId:'b',share314:1},30);
   enter(c,190);assert.ok(view314(c).interlock);enter(c,191);assert.ok(!view314(c).interlock);
-  d.used=c.b.maxHp*.40;s.charged=true;
+  enter(c,281);d.used=c.b.maxHp*.40;s.charged=true;
   near(guard314(c,{attackId:'c',share314:1},100),100);assert.ok(s.charged);
 });
 
@@ -246,6 +247,8 @@ function effectTrace(card,on){
       defend(70,1,10000);defend(101,1);enter(c,190);record();
       defend(193,0);defend(214,1,10000);defend(244,0,10000);
       defend(274,1,10000);defend(304,0,10000);defend(334,1,10000);
+      // Wait out each 180 tick assault before testing the cumulative guard budget.
+      for(let i=0;i<6;i++)defend(535+i*200,d.guard==='fist'?1:0,10000);
       dispatch(b,'init');const g=s.state.v314;
       defend(1,0);defend(8,0);enter(c,103);record(g);enter(c,121);record(g);
     }else{

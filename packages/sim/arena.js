@@ -1210,7 +1210,8 @@ function applyDamage(a) {
       if(amount>0&&h.source?.sig&&h.kind==='prism')collectColor(h.source.sig.state,h.projectile);
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
-      const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
+      const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
+        (target.sig?.state.formResistance??1)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
       const pair = a.impact?.pair;
       const bodyContact = pair?.hits.includes(h);

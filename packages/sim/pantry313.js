@@ -59,13 +59,14 @@ export function pantry(c,phase,e){
   if(phase==='before'){
     if(tick>=d.expires)d.shield=0;
     if(tick>=d.trio?.until)d.trio=null;
-    s.state.drive=1+(tick<=d.sprint?.05:0)+(done?.08+(zone()==='b'?.05:0):0);
+    b.cl.mass=b.baseCombat.mass*(done?1.30:1);
+    s.state.drive=1+(tick<=d.sprint?.05:0)+(done?.30+(zone()==='b'?.05:0):0);
   }
   if(phase==='post')gather(c,d);
   if(phase!=='contact'||!e.body)return;
   const z=zone();
   const growth=clamp(d.count*(.02+(p(3)==='a'?.0015:0)+(p(12)==='a'?.002:0)+(z==='a'?.006:0))+
-    (p(9)==='a'&&d.count>=7?.04:0)+(done?(p(15)==='a'?.36:.30):0),0,.90);
+    (p(9)==='a'&&d.count>=7?.04:0)+(done?(p(15)==='a'?.68:.62):0),0,1.20);
   const unit=c.D*(1+growth);
   let bonus=unit*((d.season?.05:0)+(z&&p(18)==='a'?.05:0));
   d.season=false;
@@ -77,7 +78,7 @@ export function pantry(c,phase,e){
     if(!--d.trio.left)d.trio=null;
   }
   if(lane==='c'){bonus+=.20*unit;c.kick(b,-e.nx,-e.ny,.10*e.J_actual);}
-  const push=(p(6)==='c'?.05:0)+(done?(p(15)==='c'?.38:.30):0)+(lane==='c'?.25:0);
+  const push=(p(6)==='c'?.05:0)+(done?(p(15)==='c'?.68:.60):0)+(lane==='c'?.25:0);
   if(push)c.kick(t,e.nx,e.ny,push*e.J_actual);
   if(lane)c.note('pantry-'+lane,{rootAttackId:e.rootAttackId,count:d.trio?.left??0,abilityId:s.ultimate.id});
   bodyBudget(c,e,unit*(b.contactScale??1)+bonus);

@@ -37,11 +37,11 @@ export const pureBonuses={
 // then technique units per D at Lv.10/16/20. No enemy or match state inputs.
 const growth311={
   sig_fencing:[1.37,1.57,1.93,1.94,1.39,1.38,1.65],
-  sig_eclosion:[1.455,1.69,1.97,1.99,1.53,1.56,1.47],
-  sig_polarity:[1.48,1.70,1.93,2.04,1.44,1.53,1.36],
+  sig_eclosion:[1.32,1.51,1.8,1.86,1.22,1.21,1.19],
+  sig_polarity:[1.52,1.79,1.95,2.07,1.44,1.53,1.36],
   sig_paint:[1.45,1.59,2.00,1.86,1.10,1.06,1.29],
   sig_twin_shadow:[1.48,1.63,2.25,2.25,1,1,1],
-  sig_daldong:[1.37,1.59,1.92,1.86,1,1,1],
+  sig_daldong:[1.24,1.46,1.81,1.74,1,1,1],
   sig_shooter:[1.28,1.37,1.62,1.43,1.7,2.1,2.62],
   sig_rebound:[1.22,1.41,1.83,2.11,1,1,1],
   sig_bomb_reborn: [1.46, 1.505, 1.71, 1.255, 2.27, 2.78, 3.67],

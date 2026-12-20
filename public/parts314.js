@@ -32,13 +32,30 @@ function opening(c,b,o,d,tick,f){
   sprite(c,b,'fencing_weak_wedge',x,y,24,15,axis+half);
   sprite(c,b,'fencing_precision_diamond',x,y,d.mark>=tick?20:14);
 }
-function silk(c,b,d,tick){
+function silk(c,b,d,tick,f){
   const {x,y,r}=b;
   if(d.phase==='shell'){
     sprite(c,b,'eclosion_cocoon',x,y,r*3,r*3,0,.9);
     c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*d.shell/100);stroke(c,'#a3fff3',2);
     c.beginPath();c.moveTo(x-5,y-r);c.lineTo(x+2,y-r*.5);c.lineTo(x-4,y-3);
     c.globalAlpha*=Math.max(0,1-Math.min(d.shell/100,(d.end-tick)/48));stroke(c,'white',1);
+  }else if(d.phase==='adult'&&f.abilityRevision>=21){
+    const age=tick-d.opened,unfold=Math.max(0,Math.min(1,age/12));
+    const charge=tick<d.flightEnd?d.wings:0;
+    for(const side of [-1,1]){
+      const live=charge===2||(charge===1&&side===1);
+      const px=x+side*r*(1.16+.14*unfold),py=y-r*.32;
+      const size=r*(1.15+.83*unfold);
+      sprite(c,b,side<0?'eclosion_wing_left':'eclosion_wing_right',px,py,size,size,0,live?1:.72);
+      if(live)sprite(c,b,'eclosion_wing_eye',px,py-r*.64,r*.86);
+    }
+    if(age>=0&&age<48){
+      if(age<18)sprite(c,b,'eclosion_silk_rupture',x,y,r*(2.6+age*.22),r*(2.6+age*.22),0,1-age/18);
+      c.fillStyle='#cefff9';c.lineWidth=3;c.strokeStyle='#0e3d4d';c.lineJoin='round';
+      c.font='bold 12px system-ui';c.textAlign='center';c.textBaseline='middle';
+      const tx=Math.max(30,Math.min(f.width-30,x)),ty=y<r+24?y+r+12:y-r-12;
+      c.strokeText('완전 우화',tx,ty);c.fillText('완전 우화',tx,ty);
+    }
   }else if(d.wings){
     if(d.wings===2)sprite(c,b,'eclosion_wing_left',x-r*1.13,y-r*.26,r*1.8);
     sprite(c,b,'eclosion_wing_right',x+r*1.13,y-r*.26,r*1.8);
@@ -46,9 +63,22 @@ function silk(c,b,d,tick){
 }
 function shield(c,b,d,tick,f){
   const {x,y,r}=b,side=x>f.width/2?-1:1;
-  const dx=x+side*r*.91,dy=y+(y<2*r?1:-1)*r*.65;
-  if(d.interlock)sprite(c,b,'polarity_interlock_ready',x,y,r*3.15);
-  sprite(c,b,'polarity_'+d.guard+'_shield',dx,dy,r*1.38,r*1.38,0,!d.remaining?.28:tick<d.lock?.6:1);
+  // The link is a solid badge, not a ring. Keep both it and the shield
+  // outside the eyes, including the one guard tick before the form flips.
+  const sign=y<2.4*r?1:-1;
+  const dx=x+side*r*(d.form?1.16:.91),dy=y+sign*r*(d.form?.94:.65);
+  if(d.interlock){
+    const badge=d.form?r*1.56:r*3.15;
+    sprite(c,b,'polarity_interlock_ready',d.form?Math.max(.82*r,Math.min(f.width-.82*r,x)):x,
+      d.form?y+sign*1.72*r:y,badge);
+  }
+  if(d.form==='attack'){
+    c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*Math.max(0,d.formTicks)/180);
+    stroke(c,'#ff9f48',2);
+    return;
+  }
+  const size=r*(d.form?1.06:1.38);
+  if(!d.interlock||!d.form)sprite(c,b,'polarity_'+d.guard+'_shield',dx,dy,size,size,0,!d.remaining?.28:tick<d.lock?.6:1);
   if(d.pair){c.beginPath();c.arc(dx,dy+10,3,0,Math.PI*2);stroke(c,'white',1.8)}
 }
 const stamps=['drop','flower','diamond'];
@@ -90,7 +120,7 @@ export function render314(c,f,players,fx,now,opts,final){
     if(!d||!o)continue;
     c.save();
     if(d.axis)opening(c,b,o,d,f.tick,f);
-    if(d.phase)silk(c,b,d,f.tick);
+    if(b.classId==='sig_eclosion'&&d.phase)silk(c,b,d,f.tick,f);
     if(d.guard)shield(c,b,d,f.tick,f);
     if(d.strips)strips(c,b,o,d,f.tick,f);
     c.restore();
@@ -101,7 +131,12 @@ export function render314(c,f,players,fx,now,opts,final){
     const u=(now-e.at)/240;
     if(u<0||u>=1)continue;
     const b=players.find(p=>p.id===e.sourceId);if(!b)continue;
-    c.save();c.globalAlpha*=1-u*u;c.translate(e.x,e.y);
+    c.save();
+    if(b.four?.form&&e.kind.startsWith('polarity-')){
+      c.beginPath();c.rect(-80,-80,f.width+160,f.height+160);
+      c.moveTo(b.x+b.r,b.y);c.arc(b.x,b.y,b.r,0,Math.PI*2);c.clip('evenodd');
+    }
+    c.globalAlpha*=1-u*u;c.translate(e.x,e.y);
     const a=Math.atan2(e.ny||0,e.nx||0),w=34+24*u;
     switch(e.kind){
       case 'fencing-touch':
