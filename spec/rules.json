@@ -1,12 +1,13 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.15.0",
-  "combatVersion": "3.15.0",
+  "version": "3.16.0",
+  "combatVersion": "3.16.0",
   "finalModes": ["individual_tournament", "black_white", "league_only"],
-  "baseCommit": "cb262fa479bd806511d8e4f6a6483c5ff9a65792",
+  "baseCommit": "e4c5bf76a8e38f4a381e3e5497e28b6e803b800d",
   "rulesetId": "signature-v3",
-  "abilityRevision": 21,
+  "abilityRevision": 22,
   "economyVersion": "signature-economy-v3.15.0",
+  "duo": {"size":260,"teamSize":2,"formationSeconds":60,"pairSeconds":15,"consentSeconds":20,"friendlyDamage":false,"goalsPerElimination":3},
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [

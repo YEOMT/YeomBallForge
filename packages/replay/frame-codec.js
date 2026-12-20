@@ -15,18 +15,22 @@ const between = (v,low,high) => Number.isFinite(v) && v>=low && v<=high;
 function validateContacts(frame) {
  if(frame?.contacts===undefined)return;
  const {contacts,balls,width,height,tick}=frame;
- if(!Array.isArray(contacts)||contacts.length>2||!Array.isArray(balls)||balls.length!==2||
+ const duo=frame.mode==='duo';
+ if(!Array.isArray(contacts)||contacts.length>(duo?12:2)||!Array.isArray(balls)||balls.length!==(duo?4:2)||
     !between(width,1,4096)||!between(height,1,4096))fail('접점 개수 또는 전장');
- let previous=-Infinity;
+ const last=new Map();
  for(const c of contacts){
+   const pair=c?.i+':'+c?.j;
+   const previous=last.get(pair)??-Infinity;
    if(!c||typeof c!=='object'||Object.keys(c).some(key=>!contactKeys.has(key))||
       !Number.isInteger(c.tick)||c.tick<=0||c.tick<=tick-12||c.tick>tick||c.tick-previous<6||
-      c.i!==0||c.j!==1||c.order!==0||!between(c.x,0,width)||!between(c.y,0,height)||
+      (duo?(!Number.isInteger(c.i)||!Number.isInteger(c.j)||c.i<0||c.i>=c.j||c.j>=4||
+         !Number.isInteger(c.order)||c.order<0||c.order>5):c.i!==0||c.j!==1||c.order!==0)||!between(c.x,0,width)||!between(c.y,0,height)||
       !between(c.nx,-1,1)||!between(c.ny,-1,1)||Math.abs(Math.hypot(c.nx,c.ny)-1)>.001||
       !between(c.speed,.1,(width+height)*120)||!between(c.strength,0,1)||
       !between(c.di,0,850)||!between(c.dj,0,850)||typeof c.ai!=='boolean'||typeof c.aj!=='boolean'||
       !Number.isInteger(c.paid)||!between(c.paid,0,3))fail('접점 필드');
-   previous=c.tick;
+   last.set(pair,c.tick);
  }
 }
 export function validateEncodedFrame(frame){

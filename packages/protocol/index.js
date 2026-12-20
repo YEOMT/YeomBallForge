@@ -13,7 +13,7 @@ export function finalSettings(settings,msg){
   const finalMode=settings.mode==='ranking'?mode:'league_only';
   return {finalMode,finalTournament:finalMode==='individual_tournament'};
 }
-export const DEFAULTS = Object.freeze({ mode: 'ranking', sessionMinutes:15, finalMode:'league_only', finalTournament:false, packId:'all', questionCount: 50, quizSeconds: PREPARATION.quizMs/1000, forgeSeconds: PREPARATION.forgeMs/1000 });
+export const DEFAULTS = Object.freeze({ partyMode:'solo', formationSeconds:60, mode: 'ranking', sessionMinutes:15, finalMode:'league_only', finalTournament:false, packId:'all', questionCount: 50, quizSeconds: PREPARATION.quizMs/1000, forgeSeconds: PREPARATION.forgeMs/1000 });
 export const MAX_STUDENTS = 30;
 export const MAX_PAYLOAD = 128 * 1024;
 

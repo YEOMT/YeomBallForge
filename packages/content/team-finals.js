@@ -19,9 +19,9 @@ function order(team){
   return [...byRole('regular').reverse(),...byRole('vice2'),...byRole('vice1'),...byRole('captain')];
 }
 
-export function teamPlan(rows){
+export function teamPlan(rows,{paired=false}={}){
   ensure(rows.length>=2&&rows.length<=MAX_STUDENTS&&new Set(rows.map(p=>p.id)).size===rows.length&&
-    rows.every((p,i)=>p.id&&p.leagueRank===i+1&&Number.isInteger(p.displayLevel)&&p.displayLevel>=1&&p.displayLevel<=23),
+    rows.every((p,i)=>p.id&&p.leagueRank===i+1&&Number.isInteger(p.displayLevel*(paired?2:1))&&p.displayLevel>=1&&p.displayLevel<=23),
     '팀전 구성 불가 · 참가자와 리그 순위를 확인하세요.');
   const black=[],white=[],count=Math.floor(rows.length/2);
   for(const row of rows)(row.leagueRank%4<=1?black:white).push(row);

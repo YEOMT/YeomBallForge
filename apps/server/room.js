@@ -1,3 +1,4 @@
+import {DuoClass,DUO_COMMANDS} from './duo.js';
 import {skipBudget} from './skip-budget.js';
 import {TeamFinal,TEAM_COMMANDS} from './team-finals.js';
 import {championship} from './championship.js';
@@ -59,6 +60,7 @@ export class Room {
     this.phaseRevision = 0;
     this.phase = 'LOBBY';
     this.settings = { ...DEFAULTS };
+    this.duo=new DuoClass(this);
     this.economyRules=signatureBuild(this)?SIGNATURE_ECONOMY:ECONOMY_RULES;
     this.bank = defaultBank();
     this.teacher = member('teacher', '교사',this.rulesetId);
@@ -88,6 +90,7 @@ export class Room {
     const user = member('student', name.trim(),this.rulesetId);
     while (user.id === this.teacher.id || this.students.has(user.id)) user.id = randomBytes(9).toString('base64url');
     user.waiting = this.phase !== 'LOBBY' && !(this.settings.mode==='ranking'&&['QUIZ','FORGE','ACTIVE'].includes(this.phase));
+    if(this.settings.partyMode==='duo'&&['review','confirmed'].includes(this.duo.phase))user.waiting=true;
     this.students.set(user.id, user);
     if(this.ranking&&!user.waiting)this.ranking.join(user);
     return user;
@@ -95,6 +98,7 @@ export class Room {
   active() { return [...this.students.values()].filter(p => !p.waiting); }
   startQuiz(now) {
     ensure(this.phase === 'LOBBY', '로비에서 시작할 수 있습니다.');
+    if(this.settings.partyMode==='duo')ensure(this.duo.phase==='confirmed','짝 정하기와 편성 확인을 먼저 마치세요.');
     if(this.settings.finalMode==='black_white')ensure(signatureBuild(this)&&this.active().length>=2,'흑백 팀 결정전은 학생 2명 이상이 필요합니다.');
     ensure(this.students.size, '참가 학생이 한 명 이상 필요합니다.');
     ensure(this.active().some(p=>p.socket?.readyState===1), '접속 중인 학생이 한 명 이상 필요합니다.');
@@ -110,7 +114,7 @@ export class Room {
   setPhase(phase, now, seconds = 0) {
     if(phase==='RESULTS'&&signatureBuild(this)&&this.ranking&&!this.awards){
       const league=this.settings.mode==='ranking'?this.ranking.finalStandings:null;
-      const cup=this.competition?.done?this.competition.results.tournament:null;
+      const cup=this.competition?.done?this.competition.results.tournament:this.teamFinal?.podium;
       this.awards=championship(league,cup);
     }
     if(phase==='RESULTS'&&(this.competition?.done||this.teamFinal||this.ranking?.teamMode)&&signatureBuild(this)){
@@ -151,7 +155,16 @@ export class Room {
     this.teacher.focus=this.teacher.pinnedMatchId=null;
     this.teamFinal=new TeamFinal(this,standings,now);
   }
+  startDuoFinal(now,standings,tournament){
+    ensure(!this.teamFinal&&!this.competition,'이미 결선이 시작됐습니다.');
+    this.teacher.focus=this.teacher.pinnedMatchId=null;
+    this.teamFinal=new TeamFinal(this,standings.filter(x=>x.eligible),now,tournament);
+  }
   startTournament(now,seedOrder=null){
+        if(this.settings.partyMode==='duo'){
+          this.ranking.finalsStarted=true;
+          return this.startDuoFinal(now,this.ranking.finalStandings??this.duo.standings(),true);
+        }
         ensure(this.settings.mode==='tournament'||this.ranking?.finalsStarted,'새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
         const builds = this.active().map(p => ({ ...signatureCombatFields(p.build),id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
           classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: p.build.element, traitId:p.build.traitId }));
@@ -165,6 +178,16 @@ export class Room {
         return this.setPhase('LOCKED', now, 5);
   }
   tick(now,scheduled=true) {
+    if(this.closed)return false;
+    if(this.phase==='ACTIVE'){
+      const changed=this.stepRoom(now,scheduled);
+      return this.duo.tick(now)||changed;
+    }
+    const duoChanged=this.duo.tick(now);
+    const changed=this.stepRoom(now,scheduled);
+    return duoChanged||changed;
+  }
+  stepRoom(now,scheduled){
     if(this.ranking&&!this.closed&&['QUIZ','FORGE','ACTIVE','DRAINING'].includes(this.phase))return this.ranking.tick(now);
     if (this.closed || this.paused) return false;
     if((this.teamFinal?.skipping||this.cup?.skipping)&&this.teacher.epoch&&!this.teacher.socket){
@@ -221,6 +244,7 @@ export class Room {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
     this.runGeneration++;
+    this.duo=new DuoClass(this);
     this.awards=null;
     this.teacher.autoWatch=true;
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
@@ -274,7 +298,10 @@ export class Room {
     // Replays must keep their original response even across phase changes.
     ensure(p.seen.size < (this.ranking?RANKING_RULES.maxCommands:2048) || ['close', 'rematch', 'lock'].includes(msg.type), '이번 판의 명령 수 제한에 도달했습니다.');
     let result = {};
-    if (TEACHER_COMMANDS.has(msg.type)) {
+    if(DUO_COMMANDS.has(msg.type)){
+      ensure(signatureBuild(this),'시그니처 수업에서 사용할 수 있습니다.');
+      result=this.duo.command(p,msg,now)??{};
+    } else if (TEACHER_COMMANDS.has(msg.type)) {
       ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
       result = this.teacherAction(msg, now);
     } else if (msg.type === 'watch') {
@@ -299,7 +326,7 @@ export class Room {
       if(msg.matchId===null)p.autoWatch=true;
       }
       }
-    } else if(msg.type==='replay'&&this.ranking&&this.settings.mode==='ranking') {
+    } else if(msg.type==='replay'&&this.ranking&&(this.settings.mode==='ranking'||this.teamFinal)) {
       if(this.teamFinal?.records.has(msg.matchId))return this.teamFinal.replay(msg.matchId);
       return this.ranking.replay(p,msg.matchId);
     } else if (msg.type === 'cheer') {
@@ -328,6 +355,7 @@ export class Room {
       }
       }
     }
+    if(this.settings.partyMode==='duo')this.duo.validateLeague();
     if(this.ranking?.invites.entries.size)this.ranking.invites.check();
     this.observeMilestones(p,now);
     if (msg.runId === this.runId) p.seen.set(msg.commandId, { type: msg.type, result:structuredClone(result) });
@@ -349,6 +377,7 @@ export class Room {
   }
   announcementsAt(now){return this.announcements.filter(x=>now-x.at<6500).slice(-2);}
   teacherAction(msg, now) {
+    if(this.duo.reopened)ensure(msg.type==='close','먼저 편성을 확정하세요.');
     if(TEAM_COMMANDS.includes(msg.type)){
       ensure(this.teamFinal,'팀 결선이 아닙니다.');
       return this.teamFinal.command(msg,now);
@@ -356,11 +385,14 @@ export class Room {
     switch (msg.type) {
       case 'settings': {
         ensure(this.phase === 'LOBBY', '로비에서만 설정할 수 있습니다.');
+        ensure(this.settings.partyMode!=='duo'||!['forming','review'].includes(this.duo.phase),'편성 중에는 설정을 바꿀 수 없습니다.');
         const next = { ...this.settings };
         for (const key of Object.keys(next)) if (msg[key] !== undefined) next[key] = msg[key];
         ensure(modes.has(next.mode) && intIn(next.questionCount, 1, 1500) &&
           next.quizSeconds===DEFAULTS.quizSeconds && next.forgeSeconds===DEFAULTS.forgeSeconds && intIn(next.sessionMinutes,1,60) &&
           typeof next.finalTournament==='boolean'&&getPack(next.packId), '랭킹 도전·토너먼트, 문제 60초·강화 60초와 리그 시간(1~60분)을 확인하세요.');
+        ensure(['solo','duo'].includes(next.partyMode)&&[30,60,90,120].includes(next.formationSeconds),'참가 방식과 짝 정하기 시간을 확인하세요.');
+        if(next.partyMode==='duo')ensure(signatureBuild(this)&&this.duoEnabled!==false,'현재 서버에서 새 듀오 수업을 열 수 없습니다.');
         Object.assign(next,finalSettings(next,msg));
         ensure(next.finalMode!=='black_white'||signatureBuild(this),'흑백 팀 결정전은 최신 수업에서만 가능합니다.');
         next.questionCount=this.bank.count;
@@ -380,6 +412,7 @@ export class Room {
         return bankPreview(this.bank, msg.offset);
       case 'remove': {
         ensure(this.phase === 'LOBBY', '로비에서만 참가자를 제외할 수 있습니다.');
+        ensure(!['forming','review'].includes(this.duo.phase),'짝 편성 중에는 출석을 변경하세요.');
         const target = this.students.get(msg.playerId);
         ensure(target, '참가자를 찾을 수 없습니다.');
         this.students.delete(target.id);
@@ -414,7 +447,7 @@ export class Room {
         ensure(this.ranking&&['QUIZ','FORGE','ACTIVE'].includes(this.phase),'준비 또는 자유시간에 종료할 수 있습니다.');
         if(this.phase==='ACTIVE')this.ranking.end(now);else this.ranking.finish();break;
       case 'pause':
-        ensure(!this.paused && !['LOBBY', 'RESULTS'].includes(this.phase), '지금은 일시정지할 수 없습니다.');
+        ensure(!this.paused && (!['LOBBY', 'RESULTS'].includes(this.phase)||this.duo.phase==='forming'), '지금은 일시정지할 수 없습니다.');
         this.left = this.deadline === null ? 0 : Math.max(0, this.deadline - now);
         this.deadline = null;
         this.paused = true;
@@ -422,15 +455,15 @@ export class Room {
         if(this.ranking)this.ranking.lastAt=now;
         break;
       case 'resumeGame':
-        ensure(this.paused, '이미 진행 중입니다.');
+        ensure(this.paused&&!(this.ranking&&this.settings.partyMode==='duo'&&this.duo.phase!=='confirmed'),'편성을 확정하고 다시 진행하세요.');
         this.paused = false;
         this.phaseRevision++;
-        this.deadline = this.teamFinal || this.phase === 'BATTLE' ? null : now + this.left;
+        this.deadline = this.phase==='LOBBY' || this.teamFinal || this.phase === 'BATTLE' ? null : now + this.left;
         this.lastTickAt = now;
         if(this.ranking)this.ranking.lastAt=now;
         break;
       case 'rematch': this.reset(now); break;
-      case 'close': this.ranking?.invites.end();this.closed = true; break;
+      case 'close': this.duo.endLeague();this.ranking?.invites.end();this.closed = true; break;
     }
     return {};
   }
@@ -467,7 +500,7 @@ export class Room {
     if(selected?.done && (this.lastBroadcast?.id!==selected.id||this.lastBroadcast?.tick!==selected.tick))this.lastBroadcast=arenaSnapshot(selected);
   }
   resultsFor(p) {
-    if(this.teamFinal)return {league:this.ranking.leagueStandings,team:this.teamFinal.result??null};
+    if(this.teamFinal)return {league:this.ranking.leagueStandings,team:this.teamFinal.result??null,...(this.teamFinal.podium?{tournament:this.teamFinal.podium}:{})};
     if (!this.competition) return null;
     const results = this.competition.results;
     if(this.ranking?.finalsStarted)return {...results,league:this.ranking.leagueStandings};
@@ -524,14 +557,14 @@ export class Room {
   stateOrder(){return {stateSeq:++this.stateSeq,phaseRevision:this.phaseRevision,runGeneration:this.runGeneration};}
   battlePacket(p){return {type:'battle',runId:this.runId,...this.stateOrder(),battle:this.frame(p,false)};}
   state(p, now) {
-    const order=this.stateOrder();
+    const order=this.stateOrder(),duo=this.duo.view(p,now);
     if(this.ranking) {
-      const current=this.ranking.state(p),isTeacher=p.role==='teacher';
-      if(this.ranking.tournament&&!isTeacher&&this.phase==='RESULTS'){
+      const current=this.ranking.state(p,this.duo.enabled?duo:null),isTeacher=p.role==='teacher';
+      if(this.ranking.tournament&&!this.teamFinal&&!isTeacher&&this.phase==='RESULTS'){
         current.me.recentMatches=[...this.duelReports.values()].filter(m=>m.players.some(x=>x.id===p.id)).slice(-3).reverse()
           .map(m=>({...m,result:m.winnerId===p.id?'win':'loss',opponent:m.players.find(x=>x.id!==p.id)}));
       }
-      return {type:'state',room:{code:this.code,runId:this.runId,...order,phase:this.phase,paused:this.paused,deadline:this.deadline,
+      return {type:'state',room:{code:this.code,runId:this.runId,...order,...(duo?{duo:this.teamFinal?{...duo,duos:[]}:duo}:{}),phase:this.phase,paused:this.paused,deadline:this.deadline,
         serverTime:now,remainingMs:this.teamFinal?this.teamFinal.remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
         choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,
         ...(isTeacher&&this.choiceOnly?{pendingStudents:this.ranking.pendingStudents()}:{}),
@@ -564,7 +597,7 @@ export class Room {
       ...(isTeacher ? { answered: s.answered, correct: s.correct, best: s.build.best } : {})
     }));
     const build=publicBuild(p.build);
-    return { type: 'state', room: { code: this.code, runId: this.runId, ...order, phase: this.phase, paused: this.paused,
+    return { type: 'state', room: { code: this.code, runId: this.runId, ...order,...(duo?{duo:this.teamFinal?{...duo,duos:[]}:duo}:{}), phase: this.phase, paused: this.paused,
       deadline: this.deadline, remainingMs: this.paused ? this.left : Math.max(0, (this.deadline ?? now) - now),
       serverTime: now, settings: this.settings, bankIsDefault:!!this.bank.isDefault, ...this.versions, players, ...(isTeacher ? { bank: bankPreview(this.bank) } : {}),
       battle: this.competition && this.frame(p), results: this.resultsFor(p),
