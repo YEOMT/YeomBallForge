@@ -1,0 +1,839 @@
+{
+  "groups": {
+    "pairs": {
+      "n": 1035,
+      "winsA": 511,
+      "meanSeconds": 18.83,
+      "under10s": 133,
+      "meanFirstContactSeconds": 0.39,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 10.18,
+      "noElimination": 0,
+      "time": 17,
+      "comeback": 167,
+      "double": 44,
+      "goals": 95,
+      "outs": 7,
+      "multiTargetDamagePct": 3.82,
+      "secondaryDamagePct": 1.33,
+      "maxTickEvents": 20,
+      "maxEvents": 2589
+    },
+    "mirror": {
+      "n": 315,
+      "winsA": 152,
+      "meanSeconds": 17.84,
+      "under10s": 122,
+      "meanFirstContactSeconds": 0.4,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 12.69,
+      "noElimination": 1,
+      "time": 13,
+      "comeback": 53,
+      "double": 38,
+      "goals": 35,
+      "outs": 3,
+      "multiTargetDamagePct": 4.07,
+      "secondaryDamagePct": 1.39,
+      "maxTickEvents": 25,
+      "maxEvents": 739
+    },
+    "risk": {
+      "n": 64,
+      "winsA": 27,
+      "meanSeconds": 20.44,
+      "under10s": 3,
+      "meanFirstContactSeconds": 0.38,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 8.25,
+      "noElimination": 0,
+      "time": 1,
+      "comeback": 7,
+      "double": 4,
+      "goals": 14,
+      "outs": 1,
+      "multiTargetDamagePct": 1.85,
+      "secondaryDamagePct": 0.56,
+      "maxTickEvents": 17,
+      "maxEvents": 627
+    },
+    "swap": {
+      "n": 64,
+      "winsA": 33,
+      "meanSeconds": 20.4,
+      "under10s": 6,
+      "meanFirstContactSeconds": 0.38,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 8.67,
+      "noElimination": 0,
+      "time": 1,
+      "comeback": 9,
+      "double": 4,
+      "goals": 23,
+      "outs": 3,
+      "multiTargetDamagePct": 1.31,
+      "secondaryDamagePct": 0.36,
+      "maxTickEvents": 15,
+      "maxEvents": 772
+    },
+    "reverse": {
+      "n": 64,
+      "winsA": 32,
+      "meanSeconds": 20.69,
+      "under10s": 3,
+      "meanFirstContactSeconds": 0.38,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 8.81,
+      "noElimination": 0,
+      "time": 1,
+      "comeback": 9,
+      "double": 2,
+      "goals": 14,
+      "outs": 1,
+      "multiTargetDamagePct": 1.43,
+      "secondaryDamagePct": 0.38,
+      "maxTickEvents": 16,
+      "maxEvents": 586
+    }
+  },
+  "sides": {
+    "252": {
+      "n": 60,
+      "winsA": 31,
+      "meanSeconds": 18.88,
+      "under10s": 4,
+      "meanFirstContactSeconds": 0.37,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 9.49,
+      "noElimination": 0,
+      "time": 0,
+      "comeback": 10,
+      "double": 2,
+      "goals": 11,
+      "outs": 2,
+      "multiTargetDamagePct": 2.4,
+      "secondaryDamagePct": 0.84,
+      "maxTickEvents": 18,
+      "maxEvents": 574
+    },
+    "260": {
+      "n": 60,
+      "winsA": 30,
+      "meanSeconds": 19.77,
+      "under10s": 3,
+      "meanFirstContactSeconds": 0.38,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 9.88,
+      "noElimination": 0,
+      "time": 1,
+      "comeback": 8,
+      "double": 1,
+      "goals": 11,
+      "outs": 1,
+      "multiTargetDamagePct": 2.46,
+      "secondaryDamagePct": 0.81,
+      "maxTickEvents": 18,
+      "maxEvents": 578
+    },
+    "268": {
+      "n": 60,
+      "winsA": 32,
+      "meanSeconds": 20.88,
+      "under10s": 4,
+      "meanFirstContactSeconds": 0.4,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 10.09,
+      "noElimination": 0,
+      "time": 1,
+      "comeback": 13,
+      "double": 6,
+      "goals": 10,
+      "outs": 0,
+      "multiTargetDamagePct": 1.79,
+      "secondaryDamagePct": 0.61,
+      "maxTickEvents": 18,
+      "maxEvents": 600
+    }
+  },
+  "aiSides": {
+    "252": {
+      "n": 60,
+      "winsA": 23,
+      "meanSeconds": 16.66,
+      "under10s": 9,
+      "meanFirstContactSeconds": 0.37,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 9.28,
+      "noElimination": 0,
+      "time": 0,
+      "comeback": 13,
+      "double": 2,
+      "goals": 6,
+      "outs": 0,
+      "multiTargetDamagePct": 2.68,
+      "secondaryDamagePct": 0.69,
+      "maxTickEvents": 16,
+      "maxEvents": 573
+    },
+    "260": {
+      "n": 60,
+      "winsA": 26,
+      "meanSeconds": 17.71,
+      "under10s": 7,
+      "meanFirstContactSeconds": 0.39,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 9.83,
+      "noElimination": 0,
+      "time": 0,
+      "comeback": 11,
+      "double": 0,
+      "goals": 5,
+      "outs": 0,
+      "multiTargetDamagePct": 2.86,
+      "secondaryDamagePct": 0.77,
+      "maxTickEvents": 18,
+      "maxEvents": 648
+    },
+    "268": {
+      "n": 60,
+      "winsA": 28,
+      "meanSeconds": 17.7,
+      "under10s": 7,
+      "meanFirstContactSeconds": 0.4,
+      "noBodyContact": 0,
+      "meanFirstOutSeconds": 10.78,
+      "noElimination": 0,
+      "time": 0,
+      "comeback": 9,
+      "double": 2,
+      "goals": 3,
+      "outs": 0,
+      "multiTargetDamagePct": 2.81,
+      "secondaryDamagePct": 0.8,
+      "maxTickEvents": 18,
+      "maxEvents": 643
+    }
+  },
+  "classes": [
+    {
+      "job": "crimson",
+      "plays": 117,
+      "wins": 53,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2728,
+        "burn": 1126,
+        "blaze": 529,
+        "jet": 489,
+        "heat": 376,
+        "signature-heat": 376,
+        "tail": 374
+      }
+    },
+    {
+      "job": "frost",
+      "plays": 126,
+      "wins": 54,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 3329,
+        "icewave": 1032,
+        "signature-guard": 710,
+        "icepath": 539,
+        "icicle": 500,
+        "winter-wave": 489,
+        "splinter": 396
+      }
+    },
+    {
+      "job": "bolt",
+      "plays": 117,
+      "wins": 47,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 1942,
+        "dash": 765,
+        "charge": 562,
+        "pin": 462,
+        "current": 410,
+        "strike": 190,
+        "conduction": 170
+      }
+    },
+    {
+      "job": "mace",
+      "plays": 120,
+      "wins": 63,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 1552,
+        "mace": 277,
+        "joint": 248,
+        "quake": 240,
+        "signature-titan-mace": 220,
+        "crack": 204,
+        "wall-crush": 193
+      }
+    },
+    {
+      "job": "seed",
+      "plays": 113,
+      "wins": 58,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2783,
+        "bloom": 1102,
+        "seed": 930,
+        "pip": 817,
+        "spiral-bloom": 641,
+        "petal": 600,
+        "bloom-chain": 587
+      }
+    },
+    {
+      "job": "blade",
+      "plays": 126,
+      "wins": 55,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 3232,
+        "crescent": 1434,
+        "bladecharge": 1093,
+        "fork": 815,
+        "twelve-moons": 682,
+        "signature-fork": 502,
+        "signature-twelve-moons": 497
+      }
+    },
+    {
+      "job": "portal",
+      "plays": 119,
+      "wins": 52,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 1809,
+        "portal-warning": 436,
+        "portal": 428,
+        "collapse": 423,
+        "rift-lock": 324,
+        "portalstrike": 275,
+        "copied": 246
+      }
+    },
+    {
+      "job": "summoner",
+      "plays": 121,
+      "wins": 44,
+      "noSpecialEvent": 0,
+      "signals": {
+        "shadow": 3263,
+        "augment": 3045,
+        "summon": 849,
+        "familiar": 684,
+        "night-hunt": 616,
+        "soul": 607,
+        "ribbon": 520
+      }
+    },
+    {
+      "job": "crystal",
+      "plays": 122,
+      "wins": 62,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2742,
+        "shard": 986,
+        "signature-guard": 713,
+        "glass-gale": 590,
+        "crystal": 541,
+        "lens": 503,
+        "crush-gate": 445
+      }
+    },
+    {
+      "job": "beam",
+      "plays": 117,
+      "wins": 46,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2003,
+        "lens": 815,
+        "beam": 796,
+        "beamcharge": 501,
+        "signature-horizon": 444,
+        "horizon": 400,
+        "wide": 390
+      }
+    },
+    {
+      "job": "cue_master",
+      "plays": 122,
+      "wins": 54,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2033,
+        "cue-bank": 1520,
+        "hero-cue": 1191,
+        "cue": 865,
+        "pocket": 800,
+        "break": 800,
+        "signature-cue": 461
+      }
+    },
+    {
+      "job": "scrap_mech",
+      "plays": 115,
+      "wins": 57,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2472,
+        "scrap_mech": 1279,
+        "magnet": 367,
+        "airborne": 291,
+        "plate": 262,
+        "exhaust": 229,
+        "booster": 207
+      }
+    },
+    {
+      "job": "prism",
+      "plays": 122,
+      "wins": 54,
+      "noSpecialEvent": 0,
+      "signals": {
+        "prism": 3046,
+        "augment": 2982,
+        "rainbow": 854,
+        "spectrum": 713,
+        "split": 637,
+        "glass": 471,
+        "core": 427
+      }
+    },
+    {
+      "job": "gravity",
+      "plays": 123,
+      "wins": 56,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2747,
+        "collapse": 919,
+        "gravity": 626,
+        "cluster-fall": 463,
+        "signature-well": 436,
+        "signature-binary": 405,
+        "binary": 365
+      }
+    },
+    {
+      "job": "hourglass",
+      "plays": 119,
+      "wins": 54,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2946,
+        "rewind": 648,
+        "hourglass": 578,
+        "trace": 557,
+        "echo": 521,
+        "clock-echo": 440,
+        "hand": 416
+      }
+    },
+    {
+      "job": "gomu_pirate",
+      "plays": 120,
+      "wins": 53,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2713,
+        "knuckle": 2710,
+        "signature-knuckle": 2184,
+        "inflate": 1100,
+        "signature-piston": 956,
+        "piston": 938,
+        "piston-burst": 911
+      }
+    },
+    {
+      "job": "muhahan",
+      "plays": 117,
+      "wins": 63,
+      "noSpecialEvent": 0,
+      "signals": {
+        "augment": 2856,
+        "repel": 1287,
+        "signature-repel": 1258,
+        "fold": 883,
+        "signature-fold": 854,
+        "signature-blue-fold": 791,
+        "blue-fold": 774
+      }
+    },
+    {
+      "job": "sig_brawler",
+      "plays": 126,
+      "wins": 76,
+      "noSpecialEvent": 0,
+      "signals": {
+        "brawler-fist": 1708,
+        "brawler-start": 423,
+        "transcend": 107
+      }
+    },
+    {
+      "job": "sig_taichi",
+      "plays": 117,
+      "wins": 73,
+      "noSpecialEvent": 0,
+      "signals": {
+        "taichi-store": 353,
+        "taichi-release": 274,
+        "taichi-counter": 274,
+        "transcend": 104
+      }
+    },
+    {
+      "job": "sig_rail",
+      "plays": 119,
+      "wins": 55,
+      "noSpecialEvent": 0,
+      "signals": {
+        "rail-slide": 457,
+        "rail-warning": 434,
+        "rail-launch": 421,
+        "rail-ram": 246,
+        "transcend": 153,
+        "rail-cancel": 33,
+        "rail-turn": 4
+      }
+    },
+    {
+      "job": "sig_pure_basic",
+      "plays": 120,
+      "wins": 68,
+      "noSpecialEvent": 120,
+      "signals": {}
+    },
+    {
+      "job": "sig_one_punch",
+      "plays": 119,
+      "wins": 59,
+      "noSpecialEvent": 0,
+      "signals": {
+        "punch-contact": 516,
+        "punch-ready": 270,
+        "wallslam": 158,
+        "transcend": 58
+      }
+    },
+    {
+      "job": "sig_balloon",
+      "plays": 124,
+      "wins": 74,
+      "noSpecialEvent": 0,
+      "signals": {
+        "balloon-contact": 774,
+        "balloon-bounce": 327,
+        "transcend": 88
+      }
+    },
+    {
+      "job": "sig_warlord",
+      "plays": 113,
+      "wins": 45,
+      "noSpecialEvent": 4,
+      "signals": {
+        "grab-release": 462,
+        "grab-start": 232,
+        "wallslam": 190,
+        "transcend": 66,
+        "grab-cancel": 6
+      }
+    },
+    {
+      "job": "sig_golden_spin",
+      "plays": 126,
+      "wins": 36,
+      "noSpecialEvent": 0,
+      "signals": {
+        "steelball-release": 770,
+        "spin-charge": 713,
+        "steelball-impact": 508,
+        "steelball-wall": 361,
+        "transcend": 129,
+        "phi-impact": 27,
+        "phi-complete": 26
+      }
+    },
+    {
+      "job": "sig_vampire",
+      "plays": 119,
+      "wins": 56,
+      "noSpecialEvent": 0,
+      "signals": {
+        "fang-warning": 778,
+        "fang-impact": 531,
+        "vampire-heal": 507,
+        "fang-miss": 235,
+        "transcend": 161
+      }
+    },
+    {
+      "job": "sig_bomb_reborn",
+      "plays": 121,
+      "wins": 63,
+      "noSpecialEvent": 0,
+      "signals": {
+        "bomb311-attach": 619,
+        "bomb311-blast": 616,
+        "bomb311-fused": 598,
+        "transcend": 154
+      }
+    },
+    {
+      "job": "sig_current",
+      "plays": 122,
+      "wins": 58,
+      "noSpecialEvent": 0,
+      "signals": {
+        "current311-return": 1093,
+        "current311-launch": 1016,
+        "current311-end": 943,
+        "current311-out": 831,
+        "current311-back": 471,
+        "current311-whirl": 360,
+        "transcend": 236
+      }
+    },
+    {
+      "job": "sig_dice",
+      "plays": 117,
+      "wins": 63,
+      "noSpecialEvent": 0,
+      "signals": {
+        "dice311-roll": 933,
+        "dice311-release": 914,
+        "dice311-flurry": 435,
+        "dice311-shock": 211,
+        "transcend": 209,
+        "dice311-slam": 183,
+        "double-six": 8
+      }
+    },
+    {
+      "job": "sig_mason",
+      "plays": 122,
+      "wins": 56,
+      "noSpecialEvent": 0,
+      "signals": {
+        "mason311-body": 1239,
+        "mason311-preview": 1111,
+        "mason311-installed": 561,
+        "mason311-break": 516,
+        "mason311-impact": 438,
+        "transcend": 212,
+        "mason311-projectile": 48
+      }
+    },
+    {
+      "job": "sig_pendulum",
+      "plays": 111,
+      "wins": 74,
+      "noSpecialEvent": 0,
+      "signals": {
+        "pendulum311-contact": 854,
+        "pendulum311-apex": 572,
+        "transcend": 119,
+        "pendulum311-arc": 20,
+        "pendulum311-resonance": 18,
+        "pendulum311-echo": 15
+      }
+    },
+    {
+      "job": "sig_sporearmor",
+      "plays": 126,
+      "wins": 80,
+      "noSpecialEvent": 0,
+      "signals": {
+        "spore311-dot": 2958,
+        "spore311-mark": 816,
+        "spore311-guard": 763,
+        "spore311-cloud": 744,
+        "transcend": 190,
+        "spore311-burst": 30,
+        "spore311-bloom": 9
+      }
+    },
+    {
+      "job": "sig_twin_shadow",
+      "plays": 123,
+      "wins": 70,
+      "noSpecialEvent": 0,
+      "signals": {
+        "shadow-guard": 739,
+        "shadow-fuse": 362,
+        "shadow-split": 330,
+        "transcend": 202,
+        "shadow-break": 54,
+        "shadow-reform": 38,
+        "shadow-remainder": 7
+      }
+    },
+    {
+      "job": "sig_daldong",
+      "plays": 117,
+      "wins": 54,
+      "noSpecialEvent": 0,
+      "signals": {
+        "pantry-pick": 1432,
+        "transcend": 253,
+        "pantry-b": 242,
+        "pantry-a": 77,
+        "pantry-c": 47,
+        "pantry-complete": 38
+      }
+    },
+    {
+      "job": "sig_shooter",
+      "plays": 122,
+      "wins": 74,
+      "noSpecialEvent": 0,
+      "signals": {
+        "scope-shot": 953,
+        "scope-preview": 922,
+        "scope-expire": 280,
+        "transcend": 216,
+        "scope-lost": 9
+      }
+    },
+    {
+      "job": "sig_rebound",
+      "plays": 117,
+      "wins": 57,
+      "noSpecialEvent": 0,
+      "signals": {
+        "heat-bounce": 2706,
+        "heat-release": 981
+      }
+    },
+    {
+      "job": "sig_fencing",
+      "plays": 122,
+      "wins": 69,
+      "noSpecialEvent": 0,
+      "signals": {
+        "fencing-miss": 924,
+        "fencing-touch": 362,
+        "fencing-thrust": 362,
+        "transcend": 143
+      }
+    },
+    {
+      "job": "sig_eclosion",
+      "plays": 121,
+      "wins": 64,
+      "noSpecialEvent": 0,
+      "signals": {
+        "graze-enter": 1234,
+        "graze-cancel": 984,
+        "eclosion-graze": 246,
+        "eclosion-cut": 246,
+        "transcend": 186,
+        "eclosion-contact": 136,
+        "eclosion-cocoon": 119
+      }
+    },
+    {
+      "job": "sig_polarity",
+      "plays": 116,
+      "wins": 65,
+      "noSpecialEvent": 0,
+      "signals": {
+        "polarity-switch": 795,
+        "transcend": 303,
+        "polarity-cross": 298,
+        "polarity-auto": 187,
+        "polarity-wave": 141
+      }
+    },
+    {
+      "job": "sig_paint",
+      "plays": 123,
+      "wins": 85,
+      "noSpecialEvent": 0,
+      "signals": {
+        "paint-install": 1897,
+        "paint-stamp": 1054,
+        "transcend": 334,
+        "paint-pop": 310,
+        "paint-burst": 250,
+        "paint-print": 60
+      }
+    },
+    {
+      "job": "sig_potential",
+      "plays": 119,
+      "wins": 46,
+      "noSpecialEvent": 0,
+      "signals": {
+        "potential-repel": 942,
+        "potential-warning": 256,
+        "potential-discharge": 230,
+        "transcend": 193
+      }
+    },
+    {
+      "job": "sig_meteor",
+      "plays": 124,
+      "wins": 70,
+      "noSpecialEvent": 0,
+      "signals": {
+        "meteor-start": 633,
+        "meteor-tail": 544,
+        "meteor-front": 322,
+        "transcend": 280,
+        "shadow-remainder": 1
+      }
+    },
+    {
+      "job": "sig_daesong",
+      "plays": 113,
+      "wins": 51,
+      "noSpecialEvent": 0,
+      "signals": {
+        "daesong-jab": 1025,
+        "daesong-guard": 800,
+        "daesong-heavy": 200,
+        "transcend": 190
+      }
+    },
+    {
+      "job": "sig_slot",
+      "plays": 126,
+      "wins": 69,
+      "noSpecialEvent": 0,
+      "signals": {
+        "slot-paid": 650,
+        "transcend": 291,
+        "slot-reward": 273,
+        "slot-flare": 122,
+        "slot-cherry": 107
+      }
+    },
+    {
+      "job": "sig_golden",
+      "plays": 119,
+      "wins": 65,
+      "noSpecialEvent": 0,
+      "signals": {
+        "golden-shot": 1771,
+        "golden-miss": 647,
+        "transcend": 276,
+        "golden-goal": 250,
+        "shadow-remainder": 1
+      }
+    }
+  ],
+  "completed": 1902
+}

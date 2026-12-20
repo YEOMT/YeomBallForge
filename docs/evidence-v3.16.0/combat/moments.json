@@ -1,0 +1,803 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "key": "arms",
+      "label": "전위볼 · 메테오볼 · 대송볼 · 골든볼",
+      "seed": 316001,
+      "tick": 100,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_potential",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_meteor",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p3"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "sig_daesong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "sig_golden",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 1,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p1"
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "quarters",
+      "label": "동시 영역 전개",
+      "seed": 316001,
+      "tick": 184,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "crimson",
+          "level": 20,
+          "zone": {
+            "id": "v3:crimson:domain:a",
+            "ownerId": "p0",
+            "teamId": "A",
+            "x": 65,
+            "y": 65,
+            "left": 0,
+            "right": 130,
+            "top": 0,
+            "bottom": 130,
+            "xMin": 0,
+            "xMax": 130,
+            "yMin": 0,
+            "yMax": 130,
+            "rightClosed": false,
+            "bottomClosed": false,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p3"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "frost",
+          "level": 20,
+          "zone": {
+            "id": "v3:frost:domain:a",
+            "ownerId": "p1",
+            "teamId": "A",
+            "x": 65,
+            "y": 195,
+            "left": 0,
+            "right": 130,
+            "top": 130,
+            "bottom": 260,
+            "xMin": 0,
+            "xMax": 130,
+            "yMin": 130,
+            "yMax": 260,
+            "rightClosed": false,
+            "bottomClosed": true,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "bolt",
+          "level": 20,
+          "zone": {
+            "id": "v3:bolt:domain:a",
+            "ownerId": "p2",
+            "teamId": "B",
+            "x": 195,
+            "y": 65,
+            "left": 130,
+            "right": 260,
+            "top": 0,
+            "bottom": 130,
+            "xMin": 130,
+            "xMax": 260,
+            "yMin": 0,
+            "yMax": 130,
+            "rightClosed": true,
+            "bottomClosed": false,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "seed",
+          "level": 20,
+          "zone": {
+            "id": "v3:seed:domain:a",
+            "ownerId": "p3",
+            "teamId": "B",
+            "x": 195,
+            "y": 195,
+            "left": 130,
+            "right": 260,
+            "top": 130,
+            "bottom": 260,
+            "xMin": 130,
+            "xMax": 260,
+            "yMin": 130,
+            "yMax": 260,
+            "rightClosed": true,
+            "bottomClosed": true,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "slot",
+      "label": "슬롯 4인 동시 정지",
+      "seed": 316001,
+      "tick": 168,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_slot",
+          "level": 20,
+          "zone": {
+            "id": "v3:sig_slot:domain:a",
+            "ownerId": "p0",
+            "teamId": "A",
+            "x": 65,
+            "y": 65,
+            "left": 0,
+            "right": 130,
+            "top": 0,
+            "bottom": 130,
+            "xMin": 0,
+            "xMax": 130,
+            "yMin": 0,
+            "yMax": 130,
+            "rightClosed": false,
+            "bottomClosed": false,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_slot",
+          "level": 20,
+          "zone": {
+            "id": "v3:sig_slot:domain:a",
+            "ownerId": "p1",
+            "teamId": "A",
+            "x": 65,
+            "y": 195,
+            "left": 0,
+            "right": 130,
+            "top": 130,
+            "bottom": 260,
+            "xMin": 0,
+            "xMax": 130,
+            "yMin": 130,
+            "yMax": 260,
+            "rightClosed": false,
+            "bottomClosed": true,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p3"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "sig_slot",
+          "level": 20,
+          "zone": {
+            "id": "v3:sig_slot:domain:a",
+            "ownerId": "p2",
+            "teamId": "B",
+            "x": 195,
+            "y": 65,
+            "left": 130,
+            "right": 260,
+            "top": 0,
+            "bottom": 130,
+            "xMin": 130,
+            "xMax": 260,
+            "yMin": 0,
+            "yMax": 130,
+            "rightClosed": true,
+            "bottomClosed": false,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "sig_slot",
+          "level": 20,
+          "zone": {
+            "id": "v3:sig_slot:domain:a",
+            "ownerId": "p3",
+            "teamId": "B",
+            "x": 195,
+            "y": 195,
+            "left": 130,
+            "right": 260,
+            "top": 130,
+            "bottom": 260,
+            "xMin": 130,
+            "xMax": 260,
+            "yMin": 130,
+            "yMax": 260,
+            "rightClosed": true,
+            "bottomClosed": true,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p1"
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "pantry",
+      "label": "달동볼 재료 4세트",
+      "seed": 316001,
+      "tick": 73,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_daldong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_daldong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p3"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "sig_daldong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "sig_daldong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p1"
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "shadows",
+      "label": "쌍영볼과 소환볼",
+      "seed": 316001,
+      "tick": 168,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_twin_shadow",
+          "level": 20,
+          "zone": {
+            "id": "v3:sig_twin_shadow:domain:a",
+            "ownerId": "p0",
+            "teamId": "A",
+            "x": 65,
+            "y": 65,
+            "left": 0,
+            "right": 130,
+            "top": 0,
+            "bottom": 130,
+            "xMin": 0,
+            "xMax": 130,
+            "yMin": 0,
+            "yMax": 130,
+            "rightClosed": false,
+            "bottomClosed": false,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_twin_shadow",
+          "level": 20,
+          "zone": {
+            "id": "v3:sig_twin_shadow:domain:a",
+            "ownerId": "p1",
+            "teamId": "A",
+            "x": 65,
+            "y": 195,
+            "left": 0,
+            "right": 130,
+            "top": 130,
+            "bottom": 260,
+            "xMin": 0,
+            "xMax": 130,
+            "yMin": 130,
+            "yMax": 260,
+            "rightClosed": false,
+            "bottomClosed": true,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "summoner",
+          "level": 20,
+          "zone": {
+            "id": "v3:summoner:domain:a",
+            "ownerId": "p2",
+            "teamId": "B",
+            "x": 195,
+            "y": 65,
+            "left": 130,
+            "right": 260,
+            "top": 0,
+            "bottom": 130,
+            "xMin": 130,
+            "xMax": 260,
+            "yMin": 0,
+            "yMax": 130,
+            "rightClosed": true,
+            "bottomClosed": false,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p1"
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "summoner",
+          "level": 20,
+          "zone": {
+            "id": "v3:summoner:domain:a",
+            "ownerId": "p3",
+            "teamId": "B",
+            "x": 195,
+            "y": 195,
+            "left": 130,
+            "right": 260,
+            "top": 130,
+            "bottom": 260,
+            "xMin": 130,
+            "xMax": 260,
+            "yMin": 130,
+            "yMax": 260,
+            "rightClosed": true,
+            "bottomClosed": true,
+            "until": 645
+          },
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "stars",
+      "label": "4 골든볼 · 세 번째 골",
+      "seed": 316002,
+      "tick": 945,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_golden",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_golden",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 3,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p2"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "sig_golden",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 2,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "sig_golden",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": 942,
+          "elimination": "golden_out",
+          "targetId": null
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "survivor",
+      "label": "탈락 후 짝 관전",
+      "seed": 316001,
+      "tick": 1302,
+      "viewer": "p2",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_meteor",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p3"
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_daesong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p3"
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "sig_potential",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": 1267,
+          "elimination": "ko",
+          "targetId": null
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "sig_slot",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": "p0"
+        }
+      ],
+      "outcome": null
+    },
+    {
+      "key": "finish",
+      "label": "1대2 역전",
+      "seed": 316002,
+      "tick": 1196,
+      "viewer": "p0",
+      "balls": [
+        {
+          "id": "p0",
+          "slot": "A1",
+          "name": "민준",
+          "classId": "sig_meteor",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": 1176,
+          "elimination": "ko",
+          "targetId": null
+        },
+        {
+          "id": "p1",
+          "slot": "A2",
+          "name": "서윤",
+          "classId": "sig_daesong",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": 1196,
+          "elimination": "ko",
+          "targetId": null
+        },
+        {
+          "id": "p2",
+          "slot": "B1",
+          "name": "진우",
+          "classId": "sig_potential",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": null,
+          "elimination": null,
+          "targetId": null
+        },
+        {
+          "id": "p3",
+          "slot": "B2",
+          "name": "하늘이별바다구름",
+          "classId": "sig_slot",
+          "level": 20,
+          "zone": null,
+          "totalGoals": 0,
+          "elimTick": 1069,
+          "elimination": "ko",
+          "targetId": null
+        }
+      ],
+      "outcome": {
+        "matchId": "finish",
+        "mode": "duo",
+        "winnerTeamId": "B",
+        "winnerId": "p2",
+        "draw": false,
+        "reason": "ko",
+        "tieRule": "alive",
+        "decisionTick": 1196,
+        "comeback": true,
+        "teams": {
+          "A": {
+            "alive": 0,
+            "hpRatio": 0,
+            "effectiveDamage": 1717.0806239999997
+          },
+          "B": {
+            "alive": 1,
+            "hpRatio": 0.10628506377147694,
+            "effectiveDamage": 1798.29
+          }
+        },
+        "goals": {
+          "p0": 0,
+          "p1": 0,
+          "p2": 0,
+          "p3": 0
+        },
+        "players": [
+          {
+            "id": "p0",
+            "alive": false,
+            "hp": 0,
+            "maxHp": 915.8399999999999,
+            "kills": 1,
+            "teamId": "A",
+            "slot": "A1",
+            "elimination": "ko",
+            "elimTick": 1176,
+            "cycleGoals": 0,
+            "totalGoals": 0,
+            "goalEliminations": 0
+          },
+          {
+            "id": "p1",
+            "alive": false,
+            "hp": 0,
+            "maxHp": 882.45,
+            "kills": 0,
+            "teamId": "A",
+            "slot": "A2",
+            "elimination": "ko",
+            "elimTick": 1196,
+            "cycleGoals": 0,
+            "totalGoals": 0,
+            "goalEliminations": 0
+          },
+          {
+            "id": "p2",
+            "alive": true,
+            "hp": 90.74937600000015,
+            "maxHp": 853.83,
+            "kills": 2,
+            "teamId": "B",
+            "slot": "B1",
+            "elimination": null,
+            "elimTick": null,
+            "cycleGoals": 0,
+            "totalGoals": 0,
+            "goalEliminations": 0
+          },
+          {
+            "id": "p3",
+            "alive": false,
+            "hp": 0,
+            "maxHp": 954,
+            "kills": 0,
+            "teamId": "B",
+            "slot": "B2",
+            "elimination": "ko",
+            "elimTick": 1069,
+            "cycleGoals": 0,
+            "totalGoals": 0,
+            "goalEliminations": 0
+          }
+        ]
+      }
+    }
+  ],
+  "battle": {
+    "width": 1440,
+    "columns": 2,
+    "low": false,
+    "paintSubmissionMs": {
+      "n": 120,
+      "p50": 2.1,
+      "p95": 4.4,
+      "p99": 4.8
+    }
+  },
+  "tablet": {
+    "width": 1024,
+    "columns": 2,
+    "low": false,
+    "paintSubmissionMs": {
+      "n": 120,
+      "p50": 1.9,
+      "p95": 3.5,
+      "p99": 4
+    }
+  },
+  "mobile": {
+    "width": 360,
+    "columns": 1,
+    "low": false,
+    "paintSubmissionMs": {
+      "n": 120,
+      "p50": 1.7,
+      "p95": 3,
+      "p99": 4.8
+    }
+  },
+  "low": {
+    "width": 840,
+    "columns": 2,
+    "low": true,
+    "paintSubmissionMs": {
+      "n": 120,
+      "p50": 1.5,
+      "p95": 2.5,
+      "p99": 3.2
+    }
+  }
+}
