@@ -1,4 +1,5 @@
 import {coreImage,resolveBallVisual} from './visual-assets.js';
+import {five315} from './parts315.js';
 
 // Loading crest for a current roster ball. Preserve its hit radius and
 // class color while the approved same-stage PNG chain decodes. Explicit orb
@@ -6,6 +7,9 @@ import {coreImage,resolveBallVisual} from './visual-assets.js';
 export function paintCorePlaceholder(ctx,ball,x,y,r){
   const art=resolveBallVisual(ball);
   if(!art.coreSources||!(r>0))return false;
+  // R2 newcomers warm their approved artwork before combat. Never substitute
+  // an unrelated ball or a geometric crest while the decoder is pending.
+  if(five315.has(ball.classId))return true;
   ctx.save();
   ctx.translate(x,y);ctx.scale(r,r);
   ctx.fillStyle='#0e192b';ctx.strokeStyle=art.accent;ctx.lineWidth=.07;
@@ -23,7 +27,7 @@ export function paintCore(ctx,ball,x,y,r){
   const image=coreImage(ball);
   if(!image||!(r>0))return false;
   const art=resolveBallVisual(ball);
-  const radius=r*(art.bodyDiameter===.71875?1:.95)/(art.bodyDiameter??(896/1024));
+  const radius=r*((art.bodyDiameter===.71875||five315.has(ball.classId))?1:.95)/(art.bodyDiameter??(896/1024));
   ctx.save();
   try{
     ctx.translate(x,y);

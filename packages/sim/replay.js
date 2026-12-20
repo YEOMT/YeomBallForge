@@ -113,10 +113,11 @@ export function matchMoment(match,playerId,format=String){
   const best=match?.clarity?.top.find(m=>m.sourceId===playerId);
   const attack=best?moveText(best,format):move?eventSummary(move,format):'';
   const rule=tieRules[match?.tieRule];
-  const method=match?.reasonCode==='ko'?'KO':match?.reasonCode==='decision_time'?'시간 판정':
+  const method=match?.reasonCode==='golden_goal'?'3골':match?.reasonCode==='ko'?'KO':match?.reasonCode==='decision_time'?'시간 판정':
     match?.reasonCode==='decision_double_ko'?'동시 타격 판정':'경기 종료';
   let scene=match?.reason||'';
-  if(winner&&method==='KO'){
+  if(method==='3골')scene=name+' 3골 승리';
+  else if(winner&&method==='KO'){
     if(Number.isFinite(winner.hp))scene=name+' 승리 · 남은 HP '+rounded(winner.hp);
     else if(Number.isFinite(winner.damage))scene=name+' 승리'+amount('유효 피해',winner.damage,format);
   }else if(winner&&rule)scene=name+' · '+rule+' 우위';

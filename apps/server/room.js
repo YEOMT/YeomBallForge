@@ -200,6 +200,7 @@ export class Room {
         this.duelLedgers.delete(a.id);
         this.completedDuels.add(a.id);
         const report={matchId:a.id,status:'complete',reason:a.reason,reasonCode:a.outcome.reason,
+          ...(a.outcome.goals?{goals:a.outcome.goals,decisionTick:a.outcome.decisionTick}:{}),
           endedCompetitionTick:this.competition.tick,
           winnerId:a.outcome.winnerId,tieRule:a.outcome.tieRule,durationTicks:a.tick,clarity:ledger.finish(a.tick),
           players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};

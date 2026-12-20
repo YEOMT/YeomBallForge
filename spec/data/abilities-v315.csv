@@ -1,0 +1,116 @@
+class,level,pick,name,contract
+sig_potential,3,a,축전,초당 충전 +2
+sig_potential,3,b,간격,최대 충전 도달 거리 60→55%
+sig_potential,3,c,밀어내기,척력 +0.05J
+sig_potential,6,a,도체,방전 +0.10U
+sig_potential,6,b,여유,저속충전 시작 거리 20→16%
+sig_potential,6,c,완충재,접촉 손실 30→20
+sig_potential,9,a,전류,방전 직후 충전 6 보존
+sig_potential,9,b,이탈,척력 성공 후 36틱 속도 +8%
+sig_potential,9,c,방벽,척력 후 24틱 첫 몸통 피해 -10%
+sig_potential,12,a,번쩍,방전 밀기 +0.08J
+sig_potential,12,b,정렬,거리 50% 이상 초당 +3
+sig_potential,12,c,재가동,척력 대기 -12틱
+sig_potential,15,a,낙차,방전 시 거리 55% 이상 +0.20U
+sig_potential,15,b,절연,접촉 후 충전 정지 -6틱
+sig_potential,15,c,반동,"접촉 시 본인 이탈 0.12J, 90틱 대기"
+sig_potential,16,a,전위차,영역 안 충전 거리 계산 +10%p
+sig_potential,16,b,절연경계,"영역 안 방전 후 최대HP 3% 보호막 90틱, 갱신만"
+sig_potential,18,a,뇌광,영역 안 방전 +0.15U
+sig_potential,18,b,유전체,영역 안 초당 +4
+sig_potential,18,c,완충벽,영역 안 척력 대기 -12틱
+sig_potential,20,a,절연붕괴,다음 방전 +0.95U
+sig_potential,20,b,이중방전,"다음 방전 뒤 충전 55 보존, 다음 180틱 내 재방전 +0.35U"
+sig_potential,20,c,척력폭주,"다음 척력 양쪽 +0.22J 및 충전 +30, 다음 방전 +0.55U"
+sig_meteor,3,a,암핵,전면 +0.06D
+sig_meteor,3,b,불티,꼬리 +0.02U/타
+sig_meteor,3,c,여열,충전 -6틱
+sig_meteor,6,a,돌파,전면 +0.08J
+sig_meteor,6,b,화선,길이 +0.35R
+sig_meteor,6,c,광속,가속 중 목표속도 +5%p
+sig_meteor,9,a,운철,전면 +0.09D
+sig_meteor,9,b,열풍,반각 +5도
+sig_meteor,9,c,재점화,충전 중 첫 벽에서 -10틱
+sig_meteor,12,a,폭심,전면 명중 후 본인 반동 -10%
+sig_meteor,12,b,화구,꼬리 밀기 +0.04J/타
+sig_meteor,12,c,잔광,분사 +8틱
+sig_meteor,15,a,낙성,벽 반사 뒤 24틱 내 전면 +0.18D
+sig_meteor,15,b,연소,세 번째 꼬리 +0.12U
+sig_meteor,15,c,속열,냉각 -8틱
+sig_meteor,16,a,대기권돌파,영역 내 벽 반사 후 24틱 목표속도 +10%p 및 첫 전면 +0.12D
+sig_meteor,16,b,작열유성우,"영역 안 꼬리를 좌우 20도 두 갈래로 분리, 타수 공유"
+sig_meteor,18,a,천추,영역 내 전면 +0.12D
+sig_meteor,18,b,열류,영역 내 꼬리 +0.035U/타
+sig_meteor,18,c,재연,"영역 내 분사 +10틱, 진입 시 1회"
+sig_meteor,20,a,궤도폭격,다음 분사 첫 전면 +0.95D 및 +0.25J
+sig_meteor,20,b,백색화염,"다음 꼬리 길이 +1R, 타당 +0.28U"
+sig_meteor,20,c,연속낙하,"다음 분사 뒤 12틱 간격 36틱 재분사 2회, 각 전면·꼬리 추가분 60%, 꼬리 각 2타"
+sig_daesong,3,a,정권,종결타 +0.10U
+sig_daesong,3,b,쌍권,잽 +1회
+sig_daesong,3,c,보법,추격 속도 +8%p
+sig_daesong,6,a,철권,종결타 +0.10J
+sig_daesong,6,b,속권,잽 간격 -1틱
+sig_daesong,6,c,포착,발동 거리 +1R
+sig_daesong,9,a,집중,잽 1회 줄이고 종결타 +0.36U
+sig_daesong,9,b,솔침,잽 +0.035U/타
+sig_daesong,9,c,전진,추격 최대 +5틱
+sig_daesong,12,a,강골,종결타 사거리 +0.5R
+sig_daesong,12,b,교차,잽 +1회
+sig_daesong,12,c,전환,추격 회전 +2도/틱
+sig_daesong,15,a,일심,잽을 모두 생략하고 생략한 각 잽 위력의 90% 및 +0.18U를 종결타에 이전
+sig_daesong,15,b,연격,잽 전타 적중 후 종결타 +0.24U
+sig_daesong,15,c,재진입,전타 빗나가면 대기 -30틱
+sig_daesong,16,a,송림권장,"영역 안 종결타 +0.25U, +0.12J"
+sig_daesong,16,b,질풍연무,영역 내 공격 시작 시 잽 +1회 및 간격 -1틱
+sig_daesong,18,a,금송,영역 내 종결타 +0.14U
+sig_daesong,18,b,솔바람,영역 내 잽 사거리 +0.6R
+sig_daesong,18,c,돌파,영역 내 추격 종료 시 대기 -15틱
+sig_daesong,20,a,대송정권,"다음 종결타 +1.0U, +0.3J, 교표 인장"
+sig_daesong,20,b,송풍연권,"다음 콤보 잽 +2, 종결 올려치기 +0.48U, 일심 적용 시 추가 잽도 이전"
+sig_daesong,20,c,솔바람보법,"다음 콤보 종료 20틱 뒤 재추격 1회, 해당 기술 위력 75%, 재귀 없음"
+sig_slot,3,a,행운,불일치 +0.08U
+sig_slot,3,b,첫회,첫 시작 -12틱
+sig_slot,3,c,달콤,체리 회복 +0.5%p
+sig_slot,6,a,화력,화염 보너스 +6%p
+sig_slot,6,b,회전,주기 -10틱
+sig_slot,6,c,세공,보석 보호막 +1%p
+sig_slot,9,a,광속,번개 속도 +5%p
+sig_slot,9,b,기대,불일치 시 다음 주기 -18틱
+sig_slot,9,c,쿠션,불일치 시 보호막 1.5% 90틱
+sig_slot,12,a,폭죽,트리플 적중 시 즉시 +0.14U
+sig_slot,12,b,연장,번개 지속 +30틱
+sig_slot,12,c,저축,체리 초과회복 중 최대HP 2%까지 보호막 90틱
+sig_slot,15,a,불꽃,화염 첫 충돌 밀기 +0.18J
+sig_slot,15,b,급행,주기 -14틱
+sig_slot,15,c,성벽,보석 지속 +60틱
+sig_slot,16,a,행운의무대,"영역 내 불일치 시 같은 확률표로 1회 재추첨, 마지막 결과만 표시"
+sig_slot,16,b,보너스무대,"영역 내 더블 시 다음 회차가 불일치면 직전 문양 더블로 승격, 연쇄 예약 금지"
+sig_slot,18,a,조명,영역 내 모든 결과에 +0.12U
+sig_slot,18,b,속행,영역 내 결과 확정 시 다음 주기 -20틱
+sig_slot,18,c,안전,영역 내 보호막 상한 +2%p
+sig_slot,20,a,슈퍼스타,"다음 일반 결과를 최소 더블로 하고 마지막 칸을 별로 표시, 기존 더블은 트리플로"
+sig_slot,20,b,피버타임,"다음 두 회차 간격 180틱, 추가 회차 재예약 금지"
+sig_slot,20,c,기적의한칸,"다음 더블을 트리플로, 더블 없이 2회 경과하면 두 번째 결과에 +0.7U"
+sig_golden,3,a,강슛,슈팅 밀기 +0.06J
+sig_golden,3,b,조준,보정각 +3도
+sig_golden,3,c,기회,슈팅 창 +12틱
+sig_golden,6,a,발등,슈팅 몸통 +0.08D
+sig_golden,6,b,골문,유효 폭 +2%p
+sig_golden,6,c,재정비,재사용 -8틱
+sig_golden,9,a,골잡이,골 추가 피해 +0.15U
+sig_golden,9,b,정밀,보정각 +3도
+sig_golden,9,c,리커버리,실패 후 다음 슈팅 +0.10D
+sig_golden,12,a,강축,밀기 +0.08J
+sig_golden,12,b,인사이드,골대 양끝 각 1%p 확장
+sig_golden,12,c,추격,실패 후 36틱 속도 +10%
+sig_golden,15,a,결정력,2골 이후 슈팅 +0.20D
+sig_golden,15,b,궤도,보정각 +4도
+sig_golden,15,c,기세,득점 후 보호막 4% 120틱
+sig_golden,16,a,홈그라운드,슈팅 출발점이 영역 내면 골대 폭 +5%p
+sig_golden,16,b,원투패스,영역 내 시작 시 첫 비득점 벽 반사 1회 허용
+sig_golden,18,a,결승포,영역 내 슈팅 +0.14D
+sig_golden,18,b,프리킥,영역 내 시작 시 보정각 +4도
+sig_golden,18,c,찬스,영역 내 시작 시 슈팅 창 +18틱
+sig_golden,20,a,무회전,다음 슈팅 +0.65D 및 밀기 +0.3J
+sig_golden,20,b,감아차기,"다음 슈팅 최대 24틱 매틱 1도씩 골문 쪽으로 휨, 첫 벽에 해제"
+sig_golden,20,c,골든골,"다음 한 슈팅만 폭 +10%p, 성공 +0.55U, 실패 시 다음 슈팅 +0.30D"

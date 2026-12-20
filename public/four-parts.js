@@ -70,7 +70,23 @@ function aim(c,b,d,tick,f){
   else icon(c,partImage(b,'shooter_hit_star'),s.endX,s.endY,s.index===2?43:35);
   c.restore();
 }
-function pantry(c,b,d,next,t,tick,f,enemy){
+// Two players can complete the recipe at once. Reserve a different strip for
+// each announcement, checking the interpolated bodies, not spawn positions.
+function announcement(f,side,occupied){
+  let best,quality=-Infinity;
+  const x=f.width/2;
+  for(let offset=41;offset<=f.height-41;offset+=2){
+    const y=side===1?offset:f.height-offset;
+    const clearance=Math.min(...f.balls.map(p=>Math.abs(p.y-y)-p.r-12));
+    const free=occupied.every(box=>Math.abs(box.y-y)>box.height/2+12);
+    const score=Math.min(2,clearance)-(free?0:100);
+    if(score>quality){quality=score;best=y;}
+    if(score>=2)break;
+  }
+  occupied.push({x,y:best,size:168,height:21});
+  return best;
+}
+function pantry(c,b,d,next,t,tick,f,enemy,occupied){
   const keys=Object.keys(resolveBallVisual(b).parts).filter(k=>k.startsWith('ingredient_'));
   const side=f.balls[0].id===b.id?1:-1;
   const accent=side===1?'#ffda72':'#80e7ff';
@@ -91,26 +107,44 @@ function pantry(c,b,d,next,t,tick,f,enemy){
     if(tick-d.last<14&&(d.fresh>>i)&1)arc(c,x,y,9,accent,2);
   }
   tag(c,f,start+233,y,d.count+'/14',accent);
-  if(d.completed!=null&&tick-d.completed<66){
-    icon(c,effectImage(b,'domain_symbol'),b.x,b.y,b.r*4,.34);
-    icon(c,partImage(b,'daldong_complete_seal'),b.x,b.y-b.r-12,b.r*2);
-    const banner=[y+side*48,y+side*94,f.height/2,f.height-y-side*48].find(row=>f.balls.every(p=>Math.abs(p.y-row)>p.r+20));
-    tag(c,f,f.width/2,banner??y+side*42,'열네 가지는 다 넣었고…\n마지막 재료는 너다!',accent);
+  const hot=f.abilityRevision>=21,age=tick-d.completed;
+  if(d.completed!=null&&age>=0&&(hot||age<66)){
+    if(hot){
+      arc(c,b.x,b.y,b.r+2,'#ff3926',2);
+      for(let i=0;i<6;i++){
+        const start=tick*.036+i*turn/6;
+        arc(c,b.x,b.y,b.r+4,'#ffd955',2,start,.56);
+      }
+    }
+    if(age<(hot?120:66)){
+      icon(c,effectImage(b,'domain_symbol'),b.x,b.y,b.r*4,.34);
+      const dual=hot&&enemy?.four?.pantry?.completed!=null;
+      icon(c,partImage(b,'daldong_complete_seal'),dual?b.x+(b.x<enemy.x?1:-1)*b.r:b.x,dual?b.y:b.y-b.r-12,b.r*2);
+      const rows=[y+side*37,y+side*66,y+side*93];
+      const banner=hot?announcement(f,side,occupied):rows.find(row=>f.balls.every(p=>Math.abs(p.y-row)>p.r+15));
+      const phrase=hot?'당신이 15번째 재료입니다':'열네 가지는 다 넣었고…\n마지막 재료는 너다!';
+      tag(c,f,f.width/2,banner??rows[0],phrase,accent);
+    }
     if(enemy){
-      const ty=enemy.y>enemy.r+38?enemy.y-enemy.r-17:enemy.y+enemy.r+17;
-      icon(c,partImage(b,'daldong_last_ingredient_mark'),enemy.x,ty,34);
+      const dual=hot&&enemy.four?.pantry?.completed!=null;
+      const outside=enemy.x<b.x?-1:1;
+      const edge=enemy.x+outside*(enemy.r+16);
+      const tx=dual?within(edge<13||edge>f.width-13?enemy.x-outside*(enemy.r+16):edge,13,f.width-13):enemy.x;
+      const ty=dual?enemy.y:enemy.y>enemy.r+38?enemy.y-enemy.r-17:enemy.y+enemy.r+17;
+      if(hot)occupied.push({x:tx,y:ty,size:32,height:18});
+      icon(c,partImage(b,'daldong_last_ingredient_mark'),tx,ty,34);
       c.save();c.font='bold 13px system-ui';c.textAlign='center';c.textBaseline='middle';
       c.lineWidth=3;c.strokeStyle='#4e1920';c.fillStyle='#fff3c9';
-      c.strokeText('15',enemy.x,ty);c.fillText('15',enemy.x,ty);c.restore();
+      c.strokeText('15',tx,ty);c.fillText('15',tx,ty);c.restore();
     }
   }
 }
-export function drawFour(c,b,enemy,tick,frame,next,t){
+export function drawFour(c,b,enemy,tick,frame,next,t,occupied=[]){
   const d=b.four;
   if(!d)return;
   c.save();
   if(d.shadow)shadow(c,b,d.shadow,next?.four?.shadow,t,tick,frame);
-  if(d.pantry)pantry(c,b,d.pantry,next?.four?.pantry,t,tick,frame,enemy);
+  if(d.pantry)pantry(c,b,d.pantry,next?.four?.pantry,t,tick,frame,enemy,occupied);
   if(d.scope)aim(c,b,d.scope,tick,frame);
   if(d.max){
     for(let i=0;i<d.max;i++){

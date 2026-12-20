@@ -1,4 +1,5 @@
 import {stageReward} from './tuning-v393.js';
+import {goldenDecision,goldenScores} from './golden315.js';
 import {middleReward} from './middle-rewards394.js';
 import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
@@ -765,7 +766,14 @@ function move(a, b) {
   emit(a, 'wall', 'bounce', b, null, b.x, b.y, { vx: round(b.vx), vy: round(b.vy),wallX:round(b.x+wallNx*b.r),wallY:round(b.y+wallNy*b.r),nx:wallNx,ny:wallNy,
     impactEnergy:round(wallEnergy), impactStrength:roundedStrength(wallEnergy) });
   if(a.expansion){
-    const e={nx:wallNx,ny:wallNy,incomingX,incomingY,speed:Math.hypot(incomingX,incomingY),x:b.x+wallNx*b.r,y:b.y+wallNy*b.r};
+    // Keep the existing clamped bounce and recover its exact first contact
+    // along this tick's motion. A corner has one timestamp, never two goals.
+    const tx=wallNx&&incomingX?(b.x-b.px)*rules.hz/incomingX:Infinity;
+    const ty=wallNy&&incomingY?(b.y-b.py)*rules.hz/incomingY:Infinity;
+    const time=clamp(Math.min(tx,ty),0,1);
+    const side=tx<=ty?(wallNx<0?'left':'right'):(wallNy<0?'top':'bottom');
+    const e={nx:wallNx,ny:wallNy,incomingX,incomingY,speed:Math.hypot(incomingX,incomingY),x:b.x+wallNx*b.r,y:b.y+wallNy*b.r,
+      time,side,cx:b.px+time*incomingX/rules.hz,cy:b.py+time*incomingY/rules.hz,outgoingX:b.vx+b.kx,outgoingY:b.vy+b.ky};
     dispatch(b,'wall',e);dispatch(b.sig.enemy,'enemy-wall',e);
   }
   tacticWall(a,b,emit);
@@ -1173,7 +1181,7 @@ function applyDamage(a) {
     if(split&&a.traceContactDamage)h.audit={
       ...h.signatureRoot,rawBeforeModifiers:basis,rawAfterModifiers:raw,rootCapped:basis+1e-8<requested
     };
-    if(target.sig?.state.v314){
+    if(target.sig?.state.v314||target.classId==='sig_potential'){
       // Preserve the actual split after the shared root budget, before elemental/guard scaling.
       const hostile=source&&source!==target&&!h.wallContact&&!h.damageCopy&&!h.reflected&&!h.projectile?.reflected;
       h.share314=hostile&&basis>0?(h.signatureBody?1-Math.min(1,(h.signatureDirect??0)/basis):
@@ -1210,7 +1218,8 @@ function applyDamage(a) {
       if(amount>0&&h.source?.sig&&h.kind==='prism')collectColor(h.source.sig.state,h.projectile);
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
-      const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
+      const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
+        (target.sig?.state.formResistance??1)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
       const pair = a.impact?.pair;
       const bodyContact = pair?.hits.includes(h);
@@ -1302,17 +1311,22 @@ function finish(a, reason) {
   flushHeroSpawns(a);
   a.reason = reason;
   if (a.mode !== 'rumble') {
-    const {sorted,outcome}=decideDuel(a.balls);
+    const {sorted,outcome}=a.goldenDecided?goldenDecision(a):decideDuel(a.balls);
+    if(a.balls.some(b=>b.classId==='sig_golden'&&b.sig?.state.v315)){
+      outcome.goals=goldenScores(a);
+      outcome.decisionTick=a.tick;
+    }
     sorted.forEach((b, i) => { b.rank = i + 1; });
     a.outcome=outcome;
     const labels={hp_ratio:'잔여 체력 비율',effective_damage:'유효 피해 비율',pre_lethal_hp:'치명타 직전 체력',max_root_damage:'최대 단일 공격',effective_roots:'유효 타격 수',first_hit_tick:'첫 유효 타격',seeded_order:'경기 전 시드 순서'};
-    if(outcome.reason!=='ko')a.reason+=' · '+labels[outcome.tieRule];
+    if(outcome.reason!=='ko'&&!a.goldenDecided)a.reason+=' · '+labels[outcome.tieRule];
   } else {
     const sorted = a.balls.filter(b => b.alive).sort(compare);
     sorted.forEach((b, i) => { b.rank = i && !compare(sorted[i - 1], b) ? sorted[i - 1].rank : i + 1; });
   }
   a.results = a.balls.map(b => ({ id: b.id, name: b.name, rank: b.rank, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, classId: b.classId,
     ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey,traitId:b.traitId,
+    ...(a.outcome?.goals?{goals:a.outcome.goals[b.id]}:{}),
     killedById: b.killedById, killedByName: b.killedByName, cause: b.cause,
     element: b.element, damage: round(b.damage), kills: b.kills, blocked: round(b.blocked),
     hp: round(b.hp), maxHp: b.maxHp, survived: round((b.elimTick ?? a.tick) / rules.hz), reason: a.reason,
@@ -1339,6 +1353,12 @@ export function stepArena(a) {
   for (const b of live) onTimer(a, b);
   flushHeroSpawns(a);
   for (const b of live) move(a, b);
+  if(a.goldenDecided){
+    // Both trajectories are resolved. No queued damage, fake KO or later
+    // contact is allowed to override a valid third goal in this tick.
+    a.pending.length=0;
+    return finish(a,'3골 승리');
+  }
   if(a.mason311)masonBodies311(a);
   if(a.expansion)for(const b of live)if(b.sig.state.shadow)shieldContact(b.sig.adapter);
   for (let i = 0; i < live.length; i++) {

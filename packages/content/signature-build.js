@@ -13,6 +13,7 @@ export function validateSignatureRef(b,msg){
 }
 const validClass=id=>typeof id==='string'&&Object.hasOwn(SIGNATURE_CLASSES,id);
 const normalClass=id=>validClass(id)&&!SIGNATURE_CLASSES[id].hidden;
+export const NORMAL_OFFER_SIZE=6;
 const fixed='sig_pure_basic';
 const classCandidates=Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden).map(c=>c.id);
 const validPick=p=>p==='a'||p==='b'||p==='c';
@@ -158,7 +159,7 @@ const randomCandidate=()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32;
 function issueClasses(b,originResultId,now,draw,unique,prior){
   const pool=classCandidates.filter(id=>id!==fixed&&!prior?.candidates.includes(id));
   b.classOffer={offerId:unique(),originResultId,createdAt:now,slotId:b.slotId,instanceId:b.instanceId,
-    generation:b.generation,rerollsRemaining:prior?0:1,candidates:[fixed,...sampleClasses(pool,4,draw)]};
+    generation:b.generation,rerollsRemaining:prior?0:1,candidates:[fixed,...sampleClasses(pool,NORMAL_OFFER_SIZE-1,draw)]};
 }
 // Only a locally stored paid, pending selection may be upgraded on resume.
 export function resumeOffers(b,now,draw){
@@ -174,9 +175,10 @@ export function resumeOffers(b,now,draw){
     if(b.lastForge)closeOffer(b,now,'expired');
     else {b.hiddenOffer=null;refresh(b);}
   }
+  // A pending five-card practice offer stays exactly as issued until chosen or rerolled.
   const pool=b.classOffer?.candidates;
-  if(b.classOffer&&(!Array.isArray(pool)||pool.length!==5||!pool.includes('sig_pure_basic')||
-    new Set(pool).size!==5||pool.some(id=>!normalClass(id)))){
+  if(b.classOffer&&(!Array.isArray(pool)||![NORMAL_OFFER_SIZE,5].includes(pool.length)||pool[0]!==fixed||
+    new Set(pool).size!==pool.length||pool.some(id=>!normalClass(id)))){
     delete b.classOffer;
   }
   if(b.resetChoiceId&&b.pendingChoice==='class'){

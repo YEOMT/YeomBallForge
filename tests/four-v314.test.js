@@ -9,7 +9,7 @@ import {dispatch,closeExpansion} from '../packages/sim/signature-expansion.js';
 import {guard314,view314,arc314} from '../packages/sim/four314.js';
 import {resolveBallVisual} from '../public/visual-assets.js';
 
-const ids=Object.keys(classes),fresh=ids.slice(36);
+const ids=Object.keys(classes),fresh=ids.slice(36,40);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' != '+y);
 function duel(job,level=2,lane='a',area='a',other='crimson',seed=314,bulk='b'){
   const specs=[job,other].map((id,i)=>({...signaturePreset(id,Math.min(level,20)-1,lane,area,
@@ -36,10 +36,10 @@ test('314 · exact approved IDs, rarity, 92 unique choices and stale restoration
   assert.equal(rows.length,40);
   for(const row of rows){
     const [i,id,name,grade]=row.split(',');
-    assert.equal(ids[+i],id);assert.equal(classes[id].hidden,grade==='히든',name);
+    assert.equal(ids[+i],id);assert.equal(classes[id].hidden,grade==='히든'&&!['sig_polarity','sig_vampire','sig_balloon','sig_paint'].includes(id),name);
   }
   const all=[...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS];
-  assert.equal(new Set(all.map(v=>v.id)).size,920);
+  assert.equal(new Set(all.map(v=>v.id)).size,1035);
   for(const id of fresh)assert.equal(new Set(all.filter(v=>v.classId===id).map(v=>v.name)).size,23);
   const gate={totalCost:1,targetDisplayLevel:5};
   for(const id of ['prism','hourglass','sig_pendulum','sig_sporearmor','sig_twin_shadow']){
@@ -53,7 +53,7 @@ test('314 · exact approved IDs, rarity, 92 unique choices and stale restoration
     assert.equal(b.hiddenOffer,null);assert.equal(b.lastForge.resolvedOffer.decision,'expired');
     assert.equal(b.tickets,12);assert.equal(b.investedTickets,7);
   }
-  assert.equal(signatureHiddenEligible(signaturePreset('sig_balloon',3),gate,true),false);
+  assert.equal(signatureHiddenEligible(signaturePreset('sig_balloon',3),gate,true),true);
 });
 test('314 · polarity selects the approved stage and form from interlock only, including demotion',()=>{
   for(const [level,stage] of [[1,'base'],[15,'awaken'],[19,'transcend'],[14,'base']]){
@@ -89,7 +89,7 @@ test('314 · cocoon runs post-settlement once, respects double KO and the last d
     if(death!=='none'){assert.equal(d.phase,'larva');continue}
     const h={source:t};assert.equal(d.phase,'shell');near(guard314(c,h,10),10);
     a.tick=49;near(guard314(c,h,10),3.5);dispatch(b,'post');
-    assert.equal(d.wings,2);enter(c,290);assert.equal(d.wings,0);
+    assert.equal(d.wings,2);enter(c,290);assert.equal(d.wings,2);enter(c,410);assert.equal(d.wings,0);
     dispatch(b,'post');assert.equal(d.phase,'adult');
   }
   const {a,b,c,t,d}=fixture(1);b.hp=1;dispatch(b,'post');a.tick=49;
@@ -120,15 +120,16 @@ test('314 · graze is one swept near miss with clearance, not a collision, telep
 test('314 · mixed root only shields the matching share. No retrospective interlock, lock bypass or DoT',()=>{
   const {c,a,d}=fixture(2);
   const hit=(attackId,share314)=>guard314(c,{attackId,share314},20);
-  near(hit('dot',null),20);near(hit('first',.25),17.9);
+  near(hit('dot',null),20);near(hit('first',.25),17.25);
   near(hit('locked',0),20);enter(c,19);near(hit('first',.5),20);
-  near(hit('second',.25),13.7);assert.ok(view314(c).interlock);
+  near(hit('second',.25),11.75);assert.ok(view314(c).interlock);
   assert.equal(contact(c).signatureDirect,undefined);
   a.tick++;near(contact(c).signatureDirect,.32*c.skillUnit);
   assert.ok(!view314(c).interlock);
-  enter(c,40);near(hit('third',0),20);near(hit('fourth',0),20);
-  enter(c,138);assert.equal(d.guard,'fist');enter(c,139);assert.equal(d.guard,'star');
-  near(hit('fifth',0),20);assert.equal(d.lock,151);
+  enter(c,40);near(hit('vulnerable',0),23);assert.equal(view314(c).form,'attack');
+  enter(c,200);near(hit('third',0),20);near(hit('fourth',0),20);
+  assert.equal(d.guard,'fist');enter(c,201);assert.equal(d.guard,'star');
+  near(hit('fifth',0),20);assert.equal(d.lock,213);
 });
 test('314 · guard caps and expiry, actual absorbed type and no charge at zero budget',()=>{
   const {c,d,s}=fixture(2,20,'a');zone(c);s.charged=true;
@@ -136,7 +137,7 @@ test('314 · guard caps and expiry, actual absorbed type and no charge at zero b
   assert.ok(!s.charged);assert.equal(d.guard,'fist');near(d.used,c.b.maxHp*.1);
   enter(c,100);guard314(c,{attackId:'b',share314:1},30);
   enter(c,190);assert.ok(view314(c).interlock);enter(c,191);assert.ok(!view314(c).interlock);
-  d.used=c.b.maxHp*.40;s.charged=true;
+  enter(c,281);d.used=c.b.maxHp*.40;s.charged=true;
   near(guard314(c,{attackId:'c',share314:1},100),100);assert.ok(s.charged);
 });
 
@@ -246,6 +247,8 @@ function effectTrace(card,on){
       defend(70,1,10000);defend(101,1);enter(c,190);record();
       defend(193,0);defend(214,1,10000);defend(244,0,10000);
       defend(274,1,10000);defend(304,0,10000);defend(334,1,10000);
+      // Wait out each 180 tick assault before testing the cumulative guard budget.
+      for(let i=0;i<6;i++)defend(535+i*200,d.guard==='fist'?1:0,10000);
       dispatch(b,'init');const g=s.state.v314;
       defend(1,0);defend(8,0);enter(c,103);record(g);enter(c,121);record(g);
     }else{

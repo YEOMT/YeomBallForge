@@ -170,6 +170,7 @@ export class TeamFinal {
     const finalHash=createHash('sha256').update(JSON.stringify({frame,events,outcome:a.outcome})).digest('hex');
     const team={order:m.order,kind:m.kind,blackId:m.blackId,whiteId:m.whiteId,points:m.lockedPoints,score,winnerTeam};
     const summary={matchId:m.matchId,winnerId,reason:a.reason,reasonCode:a.outcome.reason,tieRule:a.outcome.tieRule,
+      ...(a.outcome.goals?{goals:a.outcome.goals,decisionTick:a.outcome.decisionTick}:{}),
       status:'complete',durationTicks:a.tick,participants:builds.map(({id,name})=>({id,name})),
       players:a.results,finalHash,team};
     const replay={matchId:m.matchId,frameEncoding:REPLAY_FRAME_ENCODING,frames,events,finalHash,summary,team,
@@ -183,6 +184,7 @@ export class TeamFinal {
     if(this.records.size>2)this.records.delete(this.records.keys().next().value);
     this.score=Object.freeze(score);
     Object.assign(m,{winnerTeam,winnerId,reason:a.reason,reasonCode:a.outcome.reason,finalHash,
+      ...(summary.goals?{goals:summary.goals,decisionTick:summary.decisionTick}:{}),
       resultCommitted:true,status:'holding'});
     this.record=null;
     this.transition('holding',this.skipping?1800:CUP_TIME.hold);
@@ -235,6 +237,7 @@ export class TeamFinal {
       matchId:m.matchId,order:m.order,kind:m.kind,blackId:m.blackId,whiteId:m.whiteId,
       points:m.points,lockedPoints:m.lockedPoints,status:m.status,
       ...(m.resultCommitted?{winnerTeam:m.winnerTeam,winnerId:m.winnerId,reason:m.reason}:{}),
+      ...(m.resultCommitted&&m.goals?{reasonCode:m.reasonCode,goals:m.goals,decisionTick:m.decisionTick}:{}),
       replayAvailable:!active.has(this.stage)&&this.records.has(m.matchId)
     })):[];
     return {stage:this.stage,stageRevision:this.stageRevision,frozenAt:this.frozenAt,freezeRevision:this.freezeRevision,

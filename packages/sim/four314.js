@@ -79,9 +79,12 @@ function eclosion(c,phase,e){
   if(phase==='init')return s.state.v314={phase:'larva',wings:0,ready:0,outside:false};
   const g=state(c);
   if(phase==='before'){
-    s.state.drive=1+.03*(p(3)==='c')+.09*(tick<=g.fast);
+    const adult=g.phase==='adult';
+    s.state.formBody=adult?1.25:1;
+    b.cl.bodyPower=b.baseCombat.bodyPower*s.state.formBody;
+    s.state.drive=(adult?1.25:1)+.03*(p(3)==='c')+.09*(tick<=g.fast);
     if(!c.zone()){g.shield=0;g.discount=0}
-    if(g.wings&&tick>g.flightEnd){g.wings=0;g.phase='adult'}
+    if(g.wings&&tick>=g.flightEnd){g.wings=0;g.phase='adult'}
   }
   if(phase==='contact'){
     if(g.visit)c.note('graze-cancel');
@@ -103,7 +106,7 @@ function eclosion(c,phase,e){
     c.note('eclosion-cocoon',{until:g.end});return;
   }
   if(g.phase==='shell'&&tick>=g.end){
-    g.shell=0;g.wings=2;g.phase='adult';g.flightEnd=tick+240+60*(p(12)==='c');
+    g.shell=0;g.wings=2;g.phase='adult';g.opened=tick;g.flightEnd=tick+360+60*(p(12)==='c');
     g.ready=tick+1;g.discount=0;c.note('eclosion-open');
   }
 }
@@ -152,9 +155,9 @@ function graze(c,g){
 }
 function cut(c,g,v,z){
   const {tick,p,s,b,t}=c,large=g.wings>0,last=g.wings===1;
-  let u=large?1.05+.1*(p(9)==='b')+.2*(last&&p(15)==='b'):
-    (g.torn?.55+.2*(p(15)==='b'):.35)+.05*(p(3)==='b');
-  let j=large?.15:0;
+  let u=large?1.50+.1*(p(9)==='b')+.2*(last&&p(15)==='b'):
+    (g.phase==='adult'?.65:g.torn?.55+.2*(p(15)==='b'):.35)+.05*(p(3)==='b');
+  let j=large?.35:0;
   if(!large){
     g.torn=false;
     if(p(12)==='b')g.fang=tick+60;
@@ -198,7 +201,17 @@ function polarity(c,phase,e){
   if(phase==='init')return s.state.v314={guard:'fist',at:0,lock:0,miss:0,used:0,roots:new Set()};
   const f=state(c);
   if(phase==='before'){
+    // The bonus can be spent on the first collision. The form persists independently.
+    const attack=tick>f.earned&&tick<f.formEnd;
+    f.form=attack?'attack':'defense';
+    s.state.drive=attack?1.30:.90;
+    s.state.formBody=attack?1.45:.80;
+    s.state.formPush=attack?1.40:1;
+    s.state.formResistance=attack?1:.70;
+    b.cl.mass=b.baseCombat.mass*(attack?.90:1.20);
+    b.cl.bodyPower=b.baseCombat.bodyPower*s.state.formBody;
     if(tick>f.until)f.until=0;
+    if(attack)return;
     if(f.first&&tick>f.first.until)f.first=null;
     if(tick>=f.lock&&tick-f.at>=Math.max(72,120-18*(p(6)==='b')-12*(p(12)==='b'))&&
       f.miss>=(p(15)==='b'&&!f.auto?1:2)){
@@ -209,7 +222,7 @@ function polarity(c,phase,e){
   }
   if(phase!=='contact'||f.contact===tick)return;
   f.contact=tick;
-  const pair=f.until>=tick&&tick>f.earned,z=c.zone(e);
+  const pair=!!e.body&&f.until>=tick&&tick>f.earned,z=c.zone(e);
   let units=0,j=0;
   if(pair){
     units=.32+.08*(p(3)==='c')+.15*(p(15)==='c')+.16*!!(z&&p(18)==='c');
@@ -226,6 +239,7 @@ function pool(c){
 }
 function block(c,f,h,v){
   const {tick,p}=c,H=maxHP(c),id=h.attackId;
+  if(f.form==='attack')return h.share314==null?v:v*1.15;
   if(h.share314==null||!id||f.roots.has(id))return v;
   f.roots.add(id);
   const normal=Math.max(0,pool(c)-f.used);
@@ -240,7 +254,7 @@ function block(c,f,h,v){
   if(share<=0&&ult){key=opposite(key);share=1}
   if(share<=0){f.miss++;return v}
   const z=c.zone(),fist=key==='fist',favored=z===(fist?'a':'b');
-  const rate=.42+.05*(p(fist?6:9)==='a')+.04*(p(15)==='a')+.12*favored+.15*ult;
+  const rate=.55+.05*(p(fist?6:9)==='a')+.04*(p(15)==='a')+.12*favored+.15*ult;
   const cap=.07+.008*(p(3)==='a')+.012*!!(z&&p(18)==='a')+.020*ult;
   const n=Math.min(v*share*Math.min(.65,rate),Math.min(.1,cap)*H,.4*H-f.used,normal+.035*H*ult);
   if(!(n>0))return v;
@@ -253,7 +267,7 @@ function block(c,f,h,v){
   if(f.cycle>=tick&&!ult)f.linked=tick;
   const paired=f.first&&key!==f.first.key&&tick<=f.first.until;
   if(paired){
-    f.until=tick+90+42*(p(9)==='c');f.earned=tick;f.first=null;
+    f.until=tick+90+42*(p(9)==='c');f.earned=tick;f.formEnd=tick+181;f.first=null;
   }else f.first={key,until:tick+150+36*(p(6)==='c')};
   c.note('polarity-switch',{guard:key,paired:!!paired,absorbed:n,rootAttackId:id});
   return v-n;
@@ -274,9 +288,10 @@ export function view314(c){
   const f=state(c),tick=c.tick;
   if(f.axis)return {axis:f.axis,...arc314(c),zone:c.s.zone?arc314(c,c.s.domain.direction):undefined,
     misses:f.fails,mark:Math.max(f.mark||0,f.pair||0,f.garde||0)};
-  if(f.phase)return {phase:f.phase,wings:f.wings,ready:readyAt(f,tick),end:f.end,flightEnd:f.flightEnd,
+  if(f.phase)return {phase:f.phase,opened:f.opened,wings:f.wings,ready:readyAt(f,tick),end:f.end,flightEnd:f.flightEnd,
     shell:f.shellMax?Math.round(100*f.shell/f.shellMax):0};
-  if(f.guard)return {guard:f.guard,lock:f.lock,pair:!!f.first,interlock:f.until>=tick&&tick>0,until:f.until,
+  if(f.guard)return {guard:f.guard,form:f.form??'defense',
+    formTicks:f.form==='attack'?f.formEnd-tick:0,lock:f.lock,pair:!!f.first,interlock:f.until>=tick&&tick>0,until:f.until,
     remaining:Math.max(0,Math.round(pool(c)-f.used))};
   return paintView(c);
 }

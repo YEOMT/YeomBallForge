@@ -1,0 +1,42 @@
+{
+  "sig_daesong": {
+    "matches": 704,
+    "before": 597,
+    "after": 372
+  },
+  "sig_daldong": {
+    "matches": 704,
+    "before": 496,
+    "after": 384
+  },
+  "sig_eclosion": {
+    "matches": 704,
+    "before": 554,
+    "after": 361
+  },
+  "sig_golden": {
+    "matches": 704,
+    "before": 171,
+    "after": 388
+  },
+  "sig_meteor": {
+    "matches": 704,
+    "before": 318,
+    "after": 348
+  },
+  "sig_polarity": {
+    "matches": 704,
+    "before": 299,
+    "after": 354
+  },
+  "sig_potential": {
+    "matches": 704,
+    "before": 662,
+    "after": 397
+  },
+  "sig_slot": {
+    "matches": 704,
+    "before": 270,
+    "after": 394
+  }
+}

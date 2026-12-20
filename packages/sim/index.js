@@ -44,12 +44,14 @@ function prepareBracket(c) {
 }
 
 function sumMatch(c, a, match) {
-  const winner = a.results[0];
+  const winner = a.results.find(b=>b.id===a.outcome?.winnerId)??a.results[0];
   match.done = true; match.state = 'done'; match.winnerId = winner.id; match.reason = a.reason;
+  if(a.outcome?.goals)Object.assign(match,{reasonCode:a.outcome.reason,goals:a.outcome.goals,decisionTick:a.outcome.decisionTick});
   for (const row of a.results) {
     const total = c.totals.get(row.id);
     total.damage += row.damage; total.kills += row.kills; total.blocked += row.blocked;
     total.survived += row.survived;
+    if(row.goals!=null)total.goals=(total.goals??0)+row.goals;
     if (row.id === winner.id) { total.wins++; total.rank = 1; }
     else {
       total.rank = match.roundSize / 2 + 1; total.eliminatedBy = winner.id;

@@ -1,5 +1,6 @@
 // Local paint only. The renderer never changes a frame, collider or timer.
 import {effectImage,partImage} from './visual-assets.js';
+import {five315} from './parts315.js';
 const turn=Math.PI*2;
 const still=opts=>opts.low||opts.reduced;
 
@@ -24,7 +25,7 @@ export function zoneArt(c,b,width,height,tick,opts,opening=false){
   if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId))return;
   const side=b.signature.awakeningPick==='a'?1:-1;
   stamp(c,effectImage(b,'domain_symbol'),Math.min(width*.48,height*.42)*(opening?1:.92),
-    (opening?.38:(still(opts)?.15:.20)*Math.min(.85,opts.adornment??1))*(side<0?.86:1),still(opts)?0:side*tick*.0018);
+    (opening?.38:(still(opts)?.15:.20)*Math.min(.85,opts.adornment??1))*(side<0?.86:1),still(opts)||b.classId==='sig_daesong'?0:side*tick*.0018);
 }
 
 export function auraArt(c,b,tick,opts){
@@ -39,15 +40,15 @@ export function auraArt(c,b,tick,opts){
       c.lineTo(x,7);c.lineTo(x-sign*4,10);c.stroke();
     }
     c.restore();
-  }else stamp(c,effectImage(b,'aura'),r*166/98*.92,
+  }else stamp(c,effectImage(b,'aura'),five315.has(b.classId)?2.1*b.r:r*166/98*.92,
     Math.min(.88,opts.adornment??1)*(s.zone ? .68:b.level===19 ? .45:.32)*(compact ? .7:1),compact?0:tick*(s.awakeningPick==='b'?-.009:.009));
   // The charge itself is not a cast. The server stores the most recent
   // release so a missed packet/seek resumes the same phase without stacking.
   const age=tick-s.releasedAt;
   if(b.level!==19||!Number.isFinite(s.releasedAt)||!s.ultimateId||!(age>=0&&age<25))return;
   const fade=Math.min(1,(25-age)/12);
-  stamp(c,effectImage(b,'ultimate_overlay'),r*156/98,fade*(compact ? .53:.92),
-    compact?0:(s.augmentPicks?.[20]==='b'?-1:1)*age*.034);
+  stamp(c,effectImage(b,'ultimate_overlay'),five315.has(b.classId)?2.1*b.r:r*156/98,fade*(compact ? .53:.92),
+    compact||b.classId==='sig_daesong'?0:(s.augmentPicks?.[20]==='b'?-1:1)*age*.034);
 }
 
 function fist(c,b,angle,dx,dy,r,compact){

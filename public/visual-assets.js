@@ -54,7 +54,9 @@ export function resolveBallVisual(ball){
   const level=ball.targetDisplayLevel??displayLevels[Math.max(0,Math.min(displayLevels.length-1,Math.trunc(ball.level)||0))];
   if(level<2)return byClass.get('basic');
   const stage=level>=20?'transcend':level>=16?'awaken':'base';
-  return variants.get(classId==='sig_polarity'&&ball.four?.interlock?'attack-'+stage:stage);
+  // Since revision 21 the empowered strike is consumed separately from the form.
+  const attack=ball.abilityRevision>=21?ball.four?.form==='attack':ball.four?.interlock;
+  return variants.get(classId==='sig_polarity'&&attack?'attack-'+stage:stage);
 }
 export function getCoreVariant(visualId,options={}){
   const classId=visualClasses.get(visualId);
@@ -125,7 +127,9 @@ export function preloadVisuals(balls){
     const v=resolveBallVisual(ball);
     if(!v.coreSources)return [request(v.coreUrl||v.fallbackPortraitUrl)?.ready];
     const extra=Object.values(v.parts);
-    if(ball.classId==='sig_polarity')extra.push(stages.get(ball.classId).get((v.form==='attack'?'':'attack-')+v.stage).coreUrl);
+    if(ball.classId==='sig_polarity'){
+      for(const variant of stages.get(ball.classId).values())extra.push(variant.coreUrl);
+    }
     if(v.stage!=='base')extra.push(v.effects.aura,v.effects.domain_symbol,v.effects.domain_symbol_b);
     if(v.stage==='transcend')extra.push(v.effects.ultimate_overlay);
     return [loadFirst(v.coreSources),...extra.filter(Boolean).map(path=>request(path)?.ready)];

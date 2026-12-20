@@ -60,7 +60,7 @@ function context(a,b,m,run){
     const scale=contactScale(b,D,budget,lane);
     budget*=scale;
     // Only H0 receives the final bulk bonus. Skill budgets still use D.
-    const bodyAllocated=e?.body?D*(b.contactScale??1):0;
+    const bodyAllocated=e?.body?D*(b.contactScale??1)*(s.state.formBody??1):0;
     const r={scale,id:e?.rootAttackId??a.id+':skill:'+b.tie+':'+(++a.sig.serial),
       bodyAllocated,bodySpent:0,skillAllocated:budget,skillSpent:0,
       limit:budget+bodyAllocated,used:0,strikes:0,abilityId:s.spentAt===a.tick?s.ultimate.id:base};
@@ -77,6 +77,7 @@ function context(a,b,m,run){
   }
   function kick(target,nx,ny,impulse){
     if(deniesMotion(a,target,b,'kick'))return 0;
+    impulse*=(target.sig?.state.formResistance??1)*(target!==b?s.state.formPush??1:1);
     return m.addKick(target,nx,ny,Math.max(-1.4*J,Math.min(1.4*J,impulse))/target.cl.mass);
   }
   function room(field=false,n=1){
@@ -184,7 +185,8 @@ export function closeExpansion(a){
     dispatch(b,'end');
     const s=b.sig;
     s.charged=false;s.queue.length=0;
-    if(s.state.v314)dispatch(b,'init');
+    // A terminal frame still shows the winner's expression and permanent wings.
+    if(s.state.v314&&!s.state.v314.guard&&!s.state.v314.phase)dispatch(b,'init');
     // Cancel a pending warning in the terminal snapshot. Keep releasedAt
     // so a consuming KO retains its actual release animation in replays.
     s.ultimateAt=s.castUntil=s.spentAt=undefined;

@@ -130,7 +130,7 @@ test('pantry · owner masks, multiple pickups, domain growth, no 15th damage or 
   assert.equal(c.t.hp,c.t.initialMaxHp);
   assert.equal(c.a.tickEvents.filter(e=>e.kind==='pantry-complete').length,1);
   c.s.charged=true;
-  const unit=c.D*(1+14*.0295+.04+.36);
+  const unit=c.D*(1+14*.0295+.04+.68);
   approx(contact(c),unit*((c.b.contactScale??1)+.05+.05+.35));
   approx(contact(c),unit*((c.b.contactScale??1)+.05));
   assert.equal(duel(pantry).s.state.pantry.count,0);
@@ -146,15 +146,16 @@ test('pantry · actual movement to late ingredients, pickup reach, three portion
   assert.equal(d.count,10);
   zone(c);cross(d.items[0],c.b.x+c.b.r+14,150);dispatch(c.b,'post');
   assert.equal(d.count,11);
-  collect(c,3);dispatch(c.b,'before');approx(c.s.state.drive,1.18);
+  collect(c,3);dispatch(c.b,'before');approx(c.s.state.drive,1.40);
+  approx(c.b.cl.mass,c.b.baseCombat.mass*1.3);
   c.s.charged=true;const first=contact(c);
-  approx(contact(c),first);approx(contact(c),first);approx(first-contact(c),.2*c.D*1.58);
+  approx(contact(c),first);approx(contact(c),first);approx(first-contact(c),.2*c.D*1.90);
   const f=duel(pantry,'c','a','c');zone(f);f.a.tick=4;collect(f,14);
   approx(f.b.cl.hpScale/c.b.cl.hpScale,1.05);approx(f.b.cl.kickFactor,.94);
   approx(defendFour(f.b,{},100),95-f.b.initialMaxHp*.025);
   const kicks=[];f.kick=(b,x,y,k)=>kicks.push(k);f.s.charged=true;
-  approx(contact(f),1.664*f.D*((f.b.contactScale??1)+.2));
-  approx(kicks[0],2);approx(kicks[1],13.6);
+  approx(contact(f),1.984*f.D*((f.b.contactScale??1)+.2));
+  approx(kicks[0],2);approx(kicks[1],19.6);
 });
 
 function install(c,charged=true){

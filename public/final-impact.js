@@ -1,4 +1,5 @@
 // Presentation only. The server frame, its winner and all replay data are immutable.
+import {partImage} from './visual-assets.js';
 import {battleVerdict} from './impact-hud.js';
 import {classMaterial,damageStyle} from './combat-feedback.js';
 import {drawMaterialChip} from './impact-render.js';
@@ -51,10 +52,11 @@ export function startFinish(frame,previous,now){
   const winner=frame.balls.find(b=>b.id===frame.outcome.winnerId);
   const loser=frame.balls.find(b=>b.id!==frame.outcome.winnerId);
   if(!winner||!loser)return null;
-  const shatter=frame.outcome.reason!=='decision_time'&&loser.hp===0;
+  const golden=frame.outcome.reason==='golden_goal';
+  const shatter=!golden&&frame.outcome.reason!=='decision_time'&&loser.hp===0;
   const style=damageStyle({},loser),material=classMaterial(loser.classId);
   return {
-    id:frame.id,tick:frame.tick,start:now,verdict,winner,loser,shatter,style,material,
+    id:frame.id,tick:frame.tick,start:now,verdict,winner,loser,golden,shatter,style,material,
     revision:frame.abilityRevision,tieRule:frame.outcome.tieRule,
     winnerParts:mounts(frame,previous,winner),loserParts:mounts(frame,previous,loser),
     fragments:shatter?fragmentPlan(frame,loser):[],
@@ -216,11 +218,18 @@ export function drawFinishWorld(c,frame,fin,time,options,render){
 
 export function drawFinishTitle(c,fin,time,geometry){
   const {reveal}=time;
-  if(!reveal)return;
   const {x,y,width:w,height:h}=geometry;
+  const trophy=fin.golden&&partImage(fin.winner,'golden_winner');
+  if(trophy){
+    const enter=smooth(time.age/210),side=h*mix(.292,.16,reveal);
+    c.save();c.globalAlpha=enter;
+    c.drawImage(trophy,x+w/2-side/2,y+h*mix(.375,.103,reveal)-side/2,side,side);c.restore();
+  }
+  if(!reveal)return;
   const size=Math.max(12,Math.min(51,h*.078,w*.097));
   c.save();c.translate(x+w*.5,y+h*.135);c.globalAlpha=reveal;
   c.save();c.scale(size/50,size/50);
+  if(trophy)c.globalAlpha=0;
   c.lineJoin='round';c.lineWidth=3;c.strokeStyle='#453324';c.fillStyle='#ffce4e';
   c.beginPath();c.moveTo(-29,-12);c.lineTo(-14,-2);c.lineTo(0,-21);c.lineTo(14,-2);c.lineTo(29,-12);
   c.lineTo(23,13);c.lineTo(-23,13);c.closePath();c.fill();c.stroke();
@@ -233,7 +242,7 @@ export function drawFinishTitle(c,fin,time,geometry){
   c.font='900 '+size+'px system-ui, "Malgun Gothic",sans-serif';
   c.fillStyle='#F2F7FF';c.lineWidth=Math.max(2,size*.075);c.strokeStyle='#09111D';c.lineJoin='round';
   function line(text,offset,width){c.strokeText(text,0,offset,width);c.fillText(text,0,offset,width);}
-  const title=fin.verdict.knockout?'승리':'판정승';
+  const title=fin.golden?'3골 승리':fin.verdict.knockout?'승리':'판정승';
   const player=fin.verdict.player;
   if(player){
     const text=fin.verdict.name+' '+title+'!';
@@ -246,7 +255,7 @@ export function drawFinishTitle(c,fin,time,geometry){
   }else line(fin.verdict.name+' '+title,h*.115,w*.92);
   c.font='800 '+Math.max(10,Math.min(23,h*.044))+'px system-ui, "Malgun Gothic",sans-serif';
   c.fillStyle=fin.verdict.knockout?'#FFCD78':'#B4E3FF';
-  const reason=fin.verdict.knockout?'K.O.':fin.verdict.title.includes('동시')?'동시 KO 판정':'시간 판정';
+  const reason=fin.golden?'골든골':fin.verdict.knockout?'K.O.':fin.verdict.title.includes('동시')?'동시 KO 판정':'시간 판정';
   if(fin.revision>=7){
     const rule={hp_ratio:'잔여 체력 비율',effective_damage:'유효 피해 비율',pre_lethal_hp:'치명타 직전 체력',
       max_root_damage:'최대 단일 공격',effective_roots:'유효 타격 수',first_hit_tick:'첫 유효 타격',seeded_order:'시드 순서'}[fin.tieRule];

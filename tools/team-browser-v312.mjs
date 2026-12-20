@@ -12,7 +12,7 @@ import {signatureQuote} from '../packages/content/signature-economy.js';
 import {SIGNATURE_HANDSHAKE as meta} from '../packages/protocol/index.js';
 import {TestPeer} from './ws-client.js';
 
-const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.14.0/ui';
+const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.15.0/ui';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
 
@@ -105,7 +105,7 @@ async function preparePeer(p,classId){
   const {resultId}=await send('enhance',{quote:signatureQuote(ball()),protect:false});
   await wait(500);
   await send('ackForge',{resultId});
-  await send('chooseClass',{resultId,classId:ball().classOffer.candidates.includes(classId)?classId:'sig_rebound'});
+  await send('chooseClass',{resultId,classId:ball().classOffer.candidates.includes(classId)?classId:'sig_meteor'});
 }
 try{
   const h=await page(1280,720);pages.push(h);
@@ -156,10 +156,10 @@ try{
   await approve(h,'advance');
   await until(()=>peers.every(p=>p.state?.room.phase==='FORGE'),'forge peers');
   await Promise.all([
-    ...peers.map((p,i)=>preparePeer(p,['sig_fencing','sig_twin_shadow','sig_rail','crimson','blade','sig_dice','sig_mason','crimson','sig_current'][i])),
+    ...peers.map((p,i)=>preparePeer(p,['sig_daesong','sig_twin_shadow','sig_rail','crimson','blade','sig_dice','sig_mason','crimson','sig_current'][i])),
     ...[a,t].map(async p=>{
       await act(p,'enhance').tap();
-      await p.locator('.sig-classes [data-value=sig_shooter]').waitFor();
+      await p.locator('.sig-classes [data-value=sig_potential]').waitFor();
       await capture(p,'normal');
       if(p===a)await resized(p,'normal',[[360,740],[1366,768]]);
       if(p===t){
@@ -168,7 +168,7 @@ try{
         await capture(p,'reroll');
         await resized(p,'reroll',[[360,740],[390,844],[1366,768]]);
       }
-      const id=p===a?'sig_fencing':'sig_pure_basic';
+      const id=p===a?'sig_daesong':'sig_pure_basic';
       await p.locator('.sig-classes [data-value='+id+']').tap();await act(p,'sigConfirm').tap();
       await until(()=>p.packet.me.inventory.slots[0]?.classId===id,'choose class');
       assert.equal(p.packet.me.inventory.slots[1],null);
@@ -187,7 +187,7 @@ try{
     assert.equal(await p.locator('.rare-pick').count(),3);
     await wait(900);await capture(p,'hidden');
     if(p===a)await resized(p,'hidden',[[360,740],[1366,768]]);
-    const id=p===a?'sig_polarity':'sig_paint';
+    const id=p===a?'sig_slot':'sig_golden';
     await p.locator('[data-action=hidden][data-value='+id+']').tap();
     await until(()=>p.packet.me.inventory.slots[0].classId===id,'hidden selection');
   }

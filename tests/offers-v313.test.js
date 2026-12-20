@@ -30,10 +30,10 @@ test('paid first upgrade · one free, disjoint replacement set, same choice on r
   assert.notEqual(first.offerId,next.offerId);
   assert.equal(b.tickets,balance);assert.equal(next.rerollsRemaining,0);
   for(const o of [first,next]){
-    assert.equal(o.candidates.length,5);assert.equal(o.candidates[0],'sig_pure_basic');
+    assert.equal(o.candidates.length,6);assert.equal(o.candidates[0],'sig_pure_basic');
     assert.ok(o.candidates.every(id=>!classes[id].hidden));
   }
-  assert.equal(new Set([...first.candidates,...next.candidates]).size,9);
+  assert.equal(new Set([...first.candidates,...next.candidates]).size,11);
   assert.deepEqual(signatureOwnerView(structuredClone(b)).classOffer,next);
   assert.throws(()=>signatureAction(b,msg,503));
   assert.throws(()=>signatureAction(b,command(b,'rerollClass'),503));
@@ -42,19 +42,19 @@ test('paid first upgrade · one free, disjoint replacement set, same choice on r
   assert.equal(b.classId,next.candidates[2]);assert.ok(!b.classOffer);
 });
 
-test('hidden · one 4% gate, 12 equiprobable first selections, ordered distinct triples',()=>{
+test('hidden · one 4% gate, 10 equiprobable first selections, ordered distinct triples',()=>{
   let n=0;
   assert.equal(drawHiddenOffer(()=>{n++;return .04;}),null);assert.equal(n,1);
   const outcomes=new Set(),counts=new Map();
-  for(let i=0;i<12;i++)for(let j=0;j<11;j++)for(let k=0;k<10;k++){
-    const rolls=[.039999,(i+.5)/12,(j+.5)/11,(k+.5)/10];
+  for(let i=0;i<10;i++)for(let j=0;j<9;j++)for(let k=0;k<8;k++){
+    const rolls=[.039999,(i+.5)/10,(j+.5)/9,(k+.5)/8];
     const ids=drawHiddenOffer(()=>rolls.shift());
     assert.equal(rolls.length,0);assert.equal(new Set(ids).size,3);
     outcomes.add(ids.join('/'));
     for(const id of ids){assert.ok(classes[id].hidden);counts.set(id,(counts.get(id)??0)+1);}
   }
-  assert.equal(outcomes.size,1320);assert.equal(counts.size,12);
-  assert.deepEqual(new Set(counts.values()),new Set([330]));
+  assert.equal(outcomes.size,720);assert.equal(counts.size,10);
+  assert.deepEqual(new Set(counts.values()),new Set([216]));
 });
 
 test('ack, decline, expiry, forged identity and replay of accepted offer',()=>{
@@ -93,7 +93,7 @@ test('reset · normal, hidden, awakened, ultimate, Lv23 become unselected Lv1. S
     signatureAction(b,command(b,'enhance',{commandId:'fail',protect:false,quote:signatureQuote(b,false)}),0,
       {draw:()=>.99});
     ack(b);assert.equal(b.level,0);assert.ok(!b.classOffer);assert.equal(b.tickets,112);
-    success(b);ack(b);assert.equal(b.classOffer.candidates.length,5);
+    success(b);ack(b);assert.equal(b.classOffer.candidates.length,6);
     signatureAction(b,command(b,'chooseClass',{classId:b.classOffer.candidates[1]}),600);
     success(b);assert.equal(b.level,2);
   }

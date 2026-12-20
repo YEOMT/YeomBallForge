@@ -1,0 +1,22 @@
+[
+  {
+    "job": "sig_daesong",
+    "level": 10,
+    "n": 880,
+    "winPct": 58.3,
+    "seconds": 27.09,
+    "timeoutPct": 2.27,
+    "activePct": 100,
+    "procs": 8931
+  },
+  {
+    "job": "sig_daesong",
+    "level": 0,
+    "n": 880,
+    "winPct": 58.3,
+    "seconds": 27.09,
+    "timeoutPct": 2.27,
+    "activePct": 100,
+    "procs": 8931
+  }
+]

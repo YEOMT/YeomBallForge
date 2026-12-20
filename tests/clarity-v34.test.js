@@ -28,8 +28,8 @@ const opts={abilityRevision:5,width:360};
 const feed=()=>new ClarityFeed(frame(0),names);
 
 test('V01 · every loadout alias is shared by the server, cast signal, frozen snapshot and confirmed impact',()=>{
-  assert.equal(SIGNATURE_AUGMENTS.length,840);
-  assert.equal(SIGNATURE_DOMAINS.length,80);
+  assert.equal(SIGNATURE_AUGMENTS.length,945);
+  assert.equal(SIGNATURE_DOMAINS.length,90);
   for(const pick of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const domain=pick.effectType==='domain';
     const roster=[build(pick.classId,'p',19,domain?'a':pick.direction,domain?pick.direction:'a')];

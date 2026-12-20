@@ -119,7 +119,7 @@ function heading(tf,m){
   }
   const earned=m.winnerTeam&&(tf.stage==='holding'||tf.stage==='result');
   return '<div class="bw-heading">'+score(tf)+'<div class="bw-bout"><span>'+m.order+' / '+tf.matches.length+
-    '경기 · '+matchName[m.kind]+'</span><strong>'+(earned?teamName[m.winnerTeam]+' 승리':tf.stage==='void'?'경기 무효':'이번 경기 승리')+
+    '경기 · '+matchName[m.kind]+'</span><strong>'+(earned?teamName[m.winnerTeam]+(m.reasonCode==='golden_goal'?' 3골 승리':' 승리'):tf.stage==='void'?'경기 무효':'이번 경기 승리')+
     (tf.stage!=='void'?' +'+points(m)+'점':' · 점수 없음')+'</strong></div></div>';
 }
 

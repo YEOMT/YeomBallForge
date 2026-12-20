@@ -1,0 +1,66 @@
+{
+  "node": "v24.24.0",
+  "build": "PASS",
+  "runs": [
+    {
+      "run": "initial",
+      "tests": 1813,
+      "suites": 0,
+      "pass": 1804,
+      "fail": 9,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 451452.7983,
+      "failures": [
+        "V01 · every loadout alias is shared by the server, cast signal, frozen snapshot and confirmed impact (1.6057ms)",
+        "pantry · owner masks, multiple pickups, domain growth, no 15th damage or respawn (5.4ms)",
+        "pantry · actual movement to late ingredients, pickup reach, three portions, shields and impulse (1.6408ms)",
+        "A paid Lv.21 or Lv.22 offers one job. Acceptance starts an empty ledger, expiry and refusal keep the upgraded build (32.7903ms)",
+        "retired local receipt → accept → active slot (6.7488ms)",
+        "retired local receipt → decline → active slot (1.3951ms)",
+        "retired local receipt → expire → active slot (0.9953ms)",
+        "v394 S1 · only one quoted reset, disabled with locks, pending decisions or connection loss (17.5651ms)",
+        "v394 S1 · hidden offer choices and terms are separate from manual reset (3.7725ms)"
+      ]
+    },
+    {
+      "run": "concurrent-with-simulation",
+      "tests": 1911,
+      "suites": 0,
+      "pass": 1910,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 565538.4855,
+      "failures": [
+        "signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · sig_slot (141372.5985ms)"
+      ]
+    },
+    {
+      "run": "targeted",
+      "tests": 212,
+      "suites": 0,
+      "pass": 212,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 18486.7373,
+      "failures": []
+    },
+    {
+      "run": "release",
+      "tests": 1911,
+      "suites": 0,
+      "pass": 1911,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 272093.2738,
+      "failures": []
+    }
+  ]
+}

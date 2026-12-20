@@ -1,0 +1,383 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "id": "sig_slot",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbbb",
+      "goal": "첫 릴 정지",
+      "tick": 117,
+      "state": {
+        "start": 78,
+        "reels": [
+          "lightning",
+          "?",
+          "?"
+        ],
+        "shield": 0
+      }
+    },
+    {
+      "id": "sig_slot",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbbb",
+      "goal": "두 릴 정지",
+      "tick": 144,
+      "state": {
+        "start": 78,
+        "reels": [
+          "lightning",
+          "gem",
+          "?"
+        ],
+        "shield": 0
+      }
+    },
+    {
+      "id": "sig_slot",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbbb",
+      "goal": "보상 확정",
+      "tick": 166,
+      "state": {
+        "start": 78,
+        "reels": [
+          "lightning",
+          "gem",
+          "cherry"
+        ],
+        "grade": "miss",
+        "prize": "miss",
+        "shield": 0
+      }
+    },
+    {
+      "id": "sig_potential",
+      "opponent": "crimson",
+      "seed": 31502,
+      "picks": "abcabca",
+      "goal": "방전 예고",
+      "tick": 232,
+      "state": {
+        "charge": 100,
+        "distance": 0.722,
+        "warnUntil": 236,
+        "repelUntil": 37,
+        "shield": 0
+      }
+    },
+    {
+      "id": "sig_potential",
+      "opponent": "crimson",
+      "seed": 31502,
+      "picks": "abcabca",
+      "goal": "전위차",
+      "tick": 236,
+      "state": {
+        "charge": 0,
+        "distance": 0.691,
+        "warnUntil": 0,
+        "flashUntil": 246,
+        "repelUntil": 37,
+        "shield": 0
+      }
+    },
+    {
+      "id": "sig_meteor",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbbb",
+      "goal": "유성 분사",
+      "tick": 207,
+      "state": {
+        "phase": "burst",
+        "end": 238,
+        "angle": -1.5793676444531985,
+        "tail": 4.85,
+        "half": 0.5672320068981571,
+        "split": false,
+        "front": false,
+        "ult": "b",
+        "repeat": false
+      }
+    },
+    {
+      "id": "sig_daesong",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "aaaaaaa",
+      "goal": "일심 · 정권",
+      "tick": 532,
+      "state": {
+        "phase": "wait",
+        "end": 652,
+        "style": "power",
+        "angle": -2.0245755871938487,
+        "reach": 3.5,
+        "launchX": 63.07036395953973,
+        "launchY": 109.44799977496095,
+        "heavyAt": 532,
+        "stampUntil": 544,
+        "jabIndex": 0,
+        "ult": "a"
+      }
+    },
+    {
+      "id": "sig_daesong",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbbb",
+      "goal": "송풍권 · 연타",
+      "tick": 223,
+      "state": {
+        "phase": "jab",
+        "end": 229,
+        "style": "combo",
+        "angle": 0.17563188281361955,
+        "reach": 3.6,
+        "launchX": 54.06316296787673,
+        "launchY": 195.69384126127886,
+        "jabAt": 223,
+        "heavyAt": 85,
+        "jabIndex": 2,
+        "ult": "b"
+      }
+    },
+    {
+      "id": "sig_golden",
+      "opponent": "sig_rebound",
+      "seed": 31501,
+      "picks": "bbbbbbc",
+      "goal": "슈팅",
+      "tick": 182,
+      "state": {
+        "kind": "golden",
+        "goals": 0,
+        "goal": {
+          "wall": "top",
+          "width": 114.68000000000002,
+          "x": 158.76951620168984,
+          "y": 0
+        },
+        "shield": 0,
+        "lastGoal": null,
+        "shot": {
+          "id": "capture:contact:2:0",
+          "targetId": "b",
+          "at": 177,
+          "until": 285,
+          "curve": false,
+          "pass": false,
+          "startX": 98.4295592128478,
+          "startY": 144.20710061462194,
+          "power": false
+        }
+      }
+    },
+    {
+      "id": "sig_golden",
+      "opponent": "sig_rebound",
+      "seed": 31501,
+      "picks": "bbbbbbc",
+      "goal": "골망 흔들림",
+      "tick": 761,
+      "state": {
+        "kind": "golden",
+        "goals": 1,
+        "goal": {
+          "wall": "bottom",
+          "width": 78.08000000000001,
+          "x": 159.91837689466774,
+          "y": 244
+        },
+        "shield": 0,
+        "lastGoal": {
+          "wall": "top",
+          "width": 102.48000000000002,
+          "x": 158.76951620168984,
+          "y": 0,
+          "at": 761,
+          "impactX": 175.76744197288926,
+          "impactY": 0
+        },
+        "shot": null
+      }
+    },
+    {
+      "id": "sig_golden",
+      "opponent": "sig_golden",
+      "seed": 63,
+      "picks": "bbbbbbc",
+      "goal": "3골 승리",
+      "tick": 638,
+      "state": {
+        "kind": "golden",
+        "goals": 3,
+        "goal": {
+          "wall": "left",
+          "width": 78.08000000000001,
+          "x": 0,
+          "y": 157.163012214005
+        },
+        "shield": 0,
+        "lastGoal": {
+          "wall": "left",
+          "width": 78.08000000000001,
+          "x": 0,
+          "y": 157.163012214005,
+          "at": 638,
+          "impactX": 0,
+          "impactY": 158.94844518579862
+        },
+        "shot": null
+      },
+      "outcome": {
+        "reason": "golden_goal",
+        "winnerId": "a",
+        "tieRule": "three_goals",
+        "tolerance": 1e-10,
+        "draw": false,
+        "goals": {
+          "a": 3,
+          "b": 1
+        },
+        "decisionTick": 638
+      }
+    },
+    {
+      "id": "sig_polarity",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "abcabca",
+      "goal": "주먹 · 방어폼",
+      "tick": 100,
+      "state": {
+        "guard": "fist",
+        "form": "defense",
+        "formTicks": 0,
+        "lock": 96,
+        "pair": true,
+        "interlock": false,
+        "remaining": 334
+      }
+    },
+    {
+      "id": "sig_polarity",
+      "opponent": "crimson",
+      "seed": 31514,
+      "picks": "abcabca",
+      "goal": "강타 뒤 공격폼",
+      "tick": 100,
+      "state": {
+        "guard": "fist",
+        "form": "attack",
+        "formTicks": 159,
+        "lock": 96,
+        "pair": false,
+        "interlock": false,
+        "until": 0,
+        "remaining": 319
+      }
+    },
+    {
+      "id": "sig_daldong",
+      "opponent": "sig_daldong",
+      "seed": 31502,
+      "picks": "bbbbbba",
+      "goal": "열네 가지 손맛",
+      "tick": 873,
+      "state": {
+        "pantry": {
+          "count": 14,
+          "mask": 16383,
+          "last": 868,
+          "fresh": 1024,
+          "completed": 868,
+          "shield": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "id": "sig_daldong",
+      "opponent": "sig_daldong",
+      "seed": 31502,
+      "picks": "bbbbbba",
+      "goal": "양쪽 완성",
+      "tick": 879,
+      "state": {
+        "pantry": {
+          "count": 14,
+          "mask": 16383,
+          "last": 868,
+          "fresh": 1024,
+          "completed": 868,
+          "shield": 0,
+          "items": []
+        }
+      }
+    },
+    {
+      "id": "sig_eclosion",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbba",
+      "goal": "완전 우화 · 2회 남음",
+      "tick": 598,
+      "state": {
+        "phase": "adult",
+        "opened": 598,
+        "wings": 2,
+        "ready": 599,
+        "end": 598,
+        "flightEnd": 958,
+        "shell": 0
+      }
+    },
+    {
+      "id": "sig_eclosion",
+      "opponent": "crimson",
+      "seed": 31501,
+      "picks": "bbbbbba",
+      "goal": "완전 우화 · 1회 남음",
+      "tick": 838,
+      "state": {
+        "phase": "adult",
+        "opened": 598,
+        "wings": 1,
+        "ready": 856,
+        "end": 598,
+        "flightEnd": 958,
+        "shell": 0
+      }
+    },
+    {
+      "id": "sig_eclosion",
+      "opponent": "crimson",
+      "seed": 31504,
+      "picks": "bbbbbba",
+      "goal": "완전 우화 · 0회 남음",
+      "tick": 1074,
+      "state": {
+        "phase": "adult",
+        "opened": 816,
+        "wings": 0,
+        "ready": 1092,
+        "end": 816,
+        "flightEnd": 1176,
+        "shell": 0
+      },
+      "outcome": {
+        "draw": false,
+        "winnerId": "a",
+        "reason": "ko",
+        "tieRule": "hp_ratio",
+        "tolerance": 1e-10
+      }
+    }
+  ],
+  "assets": 115
+}

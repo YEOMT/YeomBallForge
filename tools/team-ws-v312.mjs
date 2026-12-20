@@ -14,7 +14,7 @@ import {signatureRef} from '../packages/content/signature-build.js';
 import {validateReplayRecord} from '../packages/replay/frame-codec.js';
 import {TestPeer} from './ws-client.js';
 
-const output=new URL(process.env.BALLFORGE_WS_EVIDENCE??'../docs/evidence-v3.14.0/ws/',import.meta.url);
+const output=new URL(process.env.BALLFORGE_WS_EVIDENCE??'../docs/evidence-v3.15.0/ws/',import.meta.url);
 const originalNow=Date.now;
 let now=originalNow();
 const slot=p=>p.state.me.inventory.slots[0],ref=p=>signatureRef(slot(p));
@@ -161,7 +161,7 @@ async function run(mode,count){
       const {resultId}=receipt;
       now+=500;
       await send(p,'ackForge',{...ref(p),resultId});
-      if(i===2)await send(p,'chooseClass',{...ref(p),resultId,classId:'sig_shooter'});
+      if(i===2)await send(p,'chooseClass',{...ref(p),resultId,classId:'sig_potential'});
       if(i===3)await send(p,'chooseAugment',{...ref(p),resultId,pick:'b'});
       if(i===5){
         const {offerId,candidates:[,,classId]}=slot(p).hiddenOffer;
@@ -184,7 +184,7 @@ async function run(mode,count){
     assert.deepEqual(await send(p,'resetBall',data,commandId),reset);
     assert.equal(p.state.me.inventory.tickets,before+quote.refundedTickets);
     assert.equal(slot(p).level,0);
-    await reject(p,'chooseClass',{...ref(p),resultId:reset.resultId,classId:'sig_shooter'},'reset is not a paid offer');
+    await reject(p,'chooseClass',{...ref(p),resultId:reset.resultId,classId:'sig_potential'},'reset is not a paid offer');
     const paid=await send(p,'enhance',{...ref(p),quote:signatureQuote(slot(p)),protect:false});
     now+=500;await send(p,'ackForge',{...ref(p),resultId:paid.resultId});
     const initial=slot(p).classOffer;
@@ -196,7 +196,7 @@ async function run(mode,count){
     await send(p,'chooseClass',{...ref(p),resultId:paid.resultId,classId:slot(p).classOffer.candidates[1]});
     log.resetRefund=quote.refundedTickets;
     // Different normal classes and mirror candidates via the real selection command.
-    const jobs=['sig_rebound','sig_shooter','sig_fencing','sig_twin_shadow','sig_pure_basic'];
+    const jobs=['sig_daesong','sig_meteor','sig_potential','sig_paint','sig_polarity','sig_pure_basic'];
     const others=students.slice(1,-1);
     const receipts=await Promise.all(others.map(s=>send(s,'enhance',{...ref(s),quote:signatureQuote(slot(s)),protect:false})));
     now+=500;
