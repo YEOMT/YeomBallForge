@@ -1,3 +1,4 @@
+import {combatTarget} from './duo-target.js';
 // Only the sampled frame defines danger, equipped shields and attack forms.
 // Effects are transient receipts. Joining halfway needs no previous frame.
 import {partImage} from './visual-assets.js';
@@ -116,7 +117,7 @@ function strips(c,b,o,d,tick,f){
 }
 export function render314(c,f,players,fx,now,opts,final){
   if(!final)for(const b of players){
-    const d=b.four,o=players.find(p=>p!==b);
+    const d=b.four,o=combatTarget(b,players);
     if(!d||!o)continue;
     c.save();
     if(d.axis)opening(c,b,o,d,f.tick,f);

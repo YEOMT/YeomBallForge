@@ -1,3 +1,4 @@
+import {isDuo,composing,formation,consentPanel,actDuo,tickDuo,management,bindDuoDrag} from './duo316.js';
 import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
 import {displayLevelText} from './packages/content/economy.js';
@@ -144,9 +145,10 @@ export class SessionUI {
     this.attached = true;
     this.root.classList.add("sf-session");
     this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" class="bf-music-toggle" data-bgm aria-pressed="' + String(this.options.music) + '">' + (this.options.music?'♪ 음악 끄기':'♪ 음악 켜기') + '</button><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
-      '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
+      '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-duo-overlay></div><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
     this.root.addEventListener("error",this.qrFailed,true);
     this.root.addEventListener("click",this.click);
+    this.removeDrag=bindDuoDrag(this);
     this.root.addEventListener("input",this.input);
     this.root.addEventListener("change",this.change);
     this.root.addEventListener("submit",this.submit);
@@ -188,7 +190,13 @@ export class SessionUI {
       if(!samePhase(old,this.room)&&dialog.querySelector('button[value="ok"]')&&dialog.open)dialog.close('cancel');
       const teamStage=this.room.teamFinal?.stage;
       const teamStarted=teamStage&&teamStage!==old.teamFinal?.stage&&['countdown','live','holding'].includes(teamStage);
-      if((matchChanged||teamStarted)&&dialog.open&&dialog.querySelector('[data-replay-pending],.sf-replay')){
+      // A final consent window can open while the previous replay is still playing.
+      const vote=this.me.role!=='teacher'&&this.room.duo?.invite;
+      if(vote){
+        document.querySelector('#overlay[open]')?.close();
+        if(dialog.open&&!dialog.querySelector('[data-replay-pending],.sf-replay'))dialog.close('cancel');
+      }
+      if((vote||matchChanged||teamStarted)&&dialog.open&&dialog.querySelector('[data-replay-pending],.sf-replay')){
         this.connection.cancelReplay?.();
         closeLab(dialog);
       }
@@ -202,7 +210,7 @@ export class SessionUI {
     this.serverOffset = this.room.serverTime - Date.now();
     if (this.room.phase === "LOBBY") {
       // A repeated join broadcast must not replace a form while a teacher is typing.
-      const formState = JSON.stringify([this.room.runId,this.room.settings,this.room.players,this.room.bank,this.me]);
+      const formState = JSON.stringify([this.room.runId,this.room.settings,this.room.players,this.room.bank,this.me,this.room.duo,this.room.paused]);
       if (this.formState === formState) return;
       this.formState = formState;
     } else this.formState = null;
@@ -220,6 +228,7 @@ export class SessionUI {
         this.ranking?.destroy();this.ranking=null;
         this.cast?.destroy();this.cast=null;
         this.broadcast?.destroy();this.broadcast=null;
+        this.duoPick=this.lastDuoNotice=null;
         this.pendingCommand=null;
         this.busy=false;
         this.protect=this.editTrait=this.receiptReady=false;
@@ -257,6 +266,8 @@ export class SessionUI {
       this.broadcast?.destroy();
       this.broadcast = null;
       nodeWith(this.root,"[data-head]","");
+      this.root.querySelector("[data-body]").inert=false;
+      nodeWith(this.root,"[data-duo-overlay]","");
       nodeWith(this.root,"[data-news]","");
       nodeWith(this.root,"[data-body]",'<section class="sf-panel sf-wait"><h2>접속 종료</h2><p>' + esc(this.ended) + '</p>' + (this.ended.includes('새로고침')?button('refresh','새로고침','sf-primary'):button("exit","입장 화면으로","sf-primary")) + '</section>');
       nodeWith(this.root,"[data-ops]","");
@@ -277,10 +288,10 @@ export class SessionUI {
     }
     const hasClock = !['LOBBY','RESULTS'].includes(room.phase);
     const team=isTeamRoom(room),tf=room.teamFinal;
-    const modeLabel=team?'리그 → 흑백 팀 결정전':room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode];
+    const modeLabel=isDuo(room)?'듀오 · '+(team?'흑백 팀 결정전':room.settings.finalTournament?'토너먼트':'리그'):team?'리그 → 흑백 팀 결정전':room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode];
     if(room.phase==='LOBBY'&&(team||isTeamRoom({settings:this.settingsDraft||room.settings})))loadTeamArt('teamLobby');
     shell.classList.toggle('is-team-final',!!tf);
-    const phaseLabel=tf?teamStageLabel(tf.stage):room.battle?.cupPresentation&&room.phase!=='RESULTS'?'토너먼트':room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
+    const phaseLabel=composing(room)?room.duo.phase==='forming'?'짝 정하기':'편성 확인':tf?teamStageLabel(tf.stage):room.battle?.cupPresentation&&room.phase!=='RESULTS'?'토너먼트':room.choiceOnly?'선택 마무리':room.phase==='FORGE'?'첫 강화':phases[room.phase];
     const phaseKey=[room.runId,room.phase,room.choiceOnly,room.paused,me.waiting,modeLabel,tf?.stage].join(':');
     if(this.phaseAnnouncementKey!==phaseKey){
       this.phaseAnnouncementKey=phaseKey;
@@ -294,10 +305,21 @@ export class SessionUI {
     const news=tf||this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
     nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier+(x.prestige??0))+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
     const body = this.root.querySelector("[data-body]");
-    const liveRank=room.settings.mode==='ranking' && ['ACTIVE','DRAINING'].includes(room.phase);
+    const forming=composing(room);
+    const voting=room.duo?.invite?.kind==='league'&&!this.teacher;
+    nodeWith(this.root,'[data-duo-overlay]',voting?consentPanel(this):'');
+    body.inert=!!voting;
+    const previousNotice=this.lastDuoNotice;
+    this.lastDuoNotice=room.duo?.notice;
+    if(this.lastDuoNotice&&previousNotice!==this.lastDuoNotice&&!forming)queueMicrotask(()=>this.notify(this.lastDuoNotice));
+    const liveRank=!forming&&room.settings.mode==='ranking' && ['ACTIVE','DRAINING'].includes(room.phase);
     const prep=['QUIZ','FORGE'].includes(room.phase);
     if(!liveRank && this.cast){this.cast.destroy();this.cast=null;}
-    if(this.teacher && liveRank){
+    if(forming){
+      this.ranking?.destroy();this.ranking=null;
+      this.broadcast?.destroy();this.broadcast=null;
+      this.renderScreen(body,formation);
+    } else if(this.teacher && liveRank){
       if(!this.cast){body._html=null;this.cast=new TeacherCast(body,this);}
       this.cast.update();
     } else if(!this.teacher && !me.waiting && (prep || liveRank)){
@@ -334,7 +356,7 @@ export class SessionUI {
     const focused=body.contains(document.activeElement)?document.activeElement:null;
     const scrolls=[...body.querySelectorAll('.ct-roster ul,.sf-roster')].map(el=>el.scrollTop);
     const hostLobby=this.teacher&&room.phase==='LOBBY';
-    const key=hostLobby&&JSON.stringify([room.runId,room.settings,room.bank,room.bankIsDefault,this.bankError,this.busy,this.settingsDraft?.mode,this.settingsDraft?.finalMode]);
+    const key=hostLobby&&JSON.stringify([room.runId,room.settings,room.bank,room.bankIsDefault,this.bankError,this.busy,this.settingsDraft?.mode,this.settingsDraft?.finalMode,this.settingsDraft?.partyMode,room.duo?.phase]);
     const people=hostLobby&&body.querySelector('.sf-people');
     if(people&&key===this.lobbyKey){
       // A number field may be mid-edit, including native composition/caret
@@ -352,7 +374,7 @@ export class SessionUI {
       const open=[...body.querySelectorAll('details')].map(el=>el.open);
       if(!nodeWith(this.root,'[data-body]',screen(this)))return;
       const field=focused?.name;
-      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode'].includes(field))
+      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode','partyMode','formationSeconds'].includes(field))
         body.querySelector('[name="'+field+'"]')?.focus({preventScroll:true});
       if(same)body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
       const canvas=body.querySelector('canvas[data-emblem]');
@@ -363,6 +385,7 @@ export class SessionUI {
 
   updateClock() {
     if(this.resultsClock?.frame)return;
+    if(this.attached)tickDuo(this);
     const clock = this.attached && this.root.querySelector("[data-clock]");
     if (!clock || !this.room) return;
     this.ranking?.invite?.refresh();
@@ -454,9 +477,15 @@ export class SessionUI {
       return;
     }
     if (["codex","demo","awakeningDemo","lobbyDemo","compare","chooseClass"].includes(action)) return;
+    if(!this.teacher&&this.room?.duo?.invite&&['prefs','fieldGuide','replay','highlight'].includes(action))return this.notify('먼저 대결 요청에 응답하세요.');
     if (action === "prefs") { window.openForgeSettings?.(); return; }
     const m = this.me, r = this.room;
     if (!r || this.locked) return;
+    if(action==='duoManage')return this.modal('듀오 관리',management(this));
+    if(/^(formation|pair|duo)\./.test(action)){
+      if(this.teacher)this.root.querySelector('dialog[open]')?.close();
+      return actDuo(this,action,value);
+    }
     if(action==='reviewHidden'){
       if(!this.teacher&&r.phase==='RESULTS'&&!m.waiting){
         const ids=reviewIds(m.acceptedHidden);
@@ -614,8 +643,10 @@ export class SessionUI {
   async onChange(event) {
     if(this.locked||this.busy)return;
     if(event.target.matches('[data-forge-protect]')&&!this.ranking){this.protect=event.target.checked;this.render();return;}
-    if(this.teacher&&this.room.phase==='LOBBY'&&event.target.matches('[data-form=settings] select:is([name=mode],[name=finalMode])')){
-      this.input(event);this.render();return;
+    if(this.teacher&&this.room.phase==='LOBBY'&&event.target.matches('[data-form=settings] select:is([name=mode],[name=finalMode],[name=partyMode])')){
+      this.input(event);
+      if(this.settingsDraft?.partyMode==='duo')this.settingsDraft.mode='ranking';
+      this.render();return;
     }
     if (event.target.dataset.file !== "bank") return;
     const file = event.target.files?.[0];
@@ -641,7 +672,7 @@ export class SessionUI {
     if(this.locked||!this.teacher||this.room.phase!=='LOBBY')return;
     const cfg = Object.fromEntries(new FormData(event.target));
     if(cfg.mode==='tournament'){delete cfg.sessionMinutes;delete cfg.finalMode;}
-    for (const k of ["quizSeconds","forgeSeconds","questionCount","sessionMinutes"]) if(k in cfg)cfg[k] = Number(cfg[k]);
+    for (const k of ["quizSeconds","forgeSeconds","questionCount","sessionMinutes","formationSeconds"]) if(k in cfg)cfg[k] = Number(cfg[k]);
     await this.cmd("settings",cfg,() => { this.settingsDraft = null; this.notify("수업 설정을 저장했습니다."); });
   }
 
@@ -673,6 +704,7 @@ export class SessionUI {
     closeLab(this.root.querySelector("dialog"));
     this.root.removeEventListener("error",this.qrFailed,true);
     this.root.removeEventListener("click",this.click);
+    this.removeDrag?.();
     this.root.removeEventListener("input",this.input);
     this.root.removeEventListener("change",this.change);
     this.root.removeEventListener("submit",this.submit);

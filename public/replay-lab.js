@@ -138,10 +138,13 @@ export async function openReplay(dialog,record,options={}){
       .map(b=>'<span>'+esc(b.name)+' · Lv.'+displayLevelText(b)+' '+esc(b.ballName)+'</span>').join('');
     const ranks=(lineup?'<div class="replay-lineup">'+lineup+'</div>':'')+(record.summary?.players||[]).filter(p=>rankChangeText(p)).map(p=>`<p data-record-rank>${esc(record.summary.participants?.find(x=>x.id===p.id)?.name||'참가자')} · ${esc(rankChangeText(p))}</p>`).join('');
     const team=record.team;
-    const score=team?'<p class="bw-replay-score">흑백 팀 결정전 · '+esc(team.order)+'경기 · '+(team.winnerTeam==='black'?'흑팀':'백팀')+
+    const won=record.summary?.winnerTeamId;
+    const winners=won?record.summary.participants.filter(p=>p.teamId===won).map(p=>esc(p.name)).join(' × '):'';
+    const score=team?.kind==='cup'||won&&!team?'<p class="bw-replay-score">'+
+      (team?'듀오 토너먼트 · '+esc(team.order)+'경기':'듀오 리그')+' · '+winners+' 승리</p>':team?'<p class="bw-replay-score">흑백 팀 결정전 · '+esc(team.order)+'경기 · '+(team.winnerTeam==='black'?'흑팀':'백팀')+
       ' 승리 +'+esc(team.points)+'점 · 흑 '+esc(team.score.black)+' : '+esc(team.score.white)+' 백</p>':'';
     const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'연습 기록':'최근 경기 · 원본 기록 재생',record.practice?'시드 '+record.snapshot.seed:'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',score+ranks);
-    root.querySelector('[data-replay-status]').textContent=record.summary?.draw?'무승부':matchMoment(record.summary,undefined,digits).scene||'확정 결과';
+    root.querySelector('[data-replay-status]').textContent=won?(record.summary.comeback?'혼자서 역전!':record.summary.reason==='decision_time'?'시간 판정':'듀오 승리'):record.summary?.draw?'무승부':matchMoment(record.summary,undefined,digits).scene||'확정 결과';
     pendingReaders.delete(dialog);const stop=playback(dialog,root,record,{...options,clip},reader);transferred=true;await stop.ready;
   }catch(e){if(!current())return;const root=prepare(dialog,'원본 재생 불가',e.message);root.querySelector('canvas').hidden=true;root.querySelector('.replay-controls').hidden=true;}
   finally{if(!transferred)reader?.close();if(pendingReaders.get(dialog)===reader)pendingReaders.delete(dialog);dialog.removeEventListener('close',canceled);}

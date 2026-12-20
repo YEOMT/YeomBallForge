@@ -20,7 +20,7 @@ function path(c,x,y,x2,y2,color,width=1){
   c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke();
 }
 function clip(c,z){
-  c.beginPath();c.rect(z.left,0,z.right-z.left,z.bottom);c.clip();
+  c.beginPath();c.rect(z.left,z.top??0,z.right-z.left,z.bottom-(z.top??0));c.clip();
 }
 export function signatureLabel(b,tick,refined=false){
   const s=b.signature;
@@ -91,22 +91,22 @@ export function drawSignatureGround(c,f,options){
   for(const b of f.balls){
     const s=b.signature,z=s?.zone;
     if(!z||['sig_pure_basic','sig_rebound'].includes(b.classId))continue;
-    const col=ink(b),width=z.right-z.left,clock=options.reduced?0:f.tick;
+    const col=ink(b),width=z.right-z.left,top=z.top??0,height=z.bottom-top,clock=options.reduced?0:f.tick;
     c.save();clip(c,z);
-    c.fillStyle=paint(c,z.left?'right':'left',col+'-'+z.left+'-'+z.right,()=>{
+    c.fillStyle=paint(c,b.slot??(z.left?'right':'left'),col+'-'+z.left+'-'+z.right,()=>{
       const grad=c.createLinearGradient(z.left,0,z.right,0);
       grad.addColorStop(0,col+'23');grad.addColorStop(.5,col+'09');grad.addColorStop(1,col+'23');
       return grad;
     });
     c.save();c.globalAlpha*=.8*Math.min(1,(options.adornment??1)/.85);
-    c.fillRect(z.left,0,width,z.bottom);c.restore();
-    c.fillStyle=col;c.fillRect(z.left,0,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
+    c.fillRect(z.left,top,width,height);c.restore();
+    c.fillStyle=col;c.fillRect(z.left,top,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
     c.translate(z.x,z.y);
     if(f.abilityRevision>=2){
       // The expansion into a vacated half keeps the original clock.
       const opening=!options.reduced&&f.tick-(z.until-DOMAIN_TIMING.duration)<21;
-      if(options.effects!==false)zoneArt(c,b,width,z.bottom,clock,options,opening);
-      drawCrest(c,b,width,z.bottom,col,opening,options.adornment);
+      if(options.effects!==false)zoneArt(c,b,width,height,clock,options,opening);
+      drawCrest(c,b,width,height,col,opening,options.adornment);
     }else if(!options.low){
       c.rotate(clock*.002);
       if(s.awakeningPick==='a'){
@@ -121,7 +121,7 @@ export function drawSignatureGround(c,f,options){
       }
     }
     c.restore();
-    if(z.left>0){
+    if(z.left>0&&!b.teamId){
       path(c,z.left,0,z.left,z.bottom,'#b1c8d9b8',1.8);
       c.save();c.setLineDash([5,3]);path(c,z.left,0,z.left,z.bottom,'#142439bf',.8);c.restore();
     }

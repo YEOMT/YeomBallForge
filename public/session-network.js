@@ -167,7 +167,7 @@ export class GameConnection {
   dial(args){
     if(this.closed||this.ws)return;
     const mode=args.mode;
-    const fields=mode==='create'?{password:args.password||'',finalTournament:args.finalTournament===true}:mode==='join'?
+    const fields=mode==='create'?{password:args.password||'',finalTournament:args.finalTournament===true,...(args.partyMode==='duo'?{partyMode:'duo',formationSeconds:Number(args.formationSeconds)||60}:{})}:mode==='join'?
       {code:String(args.code).trim(),name:String(args.name).trim()}:{code:this.identity.code,token:this.identity.token};
     const commandId=requestId();
     let ws;

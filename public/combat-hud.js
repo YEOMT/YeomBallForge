@@ -1,3 +1,4 @@
+import {duoHud} from './duo-canvas.js';
 import {displayLevelText} from './packages/content/economy.js';
 import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
@@ -13,7 +14,7 @@ export {drawBattleOverlay,battleVerdict} from './impact-hud.js';
 const statusNames={frost:'감속',poison:'중독',burn:'화상',rage:'분노','time-stop':'시간 정지',burrow:'잠행',exposed:'빈틈'};
 const stateNames={locked:'Lv.18 해금',charging:'충전 중',ready:'발동 준비',warning:'영역 전개',active:'발동 중',spent:'사용 완료',cancelled:'발동 취소'};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export const hudHeight=(w,frame)=>frame?.mode==='rumble'||frame?.balls?.length!==2?(w<540?152:156):(w<540?97:110);
+export const hudHeight=(w,frame)=>frame?.mode==='duo'?(w<540?84:106):frame?.mode==='rumble'||frame?.balls?.length!==2?(w<540?152:156):(w<540?97:110);
 const textCache=new Map();
 function fit(c,text,width){const key=c.font+'/'+width+'/'+text;if(textCache.has(key))return textCache.get(key);let shown=String(text);if(c.measureText(shown).width>width){while(shown.length&&c.measureText(shown+'…').width>width)shown=shown.slice(0,-1);shown+='…';}if(textCache.size>600)textCache.clear();textCache.set(key,shown);return shown;}
 function label(c,text,x,y,width){c.fillText(fit(c,text,width),x,y);}
@@ -39,6 +40,7 @@ function supportLine(c,clarity,id,x,y,width,small){
   c.restore();return used;
 }
 export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
+  if(f.mode==='duo')return duoHud(c,f,w,h,now,trail,options,fit);
   const duel=f.mode!=='rumble'&&f.balls.length===2,small=w<540,pad=small?9:14,gap=duel?(small?32:64):0;
   c.fillStyle='#101c28';c.fillRect(0,0,w,h);c.fillStyle='#263c4b';c.fillRect(0,h-2,w,2);c.textBaseline='top';
   const focus=f.balls.find(b=>b.id===selected)||f.balls.find(b=>b.alive)||f.balls[0],list=duel?f.balls:[focus];

@@ -1,3 +1,4 @@
+import {isDuo,composing,teacherOperation,namesFor,duoOutcome} from './duo316.js';
 import {leagueTotal,scoreParts,scoreChange} from './league-score.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {countdownMarkup} from './classroom-playback.js';
@@ -31,7 +32,9 @@ export function affectedCount(room){
 
 export function teacherControls(room,off){
   const items=[];
-  if(room.phase==='LOBBY'){
+  if(isDuo(room)&&(room.phase==='LOBBY'||composing(room))){
+    items.push(teacherOperation(room,off));
+  }else if(room.phase==='LOBBY'){
     const {active,online}=attendance(room);
     const tooFew=isTeamRoom(room)&&active.length<2;
     items.push(button('start','게임 시작','sf-primary',off||!online.length||!room.bank?.count||tooFew));
@@ -39,6 +42,7 @@ export function teacherControls(room,off){
     return button('rematch','같은 설정으로 다시 시작','sf-primary',off)+button('close','방 닫기','sf-danger',off);
   }else{
     items.push(button(room.paused?'resumeGame':'pause',room.paused?'계속':'일시정지','',off));
+    if(isDuo(room)&&['QUIZ','FORGE','ACTIVE'].includes(room.phase))items.push(button('duoManage','듀오 관리','',off));
     const label=nextAction(room);
     if(label&&!room.battle?.cupPresentation)items.push(button('advance',label,'sf-primary',off||room.paused));
     if(room.phase==='ACTIVE'){
@@ -116,7 +120,9 @@ export class TeacherCast {
   resumeAutoBroadcast(){this.manualLive=false;this.ending.cancel();this.view?.destroy();this.view=null;}
   update(){
     const rank=this.s.room.ranking;
-    patch(this.board,(rank.standings??rank.top10??[]).map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
+    patch(this.board,isDuo(this.s.room)?this.s.room.duo.duos.map(t=>'<li class="d316-team"><span>'+t.rank+'</span><strong>'+t.seats.map(p=>
+      '<span>'+ (p.classId?portrait({...p,targetDisplayLevel:p.displayLevel},'rank-badge'):'')+esc(p.name)+' · '+(!p.online?'연결 대기':!p.ready?'선택 중':'Lv.'+p.displayLevel)+'</span>').join('')+
+      '</strong><b>'+t.leagueScore+'</b>'+scoreParts(t)+'</li>').join(''):(rank.standings??rank.top10??[]).map(p=>'<li><span>'+p.rank+'</span><strong>'+(p.lastBall?portrait(p.lastBall,'rank-badge'):'')+
       esc(who(this.s.room,p.id,p.name))+'</strong><b>'+leagueTotal(p)+'</b>'+scoreParts(p)+'</li>').join(''));
     this.updateFrame(this.s.lastFrame);
   }
@@ -126,13 +132,14 @@ export class TeacherCast {
     const rank=room.ranking;
     const matches=(frame.matches??rank.matches??[]).filter(x=>!x.done);
     const finished=room.phase==='DRAINING';
-    const traffic=finished?drainingText(rank):'진행 '+matches.length+'경기 · 빠른 매칭 '+rank.queued+'명 · 수락 대기 '+(rank.pendingInvites??0)+'건'+(rank.approvedPairs?' · 전장 대기 '+rank.approvedPairs+'쌍':'');
+    const traffic=finished?drainingText(rank):isDuo(room)?
+      '진행 '+matches.length+'경기 · 수락 대기 '+(rank.pendingInvites??0)+'건 · 출전 대기 '+(rank.approvedPairs??0)+'경기':'진행 '+matches.length+'경기 · 빠른 매칭 '+rank.queued+'명 · 수락 대기 '+(rank.pendingInvites??0)+'건'+(rank.approvedPairs?' · 전장 대기 '+rank.approvedPairs+'쌍':'');
     const blocked=!finished&&rank.queued&&rank.queueNotice?'<br>'+esc(rank.queueNotice):'';
     patch(this.nodes.traffic,esc(traffic)+blocked);
     const automatic=this.autoBroadcastEnabled();
     patch(this.nodes['watch-controls'],button('autoWatch',automatic?'자동 중계 켜짐':'자동 중계 꺼짐',automatic?'sf-selected':'')+'<small>'+(automatic?'자동 중계 · 경기 처음부터<br>완료된 공식 경기를 3, 2, 1 뒤 순서대로 보여 줍니다.':'경기를 선택하면 현재 진행 중인 장면을 봅니다.')+'</small>');
     const selected=automatic?this.auto.state.match?.matchId:frame.arenas?.[0]?.id;
-    patch(this.nodes['live-selector'],matches.map(m=>button('rankWatch',m.names.map((name,i)=>esc(who(room,m.ids?.[i],name))).join(' vs '),m.id===selected?'sf-selected':'',false,m.id)).join(''));
+    patch(this.nodes['live-selector'],matches.map(m=>button('rankWatch',namesFor(m.names.map((name,i)=>esc(who(room,m.ids?.[i],name)))),m.id===selected?'sf-selected':'',false,m.id)).join(''));
     patch(this.nodes['live-featured'],featuredMarkup(rank.featured?.filter(p=>matches.some(m=>m.id===p.matchId))));
     this.auto.update({runId:room.runId,enabled:automatic,connected:!this.s.locked,paused:room.paused,hidden:document.hidden,queue:rank.broadcastQueue??[],options});
     if(automatic){
@@ -161,8 +168,8 @@ export class TeacherCast {
     const answerCount=total(rows,'answered');
     let extra='<dl class="ct-metrics">'+metric('참가',rows.length+'명')+metric('누적 응답',answerCount+'회')+metric('대기',rank.queued+'명')+'</dl>';
     if(current){
-      title=current.status==='void'?voidText(current):who(room,current.winnerId)+(current.reasonCode==='golden_goal'?' 3골 승리':' 승리');
-      extra=(matches.length&&!automatic?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):automatic?'<p>다음 경기를 자동으로 이어 봅니다.</p>':'')+
+      title=current.status==='void'?voidText(current):current.winnerTeamId?'듀오 경기 종료':who(room,current.winnerId)+(current.reasonCode==='golden_goal'?' 3골 승리':' 승리');
+      extra=duoOutcome(current.outcome??current,current.players)+(matches.length&&!automatic?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):automatic?'<p>다음 경기를 자동으로 이어 봅니다.</p>':'')+
         (current.status==='void'?'':'<details><summary>방금 경기 기록</summary>'+(current.players??[]).map(p=>'<div>'+esc(who(room,p.id))+scoreChange(p)+'</div>').join('')+button('replay','원본 재생','',false,current.matchId)+highlightButtons(current.matchId,current.highlights)+'</details>');
     }
     patch(this.nodes['live-entry'],'<p>'+(finished?'마무리':'자유시간')+'</p><h2>'+esc(title)+'</h2>'+extra);
@@ -171,11 +178,11 @@ export class TeacherCast {
     const {room}=this.s,match=state.match;
     this.canvas.hidden=!state.hasView;this.nodes['live-entry'].hidden=state.hasView;
     this.canvas.setAttribute('aria-label','자동 중계 · 공식 경기 기록을 처음부터 재생');
-    const names=(match?.participants??[]).map(p=>esc(who(room,p.id,p.name))).join(' vs ');
+    const names=namesFor((match?.participants??[]).map(p=>esc(who(room,p.id,p.name))));
     const label=state.paused?'기록 중계 · 잠시 멈춤':'기록 중계 · '+(names||'경기 처음부터');
     const overlay=state.hasView?(state.phase==='countdown'?'<span>'+label+'</span><strong>'+state.seconds+'</strong>':state.paused?'<span>'+label+'</span>':''):'';
     patch(this.nodes['match-countdown'],overlay);this.nodes['match-countdown'].hidden=!overlay;
-    let title='첫 경기 진행 중 · 끝나면 처음부터 자동 중계';
+    let title=isDuo(room)?(room.ranking.matches?.some(m=>!m.done)?'경기가 끝나면 처음부터 중계해요':'대결 탭에서 상대를 선택하세요'):'첫 경기 진행 중 · 끝나면 처음부터 자동 중계';
     if(state.phase==='loading')title='공식 경기 기록을 준비하고 있어요';
     else if(state.phase==='error')title='이 기록은 건너뛰고 다음 경기를 준비해요';
     else if(state.paused)title='자동 중계가 잠시 멈췄어요';
@@ -185,7 +192,7 @@ export class TeacherCast {
     patch(this.nodes['live-entry'],'<p>자동 중계 · 경기 처음부터</p><h2>'+esc(title)+'</h2>'+detail+'<p>완료된 공식 경기의 기록 중계입니다. 학생들의 경기는 계속 진행됩니다.</p>');
     // Keep the delayed-record label visible during combat, outside the canvas.
     let badge=this.canvas.parentElement.querySelector('[data-auto-broadcast-label]');
-    if(state.hasView){if(!badge){badge=document.createElement('p');badge.className='sf-note';badge.dataset.autoBroadcastLabel='';this.canvas.after(badge);}badge.textContent=(state.paused?'기록 중계 · 잠시 멈춤 · ':'기록 중계 · ')+(match?.participants??[]).map(p=>who(room,p.id,p.name)).join(' vs ')+' · 처음부터 1배속';}
+    if(state.hasView){if(!badge){badge=document.createElement('p');badge.className='sf-note';badge.dataset.autoBroadcastLabel='';this.canvas.after(badge);}badge.textContent=(state.paused?'기록 중계 · 잠시 멈춤 · ':'기록 중계 · ')+namesFor((match?.participants??[]).map(p=>who(room,p.id,p.name)))+' · 처음부터 1배속';}
     else badge?.remove();
   }
   destroy(){document.removeEventListener('visibilitychange',this.visibility);this.auto.destroy();this.ending.cancel();this.view?.destroy();}
