@@ -21,21 +21,21 @@ const {ballOf,ballStats,weightLine,ballCard}=await import('../public/ball-ui.js'
 const {combatName,loadoutLabel,signatureLabel,drawSignatureGround,drawSignatureAura}=await import('../public/signature-battle.js');
 hooks.deregister();
 
-const rare=['sig_golden_spin','sig_vampire'];
+const rare=['sig_golden_spin','sig_golden'];
 const room={phase:'ACTIVE'};
-test('G1 · guide keeps fourteen mysteries and separates bomb history from all selectable cards',()=>{
+test('G1 · guide keeps ten mysteries and separates bomb history from all selectable cards',()=>{
   const guide=guideMarkup();
-  assert.equal((guide.match(/data-guide-job=/g)||[]).length,40);
-  assert.equal((guide.match(/class="sg-mystery"/g)||[]).length,12);
-  assert.match(guide,/발견 0 \/ 12/);
+  assert.equal((guide.match(/data-guide-job=/g)||[]).length,45);
+  assert.equal((guide.match(/class="sg-mystery"/g)||[]).length,10);
+  assert.match(guide,/발견 0 \/ 10/);
   assert.match(guide,/퇴역 기록 · 폭탄볼/);
-  assert.doesNotMatch(guide,/data-guide-job="sig_bomb"|value="sig_bomb"|\/classes\/(golden_spin|vampire)\//);
+  assert.doesNotMatch(guide,/data-guide-job="sig_bomb"|value="sig_bomb"|\/classes\/(golden_spin|golden)\//);
   const found=guideMarkup([...rare,'sig_bomb']);
-  assert.match(found,/발견 2 \/ 12/);
+  assert.match(found,/발견 2 \/ 10/);
   for(const id of rare)assert.ok(found.includes('/classes/'+classes[id].visualId+'/'));
-  const b={rulesetId:SIGNATURE_RULESET,level:1,slotId:0,pendingChoice:'class',classOffer:{candidates:['sig_pure_basic','sig_shooter','sig_rebound','mace','seed']}};
+  const b={rulesetId:SIGNATURE_RULESET,level:1,slotId:0,pendingChoice:'class',classOffer:{candidates:['sig_pure_basic','sig_shooter','sig_rebound','mace','seed','sig_vampire']}};
   const html=signatureForge({me:b,room});
-  assert.equal((html.match(/class="sig-card"/g)||[]).length,5);
+  assert.equal((html.match(/class="sig-card"/g)||[]).length,6);
   assert.match(html,/data-value="sig_pure_basic"/);
   for(const id of ['sig_bomb',...rare]){
     assert.ok(!html.includes('data-value="'+id+'"'));
@@ -49,13 +49,13 @@ test('G1 · guide keeps fourteen mysteries and separates bomb history from all s
   assert.match(resolveBallVisual(archived).coreUrl,/\/bomb\/ball_bomb_transcend_core.png$/);
 });
 
-test('G1 · 391 server names reach lab and growth, with hidden classes gated by personal discovery',()=>{
+test('G1 · 506 server names reach lab and growth, with hidden classes gated by personal discovery',()=>{
   const rows=[...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS].filter(r=>classes[r.classId].pickNames);
-  assert.equal(rows.length,391);
+  assert.equal(rows.length,506);
   const state={leftLevel:21,left:'sig_bomb'};
   assert.notEqual(labBuild(state,'left').classId,'sig_bomb');
   const start=signatureSide(state,'left');
-  assert.doesNotMatch(start,/value="sig_(vampire|bomb|golden_spin)"/);
+  assert.doesNotMatch(start,/value="sig_(golden|bomb|golden_spin)"/);
   for(const id of new Set(rows.map(r=>r.classId))){
     const panel=signatureSide({...state,left:id,acceptedHidden:[...rare,id]},'left');
     const preset=signaturePreset(id,19);

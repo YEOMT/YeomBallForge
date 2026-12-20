@@ -70,8 +70,9 @@ export function battleVerdict(frame) {
   if (!frame?.done || frame.mode === 'rumble') return null;
   const result = frame.outcome;
   const winner = result && frame.balls.find(b => b.id === result.winnerId);
-  if (!winner || !['ko','decision_double_ko','decision_time'].includes(result.reason)) return null;
+  if (!winner || !['ko','decision_double_ko','decision_time','golden_goal'].includes(result.reason)) return null;
   const title = frame.balls.length === 1 ? '부전승' :
+    result.reason === 'golden_goal' ? '3골 승리' :
     result.reason === 'ko' ? 'K.O.' : result.reason === 'decision_double_ko' ? '동시 KO 판정승' : '판정승';
   const showBall = (frame.rulesetId === 'signature-v3' || winner.signature) && winner.ballName;
   return {title, name: String(showBall || winner.name || winner.ballName || '출전 공'),

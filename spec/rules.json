@@ -1,12 +1,12 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.14.0",
-  "combatVersion": "3.14.0",
+  "version": "3.15.0",
+  "combatVersion": "3.15.0",
   "finalModes": ["individual_tournament", "black_white", "league_only"],
   "baseCommit": "cb262fa479bd806511d8e4f6a6483c5ff9a65792",
   "rulesetId": "signature-v3",
-  "abilityRevision": 20,
-  "economyVersion": "signature-economy-v3.14.0",
+  "abilityRevision": 21,
+  "economyVersion": "signature-economy-v3.15.0",
   "proposed": true,
   "levelUnit": "displayTarget",
   "levels": [
@@ -159,7 +159,7 @@
     "candidateCount": 3,
     "fromDisplayLevel": 5,
     "offerMs": 30000,
-    "uniform": ["gravity","gomu_pirate","muhahan","sig_one_punch","sig_balloon","sig_warlord","sig_golden_spin","sig_vampire","sig_daldong","sig_eclosion","sig_polarity","sig_paint"],
+    "uniform": ["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden"],
     "allowRepeatPaidSuccess": true
   },
   "room": {
@@ -476,6 +476,11 @@
     {"id":"sig_daldong","name":"달동볼","color":"#FFD371","outline":"#572619","face":"round","motif":"열네 가지 손맛","example":"불판 삼연타"},
     {"id":"sig_shooter","name":"사격볼","color":"#FFE088","outline":"#523111","face":"edge","motif":"고정 스코프","example":"일점격파"},
     {"id":"sig_rebound","name":"탄성볼","color":"#FF8885","outline":"#511423","face":"heavy","motif":"벽 반사 열기","example":"레드라인"},
+    {"id":"sig_potential","name":"전위볼","color":"#75EDF9","outline":"#152442","face":"edge","motif":"전위차","example":"절연붕괴"},
+    {"id":"sig_meteor","name":"메테오볼","color":"#FF8656","outline":"#152442","face":"heavy","motif":"유성 분사","example":"궤도폭격"},
+    {"id":"sig_daesong","name":"대송볼","color":"#87DC96","outline":"#152442","face":"heavy","motif":"송풍권","example":"대송정권"},
+    {"id":"sig_slot","name":"슬롯볼","color":"#FD8BC3","outline":"#152442","face":"round","motif":"트리플 릴","example":"슈퍼스타"},
+    {"id":"sig_golden","name":"골든볼","color":"#FFCB49","outline":"#152442","face":"round","motif":"골문 슈팅","example":"무회전"},
     {"id":"sig_fencing","name":"펜싱볼","color":"#E5BD69","outline":"#152442","face":"round","motif":"투셰","example":"일점관통"},
     {"id":"sig_eclosion","name":"우화볼","color":"#A6E5D2","outline":"#152442","face":"round","motif":"고치와 두 날개","example":"월광 절단"},
     {"id":"sig_polarity","name":"극성볼","color":"#50CEFB","outline":"#152442","face":"heavy","motif":"주먹과 별","example":"양극 방벽"},

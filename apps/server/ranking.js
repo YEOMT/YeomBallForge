@@ -535,6 +535,7 @@ export class RankingSession {
     m.status=voided?'void':'complete';
     m.summary={matchId:m.id,status:m.status,winnerId:voided?null:winnerId,draw:false,reason:reason||m.arena.reason,
       reasonCode:voided?'technical_void':outcome?.reason??'ko',tieRule:voided?null:outcome?.tieRule??null,
+      ...(!voided&&outcome?.goals?{goals:outcome.goals,decisionTick:outcome.decisionTick}:{}),
       durationTicks:corrupt?(finalFrame?.tick??0):m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
       highlights:voided?[]:buildHighlights(m.id,frames,m.events),
       ...(this.signature&&!voided?{clarity:claritySummary(m.events,m.builds,m.arena.tick)}:{}),

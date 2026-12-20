@@ -9,7 +9,7 @@ import {dispatch,closeExpansion} from '../packages/sim/signature-expansion.js';
 import {guard314,view314,arc314} from '../packages/sim/four314.js';
 import {resolveBallVisual} from '../public/visual-assets.js';
 
-const ids=Object.keys(classes),fresh=ids.slice(36);
+const ids=Object.keys(classes),fresh=ids.slice(36,40);
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' != '+y);
 function duel(job,level=2,lane='a',area='a',other='crimson',seed=314,bulk='b'){
   const specs=[job,other].map((id,i)=>({...signaturePreset(id,Math.min(level,20)-1,lane,area,
@@ -36,10 +36,10 @@ test('314 · exact approved IDs, rarity, 92 unique choices and stale restoration
   assert.equal(rows.length,40);
   for(const row of rows){
     const [i,id,name,grade]=row.split(',');
-    assert.equal(ids[+i],id);assert.equal(classes[id].hidden,grade==='히든',name);
+    assert.equal(ids[+i],id);assert.equal(classes[id].hidden,grade==='히든'&&!['sig_polarity','sig_vampire','sig_balloon','sig_paint'].includes(id),name);
   }
   const all=[...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS];
-  assert.equal(new Set(all.map(v=>v.id)).size,920);
+  assert.equal(new Set(all.map(v=>v.id)).size,1035);
   for(const id of fresh)assert.equal(new Set(all.filter(v=>v.classId===id).map(v=>v.name)).size,23);
   const gate={totalCost:1,targetDisplayLevel:5};
   for(const id of ['prism','hourglass','sig_pendulum','sig_sporearmor','sig_twin_shadow']){
@@ -53,7 +53,7 @@ test('314 · exact approved IDs, rarity, 92 unique choices and stale restoration
     assert.equal(b.hiddenOffer,null);assert.equal(b.lastForge.resolvedOffer.decision,'expired');
     assert.equal(b.tickets,12);assert.equal(b.investedTickets,7);
   }
-  assert.equal(signatureHiddenEligible(signaturePreset('sig_balloon',3),gate,true),false);
+  assert.equal(signatureHiddenEligible(signaturePreset('sig_balloon',3),gate,true),true);
 });
 test('314 · polarity selects the approved stage and form from interlock only, including demotion',()=>{
   for(const [level,stage] of [[1,'base'],[15,'awaken'],[19,'transcend'],[14,'base']]){

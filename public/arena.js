@@ -1,5 +1,6 @@
 import {pathInk,statusInk,objectInk,receipts} from './identity-ink.js';
 import {drawSuperArmor} from './super-armor.js';
+import {court315,contacts315,drawReels315} from './parts315.js';
 import {render314} from './parts314.js';
 import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
@@ -283,7 +284,7 @@ export class ArenaView{
     for(const e of next.events||[]){
       if(e.seq<=this.seq||e.tick>tick)continue;
       this.seq=e.seq;
-      if(silent||next.done&&e.type==='ko'&&e.targetId===next.outcome?.winnerId)continue;
+      if(silent||next.done&&e.type==='ko'&&(e.targetId===next.outcome?.winnerId||next.outcome?.reason==='golden_goal'))continue;
       fresh.push(e);
     }
     const from=next.done&&tick===this.shownTick?tick-1:this.shownTick;
@@ -462,7 +463,9 @@ export class ArenaView{
     this.floor.draw(c,f,f.width*floorScale,f.height*floorScale,d,this.options.low);
     c.save();c.beginPath();c.rect(s,s,cw,ch);c.clip();
     let winnerPosition;
+    const reserved=[];
     if(final){
+      if(f.abilityRevision>=21)court315(c,f,players,sample.tick,this.options,this.motionTrails,end.age);
       const orb=b=>sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       winnerPosition=drawFinishWorld(c,f,final,end,this.options,{
         orb,
@@ -480,7 +483,9 @@ export class ArenaView{
       });
     }else{
       this.domainPaint.draw(c,f,this.options);
-      for(const b of players)drawFour(c,b,players.find(p=>p.id!==b.id),sample.tick,f,nextBalls.get(b.id),t);
+      if(f.abilityRevision>=21)court315(c,f,players,sample.tick,this.options,this.motionTrails);
+      const board=players.some(b=>b.four?.pantry)?{...f,balls:players}:f;
+      for(const b of players)drawFour(c,b,players.find(p=>p.id!==b.id),sample.tick,board,nextBalls.get(b.id),t,reserved);
       if(this.options.effects!==false)for(const tail of this.afterglow.view(now)){
         c.save();c.globalAlpha=tail.opacity;
         if(tail.object.signature)drawSignatureObject(c,tail.object,tail.owner,sample.tick,this.options,true);
@@ -549,7 +554,9 @@ export class ArenaView{
       c.save();c.translate(b.x+pose.x,b.y+pose.y);
       beforeCore(c,b,sample.tick,this.fx,this.options);
       if(pose.sx!==1||pose.sy!==1){
-        c.rotate(pose.angle);c.scale(pose.sx,pose.sy);c.rotate(pose.rotation-pose.angle);
+        c.rotate(pose.angle);c.scale(pose.sx,pose.sy);
+        const upright=['sig_daesong','sig_meteor','sig_polarity'].includes(b.classId);
+        c.rotate((upright?0:pose.rotation)-pose.angle);
       }
       if(b.signature){
         const nearPart=f.objects.some(o=>o.ownerId===b.id&&o.part&&Math.hypot(o.x-b.x,o.y-b.y)<b.r*3);
@@ -701,6 +708,7 @@ export class ArenaView{
       else if(!warning&&e.halfAngle==null&&!['beam','thermal'].includes(e.kind)&&!['absorb','guard'].includes(category))circle(c,e.x,e.y,r,null,e.type==='block'?'#0e7490':color,1.3);
       c.restore();
     }
+    if(!final&&f.abilityRevision>=21)contacts315(c,f,players,sample.tick,this.fx,this.options);
     if(f.abilityRevision>=20)render314(c,f,players,this.fx,now,this.options,final);
     if(!final&&f.abilityRevision>=19)receipts(c,this.fx,byId,f,now,this.options);
     c.restore();drawWalls(c,f);
@@ -712,8 +720,13 @@ export class ArenaView{
     const displayTick=Math.max(f.readoutTick??f.tick,now*.06);
     this.readout?.expire(displayTick);
     const clarity=this.readout?.view(displayTick,w);
+    if(!final&&!f.done&&f.abilityRevision>=21&&players.some(b=>b.classId==='sig_slot')){
+      c.save();c.translate(ox,oy);c.scale(scale,scale);
+      reserved.push(...drawReels315(c,f,players,sample.tick,nextBalls,this.options));
+      c.restore();
+    }
     this.placements=clarity&&(!final||end.age<1030)?
-      drawClarity(c,clarity,sorted,{w,h,hudHeight,ox,oy,scale,dpr:d,burning},this.options):[];
+      drawClarity(c,clarity,sorted,{w,h,hudHeight,ox,oy,scale,dpr:d,burning,reserved},this.options):[];
     drawCombatHud(c,displayHealth(f,sample.next,sample.tick),w,hudHeight,now,this.hpTrail,this.selected||this.options.playerId,{...this.options,events:this.fx,clarity});
     if(burning){
       const centerY=hudHeight+Math.min(52,(h-hudHeight)*.16),size=Math.min(30,Math.max(18,w*.038));

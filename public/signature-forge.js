@@ -2,7 +2,7 @@ import {isTeamRoom} from './team-settings.js';
 import {FINAL_BULK} from './packages/content/signature-stats.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
-import {signatureRef} from './packages/content/signature-build.js';
+import {signatureRef,NORMAL_OFFER_SIZE} from './packages/content/signature-build.js';
 import {signatureResetRefund,signatureInvestedTickets} from './packages/content/signature-economy.js';
 import {forgeQuote,buildReady} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
@@ -10,6 +10,8 @@ import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
 import {choiceInfo,passiveStage} from './signature-choice.js';
 
 const playStyle={
+  sig_potential:'거리 충전',sig_meteor:'화염 분사',sig_daesong:'추격 격투',
+  sig_polarity:'방어와 역습',sig_vampire:'흡혈 회복',sig_paint:'벽 도장',sig_balloon:'탄성 반발',
   hourglass:'시간 되감기',prism:'빛 굴절',sig_pendulum:'진자 타격',sig_twin_shadow:'분신 수호',
   sig_sporearmor:'포자 반격',sig_fencing:'급소 찌르기',
   sig_pure_basic:'몸통 승부',crimson:'벽 점화',frost:'얼음 장벽',bolt:'번개 돌진',mace:'회전 철퇴',
@@ -18,7 +20,7 @@ const playStyle={
   sig_rail:'벽 활주',sig_bomb_reborn:'부착 폭탄',sig_current:'왕복 파도',sig_dice:'주사위 한 방',
   sig_mason:'벽 세우기',sig_shooter:'조준경 감시',sig_rebound:'반사 가속'
 };
-const newcomers=new Set(['sig_fencing']);
+const newcomers=new Set(['sig_potential','sig_meteor','sig_daesong']);
 const candidates=b=>(b.classOffer?.candidates??[]).map(id=>classes[id]).filter(row=>row&&!row.hidden);
 const indexOf=letter=>'abc'.indexOf(letter);
 const btn=(action,label,off=false,value='',style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
@@ -117,7 +119,7 @@ function choicePanel(b,draft,off,mode){
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${title}">${list.join('')}</div>
-    ${grid?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].intro??classes[selected].desc):'기본볼을 포함한 5개 중 하나를 골라요.')+'</p>':''}
+    ${grid?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].intro??classes[selected].desc):'기본볼을 포함한 '+normal.length+'개 중 하나를 골라요.')+'</p>':''}
     <div class="sig-actions">${grid&&b.classOffer?.rerollsRemaining?btn('rerollClass','무료 다시 뽑기 · 1회',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':passive?'이 패시브로 확정':ok[mode],off||!selected,'','sf-primary')}</div>
   </section>`;
 }
@@ -140,7 +142,7 @@ export function resetSummary(b,team=false){
     signatureName(b.classId,b.level)+' · Lv.'+effectiveDisplayLevel(b)+' · '+(b.hidden?'히든':'일반')+' 공',
     '이 공에 사용한 강화권 '+signatureInvestedTickets(b)+'장 중 '+signatureResetRefund(b)+'장 환급 (60%, 소수점 버림)',
     '현재 직업과 히든, 증강·각성·초월, 추가 레벨과 체급 보너스를 포기해요.',
-    'Lv.1로 돌아갑니다. 다음 강화 성공 시 일반 공 5개 중 하나를 고르세요.'+(team?'':' 출전 공도 다시 지정하세요.')
+    'Lv.1로 돌아갑니다. 다음 강화 성공 시 일반 공 '+NORMAL_OFFER_SIZE+'개 중 하나를 고르세요.'+(team?'':' 출전 공도 다시 지정하세요.')
   ];
 }
 export function signatureForge(s){

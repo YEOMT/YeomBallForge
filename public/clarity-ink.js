@@ -59,8 +59,9 @@ function castBadge(c,text,size,theme,box,w,h,age,duration,reduced){
   c.fillText(text,0,.6,w-9);c.restore();
 }
 
-export function drawClarity(c,info,players,{w,h,hudHeight,ox,oy,scale,dpr,burning},opts){
+export function drawClarity(c,info,players,{w,h,hudHeight,ox,oy,scale,dpr,burning,reserved},opts){
   const occupied=[],placements=[];
+  for(const {x,y,size,height=size*.41} of reserved??[])occupied.push(boxAt(ox+x*scale,oy+y*scale,size*scale,height*scale));
   const bounds={left:3,top:hudHeight+4,right:w-3,bottom:h-3};
   const at=b=>({x:ox+b.x*scale,y:oy+b.y*scale,r:b.r*scale});
   const small=w<540;

@@ -165,17 +165,14 @@
 .sig-forge .sig-pane[data-decision=class] .sig-heading,
 .sig-forge .sig-pane[data-decision=class] .sig-preview-line{flex:none}
 .sig-forge .sig-pane[data-decision=class] .sig-actions .sf-button{min-height:46px}
-@container (min-width:354px){
-  .sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{--columns:4}
-}
-@container (min-width:740px){
-  .sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{--columns:5}
+@media (orientation:portrait) and (max-width:540px){
+  .sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{--columns:2}
 }
 @container (max-width:465px){
   .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card[aria-pressed=true]::after{top:2px;right:2px;width:15px;height:15px;font-size:11px;line-height:15px}
 }
 @media (max-height:480px) and (min-width:690px){
-  .sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{--columns:4;gap:4px}
+  .sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{gap:4px}
   .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{min-height:58px;gap:2px;padding:3px 1px}
   .sig-forge .sig-pane[data-decision=class] .sig-card .sig-icon{width:31px;height:31px}
   .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card strong{font-size:13px}
@@ -200,17 +197,13 @@
 
 .sig-forge .sig-classes .sig-style{font-size:12px;color:#bad2da;line-height:1.25;word-break:keep-all}
 .sig-forge .sig-pane[data-decision=class] .sig-options.sig-classes{
-  display:flex;flex-wrap:wrap;justify-content:center
+  display:grid;align-items:stretch
 }
 .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{
-  flex:0 0 calc(20% - 8px);min-width:0;min-height:114px
+  min-width:0;min-height:clamp(94px,14dvh,118px)
 }
-.sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card .sig-icon{width:50px;height:50px}
-@container (max-width:500px){
-  .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{flex-basis:calc(33.333% - 7px)}
-}
-@media(max-width:520px){
-  .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{flex-basis:calc(33.333% - 7px)}
+.sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card .sig-icon{
+  width:clamp(38px,6dvh,50px);height:clamp(38px,6dvh,50px)
 }
 @media(max-height:480px){
   .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{min-height:66px}

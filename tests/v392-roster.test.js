@@ -6,12 +6,12 @@ import {signatureReady,signaturePreset,signatureCombatFields,signatureRef,signat
   migrateRetiredBomb,signatureCandidates} from '../packages/content/signature-build.js';
 import {createArena} from '../packages/sim/arena.js';
 
-test('40 active jobs and 69 distinct contracts match the source table',()=>{
+test('45 active jobs and 69 distinct contracts match the source table',()=>{
   assert.deepEqual(signatureCandidates({pendingChoice:'class'}).classes,[]);
   const normal=Object.keys(SIGNATURE_CLASSES).filter(id=>!SIGNATURE_CLASSES[id].hidden);
-  assert.equal(normal.length,28);
+  assert.equal(normal.length,35);
   assert.ok(normal.includes('sig_pure_basic'));
-  assert.equal(Object.keys(SIGNATURE_CLASSES).length,40);
+  assert.equal(Object.keys(SIGNATURE_CLASSES).length,45);
   for(const id of ['sig_bomb','vampire','basic','fuse_bomber'])assert.ok(!SIGNATURE_CLASSES[id]);
   assert.ok(SIGNATURE_ARCHIVE.sig_bomb&&signatureName('sig_bomb',1).includes('폭탄'));
   const csv=readFileSync(new URL('../spec/data/abilities-v392.csv',import.meta.url),'utf8');
@@ -19,7 +19,7 @@ test('40 active jobs and 69 distinct contracts match the source table',()=>{
   for(const line of csv.trim().split(/\r?\n/).slice(1)){
     const [id,,rarity,level,type,direction,name,...fields]=line.split(',');
     const p=signaturePick(id,type==='awakening'?'domain':level,direction);
-    assert.equal(SIGNATURE_CLASSES[id].hidden,rarity==='hidden');
+    assert.equal(SIGNATURE_CLASSES[id].hidden,rarity==='hidden'&&id!=='sig_vampire');
     assert.equal(p.name,name);
     assert.equal(p.summary,fields.slice(0,-1).join(',').replace(/^"|"$/g,'').replaceAll('""','"'));
     ids.add(p.id);

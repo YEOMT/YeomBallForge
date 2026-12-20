@@ -1,6 +1,8 @@
 import {displayLevelText} from './packages/content/economy.js';
 import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
+import {paintCore} from './painted-core.js';
+import {status315} from './parts315.js';
 import {digits,themeFor} from './clarity-themes.js';
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
 import {TRAITS} from './packages/content/traits.js';
@@ -50,10 +52,23 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const clarity=options.clarity,marker=clarity?.markers.get(b.id),receipt=clarity?.receipts.get(b.id);
     const fallback=clarity?.fallback.get(b.id);
     if(clarity)c.fillStyle=themeFor(b.classId).color;
-    c.fillText((marker?marker+' ':'')+(b.signature?identity:player),x,small?5:7,width);
+    // Keep the actual expression readable through collision flash, labels and hit stop.
+    const polarity=f.abilityRevision>=21&&b.classId==='sig_polarity'&&b.four?.form;
+    const portrait=polarity?(small?39:45):0;
+    if(polarity){
+      const r=small?16:19;
+      c.save();
+      c.strokeStyle=polarity==='attack'?'#ff7c36':'#53dfff';
+      c.lineWidth=1.5;
+      c.beginPath();c.arc(x+r+1,r+4,r+.5,0,2*Math.PI);c.stroke();
+      paintCore(c,b,x+r+1,r+4,r);
+      c.restore();
+    }
+    const badge=status315(c,b,f,x,small?3:5,width,small,options);
+    c.fillText((marker?marker+' ':'')+(b.signature?identity:player),x+portrait,small?5:7,Math.max(24,width-badge-portrait));
     const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#B4C6DA';
     const support=clarity?supportLine(c,clarity,b.id,x,small?23:28,width,small):0;
-    c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x,small?23:28,Math.max(32,width-support));
+    c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x+portrait,small?23:28,Math.max(32,width-support-portrait));
     const y=small?43:49,barH=small?19:22,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);
     c.fillStyle='#39414b';c.fillRect(x,y,width,barH);c.fillStyle='#ef4444';c.fillRect(g.redX,y,g.redWidth,barH);c.fillStyle='#2563eb';c.fillRect(g.blueX,y,g.blueWidth,barH);
     c.fillStyle='#73b8ff';c.fillRect(g.blueX,y,g.blueWidth,2);c.strokeStyle='#97bbcd66';c.lineWidth=1;c.strokeRect(x+.5,y+.5,width-1,barH-1);
@@ -99,7 +114,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
       c.fillStyle=action?'#ffdc73':'#66d3c8';c.fillRect(x+(right?1-progress:0)*width,y+barH+24,width*progress,3);
     }
   });
-  const finish=f.outcome?.reason==='ko'?'KO':'판정';
+  const finish=f.outcome?.reason==='golden_goal'?'3골':f.outcome?.reason==='ko'?'KO':'판정';
   const remaining=Math.max(0,Math.ceil(((f.limitTicks??2400)-f.tick)/60)),seconds=String(remaining).padStart(2,'0');
   if(duel&&!small){c.textAlign='center';c.fillStyle=f.burning?'#ffba77':'#e4ebec';c.font=`800 ${f.burning?25:21}px Consolas,monospace`;c.fillText(f.done?finish:seconds,w/2,44);c.font='9px "Segoe UI",sans-serif';c.fillStyle=f.burning?'#ffba77':'#8298a6';if(!f.done)c.fillText('남은 초',w/2,73);}
   else if(duel){c.textAlign='center';c.font='800 13px Consolas,monospace';c.fillStyle=f.burning?'#ffba77':'#d7e4e9';c.fillText(f.done?finish:seconds,w/2,9);}

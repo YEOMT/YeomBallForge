@@ -36,6 +36,11 @@ export const pureBonuses={
 // have a curve. Columns are HP at Lv.10/16/20, mature body coefficient,
 // then technique units per D at Lv.10/16/20. No enemy or match state inputs.
 const growth311={
+  sig_potential:[1.32,1.49,1.79,1.52,0.735,0.84,0.89],
+  sig_meteor:[1.41,1.61,1.92,1.8,1.65,1.86,2.08],
+  sig_daesong:[1.33,1.5,1.85,1.71,0.775,0.97,1.12],
+  sig_slot:[1.41,1.62,2,1.9,1.68,1.98,2.25],
+  sig_golden:[1.54,1.73,2.15,1.89,1.86,2.16,2.37],
   sig_fencing:[1.37,1.57,1.93,1.94,1.39,1.38,1.65],
   sig_eclosion:[1.32,1.51,1.8,1.86,1.22,1.21,1.19],
   sig_polarity:[1.52,1.79,1.95,2.07,1.44,1.53,1.36],

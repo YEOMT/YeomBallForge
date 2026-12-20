@@ -63,7 +63,19 @@ const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',k
   'largest-hit':'가장 큰 피격',blade:'검격',trinity:'회전 검격','ice-shatter':'빙결 파쇄',familiar:'소환 공격',poison:'독'};
 const legacy=Object.assign({},...Object.values(attacks));
 const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
+const move315={
+  sig_potential:{'potential-discharge':'전위차'},
+  sig_meteor:{'meteor-front':'유성 돌진','meteor-tail':'유성 분사'},
+  sig_daesong:{'daesong-jab':'송풍권','daesong-heavy':'종결 정권'},
+  sig_slot:{'slot-reward':'별빛','slot-flare':'당첨 강타'},
+  sig_golden:{'golden-shot':'슛','golden-goal':'득점','golden-miss':'빗나감','golden-win':'3골 승리'}
+};
 const expansionNames={
+  sig_potential:'전위차',
+  sig_meteor:'유성 분사',
+  sig_daesong:'송풍권',
+  sig_slot:'트리플 릴',
+  sig_golden:'골문 슈팅',
   sig_fencing:"투셰",
   sig_eclosion:"고치와 두 날개",
   sig_polarity:"주먹과 별",
@@ -84,7 +96,7 @@ function skillName(id,event,owner){
   const [prefix,job,step,dir]=id.split(':');
   if(prefix==='v3'&&get(expansionNames,job)){
     if(owner&&owner.classId!==job)return job==='sig_bomb'&&event.kind==='bomb-blast'?'폭탄 되치기':undefined;
-    if(step==='base'&&dir==='a')return expansionNames[job];
+    if(step==='base'&&dir==='a')return get(get(move315,job),event.kind)??expansionNames[job];
     const pick=signaturePick(job,step,dir);
     if(!pick||pick.id!==id||owner&&owner.level+1<pick.level)return;
     if(owner&&(step==='domain'?owner.awakeningPick:owner.augmentPicks?.[step])!==dir)return;

@@ -13,7 +13,7 @@ const hooks=registerHooks({resolve(specifier,ctx,next){
 const {signatureCommand,signatureDraft,signatureForge,resetSummary,riskKey}=await import('../public/signature-forge.js');
 hooks.deregister();
 
-const ball=lv=>({...signaturePreset('sig_vampire',Math.min(lv-1,19),'abc','b',Math.max(0,lv-20)),
+const ball=lv=>({...signaturePreset('sig_golden_spin',Math.min(lv-1,19),'abc','b',Math.max(0,lv-20)),
   slotId:1,instanceId:'slot-b',generation:2,tickets:90,investedTickets:40,safeguardUsed:true});
 const room={phase:'ACTIVE'};
 test('v394 S1 · only one quoted reset, disabled with locks, pending decisions or connection loss',()=>{
@@ -31,8 +31,8 @@ test('v394 S1 · only one quoted reset, disabled with locks, pending decisions o
     classOffer:{offerId:'chosen',candidates:['sig_pure_basic','sig_rail','bolt','seed','mace']}});
   const select=signatureForge({me,room});
   assert.equal(select.match(/data-action="sigPreview"/g)?.length,5);
-  assert.doesNotMatch(select,/sig_vampire|sig_pendulum|sig_sporearmor|data-action="resetBall"|data-action="enhance"/);
-  assert.equal(signatureCommand(me,signatureDraft(me,'sigPreview','sig_vampire')),null);
+  assert.doesNotMatch(select,/sig_golden_spin|sig_pendulum|sig_sporearmor|data-action="resetBall"|data-action="enhance"/);
+  assert.equal(signatureCommand(me,signatureDraft(me,'sigPreview','sig_golden_spin')),null);
   const draft=signatureDraft(me,'sigPreview','sig_rail');
   const [cmd,args]=signatureCommand(me,draft);
   assert.equal(cmd,'chooseClass');assert.equal(args.resultId,'paid');
@@ -58,7 +58,7 @@ test('v394 S1 · failure levels and high-risk checks use the shared quote, inclu
 });
 test('v394 S1 · hidden offer choices and terms are separate from manual reset',()=>{
   const me={...signaturePreset('sig_rail',4),tickets:9,pendingChoice:'hidden-offer',
-    hiddenOffer:{classId:'sig_vampire',offerId:'offer-a',expiresAt:31000}};
+    hiddenOffer:{classId:'sig_golden_spin',offerId:'offer-a',expiresAt:31000}};
   const html=signatureForge({me,room});
   assert.match(html,/data-offer-id="offer-a"/);assert.match(html,/data-offer-end="31000"/);
   assert.match(html,/히든 전직 찬스![\s\S]+Lv\.2로 시작[\s\S]+강화권 9장 유지[\s\S]+환급되지 않아요[\s\S]+현재 공 유지/);

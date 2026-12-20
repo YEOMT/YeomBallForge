@@ -6,7 +6,7 @@ export const END_PRESENTATION_MS = FINISH_MS + VICTORY_MS;
 
 export function hasDuelResult(frame) {
   return frame?.done === true && frame.mode !== 'rumble' && frame.balls?.length === 2 &&
-    ['ko','decision_time','decision_double_ko'].includes(frame.outcome?.reason) &&
+    ['ko','decision_time','decision_double_ko','golden_goal'].includes(frame.outcome?.reason) &&
     frame.balls.some(b => b.id === frame.outcome.winnerId);
 }
 

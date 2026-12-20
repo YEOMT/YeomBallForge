@@ -43,6 +43,7 @@ function recordTick(record,arena){
     clarity:claritySummary(record.events,builds,arena.tick),
     status:'complete',durationTicks:arena.tick,reason:arena.reason,reasonCode:arena.outcome.reason,
     winnerId:arena.outcome.winnerId,tieRule:arena.outcome.tieRule,
+    ...(arena.outcome.goals?{goals:arena.outcome.goals,decisionTick:arena.outcome.decisionTick}:{}),
     results:structuredClone(arena.results),participants:builds.map(({id,name})=>({id,name})),
     players:builds.map(({id,name})=>{
       const {hp,maxHp}=arena.index.get(id);

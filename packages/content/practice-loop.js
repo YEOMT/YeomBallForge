@@ -41,10 +41,10 @@ function finalizePracticeInventory(lesson){
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
 function resumePracticeSlot(b){
-  const previous=b?.abilityRevision===19?'3.13.2':b?.abilityRevision===18?'3.13.0':b?.abilityRevision===17&&['3.12.0','3.11.1'].includes(b.buildVersion)?b.buildVersion:b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
+  const previous=b?.abilityRevision===20?'3.14.0':b?.abilityRevision===19?'3.13.2':b?.abilityRevision===18?'3.13.0':b?.abilityRevision===17&&['3.12.0','3.11.1'].includes(b.buildVersion)?b.buildVersion:b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
   if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
     b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==(previous==='3.12.0'?'3.11.1':previous)||
-    b.economyVersion!==(b.abilityRevision>=18?'signature-economy-v3.13.0':b.abilityRevision>=16?'signature-economy-v3.11.0':b.abilityRevision===15?'signature-economy-v3.10.0':b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
+    b.economyVersion!==(b.abilityRevision===20?'signature-economy-v3.14.0':b.abilityRevision>=18?'signature-economy-v3.13.0':b.abilityRevision>=16?'signature-economy-v3.11.0':b.abilityRevision===15?'signature-economy-v3.10.0':b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
     (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
   // A pending, locally owned v3.10 choice has already been paid for.
   if(b.abilityRevision>=15&&b.lastForge?.version===b.economyVersion&&b.pendingChoice==='bulk')

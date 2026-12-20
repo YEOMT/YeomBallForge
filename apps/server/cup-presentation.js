@@ -202,6 +202,7 @@ export class CupPresentation {
       for(const m of frame.bracket){
         if(!m.done||!this.delayedResults.has(m.id)||m.ids.includes(p.id))continue;
         m.done=false;m.state='playing';delete m.winnerId;
+        delete m.goals;delete m.reason;delete m.reasonCode;delete m.decisionTick;
       }
     }
     frame.matches=[];
