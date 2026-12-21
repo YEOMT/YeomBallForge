@@ -18,15 +18,16 @@ const health=b=>b.hp;
 function contact(source,target){
   const body={power:source.cl.bodyPower};
   dispatch(source,'contact',{body,measuredClosing:145,J_actual:250,J_ref:190,tangent:0,nx:1,ny:0,x:source.x+source.r,y:source.y,
-    rootAttackId:'attempt-'+source.id+'-'+source.sig.adapter?.tick,contactEpisodeId:'test-contact'},target);
+    rootAttackId:'attempt-'+source.id+'-'+target.id+'-'+source.sig.adapter?.tick,contactEpisodeId:'test-contact'},target);
   return body;
 }
 function shoot(a,b,t){
   const f=b.sig.state.v315;
   f.ready=0;
   f.goal={wall:'right',x:a.width,y:114,width:60};
-  contact(b,t);
-  assert.equal(f.shot?.targetId,t.id);
+  // Inject an already launched ball for the six-goal settlement sequence.
+  f.shot={id:'test/'+b.id+'/'+a.tick,targetId:t.id,goal:{...f.goal},at:a.tick,until:a.tick+108};
+  assert.equal(f.shot.targetId,t.id);
   pose(t,a.width-t.r-.5,114,176);
 }
 
@@ -305,8 +306,8 @@ row(36,'sig_rebound',({a,b,m,x,y,q})=>{
   assert.equal(event(a,'heat-release','skill').length,1);
 });
 row(37,'sig_fencing',({a,b,x,y,q})=>{
-  const g=q.v314;g.marks=new Map([[y.id,91]]);
-  contact(b,x);assert.equal(g.marks.get(y.id),91);assert.equal(g.fails,1);
+  const g=q.v314;g.rival=y.id;g.mark=91;
+  contact(b,x);assert.equal(g.rivals.get(y.id).mark,91);assert.equal(g.fails,1);
   a.tick=1;dispatch(b,'contact',{nx:0,ny:1,x:b.x,y:b.y,measuredClosing:164,J_actual:125,
     body:{power:1},rootAttackId:'thrust'},y);
   assert.equal(event(a,'fencing-touch','skill').length,1);

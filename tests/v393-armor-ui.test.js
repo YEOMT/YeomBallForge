@@ -7,25 +7,35 @@ import {drawSuperArmor} from '../public/super-armor.js';
 
 function canvas(){
   return {
-    strokes:[],save(){},restore(){},beginPath(){},
+    strokes:[],rotate(){},moveTo(){},lineTo(){},save(){},restore(){},beginPath(){},
     arc(x,y,r){this.radius=r;},
     stroke(){this.strokes.push([this.radius,this.lineWidth,this.strokeStyle]);}
   };
 }
 
-test('S2 · silver rim follows only an active permanent snapshot, never an inferred class or level',()=>{
+test('S2 · actual armor windows, warning, visible gap and vintage permanent rim',()=>{
   for(const level of [19,20,21,22])for(const lane of 'abc'){
     const a=createArena([
       {...signaturePreset('sig_pure_basic',Math.min(19,level-1),lane,'b',Math.max(0,level-20)),id:'p'},
       {...signaturePreset('beam',19),id:'e'}
     ]);
     const [b,e]=arenaSnapshot(a).balls,c=canvas();
+    b.abilityRevision=a.abilityRevision;
     assert.equal(drawSuperArmor(c,b,0),level>=20);
+    assert.deepEqual(c.strokes,level>=20?[[b.r+2,2.4,'#e8faff']]:[]);
+    if(level>=20){
+      const warning=canvas(),gap=canvas(),vintage=canvas();
+      assert.ok(drawSuperArmor(warning,b,b.superArmor.untilTick-30));
+      assert.equal(warning.strokes.length,7);
+      assert.equal(drawSuperArmor(gap,b,b.superArmor.untilTick),false);
+      assert.equal(gap.strokes.length,3);
+      assert.ok(drawSuperArmor(vintage,{...b,abilityRevision:23,superArmor:{...b.superArmor,mode:'permanent',untilTick:null}},999));
+      assert.deepEqual(vintage.strokes,[[b.r+.4,.75,'#edf3facc']]);
+    }
     assert.equal(drawSuperArmor(c,{...b,superArmor:undefined},100),false);
     assert.equal(drawSuperArmor(c,{...b,superArmor:{...b.superArmor,active:false}},100),false);
     assert.equal(drawSuperArmor(c,{...b,alive:false},100),false);
     assert.equal(drawSuperArmor(c,{...e,superArmor:b.superArmor},100),false);
-    assert.deepEqual(c.strokes,level>=20?[[b.r+.4,.75,'#edf3facc']]:[]);
   }
 });
 

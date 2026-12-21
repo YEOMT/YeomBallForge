@@ -82,8 +82,46 @@ function current(c,b,s,tick,extras,next,t){
     c.restore();
   }
 }
+// Use the server's cast origin, angle and locked landing point. Neither
+// the shooting body nor an intended victim can drag the area after a roll.
+function diceBounds(c,b,s,tick,extras){
+  const {x,y}=s.origin,forecast=tick<s.releaseAt;
+  for(const [index,a] of s.arms.entries()){
+    const {face,range,r,angle,spread}=a;
+    c.save();
+    c.fillStyle=forecast?'#ad7bfa19':'#ffc25737';
+    c.strokeStyle=forecast?(index?'#8effdc':'#debbff'):s.double?'#ffd535':'#ffe6b7';
+    c.lineWidth=forecast?1.5:2.4;
+    if(forecast)c.setLineDash(index?[6,3]:[3,2]);
+    c.beginPath();
+    if(face===6)c.arc(a.x,a.y,r,0,tau);
+    else if(face===4)c.rect(a.x-r,a.y-r,2*r,2*r);
+    else{
+      c.translate(x,y);c.rotate(angle);
+      if(face===3){
+        c.moveTo(0,0);c.arc(0,0,range,-spread,spread);c.closePath();
+      }else if(face===2){
+        for(const dir of [-1,1]){
+          c.save();c.rotate(spread*dir);c.rect(0,-r,range,r*2);c.restore();
+        }
+      }else c.rect(0,-r,range,r*2);
+    }
+    c.fill();c.stroke();c.setLineDash([]);
+    if(face===1||face===5){
+      const n=face===1?3:1;
+      for(let i=0;i<n;i++){
+        const px=range*(.52+.17*i);
+        c.strokeStyle=!forecast&&i*3<=tick-s.releaseAt?'white':'#d695ff';
+        c.beginPath();c.moveTo(px,-.65*r);c.lineTo(px+6,0);c.lineTo(px,.65*r);c.stroke();
+      }
+    }
+    c.restore();
+    if(!forecast&&extras&&face>=4&&face!==5)stamp(c,b,'dice_pips_'+face,a.x,a.y,2*r,.65);
+  }
+}
 function die(c,b,s,tick,extras){
   if(!s.face||tick<s.rollAt||tick>=s.releaseAt+14)return;
+  if(s.arms)return diceBounds(c,b,s,tick,extras);
   const forecast=tick<s.releaseAt;
   const faces=s.second?[s.face,s.second]:[s.face];
   const {x,y}=s.origin;
@@ -112,7 +150,7 @@ function die(c,b,s,tick,extras){
 }
 // Keep the rolled pips above the body, aura and contact flashes. The attack
 // lane itself stays behind the contestants to avoid obscuring their faces.
-export function drawDiceFace(c,b,tick,frame){
+export function drawDiceFace(c,b,tick,frame,opts={}){
   const s=b.six;
   if(!s?.face||b.abilityRevision<16||!b.alive||tick<s.rollAt||tick>=s.releaseAt+14)return;
   const faces=s.double?[6,6]:s.second?[s.face,s.second]:[s.face];
@@ -120,6 +158,19 @@ export function drawDiceFace(c,b,tick,frame){
   c.save();
   for(const [i,face] of faces.entries()){
     const cx=clamp(b.x,faces.length*12,frame.width-faces.length*12)+(i-(faces.length-1)/2)*21;
+    c.save();
+    if(s.arms){
+      const progress=clamp((tick-s.rollAt)/Math.max(1,s.releaseAt-s.rollAt-6),0,1);
+      const rolling=!opts.reduced&&opts.effects!==false&&progress<1;
+      c.translate(cx,cy);c.fillStyle='#0b1120bd';c.fillRect(-8,8,16,3);
+      if(rolling){
+        c.translate(0,-6*Math.sin(progress*Math.PI));c.rotate(tau*progress);
+        c.scale(1,.65+.35*Math.abs(Math.cos(tau*progress)));
+      }
+      c.beginPath();c.roundRect(-9,-9,18,18,4);c.fillStyle=s.double?'#a45b00':'#341960';c.fill();
+      c.strokeStyle=s.double?'#ffea5b':'#eee4ff';c.lineWidth=s.double?2.4:1.25;c.stroke();
+      c.translate(-cx,-cy);
+    }
     c.beginPath();c.arc(cx,cy,8.4,0,tau);c.fillStyle='#221643';c.fill();
     stamp(c,b,'dice_result_fx',cx,cy,24);
     if(s.double)circle(c,cx,cy,9.6,'#ffe36e',1.7);
@@ -127,6 +178,7 @@ export function drawDiceFace(c,b,tick,frame){
       c.font='bold 11px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';
       c.fillText(String(face),cx,cy);
     }
+    c.restore();
   }
   c.restore();
 }
@@ -158,7 +210,7 @@ function wall(c,b,w,tick,extras){
   }
   c.restore();
 }
-function pendulum(c,b,s,extras){
+function pendulum(c,b,s,extras,tick){
   const visual=resolveBallVisual(b);
   if(!visual.suspension)return;
   const {ax,ay}=s;
@@ -179,6 +231,10 @@ function pendulum(c,b,s,extras){
   const loose=s.motion==='held'||s.motion==='flight'||s.motion==='return';
   const sag=loose?clamp((s.length-distance)*.24,0,Math.min(17,distance*.3)):0;
   const offset=t=>4*sag*t*(1-t);
+  if((!s.maxUntil&&s.momentum===3)||tick<s.maxUntil&&s.maxHits<2){
+    c.strokeStyle=tick<s.maxUntil?'#ff3d34':'#ff6846';c.lineWidth=5.4;
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(2*sag,distance/2,0,distance);c.stroke();
+  }
   const chain=partImage(b,'pendulum_chain');
   if(chain){
     // Repeat short links along the exact two end points; never stretch
@@ -200,6 +256,20 @@ function pendulum(c,b,s,extras){
     c.stroke();
   }
   c.restore();
+  if(tick<s.maxUntil&&s.maxHits<2&&s.hard>0&&s.motion==='swing'){
+    const start=Math.PI/2-.30*s.hard,end=Math.PI-start;
+    c.save();
+    c.beginPath();c.arc(ax,ay,s.length,start,end);
+    c.strokeStyle='#ff4a2066';c.lineWidth=b.r*1.8;c.stroke();
+    c.strokeStyle='#ffad40';c.lineWidth=2;c.stroke();
+    for(const angle of [start,end]){
+      c.beginPath();
+      c.moveTo(ax+(s.length-b.r)*Math.cos(angle),ay+(s.length-b.r)*Math.sin(angle));
+      c.lineTo(ax+(s.length+b.r)*Math.cos(angle),ay+(s.length+b.r)*Math.sin(angle));
+      c.stroke();
+    }
+    c.restore();
+  }
   if(!stamp(c,b,'pendulum_anchor',ax,top+anchorSize*(.5-attachment[1]),anchorSize))
     circle(c,ax,top,4,'#ffe198',2);
 }
@@ -236,7 +306,7 @@ export function drawSixParts(c,b,enemy,tick,opts,frame,next,t){
       if(extras&&s.break&&tick>=s.break.at&&tick<s.break.at+20)
         stamp(c,b,'mason_break',s.break.x,s.break.y,46,1-(tick-s.break.at)/20);
       break;
-    case 'sig_pendulum':pendulum(c,b,s,extras);break;
+    case 'sig_pendulum':pendulum(c,b,s,extras,tick);break;
     case 'sig_sporearmor':spores(c,b,s,tick,extras,enemy);break;
   }
   c.restore();

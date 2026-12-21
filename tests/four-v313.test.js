@@ -130,7 +130,7 @@ test('pantry · owner masks, multiple pickups, domain growth, no 15th damage or 
   assert.equal(c.t.hp,c.t.initialMaxHp);
   assert.equal(c.a.tickEvents.filter(e=>e.kind==='pantry-complete').length,1);
   c.s.charged=true;
-  const unit=c.D*(1+14*.0295+.04+.68);
+  const unit=c.D*(1+14*.0295+.04+.68)*1.34;
   approx(contact(c),unit*((c.b.contactScale??1)+.05+.05+.35));
   approx(contact(c),unit*((c.b.contactScale??1)+.05));
   assert.equal(duel(pantry).s.state.pantry.count,0);
@@ -139,22 +139,22 @@ test('pantry · owner masks, multiple pickups, domain growth, no 15th damage or 
 test('pantry · actual movement to late ingredients, pickup reach, three portions, shields and impulse',()=>{
   const c=duel(pantry,'b','b','b'),d=c.s.state.pantry;
   c.a.tick=10;collect(c,10);dispatch(c.b,'before');approx(c.s.state.drive,1.05);
-  c.a.tick=189;dispatch(c.b,'post');assert.equal(d.help==null,true);
-  c.a.tick=190;dispatch(c.b,'post');
-  assert.equal(d.help.from,208);
-  c.a.tick=208;dispatch(c.b,'post');approx(d.items[0].x,300-37.5/60);
+  c.a.tick=141;dispatch(c.b,'post');assert.equal(d.help==null,true);
+  c.a.tick=142;dispatch(c.b,'post');
+  assert.equal(d.help.from,160);
+  c.a.tick=160;dispatch(c.b,'post');approx(d.items[0].x,300-37.5/60);
   assert.equal(d.count,10);
   zone(c);cross(d.items[0],c.b.x+c.b.r+14,150);dispatch(c.b,'post');
   assert.equal(d.count,11);
   collect(c,3);dispatch(c.b,'before');approx(c.s.state.drive,1.40);
   approx(c.b.cl.mass,c.b.baseCombat.mass*1.3);
   c.s.charged=true;const first=contact(c);
-  approx(contact(c),first);approx(contact(c),first);approx(first-contact(c),.2*c.D*1.90);
+  approx(contact(c),first);approx(contact(c),first);approx(first-contact(c),.2*c.D*1.90*1.34);
   const f=duel(pantry,'c','a','c');zone(f);f.a.tick=4;collect(f,14);
   approx(f.b.cl.hpScale/c.b.cl.hpScale,1.05);approx(f.b.cl.kickFactor,.94);
   approx(defendFour(f.b,{},100),95-f.b.initialMaxHp*.025);
   const kicks=[];f.kick=(b,x,y,k)=>kicks.push(k);f.s.charged=true;
-  approx(contact(f),1.984*f.D*((f.b.contactScale??1)+.2));
+  approx(contact(f),1.984*f.D*1.34*((f.b.contactScale??1)+.2));
   approx(kicks[0],2);approx(kicks[1],19.6);
 });
 
@@ -172,7 +172,7 @@ test('scope · preview, TOI vs teleport, late round, actual wall, ward and proxy
   for(const block of ['wall','shadow','ward','none']){
     const c=duel(scope,'a','a','a',block==='ward'?'muhahan':shadow),[d,o]=install(c);
     const {a,t,b}=c;
-    approx(o.r,21.6);approx(o.first,c.skillUnit*.9*1.19*1.18*1.35*1.07);
+    approx(o.r,21.6);approx(o.first,c.skillUnit*.54*1.19*1.18*1.35*1.07);
     const fired=[];c.hit=(...args)=>fired.push(args);
     if(block==='wall')a.mason311=[{x:73,y:150,tx:0,ty:1,ax:73,ay:90,bx:73,by:210,length:120,
       active:true,remainingDurability:2,thickness:10}];
@@ -196,7 +196,7 @@ test('scope · split budget, cross-scope single trigger, two misses, recovery an
   cross(c.t,175,150);c.a.tick=o.from;dispatch(c.b,'step');
   assert.equal(d.second,c.tick+10);c.a.tick+=10;dispatch(c.b,'step');
   assert.equal(shots.length,2);assert.equal(shots[0].root,shots[1].root);
-  approx(shots[0].amount+shots[1].amount,c.skillUnit*.9*.92*1.5);
+  approx(shots[0].amount+shots[1].amount,c.skillUnit*.54*.92*1.5);
   const f=duel(scope,'c','a','c'),[u,v]=install(f);
   assert.equal(u.circles.length,2);assert.equal(v.from,19);
   f.a.tick=v.from;cross(f.t,175,150);dispatch(f.b,'step');
@@ -224,9 +224,9 @@ test('rebound · corner cap, real pre-spend heat, growth, mitigation, first wall
   const proxy=c.t.sig.state.shadow;
   cross(proxy,130,150);proxy.state='echo';
   shieldContact(c.t.sig.adapter);assert.equal(c.s.state.heat,6);
-  approx(contact(c),c.D*(c.b.contactScale??1)*1.396);assert.equal(c.s.state.heat,0);
+  approx(contact(c),c.D*(c.b.contactScale??1)*(1+.396*1.18));assert.equal(c.s.state.heat,0);
   const f=duel(heat,'b','b','b');walls(f,6);
-  approx(reboundPower(f),1.11+5*.1095*1.10);
+  approx(reboundPower(f),1+(.11+5*.1095*1.10)*1.18);
   const g=duel(heat,'c','b','c');walls(g,3);
   approx(g.b.cl.mass/c.b.cl.mass,1.06);approx(g.b.cl.hpScale/c.b.cl.hpScale,1.10);
   approx(defendFour(g.b,{kind:'body'},100),97);approx(defendFour(g.b,{kind:'spore311-dot'},100),100);

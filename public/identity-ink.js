@@ -26,7 +26,10 @@ export function pathInk(c,b,f,tick,still){
   const r=b.r+(f.inset||0),pos=([x,y])=>[r+x*(f.width-2*r),r+y*(f.height-2*r)];
   const points=p.points.map(pos);
   c.save();c.lineJoin='round';c.lineCap='round';
+  const current=f.abilityRevision>=24;
+  if(current)c.setLineDash([[],[5,2],[2,2],[7,2,1,2]][f.balls.findIndex(p=>p.id===b.id)]||[]);
   for(let i=1;i<points.length;i++)line(c,...points[i-1],...points[i],'#ffdc71b0',1.25);
+  c.setLineDash([]);
   const last=points.at(-1);
   if(!p.left)line(c,...last,b.x,b.y,'#fff6a173',1);
   for(const [i,[x,y]] of points.entries()){
@@ -39,13 +42,13 @@ export function pathInk(c,b,f,tick,still){
     c.setLineDash([]);arc(c,...next,4,'#fff4baaa',1.6);
   }else if(p.left){
     line(c,...last,...points[0],gold);c.setLineDash([]);
-    c.translate(f.width/2,f.height/2);
+    if(current)c.translate(b.x,b.y);else c.translate(f.width/2,f.height/2);
     c.rotate(still?0:tick*p.dir*.025);c.beginPath();
     for(let i=0;i<64;i++){
-      const a=i*.17,r=i*.86;
+      const a=i*.17,r=current?b.r*(.75+.018*i):i*.86;
       c.lineTo(r*Math.cos(a),r*Math.sin(a));
     }
-    c.strokeStyle='#ffe28a59';c.lineWidth=1.6;c.stroke();
+    c.strokeStyle=current?'#ffe47aba':'#ffe28a59';c.lineWidth=current?2.2:1.6;c.stroke();
   }
   c.restore();
 }

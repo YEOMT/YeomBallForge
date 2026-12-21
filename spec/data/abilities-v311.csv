@@ -35,7 +35,7 @@ sig_current,조류볼,15,augment,c,해류 보존,첫 자연 벽 반사에서 속
 sig_current,조류볼,18,augment,a,영역 밀물,영역 안 나가는 첫 적중 피해 +10%
 sig_current,조류볼,18,augment,b,영역 썰물,영역 안 귀환 적중 피해 +10%
 sig_current,조류볼,18,augment,c,영역 조석,영역 내 합법 파도 폭 +8%
-sig_dice,주사볼,3,augment,a,안정된 리듬,1·2눈의 세 타격 길이 +5%
+sig_dice,주사볼,3,augment,a,안정된 리듬,1·2눈 사거리 +5%
 sig_dice,주사볼,3,augment,b,기초 반발,3·4눈 밀어내기 +0.04J
 sig_dice,주사볼,3,augment,c,큰눈 집중,5·6눈 피해 +6%
 sig_dice,주사볼,6,augment,a,재빠른 눈,1·2눈의 다음 주기 -7틱
@@ -44,7 +44,7 @@ sig_dice,주사볼,6,augment,c,빛나는 눈,"5·6눈 예고 -2틱, 최소 12틱
 sig_dice,주사볼,9,augment,a,쌍연타,1·2눈의 마지막 타 명중 반발 +0.04J
 sig_dice,주사볼,9,augment,b,중력 방향,3·4눈 첫 밀어내기 각도 +5°
 sig_dice,주사볼,9,augment,c,정면의 육면체,5·6눈 정면 피해 +7%
-sig_dice,주사볼,12,augment,a,안정 루트,1·2눈 2타 이상 실적중 시 다음 기본쿨다운 -9틱
+sig_dice,주사볼,12,augment,a,안정 루트,1눈 2타 또는 2눈 1타 적중 시 다음 쿨타임 -0.15초
 sig_dice,주사볼,12,augment,b,큰 충격,3·4눈 피해 +6%
 sig_dice,주사볼,12,augment,c,한방 확률,5·6눈 피해 +8%
 sig_dice,주사볼,15,augment,a,연타 완성,1·2눈 총예산 +8% (타수 불변)
@@ -117,8 +117,8 @@ sig_current,조류볼,16,domain,b,대썰물,"영역내 출발/귀환 피해 35/6
 sig_current,조류볼,20,transcend,a,급류관통,"빠르고 좁은 왕복, 총+18%"
 sig_current,조류볼,20,transcend,b,갈래해류,"물결 2분기, 총 1.2배 이내"
 sig_current,조류볼,20,transcend,c,대해일,"넓고 느린 단일 물결, 총+15%"
-sig_dice,주사볼,16,domain,a,운명 고정,영역안 굴림 눈 다음 두 번 유지
-sig_dice,주사볼,16,domain,b,쌍주사위,두 눈의 약화 효과를 하나의 원루트 피해 예산에서 조합
+sig_dice,주사볼,16,domain,a,운명 고정,영역 안에서 나온 눈을 다음 1회 유지
+sig_dice,주사볼,16,domain,b,쌍주사위,두 눈을 절반씩 합쳐 공격
 sig_dice,주사볼,20,transcend,a,연타의 운명,"1/2눈 계열 보장, 해당 1회 공격 예산+18%"
 sig_dice,주사볼,20,transcend,b,충격의 운명,"3/4눈 계열 보장, 해당 1회 공격 예산+18%"
 sig_dice,주사볼,20,transcend,c,강타의 운명,"5/6눈 계열 보장, 해당 1회 공격 예산+18%"

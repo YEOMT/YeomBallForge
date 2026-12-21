@@ -1,14 +1,14 @@
 import {DUO_SIDE,allied,aliveEnemies,initDuo,selectTargets,settleDuo,decideDuo,resultFields,resolveGoals} from './duo.js';
 import {partitionZones} from './signature-domains.js';
 import {stageReward} from './tuning-v393.js';
-import {goldenDecision,goldenScores} from './golden315.js';
+import {goldenDecision,goldenScores,goldenContact} from './golden315.js';
 import {middleReward} from './middle-rewards394.js';
-import {startArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
+import {cycleArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
 import {fourView,defendFour} from './four313.js';
 import {bodyRemainder,guardRay,shieldContact} from './shadow313.js';
 import {recordTime,considerRewind,resolveRewind,splitSpectrum,collectColor,growSeed} from './identity3132.js';
-import {bendImpact} from './phi3132.js';
+import {bendImpact,turnPhi317} from './phi3132.js';
 import {sixSnapshot} from './signature-new311.js';
 import {movePendulum311,constrainPendulum311,pendulumKick311} from './pendulum-constraint311.js';
 import {masonBodies311,masonShot311} from './mason-walls311.js';
@@ -16,7 +16,7 @@ import {sporeDefend311} from './sporearmor311.js';
 import {configureSignature,signatureSignal,signatureStep,signatureSnapshot,finishSignatures} from './signature-v3.js';
 import {signatureObjects,absorbSignature,reserveLegacy,interceptWard} from './signature-primitives.js';
 import {SIGNATURE_META,SIGNATURE_RULESET} from '../content/signature-v3.js';
-import {signatureStats,signatureProfile} from '../content/signature-stats.js';
+import {signatureStats,signatureProfile,ordinaryBodyScale} from '../content/signature-stats.js';
 import {attackTags} from '../content/interactions.js';
 import {configureHero,heroTimer,heroMove,heroContact,heroDefend,heroAfterHit,heroObject,heroWeapons,heroResource,heroSnapshot,heroDamageBudget,heroProjectilePart,heroCutWeapon,primeHero} from './heroes.js';
 import {flushHeroSpawns,flushAtomicSwaps,isMotionFrozen,heroContractMetrics,interactionAllowed} from './hero-contracts.js';
@@ -308,10 +308,9 @@ export function createArena(builds, options = {}) {
     const x = ((cell % columns) + .35 + random() * .3) * width / columns;
     const y = (Math.floor(cell / columns) + .35 + random() * .3) * height / rows;
     const theta = random() * TAU;
-    const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers,build.prestige,build,profile) : null;
+    const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers,build.prestige,build,profile,duoParty) : null;
     if(stats?.contactScale)cl.mass=stats.mass;
-    const baseHp = stats?.maxHp ?? (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
-    const maxHp = duoParty ? baseHp * 1.20 : baseHp;
+    const maxHp=stats?.maxHp??(rules.hpBase+level*rules.hpPerLevel)*cl.hpScale*(modifiers.hp??1)*(duoParty?1.20:1);
     const atk = stats?.baseAttack ?? (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1);
     const ball = {
       id: build.id, name: build.name, classId: cl.id, level, ...(stats&&build.prestige?{prestige:build.prestige}:{}),
@@ -346,10 +345,7 @@ export function createArena(builds, options = {}) {
   if (impact||a.duo) a.impact = {last:0,raw:-Infinity,adjusted:-Infinity,boostAt:-Infinity,contacts:[]};
   configureDomains(a);
   configureSignature(a,builds);
-  for(const b of a.balls){
-    if(b.classId==='sig_pure_basic'&&b.level===19&&b.sig?.public.ultimateId)
-      startArmor(a,b,'pure-lv20',a.id+':passive:'+b.id,null);
-  }
+  for(const b of a.balls)cycleArmor(a,b);
   if(a.sig){
     a.armorEvent=(b,kind,state)=>emit(a,'armor',kind,b,null,b.x,b.y,{
       rootAttackId:state.root,reason:state.reason,fromTick:state.fromTick,
@@ -398,6 +394,32 @@ function action(a,b,kind,detail={}){
   return activated;
 }
 
+export function boltPoint317(a,target,level){
+  const dt=level>=14?.27:.22,lo=a.inset+target.r;
+  const reflect=(p,v,size)=>{
+    const q=p+v*dt,hi=size-lo;
+    return clamp(q<lo?2*lo-q:q>hi?2*hi-q:q,lo,hi);
+  };
+  return {x:reflect(target.x,target.vx+(target.kx??0),a.width),
+    y:reflect(target.y,target.vy+(target.ky??0),a.height)};
+}
+
+export function reward317(a,h){
+  const {source:b,target:t,kind:k}=h;
+  if(!b?.sig||!b.alive||!t.alive||b===t||allied(b,t)||h.reactive||h.damageCopy||h.projectile?.reflected)return;
+  if(k==='body'&&b.armor?.reason==='pure-lv20')h.reward317='pure-lv20';
+  if(k==='dash'&&b.classId==='bolt'){h.reward317='bolt';h.power*=1.16;}
+  if(k==='portalstrike'&&b.classId==='portal'&&b.level<19){
+    const dot=(b.x-t.x)*(t.vx+(t.kx??0))+(b.y-t.y)*(t.vy+(t.ky??0));
+    if(dot<0){h.power*=1.24;h.reward317='ambush';}
+  }
+  if(k==='shadow'&&b.classId==='summoner'&&h.projectile?.id){
+    const mark=b.state.link317?.get(t.id);
+    if(mark?.id===h.projectile.id){h.power=0;return;}
+    if(mark&&a.tick-mark.at<48){h.power*=1.85;h.reward317='chain';}
+  }
+}
+
 function nearby(a, center, range, owner, cap, exclude) {
   const max = range * range;
   return a.balls.filter(b => b.alive && b !== owner && !allied(b,owner) && !exclude?.has(b.id) && dist2(b, center) <= max)
@@ -417,6 +439,11 @@ function hit(a, source, target, kind, power, origin = source, options = {}) {
   h.contactEnergy ??= movingHitEnergy(origin, h);
   if(source&&!options.abilityId){action(a,source,kind,{target,rootAttackId:h.attackId,heroBudgetIds:h.heroBudgetIds??h.projectile?.budgetIds??[]});h._basePush=h.push;evolutionHit(a,h,mechanics);if(h.slowTicks&&!h.domainId&&!h.awakeningId&&!h.projectile?.awakeningId&&!kind.startsWith('mythic-'))h.domainOrdinarySlow={ticks:h.slowTicks,factor:h.slowFactor??.62};awakeningHit(a,h,mechanics);}
   if(!options.abilityId)domainPrepareHit(a,h,origin);
+  if(!h.cancelled&&kind==='bloom'&&source?.sig&&source.classId==='seed'&&origin.seedStage>0){
+    h.power*=origin.seedStage===2?1.55:1.22;
+    h.seedStage=origin.seedStage;
+    h.reward317='bloom';
+  }
   if(h.cancelled&&(h.projectile?.domainBase||h.projectile?.domainOriginal))h.projectile.hit?.delete(target.id);
   if(!h.cancelled)a.pending.push(h);
 }
@@ -516,10 +543,9 @@ function onTimer(a, b) {
       if (!b.charge) {
         const target = a.duo?b.sig.enemy:nearby(a, b, Infinity, b, 1)[0];
         if (!target) break;
-        // Lv.15 signature link. Sample three ticks once, before showing
-        // the charge line. The dash never follows a moving opponent.
-        const lead=a.sig&&b.classId==='bolt'&&b.level>=14?3/60:0;
-        b.aim = Math.atan2(target.y + target.vy*lead - b.y, target.x + target.vx*lead - b.x);
+        // Lock the cue once. A later wall bounce or change of target cannot steer it.
+        const point=a.sig&&b.classId==='bolt'?boltPoint317(a,target,b.level):target;
+        b.aim = Math.atan2(point.y-b.y,point.x-b.x);
         b.charge = 1; b.next = t + cl.windup;
         emit(a, 'skill', 'charge', b, null, b.x, b.y, { angle: b.aim });
       } else {
@@ -718,6 +744,7 @@ function onTimer(a, b) {
 
 function move(a, b) {
   const { cl } = b;
+  if(b.phiSpin)turnPhi317(a,b);
   if(held(a,b)||isMotionFrozen(a,b)){b.px=b.x;b.py=b.y;return;}
   const pendulum=b.sig?.state.pendulum;
   if(pendulum&&movePendulum311(a,b,movementSlow(a,b)))return;
@@ -758,6 +785,7 @@ function move(a, b) {
   b.previousAngle=b.angle;
   if(!(b.classId==='saw'&&(b.state.overheatUntil??-1)>=a.tick))b.angle = (b.angle + (cl.spin || .032)*combatScale(b,'spin')) % TAU;
   if (!wall) return;
+  if(b.phiSpin)delete b.phiSpin;
   if(b.armor)a.traceArmor?.(b,'wall');
   if(b.classId!=='sig_pure_basic')engageOnBounce(a, b, wallNx, wallNy);
   const wallEnergy = kineticEnergy(cl.mass, Math.max(0,incomingX*wallNx)) + kineticEnergy(cl.mass, Math.max(0,incomingY*wallNy));
@@ -801,6 +829,14 @@ function move(a, b) {
   }
 }
 
+// Scale only the ordinary contact component. Skill units, attack power
+// and a shot's reserved base are independent of this adjustment.
+export function ordinaryContact317(a,b,t){
+  if(!b.sig)return 1;
+  if(b.classId==='sig_golden'&&b.kickPair?.ownerId===b.id&&b.kickPair.targetId===t.id)return 1;
+  return ordinaryBodyScale(b.classId,b.level,!!a.duo);
+}
+
 function contact(a, b, other) {
   const { cl } = b;
   const from = { x: b.px, y: b.py };
@@ -818,7 +854,7 @@ function contact(a, b, other) {
     b.charge = 0;
   } else if (['bolt', 'ninja'].includes(b.classId) && b.dashUntil >= a.tick) {
     hit(a, b, other, b.classId === 'ninja' ? 'shadowdash' : 'dash', cl.power, from);
-  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.contactScale??1) * (b.rageUntil >= a.tick ? 1.19 : 1), from,{channel:'body'});
+  } else hit(a, b, other, b.rageUntil >= a.tick ? 'ragebody' : 'body', cl.bodyPower * (b.contactScale??1) * ordinaryContact317(a,b,other) * (b.rageUntil >= a.tick ? 1.19 : 1), from,{channel:'body'});
 }
 
 // Presentation has a six-tick stream per consumer. Keep one small ring so a
@@ -983,6 +1019,7 @@ function collide(a, b, c, relation) {
     prepareContactArmor(a,b,nx,ny,j,c);
     prepareContactArmor(a,c,-nx,-ny,j,b);
   }
+  const claimed=a.kickers&&goldenContact(a,b,c,approach>0&&measuredClosing>0,!touching,friendly);
   const left=!!activeArmor(a,b),right=!!activeArmor(a,c);
   const unequal=left!==right;
   const inv=unequal?1/(left?c:b).cl.mass:totalInverse;
@@ -1000,7 +1037,7 @@ function collide(a, b, c, relation) {
   let actual=0;
   if (approach > 0) {
     const inflated=b.hero?.phase==='inflate'||c.hero?.phase==='inflate';
-    const impulse = (1 + (inflated ? 1.08 : BODY_RESTITUTION)) * approach / inv;
+    const impulse = (1 + (claimed ? 0 : inflated ? 1.08 : BODY_RESTITUTION)) * approach / inv;
     actual=impulse;
     const protectedOrb=unequal?(left?b:c):null;
     const heading=protectedOrb&&Math.atan2(protectedOrb.vy,protectedOrb.vx);
@@ -1235,6 +1272,7 @@ function applyDamage(a) {
   const batches = new Map();
   for (const h of a.pending) {
     if (h.projectile?.cancelled) continue;
+    if(h.cancelled)continue;
     const { target, source } = h;
     if(a.duo&&(!target.alive||source&&(!source.alive||source!==target&&allied(source,target))))continue;
     if(a.duo&&source&&source!==target&&!h.duoArea&&!h.signatureBody&&h.channel!=='body'&&h.channel!=='dot'&&!h.wallContact&&h.kind!=='wallslam'){
@@ -1245,6 +1283,7 @@ function applyDamage(a) {
       if(!first)a.duo.areas.set(key,target);
       else if(first!==target){h.power*=.70;h.secondary=true;}
     }
+    if(a.sig)reward317(a,h);
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
     const requested=source?source.atk*h.power:h.power;
@@ -1279,6 +1318,10 @@ function applyDamage(a) {
       h.blocked=Math.max(0,raw-h.value);
     }
     if(a.duo)target.sig.eventTarget=null;
+    if(h.value>0&&source?.sig&&source.classId==='summoner'&&h.kind==='shadow'&&
+       h.projectile?.id&&!h.reactive&&!h.projectile.reflected&&!h.damageCopy){
+      (source.state.link317??=new Map()).set(target.id,{at:a.tick,id:h.projectile.id});
+    }
     if (h.status && h.value > 0) dot(target, source, h.status, a.tick, h.attackId);
     if (h.slowTicks && h.value > 0) {
       applyDomainAwareSlow(a,target,{ticks:h.slowTicks,factor:h.slowFactor??.62,domainId:h.domainId,source,point:h.domainSource??source,ordinary:h.domainOrdinarySlow??(h.domainNormal?.slowTicks?{ticks:h.domainNormal.slowTicks,factor:h.domainNormal.slowFactor??.62}:undefined)});
@@ -1293,6 +1336,7 @@ function applyDamage(a) {
     const bySource = new Map();
     for (const h of hits) {
       const amount = h.value * fraction;
+      a.traceHit317?.(h,amount);
       if(h.audit)a.traceContactDamage({...h.audit,kind:h.kind,tick:a.tick,source:h.source.id,
         actualHpLost:amount,burning:h.burningMultiplier,blocked:h.blocked});
       if(amount>0&&target.sig?.state.clock)considerRewind(a,h,amount);
@@ -1308,6 +1352,7 @@ function applyDamage(a) {
       const prior = a.impact && actualPush>0 ? motion(target) : null;
       const denied=actualPush!==0&&deniesMotion(a,target,h.source,'kick');
       const kick=denied?0:addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
+      if(h.phi&&kick>0)target.phiSpin={...h.phi,from:a.tick,until:a.tick+(h.phi.first?18:12)};
       if(h.spin&&kick>0&&!(target.grip||a.sig.grip39)&&!isMotionFrozen(a,target))bendImpact(target,prior,motion(target),h.spin,kick);
       if(a.pendulum311&&h.source&&h.source!==target&&actualPush>0)pendulumKick311(a,target,kick);
       if(target.armor&&amount>0&&h.source&&h.source!==target){
@@ -1326,6 +1371,8 @@ function applyDamage(a) {
       if (amount > 0) bySource.set(h.source ?? null, (bySource.get(h.source ?? null) ?? 0) + amount);
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
+        ...(amount>0&&h.reward317?{reward317:h.reward317}:{}),
+        ...(h.seedStage?{seedStage:h.seedStage}:{}),
         ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         ...(h.block314?{guard314:h.block314}:{}),
         impulse:denied?0:actualPush,...(denied?{motionRejected:true}:{}),burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
@@ -1385,7 +1432,7 @@ function compare(b, c) {
 
 function finish(a, reason) {
   a.done = true;
-  for(const b of a.balls)if(b.armor)endArmor(a,b);
+  for(const b of a.balls){if(b.armor)endArmor(a,b);if(b.phiSpin)delete b.phiSpin;}
   if(a.expansion)closeExpansion(a);
   if(a.sig)finishSignatures(a,mechanics);
   domainFinish(a,mechanics);
@@ -1420,7 +1467,10 @@ export function stepArena(a) {
   if (a.done) return;
   a.tickEvents=[];
   a.tick++;
-  for(const b of a.balls)if(b.armor&&!activeArmor(a,b))endArmor(a,b);
+  for(const b of a.balls){
+    if(b.armor&&!activeArmor(a,b))endArmor(a,b);
+    cycleArmor(a,b);
+  }
   if(a.mode!=='rumble'&&!a.burning&&a.tick===BURNING_START_TICK&&a.combatTuning?.burning!==false){a.burning=true;emit(a,'burning-start','burning',null,null,a.width/2,a.height/2,{multiplier:burningMultiplier(a),endsAt:a.limitTicks});}
   if (a.mode === 'rumble' && a.tick >= rules.shrinkFrom * rules.hz) {
     const progress = (a.tick / rules.hz - rules.shrinkFrom) / (rules.rumbleSeconds - rules.shrinkFrom);
@@ -1553,6 +1603,9 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
       ...(b.sig?.fourView?{four:fourView(b)}:{}),
       ...(b.sig?.sixView?{six:sixSnapshot(b)}:{}),
+      ...(b.phiSpin?{phiSpin:{...b.phiSpin}}:{}),
+      ...(b.alive&&b.state.link317?{link317:Array.from(b.state.link317,([targetId,m])=>({targetId,until:m.at+48}))
+        .filter(m=>m.until>a.tick&&a.index.get(m.targetId)?.alive)}:{}),
       ...(activeArmor(a,b)?{superArmor:{...b.armor}}:{}),
       resource:heroResource(a,b)??newResource(a,b),hero:heroSnapshot(b),tacticResource:tacticResource(a,b),evolution:evolutionSnapshot(a,b),awakeningState:awakeningSnapshot(a,b),renderMode:b.cl.renderMode??'hybrid',awakening:b.awakeningUntil>=a.tick,
       x: round(b.x), y: round(b.y), vx: round(b.vx), vy: round(b.vy),kx:round(b.kx),ky:round(b.ky),r: b.r, hp: round(b.hp), maxHp: b.maxHp,

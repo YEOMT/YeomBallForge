@@ -1,5 +1,6 @@
 // During a swing, integrate one angular coordinate. The rope is never
 // entered in a damage map, a projectile list, or the body-pair broad phase.
+import {mergeArmor,endArmor} from './unstoppable-v393.js';
 import {COMBAT} from '../content/classes.js';
 
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -27,7 +28,8 @@ function configure(c){
   const speed=-side*(75+20*Math.abs(Math.sin(b.heading)));
   const state=c.s.state.pendulum={L,ax,ay,theta,omega:speed/L,speed,
     hard,cap:Math.min(2.6,COMBAT.speedCap/L),direction:-side,arcUntil:-1,
-    restore:0,angularScale:1,motion:'swing'};
+    restore:0,angularScale:1,motion:'swing',
+    momentum:0,maxUntil:0,maxHits:0,pass:0,side:0,crossed:false};
   a.pendulum311=true;
   sync(b,state);
   b.px=b.x;b.py=b.y;
@@ -51,7 +53,49 @@ function project(b,p){
 const BREAK_SPEED=100, FREE_TICKS=30, MIN_CATCH=60;
 const MAX_REEL_SPEED=235, REEL_ACCEL=1440;
 
-function fly(p,tick){
+function resetMomentum(a,b,p){
+  if(p.maxUntil){
+    b.cl.mass=b.baseCombat.mass;
+    if(b.armor?.reason==='pendulum-max')endArmor(a,b);
+    p.maxUntil=p.momentum=p.maxHits=0;
+  }
+  // Keep only completed round trips when the rope is no longer taut.
+  p.momentum-=p.momentum%2;
+  p.side=0;
+  p.crossed=p.inCenter=false;
+}
+
+export function sweep317(a,b,p){
+  if(b.teleportedAt===a.tick||p.motion!=='swing'||b.grip){
+    resetMomentum(a,b,p);return;
+  }
+  const amplitude=p.amplitude??p.hard;
+  const center=Math.abs(p.theta)<=amplitude*.30;
+  if(center&&!p.inCenter)p.pass++;
+  p.inCenter=center;
+  if(p.maxUntil)return;
+  const edge=Math.abs(p.theta)>=amplitude*.65;
+  const side=Math.sign(p.theta);
+  // Only an integrated centre crossing counts. A separation correction that
+  // happens to push us across x=anchor is not a legitimate half swing.
+  if(p.side&&p.previousTheta*p.side>0&&p.theta*p.side<=0)
+    p.crossed=Math.abs(p.incoming)>=p.centreSpeed*.5;
+  if(!edge)return;
+  if(p.side&&side!==p.side&&p.crossed){
+    if(++p.momentum===4){
+      p.maxUntil=a.tick+150;
+      p.maxHits=0;
+      b.cl.mass=b.baseCombat.mass*1.50;
+      mergeArmor(a,b,'pendulum-max',b.id+':peak:'+a.tick,150);
+      b.sig.adapter.note('pendulum-max',{duration:150});
+    }
+  }
+  p.side=side;
+  p.crossed=false;
+}
+
+function fly(a,b,p,tick){
+  resetMomentum(a,b,p);
   p.motion='flight';
   p.releasedAt=tick;
   p.arcUntil=-1;
@@ -61,13 +105,13 @@ function fly(p,tick){
 // during recovery can interrupt the reel, just like a second throw.
 export function pendulumKick311(a,b,accepted){
   const p=b.sig?.state.pendulum;
-  if(p&&accepted>=BREAK_SPEED&&p.motion!=='held')fly(p,a.tick);
+  if(p&&accepted>=BREAK_SPEED&&p.motion!=='held')fly(a,b,p,a.tick);
 }
 
 function checkRelease(a,b,p){
   // Include accumulated and scripted kicks only on a taut rope. During
   // flight the decaying tail of the same hit must not reset releasedAt.
-  if(p.motion==='held'||(p.motion==='swing'&&Math.hypot(b.kx,b.ky)>=BREAK_SPEED))fly(p,a.tick);
+  if(p.motion==='held'||(p.motion==='swing'&&Math.hypot(b.kx,b.ky)>=BREAK_SPEED))fly(a,b,p,a.tick);
 }
 
 function reel(a,b,p,slow){
@@ -118,7 +162,13 @@ export function movePendulum311(a,b,slow=1){
     +(z==='a'?.15:z==='b'?-.07:0)+(z&&pick(18)==='a'?.05:0);
   const target=Math.min(p.hard-.01,.51+(pick(3)==='b'?.02:0)+(pick(12)==='b'?.02:0)
     +(pick(15)==='b'?.02:0)+(z==='b'?.065:z==='a'?-.045:0)+(z&&pick(18)==='b'?.03:0));
+  // The orbit's commanded amplitude varies by zone and build. The hard
+  // safety stop beyond that orbit is not a reachable turning point.
+  p.amplitude=target;
   const g=1100*freq*freq,gravity=g/p.L;
+  // Peak tangential speed for this swing, from potential to kinetic
+  // energy; the global speed limiter isn't the speed of this orbit.
+  p.centreSpeed=Math.min(p.cap*p.L,Math.sqrt(2*g*p.L*(1-Math.cos(target))));
   const drag=.29*(pick(6)==='a'?.96:1);
   const abs=Math.abs(p.theta);
   // Restore missing mechanical energy with torque, never by editing theta
@@ -143,6 +193,7 @@ export function movePendulum311(a,b,slow=1){
   p.theta=clamp(next,-p.hard,p.hard);
   p.speed=p.omega*p.L*p.angularScale;
   p.incoming=p.speed;
+  sweep317(a,b,p);
   b.angle=p.theta;
   sync(b,p);
   return true;
@@ -158,9 +209,11 @@ export function constrainPendulum311(a){
     // The two-body grip owns both centres until release. The throw sets
     // the velocity before the end-of-tick constraint runs.
     if(b.grip||a.sig.grip39?.owner===b.sig.enemy){
+      resetMomentum(a,b,p);
       p.motion='held';p.arcUntil=-1;
       continue;
     }
+    if(b.teleportedAt===a.tick)resetMomentum(a,b,p);
     checkRelease(a,b,p);
     if(p.motion!=='swing')continue;
     project(b,p);
@@ -207,6 +260,12 @@ function contact(c,e,p){
   const {tick,b,J,skillUnit:D}=c;
   const pick=c.p,dir=Math.sign(p.incoming),center=Math.abs(p.theta)<=.30;
   if(!e.body||e.J_actual<=0)return;
+  const slam=tick<p.maxUntil&&p.inCenter&&Math.abs(p.incoming)>=.5*p.centreSpeed&&
+    p.maxHits<2&&p.lastHitPass!==p.pass;
+  if(slam){
+    p.maxHits++;p.lastHitPass=p.pass;
+    c.note('pendulum-smash',{x:e.x,y:e.y,index:p.maxHits,rootAttackId:e.rootAttackId});
+  }
   const z=c.zone(),precise=Math.abs(p.theta)<=.18;
   if(p.echo&&tick>p.echo.at&&dir===-p.echo.dir){
     const {root,amount}=p.echo;
@@ -220,12 +279,19 @@ function contact(c,e,p){
     +(precise&&pick(15)==='c'?.07:0);
   const degrees=Math.abs(p.theta)*180/Math.PI;
   const precision=b.level!==19?1:degrees<=5?1.35:degrees<=10?1.15:1;
-  const direct=D*.45*(gain+(ult==='a'?.85:0))*precision;
+  const direct=D*.45*(.92*gain+(ult==='a'?.92:0))*precision;
   const follow=D*(ult==='b'?.61:ult==='c'?.40:0);
   const root=c.root(direct+follow,e);
+  if(slam){
+    // Raise only the amount reserved for this contact's original H0.
+    root.limit+=.65*root.bodyAllocated;
+    root.bodyAllocated*=1.65;
+    e.body.signatureLimit=root.bodyAllocated;
+    e.body.power*=1.65/.92;
+  }
   const impulse=J*(.22+(z==='b'?.15:0)+(pick(6)==='c'?.04:0)
     +(pick(18)==='c'&&z?.08:0)+(ult==='a'?.42:0));
-  c.hit(root,'pendulum311-apex',direct,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push:impulse*(precision===1.35?1.25:1),apexAngle:p.theta});
+  c.hit(root,'pendulum311-apex',direct,{nx:e.nx,ny:e.ny,x:e.x,y:e.y,push:impulse*(precision===1.35?1.25:1)*(slam?1.50:1),apexAngle:p.theta});
   if(pick(12)==='c'){
     // Preserve a small share of the pre-collision tangent.
     const loss=p.incoming-toward(p,{x:b.vx+b.kx,y:b.vy+b.ky});
@@ -240,7 +306,11 @@ function contact(c,e,p){
 export function pendulum311(c,phase,e){
   if(phase==='init')return configure(c);
   const p=c.s.state.pendulum;
-  if(phase==='contact'&&p.motion==='swing')contact(c,e,p);
+  if(phase==='before'&&p.maxUntil&&c.tick>=p.maxUntil)resetMomentum(c.a,c.b,p);
+  if(phase==='contact'){
+    if(e.body)e.body.power=(e.body.power??c.b.cl.bodyPower)*.92;
+    if(p.motion==='swing')contact(c,e,p);
+  }
   if(phase==='before'&&p.echo&&p.echo.until<=c.tick)delete p.echo;
   if(phase==='step'&&p.arc&&p.arc.due<=c.tick){
     const {angle,amount,root}=p.arc,t=c.t;
@@ -252,7 +322,7 @@ export function pendulum311(c,phase,e){
     if(d<=t.r+24)c.hit(root,'pendulum311-resonance',amount,{x,y,
       nx:(t.x-x)/(d||1),ny:(t.y-y)/(d||1),push:.15*c.J});
   }
-  if(phase==='end'){delete p.arc;delete p.echo;}
+  if(phase==='end'){resetMomentum(c.a,c.b,p);delete p.arc;delete p.echo;}
 }
 
 export function pendulumSnapshot(b){
@@ -260,5 +330,6 @@ export function pendulumSnapshot(b){
   const swinging=p.motion==='swing';
   const angle=swinging?p.theta:Math.atan2(b.x-p.ax,b.y-p.ay);
   return {ax:p.ax,ay:p.ay,angle,omega:swinging?p.omega*p.angularScale:0,length:p.L,
+    hard:p.amplitude??p.hard,momentum:p.momentum,maxUntil:p.maxUntil,maxHits:p.maxHits,
     motion:p.motion,active:swinging&&p.arcUntil>=b.sig.adapter.tick};
 }

@@ -79,12 +79,12 @@ function burst(c,f,e){
     }
     const plus=.08*(p(3)==='a')+.14*!!(z&&p(18)==='a')+l.boost+.18*(p(9)==='a'&&tick>=l.arm+60);
     const normal=1.10+plus+.14*(p(12)==='a');
-    const power=perfect?1.75+plus+.34*(p(15)==='c'):normal;
+    const power=perfect?2.30+plus+.34*(p(15)==='c'):normal;
     const units=repeat?Math.min(l.left,l.repeatPower):Math.min(2.6,main?
       (power+.88*(l.ult==='a'))*(l.ult==='b'?1.25:1):normal*.65);
     const amount=units*c.skillUnit,root=c.root(amount,{committedUlt:l.ult});
     if(l.ult)root.abilityId=c.s.ultimate.id;
-    c.hit(root,perfect?'paint-print':'paint-burst',amount,{x:e.x,y:e.y,nx:-e.nx,ny:-e.ny,reactive:false});
+    c.hit(root,perfect?'paint-print':'paint-burst',amount,{x:e.x,y:e.y,nx:-e.nx,ny:-e.ny,reactive:false,...(perfect?{reward317:'print'}:{})});
     c.note('paint-pop',{x:e.x,y:e.y,nx:e.nx,ny:e.ny,pattern:l.pattern,perfect,replica:l.kind,rootAttackId:root.id});
     if(f.copy?.group===l.group)f.copy=null;
     if(f.original?.group===l.group){

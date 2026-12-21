@@ -4,7 +4,7 @@ import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {signatureStats,signatureProfile} from '../packages/content/signature-stats.js';
 
-const pure='sig_pure_basic';
+const pure='sig_pure_basic',duration={a:324,b:240,c:270};
 const build=(job,lv,lane,id)=>({...signaturePreset(job,Math.min(19,lv-1),lane,'b',Math.max(0,lv-20)),id,name:job});
 test('S2 · armor depends on confirmed class, level and choice, never packet fields',()=>{
   for(const lv of [3,9,16,19,20,21,22])for(const pick of 'abc'){
@@ -16,7 +16,7 @@ test('S2 · armor depends on confirmed class, level and choice, never packet fie
     const cl=signatureProfile(pure,me.level,me),stats=signatureStats(pure,me.level,{},me.prestige,me);
     assert.equal(b.maxHp,stats.maxHp);assert.equal(a.balls[0].atk*cl.bodyPower,stats.bodyDamage);
     if(lv>=20){
-      assert.deepEqual([b.superArmor.reason,b.superArmor.fromTick,b.superArmor.untilTick],['pure-lv20',0,null]);
+      assert.deepEqual([b.superArmor.reason,b.superArmor.fromTick,b.superArmor.untilTick],['pure-lv20',0,duration[pick]]);
       delete me.augmentPicks[20];
       assert.equal(createArena([me,enemy]).balls[0].armor,undefined);
     }
@@ -37,9 +37,11 @@ test('S2 · natural walls change direction, enemies do not. Damage, KO and paid 
         assert.notEqual(k,'acceptedEnemyKick');
       };
       while(!a.done){
-        assert.ok(b.armor?.mode==='permanent');
+        const shielded=a.tick%360<duration[p];
+        assert.equal(b.armor?.mode==='window',shielded);
         stepArena(a);
-        assert.ok(b.kx===0&&b.ky===0&&!(b.flinchUntil>=a.tick));
+        // An earlier impulse from the opening decays normally when protection returns.
+        if(a.tick<duration[p])assert.ok(b.kx===0&&b.ky===0&&!(b.flinchUntil>=a.tick));
         assert.ok(b.x>=b.r-.0001&&b.y>=b.r-.0001&&b.x<=a.width-b.r+.0001&&b.y<=a.height-b.r+.0001);
         for(const e of a.tickEvents){
           if(e.sourceId==='p'&&e.type==='hit')assert.equal(e.kind,'body');

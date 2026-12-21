@@ -1,3 +1,4 @@
+import {mergeArmor} from './unstoppable-v393.js';
 import {paint,paintView} from './paint314.js';
 const rad=Math.PI/180;
 const maxHP=c=>c.b.maxHp;
@@ -23,23 +24,51 @@ export function arc314(c,zone){
     center:Math.min(30,18+4*(p(3)==='a')+7*!!(zone&&p(18)==='a'))
   };
 }
+// A thrust changes the exposed side of one opponent. Only body state
+// (movement, parry and the one-contact-per-tick gate) follows the owner.
+const rivalFields=['axis','fails','chain','mark','pair','garde','step','dance','rhythm','riposte'];
+function loadRival(f,id){
+  if(f.rival===id)return;
+  if(f.rival!=null){
+    const saved={};
+    for(const k of rivalFields)saved[k]=f[k];
+    (f.rivals??=new Map()).set(f.rival,saved);
+  }
+  const history=f.rivals?.get(id)??{axis:-1,fails:0,chain:0};
+  f.rivals?.delete(id);
+  for(const k of rivalFields)f[k]=history[k];
+  f.rival=id;
+}
+export function forgetRival314(f,id){
+  if(f.rival===id){
+    f.rival=undefined;
+    for(const k of rivalFields)f[k]=undefined;
+    f.axis=-1;f.fails=f.chain=0;
+  }
+  f.rivals?.delete(id);
+}
 function fencing(c,phase,e){
   const {s,p,b,tick}=c;
   if(phase==='init')return s.state.v314={axis:-1,fails:0,chain:0};
   const f=state(c);
   if(phase==='before'){
+    if(c.a.duo)loadRival(f,c.t.id);
     s.state.drive=tick<=f.fast?1.06:1;
-    if(!s.zone)f.dance=f.riposte=false;
+    if(!s.zone){
+      f.dance=f.riposte=false;
+      if(f.rivals)for(const v of f.rivals.values())v.dance=v.riposte=false;
+    }
     return;
   }
   if(phase!=='contact'||f.last===tick||!(e.measuredClosing>0))return;
   f.last=tick;
+  if(c.a.duo)loadRival(f,c.t.id);
   f.slipApply=warm(f.slip,tick)?tick:undefined;f.slip=undefined;
   const z=c.zone(e),{outer,center}=arc314(c,z);
   const dot=-e.ny*f.axis;
   const success=dot+1e-10>=Math.cos(outer*rad),precise=dot+1e-10>=Math.cos(center*rad);
-  const mark=warm(c.a.duo?f.marks?.get(c.t.id):f.mark,tick),cadence=warm(f.rhythm,tick),second=warm(f.pair,tick),retry=warm(f.garde,tick);
-  f.marks?.delete(c.t.id);f.mark=f.garde=undefined;f.step=false;
+  const mark=warm(f.mark,tick),cadence=warm(f.rhythm,tick),second=warm(f.pair,tick),retry=warm(f.garde,tick);
+  f.mark=f.garde=undefined;f.step=false;
   if(z)f.dance=false;
   const note={x:e.x,y:e.y,nx:e.nx,ny:e.ny,rootAttackId:e.rootAttackId,misses:f.fails,outer,precise};
   if(!success){
@@ -56,7 +85,7 @@ function fencing(c,phase,e){
     if(p(9)==='a'&&f.chain)u+=.17;
     if(p(12)==='a')u+=.12;
     if(z==='a')u+=.24;
-    if(p(15)==='a'&&!mark){f.mark=tick+150;if(c.a.duo)(f.marks??=new Map()).set(c.t.id,f.mark);}
+    if(p(15)==='a'&&!mark)f.mark=tick+150;
   }
   if(mark)u+=.22;
   if(p(15)==='b'){if(cadence)u+=.13;f.rhythm=cadence?undefined:tick+100}
@@ -74,21 +103,45 @@ function fencing(c,phase,e){
   c.note('fencing-touch',{...note,second,retry});
 }
 
+// One independent approach record per enemy. Cooldown and wing count
+// belong to the attacker and are settled once, even on two crossing paths.
+function visitor(c,g){
+  if(!c.a.duo)return g;
+  const records=g.records??=new Map();
+  if(!records.has(c.t.id))records.set(c.t.id,{});
+  return records.get(c.t.id);
+}
+function assistTangent(c,g){
+  const {b,t,a}=c;
+  if(!g.wings||g.assisted||b.grip||t.grip||a.sig.grip39||!t.alive)return;
+  const x=t.x-b.x,y=t.y-b.y,d=Math.hypot(x,y),R=b.r+t.r;
+  if(d<=R*1.2||x*b.vx+y*b.vy<=0)return;
+  const delta=Math.atan2(y,x)-Math.atan2(b.vy,b.vx);
+  const diff=Math.atan2(Math.sin(delta),Math.cos(delta));
+  const desired=diff-(diff<0?-1:1)*Math.asin(1.2*R/d);
+  const angle=Math.max(-12*rad,Math.min(12*rad,desired));
+  const co=Math.cos(angle),si=Math.sin(angle);
+  [b.vx,b.vy]=[co*b.vx-si*b.vy,si*b.vx+co*b.vy];
+  g.assisted=c.tick;
+}
+
 function eclosion(c,phase,e){
   const {a,b,t,s,p,tick}=c;
   if(phase==='init')return s.state.v314={phase:'larva',wings:0,ready:0,outside:false};
   const g=state(c);
   if(phase==='before'){
     const adult=g.phase==='adult';
-    s.state.formBody=adult?1.25:1;
+    s.state.formBody=adult?1.25:.92;
     b.cl.bodyPower=b.baseCombat.bodyPower*s.state.formBody;
     s.state.drive=(adult?1.25:1)+.03*(p(3)==='c')+.09*(tick<=g.fast);
     if(!c.zone()){g.shield=0;g.discount=0}
     if(g.wings&&tick>=g.flightEnd){g.wings=0;g.phase='adult'}
+    assistTangent(c,g);
   }
   if(phase==='contact'){
-    if(g.visit)c.note('graze-cancel');
-    g.touch=tick;g.outside=false;g.visit=null;
+    const track=visitor(c,g);
+    if(track.visit)c.note('graze-cancel');
+    track.touch=tick;track.outside=false;track.visit=null;
     if(g.phase==='shell')return;
     let u=warm(g.fang,tick)?.16:0;g.fang=undefined;
     if(c.ult==='c'){
@@ -97,8 +150,18 @@ function eclosion(c,phase,e){
     }
     if(u)strike(c,e,'eclosion-contact',u);
   }
-  if(phase==='step')graze(c,g);
-  if(phase!=='post'||b.hp<=0||t.hp<=0)return;
+  if(phase==='step'){
+    if(!a.duo)graze(c,g);
+    else{
+      const prev=s.eventTarget;
+      for(const foe of b.foes)if(foe.alive&&foe.hp>0){
+        s.eventTarget=foe;
+        graze(c,g);
+      }
+      s.eventTarget=prev;
+    }
+  }
+  if(phase!=='post'||b.hp<=0||t.hp<=0&&(!a.duo||!b.foes.some(o=>o.alive&&o.hp>0)))return;
   if(!g.once&&b.hp<=b.maxHp*(p(9)==='a'?.39:.35)){
     g.once=true;g.phase='shell';g.outside=false;g.visit=null;
     g.shell=g.shellMax=b.maxHp*(.105+.012*(p(3)==='a')+.014*(p(12)==='a'));
@@ -107,6 +170,7 @@ function eclosion(c,phase,e){
   }
   if(g.phase==='shell'&&tick>=g.end){
     g.shell=0;g.wings=2;g.phase='adult';g.opened=tick;g.flightEnd=tick+360+60*(p(12)==='c');
+    mergeArmor(a,b,'eclosion-open',b.id+':open',30);
     g.ready=tick+1;g.discount=0;c.note('eclosion-open');
   }
 }
@@ -122,10 +186,11 @@ function readyAt(g,tick){
 // A visit remains invalid through the clearance band after any real contact.
 function graze(c,g){
   const {a,b,t,p,tick}=c;
-  if(g.touch===tick||g.phase==='shell'||a.sig.grip39||b.grip||t.grip||
+  const track=visitor(c,g);
+  if(track.touch===tick||g.phase==='shell'||a.sig.grip39||b.grip||t.grip||
     [b,t].some(o=>o.teleportedAt===tick||o.correctedAt===tick||o.forcedUntil>=tick)){
-    if(g.visit)c.note('graze-cancel');
-    g.visit=null;g.outside=false;return;
+    if(track.visit)c.note('graze-cancel');
+    track.visit=null;track.outside=false;return;
   }
   const R=b.r+t.r,ux=b.px-t.px,uy=b.py-t.py,x=b.x-t.x,y=b.y-t.y;
   const dx=x-ux,dy=y-uy,d2=dx*dx+dy*dy,dist=Math.hypot(x,y);
@@ -138,20 +203,20 @@ function graze(c,g){
   // Subtracting two arena coordinates loses ulps at both inclusive boundaries.
   const eps=1e-10;
   if(d<=1.02*R+eps){
-    if(g.visit)c.note('graze-cancel');
-    g.visit=null;g.outside=false;
-  }else if(g.outside&&approach>0&&d<=edge+eps){
-    g.outside=false;
-    if(tick>=readyAt(g,tick)){g.visit={d,...point,zone};c.note('graze-enter',point)}
+    if(track.visit)c.note('graze-cancel');
+    track.visit=null;track.outside=false;
+  }else if(track.outside&&approach>0&&d<=edge+eps){
+    track.outside=false;
+    if(tick>=readyAt(g,tick)){track.visit={d,...point,zone};c.note('graze-enter',point)}
   }
-  if(g.visit&&g.visit.d>d)g.visit={d,...point,zone};
-  if(g.visit&&dist>edge+eps&&x*dx+y*dy>0){
-    const v=g.visit;g.visit=null;
+  if(track.visit&&track.visit.d>d)track.visit={d,...point,zone};
+  if(track.visit&&dist>edge+eps&&x*dx+y*dy>0){
+    const v=track.visit;track.visit=null;
     const z=v.zone&&c.zone()&&c.zone(v);
-    if(v.d<=R*(1+width(c,g,z))+eps)cut(c,g,v,z);
+    if(g.last!==tick&&tick>=readyAt(g,tick)&&v.d<=R*(1+width(c,g,z))+eps)cut(c,g,v,z);
     else c.note('graze-cancel');
   }
-  if(dist>=edge+.15*R)g.outside=true;
+  if(dist>=edge+.15*R)track.outside=true;
 }
 function cut(c,g,v,z){
   const {tick,p,s,b,t}=c,large=g.wings>0,last=g.wings===1;
@@ -169,10 +234,12 @@ function cut(c,g,v,z){
   if(warm(g.duet,tick)){u+=.65;g.duet=undefined}
   if(c.ult==='a'){c.use();u+=.88;j+=.2}
   if(c.ult==='b'){c.use();u+=.4;g.duet=tick+120}
+  if(large)u*=last?1.25:1.15;
   const ready=large?18-6*(p(15)==='c'):90-12*(p(6)==='c')-10*(p(15)==='c');
   g.last=tick;g.ready=tick+ready;g.discount=z==='b'?Math.min(10,ready-(large?12:48)):0;
   const root=c.root(u*c.skillUnit),len=Math.hypot(t.x-b.x,t.y-b.y)||1;
-  c.hit(root,'eclosion-cut',u*c.skillUnit,{x:v.x,y:v.y,nx:(t.x-b.x)/len,ny:(t.y-b.y)/len,push:j*c.J});
+  g.graze={at:tick,x:v.x,y:v.y,wing:g.wings};
+  c.hit(root,'eclosion-cut',u*c.skillUnit,{...(large?{reward317:'eclosion'}:{}),x:v.x,y:v.y,nx:(t.x-b.x)/len,ny:(t.y-b.y)/len,push:j*c.J});
   c.note('eclosion-graze',{x:v.x,y:v.y,large,wing:g.wings,rootAttackId:root.id});
   if(large)g.wings--;
 }
@@ -293,7 +360,7 @@ export function view314(c){
   const f=state(c),tick=c.tick;
   if(f.axis)return {axis:f.axis,...arc314(c),zone:c.s.zone?arc314(c,c.s.domain.direction):undefined,
     misses:f.fails,mark:Math.max(f.mark||0,f.pair||0,f.garde||0)};
-  if(f.phase)return {phase:f.phase,opened:f.opened,wings:f.wings,ready:readyAt(f,tick),end:f.end,flightEnd:f.flightEnd,
+  if(f.phase)return {phase:f.phase,opened:f.opened,graze:f.graze,wings:f.wings,ready:readyAt(f,tick),end:f.end,flightEnd:f.flightEnd,
     shell:f.shellMax?Math.round(100*f.shell/f.shellMax):0};
   if(f.guard)return {guard:f.guard,form:f.form??'defense',
     formDuration:f.formEnd-f.formStart||0,formTicks:f.form==='attack'?f.formEnd-tick:0,lock:f.lock,pair:!!f.first,interlock:f.until>=tick&&tick>0,until:f.until,

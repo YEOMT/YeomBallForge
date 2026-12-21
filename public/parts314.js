@@ -38,6 +38,14 @@ function silk(c,b,d,tick,f){
   if(d.phase==='shell'){
     sprite(c,b,'eclosion_cocoon',x,y,r*3,r*3,0,.9);
     c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*d.shell/100);stroke(c,'#a3fff3',2);
+    if(f.abilityRevision>=24){
+      for(const side of [-1,1]){
+        sprite(c,b,side<0?'eclosion_wing_left':'eclosion_wing_right',x+side*r*.94,y-r*.35,.78*r,r*1.8,side*.24,.58);
+        c.beginPath();c.moveTo(x+side*r*.44,y-r*1.22);
+        c.lineTo(x+side*r*.66,y-r*.75);c.lineTo(x+side*r*.95,y-r*.91);c.lineTo(x+side*r*1.1,y-r*.42);
+        stroke(c,d.end-tick<18?'#fffad0':'#bffffa',1.7);
+      }
+    }
     c.beginPath();c.moveTo(x-5,y-r);c.lineTo(x+2,y-r*.5);c.lineTo(x-4,y-3);
     c.globalAlpha*=Math.max(0,1-Math.min(d.shell/100,(d.end-tick)/48));stroke(c,'white',1);
   }else if(d.phase==='adult'&&f.abilityRevision>=21){
@@ -47,8 +55,16 @@ function silk(c,b,d,tick,f){
       const live=charge===2||(charge===1&&side===1);
       const px=x+side*r*(1.16+.14*unfold),py=y-r*.32;
       const size=r*(1.15+.83*unfold);
-      sprite(c,b,side<0?'eclosion_wing_left':'eclosion_wing_right',px,py,size,size,0,live?1:.72);
+      sprite(c,b,side<0?'eclosion_wing_left':'eclosion_wing_right',px,py,size,size,0,live?1:f.abilityRevision>=24?.4:.72);
       if(live)sprite(c,b,'eclosion_wing_eye',px,py-r*.64,r*.86);
+    }
+    const hit=d.graze;
+    if(hit?.wing&&tick>=hit.at&&tick<hit.at+18){
+      c.save();c.translate(hit.x,hit.y);c.rotate(hit.wing===2?-.85:.85);
+      c.globalAlpha*=1-(tick-hit.at)/18;
+      c.beginPath();c.moveTo(-r*2.6,-r*.3);c.quadraticCurveTo(-r,r*.65,r*2.6,-r*.5);
+      stroke(c,hit.wing===2?'#7dfff8':'#ff88f6',5);
+      c.strokeStyle='white';c.lineWidth=1.7;c.stroke();c.restore();
     }
     if(age>=0&&age<48){
       if(age<18)sprite(c,b,'eclosion_silk_rupture',x,y,r*(2.6+age*.22),r*(2.6+age*.22),0,1-age/18);
@@ -115,16 +131,44 @@ function strips(c,b,o,d,tick,f){
     c.restore();
   }
 }
+// The consumed strip is absent from the snapshot. Reconstruct only the two
+// matching emblems from the authoritative pattern and paid print receipt.
+function printed(c,b,target,e,age,f){
+  const pattern=stamps[e.pattern];
+  if(!pattern||!target?.alive)return;
+  const side=target.x<2*target.r?1:target.x>f.width-2*target.r?-1:1;
+  const key='paint_stamp_'+pattern;
+  c.save();c.globalAlpha*=1-age*.75;
+  for(const [x,y] of [[e.x-e.nx*6,e.y-e.ny*6],[target.x+side*.92*target.r,target.y+(target.y<45?1:-1)*target.r]]){
+    c.beginPath();c.arc(x,y,10+age*5,0,Math.PI*2);
+    stroke(c,['#61f6ff','#ff96c6','#ffe476'][e.pattern],2);
+    sprite(c,b,key,x,y,20);
+  }
+  c.restore();
+}
+
+export function silkBehind317(c,b,tick,f){
+  if(f.abilityRevision>=24&&b.classId==='sig_eclosion'&&b.four?.phase){
+    c.save();silk(c,b,b.four,tick,f);c.restore();
+  }
+}
 export function render314(c,f,players,fx,now,opts,final){
   if(!final)for(const b of players){
-    const d=b.four,o=combatTarget(b,players);
+    const d=b.four,o=combatTarget(b,players,d?.stamp?.targetId);
     if(!d||!o)continue;
     c.save();
     if(d.axis)opening(c,b,o,d,f.tick,f);
-    if(b.classId==='sig_eclosion'&&d.phase)silk(c,b,d,f.tick,f);
+    if(!(f.abilityRevision>=24)&&b.classId==='sig_eclosion'&&d.phase)silk(c,b,d,f.tick,f);
     if(d.guard)shield(c,b,d,f.tick,f);
     if(d.strips)strips(c,b,o,d,f.tick,f);
     c.restore();
+  }
+  if(f.abilityRevision>=24)for(const e of fx){
+    if(!e.perfect||e.kind!=='paint-pop'||now<e.at||now-e.at>=240)continue;
+    if(!fx.some(hit=>hit.type==='hit'&&hit.damage>0&&hit.reward317==='print'&&
+        hit.sourceId===e.sourceId&&hit.targetId===e.targetId&&hit.rootAttackId===e.rootAttackId))continue;
+    const owner=players.find(p=>p.id===e.sourceId);
+    if(owner)printed(c,owner,players.find(p=>p.id===e.targetId),e,(now-e.at)/240,f);
   }
   if(opts.effects===false)return;
   for(const e of fx){

@@ -1,9 +1,11 @@
 import {combatTarget} from './duo-target.js';
 import {drawDuoZones,drawDuoMarks,duoVerdict} from './duo-canvas.js';
 import {pathInk,statusInk,objectInk,receipts} from './identity-ink.js';
+import {fields317,traces317,rewards317,summonMarks317} from './win-ink.js';
+import {winCues317} from './game-audio.js';
 import {drawSuperArmor} from './super-armor.js';
 import {court315,contacts315,drawReels315} from './parts315.js';
-import {render314} from './parts314.js';
+import {render314,silkBehind317} from './parts314.js';
 import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
@@ -167,6 +169,7 @@ export class ArenaView{
     this.canvas=canvas;this.ctx=canvas.getContext('2d');
     this.options={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,sound:false,shake:true,...options};
     this.timeline=new PresentationClock({maxFrames:this.options.replay?this.options.replayFrameLimit:64});this.hpTrail=new HpTrail();this.domainPaint=new DomainPaint();audioOptions(this,this.options);
+    this.paths317=new Map();
     this.fx=[];this.hits=new Map();this.recoils=new Map();this.motionTrails=new Map();this.afterglow=new EffectAfterglow();
     this.floor=new ArenaFloor();this.track=new ImpactTrack();
     this.impactPulse=null;this.bounds=canvas.getBoundingClientRect();
@@ -277,6 +280,7 @@ export class ArenaView{
     if(!same){
       this.seq=0;this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.track.reset();
       this.impactPulse=null;this.view=null;this.hpTrail.reset();this.domainPaint.reset();silenceAudio(this);
+      this.options.arrivalTick=next.tick;this.paths317?.clear();
       this.shownTick=next.tick;
     }
     return this.consume(next,next.readoutTick??next.tick,displayTime,!same||next.skipEndAnimation);
@@ -295,7 +299,8 @@ export class ArenaView{
     const events=this.track.events(next,fresh,from,tick);
     const levels=new Map(next.balls.map(b=>[b.id,b.level]));
     let strongest=null,personalImpact=null;
-    const sounds=[];
+    const sounds=this.options.sound&&next.abilityRevision>=24?
+      winCues317(next,from,tick,this.previous):[];
     for(const e of events){
       if(e.type==='armor'){
         // Guard is a state cue. It must not queue a hit reaction or pause the camera.
@@ -357,7 +362,7 @@ export class ArenaView{
     if(next.done&&tick>=next.tick){this.track.reset();this.motionTrails.clear();}
     return {strongest,personalImpact,sounds};
   }
-  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.lastPaint=null;this.finish=null;this.track.reset();this.afterglow.reset();this.floor=null;this.timeline.reset();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
+  destroy(){document.removeEventListener('visibilitychange',this.visibility);cancelAnimationFrame(this.frameId);this.observer.disconnect();this.canvas.removeEventListener('pointerdown',this.pick);this.canvas.removeEventListener('keydown',this.cycle);this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.impactPulse=null;this.current=null;this.previous=null;this.latest=null;this.lastPaint=null;this.finish=null;this.track.reset();this.afterglow.reset();this.floor=null;this.timeline.reset();this.paths317?.clear();this.oldBalls?.clear();this.oldObjects?.clear();releaseAudio(this);}
   frame(realNow){
     if(this.playbackPausedAt!=null)return;
     this.frameId=requestAnimationFrame(t=>this.frame(t));
@@ -421,7 +426,8 @@ export class ArenaView{
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
     const players=f.balls.filter(b=>final?(b.id===final.winner.id||end.age<345):b.alive).map(b=>{
       const next=nextBalls.get(b.id)||b;
-      return {...recordedAim(b,sample.tick,sample.next.events),...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
+      const observed=fields317(b,next,prevTick,sample.tick,sample.next.events);
+      return {...recordedAim(observed,sample.tick,sample.next.events),...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
     });
     const byId=new Map(players.map(p=>[p.id,p]));
     const colors=new Map(f.balls.map(b=>[b.id,colorOf(b)]));
@@ -485,7 +491,8 @@ export class ArenaView{
       });
     }else{
       this.domainPaint.draw(c,f,this.options);
-      if(f.abilityRevision>=21)court315(c,f,players,sample.tick,this.options,this.motionTrails);
+      if(f.abilityRevision>=24)traces317(c,players,sample.tick,this.paths317);
+      if(f.abilityRevision>=21)court315(c,f,players,sample.tick,this.options,f.abilityRevision>=24?this.paths317:this.motionTrails);
       const board=players.some(b=>b.four?.pantry)?{...f,balls:players,viewerId:this.options.playerId}:f;
       for(const b of players)drawFour(c,b,combatTarget(b,players),sample.tick,board,nextBalls.get(b.id),t,reserved);
       if(this.options.effects!==false)for(const tail of this.afterglow.view(now)){
@@ -497,6 +504,7 @@ export class ArenaView{
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
         if(f.mode==='duo')drawDuoZones(c,f);
+        if(f.abilityRevision>=24)for(const b of players)silkBehind317(c,b,sample.tick,f);
         if(f.abilityRevision>=19)for(const b of players)pathInk(c,b,f,sample.tick,this.options.reduced||this.options.effects===false);
         for(const b of players)if(b.six&&b.classId!=='sig_bomb_reborn'){
           drawSixParts(c,b,combatTarget(b,players),sample.tick,this.options,f,nextBalls.get(b.id),t);
@@ -605,7 +613,7 @@ export class ArenaView{
     if(final)terminalCue(c,f,end.age,this.options);
     if(!final)for(const b of players)if(b.six){
       if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,combatTarget(b,players),sample.tick,this.options,f);
-      if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f);
+      if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f,this.options);
     }
     if(!final&&f.abilityRevision>=9&&this.options.effects!==false){
       for(const b of players)if(b.classId.startsWith('sig_')){
@@ -716,6 +724,10 @@ export class ArenaView{
     if(!final&&f.abilityRevision>=21)contacts315(c,f,players,sample.tick,this.fx,this.options);
     if(f.abilityRevision>=20)render314(c,f,players,this.fx,now,this.options,final);
     if(!final&&f.abilityRevision>=19)receipts(c,this.fx,byId,f,now,this.options);
+    if(!final&&f.abilityRevision>=24){
+      rewards317(c,this.fx,byId,sample.tick,this.options);
+      summonMarks317(c,byId,sample.tick);
+    }
     if(f.mode==='duo')drawDuoMarks(c,f,players,this.options.playerId);
     c.restore();drawWalls(c,f);
     c.setTransform(d,0,0,d,0,0);

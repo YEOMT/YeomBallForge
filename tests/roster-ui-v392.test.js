@@ -60,7 +60,7 @@ test('G1 · 506 server names reach lab and growth, with hidden classes gated by 
     const panel=signatureSide({...state,left:id,acceptedHidden:[...rare,id]},'left');
     const preset=signaturePreset(id,19);
     for(const card of rows.filter(r=>r.classId===id)){
-      const {name,description}=choiceInfo(classes[id],card.level,card.direction);
+      const {name,description}=choiceInfo(classes[id],card.level,card.direction,labBuild({...state,left:id,acceptedHidden:[...rare,id]},'left'));
       assert.ok(description.length>0);
       assert.doesNotMatch(description,/root|READY|J_ref|영역\/시간창|기술 예산|금지/);
       assert.ok(panel.includes(description));
@@ -79,13 +79,15 @@ test('G2 · passive selections appear in stats without a zone, skill, cooldown o
   const id='sig_pure_basic',job=classes[id];
   const panel=signatureSide({leftLevel:21,left:id},'left');
   assert.match(panel,/각성\(상시\)/);
-  assert.match(panel,/초월\(상시\)/);
+  assert.match(panel,/초월\(6초 주기\)/);
   for(const pick of [...SIGNATURE_DOMAINS,...SIGNATURE_AUGMENTS].filter(c=>c.classId===id)){
     const info=choiceInfo(job,pick.level,pick.direction);
-    assert.match(info.trigger,/상시/);
+    if(pick.level<20)assert.match(info.trigger,/상시/);
     if(pick.level===20){
-      assert.equal(info.trigger,'초월(상시)');
-      assert.match(info.description,/상시 슈퍼아머/);
+      assert.equal(info.trigger,'초월(6초 주기)');
+      const duration={a:5.4,b:4,c:4.5}[pick.direction];
+      assert.ok(info.description.includes('6초마다 슈퍼아머 '+duration+'초'));
+      assert.ok(info.detail.includes('빈틈 '+{a:.6,b:2,c:1.5}[pick.direction]+'초'));
       assert.match(info.detail,/넉백과 경직 무시, 데미지는 적용/);
       assert.ok(panel.includes(info.description));
     }else assert.doesNotMatch(info.description,/저지불가|슈퍼아머/);
@@ -105,7 +107,9 @@ test('G2 · passive selections appear in stats without a zone, skill, cooldown o
     assert.doesNotMatch(ballCard(ball),/전투 스킬|영역|충전/);
     const b={classId:id,level:19,prestige,signature:{augmentPicks:me.augmentPicks,awakeningPick:awakening,status:'passive',zone:null}};
     assert.equal(weightLine(b),weightLine(me));
-    assert.match(signatureLabel(b,360,true),/^초월\(상시\)/);
+    assert.match(signatureLabel({...b,abilityRevision:23},360,true),/^초월\(상시\)/);
+    assert.match(signatureLabel({...b,abilityRevision:24},355,true),/빈틈/);
+    assert.match(signatureLabel({...b,abilityRevision:24,superArmor:{active:true,untilTick:500}},360,true),/슈퍼아머/);
     assert.doesNotMatch(loadoutLabel(b),/영역/);
     assert.doesNotThrow(()=>drawSignatureAura(null,b,33,{}));
     assert.doesNotThrow(()=>drawSignatureGround(null,{balls:[b]},{}));

@@ -3,7 +3,7 @@ import {displayLevelText} from './packages/content/economy.js';
 import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
 import {paintCore} from './painted-core.js';
-import {status315} from './parts315.js';
+import {status315,status317} from './parts315.js';
 import {digits,themeFor} from './clarity-themes.js';
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
 import {TRAITS} from './packages/content/traits.js';
@@ -66,8 +66,9 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
       paintCore(c,b,x+r+1,r+4,r);
       c.restore();
     }
-    const badge=status315(c,b,f,x,small?3:5,width,small,options);
-    c.fillText((marker?marker+' ':'')+(b.signature?identity:player),x+portrait,small?5:7,Math.max(24,width-badge-portrait));
+    const badge=status317(c,b,f,x+width,small?12:16,width-portrait,small,options)||
+      status315(c,b,f,x,small?3:5,width,small,options);
+    if(badge>=0)c.fillText((marker?marker+' ':'')+(b.signature?identity:player),x+portrait,small?5:7,Math.max(24,width-badge-portrait));
     const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#B4C6DA';
     const support=clarity?supportLine(c,clarity,b.id,x,small?23:28,width,small):0;
     c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x+portrait,small?23:28,Math.max(32,width-support-portrait));

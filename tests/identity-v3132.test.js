@@ -38,6 +38,7 @@ for(const t of [.382,.618])for(const dir of [-1,1])test('four walls '+t+' / '+di
     }
     const p=c.s.state.phi,until=c.tick+180;
     assert.equal(p.until,until);assert.equal(p.left,2);
+    assert.equal(c.b.armor.reason,'phi-complete');assert.equal(c.b.armor.untilTick,c.tick+36);
     assert.deepEqual(arenaSnapshot(a).balls[0].signature.phi,phiView(p));
     bounce(c,first,t);assert.equal(p.until,until);
     a.tick=until;phiTick(c,'before');assert.equal(c.s.state.phi.left,0);
@@ -70,12 +71,12 @@ test('phi rewards only the first two paid body episodes, and never adds B twice'
     dispatch(c.b,'contact',{body:h,x:125,y:114,nx:1,ny:0,J_actual:100,rootAttackId:'root'});
     return h;
   };
-  const first=body();near(first.power,1.6);near(first.push,35);
+  const first=body();near(first.power,2.2);near(first.push,65);
   assert.equal(c.a.pending.length,0);assert.equal(c.s.state.bodyAt,c.tick+120);
   assert.equal(c.s.state.phi.left,2);
   dispatch(c.b,'hit',{h:first,amount:1});assert.equal(c.s.state.phi.left,1);
   c.a.tick+=10;
-  const second=body();near(second.power,1.25);dispatch(c.b,'hit',{h:second,amount:1});
+  const second=body();near(second.power,1.40);near(second.push,40);dispatch(c.b,'hit',{h:second,amount:1});
   near(body().power,1);assert.equal(c.s.state.phi.left,0);
 });
 test('a real moving velocity bends in the steel handedness, resisted or constrained motion does not',()=>{

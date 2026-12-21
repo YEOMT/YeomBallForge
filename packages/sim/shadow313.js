@@ -120,7 +120,8 @@ export function shadow(c,phase,e){
   }
   const d=s.state.shadow;
   if(phase==='before')move(c,d);
-  if(phase==='post'&&b.hp>0&&t.hp>0&&d.mergeAt<=1&&['guard','echo'].includes(d.state))fuse(c,d);
+  if(phase==='post'&&b.hp>0&&d.mergeAt<=1&&['guard','echo'].includes(d.state)&&
+    (t.hp>0||c.a.duo&&b.foes.some(v=>v.alive&&v.hp>0)))fuse(c,d);
   if(phase==='contact'&&d.state==='fusion'&&e.body){
     const boost=Math.min(.60,d.bonus+(d.first&&p(9)==='b'?.05:0));
     bodyBudget(c,e,c.D*(b.contactScale??1)*(1+boost));d.first=false;

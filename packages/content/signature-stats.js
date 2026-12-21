@@ -100,14 +100,28 @@ export function signatureProfile(classId,internalLevel,build={}){
     kickFactor:Math.max(.88,kick),kickBounce:Math.min(.78,wall)};
 }
 
+// This multiplier is applied to ordinary collisions only. The skill budget
+// and base body damage remain independently accessible to the hit adapters.
+export function ordinaryBodyScale(classId,level,duo=false){
+  switch(classId){
+    case 'sig_paint':return .88;
+    case 'sig_daesong':return level<15?.92:.85;
+    case 'sig_potential':return duo?1:level<15?.95:.86;
+    case 'sig_shooter':return .88;
+    case 'sig_golden':return .95;
+    default:return 1;
+  }
+}
+
 // Keep the unrounded class coefficient for collision resolution. UI code
 // may round the preview, before elemental, contact and burning modifiers.
-export function signatureStats(classId,internalLevel,modifiers={},prestige=0,build={},profile=signatureProfile(classId,internalLevel,build)){
+export function signatureStats(classId,internalLevel,modifiers={},prestige=0,build={},profile=signatureProfile(classId,internalLevel,build),party=false){
   const base=signatureBaseStats(internalLevel,prestige);
   const bulk=internalLevel===19&&prestige===3&&Object.hasOwn(FINAL_BULK,build.finalBulkPick)?FINAL_BULK[build.finalBulkPick]:null;
   const baseAttack=base.baseAttack*(modifiers.attack??1);
+  const hp=base.maxHp*profile.hpScale*(modifiers.hp??1)*(bulk?.hp??1);
   return {
-    maxHp:base.maxHp*profile.hpScale*(modifiers.hp??1)*(bulk?.hp??1),
+    maxHp:(party?hp*1.20:hp)*(classId==='sig_shooter'?.95:1),
     baseAttack,
     bodyDamage:baseAttack*profile.bodyPower*(bulk?.body??1),
     ...(bulk?{mass:profile.mass*bulk.mass,contactScale:bulk.body}:{})

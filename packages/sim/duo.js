@@ -3,6 +3,7 @@ import {randomStream} from './random.js';
 import {closeDomain,partitionZones} from './signature-domains.js';
 import {dispatch} from './signature-expansion.js';
 import {endArmor} from './unstoppable-v393.js';
+import {forgetRival314} from './four314.js';
 
 export const DUO_SIDE=260;
 const distance=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
@@ -76,6 +77,7 @@ export function detachDuo(a,b,m,cause){
   const killer=a.index.get(b.killedById);
   m.emit(a,'elimination',cause,killer,b,b.x,b.y,{slot:b.slot});
   if(b.armor)endArmor(a,b);
+  if(b.phiSpin)delete b.phiSpin;
   closeDomain(a,b,m,'ko');
   if(b.grip)dispatch(b.grip.owner,'end',null,b.grip.target);
   dispatch(b,'end');
@@ -90,9 +92,18 @@ export function detachDuo(a,b,m,cause){
     if(t.delayed?.target===b)t.delayed=null;
     if(t.tether?.target===b)t.tether=null;
     const q=t.sig.state;
+    t.state.link317?.delete(b.id);
+    if(t.state.portalExit?.targetId===b.id)t.state.portalExit=null;
+    for(const wave of q.current311?.cast?.streams??[])wave.outIds?.delete(b.id);
+    if(q.v314?.stamp?.targetId===b.id)q.v314.stamp=null;
+    if(q.v314?.contact===b)q.v314.contact=null;
+    if(q.pantry?.markId===b.id)q.pantry.markId=t.foes.find(o=>o.alive&&o.hp>0)?.id;
+    if(t.classId==='sig_fencing')forgetRival314(q.v314,b.id);
+    if(q.shadow?.episodes)delete q.shadow.episodes[b.seat];
     if(q.punch39?.target===b)q.punch39=null;
     if(q.offer?.target===b)q.offer=null;
     if(q.rider?.target===b)q.rider=null;
+    if(q.v315?.windup?.targetId===b.id)dispatch(t,'post',null,b);
     if(q.v315?.shot?.targetId===b.id)q.v315.shot=null;
     if(q.echo?.target===b)q.echo=null;
     if(t.heroControl?.ownerId===b.id)t.heroControl.until=a.tick;

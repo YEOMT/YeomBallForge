@@ -13,9 +13,10 @@ test('315 • all 115 unique contracted choices resolve in game, elemental and L
   const ids=new Set(),totals={augment:0,domain:0,transcend:0};
   const csv=readFileSync(new URL('../spec/data/abilities-v315.csv',import.meta.url),'utf8');
   for(const row of csv.trim().split(/\r?\n/).slice(1)){
-    const [id,level,lane,name]=row.split(',');
+    const [id,level,lane,name,summary]=row.split(',');
     const p=signaturePick(id,level==='16'?'domain':level,lane);
     assert.equal(p.name,name);
+    if(id==='sig_slot')assert.equal(p.summary,summary);
     assert.ok(p.summary&&p.trigger&&!ids.has(p.id));
     ids.add(p.id);totals[p.effectType]++;
   }

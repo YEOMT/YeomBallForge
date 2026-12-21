@@ -1,0 +1,877 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "title": "기본볼",
+      "seed": 317000,
+      "mode": "duel",
+      "matchId": "visual0",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_pure_basic",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_golden",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "보호 종료 임박",
+          "tick": 306
+        },
+        {
+          "label": "빈틈",
+          "tick": 341
+        },
+        {
+          "label": "보호 복귀",
+          "tick": 371
+        }
+      ]
+    },
+    {
+      "title": "달동볼",
+      "seed": 317000,
+      "mode": "duel",
+      "matchId": "visual2",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_daldong",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_daldong",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "13/14",
+          "tick": 870
+        },
+        {
+          "label": "14/14",
+          "tick": 875
+        },
+        {
+          "label": "첫 강타",
+          "tick": 1170
+        }
+      ]
+    },
+    {
+      "title": "골든볼",
+      "seed": 317003,
+      "mode": "duo",
+      "matchId": "visual7",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_golden",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_daldong",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p2",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p3",
+          "classId": "sig_pendulum",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "슈팅 준비",
+          "tick": 30
+        },
+        {
+          "label": "발등 타격",
+          "tick": 35
+        },
+        {
+          "label": "골망 반응",
+          "tick": 72
+        }
+      ]
+    },
+    {
+      "title": "골든볼",
+      "seed": 317000,
+      "mode": "duel",
+      "matchId": "visual0",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_pure_basic",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_golden",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "보호 상대 원터치",
+          "tick": 78
+        }
+      ]
+    },
+    {
+      "title": "골든볼",
+      "seed": 317000,
+      "mode": "duo",
+      "matchId": "visual7",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_golden",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_daldong",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p2",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p3",
+          "classId": "sig_pendulum",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "슛 궤적",
+          "tick": 827
+        },
+        {
+          "label": "가로채기",
+          "tick": 833
+        }
+      ]
+    },
+    {
+      "title": "우화볼",
+      "seed": 317002,
+      "mode": "duel",
+      "matchId": "visual3",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_eclosion",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_eclosion",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "고치 균열",
+          "tick": 1560
+        },
+        {
+          "label": "만개",
+          "tick": 1580
+        },
+        {
+          "label": "날개 베기",
+          "tick": 1595
+        }
+      ]
+    },
+    {
+      "title": "황금회전볼",
+      "seed": 317000,
+      "mode": "duel",
+      "matchId": "visual1",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_golden",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_golden_spin",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "네 번째 후보",
+          "tick": 460
+        },
+        {
+          "label": "완성",
+          "tick": 467
+        },
+        {
+          "label": "회전 충돌",
+          "tick": 479
+        }
+      ]
+    },
+    {
+      "title": "슬롯볼",
+      "seed": 317002,
+      "mode": "duo",
+      "matchId": "visual6",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p2",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p3",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "세 번째 릴",
+          "tick": 460
+        },
+        {
+          "label": "잭팟",
+          "tick": 478
+        },
+        {
+          "label": "남은 시간",
+          "tick": 562
+        }
+      ]
+    },
+    {
+      "title": "슬롯볼",
+      "seed": 317000,
+      "mode": "duo",
+      "matchId": "visual6",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p2",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p3",
+          "classId": "sig_slot",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "첫 정지",
+          "tick": 132
+        },
+        {
+          "label": "두 번째 정지",
+          "tick": 149
+        },
+        {
+          "label": "영역 4개 · 릴 정산",
+          "tick": 179
+        }
+      ]
+    },
+    {
+      "title": "슬롯볼",
+      "seed": 317000,
+      "mode": "duel",
+      "matchId": "visual8",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_slot",
+          "level": 10,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b"
+          },
+          "awakeningPick": null
+        },
+        {
+          "id": "p1",
+          "classId": "sig_dice",
+          "level": 10,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b"
+          },
+          "awakeningPick": null
+        }
+      ],
+      "frames": [
+        {
+          "label": "꽝",
+          "tick": 177
+        }
+      ]
+    },
+    {
+      "title": "주사볼",
+      "seed": 317004,
+      "mode": "duel",
+      "matchId": "visual5",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_dice",
+          "level": 10,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b"
+          },
+          "awakeningPick": null
+        },
+        {
+          "id": "p1",
+          "classId": "sig_dice",
+          "level": 10,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b"
+          },
+          "awakeningPick": null
+        }
+      ],
+      "frames": [
+        {
+          "label": "굴림",
+          "tick": 168
+        },
+        {
+          "label": "쌍6",
+          "tick": 179
+        },
+        {
+          "label": "낙하",
+          "tick": 184
+        }
+      ]
+    },
+    {
+      "title": "사격볼",
+      "seed": 317002,
+      "mode": "duo",
+      "matchId": "visual4",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p2",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p3",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "조준경",
+          "tick": 1635
+        },
+        {
+          "label": "정조준",
+          "tick": 1651
+        },
+        {
+          "label": "탄도 끝점",
+          "tick": 1657
+        }
+      ]
+    },
+    {
+      "title": "진자볼",
+      "seed": 317000,
+      "mode": "duo",
+      "matchId": "visual7",
+      "builds": [
+        {
+          "id": "p0",
+          "classId": "sig_golden",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p1",
+          "classId": "sig_daldong",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p2",
+          "classId": "sig_shooter",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "id": "p3",
+          "classId": "sig_pendulum",
+          "level": 20,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "b",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ],
+      "frames": [
+        {
+          "label": "세 번째 눈금",
+          "tick": 406
+        },
+        {
+          "label": "중앙 강타",
+          "tick": 531
+        },
+        {
+          "label": "만료",
+          "tick": 563
+        }
+      ]
+    }
+  ],
+  "pc": {
+    "width": 1320,
+    "height": 800,
+    "columns": 3,
+    "low": false,
+    "reduced": false,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 1.2,
+      "p95": 2.8,
+      "p99": 3.8
+    }
+  },
+  "tablet": {
+    "width": 1024,
+    "height": 768,
+    "columns": 3,
+    "low": true,
+    "reduced": false,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 1,
+      "p95": 2.7,
+      "p99": 3.9
+    }
+  },
+  "portrait": {
+    "width": 390,
+    "height": 844,
+    "columns": 1,
+    "low": false,
+    "reduced": false,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 0.6,
+      "p95": 2.1,
+      "p99": 2.9
+    }
+  },
+  "landscape": {
+    "width": 844,
+    "height": 390,
+    "columns": 3,
+    "low": false,
+    "reduced": true,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 1.1,
+      "p95": 2.3,
+      "p99": 2.8
+    }
+  }
+}

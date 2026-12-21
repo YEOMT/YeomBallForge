@@ -105,7 +105,7 @@ function potential(c,phase,e){
     const ult=c.ult!=='c'?c.use():undefined;
     const units=1.40+.1*(p(6)==='a')+.20*(p(15)==='a'&&f.distance>=.55)+
       .15*!!(z&&p(18)==='a')+.95*(ult==='a')+.35*(tick<f.doubleUntil)+.55*!!f.surge;
-    const damage=units*c.skillUnit;
+    const damage=units*c.skillUnit*(b.level<15?1.09:1.14);
     if(!untouchable(t,tick))c.hit(c.root(damage),'potential-discharge',damage,{push:(.15+.08*(p(12)==='a'))*c.J});
     f.charge=Math.min(80,6*(p(9)==='a')+55*(ult==='b'));
     f.doubleUntil=ult==='b'?tick+180:0;
@@ -164,8 +164,9 @@ function punch(c,f,heavy){
   const all=f.jabs>0&&f.paid===f.jabs;
   const units=heavy?f.heavy+.24*(p(15)==='b'&&all)+.25*(zone==='a')+.14*!!(zone&&p(18)==='a'):f.jabPower;
   const push=heavy?.22+.10*(p(6)==='a')+.12*(zone==='a')+.30*(f.ult==='a'):0;
-  const amount=units*c.skillUnit*(f.extra?.75:1);
+  const amount=units*c.skillUnit*1.15*(f.extra?.75:1);
   c.hit(c.root(amount),heavy?'daesong-heavy':'daesong-jab',amount,{
+    ...(heavy?{reward317:'fist'}:{}),
     nx,ny,push:push*c.J,abilityId:f.ult?c.s.ultimate.id:undefined,
     x:b.x+(b.r+at)*nx,y:b.y+(b.r+at)*ny
   });

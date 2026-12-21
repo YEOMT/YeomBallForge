@@ -173,7 +173,7 @@ try{
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     if(width===390&&process.env.PREVIOUS_REPLAY){
       const record=JSON.parse(await readFile(process.env.PREVIOUS_REPLAY,'utf8'));
-      assert.equal(record.snapshot.combatVersion,'3.16.0');
+      assert.equal(record.snapshot.combatVersion,process.env.ARCHIVE_VERSION??'3.16.0');
       await p.keyboard.press('Escape');
       await p.evaluate(async record=>{
         const {openReplay}=await import('./replay-lab.js');
@@ -181,7 +181,7 @@ try{
         await openReplay(d,record,{reduced:true});
         if(!d.open||d.querySelector('canvas')?.hidden||d.textContent.includes('재생 불가'))throw Error('old replay');
       },record);
-      await shot('v3160-replay');
+      await shot('v'+record.snapshot.combatVersion.replaceAll('.','')+'-replay');
     }
     const result={width,height,shift,forgeShift,partnerShift,confirmShift,keepShift,top};
     console.log(result);results.push(result);
