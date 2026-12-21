@@ -3,7 +3,7 @@
 import {mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {strict as assert} from 'node:assert';
-import {ids,fixtures} from './fixtures317.mjs';
+import {ids,fixtures,lanes,swap} from './fixtures317.mjs';
 const [dir,...runs]=process.argv.slice(2);
 mkdirSync(dir,{recursive:true});
 const data=file=>readFileSync(new URL('../docs/evidence-v3.17.0/'+file,import.meta.url),'utf8').trim().split(/\r?\n/).slice(1).map(s=>s.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.replace(/^"|"$/g,'')));
@@ -11,7 +11,7 @@ const baseline=data('Baseline_v3.16.1_Duel_990.csv');
 const ref=data('Ball_Matrix_45.csv');
 const previous=ids.map(k=>ref.find(s=>s[2]===k));
 const name=i=>previous[i][1];
-const fmt=x=>Number(x.toFixed(2));
+const fmt=x=>{assert.ok(Number.isFinite(x));return Number(x.toFixed(2));};
 const sum=(xs,f)=>xs.reduce((a,x)=>a+Number(f(x)||0),0);
 const pct=(x,n)=>n?fmt(100*x/n):'';
 const mean=(x,n)=>n?fmt(x/n):'';
@@ -21,7 +21,7 @@ const csv=(file,rows)=>writeFileSync(dir+'/'+file+'.csv','\ufeff'+rows.map(row=>
 }).join(',')).join('\n')+'\n');
 const lines=[['묶음','공','ID','Lv','출전','승','승률 %','조건 지표','조건 경기','조건 횟수','발생률 %','승리 중 발생 %','발생 후 승률 %','미발생 경기','미발생 승률 %','열세 발동','열세 역전승','평균 발동 초','평균 잔여 HP %','잔여 시간 초','발동 뒤 유효타 경기','첫 후속타 초','이후 타수','경기 마지막 2초 발동','후속타 및 KO 마무리 동시 관측','기술 피해 비중 %','유효 기술타 경기 %','기술 유효타','기술 피해','총 실피해','평균 초','p95 초','시간 판정 %','동시 KO','3골승','총 골','득점 탈락','한쪽 30표본 미만','보호·최대운동량 틱 %','최대 순간 이벤트','스킬·생성 이벤트','조건 달성 뒤 승','미달성 승','검증 시드 기술 공개 경기 %','공개 루트','피해 연결 루트','동일 루트 연결 %']];
 const actions=['화염 충돌','얼음 파동','돌진','벽꿍','개화','검기','출구 공격','그림자 협공','수정 파편','빔','3쿠션','기계 공격','백색광','붕괴','시간 잔향','연속 주먹 계열','공간 제어','연타 완주','반격','충각','몸통 타격','벽꿍','팽창','벽꿍','황금장방형','흡혈','폭발','같은 물결 귀환','주사위 발사','강한 벽 충격','최대 운동량','포자 독','합체','14종 완성','스코프 명중','최대 열기','연속 급소','만개','폼 전환','일치 인쇄','방전','정면돌파','정권','트리플 이상','득점'];
-const paths=[['묶음','공','빌드 i','경기','승률 %','조건 발생 %','유효 기술타 경기 %','기술 피해 %','조건 달성 승률 %','미달성 승률 %']];
+const paths=[['묶음','공','빌드 i','경기','승률 %','조건 발생 %','유효 기술타 경기 %','기술 피해 %','조건 달성 승률 %','미달성 승률 %','Lv','각성','초월','생존 초','조건 횟수','조건 경기 중 기술 유효타 동반 %']];
 const all={}, byKind=[['묶음','공','종류','이벤트 또는 피해 원인','발생 경기','횟수 또는 실피해 합','실피해 비중 %','KO 전 마지막 타격','마지막 타격 비중 %']];
 const paired=[['x','y','공 X','공 Y','기준 X승','패치 X승','차이 %p','Lv10 X승','Lv16 X승','Lv20 X승','Lv23 X승','기준 평균 초','패치 평균 초','KO','동시 KO 판정','시간 판정','세 골 승리','독립 X승']];
 const pairs=new Map(),totals={};
@@ -38,9 +38,12 @@ for(const g of groups){
  }
  if(!matches.size)continue;
  if(process.env.STRICT){
-  for(const job of fixtures(g.replace('new-',''),g.startsWith('new-')))for(const flip of [0,1]){
+  const schedule=[...fixtures(g.replace('new-',''),g.startsWith('new-'))];
+  assert.equal(matches.size,schedule.length*2,g);
+  for(const job of schedule)for(const flip of [0,1]){
    const m=matches.get(job.seed+':'+flip);assert.ok(m,'missing '+g+' '+job.seed);
-   assert.deepEqual(m.rows.map(r=>[r.i,r.idx]).sort(),[...job.p].sort());
+   assert.equal(m.L,job.L);
+   assert.deepEqual(m.rows.map(r=>[r.i,r.idx]),flip?swap(job.p):job.p);
   }
  }
  const list=Array.from(matches.values()),rows=ids.map(()=>[]);
@@ -68,10 +71,13 @@ for(const g of groups){
     const amt=sum(rs,r=>r.kinds[k]),last=sum(rs,r=>r.cue['last-'+k]);
     byKind.push([g,name(i),'피해',k,rs.filter(r=>r.kinds[k]).length,fmt(amt),pct(amt,sum(rs,r=>r.damage)),last,pct(last,finish)]);
    }
-   for(const k of [...cue].sort())if(!k.startsWith('last-'))byKind.push([g,name(i),'신호',k,rs.filter(r=>r.cue[k]).length,sum(rs,r=>r.cue[k])]);
-   for(let j=0;j<6;j++){
-    const build=rs.filter(r=>r.idx===j);
-    if(build.length)paths.push([g,name(i),j,build.length,rate(build),pct(build.filter(r=>r.at).length,build.length),pct(build.filter(r=>r.land).length,build.length),pct(sum(build,r=>r.skill),sum(build,r=>r.damage)),rate(build.filter(r=>r.at)),rate(build.filter(r=>!r.at))]);
+   for(const k of [...cue].sort())if(!k.startsWith('last-'))byKind.push([g,name(i),'신호',k,rs.filter(r=>r.cue[k]).length,sum(rs,r=>r.cue[k]),'','','']);
+   for(let j=0;j<6;j++)for(const level of (g.includes('duel')?[0,10,16,20,23]:g==='lanes'?[23]:[0])){
+    const build=rs.filter(r=>r.idx===j&&(!level||r.L===level));
+    if(build.length)paths.push([g,name(i),j,build.length,rate(build),pct(build.filter(r=>r.at).length,build.length),pct(build.filter(r=>r.land).length,build.length),pct(sum(build,r=>r.skill),sum(build,r=>r.damage)),rate(build.filter(r=>r.at)),rate(build.filter(r=>!r.at)),
+      level||'전체',level>=16?'AB'[j%2]:'',level>=20?lanes[j][6].toUpperCase():'',
+      mean(sum(build,r=>r.alive),60*build.length),sum(build,r=>r.count),
+      pct(build.filter(r=>r.at&&r.land).length,build.filter(r=>r.at).length)]);
    }
    all[g][i]={};
    for(const L of [0,10,16,20,23]){
@@ -80,7 +86,7 @@ for(const g of groups){
     const yes=set.filter(r=>r.at),no=set.filter(r=>!r.at),w=sum(set,r=>r.win);
     const hits=yes.filter(r=>r.first),goals=set.filter(r=>r.win&&r.end==='golden_goal').length;
     const tim=set.filter(r=>r.end==='decision_time'),behind=yes.filter(r=>r.behind);
-    const actionWins=i===44&&g.includes('duel')?goals:sum(yes,r=>r.win);
+    const actionWins=i===44&&(g.includes('duel')||g==='lanes')?goals:sum(yes,r=>r.win);
     const post=yes.filter(r=>Object.keys(r.cue).some(k=>k.startsWith('last-'))&&r.first);
     const skill=pct(sum(set,r=>r.skill),sum(set,r=>r.damage));
     all[g][i][L]={n,w,rate:rate(set),event:pct(yes.length,n),yes:rate(yes),no:rate(no),skill,goals,timeout:pct(tim.length,n),
@@ -88,7 +94,7 @@ for(const g of groups){
      triggerWins:pct(actionWins,w),after:sum(yes,r=>r.after),outs:sum(set,r=>r.outs)};
     lines.push([g,name(i),ids[i],L||'전체',n,w,rate(set),actions[i],yes.length,sum(yes,r=>r.count),pct(yes.length,n),pct(actionWins,w),rate(yes),no.length,rate(no),behind.length,sum(behind,r=>r.win),
      mean(sum(yes,r=>r.at),60*yes.length),mean(sum(yes,r=>r.hp),yes.length),mean(sum(yes,r=>r.t-r.at),60*yes.length),hits.length,mean(sum(hits,r=>r.first-r.at),60*hits.length),sum(yes,r=>r.after),yes.filter(r=>r.t-r.at<120).length,post.length,skill,pct(set.filter(r=>r.land).length,n),sum(set,r=>r.land),fmt(sum(set,r=>r.skill)),fmt(sum(set,r=>r.damage)),mean(sum(set,r=>r.t),n*60),fmt(set[Math.ceil(n*.95)-1].t/60),pct(tim.length,n),set.filter(r=>r.end==='decision_double_ko').length,goals,sum(set,r=>r.goals),sum(set,r=>r.outs),Math.min(yes.length,no.length)<30?'주의':'',
-     [20,30].includes(i)?pct(sum(set,r=>r.arm),sum(set,r=>r.alive)):'',Math.max(...set.map(r=>r.max)),sum(set,r=>r.opportunities),sum(yes,r=>r.win),sum(no,r=>r.win),...(!g.startsWith('new-')?[]:[pct(set.filter(r=>r.releases).length,n),sum(set,r=>r.releases),sum(set,r=>r.connected),pct(sum(set,r=>r.connected),sum(set,r=>r.releases))])]);
+     [20,30].includes(i)?pct(sum(set,r=>r.arm),sum(set,r=>r.alive)):'',Math.max(...set.map(r=>r.max)),sum(set,r=>r.opportunities),sum(yes,r=>r.win),sum(no,r=>r.win),...(!g.startsWith('new-')||i>=20&&i!==23?['','','','']:[pct(set.filter(r=>r.releases).length,n),sum(set,r=>r.releases),sum(set,r=>r.connected),pct(sum(set,r=>r.connected),sum(set,r=>r.releases))])]);
    }
  }
 }

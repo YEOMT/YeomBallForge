@@ -1,0 +1,325 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.108",
+  "entry": [],
+  "errors": [],
+  "layouts": [
+    {
+      "name": "pair-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "review-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "review-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "broken": []
+    },
+    {
+      "name": "forge-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "consent-844",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "broken": []
+    },
+    {
+      "name": "league-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "league-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "cup-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "cup-360",
+      "width": 360,
+      "height": 760,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "battle-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "battle-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "battle-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "battle-844",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "broken": []
+    },
+    {
+      "name": "rejoined-360",
+      "width": 360,
+      "height": 760,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "awards-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "awards-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "awards-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "replay-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    }
+  ],
+  "matches": [
+    {
+      "matchId": "81aa8252-3c28-4e29-8860-91991646c68d",
+      "mode": "duo",
+      "winnerTeamId": "A",
+      "winnerId": "O7dgsXNroJkW",
+      "draw": false,
+      "reason": "ko",
+      "tieRule": "alive",
+      "decisionTick": 2157,
+      "comeback": false,
+      "teams": {
+        "A": {
+          "alive": 2,
+          "hpRatio": 0.5209942505576866,
+          "effectiveDamage": 480.00000000000006
+        },
+        "B": {
+          "alive": 0,
+          "hpRatio": 0,
+          "effectiveDamage": 401.0813333333333
+        }
+      },
+      "goals": {
+        "O7dgsXNroJkW": 0,
+        "0DRhWl64KLFQ": 0,
+        "0eoVAUR1ZePd": 0,
+        "y9xWywuDxV6W": 0
+      },
+      "players": [
+        {
+          "id": "O7dgsXNroJkW",
+          "alive": true,
+          "hp": 164.32829333333342,
+          "maxHp": 331.46495999999996,
+          "kills": 2,
+          "teamId": "A",
+          "slot": "A1",
+          "elimination": null,
+          "elimTick": null,
+          "cycleGoals": 0,
+          "totalGoals": 0,
+          "goalEliminations": 0
+        },
+        {
+          "id": "0DRhWl64KLFQ",
+          "alive": true,
+          "hp": 6.055333333333419,
+          "maxHp": 240,
+          "kills": 0,
+          "teamId": "A",
+          "slot": "A2",
+          "elimination": null,
+          "elimTick": null,
+          "cycleGoals": 0,
+          "totalGoals": 0,
+          "goalEliminations": 0
+        },
+        {
+          "id": "0eoVAUR1ZePd",
+          "alive": false,
+          "hp": 0,
+          "maxHp": 240,
+          "kills": 0,
+          "teamId": "B",
+          "slot": "B1",
+          "elimination": "ko",
+          "elimTick": 1527,
+          "cycleGoals": 0,
+          "totalGoals": 0,
+          "goalEliminations": 0
+        },
+        {
+          "id": "y9xWywuDxV6W",
+          "alive": false,
+          "hp": 0,
+          "maxHp": 240,
+          "kills": 0,
+          "teamId": "B",
+          "slot": "B2",
+          "elimination": "ko",
+          "elimTick": 2157,
+          "cycleGoals": 0,
+          "totalGoals": 0,
+          "goalEliminations": 0
+        }
+      ]
+    }
+  ],
+  "replayChunks": 53,
+  "clock": "accelerated between captures",
+  "league": {
+    "matchId": "7df3c1ac-307d-4dee-8ce6-605806b13324",
+    "mode": "duo",
+    "winnerTeamId": "A",
+    "winnerId": "O7dgsXNroJkW",
+    "draw": false,
+    "reason": "ko",
+    "tieRule": "alive",
+    "decisionTick": 2016,
+    "comeback": false,
+    "teams": {
+      "A": {
+        "alive": 2,
+        "hpRatio": 0.4915495913414204,
+        "effectiveDamage": 480
+      },
+      "B": {
+        "alive": 0,
+        "hpRatio": 0,
+        "effectiveDamage": 412.8366666666666
+      }
+    },
+    "goals": {
+      "O7dgsXNroJkW": 0,
+      "0DRhWl64KLFQ": 0,
+      "0eoVAUR1ZePd": 0,
+      "y9xWywuDxV6W": 0
+    },
+    "players": [
+      {
+        "id": "O7dgsXNroJkW",
+        "alive": true,
+        "hp": 147.33696000000012,
+        "maxHp": 331.46495999999996,
+        "kills": 1,
+        "teamId": "A",
+        "slot": "A1",
+        "elimination": null,
+        "elimTick": null,
+        "cycleGoals": 0,
+        "totalGoals": 0,
+        "goalEliminations": 0
+      },
+      {
+        "id": "0DRhWl64KLFQ",
+        "alive": true,
+        "hp": 11.29133333333342,
+        "maxHp": 240,
+        "kills": 1,
+        "teamId": "A",
+        "slot": "A2",
+        "elimination": null,
+        "elimTick": null,
+        "cycleGoals": 0,
+        "totalGoals": 0,
+        "goalEliminations": 0
+      },
+      {
+        "id": "0eoVAUR1ZePd",
+        "alive": false,
+        "hp": 0,
+        "maxHp": 240,
+        "kills": 0,
+        "teamId": "B",
+        "slot": "B1",
+        "elimination": "ko",
+        "elimTick": 1969,
+        "cycleGoals": 0,
+        "totalGoals": 0,
+        "goalEliminations": 0
+      },
+      {
+        "id": "y9xWywuDxV6W",
+        "alive": false,
+        "hp": 0,
+        "maxHp": 240,
+        "kills": 0,
+        "teamId": "B",
+        "slot": "B2",
+        "elimination": "ko",
+        "elimTick": 2016,
+        "cycleGoals": 0,
+        "totalGoals": 0,
+        "goalEliminations": 0
+      }
+    ]
+  },
+  "landscapeCanvas": {
+    "x": 7,
+    "y": 1,
+    "width": 494.796875,
+    "height": 382
+  }
+}

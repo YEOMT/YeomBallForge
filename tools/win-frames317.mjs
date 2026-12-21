@@ -119,6 +119,13 @@ const base='http://127.0.0.1:'+app.server.address().port+'/';
 const browser=await pw.chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
 try{
   const page=await browser.newPage({viewport:{width:1440,height:960},serviceWorkers:'block'});
+  const throttle=Number(process.env.CPU_SLOWDOWN||1);
+  if(throttle!==1){
+    assert.ok(Number.isFinite(throttle)&&throttle>1);
+    const client=await page.context().newCDPSession(page);
+    await client.send('Emulation.setCPUThrottlingRate',{rate:throttle});
+    log.cpuSlowdown=throttle;
+  }
   page.on('pageerror',e=>log.errors.push(e.message));
   page.on('response',r=>{if(r.status()>=400)log.errors.push(new URL(r.url()).pathname);});
   await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -169,7 +176,7 @@ try{
     },{samples,low,columns,reduced});
     log[key]={width,height,columns,low,reduced,paintSubmissionMs:render};
     assert.deepEqual(log.errors,[]);
-    await page.screenshot({path:dir+'/'+key+'.jpg',quality:90,fullPage:true,scale:'css'});
+    if(throttle===1)await page.screenshot({path:dir+'/'+key+'.jpg',quality:90,fullPage:true,scale:'css'});
   }
   console.log('Captured',samples.length,log.portrait,log.errors);
 }finally{

@@ -830,9 +830,9 @@
     "reduced": false,
     "paintSubmissionMs": {
       "n": 136,
-      "p50": 1.2,
-      "p95": 2.8,
-      "p99": 3.8
+      "p50": 1,
+      "p95": 2.2,
+      "p99": 3.1
     }
   },
   "tablet": {
@@ -843,9 +843,9 @@
     "reduced": false,
     "paintSubmissionMs": {
       "n": 136,
-      "p50": 1,
-      "p95": 2.7,
-      "p99": 3.9
+      "p50": 0.7,
+      "p95": 1.5,
+      "p99": 2
     }
   },
   "portrait": {
@@ -856,9 +856,9 @@
     "reduced": false,
     "paintSubmissionMs": {
       "n": 136,
-      "p50": 0.6,
-      "p95": 2.1,
-      "p99": 2.9
+      "p50": 0.9,
+      "p95": 2.4,
+      "p99": 3.1
     }
   },
   "landscape": {
@@ -869,9 +869,9 @@
     "reduced": true,
     "paintSubmissionMs": {
       "n": 136,
-      "p50": 1.1,
-      "p95": 2.3,
-      "p99": 2.8
+      "p50": 0.9,
+      "p95": 1.6,
+      "p99": 2
     }
   }
 }
