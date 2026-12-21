@@ -1,3 +1,4 @@
+import {catalog} from './ball-catalog.js';
 import {isTeamRoom} from './team-settings.js';
 import {FINAL_BULK} from './packages/content/signature-stats.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
@@ -93,7 +94,7 @@ function choicePanel(b,draft,off,mode){
         <span>${ids.length===3?'3개 중 1개를 고릅니다 · ':''}Lv.2로 시작</span>
       </div>
       <div class="rare-picks">${ids.map(id=>btn('hidden',portrait({classId:id,level:1},'sig-icon')+
-        '<b>'+esc(classes[id].n[0])+'</b><small>'+esc(classes[id].intro??classes[id].desc)+'</small>',off,id,'rare-pick')).join('')}</div>
+        '<b>'+esc(classes[id].n[0])+'</b><small>'+esc(catalog[id].intro)+'</small>',off,id,'rare-pick')).join('')}</div>
       <div class="sig-rare-terms">
         <strong>남은 강화권 ${b.tickets}장 유지</strong>
         <p>기존 증강·각성·초월과 추가 레벨을 포기해요.<br>투자한 강화권은 환급되지 않아요.</p>
@@ -113,14 +114,16 @@ function choicePanel(b,draft,off,mode){
   const lv=effectiveDisplayLevel(b);
   const passive=!grid&&mode!=='bulk'&&['sig_pure_basic','sig_rebound'].includes(c?.id);
   const title=passive?passiveStage(lv):label[mode];
+  const detail=selected&&!grid&&mode!=='bulk'?choiceInfo(c,lv,selected).detail:null;
   const heading=mode==='bulk'?'Lv.23 MAX · '+title:grid?title:'Lv.'+lv+' '+(passive?title:milestone[lv]);
   const links=mode!=='bulk'&&!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
     ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${title}">${list.join('')}</div>
-    ${grid?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(classes[selected].intro??classes[selected].desc):'기본볼을 포함한 '+normal.length+'개 중 하나를 골라요.')+'</p>':''}
+    ${grid?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(catalog[selected].intro):'기본볼을 포함한 '+normal.length+'개 중 하나를 골라요.')+'</p>':''}
     <div class="sig-actions">${grid&&b.classOffer?.rerollsRemaining?btn('rerollClass','무료 다시 뽑기 · 1회',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':passive?'이 패시브로 확정':ok[mode],off||!selected,'','sf-primary')}</div>
+    ${detail?'<details class="sig-choice-detail"><summary>효과 자세히</summary>'+esc(detail)+'</details>':''}
   </section>`;
 }
 

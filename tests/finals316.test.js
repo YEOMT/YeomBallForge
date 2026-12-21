@@ -80,7 +80,11 @@ function play(f){
   const {r,tick,cmd,consent}=f,tf=r.teamFinal,m=tf.current;
   cmd('teamStartMatch');
   const four=tf.lineup(m).length===4;
-  if(four){
+  if(tf.directCup){
+    assert.equal(tf.view(true).consent,null);
+    assert.equal(r.duo.invites.finals.size,0);
+    assert.throws(()=>cmd('teamStartMatch'));
+  }else if(four){
     assert.equal(tf.stage,'consent');assert.equal(tf.arena,null);
     consent();tick(1);
   }
@@ -102,6 +106,7 @@ function play(f){
     assert.equal(last.outcome.decisionTick,last.tick);
     assert.deepEqual(last.outcome.goals,rec.summary.goals);
     assert.equal(rec.snapshot.duoVersion,1);
+    assert.equal(rec.snapshot.duoParty,tf.paired);
   }
   const stamp=tf.stageRevision;
   cmd('teamNext');
@@ -148,20 +153,44 @@ test('league match freezes four builds, distributes one team settlement, and rep
   assert.ok(ps.every(p=>!p.inventory.slots[0].locked&&p.recentMatches.length===1));
   assert.ok(r.ranking.recordBytes<2097152);
 });
-test('finals timeout, teacher retry, new consent every round, no score from byes',()=>{
-  const f=start(5),{cmd,tick,r}=f,tf=f.final();
+for(const n of [4,5,6,8])test('duo cup: teacher starts every round without votes / '+n,()=>{
+  const f=start(n),{cmd,r}=f,tf=f.final();
   cmd('teamReveal');cmd('teamReveal');
-  cmd('teamStartMatch');tick(20000);
-  assert.equal(tf.stage,'consent');assert.equal(tf.arena,null);
-  assert.equal(tf.view(true).consent.status,'expired');
+  const games=Math.ceil(n/2)-1;
+  assert.throws(()=>cmd('teamStartMatch',{},f.ps[0]));
+  assert.throws(()=>cmd('teamStartMatch',{matchId:'wrong'}));
   assert.throws(()=>cmd('teamForfeit',{side:'black'}));
-  play(f);play(f);
+  const human=tf.lineup(tf.current).find(b=>!b.ai);
+  const p=r.students.get(human.id);
+  p.waiting=true;
+  assert.throws(()=>cmd('teamStartMatch'),/출전자/);
+  p.waiting=false;p.socket=null;
+  assert.deepEqual(tf.view(true).offline,[p.name]);
+  assert.deepEqual(tf.view(false).offline,[]);
+  for(let i=0;i<games;i++)play(f);
   assert.equal(r.phase,'RESULTS');
   assert.equal(r.awards.tournament[0].seats.length,2);
   assert.equal(r.awards.league.length,0);
   assert.equal(r.awards.combined.length,0);
   assert.equal(r.ranking.records.size,0);
-  assert.equal(tf.records.size,2);
+  assert.equal(tf.records.size,Math.min(2,games));
+});
+test('invalid duo roster cannot start, retry reuses the frozen seed without a second vote',()=>{
+  const f=start(4),tf=f.final();
+  f.cmd('teamReveal');f.cmd('teamReveal');
+  const m=tf.current,side=f.r.duo.duos.get(m.blackId),original=side.ids[1];
+  side.ids[1]=side.ids[0];
+  assert.throws(()=>f.cmd('teamStartMatch'),/출전자/);
+  side.ids[1]=original;
+  const capture=f.r.ranking.recordFrame;
+  f.r.ranking.recordFrame=()=>{throw Error('retry fixture');};
+  f.cmd('teamStartMatch');
+  assert.equal(tf.stage,'void');assert.equal(m.resultCommitted,false);
+  f.r.ranking.recordFrame=capture;
+  const seed=m.seed;
+  play(f);
+  assert.equal(m.seed,seed);assert.equal(m.attempts,2);
+  assert.equal(tf.records.size,1);
 });
 test('black and white preserves captain duels in solo rooms after a mixed regular doubles game',()=>{
   const f=start(8,'black_white',false),{cmd,r}=f,tf=f.final();
@@ -195,6 +224,7 @@ test('odd number of duos can switch to the full bracket before reveal',()=>{
   assert.equal(tf.matches.filter(m=>m.bye).length,3);
   assert.equal(tf.matches.filter(m=>!m.bye).length,12);
   assert.throws(()=>f.cmd('teamChooseCup',{confirm:true}));
+  f.cmd('teamReveal');f.cmd('teamReveal');play(f);
 });
 
 test('frozen duo seeds retain league order and show actual fallback balls for students and AI',()=>{

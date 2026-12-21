@@ -366,7 +366,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
       button('openLab','조합 바꾸기')+'</div>'+
       '<div class="practice-pair">'+snapshot.frozenBuilds.map(b=>
         '<p>'+esc(b.name)+' · Lv.'+displayLevelText(b)+' '+esc(ballOf(b).name)+' · 피해 '+(digits(summary.players.find(p=>p.id===b.id).damage)||'—')+'</p>'
-      ).join('')+'</div><p class="sf-note" data-result-seed="'+snapshot.seed+'">시드 '+snapshot.seed+' · '+summary.durationTicks+'틱</p></section>';
+      ).join('')+'</div><p class="sf-note" data-result-seed="'+snapshot.seed+'">전투 시간 '+Number((summary.durationTicks/60).toFixed(1))+'초</p></section>';
     root.closest('#dialog-content')?.scrollTo(0,0);
   }
   async function onClick(event) {

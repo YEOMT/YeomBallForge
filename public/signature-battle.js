@@ -93,6 +93,7 @@ export function drawSignatureGround(c,f,options){
     if(!z||['sig_pure_basic','sig_rebound'].includes(b.classId))continue;
     const col=ink(b),width=z.right-z.left,top=z.top??0,height=z.bottom-top,clock=options.reduced?0:f.tick;
     c.save();clip(c,z);
+    if(f.mode==='duo')c.globalAlpha*=.65;
     c.fillStyle=paint(c,b.slot??(z.left?'right':'left'),col+'-'+z.left+'-'+z.right,()=>{
       const grad=c.createLinearGradient(z.left,0,z.right,0);
       grad.addColorStop(0,col+'23');grad.addColorStop(.5,col+'09');grad.addColorStop(1,col+'23');
@@ -100,7 +101,9 @@ export function drawSignatureGround(c,f,options){
     });
     c.save();c.globalAlpha*=.8*Math.min(1,(options.adornment??1)/.85);
     c.fillRect(z.left,top,width,height);c.restore();
-    c.fillStyle=col;c.fillRect(z.left,top,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
+    if(f.mode!=='duo'){
+      c.fillStyle=col;c.fillRect(z.left,top,width,1.8);c.fillRect(z.left,z.bottom-1.8,width,1.8);
+    }
     c.translate(z.x,z.y);
     if(f.abilityRevision>=2){
       // The expansion into a vacated half keeps the original clock.

@@ -63,7 +63,7 @@ export const SIGNATURE_PROFILES = Object.freeze({
     '상대를 골대로 튕겨 넣어 세 골을 넣으면 체력과 관계없이 이겨요.','골문 슈팅','골대를 벗어난 방향으로 반사',{"hpScale":1,"bodyPower":1.235,"mass":1,"speed":189.72,"color":"#FFCB49"},true),
   sig_fencing: ball('sig_fencing','펜싱볼','neutral','✧',
     '상대의 금빛 급소에 부딪치면 찌르고 반대편에 새 급소를 열어요.','투셰','별의 반대쪽으로 접근',{"hpScale":1.032,"bodyPower":1.34,"mass":0.98,"speed":191,"color":"#E5BD69"}),
-  sig_eclosion: ball('sig_eclosion','우화볼','neutral','❀',
+  sig_eclosion: ball('sig_eclosion','우화볼','nature','❀',
     '가까이 스쳐 피해를 줘요. 고치를 지키면 강한 날개 두 장을 얻어요.','고치와 두 날개','고치가 풀리기 전에 공격',{"hpScale":1.096,"bodyPower":1.40,"mass":0.98,"speed":188,"color":"#A6E5D2"},true),
   sig_polarity: ball('sig_polarity','극성볼','neutral','✷',
     '몸통과 기술을 번갈아 막아 맞물림을 준비한 뒤 몸통으로 역습해요.','주먹과 별','같은 계열의 연속 공격',{"hpScale":1.06,"bodyPower":1.30,"mass":1.08,"speed":178,"color":"#50CEFB"}),

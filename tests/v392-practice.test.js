@@ -20,7 +20,7 @@ for(const decision of ['accept','decline','expire'])test('retired local receipt 
   migrateRetiredBomb(slot(),at+30401);
   assert.equal(slot().classId,decision==='accept'?'gravity':'sig_pure_basic');
   assert.equal(slot().level,decision==='accept'?1:4);
-  assert.equal(slot().abilityRevision,22);
+  assert.equal(slot().abilityRevision,23);
   assert.equal(slot().lastForge.resolvedOffer.decision,decision==='accept'?'accepted':decision==='expire'?'expired':'declined');
   assert.equal(inv.tickets,wallet);
   assert.ok(signatureReady(slot()));

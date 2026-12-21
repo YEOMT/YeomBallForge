@@ -131,8 +131,9 @@ try{
   await approve(h,'endRanking');await stage('reveal-ready',60);
   await act(h,'teamReveal').click();await stage('ready',80);
   await capture(h,'cup');await capture(c,'cup');
-  await act(h,'teamStartMatch').click();await stage('consent');
-  await Promise.all(students.map(p=>act(p,'duo.consent').click()));
+  await act(h,'teamStartMatch').click();await stage('countdown');
+  assert.equal(room.duo.invites.finals.size,0);
+  for(const p of students)assert.equal(await act(p,'duo.consent').count(),0);
   await stage('live',45);console.log('Live');
   await h.locator('.bw-screen canvas:visible').first().waitFor();
   await wait(600);await Promise.all([capture(h,'battle'),capture(a,'battle'),capture(b,'battle'),capture(d,'battle')]);

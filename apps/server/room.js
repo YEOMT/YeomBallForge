@@ -375,7 +375,7 @@ export class Room {
     }
     this.announcements=this.announcements.filter(x=>now-x.at<6500).slice(-8);
   }
-  announcementsAt(now){return this.announcements.filter(x=>now-x.at<6500).slice(-2);}
+  announcementsAt(now){return this.announcements.filter(x=>now-x.at<6500);}
   teacherAction(msg, now) {
     if(this.duo.reopened)ensure(msg.type==='close','먼저 편성을 확정하세요.');
     if(TEAM_COMMANDS.includes(msg.type)){

@@ -539,13 +539,15 @@ export class ArenaView{
         hitPose(hit,this.recoils.get(b.id),now,reduced),b,hit,now,this.options);
       const knocked=hit?.heavy&&pose.power>0,speed=Math.hypot(b.vx,b.vy);
       const launch=this.track.trails.get(b.id),modern=f.abilityRevision>=7;
-      const wake=modern?Number(!!(launch||b.dash)):b.dash||knocked?1:clamp((speed-250)/230,0,.7);
+      const counter=f.abilityRevision>=23&&b.classId==='sig_polarity'&&b.four?.form==='attack';
+      const wake=modern?Number(!!(launch||b.dash||counter)):b.dash||knocked?1:clamp((speed-250)/230,0,.7);
       if(!reduced&&f.mode!=='rumble'&&wake){
         const positions=this.motionTrails.get(b.id)||[],last=positions.at(-1);
         const teleport=nextBalls.get(b.id)?.teleportedAt;
         if(last&&(b.teleportedAt>last.tick||teleport>last.tick&&teleport<=sample.tick||
            sample.tick-last.tick>7||Math.hypot(last.x-b.x,last.y-b.y)>b.r*4))positions.length=0;
-        drawWake(c,positions,b,sample.tick,wake,this.options,launch?.length??(f.abilityRevision>=5?7:10),launch);
+        drawWake(c,positions,counter?{...b,color:'#ff553c'}:b,sample.tick,wake,this.options,
+          launch?.length??(counter?5:f.abilityRevision>=5?7:10),launch);
         if(!positions.length||sample.tick-last.tick>=1.8){
           if(positions.length>=(launch?6:4))positions.shift();
           positions.push({x:b.x,y:b.y,tick:sample.tick});

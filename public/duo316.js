@@ -215,7 +215,7 @@ export function duoEntry(s){
     '<div class="d316-both">'+t.seats.map(p=>player(p,s.me.id)).join('')+'</div>'+
     (t.reason?'<small>'+esc(t.reason)+'</small>':'')+
     '<div class="d316-tools">'+control('duo.quick','빠른 대결 추천','',off,primary)+control('standings','상대 듀오 선택','',s.busy)+'</div>'+
-    '<small>네 명이 수락하면 시작해요.</small></div>';
+    '<small>네 자리 수락 후 시작 · 듀오 최대HP +20%</small></div>';
 }
 export function management(s){
   const d=s.room.duo;

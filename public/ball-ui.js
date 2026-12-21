@@ -1,7 +1,8 @@
 import {signatureStats,signatureProfile} from './packages/content/signature-stats.js';
 import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {resolveBallVisual} from './visual-assets.js';
-import {displayLevelText} from './packages/content/economy.js';
+import {displayLevelText,signatureElement} from './packages/content/economy.js';
+import {catalog} from './ball-catalog.js';
 import { CLASSES, SIGNATURE_PROFILES, ELEMENTS, COMBAT } from './packages/content/classes.js';
 import { getBall, PATHS, tierOf } from './packages/content/balls.js';
 import {evolutionDescription} from './packages/content/evolution.js';
@@ -38,8 +39,8 @@ export function weightLine(ball,{compact=false}={}){
   const {maxHp,bodyDamage}=signatureStats(ball.classId,ball.level,ball.modifiers,ball.prestige,ball.signature??ball);
   // Round as the server does before formatting fractional contact damage.
   const hp=Math.round(maxHp*10)/10,contact=Math.round(bodyDamage*10)/10;
-  if(compact)return '<small>HP '+hp+' · 기본 충돌 '+contact+'</small>';
-  return '<span class="sf-weight"><span>최대 HP <b>'+hp+'</b></span><span>기본 충돌 <b>'+contact.toFixed(1)+'</b></span></span>';
+  if(compact)return '<small>HP '+hp+' · 몸통 데미지 '+contact+'</small>';
+  return '<span class="sf-weight"><span>최대HP <b>'+hp+'</b></span><span>몸통 데미지 <b>'+contact.toFixed(1)+'</b></span></span>';
 }
 export function ballStats(ball, level = 20 - (ball?.tier || 20)) {
   if(ball?.rulesetId===SIGNATURE_RULESET){
@@ -73,8 +74,13 @@ export function ballCard(ball, {action, disabled = false, selected = false, comp
   const detail = statLine(ball, level) + '<span class="ball-trigger">출전 속성 · '+htmlEsc(ball.hidden?'선택한 경로의 속성':ELEMENTS[ball.element]?.name||'무속성')+'</span><span class="ball-description">' + htmlEsc(ball.description || cl.description) + '</span>' +
     (!compact ? '<span class="ball-trigger"><b>전투 스킬</b> ' + htmlEsc(ball.trigger || cl.trigger) + '</span><span class="ball-weakness"><b>약점</b> ' + htmlEsc(ball.weakness || cl.weakness) + '</span>' : '');
   const summary='<span class="ball-description">'+htmlEsc(cl.shortDescription||cl.cardLine||ball.cardLine||cl.trigger||ball.trigger||cl.description)+'</span>';
+  const info=ball.rulesetId===SIGNATURE_RULESET&&catalog[ball.classId];
+  const element=signatureElement(ball.classId);
   const description=ball.classId==='sig_pure_basic'
     ?(compact?'':statLine(ball,level))+'<span class="ball-description">패시브 · 고유 공격 없음</span>'
+    :info?(compact?'':statLine(ball,level))+'<span class="ball-trigger">'+
+      (element==='neutral'?'무속성':ELEMENTS[element].name)+' · '+htmlEsc(info.style)+'</span>'+
+      '<span class="ball-description">'+htmlEsc(info.intro)+'</span>'
     :compact?summary:detail+combatIdentity(ball);
   const contents = heading + (discovery?'':description) + (action ? '<span class="ball-pick">' + (selected ? '현재 공 유지' : '이 공 선택 →') + '</span>' : '');
   return action ? '<button type="button" class="ball-card' + (compact?' ball-card-compact':'') + (selected ? ' is-selected' : '') + '" data-action="' + action + '" data-value="' + htmlEsc(ball.id) + '"' + (disabled ? ' disabled' : '') + '>' + contents + '</button>' : '<article class="ball-card'+(compact?' ball-card-compact':'')+'">' + contents + '</article>';

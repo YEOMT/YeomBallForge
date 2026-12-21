@@ -74,7 +74,7 @@ function shield(c,b,d,tick,f){
       d.form?y+sign*1.72*r:y,badge);
   }
   if(d.form==='attack'){
-    c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*Math.max(0,d.formTicks)/180);
+    c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*Math.max(0,d.formTicks)/(d.formDuration||180));
     stroke(c,'#ff9f48',2);
     return;
   }

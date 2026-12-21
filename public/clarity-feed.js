@@ -31,8 +31,9 @@ export class ClarityFeed{
     this.id=frame.id;this.seq=-1;
     this.revision=frame.abilityRevision;
     this.markers=new Map();
-    if(frame.mode==='duo')for(const b of frame.balls)this.markers.set(b.id,b.slot);
-    if(frame.balls.length===2&&frame.balls[0].classId===frame.balls[1].classId){
+    // DUO labels belong to its outside health panel, including in replays.
+    this.duo=frame.mode==='duo';
+    if(!this.duo&&frame.balls.length===2&&frame.balls[0].classId===frame.balls[1].classId){
       this.markers.set(frame.balls[0].id,'●');this.markers.set(frame.balls[1].id,'◆');
     }
     this.casts=new Map();this.seen=new Set();this.shown=new Set();
@@ -150,7 +151,7 @@ export class ClarityFeed{
       }
       for(const e of selected)if(e.opacity==null)e.opacity=readableOpacity(e.age,e.duration);
     }
-    return {revision:this.revision,markers:this.markers,casts:casts.sort(order),receipts:this.receipts,support:this.support,
+    return {duo:this.duo,revision:this.revision,markers:this.markers,casts:casts.sort(order),receipts:this.receipts,support:this.support,
       fallback:new Map(),flights:selected};
   }
 }

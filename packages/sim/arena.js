@@ -282,6 +282,8 @@ export function createArena(builds, options = {}) {
     throw new RangeError('경기에는 서로 다른 참가자 1~30명이 필요합니다.');
   const { id = 'arena', mode = 'duel', seed = 1, final = false } = options;
   const rumble = mode === 'rumble';
+  // Solo rooms can also play a four-seat black/white fixture.
+  const duoParty = mode === 'duo' && options.duoParty !== false;
   const columns = Math.ceil(Math.sqrt(builds.length * 1.32));
   const rows = Math.ceil(builds.length / columns);
   // Pre-authored signature scenarios place actors and borders in the old
@@ -308,7 +310,8 @@ export function createArena(builds, options = {}) {
     const theta = random() * TAU;
     const stats = build.rulesetId===SIGNATURE_RULESET ? signatureStats(cl.id,level,modifiers,build.prestige,build,profile) : null;
     if(stats?.contactScale)cl.mass=stats.mass;
-    const maxHp = stats?.maxHp ?? (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
+    const baseHp = stats?.maxHp ?? (rules.hpBase + level * rules.hpPerLevel) * cl.hpScale * (modifiers.hp ?? 1);
+    const maxHp = duoParty ? baseHp * 1.20 : baseHp;
     const atk = stats?.baseAttack ?? (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1);
     const ball = {
       id: build.id, name: build.name, classId: cl.id, level, ...(stats&&build.prestige?{prestige:build.prestige}:{}),
@@ -331,7 +334,7 @@ export function createArena(builds, options = {}) {
   // This separate order is consulted only after every combat criterion ties.
   shuffled([...balls].sort((b,c)=>String(b.id).localeCompare(String(c.id))),randomStream(`${seed}:decision-order`)).forEach((b,i)=>{b.decisionTie=i;});
   const a = {
-    id, mode, seed, hasHeroes:balls.some(b=>b.hero), width, height, inset: 0, tick: 0, balls, index: new Map(balls.map(b => [b.id, b])), outcomePolicy:options.outcomePolicy??'tournament',
+    id, mode, seed, duoParty, hasHeroes:balls.some(b=>b.hero), width, height, inset: 0, tick: 0, balls, index: new Map(balls.map(b => [b.id, b])), outcomePolicy:options.outcomePolicy??'tournament',
     random, objects: [], events: [], tickEvents:[],eventOverflow:false, seq: 0, serial: 0, pending: [], done: false, reason: '', results: [],
     limitTicks: rules.hz * (rumble ? rules.rumbleSeconds : final ? rules.finalSeconds : rules.duelSeconds),
     pressureTick: rumble?rules.hz*rules.rumblePressure:Infinity,

@@ -84,10 +84,11 @@ test('G2 · passive selections appear in stats without a zone, skill, cooldown o
     const info=choiceInfo(job,pick.level,pick.direction);
     assert.match(info.trigger,/상시/);
     if(pick.level===20){
-      assert.match(info.description,/초월 시전 없음/);
-      assert.ok(info.description.includes('상시 저지불가: 피해는 받지만 상대 공격에 밀리거나 경직되지 않음.'));
+      assert.equal(info.trigger,'초월(상시)');
+      assert.match(info.description,/상시 슈퍼아머/);
+      assert.match(info.detail,/넉백과 경직 무시, 데미지는 적용/);
       assert.ok(panel.includes(info.description));
-    }else assert.doesNotMatch(info.description,/저지불가/);
+    }else assert.doesNotMatch(info.description,/저지불가|슈퍼아머/);
     assert.equal(signatureSignal({type:'signature-warning',abilityId:pick.id}),undefined);
     const me={...signaturePreset(id,pick.level-1),pendingChoice:pick.level===16?'awakening':'augment'};
     assert.ok(signatureForge({me,room}).includes(info.trigger));

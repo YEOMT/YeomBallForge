@@ -30,7 +30,7 @@ for(const [index,classId] of Object.keys(SIGNATURE_CLASSES).entries()){
     }
     const {bytes,metrics}=sealDuo(league,m);
     const replay=JSON.parse(inflateSync(bytes));
-    const copy=createArena(replay.snapshot.frozenBuilds,{id,seed,mode:'duo',outcomePolicy:'ranking',limitTicks:2400});
+    const copy=createArena(replay.snapshot.frozenBuilds,{id,seed,mode:'duo',duoParty:replay.snapshot.duoParty,outcomePolicy:'ranking',limitTicks:2400});
     let previous;
     const events=[];
     for(const frame of recordedFrames(replay.frames)){
