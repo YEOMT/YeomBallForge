@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {goldenContact} from '../packages/sim/golden315.js';
 import {dispatch} from '../packages/sim/signature-expansion.js';
 import {defendFour} from '../packages/sim/four313.js';
 import {battleVerdict} from '../public/impact-hud.js';
@@ -20,9 +21,20 @@ function activate(c){
   c.s.zone={left:0,right:c.a.width,rightClosed:true,bottom:c.a.height,until:800};
 }
 function shot(c){
+  const {a,b,t}=c;
+  Object.assign(b,{x:t.x-b.r-t.r,y:t.y,vx:164,vy:t.vy,kx:0,ky:t.ky});
+  // This fixture isolates the chosen shooter, irrespective of mirror tie.
+  const f=t.sig.state.v315,ready=f.ready;
+  f.ready=c.tick+1;
+  const claimed=goldenContact(a,b,t,true,true,false);
+  f.ready=ready;
+  if(!claimed)return;
   const body={power:c.b.cl.bodyPower};
   dispatch(c.b,'contact',{body,measuredClosing:120,nx:1,ny:0,x:c.b.x,y:c.b.y,rootAttackId:'kick/'+c.b.id+'/'+c.tick});
-  return body;
+  assert.ok(body.cancelled,'reserved body');
+  a.tick+=8;
+  dispatch(b,'before');
+  return a.pending.pop();
 }
 function wall(c,offset=0,miss=false){
   const g=c.s.state.v315.goal;
@@ -86,16 +98,21 @@ test('315 golden · late position correction invalidates the shot before the nex
   assert.equal(f.shot,null);wall(c);assert.equal(f.goals,0);
 });
 
-test('315 golden · no score after expiry, relocation, death or recontact, no shot on frozen or armored target',()=>{
+test('315 golden · no score after expiry, relocation, death or recontact, no shot on frozen target, armor permits an unassisted one-touch',()=>{
   for(const cause of ['time','contact','teleport','forced','dead','armor','frozen']){
     const {a,t,c,f}=fixture();
     c.s.charged=true;
     if(cause==='armor')t.armor={untilTick:10};
     if(cause==='frozen')a.sig.grip39={};
     shot(c);
-    if(['armor','frozen'].includes(cause))assert.ok(c.s.charged&&!f.shot);
+    if(cause==='armor'){
+      assert.ok(c.s.charged&&f.shot.oneTouch);
+      a.tick++;wall(c);assert.equal(f.goals,1);
+      continue;
+    }
+    if(cause==='frozen')assert.ok(c.s.charged&&!f.shot);
     else assert.ok(!c.s.charged&&f.shot);
-    a.tick=cause==='time'?109:2;
+    a.tick+=cause==='time'?108:1;
     if(cause==='teleport')t.teleportedAt=a.tick;
     if(cause==='forced')t.correctedAt=a.tick;
     if(cause==='contact')shot(c);
@@ -109,18 +126,18 @@ test('315 golden · A force, instep, scorer, kick, finisher, home net, zone goal
   const {a,c,f}=fixture();
   activate(c);c.s.charged=true;
   const {body,push,turn}=angleTest(c);
-  near(turn,18);near(push,.30+.06+.08+.30);
+  assert.ok(turn>=159&&turn<=180);assert.equal(f.shot.spread,21);near(push,.30+.06+.08+.30);
   near(body.signatureDirect/c.D,.08+.14+.65);
-  assert.ok(!c.s.charged);assert.equal(f.ready,91);
+  assert.ok(!c.s.charged);assert.equal(f.ready,81);
   near(f.shot.goal.width,80+.05*a.width);
   c.s.zone=null;
   a.tick++;wall(c);
-  near(a.pending[0].power*c.b.atk/c.skillUnit,.45+.15);
+  near(a.pending[0].power*c.b.atk/c.skillUnit,.74+.15);
   assert.equal(f.goals,1);
-  a.tick=91;near(angleTest(c).push,.30+.06+.08+.08);
+  a.tick=81;near(angleTest(c).push,.30+.06+.08+.08);
   a.tick++;wall(c);
   assert.equal(f.goals,2);
-  a.tick=181;near(angleTest(c).body.signatureDirect/c.D,.08+.12+.20);
+  a.tick=161;near(angleTest(c).body.signatureDirect/c.D,.08+.12+.20);
   assert.equal(a.done,false);
 });
 
@@ -128,42 +145,42 @@ test('315 golden · B aim angle and width capped, first outside bounce only, cur
   const {a,b,c,f}=fixture('b','b');
   activate(c);c.s.charged=true;
   const w=f.goal.width;
-  near(w/a.width,.28+.02+.02);
+  near(w/a.width,.34+.02+.02);
   const {turn,push,body}=angleTest(c);
-  near(push,.3);near(turn,18+3+3+4+4);near(body.signatureDirect,0);
+  near(push,.3);assert.ok(turn>=155&&turn<=180);assert.equal(f.shot.spread,10);near(body.signatureDirect,0);
   assert.ok(f.shot.pass&&f.shot.curve);
   const angle=()=>Math.atan2(c.t.vy,c.t.vx);
   const initial=angle();
   c.s.zone=null;
-  for(let tick=2;tick<=26;tick++){a.tick=tick;dispatch(b,'before');}
-  near(Math.abs(angle()-initial)*180/Math.PI,24);
+  for(let tick=10;tick<=39;tick++){a.tick=tick;dispatch(b,'before');}
+  near(Math.abs(angle()-initial)*180/Math.PI,30);
   a.tick++;wall(c,0,true);wall(c,0,true);
   assert.ok(f.shot&&!f.shot.pass&&!f.shot.curve);
   a.tick++;wall(c);assert.equal(f.goals,1);
   a.tick=100;activate(c);c.s.charged=true;shot(c);
   a.tick++;wall(c,0,true);assert.equal(f.shot.curve,false);
   a.tick++;wall(c,0,true);assert.equal(f.shot,null);
-  a.tick=200;c.s.zone=null;near(angleTest(c).turn,28);
+  a.tick=200;c.s.zone=null;assert.ok(angleTest(c).turn>=154);assert.equal(f.shot.spread,11);
   a.tick++;wall(c,0,true);assert.equal(f.shot,null);
 });
 
 test('315 golden · C lock duration, shorter cooldown, retry, speed, shield, extra time and single-use wide goal',()=>{
   const {a,b,c,f}=fixture('c');
   activate(c);c.s.charged=true;shot(c);
-  near(f.shot.goal.width/a.width,.28+.05+.10);
-  assert.equal(f.shot.until,1+108+12+18);assert.equal(f.ready,83);
-  a.tick=2;wall(c,0,true);
+  near(f.shot.goal.width/a.width,.34+.05+.10);
+  assert.equal(f.shot.until,9+108+12+18);assert.equal(f.ready,73);
+  a.tick=10;wall(c,0,true);
   dispatch(b,'before');near(c.s.state.drive,1.10);
-  a.tick=38;dispatch(b,'before');near(c.s.state.drive,1);
+  a.tick=46;dispatch(b,'before');near(c.s.state.drive,1);
   c.s.zone=null;
-  a.tick=83;near(shot(c).signatureDirect/c.D,.1+.3);
-  assert.equal(f.shot.until,83+108+12);
-  near(f.shot.goal.width/a.width,.28);
+  a.tick=73;near(shot(c).signatureDirect/c.D,.1+.3);
+  assert.equal(f.shot.until,81+108+12);
+  near(f.shot.goal.width/a.width,.34);
   a.tick++;wall(c);near(f.shield/b.maxHp,.04);
   near(defendFour(b,{},b.maxHp),b.maxHp*.96);
   near(defendFour(b,{},b.maxHp),b.maxHp);
   a.tick=200;c.s.charged=true;near(shot(c).signatureDirect,0);
-  a.tick++;wall(c);near(a.pending.at(-1).power*b.atk/c.skillUnit,.45+.55);
+  a.tick++;wall(c);near(a.pending.at(-1).power*b.atk/c.skillUnit,.74+.55);
   a.tick+=120;near(defendFour(b,{},b.maxHp),b.maxHp);
 });
 
@@ -172,7 +189,9 @@ function racing(left,right){
   const g=t.sig.state.v315;
   Object.assign(f,{goals:2,goal:{wall:'right',x:a.width,y:120,width:80}});
   Object.assign(g,{goals:2,goal:{wall:'left',x:0,y:120,width:80}});
-  shot(c);if(right!=null)shot(t.sig.adapter);
+  // Isolate the simultaneous net arbitration from mirror wind-up ownership.
+  f.shot={id:'left',targetId:t.id,at:1,until:109,goal:{...f.goal}};
+  if(right!=null)g.shot={id:'right',targetId:b.id,at:1,until:109,goal:{...g.goal}};
   Object.assign(b,{x:b.r+(right??3),y:120,vx:-130,vy:0,kx:0,ky:0,hp:1});
   Object.assign(t,{x:a.width-t.r-left,y:120,vx:130,vy:0,kx:0,ky:0});
   a.limitTicks=2;

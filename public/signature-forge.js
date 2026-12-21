@@ -18,7 +18,7 @@ const playStyle={
   sig_pure_basic:'몸통 승부',crimson:'벽 점화',frost:'얼음 장벽',bolt:'번개 돌진',mace:'회전 철퇴',
   seed:'씨앗 성장',blade:'초승달 베기',portal:'공간 이동',summoner:'혼령 소환',crystal:'수정 반사',
   beam:'직선 포격',cue_master:'쿠션 샷',scrap_mech:'장갑 분리',sig_brawler:'연속 주먹',sig_taichi:'힘 모아 반격',
-  sig_rail:'벽 활주',sig_bomb_reborn:'부착 폭탄',sig_current:'왕복 파도',sig_dice:'주사위 한 방',
+  sig_rail:'벽 활주',sig_bomb_reborn:'부착 폭탄',sig_current:'왕복 파도',sig_dice:'여섯 눈',
   sig_mason:'벽 세우기',sig_shooter:'조준경 감시',sig_rebound:'반사 가속'
 };
 const newcomers=new Set(['sig_potential','sig_meteor','sig_daesong']);
@@ -64,7 +64,7 @@ function buildList(b){
     const pick=lv===16?b.awakeningPick:b.augmentPicks?.[lv];
     if(!pick)continue;
     const description=row=>{
-      const info=choiceInfo(row,lv,pick);
+      const info=choiceInfo(row,lv,pick,b);
       return [info.name,info.trigger,info.description].join(' · ');
     };
     add(lv,pick.toUpperCase(),description(c));
@@ -73,10 +73,10 @@ function buildList(b){
   if(bulk&&effectiveDisplayLevel(b)===23)add(23,'MAX · '+bulk.name,bulk.description);
   return rows.length?`<ul class="sig-path">${rows.join('')}</ul>`:'';
 }
-export function buildDetails(b){
+export function buildDetails(b,party=false){
   if(!isSignature(b))return '';
   const list=buildList(b);
-  return `<details class="sig-details"><summary>능력치와 나의 성장 기록</summary>${weightLine(b)}
+  return `<details class="sig-details"><summary>능력치와 나의 성장 기록</summary>${weightLine(b,{party})}
     ${list||'<p>Lv.3에서 첫 증강을 선택해요.</p>'}</details>`;
 }
 
@@ -106,15 +106,15 @@ function choicePanel(b,draft,off,mode){
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     (newcomers.has(row.id)?'<b class="sig-new">NEW</b>':'')+portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong><small class="sig-style">${esc(playStyle[row.id])}</small>`,row.c,off)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
-      const {name,description,trigger=''}=mode==='bulk'?FINAL_BULK[pick]:choiceInfo(c,b.level+1,pick);
+      const {name,description,trigger=''}=mode==='bulk'?FINAL_BULK[pick]:choiceInfo(c,b.level+1,pick,b);
       return tile('sigPreview',pick,selected,
         `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span><em>${esc(trigger)}</em> ${esc(description)}</span>`,
         ['#ffb260','#6fdcff','#bfadff'][i],off);
     });
   const lv=effectiveDisplayLevel(b);
   const passive=!grid&&mode!=='bulk'&&['sig_pure_basic','sig_rebound'].includes(c?.id);
-  const title=passive?passiveStage(lv):label[mode];
-  const detail=selected&&!grid&&mode!=='bulk'?choiceInfo(c,lv,selected).detail:null;
+  const title=passive?passiveStage(lv,c.id):label[mode];
+  const detail=selected&&!grid&&mode!=='bulk'?choiceInfo(c,lv,selected,b).detail:null;
   const heading=mode==='bulk'?'Lv.23 MAX · '+title:grid?title:'Lv.'+lv+' '+(passive?title:milestone[lv]);
   const links=mode!=='bulk'&&!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
@@ -161,7 +161,7 @@ export function signatureForge(s){
     const from=receipt.before?.ballName,to=receipt.after?.ballName;
     const evolved=success&&[5,10,16,20].includes(lv)&&from&&to&&from!==to;
     const title=success?'강화 성공!':'강화 실패 · Lv.'+lv+(receipt.protected||receipt.previous===receipt.level?' 유지':'로 하락');
-    const note=success?(['sig_pure_basic','sig_rebound'].includes(c?.id)&&[16,20].includes(lv)?passiveStage(lv)+' 해금':lv===20?'초월 달성':lv===16?'영역 각성 해금':lv===2&&!c?'직업을 골라요':evolved?'':name)
+    const note=success?(['sig_pure_basic','sig_rebound'].includes(c?.id)&&[16,20].includes(lv)?passiveStage(lv,c.id)+' 해금':lv===20?'초월 달성':lv===16?'영역 각성 해금':lv===2&&!c?'직업을 골라요':evolved?'':name)
       :receipt.safeguard?'안전장치 사용 → Lv.9':receipt.previous>receipt.level?'직업과 선택은 남아 있어요':'';
     return wrap(`<section data-result-id="${esc(receipt.resultId)}" class="sig-pane sig-receipt ${success?'sig-up':''}" role="status">
       <h3>${title}</h3><strong class="sf-result-tier">Lv.${lv}${lv===23?' MAX':''}</strong>
@@ -205,7 +205,7 @@ export function signatureForge(s){
     ${b.awakeningPick&&lv>=16?`<small>${['sig_pure_basic','sig_rebound'].includes(c?.id)?passiveStage(16):'영역'} · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
     ${c&&b.classLocked&&lv>=2?btn('resetBall','Lv.1 초기화 · 강화권 60% 환급<small>예상 환급 +'+signatureResetRefund(b)+'장</small>',blocked||b.locked||b.storageLocked||s.resetBlocked||s.networkMessage||s.connection?.ready===false,b.slotId,'sig-reset'):''}</div>
     ${b.locked?isTeamRoom(s.room)?'<p>경기가 끝나면 다시 강화할 수 있어요.</p>':'<p>출전 중 · 다른 공을 육성할 수 있어요.</p>':b.storageLocked?'<p>보관 잠금을 해제하면 육성할 수 있어요.</p>':options}
-    ${buildDetails(b)}</section>`);
+    ${buildDetails(b,!!s.room.duo)}</section>`);
 }
 export function refreshOfferClock(root,clock){
   const node=root.querySelector('[data-offer-end]');

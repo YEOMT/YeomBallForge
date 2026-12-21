@@ -54,10 +54,15 @@ function tryHit(c,cast,w,x,y,nx,ny){
   const tolerance=!i&&p(9)==='c'?1.05:1;
   if(Math.hypot(px-t.x,py-t.y)>t.r+cast.r*tolerance)return;
   cast.bits=(cast.bits??0)|bit;cast.hit[i]=true;
+  // Split streams share one payment per direction, but only the same
+  // stream coming back across the same enemy earns the return bonus.
+  const linked=i&&w.outIds?.has(t.id);
+  if(!i)(w.outIds??=new Set()).add(t.id);
   const k=i?'b':'a';
   const damage=cast.amount[i]*(cast.gain[i]+(p(18)===k&&c.zone(t)?.1:0));
   const push=J*(.08+(p(9)===k?.04:0)+(i&&cast.zone==='b'?.06:0));
   areaHit(c,cast.root,i?'current311-back':'current311-out',damage,t,{nx,ny,push,wave:w,
+    ...(linked?{reward317:'return',bonus317:.28}:{}),
     x:t.x-nx*t.r,y:t.y-ny*t.r,fromX:x,fromY:y,comboIndex:i+1,final:!!i});
 }
 

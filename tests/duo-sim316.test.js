@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {goldenContact} from '../packages/sim/golden315.js';
 import {dispatch} from '../packages/sim/signature-expansion.js';
 import {domainOwnerAt,domainPolygon} from '../packages/content/domain-geometry.js';
 import {inside} from '../packages/sim/signature-primitives.js';
@@ -26,8 +27,10 @@ function shoot(a,b,t){
   const f=b.sig.state.v315;
   f.ready=0;
   f.goal={wall:'right',x:a.width,y:114,width:60};
-  contact(b,t);
-  assert.equal(f.shot?.targetId,t.id);
+  // Isolate wall settlement after a legal release. The separate kick
+  // fixtures exercise the preceding eight simulation steps.
+  f.shot={id:'test/'+b.id+'/'+a.tick,targetId:t.id,goal:{...f.goal},at:a.tick,until:a.tick+108};
+  assert.equal(f.shot.targetId,t.id);
   pose(t,a.width-t.r-.5,114,176);
 }
 
@@ -134,22 +137,26 @@ for(const order of [[2,2,3],[2,3,2],[3,3,3]])test('316 DUO · third victim only,
   assert.equal(JSON.stringify(a.outcome),before);
 });
 
-test('316 DUO · same target replacement, teleport cancellation, separate counters and a third body',()=>{
+test('316 DUO · same target interception, teleport cancellation, separate counters and a third body',()=>{
   const a=game(Array(4).fill(gold),1);a.tick=2;
   const [b,mate,t,u]=a.balls;
-  park(a);shoot(a,b,t);shoot(a,mate,t);
+  park(a);shoot(a,b,t);a.tick++;
+  goldenContact(a,mate,t,true,true,false);
   assert.equal(b.sig.state.v315.shot,null);
+  assert.ok(!mate.kickPair);
+  park(a);shoot(a,mate,t);
   stepArena(a);
   assert.deepEqual(a.balls.map(b=>b.totalGoals),[0,1,0,0]);
   park(a);shoot(a,b,t);t.teleportedAt=a.tick;
   stepArena(a);
   assert.equal(b.totalGoals,0);
   park(a);shoot(a,b,t);
-  contact(u,t);
+  a.tick++;
+  goldenContact(a,u,t,true,true,true);
   assert.ok(!u.sig.state.v315.shot);
-  contact(mate,t); // Third party outside its shooting window
+  assert.ok(!b.sig.state.v315.shot);
   stepArena(a);
-  assert.equal(b.totalGoals,1);
+  assert.equal(b.totalGoals,0);
   assert.equal(mate.totalGoals,1);
 });
 

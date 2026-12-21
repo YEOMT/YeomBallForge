@@ -144,12 +144,16 @@ export function golden392(c,phase,e){
   if(phase==='init'||phase==='before'||phase==='post'||phase==='end')phiTick(c,phase);
   if(phase==='wall')outerBounce(c,e);
   if(phase==='contact'&&e.body&&!untouchable(t,tick)){
-    const bonus=q.phi.left===2?.60:q.phi.left===1?.25:0;
+    const held=q.phi.reservedAt===tick?q.phi.reserved:0;
+    const left=q.phi.left-held;
+    const bonus=left===2?1.20:left===1?.40:0;
     const domain=tick>=q.bodyAt&&c.zone(e)==='b';
     if(domain)q.bodyAt=tick+120;
     if(bonus){
-      e.body.phi=true;
-      e.body.push=(e.body.push??0)+.35*e.J_actual;
+      q.phi.reservedAt=tick;q.phi.reserved=held+1;
+      e.body.phi={first:left===2,dir:q.phi.dir,ownerId:b.id};
+      e.body.reward317='phi';
+      e.body.push=(e.body.push??0)+(left===2?.65:.40)*e.J_actual;
     }
     // Only the larger additive share survives. B still starts its cooldown.
     if(domain&&.45>e.body.power*bonus){

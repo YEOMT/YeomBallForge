@@ -131,9 +131,15 @@ export function masonBodies311(a){
           w.spent=true;
           const extra=w.zone&&c.zone({x,y})&&c.p(18)==='b'?.08:0;
           const push=c.J*(.22+(c.p(9)==='b'?.05:0)+extra);
-          c.hit(root,'mason311-impact',w.damage,{target:b,x,y,nx,ny,push});
+          const bonus=impact>=145?w.damage*(c.b.level>=19?.05:.12):0;
+          if(bonus){
+            root.skillAllocated+=bonus*root.scale;
+            root.limit+=bonus*root.scale;
+          }
+          c.hit(root,'mason311-impact',w.damage+bonus,{target:b,x,y,nx,ny,push,
+            ...(bonus?{reward317:'crack'}:{})});
         }
-        w.last=a.tick;
+        if(!a.duo||enemy)w.last=a.tick;
       }
     }
     // Restore clearance after ordinary pair separation and after swaps.
@@ -143,7 +149,7 @@ export function masonBodies311(a){
 }
 
 function legal(c,w){
-  for(const b of c.a.balls)if(gap(w,b)<.5)return false;
+  for(const b of c.a.balls)if(b.alive&&gap(w,b)<.5)return false;
   return true;
 }
 

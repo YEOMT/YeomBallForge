@@ -1,3 +1,4 @@
+import {mergeArmor} from './unstoppable-v393.js';
 import {clamp,crossing,round,bodyBudget} from './geometry313.js';
 
 export const ingredients='garlic scallion onion pear apple ginger soy_sauce sugar salt pepper sesame_oil sesame honey chili_powder'.split(' ');
@@ -16,11 +17,12 @@ function lay(c){
 }
 function gather(c,d){
   const {a,b,t,p,tick,zone}=c;
-  if(b.hp<=0||t.hp<=0||!d.items.length)return;
+  if(b.hp<=0||!b.alive||!d.items.length||t.hp<=0&&(!a.duo||!b.foes.some(o=>o.alive&&o.hp>0)))return;
   const inside=zone(),dist=i=>Math.hypot(i.x-b.x,i.y-b.y);
   const nearest=list=>list.slice().sort((x,y)=>dist(x)-dist(y)||x.id-y.id)[0];
   if(d.help&&tick>=d.help.until){d.help=null;d.helpAt=tick+60;}
-  if(!d.help&&d.count>=10&&tick-d.last>=(p(12)==='b'?180:240)&&tick>=d.helpAt){
+  const delay=(p(12)==='b'?180:240)-(b.level>=15?48:0);
+  if(!d.help&&d.count>=10&&tick-d.last>=delay&&tick>=d.helpAt){
     d.help={id:nearest(d.items).id,from:tick+18,until:tick+138};
   }
   const guide=inside==='b'&&nearest(d.items.filter(i=>zone(i)&&dist(i)<=b.r*2.5));
@@ -39,6 +41,7 @@ function gather(c,d){
     if(at<=1)picked.push({id:item.id,at});
   }
   if(!picked.length)return;
+  const before=d.count;
   let fresh=0;
   for(const {id} of picked.sort((a,b)=>a.at-b.at||a.id-b.id)){
     if(d.mask&(1<<id))continue;
@@ -50,24 +53,35 @@ function gather(c,d){
   if(p(6)==='b')d.sprint=tick+90;
   if(p(9)==='c'){d.shield=b.initialMaxHp*.025;d.expires=tick+72;}
   c.note('pantry-pick',{count:d.count,mask:fresh});
-  if(d.count===14){d.completed=tick;c.note('pantry-complete',{count:14,mark:15});}
+  if(before<12&&d.count>=12&&b.level>=15)mergeArmor(a,b,'pantry-twelve',b.id+':twelve',24);
+  if(before<14&&d.count===14){
+    d.completed=tick;d.markId=t.id;
+    mergeArmor(a,b,'pantry-complete',b.id+':fourteen',60);
+    c.note('pantry-complete',{count:14,mark:15});
+  }
 }
 export function pantry(c,phase,e){
   const {s,b,t,p,tick,zone}=c;
   if(phase==='init'){s.state.pantry=lay(c);return;}
   const d=s.state.pantry,done=d.count===14;
   if(phase==='before'){
+    if(done&&!c.a.index.get(d.markId)?.alive)d.markId=t.id;
     if(tick>=d.expires)d.shield=0;
     if(tick>=d.trio?.until)d.trio=null;
     b.cl.mass=b.baseCombat.mass*(done?1.30:1);
     s.state.drive=1+(tick<=d.sprint?.05:0)+(done?.30+(zone()==='b'?.05:0):0);
   }
   if(phase==='post')gather(c,d);
+  if(phase==='hit'&&e.h.reward317==='pantry'&&!d.firstSmash){
+    d.firstSmash=tick;
+    c.note('pantry-smash',{x:e.h.x,y:e.h.y,rootAttackId:e.h.attackId});
+  }
   if(phase!=='contact'||!e.body)return;
   const z=zone();
   const growth=clamp(d.count*(.02+(p(3)==='a'?.0015:0)+(p(12)==='a'?.002:0)+(z==='a'?.006:0))+
     (p(9)==='a'&&d.count>=7?.04:0)+(done?(p(15)==='a'?.68:.62):0),0,1.20);
-  const unit=c.D*(1+growth);
+  const unit=c.D*(1+growth)*(done?(b.level>=15?1.34:1.16):.91);
+  if(done)e.body.reward317='pantry';
   let bonus=unit*((d.season?.05:0)+(z&&p(18)==='a'?.05:0));
   d.season=false;
   const lane=d.trio?'b':c.use();
@@ -85,5 +99,6 @@ export function pantry(c,phase,e){
 }
 export function pantryView(d){
   return {count:d.count,mask:d.mask,last:d.last,fresh:d.fresh,completed:d.completed,guide:d.help?.id,
+    guideFrom:d.help?.from,markId:d.markId,firstSmash:d.firstSmash,
     shield:round(d.shield||0),items:d.items.map(i=>[i.id,round(i.x),round(i.y)])};
 }

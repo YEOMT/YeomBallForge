@@ -112,12 +112,12 @@ test('mace 12A requires real wall damage and accepts the first valid slam',()=>{
   assert.equal(active(),false);
 });
 
-test('bolt locks a three-tick estimate at Lv.15 before telegraph, never retargets during charge',()=>{
+test('bolt locks the 220/270ms estimate before telegraph, never retargets during charge',()=>{
   for(const lv of [14,15,20]){
     const a=match('bolt',lv),[b,e]=a.balls;
     Object.assign(b,{x:45,y:100,vx:10,vy:0,next:1,charge:0});
     Object.assign(e,{x:185,y:100,vx:0,vy:160});
-    const expected=Math.atan2(lv>=15?8:0,140);
+    const expected=Math.atan2(100+160*(lv>=15?.27:.22)-100,140);
     const warning=step(a).find(x=>x.type==='skill'&&x.kind==='charge');
     assert.equal(warning.angle,expected);
     Object.assign(e,{x:78,y:207,vx:0,vy:-180});

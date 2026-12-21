@@ -43,7 +43,7 @@ function openCombo(c,e,s){
   const count=major?6:4+Number(p(3)==='a')+Number(p(12)==='a');
   const ordinary=ult==='b'?.7:Math.min(.6,1/count+(p(6)==='b'?.08:0)+(p(15)==='b'?.08:0));
   const share=zone==='b'&&ult!=='b'?.55:ordinary;
-  const budget=.52*D*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
+  const budget=.52*D*(b.level<19?.89:.94)*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
     (ult==='a'?.18:ult==='c'?.08:0));
   const awakened=zone==='a'?.52*D*.12:0;
   // Reserve the strongest possible sequence once. A miss never earns a step.
@@ -147,6 +147,12 @@ function taichi(c,phase,e,s){
     }
   }
   if(phase!=='contact'||e.J_actual<=0)return;
+  if(c.a.duo&&e.rootAttackId){
+    // A repeated delivery of the same contact cannot spend its own charge.
+    const seen=s.taichiImpulses??=new Set();
+    if(seen.has(e.rootAttackId))return;
+    seen.add(e.rootAttackId);
+  }
   const {nx,ny}=e,zone=c.zone(e),extra=zone&&p(18);
   const tangent=(t.vy+t.ky-b.vy-b.ky)*nx-(t.vx+t.kx-b.vx-b.kx)*ny;
   const spin=sign(c,'return',tangent);

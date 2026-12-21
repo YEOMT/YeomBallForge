@@ -39,7 +39,7 @@ function punch(c, e) {
   const headOn = e.J_actual >= .85 * J && Math.abs(e.tangent) <= 110;
   // Reward a consumed transcendence on actual contact. Keep the same
   // direct / wall split, one root, impulse and charge recovery.
-  const base = 1.10 * D * (b.level===19?1.22:b.level>=15?1.05:1) * (u ? 1.08 : 1);
+  const base = 1.10 * D * (!c.a.duo&&b.level<19?.90:1) * (b.level===19?1.22:b.level>=15?1.05:1) * (u ? 1.08 : 1);
   const ordinary = 1 + (p(3)==='a' ? .05 : 0) + (p(9)==='a' ? .06 : 0) +
     (p(12)==='a' && headOn ? .06 : 0) + (u==='a' ? .20 : u==='c' ? .08 : 0);
   const split = region => {
@@ -81,7 +81,7 @@ function balloon(c, e) {
   const bonus = (p(3)==='a' ? .04 : 0) + (p(6)==='a' && t.r<b.r ? .05 : 0) +
     (p(12)==='a' ? .08 : 0) + (z==='a' ? .10 : 0) + (z && p(18)==='a' ? .10 : 0) +
     (u==='a' ? .20 : u==='b' ? .17 : u==='c' ? .18 : 0);
-  const damage = (b.level===19?.575:.50) * D * (1 + bonus);
+  const damage = (b.level===19?.575:.50) * D * (1 + bonus) * (b.level>=15&&b.level<19?.91:.95);
   const both = p(15)==='b' ? .06 : 0;
   const out = .45 + both + (p(3)==='b' ? .06 : 0) + (p(12)==='b' ? .08 : 0) +
     (z==='a' ? .15 : 0) + (z && p(18)==='b' ? .10 : 0) +

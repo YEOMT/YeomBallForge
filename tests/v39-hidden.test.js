@@ -47,8 +47,9 @@ function thrown(info) {
 // to C, so A and B cannot depend on matching lower-tier picks. Damage checks
 // allow for the public event feed's one-decimal rounding.
 // Expected card contributions are in original units. Level bonuses do not scale H0.
-const band=({b})=>b.classId===punch?(b.level===19?1.22:b.level>=15?1.05:1):
-  b.level===19?(b.classId===balloon?.575/.50:1.062/.90):1;
+const band=({b})=>b.classId===punch?(b.level===19?1.22:(b.level>=15?1.05:1)*.90):
+  b.classId===balloon?(b.level===19?.575/.50:1)*(b.level>=15&&b.level<19?.91:.95):
+  b.level===19?1.062/.90:1;
 function grabScale(i){
   // Lv.20 A/C now cross the existing smooth 8D knee, shared by both halves.
   const amount=i.grip.budget+i.grip.extra,unit=i.b.sig.adapter.D;
@@ -240,7 +241,7 @@ test('A last-tick domain adds no extra wall share outside the active window',()=
   assert.equal(b.sig.state.rider.z,'a');
   forceWall({a,t});
   assert.equal(b.sig.zone,null);
-  near(event(a,'wallslam','hit').damage,b.sig.adapter.skillUnit*1.10*1.05*.25,.051);
+  near(event(a,'wallslam','hit').damage,b.sig.adapter.skillUnit*1.10*1.05*.25*.90,.051);
 });
 
 test('Large balloon colliders stay round through corners and do not heal',()=>{

@@ -93,7 +93,14 @@ function potential(c,phase,e){
   }
   if(tick>=f.ready&&d>b.r+t.r+.01&&!(a.sig.grip39||b.grip||t.grip)){
     const lo=p(6)==='b'?.16:.20,hi=p(3)==='b'?.55:.60;
-    const ramp=Math.min(1,Math.max(0,(f.distance+(z==='a'?.10:0)-lo)/(hi-lo)));
+    // The other lane can help the meter, never the actual range check or the HUD.
+    const other=a.duo&&b.foes.find(enemy=>enemy!==t&&enemy.alive&&enemy.hp>0);
+    let gap=f.distance;
+    if(other){
+      const second=Math.hypot(other.x-b.x,other.y-b.y)/Math.min(a.width,a.height);
+      gap=.75*Math.min(gap,second)+.25*Math.max(gap,second);
+    }
+    const ramp=Math.min(1,Math.max(0,(gap+(z==='a'?.10:0)-lo)/(hi-lo)));
     const rate=8+28*ramp+2*(p(3)==='a')+3*(f.distance>=.5&&p(12)==='b')+4*!!(z&&p(18)==='b');
     f.charge=Math.min(100,f.charge+rate/60);
   }
@@ -105,7 +112,7 @@ function potential(c,phase,e){
     const ult=c.ult!=='c'?c.use():undefined;
     const units=1.40+.1*(p(6)==='a')+.20*(p(15)==='a'&&f.distance>=.55)+
       .15*!!(z&&p(18)==='a')+.95*(ult==='a')+.35*(tick<f.doubleUntil)+.55*!!f.surge;
-    const damage=units*c.skillUnit;
+    const damage=units*c.skillUnit*(b.level<15?1.09:1.14);
     if(!untouchable(t,tick))c.hit(c.root(damage),'potential-discharge',damage,{push:(.15+.08*(p(12)==='a'))*c.J});
     f.charge=Math.min(80,6*(p(9)==='a')+55*(ult==='b'));
     f.doubleUntil=ult==='b'?tick+180:0;
@@ -164,8 +171,9 @@ function punch(c,f,heavy){
   const all=f.jabs>0&&f.paid===f.jabs;
   const units=heavy?f.heavy+.24*(p(15)==='b'&&all)+.25*(zone==='a')+.14*!!(zone&&p(18)==='a'):f.jabPower;
   const push=heavy?.22+.10*(p(6)==='a')+.12*(zone==='a')+.30*(f.ult==='a'):0;
-  const amount=units*c.skillUnit*(f.extra?.75:1);
+  const amount=units*c.skillUnit*1.15*(f.extra?.75:1);
   c.hit(c.root(amount),heavy?'daesong-heavy':'daesong-jab',amount,{
+    ...(heavy?{reward317:'fist'}:{}),
     nx,ny,push:push*c.J,abilityId:f.ult?c.s.ultimate.id:undefined,
     x:b.x+(b.r+at)*nx,y:b.y+(b.r+at)*ny
   });

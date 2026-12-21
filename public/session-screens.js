@@ -131,7 +131,7 @@ const describe = p => 'Lv.'+displayLevelText(p)+' '+entrantName(p);
 
 function entrantCard(p,me,room) {
   const ball=ballOf(p);
-  const stats=p.rulesetId===SIGNATURE_RULESET?weightLine(p,{compact:true}):'';
+  const stats=p.rulesetId===SIGNATURE_RULESET?weightLine(p,{compact:true,party:!!room.duo}):'';
   return '<div class="sf-entry'+(me.id===p.id?' is-mine':'')+'">'+portrait(ball)+
     '<div><strong>'+esc(who(room,p.id,p.name))+(me.id===p.id?' · 나':'')+'</strong><span>'+esc(describe(p))+'</span>'+
     stats+'</div></div>';

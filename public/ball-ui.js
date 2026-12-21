@@ -1,4 +1,4 @@
-import {signatureStats,signatureProfile} from './packages/content/signature-stats.js';
+import {signatureStats,signatureProfile,ordinaryBodyScale} from './packages/content/signature-stats.js';
 import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {resolveBallVisual} from './visual-assets.js';
 import {displayLevelText,signatureElement} from './packages/content/economy.js';
@@ -35,10 +35,11 @@ export function portrait(ball, className = '') {
   return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(src) + '" alt="" decoding="async" loading="lazy"></span>';
 }
 
-export function weightLine(ball,{compact=false}={}){
-  const {maxHp,bodyDamage}=signatureStats(ball.classId,ball.level,ball.modifiers,ball.prestige,ball.signature??ball);
+export function weightLine(ball,{compact=false,party=false}={}){
+  const {maxHp,bodyDamage}=signatureStats(ball.classId,ball.level,ball.modifiers,ball.prestige,ball.signature??ball,undefined,party);
+  const scale=ball.classId==='sig_pendulum'?(party?.85:.92):ordinaryBodyScale(ball.classId,ball.level,party);
   // Round as the server does before formatting fractional contact damage.
-  const hp=Math.round(maxHp*10)/10,contact=Math.round(bodyDamage*10)/10;
+  const hp=Math.round(maxHp*10)/10,contact=Math.round(bodyDamage*scale*10)/10;
   if(compact)return '<small>HP '+hp+' · 몸통 데미지 '+contact+'</small>';
   return '<span class="sf-weight"><span>최대HP <b>'+hp+'</b></span><span>몸통 데미지 <b>'+contact.toFixed(1)+'</b></span></span>';
 }

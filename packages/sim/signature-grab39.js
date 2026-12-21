@@ -20,7 +20,7 @@ export function untouchable(b,tick) {
 function invalid(c, active) {
   const {b,t,a,tick} = c;
   if (a.done || !alive(b) || !alive(t)) return 'ended';
-  if (deniesMotion(a,t,b,'grab')) return 'super-armor';
+  if (!active && deniesMotion(a,t,b,'grab')) return 'super-armor';
   if (b.teleportedAt===tick || t.teleportedAt===tick) return 'teleport';
   if (untouchable(t,tick) || untouchable(b,tick)) return 'invulnerable';
   if (b.controlImmuneUntil>tick || t.controlImmuneUntil>tick || b.controlImmune || t.controlImmune ||

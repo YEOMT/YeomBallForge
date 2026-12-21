@@ -42,7 +42,7 @@ test('student copy covers all 1,035 choices including optional details without t
   assert.equal(seen.size,1035);
   for(const key of [...Object.keys(cardText),...Object.keys(cardDetails)])assert.ok(seen.has(key),key);
   assert.equal(choiceInfo(classes.sig_golden,6,'b').description,'골문 너비 +2%');
-  assert.equal(choiceInfo(classes.sig_slot,3,'b').description,'첫 슬롯 돌리기 쿨타임 0.2초 감소');
+  assert.equal(choiceInfo(classes.sig_slot,3,'b').description,'첫 슬롯 0.2초 단축');
   for(const line of ['잽 +1회','스코프 반경을 조금 넓힌다.','주먹 넉백 +0.08']){
     assert.ok([...seen].some(key=>{
       const [id,lv,k]=key.split(':');
@@ -52,7 +52,7 @@ test('student copy covers all 1,035 choices including optional details without t
   const b=signaturePreset('sig_slot',2);
   delete b.augmentPicks[3];b.pendingChoice='augment';
   const html=signatureForge({room:{phase:'FORGE'},me:b,draft:signatureDraft(b,'sigPreview','b')});
-  assert.match(html,/첫 슬롯 돌리기 쿨타임 0.2초 감소/);
+  assert.match(html,/첫 슬롯 0.2초 단축/);
   assert.match(html,/<details class="sig-choice-detail">.*첫 회전만/);
 });
 test('catalog order is separate from roster, hidden identity is private and elements agree with live builds',()=>{

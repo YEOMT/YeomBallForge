@@ -1,0 +1,56 @@
+{
+  "errors": [],
+  "cpuSlowdown": 4,
+  "pc": {
+    "width": 1320,
+    "height": 800,
+    "columns": 3,
+    "low": false,
+    "reduced": false,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 3.2,
+      "p95": 22.9,
+      "p99": 39.7
+    }
+  },
+  "tablet": {
+    "width": 1024,
+    "height": 768,
+    "columns": 3,
+    "low": true,
+    "reduced": false,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 1.1,
+      "p95": 10.3,
+      "p99": 18.3
+    }
+  },
+  "portrait": {
+    "width": 390,
+    "height": 844,
+    "columns": 1,
+    "low": false,
+    "reduced": false,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 1,
+      "p95": 6.8,
+      "p99": 12.5
+    }
+  },
+  "landscape": {
+    "width": 844,
+    "height": 390,
+    "columns": 3,
+    "low": false,
+    "reduced": true,
+    "paintSubmissionMs": {
+      "n": 136,
+      "p50": 6.3,
+      "p95": 24,
+      "p99": 34.7
+    }
+  }
+}

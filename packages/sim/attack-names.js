@@ -67,7 +67,7 @@ const move315={
   sig_potential:{'potential-discharge':'전위차'},
   sig_meteor:{'meteor-front':'유성 돌진','meteor-tail':'유성 분사'},
   sig_daesong:{'daesong-jab':'송풍권','daesong-heavy':'종결 정권'},
-  sig_slot:{'slot-reward':'별빛','slot-flare':'당첨 강타'},
+  sig_slot:{'slot-reward':'위로타','slot-flare':'당첨 강타'},
   sig_golden:{'golden-shot':'슛','golden-goal':'득점','golden-miss':'빗나감','golden-win':'3골 승리'}
 };
 const expansionNames={

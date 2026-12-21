@@ -24,7 +24,7 @@ function fixture(run,picks={},zone,ult,draws=[]){
   const c={...bodies,a,s,hits,notes,kicks,roots,tick:0,D:100,skillUnit:100,J:100,ult,
     p:n=>picks[n],zone:()=>s.zone&&zone,room:()=>true,
     use(){const old=this.ult;this.ult=undefined;return old;},
-    root(limit){const r={limit,id:String(roots.length),spent:0};roots.push(r);return r;},
+    root(limit){const r={limit,scale:1,skillAllocated:limit,id:String(roots.length),spent:0};roots.push(r);return r;},
     note(kind,extra){notes.push({kind,...extra});},
     kick(target,nx,ny,impulse){kicks.push({target,nx,ny,impulse});},
     hit(root,kind,amount,extra){
@@ -151,7 +151,7 @@ test('311 current • six outbound, return and width controls',()=>{
     [15,'b',1.08],[18,'a',1.10],[18,'b',1.10]]){
     const c=current(one(l,k),l===18?'b':null);c.step(130);
     const i=Number(k==='b');
-    near(c.hits[i].amount,(l===18?80*(i?.65:.35):40)*ratio);
+    near(c.hits[i].amount,(l===18?80*(i?.65:.35):40)*ratio*(i?1.28:1));
   }
   for(const [l,k] of [[6,'a'],[6,'b']]){
     const i=Number(k==='b');
@@ -172,7 +172,7 @@ test('311 current • six outbound, return and width controls',()=>{
   w.x=1;bank.step(32);near(w.loss,.96*.88);
   near(wave(current({18:'c'},'a')).r,17*1.08);
   for(const k of 'abc'){
-    const c=current(one(18,k));near(wave(c).r,17);c.step(130);near(c.roots[0].spent,80);
+    const c=current(one(18,k));near(wave(c).r,17);c.step(130);near(c.roots[0].spent,40+40*1.28);
   }
 });
 
@@ -188,7 +188,10 @@ test('311 current • 6 domain/ultimate crosses preserve a capped shared budget'
     c.step(149);
     assert.equal(c.hits.length,2);
     assert.equal(new Set(c.hits.map(h=>h.kind)).size,2);
-    near(c.roots[0].spent,total);
+    const linked=c.hits[0].wave===c.hits[1].wave;
+    const earned=linked?v.amount[1]*.28:0;
+    near(c.roots[0].limit,total+earned);
+    near(c.roots[0].spent,total+earned);
     near(c.hits[1].push,z==='a'?8:14);
   }
 });
@@ -221,7 +224,7 @@ test('3132 waves • return of another split cannot manufacture a double hit',()
   assert.equal(c.notes.filter(v=>v.kind==='current311-whirl').length,1);
 });
 
-test('311 dice • show one committed face then attack along the announced line',()=>{
+test('311 dice • show one committed face then attack in the announced shape',()=>{
   for(let face=1;face<=6;face++){
     const c=dice(face),i=Math.floor((face-1)/2);
     const snap=diceSnapshot(c.b);
@@ -229,8 +232,8 @@ test('311 dice • show one committed face then attack along the announced line'
     c.step(45);assert.equal(c.hits.length,0);
     c.b.x=180;c.b.y=30;
     release(c);
-    assert.equal(c.hits.length,[3,1,1][i]);
-    near(c.roots[0].spent,[72,68,95][i]);
+    assert.equal(c.hits.length,face===1?3:1);
+    near(c.roots[0].spent,[52,49,68][i]);
     assert.equal(die(c).stats.hits[face-1],1);
     c.step(62);assert.equal(diceSnapshot(c.b),undefined);
     const miss=dice(face);miss.t.y+=80;miss.step(120);
@@ -246,26 +249,26 @@ test('311 dice • each speciality changes the corresponding real cast, wall and
   assert.equal(narrow.hits.length,0);
   assert.equal(die(dice(1,{6:'a'})).ready,159);
   near(release(dice(1,{9:'a'})).hits[2].push,10);
-  const rhythm=dice(2,{12:'a'});rhythm.step(46);
+  const rhythm=dice(1,{12:'a'});rhythm.step(46);
   assert.equal(die(rhythm).ready,166);rhythm.step(49);assert.equal(die(rhythm).ready,157);
-  near(release(dice(2,{15:'a'})).roots[0].spent,72*1.08);
-  near(release(dice(2,{18:'a'},'a')).roots[0].spent,72*1.10);
+  near(release(dice(2,{15:'a'})).roots[0].spent,52*1.08);
+  near(release(dice(2,{18:'a'},'a')).roots[0].spent,52*1.10);
   near(release(dice(3,{3:'b'})).hits[0].push,43);
   const rebound=release(dice(3,{6:'b'}));
   for(let i=0;i<2;i++)dice311(rebound,'enemy-wall',wall);
   assert.deepEqual(rebound.kicks.map(k=>k.impulse),[4]);
   near(release(dice(3,{9:'b'})).hits[0].ny,Math.sin(Math.PI/36));
-  near(release(dice(4,{12:'b'})).hits[0].amount,68*1.06);
+  near(release(dice(4,{12:'b'})).hits[0].amount,49*1.06);
   near(release(dice(4,{15:'b'})).hits[0].push,47);
   near(release(dice(4,{18:'b'},'a')).hits[0].push,47);
-  near(release(dice(5,{3:'c'})).hits[0].amount,95*1.06);
+  near(release(dice(5,{3:'c'})).hits[0].amount,68*1.06);
   assert.equal(diceSnapshot(dice(6,{6:'c'}).b).releaseAt,44);
-  near(release(dice(5,{9:'c'})).hits[0].amount,95*1.07);
+  near(release(dice(5,{9:'c'})).hits[0].amount,68*1.07);
   const edge=dice(5,{9:'c'});edge.t.y+=23;
-  near(release(edge).hits[0].amount,95);
-  near(release(dice(5,{12:'c'})).hits[0].amount,95*1.08);
+  near(release(edge).hits[0].amount,68);
+  near(release(dice(5,{12:'c'})).hits[0].amount,68*1.08);
   near(release(dice(5,{15:'c'})).hits[0].push,30);
-  near(release(dice(6,{18:'c'},'a')).hits[0].amount,95*1.10);
+  near(release(dice(6,{18:'c'},'a')).hits[0].amount,68*1.10);
   for(const k of 'abc'){
     const face={a:1,b:3,c:5}[k],base=release(dice(face)),noZone=release(dice(face,one(18,k)));
     near(noZone.roots[0].spent,base.roots[0].spent);near(noZone.hits[0].push,base.hits[0].push);
@@ -289,8 +292,8 @@ test('311 dice • no reroll, charge used once, two domain effects expire correc
       assert.notEqual(Math.floor((snapshot.second-1)/2),k);
     }
     release(c);assert.equal(c.ult,undefined);
-    if(z==='a')near(c.roots[0].spent,[72,68,95][k]*1.18);
-    else assert.ok(c.roots[0].spent<=95*1.18);
+    if(z==='a')near(c.roots[0].spent,[52,49,68][k]*1.18);
+    else assert.ok(c.roots[0].spent<=68*1.18);
     c.s.zone=null;c.step(166);
     assert.equal(die(c).stats.forced,1);assert.equal(die(c).stats.rolls.reduce((a,b)=>a+b),1);
   }

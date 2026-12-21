@@ -35,11 +35,11 @@ export function signatureSide(state,side){
   const b=labBuild(state,side),c=classes[b.classId],level=effectiveDisplayLevel(b);
   const tune=choices.filter(lv=>lv<=level).map(lv=>{
     const options=Array.from(lv===16?'ab':'abc',dir=>{
-      const {name,description}=choiceInfo(c,lv,dir);
+      const {name,description}=choiceInfo(c,lv,dir,b);
       return [name,description];
     });
     const pick=state[side+lv]||'a';
-    const stage=['sig_pure_basic','sig_rebound'].includes(c.id)?passiveStage(lv):lv===16?'각성':lv===20?'초월':'증강';
+    const stage=['sig_pure_basic','sig_rebound'].includes(c.id)?passiveStage(lv,c.id):lv===16?'각성':lv===20?'초월':'증강';
     return select('Lv.'+lv+' '+stage,side+lv,pick,
       options.map(([name,desc],i)=>['abc'[i],'ABC'[i]+' · '+name,desc]));
   }).join('');

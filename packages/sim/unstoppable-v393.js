@@ -21,6 +21,32 @@ export function startArmor(a,b,reason,root,ticks){
   a.traceArmor?.(b,'start',b.armor);
   return true;
 }
+// Win-condition rewards can overlap within one tick. Never add durations or
+// let a duplicate contact refresh an earlier reward, even after expiration.
+export function mergeArmor(a,b,reason,root,ticks){
+  if(!b.sig||!b.alive||a.done||!root||!Number.isSafeInteger(ticks)||ticks<1)return false;
+  const consumed=b.armorRewards??=new Set();
+  if(consumed.has(root))return false;
+  consumed.add(root);
+  const previous=activeArmor(a,b);
+  if(previous&&(previous.untilTick==null||previous.untilTick>=a.tick+ticks))return false;
+  if(!previous)return startArmor(a,b,reason,root,ticks);
+  b.armorRoot=root;
+  b.armor={...previous,untilTick:a.tick+ticks,reason,root};
+  a.traceArmor?.(b,'extend',b.armor);
+  a.armorEvent?.(b,'armor-start',b.armor);
+  return true;
+}
+
+const activeLengths={a:324,b:240,c:270};
+export function cycleArmor(a,b){
+  if(b.classId!=='sig_pure_basic'||b.level!==19||!b.sig?.public.ultimateId||!b.alive)return;
+  const period=a.tick%360,from=a.tick-period;
+  const duration=activeLengths[b.sig.public.augmentPicks[20]];
+  if(period<duration&&!b.armor)
+    startArmor(a,b,'pure-lv20',a.id+':passive:'+b.id+':'+from,duration-period);
+}
+
 export function deniesMotion(a,target,source,kind){
   const other=source?.id??source;
   if(other==null||source===target||other===target.id||!activeArmor(a,target))return false;

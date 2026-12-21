@@ -60,21 +60,21 @@ test('sig_brawler:2:base',()=>{
   assert.equal(f.s.ready-f.a.tick,168);
   const {hits,total,last}=combo(f);
   assert.deepEqual(hits.map(h=>h.comboIndex),[1,2,3,4]);
-  near(total,.52);near(last.push,.3*f.c.J);
+  near(total,.52*.89);near(last.push,.3*f.c.J);
   assert.equal(new Set(hits.map(h=>h.attackId)).size,1);
   const escape=combo(punch(),95);
   assert.equal(escape.hits.length,1);
-  near(escape.total,.13);near(escape.last.push,0);
+  near(escape.total,.13*.89);near(escape.last.push,0);
 });
 test('sig_brawler:3:a',()=>{
   const clean=punch({3:'a'}),miss=punch({3:'a'});
   assert.equal(combo(clean).hits.length,5);combo(miss,95);
   assert.equal(clean.s.ready+9,miss.s.ready);
 });
-test('sig_brawler:3:b',()=>near(combo(punch({3:'b'})).total,.52*1.06));
+test('sig_brawler:3:b',()=>near(combo(punch({3:'b'})).total,.52*.89*1.06));
 test('sig_brawler:3:c',()=>near(punch({3:'c'}).b.vx,-92));
 test('sig_brawler:6:a',()=>assert.equal(punch({6:'a'}).s.ready,359));
-test('sig_brawler:6:b',()=>near(combo(punch({6:'b'})).last.power,.52*.33));
+test('sig_brawler:6:b',()=>near(combo(punch({6:'b'})).last.power,.52*.89*.33));
 test('sig_brawler:6:c',()=>{
   assert.equal(combo(punch(),78).hits.length,1);
   assert.equal(combo(punch({6:'c'}),78).hits.length,4);
@@ -89,21 +89,21 @@ test('sig_brawler:12:a',()=>{
   const f=punch({3:'a',12:'a'},'a');
   assert.equal(combo(f).hits.length,6);assert.equal(f.s.ready,353);
 });
-test('sig_brawler:12:b',()=>near(combo(punch({12:'b'})).total,.52*1.08));
+test('sig_brawler:12:b',()=>near(combo(punch({12:'b'})).total,.52*.89*1.08));
 test('sig_brawler:12:c',()=>assert.equal(combo(punch({12:'c'}),78).hits.length,4));
 test('sig_brawler:15:a',()=>{
   const f=punch({15:'a'});combo(f);assert.equal(f.s.ready,353);
   const missed=punch({15:'a'});combo(missed,99);assert.equal(missed.s.ready,368);
 });
-test('sig_brawler:15:b',()=>near(combo(punch({15:'b'})).last.power,.52*.33));
+test('sig_brawler:15:b',()=>near(combo(punch({15:'b'})).last.power,.52*.89*.33));
 test('sig_brawler:15:c',()=>near(punch({15:'c'}).b.vx,-94));
 test('sig_brawler:16:a',()=>{
   const {hits,total}=combo(punch({},'a'));
-  assert.equal(hits.length,6);near(total,.52*1.12);
+  assert.equal(hits.length,6);near(total,.52*(.89+.12));
 });
 test('sig_brawler:16:b',()=>{
   const f=punch({},'b');const {last}=combo(f);
-  near(last.power,.52*.55);near(last.push,.5*f.c.J);
+  near(last.power,.52*.89*.55);near(last.push,.5*f.c.J);
 });
 test('sig_brawler:18:a',()=>{
   const f=punch({18:'a'},'a');combo(f);assert.equal(f.s.ready,350);
@@ -111,21 +111,21 @@ test('sig_brawler:18:a',()=>{
 });
 test('sig_brawler:18:b',()=>{
   const f=punch({18:'b'},'b');const {last}=combo(f);
-  near(last.power,.52*.55*1.08);near(last.push,.58*f.c.J);
+  near(last.power,.52*.55*(.89+.08));near(last.push,.58*f.c.J);
 });
 test('sig_brawler:18:c',()=>{
   const f=punch({18:'c'},'b');near(f.b.vx,-94);assert.equal(combo(f,79).hits.length,4);
 });
 test('sig_brawler:20:a',()=>{
   const f=punch({},null,'a');const {hits,total}=combo(f);
-  assert.equal(hits.length,6);near(total,.52*1.18*1.06*1.20);assert.equal(f.c.ult,undefined);
+  assert.equal(hits.length,6);near(total,.52*.94*1.18*1.06*1.20);assert.equal(f.c.ult,undefined);
 });
 test('sig_brawler:20:b',()=>{
   const f=punch({},'b','b'),{last}=combo(f);
-  near(last.power,.52*.7*1.23*1.35*1.20/(.3*1.1+.7*1.35));near(last.push,.8*1.15*f.c.J);
+  near(last.power,.52*.94*.7*1.23*1.35*1.20/(.3*1.1+.7*1.35));near(last.push,.8*1.15*f.c.J);
 });
 test('sig_brawler:20:c',()=>{
-  const f=punch({},null,'c');near(f.b.vx,-88);near(combo(f,82).total,.52*1.08*1.15*(1+1.1+1.2+1.35)/4);
+  const f=punch({},null,'c');near(f.b.vx,-88);near(combo(f,82).total,.52*.94*1.08*1.15*(1+1.1+1.2+1.35)/4);
 });
 
 function charge(picks,domain,ult,q=1){

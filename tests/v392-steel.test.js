@@ -142,6 +142,7 @@ test('steel · a stationary zero-charge throw releases and expires harmlessly on
 
 function mirrorRun(pattern,seed){
   const arena=duel({pattern,seed,mirror:true,level:22});
+  const protection=new Map();
   const digest=createHash('sha256'),casts=new Map(),counts={twins:0,echoes:0,impacts:0,misses:0,walls:0,ults:0};
   while(!arena.done){
     stepArena(arena);
@@ -149,6 +150,7 @@ function mirrorRun(pattern,seed){
     assert.ok(!arena.eventOverflow&&arena.tick<=2400);
     for(const b of arena.balls)assert.ok(b.sig.state.steel.length<=(pattern==='b'?2:1));
     for(const e of arena.tickEvents){
+      if(e.kind==='phi-complete')protection.set(e.sourceId,e.tick+36);
       if(e.kind==='spin-charge'){
         assert.ok(!casts.has(e.rootAttackId));
         casts.set(e.rootAttackId,{warn:e,shots:[],hits:[],echoes:[]});
@@ -173,7 +175,11 @@ function mirrorRun(pattern,seed){
         assert.ok(e.bounces<=(pattern==='b'?2:1));
         counts.walls++;
       }else if(e.kind==='steelball-impact'){
-        assert.ok(e.damage>0&&e.impulse>0);
+        assert.ok(e.damage>0);
+        if(e.tick<protection.get(e.targetId)){
+          assert.equal(e.motionRejected,true);
+          assert.equal(e.impulse,0);
+        }else assert.ok(e.impulse>0);
         assert.ok(cast.hits.length<cast.shots.length);
         cast.hits.push(e);
         counts.impacts++;

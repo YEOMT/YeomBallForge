@@ -28,7 +28,11 @@ export function signatureLabel(b,tick,refined=false){
   const domain=signaturePick(b.classId,'domain',s.awakeningPick);
   const final=signaturePick(b.classId,20,s.augmentPicks?.[20]);
   if(['sig_pure_basic','sig_rebound'].includes(b.classId)){
-    if(final&&b.level>=19)return '초월(상시) · '+final.name;
+    if(final&&b.level>=19){
+      if(b.classId==='sig_pure_basic'&&b.abilityRevision>=24)
+        return final.name+' · '+(b.superArmor?.active&&tick<b.superArmor.untilTick?'슈퍼아머':'빈틈');
+      return '초월(상시) · '+final.name;
+    }
     if(domain&&b.level>=15)return '각성(상시) · '+domain.name;
     if(b.classId==='sig_rebound'&&b.four)return '열기 '+b.four.heat+'/'+b.four.max+' · 벽 반사';
     return '패시브 · 고유 공격 없음';
@@ -72,7 +76,7 @@ function abilityLabel(b,width){
     const tiny=width<126;
     return [milestone,zone?(tiny?'각':passive?'각성':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
   }
-  if(passive)return [line,zone?'각성(상시) '+zone:'',final?'초월(상시) '+final:''].filter(Boolean).join(' · ');
+  if(passive)return [line,zone?'각성(상시) '+zone:'',final?(b.classId==='sig_pure_basic'&&b.abilityRevision>=24?'초월(6초 주기) ':'초월(상시) ')+final:''].filter(Boolean).join(' · ');
   return [line,zone?'영역 '+zone:'',final?'초월 '+final:''].filter(Boolean).join(' · ');
 }
 // Gradients are defined in local drawing units. Keep only the last

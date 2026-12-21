@@ -1,3 +1,20 @@
+import {activeArmor,mergeArmor} from './unstoppable-v393.js';
+
+// Turn external impulse only. Normal movement and damping remain in arena.
+export function turnPhi317(a,b){
+  const spin=b.phiSpin;
+  if(!b.alive||a.tick>spin.until||activeArmor(a,b)||b.grip||a.sig.grip39||
+    b.teleportedAt>=spin.from||b.correctedAt>=spin.from||b.forcedUntil>=spin.from||
+    (b.sig?.state.pendulum&&b.sig.state.pendulum.motion!=='free')){
+    delete b.phiSpin;
+    return;
+  }
+  if(a.tick<=spin.from)return;
+  const delta=spin.dir*(spin.first?3:2)*rad,cos=Math.cos(delta),sin=Math.sin(delta);
+  [b.kx,b.ky]=[b.kx*cos-b.ky*sin,b.kx*sin+b.ky*cos];
+  if(a.tick===spin.until)delete b.phiSpin;
+}
+
 // The path belongs to the runner, never to a thrown steel ball.
 const rad=Math.PI/180;
 const wrap=i=>(i+4)%4;
@@ -22,14 +39,14 @@ export function bendImpact(b,prior,after,spin,kick){
 
 export function phiTick(c,stage){
   const q=c.s.state,p=q.phi??=clean(),lo=c.a.inset+c.b.r;
-  if(p.left?c.tick>=p.until:stage==='end'||c.a.sig.grip39||c.b.teleportedAt===c.tick||c.tick-p.last>150)q.phi=clean();
+  if(p.left?c.tick>=p.until:stage==='end'||c.b.grip||c.a.sig.grip39||c.b.teleportedAt===c.tick||c.tick-p.last>150)q.phi=clean();
   if(stage==='end')q.phi=clean();
   if(p.wall!=null&&[c.b.y-lo,c.a.width-lo-c.b.x,c.a.height-lo-c.b.y,c.b.x-lo][p.wall]>.01)p.wall=null;
 }
 export function outerBounce(c,e){
   const {b,a,s,tick}=c,q=s.state;
   let p=q.phi;
-  if(p.left||a.sig.grip39||b.teleportedAt===tick||p.seen===tick)return;
+  if(p.left||b.grip||a.sig.grip39||b.teleportedAt===tick||p.seen===tick)return;
   const edge=e.nx&&(!e.ny||Math.abs(e.incomingX)>=Math.abs(e.incomingY))?(e.nx>0?1:3):(e.ny>0?2:0);
   if(p.wall===edge)return;
   const lo=a.inset+b.r,w=a.width-2*lo,h=a.height-2*lo;
@@ -46,6 +63,7 @@ export function outerBounce(c,e){
   p.points.push([x,y]);
   if(p.points.length===4){
     p.left=2;p.until=tick+180;
+    mergeArmor(a,b,'phi-complete',a.id+':phi:'+b.id+':'+tick,36);
     c.note('phi-complete',{durationTicks:180,rootAttackId:a.id+':phi:'+b.id+':'+tick});
     return;
   }
@@ -56,7 +74,9 @@ export function outerBounce(c,e){
     return Math.atan2(Math.sin(delta),Math.cos(delta));
   }
   p.hint=p.dir||(Math.abs(error(1))<Math.abs(error(-1))?1:-1);
-  rotate(b,Math.max(-7*rad,Math.min(7*rad,error(p.hint))));
+  // Keep the same vertices and tolerance. Only the rebound hint changes for a four-seat match.
+  const limit=(a.duo?9:7)*rad;
+  rotate(b,Math.max(-limit,Math.min(limit,error(p.hint))));
 }
 export function phiView(p){
   if(!p?.points.length)return;

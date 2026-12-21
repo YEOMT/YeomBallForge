@@ -19,9 +19,9 @@ sig_pure_basic,pure_basic,normal,18,augment,b,내구 반발,"기본 이동속도
 sig_pure_basic,pure_basic,normal,18,augment,c,초정밀 구체,"몸통 피해 계수 +3%, 질량 +3%.",proposed-for-test
 sig_pure_basic,pure_basic,normal,16,awakening,a,중전차,"상시 패시브. 최대 HP +8%, 질량 +8%, 기본 이동속도 -3%. 영역/시간창/스킬 발동 없음.",proposed-for-test
 sig_pure_basic,pure_basic,normal,16,awakening,b,완전체,"상시 패시브. 최대 HP +4%, 몸통 피해 계수 +5%, 이동속도 +2%. 영역/시간창/스킬 발동 없음.",proposed-for-test
-sig_pure_basic,pure_basic,normal,20,transcend,a,절대체,"상시 패시브. 최대 HP +8%, 질량 +8%. 초월 시전·추가 타격 없음. 상시 저지불가: 피해는 받지만 상대 공격에 밀리거나 경직되지 않음.",proposed-for-test
-sig_pure_basic,pure_basic,normal,20,transcend,b,초탄성체,"상시 패시브. 기본 이동속도 +5%, 외부 충격 벽 반발 계수 +0.10. 초월 시전·추가 타격 없음. 상시 저지불가: 피해는 받지만 상대 공격에 밀리거나 경직되지 않음.",proposed-for-test
-sig_pure_basic,pure_basic,normal,20,transcend,c,완전구체,"상시 패시브. 최대 HP +5%, 몸통 피해 계수 +5%, 질량 +4%. 초월 시전·추가 타격 없음. 상시 저지불가: 피해는 받지만 상대 공격에 밀리거나 경직되지 않음.",proposed-for-test
+sig_pure_basic,pure_basic,normal,20,transcend,a,절대체,6초마다 슈퍼아머 5.4초 · 최대HP·강인함 +8%,v3.17
+sig_pure_basic,pure_basic,normal,20,transcend,b,초탄성체,6초마다 슈퍼아머 4초 · 이동속도 +5% · 벽 반발력 +0.10,v3.17
+sig_pure_basic,pure_basic,normal,20,transcend,c,완전구체,6초마다 슈퍼아머 4.5초 · 최대HP·몸통 +5% · 강인함 +4%,v3.17
 sig_golden_spin,golden_spin,hidden,3,augment,a,균일한 회전,이동으로 축적하는 스핀 보너스 충전 효율 +8% (기본 보너스 상한 유지).,proposed-for-test
 sig_golden_spin,golden_spin,hidden,3,augment,b,경쾌한 투척,철구 발사 기본 재사용 대기 -8틱. 최소 70% 하한 적용.,proposed-for-test
 sig_golden_spin,golden_spin,hidden,3,augment,c,접선 전달,실제 철구 적중 시 추가 접선 충격 +0.05 J_ref.,proposed-for-test
