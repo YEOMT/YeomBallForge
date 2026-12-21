@@ -13,7 +13,7 @@ export function startDuoMatch(r,inv){
     room.duo.invites.ready.has(inv)&&inv.accepted.size===4&&!room.duo.invites.invalid(inv),'대결이 변경됐어요.');
   const id=randomUUID(),seed=randomInt(0x100000000);
   const builds=structuredClone(inv.builds);
-  const arena=createArena(builds,{id,seed,mode:'duo',outcomePolicy:'ranking',limitTicks:2400});
+  const arena=createArena(builds,{id,seed,mode:'duo',duoParty:true,outcomePolicy:'ranking',limitTicks:2400});
   const match={id,seed,arena,builds,ratings:inv.ratings,duoIds:inv.duoIds,startedAt:r.clockMs,
     playAt:r.clockMs+3000,kind:'duo',frames:[],events:[],lastSeq:0,status:'playing',
     summary:null,rawBytes:8192,storageBytes:8192,maxDecodedFrameBytes:0,recordLimited:false};
@@ -54,7 +54,7 @@ export function sealDuo(r,m,extra={}){
   const summary={matchId:a.id,mode:'duo',status:'complete',durationTicks:a.tick,reasonCode:outcome.reason,
     ...outcome,outcome,participants,players,finalHash,...extra};
   const replay={matchId:a.id,frameEncoding:REPLAY_FRAME_ENCODING,frames,events,finalHash,summary,
-    ...(extra.team?{team:extra.team}:{}),snapshot:{...r.versions,mode:'duo',duoVersion:1,frameInterval:DUO_FRAME_INTERVAL,
+    ...(extra.team?{team:extra.team}:{}),snapshot:{...r.versions,mode:'duo',duoParty:a.duoParty,duoVersion:1,frameInterval:DUO_FRAME_INTERVAL,
       packId:r.room.settings.packId,matchId:a.id,participants:builds.map(p=>p.id),frozenBuilds:builds,
       seed:m.seed,status:'complete',startTick:0,outcomePolicy:'ranking'}};
   const metrics=validateReplayRecord(replay);

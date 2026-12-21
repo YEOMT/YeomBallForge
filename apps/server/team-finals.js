@@ -76,6 +76,22 @@ export class TeamFinal {
   lineup(m){
     return [...this.ids(m,'black'),...this.ids(m,'white')].map(id=>this.builds.get(id));
   }
+  get directCup(){return this.paired&&this.tournament;}
+  validateCup(m){
+    ensure(!m.resultCommitted&&m.blackId!==m.whiteId,'이미 끝났거나 잘못된 대진입니다.');
+    const seen=new Set();
+    for(const side of ['black','white']){
+      const id=m[side+'Id'],team=this.room.duo.duos.get(id);
+      const ids=this.ids(m,side),seats=this.units.get(id)?.seats;
+      ensure(!team?.forfeit&&team?.ids?.length===2&&ids.length===2&&seats?.length===2,'결선 듀오를 확인하세요.');
+      ids.forEach((pid,i)=>{
+        const b=this.builds.get(pid),p=this.room.students.get(pid);
+        ensure(!seen.has(pid)&&team.ids[i]===pid&&seats[i].id===pid&&b?.id===pid&&b.classId&&
+          b.classId===seats[i].classId&&b.level===seats[i].level&&!!b.ai===seats[i].ai&&(b.ai||p&&!p.waiting),'결선 출전자가 바뀌었어요. 명단을 확인하세요.');
+        seen.add(pid);
+      });
+    }
+  }
   get current(){return this.matches[this.index];}
   get currentMatchId(){return this.current?.matchId??null;}
   transition(stage,ms=0){
@@ -125,7 +141,7 @@ export class TeamFinal {
       case 'teamStartMatch':
         ensure(this.stage==='ready'||this.stage==='void'||
           this.stage==='consent'&&r.duo.finalStatus(m.matchId)?.status==='expired','시작할 수 있는 경기가 없습니다.');
-        if(this.lineup(m).length===4){
+        if(!this.directCup&&this.lineup(m).length===4){
           r.duo.offerFinal(m.matchId,this.lineup(m),now);
           m.status='consent';this.transition('consent');
         }else this.start(now);
@@ -171,7 +187,8 @@ export class TeamFinal {
     const m=this.current;
     // Retries retain the same pair, points and seed. Only the presentation
     // changes identity so a reconnect cannot replay a discarded KO.
-    if(this.lineup(m).length===4)this.room.duo.consumeFinal(m.matchId);
+    if(this.directCup)this.validateCup(m);
+    else if(this.lineup(m).length===4)this.room.duo.consumeFinal(m.matchId);
     m.lockedPoints??=m.points;
     m.seed??=randomInt(0x100000000);
     m.attempts++;
@@ -182,7 +199,7 @@ export class TeamFinal {
     this.error=null;
     const builds=this.lineup(m);
     try{
-      this.arena=createArena(builds,{id:m.matchId,seed:m.seed,mode:builds.length===4?'duo':'duel',outcomePolicy:'ranking',limitTicks:2400});
+      this.arena=createArena(builds,{id:m.matchId,seed:m.seed,mode:builds.length===4?'duo':'duel',duoParty:this.paired,outcomePolicy:'ranking',limitTicks:2400});
       this.record={arena:this.arena,builds,seed:m.seed,frames:[],events:[],lastSeq:0,storageBytes:8192,rawBytes:8192,maxDecodedFrameBytes:0};
       this.room.ranking.recordFrame(this.record);
       if(this.record.recordLimited)return this.invalidate();
@@ -306,13 +323,15 @@ export class TeamFinal {
       ...(m.forfeit?{forfeit:m.forfeit}:{}),
       ...(m.outcome?{outcome:m.outcome,decisionTick:m.decisionTick,reasonCode:m.reasonCode}:{}),
       blackIds:this.ids(m,'black'),whiteIds:this.ids(m,'white'),
-      sides:['black','white'].map(side=>this.ids(m,side).map(id=>this.publicSeat(this.builds.get(id)))),
+      sides:['black','white'].map(side=>this.ids(m,side).map(id=>this.builds.has(id)?this.publicSeat(this.builds.get(id)):{id,name:'명단 확인'})),
       ...(m.resultCommitted?{winnerTeam:m.winnerTeam,winnerId:m.winnerId,reason:m.reason}:{}),
       ...(m.resultCommitted&&m.goals?{reasonCode:m.reasonCode,goals:m.goals,decisionTick:m.decisionTick}:{}),
       replayAvailable:!active.has(this.stage)&&this.records.has(m.matchId)
     })):[];
     const consent=this.stage==='consent'?this.room.duo.finalStatus(this.currentMatchId):null;
-    return {stage:this.stage,tournament:this.tournament,paired:this.paired,consent,
+    const offline=teacher&&this.directCup&&this.current?this.lineup(this.current)
+      .filter(b=>b&&!b.ai&&this.room.students.get(b.id)?.socket?.readyState!==1).map(b=>b.name):[];
+    return {stage:this.stage,tournament:this.tournament,paired:this.paired,consent,offline,
       canChooseCup:!!(this.paired&&!this.tournament&&this.rows.length%2&&this.stage==='reveal-ready'&&control),
       stageRevision:this.stageRevision,frozenAt:this.frozenAt,freezeRevision:this.freezeRevision,
       revealed,teams:visible?this.teams:[],matches,currentMatchId:this.currentMatchId,

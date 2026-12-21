@@ -18,9 +18,11 @@ export const NORMAL_ELEMENTS = Object.freeze({
   blade: 'neutral', trinity: 'neutral', ninja: 'neutral', elastic: 'neutral', beam: 'neutral',
   frost: 'water', portal: 'neutral', summoner: 'neutral', chain: 'neutral', idol: 'neutral',
   star: 'neutral', berserk: 'neutral',
-  sig_potential:'lightning', sig_meteor:'fire', sig_daesong:'nature',
+  sig_potential:'lightning', sig_meteor:'fire', sig_daesong:'nature', sig_eclosion:'nature',
   sig_bomb_reborn: 'neutral', sig_current: 'water', sig_dice: 'neutral', sig_mason: 'earth', sig_pendulum: 'neutral', sig_sporearmor: 'nature',
 });
+export const signatureElement=id=>NORMAL_ELEMENTS[id]??(id==='scrap_mech'?'earth':'neutral');
+
 export const HIDDEN_CLASSES = Object.freeze(['prism', 'gravity', 'hourglass']);
 export const nextChance = level => SUCCESS_PERCENT[level + 1] ?? 0;
 export const tierOf = level => 20 - Math.max(0, Math.min(MAX_LEVEL, Math.trunc(Number(level) || 0)));

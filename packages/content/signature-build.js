@@ -1,5 +1,5 @@
 import {ensure} from '../protocol/index.js';
-import {publicLevel,effectiveDisplayLevel,MAX_LEVEL,NORMAL_ELEMENTS,tierOf} from './economy.js';
+import {publicLevel,effectiveDisplayLevel,MAX_LEVEL,signatureElement,tierOf} from './economy.js';
 import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName,signatureFormName} from './signature-v3.js';
 import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenOffer,sampleClasses,signatureInvestedTickets,signatureResetRefund} from './signature-economy.js';
 
@@ -32,7 +32,7 @@ function refresh(b) {
   b.profileId=b.classId;
   b.hidden=Boolean(SIGNATURE_CLASSES[b.classId]?.hidden);
   b.hiddenClass=b.hidden?b.classId:null;
-  b.element=NORMAL_ELEMENTS[b.classId]??(b.classId==='scrap_mech'?'earth':'neutral');
+  b.element=signatureElement(b.classId);
   b.ballId=b.formId='v3:'+b.classId+':'+publicLevel(b.level);
   b.ballName=signatureFormName(b.classId,b.level);
   b.pendingChoice=pending(b);

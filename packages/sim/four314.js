@@ -202,7 +202,13 @@ function polarity(c,phase,e){
   const f=state(c);
   if(phase==='before'){
     // The bonus can be spent on the first collision. The form persists independently.
-    const attack=tick>f.earned&&tick<f.formEnd;
+    // The last tick of a link still belongs to the full counter. A single
+    // guard that actually expires grants the form only, never a free wave.
+    if(f.first&&tick>f.first.until&&b.alive){
+      f.first=null;f.until=0;
+      f.formStart=tick;f.formEnd=tick+90;
+    }
+    const attack=tick>=f.formStart&&tick<f.formEnd;
     f.form=attack?'attack':'defense';
     s.state.drive=attack?1.30:.90;
     s.state.formBody=attack?1.45:.80;
@@ -212,7 +218,6 @@ function polarity(c,phase,e){
     b.cl.bodyPower=b.baseCombat.bodyPower*s.state.formBody;
     if(tick>f.until)f.until=0;
     if(attack)return;
-    if(f.first&&tick>f.first.until)f.first=null;
     if(tick>=f.lock&&tick-f.at>=Math.max(72,120-18*(p(6)==='b')-12*(p(12)==='b'))&&
       f.miss>=(p(15)==='b'&&!f.auto?1:2)){
       f.guard=opposite(f.guard);f.first=null;f.miss=0;f.auto=true;f.at=tick;
@@ -267,7 +272,7 @@ function block(c,f,h,v){
   if(f.cycle>=tick&&!ult)f.linked=tick;
   const paired=f.first&&key!==f.first.key&&tick<=f.first.until;
   if(paired){
-    f.until=tick+90+42*(p(9)==='c');f.earned=tick;f.formEnd=tick+181;f.first=null;
+    f.until=tick+90+42*(p(9)==='c');f.earned=tick;f.formStart=tick+1;f.formEnd=tick+181;f.first=null;
   }else f.first={key,until:tick+150+36*(p(6)==='c')};
   c.note('polarity-switch',{guard:key,paired:!!paired,absorbed:n,rootAttackId:id});
   return v-n;
@@ -291,7 +296,7 @@ export function view314(c){
   if(f.phase)return {phase:f.phase,opened:f.opened,wings:f.wings,ready:readyAt(f,tick),end:f.end,flightEnd:f.flightEnd,
     shell:f.shellMax?Math.round(100*f.shell/f.shellMax):0};
   if(f.guard)return {guard:f.guard,form:f.form??'defense',
-    formTicks:f.form==='attack'?f.formEnd-tick:0,lock:f.lock,pair:!!f.first,interlock:f.until>=tick&&tick>0,until:f.until,
+    formDuration:f.formEnd-f.formStart||0,formTicks:f.form==='attack'?f.formEnd-tick:0,lock:f.lock,pair:!!f.first,interlock:f.until>=tick&&tick>0,until:f.until,
     remaining:Math.max(0,Math.round(pool(c)-f.used))};
   return paintView(c);
 }

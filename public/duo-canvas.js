@@ -15,23 +15,39 @@ const arc=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,TAU);};
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 
 
-function chip(c,b,x,y,size){
-  c.save();c.textAlign='center';c.textBaseline='middle';c.fillStyle='#07111e';
-  c.beginPath();c.roundRect(x-size,y-size*.68,size*2,size*1.36,size*.35);c.fill();
-  c.lineWidth=.85;c.strokeStyle=shade(b);c.stroke();
-  c.font='900 '+size+'px '+face;c.fillStyle=shade(b);c.fillText(b.slot,x,y,size*1.85);c.restore();
+function teamMark(c,b,x,y,size){
+  c.save();c.translate(x,y);
+  if(b.teamId==='A')arc(c,0,0,size);
+  else {c.rotate(Math.PI/4);c.beginPath();c.rect(-size*.8,-size*.8,size*1.6,size*1.6);}
+  c.fillStyle=shade(b);c.fill();c.lineWidth=1;c.strokeStyle='#07111e';c.stroke();c.restore();
 }
 
 export function drawDuoZones(c,f){
+  // Split shared edges into halves so a full team zone and two half zones
+  // meet on one line even when the fields open on different frames.
+  const edges=new Set();
+  function edge(x,y,endX,endY){
+    const key=[x,y,endX,endY].join(',');
+    if(edges.has(key))return;
+    edges.add(key);
+    c.moveTo(x,y);c.lineTo(endX,endY);
+  }
+  c.save();c.beginPath();
   for(const b of f.balls){
     const z=b.signature?.zone;
     if(!b.alive||!z)continue;
     const {xMin,xMax,yMin,yMax}=z;
-    c.save();c.fillStyle=shade(b)+'0e';c.fillRect(xMin,yMin,xMax-xMin,yMax-yMin);
-    c.strokeStyle=shade(b)+'cb';c.lineWidth=1.2;c.strokeRect(xMin+1,yMin+1,xMax-xMin-2,yMax-yMin-2);
-    c.restore();
-    chip(c,b,b.teamId==='A'?xMin+15:xMax-15,b.slot.endsWith('2')?yMax-11:yMin+11,9);
+    c.fillStyle=shade(b)+'09';c.fillRect(xMin,yMin,xMax-xMin,yMax-yMin);
+    for(const x of [xMin,xMax]){
+      if(yMin<f.height/2)edge(x,yMin,x,f.height/2);
+      if(yMax>f.height/2)edge(x,f.height/2,x,yMax);
+    }
+    for(const y of [yMin,yMax]){
+      if(xMin<f.width/2)edge(xMin,y,f.width/2,y);
+      if(xMax>f.width/2)edge(f.width/2,y,xMax,y);
+    }
   }
+  c.strokeStyle='#e1f1ff80';c.lineWidth=1;c.stroke();c.restore();
 }
 export function drawDuoMarks(c,frame,players,playerId){
   c.save();
@@ -44,7 +60,7 @@ export function drawDuoMarks(c,frame,players,playerId){
     c.stroke();c.restore();
     const side=x>frame.width-2*r?-1:x<2*r?1:teamId==='A'?-1:1;
     const dy=y<1.6*r?1:-1;
-    chip(c,b,x+side*r*.82,y+dy*r*.85,8.2);
+    teamMark(c,b,x+side*r*.8,y+dy*r*.8,3.1);
     if(b.id===playerId){
       c.save();c.translate(x,clamp(y+dy*(r+4),4,frame.height-4));c.scale(1,-dy);
       c.beginPath();c.moveTo(0,0);c.lineTo(-5,-7);c.lineTo(5,-7);c.closePath();
@@ -52,7 +68,7 @@ export function drawDuoMarks(c,frame,players,playerId){
     }
     if(b.classId==='sig_golden'&&b.four?.goal){
       const g=b.four.goal,x=clamp(g.x,11,frame.width-11),y=clamp(g.y,9,frame.height-9);
-      chip(c,b,x,y,8);
+      teamMark(c,b,x,y,3);
     }
   }
   c.restore();
@@ -62,14 +78,12 @@ export function duoHud(c,f,w,h,now,trail,options,fit){
   const small=w<540,pad=small?6:12,gap=small?46:82,bw=(w-gap)*.5-2*pad,rowH=h/2;
   const teams={A:0,B:0},r=Math.min(rowH*.31,small?12:18);
   c.save();c.fillStyle='#09121f';c.fillRect(0,0,w,h);c.textBaseline='middle';
-  let lastOut=null;
   for(const b of f.balls){
     const right=b.teamId==='B',x=right?(w+gap)/2+pad:pad;
     const y=b.slot.endsWith('2')?rowH:0,me=options.playerId===b.id;
     if(b.alive)teams[b.teamId]++;
-    if(b.elimination&&(!lastOut||lastOut.elimTick<b.elimTick))lastOut=b;
     const accent=shade(b),size=small?11:14;
-    c.fillStyle=me?'#233b31':right?'#2b1f2e':'#122941';
+    c.fillStyle=b.elimination&&f.tick-b.elimTick<85?'#562c30':me?'#233b31':right?'#2b1f2e':'#122941';
     c.beginPath();c.roundRect(x-3,y+1,bw+6,rowH-3,5);c.fill();
     const cy=y+rowH/2,headY=y+rowH*.26;
     c.save();c.globalAlpha=b.alive?1:.48;
@@ -79,7 +93,9 @@ export function duoHud(c,f,w,h,now,trail,options,fit){
       if(image)c.drawImage(image,x,cy-r,2*r,2*r);
     }
     c.fillStyle=me?'#dbff67':accent;c.font='900 '+size+'px '+face;c.textAlign='left';
-    const who=(me?'나 ':'')+b.slot;
+    teamMark(c,b,x+r*1.76,cy+r*.66,3.4);
+    const duplicate=f.balls.some(other=>other.id!==b.id&&other.name===b.name);
+    const who=(me?'나 ':'')+(duplicate?b.slot:'');
     c.fillText(who,left,headY);const identity=left+c.measureText(who).width+4;
     c.font='700 '+size+'px '+face;c.fillStyle='#f6fbff';
     const name=b.name+(small?'':' · Lv.'+displayLevelText(b));
@@ -106,12 +122,6 @@ export function duoHud(c,f,w,h,now,trail,options,fit){
   c.textAlign='center';c.fillStyle=f.burning?'#ffd889':'#f0fbff';c.font='900 '+(small?16:24)+'px '+face;
   c.fillText(f.done?'종료':Math.max(0,Math.ceil(((f.limitTicks??2400)-f.tick)/60))+'s',w/2,h*.32,gap-4);
   c.font='800 '+(small?12:17)+'px '+face;c.fillStyle='#fff';c.fillText(teams.A+' : '+teams.B,w/2,h*.66);
-  if(lastOut&&f.tick-lastOut.elimTick<85&&!f.done){
-    const label=(lastOut.elimination==='golden_out'?'GOAL 3/3 · ':'')+lastOut.slot+' 탈락 · '+teams.A+' 대 '+teams.B;
-    const width=Math.min(w-8,c.measureText(label).width+24);
-    c.fillStyle='#09121fec';c.beginPath();c.roundRect((w-width)/2,h+4,width,25,7);c.fill();
-    c.fillStyle=shade(lastOut);c.fillText(label,w/2,h+16,width-8);
-  }
   c.restore();
 }
 

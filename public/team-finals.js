@@ -135,8 +135,11 @@ function controls(s,tf,m){
     if(vote?.status==='expired')return s.teacher?button('teamStartMatch','수락 다시 요청','sf-primary',off)+['black','white'].map((side,i)=>button('teamForfeit',(tf.tournament?['A팀','B팀'][i]:teamName[side])+' 기권','sf-danger',off,side)).join(''):'<b>선생님의 재요청을 기다려요.</b>';
     return '<b>'+accepted.length+'/4 수락 · '+Math.ceil((vote?.remainingMs??0)/1000)+'초</b>'+(s.teacher?'<span>'+vote.seats.filter(x=>!x.accepted).map(p=>esc(p.name)).join(' · ')+' 대기</span>':'');
   }
-  if(!s.teacher)return '';
-  if(tf.stage==='void')return button('teamStartMatch','같은 경기 재시도','sf-primary',off||!tf.canStart)+
+  const cup=tf.paired&&tf.tournament;
+  if(!s.teacher)return cup&&m&&['ready','void'].includes(tf.stage)?
+    '<b>'+(hasPlayer(m,s.me.id)?'우리 팀 출전 대기':'경기 관전')+'</b>':'';
+  const notice=cup&&tf.offline?.length?'<span>연결 끊김 · '+tf.offline.map(esc).join(', ')+' · 확정한 공으로 출전</span>':'';
+  if(tf.stage==='void')return notice+button('teamStartMatch','같은 경기 재시도','sf-primary',off||!tf.canStart)+
     button('teamStop','리그 결과로 종료','sf-danger',off);
   if(tf.stage==='live')return button('teamSkipResult',tf.skipping?'스킵 처리 중…':'현재 경기 결과 바로 보기','',off||!tf.canSkip);
   if(tf.stage==='holding')return '<strong role="status">승리 판정 확정</strong>';
@@ -146,7 +149,7 @@ function controls(s,tf,m){
   const pick=tf.canSetPoints?'<div class="bw-points" role="group" aria-label="이번 경기 승리 배점"><b>승리 배점</b>'+
     values.map(value=>'<button type="button" class="sf-button" data-action="teamSetPoints" data-value="'+value+
       '" aria-pressed="'+(value===m.points)+'"'+(off?' disabled':'')+'>'+value+'점</button>').join('')+'</div>':'';
-  return pick+button('teamStartMatch',m.blackIds?.length===2?'네 자리 수락 요청':'이번 경기 시작','sf-primary',off||!tf.canStart);
+  return notice+pick+button('teamStartMatch',!cup&&m.blackIds?.length===2?'네 자리 수락 요청':'이번 경기 시작','sf-primary',off||!tf.canStart);
 }
 
 function heading(tf,m){
@@ -279,7 +282,7 @@ export class TeamBoard {
       const seconds=Math.max(1,Math.ceil((b?.countdownRemainingMs??tf.remainingMs)/1000));
       replace(this.message,'<strong>'+(room.paused?'잠시 멈춤':seconds)+'</strong>');
     }else replace(this.message,stage==='void'?esc(tf.error||'기록을 검증하지 못했습니다. 같은 출전 공으로 다시 시도하세요.'):'');
-    const key=[tf.stageRevision,stage,tf.consent?.seats?.map(x=>+x.accepted).join(''),tf.consent?.status,Math.ceil((tf.consent?.remainingMs??0)/1000),s.busy,s.locked,s.teacher,room.paused,options.sound,options.reduced,
+    const key=[tf.stageRevision,stage,JSON.stringify(tf.offline),tf.consent?.seats?.map(x=>+x.accepted).join(''),tf.consent?.status,Math.ceil((tf.consent?.remainingMs??0)/1000),s.busy,s.locked,s.teacher,room.paused,options.sound,options.reduced,
       Date.now()<s.cheerUntil,m?.points,m?.winnerId,tf.canSetPoints,tf.canStart,tf.canNext].join('/');
     if(this.key===key)return;
     this.key=key;

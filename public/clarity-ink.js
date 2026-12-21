@@ -73,7 +73,7 @@ export function drawClarity(c,info,players,{w,h,hudHeight,ox,oy,scale,dpr,burnin
   }
   const font=' "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif';
   c.font='800 '+(small?11:14)+'px'+font;
-  for(const b of players){
+  if(!info.duo)for(const b of players){
     const marker=info.markers.get(b.id);
     const text=(marker?marker+' ':'')+b.name;
     const width=Math.min(c.measureText(text).width+11,w*.38),height=small?17:21;

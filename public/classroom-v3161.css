@@ -1,0 +1,128 @@
+/* Keep the student's activity anchored when news, rank or partner changes. */
+.sf-session [data-action=classNews]{position:relative;flex:none;min-width:54px;padding-right:20px}
+.sf-session [data-action=classNews][hidden]{display:none}
+.sf-session [data-action=classNews] b:not(:empty){
+  position:absolute;right:0;top:4px;border-radius:12px;min-width:18px;padding:2px;
+  background:#cdf784;color:#10241a;font:800 12px/15px system-ui
+}
+.class-news-list{padding:0;list-style:none}
+.class-news-list li{border-bottom:1px solid #536174;padding:10px 2px}
+.sf-shell.is-student [data-feedback]{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;pointer-events:none;z-index:30}
+.sf-shell.is-student [data-feedback] *{pointer-events:none}
+.sf-shell.is-student:has(.ranking-app) [data-banner]:not(:empty){
+  position:fixed;inset:0;display:grid;place-items:center;background:#07111caa;z-index:50
+}
+.sf-shell.is-student:has(.ranking-app) .sf-banner{margin:0;max-width:95vw}
+.ranking-app .rank-overview p.cp-seed{
+  position:absolute;z-index:3;top:0;bottom:0;left:0;right:auto;margin:0;padding:8px;
+  display:flex;align-items:center;pointer-events:none
+}
+.ranking-app .rank-overview:has(p.cp-seed)>:is(b,div h2){display:block}
+.ranking-app .rank-overview,.clear-quiz>header,.sig-wallet{font-variant-numeric:tabular-nums;flex-wrap:nowrap}
+.ranking-app .rank-overview>b,.clear-quiz>header b{min-width:7em;white-space:nowrap;text-align:right}
+.ranking-app [data-rank-partner]:not(:empty){min-width:0;height:32px}
+.ranking-app .d316-partner{height:26px;flex-wrap:nowrap;margin:0;overflow:hidden}
+.ranking-app .d316-partner :is(span,small){white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex-shrink:1}
+.ranking-app .rank-main .clear-quiz .quiz-content{min-height:0;overflow-y:auto;touch-action:pan-y pinch-zoom}
+.ranking-app .rank-main .clear-quiz .sf-answer{height:auto;overflow-wrap:anywhere;white-space:normal}
+.ranking-app .rank-main .clear-quiz .sf-answer>span:last-child{min-width:0}
+.ranking-app .rank-main .clear-quiz>header{flex-shrink:0}
+@media(max-width:640px){
+  .sf-shell.is-student:has(.ranking-app) .sf-top-tools{flex-wrap:nowrap;gap:2px}
+  .sf-shell.is-student:has(.ranking-app) .sf-top-tools button{font-size:12px;padding-inline:5px}
+  .sf-shell.is-student:has(.ranking-app) .sf-top-tools [data-action=classNews]{padding-right:20px}
+  .sf-shell.is-student:has(.ranking-app) .sf-top .sf-brand{font-size:0;gap:0}
+  .sf-shell.is-student:has(.ranking-app) .sf-top .sf-brand i{display:none}
+  .ranking-app .rank-overview>div{gap:4px}
+  .ranking-app .rank-overview :is(h2,b,time){font-size:14px}
+  .clear-quiz>header strong{min-width:0}
+}
+@media(max-height:520px){
+  .sf-shell.is-student:has(.ranking-app:not(.cp-fighting)) .sf-top{display:flex;min-height:44px;margin:0}
+  .ranking-app:has(.rank-tabs:not([hidden])) .rank-overview{min-height:46px;margin-bottom:6px}
+  .ranking-app:has(.rank-tabs:not([hidden])) .rank-tabs{margin-top:-52px;margin-bottom:6px}
+  .ranking-app:has(.rank-tabs:not([hidden])) .rank-main .clear-quiz{--q-height:max(220px,calc(100dvh - 148px))}
+}
+@media(max-height:340px),(max-width:339px){
+  .ranking-app .rank-main .clear-quiz{max-height:none}
+  .ranking-app .rank-main .clear-quiz .quiz-content{overflow:visible}
+  .ranking-app .rank-main .clear-quiz>header{flex-wrap:wrap}
+}
+
+/* One scrollable roster below the live controls. */
+.ranking-app .rank-layout .rank-main .rank-live.has-board:has(.challenge-board){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;
+  width:100%;max-width:890px;margin:auto;text-align:left
+}
+.has-board [data-live-controls]{grid-area:1/2;justify-self:end}
+.has-board [data-live-entry]{grid-area:1/1;min-width:0}
+.ranking-app .has-board .rank-entry.quick-entry{
+  display:flex;flex-flow:row wrap;margin:0;gap:8px;align-items:center;max-width:none
+}
+.ranking-app .has-board .quick-entry .cp-entry-ball{flex:1 1 auto;gap:8px;padding:4px;text-align:left}
+.ranking-app .has-board .cp-entry-ball .ball-portrait{width:46px;height:46px}
+.ranking-app .has-board .cp-entry-ball h4{font-size:16px}
+.ranking-app .has-board .quick-entry>.sf-button{min-height:44px;font-size:14px;margin:0}
+.has-board .quick-help{margin:0}
+.challenge-board,.has-board [data-live-history]{grid-column:1/-1;min-width:0}
+.challenge-board{padding-top:10px;border-top:1px solid #36465c}
+.challenge-board header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.challenge-board h3{margin:0 auto 0 0;font-size:18px}
+.challenge-board header button,.challenge-board input[type=search]{
+  font:inherit;font-size:14px;padding:7px 11px;min-height:40px;border-radius:10px;
+  background:#162338;color:#e1eaff;border:1px solid #445a74
+}
+.challenge-board header button.changed{border-color:#beff82;color:#beff82}
+.challenge-board input[type=search]{width:160px;min-width:0}
+.challenge-board input[type=search]::placeholder{color:#b0c1d6}
+.challenge-board label{display:flex;align-items:center;gap:4px;min-height:40px;font-size:14px}
+.challenge-board input[type=checkbox]{width:17px;height:17px;accent-color:#c9ff75}
+.ranking-app .challenge-board .rank-board{
+  display:block;overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;touch-action:pan-y pinch-zoom;
+  height:clamp(204px,calc(100dvh - 402px),560px);max-height:none;padding:0;margin:6px 0 0;
+  border-radius:12px;background:#0c1624;scroll-padding-block:6px
+}
+.ranking-app .challenge-board .rank-board li{
+  display:grid;grid-template-columns:32px minmax(0,1fr) 72px 92px;align-items:center;
+  padding:6px 10px;gap:8px;height:68px;box-sizing:border-box;font-size:15px;
+  font-variant-numeric:tabular-nums;text-align:center
+}
+.challenge-board .rank-board li>div{min-width:0;text-align:left}
+.challenge-board li.mine{background:#1d3029;color:#d3ff9b}
+.challenge-board .rank-board li>div :is(strong,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.challenge-board .rank-board li>div small{color:#b8cde1}
+.challenge-board .rank-board .rank-badge{float:left;margin-right:10px;width:40px;height:40px}
+.challenge-board li .sf-button{color:#17122b;background:#c9b4ff;border:0;padding:4px;font-size:14px;line-height:1.2}
+.challenge-board li .sf-button:disabled{background:#27374b;color:#c4d2e3;opacity:1}
+.ranking-app .challenge-board .rank-board .rank-board-empty{display:block;padding:22px 8px}
+.has-board summary{cursor:pointer;color:#c8daeb}
+@media(max-width:680px){
+  .ranking-app .rank-layout .rank-main .rank-live.has-board:has(.challenge-board){display:block;padding:10px}
+  .ranking-app .has-board .quick-auto{margin-left:auto;font-size:13px;padding:4px}
+  .ranking-app .has-board .rank-entry.quick-entry{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ranking-app .has-board .quick-entry .cp-entry-ball{grid-column:1/-1;padding:0}
+  .has-board .quick-help{grid-column:1/-1;font-size:13px}
+  .challenge-board{margin-top:8px}
+  .challenge-board header{gap:4px 8px}
+  .challenge-board input[type=search]{flex:1 0 52%}
+  .ranking-app .challenge-board .rank-board{height:clamp(204px,calc(100dvh - 526px),480px)}
+  .ranking-app .challenge-board .rank-board li{grid-template-columns:23px minmax(0,1fr) 48px 64px;font-size:13px;padding:5px;gap:4px}
+  .challenge-board .rank-board .rank-badge{width:28px;height:28px;margin-right:4px}
+  .challenge-board li .sf-button{font-size:13px}
+}
+@media(max-height:520px){
+  .ranking-app .has-board .quick-entry .cp-entry-ball{padding:0}
+  .ranking-app .has-board .quick-entry .cp-entry-ball small{display:none}
+  .ranking-app .has-board .quick-entry .cp-entry-ball .ball-portrait{width:32px;height:32px}
+  .ranking-app .challenge-board .rank-board{height:170px}
+}
+
+.art-shelf .sg-filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.art-shelf .sg-filters button{min-height:44px;padding:6px 11px;border-radius:12px;font:inherit;font-size:14px;
+  font-weight:700;color:#d4e0f0;background:#192639;border:1px solid #40536a;cursor:pointer}
+.art-shelf .sg-filters [aria-pressed=true]{color:#142215;background:#d1ff84;border-color:#d1ff84}
+.art-shelf .sg-hint{font-size:15px;color:#c6ecff}
+.art-shelf .art-grid .sg-card small:first-child{color:#a7dfff;font-weight:700}
+.art-shelf .art-grid .sg-card small{word-break:keep-all;overflow-wrap:anywhere}
+.sig-choice-detail{font-size:14px;color:#cbe2ff;text-align:center}
+.sig-choice-detail summary{cursor:pointer;line-height:44px}

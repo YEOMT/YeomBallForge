@@ -1,3 +1,4 @@
+import {collectNews,protectPresses} from './classroom-input.js';
 import {isDuo,composing,formation,consentPanel,actDuo,tickDuo,management,bindDuoDrag} from './duo316.js';
 import {guideMarkup,bindGuide} from './signature-guide.js';
 import {refreshOfferClock} from './signature-forge.js';
@@ -144,9 +145,10 @@ export class SessionUI {
     if(this.attached||this.destroyed)return;
     this.attached = true;
     this.root.classList.add("sf-session");
-    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" class="bf-music-toggle" data-bgm aria-pressed="' + String(this.options.music) + '">' + (this.options.music?'♪ 음악 끄기':'♪ 음악 켜기') + '</button><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
-      '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-class-news" data-news aria-live="polite"></div><div class="sf-wrap"><div data-duo-overlay></div><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
+    this.root.innerHTML = '<div class="sf-shell"><header class="sf-top"><button type="button" class="sf-brand" data-action="exit" aria-label="게임 입장 화면"><img src="./assets/forge.svg" alt=""><i>DS</i> BALL FORGE</button><div class="sf-top-tools"><button type="button" class="bf-music-toggle" data-bgm aria-pressed="' + String(this.options.music) + '">' + (this.options.music?'♪ 음악 끄기':'♪ 음악 켜기') + '</button><button type="button" data-action="classNews" hidden>소식<b></b></button><button type="button" data-action="fieldGuide">도감</button><button type="button" data-action="prefs">환경 설정</button><button type="button" data-action="exit">입장 화면</button></div></header>' +
+      '<div data-banner role="status"></div><div class="sf-status" data-head></div><div class="sf-sr-only" data-phase-announcement role="status" aria-live="polite" aria-atomic="true"></div><div class="sf-wrap"><div data-duo-overlay></div><div data-body></div><nav class="sf-operations" aria-label="교사 운영" data-ops></nav></div><div data-feedback role="status" aria-live="polite"></div></div><dialog class="sf-dialog"></dialog>';
     this.root.addEventListener("error",this.qrFailed,true);
+    if(!this.teacher)this.presses=protectPresses(this);
     this.root.addEventListener("click",this.click);
     this.removeDrag=bindDuoDrag(this);
     this.root.addEventListener("input",this.input);
@@ -302,13 +304,15 @@ export class SessionUI {
       me.waiting ? "관전자" : esc(who(room,me.id,me.name||this.identity?.name||'학생'));
     nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modeLabel) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
       esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
-    const news=tf||this.teacher||room.phase==='RESULTS'||this.options.announcements===false?[]:room.announcements||[];
-    nodeWith(this.root,'[data-news]',news.length?news.map(x=>'<span>'+esc(x.name)+' · '+esc(x.ballName)+' · Lv.' + (21-x.tier+(x.prestige??0))+' '+(x.kind==='hidden'?'히든 발견':'완성')+'</span>').join('')+button('hideNews','수업 소식 숨기기'):'');
+    collectNews(this,room);
+    const interrupt=JSON.stringify([this.locked,room.paused,room.duo?.invite?.id,me.incomingChallenge?.inviteId]);
+    if(this.interrupt!==interrupt)this.presses?.cancel();
+    this.interrupt=interrupt;
     const body = this.root.querySelector("[data-body]");
     const forming=composing(room);
     const voting=room.duo?.invite?.kind==='league'&&!this.teacher;
     nodeWith(this.root,'[data-duo-overlay]',voting?consentPanel(this):'');
-    body.inert=!!voting;
+    body.inert=!!voting||!!(room.paused&&!this.teacher);
     const previousNotice=this.lastDuoNotice;
     this.lastDuoNotice=room.duo?.notice;
     if(this.lastDuoNotice&&previousNotice!==this.lastDuoNotice&&!forming)queueMicrotask(()=>this.notify(this.lastDuoNotice));
@@ -451,6 +455,7 @@ export class SessionUI {
       '</div><form method="dialog" class="sf-actions"><button class="sf-button" value="cancel">' + (yesLabel ? "취소" : "닫기") + '</button>' +
       (yesLabel ? '<button class="sf-button sf-primary" value="ok">' + esc(yesLabel) + '</button>' : '') + '</form></div>';
     d.returnValue = "";
+    this.presses?.cancel();
     d.showModal();
     return new Promise(resolve => d.addEventListener("close",() => {const target=opener?.isConnected?opener:[...this.root.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.value===value);target?.focus({preventScroll:true});resolve(d.returnValue==="ok"&&!this.locked&&samePhase(start,this.room));},{once:true}));
   }
@@ -526,7 +531,14 @@ export class SessionUI {
     if(action==='autoWatch'&&this.teacher){const enabled=!!this.cast?.manualLive||!(r.ranking?.autoWatch??m.autoWatch??true);if(enabled)this.cast?.resumeAutoBroadcast?.();else this.cast?.stopAutoBroadcast?.({manual:true});return this.cmd('watchMode',{enabled});}
     if(['replay','highlight'].includes(action)){this.cast?.stopAutoBroadcast?.({manual:true});return receiveReplay(this,action,value);}
     switch (action) {
-      case 'hideNews': this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
+      case 'classNews': {
+        this.unread=0;collectNews(this,r);
+        const items=this.news.map(x=>'<li>'+esc(x.name)+' · Lv.'+(21-x.tier+(x.prestige??0))+' '+
+          esc(x.ballName)+' · '+(x.kind==='hidden'?'히든 발견':'완성')+'</li>');
+        return this.modal('수업 소식',(items.length?'<ul class="class-news-list">'+items.join('')+'</ul>':'<p>새 소식이 없습니다.</p>')+
+          button('hideNews','수업 소식 숨기기'));
+      }
+      case 'hideNews': this.root.querySelector('dialog[open]')?.close();this.unread=0;this.options.announcements=false;try{localStorage.setItem('ballforge-prefs',JSON.stringify(this.options));}catch{}this.render();break;
       case 'allCandidates': this.allCandidates=!this.allCandidates;this.render();break;
       case 'quizNext': this.answerFeedback=null;this.render();break;
       case 'editTrait': this.editTrait=!this.editTrait;this.render();break;
@@ -703,6 +715,7 @@ export class SessionUI {
     if (!this.attached) return;
     closeLab(this.root.querySelector("dialog"));
     this.root.removeEventListener("error",this.qrFailed,true);
+    this.presses?.destroy();
     this.root.removeEventListener("click",this.click);
     this.removeDrag?.();
     this.root.removeEventListener("input",this.input);

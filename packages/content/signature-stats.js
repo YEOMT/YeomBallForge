@@ -3,9 +3,9 @@ import {CLASSES,COMBAT,SIGNATURE_PROFILES} from './classes.js';
 // Common stat slot. The class body coefficient also prices many skills, so
 // the contact multiplier must never be baked into the reusable profile.
 export const FINAL_BULK=Object.freeze({
-  a:Object.freeze({name:'철벽',hp:1.06,body:1,mass:1.04,description:'최대 HP +6% · 질량 +4%'}),
-  b:Object.freeze({name:'강타',hp:1,body:1.06,mass:1.04,description:'기본 충돌 피해 +6% · 질량 +4%'}),
-  c:Object.freeze({name:'균형',hp:1.03,body:1.03,mass:1.03,description:'최대 HP · 기본 충돌 피해 · 질량 +3%'})
+  a:Object.freeze({name:'철벽',hp:1.06,body:1,mass:1.04,description:'최대HP +6% · 강인함 +4%'}),
+  b:Object.freeze({name:'강타',hp:1,body:1.06,mass:1.04,description:'몸통 데미지 +6% · 강인함 +4%'}),
+  c:Object.freeze({name:'균형',hp:1.03,body:1.03,mass:1.03,description:'최대HP·몸통 데미지·강인함 +3%'})
 });
 
 // All externally supplied levels in this module are zero-based.
