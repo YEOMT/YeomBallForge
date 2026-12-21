@@ -287,7 +287,7 @@ function contact(c,e,p){
     root.limit+=.65*root.bodyAllocated;
     root.bodyAllocated*=1.65;
     e.body.signatureLimit=root.bodyAllocated;
-    e.body.power*=1.65/.92;
+    e.body.power*=1.65/(c.a.duo?.85:.92);
   }
   const impulse=J*(.22+(z==='b'?.15:0)+(pick(6)==='c'?.04:0)
     +(pick(18)==='c'&&z?.08:0)+(ult==='a'?.42:0));
@@ -308,7 +308,7 @@ export function pendulum311(c,phase,e){
   const p=c.s.state.pendulum;
   if(phase==='before'&&p.maxUntil&&c.tick>=p.maxUntil)resetMomentum(c.a,c.b,p);
   if(phase==='contact'){
-    if(e.body)e.body.power=(e.body.power??c.b.cl.bodyPower)*.92;
+    if(e.body)e.body.power=(e.body.power??c.b.cl.bodyPower)*(c.a.duo?.85:.92);
     if(p.motion==='swing')contact(c,e,p);
   }
   if(phase==='before'&&p.echo&&p.echo.until<=c.tick)delete p.echo;

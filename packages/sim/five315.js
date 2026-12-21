@@ -93,7 +93,14 @@ function potential(c,phase,e){
   }
   if(tick>=f.ready&&d>b.r+t.r+.01&&!(a.sig.grip39||b.grip||t.grip)){
     const lo=p(6)==='b'?.16:.20,hi=p(3)==='b'?.55:.60;
-    const ramp=Math.min(1,Math.max(0,(f.distance+(z==='a'?.10:0)-lo)/(hi-lo)));
+    // The other lane can help the meter, never the actual range check or the HUD.
+    const other=a.duo&&b.foes.find(enemy=>enemy!==t&&enemy.alive&&enemy.hp>0);
+    let gap=f.distance;
+    if(other){
+      const second=Math.hypot(other.x-b.x,other.y-b.y)/Math.min(a.width,a.height);
+      gap=.75*Math.min(gap,second)+.25*Math.max(gap,second);
+    }
+    const ramp=Math.min(1,Math.max(0,(gap+(z==='a'?.10:0)-lo)/(hi-lo)));
     const rate=8+28*ramp+2*(p(3)==='a')+3*(f.distance>=.5&&p(12)==='b')+4*!!(z&&p(18)==='b');
     f.charge=Math.min(100,f.charge+rate/60);
   }

@@ -37,7 +37,7 @@ export function portrait(ball, className = '') {
 
 export function weightLine(ball,{compact=false,party=false}={}){
   const {maxHp,bodyDamage}=signatureStats(ball.classId,ball.level,ball.modifiers,ball.prestige,ball.signature??ball,undefined,party);
-  const scale=ball.classId==='sig_pendulum'?.92:ordinaryBodyScale(ball.classId,ball.level,party);
+  const scale=ball.classId==='sig_pendulum'?(party?.85:.92):ordinaryBodyScale(ball.classId,ball.level,party);
   // Round as the server does before formatting fractional contact damage.
   const hp=Math.round(maxHp*10)/10,contact=Math.round(bodyDamage*scale*10)/10;
   if(compact)return '<small>HP '+hp+' · 몸통 데미지 '+contact+'</small>';

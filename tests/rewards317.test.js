@@ -1,3 +1,6 @@
+import {dispatch} from '../packages/sim/signature-expansion.js';
+import {outerBounce,phiTick} from '../packages/sim/phi3132.js';
+import {pendulum311} from '../packages/sim/pendulum-constraint311.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createArena,stepArena,boltPoint317,reward317,ordinaryContact317} from '../packages/sim/arena.js';
@@ -103,4 +106,36 @@ test('3.16.1 baseline · 45 classes retain identity, order and all 990 pairings'
     assert.deepEqual(rows[n++].split(',').slice(4,6),[ids[i],ids[j]]);
   }
   assert.equal(n,rows.length);
+});
+
+test('Duo-only trial winners · charge does not spoof HUD distance, fallback when a rival falls',()=>{
+  for(const alive of [true,false]){
+    const a=setup('sig_potential',10,true),[b,,x,y]=a.balls;
+    const f=b.sig.state.v315;
+    a.tick=10;
+    Object.assign(b,{x:30,y:110});
+    Object.assign(x,{x:108,y:110});
+    Object.assign(y,{x:212,y:110,alive});
+    f.ready=0;
+    dispatch(b,'step',null,x);
+    near(f.distance,.3);
+    // Lv.3 A and Lv.6 B. The far foe only changes the charge curve.
+    near(f.charge*60,10+28*((alive?.4:.3)-.16)/.44);
+  }
+});
+test('Solo and duo hint angles preserve speed and do not count another vertex',()=>{
+  for(const duo of [false,true]){
+    const a=setup('sig_golden_spin',10,duo),b=a.balls[0],c=b.sig.adapter;
+    a.tick=12;
+    Object.assign(b,{x:b.r+(a.width-2*b.r)*.382,y:b.r,vx:100,vy:0,kx:0,ky:0});
+    phiTick(c,'before');
+    outerBounce(c,{nx:0,ny:1});
+    near(Math.abs(Math.atan2(b.vy,b.vx))*180/Math.PI,duo?9:7);
+    near(Math.hypot(b.vx,b.vy),100);
+    assert.equal(c.s.state.phi.points.length,1);
+    const p=setup('sig_pendulum',16,duo).balls[0],e={body:{power:1}};
+    p.sig.state.pendulum.motion='free';
+    pendulum311(p.sig.adapter,'contact',e);
+    near(e.body.power,duo?.85:.92);
+  }
 });

@@ -306,10 +306,10 @@ test('T02 · shared central slam once per pass, twice per peak, no ally or rope 
   assert.equal(c.a.pending.length,0); // line crossings alone never attack
   near(touch(c,ally).power,base);assert.equal(p.maxHits,0);
   near(touch(c,x).power,base*1.65);
-  near(touch(c,y).power,base*.92);
+  near(touch(c,y).power,base*.85);
   assert.equal(p.maxHits,1);
   move(-.52);move(.01);near(touch(c,y).power,base*1.65);
-  move(.52);move(-.01);near(touch(c,x).power,base*.92);
+  move(.52);move(-.01);near(touch(c,x).power,base*.85);
   assert.equal(p.maxHits,2);
   pendulumKick311(c.a,c.b,101);
   assert.equal(activeArmor(c.a,c.b),null);
