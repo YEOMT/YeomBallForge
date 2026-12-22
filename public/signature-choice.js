@@ -14,9 +14,9 @@ export function choiceInfo(row,level,direction,build){
   const copy=raw=>({description:cardText[id]??raw,...(cardDetails[id]?{detail:cardDetails[id]}:{})});
   if(row.id==='sig_slot'&&build&&direction==='a'&&[3,6,9,12,18].includes(level)){
     const jackpot=level===9||level===18;
-    const before=(jackpot?2:16)+(jackpot?[9]:[3,6,12]).filter(l=>l<level&&build.augmentPicks?.[l]==='a').length;
+    const before=(jackpot?2:16)+2*(jackpot?[9]:[3,6,12]).filter(l=>l<level&&build.augmentPicks?.[l]==='a').length;
     return {name:row.pickNames[level][0],trigger:level===18?'각성 중':row.base,
-      description:(jackpot?'잭팟 ':'트리플 ')+before+'% → '+(before+1)+'%'};
+      description:(jackpot?'잭팟 ':'트리플 ')+before+'% → '+(before+(level===18?1:2))+'%'};
   }
   const passive=row.id==='sig_pure_basic'||row.id==='sig_rebound';
   if(level===16){

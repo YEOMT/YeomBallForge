@@ -3,7 +3,7 @@ v3:sig_fencing:3:a,sig_fencing,normal,3,augment,a,바늘끝,투셰 · 정밀,중
 v3:sig_fencing:3:b,sig_fencing,normal,3,augment,b,넓은 스텝,투셰 · 발놀림,외곽 반각 +5°
 v3:sig_fencing:3:c,sig_fencing,normal,3,augment,c,침착,투셰 · 리포스트,첫 실패부터 다음 성공 +0.07배 위력 예약 1회
 v3:sig_fencing:6:a,sig_fencing,normal,6,augment,a,날 세우기,투셰 · 정밀,모든 급소 +0.05배 위력
-v3:sig_fencing:6:b,sig_fencing,normal,6,augment,b,사뿐한 발,투셰 · 발놀림,"급소 성공 뒤 42틱 목표속도 +6%, 갱신만"
+v3:sig_fencing:6:b,sig_fencing,normal,6,augment,b,사뿐한 발,투셰 · 발놀림,성공 후 0.7초간 이동속도 +10%(중첩 불가)
 v3:sig_fencing:6:c,sig_fencing,normal,6,augment,c,칼받이,투셰 · 리포스트,실패 에피소드의 상대 몸통 피해만 -6%
 v3:sig_fencing:9:a,sig_fencing,normal,9,augment,a,명중의 결,투셰 · 정밀,연속 성공 두 번째부터 중앙 +0.17배 위력
 v3:sig_fencing:9:b,sig_fencing,normal,9,augment,b,반걸음,투셰 · 발놀림,성공 뒤 다음 접촉 1회만 반각 +10°
@@ -31,7 +31,7 @@ v3:sig_eclosion:9:b,sig_eclosion,hidden,9,augment,b,얇은 칼날,고치와 두 
 v3:sig_eclosion:9:c,sig_eclosion,hidden,9,augment,c,비켜 날기,고치와 두 날개 · 활공,"스침 뒤 18틱 목표속도 +9%, 비중첩"
 v3:sig_eclosion:12:a,sig_eclosion,hidden,12,augment,a,한 겹 더,고치와 두 날개 · 비단,고치 한도 +최대 체력의 1.4%
 v3:sig_eclosion:12:b,sig_eclosion,hidden,12,augment,b,접힌 독니,고치와 두 날개 · 비늘가루,"작은 스침 뒤 60틱 내 첫 몸통 +0.16배 위력, 1회"
-v3:sig_eclosion:12:c,sig_eclosion,hidden,12,augment,c,긴 활공,고치와 두 날개 · 활공,대형 날개 유지 +60틱
+v3:sig_eclosion:12:c,sig_eclosion,hidden,12,augment,c,긴 활공,고치와 두 날개 · 활공,큰 날개 지속시간 +1.5초
 v3:sig_eclosion:15:a,sig_eclosion,hidden,15,augment,a,탈피 본능,고치와 두 날개 · 비단,고치 필요 -6틱
 v3:sig_eclosion:15:b,sig_eclosion,hidden,15,augment,b,마지막 깃,고치와 두 날개 · 비늘가루,마지막 대형 스침 +0.20배 위력. 고치 파손 시 파손 보상에 대신 적용
 v3:sig_eclosion:15:c,sig_eclosion,hidden,15,augment,c,나비걸음,고치와 두 날개 · 활공,"대형 재무장 -6틱, 소형 -10틱"
@@ -64,7 +64,7 @@ v3:sig_polarity:20:b,sig_polarity,hidden,20,transcend,b,순환 전류,주먹과 
 v3:sig_polarity:20:c,sig_polarity,hidden,20,transcend,c,극점 충돌,주먹과 별 · 교차,다음 충돌을 강화하고 맞물림도 함께 쓰면 위력이 더 커져요.
 v3:sig_paint:3:a,sig_paint,hidden,3,augment,a,원색,스탬프 인쇄 · 발색,모든 파열 +0.08배 위력
 v3:sig_paint:3:b,sig_paint,hidden,3,augment,b,넓적붓,스탬프 인쇄 · 붓질,길이 +10
-v3:sig_paint:3:c,sig_paint,hidden,3,augment,c,잉크 자국,스탬프 인쇄 · 도장,도장 +36틱
+v3:sig_paint:3:c,sig_paint,hidden,3,augment,c,잉크 자국,스탬프 인쇄 · 도장,도장 지속시간 +1초
 v3:sig_paint:6:a,sig_paint,hidden,6,augment,a,겹칠,스탬프 인쇄 · 발색,"같은 벽 연속 설치, 두 띠가 짧은 띠 기준 절반 이상 겹치면 새 띠 +0.12배 위력, 비누적"
 v3:sig_paint:6:b,sig_paint,hidden,6,augment,b,속건,스탬프 인쇄 · 붓질,예고 12→9틱
 v3:sig_paint:6:c,sig_paint,hidden,6,augment,c,전사,스탬프 인쇄 · 도장,"예고 중 도장만 가능, 파열은 여전히 불가"

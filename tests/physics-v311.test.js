@@ -20,6 +20,7 @@ function match(i,zone,ultimate,rival='sig_pure_basic',seed=7323){
 // every other coefficient fixed when comparing the legal triggering action.
 function fixture(i,pick='',zone='',ultimate=''){
   const a=match(i,zone||'a',ultimate||'a'),[b,t]=a.balls,c=b.sig.adapter;
+  b.sig.focus=undefined; // the isolated fixture has at most one pick
   b.sig.public.augmentPicks=pick?{[Number(pick.slice(0,-1))]:pick.at(-1)}:{};
   if(zone)b.sig.zone={left:0,right:a.width,rightClosed:true,bottom:a.height};
   if(ultimate)b.sig.charged=true;
@@ -80,10 +81,10 @@ test('mason · 18 modifiers, A/B installations and finite C shatter',()=>{
   near(lifetime(wall('9a'))-lifetime(base),10);
   near(wall('3b').w.damage/w.damage,1.05);
   near(wall('15b').w.damage/w.damage,1.08);
-  near(wall('6b').w.restitution-w.restitution,.04);
+  near(wall('6b').w.restitution-w.restitution,.08);
   near(ram(wall('9b')).h.push-ram(base).h.push,.05*base.c.J);
   near(Math.abs(ram(wall('12b')).body.heading-ram(wall()).body.heading),Math.PI/30);
-  near(wall('3c').w.activeTick,w.activeTick-2);
+  near(wall('3c').w.activeTick,w.activeTick-4);
   near(wall('6c').state.ready,base.state.ready-9);
   const bad={x:166,y:194,vx:0,vy:160};
   assert.ok(!wall('','', '',bad).w&&wall('9c','','',bad).w);
@@ -277,7 +278,10 @@ test('sporearmor · finite direct defense, 18 augments, both domains and no recu
   near(shield('9c').cloud.until-base.cloud.until,10);
   const echo=shield('12c');
   echo.a.tick=echo.cloud.until;echo.c.run(echo.c,'step');
-  assert.ok(echo.state.scatter);assert.equal(echo.state.clouds.length,0);assert.equal(echo.a.pending.length,0);
+  assert.ok(echo.state.scatter);assert.equal(echo.state.clouds.length,0);assert.equal(echo.a.pending.length,1);
+  assert.equal(echo.a.pending[0].kind,'spore311-scatter');
+  near(echo.a.pending[0].power*echo.c.b.atk,echo.cloud.each*.15);
+  echo.c.run(echo.c,'step');assert.equal(echo.a.pending.length,1);
   near(shield('15c').state.ready-base.state.ready,-10);
   const spores=shield('','a'),shell=shield('','b');
   near(spores.mark.base/base.mark.base,1.15);

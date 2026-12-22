@@ -29,9 +29,9 @@ function gather(c,d){
   const picked=[];
   for(const item of d.items){
     const boosted=inside&&zone(item);
-    const radius=Math.min(16,7+(p(3)==='b'?2:0)+(d.count>=10&&p(9)==='b'?3:0)+(boosted&&p(18)==='b'?2:0));
+    const radius=Math.min(16,7+(c.s.focus==='b'?2:0)+(p(3)==='b'?2:0)+(d.count>=10&&p(9)==='b'?3:0)+(boosted&&p(18)==='b'?2:0));
     const assist=d.help?.id===item.id&&tick>=d.help.from;
-    const v=assist?(p(15)==='b'?37.5:30):guide===item?25:0;
+    const v=assist?(p(15)==='b'?45:30):guide===item?25:0;
     item.px=item.x;item.py=item.y;
     if(v){
       const k=Math.min(1,v/60/Math.max(.001,dist(item)));
@@ -80,9 +80,9 @@ export function pantry(c,phase,e){
   const z=zone();
   const growth=clamp(d.count*(.02+(p(3)==='a'?.0015:0)+(p(12)==='a'?.002:0)+(z==='a'?.006:0))+
     (p(9)==='a'&&d.count>=7?.04:0)+(done?(p(15)==='a'?.68:.62):0),0,1.20);
-  const unit=c.D*(1+growth)*(done?(b.level>=15?1.34:1.16):.91);
+  const unit=c.D*(1+growth)*(done?(b.level>=15?1.34:1.16):.91*.97);
   if(done)e.body.reward317='pantry';
-  let bonus=unit*((d.season?.05:0)+(z&&p(18)==='a'?.05:0));
+  let bonus=(done&&!d.firstSmash&&s.focus==='a'?.12*unit:0)+unit*((d.season?.05:0)+(z&&p(18)==='a'?.05:0));
   d.season=false;
   const lane=d.trio?'b':c.use();
   if(lane==='a')bonus+=.35*unit;
@@ -92,7 +92,7 @@ export function pantry(c,phase,e){
     if(!--d.trio.left)d.trio=null;
   }
   if(lane==='c'){bonus+=.20*unit;c.kick(b,-e.nx,-e.ny,.10*e.J_actual);}
-  const push=(p(6)==='c'?.05:0)+(done?(p(15)==='c'?.68:.60):0)+(lane==='c'?.25:0);
+  const push=(done&&s.focus==='c'?.10:0)+(p(6)==='c'?.05:0)+(done?(p(15)==='c'?.68:.60):0)+(lane==='c'?.25:0);
   if(push)c.kick(t,e.nx,e.ny,push*e.J_actual);
   if(lane)c.note('pantry-'+lane,{rootAttackId:e.rootAttackId,count:d.trio?.left??0,abilityId:s.ultimate.id});
   bodyBudget(c,e,unit*(b.contactScale??1)+bonus);

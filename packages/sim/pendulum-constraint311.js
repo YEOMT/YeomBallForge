@@ -97,7 +97,7 @@ export function sweep317(a,b,p){
 function fly(a,b,p,tick){
   resetMomentum(a,b,p);
   p.motion='flight';
-  p.releasedAt=tick;
+  p.releasedAt=tick;p.freeTicks=FREE_TICKS;
   p.arcUntil=-1;
 }
 
@@ -106,6 +106,14 @@ function fly(a,b,p,tick){
 export function pendulumKick311(a,b,accepted){
   const p=b.sig?.state.pendulum;
   if(p&&accepted>=BREAK_SPEED&&p.motion!=='held')fly(a,b,p,a.tick);
+}
+
+// Called only by a committed enemy shot, after all grip/armor/cancel checks.
+export function releaseShot318(a,b){
+  const p=b.sig?.state.pendulum;
+  if(!p||p.motion==='held')return;
+  fly(a,b,p,a.tick);
+  p.freeTicks=40;
 }
 
 function checkRelease(a,b,p){
@@ -152,16 +160,16 @@ export function movePendulum311(a,b,slow=1){
   const c=b.sig.adapter,p=c.s.state.pendulum;
   const z=c.zone(),pick=c.p;
   checkRelease(a,b,p);
-  if(p.motion==='flight'&&a.tick-p.releasedAt>FREE_TICKS)p.motion='return';
+  if(p.motion==='flight'&&a.tick-p.releasedAt>(p.freeTicks??FREE_TICKS))p.motion='return';
   if(p.motion==='flight'||(p.motion==='return'&&!reel(a,b,p,slow)))return false;
   project(b,p);
   // A portal or a force field can alter momentum but never move
   // the anchor. Start this sweep from the last point on the rope.
   sync(b,p);b.px=b.x;b.py=b.y;b.previousAngle=b.angle;
-  const freq=1+(pick(3)==='a'?.03:0)+(pick(9)==='a'?.03:0)+(pick(15)==='a'?.04:0)
+  const freq=1+(c.s.focus==='a'?.04:0)+(pick(3)==='a'?.03:0)+(pick(9)==='a'?.03:0)+(pick(15)==='a'?.04:0)
     +(z==='a'?.15:z==='b'?-.07:0)+(z&&pick(18)==='a'?.05:0);
-  const target=Math.min(p.hard-.01,.51+(pick(3)==='b'?.02:0)+(pick(12)==='b'?.02:0)
-    +(pick(15)==='b'?.02:0)+(z==='b'?.065:z==='a'?-.045:0)+(z&&pick(18)==='b'?.03:0));
+  const target=Math.min(p.hard-.01,.51+(pick(3)==='b'?.04:0)+(pick(12)==='b'?.04:0)
+    +(pick(15)==='b'?.04:0)+(z==='b'?.065:z==='a'?-.045:0)+(z&&pick(18)==='b'?.03:0));
   // The orbit's commanded amplitude varies by zone and build. The hard
   // safety stop beyond that orbit is not a reachable turning point.
   p.amplitude=target;
@@ -178,7 +186,7 @@ export function movePendulum311(a,b,slow=1){
   else if(abs>.025)p.direction=-Math.sign(p.theta);
   // Compress the impulse recovery window without losing its motor assistance.
   const recovery=pick(12)==='a'?46:50;
-  const gain=1.45*(abs>target*.68&&pick(9)==='b'?1.04:1)
+  const gain=(c.s.focus==='b'&&abs>target*.68?1.73:1.45)*(abs>target*.68&&pick(9)==='b'?1.04:1)
     *(1+.28*p.restore*50/recovery);
   const motor=clamp(gain*energyError,-2.65,2.65)*p.direction;
   p.restore=Math.max(0,p.restore-1/recovery);
@@ -275,7 +283,7 @@ function contact(c,e,p){
   c.note('pendulum311-contact',{x:e.x,y:e.y,rootAttackId:e.rootAttackId,central:center});
   if(!center)return;
   const ult=c.use();
-  const gain=1+(pick(3)==='c'?.05:0)+(precise&&pick(9)==='c'?.06:0)
+  const gain=1+(slam&&c.s.focus==='c'?.16:0)+(pick(3)==='c'?.05:0)+(precise&&pick(9)==='c'?.06:0)
     +(precise&&pick(15)==='c'?.07:0);
   const degrees=Math.abs(p.theta)*180/Math.PI;
   const precision=b.level!==19?1:degrees<=5?1.35:degrees<=10?1.15:1;

@@ -72,7 +72,7 @@ test('X04 · seed bloom after existing branches, front/side/still and post-trans
 });
 test('X05 · ordinary body is not a second skill multiplier or a change to party bulk',()=>{
   for(const level of [1,2,3,9,10,14,15,16,18,19,20,21,22,23]){
-    for(const [id,mult] of [['sig_daesong',level<=15?.92:.85],['sig_shooter',.88],
+    for(const [id,mult] of [['sig_daesong',level<=15?.92:.85],['sig_shooter',.88*.975],
       ['sig_potential',level<=15?.95:.86],['sig_paint',.88],['sig_one_punch',1]]){
       const solo=setup(id,level),duo=setup(id,level,true);
       const s=solo.balls[0],d=duo.balls[0];
@@ -90,7 +90,7 @@ test('X05 · ordinary body is not a second skill multiplier or a change to party
 test('3.16.1 practice · preserve all choices, prestige, bulk and investment, apply revision once',()=>{
   const lesson=createPracticeLesson([['meaning',['a','b'],1]],'old',{rulesetId:'signature-v3'});
   const b=lesson.inventory.slots[0];
-  const prev={...SIGNATURE_META,buildVersion:'3.16.1',combatVersion:'3.16.1',contentVersion:'3.16.1',abilityRevision:23};
+  const prev={...SIGNATURE_META,economyVersion:'signature-economy-v3.15.0',buildVersion:'3.16.1',combatVersion:'3.16.1',contentVersion:'3.16.1',abilityRevision:23};
   Object.assign(b,signaturePreset('sig_slot',19,'abcabca','b',3,'c'),prev,{investedTickets:133,revision:64});
   const expected=structuredClone(lesson.inventory);Object.assign(expected.slots[0],SIGNATURE_META);
   tickPracticeLesson(lesson,1);tickPracticeLesson(lesson,2);

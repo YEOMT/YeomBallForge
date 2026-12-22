@@ -6,9 +6,9 @@ import {signatureProfile,signatureStats} from '../packages/content/signature-sta
 
 const id='sig_pure_basic';
 // Expected deltas relative to the unmodified profile, in card order.
-const cards={3:['4 3','0 0 0 2 0 2','2 0 3'],6:['0 4 2','0 0 2 2','3 0 0 0 -3'],
+const cards={3:['6 3','0 0 0 4 0 4','2 0 3'],6:['0 4 2','0 0 2 2','3 0 0 0 -3'],
   9:['4 3','0 0 0 1 0 3','0 0 4'],12:['0 4 3','0 0 0 2 0 3','3 0 0 0 -3'],
-  15:['4 3','0 0 3 2','2 0 4'],16:['8 8 0 -3','4 0 5 2'],
+  15:['6 3','0 0 3 4','2 0 4'],16:['8 8 0 -3','4 0 5 2'],
   18:['4 0 4','0 0 0 2 0 3','0 3 3'],20:['8 8','0 0 0 5 0 10','5 4 5']};
 const fields=['hpScale','mass','bodyPower','speed','kickFactor','kickBounce'];
 const limits=[Infinity,Infinity,Infinity,Infinity,1,.78];

@@ -11,7 +11,7 @@ const build=(id,name,pattern='abc',domain='a')=>[id,'sig_'+name,19,pattern,domai
 // Real server context, contact and wall hooks. Remove unrelated passives to
 // isolate a single card even when earlier tiers have different directions.
 function fixture(name,picks={},domain,ult,level=20){
-  const a=contactArena([['me','sig_'+name,level-1,ult||'a',domain||'a'],build('them','brawler')],{seed:'normal39'});
+  const a=contactArena([['me','sig_'+name,level-1,'abcabc'+(ult||'a'),domain||'a'],build('them','brawler')],{seed:'normal39'});
   const b=a.index.get('me'),t=a.index.get('them'),c=b.sig.adapter;
   const s=b.sig.state;
   // Isolate the individual card coefficients at 1D. The separate growth

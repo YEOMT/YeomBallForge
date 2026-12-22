@@ -24,7 +24,7 @@ export function sporeDefend311(a,h,value){
     +(p(18)==='b'&&z?.06:0);
   const relief=.31*multiplier+(p(12)==='b'?.04:0)+(z==='b'?.10:0)+(ult?.16:0);
   const blocked=Math.min(c.skillUnit*(ult?.84:.52),value*Math.min(.62,relief));
-  s.guardAt=c.tick+96-(p(9)==='b'?8:0);
+  s.guardAt=c.tick+96-(c.s.focus==='b'?15:0)-(p(9)==='b'?8:0);
   if(ult){
     s.counterUntil=c.tick+90;
     s.ready=Math.min(s.ready,c.tick);
@@ -43,7 +43,7 @@ function release(c,s,h,offense){
   const charged=c.ult==='a';
   const count=spread?2:1;
   const duration=68+(p(3)==='c'?8:0)+(p(9)==='c'?10:0);
-  const radius=(spread?23:offense?22:30)*(1+(z==='a'?.06:0)+(p(6)==='c'?.05:0)+(p(18)==='c'&&z?.07:0));
+  const radius=(spread?23:offense?22:30)*(1+(c.s.focus==='c'?.12:0)+(z==='a'?.06:0)+(p(6)==='c'?.05:0)+(p(18)==='c'&&z?.07:0));
   const poison=120+(p(6)==='a'?8:0);
   const dose=c.skillUnit*(offense?.69:.95)*(1+(p(3)==='a'?.05:0)
     +(p(9)==='a'?.06:0)+(p(15)==='a'?.08:0)+(p(18)==='a'&&z?.10:0)
@@ -51,8 +51,8 @@ function release(c,s,h,offense){
   // Prorate the extra eight ticks at the same rate, but keep the four
   // server pulses 30 ticks apart. No unbudgeted expiry hit is created.
   const each=dose*(spread?1.15:1)/count*(poison/120);
-  const last=p(12)==='a'?.07:0;
-  const root=c.root(count*each*(1+last/4)*(charged?1.5:1));
+  const last=(p(12)==='a'?.07:0)+(c.s.focus==='a'?.07:0);
+  const root=c.root(count*each*((1+last/4)*(charged?1.5:1)+(p(12)==='c'?.15:0)));
   if(counter)root.abilityId=c.s.ultimate.id;
   // Spawn on the victim's surface, including distant direct projectile
   // attacks. The shooter must actually enter the stationary cloud to pay.
@@ -72,7 +72,11 @@ function release(c,s,h,offense){
 
 function expire(c,s,cloud){
   const {x,y,r,root}=cloud;
-  if(c.p(12)==='c')s.scatter=point(cloud,c.tick);
+  if(c.p(12)==='c'){
+    s.scatter=point(cloud,c.tick);
+    for(const t of c.a.duo?c.b.foes:[c.t])if(t.alive&&distance(cloud,t)<=r+t.r)
+      areaHit(c,root,'spore311-scatter',cloud.each*.15,t,{x,y});
+  }
   if(!cloud.bloom)return;
   s.burst=point(cloud,c.tick);
   c.note('spore311-burst',{x,y,r,rootAttackId:root.id,abilityId:root.abilityId});

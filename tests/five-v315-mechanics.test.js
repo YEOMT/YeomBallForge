@@ -60,11 +60,11 @@ test('315 potential · charge curve endpoints, zone-only virtual distance, actua
   x.apart(.4*L);x.step(1);near(x.f.charge*60,24);
   x.zone();x.step(2);near(x.f.charge*60,24+31);near(x.view().distance,.4);
   x.apart(.6*L);x.f.charge=100;x.charge();x.step(3);x.step(15);
-  near(x.damage(),(1.4+.10+.20+.15+.95)*1.14);near(x.a.pending.at(-1).push,.23*x.c.J);
+  near(x.damage(),(1.4+.10+.20+.15+.95+.18)*1.14);near(x.a.pending.at(-1).push,.23*x.c.J);
   assert.equal(x.f.charge,6);
   const y=voltage(20,'b','b');
   y.apart(.16*L);y.step(1);near(y.f.charge*60,8);
-  y.apart(.55*L);y.zone();y.step(2);near(y.f.charge*60,8+36+3+4);
+  y.apart(.55*L);y.zone();y.step(2);near(y.f.charge*60,8+36+5+3+4);
   y.f.charge=100;y.charge();y.step(4);y.step(16);near(y.damage(),(1.4)*1.14);
   near(y.f.shield,.03*y.b.initialMaxHp);assert.equal(y.f.charge,55);
   for(const [start,expected] of [[80,1.75],[230,1.4]]){
@@ -76,7 +76,7 @@ test('315 potential · charge curve endpoints, zone-only virtual distance, actua
 test('315 potential · approach only, per-owner repel, reduction applies to first body receipt, surge primes one discharge',()=>{
   const x=voltage(20,'c','a',true),{b,c,t,f}=x;
   x.zone();x.charge();x.apart(b.r*3);f.previous=b.r*4;
-  x.step(1);near(t.kx,.47*c.J/t.cl.mass);near(b.kx,-.47*c.J/b.cl.mass);
+  x.step(1);near(t.kx,.55*c.J/t.cl.mass);near(b.kx,-.55*c.J/b.cl.mass);
   assert.equal(f.nextRepel,85);assert.equal(t.sig.state.v315.nextRepel,0);
   assert.ok(f.charge>=30&&f.charge<31);
   near(guard315(c,{share314:0},100),100);
@@ -126,7 +126,7 @@ test('315 meteor · wall boost, first front only, recoil, ordinary and ultimate 
   x.zone();x.charge();const at=startMeteor(x);wall(x,at);x.call(at+1);
   near(x.s.state.drive,1.55);
   const hit=x.contact(at+1);
-  near(hit.signatureDirect/x.c.D,.40+.06+.09+.18+.12+.12+.95);
+  near(hit.signatureDirect/x.c.D,.40+.06+.09+.18+.12+.12+.95+.13);
   near(hit.push/x.c.J,.35+.08+.25);near(x.b.kx,.1*x.c.J/x.b.cl.mass);
   x.call(at+24);near(x.s.state.drive,1.45);
   assert.equal(x.contact(at+25).signatureDirect,undefined);
@@ -134,20 +134,20 @@ test('315 meteor · wall boost, first front only, recoil, ordinary and ultimate 
 test('315 meteor · split tails share cooldown, three-hit cap and third-hit bonus',()=>{
   const x=meteor(20,'b','b');
   x.zone();x.charge();const at=startMeteor(x);
-  near(x.view().tail,4.85);near(x.view().half,32.5*Math.PI/180);assert.equal(x.view().split,true);
+  near(x.view().tail,4.85+.25);near(x.view().half,32.5*Math.PI/180);assert.equal(x.view().split,true);
   behind(x);for(let i=0;i<61;i++)x.step(at+i);
   assert.equal(x.a.pending.length,3);
   x.a.pending.forEach((h,i)=>{
-    near(h.power*x.b.atk/x.c.skillUnit,.18+.02+.035+.28+(i===2?.12:0));
+    near(h.power*x.b.atk/x.c.skillUnit,.18+.02+.035+.28+(i===2?.21:0));
     near(h.push,.10*x.c.J);
   });
 });
 test('315 meteor · one charging bounce, one extension per burst, exactly two echoes with 60% power',()=>{
   const x=meteor(20,'c');
-  assert.equal(x.f.end,145);wall(x,1);wall(x,8);assert.equal(x.f.end,135);
+  assert.equal(x.f.end,139);wall(x,1);wall(x,8);assert.equal(x.f.end,129);
   x.charge();x.zone();const at=startMeteor(x);
   near(x.s.state.drive,1.5);behind(x);x.step(at);x.step(at+1);
-  assert.equal(x.f.end,at+72+8+10);
+  assert.equal(x.f.end,at+72+8+10+12);
   x.s.zone=null;
   for(let i=0;i<2;i++){
     x.call(x.f.end);assert.equal(x.f.phase,'pause');
@@ -189,7 +189,7 @@ test('315 daesong · power and extra-jab conversion, range transfer and minimum 
   assert.equal(x.f.phase,'windup');assert.equal(x.f.end,69);
   x.step(68);assert.equal(x.a.pending.length,0);
   x.step(69);near(x.damage(),(.54+.10+.36+.18+.18*.9+.25+.14+1)*1.15);
-  near(x.view().reach,3.5);near(x.a.pending[0].push/x.c.J,.22+.10+.12+.30);
+  near(x.view().reach,3.5);near(x.a.pending[0].push/x.c.J,.22+.10+.12+.30+.08);
   const y=boxer(20,'bbbbabb','b');
   y.zone();y.charge();begin(y);
   assert.equal(y.f.end,67);y.step(67);
@@ -205,18 +205,18 @@ test('315 daesong · six jabs, real paid-all requirement and chase re-entry with
       if(miss&&j===3){x.apart(20*x.b.r);x.step(72);continue;}
       x.apart(4*x.b.r);payJab(x,57+5*j);near(x.damage(),(.215)*1.15);near(x.view().reach,3.6);
     }
-    x.step(92);near(x.damage(),(.54+.48+(miss?0:.24))*1.15);
+    x.step(92);near(x.damage(),(.54+.48+(miss?0:.28+.12))*1.15);
   }
   const y=boxer(20,'c');
   y.zone();y.charge();y.apart(9.5*y.b.r);y.call(45);
   y.b.vx=0;y.b.vy=100;y.call(57);
-  near(y.s.state.drive,1.43);near(y.f.angle,82*Math.PI/180);
-  assert.equal(y.f.end,84);
-  y.call(84);y.step(84);y.step(91);y.step(101);y.call(101,'post');
-  assert.equal(y.f.end,176);assert.equal(y.f.repeatAt,121);
-  y.apart(4*y.b.r);y.call(121);y.step(121);near(y.damage(),(.18*.75)*1.15);
-  y.step(128);y.step(138);y.call(138,'post');near(y.damage(),((.54+.25)*.75)*1.15);
-  y.call(158);assert.equal(y.f.phase,'wait');assert.equal(y.f.procs,2);
+  near(y.s.state.drive,1.53);near(y.f.angle,82*Math.PI/180);
+  assert.equal(y.f.end,88);
+  y.call(88);y.step(88);y.step(95);y.step(105);y.call(105,'post');
+  assert.equal(y.f.end,180);assert.equal(y.f.repeatAt,125);
+  y.apart(4*y.b.r);y.call(125);y.step(125);near(y.damage(),(.18*.75)*1.15);
+  y.step(132);y.step(142);y.call(142,'post');near(y.damage(),((.54+.25)*.75)*1.15);
+  y.call(162);assert.equal(y.f.phase,'wait');assert.equal(y.f.procs,2);
 });
 test('315 daesong · grab takes priority over chase motion',()=>{
   const x=boxer();
@@ -276,9 +276,9 @@ test('315 slot · fire consumption, best-only jackpot, lightning speed, replaced
   paid(x,'double','fire');at=paid(x,'jackpot','star');
   hit=x.contact(at+20);near(hit.signatureDirect,x.c.D*.75);assert.equal(hit.push,undefined);
   near(x.s.state.drive,1.35);near(x.f.shield,.12*x.b.initialMaxHp);
-  x.call(at+180);near(x.s.state.drive,1);
+  x.call(at+209);assert.ok(x.s.state.drive>1);x.call(at+210);near(x.s.state.drive,1);
   at=paid(x,'triple','lightning');near(x.s.state.drive,1.40);
-  x.call(at+180);near(x.s.state.drive,1);
+  x.call(at+209);assert.ok(x.s.state.drive>1);x.call(at+210);near(x.s.state.drive,1);
   const y=slot(20,'b');at=paid(y,'double','lightning');near(y.s.state.drive,1.15);
   assert.equal(y.f.lightningUntil,at+150);
 });
@@ -290,10 +290,10 @@ test('315 slot · real healing cap, overflow, shield limit, deadline and best re
   for(let i=0;i<3;i++)paid(x,'triple','cherry');
   near(x.f.healed,.18*max);near(x.b.hp,.68*max);
   paid(x,'triple','gem');near(x.f.shield,.12*max);
-  x.zone();const at=paid(x,'triple','gem');near(x.f.shield,.13*max);
+  x.zone();const at=paid(x,'triple','gem');near(x.f.shield,.14*max);
   assert.equal(x.f.shieldUntil,at+300);
-  near(guard315(x.c,{},.1*max),0);near(guard315(x.c,{},.05*max),.02*max);
-  x.s.zone=null;paid(x,'double','gem');near(x.f.shield,.05*max);
+  near(guard315(x.c,{},.1*max),0);near(guard315(x.c,{},.05*max),.01*max);
+  x.s.zone=null;paid(x,'double','gem');near(x.f.shield,.06*max);
   paid(x,'miss');near(x.f.shield,0);
   x.call(x.f.shieldUntil);near(guard315(x.c,{},100),100);
 });
@@ -302,10 +302,10 @@ test('315 slot · first-stop zone snapshot, no downgrade or reservation chain, s
   x.zone();
   const first=lock(x,'double','cherry');
   x.s.zone=null;x.call(first+84);
-  assert.equal(x.f.reserve,'cherry');assert.equal(x.f.next-first,300-12-18-18);
+  assert.equal(x.f.reserve,'cherry');assert.equal(x.f.next-first,300-24-30-18);
   x.zone();paid(x,'miss');assert.equal(x.view().prize,'cherry');assert.equal(x.f.reserve,null);
-  paid(x,'miss');assert.equal(x.view().grade,'miss');assert.equal(x.f.next-x.f.start,300-12-18-18-18);
-  assert.equal(first,78);
+  paid(x,'miss');assert.equal(x.view().grade,'miss');assert.equal(x.f.next-x.f.start,210);
+  assert.equal(first,66);
   const y=slot(20,'a','b');
   for(const [raw,final] of [['miss','double'],['double','triple'],['triple','triple'],['jackpot','jackpot']]){
     y.charge();paid(y,raw,raw==='jackpot'?'star':'fire');
@@ -321,7 +321,7 @@ test('315 slot · first-stop zone snapshot, no downgrade or reservation chain, s
 });
 test('315 slot · fever is exactly two starts, miracle converts next double or adds one second-result strike',()=>{
   const x=slot(20,'b');x.charge();
-  for(const period of [180,180,270]){
+  for(const period of [180,180,246]){
     paid(x,'double');assert.equal(x.f.next-x.f.start,period);
   }
   const y=slot(20,'c');y.charge();paid(y,'miss');near(y.damage(),.12);
@@ -399,6 +399,7 @@ test('315 · protected or teleported targets cannot receive fabricated attack re
 function isolated(job,level,pick,enabled){
   const area=level===16?pick:level===18&&job==='slot'?'b':'a';
   const x=fixture(job,20,pick,area);
+  x.s.focus=undefined; // at most one ordinary pick remains after isolation
   for(const key of Object.keys(x.s.public.augmentPicks)){
     if(!enabled||+key!==level)delete x.s.public.augmentPicks[key];
   }
@@ -442,7 +443,7 @@ ability('potential',{
   '9b':[x=>{repel(x);x.call(3);return x.s.state.drive;},1,1.08],
   '9c':[x=>{repel(x);return guard315(x.c,{share314:1},100);},100,90],
   '12a':[x=>{release(x);return x.a.pending.at(-1).push/x.c.J;},.15,.23],
-  '12b':[rate(.6),36,39],
+  '12b':[rate(.6),36,41],
   '12c':[x=>{repel(x);return x.f.nextRepel-2;},108,96],
   '15a':[release,(1.40)*1.14,(1.60)*1.14],
   '15b':[x=>{x.contact(3);return x.f.ready-3;},18,12],
@@ -463,7 +464,7 @@ const meteorTail=x=>{const at=startMeteor(x);behind(x);x.step(at);return x.damag
 ability('meteor',{
   '3a':[headOn,.4,.46],
   '3b':[meteorTail,.18,.20],
-  '3c':[x=>x.f.end,151,145],
+  '3c':[x=>x.f.end,151,139],
   '6a':[meteorKick,.35,.43],
   '6b':[x=>{startMeteor(x);return x.view().tail;},3.5,3.85],
   '6c':[x=>{startMeteor(x);return x.s.state.drive;},1.45,1.50],
@@ -513,12 +514,12 @@ ability('daesong',{
   '6c':[x=>{x.apart(x.b.r*9.5);x.call(45);return x.f.phase;},'wait','guard'],
   '9a':[heavy,(.54)*1.15,(.90)*1.15],
   '9b':[x=>{begin(x);x.step(57);return x.damage();},(.18)*1.15,(.215)*1.15],
-  '9c':[x=>chase(x).end-57,22,27],
+  '9c':[x=>chase(x).end-57,22,31],
   '12a':[x=>{finish(x);return x.view().reach;},3,3.5],
   '12b':[jabCount,2,3],
   '12c':[x=>chase(x).angle*180/Math.PI,84,82],
   '15a':[heavy,(.54)*1.15,(.54+.18+.18*2*.9)*1.15],
-  '15b':[x=>finish(x,true),(.54)*1.15,(.78)*1.15],
+  '15b':[x=>finish(x,true),(.54)*1.15,(.82)*1.15],
   '15c':[x=>{finish(x);x.call(x.a.tick,'post');return x.f.end-x.a.tick;},120,90],
   '16a':[heavy,(.54)*1.15,(.79)*1.15],
   '16b':[jabCount,2,3],
@@ -547,10 +548,10 @@ function slotGuard(grade,prize){
 }
 ability('slot',{
   '3a':[naturalAt(.815),'double','triple'],
-  '3b':[x=>x.f.next,90,78],
+  '3b':[x=>x.f.next,90,66],
   '3c':[x=>{x.b.hp/=2;paid(x,'double','cherry');return x.f.healed/x.b.initialMaxHp;},.025,.03],
   '6a':[naturalAt(.815),'double','triple'],
-  '6b':[period,300,288],
+  '6b':[period,300,276],
   '6c':[slotGuard('double','gem'),.04,.05],
   '9a':[naturalAt(.975),'triple','jackpot'],
   '9b':[period,300,282],
@@ -559,7 +560,7 @@ ability('slot',{
   '12b':[slotDuration('lightning','lightningUntil'),120,150],
   '12c':[slotGuard('double','cherry'),0,.025],
   '15a':[x=>{x.call(90);x.f.base={grade:'double',prize:'gem'};x.f.draw=()=>0;x.call(123);x.call(174);return x.view().grade;},'double','triple'],
-  '15b':[period,300,282],
+  '15b':[period,300,270],
   '15c':[slotDuration('gem','shieldUntil'),240,300],
   '16a':[x=>{
     x.call(90);x.f.base={grade:'miss',prize:'gem'};x.f.draw=()=>.5;

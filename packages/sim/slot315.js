@@ -9,8 +9,8 @@ const counts=()=>({miss:0,double:0,triple:0,jackpot:0});
 // Percent points move only from miss. Compare against exact final
 // boundaries, avoiding accumulated floating point error in the cutoffs.
 export function slotOdds317(p,zone){
-  const triple=16+(p(3)==='a')+(p(6)==='a')+(p(12)==='a');
-  const jackpot=2+(p(9)==='a')+!!(zone&&p(18)==='a');
+  const triple=16+2*(p(3)==='a')+2*(p(6)==='a')+2*(p(12)==='a');
+  const jackpot=2+2*(p(9)==='a')+!!(zone&&p(18)==='a');
   return {miss:53-triple-jackpot,double:47,triple,jackpot};
 }
 export function grade315(r,table){
@@ -84,10 +84,11 @@ function reward(c,f){
   const {tick,b,p}=c;
   const {grade,prize,zone,ult,fallback}=f.result;
   const triple=grade==='triple',miss=grade==='miss';
+  const extra=c.s.focus==='a'&&(triple||grade==='jackpot')?30:0;
   f.paid=true;f.procs++;f.finalCounts[grade]++;
   f.previousMiss=miss;
-  f.next=f.start+(f.fever?180:Math.max(210,300-12*(p(6)==='b')-18*(p(15)==='b')
-    -18*(miss&&p(9)==='b')-18*!!(zone&&p(18)==='b')));
+  f.next=f.start+(f.fever?180:Math.max(210,300-24*(p(6)==='b')-30*(p(15)==='b')
+    -12*(miss&&c.s.focus==='b')-18*(miss&&p(9)==='b')-18*!!(zone&&p(18)==='b')));
   if(f.fever)f.fever--;
   const units=(miss?.12:0)+.70*fallback;
   if(units>0&&!untouchable(c.t,tick)){
@@ -109,20 +110,20 @@ function reward(c,f){
     }
     case 'lightning':
       f.speed=Math.max(tick<f.lightningUntil?f.speed:0,triple?.40:.15);
-      f.lightningUntil=Math.max(f.lightningUntil??0,tick+(triple?180:120)+30*(p(12)==='b'));
+      f.lightningUntil=Math.max(f.lightningUntil??0,tick+extra+(triple?180:120)+30*(p(12)==='b'));
       if(triple)f.lightningHit=true;
       break;
     case 'fire':
       f.fire=Math.max(f.fireHits&&tick<f.fireUntil?f.fire:0,triple?.75:.32);
       f.fireHits=Math.max(tick<f.fireUntil?f.fireHits:0,triple?2:1);
-      f.fireUntil=tick+360;
+      f.fireUntil=tick+360+extra;
       break;
     case 'gem':
-      shield(c,f,(triple?.12:.04)+.01*(p(6)==='c'),240+60*(p(15)==='c'));
+      shield(c,f,(triple?.12:.04)+.01*(p(6)==='c')+.01*(c.s.focus==='c'),240+extra+60*(p(15)==='c'));
       if(triple)mergeArmor(c.a,b,'slot-gem',b.id+':gem:'+f.spin,36);
       break;
     case 'star':
-      f.jackpotUntil=tick+180;
+      f.jackpotUntil=tick+180+extra;
       b.cl.mass=b.baseCombat.mass*1.25;
       shield(c,f,.12,180);
       mergeArmor(c.a,b,'slot-jackpot',b.id+':star:'+f.spin,48);
@@ -149,7 +150,7 @@ function flare(c,f,e){
 export function slot315(c,phase,e){
   const {s,tick,b}=c;
   if(phase==='init'){
-    s.state.v315={next:90-12*(c.p(3)==='b'),start:0,spin:0,shield:0,healed:0,procs:0,
+    s.state.v315={next:90-24*(c.p(3)==='b'),start:0,spin:0,shield:0,healed:0,procs:0,
       baseCounts:counts(),finalCounts:counts()};
     return;
   }

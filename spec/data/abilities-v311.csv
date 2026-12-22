@@ -19,11 +19,11 @@ sig_bomb_reborn,폭탄볼,18,augment,b,영역 폭심,영역 안 실제 기폭 �
 sig_bomb_reborn,폭탄볼,18,augment,c,영역 압박,영역 안 실제 기폭 반발 +0.08J
 sig_current,조류볼,3,augment,a,첫 파도,아웃바운드 피해 +6%
 sig_current,조류볼,3,augment,b,되돌아오는 힘,귀환 피해 +6%
-sig_current,조류볼,3,augment,c,넓은 물길,물결 폭 +5%
+sig_current,조류볼,3,augment,c,넓은 물길,물결 너비 +9%
 sig_current,조류볼,6,augment,a,밀물 가속,나가는 속도 +5%
 sig_current,조류볼,6,augment,b,빠른 귀환,귀환 속도 +5%
 sig_current,조류볼,6,augment,c,물결 안정,경로 최대 거리 +6%
-sig_current,조류볼,9,augment,a,전방 수압,나가는 파도의 첫 적중 밀어내기 +0.04J
+sig_current,조류볼,9,augment,a,전방 수압,나갈 때 첫 적중 넉백 +0.08
 sig_current,조류볼,9,augment,b,반류 충격,귀환 첫 적중 밀어내기 +0.04J
 sig_current,조류볼,9,augment,c,물마루 정리,"발사 방향 허용 폭 +5%, 목표 재조준 금지"
 sig_current,조류볼,12,augment,a,고압 물줄기,나가는 구간 피해 +7%
@@ -55,9 +55,9 @@ sig_dice,주사볼,18,augment,b,영역 충격,영역 내 3·4눈 밀어내기 +0
 sig_dice,주사볼,18,augment,c,영역 강운,영역 내 5·6눈 직접 피해 +10%
 sig_mason,연성볼,3,augment,a,석벽 확장,길이 +5%(통로 상한)
 sig_mason,연성볼,3,augment,b,충격 반사,첫 실제 상대 벽충돌 예산 +5%
-sig_mason,연성볼,3,augment,c,빠른 연성,"설치 예고 -2틱, 최소 12틱"
+sig_mason,연성볼,3,augment,c,빠른 연성,벽 설치 약 0.07초 단축
 sig_mason,연성볼,6,augment,a,석재 단단함,벽 내구 +10%
-sig_mason,연성볼,6,augment,b,탄성 석벽,벽과 공의 실제 반발 계수 +0.04
+sig_mason,연성볼,6,augment,b,탄성 석벽,벽 반발력 +0.08
 sig_mason,연성볼,6,augment,c,안정된 진,재사용 -9틱
 sig_mason,연성볼,9,augment,a,요새 건축,벽 수명 +10틱
 sig_mason,연성볼,9,augment,b,압력 회수,상대의 첫 진짜 벽 충돌 넉백 +0.05J
@@ -72,7 +72,7 @@ sig_mason,연성볼,18,augment,a,영역 성벽,영역 안 생성 벽 내구 +15%
 sig_mason,연성볼,18,augment,b,영역 반사,영역 안 첫 유효 벽 접촉 반발 +0.08J
 sig_mason,연성볼,18,augment,c,영역 지속,영역 안 생성 벽 수명 +12틱(영역 종료 시 강제 경계 검사)
 sig_pendulum,진자볼,3,augment,a,가벼운 진동,왕복 주파수 +3%
-sig_pendulum,진자볼,3,augment,b,넓은 호,유효 θ최대 +0.02rad (전장 상한)
+sig_pendulum,진자볼,3,augment,b,넓은 호,최대 회전 범위 약 2.3° 증가
 sig_pendulum,진자볼,3,augment,c,중앙 강타,실제 중앙 진입 충돌 피해 +5%
 sig_pendulum,진자볼,6,augment,a,황동 축,왕복 에너지 손실 -4%
 sig_pendulum,진자볼,6,augment,b,긴 현,줄 길이 +2%(벽 clearance 재검증)
@@ -81,10 +81,10 @@ sig_pendulum,진자볼,9,augment,a,주기 조율,주파수 +3%
 sig_pendulum,진자볼,9,augment,b,호의 끝,끝점에서 재가속 효율 +4% (순간이동 금지)
 sig_pendulum,진자볼,9,augment,c,절정 타격,중앙 ±0.18rad 실접촉에 피해 +6%
 sig_pendulum,진자볼,12,augment,a,흔들림 유지,외부 타격 후 정상 주기 회복 시간 -8%
-sig_pendulum,진자볼,12,augment,b,장진 스윙,진폭 +0.02rad
+sig_pendulum,진자볼,12,augment,b,장진 스윙,회전 범위 약 2.3° 증가
 sig_pendulum,진자볼,12,augment,c,묵직한 반동,중심 실제 충돌의 자신 튕김 손실 -6%
 sig_pendulum,진자볼,15,augment,a,정교한 진자,"주파수 +4%, 최대 angular speed 준수"
-sig_pendulum,진자볼,15,augment,b,궤도 확장,"진폭 +0.02rad, 벽과 공 중앙 여유 보존"
+sig_pendulum,진자볼,15,augment,b,궤도 확장,회전 범위 약 2.3° 증가
 sig_pendulum,진자볼,15,augment,c,금빛 추,정중앙 실제 충돌 예산 +7%
 sig_pendulum,진자볼,18,augment,a,영역 속진,영역 안 각속도 효율 +5%
 sig_pendulum,진자볼,18,augment,b,영역 장진,영역 안 θ 진폭 +0.03rad
@@ -100,7 +100,7 @@ sig_sporearmor,포자볼,9,augment,b,포자 복구,보호막 재충전 시간 -8
 sig_sporearmor,포자볼,9,augment,c,오래 남는 향,구름 수명 +10틱
 sig_sporearmor,포자볼,12,augment,a,독의 응축,각 루트의 마지막 유효 DOT +7%
 sig_sporearmor,포자볼,12,augment,b,방패 겹,첫 유효 직접타 방어 +4%p (총 상한)
-sig_sporearmor,포자볼,12,augment,c,균사 낙하,구름이 소멸할 때 피해 없는 잔상 분산(추가 생성 없음)
+sig_sporearmor,포자볼,12,augment,c,균사 낙하,구름 소멸 시 마지막 포자 1회
 sig_sporearmor,포자볼,15,augment,a,심층 독성,DOT 예산 +8%
 sig_sporearmor,포자볼,15,augment,b,철갑 균사,첫 적격 타격 방어 +5%
 sig_sporearmor,포자볼,15,augment,c,균사 재생,유효 포자 발생 뒤 다음 재사용 -10틱

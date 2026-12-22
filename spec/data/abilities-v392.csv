@@ -1,6 +1,6 @@
 classId,visualId,rarity,level,type,choice,name,mechanicalContract,status
-sig_pure_basic,pure_basic,normal,3,augment,a,단단한 핵,"최대 HP +4%, 질량 +3%. 공격 기술 생성 없음.",proposed-for-test
-sig_pure_basic,pure_basic,normal,3,augment,b,가벼운 튕김,"기본 이동속도 +2%, 외부 충격에 의한 벽 반발 계수 +0.02.",proposed-for-test
+sig_pure_basic,pure_basic,normal,3,augment,a,단단한 핵,최대HP +6% · 강인함 +3%,proposed-for-test
+sig_pure_basic,pure_basic,normal,3,augment,b,가벼운 튕김,이동속도 +4% · 벽 반발력 +0.04,proposed-for-test
 sig_pure_basic,pure_basic,normal,3,augment,c,바른 중심,"최대 HP +2%, 몸통 피해 계수 +3%.",proposed-for-test
 sig_pure_basic,pure_basic,normal,6,augment,a,중량 압축,"질량 +4%, 몸통 피해 계수 +2%.",proposed-for-test
 sig_pure_basic,pure_basic,normal,6,augment,b,빠른 굴림,"기본 이동속도 +2%, 몸통 피해 계수 +2%.",proposed-for-test
@@ -11,8 +11,8 @@ sig_pure_basic,pure_basic,normal,9,augment,c,정확한 충돌,몸통 피해 계�
 sig_pure_basic,pure_basic,normal,12,augment,a,무거운 정면,"질량 +4%, 몸통 피해 계수 +3%.",proposed-for-test
 sig_pure_basic,pure_basic,normal,12,augment,b,반사의 연속,"기본 이동속도 +2%, 외부 충격 벽 반발 계수 +0.03.",proposed-for-test
 sig_pure_basic,pure_basic,normal,12,augment,c,흐트러지지 않는 중심,"최대 HP +3%, 외부 넉백 수용량 -3%.",proposed-for-test
-sig_pure_basic,pure_basic,normal,15,augment,a,밀도 완성,"최대 HP +4%, 질량 +3%.",proposed-for-test
-sig_pure_basic,pure_basic,normal,15,augment,b,끊김 없는 굴림,"기본 이동속도 +2%, 몸통 피해 계수 +3%.",proposed-for-test
+sig_pure_basic,pure_basic,normal,15,augment,a,밀도 완성,최대HP +6% · 강인함 +3%,proposed-for-test
+sig_pure_basic,pure_basic,normal,15,augment,b,끊김 없는 굴림,이동속도 +4% · 몸통 데미지 +3%,proposed-for-test
 sig_pure_basic,pure_basic,normal,15,augment,c,정직한 강타,"몸통 피해 계수 +4%, 최대 HP +2%.",proposed-for-test
 sig_pure_basic,pure_basic,normal,18,augment,a,초밀도,"최대 HP +4%, 몸통 피해 계수 +4%.",proposed-for-test
 sig_pure_basic,pure_basic,normal,18,augment,b,내구 반발,"기본 이동속도 +2%, 외부 충격 벽 반발 계수 +0.03.",proposed-for-test

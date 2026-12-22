@@ -81,7 +81,7 @@ test('D01 · incomplete and complete plate use base damage exactly once at the L
       dispatch(b,'contact',{body,rootAttackId:'plate'+a.tick,J_actual:120,nx:1,ny:0});
       return body.power*b.atk;
     };
-    a.tick=10;near(hit(),c.D*.91);
+    a.tick=10;near(hit(),c.D*.91*.97);
     pose(b,120,120);
     for(const item of s.pantry.items){item.x=120;item.y=120;}
     dispatch(b,'post');a.tick++;dispatch(b,'before');
@@ -213,7 +213,7 @@ test('G04–07 · mirror lock unique, immutable assisted flight, unrelated grip 
 });
 
 test('E01 · threshold, shorter shell, two-wing expiry and no second cocoon',()=>{
-  for(const [level,pick,threshold,duration,flight] of [[8,'a',.35,48,360],[9,'a',.39,48,360],[15,'a',.39,42,360],[15,'c',.35,48,420]]){
+  for(const [level,pick,threshold,duration,flight] of [[8,'a',.35,48,360],[9,'a',.39,48,360],[15,'a',.39,42,360],[15,'c',.35,48,360+90+60]]){
     const {a,b,s}=fixture(['sig_eclosion','mace'],level,pick);
     const g=s.v314;
     a.tick=5;b.hp=b.maxHp*(threshold+.0001);dispatch(b,'post');assert.equal(g.phase,'larva');
@@ -234,7 +234,7 @@ test('E01–02 · tangent assistance once and wings shared across independent si
   near(b.cl.bodyPower,b.baseCombat.bodyPower*.92);
   b.hp=b.maxHp*.35;dispatch(b,'post');a.tick=g.end;
   dispatch(b,'post');
-  assert.equal(g.flightEnd,a.tick+420);assert.equal(b.armor.untilTick,a.tick+30);
+  assert.equal(g.flightEnd,a.tick+360+90+60);assert.equal(b.armor.untilTick,a.tick+30);
   a.tick++;pose(b,45,110);pose(t,135,110);pose(y,135,110);
   dispatch(b,'before');const angle=Math.atan2(b.vy,b.vx);
   assert.ok(Math.abs(angle)>0&&Math.abs(angle)<=Math.PI/15+1e-8);

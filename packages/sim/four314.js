@@ -53,7 +53,7 @@ function fencing(c,phase,e){
   const f=state(c);
   if(phase==='before'){
     if(c.a.duo)loadRival(f,c.t.id);
-    s.state.drive=tick<=f.fast?1.06:1;
+    s.state.drive=tick<=f.fast?1.10:1;
     if(!s.zone){
       f.dance=f.riposte=false;
       if(f.rivals)for(const v of f.rivals.values())v.dance=v.riposte=false;
@@ -79,7 +79,7 @@ function fencing(c,phase,e){
     if(c.ult==='c'){c.use();f.garde=tick+180}
     c.note('fencing-miss',note);return;
   }
-  let u=(precise?.72:.48)+.05*(p(6)==='a')+.07*(p(3)==='c'&&f.fails>0)
+  let u=(precise?.72:.48)+.1*(precise&&s.focus==='a')+.13*(f.fails>0&&s.focus==='c')+.05*(p(6)==='a')+.07*(p(3)==='c'&&f.fails>0)
     +.24*(p(15)==='c'&&f.fails>=2);
   if(precise){
     if(p(9)==='a'&&f.chain)u+=.17;
@@ -92,7 +92,7 @@ function fencing(c,phase,e){
   if(z&&f.riposte){u+=.16;f.riposte=false}
   if(z&&p(18)==='b')f.dance=true;
   if(p(9)==='b')f.step=true;
-  if(p(6)==='b')f.fast=tick+42;
+  if(p(6)==='b'||s.focus==='b')f.fast=tick+42*(p(6)==='b')+18*(s.focus==='b');
   if(p(12)==='b')c.kick(b,-e.nx,-e.ny,c.J*.10);
   if(second){u+=.55;f.pair=undefined}
   if(retry)u+=.85;
@@ -164,12 +164,12 @@ function eclosion(c,phase,e){
   if(phase!=='post'||b.hp<=0||t.hp<=0&&(!a.duo||!b.foes.some(o=>o.alive&&o.hp>0)))return;
   if(!g.once&&b.hp<=b.maxHp*(p(9)==='a'?.39:.35)){
     g.once=true;g.phase='shell';g.outside=false;g.visit=null;
-    g.shell=g.shellMax=b.maxHp*(.105+.012*(p(3)==='a')+.014*(p(12)==='a'));
+    g.shell=g.shellMax=b.maxHp*(.105+.03*(c.s.focus==='a')+.012*(p(3)==='a')+.014*(p(12)==='a'));
     g.absorbed=0;g.enter=tick;g.end=tick+48-6*(p(15)==='a');
     c.note('eclosion-cocoon',{until:g.end});return;
   }
   if(g.phase==='shell'&&tick>=g.end){
-    g.shell=0;g.wings=2;g.phase='adult';g.opened=tick;g.flightEnd=tick+360+60*(p(12)==='c');
+    g.shell=0;g.wings=2;g.phase='adult';g.opened=tick;g.flightEnd=tick+360+60*(c.s.focus==='c')+90*(p(12)==='c');
     mergeArmor(a,b,'eclosion-open',b.id+':open',30);
     g.ready=tick+1;g.discount=0;c.note('eclosion-open');
   }
@@ -220,7 +220,7 @@ function graze(c,g){
 }
 function cut(c,g,v,z){
   const {tick,p,s,b,t}=c,large=g.wings>0,last=g.wings===1;
-  let u=large?1.50+.1*(p(9)==='b')+.2*(last&&p(15)==='b'):
+  let u=large?1.50+(c.s.focus==='b'?(last?.30:.08):0)+.1*(p(9)==='b')+.2*(last&&p(15)==='b'):
     (g.phase==='adult'?.65:g.torn?.55+.2*(p(15)==='b'):.35)+.05*(p(3)==='b');
   let j=large?.35:0;
   if(!large){
@@ -276,6 +276,7 @@ function polarity(c,phase,e){
       f.formStart=tick;f.formEnd=tick+90;
     }
     const attack=tick>=f.formStart&&tick<f.formEnd;
+    if(f.form==='attack'&&!attack)f.primed=false;
     f.form=attack?'attack':'defense';
     s.state.drive=attack?1.30:.90;
     s.state.formBody=attack?1.45:.80;
@@ -285,9 +286,9 @@ function polarity(c,phase,e){
     b.cl.bodyPower=b.baseCombat.bodyPower*s.state.formBody;
     if(tick>f.until)f.until=0;
     if(attack)return;
-    if(tick>=f.lock&&tick-f.at>=Math.max(72,120-18*(p(6)==='b')-12*(p(12)==='b'))&&
+    if(tick>=f.lock&&tick-f.at>=Math.max(72,120-12*(c.s.focus==='b')-18*(p(6)==='b')-12*(p(12)==='b'))&&
       f.miss>=(p(15)==='b'&&!f.auto?1:2)){
-      f.guard=opposite(f.guard);f.first=null;f.miss=0;f.auto=true;f.at=tick;
+      f.guard=opposite(f.guard);f.first=null;f.primed=false;f.miss=0;f.auto=true;f.at=tick;
       f.lock=tick+Math.max(8,12-4*(p(12)==='b'));f.buffer=false;
       c.note('polarity-auto',{guard:f.guard});
     }
@@ -297,13 +298,16 @@ function polarity(c,phase,e){
   const pair=!!e.body&&f.until>=tick&&tick>f.earned,z=c.zone(e);
   let units=0,j=0;
   if(pair){
-    units=.32+.08*(p(3)==='c')+.15*(p(15)==='c')+.16*!!(z&&p(18)==='c');
+    units=.32+.15*(c.s.focus==='c')+.08*(p(3)==='c')+.15*(p(15)==='c')+.16*!!(z&&p(18)==='c');
     j=.12+.12*(p(12)==='c');f.until=0;
     c.note('polarity-wave',{x:e.x,y:e.y,nx:e.nx,ny:e.ny,rootAttackId:e.rootAttackId});
   }
   if(f.cycle>=tick&&f.linked&&tick>f.linked){units+=.58;f.cycle=0}
   if(c.ult==='b'){c.use();units+=.38;f.cycle=tick+120;f.linked=0}
   if(c.ult==='c'){c.use();units+=.56+(pair?.30:0);j+=.18}
+  if(e.body&&f.form==='attack'&&f.primed){
+    units+=.15;f.primed=false;
+  }
   if(units)strike(c,e,'polarity-cross',units,j);
 }
 function pool(c){
@@ -332,6 +336,7 @@ function block(c,f,h,v){
   if(!(n>0))return v;
   if(ult)c.use();
   h.block314=key;f.used+=n;
+  if(c.s.focus==='a'&&share===1)f.primed=true;
   if(fist&&favored&&h.push)h.push*=.8;
   f.guard=opposite(key);f.miss=0;f.at=tick;
   f.lock=tick+Math.max(8,18-3*(p(3)==='b')-4*!!(z&&p(18)==='b')-6*(!fist&&favored));

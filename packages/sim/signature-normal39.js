@@ -55,12 +55,12 @@ function openCombo(c,e,s){
   const ceiling=b.level!==19?initial:(budget+awakened)*((1-share)*beforeLast+share*1.35)+finisher*1.35;
   const ratio=Math.min(1,1.20*initial/ceiling);
   const root=c.root(ceiling*ratio,e);
-  const reach=2.5+(p(6)==='c'?.15:0)+(p(12)==='c'?.15:0)+(ult==='c'?.4:0);
+  const reach=2.5+(c.s.focus==='c'?.30:0)+(p(6)==='c'?.15:0)+(p(12)==='c'?.15:0)+(ult==='c'?.4:0);
   const punch=s.punch39={target:c.t,root,zone,extra,ult,count,share,ordinary,budget,awakened,reach,ratio,
     nx:e.nx,ny:e.ny,index:0,hits:0};
   if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'brawler',root.id,10);
-  next(s,tick,168-(p(6)==='a'?9:0)-(major&&p(12)==='a'?6:0));
-  resist(b,e,(p(3)==='c'?.08:0)+(p(15)==='c'?.06:0)+(extra==='c'?.06:0)+(ult==='c'?.12:0));
+  next(s,tick,168-(c.s.focus==='a'?12:0)-(p(6)==='a'?9:0)-(major&&p(12)==='a'?6:0));
+  resist(b,e,(c.s.focus==='c'?.06:0)+(p(3)==='c'?.08:0)+(p(15)==='c'?.06:0)+(extra==='c'?.06:0)+(ult==='c'?.12:0));
   s.recover=p(9)==='c';
   c.note('brawler-start',{rootAttackId:root.id,contactEpisodeId:e.contactEpisodeId,
     count,nx:punch.nx,ny:punch.ny,x:e.x,y:e.y});
@@ -88,7 +88,7 @@ function swing(c,s,f){
     const combo=b.level===19?[1,1.10,1.20,1.35][Math.min(3,f.hits)]:1;
     const damage=f.ratio*combo*(f.budget+(live?f.awakened:0)+(extra?.52*D*.08:0))*
       (final?(live?f.share:f.ordinary):(1-f.share)/(count-1));
-    const push=final?J*(b.level===19&&f.hits>=2?1.15:1)*(.30+(p(9)==='b'?.08:0)+(extra?.08:0)+
+    const push=final?J*(b.level===19&&f.hits>=2?1.15:1)*(.30+(c.s.focus==='b'?.10:0)+(p(9)==='b'?.08:0)+(extra?.08:0)+
       (live&&f.zone==='b'?.2:0)+(f.ult==='b'?.30:0)):0;
     c.hit(root,'brawler-fist',damage,{nx,ny,x,y,push,comboIndex:f.index,paidIndex:f.hits+1,final});
   }
@@ -157,8 +157,8 @@ function taichi(c,phase,e,s){
   const tangent=(t.vy+t.ky-b.vy-b.ky)*nx-(t.vx+t.kx-b.vx-b.kx)*ny;
   const spin=sign(c,'return',tangent);
   if(!s.stored){
-    const q=Math.min(1,e.J_actual/e.J_ref*(p(9)==='b'?1.2:1));
-    const hold=360+(p(3)==='c'?36:0)+(p(15)==='c'?36:0)-(zone==='b'?30:0);
+    const q=Math.min(1,e.J_actual/e.J_ref*(c.s.focus==='a'?1.12:1)*(p(9)==='b'?1.2:1));
+    const hold=360+(c.s.focus==='c'?60:0)+(p(3)==='c'?36:0)+(p(15)==='c'?36:0)-(zone==='b'?30:0);
     const bonus=extra==='c'?Math.min(48,504-hold):0;
     s.stored={q,born:tick,spin,until:tick+hold+bonus,bonus};
     resist(b,e,(p(3)==='a'?.08:0)+(extra==='a'?.08:0));
@@ -169,11 +169,12 @@ function taichi(c,phase,e,s){
   if(tick<s.ready||!(s.stored.q>0))return;
   const ult=c.use();
   const q=Math.min(1,s.stored.q);
+  const delayed=c.s.focus==='c'&&tick-s.stored.born>=60;
   s.stored=null;next(s,tick,180-(p(6)==='b'?12:0));
   // Spend only the impulse measured on the first contact. The Lv.20
   // increase applies to a committed return, including between ultimates.
   const budget=(b.level===19 ? .66 : .60)*D*q*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
-    (q===1&&p(15)==='b'?.08:0)+(extra==='b'?.10:0)+(zone==='a'?.05:zone==='b'?.12:0)+
+    (q===1&&c.s.focus==='b'?.10:0)+(q===1&&p(15)==='b'?.08:0)+(extra==='b'?.10:0)+(zone==='a'?.05:zone==='b'?.12:0)+
     (ult==='a'?.10:ult==='b'?.20*q:0));
   const root=c.root(budget,e);
   const angle=ult==='a'?35:Math.min(zone==='b'?10:35,(zone==='a'?30:zone==='b'?0:18)+
@@ -182,7 +183,7 @@ function taichi(c,phase,e,s){
   resist(b,e,(p(12)==='a'?.08:0)+(zone==='a'?.1:0)+(ult==='a'?.20:0));
   c.note('taichi-release',{x:e.x,y:e.y,q,angle,spin,rootAttackId:root.id});
   c.hit(root,'taichi-counter',budget,{nx:direction.vx,ny:direction.vy,x:e.x,y:e.y,
-    push:J*q*(.5+(zone==='b'?.30:0)+(ult==='b'?.30:ult==='c'?.12:0))});
+    push:J*q*(.5+(delayed?.08:0)+(zone==='b'?.30:0)+(ult==='b'?.30:ult==='c'?.12:0))});
   if(p(12)==='c')s.recoil={rootId:root.id,nx,ny};
 }
 
@@ -191,7 +192,7 @@ function taichi(c,phase,e,s){
 const RAIL_SECONDS=.42, RAIL_LENGTH=75, RAIL_CUE=9, RAIL_ARMOR=48;
 function railDirection(c,r){
   const {p,b,a}=c;
-  const angle=(40+(p(6)==='c'?5:0)+(p(12)==='c'?5:0))*DEG;
+  const angle=(40+(c.s.focus==='c'?6:0)+(p(6)==='c'?5:0)+(p(12)==='c'?5:0))*DEG;
   // Commit the inward diagonal before takeoff. Use the remaining wall to
   // avoid bouncing immediately back into the same corner. Never sample rivals.
   const ahead=(a.width/2-b.x)*r.tx+(a.height/2-b.y)*r.ty;
@@ -233,7 +234,7 @@ function startRide(c,s,e){
   const ride=s.rail39={first,corner,sliding:true,until:tick+duration,speed,origin:{nx,ny,spin},
     goal:length,covered:0,remaining:length,nx,ny,tx:-ny*spin,ty:nx*spin,zone,extra:zone&&p(18),root};
   if(b.level===19&&c.s.ultimate)startArmor(c.a,b,'rail',root.id,Math.min(RAIL_ARMOR,duration+24));
-  next(s,tick,198-(p(9)==='a'?12:0));
+  next(s,tick,198-(c.s.focus==='a'?12:0)-(p(9)==='a'?12:0));
   c.note('rail-slide',{durationTicks:duration,nx,ny,tx:ride.tx,ty:ride.ty,x:e.x,y:e.y,rootAttackId:ride.root.id});
 }
 
@@ -324,7 +325,7 @@ function rail(c,phase,e,s){
     const fullRide=b.level===19&&r.full;
     const budget=(b.level===19?.69:.60)*(fullRide?1.15:1)*c.skillUnit*(1+(p(3)==='b'?.06:0)+(p(12)==='b'?.08:0)+
       (r.ult==='a'?.10:r.ult==='b'?.2:r.ult==='c'?.08:0)+(extra?.1:0));
-    const push=c.J*(fullRide?1.20:1)*(.35+(p(6)==='b'?.06:0)+(p(15)==='b'?.08:0)+(r.ult==='b'?.20:0));
+    const push=c.J*(fullRide?1.20:1)*(.35+(r.full&&c.s.focus==='b'?.08:0)+(p(6)==='b'?.06:0)+(p(15)==='b'?.08:0)+(r.ult==='b'?.20:0));
     if(p(9)==='b')resist(b,e,.08);
     const impact=c.root(budget,{...e,rootAttackId:r.root.id,committedUlt:r.ult});
     impact.abilityId=r.root.abilityId;

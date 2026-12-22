@@ -40,6 +40,10 @@ export function pathInk(c,b,f,tick,still){
     const next=pos(p.next);
     line(c,...last,...next,'#ffe8a68f');
     c.setLineDash([]);arc(c,...next,4,'#fff4baaa',1.6);
+    if(f.abilityRevision>=25&&points.length===3){
+      arc(c,...next,still?8:8+Math.sin(tick*.15),gold,2);
+      line(c,...next,...points[0],'#ffde6644',1);
+    }
   }else if(p.left){
     line(c,...last,...points[0],gold);c.setLineDash([]);
     if(current)c.translate(b.x,b.y);else c.translate(f.width/2,f.height/2);
@@ -107,6 +111,10 @@ export function statusInk(c,b,f,tick,hit,now,still){
     arc(c,0,0,r+1,white,2);arc(c,0,0,r-1,'#ff9a47',1.1);
   }else if(id==='sig_pendulum'&&b.six?.length&&b.six.motion==='swing'){
     const {ax,ay,length}=b.six;
+    if(f.abilityRevision>=25&&b.six.maxUntil>tick){
+      c.beginPath();c.arc(ax-x,ay-y,length,tau*.22,tau*.28);
+      c.strokeStyle='#ffc24c';c.lineWidth=2.5;c.stroke();
+    }
     for(const i of [-10,-5,0,5,10]){
       const a=i*tau/360,u=Math.sin(a),v=Math.cos(a);
       line(c,ax-x+u*(length+r),ay-y+v*(length+r),ax-x+u*(length+r+4),ay-y+v*(length+r+4),i?gold:white,i?1:2);

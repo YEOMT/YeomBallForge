@@ -19,7 +19,7 @@ export class DuoInvites {
     this.live=new Map();
     this.finals=new Map();
     this.bySeat=new Map();
-    this.sent=new Map();
+    // Both seats share one outgoing timer, for quick and direct requests alike.
     this.cooldowns=new Map();
     this.ready=new Set();
   }
@@ -57,21 +57,22 @@ export class DuoInvites {
     this.container.dirty();
     return inv;
   }
+  remaining(d){return Math.max(0,(this.cooldowns.get(d?.id)??0)-this.clock);}
   challenge(p,msg){
     ensure(this.leagueOpen,'리그 중에만 도전할 수 있어요.');
     const c=this.container,from=c.forPlayer(p.id);
     ensure(from&&!this.available(from),'먼저 두 명 모두 출전 준비를 마쳐 주세요.');
     const quick=msg.type==='duo.quick';
-    const ready=d=>d&&d!==from&&!this.available(d)&&(this.cooldowns.get(from.id+':'+d.id)??0)<=this.clock;
+    const left=this.remaining(from);
+    ensure(!left,Math.ceil(left/1000)+'초 뒤에 신청할 수 있어요.');
+    const ready=d=>d&&d!==from&&!this.available(d);
     const target=quick?[...c.duos.values()].filter(ready).sort((a,b)=>Math.abs(initialRating(this.room,a)-initialRating(this.room,from))-
       Math.abs(initialRating(this.room,b)-initialRating(this.room,from))||a.tie-b.tie)[0]:c.duos.get(msg.duoId);
-    ensure(ready(target),'지금 도전할 수 있는 다른 듀오를 선택하세요. 거절 후 20초 동안은 재신청할 수 없어요.');
-    const prior=(this.sent.get(from.id)??[]).filter(at=>this.clock-at<INVITES.window);
-    ensure(prior.length<INVITES.maxSends,'도전 신청은 1분에 3번까지 가능해요.');
+    ensure(ready(target),'지금 도전할 수 있는 다른 듀오를 선택하세요.');
     const seats=[...occupants(this.room,from),...occupants(this.room,target)];
     const inv=this.register({kind:'league',seats,duoIds:[from.id,target.id],builds:seats.map(s=>combatant(this.room,s))});
     if(!quick)inv.accepted.add(p.id);
-    this.sent.set(from.id,[...prior,this.clock]);
+    this.cooldowns.set(from.id,this.clock+10000);
     return {inviteId:inv.id,status:inv.status};
   }
   offerFinal(matchId,builds){
@@ -129,7 +130,6 @@ export class DuoInvites {
     const why=this.invalid(inv);
     if(why){this.finish(inv,why);ensure(false,why);}
     if(msg.type==='duo.withdraw'){
-      if(inv.kind==='league'&&inv.seats.indexOf(p)>=2)this.cooldowns.set(inv.duoIds.join(':'),this.clock+INVITES.declined);
       this.finish(inv,inv.kind==='final'?'교사의 재요청을 기다려 주세요.':'대결 신청이 취소됐어요.');
       return {status:'cancelled'};
     }
@@ -185,7 +185,6 @@ export class DuoInvites {
   }
   endLeague(){
     for(const inv of this.live.values())if(inv.kind==='league')this.finish(inv,'리그가 마감됐어요.');
-    this.sent.clear();
     this.cooldowns.clear();
   }
   finalReady(matchId){

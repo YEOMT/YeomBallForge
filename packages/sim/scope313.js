@@ -9,7 +9,7 @@ function reload(c,d,miss,zone){
   const {p,tick}=c;
   d.misses=miss?d.misses+1:0;
   const streak=p(15)==='c'&&d.misses>=2;
-  d.ready=tick+Math.max(72,120-(p(3)==='c'?8:0)-(miss&&p(6)==='c'?12:0)-
+  d.ready=tick+Math.max(72,120-(c.s.focus==='c'?12:0)-(p(3)==='c'?8:0)-(miss&&p(6)==='c'?12:0)-
     (!miss&&p(12)==='c'?10:0)-(streak?10:0)-(zone&&p(18)==='c'?8:0));
   if(streak)d.misses=0;
   d.circles=[];d.second=d.followId=null;
@@ -31,10 +31,10 @@ export function scopePrediction317(a,t,preview,lifetime,reflect){
 function install(c,d){
   const {a,s,p,tick}=c,mode=c.ult;
   const preview=p(9)==='c'?18:21;
-  const baseR=24*(1+.05*((p(3)==='b')+(p(9)==='b'))+(p(15)==='b'?.06:0));
+  const baseR=24*(1+.09*((p(3)==='b')+(p(9)==='b'))+(p(15)==='b'?.10:0));
   const draw=randomStream(a.seed+':scope:'+c.b.tie+':'+(++d.attempt));
   const assisted=d.expired>=2;
-  const armedBase=84+(p(6)==='b'?8:0)+(p(12)==='b'?10:0);
+  const armedBase=84+(s.focus==='b'?12:0)+(p(6)==='b'?8:0)+(p(12)==='b'?10:0);
   const requested=mode==='c'?2:1;
   let seek=true;
   d.interrupted=false;
@@ -52,7 +52,7 @@ function install(c,d){
     if(x<r||x>a.width-r||y<r||y>a.height-r||
       d.circles.some(o=>Math.hypot(x-o.x,y-o.y)<r+o.r)||
       a.mason311?.some(w=>w.active&&Math.hypot(x-w.x,y-w.y)<w.length/2+r))continue;
-    const armed=Math.min(126,armedBase+(zone==='b'?15:0)+(zone&&p(18)==='b'?8:0));
+    const armed=Math.min(s.focus==='b'?138:126,armedBase+(zone==='b'?15:0)+(zone&&p(18)==='b'?8:0));
     const unit=c.skillUnit*.54*(1+(p(3)==='a'?.05:0)+(p(12)==='a'?.06:0)+(zone&&p(18)==='a'?.08:0))*
       (zone==='a'?1.18:zone==='b'?.92:1)*({a:1.35,b:1.5,c:1.1}[mode]??1);
     const until=Math.min(tick+preview+armed,zone?s.until:Infinity);
@@ -67,7 +67,7 @@ function install(c,d){
   }
   if(assisted)d.expired=0;
   d.mode=c.use()??'normal';
-  const first=p(15)==='a'?1.07:1,late=p(9)==='a'?1.06:1;
+  const first=(p(15)==='a'?1.07:1)+(s.focus==='a'?.09:0),late=p(9)==='a'?1.06:1;
   d.root=c.root(Math.max(...d.circles.map(o=>o.unit))*late*(mode==='b'?(first+1)/2:first));
   for(const [i,o] of d.circles.entries()){
     o.id=d.root.id+':'+i;

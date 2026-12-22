@@ -172,15 +172,15 @@ test('316 consent · enforcement, stale builds, disconnect, timeout, four indepe
   assert.equal(c.view(e).invite.status,'ready');
   send(a,'duo.withdraw',res);
   assert.equal(c.invites.live.size,0);
-  ask();
+  r.tick(10000);ask();
   d.inventory.slots[0].revision++;
   c.validateLeague();
   assert.equal(c.invites.bySeat.size,0);
-  ask();
+  r.tick(20000);ask();
   c.disconnect(d);
   assert.equal(c.invites.live.size,0);
-  assert.throws(ask,/3번/);
-  r.tick(60001);
+  assert.throws(ask,/10초/);
+  r.tick(30000);ask();r.tick(60001);
   ask();
   r.tick(80001);
   assert.equal(c.invites.live.size,0);
@@ -295,7 +295,7 @@ test('316 invitation occupancy · AI challenge cancellation and stable AI core, 
   assert.equal(ai.ai,true);
   assert.ok(signatureReady(ai));
   send(human,'duo.withdraw',before);
-  ask();
+  r.tick(10000);ask();
   assert.deepEqual(c.invites.bySeat.get(human.id).builds[1],ai);
   human.inventory.battleSlotId=null;
   c.validateLeague();
@@ -320,7 +320,7 @@ test('316 official lock · placement average before the first start, never on la
   launch();
   assert.deepEqual(started[0],[1018,1000]);
   Object.assign(a.inventory.slots[0],signaturePreset('sig_meteor',19,'a','b',3,'b'));
-  launch();
+  r.tick(10000);launch();
   assert.deepEqual(started[1],started[0]);
 });
 
@@ -378,4 +378,56 @@ test('316 simultaneous pairing · fifteen independent approvals, no last-writer 
   assert.equal(c.duos.size,15);
   assert.equal(new Set(sorted(c)).size,30);
   assert.ok(byId(c).every(d=>d.source==='free'));
+});
+
+test('318 shared outgoing cooldown survives refusal and alternation, fourth request within a minute',()=>{
+  const {active,c,send}=lesson();active();
+  const [a,b,d]=match(c);
+  for(let i=0;i<5;i++){
+    const at=i*10000;
+    const inv=send(i%2?a:b,'duo.quick',{},at);
+    send(d,'duo.withdraw',inv,at);
+    assert.equal(c.view(a).challenge.remainingMs,10000);
+    assert.throws(()=>send(i%2?b:a,'duo.challenge',{duoId:c.forPlayer(d.id).id},at+9999),/1초/);
+  }
+});
+test('318 partner-only atomic gift, journal replay and locked wallets',()=>{
+  const {active,c,send,r,teach}=lesson();active();
+  const [a,b,d]=match(c);
+  a.inventory.tickets=13;b.inventory.tickets=1;
+  const gift={amount:10,partnerId:b.id,commandId:'once'};
+  const pay=fields=>send(a,'duo.gift',fields);
+  assert.equal(pay(gift).tickets,3);
+  assert.deepEqual(pay(gift),{amount:10,partnerId:b.id,tickets:3});
+  assert.match(c.view(b).notice,/10장/);
+  for(const amount of [4,0,-1,1.5,'2',Infinity])assert.throws(()=>pay({amount,partnerId:b.id}));
+  for(const partnerId of [a.id,d.id])assert.throws(()=>pay({amount:1,partnerId}));
+  const payOne=()=>pay({amount:1,partnerId:b.id});
+  b.currentMatch='match';assert.throws(payOne);b.currentMatch=null;
+  const inv=send(d,'duo.quick');assert.throws(payOne);send(a,'duo.withdraw',inv);
+  teach('pause');assert.throws(payOne);teach('resumeGame');
+  r.choiceOnly=true;assert.throws(payOne);r.choiceOnly=false;
+  assert.deepEqual([a.inventory.tickets,b.inventory.tickets],[3,11]);
+  assert.equal(payOne().tickets,2);
+  assert.equal(b.inventory.tickets,12);
+});
+test('318 AI cannot receive gifts',()=>{
+  const {active,c,send}=lesson(3);active();
+  const d=byId(c).find(x=>x.botId);
+  assert.throws(()=>send(occupants(c.room,d)[0],'duo.gift',{amount:1,partnerId:d.botId}));
+});
+test('318 gifts during quiz and forge preserve the combined wallet and require a live, current partner',()=>{
+  const {begin,c,send,teach,r}=lesson();begin();
+  const [a,b]=match(c);
+  const give=(extra={})=>send(a,'duo.gift',{amount:2,partnerId:b.id,...extra});
+  a.inventory.tickets=9;b.inventory.tickets=1;
+  for(const phase of ['QUIZ','FORGE']){
+    assert.equal(r.phase,phase);
+    const before=[a.inventory.tickets,b.inventory.tickets];
+    b.socket.readyState=3;assert.throws(()=>give());b.socket.readyState=1;
+    assert.throws(()=>give({formationRevision:c.formationRevision-1}));
+    give();
+    assert.deepEqual([a.inventory.tickets,b.inventory.tickets],[before[0]-2,before[1]+2]);
+    if(phase==='QUIZ')teach('advance',{confirm:true});
+  }
 });

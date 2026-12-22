@@ -9,7 +9,7 @@ export function steelStats({b,p},charge,zone,ult){
   const kit=b.cl.steel;
   return {
     gain:p(3)==='a'?1.08:1,
-    cooldown:Math.max(Math.ceil(.7*kit.cooldown),kit.cooldown-(p(3)==='b'?8:0)-(p(12)==='b'?10:0)),
+    cooldown:Math.max(Math.ceil(.7*kit.cooldown),kit.cooldown-(b.sig?.focus==='b'?9:0)-(p(3)==='b'?8:0)-(p(12)==='b'?10:0)),
     speed:Math.min(425,kit.speed*(p(6)==='b'?1.05:1)),
     curve:p(9)==='b'?Math.min(20,kit.curve+4):Math.min(12,kit.curve),
     retention:p(9)==='a'?.96:.88,
@@ -153,7 +153,7 @@ export function golden392(c,phase,e){
       q.phi.reservedAt=tick;q.phi.reserved=held+1;
       e.body.phi={first:left===2,dir:q.phi.dir,ownerId:b.id};
       e.body.reward317='phi';
-      e.body.push=(e.body.push??0)+(left===2?.65:.40)*e.J_actual;
+      e.body.push=(e.body.push??0)+(left===2?(b.sig.focus==='c'?.83:.65):.40)*e.J_actual;
     }
     // Only the larger additive share survives. B still starts its cooldown.
     if(domain&&.45>e.body.power*bonus){

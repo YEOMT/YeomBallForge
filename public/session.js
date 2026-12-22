@@ -313,9 +313,10 @@ export class SessionUI {
     const voting=room.duo?.invite?.kind==='league'&&!this.teacher;
     nodeWith(this.root,'[data-duo-overlay]',voting?consentPanel(this):'');
     body.inert=!!voting||!!(room.paused&&!this.teacher);
-    const previousNotice=this.lastDuoNotice;
+    const previousNotice=this.lastDuoNotice,serial=this.duoNoticeSerial;
+    this.duoNoticeSerial=room.duo?.noticeSerial;
     this.lastDuoNotice=room.duo?.notice;
-    if(this.lastDuoNotice&&previousNotice!==this.lastDuoNotice&&!forming)queueMicrotask(()=>this.notify(this.lastDuoNotice));
+    if(this.lastDuoNotice&&(serial!==this.duoNoticeSerial||previousNotice!==this.lastDuoNotice)&&!forming)queueMicrotask(()=>this.notify(this.lastDuoNotice));
     const liveRank=!forming&&room.settings.mode==='ranking' && ['ACTIVE','DRAINING'].includes(room.phase);
     const prep=['QUIZ','FORGE'].includes(room.phase);
     if(!liveRank && this.cast){this.cast.destroy();this.cast=null;}

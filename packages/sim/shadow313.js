@@ -65,7 +65,7 @@ export function absorbShadow(c,amount,root){
   c.note('shadow-guard',{x:d.x,y:d.y,blocked:taken,rootAttackId:root,objectId:d.id});
   if(d.budget<1e-7){d.state='echo';d.budget=0;}
   else if(d.life<1e-7){
-    d.state='broken';d.until=tick+Math.max(270,420-24*((p(6)==='c')+(p(12)==='c')));
+    d.state='broken';d.until=tick+Math.max(270,420-(c.s.focus==='c'?36:0)-24*((p(6)==='c')+(p(12)==='c')));
     c.note('shadow-break',{x:d.x,y:d.y});
   }
   return taken;
@@ -113,7 +113,7 @@ export function bodyRemainder(a,b,t){
 export function shadow(c,phase,e){
   const {s,b,t,p,tick}=c;
   if(phase==='init'){
-    const max=b.initialMaxHp*(.25+.025*((p(3)==='a')+(p(12)==='a')));
+    const max=b.initialMaxHp*(.25+(c.s.focus==='a'?.04:0)+.025*((p(3)==='a')+(p(12)==='a')));
     const d=s.state.shadow={id:b.id+':shadow',saved:0,max,life:max,seen:new Set(),
       r:b.r*.85*(p(6)==='a'?1.05:1),budget:b.initialMaxHp*(p(15)==='a'?.66:.6)};
     separate(c,d,false);
@@ -123,7 +123,7 @@ export function shadow(c,phase,e){
   if(phase==='post'&&b.hp>0&&d.mergeAt<=1&&['guard','echo'].includes(d.state)&&
     (t.hp>0||c.a.duo&&b.foes.some(v=>v.alive&&v.hp>0)))fuse(c,d);
   if(phase==='contact'&&d.state==='fusion'&&e.body){
-    const boost=Math.min(.60,d.bonus+(d.first&&p(9)==='b'?.05:0));
+    const boost=Math.min(.60,d.bonus+(c.s.focus==='b'&&d.first?.10:0)+(d.first&&p(9)==='b'?.05:0));
     bodyBudget(c,e,c.D*(b.contactScale??1)*(1+boost));d.first=false;
   }
 }

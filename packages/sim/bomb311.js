@@ -15,11 +15,14 @@ function attach(c,s,e){
   if(s.mark||s.ready>tick||!t.alive||!e.contactEpisodeId||!(e.measuredClosing>0)||
       e.contactEpisodeId===s.lastEpisode)return;
   const zone=c.zone(e),ult=c.ult;
-  const fuse=Math.max(30,48-(p(3)==='a'?3:0)-(p(9)==='a'?4:0)-(p(15)==='a'?5:0)
-    -(zone&&p(18)==='a'?4:0)+(zone==='b'?8:zone==='a'?-12:0));
+  const requested=48-(p(3)==='a'?3:0)-(p(9)==='a'?4:0)-(p(15)==='a'?5:0)
+    -(zone&&p(18)==='a'?4:0)+(zone==='b'?8:zone==='a'?-12:0);
+  const fuse=Math.max(30,requested);
+  // Overflow is paid on the next installation, never on the armed fuse.
+  const credit=fuse-requested;
   const cooldown=Math.max(Math.ceil(168*.75),Math.round(168*(zone==='a'?.85:1))-
     (p(6)==='a'?10:0)-(p(12)==='a'?8:0));
-  const scale=1+(p(3)==='b'?.05:0)+(p(6)==='b'?.06:0)+(p(9)==='b'?.08:0)+
+  const scale=1+(c.s.focus==='b'?.08:0)+(p(3)==='b'?.05:0)+(p(6)==='b'?.06:0)+(p(9)==='b'?.08:0)+
     (p(12)==='b'?.07:0)+(p(15)==='b'?.08:0);
   const base=.55*D*(zone==='a'?.9:zone==='b'?1.2:1)*
     (ult==='a'?1.30:ult==='b'?1.12:ult==='c'?1.08:1);
@@ -27,7 +30,7 @@ function attach(c,s,e){
   // Reserve the possible Lv.18 slice without paying it outside the area.
   const root=c.root(base*(scale+(p(18)==='b'?.10:0)),e);
   s.lastEpisode=e.contactEpisodeId;
-  s.ready=tick+cooldown;
+  s.ready=tick+Math.max(108,cooldown-credit-(c.s.focus==='a'?8:0));
   s.mark={target:t,root,nx,ny,base,scale,zone,ult,start:tick,until:tick+fuse,second:false};
   s.stats.attached++;
   c.note('bomb311-attach',{x:t.x,y:t.y,contactEpisodeId:e.contactEpisodeId,
@@ -42,9 +45,9 @@ function explode(c,s,m){
   const share=m.ult==='b'?(m.second?.55:.45):1;
   const bonus=c.zone(t)&&p(18);
   const amount=m.base*(m.scale+(bonus==='b'?.1:0))*share;
-  const push=J*(.48+(p(3)==='c'?.04:0)+(p(12)==='c'?.06:0)+(bonus==='c'?.08:0))*
+  const push=J*(.48+(c.s.focus==='c'?.10:0)+(p(3)==='c'?.04:0)+(p(12)==='c'?.06:0)+(bonus==='c'?.08:0))*
     (m.ult==='c'?1.20:1)*share;
-  const r=(m.zone==='b'?34:28)*(p(9)==='b'?.8:1);
+  const r=(m.zone==='b'?34:28)*(p(9)==='b'?.8:1)*(c.s.focus==='b'?1.12:1);
   const {nx,ny,root}=m;
   s.blast={x:t.x,y:t.y,r,at:tick};
   if(!m.second)s.stats.fused++;

@@ -69,7 +69,7 @@ for(const id of ids)for(const area of 'ab')for(const ult of 'abc'){
 
 test('shadow · proxy TOI, root deduplication, durability, discounts and finite budget',()=>{
   const c=duel(shadow),d=c.s.state.shadow,{b,t,a}=c;
-  approx(d.r,b.r*.85*1.05);approx(d.max,b.initialMaxHp*.30);
+  approx(d.r,b.r*.85*1.05);approx(d.max,b.initialMaxHp*.34);
   approx(d.budget,b.initialMaxHp*.66);
   assert.equal(a.balls.length,2);
   cross(b,210,150);cross(d,110,150);cross(t,160,150,40);
@@ -93,7 +93,7 @@ test('shadow · proxy TOI, root deduplication, durability, discounts and finite 
 
 test('shadow · reform, return rate, first hit, repeat lock, echo and charge variants',()=>{
   const c=duel(shadow,'c','b','c'),d=c.s.state.shadow;
-  assert.equal(d.lock,90);c.a.tick=1;absorbShadow(c,1e6,'break');assert.equal(d.until,373);
+  assert.equal(d.lock,90);c.a.tick=1;absorbShadow(c,1e6,'break');assert.equal(d.until,373-36);
   c.a.tick=d.until;dispatch(c.b,'before');zone(c);
   cross(c.b,115,185);cross(d,115,80);d.heading=0;c.a.tick+=181;
   dispatch(c.b,'before');
@@ -104,7 +104,7 @@ test('shadow · reform, return rate, first hit, repeat lock, echo and charge var
   zone(f);f.s.charged=true;f.a.tick=160;cross(e,f.b.x,f.b.y);
   shieldContact(f);dispatch(f.b,'post');
   assert.equal(e.until,160+120+30+36);approx(e.bonus,.31);
-  const ratio=contact(f)/contact(f);approx(ratio,1.36/1.31);
+  const ratio=contact(f)/contact(f);approx(ratio,1.46/1.31);
   f.a.tick=e.until;dispatch(f.b,'before');assert.equal(e.lock,f.tick+36);
   f.a.tick=e.lock;cross(e,f.b.x,f.b.y);shieldContact(f);dispatch(f.b,'post');
   assert.equal(e.until,f.tick+90);assert.equal(e.first,false);
@@ -131,7 +131,8 @@ test('pantry · owner masks, multiple pickups, domain growth, no 15th damage or 
   assert.equal(c.a.tickEvents.filter(e=>e.kind==='pantry-complete').length,1);
   c.s.charged=true;
   const unit=c.D*(1+14*.0295+.04+.68)*1.34;
-  approx(contact(c),unit*((c.b.contactScale??1)+.05+.05+.35));
+  approx(contact(c),unit*((c.b.contactScale??1)+.05+.05+.35+.12));
+  dispatch(c.b,'hit',{h:{reward317:'pantry'}});
   approx(contact(c),unit*((c.b.contactScale??1)+.05));
   assert.equal(duel(pantry).s.state.pantry.count,0);
 });
@@ -142,7 +143,7 @@ test('pantry · actual movement to late ingredients, pickup reach, three portion
   c.a.tick=141;dispatch(c.b,'post');assert.equal(d.help==null,true);
   c.a.tick=142;dispatch(c.b,'post');
   assert.equal(d.help.from,160);
-  c.a.tick=160;dispatch(c.b,'post');approx(d.items[0].x,300-37.5/60);
+  c.a.tick=160;dispatch(c.b,'post');approx(d.items[0].x,300-45/60);
   assert.equal(d.count,10);
   zone(c);cross(d.items[0],c.b.x+c.b.r+14,150);dispatch(c.b,'post');
   assert.equal(d.count,11);
@@ -155,7 +156,7 @@ test('pantry · actual movement to late ingredients, pickup reach, three portion
   approx(defendFour(f.b,{},100),95-f.b.initialMaxHp*.025);
   const kicks=[];f.kick=(b,x,y,k)=>kicks.push(k);f.s.charged=true;
   approx(contact(f),1.984*f.D*1.34*((f.b.contactScale??1)+.2));
-  approx(kicks[0],2);approx(kicks[1],19.6);
+  approx(kicks[0],2);approx(kicks[1],21.6);
 });
 
 function install(c,charged=true){
@@ -172,7 +173,7 @@ test('scope · preview, TOI vs teleport, late round, actual wall, ward and proxy
   for(const block of ['wall','shadow','ward','none']){
     const c=duel(scope,'a','a','a',block==='ward'?'muhahan':shadow),[d,o]=install(c);
     const {a,t,b}=c;
-    approx(o.r,21.6);approx(o.first,c.skillUnit*.54*1.19*1.18*1.35*1.07);
+    approx(o.r,21.6);approx(o.first,c.skillUnit*.54*1.19*1.18*1.35*1.16);
     const fired=[];c.hit=(...args)=>fired.push(args);
     if(block==='wall')a.mason311=[{x:73,y:150,tx:0,ty:1,ax:73,ay:90,bx:73,by:210,length:120,
       active:true,remainingDurability:2,thickness:10}];
@@ -191,7 +192,7 @@ test('scope · preview, TOI vs teleport, late round, actual wall, ward and proxy
 });
 test('scope · split budget, cross-scope single trigger, two misses, recovery and zone bonuses',()=>{
   const c=duel(scope,'b','b','b'),[d,o]=install(c);
-  approx(o.r,24*1.16*1.18);assert.equal(o.until-o.from,125);
+  approx(o.r,Math.min(34,24*1.28*1.18));assert.equal(o.until-o.from,137);
   const shots=[];c.hit=(root,kind,amount)=>shots.push({root,amount});
   cross(c.t,175,150);c.a.tick=o.from;dispatch(c.b,'step');
   assert.equal(d.second,c.tick+10);c.a.tick+=10;dispatch(c.b,'step');
@@ -200,8 +201,8 @@ test('scope · split budget, cross-scope single trigger, two misses, recovery an
   const f=duel(scope,'c','a','c'),[u,v]=install(f);
   assert.equal(u.circles.length,2);assert.equal(v.from,19);
   f.a.tick=v.from;cross(f.t,175,150);dispatch(f.b,'step');
-  assert.equal(u.circles.length,0);assert.equal(u.ready,f.tick+94);
-  for(const cooldown of [92,82]){
+  assert.equal(u.circles.length,0);assert.equal(u.ready,f.tick+82);
+  for(const cooldown of [80,72]){
     f.a.tick=u.ready;dispatch(f.b,'step');
     f.a.tick=u.circles[0].until;dispatch(f.b,'step');
     assert.equal(u.ready,f.tick+cooldown);
@@ -219,16 +220,16 @@ test('rebound · corner cap, real pre-spend heat, growth, mitigation, first wall
   const c=duel(heat,'a','a','a',shadow);
   walls(c,1);assert.equal(c.s.state.heat,1);
   walls(c,8);assert.equal(c.s.state.heat,6);assert.ok(!c.b.armor?.active);
-  approx(c.s.state.drive,1.09+.059*6);approx(c.s.state.recovery,1.2);
+  approx(c.s.state.drive,1.09+.065*6);approx(c.s.state.recovery,1.32);
   cross(c.b,130,150);cross(c.t,300,150);
   const proxy=c.t.sig.state.shadow;
   cross(proxy,130,150);proxy.state='echo';
   shieldContact(c.t.sig.adapter);assert.equal(c.s.state.heat,6);
   approx(contact(c),c.D*(c.b.contactScale??1)*(1+.396*1.18));assert.equal(c.s.state.heat,0);
   const f=duel(heat,'b','b','b');walls(f,6);
-  approx(reboundPower(f),1+(.11+5*.1095*1.10)*1.18);
+  approx(reboundPower(f),1.08+(.11+5*.1095*1.10)*1.18);
   const g=duel(heat,'c','b','c');walls(g,3);
-  approx(g.b.cl.mass/c.b.cl.mass,1.06);approx(g.b.cl.hpScale/c.b.cl.hpScale,1.10);
+  approx(g.b.cl.mass/c.b.cl.mass,1.06*1.05);approx(g.b.cl.hpScale/c.b.cl.hpScale,1.10);
   approx(defendFour(g.b,{kind:'body'},100),97);approx(defendFour(g.b,{kind:'spore311-dot'},100),100);
   contact(g);assert.equal(g.s.state.heat,0);
   walls(g,1);assert.equal(g.s.state.heat,2);

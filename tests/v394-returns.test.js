@@ -5,7 +5,7 @@ import {createArena,stepArena} from '../packages/sim/arena.js';
 import {dispatch} from '../packages/sim/signature-expansion.js';
 
 function duel(job,lv,area){
-  const build=(id,job,pick)=>({...signaturePreset(job,Math.min(19,lv-1),'a',pick,Math.max(0,lv-20)),id,name:job});
+  const build=(id,job,pick)=>({...signaturePreset(job,Math.min(19,lv-1),'abcabca',pick,Math.max(0,lv-20)),id,name:job});
   return createArena([build('s',job,area),build('v','sig_pure_basic','b')],{seed:394394});
 }
 

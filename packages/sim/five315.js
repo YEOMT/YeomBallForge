@@ -77,7 +77,7 @@ function potential(c,phase,e){
     if(tick>=f.nextRepel&&d>b.r+t.r&&b.teleportedAt!==tick&&t.teleportedAt!==tick&&
        !(a.sig.grip39||b.grip||t.grip)&&!isMotionFrozen(a,b)&&!untouchable(t,tick)){
       const surge=c.ult==='c'&&c.use();
-      const push=(.20+(p(3)==='c'?.05:0)+(surge?.22:0))*c.J;
+      const push=(.20+.08*(s.focus==='c')+(p(3)==='c'?.05:0)+(surge?.22:0))*c.J;
       c.kick(t,dx/d,dy/d,push);
       c.kick(b,-dx/d,-dy/d,push);
       if(surge){
@@ -101,7 +101,7 @@ function potential(c,phase,e){
       gap=.75*Math.min(gap,second)+.25*Math.max(gap,second);
     }
     const ramp=Math.min(1,Math.max(0,(gap+(z==='a'?.10:0)-lo)/(hi-lo)));
-    const rate=8+28*ramp+2*(p(3)==='a')+3*(f.distance>=.5&&p(12)==='b')+4*!!(z&&p(18)==='b');
+    const rate=8+28*ramp+2*(p(3)==='a')+5*(f.distance>=.5&&p(12)==='b')+3*(f.distance>=.5&&s.focus==='b')+4*!!(z&&p(18)==='b');
     f.charge=Math.min(100,f.charge+rate/60);
   }
   if(f.charge<100)return;
@@ -110,7 +110,7 @@ function potential(c,phase,e){
     c.note('potential-warning',{duration:12});
   }else if(tick>=f.warnUntil&&t.alive){
     const ult=c.ult!=='c'?c.use():undefined;
-    const units=1.40+.1*(p(6)==='a')+.20*(p(15)==='a'&&f.distance>=.55)+
+    const units=1.40+.18*(s.focus==='a'&&f.distance>=.55)+.1*(p(6)==='a')+.20*(p(15)==='a'&&f.distance>=.55)+
       .15*!!(z&&p(18)==='a')+.95*(ult==='a')+.35*(tick<f.doubleUntil)+.55*!!f.surge;
     const damage=units*c.skillUnit*(b.level<15?1.09:1.14);
     if(!untouchable(t,tick))c.hit(c.root(damage),'potential-discharge',damage,{push:(.15+.08*(p(12)==='a'))*c.J});
@@ -131,7 +131,7 @@ function beginCombo(c,f,extra){
   f.ult=extra?undefined:c.use();
   f.extra=extra;
   f.phase=extra?'chase':'guard';
-  f.end=tick+(extra?22+5*(p(9)==='c'):12);
+  f.end=tick+(extra?22+9*(p(9)==='c'):12);
   f.jabs=Math.max(0,Math.min(6,2+(p(3)==='b')+(p(12)==='b')+(zone==='b')+2*(f.ult==='b')-(p(9)==='a')));
   f.interval=Math.max(4,7-(p(6)==='b')-(zone==='b'));
   f.jabIndex=f.paid=0;
@@ -151,7 +151,7 @@ function follow(c,f,dx,dy,d){
     f.discount=c.zone()&&p(18)==='c'?15:0;
     return;
   }
-  c.s.state.drive=1.35+.08*(p(3)==='c');
+  c.s.state.drive=1.35+.10*(c.s.focus==='c')+.08*(p(3)==='c');
   const speed=Math.hypot(b.vx,b.vy),turn=(6+2*(p(12)==='c'))*Math.PI/180;
   const delta=Math.atan2(b.vx*dy-b.vy*dx,b.vx*dx+b.vy*dy);
   f.angle=Math.atan2(b.vy,b.vx)+Math.max(-turn,Math.min(turn,delta));
@@ -169,8 +169,8 @@ function punch(c,f,heavy){
   if(heavy)f.heavyAt=tick;else f.jabAt=tick;
   if(Math.hypot(dx-nx*at,dy-ny*at)>radius+t.r||untouchable(t,tick))return;
   const all=f.jabs>0&&f.paid===f.jabs;
-  const units=heavy?f.heavy+.24*(p(15)==='b'&&all)+.25*(zone==='a')+.14*!!(zone&&p(18)==='a'):f.jabPower;
-  const push=heavy?.22+.10*(p(6)==='a')+.12*(zone==='a')+.30*(f.ult==='a'):0;
+  const units=heavy?f.heavy+(all?(.28*(p(15)==='b')+.12*(c.s.focus==='b')):0)+.25*(zone==='a')+.14*!!(zone&&p(18)==='a'):f.jabPower;
+  const push=heavy?.22+.08*(c.s.focus==='a')+.10*(p(6)==='a')+.12*(zone==='a')+.30*(f.ult==='a'):0;
   const amount=units*c.skillUnit*1.15*(f.extra?.75:1);
   c.hit(c.root(amount),heavy?'daesong-heavy':'daesong-jab',amount,{
     ...(heavy?{reward317:'fist'}:{}),
@@ -211,7 +211,7 @@ function daesong(c,phase,e){
     }
     if(f.phase==='guard'){
       f.angle=Math.atan2(dy,dx);
-      if(tick>=f.end){f.phase='chase';f.end=tick+22+5*(p(9)==='c');}
+      if(tick>=f.end){f.phase='chase';f.end=tick+22+9*(p(9)==='c');}
     }
     if(f.phase==='chase')follow(c,f,dx,dy,d);
     return;

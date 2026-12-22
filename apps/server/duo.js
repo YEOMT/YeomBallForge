@@ -7,7 +7,7 @@ import {drawStream, aiPolicy, occupants, online, seatView, combatant, standings,
 const teachers=new Set(['start','extend','close','pin','split','pair','swap','shuffle','reroll','undo',
   'confirm','reopen','attendance','forfeit'].map(x=>'formation.'+x));
 export const DUO_COMMANDS=new Set([...teachers,'pair.request','pair.accept','pair.cancel','pair.leave',
-  'duo.challenge','duo.quick','duo.consent','duo.withdraw']);
+  'duo.challenge','duo.quick','duo.gift','duo.consent','duo.withdraw']);
 
 const hasRoster=(room,id)=>room.students.has(id)&&!room.students.get(id).waiting;
 const pairChanged='짝 편성이 변경됐어요. 현재 명단을 확인하세요.';
@@ -68,6 +68,11 @@ export class DuoClass {
     if(this.phase==='forming'&&this.clock>=this.deadline)this.close();
     for(const req of this.requests.values())if(this.clock>=req.expires)this.clearRequest(req);
     if(this.invites.live.size)this.invites.tick();
+    // Wake idle clients when a cancelled request's shared timer runs out.
+    for(const [id,until] of this.invites.cooldowns)if(this.clock>=until){
+      this.invites.cooldowns.delete(id);
+      this.dirty();
+    }
     return before!==this.version;
   }
   disconnect(p){
@@ -359,9 +364,31 @@ export class DuoClass {
       return this.teacherAction(msg,now);
     }
     ensure(this.room.students.get(p.id)===p&&!p.waiting&&online(p),'수업에 참가한 뒤 사용하세요.');
+    if(msg.type==='duo.gift')return this.gift(p,msg);
     if(msg.type==='duo.consent'||msg.type==='duo.withdraw')return this.invites.decide(p,msg);
     if(msg.type==='duo.challenge'||msg.type==='duo.quick')return this.invites.challenge(p,msg);
     return this.pairAction(p,msg);
+  }
+  // Room.dispatch journals this transaction by run, sender and commandId.
+  // The packet confirms a displayed partner. Only the frozen roster selects a wallet.
+  gift(p,{amount,partnerId,commandId}){
+    const r=this.room,d=this.forPlayer(p.id);
+    ensure(this.enabled&&this.phase==='confirmed'&&d&&!d.botId&&!d.forfeit&&
+      ['QUIZ','FORGE','ACTIVE'].includes(r.phase)&&!r.choiceOnly&&!r.teamFinal&&
+      r.ranking&&!r.ranking.finalStandings,'지금은 강화권을 보낼 수 없어요.');
+    const other=r.students.get(d.ids.find(id=>id!==p.id));
+    ensure(other&&other.id===partnerId&&this.forPlayer(other.id)===d&&
+      !other.waiting&&online(other)&&other.inventory&&p.inventory,'짝의 접속 상태를 확인하세요.');
+    ensure(![p,other].some(x=>x.currentMatch||x.queue||this.invites.bySeat.has(x.id)),
+      '대결 신청이나 경기가 끝난 뒤 보낼 수 있어요.');
+    ensure(typeof commandId==='string'&&commandId.length>0&&Number.isSafeInteger(amount)&&amount>0&&
+      amount<=p.inventory.tickets&&Number.isSafeInteger(other.inventory.tickets+amount),'보낼 수량을 확인하세요.');
+    p.inventory.tickets-=amount;
+    other.inventory.tickets+=amount;
+    this.notify(other.id,p.name+' 님이 강화권 '+amount+'장을 보냈어요.');
+    this.dirty();
+    this.notices.get(other.id).serial=this.version;
+    return {amount,partnerId,tickets:p.inventory.tickets};
   }
   publicState(){
     const forming=this.enabled&&this.phase!=='confirmed';
@@ -386,7 +413,12 @@ export class DuoClass {
         row.forfeit?{...row,forfeitReason:this.duos.get(row.id).forfeit}:row);
     }
     if(pair)out.pair={id:pair.id,fromId:pair.fromId,toId:pair.toId,remainingMs:Math.max(0,pair.expires-this.clock)};
-    if(notice?.until>this.clock)out.notice=notice.message;
+    const remainingMs=this.invites.remaining(this.forPlayer(p.id));
+    if(remainingMs)out.challenge={remainingMs};
+    if(notice?.until>this.clock){
+      out.notice=notice.message;
+      if(notice.serial)out.noticeSerial=notice.serial;
+    }
     const invite=this.invites.bySeat.get(p.id);
     if(invite)out.invite=this.invites.view(invite,true);
     return out;

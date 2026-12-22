@@ -37,13 +37,13 @@ test('all 56 approved assets · byte equality and forms on either side of Lv16/2
   assert.equal(paths.size,56);
 });
 
-test('terminal-audit · actual tick 1465 detonation, silent bounded finish and variable fuse progress',()=>{
+test('terminal-audit · actual tick 961 detonation, silent bounded finish and variable fuse progress',()=>{
   const players=[{...signaturePreset('sig_bomb_reborn',19,'bbbbbbb','b',3,'b'),id:'a',name:'A'},
     {...signaturePreset('sig_pure_basic',18,'abc','a'),id:'b',name:'B'}];
-  const a=createArena(players,{id:'terminal-audit',seed:3,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
+  const a=createArena(players,{id:'terminal-audit',seed:18,mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
   while(!a.done)stepArena(a);
   const f=arenaSnapshot(a),hit=a.tickEvents.find(e=>e.type==='hit'&&e.kind==='bomb311-blast');
-  assert.equal(f.tick,1465);assert.ok(hit.damage>64&&hit.damage<66);assert.equal(impactCategory(hit),'blast');
+  assert.equal(f.tick,961);assert.ok(hit.damage>82&&hit.damage<83);assert.equal(impactCategory(hit),'blast');
   const frozen=JSON.stringify(f),ctx=context();
   terminalCue(ctx,f,80,{low:true,effects:false});assert.ok(ctx.arcs.length);
   const n=ctx.arcs.length;terminalCue(ctx,f,250,{});assert.equal(ctx.arcs.length,n);

@@ -97,7 +97,7 @@ sig_bomb,폭탄볼,일반,transcend,20,B,폭압,폭압 · 압축폭발,"폭발 �
 sig_bomb,폭탄볼,일반,transcend,20,C,도탄,도탄 · 도화왕복,"첫 실제 소유 변경이 있는 예약 폭탄만 속도 +12%, 예산 +15%. 다시 되쳐도 추가 증폭되지 않는다. 현재 소유 규칙 때문에 자신에게 돌아올 위험도 유지한다."
 sig_one_punch,일격볼,히든,base,2,-,기본,기본 기술,준비된 거대한 주먹 → 실제 몸 충돌 바로 그 tick에 꽝 → 잔상을 끌고 빠르게 반발 → 첫 실제 벽 충돌에서 묵직한 후속. Lv.16부터 벽 타격 성공 시 다음 대기 최대 0.5초 단축.
 sig_one_punch,일격볼,히든,augment,3,A,강권,강권 Lv.3,총예산 +5%
-sig_one_punch,일격볼,히든,augment,3,B,벽쇄,벽쇄 Lv.3,추가 반발 +0.08J
+sig_one_punch,일격볼,히든,augment,3,B,벽쇄,벽쇄 Lv.3,주먹 넉백 +0.13
 sig_one_punch,일격볼,히든,augment,3,C,축권,축권 Lv.3,기본 cooldown -0.25초
 sig_one_punch,일격볼,히든,augment,6,A,강권,강권 Lv.6,"직격 배분 +8%p, 벽 배분에서 이동"
 sig_one_punch,일격볼,히든,augment,6,B,벽쇄,벽쇄 Lv.6,벽 후속 유효시간 +0.1초
@@ -106,7 +106,7 @@ sig_one_punch,일격볼,히든,augment,9,A,강권,강권 Lv.9,총예산 +6%
 sig_one_punch,일격볼,히든,augment,9,B,벽쇄,벽쇄 Lv.9,"벽 배분 +8%p, 직격에서 이동"
 sig_one_punch,일격볼,히든,augment,9,C,축권,축권 Lv.9,기본 cooldown -0.25초
 sig_one_punch,일격볼,히든,augment,12,A,강권,강권 Lv.12,정면 법선 성분이 충분한 충돌에서 예산 +6%
-sig_one_punch,일격볼,히든,augment,12,B,벽쇄,벽쇄 Lv.12,추가 반발 +0.10J
+sig_one_punch,일격볼,히든,augment,12,B,벽쇄,벽쇄 Lv.12,주먹 넉백 +0.15
 sig_one_punch,일격볼,히든,augment,12,C,축권,축권 Lv.12,자신의 반동 -6% 추가
 sig_one_punch,일격볼,히든,augment,15,A,강권,강권 Lv.15,"직격 배분 +8%p, 직격 상한 90%"
 sig_one_punch,일격볼,히든,augment,15,B,벽쇄,벽쇄 Lv.15,"벽 후속 유효시간 +0.1초, 상한 1.1초"

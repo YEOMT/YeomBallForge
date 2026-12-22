@@ -1,3 +1,4 @@
+import {releaseShot318} from './pendulum-constraint311.js';
 import {randomStream} from './random.js';
 import {isMotionFrozen} from './hero-contracts.js';
 import {untouchable} from './signature-grab39.js';
@@ -19,7 +20,7 @@ function place(c){
   const choices=walls.filter(w=>w!==other&&w!==f.goal?.wall);
   const wall=choices[Math.floor(f.random()*choices.length)];
   const span=vertical(wall)?a.height:a.width;
-  const width=span*(.34+.02*(p(6)==='b')+.02*(p(12)==='b'));
+  const width=span*(.34+.04*(p(6)==='b')+.04*(p(12)==='b')+.03*(c.s.focus==='b'));
   // Reserve room for the widest legal net, including a future domain/ultimate.
   const edge=b.r+span*.25;
   const center=edge+f.random()*(span-2*edge);
@@ -50,6 +51,7 @@ function stop(c,why){
 function miss(c,why){
   const f=state(c),h=f.shot;
   if(!h.oneTouch){
+    if(c.s.focus==='c')f.ready=Math.max(c.tick,f.ready-18);
     f.retry=.10*(c.p(9)==='c')+.30*(h.ult==='c');
     if(c.p(12)==='c')f.boost=c.tick+36;
   }
@@ -60,7 +62,7 @@ function ineligible(a,b,t,from=a.tick){
   const pendulum=t.sig?.state.pendulum;
   return !alive(b)||!alive(t)||untouchable(b,a.tick)||untouchable(t,a.tick)||
     a.sig.grip39||b.grip||t.grip||isMotionFrozen(a,b)||isMotionFrozen(a,t)||
-    pendulum&&pendulum.motion!=='free'||[b,t].some(o=>o.teleportedAt>=from||
+    pendulum&&pendulum.motion==='held'||[b,t].some(o=>o.teleportedAt>=from||
       o.correctedAt>=from||o.forcedUntil>=from||o.relocatedUntil>a.tick);
 }
 function claim(a,b,t){
@@ -126,9 +128,12 @@ function release(c){
   stop(c);
   const z=c.zone(),ult=c.use();
   const span=vertical(f.goal.wall)?a.height:a.width;
-  const goal={...f.goal,width:Math.min(span*.50,f.goal.width+span*(.05*(z==='a')+.10*(ult==='c')))};
-  const spread=Math.max(10,21-3*(p(3)==='b')-3*(p(9)==='b')-4*(p(15)==='b')-4*!!(z&&p(18)==='b'));
-  const push=.30+.06*(p(3)==='a')+.08*(p(12)==='a')+.08*(f.goals>=1)+.30*(ult==='a');
+  const width=f.goal.width+span*(.05*(z==='a')+.10*(ult==='c'));
+  const goal={...f.goal,width:Math.min(span*.50,width)};
+  const requested=21-3*(p(3)==='b')-3*(p(9)==='b')-4*(p(15)==='b')-4*!!(z&&p(18)==='b');
+  const spread=Math.max(10,requested);
+  const credit=Math.max(0,10-requested)*3+Math.round(100*(width-goal.width)/span);
+  const push=.30+.12*(c.s.focus==='a')+.06*(p(3)==='a')+.08*(p(12)==='a')+.08*(f.goals>=1)+.30*(ult==='a');
   const steps=ult==='a'?0:6+12*f.goals+24*(ult==='b');
   const vx=t.vx+t.kx,vy=t.vy+t.ky,gx=goal.x-t.x,gy=goal.y-t.y;
   const roll=randomStream(a.seed+':instep:'+b.tie+':'+(++f.attempt));
@@ -138,6 +143,7 @@ function release(c){
   rotate(t,heading-Math.atan2(vy,vx));
   const nx=Math.cos(heading),ny=Math.sin(heading);
   c.kick(t,nx,ny,push*c.J);
+  releaseShot318(a,t);
   const bonus=.08*(p(6)==='a')+f.retry+.65*(ult==='a')+.14*!!(z&&p(18)==='a')+
     (f.goals>=2?.12+.20*(p(15)==='a'):0);
   const direct=bonus*c.D;
@@ -151,7 +157,7 @@ function release(c){
   f.shot={goal,id:r.id,targetId:t.id,at:tick,ult,curve:steps>0,sign,steps,pass:z==='b',
     startX:t.x,startY:t.y,error,spread,heading,
     until:tick+108+12*(p(3)==='c')+18*!!(z&&p(18)==='c')};
-  f.ready=tick+72-8*(p(6)==='c');
+  f.ready=tick+72-8*(p(6)==='c')-credit;
   if(f.goals===2)mergeArmor(a,b,'match-point',w.id,18);
   f.retry=0;
   c.note('golden-shot',{rootAttackId:r.id,x,y,nx,ny,until:f.shot.until});

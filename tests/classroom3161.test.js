@@ -41,9 +41,9 @@ test('student copy covers all 1,035 choices including optional details without t
   }
   assert.equal(seen.size,1035);
   for(const key of [...Object.keys(cardText),...Object.keys(cardDetails)])assert.ok(seen.has(key),key);
-  assert.equal(choiceInfo(classes.sig_golden,6,'b').description,'골문 너비 +2%');
-  assert.equal(choiceInfo(classes.sig_slot,3,'b').description,'첫 슬롯 0.2초 단축');
-  for(const line of ['잽 +1회','스코프 반경을 조금 넓힌다.','주먹 넉백 +0.08']){
+  assert.equal(choiceInfo(classes.sig_golden,6,'b').description,'골문 너비 +4%');
+  assert.equal(choiceInfo(classes.sig_slot,3,'b').description,'첫 슬롯 0.4초 단축');
+  for(const line of ['잽 +1회','스코프 반경 +9%','주먹 넉백 +0.13']){
     assert.ok([...seen].some(key=>{
       const [id,lv,k]=key.split(':');
       return choiceInfo(classes[id],Number(lv),k).description===line;
@@ -52,7 +52,7 @@ test('student copy covers all 1,035 choices including optional details without t
   const b=signaturePreset('sig_slot',2);
   delete b.augmentPicks[3];b.pendingChoice='augment';
   const html=signatureForge({room:{phase:'FORGE'},me:b,draft:signatureDraft(b,'sigPreview','b')});
-  assert.match(html,/첫 슬롯 0.2초 단축/);
+  assert.match(html,/첫 슬롯 0.4초 단축/);
   assert.match(html,/<details class="sig-choice-detail">.*첫 회전만/);
 });
 test('catalog order is separate from roster, hidden identity is private and elements agree with live builds',()=>{
@@ -72,7 +72,7 @@ test('v3.16.0 practice refreshes the live butterfly only, leaving the saved load
   const lesson=createPracticeLesson([['meaning',['a','b'],1]],'saved',{rulesetId:'signature-v3'});
   const slot=lesson.inventory.slots[0];
   Object.assign(slot,signaturePreset('sig_eclosion',19),{abilityRevision:22,element:'neutral',
-    buildVersion:'3.16.0',contentVersion:'3.16.0',combatVersion:'3.16.0'});
+    economyVersion:'signature-economy-v3.15.0',buildVersion:'3.16.0',contentVersion:'3.16.0',combatVersion:'3.16.0'});
   lesson.inventory.highestBuild=structuredClone(slot);
   tickPracticeLesson(lesson,1);
   assert.equal(slot.element,'nature');assert.equal(slot.abilityRevision,SIGNATURE_META.abilityRevision);

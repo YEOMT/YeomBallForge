@@ -45,9 +45,9 @@ function paid(c,grade,prize='fire',r=.5){
 }
 
 test('S01 · exact cutoffs and 100,000 independent draws per distinct slot odds table',t=>{
-  for(let triple=16;triple<=19;triple++)for(let jackpot=2;jackpot<=4;jackpot++){
-    const picks=[...[3,6,12].slice(0,triple-16),...[9,18].slice(0,jackpot-2)];
-    const table=slotOdds317(level=>picks.includes(level)?'a':undefined,jackpot===4);
+  for(let triple=16;triple<=22;triple+=2)for(let jackpot=2;jackpot<=5;jackpot++){
+    const picks=[...[3,6,12].slice(0,(triple-16)/2),...(jackpot>=4?[9]:[]),...(jackpot%2?[18]:[])];
+    const table=slotOdds317(level=>picks.includes(level)?'a':undefined,!!(jackpot%2));
     const miss=53-jackpot-triple;
     assert.deepEqual(table,{miss,double:47,triple,jackpot});
     const grades=Object.keys(table),count=Object.fromEntries(grades.map(k=>[k,0]));
@@ -122,7 +122,7 @@ test('S04 · reward overlaps, actual healing limit and independent next-spin str
   c.b.hp=c.b.maxHp;
   paid(c,'triple','cherry');near(f.shield,0);
   paid(c,'triple','gem');
-  near(f.shield,.13*c.b.initialMaxHp);assert.equal(c.b.armor.untilTick,c.tick+36);
+  near(f.shield,.14*c.b.initialMaxHp);assert.equal(c.b.armor.untilTick,c.tick+36);
   paid(c,'jackpot');
   near(c.b.cl.mass,c.b.baseCombat.mass*1.25);
   assert.equal(c.b.armor.untilTick,c.tick+48);

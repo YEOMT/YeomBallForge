@@ -77,19 +77,20 @@ function prepare(c, e) {
   if(reason)return;
   const z = c.zone(e);
   const base = (c.b.level===19?1.062:.90) * c.skillUnit;
-  const budget = base * (1 + (p(3)==='a' ? .05 : 0) + (p(12)==='a' ? .08 : 0) +
+  const budget = base * (1 + (c.s.focus==='a' ? .09 : 0) + (p(3)==='a' ? .05 : 0) + (p(12)==='a' ? .08 : 0) +
     (p(15)==='a' && t.r>b.r ? .06 : 0) + (u==='a' ? .20 : u==='b' ? .12 : u==='c' ? .18 : 0));
   const extra = z && ['a','c'].includes(p(18)) ? base*.10 : 0;
-  const root = c.root(budget + extra,e);
-  const window = 51 + (p(3)==='c' ? 6 : 0) + (p(12)==='c' ? 6 : 0);
+  const wallGain = c.s.focus==='c' ? 1.08 : 1;
+  const root = c.root(budget * wallGain + extra,e);
+  const window = 51 + (c.s.focus==='c' ? 12 : 0) + (p(3)==='c' ? 6 : 0) + (p(12)==='c' ? 6 : 0);
   const quick = (p(3)==='b' ? 1 : 0) + (p(15)==='b' ? 1 : 0) + (z && p(18)==='b' ? 1 : 0);
   const duration = clamp(Math.min(u==='a' ? 9 : 13, z==='a' ? 9 : z==='b' ? 13 : 11) - quick, 7, 18);
   const angle = Math.atan2(e.ny,e.nx);
   const turn = direction(c,angle,z==='b'||u==='b');
-  const impulse = .80 + (p(6)==='c' ? .08 : 0) + (p(9)==='a' ? .08 : 0) +
+  const impulse = .80 + (c.s.focus==='b' ? .08 : 0) + (p(6)==='c' ? .08 : 0) + (p(9)==='a' ? .08 : 0) +
     (p(9)==='b' ? Math.min(.08, Math.abs(e.tangent)*b.cl.mass*.16/c.J) : 0) +
     (p(15)==='c' ? .10 : 0) + (u==='b' ? .15 : u==='c' ? .20 : 0);
-  s.state.offer = {angle,turn,owner:b,target:t,root,z,u,budget,extra,window,impulse,duration,
+  s.state.offer = {angle,turn,owner:b,target:t,root,z,u,budget,extra,wallGain,window,impulse,duration,
     energy:e.J_actual,contactEpisodeId:e.contactEpisodeId,x:e.x,y:e.y};
 }
 
@@ -153,7 +154,7 @@ function release(c, g) {
   const split = region => u==='a' ? .60 : u==='c' ? .32 : region ? (region==='a' ? .35 : .55) :
     .35 + (p(6)==='a' ? .08 : 0) - (p(9)==='c' ? .08 : 0);
   const direct = budget*split(z) + (z && p(18)==='a' ? extra : 0);
-  const wall = budget*(1-split(z)) + (z && p(18)==='c' ? extra : 0);
+  const wall = budget*g.wallGain*(1-split(z)) + (z && p(18)==='c' ? extra : 0);
   const push = Math.min(1.4,g.impulse+(z==='a' ? .15 : 0))*J;
   detach(c,g);
   // Discard stale pre-grab momentum. The throw is an initial condition,
@@ -167,7 +168,7 @@ function release(c, g) {
     x:t.x,y:t.y,nx,ny,ultimate:u,domain:z});
   c.hit(root,'grab-release',direct,{x:t.x,y:t.y,nx,ny,push,signatureLimit:root.used+direct});
   s.state.rider = {root,target:t,born:tick,until:tick+g.window,wall,nx,ny,z,
-    ordinary:Math.min(wall,budget*(1-split()))};
+    ordinary:Math.min(wall,budget*g.wallGain*(1-split()))};
 }
 
 export function processGrip(c,phase,e) {

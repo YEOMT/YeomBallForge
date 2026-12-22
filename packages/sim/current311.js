@@ -13,10 +13,10 @@ function launch(c,s){
   const speed=ult==='a'?1.23:ult==='c'?.82:1;
   const base=.80*D*(zone==='a'?1.08:1)*(ult==='a'?1.18:ult==='b'?1.20:ult==='c'?1.15:1);
   const amount=[base*out,base*(1-out)];
-  const gain=['a','b'].map(k=>1+(p(3)===k?.06:0)+(p(12)===k?.07:0)+(p(15)===k?.08:0));
+  const gain=['a','b'].map(k=>1+(c.s.focus==='b'&&k==='b'?.10:0)+(p(3)===k?.06:0)+(p(12)===k?.07:0)+(p(15)===k?.08:0));
   const root=c.root(amount[0]*(gain[0]+(p(18)==='a'?.1:0))+amount[1]*(gain[1]+(p(18)==='b'?.1:0)));
   const r=Math.min(27,17*(ult==='a'?.73:ult==='c'?1.36:1)*
-    (1+(p(3)==='c'?.05:0)+(p(12)==='c'?.06:0)+(zone&&p(18)==='c'?.08:0)));
+    (1+(c.s.focus==='c'?.08:0)+(p(3)==='c'?.09:0)+(p(12)==='c'?.06:0)+(zone&&p(18)==='c'?.08:0)));
   const streams=[];
   for(let i=0;i<count;i++){
     const theta=angle+(count===1?0:i===0?-.20:.20);
@@ -60,7 +60,7 @@ function tryHit(c,cast,w,x,y,nx,ny){
   if(!i)(w.outIds??=new Set()).add(t.id);
   const k=i?'b':'a';
   const damage=cast.amount[i]*(cast.gain[i]+(p(18)===k&&c.zone(t)?.1:0));
-  const push=J*(.08+(p(9)===k?.04:0)+(i&&cast.zone==='b'?.06:0));
+  const push=J*(.08+(!i&&c.s.focus==='a'?.06:0)+(p(9)===k?(i?.04:.08):0)+(i&&cast.zone==='b'?.06:0));
   areaHit(c,cast.root,i?'current311-back':'current311-out',damage,t,{nx,ny,push,wave:w,
     ...(linked?{reward317:'return',bonus317:.28}:{}),
     x:t.x-nx*t.r,y:t.y-ny*t.r,fromX:x,fromY:y,comboIndex:i+1,final:!!i});

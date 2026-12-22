@@ -75,7 +75,7 @@ export function outerBounce(c,e){
   }
   p.hint=p.dir||(Math.abs(error(1))<Math.abs(error(-1))?1:-1);
   // Keep the same vertices and tolerance. Only the rebound hint changes for a four-seat match.
-  const limit=(a.duo?9:7)*rad;
+  const limit=((a.duo?9:7)+(s.focus==='a'&&p.points.length===3?6:0))*rad;
   rotate(b,Math.max(-limit,Math.min(limit,error(p.hint))));
 }
 export function phiView(p){

@@ -1,6 +1,7 @@
 // Canvas projections of the public frame only. This module never schedules
 // spawns, predicts hits, or consults the student's current inventory.
 import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signaturePick,signatureName} from './packages/content/signature-v3.js';
+import {progress318} from './packages/content/specialization318.js';
 import {partImage,resolveBallVisual} from './visual-assets.js';
 import {ULTIMATE_RULES} from './packages/sim/signature-finishers.js';
 import {signatureStyle} from './signature-feedback.js';
@@ -66,13 +67,14 @@ function abilityLabel(b,width){
   if(!s||!c)return '';
   const picks=s.augmentPicks||{};
   const passive=['sig_pure_basic','sig_rebound'].includes(b.classId);
-  const line=Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();
+  const lane=b.abilityRevision>=25&&progress318(picks).focus?.toUpperCase();
+  const line=lane?lane+' 특화':Object.keys(picks).filter(k=>k<20).map(k=>picks[k]).join('').toUpperCase();
   const zone=s.awakeningPick?.toUpperCase(),final=picks[20]?.toUpperCase();
   if(width<195){
     // An inset replay can be narrower than the student arena. Keep the
     // core choice, domain and finisher visible even with the longest name.
     const key=picks[15]?15:picks[9]?9:Object.keys(picks).filter(k=>k<20).at(-1);
-    const milestone=key?key+picks[key].toUpperCase():'';
+    const milestone=lane?lane+'특화':key?key+picks[key].toUpperCase():'';
     const tiny=width<126;
     return [milestone,zone?(tiny?'각':passive?'각성':'영역')+zone:'',final?(tiny?'초':'초월')+final:''].filter(Boolean).join(' ');
   }

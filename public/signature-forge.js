@@ -1,3 +1,4 @@
+import {focusLevels,focusText,progress318} from './packages/content/specialization318.js';
 import {catalog} from './ball-catalog.js';
 import {isTeamRoom} from './team-settings.js';
 import {FINAL_BULK} from './packages/content/signature-stats.js';
@@ -53,6 +54,15 @@ export function signatureCommand(b,draft){
   return null;
 }
 
+function focusLine(b,level,selected){
+  const {count,focus}=progress318(b.augmentPicks,level);
+  if(focus)return focus.toUpperCase()+' 특화 · '+focusText(b.classId,focus);
+  if(selected&&count[selected]===3)return selected.toUpperCase()+' 특화 예정 · '+focusText(b.classId,selected);
+  const ready=directions.find(k=>count[k]===3);
+  if(ready&&!selected)return ready.toUpperCase()+' 선택 시 특화 · '+focusText(b.classId,ready);
+  if(selected)return selected.toUpperCase()+' '+(count[selected]+1)+'/4 · 특화 시 '+focusText(b.classId,selected);
+  return '같은 계열 4회 선택 시 특화 · 각성·초월 제외';
+}
 function buildList(b){
   const c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   if(!c)return '';
@@ -71,6 +81,8 @@ function buildList(b){
   }
   const bulk=FINAL_BULK[b.finalBulkPick??b.signature?.finalBulkPick];
   if(bulk&&effectiveDisplayLevel(b)===23)add(23,'MAX · '+bulk.name,bulk.description);
+  const {focus}=progress318(b.augmentPicks,effectiveDisplayLevel(b));
+  if(focus)rows.unshift(`<li class="spec318"><strong>${focus.toUpperCase()} 특화</strong><span>${esc(focusText(b.classId,focus))}</span></li>`);
   return rows.length?`<ul class="sig-path">${rows.join('')}</ul>`:'';
 }
 export function buildDetails(b,party=false){
@@ -103,15 +115,18 @@ function choicePanel(b,draft,off,mode){
         <small>시간이 지나면 현재 공을 유지해요.</small></div>
     </section>`;
   }
+  const lv=effectiveDisplayLevel(b);
+  const ordinary=mode==='augment'&&focusLevels.includes(lv);
+  const {count,focus}=progress318(b.augmentPicks,lv-1);
   const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
     (newcomers.has(row.id)?'<b class="sig-new">NEW</b>':'')+portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong><small class="sig-style">${esc(playStyle[row.id])}</small>`,row.c,off)):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
       const {name,description,trigger=''}=mode==='bulk'?FINAL_BULK[pick]:choiceInfo(c,b.level+1,pick,b);
+      const badge=ordinary&&!focus?' '+(count[pick]+1)+'/4':'';
       return tile('sigPreview',pick,selected,
-        `<div class="sig-stamp">${portrait(b,'sig-icon')}<b>${pick.toUpperCase()}</b></div><strong>${esc(name)}</strong><span><em>${esc(trigger)}</em> ${esc(description)}</span>`,
+        `<div class="sig-stamp">${portrait(b,'sig-icon')}<b class="${badge?'progress318':''}${badge&&count[pick]===3?' ready':''}">${pick.toUpperCase()}${badge}</b></div><strong>${esc(name)}</strong><span><em>${esc(trigger)}</em> ${esc(description)}</span>`,
         ['#ffb260','#6fdcff','#bfadff'][i],off);
     });
-  const lv=effectiveDisplayLevel(b);
   const passive=!grid&&mode!=='bulk'&&['sig_pure_basic','sig_rebound'].includes(c?.id);
   const title=passive?passiveStage(lv,c.id):label[mode];
   const detail=selected&&!grid&&mode!=='bulk'?choiceInfo(c,lv,selected,b).detail:null;
@@ -119,7 +134,7 @@ function choicePanel(b,draft,off,mode){
   const links=mode!=='bulk'&&!grid&&lv>3&&lv!==16?AUGMENT_LEVELS.filter(n=>n<lv&&b.augmentPicks?.[n]).map(n=>b.augmentPicks[n].toUpperCase()).join(' → '):'';
   return `<section class="sig-pane" data-decision="${mode}">
     <div class="sig-heading"><h3>${heading}</h3><span>${grid?'Lv.'+lv:esc(signatureName(b.classId,b.level))}</span></div>
-    ${links?`<p class="sig-combination"><b>${esc(links)}</b>다른 방향도 선택 가능해요.</p>`:''}
+    ${ordinary?`<p class="sig-combination spec318" aria-live="polite">${esc(focusLine(b,lv-1,selected))}</p>`:links?`<p class="sig-combination"><b>${esc(links)}</b>특화 횟수 제외</p>`:''}
     <div class="sig-options ${grid?'sig-classes':''}" role="group" aria-label="${title}">${list.join('')}</div>
     ${grid?'<p class="sig-preview-line" aria-live="polite">'+(selected?esc(catalog[selected].intro):'기본볼을 포함한 '+normal.length+'개 중 하나를 골라요.')+'</p>':''}
     <div class="sig-actions">${grid&&b.classOffer?.rerollsRemaining?btn('rerollClass','무료 다시 뽑기 · 1회',off):''}${btn('sigConfirm',mode==='class'&&selected?esc(classes[selected].n[0])+'로 시작':passive?'이 패시브로 확정':ok[mode],off||!selected,'','sf-primary')}</div>
@@ -201,6 +216,7 @@ export function signatureForge(s){
     <canvas data-emblem width="200" height="200" aria-label="${name}"></canvas>
     <div><small>${isTeamRoom(s.room)?'내 공':'슬롯 '+(b.slotId+1)} · Lv.${lv}${lv===23?' MAX':''}${b.hidden?' · 히든':''}${s.isEntry&&eligibleEntry(b)?' <b class="entry-badge">출전 중</b>':''}</small><h3>${name}</h3>
     <small class="sig-wallet">강화권 ${b.tickets}장</small>
+    ${progress318(b.augmentPicks,lv).focus?`<small class="spec318">${esc(focusLine(b,lv))}</small>`:''}
     ${['sig_pure_basic','sig_rebound'].includes(c?.id)?'<small>패시브 · 고유 공격 없음</small>':''}
     ${b.awakeningPick&&lv>=16?`<small>${['sig_pure_basic','sig_rebound'].includes(c?.id)?passiveStage(16):'영역'} · ${esc(c.a[indexOf(b.awakeningPick)][0])}</small>`:''}</div>
     ${c&&b.classLocked&&lv>=2?btn('resetBall','Lv.1 초기화 · 강화권 60% 환급<small>예상 환급 +'+signatureResetRefund(b)+'장</small>',blocked||b.locked||b.storageLocked||s.resetBlocked||s.networkMessage||s.connection?.ready===false,b.slotId,'sig-reset'):''}</div>

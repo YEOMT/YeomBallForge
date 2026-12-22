@@ -157,10 +157,10 @@ test('311 current • six outbound, return and width controls',()=>{
     const i=Number(k==='b');
     near(wave(current(one(l,k))).speed[i],wave(current()).speed[i]*1.05);
     const c=current(one(9,k));c.step(130);
-    near(c.hits[i].push,12);near(c.hits[1-i].push,8);
+    near(c.hits[i].push,i?12:16);near(c.hits[1-i].push,8);
   }
   const refund=current({12:'b'});refund.step(130);assert.equal(refund.s.state.current311.ready,146);
-  near(wave(current({3:'c'})).r,17*1.05);
+  near(wave(current({3:'c'})).r,17*1.09);
   near(wave(current({6:'c'})).distance,145*1.06);
   for(const pick of [null,'c']){
     const c=current({9:pick});c.t.y+=34.5;c.step(110);

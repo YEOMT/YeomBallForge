@@ -36,7 +36,8 @@ function opening(c,b,o,d,tick,f){
 function silk(c,b,d,tick,f){
   const {x,y,r}=b;
   if(d.phase==='shell'){
-    sprite(c,b,'eclosion_cocoon',x,y,r*3,r*3,0,.9);
+    const shell=f.abilityRevision>=25?r*3.45:r*3;
+    sprite(c,b,'eclosion_cocoon',x,y,shell,shell,0,f.abilityRevision>=25?1:.9);
     c.beginPath();c.arc(x,y,r+3,-half,-half+Math.PI*2*d.shell/100);stroke(c,'#a3fff3',2);
     if(f.abilityRevision>=24){
       for(const side of [-1,1]){
@@ -50,6 +51,10 @@ function silk(c,b,d,tick,f){
     c.globalAlpha*=Math.max(0,1-Math.min(d.shell/100,(d.end-tick)/48));stroke(c,'white',1);
   }else if(d.phase==='adult'&&f.abilityRevision>=21){
     const age=tick-d.opened,unfold=Math.max(0,Math.min(1,age/12));
+    if(f.abilityRevision>=25&&age>=0&&age<18){
+      c.save();c.globalAlpha*=1-age/18;
+      c.beginPath();c.arc(x,y,r*(1.15+age/10),0,2*Math.PI);stroke(c,'#ffeeb8',2.5);c.restore();
+    }
     const charge=tick<d.flightEnd?d.wings:0;
     for(const side of [-1,1]){
       const live=charge===2||(charge===1&&side===1);
@@ -147,8 +152,17 @@ function printed(c,b,target,e,age,f){
   c.restore();
 }
 
+// Draw the shell in the core slot. Keep a visible silhouette even on a cold cache.
+export function cocoon318(c,b,tick,f){
+  if(!(f.abilityRevision>=25)||b.classId!=='sig_eclosion'||b.four?.phase!=='shell')return false;
+  c.save();
+  c.fillStyle='#406782';c.beginPath();c.ellipse(0,0,b.r*.91,b.r*1.21,0,0,Math.PI*2);c.fill();
+  silk(c,{...b,x:0,y:0},b.four,tick,f);
+  c.restore();
+  return true;
+}
 export function silkBehind317(c,b,tick,f){
-  if(f.abilityRevision>=24&&b.classId==='sig_eclosion'&&b.four?.phase){
+  if(f.abilityRevision>=24&&b.classId==='sig_eclosion'&&b.four?.phase&&!(f.abilityRevision>=25&&b.four.phase==='shell')){
     c.save();silk(c,b,b.four,tick,f);c.restore();
   }
 }

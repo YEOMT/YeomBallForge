@@ -6,18 +6,18 @@ export function fangStats({b,p},zone,ult){
   const fury=zone==='b',blood=zone==='a';
   const rate=(blood?.39:kit.rate)+(p(3)==='b'?.03:0)+(p(12)==='b'?.04:0)+(p(15)==='b'?.04:0)+
     (zone&&p(18)==='b'?.10:0)+(ult==='a'?.20:ult==='c'?.08:0);
-  const cd=kit.cooldown-(p(15)==='a'?10:0)-(ratio<.45&&p(6)==='c'?8:0)-(ult==='b'?15:0);
+  const cd=kit.cooldown-(low&&b.sig?.focus==='c'?18:0)-(p(15)==='a'?10:0)-(ratio<.45&&p(6)==='c'?8:0)-(ult==='b'?15:0);
   const base=b.sig?.state.fangBase??b.cl;
   return {
     speed:base.speed*(1+(ratio<.5&&p(3)==='c'?.03:0)+(low&&p(12)==='c'?.04:0)),
     bodyPower:base.bodyPower*(1+(low&&p(15)==='c'?.06:0)),
     cooldown:Math.max(Math.ceil(.7*kit.cooldown),cd),
-    range:Math.min(128,kit.range+(p(6)==='a'?6:0)),
+    range:Math.min(128,kit.range+(b.sig?.focus==='a'?5:0)+(p(6)==='a'?6:0)),
     warning:Math.max(9,kit.warning-(p(12)==='a'?2:0)),
     cadence:zone&&low&&p(18)==='c'?10:0,
     multiplier:1+(p(3)==='a'?.05:0)+(p(9)==='a'?.07:0)+(low&&p(9)==='c'?.08:0)+
       (zone&&p(18)==='a'?.12:0)+(fury?low?.35:.25:0)+(ult==='a'?.10:ult==='b'?.35:ult==='c'?.15:0),
-    rate:fury||ult==='b'?Math.min(rate,.12):rate,
+    rate:(fury||ult==='b'?Math.min(rate,.12):rate)*(low&&b.sig?.focus==='b'?1.20:1),
     rootCap:blood?.06:.045+(p(6)==='b'?.005:0),
     matchCap:blood?.26:Math.min(.26,kit.cap+(p(9)==='b'?.02:0))
   };
