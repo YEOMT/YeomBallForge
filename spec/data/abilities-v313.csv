@@ -46,19 +46,19 @@ v3:sig_daldong:20:a,sig_daldong,달동볼,20,a,사장님의 손맛,초월 충전
 v3:sig_daldong:20:b,sig_daldong,달동볼,20,b,불판 삼연타,초월 충전 후 첫 유효 실제 상대 접촉,180틱 안 최대 3회의 별도 실제 접촉에 추가 예산을 나눈다. 자동 연타가 아니다.,추가 총 0.60 Dcol=0.20*3; Dcol은 최초 root 생성 시 동결; 각 contactEpisode 1회; 남은 예산 만료 소멸; 14개 미완성에서도 발동,initial-not-balanced
 v3:sig_daldong:20:c,sig_daldong,달동볼,20,c,불판 뒤집기,초월 충전 후 다음 유효 실제 상대 접촉,추가 피해와 강한 밀기·자기 반동으로 공간과 수집 동선을 만든다.,추가 0.20 Dcol; 해당 접촉 상대 밀기 +25%/자기 반동 +10%; Dcol 생성 시 동결; 공통 충격량·속도 cap; 14개 미완성에서도 발동,initial-not-balanced
 v3:sig_shooter:3:a,sig_shooter,사격볼,3,a,기초 사격,사격 cast/root 생성,유효 사격 1회의 예산을 조금 높인다.,S 기준 +5%; cast 생성 때 1회 합산; 발사와 명중 후처리에서 재배율 금지,initial-not-balanced
-v3:sig_shooter:3:b,sig_shooter,사격볼,3,b,넓은 렌즈,고정 스코프 생성,스코프 반경을 조금 넓힌다.,기본 r24 기준 +5%; 반경 증강끼리 가산; 전체 r<=34; 판정과 테두리 일치,initial-not-balanced
+v3:sig_shooter:3:b,sig_shooter,사격볼,3,b,넓은 렌즈,고정 스코프 생성,스코프 반경 +9%,기본 r24 기준 +9%; 반경 증강끼리 가산; 전체 r<=34; 판정과 테두리 일치,initial-not-balanced
 v3:sig_shooter:3:c,sig_shooter,사격볼,3,c,손에 익은 탄창,스코프의 발사 또는 만료 후 재장전,재장전 시간을 조금 줄인다.,재장전 120-8틱; 전체 최소 72틱,initial-not-balanced
 v3:sig_shooter:6:a,sig_shooter,사격볼,6,a,단단한 탄두,유효 사격의 실제 명중,명중 탄의 제한된 밀어내기를 늘린다.,추가 0.04 J_ref; 공통 충격량 상한 적용; 더블 탭은 한 cast 총 추가량을 50/50 분할,initial-not-balanced
 v3:sig_shooter:6:b,sig_shooter,사격볼,6,b,긴 호흡,고정 스코프 생성,상대가 들어오기를 조금 더 오래 기다린다.,armed +8틱; 기본84→92; 전체 armed<=126; 종료시각 생성 때 고정,initial-not-balanced
 v3:sig_shooter:6:c,sig_shooter,사격볼,6,c,빠른 노리쇠,발사 없이 감시시간이 끝나 만료,빈 감시 후 재장전을 조금 빠르게 한다.,실패 재장전 -12틱; 방어·무적에 막힌 실제 발사는 실패로 재분류하지 않음; 전체 최소72틱,initial-not-balanced
 v3:sig_shooter:9:a,sig_shooter,사격볼,9,a,집중 사격,감시창의 후반에 첫 유효 진입,오래 기다린 끝의 실제 사격에 작은 보너스를 준다.,armed 경과>=생성시 armed/2일 때 S 기준 추가 +6%; 한 cast의 허용총예산 안에서1회; 초월 분할에 중복 적용 금지,initial-not-balanced
-v3:sig_shooter:9:b,sig_shooter,사격볼,9,b,명료한 조준점,고정 스코프 생성,스코프의 실제 감시 반경을 더 보강한다.,기본 r24 기준 +5%; 다른 반경 증강과 가산; 전체 r<=34,initial-not-balanced
+v3:sig_shooter:9:b,sig_shooter,사격볼,9,b,명료한 조준점,고정 스코프 생성,스코프 반경 +9%,기본 r24 기준 +9%; 다른 반경 증강과 가산; 전체 r<=34,initial-not-balanced
 v3:sig_shooter:9:c,sig_shooter,사격볼,9,c,준비된 한 발,스코프 예고 시작,피해 없는 예고를 조금 줄이되 알아볼 시간을 남긴다.,preview 21-3=18틱; 전체 preview>=15틱; 예고 중 피해0,initial-not-balanced
 v3:sig_shooter:12:a,sig_shooter,사격볼,12,a,강철 탄두,사격 cast/root 생성,유효 사격 피해를 보강한다. 방어 무시 기능은 없다.,S 기준 +6%; cast 총예산에 1회 합산; 기존 쉴드·방어·면역 유지,initial-not-balanced
 v3:sig_shooter:12:b,sig_shooter,사격볼,12,b,끝까지 감시,고정 스코프 생성,고정 위치에서 더 오래 기다린다.,armed +10틱; 모든 감시시간 가산 후 <=126틱,initial-not-balanced
 v3:sig_shooter:12:c,sig_shooter,사격볼,12,c,빈틈 없는 장전,첫 유효 사격을 실제 발사한 뒤 재장전,발사 후의 재장전을 줄인다.,발사 후 재장전 -10틱; 피해0 방어도 발사로 처리; 전체 최소72틱,initial-not-balanced
 v3:sig_shooter:15:a,sig_shooter,사격볼,15,a,침착한 사수,각 cast의 첫 번째 실제 발사 정산,첫 발의 유효 피해를 강화한다.,첫 발 배정액 기준 +7%; 더블 탭이면 첫 0.5 배정에만 적용; root 생성 시 조건부 한도 예약; 나머지 발에 재적용 금지,initial-not-balanced
-v3:sig_shooter:15:b,sig_shooter,사격볼,15,b,큰 접안렌즈,고정 스코프 생성,감시 반경을 마지막으로 보강한다.,기본 r24 기준 +6%; 반경 증강끼리 가산; 각성 포함 최종 r<=34,initial-not-balanced
+v3:sig_shooter:15:b,sig_shooter,사격볼,15,b,큰 접안렌즈,고정 스코프 생성,스코프 반경 +10%,기본 r24 기준 +10%; 반경 증강끼리 가산; 각성 포함 최종 r<=34,initial-not-balanced
 v3:sig_shooter:15:c,sig_shooter,사격볼,15,c,연속 실패 보정,발사 없는 감시 만료가 2회 연속 발생,다음 재장전 하나만 단축한다. 랜덤 위치와 상대 추적은 바꾸지 않는다.,2연속 무발사 만료 뒤 해당 재장전 -10틱 1회; 적용 뒤 실패계수0; 실제 발사 시 실패계수0; 전체 최소72틱,initial-not-balanced
 v3:sig_shooter:domain:a,sig_shooter,사격볼,16,a,정밀 사격장,자기 영역에서 고정 스코프 생성,좁은 조준점으로 강한 사격을 준비한다.,반경*0.90; 사격 피해*1.18; cast 생성시 1회 확정; 생성 후 영역 출입으로 중심·반경 재설정 금지; 영역수명 계약 유지,initial-not-balanced
 v3:sig_shooter:domain:b,sig_shooter,사격볼,16,b,감시 초소,자기 영역에서 고정 스코프 생성,넓고 오래 유지되는 감시로 진입 기회를 늘린다.,반경*1.18; armed+15틱; 사격 피해*0.92; cast 생성시 1회 확정; 최종 r<=34/armed<=126; 영역수명 계약 유지,initial-not-balanced
@@ -71,7 +71,7 @@ v3:sig_shooter:20:c,sig_shooter,사격볼,20,c,교차 감시,초월 충전 후 �
 v3:sig_rebound:3:a,sig_rebound,탄성볼,3,a,가벼운 발놀림,상시 패시브,기본 이동 속도가 빨라진다.,기준 목표 속도 +3%; 다른 기본 속도 증가와 가산; 세계 속도 cap 425 유지,initial-not-balanced
 v3:sig_rebound:3:b,sig_rebound,탄성볼,3,b,단단한 고무,상시 패시브,몸통 충돌의 기본 공격이 강해진다.,기준 몸통 공격 계수 +3%; 별도 타격·파동 생성 없음,initial-not-balanced
 v3:sig_rebound:3:c,sig_rebound,탄성볼,3,c,질긴 고무,상시 패시브,몸체가 더 튼튼해진다.,초기 최대 HP +5%; 경기 시작에 확정; 회복·슈퍼아머 없음,initial-not-balanced
-v3:sig_rebound:6:a,sig_rebound,탄성볼,6,a,빠른 가열,상시 패시브; 현재 열기 H로 목표 속도 계산,열기가 쌓일 때마다 조금 더 빨라진다.,열기 1당 속도 가산 +0.4%p; 기본 4.0% → 4.4%; H 가산식·반복 곱 금지,initial-not-balanced
+v3:sig_rebound:6:a,sig_rebound,탄성볼,6,a,빠른 가열,상시 패시브; 현재 열기 H로 목표 속도 계산,열기 1칸당 이동속도 +1%,열기 1당 속도 가산 +1%p; 기본 4.0% → 5.0%; H 가산식·반복 곱 금지,initial-not-balanced
 v3:sig_rebound:6:b,sig_rebound,탄성볼,6,b,묵직한 가열,상시 패시브; 실제 상대 충돌 때 열기 소비,열기 한 칸이 더 강한 충돌로 바뀐다.,열기 1당 몸통 공격 가산 +0.6%p; 기본 6.0% → 6.6%; 이번 타격에 적용한 뒤 H0,initial-not-balanced
 v3:sig_rebound:6:c,sig_rebound,탄성볼,6,c,묵직한 중심,상시 패시브,몸체의 중심이 조금 더 묵직해진다.,기준 질량 +3%; 초기 기준값에 가산; 고정·밀침 면역 없음,initial-not-balanced
 v3:sig_rebound:9:a,sig_rebound,탄성볼,9,a,달아오른 질주,상시 패시브; H 3 이상,충분히 달아오르면 더 빠르게 달린다.,H≥3이면 기준 목표 속도 +3% 추가; H0에서 즉시 가산 제거; 공통 속도 cap 유지,initial-not-balanced

@@ -142,6 +142,22 @@ export async function actDuo(s,action,value){
     case 'formation.split':case 'pair.leave':return send(action,{duoId:value});
     case 'pair.accept':case 'pair.cancel':return send(action,{pairId:value});
     case 'pair.request':return send(action,{targetId:value});
+    case 'duo.gift':{
+      const mate=myDuo(s)?.seats.find(p=>p.id!==s.me.id);
+      const tickets=s.me.inventory?.tickets;
+      if(!mate||mate.ai||!tickets)return;
+      const answer=s.modal('강화권 보내기','<p>받는 사람 <b>'+esc(mate.name)+'</b><br>내 강화권 '+tickets+'장</p>'+
+        '<div class="d316-tools">'+[1,5,10].map(n=>'<button type="button" class="sf-button" data-amount="'+n+'"'+off(n>tickets)+'>'+n+'장</button>').join('')+'</div>'+
+        '<label>직접 입력 (장)<input data-gift-count type="number" inputmode="numeric" min="1" max="'+tickets+'" value="1"></label>','수량 확인');
+      const dialog=s.root.querySelector('dialog'),field=dialog.querySelector('[data-gift-count]');
+      for(const button of dialog.querySelectorAll('[data-amount]'))button.onclick=()=>{field.value=button.dataset.amount;};
+      if(!await answer)return;
+      const amount=field.valueAsNumber;
+      if(!Number.isSafeInteger(amount)||amount<1||amount>tickets)return s.notify('보낼 수량을 확인하세요.');
+      if(await ask('강화권을 보낼까요?',mate.name+' 님에게 '+amount+'장 · 남는 강화권 '+(tickets-amount)+'장','보내기'))
+        return s.cmd(action,{formationRevision,partnerId:mate.id,amount},()=>s.notify(mate.name+' 님에게 '+amount+'장 보냈어요.'));
+      return;
+    }
     case 'duo.challenge':
       s.root.querySelector('dialog[open]:has([data-mobile-standings])')?.close();
       return send(action,{duoId:value});
@@ -186,12 +202,12 @@ export const myDuo=s=>partyOf(s.room?.duo,s.me.id);
 export const namesFor=names=>names.length===4?names.slice(0,2).join(' × ')+' vs '+names.slice(2).join(' × '):names.join(' vs ');
 export function duoBoard(s){
   const d=s.room.duo,mine=myDuo(s);
-  const off=s.room.paused||s.busy||!mine?.available||!!d.invite;
+  const off=s.room.paused||s.busy||!mine?.available||!!d.invite||!!d.challenge;
   return '<div class="d316-list">'+d.duos.map((team,i)=>{
     const me=mine?.id===team.id;
     const block=team.forfeit?'기권':team.seats.some(p=>p.currentMatch)?'경기 중':team.seats.some(p=>!p.online)?'연결 대기':
       team.seats.some(p=>!p.ready)?'선택 중':team.available?'':'수락 대기';
-    const action=me?'<b>우리 팀</b>':s.teacher?'<span>'+block+'</span>':
+    const action=me?(d.challenge?'신청 '+clock('challenge',d.challenge.remainingMs):'<b>우리 팀</b>'):s.teacher?'<span>'+block+'</span>':
       block?'<span>'+block+'</span>':control('duo.challenge','도전하고 수락',team.id,off);
     return '<article class="'+(me?'mine':'')+'"><div><b>'+(team.rank||i+1)+'위</b><small>'+team.leagueScore+'점</small></div><div>'+
       team.seats.map(p=>'<div class="d316-short">'+face(p)+shortName(p,s.me.id)+'<small>Lv.'+lv(p)+'</small></div>').join('')+
@@ -203,18 +219,21 @@ export function partnerInfo(s){
   if(!t)return '';
   const teammate=t.seats.find(p=>p.id!==s.me.id);
   if(!teammate)return '';
+  const send=!teammate.ai&&!s.teacher&&!s.room.choiceOnly&&s.me.inventory&&['QUIZ','FORGE','ACTIVE'].includes(s.room.phase)
+    ?control('duo.gift','강화권 보내기','',s.busy||s.room.paused||!s.me.inventory.tickets||
+      !teammate.online||t.forfeit||teammate.currentMatch||s.me.currentMatch||s.room.duo.invite,'gift318'):'';
   return '<div class="d316-partner">'+face(teammate)+'<span>짝 <b>'+esc(teammate.name)+'</b></span><small>'+
-    bName(teammate)+' · '+badge(teammate)+'</small></div>';
+    bName(teammate)+' · '+badge(teammate)+'</small>'+send+'</div>';
 }
 export function duoEntry(s){
   const t=myDuo(s);
   if(!t)return '';
-  const off=s.busy||!t.available||s.room.paused||!!s.room.duo?.invite||s.room.phase!=='ACTIVE';
+  const off=!!s.room.duo.challenge||s.busy||!t.available||s.room.paused||!!s.room.duo?.invite||s.room.phase!=='ACTIVE';
   return '<div class="d316-entry"><header><strong>우리 팀 '+(t.rank||'—')+'위 · '+t.leagueScore+'점</strong>'+
     '<small>실력 '+t.rating+' + 참가 '+t.activityPoints+'</small></header>'+
     '<div class="d316-both">'+t.seats.map(p=>player(p,s.me.id)).join('')+'</div>'+
     (t.reason?'<small>'+esc(t.reason)+'</small>':'')+
-    '<div class="d316-tools">'+control('duo.quick','빠른 대결 추천','',off,primary)+control('standings','상대 듀오 선택','',s.busy)+'</div>'+
+    '<div class="d316-tools">'+control('duo.quick',s.room.duo.challenge?'신청 '+clock('challenge',s.room.duo.challenge.remainingMs):'빠른 대결 추천','',off,primary)+control('standings','상대 듀오 선택','',s.busy)+'</div>'+
     '<small>네 자리 수락 후 시작 · 듀오 최대HP +20%</small></div>';
 }
 export function management(s){

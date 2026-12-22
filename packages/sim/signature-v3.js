@@ -1,3 +1,4 @@
+import {progress318} from '../content/specialization318.js';
 import {phiView} from './phi3132.js';
 import {signatureReady} from '../content/signature-build.js';
 import {activeSignature,signatureName,SIGNATURE_RULESET,SIGNATURE_META,SIGNATURE_CLASSES} from '../content/signature-v3.js';
@@ -24,7 +25,8 @@ export function configureSignature(a,builds){
       throw Error('미완성 시그니처 빌드');
     b.ballName=signatureName(b.classId,b.level);
     const nearest=a.duo?b.foes.reduce((left,right)=>Math.hypot(left.x-b.x,left.y-b.y)<=Math.hypot(right.x-b.x,right.y-b.y)?left:right):a.balls[1-i];
-    b.sig={enemy:nearest,base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
+    const {focus}=progress318(build.augmentPicks,b.level+1);
+    b.sig={focus,enemy:nearest,base:hiddenBase(b.classId),picks:picks.filter(p=>p.level<20),domain,ultimate:picks.find(p=>p.level===20),
       public:{...(build.prestige===3?{finalBulkPick:build.finalBulkPick}:{}),picks:picks.map(p=>p.id),domainId:domain?.id,ultimateId:picks.find(p=>p.level===20)?.id,
         awakeningPick:domain?.direction,augmentPicks:Object.fromEntries(picks.map(p=>[p.level,p.direction]))},
       damageScale:signatureDamageScale(b.level,b.prestige),

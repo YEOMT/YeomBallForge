@@ -130,7 +130,7 @@ export function masonBodies311(a){
         if(valid){
           w.spent=true;
           const extra=w.zone&&c.zone({x,y})&&c.p(18)==='b'?.08:0;
-          const push=c.J*(.22+(c.p(9)==='b'?.05:0)+extra);
+          const push=c.J*(.22+(c.s.focus==='b'?.08:0)+(c.p(9)==='b'?.05:0)+extra);
           const bonus=impact>=145?w.damage*(c.b.level>=19?.05:.12):0;
           if(bonus){
             root.skillAllocated+=bonus*root.scale;
@@ -184,18 +184,18 @@ function prepare(c,s){
   const zone=c.s.zone?c.s.domain.direction:undefined;
   const count=zone==='b'?2:1;
   const length=Math.min(LIMIT,(zone==='a'?73:64)*(1+(p(3)==='a'?.05:0)+(p(12)==='a'?.05:0)))/count;
-  const group={count},delay=Math.max(12,20-(p(3)==='c'?2:0)-(p(15)==='c'?2:0));
+  const group={count},delay=Math.max(12,20-(p(3)==='c'?4:0)-(p(15)==='c'?2:0));
   for(let i=0;i<count;i++){
     const w=site(c,s,length,zone,count===1?0:i?62:-62);
     if(!w)continue;
     const activeTick=tick+delay+i*24;
     Object.assign(w,{c,zone,group,wallId:a.id+':wall:'+c.b.tie+':'+(++s.serial),ownerId:c.b.id,
       spawnTick:tick,activeTick,expireTick:activeTick+108,remainingDurability:0,active:false,
-      restitution:.91+(p(6)==='b'?.04:0),tilt:p(12)==='b'?Math.PI/30:0});
+      restitution:.91+(p(6)==='b'?.08:0),tilt:p(12)==='b'?Math.PI/30:0});
     a.mason311.push(w);
     c.note('mason311-preview',{x:w.x,y:w.y,x2:w.bx,y2:w.by,duration:activeTick-tick});
   }
-  s.ready=tick+184-(p(6)==='c'?9:0)-(p(15)==='c'?6:0);
+  s.ready=tick+184-(c.s.focus==='c'?15:0)-(p(6)==='c'?9:0)-(p(15)==='c'?6:0);
   if(!a.mason311.some(w=>w.group===group))retry(c,s,group);
 }
 
@@ -223,7 +223,7 @@ function activate(c,s,w){
   w.remainingDurability=2.5*(1+(p(6)==='a'?.10:0)+(p(15)==='a'?.10:0)+
     (zone&&p(18)==='a'?.15:0)+(zone==='a'?.25:0)+(g.ult==='a'?.42:0))/g.count;
   w.checkOnExit=!!zone&&p(18)==='c';
-  w.expireTick=tick+108+(p(9)==='a'?10:0)+(zone&&p(18)==='c'?12:0)+(g.ult==='a'?26:0);
+  w.expireTick=tick+108+(c.s.focus==='a'?24:0)+(p(9)==='a'?10:0)+(zone&&p(18)==='c'?12:0)+(g.ult==='a'?26:0);
   c.note('mason311-installed',{x:w.x,y:w.y,rootAttackId:g.root.id,duration:w.expireTick-tick});
 }
 

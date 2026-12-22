@@ -112,7 +112,10 @@ for(const [job,[,old]] of Object.entries(baseline)){
     assert.ok(mid.gain>early.gain&&zone.gain>mid.gain,JSON.stringify([early.gain,mid.gain,zone.gain]));
     assert.ok(eighteen.gain>=zone.gain-1e-6);
     near(nineteen.gain,eighteen.gain);
-    near(measure(job,18,false).gain,measure(job,16,false).gain);
+    // The fourth B at Lv.18 now grants a full counter / wall follow-up outside the zone.
+    const outside=measure(job,18,false).gain,previous=measure(job,16,false).gain;
+    if(job==='taichi'||job==='one_punch')assert.ok(outside>previous&&outside<=previous*1.18);
+    else near(outside,previous);
     assert.ok(ultimate.gain>nineteen.gain&&ultimate.gain>old,JSON.stringify([ultimate.gain,nineteen.gain,old]));
     for(const extra of [1,2]){
       const result=measure(job,20+extra);

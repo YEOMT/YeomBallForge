@@ -1,4 +1,4 @@
-import {consentPanel,duoOutcome} from './duo316.js';
+import {duoOutcome} from './duo316.js';
 import {button,esc,who} from './session-screens.js';
 import {portrait} from './ball-ui.js';
 import {classResults,learning,resultsList} from './results-v331.js';
@@ -128,17 +128,10 @@ function controls(s,tf,m){
   const off=blocked(s);
   if(tf.stage==='reveal-ready')return s.teacher?button('teamReveal',tf.tournament?'대진 공개':'팀 공개','sf-primary',off)+(tf.canChooseCup?'<span>예비 1듀오</span>'+button('teamChooseCup','전원 토너먼트로 변경','',off):''):'<p>선생님이 곧 팀을 공개합니다.</p>';
   if(tf.stage==='revealing')return button(s.teacher?'teamReveal':'teamSkip','연출 건너뛰기','',off);
-  if(tf.stage==='consent'){
-    const vote=tf.consent,accepted=vote?.seats?.filter(x=>x.accepted)??[];
-    const panel=consentPanel(s);
-    if(panel)return panel;
-    if(vote?.status==='expired')return s.teacher?button('teamStartMatch','수락 다시 요청','sf-primary',off)+['black','white'].map((side,i)=>button('teamForfeit',(tf.tournament?['A팀','B팀'][i]:teamName[side])+' 기권','sf-danger',off,side)).join(''):'<b>선생님의 재요청을 기다려요.</b>';
-    return '<b>'+accepted.length+'/4 수락 · '+Math.ceil((vote?.remainingMs??0)/1000)+'초</b>'+(s.teacher?'<span>'+vote.seats.filter(x=>!x.accepted).map(p=>esc(p.name)).join(' · ')+' 대기</span>':'');
-  }
   const cup=tf.paired&&tf.tournament;
   if(!s.teacher)return cup&&m&&['ready','void'].includes(tf.stage)?
     '<b>'+(hasPlayer(m,s.me.id)?'우리 팀 출전 대기':'경기 관전')+'</b>':'';
-  const notice=cup&&tf.offline?.length?'<span>연결 끊김 · '+tf.offline.map(esc).join(', ')+' · 확정한 공으로 출전</span>':'';
+  const notice=tf.offline?.length?'<span>연결 끊김 · '+tf.offline.map(esc).join(', ')+' · 확정한 공으로 출전</span>':'';
   if(tf.stage==='void')return notice+button('teamStartMatch','같은 경기 재시도','sf-primary',off||!tf.canStart)+
     button('teamStop','리그 결과로 종료','sf-danger',off);
   if(tf.stage==='live')return button('teamSkipResult',tf.skipping?'스킵 처리 중…':'현재 경기 결과 바로 보기','',off||!tf.canSkip);
@@ -149,7 +142,7 @@ function controls(s,tf,m){
   const pick=tf.canSetPoints?'<div class="bw-points" role="group" aria-label="이번 경기 승리 배점"><b>승리 배점</b>'+
     values.map(value=>'<button type="button" class="sf-button" data-action="teamSetPoints" data-value="'+value+
       '" aria-pressed="'+(value===m.points)+'"'+(off?' disabled':'')+'>'+value+'점</button>').join('')+'</div>':'';
-  return notice+pick+button('teamStartMatch',!cup&&m.blackIds?.length===2?'네 자리 수락 요청':'이번 경기 시작','sf-primary',off||!tf.canStart);
+  return notice+pick+button('teamStartMatch','이번 경기 시작','sf-primary',off||!tf.canStart);
 }
 
 function heading(tf,m){
@@ -291,7 +284,7 @@ export class TeamBoard {
     replace(this.draft,draft?roster(s,tf):'');
     if(draft||!m)return;
     const players=rosterOf(tf);
-    replace(this.vs,live||stage==='consent'&&room.duo?.invite?'':lineup(s,m,players));
+    replace(this.vs,live?'':lineup(s,m,players));
     replace(this.personal,personal(s,tf,players));
     replace(this.fixtures.querySelector('div'),schedule(s,tf,players));
     replace(this.squads.querySelector('div'),roster(s,tf));

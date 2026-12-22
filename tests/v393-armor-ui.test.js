@@ -99,7 +99,7 @@ test('S3 · guard audio plays once per root, never on end, mute or older revisio
 test('S3 · live and interpolated six-tick replay rims agree on real contacts and rail departures',()=>{
   for(const [id,reason] of Object.entries(jobs)){
     const players=[id,'sig_pure_basic'].map((job,i)=>({...signaturePreset(job,19,'abc','b'),id:i?'e':'p'}));
-    const a=createArena(players,{seed:39389,id:'armor-test'});
+    const a=createArena(players,{seed:39392,id:'armor-test'});
     let last=arenaSnapshot(a),first,stop;
     const c=canvas(),active=[];
     while(!a.done&&(!stop||a.tick%6)){

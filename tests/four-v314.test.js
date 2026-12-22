@@ -217,7 +217,7 @@ for(const id of fresh)test('314 · deterministic replay, 6 lanes × 3 bulk picks
 function effectTrace(card,on){
   const out=[];
   for(const area of card.level===16?[card.direction]:['a','b']){
-    const {a,b,c,d,t,s}=fixture(fresh.indexOf(card.classId),20,card.direction,area);
+    const {a,b,c,d,t,s}=fixture(fresh.indexOf(card.classId),20,'abcabc'+card.direction,area);
     if(on||card.level!==16)zone(c);
     c.p=lv=>on&&lv===card.level?card.direction:undefined;
     if(card.level===20)s.charged=on;

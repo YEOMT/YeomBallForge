@@ -65,9 +65,9 @@ function roll(c,s){
 
 function multiplier(c,i,front,inZone){
   const {p}=c;
-  if(i===0)return 1+(p(15)==='a'?.08:0)+(inZone&&p(18)==='a'?.10:0);
-  if(i===1)return 1+(p(12)==='b'?.06:0);
-  return 1+(p(3)==='c'?.06:0)+(front&&p(9)==='c'?.07:0)+(p(12)==='c'?.08:0)+
+  if(i===0)return 1+(c.s.focus==='a'?.08:0)+(p(15)==='a'?.08:0)+(inZone&&p(18)==='a'?.10:0);
+  if(i===1)return 1+(c.s.focus==='b'?.08:0)+(p(12)==='b'?.06:0);
+  return 1+(front&&c.s.focus==='c'?.08:0)+(p(3)==='c'?.06:0)+(front&&p(9)==='c'?.07:0)+(p(12)==='c'?.08:0)+
     (inZone&&p(18)==='c'?.10:0);
 }
 

@@ -1,3 +1,4 @@
+import {progress318} from './specialization318.js';
 import {CLASSES,COMBAT,SIGNATURE_PROFILES} from './classes.js';
 
 // Common stat slot. The class body coefficient also prices many skills, so
@@ -23,11 +24,11 @@ export function signatureBaseStats(internalLevel,prestige=0){
 // Percentage points on the spawn profile, never on another passive.
 // HP, mass, body, drive, kick acceptance, external wall restitution.
 export const pureBonuses={
-  3: [[4,3],[0,0,0,2,0,2],[2,0,3]],
+  3: [[6,3],[0,0,0,4,0,4],[2,0,3]],
   6: [[0,4,2],[0,0,2,2],[3,0,0,0,-3]],
   9: [[4,3],[0,0,0,1,0,3],[0,0,4]],
   12:[[0,4,3],[0,0,0,2,0,3],[3,0,0,0,-3]],
-  15:[[4,3],[0,0,3,2],[2,0,4]],
+  15:[[6,3],[0,0,3,4],[2,0,4]],
   16:[[8,8,0,-3],[4,0,5,2]],
   18:[[4,0,4],[0,0,0,2,0,3],[0,3,3]],
   20:[[8,8],[0,0,0,5,0,10],[5,4,5]]
@@ -76,6 +77,7 @@ export function signatureProfile(classId,internalLevel,build={}){
     }
     if(classId==='sig_rebound'){
       result.hpScale*=1+.05*(has(3)+has(9));
+      if(progress318(build.augmentPicks,internalLevel+1).focus==='c')result.mass*=1.05;
       result.mass*=1+.03*(has(6)+has(15));
     }
     return result;
@@ -94,6 +96,10 @@ export function signatureProfile(classId,internalLevel,build={}){
     const pick=lv==='16'?build.awakeningPick:build.augmentPicks?.[lv];
     choices['abc'.indexOf(pick)]?.forEach((delta,i)=>sum[i]+=delta);
   }
+  const {focus}=progress318(build.augmentPicks,internalLevel+1);
+  if(focus==='a'){sum[0]+=4;sum[1]+=4;}
+  if(focus==='b'){sum[3]+=4;sum[5]+=4;}
+  if(focus==='c')sum[2]+=4;
   const [hp,mass,body,drive,kick,wall]=sum.map(x=>x/100);
   return {...profile,hpScale:value('hpScale')*hp*(internalLevel===19?1.071:1),mass:value('mass')*mass*(internalLevel===19?1.03:1),
     bodyPower:value('bodyPower')*body*(internalLevel===19?1.166:1),speed:value('speed')*drive,
@@ -107,7 +113,7 @@ export function ordinaryBodyScale(classId,level,duo=false){
     case 'sig_paint':return .88;
     case 'sig_daesong':return level<15?.92:.85;
     case 'sig_potential':return duo?1:level<15?.95:.86;
-    case 'sig_shooter':return .88;
+    case 'sig_shooter':return .88*.975;
     case 'sig_golden':return .95;
     default:return 1;
   }

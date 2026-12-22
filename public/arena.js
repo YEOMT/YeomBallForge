@@ -4,8 +4,8 @@ import {pathInk,statusInk,objectInk,receipts} from './identity-ink.js';
 import {fields317,traces317,rewards317,summonMarks317} from './win-ink.js';
 import {winCues317} from './game-audio.js';
 import {drawSuperArmor} from './super-armor.js';
-import {court315,contacts315,drawReels315} from './parts315.js';
-import {render314,silkBehind317} from './parts314.js';
+import {court315,contacts315,drawReels315,pantryBanner318,focusRing318} from './parts315.js';
+import {render314,silkBehind317,cocoon318} from './parts314.js';
 import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
 import {drawSpin,drawSteelball,drawSpinEvent,drawFangAim,drawFangHit,drawLeech,recordedAim} from './roster-art-v392.js';
@@ -169,7 +169,7 @@ export class ArenaView{
     this.canvas=canvas;this.ctx=canvas.getContext('2d');
     this.options={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,sound:false,shake:true,...options};
     this.timeline=new PresentationClock({maxFrames:this.options.replay?this.options.replayFrameLimit:64});this.hpTrail=new HpTrail();this.domainPaint=new DomainPaint();audioOptions(this,this.options);
-    this.paths317=new Map();
+    this.paths317=new Map();this.slotStations=new Map();
     this.fx=[];this.hits=new Map();this.recoils=new Map();this.motionTrails=new Map();this.afterglow=new EffectAfterglow();
     this.floor=new ArenaFloor();this.track=new ImpactTrack();
     this.impactPulse=null;this.bounds=canvas.getBoundingClientRect();
@@ -280,7 +280,7 @@ export class ArenaView{
     if(!same){
       this.seq=0;this.fx.length=0;this.hits.clear();this.recoils.clear();this.motionTrails.clear();this.track.reset();
       this.impactPulse=null;this.view=null;this.hpTrail.reset();this.domainPaint.reset();silenceAudio(this);
-      this.options.arrivalTick=next.tick;this.paths317?.clear();
+      this.options.arrivalTick=next.tick;this.paths317?.clear();this.slotStations?.clear();
       this.shownTick=next.tick;
     }
     return this.consume(next,next.readoutTick??next.tick,displayTime,!same||next.skipEndAnimation);
@@ -576,8 +576,9 @@ export class ArenaView{
         c.save();if(nearPart)c.globalAlpha*=.38;
         drawSignatureAura(c,b,sample.tick,this.options,f.abilityRevision>=2);c.restore();
       }
+      if(f.abilityRevision>=25&&b.signature)focusRing318(c,b);
       if(spin)c.rotate(spin);
-      sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
+      if(!cocoon318(c,b,sample.tick,f))sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
       if(spin)c.rotate(-spin);
       if(f.abilityRevision>=12)drawSuperArmor(c,b,sample.tick,f.tick,sample.next.events);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
@@ -740,8 +741,11 @@ export class ArenaView{
     const clarity=this.readout?.view(displayTick,w);
     if(!final&&!f.done&&f.abilityRevision>=21&&players.some(b=>b.classId==='sig_slot')){
       c.save();c.translate(ox,oy);c.scale(scale,scale);
-      reserved.push(...drawReels315(c,f,players,sample.tick,nextBalls,this.options));
+      reserved.push(...drawReels315(c,f,players,sample.tick,nextBalls,this.options,this.slotStations));
       c.restore();
+    }
+    if(!final&&!f.done&&f.abilityRevision>=25){
+      pantryBanner318(c,players,sample.tick,ox+scale*f.width/2,oy+scale*f.height/2,scale*f.width,this.options);
     }
     this.placements=clarity&&(!final||end.age<1030)?
       drawClarity(c,clarity,sorted,{w,h,hudHeight,ox,oy,scale,dpr:d,burning,reserved},this.options):[];

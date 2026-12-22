@@ -52,7 +52,7 @@ const band=({b})=>b.classId===punch?(b.level===19?1.22:(b.level>=15?1.05:1)*.90)
   b.level===19?1.062/.90:1;
 function grabScale(i){
   // Lv.20 A/C now cross the existing smooth 8D knee, shared by both halves.
-  const amount=i.grip.budget+i.grip.extra,unit=i.b.sig.adapter.D;
+  const amount=i.grip.budget*(i.b.sig.focus==='c'?1.08:1)+i.grip.extra,unit=i.b.sig.adapter.D;
   const excess=amount/unit-8;
   return excess>0?(8+.35*excess/(.35+excess))*unit/amount:1;
 }
@@ -92,13 +92,13 @@ selections(punch,{
     assert.equal(i.a.events.filter(e=>e.type==='hit' && e.sourceId==='owner').length,1);
     follow(i,.25*1.10);
   }],
-  3:[i=>strike(i,.75*1.10*1.05),i=>punchForce(i,.08),i=>recovery(i,375)],
+  3:[i=>strike(i,.75*1.10*1.05),i=>punchForce(i,.13),i=>recovery(i,375)],
   6:[i=>strike(i,.83*1.10),i=>time(i,57),(i,setup)=>near(i.b.vx,setup('a').b.vx*.92)],
   9:[i=>strike(i,.75*1.10*1.06),i=>follow(i,.33*1.10),i=>recovery(i,360)],
-  12:[i=>strike(i,.75*1.10*1.06),i=>punchForce(i,.10),(i,setup)=>near(i.b.vx,setup('a').b.vx*.86/.92)],
-  15:[i=>strike(i,.83*1.10),i=>time(i,57),i=>recovery(i,342)],
+  12:[i=>strike(i,.75*1.10*1.06),i=>punchForce(i,.15),(i,setup)=>near(i.b.vx,setup('a').b.vx*.86/.92)],
+  15:[i=>strike(i,.83*1.10),i=>time(i,57),i=>recovery(i,342-24)],
   16:[i=>{punchForce(i,.25);follow(i,.35*1.10);},i=>{punchForce(i,.08);strike(i,.90*1.10*1.12);}],
-  18:[i=>strike(i,.75*1.10),i=>punchForce(i,.35),i=>recovery(i,315)],
+  18:[i=>strike(i,.75*1.10),i=>punchForce(i,.35),i=>recovery(i,315-24)],
   20:[i=>strike(i,.75*1.10*1.20*1.06*1.08),i=>{
     // A protected body transfers the whole separation impulse. A large
     // J_actual floors the residual at zero before lane B adds its push.
@@ -106,7 +106,7 @@ selections(punch,{
     force(i,Math.min(1.4,residual+.25+.16));
     follow(i,.45*1.10*1.24*1.08);
   },i=>{
-    strike(i,1.10*1.08*1.15*1.08);recovery(i,321);advance(i.a,56);
+    strike(i,1.10*1.08*1.15*1.08);recovery(i,321-24);advance(i.a,56);
     assert.equal(event(i.a,'wallslam','hit'),undefined);
   }]
 });
@@ -137,14 +137,14 @@ selections(balloon,{
   }],
   9:[i=>near(i.b.r,17*1.14),(i,setup)=>assert.ok(bounce(i)>bounce(setup('c'))),i=>recovery(i,177)],
   12:[i=>strike(i,.54),i=>force(i,.53),i=>near(i.b.cl.speed,172*.99)],
-  15:[i=>near(i.b.r,17*1.14),i=>{force(i,.51);near(recoil(i),.31);},i=>recovery(i,165)],
+  15:[i=>near(i.b.r,17*1.14),i=>{force(i,.51);near(recoil(i),.31);},i=>recovery(i,165-12)],
   16:[i=>{force(i,.60);near(recoil(i),.15);strike(i,.55);},(i,setup)=>{
     near(recoil(i),.40);assert.ok(bounce(i)>bounce(setup('a')));
   }],
-  18:[i=>strike(i,.60),i=>force(i,.70),i=>recovery(i,147)],
+  18:[i=>strike(i,.60),i=>force(i,.70),i=>recovery(i,139)],
   20:[i=>{force(i,.55);strike(i,.60);},i=>{
     force(i,.65);strike(i,.585);near(recoil(i),.35);bounce(i);assert.equal(event(i.a,'balloon-bounce').ultimate,'b');
-  },i=>{strike(i,.59);force(i,.57);near(recoil(i),.10);recovery(i,147);}]
+  },i=>{strike(i,.59);force(i,.57);near(recoil(i),.10);recovery(i,139);}]
 });
 
 selections(grip,{
@@ -156,17 +156,17 @@ selections(grip,{
   9:[i=>tossPower(i,.96),i=>{
     const x=thrown(i).impulse/i.J;assert.ok(x>.88&&x<=.960001);
   },i=>{thrown(i);follow(i,.90*.73);}],
-  12:[i=>toss(i,.27*1.08),i=>recovery(i,294),i=>{thrown(i);time(i,63);}],
+  12:[i=>toss(i,.27*1.08),i=>recovery(i,294),i=>{thrown(i);time(i,63+12);}],
   15:[(i,setup)=>{
     toss(i,.27);toss(setup('a',make('foe',balloon)),.27*1.06);
   },i=>grabTime(i,10),i=>tossPower(i,.98)],
   16:[i=>{assert.equal(i.grip.duration,9);tossPower(i,1.13);},i=>{
     assert.equal(i.grip.duration,13);toss(i,.55);
   }],
-  18:[i=>toss(i,.45),i=>grabTime(i,8),i=>{thrown(i);follow(i,.90*.75);}],
+  18:[i=>toss(i,.45),i=>grabTime(i,8),i=>{thrown(i);follow(i,.90*(.65*1.08+.10));}],
   20:[i=>{assert.equal(i.grip.duration,9);toss(i,1.20*.60);},i=>{
     assert.equal(i.grip.duration,11);tossPower(i,1.13);near(recoil(i),.30);
-  },i=>{tossPower(i,1.18);follow(i,.90*1.18*.68);}]
+  },i=>{tossPower(i,1.18);follow(i,.90*1.18*.68*1.08);}]
 });
 
 function forceWall(k) {
@@ -193,7 +193,7 @@ test('A ready fist cannot reach beyond the core, spend six waves or shorten its 
   assert.equal(hit.tick,290);
   assert.equal(b.sig.charged,false);
   const ready=b.sig.state.readyAt;
-  assert.equal(ready,290+342-27); // also inside the Lv18 C domain
+  assert.equal(ready,290+342-27-24); // also inside the Lv18 C domain
   advance(a,220);
   assert.equal(b.sig.charged,true);
   assert.equal(a.events.filter(e=>e.kind==='punch-contact'&&e.type==='hit').length,1);

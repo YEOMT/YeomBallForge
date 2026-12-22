@@ -209,3 +209,9 @@
   .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card{min-height:66px}
   .sig-forge .sig-pane[data-decision=class] .sig-classes .sig-card .sig-icon{width:34px;height:34px}
 }
+/* The badge previews the count after choosing this card. */
+.sig-stamp b.progress318{width:auto;min-width:43px;border-radius:11px;padding:0 4px;white-space:nowrap}
+.sig-stamp b.progress318.ready{background:#ffe58c;box-shadow:0 0 8px #ffc94199}
+.sig-pane .sig-combination.spec318,.sig-pane .spec318,.sig-path li.spec318 strong{color:#ffe58c}
+.sig-pane .sig-combination.spec318{min-height:1.5em}
+@media(max-width:460px){.sig-pane .sig-combination.spec318{min-height:3em}}

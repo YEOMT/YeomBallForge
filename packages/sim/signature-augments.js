@@ -2,6 +2,7 @@
 // choice. A missing satellite, mark or path gets a short-lived carrier,
 // never another direction's full upgrade. All damaging geometry goes back
 // through signature-v3's bounded spawn and the arena damage ledger.
+import {castFocus} from '../content/specialization318.js';
 import {bankAngle} from './signature-primitives.js';
 const PI=Math.PI, TAU=PI*2;
 const clamp=(v,low,high)=>Math.min(high,Math.max(low,v));
@@ -60,7 +61,13 @@ class Cast {
   }
   create(kind,p,r,damage,opts){
     const x=this.domain?clamp(p.x,this.zone.left+2,this.zone.right-2):p.x;
-    const o=this.ctx.spawn({kind,x,y:p.y,r,damage,life:8,domain:this.domain,...opts});
+    const spec={kind,x,y:p.y,r,damage,life:8,domain:this.domain,...opts};
+    // Scale the telegraphed radius too. Damage is still limited by the shared root.
+    if(this.focus&&!spec.reflected&&!spec.damageCopy){
+      if(this.focus.size)spec.r*=1+this.focus.size/100;
+      if(this.focus.power)spec.damage*=1+this.focus.power/100;
+    }
+    const o=this.ctx.spawn(spec);
     if(o)this.active=true;
     return o;
   }
@@ -184,10 +191,12 @@ export function runAugment(ctx,pick,event){
   ctx.audit?.('eligibleOpportunity');
   if(ctx.tick<(m.ready[pick.id]??r.at)){ctx.audit?.('cooldown');return false;}
   const z=new Cast(ctx,m,event,pick.level);
+  if(ctx.self.sig?.focus===pick.direction)z.focus=castFocus[pick.classId]?.['abc'.indexOf(pick.direction)];
   if(r.check&&!r.check(z)){ctx.audit?.('conditionMiss');return false;}
   r.act(z);
   if(!z.active){ctx.audit?.('waiting');return false;}
-  m.ready[pick.id]=ctx.tick+r.cd;
+  const saved=r.cd<240&&z.focus?.haste?Math.round(r.cd*z.focus.haste/100):0;
+  m.ready[pick.id]=ctx.tick+r.cd-saved;
   return true;
 }
 
@@ -437,6 +446,10 @@ function recallSatellite(z){
 // which end of a line is the hand. Domain lines are also clipped by the
 // contact test in advanceSignatures when both players awaken.
 function fist(z,from,to,r,d,delay,force){
+  if(z.ctx.pick?.direction==='c'&&z.t-z.m.wallAt<=18){
+    to=z.clip(offset(from,angle(from,to),dist(from,to)*1.2));
+    d*=1.15;
+  }
   const p=z.domain?{x:clamp(to.x,z.zone.left+2,z.zone.right-2),y:to.y}:to;
   return z.line('knuckle',from,p,r,d,delay,{part:'fist',knockback:force,life:6});
 }
@@ -572,8 +585,8 @@ const recipes={
   crimson:{
     a:[
       hit(once,z=>z.burst('kindle',z.e,24,6,15,{life:34})),
-      wall(84,z=>z.burst('powder',z.wall(),30,7,8,{life:66})),
-      every(12,86,z=>wallDelivery(z,'wallfire','ember',8)),
+      wall(84,z=>z.burst('powder',z.wall(),30,8.4,8,{life:66})),
+      every(12,86,z=>wallDelivery(z,'wallfire','ember',9.6)),
       hit(82,z=>z.fan('embers',z.b,z.e,2,.35,4,{speed:145,delay:3}),z=>z.m.lastWall&&z.m.wallAt>z.m.previousContact),
       hit(100,z=>{
         const p=z.m.detonation??z.e;
@@ -741,17 +754,20 @@ const recipes={
     b:[
       every(15,95,z=>{
         z.b.hero.resource=Math.min(3,z.armor+1);z.m.armor=z.armor;
-        z.heal(4);z.shove(z.b,z.aim,48);
+        z.heal(6);z.shove(z.b,z.aim,48);
       },recoverPlate),
       every(36,113,z=>{
         const piece=z.own('plate');
         if(piece)z.steer(piece,z.b,322);
         z.shot('magnet',piece??z.m.piece??z.wall(),z.b,5,{pull:4,pierce:true,speed:291,part:'armor'});
       }),
-      every(1,86,z=>z.guard(7,93),recoverPlate),
+      every(1,86,z=>z.guard(10,110),recoverPlate),
       every(20,124,z=>z.burst('assemble',z.b,63,6,2,{knockback:141}),z=>z.armor===3||z.ctx.shieldHP>0),
       every(1,95,z=>{
-        z.shot('punch',z.m.piece??z.b,z.target,10,{r:12,delay:7,knockback:148,speed:348});
+        const block=z.b.sig?.lastAbsorb?.tick;
+        const counter=z.m.recovered!=null&&block>=z.m.recovered&&block<z.m.recovered+110&&block!==z.m.spentPlate;
+        const shot=z.shot('punch',z.m.piece??z.b,z.target,counter?12.5:10,{r:12,delay:7,knockback:148,speed:348});
+        if(shot&&counter)z.m.spentPlate=block;
         z.shove(z.b,z.aim+PI,52);
       },z=>z.m.detach===z.t&&z.m.losses>=2),
       zone(z=>{
@@ -766,7 +782,7 @@ const recipes={
       hurt(92,z=>{z.shove(z.b,z.aim+PI,57);z.burst('vent',z.b,36,5,3,{slow:18});}),
       every(1,once,z=>{
         z.launch(z.b,z.target,387);z.shove(z.b,z.aim,95);
-        z.line('afterburn',z.past,z.b,9,5,4,{life:48});
+        z.line('afterburn',z.past,z.b,9,6,4,{life:48});
       },z=>z.armor===0),
       every(1,85,z=>z.launch(z.b,z.e,353),z=>z.b.hp<z.b.maxHp*.43&&z.t-z.m.wallAt<12),
       every(18,54,z=>z.line('exhaust',z.past,z.b,10+(3-z.armor)*2,5,0,{life:43,interval:26}),

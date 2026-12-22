@@ -80,14 +80,10 @@ function play(f){
   const {r,tick,cmd,consent}=f,tf=r.teamFinal,m=tf.current;
   cmd('teamStartMatch');
   const four=tf.lineup(m).length===4;
-  if(tf.directCup){
-    assert.equal(tf.view(true).consent,null);
-    assert.equal(r.duo.invites.finals.size,0);
-    assert.throws(()=>cmd('teamStartMatch'));
-  }else if(four){
-    assert.equal(tf.stage,'consent');assert.equal(tf.arena,null);
-    consent();tick(1);
-  }
+  assert.equal(tf.view(true).consent,null);
+  assert.equal(r.duo.invites.finals.size,0);
+  assert.throws(()=>cmd('teamStartMatch'));
+  assert.throws(()=>cmd('teamForfeit',{confirm:true,side:'black'}));
   assert.equal(tf.stage,'countdown',tf.lastFailure);tick(3000);
   const epoch=tf.stageRevision;
   cmd('teamSkipResult');
@@ -201,7 +197,7 @@ test('black and white preserves captain duels in solo rooms after a mixed regula
   assert.equal(tf.score.black+tf.score.white,9);
   assert.equal(r.phase,'RESULTS');
 });
-for(const count of [26,27])test('duo BW '+count+' preserves pairs, explicit forfeit after timeout, reserves, points and captain tie',()=>{
+for(const count of [26,27])test('duo BW '+count+' preserves pairs, direct host start, reserves, points and captain tie',()=>{
   const f=start(count,'black_white'),{cmd,tick,r}=f,tf=f.final();
   assert.equal(tf.matches.length,count===26?6:7);
   assert.equal(tf.teams.flatMap(t=>t.members).filter(x=>x.reserve).length,count===26?1:0);
@@ -209,13 +205,10 @@ for(const count of [26,27])test('duo BW '+count+' preserves pairs, explicit forf
   while(r.phase!=='RESULTS'){
     const m=tf.current;
     assert.deepEqual(tf.lineup(m).map(b=>b.id),[m.blackId,m.whiteId].flatMap(id=>r.duo.duos.get(id).ids));
-    cmd('teamStartMatch');assert.throws(()=>cmd('teamForfeit',{confirm:true,side:'black'}));
-    tick(20000);
-    cmd('teamForfeit',{confirm:true,side:m.kind==='captain'?'white':'black'});
-    cmd('teamNext');
+    play(f);
   }
-  assert.equal(tf.result.captainWinner,'black');
-  assert.equal(tf.records.size,0);
+  assert.ok(tf.matches.every(x=>x.resultCommitted&&!x.forfeit));
+  assert.equal(tf.records.size,2);
 });
 test('odd number of duos can switch to the full bracket before reveal',()=>{
   const f=start(26,'black_white'),tf=f.final();

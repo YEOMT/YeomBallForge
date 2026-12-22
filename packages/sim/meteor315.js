@@ -68,7 +68,7 @@ function burst(c,f){
     f.ult=c.use();
     f.extra=f.ult==='c'?2:0;
   }else f.extra--;
-  f.end=tick+(f.repeat?36:72+8*(p(12)==='c'));
+  f.end=tick+(f.repeat?36:72+12*(c.s.focus==='c')+8*(p(12)==='c'));
   f.tailHits=0;f.next=tick;f.front=true;f.extended=false;
   f.phase='burst';
   c.note('meteor-start',{duration:f.end-tick});
@@ -87,7 +87,7 @@ function advance(c,f){
         f.end=tick+(f.extra?12:30-8*(p(15)==='c'));
         f.front=false;
         break;
-      case 'cool':f.phase='charge';f.end=tick+150-6*(p(3)==='c');f.ignited=false;f.ult=undefined;break;
+      case 'cool':f.phase='charge';f.end=tick+150-12*(p(3)==='c');f.ignited=false;f.ult=undefined;break;
     }
   }
   s.state.drive=f.phase==='burst'?1.45+.05*(p(6)==='c')+.1*(tick<f.fastUntil):1;
@@ -96,7 +96,7 @@ function front(c,f,e){
   const {p,tick}=c;
   if(!f.front||!(e.measuredClosing>0)||untouchable(c.t,tick))return;
   f.front=false;f.frontAt=tick;f.frontId=c.t.id;
-  const units=.40+.06*(p(3)==='a')+.09*(p(9)==='a')+.18*(p(15)==='a'&&tick<f.bouncedUntil)
+  const units=.40+.13*(c.s.focus==='a'&&tick<f.bouncedUntil)+.06*(p(3)==='a')+.09*(p(9)==='a')+.18*(p(15)==='a'&&tick<f.bouncedUntil)
     +.12*(tick<f.fastUntil)+.12*!!(c.zone()&&p(18)==='a')+.95*(f.ult==='a');
   const damage=units*c.D*(f.repeat?.60:1),root=c.root(damage,e);
   const push=(.35+.08*(p(6)==='a')+.25*(f.ult==='a'))*c.J;
@@ -117,7 +117,7 @@ function tail(c,f){
   const {tick,p}=c;
   if(f.frontAt===tick&&(!c.a.duo||f.frontId===c.t.id)||tick<f.next||f.tailHits>=(f.repeat?2:3)||untouchable(c.t,tick)||!sweeping(c,f))return;
   f.next=tick+15;f.tailHits++;
-  const units=.18+.02*(p(3)==='b')+.12*(f.tailHits===3&&p(15)==='b')+
+  const units=.18+.09*(c.s.focus==='b'&&f.tailHits===3)+.02*(p(3)==='b')+.12*(f.tailHits===3&&p(15)==='b')+
     .035*!!(c.zone()&&p(18)==='b')+.28*(f.ult==='b');
   const damage=units*c.skillUnit*(f.repeat?.60:1);
   c.hit(c.root(damage),'meteor-tail',damage,{
@@ -127,7 +127,7 @@ function tail(c,f){
 export function meteor315(c,phase,e){
   const {b,p,s,tick}=c;
   if(phase==='init'){
-    s.state.v315={phase:'charge',end:151-6*(p(3)==='c'),angle:b.heading,procs:0};
+    s.state.v315={phase:'charge',end:151-12*(p(3)==='c'),angle:b.heading,procs:0};
     return;
   }
   const f=s.state.v315;
@@ -162,6 +162,6 @@ export function meteor315(c,phase,e){
 export function meteorView315(c){
   const f=c.s.state.v315;
   return {phase:f.phase==='pause'?'cool':f.phase,end:f.end,angle:f.angle,
-    tail:3.5+.35*(c.p(6)==='b')+(f.ult==='b'),half:(27.5+5*(c.p(9)==='b'))*degree,
+    tail:3.5+.25*(c.s.focus==='b')+.35*(c.p(6)==='b')+(f.ult==='b'),half:(27.5+5*(c.p(9)==='b'))*degree,
     split:c.zone()==='b',front:!!f.front,ult:f.ult,repeat:!!f.repeat};
 }

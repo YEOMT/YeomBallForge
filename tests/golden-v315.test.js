@@ -126,7 +126,7 @@ test('315 golden · A force, instep, scorer, kick, finisher, home net, zone goal
   const {a,c,f}=fixture();
   activate(c);c.s.charged=true;
   const {body,push,turn}=angleTest(c);
-  assert.ok(turn>=159&&turn<=180);assert.equal(f.shot.spread,21);near(push,.30+.06+.08+.30);
+  assert.ok(turn>=159&&turn<=180);assert.equal(f.shot.spread,21);near(push,.30+.06+.08+.30+.12);
   near(body.signatureDirect/c.D,.08+.14+.65);
   assert.ok(!c.s.charged);assert.equal(f.ready,81);
   near(f.shot.goal.width,80+.05*a.width);
@@ -134,7 +134,7 @@ test('315 golden · A force, instep, scorer, kick, finisher, home net, zone goal
   a.tick++;wall(c);
   near(a.pending[0].power*c.b.atk/c.skillUnit,.74+.15);
   assert.equal(f.goals,1);
-  a.tick=81;near(angleTest(c).push,.30+.06+.08+.08);
+  a.tick=81;near(angleTest(c).push,.30+.06+.08+.08+.12);
   a.tick++;wall(c);
   assert.equal(f.goals,2);
   a.tick=161;near(angleTest(c).body.signatureDirect/c.D,.08+.12+.20);
@@ -145,7 +145,7 @@ test('315 golden · B aim angle and width capped, first outside bounce only, cur
   const {a,b,c,f}=fixture('b','b');
   activate(c);c.s.charged=true;
   const w=f.goal.width;
-  near(w/a.width,.34+.02+.02);
+  near(w/a.width,.34+.04+.04+.03);
   const {turn,push,body}=angleTest(c);
   near(push,.3);assert.ok(turn>=155&&turn<=180);assert.equal(f.shot.spread,10);near(body.signatureDirect,0);
   assert.ok(f.shot.pass&&f.shot.curve);

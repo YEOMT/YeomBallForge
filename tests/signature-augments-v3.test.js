@@ -8,7 +8,7 @@ import {augmentTrigger,signatureCooldown,runAugment} from '../packages/sim/signa
 import {makeContext} from '../packages/sim/signature-primitives.js';
 
 function collector(id){
-  const arena=createArena([{...signaturePreset(id,18,'a','a'),name:id,id},
+  const arena=createArena([{...signaturePreset(id,18,'abc','a'),name:id,id},
     {rulesetId:'signature-v3',id:'rival',classId:'basic',level:0,name:'rival'}],{id:'collect',seed:30073});
   const [owner,enemy]=arena.balls;
   Object.assign(owner,{x:105,y:119,vx:155,vy:0});
@@ -66,7 +66,7 @@ test('armor loss alone cannot award a recovery, one plate can trigger both 3B an
   assert.equal(run(61,9),true);
   assert.ok(plate.retired);
   assert.equal(owner.hero.resource,3);
-  assert.equal(owner.sig.guard,7);
+  assert.equal(owner.sig.guard,10);
   assert.equal(run(180,3),false);
   assert.equal(run(180,9),false);
 });

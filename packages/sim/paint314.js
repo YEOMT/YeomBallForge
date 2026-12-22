@@ -21,7 +21,7 @@ function copyDomain(a,zone){
 function stamp(c,f){
   const l=f.original;
   if(!l||l.kind==='repeat'||(c.tick<l.arm&&c.p(6)!=='c'))return;
-  f.stamp={targetId:c.t.id,pattern:l.pattern,from:c.tick+1,until:c.tick+151+36*(c.p(3)==='c')};
+  f.stamp={targetId:c.t.id,pattern:l.pattern,from:c.tick+1,until:c.tick+151+30*(c.s.focus==='c')+60*(c.p(3)==='c')};
   c.note('paint-stamp',{pattern:l.pattern});
 }
 function install(c,f,e){
@@ -29,9 +29,9 @@ function install(c,f,e){
   if(old?.ult==='a'&&tick<old.arm+90)return;
   if(tick-f.installed<(z&&f.quick?24:36))return;
   const ult=c.use(),other=previous&&previous.side!==e.side;
-  const len=Math.min(156,(96+10*(p(3)==='b')+16*!!(p(9)==='b'&&other))*(ult==='a'?.9:1));
+  const len=Math.min(156,(96+8*(c.s.focus==='b')+10*(p(3)==='b')+16*!!(p(9)==='b'&&other))*(ult==='a'?.9:1));
   const arm=tick+(p(6)==='b'?9:12);
-  const l={side:e.side,...span(e.coord,len,e.max),arm,end:arm+210+30*(p(12)==='b'),group:++f.serial,kind:'original',
+  const l={side:e.side,...span(e.coord,len,e.max),arm,end:arm+210+30*(c.s.focus==='b')+30*(p(12)==='b'),group:++f.serial,kind:'original',
     pattern:f.pattern,boost:0,ult};
   if(old&&old.kind!=='repeat')f.misses++;
   if(f.misses>=2&&p(15)==='a'){l.boost+=.28;f.misses=0}
@@ -80,7 +80,8 @@ function burst(c,f,e){
     const plus=.08*(p(3)==='a')+.14*!!(z&&p(18)==='a')+l.boost+.18*(p(9)==='a'&&tick>=l.arm+60);
     const normal=1.10+plus+.14*(p(12)==='a');
     const power=perfect?2.30+plus+.34*(p(15)==='c'):normal;
-    const units=repeat?Math.min(l.left,l.repeatPower):Math.min(2.6,main?
+    const printBonus=perfect&&c.s.focus==='a'?.15:0;
+    const units=repeat?Math.min(l.left,l.repeatPower):printBonus+Math.min(2.6,main?
       (power+.88*(l.ult==='a'))*(l.ult==='b'?1.25:1):normal*.65);
     const amount=units*c.skillUnit,root=c.root(amount,{committedUlt:l.ult});
     if(l.ult)root.abilityId=c.s.ultimate.id;

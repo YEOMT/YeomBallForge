@@ -139,26 +139,9 @@ export class TeamFinal {
         this.stageRevision++;
         break;
       case 'teamStartMatch':
-        ensure(this.stage==='ready'||this.stage==='void'||
-          this.stage==='consent'&&r.duo.finalStatus(m.matchId)?.status==='expired','시작할 수 있는 경기가 없습니다.');
-        if(!this.directCup&&this.lineup(m).length===4){
-          r.duo.offerFinal(m.matchId,this.lineup(m),now);
-          m.status='consent';this.transition('consent');
-        }else this.start(now);
+        ensure(this.stage==='ready'||this.stage==='void','시작할 수 있는 경기가 없습니다.');
+        this.start(now);
         break;
-      case 'teamForfeit':{
-        ensure(this.stage==='consent'&&r.duo.finalStatus(m.matchId)?.status==='expired'&&
-          ['white','black'].includes(msg.side)&&msg.confirm===true,'응답 마감 후 기권할 팀을 확인하세요.');
-        r.duo.cancelFinal(m.matchId);
-        m.lockedPoints??=m.points;
-        const winnerId=msg.side==='white'?m.blackId:m.whiteId;
-        const {score,winnerTeam}=scoreResult(this.score,m,winnerId);
-        this.score=Object.freeze(score);
-        Object.assign(m,{winnerId,winnerTeam,forfeit:msg.side,reason:'기권',reasonCode:'forfeit',resultCommitted:true,status:'done'});
-        if(this.tournament)advanceBracket(this.matches,m);
-        this.transition('result');
-        break;
-      }
       case 'teamSkipResult':
         ensure(r.phase==='BATTLE'&&this.stage==='live'&&!this.skipping&&!m.resultCommitted,'진행 중인 경기만 바로 볼 수 있습니다.');
         this.skipping=true;
@@ -187,8 +170,13 @@ export class TeamFinal {
     const m=this.current;
     // Retries retain the same pair, points and seed. Only the presentation
     // changes identity so a reconnect cannot replay a discarded KO.
-    if(this.directCup)this.validateCup(m);
-    else if(this.lineup(m).length===4)this.room.duo.consumeFinal(m.matchId);
+    if(this.paired)this.validateCup(m);
+    else if(this.lineup(m).length===4){
+      const players=this.lineup(m);
+      ensure(!m.resultCommitted&&new Set(players).size===4&&players.every(b=>
+        b?.classId&&this.room.students.has(b.id)&&!this.room.students.get(b.id).waiting),
+        '결선 출전자가 바뀌었어요. 명단을 확인하세요.');
+    }
     m.lockedPoints??=m.points;
     m.seed??=randomInt(0x100000000);
     m.attempts++;
@@ -273,7 +261,6 @@ export class TeamFinal {
   }
   tick(now,scheduled=true){
     const r=this.room,revision=this.stageRevision;
-    if(this.stage==='consent'&&r.duo.finalReady(this.currentMatchId))this.start(now);
     let delta=Math.max(0,now-r.lastTickAt);
     r.lastTickAt=Math.max(now,r.lastTickAt);
     if(this.remainingMs>0){
@@ -328,8 +315,8 @@ export class TeamFinal {
       ...(m.resultCommitted&&m.goals?{reasonCode:m.reasonCode,goals:m.goals,decisionTick:m.decisionTick}:{}),
       replayAvailable:!active.has(this.stage)&&this.records.has(m.matchId)
     })):[];
-    const consent=this.stage==='consent'?this.room.duo.finalStatus(this.currentMatchId):null;
-    const offline=teacher&&this.directCup&&this.current?this.lineup(this.current)
+    const consent=null;
+    const offline=teacher&&this.current?this.lineup(this.current)
       .filter(b=>b&&!b.ai&&this.room.students.get(b.id)?.socket?.readyState!==1).map(b=>b.name):[];
     return {stage:this.stage,tournament:this.tournament,paired:this.paired,consent,offline,
       canChooseCup:!!(this.paired&&!this.tournament&&this.rows.length%2&&this.stage==='reveal-ready'&&control),
@@ -337,7 +324,7 @@ export class TeamFinal {
       revealed,teams:visible?this.teams:[],matches,currentMatchId:this.currentMatchId,
       remainingMs:this.remainingMs,score:this.score,error:this.error,
       skipping:this.skipping,canSkip:control&&this.stage==='live'&&!this.skipping,
-      canStart:control&&(['ready','void'].includes(this.stage)||consent?.status==='expired'),
+      canStart:control&&['ready','void'].includes(this.stage),
       canSetPoints:control&&!this.tournament&&this.stage==='ready'&&this.current.kind!=='regular',
       canNext:control&&this.stage==='result',...this.result};
   }

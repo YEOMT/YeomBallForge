@@ -37,6 +37,10 @@ function reels(c,b,d,elapsed,x,y,size,o){
   c.save();c.translate(x,y);
   c.scale(scale,scale*(still(o)?1:Math.min(1,.6+elapsed/10,(126-elapsed)/6)));
   const lit=[];
+  const modern=b.abilityRevision>=25;
+  if(modern){
+    c.fillStyle='#32162f';c.beginPath();c.roundRect(-232,-91,464,182,24);c.fill();
+  }
   for(let i=0;i<3;i++){
     const dx=(i-1)*146,age=elapsed-stops[i],symbol=d.reels[i],stopped=age>=0&&!!strip[symbol];
     c.save();c.translate(dx,0);
@@ -55,13 +59,22 @@ function reels(c,b,d,elapsed,x,y,size,o){
       const span=i===2&&near?27:11,delta=clamp(age+span,0,span);
       const travel=Math.max(0,elapsed-6)-.45*delta*delta/span;
       const rewind=i===2&&d.retry&&elapsed>=64?Math.min(17,2.55*(elapsed-64)):0;
-      const scroll=still(o)?(b.abilityRevision>=24?0:travel/6):(travel-rewind)/3.4,n=Math.floor(scroll);
+      // Reduced motion swaps symbols in place. Low FX still shows the game mechanic.
+      const scroll=modern?(o.reduced?Math.floor(elapsed/9):(travel-rewind+6*unit(elapsed/6))/(5.2+i*.36)):
+        still(o)?(b.abilityRevision>=24?0:travel/6):(travel-rewind)/3.4;
+      const n=Math.floor(scroll);
       for(let k=-1;k<=1;k++){
         const choice=symbols[(n-k+5+i*2)%5];
         glyph(c,b,strip[choice],(scroll-n+k)*136);
       }
     }
     c.restore();
+    if(modern){
+      // Each lane shows its own countdown even at the lowest effects setting.
+      const progress=unit(elapsed/stops[i]);
+      line(c,dx-59,109,dx+59,109,'#3c2546',13);
+      line(c,dx-59,109,dx-59+118*progress,109,stopped?'#8effc7':near?'#ffe053':'#ff84b3',9);
+    }
   }
   image(c,b,'slot_reel_frame',0,0,512);
   for(const dx of lit)image(c,b,'slot_reel_stop',dx,0,512/3);
@@ -85,7 +98,7 @@ function position(f,b,players,occupied,w,h){
   }
   return bounded(b.x,b.y<f.height/2?f.height:0);
 }
-export function drawReels315(c,f,players,tick,nextBalls,options){
+export function drawReels315(c,f,players,tick,nextBalls,options,stations=new Map()){
   const occupied=[];
   for(const b of players){
     if(b.classId!=='sig_slot')continue;
@@ -95,21 +108,100 @@ export function drawReels315(c,f,players,tick,nextBalls,options){
     // The next packet can supply any stop already crossed by playback.
     const age=tick-d.start;
     const jackpot=b.abilityRevision>=24&&age>=84&&d.grade==='jackpot'&&d.start+84>(options.arrivalTick??-1);
-    const size=Math.min(f.width*(f.mode==='duo'?.25:.38),6.3*b.r);
-    const {x,y}=position(f,b,players,occupied,size,(jackpot?.68:.41)*size);
-    occupied.push({x,y,size});
+    const modern=b.abilityRevision>=25;
+    const triple=modern&&age>=84&&d.grade==='triple'&&d.start+84>(options.arrivalTick??-1);
+    const win=jackpot||triple;
+    const size=modern?f.width*(f.mode==='duo'?.30:.435)*(win&&!options.reduced?1.06:1):
+      Math.min(f.width*(f.mode==='duo'?.25:.38),6.3*b.r);
+    // Stable stations prevent the strip from jumping sides on every bounce.
+    const seat=f.balls.findIndex(p=>p.id===b.id);
+    const {x,y}=modern?slotStation318(f,b,seat,d.start,players,stations):position(f,b,players,occupied,size,(jackpot?.68:.41)*size);
+    occupied.push({x,y,size,height:(modern?.68:.41)*size});
+    c.save();
+    if(modern&&players.some(t=>Math.abs(t.x-x)<size*.48+t.r&&Math.abs(t.y-y)<size*.22+t.r))c.globalAlpha*=.60;
     c.save();c.setLineDash([1,2]);
     const a=Math.atan2(y-b.y,x-b.x);
     line(c,b.x+Math.cos(a)*b.r,b.y+Math.sin(a)*b.r,x,y,'#ffe997',1.2);c.restore();
     reels(c,b,d,age,x,y,size,options);
-    if(jackpot){
+    if(modern&&age<84){
+      c.save();c.textAlign='center';c.textBaseline='middle';c.lineWidth=2.5;
+      c.fillStyle='#fff6af';c.strokeStyle='#37112e';c.font='900 '+size*.093+'px system-ui';
+      const label=age>=54&&d.reels[0]!=='?'&&d.reels[0]===d.reels[1]?'리치!':'회전 중';
+      c.strokeText(label,x,y-size*.26);c.fillText(label,x,y-size*.26);c.restore();
+    }
+    if(win){
       c.save();c.textAlign='center';c.textBaseline='middle';
       c.fillStyle='#fff583';c.strokeStyle='#642318';c.lineWidth=3;
       c.font='900 '+size*.122+'px system-ui';
-      c.strokeText('GOLDEN FEVER',x,y-size*.25,size);c.fillText('GOLDEN FEVER',x,y-size*.25,size);c.restore();
+      const label=triple?'TRIPLE!':'GOLDEN FEVER';
+      c.strokeText(label,x,y-size*.26,size);c.fillText(label,x,y-size*.26,size);c.restore();
     }
+    c.restore();
   }
   return occupied;
+}
+// Two matching picks light up a pair of short arcs. Four light up a
+// golden outer ring. These marks never change the physical radius.
+export function focusRing318(c,b){
+  // Snapshot picks already exclude dormant levels and awakening. Skip the finisher.
+  const count={a:0,b:0,c:0};
+  for(const [level,key] of Object.entries(b.signature?.augmentPicks??{}))
+    if(level<20&&Object.hasOwn(count,key))count[key]++;
+  const focus=Object.keys(count).find(k=>count[k]>=4);
+  c.save();
+  for(const [i,k] of ['a','b','c'].entries()){
+    if(count[k]<2||focus&&focus!==k)continue;
+    c.strokeStyle=['#ffb260','#6fdcff','#bfadff'][i];
+    c.lineWidth=1.6;
+    for(let j=0;j<Math.min(4,count[k]);j++){
+      const start=focus?j*half:i*turn/3+j*.57;
+      c.beginPath();c.arc(0,0,b.r+1.6,start,start+(focus?1.27:.43));c.stroke();
+    }
+  }
+  if(focus){
+    c.strokeStyle='#ffe789';c.lineWidth=.95;
+    c.beginPath();c.arc(0,0,b.r+3.2,0,turn);c.stroke();
+  }
+  c.restore();
+}
+function slotStation318(f,b,seat,start,players,stations){
+  const saved=stations.get(b.id);
+  if(saved?.start===start)return saved;
+  const used=new Set();
+  for(const t of players){
+    const spot=stations.get(t.id);
+    if(t!==b&&spot&&start-spot.start<126)used.add(spot.index);
+  }
+  // Reserve a corner per owner, including room for the wider winning frame.
+  const size=f.width*(f.mode==='duo'?.30:.435)*1.06;
+  const choices=[0,1,2,3].filter(i=>!used.has(i)).map(index=>{
+    const x=index>=2?f.width-size*.51:size*.51;
+    const y=index%2?f.height-size*.36:size*.36;
+    const overlaps=players.filter(p=>Math.abs(p.x-x)<size*.49+p.r&&Math.abs(p.y-y)<size*.32+p.r);
+    return {x,y,start,index,cost:10*overlaps.length+Number(index!==(f.mode==='duo'?seat:seat*3))};
+  });
+  const spot=choices.sort((left,right)=>left.cost-right.cost)[0];
+  stations.set(b.id,spot);
+  return spot;
+}
+
+// One caption for concurrent completions. Seek and rejoin never replay an old line.
+export function pantryBanner318(c,players,tick,x,y,width,options){
+  const at=Math.max(...players.map(b=>b.four?.pantry?.completed??-Infinity).filter(t=>t<=tick));
+  const age=tick-at;
+  if(at<=(options.arrivalTick??-1)||age>=89)return;
+  const phrase='15번째 재료는 당신입니다',h=width*.15;
+  c.save();
+  c.globalAlpha*=Math.min(1,(89-age)/16);
+  c.fillStyle='rgba(30,0,8,.15)';c.fillRect(x-width/2,y-width/2,width,width);
+  c.translate(x,y);
+  if(!options.reduced)c.scale(1+Math.max(0,1-age/10)*.09,1);
+  c.fillStyle='rgba(33,4,13,.87)';c.fillRect(-width*.47,-h/2,width*.94,h);
+  for(const side of [-1,1])line(c,-width*.47,side*h/2,width*.47,side*h/2,'#fe4736',h*.045);
+  c.font='1000 '+width*.079+'px system-ui';c.textAlign='center';c.textBaseline='middle';
+  c.strokeStyle='#6e0906';c.lineWidth=width*.009;c.fillStyle='#fff2d6';
+  c.strokeText(phrase,0,0,width*.88);c.fillText(phrase,0,0,width*.88);
+  c.restore();
 }
 function slot(c,b,d,t,o){
   const {x,y,r}=b,age=t-d.start-84;
@@ -450,7 +542,7 @@ export function status317(c,b,f,right,y,width,small,o){
   let label='',quote=false,accent='#ffdb65';
   if(d?.pantry){
     const done=d.pantry.completed;
-    quote=done!=null&&done>(o.arrivalTick??-1)&&t>=done&&t<done+120;
+    quote=f.abilityRevision<25&&done!=null&&done>(o.arrivalTick??-1)&&t>=done&&t<done+120;
     if(d.pantry.count===13)accent='#ff9b91';
     label=quote?'당신이 15번째 재료입니다':d.pantry.count+'/14';
   }else if(b.classId==='sig_pendulum'&&s?.momentum!=null){

@@ -27,7 +27,7 @@ export function paintCore(ctx,ball,x,y,r){
   const image=coreImage(ball);
   if(!image||!(r>0))return false;
   const art=resolveBallVisual(ball);
-  const radius=r*((art.bodyDiameter===.71875||five315.has(ball.classId))?1:.95)/(art.bodyDiameter??(896/1024));
+  const radius=r*((ball.abilityRevision>=25||art.bodyDiameter===.71875||five315.has(ball.classId))?1:.95)/(art.bodyDiameter??(896/1024));
   ctx.save();
   try{
     ctx.translate(x,y);
