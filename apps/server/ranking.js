@@ -1,3 +1,4 @@
+import {recordBattle} from './battle-awards.js';
 import {startDuoMatch,commitDuo,DUO_FRAME_INTERVAL} from './league316.js';
 import {effectiveDisplayLevel} from '../../packages/content/economy.js';
 import {DuelInvites} from './duel-invites.js';
@@ -571,6 +572,7 @@ export class RankingSession {
     ensure(bytes.length<=RANKING_RULES.maxRecordBytes,'경기 기록 압축 상한을 초과했습니다.');
     this.completed.add(m.id);this.version++;
     if(!voided)this.lastWinAt=this.clockMs;
+    if(this.signature&&!voided)m.summary.damageChart=recordBattle(this.room,m.arena);
     this.records.set(m.id,{bytes,summary:m.summary,endedAt:this.clockMs});this.recordBytes+=bytes.length;
     if(this.signature&&!voided)this.broadcastHistory=[...this.broadcastHistory,m.id].slice(-12);
     for(const [i,p] of players.entries()) {

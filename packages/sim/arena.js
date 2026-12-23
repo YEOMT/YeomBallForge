@@ -1365,6 +1365,8 @@ function applyDamage(a) {
       if (h.source && h.source!==target && amount > 0) {
         a.lastDuelDamage = a.tick;
         h.source.damage += amount;
+        target.receivedDamage=(target.receivedDamage||0)+amount;
+        h.source.largestHit=Math.max(h.source.largestHit||0,amount);
         h.source.effective += amount / target.maxHp;
         recordEffectiveHostile(a,h,amount);
       }

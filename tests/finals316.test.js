@@ -92,6 +92,7 @@ function play(f){
   assert.equal(tf.stage,'holding',tf.lastFailure);
   const totals=structuredClone(tf.score);
   assert.equal(tf.current.resultCommitted,true);
+  assert.equal(tf.current.damageChart.length,four?4:2);
   tick(5000);assert.equal(tf.stage,'result');
   const rec=tf.replay(m.matchId);
   const last=unpackFrame(rec.frames.at(-1));
@@ -144,6 +145,7 @@ test('league match freezes four builds, distributes one team settlement, and rep
   r.ranking.settle(m);
   assert.equal(a.activityPoints+b.activityPoints,6);
   assert.equal(a.officialMatches+b.officialMatches,2);
+  assert.equal(r.ranking.state(ps[0]).me.recentMatches[0].damageChart.length,4);
   assert.equal(a.wins+b.wins,1);
   assert.equal(ps.filter(p=>r.ranking.state(p).me.recentMatches[0].result==='win').length,2);
   assert.ok(ps.every(p=>!p.inventory.slots[0].locked&&p.recentMatches.length===1));
@@ -166,6 +168,7 @@ for(const n of [4,5,6,8])test('duo cup: teacher starts every round without votes
   for(let i=0;i<games;i++)play(f);
   assert.equal(r.phase,'RESULTS');
   assert.equal(r.awards.tournament[0].seats.length,2);
+  assert.ok(r.state(p,0).room.results.battleAwards.some(x=>x.key==="dealt"));
   assert.equal(r.awards.league.length,0);
   assert.equal(r.awards.combined.length,0);
   assert.equal(r.ranking.records.size,0);

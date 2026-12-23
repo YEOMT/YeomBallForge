@@ -56,6 +56,8 @@ function run(skip){
   cmd('cupSkipResult',id);
   assert.ok(cup.skipHold);assert.equal(cup.c.tick,competitionTick);
   assert.equal(cup.c.round,1);assert.equal(room.duelReports.size,2);
+  assert.equal(room.duelReports.get(id).damageChart.length,2);
+  assert.deepEqual(room.frame(room.teacher).damageChart,room.duelReports.get(id).damageChart);
   return {result:rec.result,tick:rec.head,hp:a.balls.map(b=>b.hp),
     sha256:createHash('sha256').update(JSON.stringify(rec.frames)).digest('hex')};
 }

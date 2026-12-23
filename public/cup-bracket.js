@@ -1,3 +1,4 @@
+import {damageBars} from './battle-awards.js';
 import {preloadCores} from './visual-assets.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {button,esc,roundName,who} from './session-screens.js';
@@ -115,7 +116,7 @@ export class CupBoard{
         <header class="cup-heading"><div><h2 data-cup-title></h2><span data-cup-progress></span></div>
           <strong data-cup-time role="status"></strong></header>
         <div data-cup-now></div>
-        <div data-cup-actions></div>
+        <div data-cup-actions></div><div data-cup-damage></div>
         <div class="cup-tools"></div>
         <div class="cup-cheers"><div data-react></div><div data-cheers aria-live="polite"></div></div>
         <nav data-cup-channels aria-label="이번 라운드 중계 선택"></nav>
@@ -124,7 +125,7 @@ export class CupBoard{
         <div class="cup-scroll" role="region" tabindex="0" aria-label="전체 대진표"><div class="cup-tree"></div></div>
       </div></section>`;
     const get=q=>root.querySelector(q);
-    this.board=get('.cup-board');
+    this.damage=get('[data-cup-damage]');this.board=get('.cup-board');
     this.scroll=get('.cup-scroll');this.map=get('.cup-map');this.tree=get('.cup-tree');
     this.countdown=get('[data-match-countdown]');
     this.screen=get('.cup-screen');this.tools=get('.cup-tools');
@@ -183,6 +184,7 @@ export class CupBoard{
     this.board.classList.toggle('cup-overview',overview&&!this.detail);
     if(overview)controls=button('cupDetail',this.detail?'한눈에 보기':'상세 대진')+controls;
     set(this.actions,controls);
+    set(this.damage,damageBars(frame.damageChart,s.me.id));
     const channelKey=[cp.stageId,cp.channelRevision,cp.bracketRevision,cp.canSkip,cp.skipping,cp.skipHold,blocked(s)].join('/');
     if(this.channelKey!==channelKey){
       this.channelKey=channelKey;

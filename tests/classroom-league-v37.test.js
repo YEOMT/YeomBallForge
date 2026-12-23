@@ -156,6 +156,8 @@ test('league cutoff drains the accepted countdown match and then preserves its E
   for(let n=0;n<600&&room.phase==='DRAINING';n++)at(f.time()+100);
   assert.equal(room.phase,'LOCKED');
   assert.equal(room.ranking.records.get(id).summary.status,'complete');
+  assert.equal(room.ranking.records.get(id).summary.damageChart.length,2);
+  assert.equal(room.battleBook.totals.size,2);
   assert.equal(a.wins+a.losses,1);assert.equal(b.wins+b.losses,1);
   assert.equal(room.ranking.leagueStandings[0].rating,Math.max(a.rating,b.rating));
 });

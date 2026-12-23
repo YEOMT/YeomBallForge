@@ -179,7 +179,7 @@
   .bw-finals .bw-heading{padding:8px;gap:8px 19px}
   .bw-support .sf-button:not(.sf-emoji){padding:6px 8px;font-size:.8rem}
   .bw-squads .bw-members{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bw-finals .bw-screen:not(:fullscreen) .sf-arena[data-duel=true]>canvas{max-height:80svh}
+  .bw-finals .bw-screen:not(:fullscreen) .sf-arena[data-duel=true]>canvas{max-height:83svh}
   .bw-rail:has(.bw-fixtures) .bw-schedule{max-height:none}
 }
 @media(max-width:600px){
@@ -276,3 +276,51 @@
   .sf-shell.is-team-final .bw-screen .sf-arena[data-duo=true]>canvas{height:calc(100svh - 66px);min-height:0;max-height:none}
   .is-student.is-team-final .bw-screen .sf-arena[data-duo=true]>canvas{height:calc(100svh - 8px)}
 }
+
+/* The server sends bracket order, including byes. Each round shares a baseline. */
+.bw-finals.duo-tree319{grid-template-columns:minmax(0,1fr)}
+.tree319{display:flex;gap:28px;overflow:auto;max-height:83svh;isolation:isolate;padding:0 4px 10px;overscroll-behavior-x:contain}
+.tree319>section{display:flex;flex:1 0 212px;min-height:calc(44px + var(--pairs)*128px);flex-direction:column}
+.tree319 h3{position:sticky;top:0;z-index:1;background:#13252a;padding:9px;margin:0;text-align:center;color:#edfffc;font-size:16px}
+.tree319 h3 small,.tree319 .own small{color:#6bffde}
+.tree319>section>div{flex:1;display:flex;flex-direction:column}
+.branch319{position:relative;display:flex;align-items:center;flex:1 0 0;min-height:0}
+.branch319 article{width:100%;border:1px solid #42535e;border-radius:12px;background:#14212c;overflow:hidden;padding:6px}
+.branch319 [aria-current]{border-color:#adf958;box-shadow:0 0 0 2px #adf95844}
+.branch319 header,.branch319 article>div{display:flex;gap:5px;align-items:center;justify-content:space-between;border-radius:6px;padding:5px 7px;font-size:13px}
+.branch319 header{color:#aec1d2;font-size:12px}
+.branch319 article>div span{overflow-wrap:anywhere}
+.branch319 .winner{color:#ffdd84;background:#483619;font-weight:800}
+.branch319 .own{box-shadow:inset 3px 0 #77f6ce}
+.branch319 small{white-space:nowrap}
+.tree319 .sf-button{padding:3px 10px;min-height:33px;width:100%;font-size:13px}
+.tree319 section:not(:last-child) .branch319:after,.tree319 section+section .branch319:before{position:absolute;content:"";width:14px;border-color:#73949e;border-style:solid;pointer-events:none}
+.tree319 section:not(:last-child) .branch319:after{left:100%;top:50%;height:50%;border-width:2px 2px 0 0;border-radius:0 8px 0 0}
+.tree319 section:not(:last-child) .branch319:nth-child(even):after{top:0;border-width:0 2px 2px 0;border-radius:0 0 8px 0}
+.tree319 section+section .branch319:before{right:100%;top:50%;border-width:2px 0 0}
+.damage319{background:#101d29;border:1px solid #324655;color:#eff7ff;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.4;font-size:13px;text-align:left;font-variant-numeric:tabular-nums;grid-column:1/-1}
+.damage319>div{display:grid;grid-template-columns:minmax(65px,32%) 1fr minmax(43px,auto);gap:8px;align-items:center;margin-top:6px}
+.damage319 span{overflow-wrap:anywhere}
+.damage319 i,.damage319 i b{display:block;height:9px;border-radius:10px;background:#26384a}
+.damage319 i b{background:#7cbaff}
+.damage319 .second i b{background:#ff977e}
+.damage319 .mine i b{background:#caff65}
+.damage319 .mine{color:#caff65;font-weight:800}
+.damage319>div strong{text-align:right}
+.honors319{grid-column:1/-1;padding:14px;min-width:0}
+.honors319 h2,.honors319 p{margin:0 0 8px}
+.honors319 p{color:#bbcedd;font-size:13px}
+.honors319>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.honors319 article{display:grid;align-content:start;gap:6px;overflow-wrap:anywhere;border-radius:13px;padding:13px;background:linear-gradient(135deg,#293945,#151e2a);border:1px solid #435663;color:#f6fafb}
+.honors319 article.mine{border-color:#b6fe59}
+.honors319 article header{color:#ffda83;font-weight:800;font-size:14px}
+.honors319 article strong{font-size:19px}
+.honors319 article small{color:#c8d6e6}
+.honors319 article b{color:#88f9d9}
+.honors319{container-type:inline-size}
+@container (max-width:600px){.honors319>div{grid-template-columns:repeat(2,minmax(0,1fr))}.honors319 article{padding:10px}}
+@container (max-width:300px){.honors319>div{grid-template-columns:minmax(0,1fr)}}
+.tree319 .branch319 article>div span{line-height:1.2;font-size:13px}
+.branch319 article{position:relative}
+.tree319 .branch319 .sf-button{position:absolute;right:4px;top:1px;width:auto;padding:2px 8px;min-height:27px;font-size:12px}
+.tree319 .branch319 article:has(button) header{padding-right:72px}

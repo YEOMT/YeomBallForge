@@ -205,6 +205,9 @@ export class CupPresentation {
         delete m.goals;delete m.reason;delete m.reasonCode;delete m.decisionTick;
       }
     }
+    const finished=frame.bracket.find(m=>m.done&&!m.bye&&m.round===this.c.round&&m.ids.includes(p.id))
+      ??frame.bracket.find(m=>m.done&&m.id===cp.selectedMatchId);
+    if(finished)frame.damageChart=this.room.duelReports?.get(finished.id)?.damageChart;
     frame.matches=[];
     for(const m of frame.bracket){
       if(m.round!==this.c.round||m.bye)continue;
