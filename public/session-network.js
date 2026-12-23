@@ -7,11 +7,47 @@ const terminalMessages = {
   4003: "교사가 이 방에서 참가를 종료했습니다.",
 };
 
-export function getSavedSession() {
+// Teacher credentials stay in the current tab. A student can explicitly
+// reclaim a seat from another tab on this browser by entering its room code.
+const studentPrefix='ds-ball-forge-seat-v1:';
+const lifetime=12*3600_000;
+const seatKey=(endpoint,code)=>studentPrefix+endpoint+'#'+code;
+function readSeat(key){
+  const seat=JSON.parse(localStorage.getItem(key));
+  if(!seat)return null;
+  if(seat.expiresAt>Date.now()&&seat.role==='student'&&seat.token&&seat.playerId&&
+    seatKey(seat.endpoint,seat.code)===key)return seat;
+  localStorage.removeItem(key);
+  return null;
+}
+
+export function getSavedSession(address=globalThis.BALLFORGE_CONFIG?.wsUrl) {
   try {
-    const value = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-    return value?.token && value.code ? value : null;
+    const value=JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+    if(!value?.token||!value.code||value.endpoint&&value.endpoint!==socketAddress(address).href)return null;
+    if(value.expiresAt&&value.expiresAt<=Date.now()){sessionStorage.removeItem(STORAGE_KEY);return null;}
+    return value;
   } catch { return null; }
+}
+
+export function savedStudent(code,address=globalThis.BALLFORGE_CONFIG?.wsUrl){
+  if(!/^\d{6}$/.test(code))return null;
+  const tab=getSavedSession(address);
+  try{
+    const seat=readSeat(seatKey(socketAddress(address).href,code));
+    if(seat)return seat;
+  }catch{ /* Private browsing may disable persistent storage. */ }
+  return tab?.role==='student'&&tab.code===code?tab:null;
+}
+
+export function forgetStudent(seat){
+  if(seat?.role!=='student')return;
+  const endpoint=seat.endpoint??socketAddress(globalThis.BALLFORGE_CONFIG?.wsUrl).href;
+  if(getSavedSession(endpoint)?.token===seat.token)remember(null);
+  try{
+    const key=seatKey(endpoint,seat.code);
+    if(readSeat(key)?.token===seat.token)localStorage.removeItem(key);
+  }catch{ /* Storage unavailable. */ }
 }
 
 function remember(value) {
@@ -19,7 +55,19 @@ function remember(value) {
     if (value) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value));
     else sessionStorage.removeItem(STORAGE_KEY);
   } catch { /* A live connection also works with storage disabled. */ }
+  if(value?.role!=='student')return;
+  try{
+    const {endpoint,role,code,playerId,token,connectionEpoch,pending,expiresAt}=value;
+    const key=seatKey(endpoint,code),old=readSeat(key);
+    if(old?.token===token&&old.connectionEpoch>connectionEpoch)return;
+    localStorage.setItem(key,JSON.stringify({endpoint,role,code,playerId,token,connectionEpoch,pending,expiresAt}));
+  }catch{ /* Keep tab-only recovery when storage is full. */ }
 }
+
+// Remove expired records even when the room number is never used again.
+try{
+  for(const key of Object.keys(localStorage))if(key.startsWith(studentPrefix))readSeat(key);
+}catch{ /* Storage unavailable. */ }
 
 function requestId() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -110,14 +158,15 @@ export class GameConnection {
     for(const {payload:{commandId,type,runId}} of this.requests.values()){
       if(!reads.has(type))pending.push({commandId,type,runId});
     }
-    remember({...this.identity,pending});
+    remember({...this.identity,endpoint:this.url.href,expiresAt:this.expiresAt,pending});
   }
 
   send(packet){
     try{this.ws.send(JSON.stringify(packet));}catch{this.recover();}
   }
   request(type,fields={}){
-    if(!this.ready||this.ws?.readyState!==WebSocket.OPEN)
+    if(this.ready&&this.ws?.readyState!==WebSocket.OPEN)this.recover();
+    if(!this.ready)
       return Promise.reject(new Error('서버에 다시 연결한 뒤 시도해 주세요.'));
     const commandId=requestId();
     const payload={...fields,type,commandId,version:PROTOCOL_VERSION,runId:this.runId,
@@ -135,7 +184,8 @@ export class GameConnection {
   transmit(entry){
     // A missing ACK isn't a rejection. Re-establish ownership and consult
     // the server instead of unlocking a paid button on timeout.
-    entry.timer=setTimeout(()=>this.recover(),15000);
+    const forge=['enhance','ackForge'].includes(entry.payload.type);
+    entry.timer=setTimeout(()=>this.recover(),forge?5000:15000);
     this.send(entry.payload);
   }
   finish(id,error,data){
@@ -153,7 +203,8 @@ export class GameConnection {
   open(args){
     if(this.closed||this.ws)return Promise.reject(connectionError());
     if(args.mode==='resume'){
-      const saved=getSavedSession();
+      const saved=args.code?savedStudent(args.code,this.url):getSavedSession(this.url);
+      this.expiresAt=saved?.expiresAt;
       if(!saved)return Promise.reject(new Error('복원할 참가 정보가 없습니다.'));
       const {pending=[],...identity}=saved;
       this.identity=identity;
@@ -186,7 +237,7 @@ export class GameConnection {
     };
     ws.onclose=event=>{
       if(ws!==this.ws)return;
-      if(terminalMessages[event.code])this.stop(new Error(terminalMessages[event.code]),true);
+      if(terminalMessages[event.code])this.stop(Object.assign(new Error(terminalMessages[event.code]),{code:event.code}),true);
       else this.recover();
     };
   }
@@ -207,6 +258,7 @@ export class GameConnection {
     }
     this.handshake=null;
     this.identity=who;
+    this.expiresAt??=Date.now()+lifetime;
     this.accepted=true;
     this.save();
     this.handlers.admitted?.(who);
@@ -345,6 +397,10 @@ export class GameConnection {
     globalThis.document?.removeEventListener('visibilitychange',this.checkLive);
     for(const id of this.requests.keys())this.finish(id,error);
     this.initial?.reject(error);this.initial=null;
-    if(clearIdentity&&this.identity?.token===getSavedSession()?.token)remember(null);
+    if(clearIdentity&&this.identity){
+      if(this.identity.token===getSavedSession(this.url)?.token)remember(null);
+      // A replacement tab owns the same token. Its seat must survive this close.
+      if(error.code!==4001)forgetStudent({...this.identity,endpoint:this.url.href});
+    }
   }
 }

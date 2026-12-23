@@ -270,7 +270,7 @@ export class SessionUI {
       nodeWith(this.root,"[data-head]","");
       this.root.querySelector("[data-body]").inert=false;
       nodeWith(this.root,"[data-duo-overlay]","");
-      nodeWith(this.root,"[data-news]","");
+      this.root.querySelector("[data-action=classNews]").hidden=true;
       nodeWith(this.root,"[data-body]",'<section class="sf-panel sf-wait"><h2>접속 종료</h2><p>' + esc(this.ended) + '</p>' + (this.ended.includes('새로고침')?button('refresh','새로고침','sf-primary'):button("exit","입장 화면으로","sf-primary")) + '</section>');
       nodeWith(this.root,"[data-ops]","");
       return;
@@ -426,11 +426,11 @@ export class SessionUI {
 
   async cmd(type, fields, done) {
     if (this.busy||this.locked)return;
-    const command=this.pendingCommand={runId:this.room.runId};
+    const command=this.pendingCommand={runId:this.room.runId,type};
     this.busy=true;
     if(type==='bank')this.bankError='';
-    this.render();
     try{
+      this.render();
       const data=await this.connection.request(type,fields);
       if(!this.destroyed&&!this.ended&&this.pendingCommand===command&&this.room.runId===command.runId)done?.(data);
     }catch(err){

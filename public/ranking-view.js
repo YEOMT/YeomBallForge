@@ -176,14 +176,23 @@ export class RankingView{
         return;
       }
       const receipt=own.lastForge;
-      if(receipt&&!receipt.acknowledged&&!this.receiptSeen.has(receipt.resultId)){
-        this.receiptSeen.set(receipt.resultId,performance.now());
-        if(this.receiptSeen.size>96)this.receiptSeen.delete(this.receiptSeen.keys().next().value);
-        clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>this.update(),forgeDisplayMs(receipt,s.options?.reduced)+1);
+      // A slot change can cancel another receipt's timer. Always re-arm
+      // the remaining delay, including when a background timer fires early.
+      clearTimeout(this.receiptTimer);
+      let receiptReady=true;
+      if(receipt&&!receipt.acknowledged){
+        const id=receipt.resultId,now=performance.now();
+        if(!this.receiptSeen.has(id)){
+          this.receiptSeen.set(id,now);
+          if(this.receiptSeen.size>96)this.receiptSeen.delete(this.receiptSeen.keys().next().value);
+        }
+        const left=forgeDisplayMs(receipt,s.options?.reduced)-(now-this.receiptSeen.get(id));
+        receiptReady=left<=0;
+        if(!receiptReady)this.receiptTimer=setTimeout(()=>this.update(),Math.ceil(left)+1);
       }
       const isEntry=entrySlot(m)===own.slotId,solo=inv.slots.filter(Boolean).length===1;
       const model={...s,me:own,isEntry,confirmRisk:this.confirmRisk,draft:this.draft,resetBlocked:!!(m.currentMatch||m.queue||invited(m)), editTrait:this.editTrait,
-        receiptReady:!receipt||!s.networkMessage&&s.connection?.ready!==false&&performance.now()-(this.receiptSeen.get(receipt.resultId)||0)>=forgeDisplayMs(receipt,s.options?.reduced),protect:this.protect,allCandidates:this.allCandidates};
+        receiptReady:receiptReady&&!s.networkMessage&&s.connection?.ready!==false,protect:this.protect,allCandidates:this.allCandidates};
       const open=!pending(own)&&forgeOpen;
       const toBattle=open&&r.phase==='ACTIVE'&&own.level===19?
         (isTeamRoom(r)||inv.battleSlotId===own.slotId?btn('rankTab','대결하기','live',false,'sf-primary'):btn('selectBattleSlot','출전 공 지정',own.slotId,!!m.queue||!!m.currentMatch||s.busy,'sf-primary')):'';
