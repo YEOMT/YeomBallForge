@@ -1,3 +1,4 @@
+import {damageBars} from './battle-awards.js';
 import {ChallengeBoard} from './challenge-board.js';
 import {isDuo,partnerInfo,duoEntry,duoBoard,myDuo,duoOutcome} from './duo316.js';
 import {isTeamRoom} from './team-settings.js';
@@ -64,19 +65,19 @@ const entrySlot=m=>m.entryPreview?m.entryPreview.slotId:m.inventory?.battleSlotI
 const task=b=>!b?.lastForge?.acknowledged&&b?.lastForge?'강화 결과 확인':({
   bulk:'최종 체급 선택',class:'직업 선택',awakening:'각성 선택',augment:b?.level===19?'초월 선택':'증강 선택','hidden-offer':'히든 선택'
 })[b?.pendingChoice]||'출전 준비';
-function showResult(match,id){
+function showResult(match,id,chart=true){
   if(match.result==='void'||match.status==='void')return '<h3>'+esc(voidText(match))+'</h3>';
   if(match.winnerTeamId){
     const p=match.players?.find(x=>x.id===id)||match.summary;
     const change=Number.isFinite(p?.delta)?'<p>우리 팀 실력 '+esc(p.ratingAfter)+'점 ('+(p.delta>0?'+':'')+esc(p.delta)+')</p>':'';
-    return duoOutcome(match.outcome??match,match.players)+change;
+    return duoOutcome(match.outcome??match,match.players)+change+damageBars(match.damageChart,id);
   }
   const {method,scene,attack}=matchMoment(match,id,digits),win=match.result==='win';
   const saved=match.players?.find(x=>x.id===id)??match.summary;
   return `<div role="status" class="cp-result ${win?'won':'lost'}"><h3>${esc(method)} ${win?'승리':'패배'}</h3>
     ${scoreChange(saved)||`<strong>${saved?.ratingAfter??'—'}점 (${esc(deltaText(match.ratingDelta??saved?.delta))})</strong>`}
     <p data-result-rank>${esc(rankChangeText(saved))}</p>
-    <p>${esc(scene)}</p>${attack?'<p class="cp-attack">'+esc(attack)+'</p>':''}${clarityReport(match,id)}</div>`;
+    <p>${esc(scene)}</p>${attack?'<p class="cp-attack">'+esc(attack)+'</p>':''}${chart?damageBars(match.damageChart,id):""}${clarityReport(match,id)}</div>`;
 }
 
 export class RankingView{
@@ -175,14 +176,23 @@ export class RankingView{
         return;
       }
       const receipt=own.lastForge;
-      if(receipt&&!receipt.acknowledged&&!this.receiptSeen.has(receipt.resultId)){
-        this.receiptSeen.set(receipt.resultId,performance.now());
-        if(this.receiptSeen.size>96)this.receiptSeen.delete(this.receiptSeen.keys().next().value);
-        clearTimeout(this.receiptTimer);this.receiptTimer=setTimeout(()=>this.update(),forgeDisplayMs(receipt,s.options?.reduced)+1);
+      // A slot change can cancel another receipt's timer. Always re-arm
+      // the remaining delay, including when a background timer fires early.
+      clearTimeout(this.receiptTimer);
+      let receiptReady=true;
+      if(receipt&&!receipt.acknowledged){
+        const id=receipt.resultId,now=performance.now();
+        if(!this.receiptSeen.has(id)){
+          this.receiptSeen.set(id,now);
+          if(this.receiptSeen.size>96)this.receiptSeen.delete(this.receiptSeen.keys().next().value);
+        }
+        const left=forgeDisplayMs(receipt,s.options?.reduced)-(now-this.receiptSeen.get(id));
+        receiptReady=left<=0;
+        if(!receiptReady)this.receiptTimer=setTimeout(()=>this.update(),Math.ceil(left)+1);
       }
       const isEntry=entrySlot(m)===own.slotId,solo=inv.slots.filter(Boolean).length===1;
       const model={...s,me:own,isEntry,confirmRisk:this.confirmRisk,draft:this.draft,resetBlocked:!!(m.currentMatch||m.queue||invited(m)), editTrait:this.editTrait,
-        receiptReady:!receipt||!s.networkMessage&&s.connection?.ready!==false&&performance.now()-(this.receiptSeen.get(receipt.resultId)||0)>=forgeDisplayMs(receipt,s.options?.reduced),protect:this.protect,allCandidates:this.allCandidates};
+        receiptReady:receiptReady&&!s.networkMessage&&s.connection?.ready!==false,protect:this.protect,allCandidates:this.allCandidates};
       const open=!pending(own)&&forgeOpen;
       const toBattle=open&&r.phase==='ACTIVE'&&own.level===19?
         (isTeamRoom(r)||inv.battleSlotId===own.slotId?btn('rankTab','대결하기','live',false,'sf-primary'):btn('selectBattleSlot','출전 공 지정',own.slotId,!!m.queue||!!m.currentMatch||s.busy,'sf-primary')):'';
@@ -322,7 +332,7 @@ export class RankingView{
     const primary=btn('queue',last?'다시 빠른 대전':'빠른 대전',ready?.slotId??'',off||!ready,'sf-primary quick-start');
     const picker=isTeamRoom(s.room)?'':btn('battlePicker',this.battleSelected()?'공 바꾸기':'출전 공 선택','',off);
     return '<div class="rank-entry quick-entry">'+preview+primary+picker+
-      (guidance?'<p class="quick-help">'+guidance+'</p>':'')+'</div>';
+      (guidance?'<p class="quick-help">'+guidance+'</p>':'')+'</div>'+damageBars(last?.damageChart,m.id);
   }
   renderLive(){
     if(this.destroyed||this.tab!=='live')return;
@@ -361,7 +371,7 @@ export class RankingView{
     const records=last?btn('rankTab','최근 경기 · 다시 보기','history'):'';
     patch(history,arena||s.room.phase!=='ACTIVE'?'':show?
       '<details><summary>내 점수와 최근 경기</summary><b>리그점수 '+leagueTotal(m)+'</b>'+scoreParts(m)+
-      (last?showResult(last,m.id):'')+records+'</details>':records);
+      (last?showResult(last,m.id,false):'')+records+'</details>':records);
     const canvas=root.querySelector('canvas');
     canvas.hidden=!arena;
     if(arena){

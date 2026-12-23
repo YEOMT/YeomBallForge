@@ -1,3 +1,4 @@
+import {recordBattle,battleAwards} from './battle-awards.js';
 import {DuoClass,DUO_COMMANDS} from './duo.js';
 import {skipBudget} from './skip-budget.js';
 import {TeamFinal,TEAM_COMMANDS} from './team-finals.js';
@@ -227,6 +228,7 @@ export class Room {
           endedCompetitionTick:this.competition.tick,
           winnerId:a.outcome.winnerId,tieRule:a.outcome.tieRule,durationTicks:a.tick,clarity:ledger.finish(a.tick),
           players:a.balls.map(({id,name,hp})=>({id,name,hp:Math.max(0,hp)}))};
+        report.damageChart=recordBattle(this,a);
         this.duelReports.set(a.id,report);
       }
       this.accumulator=Math.max(0,this.accumulator-1000);
@@ -245,7 +247,7 @@ export class Room {
     this.runId = randomUUID();
     this.runGeneration++;
     this.duo=new DuoClass(this);
-    this.awards=null;
+    this.awards=null;this.battleBook=null;
     this.teacher.autoWatch=true;
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
@@ -571,7 +573,7 @@ export class Room {
         ...(this.teamFinal?{teamFinal:this.teamFinal.view(isTeacher)}:{}),
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?
           {...(this.competition||this.teamFinal?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}),
-            ...(this.awards?{awards:this.awards}:{})}:null,
+            battleAwards:battleAwards(this),...(this.awards?{awards:this.awards}:{})}:null,
         cheers:(this.competition||this.teamFinal)&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
         announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,

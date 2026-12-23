@@ -1,10 +1,10 @@
-# DS BALL FORGE v3.16.1 · 수업 화면과 듀오 결선
+# DS BALL FORGE v3.19.0 · 듀오 대진표와 특별상, 학생 재접속
 
-[변경 사항과 검증 방법](docs/v3.16.1.md)
+[변경 사항과 검증 방법](docs/v3.19.0.md)
 
 [공식 플레이 주소](https://yeomt.github.io/YeomBallForge/) · [듀오 수업·전투와 검증](docs/evidence-v3.16.0/README.md) · [3.15 전투와 검증](docs/evidence-v3.15.0/README.md) · [3.13 검증과 화면](docs/evidence-v3.13.0/README.md) · [흑백 팀 결정전 검증과 화면](docs/evidence-v3.12.0/README.md) · [v3.11.1 수정과 검증](docs/evidence-v3.11.1/README.md) · [v3.11.0 전투·원화·통신 검증](docs/evidence-v3.11.0/README.md) · [v3.10.0 검증과 보류 항목](docs/evidence-v3.10.0/README.md) · [v3.9.5 검증 및 남은 편차](docs/evidence-v3.9.5/README.md) · [v3.8 변경 내역과 검증](docs/evidence-v3.8.0/README.md) · [이전 변경 내역](docs/patch-v3.7.0.md) · [수업 전 점검·배포와 복구](docs/deployment.md)
 
-교사는 ‘교사 방 만들기’에서 **수업 서버 연결됨**을 확인한 뒤 방을 만든다. 학생은 QR에서 이름만 입력하거나 6자리 코드로 참가한다. 연결이 끊기면 같은 탭에서 복귀한다. 내 공과 점수, 미확인 강화 결과를 확인한 뒤 조작이 열린다. 상대 대기가 취소된 학생만 다시 신청한다.
+교사는 ‘교사 방 만들기’에서 **수업 서버 연결됨**을 확인한 뒤 방을 만든다. 학생은 QR에서 이름만 입력하거나 6자리 코드로 참가한다. 연결이 끊기면 같은 탭에서 자동 복귀한다. 탭을 닫았다면 같은 브라우저에서 방 코드 또는 QR로 ‘내 공으로 이어하기’를 누른다. 공용 기기를 반납할 때는 참가 화면에서 방 코드를 입력한 뒤 ‘이 기기에서 참가 기록 지우기’를 누른다. 내 공과 점수, 미확인 강화 결과를 확인한 뒤 조작이 열린다. 상대 대기가 취소된 학생만 다시 신청한다.
 
 공식 주소의 실제 서비스 버전은 [공개 설정](https://yeomt.github.io/YeomBallForge/config.js)과 연결 서버의 `/health`를 함께 대조한다. Pages는 기존 `BALLFORGE_WS_URL`의 WSS 서버를 사용한다. Pages 게시만으로 AWS 서버가 갱신되지는 않으므로 같은 릴리스로 함께 맞춰야 한다.
 

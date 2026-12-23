@@ -1,3 +1,4 @@
+import {damageBars,specialAwards} from './battle-awards.js';
 import {scoreParts,scoreChange} from './league-score.js';
 import {voidText} from './classroom-live.js';
 import {button,esc,who,roundName} from './session-screens.js';
@@ -64,13 +65,13 @@ function records(room,me){
   const items=matches.map(match=>{
     const valid=match.status!=='void'&&match.result!=='void';
     const name=match.opponent?who(room,match.opponent.id,match.opponent.name):match.participants?.map(p=>who(room,p.id,p.name)).join(' vs ')||'경기 기록';
-    if(match.mode==='duo')return '<article>'+duoOutcome(match.outcome,match.players)+
+    if(match.mode==='duo')return '<article>'+duoOutcome(match.outcome,match.players)+damageBars(match.damageChart,me.id)+
       (valid&&match.replayAvailable?button('replay','원본 재생','',false,match.matchId):esc(valid?'':voidText(match)))+'</article>';
     const moment=matchMoment(match,me.role==='teacher'?match.winnerId:me.id,digits);
     const outcome=me.role==='teacher'?'':match.result==='win'?'승리':match.result==='loss'?'패배':'';
     return '<article><strong>'+esc(name)+' · '+(valid?esc(moment.method)+' '+outcome:esc(voidText(match)))+'</strong>'+
       (valid?scoreChange(match.players?.find(p=>p.id===me.id))+'<p>'+esc(moment.scene)+'</p>'+(moment.attack?'<p>'+esc(moment.attack)+'</p>':'')+
-        clarityReport(match,me.role==='teacher'?match.winnerId:me.id)+
+        damageBars(match.damageChart,me.id)+clarityReport(match,me.role==='teacher'?match.winnerId:me.id)+
         (tournament||match.replayAvailable===false?'':'<div class="sf-actions">'+button('replay','원본 재생','',false,match.matchId)+highlightButtons(match.matchId,match.highlights)+'</div>'):'')+'</article>';
   }).join('');
   return '<details class="sf-panel ct-records"><summary>'+(me.role==='teacher'?'최근 경기 기록':'내 기록')+'</summary>'+items+'</details>';
@@ -115,7 +116,7 @@ export function classResults({room,me,teacher}){
     resultsList(room,me,rows,tournament,10)+'</section>':'';
   const awards=room.results?.awards;
   return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'">'+
-    (awards?awardsMarkup(room,awards):'')+'<div>'+
+    (awards?awardsMarkup(room,awards):'')+specialAwards(room,me.id)+'<div>'+
     (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+(awards?'':podium(room,rows,tournament))+
     (teacher?learning(room):'')+records(room,me)+'</div><div>'+table+
     (room.results?.league?.length?'<details class="sf-panel ct-finals"><summary>토너먼트 시드 · 리그 최종 순위</summary>'+resultsList(room,me,room.results.league,false,30)+'</details>':'')+'</div></div>';

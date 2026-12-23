@@ -1,3 +1,4 @@
+import {recordBattle} from './battle-awards.js';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {deflateSync,inflateSync} from 'node:zlib';
 import {championshipPlan,duoBracket,advanceBracket,cupPodium} from '../../packages/content/championship316.js';
@@ -216,6 +217,7 @@ export class TeamFinal {
     Object.assign(m,{winnerId,winnerTeam,reason:a.reason,reasonCode:a.outcome.reason,
       outcome:a.outcome,decisionTick:a.tick,finalHash:summary.finalHash,resultCommitted:true,status:'holding'});
     if(this.tournament)advanceBracket(this.matches,m);
+    m.damageChart=recordBattle(this.room,a);
     this.record=null;
     this.transition('holding',this.skipping?1800:CUP_TIME.hold);
   }
@@ -256,6 +258,7 @@ export class TeamFinal {
     Object.assign(m,{winnerTeam,winnerId,reason:a.reason,reasonCode:a.outcome.reason,finalHash,
       ...(summary.goals?{goals:summary.goals,decisionTick:summary.decisionTick}:{}),
       resultCommitted:true,status:'holding'});
+    m.damageChart=recordBattle(this.room,a);
     this.record=null;
     this.transition('holding',this.skipping?1800:CUP_TIME.hold);
   }
@@ -311,6 +314,7 @@ export class TeamFinal {
       ...(m.outcome?{outcome:m.outcome,decisionTick:m.decisionTick,reasonCode:m.reasonCode}:{}),
       blackIds:this.ids(m,'black'),whiteIds:this.ids(m,'white'),
       sides:['black','white'].map(side=>this.ids(m,side).map(id=>this.builds.has(id)?this.publicSeat(this.builds.get(id)):{id,name:'명단 확인'})),
+      ...(m.damageChart?{damageChart:m.damageChart}:{}),
       ...(m.resultCommitted?{winnerTeam:m.winnerTeam,winnerId:m.winnerId,reason:m.reason}:{}),
       ...(m.resultCommitted&&m.goals?{reasonCode:m.reasonCode,goals:m.goals,decisionTick:m.decisionTick}:{}),
       replayAvailable:!active.has(this.stage)&&this.records.has(m.matchId)

@@ -24,7 +24,9 @@ export function protectPresses(session){
     if(button)press={button,key:identity(button),id:e.pointerId};
   });
   on('pointercancel',cancel);
-  on('scroll',cancel);
+  // A live list can scroll independently of the pressed control. Only a
+  // scroll of its own container can turn this press into a swipe.
+  on('scroll',e=>{if(press&&e.target.contains(press.button))cancel();});
   window.addEventListener('blur',cancel,{signal:controller.signal});
   window.addEventListener('scroll',cancel,{signal:controller.signal});
   on('pointerup',e=>{

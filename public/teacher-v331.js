@@ -1,3 +1,4 @@
+import {damageBars} from './battle-awards.js';
 import {isDuo,composing,teacherOperation,namesFor,duoOutcome} from './duo316.js';
 import {leagueTotal,scoreParts,scoreChange} from './league-score.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
@@ -169,7 +170,7 @@ export class TeacherCast {
     let extra='<dl class="ct-metrics">'+metric('참가',rows.length+'명')+metric('누적 응답',answerCount+'회')+metric('대기',rank.queued+'명')+'</dl>';
     if(current){
       title=current.status==='void'?voidText(current):current.winnerTeamId?'듀오 경기 종료':who(room,current.winnerId)+(current.reasonCode==='golden_goal'?' 3골 승리':' 승리');
-      extra=duoOutcome(current.outcome??current,current.players)+(matches.length&&!automatic?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):automatic?'<p>다음 경기를 자동으로 이어 봅니다.</p>':'')+
+      extra=damageBars(current.damageChart)+duoOutcome(current.outcome??current,current.players)+(matches.length&&!automatic?button('rankWatch','다음 경기 중계','sf-primary',false,matches[0].id):automatic?'<p>다음 경기를 자동으로 이어 봅니다.</p>':'')+
         (current.status==='void'?'':'<details><summary>방금 경기 기록</summary>'+(current.players??[]).map(p=>'<div>'+esc(who(room,p.id))+scoreChange(p)+'</div>').join('')+button('replay','원본 재생','',false,current.matchId)+highlightButtons(current.matchId,current.highlights)+'</details>');
     }
     patch(this.nodes['live-entry'],'<p>'+(finished?'마무리':'자유시간')+'</p><h2>'+esc(title)+'</h2>'+extra);

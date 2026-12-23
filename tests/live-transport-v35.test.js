@@ -7,7 +7,7 @@ const hooks=registerHooks({resolve(name,ctx,next){
   return next(name.startsWith('./packages/')&&ctx.parentURL.endsWith('/public/session-network.js')?
     '../'+name.slice(2):name,ctx);
 }});
-const {GameConnection,probeServer,getSavedSession}=await import('../public/session-network.js');
+const {GameConnection,probeServer,getSavedSession,savedStudent,forgetStudent}=await import('../public/session-network.js');
 hooks.deregister();
 globalThis.location={href:'https://example.invalid/sub/'};
 let saved;
@@ -195,3 +195,85 @@ for(const [code,reason] of [[4001,/다른 창/],[4002,/만료/],[4003,/교사/],
     assert.match(terminal[0],reason);assert.equal(!!getSavedSession(),code==='VERSION_MISMATCH');
   });
 }
+
+function browserStore(t){
+  const entries=new Map();
+  globalThis.localStorage={getItem:key=>entries.get(key)??null,setItem:(key,v)=>entries.set(key,v),removeItem:key=>entries.delete(key)};
+  t.after(()=>{delete globalThis.localStorage;});
+  return entries;
+}
+
+test('a new tab can reclaim only this server and room, with an opaque receipt check and no second payment',async t=>{
+  const entries=browserStore(t);
+  const {c,a,opening,connection}=setup(t);
+  a.emit(state(1));await opening;
+  const paid=c.request('enhance',{protect:true,quote:{name:'private-price'}});
+  const original=a.out.at(-1).commandId;
+  c.end(false);await assert.rejects(paid);
+  saved=null; // close the tab and lose sessionStorage
+  assert.equal(entries.size,1);
+  assert.doesNotMatch([...entries.values()][0],/private-price|학생|quote/);
+  assert.equal(savedStudent('000002'),null);
+  assert.equal(savedStudent(seat.code,'wss://another.invalid/ws'),null);
+  const next=connection(),op=next.open({mode:'resume',code:seat.code});
+  const b=Socket.latest;b.start();
+  assert.equal(b.out[0].token,seat.token);
+  b.ack({...seat,connectionEpoch:2});b.emit(state(2));
+  assert.equal(b.out.at(-1).targetId,original);
+  b.ack({applied:true,result:{}});await op;
+  assert.deepEqual(b.out.map(m=>m.type),['resume','commandStatus']);
+  assert.deepEqual(savedStudent(seat.code).pending,[]);
+  next.end(false);
+  forgetStudent(savedStudent(seat.code));
+  assert.equal(getSavedSession(),null);assert.equal(entries.size,0);
+});
+
+test('replacement keeps the browser seat, removal and expired server responses clear it',async t=>{
+  const entries=browserStore(t);
+  const {a,opening,connection}=setup(t);
+  a.emit(state(1));await opening;
+  a.drop(4001);
+  assert.equal(getSavedSession(),null);
+  assert.equal(savedStudent(seat.code).token,seat.token);
+  const next=connection(),op=next.open({mode:'resume',code:seat.code});
+  const b=Socket.latest;b.start();
+  b.emit({type:'ack',commandId:b.out[0].commandId,ok:false,code:'SESSION_EXPIRED'});
+  await assert.rejects(op,{code:'SESSION_EXPIRED'});
+  assert.equal(entries.size,0);
+  await assert.rejects(connection().open({mode:'resume',code:seat.code}),/참가 정보/);
+});
+
+test('teacher credentials stay in the tab, room records age out and disabled storage falls back to the tab',async t=>{
+  const entries=browserStore(t);
+  const {a,opening,connection}=setup(t);a.emit(state(1));await opening;
+  const [key,raw]=[...entries][0];
+  entries.set(key,JSON.stringify({...JSON.parse(raw),expiresAt:Date.now()-1}));
+  saved=null;
+  assert.equal(savedStudent(seat.code),null);assert.equal(entries.size,0);
+  const teacher=connection(),op=teacher.open({mode:'create',password:'not-saved'});
+  const b=Socket.latest;b.start();b.ack({...seat,role:'teacher',token:'host'});
+  b.emit(state(1,{}, {role:'teacher'}));await op;
+  assert.equal(entries.size,0);assert.doesNotMatch(saved,/not-saved/);
+  assert.equal(savedStudent(seat.code),null);
+  globalThis.localStorage.getItem=()=>{throw new Error('disabled');};
+  const student=connection(),join=student.open({mode:'join',code:seat.code,name:'단풍'});
+  const d=Socket.latest;d.start();d.ack(seat);d.emit(state(2));await join;
+  assert.equal(savedStudent(seat.code).token,seat.token);
+});
+
+test('a dropped forge confirmation forces recovery in five seconds and only checks the receipt',async t=>{
+  const {a,c,opening,resume}=setup(t);
+  a.emit(state(1));await opening;
+  const op=c.request('ackForge',{resultId:'paid'});
+  const id=a.out.at(-1).commandId;
+  t.mock.timers.tick(4999);assert.equal(c.ready,true);
+  t.mock.timers.tick(1);assert.equal(c.ready,false);
+  const b=resume();b.emit(state(2));
+  assert.equal(b.out.at(-1).targetId,id);
+  b.ack({applied:false});await assert.rejects(op,/처리 기록/);
+  assert.deepEqual(b.out.map(m=>m.type),['resume','commandStatus']);
+  assert.equal(c.ready,true);
+  b.readyState=3; // the OS closed a suspended socket before the close callback
+  await assert.rejects(c.request('enhance'),/다시 연결/);
+  assert.equal(c.ready,false);
+});

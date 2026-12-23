@@ -8,7 +8,7 @@ import {unlockAudio} from './arena.js';
 import {resolveBallVisual} from './visual-assets.js';
 import {portraitUrl, htmlEsc} from './ball-ui.js';
 import {SIGNATURE_CLASSES as classes,ABILITY_REVISION} from './packages/content/signature-v3.js';
-import {probeServer,getSavedSession} from './session-network.js';
+import {probeServer,getSavedSession,savedStudent,forgetStudent} from './session-network.js';
 import {closeLab} from './replay-lab.js';
 
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
@@ -107,8 +107,11 @@ async function connect(args) {
   connecting=true;
   try{
     const {startSession}=await import('./session.js');
-    await startSession({...args,mount,onExit:returnHome,wsUrl:settings.wsUrl,reviewHidden,admitted});
+    const session=await startSession({...args,mount,onExit:returnHome,wsUrl:settings.wsUrl,reviewHidden,admitted});
     dialog.close(); home.hidden=true; mount.hidden=false; window.scrollTo(0,0);
+    // During attach the mount is still hidden. A restored receipt needs
+    // a visible layout before its foreground reading timer can start.
+    requestAnimationFrame(()=>{if(!session.destroyed)session.ranking?.ack.refresh();});
   }finally{connecting=false;}
 }
 function entry(mode) {
@@ -118,7 +121,7 @@ function entry(mode) {
     document.querySelector('#try-practice').onclick=practice;return;
   }
   overlay(student?'학생으로 참가':'교사 방 만들기','<form class="entry-form">'+(student?
-    '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room"><span class="bf-copyable">수업 '+htmlEsc(queryCode)+'</span> <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label>':
+    '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room"><span class="bf-copyable">수업 '+htmlEsc(queryCode)+'</span> <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label><button type="button" class="secondary" data-forget hidden>이 기기에서 참가 기록 지우기</button>':
     partySettings({})+'<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p role="status" data-server-status></p><button type="button" class="secondary" data-recheck hidden></button>')+
     '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'참가하기':'새 방 만들기')+'</button></form>');
   const form=body.querySelector('form');
@@ -146,12 +149,38 @@ function entry(mode) {
     };
     check();
   }
-  if(student && /^\d{6}$/.test(queryCode)) {form.elements.code.value=queryCode; form.elements.name.focus();}
-  form.querySelector('[data-other-room]')?.addEventListener('click',()=>{form.querySelector('[data-code-entry]').hidden=false;form.querySelector('.entry-room').hidden=true;form.elements.code.focus();});
+  const code=form.elements.code,forget=form.querySelector('[data-forget]');
+  let seat;
+  function refreshSeat(){
+    if(!student)return;
+    seat=savedStudent(code.value);
+    form.elements.name.disabled=!!seat;
+    form.elements.name.parentElement.hidden=!!seat;
+    forget.hidden=!seat;
+    submit.textContent=seat?'내 공으로 이어하기':'참가하기';
+  }
+  if(student){
+    code.oninput=refreshSeat;
+    if(/^\d{6}$/.test(queryCode)){
+      code.value=queryCode;
+      refreshSeat();
+      (seat?submit:form.elements.name).focus();
+    }
+    forget.onclick=()=>{
+      if(!seat||connecting||!confirm('이 방의 참가 기록을 지우면 기존 공으로 돌아올 수 없습니다. 지울까요?'))return;
+      forgetStudent(seat);
+      refreshSeat(); refreshSaved(); form.elements.name.focus();
+    };
+    form.querySelector('[data-other-room]')?.addEventListener('click',()=>{
+      form.querySelector('[data-code-entry]').hidden=false;
+      form.querySelector('.entry-room').hidden=true;
+      code.value='';refreshSeat();code.focus();
+    });
+  }
   form.onsubmit=async event=>{
     event.preventDefault(); if(submit.disabled)return; const label=submit.textContent; submit.disabled=true;submit.textContent='연결 중…';
     body.querySelector('.error').textContent='';
-    try {await connect({mode,...Object.fromEntries(new FormData(form)),...(student?{}:{finalTournament:true})});}
+    try {await connect(seat?{mode:'resume',code:code.value}:{mode,...Object.fromEntries(new FormData(form)),...(student?{}:{finalTournament:true})});}
     catch(error){
       const box=form.querySelector('.error');
       box.textContent=error.message;
@@ -165,7 +194,7 @@ function entry(mode) {
         reload.onclick=()=>location.reload();box.append(reload);
       }
     }
-    finally{submit.disabled=false;submit.textContent=label;}
+    finally{submit.disabled=false;submit.textContent=label;refreshSeat();}
   };
 }
 function guide() {

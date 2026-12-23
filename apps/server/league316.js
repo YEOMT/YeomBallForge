@@ -1,3 +1,4 @@
+import {recordBattle} from './battle-awards.js';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
 import {createArena} from '../../packages/sim/index.js';
@@ -83,6 +84,7 @@ export function commitDuo(r,m,voided,reason){
     summary={matchId:m.id,mode:'duo',participants,players:participants,status:'void',reason,durationTicks:m.arena.tick};
   }
   r.completed.add(m.id);r.version++;
+  if(summary.status==='complete')summary.damageChart=recordBattle(room,m.arena);
   m.summary=summary;m.status=summary.status;
   r.records.set(m.id,{bytes,summary,endedAt:r.clockMs});r.recordBytes+=bytes.length;
   for(const p of players){
