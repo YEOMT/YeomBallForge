@@ -50,3 +50,13 @@ test('319 · bracket keeps rounds, bye, current match, winner and paired names',
   const html=duoBracket({me:{id:'a'}},{currentMatchId:'now',matches:[m,{...m,matchId:'final',order:3,roundSize:2,bye:false,from:[1,2]}]});
   for(const text of ['준결승','결승','우리 팀','부전승','학생1 × 학생2','aria-current="step"','2경기 승자'])assert.ok(html.includes(text));
 });
+
+test('319 · every award title is plain text with and without a winner',()=>{
+  const titles=['최강 화력상','강철 맷집상','한 방의 제왕','전광석화상','급사상','평화상'];
+  const r=room();recordBattle(r,game());
+  const full=battleAwards(r);
+  for(const rows of [full,full.slice(0,1)]){
+    const html=specialAwards({results:{battleAwards:rows}},'a');
+    assert.deepEqual([...html.matchAll(/<header>(.*?)<\/header>/g)].map(m=>m[1]),titles);
+  }
+});

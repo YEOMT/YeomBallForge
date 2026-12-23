@@ -118,7 +118,7 @@ export function duoBracket(s,tf){
           ['black','white'].map((side,i)=>{
             const own=m[side+'Ids']?.includes(s.me.id),win=m.winnerTeam===side;
             return '<div class="'+(win?'winner ':'')+(own?'own':'')+'"><span>'+groupName(m,i)+'</span>'+
-              (own?'<small>우리 팀</small>':'')+(win?'<b>✓</b>':'')+'</div>';
+              (own?'<small>우리 팀</small>':'')+(win?'<b>승</b>':'')+'</div>';
           }).join('')+
           (m.replayAvailable?button('replay','다시보기','',s.locked,m.matchId):'')+'</article></div>';
       }).join('')+'</div></section>').join('')+'</div>';
