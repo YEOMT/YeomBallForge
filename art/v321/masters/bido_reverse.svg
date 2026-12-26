@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="steel" x2="0" y2="1"><stop offset="0%" stop-color="#fbffff"/><stop offset="19%" stop-color="#fbffff"/><stop offset="19%" stop-color="#adf4ff"/><stop offset="53%" stop-color="#adf4ff"/><stop offset="53%" stop-color="#83aad8"/><stop offset="78%" stop-color="#83aad8"/><stop offset="78%" stop-color="#455286"/><stop offset="100%" stop-color="#455286"/></linearGradient></defs>
+<path d="M34 95 L21 50 L88 79 L47 64 L93 71 L130 106 Z M213 151 L212 184 L150 165 L175 177 L111 149 Z" fill="#7060ff"/>
+<g transform="rotate(0 120 120)"><path d="M19 120 L80 80 L119 120 L80 160 Z" fill="url(#steel)" stroke="#1b112b" stroke-width="6"/><path d="M34 120 L80 91 V120 Z" fill="#fff"/></g><g transform="rotate(180 120 120)"><path d="M19 120 L80 80 L119 120 L80 160 Z" fill="url(#steel)" stroke="#1b112b" stroke-width="6"/><path d="M34 120 L80 91 V120 Z" fill="#fff"/></g>
+<circle cx="120" cy="120" r="20" fill="#635aea" stroke="#1b112b" stroke-width="3.5999999999999996"/><path d="M110 113 l6.800000000000001 -4" fill="none" stroke="#fff" stroke-width="4.4"/>
+</svg>

@@ -273,6 +273,10 @@ export function winCues317(next,from,tick,previous){
   return cues;
 }
 const special={
+  'iai-warning':'windup','iai-mark':'parry','iai-dodge':'flight',
+  'siege-deploy':'relock','siege-shell':'volley','siege-launch':'blast','siege-recover':'settle',
+  'angler-cast':'flight','angler-pull':'whirl','bido-launch':'flight','bido-warning':'rail-tension',
+  'judge-trial':'toll','judge-objection':'crack','judge-evidence':'mark',
   'golden-shot':'volley','golden-goal':'stadium','pantry-complete':'ignition','pantry-smash':'sear',
   'dice311-roll':'tumble','dice311-release':'settle','pendulum-smash':'toll'
 };

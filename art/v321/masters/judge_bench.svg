@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="brass" x2="0" y2="1"><stop offset="0%" stop-color="#fff798"/><stop offset="19%" stop-color="#fff798"/><stop offset="19%" stop-color="#ffcb39"/><stop offset="53%" stop-color="#ffcb39"/><stop offset="53%" stop-color="#f88724"/><stop offset="78%" stop-color="#f88724"/><stop offset="78%" stop-color="#ab4527"/><stop offset="100%" stop-color="#ab4527"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop offset="0%" stop-color="#ffa35a"/><stop offset="19%" stop-color="#ffa35a"/><stop offset="19%" stop-color="#c3542d"/><stop offset="53%" stop-color="#c3542d"/><stop offset="53%" stop-color="#81275a"/><stop offset="78%" stop-color="#81275a"/><stop offset="78%" stop-color="#471a3e"/><stop offset="100%" stop-color="#471a3e"/></linearGradient></defs>
+<path d="M29 85 H211 L195 182 H45 Z" fill="url(#wood)" stroke="#1b112b" stroke-width="8"/>
+<rect x="19" y="61" width="202" height="38" rx="9" fill="url(#brass)" stroke="#1b112b" stroke-width="6"/>
+<rect x="29" y="169" width="182" height="22" rx="5" fill="url(#brass)" stroke="#1b112b" stroke-width="6"/>
+<path d="M58 116 L63 155 M76 116 L79 155" fill="none" stroke="#ffcf43" stroke-width="6"/><g transform="translate(240 0) scale(-1 1)"><path d="M58 116 L63 155 M76 116 L79 155" fill="none" stroke="#ffcf43" stroke-width="6"/></g>
+<path d="M120 103 L150 134 L120 165 L90 134 Z" fill="url(#brass)" stroke="#1b112b" stroke-width="6"/>
+<circle cx="120" cy="134" r="12" fill="#ff403d" stroke="#1b112b" stroke-width="2.16"/><path d="M114 129.8 l4.08 -2.4000000000000004" fill="none" stroke="#fff" stroke-width="2.64"/>
+<path d="M37 68 H127" fill="none" stroke="#fff" stroke-width="5"/>
+</svg>

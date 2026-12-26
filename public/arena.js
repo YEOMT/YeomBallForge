@@ -5,6 +5,7 @@ import {fields317,traces317,rewards317,summonMarks317} from './win-ink.js';
 import {winCues317} from './game-audio.js';
 import {drawSuperArmor} from './super-armor.js';
 import {court315,contacts315,drawReels315,pantryBanner318,focusRing318} from './parts315.js';
+import {court321,weapons321,impacts321,interpolate321,five321} from './parts321.js';
 import {render314,silkBehind317,cocoon318} from './parts314.js';
 import {drawFour,terminalCue} from './four-parts.js';
 import {drawSixParts,drawDiceFace} from './new311-parts.js';
@@ -68,8 +69,8 @@ function lowDamageLabel(c,text,x,y,size,color,font){
 }
 export function renderDiagnostics(){return {portraits:assetLoadStats().portraits,damageLabels:labelCount(),damageLabelLimit:LABEL_LIMIT};}
 function colorOf(b){const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;return cl.hidden||b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;}
-function sprite(ctx,b,x,y,r,mode='painted-core'){
-  if(mode==='painted-core'&&(paintCore(ctx,b,x,y,r)||paintCorePlaceholder(ctx,b,x,y,r)))return;
+function sprite(ctx,b,x,y,r,mode='painted-core',live=false){
+  if(mode==='painted-core'&&(paintCore(ctx,b,x,y,r,live)||paintCorePlaceholder(ctx,b,x,y,r)))return;
   const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic,color=colorOf(b),img=mode==='orb'?null:legacyImage(b);
   if(mode!=='portrait'){
     drawOrb(ctx,b,x,y,r);
@@ -426,7 +427,8 @@ export class ArenaView{
     const prevTick=f.tick,t=sample.alpha,nextBalls=new Map(sample.next.balls.map(b=>[b.id,b]));
     const players=f.balls.filter(b=>final?(b.id===final.winner.id||end.age<345):b.alive).map(b=>{
       const next=nextBalls.get(b.id)||b;
-      const observed=fields317(b,next,prevTick,sample.tick,sample.next.events);
+      let observed=fields317(b,next,prevTick,sample.tick,sample.next.events);
+      if(f.abilityRevision>=26)observed=interpolate321(observed,next,t);
       return {...recordedAim(observed,sample.tick,sample.next.events),...pointAt(b,next,t,prevTick,sample.next),color:colorOf(b)};
     });
     const byId=new Map(players.map(p=>[p.id,p]));
@@ -504,6 +506,7 @@ export class ArenaView{
       if(f.rulesetId==='signature-v3'){
         drawSignatureGround(c,f,this.options);
         if(f.mode==='duo')drawDuoZones(c,f);
+        if(f.abilityRevision>=26)court321(c,f,players,sample.tick,this.options);
         if(f.abilityRevision>=24)for(const b of players)silkBehind317(c,b,sample.tick,f);
         if(f.abilityRevision>=19)for(const b of players)pathInk(c,b,f,sample.tick,this.options.reduced||this.options.effects===false);
         for(const b of players)if(b.six&&b.classId!=='sig_bomb_reborn'){
@@ -564,9 +567,10 @@ export class ArenaView{
       }else if(modern)this.motionTrails.delete(b.id);
       if(!reduced)drawReturn(c,b,this.previous,sample.tick,this.options);
       const spin=b.classId==='sig_golden_spin'?drawSpin(c,b,sample.tick,this.options):0;
-      c.save();c.translate(b.x+pose.x,b.y+pose.y);
+      const fixed=five321.has(b.classId);
+      c.save();c.translate(b.x+(fixed?0:pose.x),b.y+(fixed?0:pose.y));
       beforeCore(c,b,sample.tick,this.fx,this.options);
-      if(pose.sx!==1||pose.sy!==1){
+      if(!fixed&&(pose.sx!==1||pose.sy!==1)){
         c.rotate(pose.angle);c.scale(pose.sx,pose.sy);
         const upright=['sig_daesong','sig_meteor','sig_polarity'].includes(b.classId);
         c.rotate((upright?0:pose.rotation)-pose.angle);
@@ -578,7 +582,7 @@ export class ArenaView{
       }
       if(f.abilityRevision>=25&&b.signature)focusRing318(c,b);
       if(spin)c.rotate(spin);
-      if(!cocoon318(c,b,sample.tick,f))sprite(c,b,0,0,b.r,this.options.skin||'painted-core');
+      if(!cocoon318(c,b,sample.tick,f))sprite(c,b,0,0,b.r,this.options.skin||'painted-core',true);
       if(spin)c.rotate(-spin);
       if(f.abilityRevision>=12)drawSuperArmor(c,b,sample.tick,f.tick,sample.next.events);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
@@ -612,6 +616,7 @@ export class ArenaView{
       }
     }
     if(final)terminalCue(c,f,end.age,this.options);
+    if(!final&&f.abilityRevision>=26)weapons321(c,f,players,sample.tick,this.options);
     if(!final)for(const b of players)if(b.six){
       if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,combatTarget(b,players),sample.tick,this.options,f);
       if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f,this.options);
@@ -723,6 +728,7 @@ export class ArenaView{
       c.restore();
     }
     if(!final&&f.abilityRevision>=21)contacts315(c,f,players,sample.tick,this.fx,this.options);
+    if(!final&&f.abilityRevision>=26)impacts321(c,f,players,sample.tick,this.options,reserved);
     if(f.abilityRevision>=20)render314(c,f,players,this.fx,now,this.options,final);
     if(!final&&f.abilityRevision>=19)receipts(c,this.fx,byId,f,now,this.options);
     if(!final&&f.abilityRevision>=24){

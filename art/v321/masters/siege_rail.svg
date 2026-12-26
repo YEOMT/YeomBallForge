@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="steel" x2="0" y2="1"><stop offset="0%" stop-color="#fbffff"/><stop offset="19%" stop-color="#fbffff"/><stop offset="19%" stop-color="#adf4ff"/><stop offset="53%" stop-color="#adf4ff"/><stop offset="53%" stop-color="#83aad8"/><stop offset="78%" stop-color="#83aad8"/><stop offset="78%" stop-color="#455286"/><stop offset="100%" stop-color="#455286"/></linearGradient>
+<linearGradient id="brass" x2="0" y2="1"><stop offset="0%" stop-color="#fff798"/><stop offset="19%" stop-color="#fff798"/><stop offset="19%" stop-color="#ffcb39"/><stop offset="53%" stop-color="#ffcb39"/><stop offset="53%" stop-color="#f88724"/><stop offset="78%" stop-color="#f88724"/><stop offset="78%" stop-color="#ab4527"/><stop offset="100%" stop-color="#ab4527"/></linearGradient>
+<linearGradient id="iron" x2="0" y2="1"><stop offset="0%" stop-color="#8795ad"/><stop offset="19%" stop-color="#8795ad"/><stop offset="19%" stop-color="#485774"/><stop offset="53%" stop-color="#485774"/><stop offset="53%" stop-color="#2e3055"/><stop offset="78%" stop-color="#2e3055"/><stop offset="78%" stop-color="#15142b"/><stop offset="100%" stop-color="#15142b"/></linearGradient></defs>
+<rect x="33" y="66" width="65" height="108" rx="12" fill="url(#iron)" stroke="#1b112b" stroke-width="6"/>
+<rect x="71" y="86" width="134" height="68" rx="7" fill="url(#brass)" stroke="#1b112b" stroke-width="6"/>
+<path d="M66 120 H215" fill="none" stroke="#fff5ad" stroke-width="15"/>
+<path d="M93 120 H219" fill="none" stroke="#fff" stroke-width="6"/>
+<path d="M62 68 L109 68 L124 80 L197 80 L204 68 L220 68 V105 H60 Z" fill="url(#brass)" stroke="#1b112b" stroke-width="6"/><path d="M124 93 H195 M75 78 L83 93 M96 78 L104 93" fill="none" stroke="#1b112b" stroke-width="7"/><g transform="translate(0 240) scale(1 -1)"><path d="M62 68 L109 68 L124 80 L197 80 L204 68 L220 68 V105 H60 Z" fill="url(#brass)" stroke="#1b112b" stroke-width="6"/><path d="M124 93 H195 M75 78 L83 93 M96 78 L104 93" fill="none" stroke="#1b112b" stroke-width="7"/></g>
+<circle cx="36" cy="120" r="18" fill="url(#brass)" stroke="#1b112b" stroke-width="5"/><circle cx="36" cy="120" r="8" fill="url(#steel)" stroke="#1b112b" stroke-width="4"/>
+<circle cx="68" cy="120" r="11" fill="#ff403d" stroke="#1b112b" stroke-width="1.98"/><path d="M62.5 116.15 l3.74 -2.2" fill="none" stroke="#fff" stroke-width="2.42"/>
+</svg>

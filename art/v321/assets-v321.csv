@@ -1,0 +1,125 @@
+class,source,kind,form,stage,key,px,pivotX,pivotY,path,description
+sig_iai,iai_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_card.png,무광 먹색 옻칠 위에 작은 청백 매듭 하나. 긴 머리나 인체 금지. 양눈을 모두 감는다.
+sig_iai,iai_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_core.png,무광 먹색 옻칠 위에 작은 청백 매듭 하나. 긴 머리나 인체 금지. 양눈을 모두 감는다.
+sig_iai,iai_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_icon.png,무광 먹색 옻칠 위에 작은 청백 매듭 하나. 긴 머리나 인체 금지. 양눈을 모두 감는다.
+sig_iai,iai_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_awaken_card.png,"양쪽으로 짧게 갈라진 바람 띠, 은색 이중 테두리와 겹검집. 눈 감은 표정 유지."
+sig_iai,iai_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_awaken_core.png,"양쪽으로 짧게 갈라진 바람 띠, 은색 이중 테두리와 겹검집. 눈 감은 표정 유지."
+sig_iai,iai_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_awaken_icon.png,"양쪽으로 짧게 갈라진 바람 띠, 은색 이중 테두리와 겹검집. 눈 감은 표정 유지."
+sig_iai,iai_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_transcend_card.png,흰 붓터치 한 줄이 몸의 가장자리를 감고 금간 청옥 테두리에 푸른 빛. 여전히 감은 눈. 오른쪽 눈 발광은 별도 파츠.
+sig_iai,iai_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_transcend_core.png,흰 붓터치 한 줄이 몸의 가장자리를 감고 금간 청옥 테두리에 푸른 빛. 여전히 감은 눈. 오른쪽 눈 발광은 별도 파츠.
+sig_iai,iai_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/iai/ball_iai_transcend_icon.png,흰 붓터치 한 줄이 몸의 가장자리를 감고 금간 청옥 테두리에 푸른 빛. 여전히 감은 눈. 오른쪽 눈 발광은 별도 파츠.
+sig_iai,iai_eye,part,all,all,iai_eye,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_eye.png,오른쪽 눈이 순간 열리는 청백색 눈매. 발도 개시
+sig_iai,iai_blade,part,all,all,iai_blade,256,0.18,0.5,public/assets/ball-v32/classes/iai/parts/iai_blade.png,손잡이 왼쪽의 가늘고 긴 은빛 곡검. 발도 이동
+sig_iai,iai_draw,part,all,all,iai_draw,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_draw.png,반원형 청색 발도 궤적. 첫 스침
+sig_iai,iai_notch,part,all,all,iai_notch,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_notch.png,상대를 묶지 않는 흰 사선 조준 흠집. 지연 대기
+sig_iai,iai_cut,part,all,all,iai_cut,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_cut.png,검은 틈과 흰 섬광이 겹친 단발 참격. 유효타
+sig_iai,iai_second,part,all,all,iai_second,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_second.png,반대 방향의 쌍곡선 참격. 이도류 후속
+sig_iai,iai_pip,part,all,all,iai_pip,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_pip.png,작은 마름모 검기 한 칸. HUD 0~3칸 채움
+sig_iai,iai_ready,part,all,all,iai_ready,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_ready.png,빛이 도는 코등이. 검기 3칸 준비
+sig_iai,iai_rift,part,all,all,iai_rift,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_rift.png,먹이 갈라지는 가로 칼끝. 절공일섬 양단
+sig_iai,iai_sheath,part,all,all,iai_sheath,256,0.5,0.5,public/assets/ball-v32/classes/iai/parts/iai_sheath.png,차가운 금속 잠금 불꽃 한 점. 납도
+sig_iai,iai_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/iai/effects/iai_aura.png,푸른 바람과 끊긴 원호
+sig_iai,iai_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/iai/effects/iai_domain_symbol_A.png,두 개의 교차 검흔
+sig_iai,iai_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/iai/effects/iai_domain_symbol_B.png,옆으로 비껴나간 잎맥
+sig_iai,iai_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/iai/effects/iai_ultimate_overlay.png,검은 붓터치 양끝과 가는 백색 균열
+sig_siege,siege_base,body,mobile,base,card,512,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_card.png,"기동. 리벳 3개와 짧게 접힌 받침대, 낮은 단포신용 은색 축."
+sig_siege,siege_base,body,mobile,base,core,256,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_core.png,"기동. 리벳 3개와 짧게 접힌 받침대, 낮은 단포신용 은색 축."
+sig_siege,siege_base,body,mobile,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_icon.png,"기동. 리벳 3개와 짧게 접힌 받침대, 낮은 단포신용 은색 축."
+sig_siege,siege_awaken,body,mobile,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_awaken_card.png,"기동. 두 겹 황동 장갑과 쌍포형 검은 축, 같은 표정. 받침대 접힘."
+sig_siege,siege_awaken,body,mobile,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_awaken_core.png,"기동. 두 겹 황동 장갑과 쌍포형 검은 축, 같은 표정. 받침대 접힘."
+sig_siege,siege_awaken,body,mobile,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_awaken_icon.png,"기동. 두 겹 황동 장갑과 쌍포형 검은 축, 같은 표정. 받침대 접힘."
+sig_siege,siege_transcend,body,mobile,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_transcend_card.png,"기동. 황금 회로와 남색 열 배출구, 대형 레일포용 축. 받침대 접힘."
+sig_siege,siege_transcend,body,mobile,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_transcend_core.png,"기동. 황금 회로와 남색 열 배출구, 대형 레일포용 축. 받침대 접힘."
+sig_siege,siege_transcend,body,mobile,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_transcend_icon.png,"기동. 황금 회로와 남색 열 배출구, 대형 레일포용 축. 받침대 접힘."
+sig_siege,siege_deployed_base,body,deployed,base,card,512,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_card.png,기본형 얼굴과 장갑 유지. 네 대각선으로 지지대가 펼쳐지고 상부 축이 들린 모습.
+sig_siege,siege_deployed_base,body,deployed,base,core,256,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_core.png,기본형 얼굴과 장갑 유지. 네 대각선으로 지지대가 펼쳐지고 상부 축이 들린 모습.
+sig_siege,siege_deployed_base,body,deployed,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_icon.png,기본형 얼굴과 장갑 유지. 네 대각선으로 지지대가 펼쳐지고 상부 축이 들린 모습.
+sig_siege,siege_deployed_awaken,body,deployed,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_awaken_card.png,각성형 얼굴과 장갑 유지. 네 지지대가 펼쳐지고 쌍포 축 상승. 좌우 경고등.
+sig_siege,siege_deployed_awaken,body,deployed,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_awaken_core.png,각성형 얼굴과 장갑 유지. 네 지지대가 펼쳐지고 쌍포 축 상승. 좌우 경고등.
+sig_siege,siege_deployed_awaken,body,deployed,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_awaken_icon.png,각성형 얼굴과 장갑 유지. 네 지지대가 펼쳐지고 쌍포 축 상승. 좌우 경고등.
+sig_siege,siege_deployed_transcend,body,deployed,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_transcend_card.png,"초월형 얼굴과 장갑 유지. 금빛 지지대 네 개 전개, 주포 축 상승, 노란 열 배출구."
+sig_siege,siege_deployed_transcend,body,deployed,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_transcend_core.png,"초월형 얼굴과 장갑 유지. 금빛 지지대 네 개 전개, 주포 축 상승, 노란 열 배출구."
+sig_siege,siege_deployed_transcend,body,deployed,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/siege/ball_siege_deployed_transcend_icon.png,"초월형 얼굴과 장갑 유지. 금빛 지지대 네 개 전개, 주포 축 상승, 노란 열 배출구."
+sig_siege,siege_barrel,part,all,all,siege_barrel,256,0.15,0.5,public/assets/ball-v32/classes/siege/parts/siege_barrel.png,"기본 단포신. 기동과 공성의 서로 다른 앙각, 발사 반동"
+sig_siege,siege_twin,part,all,all,siege_twin,256,0.15,0.5,public/assets/ball-v32/classes/siege/parts/siege_twin.png,각성 쌍포신. 두 관은 한 파츠이며 동시 반동
+sig_siege,siege_rail,part,all,all,siege_rail,256,0.15,0.5,public/assets/ball-v32/classes/siege/parts/siege_rail.png,초월 대구경 레일 포신. 중앙 금빛 열선
+sig_siege,siege_shell,part,all,all,siege_shell,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_shell.png,황동 소형 철갑탄. 기동탄 궤적
+sig_siege,siege_mortar,part,all,all,siege_mortar,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_mortar.png,검은 중포탄과 얇은 적색 띠. 공중 곡사
+sig_siege,siege_sight,part,all,all,siege_sight,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_sight.png,중앙 빈 분절된 붉은 삼중 조준점. 착탄 예고 고정
+sig_siege,siege_flash,part,all,all,siege_flash,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_flash.png,짧게 뻗는 주황 포구 화염. 발사 순간
+sig_siege,siege_burst,part,all,all,siege_burst,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_burst.png,외곽이 울퉁불퉁한 주황색 원형 충격. 착탄
+sig_siege,siege_crater,part,all,all,siege_crater,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_crater.png,작은 갈색 파편과 갈라진 링. 착탄 직후 잔흔
+sig_siege,siege_bunker,part,all,all,siege_bunker,256,0.5,0.5,public/assets/ball-v32/classes/siege/parts/siege_bunker.png,지지대 가장자리를 감싸는 방패판. 요새 또는 최후의 요새
+sig_siege,siege_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/siege/effects/siege_aura.png,짧은 리벳과 황동 톱니 테두리
+sig_siege,siege_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/siege/effects/siege_domain_symbol_A.png,바퀴 두 쌍과 포물선
+sig_siege,siege_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/siege/effects/siege_domain_symbol_B.png,사각 방벽에 포탑 심벌
+sig_siege,siege_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/siege/effects/siege_ultimate_overlay.png,위에서 내려오는 거대한 화염 탄두
+sig_angler,angler_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_card.png,빨간 낚시찌가 달린 접힌 모자와 둥근 주황 코. 한쪽 눈썹을 올린 표정.
+sig_angler,angler_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_core.png,빨간 낚시찌가 달린 접힌 모자와 둥근 주황 코. 한쪽 눈썹을 올린 표정.
+sig_angler,angler_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_icon.png,빨간 낚시찌가 달린 접힌 모자와 둥근 주황 코. 한쪽 눈썹을 올린 표정.
+sig_angler,angler_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_awaken_card.png,모자에 은색 물고기 장식과 남색 장식띠. 송곳니 모양의 수염 끝과 집중하는 눈빛.
+sig_angler,angler_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_awaken_core.png,모자에 은색 물고기 장식과 남색 장식띠. 송곳니 모양의 수염 끝과 집중하는 눈빛.
+sig_angler,angler_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_awaken_icon.png,모자에 은색 물고기 장식과 남색 장식띠. 송곳니 모양의 수염 끝과 집중하는 눈빛.
+sig_angler,angler_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_transcend_card.png,"챙의 형태를 남긴 심해 산호 왕관과 파도 구레나룻, 짙은 바다색 몸, 터프한 금빛 눈과 여유로운 미소."
+sig_angler,angler_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_transcend_core.png,"챙의 형태를 남긴 심해 산호 왕관과 파도 구레나룻, 짙은 바다색 몸, 터프한 금빛 눈과 여유로운 미소."
+sig_angler,angler_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/angler/ball_angler_transcend_icon.png,"챙의 형태를 남긴 심해 산호 왕관과 파도 구레나룻, 짙은 바다색 몸, 터프한 금빛 눈과 여유로운 미소."
+sig_angler,angler_rod,part,all,all,angler_rod,256,0.13,0.5,public/assets/ball-v32/classes/angler/parts/angler_rod.png,왼쪽에 짧은 손잡이가 달린 휘어진 대나무 낚싯대. 캐스팅
+sig_angler,angler_reel,part,all,all,angler_reel,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_reel.png,바퀴살 네 개의 주황 릴. 감기 때 회전
+sig_angler,angler_hook,part,all,all,angler_hook,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_hook.png,큰 은색 J자 바늘과 빨간 구슬. 바늘 비행과 연결점
+sig_angler,angler_harpoon,part,all,all,angler_harpoon,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_harpoon.png,작살 촉과 작은 갈고리. 작살낚시
+sig_angler,angler_float,part,all,all,angler_float,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_float.png,홍백 낚시찌. 줄 중간에서 장력에 맞춰 이동
+sig_angler,angler_tension,part,all,all,angler_tension,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_tension.png,양쪽으로 튀는 두 가닥 경고 무늬. 최대 장력
+sig_angler,angler_pull,part,all,all,angler_pull,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_pull.png,짧고 굵은 물살 화살촉. 당기는 방향
+sig_angler,angler_splash,part,all,all,angler_splash,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_splash.png,청백색 부채꼴 물보라. 강화 충돌과 월척
+sig_angler,angler_fish,part,all,all,angler_fish,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_fish.png,오른쪽을 향한 거대한 남청색 심해어 옆얼굴. 바다의 왕
+sig_angler,angler_chain,part,all,all,angler_chain,256,0.5,0.5,public/assets/ball-v32/classes/angler/parts/angler_chain.png,서로 엮인 푸른 사슬 한 마디. 심해의 사슬 줄
+sig_angler,angler_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/angler/effects/angler_aura.png,거품 섞인 맑은 물결 고리
+sig_angler,angler_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/angler/effects/angler_domain_symbol_A.png,작살과 파도
+sig_angler,angler_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/angler/effects/angler_domain_symbol_B.png,휘어진 낚싯대와 벽 고리
+sig_angler,angler_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/angler/effects/angler_ultimate_overlay.png,거대한 물고기 꼬리와 소용돌이
+sig_bido,bido_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_card.png,교차하는 보랏빛 얼굴 띠와 양 뺨의 작은 은색 마름모 장식. 눈은 날카롭게 뜬다.
+sig_bido,bido_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_core.png,교차하는 보랏빛 얼굴 띠와 양 뺨의 작은 은색 마름모 장식. 눈은 날카롭게 뜬다.
+sig_bido,bido_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_icon.png,교차하는 보랏빛 얼굴 띠와 양 뺨의 작은 은색 마름모 장식. 눈은 날카롭게 뜬다.
+sig_bido,bido_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_awaken_card.png,"복면 매듭 두 갈래, 자홍색 안광, 몸의 외곽을 따르는 은색 단도 세 개를 장식으로 압축."
+sig_bido,bido_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_awaken_core.png,"복면 매듭 두 갈래, 자홍색 안광, 몸의 외곽을 따르는 은색 단도 세 개를 장식으로 압축."
+sig_bido,bido_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_awaken_icon.png,"복면 매듭 두 갈래, 자홍색 안광, 몸의 외곽을 따르는 은색 단도 세 개를 장식으로 압축."
+sig_bido,bido_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_transcend_card.png,"여섯 개의 은빛 조각이 부채처럼 둘러싼 왕관, 보라와 흰색 대비, 날카로운 눈은 가리지 않는다."
+sig_bido,bido_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_transcend_core.png,"여섯 개의 은빛 조각이 부채처럼 둘러싼 왕관, 보라와 흰색 대비, 날카로운 눈은 가리지 않는다."
+sig_bido,bido_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/bido/ball_bido_transcend_icon.png,"여섯 개의 은빛 조각이 부채처럼 둘러싼 왕관, 보라와 흰색 대비, 날카로운 눈은 가리지 않는다."
+sig_bido,bido_knife,part,all,all,bido_knife,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_knife.png,오른쪽을 향한 은빛 마름모 칼과 보라색 손잡이. 투척
+sig_bido,bido_stuck,part,all,all,bido_stuck,256,0.88,0.5,public/assets/ball-v32/classes/bido/parts/bido_stuck.png,날이 반쯤 숨은 손잡이와 균열. 외벽 안쪽 고정
+sig_bido,bido_armed,part,all,all,bido_armed,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_armed.png,선명한 자홍색 칼날 테두리. 벽에서 회수 대기
+sig_bido,bido_recall,part,all,all,bido_recall,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_recall.png,은백색 역방향 칼날과 짧은 보라 꼬리. 회수
+sig_bido,bido_hub,part,all,all,bido_hub,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_hub.png,빈 중앙에 모이는 네 화살표. 고정 귀환 지점
+sig_bido,bido_cut,part,all,all,bido_cut,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_cut.png,두 개의 비스듬한 은색 불꽃. 관통 적중
+sig_bido,bido_bleed,part,all,all,bido_bleed,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_bleed.png,작은 진홍색 물방울 모양 표식. 출혈 중
+sig_bido,bido_reverse,part,all,all,bido_reverse,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_reverse.png,뒤집힌 양날과 청보라 잔광. 역류
+sig_bido,bido_echo,part,all,all,bido_echo,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_echo.png,반투명 연보라 단검 잔상. 천수귀환
+sig_bido,bido_finish,part,all,all,bido_finish,256,0.5,0.5,public/assets/ball-v32/classes/bido/parts/bido_finish.png,좁게 수렴하는 세 갈래 참격. 사망유희
+sig_bido,bido_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/bido/effects/bido_aura.png,자홍색 바늘무늬 고리
+sig_bido,bido_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/bido/effects/bido_domain_symbol_A.png,여섯 단도가 부채로 열린 문장
+sig_bido,bido_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/bido/effects/bido_domain_symbol_B.png,그림자 매듭과 꺾이는 방향선
+sig_bido,bido_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/bido/effects/bido_ultimate_overlay.png,칼날이 중앙으로 모이는 은빛 후광
+sig_judge,judge_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_card.png,살짝 비뚤어진 원형 안경 너머로 작은 눈동자가 노려봄. 흰색 주름 장식과 나무색 단추.
+sig_judge,judge_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_core.png,살짝 비뚤어진 원형 안경 너머로 작은 눈동자가 노려봄. 흰색 주름 장식과 나무색 단추.
+sig_judge,judge_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_icon.png,살짝 비뚤어진 원형 안경 너머로 작은 눈동자가 노려봄. 흰색 주름 장식과 나무색 단추.
+sig_judge,judge_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_awaken_card.png,"곱슬 가발을 유지하고 금색 안경 한쪽에 하얀 반사광, 금장 법복과 붉은 봉인 문양."
+sig_judge,judge_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_awaken_core.png,"곱슬 가발을 유지하고 금색 안경 한쪽에 하얀 반사광, 금장 법복과 붉은 봉인 문양."
+sig_judge,judge_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_awaken_icon.png,"곱슬 가발을 유지하고 금색 안경 한쪽에 하얀 반사광, 금장 법복과 붉은 봉인 문양."
+sig_judge,judge_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_transcend_card.png,"흰 천이 두 눈을 가리고 가발 형태의 백금 관, 황금 저울 문양과 하얀 법복, 엄숙한 입매."
+sig_judge,judge_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_transcend_core.png,"흰 천이 두 눈을 가리고 가발 형태의 백금 관, 황금 저울 문양과 하얀 법복, 엄숙한 입매."
+sig_judge,judge_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/judge/ball_judge_transcend_icon.png,"흰 천이 두 눈을 가리고 가발 형태의 백금 관, 황금 저울 문양과 하얀 법복, 엄숙한 입매."
+sig_judge,judge_paper,part,all,all,judge_paper,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_paper.png,가장자리가 말린 작은 증거 문서. 빈 칸
+sig_judge,judge_seal,part,all,all,judge_seal,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_seal.png,붉은 사각 인장과 사선 무늬. 증거 확정
+sig_judge,judge_bench,part,all,all,judge_bench,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_bench.png,낮은 금장 법대. 재판 시작
+sig_judge,judge_gavel,part,all,all,judge_gavel,256,0.13,0.5,public/assets/ball-v32/classes/judge/parts/judge_gavel.png,왼쪽에 손잡이 끝이 있는 나무 의사봉. 재판 중 들어 올림
+sig_judge,judge_objection,part,all,all,judge_objection,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_objection.png,갈라지는 인장과 밝은 청색 파열. 이의 제기
+sig_judge,judge_guilty,part,all,all,judge_guilty,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_guilty.png,"진홍색 도장 테두리. 유죄 표시, 한글 별도"
+sig_judge,judge_impact,part,all,all,judge_impact,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_impact.png,황금 파편과 별 모양의 바닥 균열. 망치 적중
+sig_judge,judge_bars,part,all,all,judge_bars,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_bars.png,안쪽이 비어 상대가 보이는 금빛 창살. 무기징역
+sig_judge,judge_hammer,part,all,all,judge_hammer,256,0.13,0.5,public/assets/ball-v32/classes/judge/parts/judge_hammer.png,금색 날개와 거대한 황동 심판 망치. 최후의 심판
+sig_judge,judge_scale,part,all,all,judge_scale,256,0.5,0.5,public/assets/ball-v32/classes/judge/parts/judge_scale.png,한쪽으로 기울어진 황금 저울. 다음 유죄가 세 번째일 때 경고
+sig_judge,judge_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/judge/effects/judge_aura.png,금색 봉인과 리본
+sig_judge,judge_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/judge/effects/judge_domain_symbol_A.png,두 사건 문서와 돋보기
+sig_judge,judge_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/judge/effects/judge_domain_symbol_B.png,네 칸의 법전과 저울
+sig_judge,judge_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/judge/effects/judge_ultimate_overlay.png,둥근 법정 문양과 빛기둥

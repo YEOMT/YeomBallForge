@@ -34,6 +34,7 @@ const additions=[
   {"classId":"sig_vampire","visualId":"vampire","name":"흡혈볼","accent":"#ff5068","images":{"core":"classes/vampire/ball_vampire_core.png","card":"classes/vampire/ball_vampire_card.png","icon":"classes/vampire/ball_vampire_icon.png","awaken_core":"classes/vampire/ball_vampire_awaken_core.png","awaken_card":"classes/vampire/ball_vampire_awaken_card.png","awaken_icon":"classes/vampire/ball_vampire_awaken_icon.png","transcend_core":"classes/vampire/ball_vampire_transcend_core.png","transcend_card":"classes/vampire/ball_vampire_transcend_card.png","transcend_icon":"classes/vampire/ball_vampire_transcend_icon.png"},"effects":{},"parts":{"bat_open":"classes/vampire/parts/ball_vampire_part_bat_open.png","bat_closed":"classes/vampire/parts/ball_vampire_part_bat_closed.png"},"anchors":{"bat_open":{"pivot":[0.5,0.5],"pivotOpaqueRequired":true,"bodyDiameterNormalized":null,"scale":1},"bat_closed":{"pivot":[0.5,0.5],"pivotOpaqueRequired":true,"bodyDiameterNormalized":null,"scale":1}},"diameters":{"base":0.8440505,"awaken":0.8441197,"transcend":0.8431968}}
 ];
 export const visualArchive=original.filter(row=>row.classId==='sig_bomb');
+import {five321} from './visual-map-v321.js';
 import {five315} from './visual-map-v315-R2.js';
 import {four314} from './visual-map-v314-R2.js';
 import {four} from './visual-map-v313.js';
@@ -44,4 +45,4 @@ export const approvedDomainArt=Object.freeze(Object.keys(previousEffects));
 export const domainArtPaths=Object.freeze(previousEffects);
 const live=[...original.map(row=>row.classId==='sig_bomb'?additions[0]:row),...additions.slice(1)];
 export const roster=[...live.map(row=>Object.hasOwn(domainArtPaths,row.classId)?
-  {...row,effects:domainArtPaths[row.classId]}:row),...six,...four,...four314,...five315];
+  {...row,effects:domainArtPaths[row.classId]}:row),...six,...four,...four314,...five315,...five321];
