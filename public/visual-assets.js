@@ -31,7 +31,7 @@ for(const {classId,visualId,accent,images,forms,effects,parts,anchors,diameters,
     for(const [stage,prefix] of [['base',''],['awaken','awaken_'],['transcend','transcend_']]){
       const coreUrl=src[prefix+'core'],cardUrl=src[prefix+'card'],iconUrl=src[prefix+'icon'];
       const chain=(...order)=>Object.freeze([...new Set([...order,legacy?.coreUrl,legacy?.iconUrl,art.fallbackPortraitUrl].filter(Boolean))]);
-      variants.set(form==='attack'?'attack-'+stage:stage,Object.freeze({...art,form,stage,coreUrl,cardUrl,iconUrl,bodyDiameter:diameters?.[stage],
+      variants.set(['attack','deployed'].includes(form)?form+'-'+stage:stage,Object.freeze({...art,form,stage,coreUrl,cardUrl,iconUrl,bodyDiameter:diameters?.[stage],
         pivot:pivots?.[stage],suspension:suspension?.[stage],
         coreSources:chain(coreUrl,cardUrl,iconUrl,src.core,src.card,src.icon),
         cardSources:chain(cardUrl,iconUrl,coreUrl,src.card,src.icon,src.core),
@@ -56,6 +56,7 @@ export function resolveBallVisual(ball){
   const stage=level>=20?'transcend':level>=16?'awaken':'base';
   // Since revision 21 the empowered strike is consumed separately from the form.
   const attack=ball.abilityRevision>=21?ball.four?.form==='attack':ball.four?.interlock;
+  if(classId==='sig_siege'&&ball.four?.form==='deployed')return variants.get('deployed-'+stage);
   return variants.get(classId==='sig_polarity'&&attack?'attack-'+stage:stage);
 }
 export function getCoreVariant(visualId,options={}){
@@ -119,7 +120,8 @@ async function loadFirst(sources){
 export function preloadCores(balls){
   return Promise.all(balls.map(ball=>{
     const v=resolveBallVisual(ball);
-    return loadFirst(v.coreSources??[v.coreUrl||v.fallbackPortraitUrl]);
+    const core=loadFirst(v.coreSources??[v.coreUrl||v.fallbackPortraitUrl]);
+    return v.classId==='sig_siege'?Promise.all([core,request(barrelUrl(v))?.ready]).then(([image])=>image):core;
   }));
 }
 export function preloadVisuals(balls){
@@ -127,6 +129,7 @@ export function preloadVisuals(balls){
     const v=resolveBallVisual(ball);
     if(!v.coreSources)return [request(v.coreUrl||v.fallbackPortraitUrl)?.ready];
     const extra=Object.values(v.parts);
+    if(v.classId==='sig_siege')extra.push(stages.get(v.classId).get((v.form==='deployed'?'':'deployed-')+v.stage).coreUrl);
     if(ball.classId==='sig_polarity'){
       for(const variant of stages.get(ball.classId).values())extra.push(variant.coreUrl);
     }
@@ -156,6 +159,9 @@ export function legacyImage(ball){
 
 // One-shot UI canvases get one completion per URL. An old decode must never
 // repaint a recycled slot, or keep a closed dialog alive.
+export function barrelUrl(v){
+  if(v.classId==='sig_siege')return v.parts[{base:'siege_barrel',awaken:'siege_twin',transcend:'siege_rail'}[v.stage]];
+}
 const subscriptions=new WeakMap();
 export function refreshEmblem(canvas,ball,draw){
   const v=resolveBallVisual(ball);
@@ -165,9 +171,10 @@ export function refreshEmblem(canvas,ball,draw){
   const token={key,ball,draw};
   subscriptions.set(canvas,token);
   const sources=v.coreSources??[v.coreUrl,v.fallbackPortraitUrl].filter(Boolean);
-  if(!firstAvailable(sources)?.pending)return;
+  const barrel=request(barrelUrl(v));
+  if(!firstAvailable(sources)?.pending&&!barrel?.pending)return;
   const weak=new WeakRef(canvas);
-  loadFirst(sources).then(image=>{
+  Promise.all([loadFirst(sources),barrel?.ready]).then(([image])=>{
     const el=weak.deref();
     if(image&&el?.isConnected&&subscriptions.get(el)===token)token.draw(el,token.ball);
   });

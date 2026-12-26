@@ -26,7 +26,7 @@ export function choiceInfo(row,level,direction,build){
   if(row.ult)return {name:row.pickNames?.[level]?.[i]??(level===20?row.ult[i]:row.u[i][0]),
     ...copy(row.u[i][1+AUGMENT_LEVELS.indexOf(level)]),
     trigger:passive?passiveStage(level,row.id):
-      row.pickNames?(level===20?'초월':level===18?'각성 중':row.id==='sig_golden_spin'?'회전 강화':row.id==='sig_vampire'?'흡혈 강화':row.base??'기본기 강화'):
+      row.pickNames?(level===20?'초월':level===18?(row.counter?'내 영역 안에서':'각성 중'):row.id==='sig_golden_spin'?'회전 강화':row.id==='sig_vampire'?'흡혈 강화':row.base??'기본기 강화'):
       level===20?'준비 후 다음 기술':level===18?'각성 영역 안에서':'기본기 강화'};
   const line=row.u[i],move=signatureStyle('v3:'+row.id+':'+level+':'+direction)?.move;
   const key=augmentTrigger(row.id,level,direction),cd=signatureCooldown(row.id,level,direction);

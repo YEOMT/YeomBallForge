@@ -63,6 +63,7 @@ function release(c,s,h,offense){
     const cloud={x:clamp(x-k*dy,0,a.width),y:clamp(y+k*dx,0,a.height),r:radius,until:tick+duration,
       root,each,last,poison,charged,used:false};
     s.clouds.push(cloud);
+    c.installed?.(root.id+'/'+i);
     c.note('spore311-cloud',{x:cloud.x,y:cloud.y,r:radius,rootAttackId:root.id,abilityId:root.abilityId,
       trigger:offense?'body':'direct',duration});
   }

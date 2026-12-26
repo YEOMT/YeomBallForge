@@ -30,6 +30,7 @@ export function scopePrediction317(a,t,preview,lifetime,reflect){
 }
 function install(c,d){
   const {a,s,p,tick}=c,mode=c.ult;
+  if(!mode&&c.disarmed?.()){d.ready=tick+21;return;}
   const preview=p(9)==='c'?18:21;
   const baseR=24*(1+.09*((p(3)==='b')+(p(9)==='b'))+(p(15)==='b'?.10:0));
   const draw=randomStream(a.seed+':scope:'+c.b.tie+':'+(++d.attempt));

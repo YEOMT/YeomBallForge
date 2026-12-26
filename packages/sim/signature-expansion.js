@@ -1,4 +1,5 @@
 import {fourAdapters} from './four313.js';
+import {count321,resistance321,share321,repeat321,place321} from './five321.js';
 import {sixAdapter} from './signature-new311.js';
 import {contactScale} from './contact-budget393.js';
 import {untouchable} from './signature-grab39.js';
@@ -40,7 +41,7 @@ const hidden=new Set(['sig_one_punch','sig_balloon','sig_warlord']);
 function context(a,b,m,run){
   const s=b.sig,D=b.atk*b.cl.bodyPower;
   const enemy=()=>s.eventTarget??s.enemy;
-  const force=()=> (1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/enemy().cl.mass);
+  const force=(t=enemy())=> (1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/t.cl.mass);
   const base='v3:'+b.classId+':base:a';
   const p=level=>s.public.augmentPicks[level];
   const zone=(point=b)=>inside(s.zone,point)?s.domain?.direction:undefined;
@@ -71,24 +72,33 @@ function context(a,b,m,run){
   function hit(r,kind,damage,options={}){
     const {source=b,target=enemy(),...opts}=options;
     if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
+    if(s.state.v321){
+      if(source.hp<=0||target===source||untouchable(target,a.tick)||a.duo&&target.teamId===source.teamId)return;
+      opts.duoArea=true;
+      opts.reactive??=!!(opts.child321||opts.dot321);
+      if(opts.dot321)opts.channel='dot';
+      opts.push=Math.min(1.4*force(target),opts.push??0);
+    }
     m.hit(a,source,target,kind,damage*r.scale/source.atk,source,{
-      ...opts,push:Math.min(1.4*force(),opts.push??0),reactive:opts.reactive??true,attackId:r.id,
+      ...opts,push:s.state.v321?opts.push:Math.min(1.4*force(),opts.push??0),reactive:opts.reactive??true,attackId:r.id,
       abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
     });
   }
   function kick(target,nx,ny,impulse){
     if(a.duo&&target!==b&&target.teamId===b.teamId||deniesMotion(a,target,b,'kick'))return 0;
-    impulse*=(target.sig?.state.formResistance??1)*(target!==b?s.state.formPush??1:1);
-    const J=force();
+    impulse*=(target===b&&s.state.v321?1:resistance321(target,a.tick))*(target!==b?s.state.formPush??1:1);
+    const J=force(s.state.v321&&target!==b?target:enemy());
+    if(target!==b&&impulse&&a.judges321)target.forcedAt321=a.tick;
     return m.addKick(target,nx,ny,Math.max(-1.4*J,Math.min(1.4*J,impulse))/target.cl.mass);
   }
   function room(field=false,n=1){
     const limit=field?COMBAT.fieldsPerOwner:COMBAT.projectilesPerOwner;
     const mine=o=>o.owner===b&&!!o.field===field;
     return a.objects.filter(mine).length+a.sig.objects.filter(mine).length+
-      expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+n<=limit;
+      expansionObjects(b).filter(o=>!!o.field===field).length+(!field&&s.state.punch39?1:0)+count321(b,field)+n<=limit;
   }
-  return {a,b,get t(){return enemy()},s,m,p,D,skillUnit:D*(b.cl.technique??contactGain(b.classId,b.level)),get J(){return force()},zone,note,use,root,hit,kick,room,run,
+  return {a,b,get t(){return enemy()},s,m,p,D,skillUnit:D*(b.cl.technique??contactGain(b.classId,b.level)),get J(){return force()},force,share:share321,zone,note,use,root,hit,kick,room,run,
+    installed(id){if(a.judges321)place321(this,id);},disarmed(){return !!b.disarm321&&repeat321(this);},
     get tick(){return a.tick;},get ult(){return s.charged?s.ultimate.direction:undefined;}};
 }
 
@@ -101,6 +111,8 @@ export function configureExpansion(a,m){
     if(fourAdapters[b.classId])b.sig.fourView=true;
     if(sixAdapter(b.classId))b.sig.sixView=true;
     dispatch(b,'init');
+    if(b.sig.state.v321)(a.five321??=[]).push(b);
+    if(b.classId==='sig_judge')(a.judges321??=[]).push(b);
   }
 }
 export function expansionObjects(b){
@@ -175,6 +187,7 @@ export function expansionContact(a,b,t,nx,ny,impulse,start,measuredClosing){
     if(!c)return;
     const rootAttackId=id+':'+owner.tie;
     if(own)Object.assign(own,{contactEpisodeId:id,attackId:rootAttackId,J_actual:impulse});
+    if(incoming&&owner.classId==='sig_judge')incoming.contactForce321=impulse;
     const e={x,y,nx:nx*sign,ny:ny*sign,J_actual:impulse,J_ref:a.duo?(1+BODY_RESTITUTION)*172/(1/b.cl.mass+1/t.cl.mass):c.J,measuredClosing,
       tangent:sign*((owner.vy+owner.ky)*nx-(owner.vx+owner.kx)*ny),
       body:own,incoming,contactEpisodeId:id,rootAttackId};

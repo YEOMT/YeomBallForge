@@ -1,0 +1,72 @@
+{
+  "engine": "159.0.8154.113",
+  "checks": [
+    {
+      "width": 390,
+      "height": 844,
+      "dist": false,
+      "anonymous": 50,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dist": true,
+      "anonymous": 50,
+      "overflow": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dist": true,
+      "anonymous": 50,
+      "overflow": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dist": false,
+      "anonymous": 50,
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "portraits": [
+    "/assets/ball-v32/classes/iai/ball_iai_card.png",
+    "/assets/ball-v32/classes/iai/ball_iai_icon.png",
+    "/assets/ball-v32/classes/iai/ball_iai_awaken_card.png",
+    "/assets/ball-v32/classes/iai/ball_iai_awaken_icon.png",
+    "/assets/ball-v32/classes/iai/ball_iai_transcend_card.png",
+    "/assets/ball-v32/classes/iai/ball_iai_transcend_icon.png",
+    "/assets/ball-v32/classes/siege/ball_siege_card.png",
+    "/assets/ball-v32/classes/siege/ball_siege_icon.png",
+    "/assets/ball-v32/classes/siege/ball_siege_awaken_card.png",
+    "/assets/ball-v32/classes/siege/ball_siege_awaken_icon.png",
+    "/assets/ball-v32/classes/siege/ball_siege_transcend_card.png",
+    "/assets/ball-v32/classes/siege/ball_siege_transcend_icon.png",
+    "/assets/ball-v32/classes/siege/ball_siege_deployed_card.png",
+    "/assets/ball-v32/classes/siege/ball_siege_deployed_icon.png",
+    "/assets/ball-v32/classes/siege/ball_siege_deployed_awaken_card.png",
+    "/assets/ball-v32/classes/siege/ball_siege_deployed_awaken_icon.png",
+    "/assets/ball-v32/classes/siege/ball_siege_deployed_transcend_card.png",
+    "/assets/ball-v32/classes/siege/ball_siege_deployed_transcend_icon.png",
+    "/assets/ball-v32/classes/angler/ball_angler_card.png",
+    "/assets/ball-v32/classes/angler/ball_angler_icon.png",
+    "/assets/ball-v32/classes/angler/ball_angler_awaken_card.png",
+    "/assets/ball-v32/classes/angler/ball_angler_awaken_icon.png",
+    "/assets/ball-v32/classes/angler/ball_angler_transcend_card.png",
+    "/assets/ball-v32/classes/angler/ball_angler_transcend_icon.png",
+    "/assets/ball-v32/classes/bido/ball_bido_card.png",
+    "/assets/ball-v32/classes/bido/ball_bido_icon.png",
+    "/assets/ball-v32/classes/bido/ball_bido_awaken_card.png",
+    "/assets/ball-v32/classes/bido/ball_bido_awaken_icon.png",
+    "/assets/ball-v32/classes/bido/ball_bido_transcend_card.png",
+    "/assets/ball-v32/classes/bido/ball_bido_transcend_icon.png",
+    "/assets/ball-v32/classes/judge/ball_judge_card.png",
+    "/assets/ball-v32/classes/judge/ball_judge_icon.png",
+    "/assets/ball-v32/classes/judge/ball_judge_awaken_card.png",
+    "/assets/ball-v32/classes/judge/ball_judge_awaken_icon.png",
+    "/assets/ball-v32/classes/judge/ball_judge_transcend_card.png",
+    "/assets/ball-v32/classes/judge/ball_judge_transcend_icon.png"
+  ]
+}

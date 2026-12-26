@@ -8,6 +8,7 @@ import {signatureStyle} from './signature-feedback.js';
 import {drawCrest,ray,disc,foldBoundary,orbitField} from './signature-ink.js';
 import {DOMAIN_TIMING} from './packages/sim/signature-domains.js';
 import {auraArt,zoneArt,hiddenPart} from './awakened-visuals.js';
+import {five321} from './parts321.js';
 
 const turn=Math.PI*2;
 const ink=b=>b.abilityRevision>=5&&b.classId==='muhahan'?'#13639a':
@@ -114,7 +115,7 @@ export function drawSignatureGround(c,f,options){
     if(f.abilityRevision>=2){
       // The expansion into a vacated half keeps the original clock.
       const opening=!options.reduced&&f.tick-(z.until-DOMAIN_TIMING.duration)<21;
-      if(options.effects!==false)zoneArt(c,b,width,height,clock,options,opening);
+      if(options.effects!==false||five321.has(b.classId))zoneArt(c,b,width,height,clock,options,opening);
       drawCrest(c,b,width,height,col,opening,options.adornment);
     }else if(!options.low){
       c.rotate(clock*.002);

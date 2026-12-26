@@ -32,13 +32,13 @@ test('315 • all 115 unique contracted choices resolve in game, elemental and L
 
 test('315 • exact six-card pool and paid legacy offers never reroll on restoration',()=>{
   const normal=Object.keys(classes).filter(k=>!classes[k].hidden);
-  assert.equal(normal.length,35);assert.equal(hidden.length,10);assert.equal(NORMAL_OFFER_SIZE,6);
+  assert.equal(normal.length,38);assert.equal(hidden.length,12);assert.equal(NORMAL_OFFER_SIZE,6);
   assert.ok(!normal.includes('sig_bomb')&&hidden.every(id=>!normal.includes(id)));
   const seen=new Set();
-  for(let i=0;i<34;i++){
+  for(let i=0;i<37;i++){
     const b=Object.assign(initialSignature(),{slotId:0,generation:4,instanceId:'live',tickets:10});
     signatureAction(b,{...signatureRef(b),type:'enhance',protect:false,commandId:'paid',quote:signatureQuote(b)},0,
-      {draw:()=>0,candidateDraw:()=>(i+.5)/34});
+      {draw:()=>0,candidateDraw:()=>(i+.5)/37});
     const ids=b.classOffer.candidates;
     assert.equal(ids[0],'sig_pure_basic');assert.equal(new Set(ids).size,6);
     seen.add(ids[1]);assert.ok(ids.every(id=>normal.includes(id)));

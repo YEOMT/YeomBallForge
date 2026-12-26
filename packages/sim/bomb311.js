@@ -33,6 +33,7 @@ function attach(c,s,e){
   s.ready=tick+Math.max(108,cooldown-credit-(c.s.focus==='a'?8:0));
   s.mark={target:t,root,nx,ny,base,scale,zone,ult,start:tick,until:tick+fuse,second:false};
   s.stats.attached++;
+  c.installed?.(root.id);
   c.note('bomb311-attach',{x:t.x,y:t.y,contactEpisodeId:e.contactEpisodeId,
     rootAttackId:root.id,duration:fuse,from:tick+fuse,nx,ny});
 }

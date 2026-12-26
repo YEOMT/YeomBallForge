@@ -6,6 +6,7 @@ import {middleReward} from './middle-rewards394.js';
 import {cycleArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from './unstoppable-v393.js';
 import {movementSlow} from './domain-control.js';
 import {fourView,defendFour} from './four313.js';
+import {resistance321,place321,repeat321} from './five321.js';
 import {bodyRemainder,guardRay,shieldContact} from './shadow313.js';
 import {recordTime,considerRewind,resolveRewind,splitSpectrum,collectColor,growSeed} from './identity3132.js';
 import {bendImpact,turnPhi317} from './phi3132.js';
@@ -468,6 +469,8 @@ function spawn(a, owner, kind, props, field = false) {
   const tags=attackTags(kind);
   const object={ tags,creatorId:owner.id,damageOwnerId:owner.id,id: 'o' + (++a.serial), owner, kind, field, x: owner.x, y: owner.y, born: a.tick, ...props };if(a.duo)Object.assign(object,{teamId:owner.teamId,ownerId:owner.id,rootAttackId:object.rootAttackId??object.id});
   a.objects.push(object);
+  if(a.judges321&&field&&['seed','gravity','wallsegment','mycelium','hero-turret'].includes(kind))
+    place321({a,b:owner,tick:a.tick},object.id);
   emit(a,field?'field':'shot',kind,owner,null,object.x,object.y,{objectId:object.id,
     ...(a.sig&&reflectedPower({projectile:object})?{reflected:true,creatorId:object.creatorId}:{}),
     rootAttackId:object.rootAttackId??object.id,r:object.r,angle:Math.atan2(object.vy??0,object.vx??1),expires:object.expires,summon:!!object.summon,evolutionId:object.evolutionId,awakeningId:object.awakeningId,reasonTags:[object.summon||kind==='familiar'||kind==='decoy'?'summon':field?'field':'projectile']});
@@ -533,6 +536,16 @@ function onTimer(a, b) {
   if (b.classId === 'tide' && b.charge >= 2 && !(b.awakeningState?.ready&&t-b.awakeningState.readyAt<18)) {
     action(a,b,'surge');pulse(a, b, 'surge', b, cl.range*combatScale(b,'range'), cl.power, cl.maxTargets, cl.push, true);
     b.charge = 0;
+  }
+  if(b.disarm321){
+    // Only uncommitted recurring actions can move. Never delay a release,
+    // a charged counter, a running form or a hero's recovery transition.
+    const h=b.hero,s=b.state;
+    const timer=h?.phase==='idle'&&!h.pending&&!b.awakeningState?.ready?h:
+      !h&&!b.sig.adapter&&!b.charge&&!s.portalExit&&!s.bladeAim&&!s.punchAim&&!s.aiming&&!s.sweeping&&!s.away&&
+        ['bolt','ninja','magnet','seed','gravity','prism','blade','elastic','beam','frost','portal','summoner',
+          'chain','idol','star','returner','mason','thermal','cards','sniper','greatsword','storm','current','mycelium'].includes(b.classId)?b:null;
+    if(timer&&t>=timer.next&&repeat321({a,b,tick:t}))timer.next=t+21;
   }
   if(heroTimer(a,b,mechanics))return;
   if(newTimer(a,b,mechanics))return;
@@ -754,20 +767,28 @@ function move(a, b) {
   const approach=a.impact && b.classId==='mace' ? IMPACT_MACE : ENGAGEMENT_TURN[b.classId],burn=burningMultiplier(a),mayTurn=!flinching&&(!b.hero||['idle','charging','cooldown','folded'].includes(b.hero.phase));
   if(approach&&mayTurn&&b.dashUntil<a.tick&&!b.state.swing){const target=nearby(a,b,burn>1?200:165,b,1)[0];if(target){const distance=Math.hypot(target.x-b.x,target.y-b.y),stop=cl.orbit?cl.orbit+Math.max(0,b.r-15)+target.r*.45:b.hero?(b.classId==='one_punch'?72:55)+target.r:b.r+target.r+4;if(distance>stop){const facing=Math.atan2(b.vy,b.vx),wanted=Math.atan2(target.y-b.y,target.x-b.x),delta=Math.atan2(Math.sin(wanted-facing),Math.cos(wanted-facing)),turn=approach*burn,angle=facing+clamp(delta,-turn,turn),speed=Math.hypot(b.vx,b.vy);b.vx=Math.cos(angle)*speed;b.vy=Math.sin(angle)*speed;}}}
   const speed = Math.hypot(b.vx, b.vy);
-  const factor = movementSlow(a,b) * (b.sig?.state.phi?.left?1.12:1) * (b.rageUntil >= a.tick ? 1.18 : 1);
+  const sentence=b.sentence321;
+  const restricted=sentence&&sentence.until>=a.tick&&!deniesMotion(a,b,sentence.judge,'sentence');
+  const slow=movementSlow(a,b);
+  const factor = (restricted?Math.min(slow,sentence.factor):slow) * (b.sig?.state.phi?.left?1.12:1) * (b.rageUntil >= a.tick ? 1.18 : 1);
   const desired = (b.dashUntil >= a.tick ? cl.dashSpeed*combatScale(b,'dashSpeed') : cl.speed * (b.sig?.fourView?(b.sig.state.drive??1):a.expansion?contactDrive(b,a.tick):1)) * factor;
   // During the brief local flinch the motor coasts. Earned momentum still
   // integrates and active ability clocks advance at their normal tick rate.
-  const nextSpeed = pendulum?.motion==='return'?speed:flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
+  const deployed=b.sig?.state.v321?.form==='deployed';
+  const nextSpeed = deployed?desired:pendulum?.motion==='return'?speed:flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
     clamp(speed + (desired - speed) * .075*(b.sig?.state.recovery??1), cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
   const [nx, ny] = unit(b.vx, b.vy);
-  b.vx = nx * nextSpeed; b.vy = ny * nextSpeed;
+  const motor=restricted?Math.min(desired,nextSpeed):nextSpeed;
+  const heading=deployed&&!speed?b.sig.state.v321.direction:undefined;
+  b.vx = (heading==null?nx:Math.cos(heading))*motor; b.vy = (heading==null?ny:Math.sin(heading))*motor;
   if(b.classId==='sig_rail')dispatch(b,'motor');
   b.heading = Math.atan2(b.vy, b.vx); b.px = b.x; b.py = b.y;
   const capScale=kickScale(b.kx,b.ky);
   b.kx*=capScale;b.ky*=capScale;
-  const totalSpeed=Math.hypot(b.vx+b.kx,b.vy+b.ky),motionScale=Math.min(1,rules.speedCap/Math.max(1,totalSpeed));
-  if(!heroMove(a,b,mechanics)&&!newMove(a,b,mechanics)){b.x+=(b.vx+b.kx)*motionScale/rules.hz;b.y+=(b.vy+b.ky)*motionScale/rules.hz;}
+  const side=b.sig?.state.v321?.sidestep;
+  const dx=b.vx+b.kx+(side?.vx??0),dy=b.vy+b.ky+(side?.vy??0);
+  const totalSpeed=Math.hypot(dx,dy),motionScale=Math.min(1,rules.speedCap/Math.max(1,totalSpeed));
+  if(!heroMove(a,b,mechanics)&&!newMove(a,b,mechanics)){b.x+=dx*motionScale/rules.hz;b.y+=dy*motionScale/rules.hz;}
   b.kx*=b.trait?.id==='stability'?b.trait.params.decay:.955;b.ky*=b.trait?.id==='stability'?b.trait.params.decay:.955;
   const lo = a.inset + b.r, right = a.width - lo, bottom = a.height - lo;
   let wall = false, wallNx=0, wallNy=0;
@@ -787,7 +808,7 @@ function move(a, b) {
   if (!wall) return;
   if(b.phiSpin)delete b.phiSpin;
   if(b.armor)a.traceArmor?.(b,'wall');
-  if(b.classId!=='sig_pure_basic')engageOnBounce(a, b, wallNx, wallNy);
+  if(!deployed&&b.classId!=='sig_pure_basic')engageOnBounce(a, b, wallNx, wallNy);
   const wallEnergy = kineticEnergy(cl.mass, Math.max(0,incomingX*wallNx)) + kineticEnergy(cl.mass, Math.max(0,incomingY*wallNy));
   b.heading = Math.atan2(b.vy, b.vx);
   const impact = b.wallHit;
@@ -1048,8 +1069,15 @@ function collide(a, b, c, relation) {
       if(protectedOrb!==b&&-(c.vx+c.kx)*nx-(c.vy+c.ky)*ny>=rush)pendulumKick311(a,b,impulse/b.cl.mass);
       if(protectedOrb!==c&&(b.vx+b.kx)*nx+(b.vy+b.ky)*ny>=rush)pendulumKick311(a,c,impulse/c.cl.mass);
     }
-    if(protectedOrb!==b){b.vx-=impulse*nx/b.cl.mass;b.vy-=impulse*ny/b.cl.mass;}
-    if(protectedOrb!==c){c.vx+=impulse*nx/c.cl.mass;c.vy+=impulse*ny/c.cl.mass;}
+    if(protectedOrb!==b){
+      if(b.sig?.state.v321?.form==='deployed')addKick(b,-nx,-ny,impulse*resistance321(b,a.tick)/b.cl.mass);
+      else {b.vx-=impulse*nx/b.cl.mass;b.vy-=impulse*ny/b.cl.mass;}
+    }
+    if(protectedOrb!==c){
+      if(c.sig?.state.v321?.form==='deployed')addKick(c,nx,ny,impulse*resistance321(c,a.tick)/c.cl.mass);
+      else {c.vx+=impulse*nx/c.cl.mass;c.vy+=impulse*ny/c.cl.mass;}
+    }
+    if(a.judges321&&measuredClosing>0)b.forcedAt321=c.forcedAt321=a.tick;
     if(inflated||left||right)for(const orb of [b,c]){
       if(orb===protectedOrb)continue;
       const ratio=Math.min(1,rules.speedCap/Math.max(1,Math.hypot(orb.vx+orb.kx,orb.vy+orb.ky)));orb.vx*=ratio;orb.vy*=ratio;orb.kx*=ratio;orb.ky*=ratio;
@@ -1176,7 +1204,15 @@ function advanceObjects(a, live) {
           const [nx, ny] = unit(o.x - target.x, o.y - target.y);
           const pull=domainFieldValue(a,o,target,'mythicPull',o.pullScale??1);
           if(deniesMotion(a,target,b,'gravity'))continue;
-          target.vx += nx * cl.pull*pull; target.vy += ny * cl.pull*pull;
+          if(a.judges321)target.forcedAt321=a.tick;
+          if(target.sig?.state.v321?.form==='deployed'){
+            addKick(target,nx,ny,cl.pull*pull*resistance321(target,a.tick));
+          }else if(target.sig?.state.v321){
+            const force=cl.pull*pull*resistance321(target,a.tick);
+            target.vx+=nx*force;target.vy+=ny*force;
+          }else{
+            target.vx += nx * cl.pull*pull; target.vy += ny * cl.pull*pull;
+          }
         }
       }
       continue;
@@ -1286,6 +1322,7 @@ function applyDamage(a) {
     if(a.sig)reward317(a,h);
     tacticBeforeHit(a,h,emit);
     h.burningMultiplier=source&&source!==target?burningMultiplier(a):1;
+    if(source?.classId==='sig_bido')h.beforeDamage321?.(h);
     const requested=source?source.atk*h.power:h.power;
     const split=h.signatureRoot?.bodyAllocated!=null;
     const basis=split?reserveContactDamage(h,requested):requested;
@@ -1322,6 +1359,7 @@ function applyDamage(a) {
        h.projectile?.id&&!h.reactive&&!h.projectile.reflected&&!h.damageCopy){
       (source.state.link317??=new Map()).set(target.id,{at:a.tick,id:h.projectile.id});
     }
+    if(source?.classId==='sig_bido'&&h.value>0)h.confirmed321?.(h);
     if (h.status && h.value > 0) dot(target, source, h.status, a.tick, h.attackId);
     if (h.slowTicks && h.value > 0) {
       applyDomainAwareSlow(a,target,{ticks:h.slowTicks,factor:h.slowFactor??.62,domainId:h.domainId,source,point:h.domainSource??source,ordinary:h.domainOrdinarySlow??(h.domainNormal?.slowTicks?{ticks:h.domainNormal.slowTicks,factor:h.domainNormal.slowFactor??.62}:undefined)});
@@ -1344,7 +1382,7 @@ function applyDamage(a) {
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
       const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
-        (target.sig?.state.formResistance??1)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
+        resistance321(target,a.tick)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
       const pair = h.duoPair?.pair??a.impact?.pair;
       const bodyContact = pair?.hits.includes(h);
@@ -1352,6 +1390,10 @@ function applyDamage(a) {
       const prior = a.impact && actualPush>0 ? motion(target) : null;
       const denied=actualPush!==0&&deniesMotion(a,target,h.source,'kick');
       const kick=denied?0:addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
+      if(a.judges321&&kick>0){
+        h.kick321=kick;
+        target.forcedAt321=a.tick;
+      }
       if(h.phi&&kick>0)target.phiSpin={...h.phi,from:a.tick,until:a.tick+(h.phi.first?18:12)};
       if(h.spin&&kick>0&&!(target.grip||a.sig.grip39)&&!isMotionFrozen(a,target))bendImpact(target,prior,motion(target),h.spin,kick);
       if(a.pendulum311&&h.source&&h.source!==target&&actualPush>0)pendulumKick311(a,target,kick);
@@ -1375,7 +1417,7 @@ function applyDamage(a) {
       emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
         ...(amount>0&&h.reward317?{reward317:h.reward317}:{}),
         ...(h.seedStage?{seedStage:h.seedStage}:{}),
-        ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
+        ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: a.five321||h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         ...(h.block314?{guard314:h.block314}:{}),
         impulse:denied?0:actualPush,...(denied?{motionRejected:true}:{}),burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
@@ -1547,8 +1589,22 @@ export function stepArena(a) {
     for (const b of live) hit(a, null, b, 'pressure', amount, b, { reactive: true });
   }
   if(a.sig)signatureStep(a,mechanics);
-  if(a.expansion)for(const b of live)dispatch(b,'step');
+  if(a.expansion)for(const b of live)if(!b.sig.state.v321)dispatch(b,'step');
   applyDamage(a);
+  if(a.five321){
+    // Resolve simultaneous hits within a pass. Subsequent passes see the
+    // actual survivors, blocked projectiles and damage in the HP ledger.
+    const settle=(actors,phase)=>{
+      for(const b of actors)if(b.alive&&b.hp>0)dispatch(b,phase);
+      if(a.pending.length)applyDamage(a);
+    };
+    settle(a.five321,'step');
+    settle(a.five321,'after321');
+    if(a.judges321){
+      settle(a.judges321,'settle321');
+      settle(a.judges321,'sentence321');
+    }
+  }
   for(const b of live)if(b.sig?.state.clock?.request)resolveRewind(a,b,emit);
   if(a.expansion)for(const b of live)dispatch(b,'post');
   if(a.mason311)masonBodies311(a);

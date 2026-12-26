@@ -1,0 +1,6244 @@
+{
+  "chromium": "159.0.8154.113",
+  "emulation": true,
+  "errors": [],
+  "sizes": [
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "normal",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "low",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "reduced",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mode": "off",
+      "scenes": 6,
+      "calls": 73
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "normal",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "low",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "reduced",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "mode": "off",
+      "scenes": 6,
+      "calls": 73
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mode": "normal",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mode": "low",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mode": "reduced",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "mode": "off",
+      "scenes": 6,
+      "calls": 73
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "normal",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "low",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "reduced",
+      "scenes": 6,
+      "calls": 88
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mode": "off",
+      "scenes": 6,
+      "calls": 73
+    }
+  ],
+  "images": {
+    "ball_iai_core": {
+      "pixels": 2331,
+      "path": "classes/iai/ball_iai_core.png",
+      "bounds": [
+        403,
+        227,
+        457,
+        280
+      ],
+      "seed": 32102,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "ball_siege_core": {
+      "pixels": 2316,
+      "path": "classes/siege/ball_siege_core.png",
+      "bounds": [
+        213,
+        268,
+        267,
+        326
+      ],
+      "seed": 32102,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_barrel": {
+      "pixels": 694,
+      "path": "classes/siege/parts/siege_barrel.png",
+      "bounds": [
+        199,
+        256,
+        245,
+        282
+      ],
+      "seed": 32102,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_pip": {
+      "pixels": 476,
+      "path": "classes/iai/parts/iai_pip.png",
+      "bounds": [
+        227,
+        6,
+        283,
+        25
+      ],
+      "seed": 32102,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_flash": {
+      "pixels": 506,
+      "path": "classes/siege/parts/siege_flash.png",
+      "bounds": [
+        345,
+        155,
+        379,
+        182
+      ],
+      "seed": 32102,
+      "tick": 96,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_shell": {
+      "pixels": 147,
+      "path": "classes/siege/parts/siege_shell.png",
+      "bounds": [
+        404,
+        212,
+        415,
+        229
+      ],
+      "seed": 32102,
+      "tick": 96,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "ball_siege_deployed_core": {
+      "pixels": 2874,
+      "path": "classes/siege/ball_siege_deployed_core.png",
+      "bounds": [
+        390,
+        350,
+        455,
+        414
+      ],
+      "seed": 32102,
+      "tick": 300,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_sight": {
+      "pixels": 2955,
+      "path": "classes/siege/parts/siege_sight.png",
+      "bounds": [
+        365,
+        250,
+        459,
+        340
+      ],
+      "seed": 32102,
+      "tick": 321,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_mortar": {
+      "pixels": 372,
+      "path": "classes/siege/parts/siege_mortar.png",
+      "bounds": [
+        384,
+        305,
+        402,
+        329
+      ],
+      "seed": 32102,
+      "tick": 321,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_crater": {
+      "pixels": 2667,
+      "path": "classes/siege/parts/siege_crater.png",
+      "bounds": [
+        368,
+        256,
+        451,
+        340
+      ],
+      "seed": 32102,
+      "tick": 360,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_eye": {
+      "pixels": 187,
+      "path": "classes/iai/parts/iai_eye.png",
+      "bounds": [
+        352,
+        348,
+        375,
+        360
+      ],
+      "seed": 32102,
+      "tick": 360,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_notch": {
+      "pixels": 655,
+      "path": "classes/iai/parts/iai_notch.png",
+      "bounds": [
+        394,
+        354,
+        451,
+        412
+      ],
+      "seed": 32102,
+      "tick": 360,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_blade": {
+      "pixels": 444,
+      "path": "classes/iai/parts/iai_blade.png",
+      "bounds": [
+        288,
+        362,
+        339,
+        379
+      ],
+      "seed": 32102,
+      "tick": 360,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_draw": {
+      "pixels": 1697,
+      "path": "classes/iai/parts/iai_draw.png",
+      "bounds": [
+        295,
+        330,
+        361,
+        376
+      ],
+      "seed": 32102,
+      "tick": 360,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "siege_burst": {
+      "pixels": 2548,
+      "path": "classes/siege/parts/siege_burst.png",
+      "bounds": [
+        380,
+        264,
+        444,
+        326
+      ],
+      "seed": 32102,
+      "tick": 360,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_sheath": {
+      "pixels": 406,
+      "path": "classes/iai/parts/iai_sheath.png",
+      "bounds": [
+        262,
+        404,
+        299,
+        441
+      ],
+      "seed": 32102,
+      "tick": 375,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_cut": {
+      "pixels": 906,
+      "path": "classes/iai/parts/iai_cut.png",
+      "bounds": [
+        393,
+        354,
+        451,
+        412
+      ],
+      "seed": 32102,
+      "tick": 375,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "ball_angler_core": {
+      "pixels": 2680,
+      "path": "classes/angler/ball_angler_core.png",
+      "bounds": [
+        370,
+        236,
+        428,
+        294
+      ],
+      "seed": 32103,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "angler_hook": {
+      "pixels": 270,
+      "path": "classes/angler/parts/angler_hook.png",
+      "bounds": [
+        450,
+        274,
+        472,
+        292
+      ],
+      "seed": 32103,
+      "tick": 60,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "angler_rod": {
+      "pixels": 270,
+      "path": "classes/angler/parts/angler_rod.png",
+      "bounds": [
+        418,
+        254,
+        444,
+        289
+      ],
+      "seed": 32103,
+      "tick": 60,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "angler_reel": {
+      "pixels": 368,
+      "path": "classes/angler/parts/angler_reel.png",
+      "bounds": [
+        431,
+        288,
+        452,
+        308
+      ],
+      "seed": 32103,
+      "tick": 60,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "angler_float": {
+      "pixels": 185,
+      "path": "classes/angler/parts/angler_float.png",
+      "bounds": [
+        224,
+        299,
+        234,
+        321
+      ],
+      "seed": 32103,
+      "tick": 324,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "ball_bido_core": {
+      "pixels": 2339,
+      "path": "classes/bido/ball_bido_core.png",
+      "bounds": [
+        420,
+        323,
+        474,
+        376
+      ],
+      "seed": 32104,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_knife": {
+      "pixels": 219,
+      "path": "classes/bido/parts/bido_knife.png",
+      "bounds": [
+        431,
+        378,
+        457,
+        391
+      ],
+      "seed": 32104,
+      "tick": 21,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_stuck": {
+      "pixels": 482,
+      "path": "classes/bido/parts/bido_stuck.png",
+      "bounds": [
+        128,
+        275,
+        159,
+        305
+      ],
+      "seed": 32104,
+      "tick": 60,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_hub": {
+      "pixels": 731,
+      "path": "classes/bido/parts/bido_hub.png",
+      "bounds": [
+        287,
+        202,
+        336,
+        250
+      ],
+      "seed": 32104,
+      "tick": 198,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_armed": {
+      "pixels": 1150,
+      "path": "classes/bido/parts/bido_armed.png",
+      "bounds": [
+        128,
+        119,
+        511,
+        373
+      ],
+      "seed": 32104,
+      "tick": 198,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_recall": {
+      "pixels": 1039,
+      "path": "classes/bido/parts/bido_recall.png",
+      "bounds": [
+        135,
+        129,
+        500,
+        357
+      ],
+      "seed": 32104,
+      "tick": 219,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "angler_tension": {
+      "pixels": 376,
+      "path": "classes/angler/parts/angler_tension.png",
+      "bounds": [
+        419,
+        332,
+        457,
+        358
+      ],
+      "seed": 32104,
+      "tick": 372,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "angler_pull": {
+      "pixels": 656,
+      "path": "classes/angler/parts/angler_pull.png",
+      "bounds": [
+        399,
+        321,
+        455,
+        439
+      ],
+      "seed": 32104,
+      "tick": 372,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "ball_judge_core": {
+      "pixels": 2521,
+      "path": "classes/judge/ball_judge_core.png",
+      "bounds": [
+        375,
+        256,
+        434,
+        312
+      ],
+      "seed": 32105,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "judge_paper": {
+      "pixels": 552,
+      "path": "classes/judge/parts/judge_paper.png",
+      "bounds": [
+        571,
+        9,
+        623,
+        22
+      ],
+      "seed": 32105,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "judge_seal": {
+      "pixels": 210,
+      "path": "classes/judge/parts/judge_seal.png",
+      "bounds": [
+        570,
+        8,
+        586,
+        23
+      ],
+      "seed": 32105,
+      "tick": 72,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_cut": {
+      "pixels": 736,
+      "path": "classes/bido/parts/bido_cut.png",
+      "bounds": [
+        172,
+        241,
+        226,
+        291
+      ],
+      "seed": 32105,
+      "tick": 225,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "bido_bleed": {
+      "pixels": 257,
+      "path": "classes/bido/parts/bido_bleed.png",
+      "bounds": [
+        208,
+        200,
+        224,
+        222
+      ],
+      "seed": 32105,
+      "tick": 240,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "judge_bench": {
+      "pixels": 1324,
+      "path": "classes/judge/parts/judge_bench.png",
+      "bounds": [
+        171,
+        166,
+        217,
+        197
+      ],
+      "seed": 32105,
+      "tick": 255,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "judge_gavel": {
+      "pixels": 1419,
+      "path": "classes/judge/parts/judge_gavel.png",
+      "bounds": [
+        210,
+        119,
+        268,
+        163
+      ],
+      "seed": 32105,
+      "tick": 255,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "judge_impact": {
+      "pixels": 1705,
+      "path": "classes/judge/parts/judge_impact.png",
+      "bounds": [
+        257,
+        402,
+        317,
+        464
+      ],
+      "seed": 32105,
+      "tick": 303,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "judge_guilty": {
+      "pixels": 893,
+      "path": "classes/judge/parts/judge_guilty.png",
+      "bounds": [
+        263,
+        360,
+        312,
+        397
+      ],
+      "seed": 32105,
+      "tick": 303,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        },
+        {
+          "classId": "sig_judge",
+          "level": 1,
+          "augmentPicks": {},
+          "awakeningPick": null
+        }
+      ]
+    },
+    "iai_aura": {
+      "pixels": 1477,
+      "path": "classes/iai/effects/iai_aura.png",
+      "bounds": [
+        189,
+        322,
+        266,
+        398
+      ],
+      "seed": 32116,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_iai_awaken_core": {
+      "pixels": 2445,
+      "path": "classes/iai/ball_iai_awaken_core.png",
+      "bounds": [
+        193,
+        326,
+        260,
+        391
+      ],
+      "seed": 32116,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_aura": {
+      "pixels": 1299,
+      "path": "classes/siege/effects/siege_aura.png",
+      "bounds": [
+        344,
+        223,
+        423,
+        301
+      ],
+      "seed": 32116,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_siege_awaken_core": {
+      "pixels": 2204,
+      "path": "classes/siege/ball_siege_awaken_core.png",
+      "bounds": [
+        357,
+        233,
+        410,
+        289
+      ],
+      "seed": 32116,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_twin": {
+      "pixels": 997,
+      "path": "classes/siege/parts/siege_twin.png",
+      "bounds": [
+        342,
+        223,
+        388,
+        248
+      ],
+      "seed": 32116,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "iai_domain_symbol_A": {
+      "pixels": 8532,
+      "path": "classes/iai/effects/iai_domain_symbol_A.png",
+      "bounds": [
+        144,
+        232,
+        302,
+        389
+      ],
+      "seed": 32116,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_domain_symbol_A": {
+      "pixels": 10617,
+      "path": "classes/siege/effects/siege_domain_symbol_A.png",
+      "bounds": [
+        337,
+        232,
+        495,
+        389
+      ],
+      "seed": 32116,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_siege_deployed_awaken_core": {
+      "pixels": 2644,
+      "path": "classes/siege/ball_siege_deployed_awaken_core.png",
+      "bounds": [
+        221,
+        253,
+        287,
+        313
+      ],
+      "seed": 32116,
+      "tick": 252,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "iai_second": {
+      "pixels": 1181,
+      "path": "classes/iai/parts/iai_second.png",
+      "bounds": [
+        228,
+        259,
+        281,
+        309
+      ],
+      "seed": 32116,
+      "tick": 339,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_aura": {
+      "pixels": 1454,
+      "path": "classes/angler/effects/angler_aura.png",
+      "bounds": [
+        207,
+        212,
+        282,
+        289
+      ],
+      "seed": 32117,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_angler_awaken_core": {
+      "pixels": 2673,
+      "path": "classes/angler/ball_angler_awaken_core.png",
+      "bounds": [
+        215,
+        219,
+        273,
+        276
+      ],
+      "seed": 32117,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_domain_symbol_A": {
+      "pixels": 7452,
+      "path": "classes/angler/effects/angler_domain_symbol_A.png",
+      "bounds": [
+        144,
+        232,
+        302,
+        389
+      ],
+      "seed": 32117,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_harpoon": {
+      "pixels": 206,
+      "path": "classes/angler/parts/angler_harpoon.png",
+      "bounds": [
+        267,
+        333,
+        285,
+        351
+      ],
+      "seed": 32117,
+      "tick": 300,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_aura": {
+      "pixels": 1187,
+      "path": "classes/bido/effects/bido_aura.png",
+      "bounds": [
+        381,
+        298,
+        457,
+        374
+      ],
+      "seed": 32118,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_bido_awaken_core": {
+      "pixels": 2460,
+      "path": "classes/bido/ball_bido_awaken_core.png",
+      "bounds": [
+        392,
+        306,
+        452,
+        367
+      ],
+      "seed": 32118,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_domain_symbol_A": {
+      "pixels": 9356,
+      "path": "classes/bido/effects/bido_domain_symbol_A.png",
+      "bounds": [
+        337,
+        232,
+        489,
+        389
+      ],
+      "seed": 32118,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_aura": {
+      "pixels": 1527,
+      "path": "classes/judge/effects/judge_aura.png",
+      "bounds": [
+        163,
+        236,
+        240,
+        313
+      ],
+      "seed": 32119,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_judge_awaken_core": {
+      "pixels": 2544,
+      "path": "classes/judge/ball_judge_awaken_core.png",
+      "bounds": [
+        171,
+        244,
+        231,
+        304
+      ],
+      "seed": 32119,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_domain_symbol_A": {
+      "pixels": 8902,
+      "path": "classes/judge/effects/judge_domain_symbol_A.png",
+      "bounds": [
+        144,
+        232,
+        297,
+        389
+      ],
+      "seed": 32119,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 15,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_iai_transcend_core": {
+      "pixels": 2372,
+      "path": "classes/iai/ball_iai_transcend_core.png",
+      "bounds": [
+        425,
+        327,
+        484,
+        382
+      ],
+      "seed": 321100,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_judge_transcend_core": {
+      "pixels": 2668,
+      "path": "classes/judge/ball_judge_transcend_core.png",
+      "bounds": [
+        183,
+        281,
+        244,
+        339
+      ],
+      "seed": 321100,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_ultimate_overlay": {
+      "pixels": 3498,
+      "path": "classes/judge/effects/judge_ultimate_overlay.png",
+      "bounds": [
+        258,
+        119,
+        370,
+        214
+      ],
+      "seed": 321100,
+      "tick": 351,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_objection": {
+      "pixels": 2872,
+      "path": "classes/judge/parts/judge_objection.png",
+      "bounds": [
+        292,
+        181,
+        355,
+        244
+      ],
+      "seed": 321100,
+      "tick": 375,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_scale": {
+      "pixels": 247,
+      "path": "classes/judge/parts/judge_scale.png",
+      "bounds": [
+        605,
+        7,
+        627,
+        25
+      ],
+      "seed": 321100,
+      "tick": 1038,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_siege_transcend_core": {
+      "pixels": 2211,
+      "path": "classes/siege/ball_siege_transcend_core.png",
+      "bounds": [
+        209,
+        231,
+        264,
+        290
+      ],
+      "seed": 321101,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_bido_transcend_core": {
+      "pixels": 2622,
+      "path": "classes/bido/ball_bido_transcend_core.png",
+      "bounds": [
+        376,
+        276,
+        442,
+        339
+      ],
+      "seed": 321101,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_rail": {
+      "pixels": 1020,
+      "path": "classes/siege/parts/siege_rail.png",
+      "bounds": [
+        231,
+        223,
+        277,
+        249
+      ],
+      "seed": 321101,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_ultimate_overlay": {
+      "pixels": 6415,
+      "path": "classes/bido/effects/bido_ultimate_overlay.png",
+      "bounds": [
+        203,
+        245,
+        319,
+        372
+      ],
+      "seed": 321101,
+      "tick": 141,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_echo": {
+      "pixels": 524,
+      "path": "classes/bido/parts/bido_echo.png",
+      "bounds": [
+        299,
+        119,
+        447,
+        132
+      ],
+      "seed": 321101,
+      "tick": 168,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_siege_deployed_transcend_core": {
+      "pixels": 2444,
+      "path": "classes/siege/ball_siege_deployed_transcend_core.png",
+      "bounds": [
+        448,
+        411,
+        511,
+        473
+      ],
+      "seed": 321101,
+      "tick": 252,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_ultimate_overlay": {
+      "pixels": 3123,
+      "path": "classes/siege/effects/siege_ultimate_overlay.png",
+      "bounds": [
+        430,
+        394,
+        511,
+        502
+      ],
+      "seed": 321101,
+      "tick": 273,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "ball_angler_transcend_core": {
+      "pixels": 2953,
+      "path": "classes/angler/ball_angler_transcend_core.png",
+      "bounds": [
+        401,
+        244,
+        462,
+        304
+      ],
+      "seed": 321102,
+      "tick": 3,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_ultimate_overlay": {
+      "pixels": 5213,
+      "path": "classes/angler/effects/angler_ultimate_overlay.png",
+      "bounds": [
+        229,
+        344,
+        344,
+        471
+      ],
+      "seed": 321102,
+      "tick": 609,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_splash": {
+      "pixels": 2306,
+      "path": "classes/angler/parts/angler_splash.png",
+      "bounds": [
+        222,
+        336,
+        284,
+        389
+      ],
+      "seed": 321102,
+      "tick": 609,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "iai_ready": {
+      "pixels": 430,
+      "path": "classes/iai/parts/iai_ready.png",
+      "bounds": [
+        350,
+        395,
+        372,
+        417
+      ],
+      "seed": 321103,
+      "tick": 876,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "iai_domain_symbol_B": {
+      "pixels": 12209,
+      "path": "classes/iai/effects/iai_domain_symbol_B.png",
+      "bounds": [
+        144,
+        232,
+        302,
+        389
+      ],
+      "seed": 321111,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "iai_rift": {
+      "pixels": 1416,
+      "path": "classes/iai/parts/iai_rift.png",
+      "bounds": [
+        128,
+        204,
+        511,
+        502
+      ],
+      "seed": 321111,
+      "tick": 549,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "iai_ultimate_overlay": {
+      "pixels": 1997,
+      "path": "classes/iai/effects/iai_ultimate_overlay.png",
+      "bounds": [
+        235,
+        312,
+        360,
+        378
+      ],
+      "seed": 321111,
+      "tick": 549,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_bars": {
+      "pixels": 2803,
+      "path": "classes/judge/parts/judge_bars.png",
+      "bounds": [
+        296,
+        171,
+        363,
+        234
+      ],
+      "seed": 321111,
+      "tick": 636,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_domain_symbol_B": {
+      "pixels": 12118,
+      "path": "classes/siege/effects/siege_domain_symbol_B.png",
+      "bounds": [
+        145,
+        232,
+        302,
+        389
+      ],
+      "seed": 321112,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_reverse": {
+      "pixels": 539,
+      "path": "classes/bido/parts/bido_reverse.png",
+      "bounds": [
+        429,
+        387,
+        464,
+        414
+      ],
+      "seed": 321112,
+      "tick": 225,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "siege_bunker": {
+      "pixels": 2536,
+      "path": "classes/siege/parts/siege_bunker.png",
+      "bounds": [
+        165,
+        295,
+        240,
+        370
+      ],
+      "seed": 321112,
+      "tick": 300,
+      "players": [
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_chain": {
+      "pixels": 218,
+      "path": "classes/angler/parts/angler_chain.png",
+      "bounds": [
+        320,
+        245,
+        339,
+        323
+      ],
+      "seed": 321113,
+      "tick": 78,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_domain_symbol_B": {
+      "pixels": 8361,
+      "path": "classes/angler/effects/angler_domain_symbol_B.png",
+      "bounds": [
+        145,
+        232,
+        302,
+        389
+      ],
+      "seed": 321113,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_domain_symbol_B": {
+      "pixels": 10595,
+      "path": "classes/bido/effects/bido_domain_symbol_B.png",
+      "bounds": [
+        145,
+        232,
+        302,
+        389
+      ],
+      "seed": 321114,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_domain_symbol_B": {
+      "pixels": 12435,
+      "path": "classes/judge/effects/judge_domain_symbol_B.png",
+      "bounds": [
+        337,
+        232,
+        494,
+        389
+      ],
+      "seed": 321115,
+      "tick": 165,
+      "players": [
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b"
+        },
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "angler_fish": {
+      "pixels": 2290,
+      "path": "classes/angler/parts/angler_fish.png",
+      "bounds": [
+        172,
+        156,
+        236,
+        212
+      ],
+      "seed": 321124,
+      "tick": 102,
+      "players": [
+        {
+          "classId": "sig_angler",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_siege",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "bido_finish": {
+      "pixels": 1107,
+      "path": "classes/bido/parts/bido_finish.png",
+      "bounds": [
+        315,
+        386,
+        370,
+        433
+      ],
+      "seed": 321125,
+      "tick": 750,
+      "players": [
+        {
+          "classId": "sig_bido",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    },
+    "judge_hammer": {
+      "pixels": 3620,
+      "path": "classes/judge/parts/judge_hammer.png",
+      "bounds": [
+        323,
+        254,
+        417,
+        342
+      ],
+      "seed": 321144,
+      "tick": 699,
+      "players": [
+        {
+          "classId": "sig_iai",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        },
+        {
+          "classId": "sig_judge",
+          "level": 19,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "c"
+          },
+          "awakeningPick": "a"
+        }
+      ]
+    }
+  },
+  "moments": [
+    {
+      "scene": "iai-ready",
+      "title": "검기 세 칸",
+      "seed": 321111,
+      "tick": 546,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:20",
+          "ballId": "v3:sig_iai:20",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:20",
+          "ballId": "v3:sig_judge:20",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "charge": 3
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                3,
+                2
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "scene": "iai-warning",
+      "title": "절공일섬 예고",
+      "seed": 321111,
+      "tick": 561,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:20",
+          "ballId": "v3:sig_iai:20",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:20",
+          "ballId": "v3:sig_judge:20",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "charge": 0,
+          "eyeAt": 547,
+          "mark": "f1",
+          "due": 562,
+          "lines": [
+            {
+              "x": 37.1239188061091,
+              "y": 244,
+              "x2": 244,
+              "y2": 74.1369637987003,
+              "r": 15.469999999999999
+            },
+            {
+              "x": 0,
+              "y": 60.913003892310314,
+              "x2": 150.33015353128266,
+              "y2": 244,
+              "r": 15.469999999999999
+            }
+          ]
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                3,
+                2
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "scene": "iai-hit",
+      "title": "일섬 적중",
+      "seed": 321111,
+      "tick": 564,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:20",
+          "ballId": "v3:sig_iai:20",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:20",
+          "ballId": "v3:sig_judge:20",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "charge": 1,
+          "eyeAt": 547,
+          "mark": "f1",
+          "due": 562,
+          "lines": [
+            {
+              "x": 37.1239188061091,
+              "y": 244,
+              "x2": 244,
+              "y2": 74.1369637987003,
+              "r": 15.469999999999999
+            },
+            {
+              "x": 0,
+              "y": 60.913003892310314,
+              "x2": 150.33015353128266,
+              "y2": 244,
+              "r": 15.469999999999999
+            }
+          ]
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                3,
+                2
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "scene": "siege-ready",
+      "title": "지지대 전개",
+      "seed": 32117,
+      "tick": 270,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:16",
+          "ballId": "v3:sig_siege:16",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:16",
+          "ballId": "v3:sig_angler:16",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "form": "deployed",
+          "phase": "deploy",
+          "since": 252,
+          "end": 273,
+          "angle": 3.1,
+          "left": 4,
+          "minRange": 61.2,
+          "firedAt": 234,
+          "shield": 0
+        },
+        {
+          "castAt": 60,
+          "hooks": [],
+          "lines": []
+        }
+      ]
+    },
+    {
+      "scene": "siege-warning",
+      "title": "착탄 예고",
+      "seed": 32117,
+      "tick": 300,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:16",
+          "ballId": "v3:sig_siege:16",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:16",
+          "ballId": "v3:sig_angler:16",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "form": "deployed",
+          "phase": "siege",
+          "since": 273,
+          "end": 318,
+          "angle": -2.69,
+          "left": 3,
+          "minRange": 61.2,
+          "firedAt": 273,
+          "shield": 0,
+          "shots": [
+            {
+              "id": 4,
+              "x0": 121.85,
+              "y0": 168.83,
+              "x": 99.3,
+              "y": 157.79,
+              "r": 34,
+              "from": 273,
+              "at": 312,
+              "targetId": "f1"
+            }
+          ]
+        },
+        {
+          "castAt": 300,
+          "hooks": [
+            {
+              "id": 2,
+              "x": 94.57,
+              "y": 142.21,
+              "angle": 0.76,
+              "r": 5,
+              "start": 300,
+              "end": 360,
+              "harpoon": true,
+              "chain": false
+            }
+          ],
+          "lines": []
+        }
+      ]
+    },
+    {
+      "scene": "siege-hit",
+      "title": "포격 적중",
+      "seed": 32117,
+      "tick": 312,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:16",
+          "ballId": "v3:sig_siege:16",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:16",
+          "ballId": "v3:sig_angler:16",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "form": "deployed",
+          "phase": "siege",
+          "since": 273,
+          "end": 318,
+          "angle": -2.69,
+          "left": 3,
+          "minRange": 61.2,
+          "firedAt": 273,
+          "shield": 0,
+          "impact": [
+            {
+              "x": 99.3,
+              "y": 157.79,
+              "r": 34,
+              "at": 312
+            }
+          ]
+        },
+        {
+          "castAt": 300,
+          "hooks": [],
+          "lines": [
+            {
+              "id": 2,
+              "target": "f0",
+              "x": 122.71,
+              "y": 170.38,
+              "tension": 60.81,
+              "until": 508,
+              "harpoon": true,
+              "chain": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "angler-ready",
+      "title": "바늘 투척",
+      "seed": 321102,
+      "tick": 549,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:20",
+          "ballId": "v3:sig_angler:20",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:20",
+          "ballId": "v3:sig_siege:20",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "castAt": 540,
+          "hooks": [
+            {
+              "id": 3,
+              "x": 62.3,
+              "y": 46.47,
+              "angle": 2.65,
+              "r": 5,
+              "start": 540,
+              "end": 600,
+              "harpoon": false,
+              "chain": false
+            }
+          ],
+          "lines": []
+        },
+        {
+          "form": "mobile",
+          "phase": "mobile",
+          "since": 471,
+          "end": 735,
+          "angle": -0.23,
+          "left": 0,
+          "minRange": 61.2,
+          "firedAt": 549,
+          "shield": 0,
+          "bullets": [
+            {
+              "id": 12,
+              "x": 49.61,
+              "y": 63.11,
+              "angle": -0.23,
+              "r": 4,
+              "born": 549
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "angler-warning",
+      "title": "장력 상승",
+      "seed": 321102,
+      "tick": 585,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:20",
+          "ballId": "v3:sig_angler:20",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:20",
+          "ballId": "v3:sig_siege:20",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "castAt": 540,
+          "hooks": [],
+          "lines": [
+            {
+              "id": 3,
+              "target": "f1",
+              "x": 34.95,
+              "y": 63.77,
+              "tension": 99.26,
+              "until": 755,
+              "harpoon": false,
+              "chain": false
+            }
+          ]
+        },
+        {
+          "form": "mobile",
+          "phase": "mobile",
+          "since": 471,
+          "end": 735,
+          "angle": -0.23,
+          "left": 0,
+          "minRange": 61.2,
+          "firedAt": 549,
+          "shield": 0,
+          "bullets": [
+            {
+              "id": 12,
+              "x": 230.57,
+              "y": 20.13,
+              "angle": -0.23,
+              "r": 4,
+              "born": 549
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "angler-hit",
+      "title": "감기 후 충돌",
+      "seed": 321102,
+      "tick": 609,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:20",
+          "ballId": "v3:sig_angler:20",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:20",
+          "ballId": "v3:sig_siege:20",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "castAt": 540,
+          "hooks": [],
+          "lines": [],
+          "splash": {
+            "x": 80.02004062971069,
+            "y": 155.65707816778888,
+            "at": 609,
+            "big": true
+          }
+        },
+        {
+          "form": "mobile",
+          "phase": "mobile",
+          "since": 471,
+          "end": 735,
+          "angle": -0.23,
+          "left": 0,
+          "minRange": 61.2,
+          "firedAt": 549,
+          "shield": 0
+        }
+      ]
+    },
+    {
+      "scene": "bido-ready",
+      "title": "벽에 설치",
+      "seed": 32119,
+      "tick": 153,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_bido",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_bido",
+          "hidden": true,
+          "hiddenClass": "sig_bido",
+          "element": "wind",
+          "formId": "v3:sig_bido:16",
+          "ballId": "v3:sig_bido:16",
+          "ballName": "비도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:16",
+          "ballId": "v3:sig_judge:16",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "knives": [
+            {
+              "id": 5,
+              "x": 0,
+              "y": 130.21,
+              "angle": -1.91,
+              "phase": "wall",
+              "r": 4,
+              "start": 133,
+              "ox": 0,
+              "oy": 130.2079499668498,
+              "echo": false
+            },
+            {
+              "id": 6,
+              "x": 5.72,
+              "y": 0,
+              "angle": -1.66,
+              "phase": "wall",
+              "r": 4,
+              "start": 152,
+              "ox": 5.720927108561533,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 7,
+              "x": 54.57,
+              "y": 0,
+              "angle": -1.42,
+              "phase": "wall",
+              "r": 4,
+              "start": 153,
+              "ox": 54.57417188446709,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 8,
+              "x": 104.14,
+              "y": 7.62,
+              "angle": -1.17,
+              "phase": "out",
+              "r": 4,
+              "start": 122,
+              "end": 155,
+              "echo": false
+            }
+          ],
+          "throwAt": 122,
+          "home": null,
+          "bleeds": []
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                4,
+                7,
+                3
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0,
+          "trial": {
+            "id": "f0",
+            "start": 150,
+            "end": 198,
+            "code": 3
+          }
+        }
+      ]
+    },
+    {
+      "scene": "bido-warning",
+      "title": "귀환점 고정",
+      "seed": 32119,
+      "tick": 174,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_bido",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_bido",
+          "hidden": true,
+          "hiddenClass": "sig_bido",
+          "element": "wind",
+          "formId": "v3:sig_bido:16",
+          "ballId": "v3:sig_bido:16",
+          "ballName": "비도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:16",
+          "ballId": "v3:sig_judge:16",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "knives": [
+            {
+              "id": 5,
+              "x": 0,
+              "y": 130.21,
+              "angle": -0.14,
+              "phase": "warn",
+              "r": 8,
+              "start": 176,
+              "end": 186,
+              "ox": 0,
+              "oy": 130.2079499668498,
+              "echo": false
+            },
+            {
+              "id": 6,
+              "x": 5.72,
+              "y": 0,
+              "angle": 1,
+              "phase": "warn",
+              "r": 8,
+              "start": 176,
+              "end": 193,
+              "ox": 5.720927108561533,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 7,
+              "x": 54.57,
+              "y": 0,
+              "angle": 1.35,
+              "phase": "warn",
+              "r": 8,
+              "start": 176,
+              "end": 191,
+              "ox": 54.57417188446709,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 8,
+              "x": 107.34,
+              "y": 0,
+              "angle": 1.79,
+              "phase": "warn",
+              "r": 8,
+              "start": 176,
+              "end": 191,
+              "ox": 107.33718023219976,
+              "oy": 0,
+              "echo": false
+            }
+          ],
+          "throwAt": 122,
+          "home": {
+            "x": 81.46043208374,
+            "y": 118.59923279278611,
+            "at": 155,
+            "due": 176
+          },
+          "bleeds": []
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                4,
+                7,
+                3
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0,
+          "trial": {
+            "id": "f0",
+            "start": 150,
+            "end": 198,
+            "code": 3
+          }
+        }
+      ]
+    },
+    {
+      "scene": "bido-hit",
+      "title": "비도 회수",
+      "seed": 32119,
+      "tick": 189,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_bido",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_bido",
+          "hidden": true,
+          "hiddenClass": "sig_bido",
+          "element": "wind",
+          "formId": "v3:sig_bido:16",
+          "ballId": "v3:sig_bido:16",
+          "ballName": "비도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:16",
+          "ballId": "v3:sig_judge:16",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "knives": [
+            {
+              "id": 6,
+              "x": 65.19,
+              "y": 93.13,
+              "angle": 1,
+              "phase": "back",
+              "r": 8,
+              "start": 176,
+              "end": 193,
+              "ox": 5.720927108561533,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 7,
+              "x": 79,
+              "y": 107.77,
+              "angle": 1.35,
+              "phase": "back",
+              "r": 8,
+              "start": 176,
+              "end": 191,
+              "ox": 54.57417188446709,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 8,
+              "x": 83.78,
+              "y": 107.96,
+              "angle": 1.79,
+              "phase": "back",
+              "r": 8,
+              "start": 176,
+              "end": 191,
+              "ox": 107.33718023219976,
+              "oy": 0,
+              "echo": false
+            }
+          ],
+          "throwAt": 122,
+          "home": {
+            "x": 81.46043208374,
+            "y": 118.59923279278611,
+            "at": 155,
+            "due": 176
+          },
+          "bleeds": [
+            {
+              "target": "f1",
+              "until": 260
+            }
+          ],
+          "cut": {
+            "x": 91.5942740251798,
+            "y": 119.23870612246068,
+            "at": 188,
+            "finish": false
+          }
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                4,
+                7,
+                3
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0,
+          "trial": {
+            "id": "f0",
+            "start": 150,
+            "end": 198,
+            "code": 3
+          }
+        }
+      ]
+    },
+    {
+      "scene": "judge-ready",
+      "title": "증거 수집",
+      "seed": 32120,
+      "tick": 288,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:16",
+          "ballId": "v3:sig_judge:16",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:16",
+          "ballId": "v3:sig_iai:16",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "cases": [
+            {
+              "id": "f1",
+              "codes": [
+                7,
+                5
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0
+        },
+        {
+          "charge": 1
+        }
+      ]
+    },
+    {
+      "scene": "judge-warning",
+      "title": "재판 개시",
+      "seed": 32120,
+      "tick": 303,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:16",
+          "ballId": "v3:sig_judge:16",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:16",
+          "ballId": "v3:sig_iai:16",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "cases": [
+            {
+              "id": "f1",
+              "codes": [
+                7,
+                5,
+                3
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0,
+          "trial": {
+            "id": "f1",
+            "start": 290,
+            "end": 338,
+            "code": 3
+          }
+        },
+        {
+          "charge": 1
+        }
+      ]
+    },
+    {
+      "scene": "judge-hit",
+      "title": "유죄",
+      "seed": 32120,
+      "tick": 339,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:16",
+          "ballId": "v3:sig_judge:16",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 15,
+          "best": 15,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:16",
+          "ballId": "v3:sig_iai:16",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "cases": [
+            {
+              "id": "f1",
+              "codes": [],
+              "need": 3,
+              "guilty": 1
+            }
+          ],
+          "shield": 0,
+          "result": {
+            "id": "f1",
+            "code": 3,
+            "at": 338,
+            "kind": "guilty"
+          }
+        },
+        {
+          "charge": 1
+        }
+      ]
+    },
+    {
+      "scene": "iai-block",
+      "title": "정면 충돌",
+      "seed": 321122,
+      "tick": 1176,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:20",
+          "ballId": "v3:sig_iai:20",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:20",
+          "ballId": "v3:sig_judge:20",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "charge": 3
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                2,
+                6,
+                3
+              ],
+              "need": 3,
+              "guilty": 1
+            }
+          ],
+          "shield": 0,
+          "trial": {
+            "id": "f0",
+            "start": 1132,
+            "end": 1180,
+            "code": 3
+          }
+        }
+      ]
+    },
+    {
+      "scene": "siege-blind",
+      "title": "최소 사거리 안",
+      "seed": 321123,
+      "tick": 366,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:20",
+          "ballId": "v3:sig_siege:20",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_bido",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "c"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_bido",
+          "hidden": true,
+          "hiddenClass": "sig_bido",
+          "element": "wind",
+          "formId": "v3:sig_bido:20",
+          "ballId": "v3:sig_bido:20",
+          "ballName": "비도볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "form": "deployed",
+          "phase": "siege",
+          "since": 321,
+          "end": 372,
+          "angle": -2.53,
+          "left": 2,
+          "minRange": 53.856,
+          "firedAt": 321,
+          "shield": 0,
+          "impact": [
+            {
+              "x": 89.86,
+              "y": 17,
+              "r": 34,
+              "at": 354
+            }
+          ]
+        },
+        {
+          "knives": [
+            {
+              "id": 5,
+              "x": 244,
+              "y": 172.56,
+              "angle": 0.69,
+              "phase": "wall",
+              "r": 4,
+              "start": 318,
+              "ox": 244,
+              "oy": 172.5608011941531,
+              "echo": false
+            },
+            {
+              "id": 6,
+              "x": 215.95,
+              "y": 91.29,
+              "angle": 0.35,
+              "phase": "out",
+              "r": 4,
+              "start": 332,
+              "end": 372,
+              "echo": false
+            }
+          ],
+          "throwAt": 332,
+          "home": null,
+          "bleeds": []
+        }
+      ]
+    },
+    {
+      "scene": "angler-reverse",
+      "title": "전개된 공성볼에 감기",
+      "seed": 321113,
+      "tick": 381,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:20",
+          "ballId": "v3:sig_angler:20",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "b",
+            "6": "b",
+            "9": "b",
+            "12": "b",
+            "15": "b",
+            "18": "b",
+            "20": "b"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:20",
+          "ballId": "v3:sig_siege:20",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "castAt": 300,
+          "hooks": [],
+          "lines": [
+            {
+              "id": 2,
+              "target": "f1",
+              "x": 121.37,
+              "y": 169.76,
+              "tension": 0,
+              "reelAt": 381,
+              "until": 477,
+              "harpoon": false,
+              "chain": true,
+              "hitUntil": 432
+            }
+          ]
+        },
+        {
+          "form": "deployed",
+          "phase": "siege",
+          "since": 321,
+          "end": 423,
+          "angle": -2.08,
+          "left": 1,
+          "minRange": 53.856,
+          "firedAt": 372,
+          "shield": 0,
+          "shots": [
+            {
+              "id": 5,
+              "x0": 121.37,
+              "y0": 169.76,
+              "x": 42.99,
+              "y": 28.9,
+              "r": 34,
+              "from": 372,
+              "at": 405,
+              "targetId": "f0"
+            }
+          ],
+          "impact": [
+            {
+              "x": 154.68,
+              "y": 105.54,
+              "r": 49.3,
+              "at": 369
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "bido-dodge",
+      "title": "비도 회수 회피",
+      "seed": 321136,
+      "tick": 1590,
+      "confirmedAt": 1614,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_bido",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "c",
+            "6": "c",
+            "9": "c",
+            "12": "c",
+            "15": "c",
+            "18": "c",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_bido",
+          "hidden": true,
+          "hiddenClass": "sig_bido",
+          "element": "wind",
+          "formId": "v3:sig_bido:20",
+          "ballId": "v3:sig_bido:20",
+          "ballName": "비도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "c",
+            "6": "c",
+            "9": "c",
+            "12": "c",
+            "15": "c",
+            "18": "c",
+            "20": "b"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:20",
+          "ballId": "v3:sig_iai:20",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "knives": [
+            {
+              "id": 25,
+              "x": 50.56,
+              "y": 0,
+              "angle": 0.66,
+              "phase": "warn",
+              "r": 8,
+              "start": 1591,
+              "end": 1612,
+              "ox": 50.56440195929213,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 26,
+              "x": 71.76,
+              "y": 0,
+              "angle": 0.74,
+              "phase": "warn",
+              "r": 8,
+              "start": 1591,
+              "end": 1610,
+              "ox": 71.75701787304884,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 27,
+              "x": 193.25,
+              "y": 0,
+              "angle": 1.6,
+              "phase": "warn",
+              "r": 8,
+              "start": 1591,
+              "end": 1604,
+              "ox": 193.25221751222483,
+              "oy": 0,
+              "echo": false
+            },
+            {
+              "id": 28,
+              "x": 136.29,
+              "y": 0,
+              "angle": 1.11,
+              "phase": "warn",
+              "r": 8,
+              "start": 1591,
+              "end": 1606,
+              "ox": 136.28782248847088,
+              "oy": 0,
+              "echo": false
+            }
+          ],
+          "throwAt": 1550,
+          "home": {
+            "x": 190.1433068179575,
+            "y": 108.59638504751429,
+            "at": 1570,
+            "due": 1591
+          },
+          "bleeds": []
+        },
+        {
+          "charge": 2
+        }
+      ]
+    },
+    {
+      "scene": "judge-objection",
+      "title": "이의 있음!",
+      "seed": 321100,
+      "tick": 375,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_iai",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_iai",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "wind",
+          "formId": "v3:sig_iai:20",
+          "ballId": "v3:sig_iai:20",
+          "ballName": "발도볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "a",
+            "6": "a",
+            "9": "a",
+            "12": "a",
+            "15": "a",
+            "18": "a",
+            "20": "a"
+          },
+          "awakeningPick": "a",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:20",
+          "ballId": "v3:sig_judge:20",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        }
+      ],
+      "state": [
+        {
+          "charge": 1,
+          "eyeAt": 358,
+          "mark": "f1",
+          "due": 373,
+          "lines": [],
+          "cut": {
+            "x": 161.75472129094786,
+            "y": 70.11764286274854,
+            "at": 373,
+            "second": false
+          }
+        },
+        {
+          "cases": [
+            {
+              "id": "f0",
+              "codes": [
+                3,
+                3
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 0,
+          "result": {
+            "id": "f0",
+            "code": 6,
+            "at": 373,
+            "kind": "objection",
+            "ult": "a"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "duo-low",
+      "title": "듀오 · 저사양",
+      "seed": 321303,
+      "tick": 372,
+      "players": [
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_angler",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "c",
+            "6": "c",
+            "9": "c",
+            "12": "c",
+            "15": "c",
+            "18": "c",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_angler",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "water",
+          "formId": "v3:sig_angler:20",
+          "ballId": "v3:sig_angler:20",
+          "ballName": "낚시볼",
+          "pendingChoice": null,
+          "id": "f0",
+          "name": "새봄"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_siege",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "c",
+            "6": "c",
+            "9": "c",
+            "12": "c",
+            "15": "c",
+            "18": "c",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_siege",
+          "hidden": false,
+          "hiddenClass": null,
+          "element": "machine",
+          "formId": "v3:sig_siege:20",
+          "ballId": "v3:sig_siege:20",
+          "ballName": "공성볼",
+          "pendingChoice": null,
+          "id": "f1",
+          "name": "바람"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_bido",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "c",
+            "6": "c",
+            "9": "c",
+            "12": "c",
+            "15": "c",
+            "18": "c",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_bido",
+          "hidden": true,
+          "hiddenClass": "sig_bido",
+          "element": "wind",
+          "formId": "v3:sig_bido:20",
+          "ballId": "v3:sig_bido:20",
+          "ballName": "비도볼",
+          "pendingChoice": null,
+          "id": "f2",
+          "name": "여울"
+        },
+        {
+          "rulesetId": "signature-v3",
+          "buildVersion": "3.21.0",
+          "contentVersion": "3.21.0",
+          "combatVersion": "3.21.0",
+          "economyVersion": "signature-economy-v3.18.0",
+          "abilityRevision": 26,
+          "prestige": 0,
+          "level": 19,
+          "best": 19,
+          "revision": 0,
+          "classId": "sig_judge",
+          "classLocked": true,
+          "augmentPicks": {
+            "3": "c",
+            "6": "c",
+            "9": "c",
+            "12": "c",
+            "15": "c",
+            "18": "c",
+            "20": "b"
+          },
+          "awakeningPick": "b",
+          "finalBulkPick": null,
+          "hiddenOffer": null,
+          "lastForge": null,
+          "investedTickets": 0,
+          "lastResetRefund": null,
+          "path": null,
+          "traitId": null,
+          "locked": false,
+          "storageLocked": false,
+          "safeguardUsed": false,
+          "profileId": "sig_judge",
+          "hidden": true,
+          "hiddenClass": "sig_judge",
+          "element": "light",
+          "formId": "v3:sig_judge:20",
+          "ballId": "v3:sig_judge:20",
+          "ballName": "재판볼",
+          "pendingChoice": null,
+          "id": "f3",
+          "name": "마루"
+        }
+      ],
+      "state": [
+        {
+          "castAt": 252,
+          "hooks": [],
+          "lines": [
+            {
+              "id": 3,
+              "target": "f3",
+              "x": 162.14,
+              "y": 97.98,
+              "tension": 85.83,
+              "until": 431,
+              "harpoon": false,
+              "chain": true
+            }
+          ]
+        },
+        {
+          "form": "deployed",
+          "phase": "siege",
+          "since": 321,
+          "end": 423,
+          "angle": -0.66,
+          "left": 1,
+          "minRange": 61.2,
+          "firedAt": 372,
+          "shield": 9.67,
+          "shots": [
+            {
+              "id": 4,
+              "x0": 81.88,
+              "y0": 160.66,
+              "x": 88.71,
+              "y": 143.37,
+              "r": 59.5,
+              "from": 321,
+              "at": 375,
+              "ult": "b",
+              "targetId": "f3"
+            },
+            {
+              "id": 5,
+              "x0": 86.33,
+              "y0": 175.62,
+              "x": 196.62,
+              "y": 89.39,
+              "r": 44.2,
+              "from": 372,
+              "at": 411,
+              "targetId": "f3"
+            }
+          ]
+        },
+        {
+          "knives": [
+            {
+              "id": 5,
+              "x": 0,
+              "y": 80.92,
+              "angle": -3.03,
+              "phase": "wall",
+              "r": 4,
+              "start": 308,
+              "ox": 0,
+              "oy": 80.92092207938256,
+              "echo": false
+            },
+            {
+              "id": 6,
+              "x": 0,
+              "y": 93.91,
+              "angle": -2.46,
+              "phase": "wall",
+              "r": 4,
+              "start": 363,
+              "ox": 0,
+              "oy": 93.91475465525798,
+              "echo": false
+            },
+            {
+              "id": 7,
+              "x": 162.73,
+              "y": 120.62,
+              "angle": 2.53,
+              "phase": "out",
+              "r": 4,
+              "start": 366,
+              "end": 408,
+              "echo": false
+            }
+          ],
+          "throwAt": 366,
+          "home": null,
+          "bleeds": []
+        },
+        {
+          "cases": [
+            {
+              "id": "f1",
+              "codes": [
+                3,
+                2,
+                6
+              ],
+              "need": 3,
+              "guilty": 0
+            },
+            {
+              "id": "f0",
+              "codes": [
+                2
+              ],
+              "need": 3,
+              "guilty": 0
+            }
+          ],
+          "shield": 8.61,
+          "trial": {
+            "id": "f1",
+            "start": 330,
+            "end": 375,
+            "code": 6
+          }
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "baseline": {
+      "firstPage": {
+        "files": 0,
+        "bytes": 0,
+        "newImages": []
+      },
+      "existing": {
+        "unit": "ms",
+        "samples": 100,
+        "median": 1.4,
+        "p95": 46.9,
+        "tick": 144,
+        "seed": 32140,
+        "spriteCalls": 53,
+        "knives": 0,
+        "classes": [
+          "sig_slot",
+          "sig_slot",
+          "sig_slot",
+          "sig_slot"
+        ],
+        "decodeFailures": 0
+      }
+    },
+    "after": {
+      "firstPage": {
+        "files": 2,
+        "bytes": 270222,
+        "newImages": []
+      },
+      "existing": {
+        "unit": "ms",
+        "samples": 100,
+        "median": 1,
+        "p95": 26.2,
+        "tick": 144,
+        "seed": 32140,
+        "spriteCalls": 53,
+        "knives": 0,
+        "classes": [
+          "sig_slot",
+          "sig_slot",
+          "sig_slot",
+          "sig_slot"
+        ],
+        "decodeFailures": 0
+      },
+      "newDuo": {
+        "unit": "ms",
+        "samples": 100,
+        "median": 2,
+        "p95": 2.8,
+        "tick": 372,
+        "seed": 321303,
+        "spriteCalls": 49,
+        "knives": 3,
+        "classes": [
+          "sig_angler",
+          "sig_siege",
+          "sig_bido",
+          "sig_judge"
+        ],
+        "decodeFailures": 0
+      },
+      "knives": {
+        "unit": "ms",
+        "samples": 100,
+        "median": 2.2,
+        "p95": 3.3,
+        "tick": 622,
+        "seed": 32140,
+        "spriteCalls": 70,
+        "knives": 24,
+        "classes": [
+          "sig_bido",
+          "sig_bido",
+          "sig_bido",
+          "sig_bido"
+        ],
+        "decodeFailures": 0
+      }
+    }
+  },
+  "missing": []
+}

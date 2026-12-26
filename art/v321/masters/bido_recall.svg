@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 240 240" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="steel" x2="0" y2="1"><stop offset="0%" stop-color="#fbffff"/><stop offset="19%" stop-color="#fbffff"/><stop offset="19%" stop-color="#adf4ff"/><stop offset="53%" stop-color="#adf4ff"/><stop offset="53%" stop-color="#83aad8"/><stop offset="78%" stop-color="#83aad8"/><stop offset="78%" stop-color="#455286"/><stop offset="100%" stop-color="#455286"/></linearGradient></defs>
+<path d="M19 78 L119 102 L93 120 L127 141 L19 162 L70 120 Z" fill="#de6aff"/><path d="M22 112 L119 118 L20 132 L64 121 Z" fill="#fff"/>
+<path d="M84 120 L126 68 L219 120 L126 172 Z" fill="url(#steel)" stroke="#1b112b" stroke-width="8"/><path d="M126 78 L126 120 L94 120 Z" fill="#c9d7ff"/><path d="M94 120 H205 L126 163 Z" fill="#8582d8"/><path d="M126 119 V162 L95 120 Z" fill="#553ca7"/><path d="M126 78 L205 120 L126 103 Z" fill="#fff"/>
+<path d="M140 87 L105 120 L140 153 L127 120 Z" fill="#8c2aff" stroke="#1b112b" stroke-width="4"/>
+<g transform="translate(148 98) scale(22)"><path d="M0 -1 Q.08 -.08 .88 0 Q.1 .12 0 1 Q-.09 .12 -.88 0 Q-.1 -.1 0 -1" fill="#fff"/></g>
+</svg>

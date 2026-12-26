@@ -1,0 +1,146 @@
+{
+  "mixed": true,
+  "paced": false,
+  "students": 8,
+  "connections": 9,
+  "revision": {
+    "version": 6,
+    "rulesetId": "signature-v3",
+    "buildVersion": "3.21.0",
+    "contentVersion": "3.21.0",
+    "combatVersion": "3.21.0",
+    "economyVersion": "signature-economy-v3.18.0",
+    "abilityRevision": 26
+  },
+  "node": "v24.24.0",
+  "compressed": false,
+  "setup": "127.0.0.1, real WS, accelerated application time, isolated Lv.20/23 builds, shared server and clients process",
+  "commands": 40,
+  "expectedRejections": [],
+  "maxPacket": 33572,
+  "bytes": 35895931,
+  "frames": 3591,
+  "league": [],
+  "finals": [
+    {
+      "seed": 3216847403,
+      "seats": [
+        [
+          "sig_daesong",
+          23,
+          false
+        ],
+        [
+          "sig_bido",
+          20,
+          false
+        ],
+        [
+          "sig_meteor",
+          20,
+          false
+        ],
+        [
+          "sig_iai",
+          20,
+          false
+        ]
+      ],
+      "winner": "B",
+      "reason": "ko",
+      "decisionTick": 1239,
+      "score": {
+        "black": 0,
+        "white": 2
+      },
+      "viewerCount": 9,
+      "workingBytes": 503465
+    },
+    {
+      "seed": 2338757856,
+      "seats": [
+        [
+          "sig_judge",
+          23,
+          false
+        ],
+        [
+          "sig_potential",
+          23,
+          false
+        ]
+      ],
+      "winner": "black",
+      "reason": "decision_double_ko",
+      "decisionTick": 1951,
+      "score": {
+        "black": 2,
+        "white": 2
+      },
+      "viewerCount": 9,
+      "workingBytes": 720895
+    },
+    {
+      "seed": 1683549029,
+      "seats": [
+        [
+          "sig_siege",
+          23,
+          false
+        ],
+        [
+          "sig_angler",
+          23,
+          false
+        ]
+      ],
+      "winner": "white",
+      "reason": "ko",
+      "decisionTick": 1506,
+      "score": {
+        "black": 2,
+        "white": 7
+      },
+      "viewerCount": 9,
+      "workingBytes": 586160
+    }
+  ],
+  "finalBoard": {
+    "black": 2,
+    "white": 7,
+    "winnerTeam": "white",
+    "missedHostTicks": 0,
+    "hostTickComparisons": 2331
+  },
+  "wireBytes": 35912632,
+  "result": "PASS",
+  "durationSeconds": 20.93,
+  "ackMs": {
+    "n": 40,
+    "p50": 52.544,
+    "p95": 190.781,
+    "p99": 206.092,
+    "max": 206.092
+  },
+  "deliveryMs": {
+    "n": 3803,
+    "p50": 1.641,
+    "p95": 24.043,
+    "p99": 40.77,
+    "max": 109.101
+  },
+  "leagueMsPerAdvancedTick": {
+    "n": 0
+  },
+  "leagueTicksBehind": {
+    "n": 0
+  },
+  "finalMsPerAdvancedTick": {
+    "n": 374,
+    "p50": 0.92,
+    "p95": 3.26,
+    "p99": 12.81,
+    "max": 519.92
+  },
+  "sampledPeakRssMiB": 167.91
+}

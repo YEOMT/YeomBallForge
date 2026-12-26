@@ -46,6 +46,11 @@ export const themes=Object.freeze(Object.fromEntries([
   ['sig_golden_spin','#F7D256','#594310','heavy','회전 철구'],
   ['sig_vampire','#FF6487','#541634','heavy','송곳니'],
   ['sig_warlord','#D7B5FF','#461E54','heavy','잡기'],
+  ['sig_iai','#79DBFF','#103865','edge','발도'],
+  ['sig_siege','#CDD955','#393b14','heavy','곡사포'],
+  ['sig_angler','#44DFC9','#103f4a','round','낚시'],
+  ['sig_bido','#DE6AFF','#42144e','rush','비도 투척'],
+  ['sig_judge','#F6C865','#562518','heavy','재판'],
   ['muhahan','#48E7FF','#102D62','edge','얇은 경계선'],
 ].map(([id,color,outline,face,motif])=>[id,Object.freeze({id,color,outline,face,motif})])));
 export const themeFor=id=>Object.hasOwn(themes,id)?themes[id]:themes.basic;

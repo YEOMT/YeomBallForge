@@ -8,6 +8,7 @@ const LIFE=116;
 function launch(c,s){
   const {p,b,t,tick,skillUnit:D}=c,zone=c.zone(),count=c.ult==='b'?2:1;
   if(!c.room(false,count))return;
+  if(!c.ult&&c.disarmed?.()){s.ready=tick+21;return;}
   const ult=c.use(),angle=Math.atan2(t.y-b.y,t.x-b.x);
   const out=ult==='a'||zone==='a'?.65:zone==='b'?.35:.50;
   const speed=ult==='a'?1.23:ult==='c'?.82:1;

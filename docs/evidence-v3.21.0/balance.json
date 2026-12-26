@@ -1,0 +1,2955 @@
+{
+  "totals": {
+    "coverage": 990,
+    "bw": 60,
+    "low": 60,
+    "prestige": 60,
+    "duo": 2880,
+    "mirror": 60,
+    "duel": 11280
+  },
+  "independent": 2820,
+  "stats": {
+    "coverage-20": {},
+    "bw-23": {
+      "sig_iai": {
+        "samples": 48,
+        "win": 64.58,
+        "medianSeconds": 22.2,
+        "firstOutOrEnd": 14.62,
+        "timeLimit": 2.08,
+        "skill": 48.41,
+        "body": 51.59,
+        "trigger": 75,
+        "firstSeconds": 10.03,
+        "winTriggered": 83.33,
+        "winWithout": 8.33,
+        "focusPerEligible": 50,
+        "focusEligible": 24,
+        "fields": {
+          "casts": [
+            221,
+            48,
+            100
+          ],
+          "hits": [
+            175,
+            48,
+            100
+          ],
+          "flashes": [
+            45,
+            36,
+            75
+          ],
+          "flashHits": [
+            45,
+            30,
+            62.5
+          ],
+          "dodges": [
+            23,
+            17,
+            35.42
+          ],
+          "focus": [
+            33,
+            12,
+            25
+          ],
+          "zone": [
+            45,
+            29,
+            60.42
+          ],
+          "ult": [
+            45,
+            36,
+            75
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 48,
+        "win": 22.92,
+        "medianSeconds": 21.69,
+        "firstOutOrEnd": 14.94,
+        "timeLimit": 0,
+        "skill": 51.9,
+        "body": 48.1,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 22.92,
+        "winWithout": null,
+        "focusPerEligible": 70.83,
+        "focusEligible": 24,
+        "fields": {
+          "cycles": [
+            116,
+            48,
+            100
+          ],
+          "shells": [
+            395,
+            48,
+            100
+          ],
+          "rounds": [
+            374,
+            48,
+            100
+          ],
+          "landed": [
+            254,
+            48,
+            100
+          ],
+          "hits": [
+            312,
+            48,
+            100
+          ],
+          "focus": [
+            38,
+            17,
+            35.42
+          ],
+          "zone": [
+            759,
+            10,
+            20.83
+          ],
+          "ult": [
+            90,
+            47,
+            97.92
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 48,
+        "win": 18.75,
+        "medianSeconds": 21.5,
+        "firstOutOrEnd": 14.43,
+        "timeLimit": 2.08,
+        "skill": 29.76,
+        "body": 70.24,
+        "trigger": 100,
+        "firstSeconds": 2.29,
+        "winTriggered": 18.75,
+        "winWithout": null,
+        "focusPerEligible": 50,
+        "focusEligible": 24,
+        "fields": {
+          "casts": [
+            246,
+            48,
+            100
+          ],
+          "hits": [
+            210,
+            48,
+            100
+          ],
+          "reels": [
+            211,
+            48,
+            100
+          ],
+          "collisions": [
+            41,
+            32,
+            66.67
+          ],
+          "focus": [
+            44,
+            12,
+            25
+          ],
+          "zone": [
+            23,
+            23,
+            47.92
+          ],
+          "ult": [
+            105,
+            45,
+            93.75
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 48,
+        "win": 58.33,
+        "medianSeconds": 22.6,
+        "firstOutOrEnd": 14.63,
+        "timeLimit": 2.08,
+        "skill": 57.49,
+        "body": 42.51,
+        "trigger": 100,
+        "firstSeconds": 2.69,
+        "winTriggered": 58.33,
+        "winWithout": null,
+        "focusPerEligible": 79.17,
+        "focusEligible": 24,
+        "fields": {
+          "casts": [
+            824,
+            48,
+            100
+          ],
+          "hits": [
+            693,
+            48,
+            100
+          ],
+          "installs": [
+            1206,
+            48,
+            100
+          ],
+          "recalls": [
+            286,
+            48,
+            100
+          ],
+          "recallHits": [
+            389,
+            48,
+            100
+          ],
+          "bleeds": [
+            35,
+            26,
+            54.17
+          ],
+          "focus": [
+            232,
+            19,
+            39.58
+          ],
+          "zone": [
+            37,
+            29,
+            60.42
+          ],
+          "ult": [
+            115,
+            39,
+            81.25
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 48,
+        "win": 85.42,
+        "medianSeconds": 21.63,
+        "firstOutOrEnd": 14.22,
+        "timeLimit": 2.08,
+        "skill": 48.23,
+        "body": 51.77,
+        "trigger": 100,
+        "firstSeconds": 4.6,
+        "winTriggered": 85.42,
+        "winWithout": null,
+        "focusPerEligible": 58.33,
+        "focusEligible": 24,
+        "fields": {
+          "codes": [
+            0,
+            37,
+            167,
+            150,
+            33,
+            3,
+            155,
+            76,
+            2,
+            1
+          ],
+          "trials": [
+            192,
+            48,
+            100
+          ],
+          "objections": [
+            21,
+            15,
+            31.25
+          ],
+          "guilty": [
+            166,
+            48,
+            100
+          ],
+          "third": [
+            12,
+            12,
+            25
+          ],
+          "focus": [
+            17,
+            14,
+            29.17
+          ],
+          "zone": [
+            76,
+            34,
+            70.83
+          ],
+          "ult": [
+            83,
+            36,
+            75
+          ]
+        }
+      }
+    },
+    "low-5": {
+      "sig_iai": {
+        "samples": 48,
+        "win": 64.58,
+        "medianSeconds": 31.02,
+        "firstOutOrEnd": 23.64,
+        "timeLimit": 4.17,
+        "skill": 34.49,
+        "body": 65.51,
+        "trigger": 95.83,
+        "firstSeconds": 13.71,
+        "winTriggered": 65.22,
+        "winWithout": 50,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "casts": [
+            320,
+            48,
+            100
+          ],
+          "hits": [
+            256,
+            48,
+            100
+          ],
+          "flashes": [
+            62,
+            46,
+            95.83
+          ],
+          "flashHits": [
+            38,
+            31,
+            64.58
+          ],
+          "dodges": [
+            0,
+            0,
+            0
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 48,
+        "win": 27.08,
+        "medianSeconds": 31.05,
+        "firstOutOrEnd": 24.04,
+        "timeLimit": 6.25,
+        "skill": 42.25,
+        "body": 57.75,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 27.08,
+        "winWithout": null,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "cycles": [
+            170,
+            48,
+            100
+          ],
+          "shells": [
+            549,
+            48,
+            100
+          ],
+          "rounds": [
+            493,
+            48,
+            100
+          ],
+          "landed": [
+            333,
+            48,
+            100
+          ],
+          "hits": [
+            356,
+            48,
+            100
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 48,
+        "win": 20.83,
+        "medianSeconds": 31.1,
+        "firstOutOrEnd": 24.14,
+        "timeLimit": 6.25,
+        "skill": 11.78,
+        "body": 88.22,
+        "trigger": 100,
+        "firstSeconds": 3.2,
+        "winTriggered": 20.83,
+        "winWithout": null,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "casts": [
+            358,
+            48,
+            100
+          ],
+          "hits": [
+            266,
+            48,
+            100
+          ],
+          "reels": [
+            235,
+            48,
+            100
+          ],
+          "collisions": [
+            34,
+            25,
+            52.08
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 48,
+        "win": 52.08,
+        "medianSeconds": 31.02,
+        "firstOutOrEnd": 24.1,
+        "timeLimit": 4.17,
+        "skill": 36.56,
+        "body": 63.44,
+        "trigger": 100,
+        "firstSeconds": 3.07,
+        "winTriggered": 52.08,
+        "winWithout": null,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "casts": [
+            1321,
+            48,
+            100
+          ],
+          "hits": [
+            757,
+            48,
+            100
+          ],
+          "installs": [
+            1295,
+            48,
+            100
+          ],
+          "recalls": [
+            310,
+            48,
+            100
+          ],
+          "recallHits": [
+            356,
+            48,
+            100
+          ],
+          "bleeds": [
+            28,
+            25,
+            52.08
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 48,
+        "win": 85.42,
+        "medianSeconds": 30.77,
+        "firstOutOrEnd": 23.58,
+        "timeLimit": 4.17,
+        "skill": 45.65,
+        "body": 54.35,
+        "trigger": 100,
+        "firstSeconds": 5.13,
+        "winTriggered": 85.42,
+        "winWithout": null,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "codes": [
+            0,
+            41,
+            198,
+            216,
+            43,
+            0,
+            180,
+            82,
+            0,
+            0
+          ],
+          "trials": [
+            240,
+            48,
+            100
+          ],
+          "objections": [
+            8,
+            8,
+            16.67
+          ],
+          "guilty": [
+            229,
+            48,
+            100
+          ],
+          "third": [
+            44,
+            39,
+            81.25
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "prestige-23": {
+      "sig_iai": {
+        "samples": 48,
+        "win": 60.42,
+        "medianSeconds": 25.68,
+        "firstOutOrEnd": 19.76,
+        "timeLimit": 2.08,
+        "skill": 49.44,
+        "body": 50.56,
+        "trigger": 93.75,
+        "firstSeconds": 12.68,
+        "winTriggered": 62.22,
+        "winWithout": 33.33,
+        "focusPerEligible": 70.83,
+        "focusEligible": 24,
+        "fields": {
+          "casts": [
+            269,
+            48,
+            100
+          ],
+          "hits": [
+            212,
+            48,
+            100
+          ],
+          "flashes": [
+            55,
+            45,
+            93.75
+          ],
+          "flashHits": [
+            48,
+            33,
+            68.75
+          ],
+          "dodges": [
+            25,
+            17,
+            35.42
+          ],
+          "focus": [
+            50,
+            17,
+            35.42
+          ],
+          "zone": [
+            51,
+            31,
+            64.58
+          ],
+          "ult": [
+            55,
+            45,
+            93.75
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 48,
+        "win": 35.42,
+        "medianSeconds": 27.06,
+        "firstOutOrEnd": 20.75,
+        "timeLimit": 2.08,
+        "skill": 57.18,
+        "body": 42.82,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 35.42,
+        "winWithout": null,
+        "focusPerEligible": 87.5,
+        "focusEligible": 24,
+        "fields": {
+          "cycles": [
+            151,
+            48,
+            100
+          ],
+          "shells": [
+            490,
+            48,
+            100
+          ],
+          "rounds": [
+            506,
+            48,
+            100
+          ],
+          "landed": [
+            357,
+            48,
+            100
+          ],
+          "hits": [
+            431,
+            48,
+            100
+          ],
+          "focus": [
+            42,
+            21,
+            43.75
+          ],
+          "zone": [
+            1172,
+            24,
+            50
+          ],
+          "ult": [
+            112,
+            48,
+            100
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 48,
+        "win": 33.33,
+        "medianSeconds": 25.44,
+        "firstOutOrEnd": 18.84,
+        "timeLimit": 2.08,
+        "skill": 31.79,
+        "body": 68.21,
+        "trigger": 100,
+        "firstSeconds": 2.05,
+        "winTriggered": 33.33,
+        "winWithout": null,
+        "focusPerEligible": 70.83,
+        "focusEligible": 24,
+        "fields": {
+          "casts": [
+            311,
+            48,
+            100
+          ],
+          "hits": [
+            248,
+            48,
+            100
+          ],
+          "reels": [
+            292,
+            48,
+            100
+          ],
+          "collisions": [
+            65,
+            35,
+            72.92
+          ],
+          "focus": [
+            64,
+            17,
+            35.42
+          ],
+          "zone": [
+            29,
+            23,
+            47.92
+          ],
+          "ult": [
+            136,
+            41,
+            85.42
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 48,
+        "win": 50,
+        "medianSeconds": 25.07,
+        "firstOutOrEnd": 19.36,
+        "timeLimit": 2.08,
+        "skill": 56.15,
+        "body": 43.85,
+        "trigger": 100,
+        "firstSeconds": 2.63,
+        "winTriggered": 50,
+        "winWithout": null,
+        "focusPerEligible": 79.17,
+        "focusEligible": 24,
+        "fields": {
+          "casts": [
+            907,
+            48,
+            100
+          ],
+          "hits": [
+            784,
+            48,
+            100
+          ],
+          "installs": [
+            1349,
+            48,
+            100
+          ],
+          "recalls": [
+            321,
+            48,
+            100
+          ],
+          "recallHits": [
+            395,
+            48,
+            100
+          ],
+          "bleeds": [
+            40,
+            26,
+            54.17
+          ],
+          "focus": [
+            278,
+            19,
+            39.58
+          ],
+          "zone": [
+            24,
+            23,
+            47.92
+          ],
+          "ult": [
+            127,
+            39,
+            81.25
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 48,
+        "win": 70.83,
+        "medianSeconds": 25.18,
+        "firstOutOrEnd": 20.86,
+        "timeLimit": 0,
+        "skill": 53.1,
+        "body": 46.9,
+        "trigger": 100,
+        "firstSeconds": 5.02,
+        "winTriggered": 70.83,
+        "winWithout": null,
+        "focusPerEligible": 54.17,
+        "focusEligible": 24,
+        "fields": {
+          "codes": [
+            0,
+            41,
+            181,
+            187,
+            35,
+            7,
+            174,
+            94,
+            1,
+            0
+          ],
+          "trials": [
+            220,
+            48,
+            100
+          ],
+          "objections": [
+            10,
+            8,
+            16.67
+          ],
+          "guilty": [
+            205,
+            48,
+            100
+          ],
+          "third": [
+            27,
+            24,
+            50
+          ],
+          "focus": [
+            15,
+            13,
+            27.08
+          ],
+          "zone": [
+            61,
+            32,
+            66.67
+          ],
+          "ult": [
+            110,
+            40,
+            83.33
+          ]
+        }
+      }
+    },
+    "duo-20": {
+      "sig_iai": {
+        "samples": 800,
+        "win": 63.13,
+        "medianSeconds": 21.13,
+        "firstOutOrEnd": 10.21,
+        "timeLimit": 1.75,
+        "skill": 49.68,
+        "body": 50.32,
+        "trigger": 73,
+        "firstSeconds": 11.35,
+        "winTriggered": 67.98,
+        "winWithout": 50,
+        "focusPerEligible": 64.12,
+        "focusEligible": 432,
+        "fields": {
+          "casts": [
+            3719,
+            796,
+            99.5
+          ],
+          "hits": [
+            2971,
+            796,
+            99.5
+          ],
+          "flashes": [
+            706,
+            584,
+            73
+          ],
+          "flashHits": [
+            564,
+            403,
+            50.38
+          ],
+          "dodges": [
+            294,
+            226,
+            28.25
+          ],
+          "focus": [
+            686,
+            277,
+            34.63
+          ],
+          "zone": [
+            741,
+            473,
+            59.13
+          ],
+          "ult": [
+            702,
+            584,
+            73
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 804,
+        "win": 49.5,
+        "medianSeconds": 22.42,
+        "firstOutOrEnd": 12.03,
+        "timeLimit": 2.61,
+        "skill": 57.64,
+        "body": 42.36,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 49.5,
+        "winWithout": null,
+        "focusPerEligible": 65.14,
+        "focusEligible": 370,
+        "fields": {
+          "cycles": [
+            2152,
+            804,
+            100
+          ],
+          "shells": [
+            7114,
+            804,
+            100
+          ],
+          "rounds": [
+            7105,
+            804,
+            100
+          ],
+          "landed": [
+            4699,
+            804,
+            100
+          ],
+          "hits": [
+            5637,
+            804,
+            100
+          ],
+          "focus": [
+            503,
+            241,
+            29.98
+          ],
+          "zone": [
+            12528,
+            286,
+            35.57
+          ],
+          "ult": [
+            1641,
+            779,
+            96.89
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 808,
+        "win": 41.58,
+        "medianSeconds": 21.75,
+        "firstOutOrEnd": 11.44,
+        "timeLimit": 2.48,
+        "skill": 35.9,
+        "body": 64.1,
+        "trigger": 99.5,
+        "firstSeconds": 2.32,
+        "winTriggered": 41.79,
+        "winWithout": 0,
+        "focusPerEligible": 50.92,
+        "focusEligible": 436,
+        "fields": {
+          "casts": [
+            4480,
+            808,
+            100
+          ],
+          "hits": [
+            3782,
+            808,
+            100
+          ],
+          "reels": [
+            4064,
+            804,
+            99.5
+          ],
+          "collisions": [
+            989,
+            577,
+            71.41
+          ],
+          "focus": [
+            1064,
+            222,
+            27.48
+          ],
+          "zone": [
+            454,
+            388,
+            48.02
+          ],
+          "ult": [
+            2040,
+            702,
+            86.88
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 710,
+        "win": 50.7,
+        "medianSeconds": 21.97,
+        "firstOutOrEnd": 10.03,
+        "timeLimit": 2.25,
+        "skill": 54.38,
+        "body": 45.62,
+        "trigger": 100,
+        "firstSeconds": 2.45,
+        "winTriggered": 50.7,
+        "winWithout": null,
+        "focusPerEligible": 81.66,
+        "focusEligible": 338,
+        "fields": {
+          "casts": [
+            13227,
+            710,
+            100
+          ],
+          "hits": [
+            9634,
+            710,
+            100
+          ],
+          "installs": [
+            19528,
+            710,
+            100
+          ],
+          "recalls": [
+            4611,
+            710,
+            100
+          ],
+          "recallHits": [
+            4692,
+            701,
+            98.73
+          ],
+          "bleeds": [
+            386,
+            311,
+            43.8
+          ],
+          "focus": [
+            3896,
+            276,
+            38.87
+          ],
+          "zone": [
+            525,
+            397,
+            55.92
+          ],
+          "ult": [
+            1870,
+            566,
+            79.72
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 712,
+        "win": 55.34,
+        "medianSeconds": 25.76,
+        "firstOutOrEnd": 12.53,
+        "timeLimit": 4.07,
+        "skill": 44.94,
+        "body": 55.06,
+        "trigger": 99.58,
+        "firstSeconds": 4.95,
+        "winTriggered": 55.57,
+        "winWithout": 0,
+        "focusPerEligible": 52.14,
+        "focusEligible": 374,
+        "fields": {
+          "codes": [
+            0,
+            545,
+            1270,
+            2422,
+            18,
+            331,
+            2389,
+            1473,
+            31,
+            13
+          ],
+          "trials": [
+            2548,
+            709,
+            99.58
+          ],
+          "objections": [
+            215,
+            170,
+            23.88
+          ],
+          "guilty": [
+            2217,
+            703,
+            98.74
+          ],
+          "third": [
+            193,
+            188,
+            26.4
+          ],
+          "focus": [
+            302,
+            195,
+            27.39
+          ],
+          "zone": [
+            832,
+            444,
+            62.36
+          ],
+          "ult": [
+            1279,
+            519,
+            72.89
+          ]
+        }
+      }
+    },
+    "mirror-20": {
+      "sig_iai": {
+        "samples": 24,
+        "win": 50,
+        "medianSeconds": 29.09,
+        "firstOutOrEnd": 29.09,
+        "timeLimit": 0,
+        "skill": 51.99,
+        "body": 48.01,
+        "trigger": 83.33,
+        "firstSeconds": 23.84,
+        "winTriggered": 50,
+        "winWithout": 50,
+        "focusPerEligible": 66.67,
+        "focusEligible": 12,
+        "fields": {
+          "casts": [
+            115,
+            24,
+            100
+          ],
+          "hits": [
+            90,
+            24,
+            100
+          ],
+          "flashes": [
+            25,
+            20,
+            83.33
+          ],
+          "flashHits": [
+            16,
+            14,
+            58.33
+          ],
+          "dodges": [
+            13,
+            10,
+            41.67
+          ],
+          "focus": [
+            19,
+            8,
+            33.33
+          ],
+          "zone": [
+            27,
+            16,
+            66.67
+          ],
+          "ult": [
+            25,
+            20,
+            83.33
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 24,
+        "win": 50,
+        "medianSeconds": 25.53,
+        "firstOutOrEnd": 25.53,
+        "timeLimit": 0,
+        "skill": 82.57,
+        "body": 17.43,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 50,
+        "winWithout": null,
+        "focusPerEligible": 83.33,
+        "focusEligible": 12,
+        "fields": {
+          "cycles": [
+            72,
+            24,
+            100
+          ],
+          "shells": [
+            241,
+            24,
+            100
+          ],
+          "rounds": [
+            234,
+            24,
+            100
+          ],
+          "landed": [
+            193,
+            24,
+            100
+          ],
+          "hits": [
+            233,
+            24,
+            100
+          ],
+          "focus": [
+            37,
+            10,
+            41.67
+          ],
+          "zone": [
+            1385,
+            17,
+            70.83
+          ],
+          "ult": [
+            53,
+            24,
+            100
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 24,
+        "win": 50,
+        "medianSeconds": 23.34,
+        "firstOutOrEnd": 23.34,
+        "timeLimit": 0,
+        "skill": 45.25,
+        "body": 54.75,
+        "trigger": 95.83,
+        "firstSeconds": 2.42,
+        "winTriggered": 52.17,
+        "winWithout": 0,
+        "focusPerEligible": 41.67,
+        "focusEligible": 12,
+        "fields": {
+          "casts": [
+            158,
+            24,
+            100
+          ],
+          "hits": [
+            116,
+            24,
+            100
+          ],
+          "reels": [
+            126,
+            23,
+            95.83
+          ],
+          "collisions": [
+            47,
+            21,
+            87.5
+          ],
+          "focus": [
+            34,
+            5,
+            20.83
+          ],
+          "zone": [
+            26,
+            18,
+            75
+          ],
+          "ult": [
+            75,
+            24,
+            100
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 24,
+        "win": 50,
+        "medianSeconds": 32.67,
+        "firstOutOrEnd": 32.67,
+        "timeLimit": 0,
+        "skill": 52.61,
+        "body": 47.39,
+        "trigger": 100,
+        "firstSeconds": 2.73,
+        "winTriggered": 50,
+        "winWithout": null,
+        "focusPerEligible": 75,
+        "focusEligible": 12,
+        "fields": {
+          "casts": [
+            621,
+            24,
+            100
+          ],
+          "hits": [
+            364,
+            24,
+            100
+          ],
+          "installs": [
+            941,
+            24,
+            100
+          ],
+          "recalls": [
+            222,
+            24,
+            100
+          ],
+          "recallHits": [
+            111,
+            24,
+            100
+          ],
+          "bleeds": [
+            6,
+            5,
+            20.83
+          ],
+          "focus": [
+            161,
+            9,
+            37.5
+          ],
+          "zone": [
+            32,
+            21,
+            87.5
+          ],
+          "ult": [
+            85,
+            18,
+            75
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 24,
+        "win": 50,
+        "medianSeconds": 33.6,
+        "firstOutOrEnd": 33.6,
+        "timeLimit": 25,
+        "skill": 53.84,
+        "body": 46.16,
+        "trigger": 100,
+        "firstSeconds": 7.37,
+        "winTriggered": 50,
+        "winWithout": null,
+        "focusPerEligible": 66.67,
+        "focusEligible": 12,
+        "fields": {
+          "codes": [
+            0,
+            6,
+            28,
+            71,
+            0,
+            0,
+            80,
+            61,
+            0,
+            1
+          ],
+          "trials": [
+            76,
+            24,
+            100
+          ],
+          "objections": [
+            3,
+            3,
+            12.5
+          ],
+          "guilty": [
+            71,
+            24,
+            100
+          ],
+          "third": [
+            19,
+            19,
+            79.17
+          ],
+          "focus": [
+            16,
+            8,
+            33.33
+          ],
+          "zone": [
+            31,
+            18,
+            75
+          ],
+          "ult": [
+            56,
+            20,
+            83.33
+          ]
+        }
+      }
+    },
+    "duel-10": {
+      "sig_iai": {
+        "samples": 588,
+        "win": 52.72,
+        "medianSeconds": 30.45,
+        "firstOutOrEnd": 30.45,
+        "timeLimit": 7.99,
+        "skill": 41.54,
+        "body": 58.46,
+        "trigger": 76.36,
+        "firstSeconds": 18.83,
+        "winTriggered": 64.59,
+        "winWithout": 14.39,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "casts": [
+            2834,
+            584,
+            99.32
+          ],
+          "hits": [
+            2307,
+            584,
+            99.32
+          ],
+          "flashes": [
+            513,
+            449,
+            76.36
+          ],
+          "flashHits": [
+            249,
+            239,
+            40.65
+          ],
+          "dodges": [
+            0,
+            0,
+            0
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 588,
+        "win": 49.66,
+        "medianSeconds": 30.39,
+        "firstOutOrEnd": 30.39,
+        "timeLimit": 7.82,
+        "skill": 53.71,
+        "body": 46.29,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 49.66,
+        "winWithout": null,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "cycles": [
+            2141,
+            588,
+            100
+          ],
+          "shells": [
+            6841,
+            588,
+            100
+          ],
+          "rounds": [
+            5942,
+            588,
+            100
+          ],
+          "landed": [
+            4338,
+            585,
+            99.49
+          ],
+          "hits": [
+            4338,
+            585,
+            99.49
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 588,
+        "win": 56.46,
+        "medianSeconds": 32.57,
+        "firstOutOrEnd": 32.57,
+        "timeLimit": 17.18,
+        "skill": 26.28,
+        "body": 73.72,
+        "trigger": 99.66,
+        "firstSeconds": 2.86,
+        "winTriggered": 56.48,
+        "winWithout": 50,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "casts": [
+            4922,
+            588,
+            100
+          ],
+          "hits": [
+            3361,
+            588,
+            100
+          ],
+          "reels": [
+            2886,
+            586,
+            99.66
+          ],
+          "collisions": [
+            659,
+            432,
+            73.47
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 588,
+        "win": 51.02,
+        "medianSeconds": 31.02,
+        "firstOutOrEnd": 31.02,
+        "timeLimit": 10.71,
+        "skill": 44.03,
+        "body": 55.97,
+        "trigger": 100,
+        "firstSeconds": 3.08,
+        "winTriggered": 51.02,
+        "winWithout": null,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "casts": [
+            17547,
+            588,
+            100
+          ],
+          "hits": [
+            7705,
+            588,
+            100
+          ],
+          "installs": [
+            17961,
+            588,
+            100
+          ],
+          "recalls": [
+            4351,
+            588,
+            100
+          ],
+          "recallHits": [
+            2872,
+            572,
+            97.28
+          ],
+          "bleeds": [
+            255,
+            215,
+            36.56
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 588,
+        "win": 45.58,
+        "medianSeconds": 31.71,
+        "firstOutOrEnd": 31.71,
+        "timeLimit": 17.01,
+        "skill": 39.07,
+        "body": 60.93,
+        "trigger": 99.15,
+        "firstSeconds": 6.77,
+        "winTriggered": 45.97,
+        "winWithout": 0,
+        "focusPerEligible": null,
+        "focusEligible": 0,
+        "fields": {
+          "codes": [
+            0,
+            395,
+            1160,
+            1422,
+            197,
+            190,
+            1468,
+            1011,
+            0,
+            0
+          ],
+          "trials": [
+            1993,
+            583,
+            99.15
+          ],
+          "objections": [
+            352,
+            208,
+            35.37
+          ],
+          "guilty": [
+            1594,
+            576,
+            97.96
+          ],
+          "third": [
+            351,
+            351,
+            59.69
+          ],
+          "focus": [
+            0,
+            0,
+            0
+          ],
+          "zone": [
+            0,
+            0,
+            0
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "duel-16": {
+      "sig_iai": {
+        "samples": 588,
+        "win": 50.34,
+        "medianSeconds": 25.01,
+        "firstOutOrEnd": 25.01,
+        "timeLimit": 3.74,
+        "skill": 45.52,
+        "body": 54.48,
+        "trigger": 67.01,
+        "firstSeconds": 15.95,
+        "winTriggered": 64.97,
+        "winWithout": 20.62,
+        "focusPerEligible": 64.29,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            2458,
+            575,
+            97.79
+          ],
+          "hits": [
+            1980,
+            574,
+            97.62
+          ],
+          "flashes": [
+            460,
+            394,
+            67.01
+          ],
+          "flashHits": [
+            250,
+            226,
+            38.44
+          ],
+          "dodges": [
+            332,
+            233,
+            39.63
+          ],
+          "focus": [
+            429,
+            189,
+            32.14
+          ],
+          "zone": [
+            754,
+            412,
+            70.07
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 588,
+        "win": 51.7,
+        "medianSeconds": 24.67,
+        "firstOutOrEnd": 24.67,
+        "timeLimit": 4.76,
+        "skill": 58.27,
+        "body": 41.73,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 51.7,
+        "winWithout": null,
+        "focusPerEligible": 61.56,
+        "focusEligible": 294,
+        "fields": {
+          "cycles": [
+            1791,
+            588,
+            100
+          ],
+          "shells": [
+            6023,
+            588,
+            100
+          ],
+          "rounds": [
+            5674,
+            588,
+            100
+          ],
+          "landed": [
+            4038,
+            583,
+            99.15
+          ],
+          "hits": [
+            4209,
+            583,
+            99.15
+          ],
+          "focus": [
+            380,
+            181,
+            30.78
+          ],
+          "zone": [
+            30633,
+            342,
+            58.16
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 588,
+        "win": 54.08,
+        "medianSeconds": 26.23,
+        "firstOutOrEnd": 26.23,
+        "timeLimit": 7.14,
+        "skill": 32.19,
+        "body": 67.81,
+        "trigger": 99.66,
+        "firstSeconds": 3.04,
+        "winTriggered": 54.27,
+        "winWithout": 0,
+        "focusPerEligible": 48.64,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            4220,
+            588,
+            100
+          ],
+          "hits": [
+            3025,
+            588,
+            100
+          ],
+          "reels": [
+            2562,
+            586,
+            99.66
+          ],
+          "collisions": [
+            670,
+            437,
+            74.32
+          ],
+          "focus": [
+            811,
+            143,
+            24.32
+          ],
+          "zone": [
+            607,
+            449,
+            76.36
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 588,
+        "win": 51.53,
+        "medianSeconds": 23.63,
+        "firstOutOrEnd": 23.63,
+        "timeLimit": 1.53,
+        "skill": 50.9,
+        "body": 49.1,
+        "trigger": 100,
+        "firstSeconds": 2.85,
+        "winTriggered": 51.53,
+        "winWithout": null,
+        "focusPerEligible": 77.21,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            12760,
+            588,
+            100
+          ],
+          "hits": [
+            7492,
+            588,
+            100
+          ],
+          "installs": [
+            17839,
+            588,
+            100
+          ],
+          "recalls": [
+            4151,
+            588,
+            100
+          ],
+          "recallHits": [
+            2923,
+            563,
+            95.75
+          ],
+          "bleeds": [
+            281,
+            238,
+            40.48
+          ],
+          "focus": [
+            3221,
+            227,
+            38.61
+          ],
+          "zone": [
+            778,
+            485,
+            82.48
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 588,
+        "win": 45.58,
+        "medianSeconds": 27.98,
+        "firstOutOrEnd": 27.98,
+        "timeLimit": 10.03,
+        "skill": 40.78,
+        "body": 59.22,
+        "trigger": 97.96,
+        "firstSeconds": 6.22,
+        "winTriggered": 46.53,
+        "winWithout": 0,
+        "focusPerEligible": 57.14,
+        "focusEligible": 294,
+        "fields": {
+          "codes": [
+            0,
+            355,
+            1147,
+            1291,
+            190,
+            222,
+            1484,
+            893,
+            14,
+            10
+          ],
+          "trials": [
+            1909,
+            576,
+            97.96
+          ],
+          "objections": [
+            362,
+            207,
+            35.2
+          ],
+          "guilty": [
+            1488,
+            570,
+            96.94
+          ],
+          "third": [
+            315,
+            315,
+            53.57
+          ],
+          "focus": [
+            277,
+            168,
+            28.57
+          ],
+          "zone": [
+            843,
+            464,
+            78.91
+          ],
+          "ult": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "duel-20": {
+      "sig_iai": {
+        "samples": 588,
+        "win": 51.87,
+        "medianSeconds": 21.03,
+        "firstOutOrEnd": 21.03,
+        "timeLimit": 3.06,
+        "skill": 52.3,
+        "body": 47.7,
+        "trigger": 61.39,
+        "firstSeconds": 15.22,
+        "winTriggered": 67.31,
+        "winWithout": 27.31,
+        "focusPerEligible": 59.18,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            2291,
+            576,
+            97.96
+          ],
+          "hits": [
+            1852,
+            576,
+            97.96
+          ],
+          "flashes": [
+            426,
+            361,
+            61.39
+          ],
+          "flashHits": [
+            262,
+            227,
+            38.61
+          ],
+          "dodges": [
+            319,
+            221,
+            37.59
+          ],
+          "focus": [
+            370,
+            174,
+            29.59
+          ],
+          "zone": [
+            776,
+            421,
+            71.6
+          ],
+          "ult": [
+            424,
+            361,
+            61.39
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 588,
+        "win": 53.91,
+        "medianSeconds": 21.56,
+        "firstOutOrEnd": 21.56,
+        "timeLimit": 4.25,
+        "skill": 62.83,
+        "body": 37.17,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 53.91,
+        "winWithout": null,
+        "focusPerEligible": 64.29,
+        "focusEligible": 294,
+        "fields": {
+          "cycles": [
+            1665,
+            588,
+            100
+          ],
+          "shells": [
+            5344,
+            588,
+            100
+          ],
+          "rounds": [
+            5327,
+            588,
+            100
+          ],
+          "landed": [
+            3485,
+            579,
+            98.47
+          ],
+          "hits": [
+            3843,
+            579,
+            98.47
+          ],
+          "focus": [
+            382,
+            189,
+            32.14
+          ],
+          "zone": [
+            27698,
+            349,
+            59.35
+          ],
+          "ult": [
+            1258,
+            572,
+            97.28
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 588,
+        "win": 53.74,
+        "medianSeconds": 19.74,
+        "firstOutOrEnd": 19.74,
+        "timeLimit": 2.55,
+        "skill": 45.09,
+        "body": 54.91,
+        "trigger": 98.47,
+        "firstSeconds": 2.52,
+        "winTriggered": 54.4,
+        "winWithout": 11.11,
+        "focusPerEligible": 45.24,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            3401,
+            588,
+            100
+          ],
+          "hits": [
+            2395,
+            587,
+            99.83
+          ],
+          "reels": [
+            2587,
+            579,
+            98.47
+          ],
+          "collisions": [
+            782,
+            450,
+            76.53
+          ],
+          "focus": [
+            638,
+            133,
+            22.62
+          ],
+          "zone": [
+            641,
+            444,
+            75.51
+          ],
+          "ult": [
+            1404,
+            526,
+            89.46
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 588,
+        "win": 50,
+        "medianSeconds": 19.48,
+        "firstOutOrEnd": 19.48,
+        "timeLimit": 2.89,
+        "skill": 56.94,
+        "body": 43.06,
+        "trigger": 100,
+        "firstSeconds": 2.9,
+        "winTriggered": 50,
+        "winWithout": null,
+        "focusPerEligible": 74.83,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            10984,
+            588,
+            100
+          ],
+          "hits": [
+            6421,
+            588,
+            100
+          ],
+          "installs": [
+            16301,
+            588,
+            100
+          ],
+          "recalls": [
+            3746,
+            588,
+            100
+          ],
+          "recallHits": [
+            2515,
+            557,
+            94.73
+          ],
+          "bleeds": [
+            239,
+            202,
+            34.35
+          ],
+          "focus": [
+            3078,
+            220,
+            37.41
+          ],
+          "zone": [
+            787,
+            480,
+            81.63
+          ],
+          "ult": [
+            1477,
+            449,
+            76.36
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 588,
+        "win": 49.32,
+        "medianSeconds": 23.76,
+        "firstOutOrEnd": 23.76,
+        "timeLimit": 6.63,
+        "skill": 48.24,
+        "body": 51.76,
+        "trigger": 98.81,
+        "firstSeconds": 6.13,
+        "winTriggered": 49.91,
+        "winWithout": 0,
+        "focusPerEligible": 52.72,
+        "focusEligible": 294,
+        "fields": {
+          "codes": [
+            0,
+            377,
+            1064,
+            1185,
+            183,
+            288,
+            1360,
+            827,
+            18,
+            21
+          ],
+          "trials": [
+            1756,
+            581,
+            98.81
+          ],
+          "objections": [
+            254,
+            186,
+            31.63
+          ],
+          "guilty": [
+            1459,
+            574,
+            97.62
+          ],
+          "third": [
+            283,
+            283,
+            48.13
+          ],
+          "focus": [
+            238,
+            155,
+            26.36
+          ],
+          "zone": [
+            920,
+            488,
+            82.99
+          ],
+          "ult": [
+            1127,
+            476,
+            80.95
+          ]
+        }
+      }
+    },
+    "duel-23": {
+      "sig_iai": {
+        "samples": 588,
+        "win": 53.23,
+        "medianSeconds": 21.89,
+        "firstOutOrEnd": 21.89,
+        "timeLimit": 4.25,
+        "skill": 52.96,
+        "body": 47.04,
+        "trigger": 64.63,
+        "firstSeconds": 15.52,
+        "winTriggered": 69.21,
+        "winWithout": 24.04,
+        "focusPerEligible": 63.95,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            2419,
+            580,
+            98.64
+          ],
+          "hits": [
+            1938,
+            580,
+            98.64
+          ],
+          "flashes": [
+            460,
+            380,
+            64.63
+          ],
+          "flashHits": [
+            297,
+            261,
+            44.39
+          ],
+          "dodges": [
+            342,
+            239,
+            40.65
+          ],
+          "focus": [
+            440,
+            188,
+            31.97
+          ],
+          "zone": [
+            807,
+            442,
+            75.17
+          ],
+          "ult": [
+            458,
+            380,
+            64.63
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 588,
+        "win": 51.7,
+        "medianSeconds": 22.2,
+        "firstOutOrEnd": 22.2,
+        "timeLimit": 6.63,
+        "skill": 62.44,
+        "body": 37.56,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 51.7,
+        "winWithout": null,
+        "focusPerEligible": 59.52,
+        "focusEligible": 294,
+        "fields": {
+          "cycles": [
+            1700,
+            588,
+            100
+          ],
+          "shells": [
+            5509,
+            588,
+            100
+          ],
+          "rounds": [
+            5415,
+            588,
+            100
+          ],
+          "landed": [
+            3585,
+            585,
+            99.49
+          ],
+          "hits": [
+            3990,
+            585,
+            99.49
+          ],
+          "focus": [
+            382,
+            175,
+            29.76
+          ],
+          "zone": [
+            26760,
+            341,
+            57.99
+          ],
+          "ult": [
+            1269,
+            562,
+            95.58
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 588,
+        "win": 52.55,
+        "medianSeconds": 21.07,
+        "firstOutOrEnd": 21.07,
+        "timeLimit": 3.06,
+        "skill": 44.05,
+        "body": 55.95,
+        "trigger": 97.62,
+        "firstSeconds": 2.65,
+        "winTriggered": 53.66,
+        "winWithout": 7.14,
+        "focusPerEligible": 49.32,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            3547,
+            588,
+            100
+          ],
+          "hits": [
+            2519,
+            584,
+            99.32
+          ],
+          "reels": [
+            2702,
+            574,
+            97.62
+          ],
+          "collisions": [
+            814,
+            435,
+            73.98
+          ],
+          "focus": [
+            680,
+            145,
+            24.66
+          ],
+          "zone": [
+            615,
+            435,
+            73.98
+          ],
+          "ult": [
+            1438,
+            512,
+            87.07
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 588,
+        "win": 49.83,
+        "medianSeconds": 20.63,
+        "firstOutOrEnd": 20.63,
+        "timeLimit": 3.4,
+        "skill": 58.11,
+        "body": 41.89,
+        "trigger": 100,
+        "firstSeconds": 2.88,
+        "winTriggered": 49.83,
+        "winWithout": null,
+        "focusPerEligible": 78.23,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            11302,
+            588,
+            100
+          ],
+          "hits": [
+            6778,
+            588,
+            100
+          ],
+          "installs": [
+            17026,
+            588,
+            100
+          ],
+          "recalls": [
+            3909,
+            588,
+            100
+          ],
+          "recallHits": [
+            2725,
+            562,
+            95.58
+          ],
+          "bleeds": [
+            258,
+            222,
+            37.76
+          ],
+          "focus": [
+            3204,
+            230,
+            39.12
+          ],
+          "zone": [
+            805,
+            492,
+            83.67
+          ],
+          "ult": [
+            1555,
+            453,
+            77.04
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 588,
+        "win": 47.28,
+        "medianSeconds": 23.97,
+        "firstOutOrEnd": 23.97,
+        "timeLimit": 7.48,
+        "skill": 48.2,
+        "body": 51.8,
+        "trigger": 99.15,
+        "firstSeconds": 6,
+        "winTriggered": 47.68,
+        "winWithout": 0,
+        "focusPerEligible": 55.44,
+        "focusEligible": 294,
+        "fields": {
+          "codes": [
+            0,
+            423,
+            1141,
+            1191,
+            188,
+            304,
+            1387,
+            807,
+            14,
+            22
+          ],
+          "trials": [
+            1785,
+            583,
+            99.15
+          ],
+          "objections": [
+            228,
+            166,
+            28.23
+          ],
+          "guilty": [
+            1506,
+            579,
+            98.47
+          ],
+          "third": [
+            299,
+            299,
+            50.85
+          ],
+          "focus": [
+            233,
+            163,
+            27.72
+          ],
+          "zone": [
+            931,
+            479,
+            81.46
+          ],
+          "ult": [
+            1142,
+            475,
+            80.78
+          ]
+        }
+      }
+    },
+    "independent": {
+      "sig_iai": {
+        "samples": 588,
+        "win": 48.81,
+        "medianSeconds": 20.4,
+        "firstOutOrEnd": 20.4,
+        "timeLimit": 2.21,
+        "skill": 52.64,
+        "body": 47.36,
+        "trigger": 56.46,
+        "firstSeconds": 15,
+        "winTriggered": 68.37,
+        "winWithout": 23.44,
+        "focusPerEligible": 57.48,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            2284,
+            572,
+            97.28
+          ],
+          "hits": [
+            1852,
+            571,
+            97.11
+          ],
+          "flashes": [
+            412,
+            332,
+            56.46
+          ],
+          "flashHits": [
+            262,
+            218,
+            37.07
+          ],
+          "dodges": [
+            338,
+            234,
+            39.8
+          ],
+          "focus": [
+            381,
+            169,
+            28.74
+          ],
+          "zone": [
+            808,
+            422,
+            71.77
+          ],
+          "ult": [
+            410,
+            332,
+            56.46
+          ]
+        }
+      },
+      "sig_siege": {
+        "samples": 588,
+        "win": 51.19,
+        "medianSeconds": 20.78,
+        "firstOutOrEnd": 20.78,
+        "timeLimit": 4.42,
+        "skill": 62.2,
+        "body": 37.8,
+        "trigger": 100,
+        "firstSeconds": 5.35,
+        "winTriggered": 51.19,
+        "winWithout": null,
+        "focusPerEligible": 65.65,
+        "focusEligible": 294,
+        "fields": {
+          "cycles": [
+            1651,
+            588,
+            100
+          ],
+          "shells": [
+            5310,
+            588,
+            100
+          ],
+          "rounds": [
+            5220,
+            588,
+            100
+          ],
+          "landed": [
+            3382,
+            576,
+            97.96
+          ],
+          "hits": [
+            3758,
+            576,
+            97.96
+          ],
+          "focus": [
+            386,
+            193,
+            32.82
+          ],
+          "zone": [
+            26968,
+            340,
+            57.82
+          ],
+          "ult": [
+            1248,
+            575,
+            97.79
+          ]
+        }
+      },
+      "sig_angler": {
+        "samples": 588,
+        "win": 53.91,
+        "medianSeconds": 20.13,
+        "firstOutOrEnd": 20.13,
+        "timeLimit": 2.72,
+        "skill": 44.77,
+        "body": 55.23,
+        "trigger": 98.81,
+        "firstSeconds": 2.77,
+        "winTriggered": 54.39,
+        "winWithout": 14.29,
+        "focusPerEligible": 48.3,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            3468,
+            588,
+            100
+          ],
+          "hits": [
+            2442,
+            587,
+            99.83
+          ],
+          "reels": [
+            2627,
+            581,
+            98.81
+          ],
+          "collisions": [
+            751,
+            434,
+            73.81
+          ],
+          "focus": [
+            684,
+            142,
+            24.15
+          ],
+          "zone": [
+            640,
+            455,
+            77.38
+          ],
+          "ult": [
+            1412,
+            520,
+            88.44
+          ]
+        }
+      },
+      "sig_bido": {
+        "samples": 588,
+        "win": 50.34,
+        "medianSeconds": 19.95,
+        "firstOutOrEnd": 19.95,
+        "timeLimit": 2.38,
+        "skill": 56.88,
+        "body": 43.12,
+        "trigger": 100,
+        "firstSeconds": 2.88,
+        "winTriggered": 50.34,
+        "winWithout": null,
+        "focusPerEligible": 78.23,
+        "focusEligible": 294,
+        "fields": {
+          "casts": [
+            10904,
+            588,
+            100
+          ],
+          "hits": [
+            6559,
+            588,
+            100
+          ],
+          "installs": [
+            16419,
+            588,
+            100
+          ],
+          "recalls": [
+            3780,
+            588,
+            100
+          ],
+          "recallHits": [
+            2514,
+            555,
+            94.39
+          ],
+          "bleeds": [
+            234,
+            210,
+            35.71
+          ],
+          "focus": [
+            3131,
+            230,
+            39.12
+          ],
+          "zone": [
+            786,
+            483,
+            82.14
+          ],
+          "ult": [
+            1502,
+            462,
+            78.57
+          ]
+        }
+      },
+      "sig_judge": {
+        "samples": 588,
+        "win": 45.07,
+        "medianSeconds": 23.54,
+        "firstOutOrEnd": 23.54,
+        "timeLimit": 5.78,
+        "skill": 48.34,
+        "body": 51.66,
+        "trigger": 98.64,
+        "firstSeconds": 6.2,
+        "winTriggered": 45.69,
+        "winWithout": 0,
+        "focusPerEligible": 51.7,
+        "focusEligible": 294,
+        "fields": {
+          "codes": [
+            0,
+            424,
+            1062,
+            1180,
+            186,
+            306,
+            1321,
+            804,
+            15,
+            17
+          ],
+          "trials": [
+            1752,
+            580,
+            98.64
+          ],
+          "objections": [
+            249,
+            165,
+            28.06
+          ],
+          "guilty": [
+            1448,
+            576,
+            97.96
+          ],
+          "third": [
+            272,
+            272,
+            46.26
+          ],
+          "focus": [
+            234,
+            152,
+            25.85
+          ],
+          "zone": [
+            889,
+            470,
+            79.93
+          ],
+          "ult": [
+            1103,
+            478,
+            81.29
+          ]
+        }
+      }
+    }
+  }
+}

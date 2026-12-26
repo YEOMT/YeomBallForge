@@ -1,3 +1,4 @@
+import {five321} from './signature-five321.js';
 import {five315} from './signature-five315.js';
 import {four314} from './signature-four314.js';
 import {four313} from './signature-four313.js';
@@ -6,15 +7,15 @@ import {expansionData} from './signature-expansion.js';
 import {roster392} from './signature-roster392.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.19.0';
+export const SIGNATURE_VERSION='3.21.0';
 export const SIGNATURE_RULESET='signature-v3';
-export const ABILITY_REVISION=25;
-// The order defines the ten equiprobable intervals for signature offers.
+export const ABILITY_REVISION=26;
+// The order defines the twelve equiprobable intervals for signature offers.
 // Legacy forge rooms still use the three classes from economy.js.
-export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden"]);
+export const SIGNATURE_HIDDEN_CLASSES=Object.freeze(["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge"]);
 export const AUGMENT_LEVELS=Object.freeze([3,6,9,12,15,18,20]);
 export const SIGNATURE_META=Object.freeze({rulesetId:SIGNATURE_RULESET,buildVersion:SIGNATURE_VERSION,
-  contentVersion:SIGNATURE_VERSION,combatVersion:'3.19.0',economyVersion:'signature-economy-v3.18.0',abilityRevision:ABILITY_REVISION});
+  contentVersion:SIGNATURE_VERSION,combatVersion:'3.21.0',economyVersion:'signature-economy-v3.18.0',abilityRevision:ABILITY_REVISION});
 const artwork={crimson:'fire',frost:'ice',bolt:'lightning',mace:'mace',seed:'seed',blade:'moon',portal:'dimension',
   summoner:'summon',crystal:'crystal',beam:'wave',cue_master:'billiard',scrap_mech:'robot',prism:'prism',gravity:'gravity',hourglass:'hourglass',
   gomu_pirate:'gomu_pirate',muhahan:'muhahan'};
@@ -27,7 +28,7 @@ const record=c=>({...c,visualId:artwork[c.id]??c.id.slice(4),hidden:SIGNATURE_HI
 // builds into the queue, class change, hidden draw or fresh local presets.
 const archived=expansionData.find(c=>c.id==='sig_bomb');
 export const SIGNATURE_ARCHIVE=freeze({sig_bomb:record(archived)});
-const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]:c),...roster392.slice(1),...six311,...four313,...four314,...five315];
+const active=[...signatureData,...expansionData.map(c=>c===archived?roster392[0]:c),...roster392.slice(1),...six311,...four313,...four314,...five315,...five321];
 export const SIGNATURE_CLASSES=freeze(Object.fromEntries(active.map(c=>[c.id,record(c)])));
 // The inventory and upgrade receipts preserve the five distinct form
 // titles. Class labels in the forge, broadcast and new results can be fixed.

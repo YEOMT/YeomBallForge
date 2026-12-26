@@ -46,7 +46,7 @@ test('Local v3 lesson carries pending choices and duplicate-safe receipts across
 });
 
 test('Practice offers the same twelve candidates only after confirmation of a paid Lv.5 success',()=>{
-  const jobs=["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden"];
+  const jobs=["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge"];
   for(const [index,classId] of jobs.entries()){
     const l=lesson(),inv=l.inventory;
     const draws=[0,0,0,0,.029999,(index+.5)/jobs.length];

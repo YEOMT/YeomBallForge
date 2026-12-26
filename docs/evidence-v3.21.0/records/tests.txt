@@ -1,0 +1,52 @@
+✔ X03 · solo consent, resume, replay and a teacher-led cup over local WebSockets (46728.7729ms)
+ℹ {"league":{"seed":1221189690,"ticks":2005,"frames":336,"workingBytes":755603},"final":{"seed":0.7937355700414628,"ticks":1675}}
+✔ J01 · judge observes paid attacks, one original root, and a real outward impact instead of a second assault (395.7693ms)
+✔ J01 · same-tick order, cooldown, independent installation IDs and exclusion of allies (118.7228ms)
+✔ J01 · 6A, 9A and 12A change only their own motor threshold, escape duration and approach window (9.4768ms)
+✔ J02 · all seven sentences attach to a confirmed verdict, never to full defense (16.9538ms)
+✔ J02 · disarm delays an ordinary timer only once, preserves a charge already in flight and does not also fine (104.4582ms)
+✔ J03 · a paid single impact from the actual defendant can interrupt through the deadline, never after it (12.1126ms)
+✔ J03 · 3C, 6C, 9C and 15C defend only during the hearing. 12C and focus C shorten retry and preserve one missing incident (2.6098ms)
+✔ J04 · 3A, 18A, 20A abbreviate collection with a 21 tick floor. Focus A permits one pair after four seconds (5.4441ms)
+✔ J04 · quick arrest inserts one supporting clue, robust hearing collapses only if fourth evidence is still absent (3.9368ms)
+✔ J04 · 18C and 20A have an exact 0.4s floor, 15A affects post-verdict cooldown only (2.8435ms)
+✔ J05 · 3B, 6B, 9B, 12B, 15B, 18B and focus B add only to the applicable verdict, penalty and healing (80.4166ms)
+✔ J05 · 20B prison ends with a single extra hit and the same attack ID (8.8257ms)
+✔ J05 · same-tick cases break ties by seat order. 20C is once per judge and never totals multiple defendants (9.3718ms)
+✔ X04–05 · siege/judge/bido/angler exact outcomes, damage, skip and random-access round trip (5762.9483ms)
+✔ X04–05 · iai/bido/angler/judge exact outcomes, damage, skip and random-access round trip (5200.7842ms)
+✔ X04 · real HP apportionment of lethal simultaneous hits determines six awards and excludes overkill (102.26ms)
+✔ X05 · actual rev25 first, middle and last packed examples use the current browser decoder without simulating (312.7011ms)
+✔ X05 · full forty-second ranked duel fits 401 frames, cached reads and replay response (2765.0502ms)
+ℹ {"seed":3229,"frames":401,"workingBytes":715581,"responseBytes":707646}
+✔ X04 · third golden goal preempts a pending execution, preserves both HP bars and credits the finish once (8.4917ms)
+✔ S01 · real clock, silent motor, same collision body and retained outside momentum, release at last landing + 21 (317.6704ms)
+✔ S01 · 3A, 6A, 9A, 12A, 15A and 12B use separate mobile and deployment clocks (6.1879ms)
+✔ S02 · a shell only lands on its fixed point. Inner, outer, edge, blind zone and 6B boundary (101.9045ms)
+✔ S02 · 3B, 9B and 18B lock a once-reflected prediction no later than first landing (2.1176ms)
+✔ S02 · additive 3C, 6C, 9C, 12C, 15B, 18C and focus C, preserved outside the casting domain (2.3077ms)
+✔ S03 · 15C, 18A, both forms of awakening and grab delay preserve ordinary collision rules (2.7041ms)
+✔ S04 · focus A fan and ultimate A carpet never multiply. Per-target budgets tie both releases to the announced roots (4.3544ms)
+✔ S04 · focus B miss cap, actual hit clears tracking, 20B radius and damage, no charge use before space exists (6.3631ms)
+✔ S04 · 20C adds a single reserve cycle, preserves airborne shells, caps protection, releases normally (1.6772ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102927.7152
+
+S02 · Lv.10/16/20
+✔ S02 · a shell only lands on its fixed point. Inner, outer, edge, blind zone and 6B boundary (685.6763ms)
+✔ S02 · 3B, 9B and 18B lock a once-reflected prediction no later than first landing (2.0598ms)
+✔ S02 · additive 3C, 6C, 9C, 12C, 15B, 18C and focus C, preserved outside the casting domain (5.6203ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4859.6776

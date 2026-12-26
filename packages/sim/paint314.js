@@ -34,6 +34,7 @@ function install(c,f,e){
   const l={side:e.side,...span(e.coord,len,e.max),arm,end:arm+210+30*(c.s.focus==='b')+30*(p(12)==='b'),group:++f.serial,kind:'original',
     pattern:f.pattern,boost:0,ult};
   if(old&&old.kind!=='repeat')f.misses++;
+  c.installed?.('paint/'+l.group);
   if(f.misses>=2&&p(15)==='a'){l.boost+=.28;f.misses=0}
   if(previous&&p(6)==='a'&&overlap(l,previous)>=.5*Math.min(length(l),length(previous)))l.boost+=.12;
   if(f.stamp&&f.stamp.from<=tick&&!f.stamp.used&&p(12)==='c'){

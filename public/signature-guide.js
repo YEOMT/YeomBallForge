@@ -5,7 +5,7 @@ import {catalog as display} from './ball-catalog.js';
 import {ELEMENTS} from './packages/content/classes.js';
 import {signatureElement} from './packages/content/economy.js';
 
-const names={fire:'불',water:'물',lightning:'번개',earth:'대지',nature:'자연',neutral:'무속성'};
+const names={fire:'불',water:'물',lightning:'번개',earth:'대지',nature:'자연',wind:'바람',light:'빛',machine:'기계',neutral:'무속성'};
 const elementLabel=id=>ELEMENTS[id].icon+' '+names[id];
 const stages=[[2,'기본'],[16,'각성'],[20,'초월']];
 const unknown='<span class="sg-mystery" aria-label="미발견">???</span>';
@@ -13,8 +13,13 @@ function catalog(discovered){
   const known=new Set(discovered);
   return Object.keys(display).map(id=>classes[id]).map(c=>c.hidden&&!known.has(c.id)?{hidden:true}:c);
 }
-function face(c,level){
-  return portrait({classId:c.id,level:level-1},'art-card')+
+function face(c,level,compare=false){
+  const ball={classId:c.id,level:level-1};
+  const mobile=portrait(ball,'art-card');
+  const art=compare&&c.id==='sig_siege'?
+    '<span>'+mobile+'<small>기동형</small></span><span class="sg-deployed" aria-label="공성볼 전개형">'+
+    portrait({...ball,four:{form:'deployed'}},'art-card')+'<small>전개형</small></span>':mobile;
+  return art+
     '<span>'+esc(c.n[0])+'<small>'+esc(elementLabel(signatureElement(c.id))+' · '+display[c.id].style)+'</small><small>'+esc(display[c.id].intro)+'</small></span>';
 }
 function cards(rows,level){
@@ -64,7 +69,7 @@ export function bindGuide(root,discovered){
   const shelf=root.querySelector('.art-shelf'),rows=catalog(discovered);
   const zoom=shelf.querySelector('.sg-zoom'),list=shelf.querySelector('[data-shelf-list]');
   let level=2,current,element='all',rarity='all';
-  const show=()=>{zoom.firstElementChild.innerHTML=face(current,level);};
+  const show=()=>{zoom.firstElementChild.innerHTML=face(current,level,true);};
   const close=()=>{
     const opener=list.querySelector('[data-guide-job="'+current.id+'"]');
     current=null;zoom.hidden=true;zoom.firstElementChild.replaceChildren();list.hidden=false;

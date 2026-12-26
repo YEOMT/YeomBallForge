@@ -1,11 +1,11 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.19.0",
-  "combatVersion": "3.19.0",
+  "version": "3.21.0",
+  "combatVersion": "3.21.0",
   "finalModes": ["individual_tournament", "black_white", "league_only"],
-  "baseCommit": "bc704e039c8c12414ca765b669f79068ea1bd181",
+  "baseCommit": "2bdf762d7cc23b7a31c9f7f35673fe2970a44b15",
   "rulesetId": "signature-v3",
-  "abilityRevision": 25,
+  "abilityRevision": 26,
   "economyVersion": "signature-economy-v3.18.0",
   "duo": {"size":260,"teamSize":2,"duoRoomHpMultiplier":1.2,"cupStart":"teacher","blackWhiteStart":"teacher","challengeCooldownSeconds":10,"partnerTicketTransfer":true,"formationSeconds":60,"pairSeconds":15,"consentSeconds":20,"friendlyDamage":false,"goalsPerElimination":3},
   "specialization":{"levels":[3,6,9,12,15,18],"visualAt":2,"activateAt":4},
@@ -161,7 +161,7 @@
     "candidateCount": 3,
     "fromDisplayLevel": 5,
     "offerMs": 30000,
-    "uniform": ["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden"],
+    "uniform": ["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge"],
     "allowRepeatPaidSuccess": true
   },
   "room": {
@@ -169,7 +169,7 @@
     "reward": 2,
     "streakMilestones": [3, 5, 7, 10],
     "streakBonus": [1, 2, 3, 4],
-    "classOffer": {"fixed":"sig_pure_basic","random":4,"freeRerolls":1},
+    "classOffer": {"fixed":"sig_pure_basic","random":5,"freeRerolls":1},
     "slotCount": 2,
     "quizSec": 60,
     "firstForgeSec": 60,

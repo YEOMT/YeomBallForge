@@ -207,7 +207,10 @@ function daesong(c,phase,e){
     const dx=t.x-b.x,dy=t.y-b.y,d=Math.hypot(dx,dy);
     if(f.phase==='wait'){
       if(f.repeatAt===tick)beginCombo(c,f,true);
-      else if(tick>=f.end&&d<=(9+(p(6)==='c'))*b.r)beginCombo(c,f,false);
+      else if(tick>=f.end&&d<=(9+(p(6)==='c'))*b.r){
+        if(!c.ult&&c.disarmed?.())f.end=tick+21;
+        else beginCombo(c,f,false);
+      }
     }
     if(f.phase==='guard'){
       f.angle=Math.atan2(dy,dx);

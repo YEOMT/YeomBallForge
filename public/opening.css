@@ -213,3 +213,8 @@
   .art-shelf .art-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .art-shelf .art-grid .sg-card{padding:12px 7px;font-size:15px}
 }
+
+.sg-zoom>div:has(.sg-deployed){display:grid;grid-template-columns:1fr 1fr;align-items:start;max-width:100%;padding:20px 12px 0 0;column-gap:24px}
+.sg-zoom>div:has(.sg-deployed)>span:last-child{grid-row:2;grid-column:1/-1}
+.sg-zoom>div:has(.sg-deployed) .art-card{width:min(25vw,29dvh,198px);--diameter:min(25vw,29dvh,198px)}
+.sg-zoom .sg-deployed{display:grid;justify-items:center;grid-column:2;grid-row:1}

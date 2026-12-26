@@ -30,6 +30,7 @@ function warn(c,q){
   const {b,t,s,tick}=c,dx=t.x-b.x,dy=t.y-b.y;
   const {range,warning}=fangStats(c);
   if(Math.hypot(dx,dy)>range){q.readyAt=tick+12;return;}
+  if(!c.ult&&c.disarmed?.()){q.readyAt=tick+21;return;}
   const angle=Math.atan2(dy,dx),until=tick+warning,ult=c.use();
   const rootAttackId=c.a.id+':fang:'+b.tie+':'+tick;
   const abilityId=ult?s.ultimate.id:'v3:sig_vampire:base:a';

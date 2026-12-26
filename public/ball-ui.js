@@ -1,6 +1,6 @@
 import {signatureStats,signatureProfile,ordinaryBodyScale} from './packages/content/signature-stats.js';
 import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
-import {resolveBallVisual} from './visual-assets.js';
+import {resolveBallVisual,barrelUrl} from './visual-assets.js';
 import {displayLevelText,signatureElement} from './packages/content/economy.js';
 import {catalog} from './ball-catalog.js';
 import { CLASSES, SIGNATURE_PROFILES, ELEMENTS, COMBAT } from './packages/content/classes.js';
@@ -30,9 +30,11 @@ export function portraitUrl(ball,large=false){
 
 export function portrait(ball, className = '') {
   const v=resolveBallVisual(ball),large=className.includes('hero')||className.includes('art-card');
-  const backup=v.visualId?' data-ball-fallback="'+v.classId+'" data-ball-stage="'+v.stage+'" data-ball-kind="'+(large?'card':'icon')+'"':'';
+  const backup=v.visualId?' data-ball-fallback="'+v.classId+'" data-ball-stage="'+(['attack','deployed'].includes(v.form)?v.form+'-':'')+v.stage+'" data-ball-kind="'+(large?'card':'icon')+'"':'';
   const src=portraitSource(v,large);
-  return '<span class="ball-portrait ' + className + '" style="--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(src) + '" alt="" decoding="async" loading="lazy"></span>';
+  const barrel=barrelUrl(v);
+  const gun=barrel?'<img style="position:absolute;left:39%;top:'+(v.form==='deployed'?'12.6%':'18%')+';width:'+(v.form==='deployed'?'83.4%':'71.2%')+';height:auto;transform-origin:15% 50%;transform:translateY(-50%) rotate(-12deg);pointer-events:none" src="'+htmlEsc(barrel)+'" alt="" decoding="async" loading="lazy">':'';
+  return '<span class="ball-portrait ' + className + '" style="'+(barrel?'position:relative;overflow:visible;':'')+'--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(src) + '" alt="" decoding="async" loading="lazy">'+gun+'</span>';
 }
 
 export function weightLine(ball,{compact=false,party=false}={}){

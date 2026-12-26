@@ -218,6 +218,7 @@ function activate(c,s,w){
   }
   const zone=w.zone&&c.zone(w);
   w.active=true;
+  c.installed?.(w.wallId);
   w.sourceRoot=g.root.id;
   w.damage=g.budget*(g.ult==='c'?.7:1)/g.count;
   w.remainingDurability=2.5*(1+(p(6)==='a'?.10:0)+(p(15)==='a'?.10:0)+
@@ -279,7 +280,10 @@ export function mason311(c,phase){
       else activate(c,s,w);
     }
   }
-  if(c.tick>=s.ready&&!a.mason311.some(w=>w.c===c))prepare(c,s);
+  if(c.tick>=s.ready&&!a.mason311.some(w=>w.c===c)){
+    if(!c.ult&&c.disarmed?.())s.ready=c.tick+21;
+    else prepare(c,s);
+  }
 }
 
 export function masonSnapshot(b){
