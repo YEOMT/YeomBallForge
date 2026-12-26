@@ -197,6 +197,9 @@ async function run(n){
     await until(()=>first.pupils.every(p=>party(p).invite?.id===cancelled.inviteId),'four seats');
     await reject(teacher,'duo.consent',cancelled);
     await send(first.issuer,'duo.withdraw',cancelled);
+    await reject(first.issuer,'duo.challenge',{duoId:first.target});
+    // A withdrawal starts a ten-second challenge cooldown on the server clock.
+    for(let i=0;i<10;i++)await pump(1000);
     assert.equal(r.ranking.active.size,0);
     await Promise.all(pairs.map(async pair=>{
       pair.ask=await send(pair.issuer,'duo.challenge',{duoId:pair.target});

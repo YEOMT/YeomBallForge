@@ -1,0 +1,131 @@
+class,level,side,choice,engine,assertions
+sig_iai,3,a,쾌속,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,3,b,칼끝,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,3,c,예리함,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,6,a,속검,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,6,b,여유,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,6,c,강검,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,9,a,바람걸음,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,9,b,축기,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,9,c,잔흔,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,12,a,재정비,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,12,b,검로,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,12,c,격풍,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,15,a,무영보,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,15,b,재축적,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,15,c,급소,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,16,a,이도류,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,16,b,무심,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,18,a,질풍,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,18,b,바람결,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,18,c,검압,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,20,a,섬광난무,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,20,b,무형검,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,20,c,천하일검,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,focus,a,신속발도,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,focus,b,검성,packages/sim/iai321.js,tests/iai321.test.js
+sig_iai,focus,c,필살일섬,packages/sim/iai321.js,tests/iai321.test.js
+sig_siege,3,a,급속장전,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,3,b,거리측정,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,3,c,중포탄,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,6,a,전개훈련,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,6,b,안전거리,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,6,c,폭발탄,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,9,a,속사,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,9,b,낙하가속,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,9,c,포구압,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,12,a,추가탄창,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,12,b,근접대응,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,12,c,충격파,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,15,a,재배치,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,15,b,직격,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,15,c,장갑판,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,16,a,자주포,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,16,b,요새,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,18,a,일제사격,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,18,b,탄도계산,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,18,c,고폭탄,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,20,a,융단폭격,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,20,b,천공중포,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,20,c,최후의 요새,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,focus,a,탄막포격,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,focus,b,관측사격,packages/sim/siege321.js,tests/siege321.test.js
+sig_siege,focus,c,벙커버스터,packages/sim/siege321.js,tests/siege321.test.js
+sig_angler,3,a,합사,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,3,b,몸통박치기,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,3,c,큰 바늘,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,6,a,릴 손잡이,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,6,b,여유줄,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,6,c,빠른 손,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,9,a,질긴 줄,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,9,b,물살,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,9,c,선수치기,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,12,a,초릿대,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,12,b,등치싸움,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,12,c,미끼,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,15,a,풀스윙,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,15,b,대어 강타,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,15,c,재투척,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,16,a,작살낚시,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,16,b,플라이피싱,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,18,a,급류,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,18,b,거센 파도,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,18,c,능숙한 손,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,20,a,월척,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,20,b,심해의 사슬,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,20,c,바다의 왕,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,focus,a,전동 릴,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,focus,b,참치잡이,packages/sim/angler321.js,tests/angler321.test.js
+sig_angler,focus,c,쌍낚시,packages/sim/angler321.js,tests/angler321.test.js
+sig_bido,3,a,손놀림,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,3,b,회귀,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,3,c,독날,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,6,a,풍차,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,6,b,비상,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,6,c,얇은 날,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,9,a,쾌투,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,9,b,넓은 칼끝,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,9,c,연속 베기,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,12,a,이중 투척,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,12,b,빠른 귀환,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,12,c,깊은 상처,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,15,a,장전,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,15,b,정중앙,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,15,c,상처 벌리기,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,16,a,만천화우,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,16,b,그림자 급습,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,18,a,잔영투척,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,18,b,칼바람,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,18,c,혈흔,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,20,a,천수귀환,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,20,b,무한비도,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,20,c,사망유희,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,focus,a,천라지망,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,focus,b,역류,packages/sim/bido321.js,tests/bido321.test.js
+sig_bido,focus,c,과다출혈,packages/sim/bido321.js,tests/bido321.test.js
+sig_judge,3,a,속기,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,3,b,벌금,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,3,c,의사봉,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,6,a,과속단속,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,6,b,추징,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,6,c,법복,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,9,a,추적,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,9,b,배상명령,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,9,c,위엄,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,12,a,현장검증,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,12,b,엄벌,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,12,c,신속심리,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,15,a,집중수사,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,15,b,구형,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,15,c,증인보호,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,16,a,현행범 체포,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,16,b,엄중 판결,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,18,a,잠복,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,18,b,최종변론,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,18,c,즉결심리,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,20,a,약식재판,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,20,b,무기징역,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,20,c,최후의 심판,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,focus,a,특별수사본부,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,focus,b,가중처벌,packages/sim/judge321.js,tests/judge321.test.js
+sig_judge,focus,c,법정모독죄,packages/sim/judge321.js,tests/judge321.test.js

@@ -1,0 +1,290 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.113",
+  "entry": [],
+  "errors": [],
+  "layouts": [
+    {
+      "name": "pair-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "landscape-844",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "broken": []
+    },
+    {
+      "name": "review-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "review-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "forge-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "consent-844",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "broken": []
+    },
+    {
+      "name": "league-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "league-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "cup-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "cup-360",
+      "width": 360,
+      "height": 760,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "battle-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "battle-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "battle-844",
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "broken": []
+    },
+    {
+      "name": "battle-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "rejoined-360",
+      "width": 360,
+      "height": 760,
+      "scrollWidth": 360,
+      "broken": []
+    },
+    {
+      "name": "awards-390",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    {
+      "name": "awards-1440",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    {
+      "name": "awards-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    },
+    {
+      "name": "replay-768",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "broken": []
+    }
+  ],
+  "matches": [
+    {
+      "winnerTeamId": "A",
+      "reason": "ko",
+      "tieRule": "alive",
+      "decisionTick": 1848,
+      "players": [
+        {
+          "teamId": "A",
+          "slot": "A1",
+          "alive": true,
+          "hp": 14.948991750000049,
+          "maxHp": 268.272,
+          "kills": 2
+        },
+        {
+          "teamId": "A",
+          "slot": "A2",
+          "alive": true,
+          "hp": 94.10900000000002,
+          "maxHp": 331.46495999999996,
+          "kills": 0
+        },
+        {
+          "teamId": "B",
+          "slot": "B1",
+          "alive": false,
+          "hp": 0,
+          "maxHp": 260.82,
+          "kills": 0
+        },
+        {
+          "teamId": "B",
+          "slot": "B2",
+          "alive": false,
+          "hp": 0,
+          "maxHp": 250.884,
+          "kills": 0
+        }
+      ]
+    }
+  ],
+  "replayChunks": 51,
+  "clock": "accelerated between captures",
+  "classes": [
+    "sig_angler",
+    "sig_iai",
+    "sig_siege",
+    "sig_pure_basic"
+  ],
+  "decodes": [
+    {
+      "label": "league",
+      "width": 1440,
+      "loaded": 0,
+      "failed": 0
+    },
+    {
+      "label": "league",
+      "width": 390,
+      "loaded": 36,
+      "failed": 0
+    },
+    {
+      "label": "battle",
+      "width": 390,
+      "loaded": 36,
+      "failed": 0
+    },
+    {
+      "label": "battle",
+      "width": 1440,
+      "loaded": 35,
+      "failed": 0
+    },
+    {
+      "label": "battle",
+      "width": 844,
+      "loaded": 36,
+      "failed": 0
+    },
+    {
+      "label": "battle",
+      "width": 768,
+      "loaded": 36,
+      "failed": 0
+    },
+    {
+      "label": "rejoined",
+      "width": 360,
+      "loaded": 30,
+      "failed": 0
+    },
+    {
+      "label": "replay",
+      "width": 768,
+      "loaded": 36,
+      "failed": 0
+    }
+  ],
+  "league": {
+    "winnerTeamId": "B",
+    "reason": "ko",
+    "tieRule": "alive",
+    "decisionTick": 1809,
+    "players": [
+      {
+        "teamId": "A",
+        "slot": "A1",
+        "alive": false,
+        "hp": 0,
+        "maxHp": 260.82,
+        "kills": 0
+      },
+      {
+        "teamId": "A",
+        "slot": "A2",
+        "alive": false,
+        "hp": 0,
+        "maxHp": 250.884,
+        "kills": 0
+      },
+      {
+        "teamId": "B",
+        "slot": "B1",
+        "alive": true,
+        "hp": 48.26716000000002,
+        "maxHp": 268.272,
+        "kills": 2
+      },
+      {
+        "teamId": "B",
+        "slot": "B2",
+        "alive": true,
+        "hp": 121.18856000000008,
+        "maxHp": 331.46495999999996,
+        "kills": 0
+      }
+    ]
+  },
+  "teacherResume": "ready",
+  "liveCaptureClock": "1/6 speed",
+  "landscapeCanvas": {
+    "x": 7,
+    "y": 1,
+    "width": 494.796875,
+    "height": 382
+  },
+  "studentResume": "live"
+}

@@ -1,4 +1,4 @@
-// node tools/balance321.mjs output-dir pilot|all|hold [workers]
+// node tools/balance321.mjs output-dir pilot|all|hold|duoProbe [workers]
 import {Worker, isMainThread, parentPort} from 'node:worker_threads';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
@@ -9,6 +9,14 @@ import {signaturePreset} from '../packages/content/signature-build.js';
 const ids=Object.keys(SIGNATURE_CLASSES);
 const patterns=['aaaaaaa','bbbbbbb','ccccccc','abcabca','cbabacb','bcaabcc'];
 function *schedule(mode){
+  if(mode==='duoProbe'){
+    // Re-sample both outliers with each partner, six new enemies and reversed sides.
+    for(const x of [45,47])for(let y=0;y<50;y++)for(let k=0;k<6;k++){
+      const n=x*50+y;
+      yield ['duo',20,8310000+n*10+k,[x,y,(n+13*k+21)%50,(n+7*k+33)%50],(k+n)%6];
+    }
+    return;
+  }
   const offset=mode==='hold'?170000000:0;
   for(let x=0;x<50;x++)for(let y=x+1;y<50;y++){
     const n=x*50+y;
@@ -89,7 +97,17 @@ if(!isMainThread){
   rows.sort((a,b)=>a.seed-b.seed||a.flip-b.flip);
   writeFileSync(out+'/battles.json.gz',gzipSync(JSON.stringify(rows)));
   console.log(rows.length);
-  for(const id of ids.slice(-5)){
+  if(mode==='duoProbe'){
+    const result=[['job','games','wins','pct']];
+    for(const id of [ids[45],ids[47]]){
+      const r=rows.map(m=>m.players[m.flip?2:0]).filter(p=>p.id===id);
+      const wins=r.filter(p=>p.win).length;
+      if(r.length!==600)throw Error('incomplete '+id);
+      result.push([id,r.length,wins,(100*wins/r.length).toFixed(2)]);
+    }
+    writeFileSync('docs/evidence-v3.21.0/duo-probe.csv',result.map(r=>r.join(',')).join('\n')+'\n');
+    console.log(result);
+  }else for(const id of ids.slice(-5)){
     const r=rows.filter(m=>m.mode==='duel'&&m.L===20).flatMap(m=>m.players.filter(p=>p.id===id));
     const sum=f=>+(r.reduce((n,p)=>n+f(p),0)/r.length).toFixed(3);
     console.log(id,r.length,sum(p=>p.win),sum(p=>p.damage),sum(p=>p.skill),JSON.stringify(Object.fromEntries(Object.keys(r[0].stats).filter(k=>typeof r[0].stats[k]==='number').map(k=>[k,sum(p=>p.stats[k]||0)]))));

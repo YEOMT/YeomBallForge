@@ -18,7 +18,7 @@ game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/';
 const report={engine,version:browser.version(),entry:[],errors:[],layouts:[],matches:[],replayChunks:0,clock:"accelerated between captures"};
 const shot=async(p,name)=>p.screenshot({path:out+'/'+engine+'-'+name+'.png',scale:'css',animations:'disabled',
-  mask:[p.locator('[data-qr]:visible, .sf-context .bf-copyable:visible, input[type=password]:visible')]});
+  maskColor:'#39424c',mask:[p.locator('[data-qr]:visible, .sf-context .bf-copyable:visible, input[type=password]:visible')]});
 // Keep the anonymous outcomes useful without retaining transient room or player identifiers.
 function outcome({winnerTeamId,reason,tieRule,decisionTick,players}){
   return {winnerTeamId,reason,tieRule,decisionTick,
@@ -73,6 +73,21 @@ const current=p=>view(p)?.matches.find(m=>m.matchId===view(p)?.currentMatchId);
 const stage=(label,step=0)=>until(()=>pages.every(p=>view(p)?.stage===label),label,step);
 async function capture(p,label){
   await p.evaluate(()=>document.fonts.ready);
+  if(fifty&&['league','battle','rejoined','replay'].includes(label)){
+    // Observe the renderer's own cache. Do not fetch or inject missing art.
+    await p.waitForFunction(async()=>{
+      const {assetLoadStats}=await import('./visual-assets.js');
+      const stats=assetLoadStats();
+      return stats.failed||stats.loaded>=4&&!stats.pending;
+    });
+    const decoded=await p.evaluate(async()=>{
+      const {assetLoadStats}=await import('./visual-assets.js');
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      return assetLoadStats();
+    });
+    assert.equal(decoded.failed,0,label+' decode failure');
+    (report.decodes??=[]).push({label,width:p.viewportSize().width,loaded:decoded.loaded,failed:decoded.failed});
+  }
   const layout=await p.evaluate(()=>({
     width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
     broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>new URL(i.src).pathname)
@@ -195,9 +210,12 @@ try{
   await Promise.all(pages.map(p=>p.locator('.ct-podium.title-tournament').waitFor()));
   for(const p of pages)assert.deepEqual(p.packet.room.results.awards,h.packet.room.results.awards);
   await Promise.all([capture(h,'awards'),capture(a,'awards'),capture(b,'awards')]);
-  await b.locator('details:has(.pair-schedule)>summary').click();
-  await b.locator('.pair-schedule [data-action=replay]').first().click();
-  await b.locator('dialog[open] .sf-replay canvas').first().waitFor();await wait(850);
+  const bracket=b.locator('details').filter({has:b.locator('summary',{hasText:'전체 대진과 다시보기'})}).first();
+  await bracket.waitFor();
+  if(!await bracket.evaluate(node=>node.open))await bracket.locator('summary').first().click();
+  await bracket.locator('[data-action=replay]').first().click();
+  await b.locator('dialog[open] .sf-replay canvas').first().waitFor();
+  await b.waitForFunction(()=>Number(document.querySelector('dialog[open] [data-replay-seek]')?.value)>0);
   await capture(b,'replay');
   assert.match(await b.locator('dialog[open] .bw-replay-score').innerText(),/듀오 토너먼트/);
   assert.doesNotMatch(await b.locator('dialog[open] .bw-replay-score').innerText(),/흑백|0점/);

@@ -7,9 +7,9 @@ import {fourView,defendFour} from '../packages/sim/four313.js';
 
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-7,x+' ≠ '+y);
 function siege(picks={},options={}){
-  const {focus,ult,zone,duo}=options;
+  const {focus,ult,zone,duo,level=20}=options;
   const ids=duo?['sig_siege','sig_pure_basic','sig_pure_basic','sig_pure_basic']:['sig_siege','sig_pure_basic'];
-  const a=createArena(ids.map((id,i)=>({...signaturePreset(id,i?1:19,ult??'b',zone??'a'),id:'s'+i,name:'same'})),
+  const a=createArena(ids.map((id,i)=>({...signaturePreset(id,i?1:level-1,ult??'b',zone??'a'),id:'s'+i,name:'same'})),
     {seed:'siege321',mode:duo?'duo':'duel'});
   const b=a.balls[0],s=b.sig,c=s.adapter,t=c.t;
   s.focus=focus;s.public.augmentPicks={...picks};
@@ -71,8 +71,9 @@ test('S01 · 3A, 6A, 9A, 12A, 15A and 12B use separate mobile and deployment clo
   assert.equal(y.f.bullets[0].born,483);assert.equal(y.f.next,579);
 });
 test('S02 · a shell only lands on its fixed point. Inner, outer, edge, blind zone and 6B boundary',()=>{
-  for(const [distance,want] of [[0,1.2],[15.3,1.2],[15.31,.8],[51,.8],[51.01,0]]){
-    const {a,t,c,f,fire,call}=siege();
+  for(const level of [10,16,20])for(const [distance,want] of [[0,1.2],[15.3,1.2],[15.31,.8],[51,.8],[51.01,0]]){
+    const {a,t,c,f,fire,call}=siege({},{level});
+    assert.equal(c.b.level,level-1);
     fire();const o=f.shots[0];
     near(o.x,160);near(o.y,110);
     t.x+=distance;call(359);assert.equal(a.pending.length,0);

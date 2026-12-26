@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "firstPage": {
+      "files": 2,
+      "bytes": 270222,
+      "newImages": []
+    },
+    "existing": {
+      "unit": "ms",
+      "samples": 100,
+      "median": 1.5,
+      "p95": 3.3,
+      "tick": 144,
+      "seed": 32140,
+      "spriteCalls": 53,
+      "knives": 0,
+      "classes": [
+        "sig_slot",
+        "sig_slot",
+        "sig_slot",
+        "sig_slot"
+      ],
+      "decodeFailures": 0
+    }
+  },
+  "after": {
+    "firstPage": {
+      "files": 2,
+      "bytes": 270222,
+      "newImages": []
+    },
+    "existing": {
+      "unit": "ms",
+      "samples": 100,
+      "median": 1,
+      "p95": 36.2,
+      "tick": 144,
+      "seed": 32140,
+      "spriteCalls": 53,
+      "knives": 0,
+      "classes": [
+        "sig_slot",
+        "sig_slot",
+        "sig_slot",
+        "sig_slot"
+      ],
+      "decodeFailures": 0
+    },
+    "newDuo": {
+      "unit": "ms",
+      "samples": 100,
+      "median": 1.8,
+      "p95": 2.6,
+      "tick": 372,
+      "seed": 321303,
+      "spriteCalls": 49,
+      "knives": 3,
+      "classes": [
+        "sig_angler",
+        "sig_siege",
+        "sig_bido",
+        "sig_judge"
+      ],
+      "decodeFailures": 0
+    },
+    "knives": {
+      "unit": "ms",
+      "samples": 100,
+      "median": 2.5,
+      "p95": 56.5,
+      "tick": 622,
+      "seed": 32140,
+      "spriteCalls": 70,
+      "knives": 24,
+      "classes": [
+        "sig_bido",
+        "sig_bido",
+        "sig_bido",
+        "sig_bido"
+      ],
+      "decodeFailures": 0
+    }
+  }
+}
