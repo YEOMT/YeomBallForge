@@ -91,7 +91,7 @@ function timeToHit(t,o,time,dt,vx,vy){
 function segment(c,o,time,dt,vx,vy){
   let first;
   for(const target of c.a.duo?c.b.foes:[c.t]){
-    if(!target.alive)continue;
+    if(!target.alive||target.submerged323)continue;
     const contact=timeToHit(target,o,time,dt,vx,vy);
     if(contact&&(!first||contact.u<first.u))first=contact;
   }
@@ -141,7 +141,7 @@ function fly(c,o){
 export function golden392(c,phase,e){
   const {b,s,tick,t}=c,q=s.state;
   if(phase==='init')Object.assign(q,{steel:[],spinCharge:0,readyAt:18,bodyAt:0});
-  if(phase==='before'&&tick>=q.readyAt&&!q.spinAim&&!q.twin&&!q.steel.length)warn(c,q);
+  if(phase==='before'&&!t.submerged323&&tick>=q.readyAt&&!q.spinAim&&!q.twin&&!q.steel.length)warn(c,q);
   if(phase==='init'||phase==='before'||phase==='post'||phase==='end')phiTick(c,phase);
   if(phase==='wall')outerBounce(c,e);
   if(phase==='contact'&&e.body&&!untouchable(t,tick)){

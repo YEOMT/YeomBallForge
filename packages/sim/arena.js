@@ -7,6 +7,9 @@ import {cycleArmor,activeArmor,endArmor,deniesMotion,separateAtBoundary} from '.
 import {movementSlow} from './domain-control.js';
 import {fourView,defendFour} from './four313.js';
 import {resistance321,place321,repeat321} from './five321.js';
+import {phaseFangs} from './blackfang323.js';
+import {transfer323} from './tagbomb323.js';
+import {settleRisks323} from './four323.js';
 import {bodyRemainder,guardRay,shieldContact} from './shadow313.js';
 import {recordTime,considerRewind,resolveRewind,splitSpectrum,collectColor,growSeed} from './identity3132.js';
 import {bendImpact,turnPhi317} from './phi3132.js';
@@ -176,7 +179,7 @@ function engageOnBounce(a, b, nx, ny) {
       s.bladeAim || s.punchAim || s.portalExit || b.hero && b.hero.phase !== 'idle' ||
       b.charge && ['beam','bolt','ninja'].includes(b.classId)) return;
   const target = a.duo ? b.sig.enemy : a.balls[0] === b ? a.balls[1] : a.balls[0];
-  if (!target.alive || target.hero?.phase === 'burrow') return;
+  if (!target.alive || target.submerged323 || target.hero?.phase === 'burrow') return;
   const point = projectedPoint(a, target, Math.min(.30, Math.sqrt(dist2(target, b)) / 360));
   const current = Math.atan2(b.vy, b.vx);
   const delta = Math.atan2(point.y - b.y, point.x - b.x) - current;
@@ -423,7 +426,7 @@ export function reward317(a,h){
 
 function nearby(a, center, range, owner, cap, exclude) {
   const max = range * range;
-  return a.balls.filter(b => b.alive && b !== owner && !allied(b,owner) && !exclude?.has(b.id) && dist2(b, center) <= max)
+  return a.balls.filter(b => b.alive && !b.submerged323 && b !== owner && !allied(b,owner) && !exclude?.has(b.id) && dist2(b, center) <= max)
     .sort((p, q) => dist2(p, center) - dist2(q, center) || p.tie - q.tie).slice(0, cap);
 }
 
@@ -433,7 +436,7 @@ function aimTarget(a,b,range=Infinity,origin=b){
 }
 
 function hit(a, source, target, kind, power, origin = source, options = {}) {
-  if(!target.alive||target.hp<=0||a.duo&&source&&(!source.alive||source!==target&&allied(source,target)))return;
+  if(target.submerged323||source?.submerged323||!target.alive||target.hp<=0||a.duo&&source&&(!source.alive||source!==target&&allied(source,target)))return;
   const [nx, ny] = unit(target.x - origin.x, target.y - origin.y);
   const h={ channel:'skill',source, target, kind, power, nx, ny, x: target.x - nx * target.r,
     y: target.y - ny * target.r, ...(origin.ownerId&&Number.isFinite(origin.angle)?{weaponAngle:origin.angle}:{}),...options,attackId:options.attackId??`${a.id}:${source?.id??'world'}:${a.tick}:${kind}` };
@@ -554,7 +557,7 @@ function onTimer(a, b) {
     case 'bolt':
     case 'ninja': {
       if (!b.charge) {
-        const target = a.duo?b.sig.enemy:nearby(a, b, Infinity, b, 1)[0];
+        const target = a.duo&&!b.sig.enemy.submerged323?b.sig.enemy:nearby(a, b, Infinity, b, 1)[0];
         if (!target) break;
         // Lock the cue once. A later wall bounce or change of target cannot steer it.
         const point=a.sig&&b.classId==='bolt'?boltPoint317(a,target,b.level):target;
@@ -646,7 +649,7 @@ function onTimer(a, b) {
         action(a,b,'beam');
         const range = cl.range ?? 310, dx = Math.cos(b.aim), dy = Math.sin(b.aim);
         const candidates = a.balls.filter(target => {
-          if (!target.alive || target === b || allied(target,b)) return false;
+          if (!target.alive || target.submerged323 || target === b || allied(target,b)) return false;
           const x = target.x - b.x, y = target.y - b.y, along = x * dx + y * dy;
           return along >= 0 && along <= range && Math.abs(x * dy - y * dx) <= target.r + (cl.beamR ?? 9)*combatScale(b,'beamR')*(b.trait?.id==='pulse_focus'?b.trait.params.width:1);
         }).sort((p, q) => dist2(p, b) - dist2(q, b) || p.tie - q.tie).slice(0, cl.maxTargets ?? 4);
@@ -758,7 +761,7 @@ function onTimer(a, b) {
 function move(a, b) {
   const { cl } = b;
   if(b.phiSpin)turnPhi317(a,b);
-  if(held(a,b)||isMotionFrozen(a,b)){b.px=b.x;b.py=b.y;return;}
+  if(!b.submerged323&&(held(a,b)||isMotionFrozen(a,b)||b.stun323>=a.tick)){b.px=b.x;b.py=b.y;return;}
   const pendulum=b.sig?.state.pendulum;
   if(pendulum&&movePendulum311(a,b,movementSlow(a,b)))return;
   // Close-range identities need a reachable contact window against autonomous
@@ -778,7 +781,8 @@ function move(a, b) {
   const nextSpeed = deployed?desired:pendulum?.motion==='return'?speed:flinching && b.dashUntil < a.tick ? Math.min(speed * .975, rules.speedCap) :
     clamp(speed + (desired - speed) * .075*(b.sig?.state.recovery??1), cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
   const [nx, ny] = unit(b.vx, b.vy);
-  const motor=restricted?Math.min(desired,nextSpeed):nextSpeed;
+  const f323=b.sig?.state.v323;
+  const motor=f323?.motor?f323.motor*(b.submerged323?1:factor):restricted?Math.min(desired,nextSpeed):nextSpeed;
   const heading=deployed&&!speed?b.sig.state.v321.direction:undefined;
   b.vx = (heading==null?nx:Math.cos(heading))*motor; b.vy = (heading==null?ny:Math.sin(heading))*motor;
   if(b.classId==='sig_rail')dispatch(b,'motor');
@@ -805,7 +809,7 @@ function move(a, b) {
   }
   b.previousAngle=b.angle;
   if(!(b.classId==='saw'&&(b.state.overheatUntil??-1)>=a.tick))b.angle = (b.angle + (cl.spin || .032)*combatScale(b,'spin')) % TAU;
-  if (!wall) return;
+  if (!wall||b.submerged323) return;
   if(b.phiSpin)delete b.phiSpin;
   if(b.armor)a.traceArmor?.(b,'wall');
   if(!deployed&&b.classId!=='sig_pure_basic')engageOnBounce(a, b, wallNx, wallNy);
@@ -853,6 +857,7 @@ function move(a, b) {
 // Scale only the ordinary contact component. Skill units, attack power
 // and a shot's reserved base are independent of this adjustment.
 export function ordinaryContact317(a,b,t){
+  if(b.sig?.state.v323?.phase==='lunge')return 0;
   if(!b.sig)return 1;
   if(b.classId==='sig_golden'&&b.kickPair?.ownerId===b.id&&b.kickPair.targetId===t.id)return 1;
   return ordinaryBodyScale(b.classId,b.level,!!a.duo);
@@ -970,7 +975,7 @@ function separateDuo(a){
   for(let i=0;i<4;i++){
     let separated=false;
     for(const {b,t} of a.duo.pairs){
-      if(!b.alive||!t.alive||b.grip||t.grip)continue;
+      if(!b.alive||!t.alive||b.submerged323||t.submerged323||b.grip||t.grip)continue;
       const dx=t.x-b.x,dy=t.y-b.y,min=b.r+t.r;
       if(dx*dx+dy*dy>=min*min)continue;
       const d=Math.hypot(dx,dy),nx=d?dx/d:1,ny=d?dy/d:0;
@@ -990,7 +995,7 @@ function collideDuo(a){
   const contacts=[];
   for(const r of a.duo.pairs){
     const {b,t}=r;
-    if(!b.alive||!t.alive||b.grip||t.grip||b.teleportedAt===a.tick||t.teleportedAt===a.tick)continue;
+    if(!b.alive||!t.alive||b.submerged323||t.submerged323||b.grip||t.grip||b.teleportedAt===a.tick||t.teleportedAt===a.tick)continue;
     const x=t.px-b.px,y=t.py-b.py,dx=t.x-b.x-x,dy=t.y-b.y-y;
     const min=b.r+t.r, gap=x*x+y*y-min*min;
     let time=0;
@@ -1015,7 +1020,7 @@ function collideDuo(a){
 function collide(a, b, c, relation) {
   const friendly=allied(b,c);
   const touching=relation?relation.touching:a.expansion?.touching;
-  if(held(a,b)||held(a,c))return;
+  if(b.submerged323||c.submerged323||held(a,b)||held(a,c))return;
   if(b.hero?.phase==='burrow'||c.hero?.phase==='burrow'||b.teleportedAt===a.tick||c.teleportedAt===a.tick)return;
   const min = b.r + c.r;
   const dx = c.x - b.x, dy = c.y - b.y;
@@ -1094,6 +1099,10 @@ function collide(a, b, c, relation) {
     const pair=relation.pair;
     if(pair)pair.energy=kineticEnergy(1 / totalInverse, measuredClosing);
   }
+  if(a.four323&&!touching&&actual>0&&measuredClosing>0){
+    b.blocked323=c.blocked323=a.tick;
+    if(a.tags323)transfer323(a,b,c,relation?.impactX??b.x+nx*b.r,relation?.impactY??b.y+ny*b.r);
+  }
   if(friendly||relation&&(touching||actual<=0||measuredClosing<=0))return;
   // A new dash is one attack root; an earlier ordinary body contact cannot consume its entire short window.
   const pendingStart = a.pending.length;
@@ -1138,7 +1147,7 @@ function orbitHits(a, b, live) {
   for (const w of weapons(b)) {
     heroCutWeapon(a,b,w,mechanics);
     for (const target of live) {
-      if (target === b || allied(target,b) || !swept(w.px, w.py, w.x, w.y, target, w.r + target.r)) continue;
+      if (target === b || target.submerged323 || allied(target,b) || !swept(w.px, w.py, w.x, w.y, target, w.r + target.r)) continue;
       const trinity = b.classId === 'trinity';
       if (!ready(b, (trinity ? 'triad' : w.id) + '/' + target.id, a.tick, b.cl.cooldown)) continue;
       action(a,b,'orbit',{target});
@@ -1310,6 +1319,7 @@ function applyDamage(a) {
     if (h.projectile?.cancelled) continue;
     if(h.cancelled)continue;
     const { target, source } = h;
+    if(target.submerged323||source?.submerged323)continue;
     if(a.duo&&(!target.alive||source&&(!source.alive||source!==target&&allied(source,target))))continue;
     if(a.duo&&source&&source!==target&&!h.duoArea&&!h.signatureBody&&h.channel!=='body'&&h.channel!=='dot'&&!h.wallContact&&h.kind!=='wallslam'){
       // An attack retains one damage budget. Secondary victims of a real
@@ -1387,7 +1397,7 @@ function applyDamage(a) {
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
       const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
-        resistance321(target,a.tick)*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
+        (h.king323?.3+.7*resistance321(target,a.tick):resistance321(target,a.tick))*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
       const pair = h.duoPair?.pair??a.impact?.pair;
       const bodyContact = pair?.hits.includes(h);
@@ -1395,6 +1405,10 @@ function applyDamage(a) {
       const prior = a.impact && actualPush>0 ? motion(target) : null;
       const denied=actualPush!==0&&deniesMotion(a,target,h.source,'kick');
       const kick=denied?0:addKick(target,h.nx,h.ny,actualPush / target.cl.mass * resistance);
+      if(a.four323&&kick>0){
+        target.blocked323=a.tick;
+        if(h.bat323)h.launched323=true;
+      }
       if(a.judges321&&kick>0){
         h.kick321=kick;
         target.forcedAt321=a.tick;
@@ -1426,7 +1440,7 @@ function applyDamage(a) {
       emit(a, spent?'resolve':'hit', h.kind, h.source, target, h.x, h.y, {
         ...(amount>0&&h.reward317?{reward317:h.reward317}:{}),
         ...(h.seedStage?{seedStage:h.seedStage}:{}),
-        ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: a.five321||h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
+        ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: a.five321||a.four323||h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,
         ...(h.block314?{guard314:h.block314}:{}),
         impulse:denied?0:actualPush,...(denied?{motionRejected:true}:{}),burningMultiplier:h.burningMultiplier,initialMaxHp:target.initialMaxHp??target.maxHp,wallContact:!!h.wallContact,impactOriginTick:h.impactOriginTick,wallCharged:!!h.wallCharged,wallFullyCharged:!!h.wallFullyCharged,domainId:h.domainId,reflected:a.sig?reflectedPower(h):Boolean(h.projectile?.reflected),creatorId:h.creatorId??h.projectile?.creatorId,reasonTags:h.reasonTags,procDepth:h.procDepth,evolutionId:h.evolutionId??h.projectile?.evolutionId,awakeningId:h.domainFallback?undefined:h.awakeningId??h.projectile?.awakeningId,
         ...(h.abilityId?{abilityId:h.abilityId,domainId:h.signatureDomain,procDepth:1,
@@ -1511,6 +1525,7 @@ function finish(a, reason) {
     ...(a.duo?resultFields(b):{}),
     ...(a.outcome?.goals?{goals:a.outcome.goals[b.id]}:{}),
     killedById: b.killedById, killedByName: b.killedByName, cause: b.cause,
+    ...(b.riskDamage?{riskDamage:round(b.riskDamage)}:{}),
     element: b.element, damage: round(b.damage), kills: b.kills, blocked: round(b.blocked),
     hp: round(b.hp), maxHp: b.maxHp, survived: round((b.elimTick ?? a.tick) / rules.hz), reason: a.reason,
   })).sort((b, c) => b.rank - c.rank);
@@ -1529,6 +1544,7 @@ export function stepArena(a) {
     const progress = (a.tick / rules.hz - rules.shrinkFrom) / (rules.rumbleSeconds - rules.shrinkFrom);
     a.inset = Math.min(a.width, a.height) * .30 * progress;
   }
+  if(a.fangs323)phaseFangs(a);
   let live = a.balls.filter(b => b.alive);
   if(a.duo){
     a.duo.areas??=new Map();
@@ -1588,7 +1604,7 @@ export function stepArena(a) {
     orbitHits(a, b, live);
   }
   if(a.hasHeroes)for(const b of live)heroWeapons(a,b,mechanics);
-  advanceObjects(a, live);
+  advanceObjects(a, a.fangs323?live.filter(b=>!b.submerged323):live);
   flushAtomicSwaps(a);
   flushHeroSpawns(a);
   for(const b of live){const edge=a.inset+b.r;b.x=clamp(b.x,edge,a.width-edge);b.y=clamp(b.y,edge,a.height-edge);}
@@ -1615,6 +1631,7 @@ export function stepArena(a) {
     }
   }
   for(const b of live)if(b.sig?.state.clock?.request)resolveRewind(a,b,emit);
+  if(a.four323)settleRisks323(a,emit);
   if(a.expansion)for(const b of live)dispatch(b,'post');
   if(a.mason311)masonBodies311(a);
   if(a.pendulum311)constrainPendulum311(a);
@@ -1666,8 +1683,9 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
     }
     return { id: b.id, name: b.name, level: b.level, ...(b.prestige?{prestige:b.prestige}:{}), ...(b.finalBulkPick?{finalBulkPick:b.finalBulkPick}:{}), tier: 20 - b.level, element: b.element, classId: b.classId,
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
-      ...(a.duo?{...resultFields(b),targetId:b.alive&&b.sig.enemy?.alive?b.sig.enemy.id:null}:{}),
+      ...(a.duo?{...resultFields(b),targetId:b.alive&&!b.submerged323&&b.sig.enemy?.alive&&!b.sig.enemy.submerged323?b.sig.enemy.id:null}:{}),
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
+      ...(b.riskDamage?{riskDamage:round(b.riskDamage)}:{}),
       ...(b.sig?.fourView?{four:fourView(b)}:{}),
       ...(b.sig?.sixView?{six:sixSnapshot(b)}:{}),
       ...(b.phiSpin?{phiSpin:{...b.phiSpin}}:{}),

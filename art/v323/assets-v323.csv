@@ -1,0 +1,102 @@
+class,source,kind,form,stage,key,px,pivotX,pivotY,path,description
+sig_stormcloud,stormcloud_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_card.png,"회청색 솜구름, 불만 어린 반쯤 감긴 눈에 하늘색 한 점. 차갑게 부푼 뺨과 빗방울 하나. · 기본 공 선택·전투"
+sig_stormcloud,stormcloud_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_core.png,"회청색 솜구름, 불만 어린 반쯤 감긴 눈에 하늘색 한 점. 차갑게 부푼 뺨과 빗방울 하나. · 기본 공 선택·전투"
+sig_stormcloud,stormcloud_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_icon.png,"회청색 솜구름, 불만 어린 반쯤 감긴 눈에 하늘색 한 점. 차갑게 부푼 뺨과 빗방울 하나. · 기본 공 선택·전투"
+sig_stormcloud,stormcloud_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_awaken_card.png,"짙어진 남색 뇌운, 머리에 짧은 은빛 피뢰침 세 갈래, 살짝 뜬 호박색 눈, 볼 양옆 작은 청색 균열. · 각성 후"
+sig_stormcloud,stormcloud_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_awaken_core.png,"짙어진 남색 뇌운, 머리에 짧은 은빛 피뢰침 세 갈래, 살짝 뜬 호박색 눈, 볼 양옆 작은 청색 균열. · 각성 후"
+sig_stormcloud,stormcloud_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_awaken_icon.png,"짙어진 남색 뇌운, 머리에 짧은 은빛 피뢰침 세 갈래, 살짝 뜬 호박색 눈, 볼 양옆 작은 청색 균열. · 각성 후"
+sig_stormcloud,stormcloud_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_transcend_card.png,"거의 검은 폭풍, 세 봉우리의 금속 끝이 왕관처럼 빛난다. 눈이 냉백색으로 노려보고 안쪽의 금색 번개가 윤곽을 밝힌다. · 초월 후"
+sig_stormcloud,stormcloud_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_transcend_core.png,"거의 검은 폭풍, 세 봉우리의 금속 끝이 왕관처럼 빛난다. 눈이 냉백색으로 노려보고 안쪽의 금색 번개가 윤곽을 밝힌다. · 초월 후"
+sig_stormcloud,stormcloud_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/stormcloud/ball_stormcloud_transcend_icon.png,"거의 검은 폭풍, 세 봉우리의 금속 끝이 왕관처럼 빛난다. 눈이 냉백색으로 노려보고 안쪽의 금색 번개가 윤곽을 밝힌다. · 초월 후"
+sig_stormcloud,stormcloud_charge,part,all,all,stormcloud_charge,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_charge.png,"성긴 청백색 전류 고리 한 토막. 중앙은 투명, 구름 바닥 모양의 작은 굴곡. · 폭풍 충전 1·2단계, 위치 다른 토막 1·2개"
+sig_stormcloud,stormcloud_charged,part,all,all,stormcloud_charged,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_charged.png,금빛 삼첨관 모양으로 번개 세 줄기가 밖을 향한 후광. 가운데 얼굴 자리 비우기. · 대낙뢰 준비 완료
+sig_stormcloud,stormcloud_rod,part,all,all,stormcloud_rod,256,0.14,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_rod.png,"은회색 접지대에서 오른쪽으로 갈라진 푸른 피뢰침. 왼쪽 장착면과 오른쪽 끝이 명확하다. · 외벽에 피뢰침 설치, 바깥 벽에서 안쪽으로 회전"
+sig_stormcloud,stormcloud_live_rod,part,all,all,stormcloud_live_rod,256,0.14,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_live_rod.png,"같은 접지대, 충전점에 금색 고리 하나, 가운데 푸른 도체의 날카로운 선 두 개. · 전류가 연결된 피뢰침"
+sig_stormcloud,stormcloud_capacitor,part,all,all,stormcloud_capacitor,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_capacitor.png,"맑고 둥근 금청색 전기 구슬 하나, 안의 단순한 꺾은 번개와 좌상단 광점. · 폭풍 게이지의 충전 단위"
+sig_stormcloud,stormcloud_spark,part,all,all,stormcloud_spark,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_spark.png,"교차한 짧은 흰 전기 파편 세 개, 청색 테두리. · 전선 접촉점에 감전"
+sig_stormcloud,stormcloud_build,part,all,all,stormcloud_build,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_build.png,작은 삼각 고리가 겹치고 꼭짓점마다 전류가 소용돌이치는 열린 섬광. · 세 번째 피뢰침 접속점 부근 예고
+sig_stormcloud,stormcloud_bolt,part,all,all,stormcloud_bolt,256,0.5,0.91,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_bolt.png,"위에서 아래로 길게 한 번 꺾이는 하늘색 벼락, 빛나는 흰 심, 하단의 뾰족한 끝. · 개별 낙뢰 하단을 서버 적중점에 고정"
+sig_stormcloud,stormcloud_impact,part,all,all,stormcloud_impact,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_impact.png,하늘색 뾰족한 감전 충격 자국과 흰 갈래 세 개. · 실제 명중 확인 직후
+sig_stormcloud,stormcloud_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/effects/stormcloud_aura.png,양끝에 구름이 감긴 가는 분리형 청색 전류 원. 중앙은 투명. · 각성 상태
+sig_stormcloud,stormcloud_greatbolt,part,all,all,stormcloud_greatbolt,256,0.5,0.91,public/assets/ball-v32/classes/stormcloud/parts/stormcloud_greatbolt.png,중앙의 굵은 백색 낙뢰와 양쪽에서 내려와 한 점에 합쳐지는 금색 갈래. · 대낙뢰 하단 고정
+sig_stormcloud,stormcloud_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/stormcloud/effects/stormcloud_ultimate_overlay.png,세 개의 뇌운에서 밖으로 퍼지는 백금빛 번개. 중앙의 얼굴 영역은 투명. · 초월 기술 방출
+sig_stormcloud,stormcloud_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/stormcloud/effects/stormcloud_domain_symbol_A.png,"단일 낙뢰 창이 가운데를 관통하는 끊어진 쐐기 세 개, 금색 강조. · 각성 영역 A가 열린 동안 바닥 투영"
+sig_stormcloud,stormcloud_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/stormcloud/effects/stormcloud_domain_symbol_B.png,푸른 전극 세 개와 바깥에 짧은 쇠창살이 둘러진 번개 감옥. · 각성 영역 B가 열린 동안 바닥 투영
+sig_blackfang,blackfang_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_card.png,"광택이 한 줄만 흐르는 통통한 검은 맹수, 한쪽 송곳니만 더 크게 드러난 장난스러운 미소. · 기본 공 선택·전투"
+sig_blackfang,blackfang_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_core.png,"광택이 한 줄만 흐르는 통통한 검은 맹수, 한쪽 송곳니만 더 크게 드러난 장난스러운 미소. · 기본 공 선택·전투"
+sig_blackfang,blackfang_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_icon.png,"광택이 한 줄만 흐르는 통통한 검은 맹수, 한쪽 송곳니만 더 크게 드러난 장난스러운 미소. · 기본 공 선택·전투"
+sig_blackfang,blackfang_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_awaken_card.png,보라색으로 밝힌 귀 두 개와 덥수룩한 두 갈래 갈기. 가늘어진 눈과 더 길어진 이빨. · 각성 후
+sig_blackfang,blackfang_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_awaken_core.png,보라색으로 밝힌 귀 두 개와 덥수룩한 두 갈래 갈기. 가늘어진 눈과 더 길어진 이빨. · 각성 후
+sig_blackfang,blackfang_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_awaken_icon.png,보라색으로 밝힌 귀 두 개와 덥수룩한 두 갈래 갈기. 가늘어진 눈과 더 길어진 이빨. · 각성 후
+sig_blackfang,blackfang_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_transcend_card.png,"검은 일식의 고리와 검붉은 갈기. 아래까지 크게 벌어진 위협적인 입과 매끄러운 아이보리 송곳니, 유혈 묘사 금지. · 초월 후"
+sig_blackfang,blackfang_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_transcend_core.png,"검은 일식의 고리와 검붉은 갈기. 아래까지 크게 벌어진 위협적인 입과 매끄러운 아이보리 송곳니, 유혈 묘사 금지. · 초월 후"
+sig_blackfang,blackfang_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/blackfang/ball_blackfang_transcend_icon.png,"검은 일식의 고리와 검붉은 갈기. 아래까지 크게 벌어진 위협적인 입과 매끄러운 아이보리 송곳니, 유혈 묘사 금지. · 초월 후"
+sig_blackfang,blackfang_pool,part,all,all,blackfang_pool,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_pool.png,"몸체 없는 납작한 보라 테두리 먹물 웅덩이, 가로로 긴 타원 한 개. 면은 검자색. · 잠복 중 본체 대체"
+sig_blackfang,blackfang_blink,part,all,all,blackfang_blink,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_blink.png,경계가 흐려지는 두 개의 가느다란 붉은 눈매. 동그란 홍채 없음. · 잠복 중 드문 깜박임
+sig_blackfang,blackfang_warning,part,all,all,blackfang_warning,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_warning.png,"두 붉은 눈이 활짝 떠지고 위로 갈라지는 핏빛 화살 모양 눈썹 두 개. · 사냥 예고, 웅덩이 중앙에서 눈 교체"
+sig_blackfang,blackfang_hungry,part,all,all,blackfang_hungry,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_hungry.png,"비스듬한 검은 입가에 흰 이빨 한 쌍이 반달을 이루는 표식, 붉은 테두리. · 포식 준비, 잠복과 노출 모두 보이게"
+sig_blackfang,blackfang_upper_jaw,part,all,all,blackfang_upper_jaw,256,0.5,0.72,public/assets/ball-v32/classes/blackfang/parts/blackfang_upper_jaw.png,"아치형 검보라 위턱과 아래로 향한 큰 송곳니 두 개, 중앙에 가늘게 갈라진 홈. · 물기 윗턱 하강"
+sig_blackfang,blackfang_lower_jaw,part,all,all,blackfang_lower_jaw,256,0.5,0.28,public/assets/ball-v32/classes/blackfang/parts/blackfang_lower_jaw.png,"넓적한 검자색 아래턱과 위쪽을 향한 짧은 뿔 모양 이빨, 위턱과 맞물릴 빈칸. · 물기 아래턱 상승"
+sig_blackfang,blackfang_tooth,part,all,all,blackfang_tooth,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_tooth.png,아이보리 송곳니 하나를 감싼 붉은 초승달. · 사냥 성공 횟수 표시
+sig_blackfang,blackfang_wake,part,all,all,blackfang_wake,256,0.84,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_wake.png,"우측을 향한 검은 부채꼴 발자국 두 갈래와 가는 라일락 외곽선. · 사냥 방향 예고 끝, 도약 진행 방향"
+sig_blackfang,blackfang_emerge,part,all,all,blackfang_emerge,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_emerge.png,바닥에서 솟아 흩어지는 검은 잉크와 보라색 테두리의 U자 파문. · 실체화 전환
+sig_blackfang,blackfang_pounce,part,all,all,blackfang_pounce,256,0.86,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_pounce.png,끝이 좌측으로 길게 찢어진 두 줄기 보라색 맹수 잔상. · 도약 중 후방 궤적
+sig_blackfang,blackfang_bite,part,all,all,blackfang_bite,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_bite.png,서로 엇갈려 닫히는 흰색과 자홍색 별 모양 이빨 자국 한 쌍. · 실제 사냥 적중
+sig_blackfang,blackfang_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/effects/blackfang_aura.png,짙은 보라 갈기처럼 끊어진 링과 작은 그림자 조각. · 실체 상태 각성 후광
+sig_blackfang,blackfang_return,part,all,all,blackfang_return,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_return.png,"초승달 모양으로 교차하는 두 검보라 잔흔, 빛나는 흰 끝. · 연속 물기 후속타"
+sig_blackfang,blackfang_eclipse,part,all,all,blackfang_eclipse,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/parts/blackfang_eclipse.png,"홍색 테두리 일식과 검은 반달이 겹치는 테두리, 가운데 투명. · 강화 포식이 닫히기 직전"
+sig_blackfang,blackfang_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/blackfang/effects/blackfang_ultimate_overlay.png,힘차게 파열되는 붉은 일식과 바깥쪽 상아색 송곳니 네 개. 가운데는 투명. · 초월 기술 방출
+sig_blackfang,blackfang_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/blackfang/effects/blackfang_domain_symbol_A.png,한 쌍의 이빨이 반대 방향으로 꼬리를 물어 원을 이루는 자홍 문양. · 각성 영역 A가 열린 동안 바닥 투영
+sig_blackfang,blackfang_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/blackfang/effects/blackfang_domain_symbol_B.png,"한 번에 닫히는 거대 위턱과 아래턱 문양, 중앙 여백이 선명한 붉은 원. · 각성 영역 B가 열린 동안 바닥 투영"
+sig_tagbomb,tagbomb_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_card.png,"한쪽 눈썹이 튀어 오른 당돌한 악동, 큰 주홍 매듭 머리띠에 연노랑 줄 한 가닥. · 기본 공 선택·전투"
+sig_tagbomb,tagbomb_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_core.png,"한쪽 눈썹이 튀어 오른 당돌한 악동, 큰 주홍 매듭 머리띠에 연노랑 줄 한 가닥. · 기본 공 선택·전투"
+sig_tagbomb,tagbomb_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_icon.png,"한쪽 눈썹이 튀어 오른 당돌한 악동, 큰 주홍 매듭 머리띠에 연노랑 줄 한 가닥. · 기본 공 선택·전투"
+sig_tagbomb,tagbomb_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_awaken_card.png,"머리띠 끝이 끝을 접은 광대모자처럼 두 갈래로 갈린다. 한쪽 홍채는 시곗바늘 형태, 얼굴 아래의 검붉은 그림자. · 각성 후"
+sig_tagbomb,tagbomb_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_awaken_core.png,"머리띠 끝이 끝을 접은 광대모자처럼 두 갈래로 갈린다. 한쪽 홍채는 시곗바늘 형태, 얼굴 아래의 검붉은 그림자. · 각성 후"
+sig_tagbomb,tagbomb_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_awaken_icon.png,"머리띠 끝이 끝을 접은 광대모자처럼 두 갈래로 갈린다. 한쪽 홍채는 시곗바늘 형태, 얼굴 아래의 검붉은 그림자. · 각성 후"
+sig_tagbomb,tagbomb_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_transcend_card.png,"세 개의 노란 방울을 단 자주색 광대 관, 숫자가 없는 금테 태엽 장식. 가운데는 익살맞은 살구색 얼굴 유지. · 초월 후"
+sig_tagbomb,tagbomb_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_transcend_core.png,"세 개의 노란 방울을 단 자주색 광대 관, 숫자가 없는 금테 태엽 장식. 가운데는 익살맞은 살구색 얼굴 유지. · 초월 후"
+sig_tagbomb,tagbomb_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/tagbomb/ball_tagbomb_transcend_icon.png,"세 개의 노란 방울을 단 자주색 광대 관, 숫자가 없는 금테 태엽 장식. 가운데는 익살맞은 살구색 얼굴 유지. · 초월 후"
+sig_tagbomb,tagbomb_panic,part,all,all,tagbomb_panic,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_panic.png,"작은 검은 점 동공과 위로 휜 눈썹, 떨리는 지그재그 입과 옆쪽 푸른 땀방울. 눈·입 부위만 교체하는 얼굴 패치. · 본체가 폭탄을 보유"
+sig_tagbomb,tagbomb_tease,part,all,all,tagbomb_tease,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_tease.png,"활짝 웃은 눈 두 개, 한쪽으로 혀를 내민 입. 눈·입 부위만 교체하는 얼굴 패치. · 적에게 폭탄이 넘어감"
+sig_tagbomb,tagbomb_dismay,part,all,all,tagbomb_dismay,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_dismay.png,"속눈썹이 쭈뼛 선 동그란 흰 눈과 작게 오므린 입, 사선 눈썹. 눈·입 교체 패치. · 아군 보유 시 원래 주인의 표정"
+sig_tagbomb,tagbomb_horror,part,all,all,tagbomb_horror,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_horror.png,"극도로 커진 흰 눈과 납작한 점 동공, 아래로 늘어난 작은 검은 입. 눈·입 교체 패치. · 자신에게 반환 또는 본인 최종 초읽기"
+sig_tagbomb,tagbomb_soot,part,all,all,tagbomb_soot,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_soot.png,"숯검댕에 둘러싸인 흰 눈 한 쌍과 삐죽한 입, 가는 연기 꼬리. 눈·입 교체 패치. · 본인 자폭 순간, 다른 공의 얼굴에 억지 합성 금지"
+sig_tagbomb,tagbomb_bomb,part,all,all,tagbomb_bomb,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_bomb.png,"검은 구형 시한폭탄, 휘어진 짧은 심지와 붉은 중간 띠, 중앙에는 장식이 없는 어두운 면. · 현재 소지자에게 부착"
+sig_tagbomb,tagbomb_hotbomb,part,all,all,tagbomb_hotbomb,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_hotbomb.png,"두툼한 가시와 주황색 균열이 난 주홍 폭탄, 심지 끝 불꽃 한 점. 중앙은 짙은 색. · 최종 초읽기와 전달 강화"
+sig_tagbomb,tagbomb_skullbomb,part,all,all,tagbomb_skullbomb,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_skullbomb.png,"방울 두 개가 달린 자주색 광대 폭탄, 위쪽으로 돌출된 백색 해골 투구와 금색 띠. 중앙은 비운다. · 초월 해골폭탄, 남은 시간은 별도로 렌더"
+sig_tagbomb,tagbomb_pass,part,all,all,tagbomb_pass,256,0.85,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_pass.png,"좁고 짧은 주황색 교환 잔상, 오른쪽 끝에 흰색 반원 한 개. · 소유권 변경 방향"
+sig_tagbomb,tagbomb_fuse,part,all,all,tagbomb_fuse,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_fuse.png,"노란 심지 불씨와 세 방향으로 뻗는 빨간 불꽃, 중심 광점. · 초읽기 말미의 심지 불씨"
+sig_tagbomb,tagbomb_boom,part,all,all,tagbomb_boom,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_boom.png,밝은 노란 중심과 주홍색 톱니 테두리를 가진 만화풍 팽창 구름. · 적 보유 폭발
+sig_tagbomb,tagbomb_backfire,part,all,all,tagbomb_backfire,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_backfire.png,"남색 검댕과 둥근 구름이 주황색 별을 둘러싼 반전 폭발. · 본인·아군 보유 폭발, 피해자 좌표"
+sig_tagbomb,tagbomb_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/effects/tagbomb_aura.png,작은 종이 조각 모양의 붉은 링과 황금빛 시계 추. · 각성 후광
+sig_tagbomb,tagbomb_last,part,all,all,tagbomb_last,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/parts/tagbomb_last.png,검붉은 파도 위에 쌍으로 겹치는 금빛 톱니 충격환. · 마지막 전달 성공 후 폭발점
+sig_tagbomb,tagbomb_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/tagbomb/effects/tagbomb_ultimate_overlay.png,"자주색 해골 아래 폭발의 쐐기 문양과 금빛 태엽, 가운데는 투명. · 초월 방출"
+sig_tagbomb,tagbomb_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/tagbomb/effects/tagbomb_domain_symbol_A.png,시계의 한쪽이 여섯 갈래 서리 결정으로 변한 고리. · 각성 영역 A가 열린 동안 바닥 투영
+sig_tagbomb,tagbomb_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/tagbomb/effects/tagbomb_domain_symbol_B.png,마주 보는 두 개의 소용돌이 심지와 이중 톱니바퀴. · 각성 영역 B가 열린 동안 바닥 투영
+sig_baseball,baseball_base,body,default,base,card,512,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_card.png,비스듬한 파란 모자와 약간 치켜올린 눈꼬리. 좌우 붉은 실밥 간격은 넓고 선명하게. · 기본 공 선택·전투
+sig_baseball,baseball_base,body,default,base,core,256,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_core.png,비스듬한 파란 모자와 약간 치켜올린 눈꼬리. 좌우 붉은 실밥 간격은 넓고 선명하게. · 기본 공 선택·전투
+sig_baseball,baseball_base,body,default,base,icon,128,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_icon.png,비스듬한 파란 모자와 약간 치켜올린 눈꼬리. 좌우 붉은 실밥 간격은 넓고 선명하게. · 기본 공 선택·전투
+sig_baseball,baseball_awaken,body,default,awaken,awaken_card,512,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_awaken_card.png,짧은 귀 보호대가 달린 남청색 헬멧과 한 쌍의 검은 눈 밑 스포츠 페인트. · 각성 후
+sig_baseball,baseball_awaken,body,default,awaken,awaken_core,256,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_awaken_core.png,짧은 귀 보호대가 달린 남청색 헬멧과 한 쌍의 검은 눈 밑 스포츠 페인트. · 각성 후
+sig_baseball,baseball_awaken,body,default,awaken,awaken_icon,128,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_awaken_icon.png,짧은 귀 보호대가 달린 남청색 헬멧과 한 쌍의 검은 눈 밑 스포츠 페인트. · 각성 후
+sig_baseball,baseball_transcend,body,default,transcend,transcend_card,512,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_transcend_card.png,"두 줄의 황금 챙, 별빛을 품은 흑청색 헬멧. 아이보리 구체와 붉은 실밥을 계속 보이게 유지. · 초월 후"
+sig_baseball,baseball_transcend,body,default,transcend,transcend_core,256,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_transcend_core.png,"두 줄의 황금 챙, 별빛을 품은 흑청색 헬멧. 아이보리 구체와 붉은 실밥을 계속 보이게 유지. · 초월 후"
+sig_baseball,baseball_transcend,body,default,transcend,transcend_icon,128,0.5,0.5,public/assets/ball-v32/classes/baseball/ball_baseball_transcend_icon.png,"두 줄의 황금 챙, 별빛을 품은 흑청색 헬멧. 아이보리 구체와 붉은 실밥을 계속 보이게 유지. · 초월 후"
+sig_baseball,baseball_ready,part,all,all,baseball_ready,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_ready.png,"좁아진 눈매와 중앙의 흰 반사광, 껌방울이 없는 앙다문 입. 눈·입 부위만 교체하는 얼굴 패치. · 타석 준비"
+sig_baseball,baseball_miss,part,all,all,baseball_miss,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_miss.png,"둥글게 뜬 눈, 실망으로 아래쪽을 향한 입, 한쪽 땀방울. 눈·입만 교체하는 얼굴 패치. · 헛스윙·파울"
+sig_baseball,baseball_out,part,all,all,baseball_out,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_out.png,"힘이 빠진 반달 눈, 작게 떨어지는 껌방울, 납작하게 닫힌 입. 눈·입 교체 패치. · 아웃 직후, 3아웃이면 뒷모션 없이 탈락 표시"
+sig_baseball,baseball_bat,part,all,all,baseball_bat,256,0.14,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_bat.png,"왼쪽 손잡이가 군청색인 밝은 단풍나무 야구배트 하나. 우측 끝에 가느다란 금색 띠. · 기본 배트, 왼쪽 손잡이 중심 회전"
+sig_baseball,baseball_bat_awaken,part,all,all,baseball_bat_awaken,256,0.14,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_bat_awaken.png,"윗선에 붉은 띠를 두른 푸른 합금 배트, 넓은 오른쪽 끝 금빛 표면, 좌측 손잡이. · 각성 배트"
+sig_baseball,baseball_bat_transcend,part,all,all,baseball_bat_transcend,256,0.14,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_bat_transcend.png,검은 그립의 왼쪽 손잡이와 장식이 단순한 금빛 배트. 오른쪽 끝에 백금빛 외곽선. · 초월 배트
+sig_baseball,baseball_sweet,part,all,all,baseball_sweet,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_sweet.png,홈런 지점을 나타내는 금빛 테두리가 열린 짧은 직선형 광택 한 조각. · 실제 홈런 판정 구간에만 맞춤
+sig_baseball,baseball_swing,part,all,all,baseball_swing,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_swing.png,"좌우로 가늘어지는 청백색 반달형 스윙 잔상 한 개. · 스윙마다 실제 회전 궤적에 맞춤, 헛스윙은 잔상만"
+sig_baseball,baseball_tip,part,all,all,baseball_tip,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_tip.png,작은 은색 튐 자국에 서로 다른 방향의 두 짧은 점선. · 파울 접촉점
+sig_baseball,baseball_ball,part,all,all,baseball_ball,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_ball.png,다음 타격 강화를 알리는 푸른 속도 고리와 짧은 상승 광채. · 볼 확정 후 배트 왼쪽 손잡이에 표시
+sig_baseball,baseball_hit,part,all,all,baseball_hit,256,0.5,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_hit.png,청백색 마름모 충격점에 코발트색 속도선 세 개. · 안타 접촉점
+sig_baseball,baseball_aura,effect,all,all,aura,256,0.5,0.5,public/assets/ball-v32/classes/baseball/effects/baseball_aura.png,양옆에 야구공 붉은 실밥을 단 끊어진 흰 원호. · 각성 후광
+sig_baseball,baseball_homer,part,all,all,baseball_homer,256,0.86,0.5,public/assets/ball-v32/classes/baseball/parts/baseball_homer.png,상대가 날아간 방향으로 길게 벌어지는 금빛 유성 꼬리. · 홈런 타구 날아가는 동안
+sig_baseball,baseball_fence,part,all,all,baseball_fence,256,0.5,0.86,public/assets/ball-v32/classes/baseball/parts/baseball_fence.png,"금빛 돔과 하얀 방사형 불꽃이 맞닿은 지점에서 반원으로 솟는 큰 충격파. · 실제 외벽 충돌 시에만, 판정은 서버 소관"
+sig_baseball,baseball_ultimate_overlay,effect,all,all,ultimate_overlay,256,0.5,0.5,public/assets/ball-v32/classes/baseball/effects/baseball_ultimate_overlay.png,검은색과 금빛 야구장 조명 배열에 흰색 타격 섬광. 얼굴 주변은 비우기. · 끝내기 홈런 기술 방출
+sig_baseball,baseball_domain_symbol_A,effect,all,all,domain_symbol,512,0.5,0.5,public/assets/ball-v32/classes/baseball/effects/baseball_domain_symbol_A.png,"폭이 다른 청색 스윙 두 개가 이어지는 원형 문양, 실밥으로 테두리. · 각성 영역 A가 열린 동안 바닥 투영"
+sig_baseball,baseball_domain_symbol_B,effect,all,all,domain_symbol_b,512,0.5,0.5,public/assets/ball-v32/classes/baseball/effects/baseball_domain_symbol_B.png,황금 나무 배트 하나와 타구에서 번지는 두꺼운 쐐기형 금빛 문장. · 각성 영역 B가 열린 동안 바닥 투영

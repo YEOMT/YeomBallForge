@@ -121,14 +121,15 @@ export function preloadCores(balls){
   return Promise.all(balls.map(ball=>{
     const v=resolveBallVisual(ball);
     const core=loadFirst(v.coreSources??[v.coreUrl||v.fallbackPortraitUrl]);
-    return v.classId==='sig_siege'?Promise.all([core,request(barrelUrl(v))?.ready]).then(([image])=>image):core;
+    return barrelUrl(v)?Promise.all([core,request(barrelUrl(v))?.ready]).then(([image])=>image):core;
   }));
 }
 export function preloadVisuals(balls){
   return Promise.all(balls.flatMap(ball=>{
     const v=resolveBallVisual(ball);
     if(!v.coreSources)return [request(v.coreUrl||v.fallbackPortraitUrl)?.ready];
-    const extra=Object.values(v.parts);
+    const extra=Object.entries(v.parts).filter(([key,url])=>
+      !key.startsWith('baseball_bat')||url===barrelUrl(v)).map(([,url])=>url);
     if(v.classId==='sig_siege')extra.push(stages.get(v.classId).get((v.form==='deployed'?'':'deployed-')+v.stage).coreUrl);
     if(ball.classId==='sig_polarity'){
       for(const variant of stages.get(ball.classId).values())extra.push(variant.coreUrl);
@@ -160,6 +161,7 @@ export function legacyImage(ball){
 // One-shot UI canvases get one completion per URL. An old decode must never
 // repaint a recycled slot, or keep a closed dialog alive.
 export function barrelUrl(v){
+  if(v.classId==='sig_baseball')return v.parts[v.stage==='base'?'baseball_bat':'baseball_bat_'+v.stage];
   if(v.classId==='sig_siege')return v.parts[{base:'siege_barrel',awaken:'siege_twin',transcend:'siege_rail'}[v.stage]];
 }
 const subscriptions=new WeakMap();

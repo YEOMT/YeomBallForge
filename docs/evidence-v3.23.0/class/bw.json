@@ -1,0 +1,75 @@
+{
+  "version": "3.23.0",
+  "engine": "158.0.8127.0",
+  "errors": [],
+  "captures": [
+    {
+      "label": "bw-bracket",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": []
+    },
+    {
+      "label": "bw-student",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          368,
+          363
+        ]
+      ],
+      "arenaBounds": [
+        204,
+        567
+      ]
+    },
+    {
+      "label": "bw-teacher",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          790,
+          490
+        ]
+      ],
+      "arenaBounds": [
+        250,
+        740
+      ]
+    },
+    {
+      "label": "bw-result",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": []
+    }
+  ],
+  "chunks": 0,
+  "builds": [
+    "sig_tagbomb",
+    "sig_stormcloud",
+    "sig_baseball",
+    "sig_blackfang"
+  ],
+  "final": {
+    "mode": "bw",
+    "consent": false,
+    "skip": true,
+    "seed": 4140611179,
+    "tick": 1177,
+    "hash": "c4ec9838160274815451d4ad70d32da12064112a75d846f5f2af2f5c783e6498",
+    "frames": 100,
+    "winner": "B",
+    "awards": 6
+  }
+}

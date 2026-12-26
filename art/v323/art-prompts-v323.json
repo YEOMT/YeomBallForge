@@ -1,0 +1,1516 @@
+{
+  "references": [
+    "public/assets/ball-v32/classes/angler/ball_angler_core.png",
+    "public/assets/ball-v32/classes/golden/ball_golden_core.png",
+    "public/assets/ball-v32/classes/judge/ball_judge_core.png",
+    "public/assets/ball-v32/classes/meteor/ball_meteor_transcend_core.png",
+    "public/assets/ball-v32/classes/iai/ball_iai_awaken_core.png",
+    "public/assets/ball-v32/classes/bido/ball_bido_core.png"
+  ],
+  "style": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지.",
+  "masters": [
+    {
+      "id": "stormcloud_base",
+      "classId": "sig_stormcloud",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "base",
+      "sourcePx": 1024,
+      "desc": "회청색 솜구름, 불만 어린 반쯤 감긴 눈에 하늘색 한 점. 차갑게 부푼 뺨과 빗방울 하나.",
+      "trigger": "기본 공 선택·전투",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 동그란 뇌운. 위쪽 세 개의 큰 구름 봉우리와 둥근 턱. 왼쪽은 올라가고 오른쪽은 눌린 두꺼운 눈썹, 반달 눈과 뾰족하게 삐죽 나온 아랫입술. 이마 중앙에 짧은 번개 한 획. 회청색 솜구름, 불만 어린 반쯤 감긴 눈에 하늘색 한 점. 차갑게 부푼 뺨과 빗방울 하나.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_card.png",
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_core.png",
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_icon.png"
+      ]
+    },
+    {
+      "id": "stormcloud_awaken",
+      "classId": "sig_stormcloud",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "awaken",
+      "sourcePx": 1024,
+      "desc": "짙어진 남색 뇌운, 머리에 짧은 은빛 피뢰침 세 갈래, 살짝 뜬 호박색 눈, 볼 양옆 작은 청색 균열.",
+      "trigger": "각성 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 동그란 뇌운. 위쪽 세 개의 큰 구름 봉우리와 둥근 턱. 왼쪽은 올라가고 오른쪽은 눌린 두꺼운 눈썹, 반달 눈과 뾰족하게 삐죽 나온 아랫입술. 이마 중앙에 짧은 번개 한 획. 짙어진 남색 뇌운, 머리에 짧은 은빛 피뢰침 세 갈래, 살짝 뜬 호박색 눈, 볼 양옆 작은 청색 균열.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_awaken_card.png",
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_awaken_core.png",
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_awaken_icon.png"
+      ],
+      "referenceMaster": "stormcloud_base"
+    },
+    {
+      "id": "stormcloud_transcend",
+      "classId": "sig_stormcloud",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "transcend",
+      "sourcePx": 1024,
+      "desc": "거의 검은 폭풍, 세 봉우리의 금속 끝이 왕관처럼 빛난다. 눈이 냉백색으로 노려보고 안쪽의 금색 번개가 윤곽을 밝힌다.",
+      "trigger": "초월 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 동그란 뇌운. 위쪽 세 개의 큰 구름 봉우리와 둥근 턱. 왼쪽은 올라가고 오른쪽은 눌린 두꺼운 눈썹, 반달 눈과 뾰족하게 삐죽 나온 아랫입술. 이마 중앙에 짧은 번개 한 획. 거의 검은 폭풍, 세 봉우리의 금속 끝이 왕관처럼 빛난다. 눈이 냉백색으로 노려보고 안쪽의 금색 번개가 윤곽을 밝힌다.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_transcend_card.png",
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_transcend_core.png",
+        "public/assets/ball-v32/classes/stormcloud/ball_stormcloud_transcend_icon.png"
+      ],
+      "referenceMaster": "stormcloud_base"
+    },
+    {
+      "id": "stormcloud_charge",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "상태",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "성긴 청백색 전류 고리 한 토막. 중앙은 투명, 구름 바닥 모양의 작은 굴곡.",
+      "trigger": "폭풍 충전 1·2단계, 위치 다른 토막 1·2개",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 성긴 청백색 전류 고리 한 토막. 중앙은 투명, 구름 바닥 모양의 작은 굴곡.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_charge.png"
+      ]
+    },
+    {
+      "id": "stormcloud_charged",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "상태",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "금빛 삼첨관 모양으로 번개 세 줄기가 밖을 향한 후광. 가운데 얼굴 자리 비우기.",
+      "trigger": "대낙뢰 준비 완료",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 금빛 삼첨관 모양으로 번개 세 줄기가 밖을 향한 후광. 가운데 얼굴 자리 비우기.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_charged.png"
+      ]
+    },
+    {
+      "id": "stormcloud_rod",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "은회색 접지대에서 오른쪽으로 갈라진 푸른 피뢰침. 왼쪽 장착면과 오른쪽 끝이 명확하다.",
+      "trigger": "외벽에 피뢰침 설치, 바깥 벽에서 안쪽으로 회전",
+      "pivot": [
+        0.14,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 은회색 접지대에서 오른쪽으로 갈라진 푸른 피뢰침. 왼쪽 장착면과 오른쪽 끝이 명확하다. 기준점은 캔버스 왼쪽 위에서 가로 14%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_rod.png"
+      ]
+    },
+    {
+      "id": "stormcloud_live_rod",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "같은 접지대, 충전점에 금색 고리 하나, 가운데 푸른 도체의 날카로운 선 두 개.",
+      "trigger": "전류가 연결된 피뢰침",
+      "pivot": [
+        0.14,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 같은 접지대, 충전점에 금색 고리 하나, 가운데 푸른 도체의 날카로운 선 두 개. 기준점은 캔버스 왼쪽 위에서 가로 14%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_live_rod.png"
+      ]
+    },
+    {
+      "id": "stormcloud_capacitor",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "맑고 둥근 금청색 전기 구슬 하나, 안의 단순한 꺾은 번개와 좌상단 광점.",
+      "trigger": "폭풍 게이지의 충전 단위",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 맑고 둥근 금청색 전기 구슬 하나, 안의 단순한 꺾은 번개와 좌상단 광점.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_capacitor.png"
+      ]
+    },
+    {
+      "id": "stormcloud_spark",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "교차한 짧은 흰 전기 파편 세 개, 청색 테두리.",
+      "trigger": "전선 접촉점에 감전",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 교차한 짧은 흰 전기 파편 세 개, 청색 테두리.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_spark.png"
+      ]
+    },
+    {
+      "id": "stormcloud_build",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "작은 삼각 고리가 겹치고 꼭짓점마다 전류가 소용돌이치는 열린 섬광.",
+      "trigger": "세 번째 피뢰침 접속점 부근 예고",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 작은 삼각 고리가 겹치고 꼭짓점마다 전류가 소용돌이치는 열린 섬광.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_build.png"
+      ]
+    },
+    {
+      "id": "stormcloud_bolt",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "위에서 아래로 길게 한 번 꺾이는 하늘색 벼락, 빛나는 흰 심, 하단의 뾰족한 끝.",
+      "trigger": "개별 낙뢰 하단을 서버 적중점에 고정",
+      "pivot": [
+        0.5,
+        0.91
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 위에서 아래로 길게 한 번 꺾이는 하늘색 벼락, 빛나는 흰 심, 하단의 뾰족한 끝. 기준점은 캔버스 왼쪽 위에서 가로 50%, 세로 91%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_bolt.png"
+      ]
+    },
+    {
+      "id": "stormcloud_impact",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "하늘색 뾰족한 감전 충격 자국과 흰 갈래 세 개.",
+      "trigger": "실제 명중 확인 직후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 하늘색 뾰족한 감전 충격 자국과 흰 갈래 세 개.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_impact.png"
+      ]
+    },
+    {
+      "id": "stormcloud_aura",
+      "classId": "sig_stormcloud",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "양끝에 구름이 감긴 가는 분리형 청색 전류 원. 중앙은 투명.",
+      "trigger": "각성 상태",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 양끝에 구름이 감긴 가는 분리형 청색 전류 원. 중앙은 투명.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/effects/stormcloud_aura.png"
+      ]
+    },
+    {
+      "id": "stormcloud_greatbolt",
+      "classId": "sig_stormcloud",
+      "kind": "part",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "중앙의 굵은 백색 낙뢰와 양쪽에서 내려와 한 점에 합쳐지는 금색 갈래.",
+      "trigger": "대낙뢰 하단 고정",
+      "pivot": [
+        0.5,
+        0.91
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 중앙의 굵은 백색 낙뢰와 양쪽에서 내려와 한 점에 합쳐지는 금색 갈래. 기준점은 캔버스 왼쪽 위에서 가로 50%, 세로 91%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/parts/stormcloud_greatbolt.png"
+      ]
+    },
+    {
+      "id": "stormcloud_ultimate_overlay",
+      "classId": "sig_stormcloud",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "세 개의 뇌운에서 밖으로 퍼지는 백금빛 번개. 중앙의 얼굴 영역은 투명.",
+      "trigger": "초월 기술 방출",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 세 개의 뇌운에서 밖으로 퍼지는 백금빛 번개. 중앙의 얼굴 영역은 투명.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/effects/stormcloud_ultimate_overlay.png"
+      ]
+    },
+    {
+      "id": "stormcloud_domain_symbol_A",
+      "classId": "sig_stormcloud",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "단일 낙뢰 창이 가운데를 관통하는 끊어진 쐐기 세 개, 금색 강조.",
+      "trigger": "각성 영역 A가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 단일 낙뢰 창이 가운데를 관통하는 끊어진 쐐기 세 개, 금색 강조.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/effects/stormcloud_domain_symbol_A.png"
+      ]
+    },
+    {
+      "id": "stormcloud_domain_symbol_B",
+      "classId": "sig_stormcloud",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "푸른 전극 세 개와 바깥에 짧은 쇠창살이 둘러진 번개 감옥.",
+      "trigger": "각성 영역 B가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 먹구름볼 계열. 팔레트 뇌청색 #364077, 냉백색 #E6FBFF, 전광 #64E4FF, 황금 #FFD14D. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 푸른 전극 세 개와 바깥에 짧은 쇠창살이 둘러진 번개 감옥.",
+      "exports": [
+        "public/assets/ball-v32/classes/stormcloud/effects/stormcloud_domain_symbol_B.png"
+      ]
+    },
+    {
+      "id": "blackfang_base",
+      "classId": "sig_blackfang",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "base",
+      "sourcePx": 1024,
+      "desc": "광택이 한 줄만 흐르는 통통한 검은 맹수, 한쪽 송곳니만 더 크게 드러난 장난스러운 미소.",
+      "trigger": "기본 공 선택·전투",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 검은 맹수 구체. 동공이 붉은 두 가느다란 수직 틈, 왼쪽이 오른쪽보다 긴 송곳니 한 쌍과 비스듬한 입. 깊은 보라색 턱선과 가는 라일락 가장자리로 어두운 전장에서도 몸이 끊어지지 않게. 광택이 한 줄만 흐르는 통통한 검은 맹수, 한쪽 송곳니만 더 크게 드러난 장난스러운 미소.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_card.png",
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_core.png",
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_icon.png"
+      ]
+    },
+    {
+      "id": "blackfang_awaken",
+      "classId": "sig_blackfang",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "awaken",
+      "sourcePx": 1024,
+      "desc": "보라색으로 밝힌 귀 두 개와 덥수룩한 두 갈래 갈기. 가늘어진 눈과 더 길어진 이빨.",
+      "trigger": "각성 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 검은 맹수 구체. 동공이 붉은 두 가느다란 수직 틈, 왼쪽이 오른쪽보다 긴 송곳니 한 쌍과 비스듬한 입. 깊은 보라색 턱선과 가는 라일락 가장자리로 어두운 전장에서도 몸이 끊어지지 않게. 보라색으로 밝힌 귀 두 개와 덥수룩한 두 갈래 갈기. 가늘어진 눈과 더 길어진 이빨.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_awaken_card.png",
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_awaken_core.png",
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_awaken_icon.png"
+      ],
+      "referenceMaster": "blackfang_base"
+    },
+    {
+      "id": "blackfang_transcend",
+      "classId": "sig_blackfang",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "transcend",
+      "sourcePx": 1024,
+      "desc": "검은 일식의 고리와 검붉은 갈기. 아래까지 크게 벌어진 위협적인 입과 매끄러운 아이보리 송곳니, 유혈 묘사 금지.",
+      "trigger": "초월 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 검은 맹수 구체. 동공이 붉은 두 가느다란 수직 틈, 왼쪽이 오른쪽보다 긴 송곳니 한 쌍과 비스듬한 입. 깊은 보라색 턱선과 가는 라일락 가장자리로 어두운 전장에서도 몸이 끊어지지 않게. 검은 일식의 고리와 검붉은 갈기. 아래까지 크게 벌어진 위협적인 입과 매끄러운 아이보리 송곳니, 유혈 묘사 금지.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_transcend_card.png",
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_transcend_core.png",
+        "public/assets/ball-v32/classes/blackfang/ball_blackfang_transcend_icon.png"
+      ],
+      "referenceMaster": "blackfang_base"
+    },
+    {
+      "id": "blackfang_pool",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "상태",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "몸체 없는 납작한 보라 테두리 먹물 웅덩이, 가로로 긴 타원 한 개. 면은 검자색.",
+      "trigger": "잠복 중 본체 대체",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 몸체 없는 납작한 보라 테두리 먹물 웅덩이, 가로로 긴 타원 한 개. 면은 검자색.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_pool.png"
+      ]
+    },
+    {
+      "id": "blackfang_blink",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "상태",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "경계가 흐려지는 두 개의 가느다란 붉은 눈매. 동그란 홍채 없음.",
+      "trigger": "잠복 중 드문 깜박임",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 경계가 흐려지는 두 개의 가느다란 붉은 눈매. 동그란 홍채 없음.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_blink.png"
+      ]
+    },
+    {
+      "id": "blackfang_warning",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "상태",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "두 붉은 눈이 활짝 떠지고 위로 갈라지는 핏빛 화살 모양 눈썹 두 개.",
+      "trigger": "사냥 예고, 웅덩이 중앙에서 눈 교체",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 두 붉은 눈이 활짝 떠지고 위로 갈라지는 핏빛 화살 모양 눈썹 두 개.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_warning.png"
+      ]
+    },
+    {
+      "id": "blackfang_hungry",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "상태",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "비스듬한 검은 입가에 흰 이빨 한 쌍이 반달을 이루는 표식, 붉은 테두리.",
+      "trigger": "포식 준비, 잠복과 노출 모두 보이게",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 비스듬한 검은 입가에 흰 이빨 한 쌍이 반달을 이루는 표식, 붉은 테두리.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_hungry.png"
+      ]
+    },
+    {
+      "id": "blackfang_upper_jaw",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "아치형 검보라 위턱과 아래로 향한 큰 송곳니 두 개, 중앙에 가늘게 갈라진 홈.",
+      "trigger": "물기 윗턱 하강",
+      "pivot": [
+        0.5,
+        0.72
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 아치형 검보라 위턱과 아래로 향한 큰 송곳니 두 개, 중앙에 가늘게 갈라진 홈. 기준점은 캔버스 왼쪽 위에서 가로 50%, 세로 72%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_upper_jaw.png"
+      ]
+    },
+    {
+      "id": "blackfang_lower_jaw",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "넓적한 검자색 아래턱과 위쪽을 향한 짧은 뿔 모양 이빨, 위턱과 맞물릴 빈칸.",
+      "trigger": "물기 아래턱 상승",
+      "pivot": [
+        0.5,
+        0.28
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 넓적한 검자색 아래턱과 위쪽을 향한 짧은 뿔 모양 이빨, 위턱과 맞물릴 빈칸. 기준점은 캔버스 왼쪽 위에서 가로 50%, 세로 28%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_lower_jaw.png"
+      ]
+    },
+    {
+      "id": "blackfang_tooth",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "아이보리 송곳니 하나를 감싼 붉은 초승달.",
+      "trigger": "사냥 성공 횟수 표시",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 아이보리 송곳니 하나를 감싼 붉은 초승달.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_tooth.png"
+      ]
+    },
+    {
+      "id": "blackfang_wake",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "우측을 향한 검은 부채꼴 발자국 두 갈래와 가는 라일락 외곽선.",
+      "trigger": "사냥 방향 예고 끝, 도약 진행 방향",
+      "pivot": [
+        0.84,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 우측을 향한 검은 부채꼴 발자국 두 갈래와 가는 라일락 외곽선. 기준점은 캔버스 왼쪽 위에서 가로 84%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_wake.png"
+      ]
+    },
+    {
+      "id": "blackfang_emerge",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "바닥에서 솟아 흩어지는 검은 잉크와 보라색 테두리의 U자 파문.",
+      "trigger": "실체화 전환",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 바닥에서 솟아 흩어지는 검은 잉크와 보라색 테두리의 U자 파문.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_emerge.png"
+      ]
+    },
+    {
+      "id": "blackfang_pounce",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "끝이 좌측으로 길게 찢어진 두 줄기 보라색 맹수 잔상.",
+      "trigger": "도약 중 후방 궤적",
+      "pivot": [
+        0.86,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 끝이 좌측으로 길게 찢어진 두 줄기 보라색 맹수 잔상. 기준점은 캔버스 왼쪽 위에서 가로 86%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_pounce.png"
+      ]
+    },
+    {
+      "id": "blackfang_bite",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "서로 엇갈려 닫히는 흰색과 자홍색 별 모양 이빨 자국 한 쌍.",
+      "trigger": "실제 사냥 적중",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 서로 엇갈려 닫히는 흰색과 자홍색 별 모양 이빨 자국 한 쌍.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_bite.png"
+      ]
+    },
+    {
+      "id": "blackfang_aura",
+      "classId": "sig_blackfang",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "짙은 보라 갈기처럼 끊어진 링과 작은 그림자 조각.",
+      "trigger": "실체 상태 각성 후광",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 짙은 보라 갈기처럼 끊어진 링과 작은 그림자 조각.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/effects/blackfang_aura.png"
+      ]
+    },
+    {
+      "id": "blackfang_return",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "초승달 모양으로 교차하는 두 검보라 잔흔, 빛나는 흰 끝.",
+      "trigger": "연속 물기 후속타",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 초승달 모양으로 교차하는 두 검보라 잔흔, 빛나는 흰 끝.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_return.png"
+      ]
+    },
+    {
+      "id": "blackfang_eclipse",
+      "classId": "sig_blackfang",
+      "kind": "part",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "홍색 테두리 일식과 검은 반달이 겹치는 테두리, 가운데 투명.",
+      "trigger": "강화 포식이 닫히기 직전",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 홍색 테두리 일식과 검은 반달이 겹치는 테두리, 가운데 투명.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/parts/blackfang_eclipse.png"
+      ]
+    },
+    {
+      "id": "blackfang_ultimate_overlay",
+      "classId": "sig_blackfang",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "힘차게 파열되는 붉은 일식과 바깥쪽 상아색 송곳니 네 개. 가운데는 투명.",
+      "trigger": "초월 기술 방출",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 힘차게 파열되는 붉은 일식과 바깥쪽 상아색 송곳니 네 개. 가운데는 투명.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/effects/blackfang_ultimate_overlay.png"
+      ]
+    },
+    {
+      "id": "blackfang_domain_symbol_A",
+      "classId": "sig_blackfang",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "한 쌍의 이빨이 반대 방향으로 꼬리를 물어 원을 이루는 자홍 문양.",
+      "trigger": "각성 영역 A가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 한 쌍의 이빨이 반대 방향으로 꼬리를 물어 원을 이루는 자홍 문양.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/effects/blackfang_domain_symbol_A.png"
+      ]
+    },
+    {
+      "id": "blackfang_domain_symbol_B",
+      "classId": "sig_blackfang",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "한 번에 닫히는 거대 위턱과 아래턱 문양, 중앙 여백이 선명한 붉은 원.",
+      "trigger": "각성 영역 B가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 흑아볼 계열. 팔레트 암자색 #29173C, 가장자리 #AA78EA, 홍채 #FF435F, 이빨 #FFF1D2. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 한 번에 닫히는 거대 위턱과 아래턱 문양, 중앙 여백이 선명한 붉은 원.",
+      "exports": [
+        "public/assets/ball-v32/classes/blackfang/effects/blackfang_domain_symbol_B.png"
+      ]
+    },
+    {
+      "id": "tagbomb_base",
+      "classId": "sig_tagbomb",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "base",
+      "sourcePx": 1024,
+      "desc": "한쪽 눈썹이 튀어 오른 당돌한 악동, 큰 주홍 매듭 머리띠에 연노랑 줄 한 가닥.",
+      "trigger": "기본 공 선택·전투",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 짧은 매듭이 왼쪽 위에 달린 빨간 머리띠, 발그레한 네모 볼터치 두 개, 둥근 살구색 공. 눈과 입을 가릴 소품은 배제. 동그랗고 큰 양 눈에 콩알 동공. 폭탄과 타이머는 본체에 그리지 않는다. 한쪽 눈썹이 튀어 오른 당돌한 악동, 큰 주홍 매듭 머리띠에 연노랑 줄 한 가닥.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_card.png",
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_core.png",
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_icon.png"
+      ]
+    },
+    {
+      "id": "tagbomb_awaken",
+      "classId": "sig_tagbomb",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "awaken",
+      "sourcePx": 1024,
+      "desc": "머리띠 끝이 끝을 접은 광대모자처럼 두 갈래로 갈린다. 한쪽 홍채는 시곗바늘 형태, 얼굴 아래의 검붉은 그림자.",
+      "trigger": "각성 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 짧은 매듭이 왼쪽 위에 달린 빨간 머리띠, 발그레한 네모 볼터치 두 개, 둥근 살구색 공. 눈과 입을 가릴 소품은 배제. 동그랗고 큰 양 눈에 콩알 동공. 폭탄과 타이머는 본체에 그리지 않는다. 머리띠 끝이 끝을 접은 광대모자처럼 두 갈래로 갈린다. 한쪽 홍채는 시곗바늘 형태, 얼굴 아래의 검붉은 그림자.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_awaken_card.png",
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_awaken_core.png",
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_awaken_icon.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_transcend",
+      "classId": "sig_tagbomb",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "transcend",
+      "sourcePx": 1024,
+      "desc": "세 개의 노란 방울을 단 자주색 광대 관, 숫자가 없는 금테 태엽 장식. 가운데는 익살맞은 살구색 얼굴 유지.",
+      "trigger": "초월 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 짧은 매듭이 왼쪽 위에 달린 빨간 머리띠, 발그레한 네모 볼터치 두 개, 둥근 살구색 공. 눈과 입을 가릴 소품은 배제. 동그랗고 큰 양 눈에 콩알 동공. 폭탄과 타이머는 본체에 그리지 않는다. 세 개의 노란 방울을 단 자주색 광대 관, 숫자가 없는 금테 태엽 장식. 가운데는 익살맞은 살구색 얼굴 유지.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_transcend_card.png",
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_transcend_core.png",
+        "public/assets/ball-v32/classes/tagbomb/ball_tagbomb_transcend_icon.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_panic",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "작은 검은 점 동공과 위로 휜 눈썹, 떨리는 지그재그 입과 옆쪽 푸른 땀방울. 눈·입 부위만 교체하는 얼굴 패치.",
+      "trigger": "본체가 폭탄을 보유",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 작은 검은 점 동공과 위로 휜 눈썹, 떨리는 지그재그 입과 옆쪽 푸른 땀방울. 눈·입 부위만 교체하는 얼굴 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_panic.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_tease",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "활짝 웃은 눈 두 개, 한쪽으로 혀를 내민 입. 눈·입 부위만 교체하는 얼굴 패치.",
+      "trigger": "적에게 폭탄이 넘어감",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 활짝 웃은 눈 두 개, 한쪽으로 혀를 내민 입. 눈·입 부위만 교체하는 얼굴 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_tease.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_dismay",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "속눈썹이 쭈뼛 선 동그란 흰 눈과 작게 오므린 입, 사선 눈썹. 눈·입 교체 패치.",
+      "trigger": "아군 보유 시 원래 주인의 표정",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 속눈썹이 쭈뼛 선 동그란 흰 눈과 작게 오므린 입, 사선 눈썹. 눈·입 교체 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_dismay.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_horror",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "극도로 커진 흰 눈과 납작한 점 동공, 아래로 늘어난 작은 검은 입. 눈·입 교체 패치.",
+      "trigger": "자신에게 반환 또는 본인 최종 초읽기",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 극도로 커진 흰 눈과 납작한 점 동공, 아래로 늘어난 작은 검은 입. 눈·입 교체 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_horror.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_soot",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "숯검댕에 둘러싸인 흰 눈 한 쌍과 삐죽한 입, 가는 연기 꼬리. 눈·입 교체 패치.",
+      "trigger": "본인 자폭 순간, 다른 공의 얼굴에 억지 합성 금지",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 숯검댕에 둘러싸인 흰 눈 한 쌍과 삐죽한 입, 가는 연기 꼬리. 눈·입 교체 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_soot.png"
+      ],
+      "referenceMaster": "tagbomb_base"
+    },
+    {
+      "id": "tagbomb_bomb",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "검은 구형 시한폭탄, 휘어진 짧은 심지와 붉은 중간 띠, 중앙에는 장식이 없는 어두운 면.",
+      "trigger": "현재 소지자에게 부착",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 검은 구형 시한폭탄, 휘어진 짧은 심지와 붉은 중간 띠, 중앙에는 장식이 없는 어두운 면.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_bomb.png"
+      ]
+    },
+    {
+      "id": "tagbomb_hotbomb",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "두툼한 가시와 주황색 균열이 난 주홍 폭탄, 심지 끝 불꽃 한 점. 중앙은 짙은 색.",
+      "trigger": "최종 초읽기와 전달 강화",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 두툼한 가시와 주황색 균열이 난 주홍 폭탄, 심지 끝 불꽃 한 점. 중앙은 짙은 색.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_hotbomb.png"
+      ]
+    },
+    {
+      "id": "tagbomb_skullbomb",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "방울 두 개가 달린 자주색 광대 폭탄, 위쪽으로 돌출된 백색 해골 투구와 금색 띠. 중앙은 비운다.",
+      "trigger": "초월 해골폭탄, 남은 시간은 별도로 렌더",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 방울 두 개가 달린 자주색 광대 폭탄, 위쪽으로 돌출된 백색 해골 투구와 금색 띠. 중앙은 비운다.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_skullbomb.png"
+      ]
+    },
+    {
+      "id": "tagbomb_pass",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "좁고 짧은 주황색 교환 잔상, 오른쪽 끝에 흰색 반원 한 개.",
+      "trigger": "소유권 변경 방향",
+      "pivot": [
+        0.85,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 좁고 짧은 주황색 교환 잔상, 오른쪽 끝에 흰색 반원 한 개. 기준점은 캔버스 왼쪽 위에서 가로 85%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_pass.png"
+      ]
+    },
+    {
+      "id": "tagbomb_fuse",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "노란 심지 불씨와 세 방향으로 뻗는 빨간 불꽃, 중심 광점.",
+      "trigger": "초읽기 말미의 심지 불씨",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 노란 심지 불씨와 세 방향으로 뻗는 빨간 불꽃, 중심 광점.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_fuse.png"
+      ]
+    },
+    {
+      "id": "tagbomb_boom",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "밝은 노란 중심과 주홍색 톱니 테두리를 가진 만화풍 팽창 구름.",
+      "trigger": "적 보유 폭발",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 밝은 노란 중심과 주홍색 톱니 테두리를 가진 만화풍 팽창 구름.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_boom.png"
+      ]
+    },
+    {
+      "id": "tagbomb_backfire",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "남색 검댕과 둥근 구름이 주황색 별을 둘러싼 반전 폭발.",
+      "trigger": "본인·아군 보유 폭발, 피해자 좌표",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 남색 검댕과 둥근 구름이 주황색 별을 둘러싼 반전 폭발.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_backfire.png"
+      ]
+    },
+    {
+      "id": "tagbomb_aura",
+      "classId": "sig_tagbomb",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "작은 종이 조각 모양의 붉은 링과 황금빛 시계 추.",
+      "trigger": "각성 후광",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 작은 종이 조각 모양의 붉은 링과 황금빛 시계 추.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/effects/tagbomb_aura.png"
+      ]
+    },
+    {
+      "id": "tagbomb_last",
+      "classId": "sig_tagbomb",
+      "kind": "part",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "검붉은 파도 위에 쌍으로 겹치는 금빛 톱니 충격환.",
+      "trigger": "마지막 전달 성공 후 폭발점",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 검붉은 파도 위에 쌍으로 겹치는 금빛 톱니 충격환.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/parts/tagbomb_last.png"
+      ]
+    },
+    {
+      "id": "tagbomb_ultimate_overlay",
+      "classId": "sig_tagbomb",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "자주색 해골 아래 폭발의 쐐기 문양과 금빛 태엽, 가운데는 투명.",
+      "trigger": "초월 방출",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 자주색 해골 아래 폭발의 쐐기 문양과 금빛 태엽, 가운데는 투명.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/effects/tagbomb_ultimate_overlay.png"
+      ]
+    },
+    {
+      "id": "tagbomb_domain_symbol_A",
+      "classId": "sig_tagbomb",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "시계의 한쪽이 여섯 갈래 서리 결정으로 변한 고리.",
+      "trigger": "각성 영역 A가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 시계의 한쪽이 여섯 갈래 서리 결정으로 변한 고리.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/effects/tagbomb_domain_symbol_A.png"
+      ]
+    },
+    {
+      "id": "tagbomb_domain_symbol_B",
+      "classId": "sig_tagbomb",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "마주 보는 두 개의 소용돌이 심지와 이중 톱니바퀴.",
+      "trigger": "각성 영역 B가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 술래볼 계열. 팔레트 살구 #FFB76D, 주홍 #ED394D, 짙은 가지색 #38204C, 레몬 #FFE982. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 마주 보는 두 개의 소용돌이 심지와 이중 톱니바퀴.",
+      "exports": [
+        "public/assets/ball-v32/classes/tagbomb/effects/tagbomb_domain_symbol_B.png"
+      ]
+    },
+    {
+      "id": "baseball_base",
+      "classId": "sig_baseball",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "base",
+      "sourcePx": 1024,
+      "desc": "비스듬한 파란 모자와 약간 치켜올린 눈꼬리. 좌우 붉은 실밥 간격은 넓고 선명하게.",
+      "trigger": "기본 공 선택·전투",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 두 줄의 붉은 실밥이 좌우 볼을 감싼 아이보리 야구공. 군청 모자 챙을 살짝 비스듬히, 길고 가느다란 집중한 눈과 오른쪽 입꼬리에 작은 분홍 껌방울. 구단 문양, 등번호, 배트는 본체에 넣지 않는다. 비스듬한 파란 모자와 약간 치켜올린 눈꼬리. 좌우 붉은 실밥 간격은 넓고 선명하게.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/ball_baseball_card.png",
+        "public/assets/ball-v32/classes/baseball/ball_baseball_core.png",
+        "public/assets/ball-v32/classes/baseball/ball_baseball_icon.png"
+      ]
+    },
+    {
+      "id": "baseball_awaken",
+      "classId": "sig_baseball",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "awaken",
+      "sourcePx": 1024,
+      "desc": "짧은 귀 보호대가 달린 남청색 헬멧과 한 쌍의 검은 눈 밑 스포츠 페인트.",
+      "trigger": "각성 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 두 줄의 붉은 실밥이 좌우 볼을 감싼 아이보리 야구공. 군청 모자 챙을 살짝 비스듬히, 길고 가느다란 집중한 눈과 오른쪽 입꼬리에 작은 분홍 껌방울. 구단 문양, 등번호, 배트는 본체에 넣지 않는다. 짧은 귀 보호대가 달린 남청색 헬멧과 한 쌍의 검은 눈 밑 스포츠 페인트.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/ball_baseball_awaken_card.png",
+        "public/assets/ball-v32/classes/baseball/ball_baseball_awaken_core.png",
+        "public/assets/ball-v32/classes/baseball/ball_baseball_awaken_icon.png"
+      ],
+      "referenceMaster": "baseball_base"
+    },
+    {
+      "id": "baseball_transcend",
+      "classId": "sig_baseball",
+      "kind": "body",
+      "category": "본체",
+      "form": "default",
+      "stage": "transcend",
+      "sourcePx": 1024,
+      "desc": "두 줄의 황금 챙, 별빛을 품은 흑청색 헬멧. 아이보리 구체와 붉은 실밥을 계속 보이게 유지.",
+      "trigger": "초월 후",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 정면 구체, 얼굴은 회전시키지 않는다. 몸통 중심 50%, 장식 제외 지름 약 72%. 두 줄의 붉은 실밥이 좌우 볼을 감싼 아이보리 야구공. 군청 모자 챙을 살짝 비스듬히, 길고 가느다란 집중한 눈과 오른쪽 입꼬리에 작은 분홍 껌방울. 구단 문양, 등번호, 배트는 본체에 넣지 않는다. 두 줄의 황금 챙, 별빛을 품은 흑청색 헬멧. 아이보리 구체와 붉은 실밥을 계속 보이게 유지.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/ball_baseball_transcend_card.png",
+        "public/assets/ball-v32/classes/baseball/ball_baseball_transcend_core.png",
+        "public/assets/ball-v32/classes/baseball/ball_baseball_transcend_icon.png"
+      ],
+      "referenceMaster": "baseball_base"
+    },
+    {
+      "id": "baseball_ready",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "좁아진 눈매와 중앙의 흰 반사광, 껌방울이 없는 앙다문 입. 눈·입 부위만 교체하는 얼굴 패치.",
+      "trigger": "타석 준비",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 좁아진 눈매와 중앙의 흰 반사광, 껌방울이 없는 앙다문 입. 눈·입 부위만 교체하는 얼굴 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_ready.png"
+      ],
+      "referenceMaster": "baseball_base"
+    },
+    {
+      "id": "baseball_miss",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "둥글게 뜬 눈, 실망으로 아래쪽을 향한 입, 한쪽 땀방울. 눈·입만 교체하는 얼굴 패치.",
+      "trigger": "헛스윙·파울",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 둥글게 뜬 눈, 실망으로 아래쪽을 향한 입, 한쪽 땀방울. 눈·입만 교체하는 얼굴 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_miss.png"
+      ],
+      "referenceMaster": "baseball_base"
+    },
+    {
+      "id": "baseball_out",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "표정",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "힘이 빠진 반달 눈, 작게 떨어지는 껌방울, 납작하게 닫힌 입. 눈·입 교체 패치.",
+      "trigger": "아웃 직후, 3아웃이면 뒷모션 없이 탈락 표시",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 힘이 빠진 반달 눈, 작게 떨어지는 껌방울, 납작하게 닫힌 입. 눈·입 교체 패치.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_out.png"
+      ],
+      "referenceMaster": "baseball_base"
+    },
+    {
+      "id": "baseball_bat",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "왼쪽 손잡이가 군청색인 밝은 단풍나무 야구배트 하나. 우측 끝에 가느다란 금색 띠.",
+      "trigger": "기본 배트, 왼쪽 손잡이 중심 회전",
+      "pivot": [
+        0.14,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 왼쪽 손잡이가 군청색인 밝은 단풍나무 야구배트 하나. 우측 끝에 가느다란 금색 띠. 기준점은 캔버스 왼쪽 위에서 가로 14%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_bat.png"
+      ]
+    },
+    {
+      "id": "baseball_bat_awaken",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "윗선에 붉은 띠를 두른 푸른 합금 배트, 넓은 오른쪽 끝 금빛 표면, 좌측 손잡이.",
+      "trigger": "각성 배트",
+      "pivot": [
+        0.14,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 윗선에 붉은 띠를 두른 푸른 합금 배트, 넓은 오른쪽 끝 금빛 표면, 좌측 손잡이. 기준점은 캔버스 왼쪽 위에서 가로 14%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_bat_awaken.png"
+      ]
+    },
+    {
+      "id": "baseball_bat_transcend",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "검은 그립의 왼쪽 손잡이와 장식이 단순한 금빛 배트. 오른쪽 끝에 백금빛 외곽선.",
+      "trigger": "초월 배트",
+      "pivot": [
+        0.14,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 검은 그립의 왼쪽 손잡이와 장식이 단순한 금빛 배트. 오른쪽 끝에 백금빛 외곽선. 기준점은 캔버스 왼쪽 위에서 가로 14%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_bat_transcend.png"
+      ]
+    },
+    {
+      "id": "baseball_sweet",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "소품",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "홈런 지점을 나타내는 금빛 테두리가 열린 짧은 직선형 광택 한 조각.",
+      "trigger": "실제 홈런 판정 구간에만 맞춤",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 홈런 지점을 나타내는 금빛 테두리가 열린 짧은 직선형 광택 한 조각.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_sweet.png"
+      ]
+    },
+    {
+      "id": "baseball_swing",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "좌우로 가늘어지는 청백색 반달형 스윙 잔상 한 개.",
+      "trigger": "스윙마다 실제 회전 궤적에 맞춤, 헛스윙은 잔상만",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 좌우로 가늘어지는 청백색 반달형 스윙 잔상 한 개.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_swing.png"
+      ]
+    },
+    {
+      "id": "baseball_tip",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "작은 은색 튐 자국에 서로 다른 방향의 두 짧은 점선.",
+      "trigger": "파울 접촉점",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 작은 은색 튐 자국에 서로 다른 방향의 두 짧은 점선.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_tip.png"
+      ]
+    },
+    {
+      "id": "baseball_ball",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "다음 타격 강화를 알리는 푸른 속도 고리와 짧은 상승 광채.",
+      "trigger": "볼 확정 후 배트 왼쪽 손잡이에 표시",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 다음 타격 강화를 알리는 푸른 속도 고리와 짧은 상승 광채.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_ball.png"
+      ]
+    },
+    {
+      "id": "baseball_hit",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "일반",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "청백색 마름모 충격점에 코발트색 속도선 세 개.",
+      "trigger": "안타 접촉점",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 청백색 마름모 충격점에 코발트색 속도선 세 개.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_hit.png"
+      ]
+    },
+    {
+      "id": "baseball_aura",
+      "classId": "sig_baseball",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "양옆에 야구공 붉은 실밥을 단 끊어진 흰 원호.",
+      "trigger": "각성 후광",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 양옆에 야구공 붉은 실밥을 단 끊어진 흰 원호.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/effects/baseball_aura.png"
+      ]
+    },
+    {
+      "id": "baseball_homer",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "상대가 날아간 방향으로 길게 벌어지는 금빛 유성 꼬리.",
+      "trigger": "홈런 타구 날아가는 동안",
+      "pivot": [
+        0.86,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 상대가 날아간 방향으로 길게 벌어지는 금빛 유성 꼬리. 기준점은 캔버스 왼쪽 위에서 가로 86%, 세로 50%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_homer.png"
+      ]
+    },
+    {
+      "id": "baseball_fence",
+      "classId": "sig_baseball",
+      "kind": "part",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "금빛 돔과 하얀 방사형 불꽃이 맞닿은 지점에서 반원으로 솟는 큰 충격파.",
+      "trigger": "실제 외벽 충돌 시에만, 판정은 서버 소관",
+      "pivot": [
+        0.5,
+        0.86
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 금빛 돔과 하얀 방사형 불꽃이 맞닿은 지점에서 반원으로 솟는 큰 충격파. 기준점은 캔버스 왼쪽 위에서 가로 50%, 세로 86%에 놓는다.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/parts/baseball_fence.png"
+      ]
+    },
+    {
+      "id": "baseball_ultimate_overlay",
+      "classId": "sig_baseball",
+      "kind": "effect",
+      "category": "강화",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 512,
+      "desc": "검은색과 금빛 야구장 조명 배열에 흰색 타격 섬광. 얼굴 주변은 비우기.",
+      "trigger": "끝내기 홈런 기술 방출",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 별도 합성용 투명 레이어 한 장. 완성 캐릭터, 몸체, 배경은 제외. 검은색과 금빛 야구장 조명 배열에 흰색 타격 섬광. 얼굴 주변은 비우기.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/effects/baseball_ultimate_overlay.png"
+      ]
+    },
+    {
+      "id": "baseball_domain_symbol_A",
+      "classId": "sig_baseball",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "폭이 다른 청색 스윙 두 개가 이어지는 원형 문양, 실밥으로 테두리.",
+      "trigger": "각성 영역 A가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 폭이 다른 청색 스윙 두 개가 이어지는 원형 문양, 실밥으로 테두리.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/effects/baseball_domain_symbol_A.png"
+      ]
+    },
+    {
+      "id": "baseball_domain_symbol_B",
+      "classId": "sig_baseball",
+      "kind": "effect",
+      "category": "영역",
+      "form": "all",
+      "stage": "all",
+      "sourcePx": 1024,
+      "desc": "황금 나무 배트 하나와 타구에서 번지는 두꺼운 쐐기형 금빛 문장.",
+      "trigger": "각성 영역 B가 열린 동안 바닥 투영",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "prompt": "BALL FORGE 2D 셀 채색 게임 스프라이트. 한 장에 한 개의 완전히 새로운 단독 자산. 두껍고 매끄러운 먹자주 외곽선, 좌상단 광택과 우하단 짙은 음영, 명확한 2~3단 색면. 축소해도 핵심 표식이 선명하고 투명 부분에 검은 테두리 번짐이 없어야 한다. 정사각형 RGBA, 투명 배경, 잘리지 않는 윤곽, 사방 4% 이상 여백. 글자·숫자·로고·워터마크·체크판·카드 틀·사람·손·외부 IP·사진·배경 풍경·바닥 그림자 금지. 야구볼 계열. 팔레트 아이보리 #FFF5DB, 코발트 #2058C4, 솔기 #D83647, 금빛 #FFBD31. 전장 바닥에 얹는 원형 문장 하나. 열린 고리와 단순한 두꺼운 선, 한가운데와 바탕은 투명, 얼굴과 판정 범위 표시 없음. 황금 나무 배트 하나와 타구에서 번지는 두꺼운 쐐기형 금빛 문장.",
+      "exports": [
+        "public/assets/ball-v32/classes/baseball/effects/baseball_domain_symbol_B.png"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import {SIGNATURE_META,SIGNATURE_CLASSES,signatureFormName} from './signature-v3
 import {placementRating} from './league.js';
 import {streakReward} from './signature-economy.js';
 import {effectiveDisplayLevel,TICKETS_PER_CORRECT,signatureElement} from './economy.js';
-import {resumeOffers,signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
+import {rememberPracticeOffer,resumeOffers,signatureAction,signatureRef,signatureBuild,signatureOwnerView,expireSignatureOffer} from './signature-build.js';
 import {createInventory,fundInventory,inventoryBuild,mutateBall,ensureInventoryCore,INVENTORY_SLOTS} from './inventory.js';
 import {enhance,validateForgeQuote,forgeResultDelay,choosePath,chooseBall,chooseTrait,resolveHidden,finalizeBuild} from './forge.js';
 import {ensure,PREPARATION} from '../protocol/index.js';
@@ -40,25 +40,24 @@ function finalizePracticeInventory(lesson){
 // The only resumable growth state is the private, in-memory practice lesson.
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
-function resumePracticeSlot(b){
-  const previous=b?.abilityRevision===26?'3.21.0':b?.abilityRevision===25&&['3.18.0','3.19.0','3.20.0'].includes(b.buildVersion)
+function resumePracticeSlot(b,now){
+  const previous=b?.abilityRevision===27?'3.22.0':b?.abilityRevision===26?'3.21.0':b?.abilityRevision===25&&['3.18.0','3.19.0','3.20.0'].includes(b.buildVersion)
     ?b.buildVersion:b?.abilityRevision===24?'3.17.0':b?.abilityRevision===23?'3.16.1':b?.abilityRevision===22?'3.16.0':b?.abilityRevision===21?'3.15.0':b?.abilityRevision===20?'3.14.0':b?.abilityRevision===19?'3.13.2':b?.abilityRevision===18?'3.13.0':b?.abilityRevision===17&&['3.12.0','3.11.1'].includes(b.buildVersion)?b.buildVersion:b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
   if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
     b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==(previous==='3.12.0'?'3.11.1':previous)||
     b.economyVersion!==(b.abilityRevision>=25?'signature-economy-v3.18.0':b.abilityRevision>=21?'signature-economy-v3.15.0':b.abilityRevision===20?'signature-economy-v3.14.0':b.abilityRevision>=18?'signature-economy-v3.13.0':b.abilityRevision>=16?'signature-economy-v3.11.0':b.abilityRevision===15?'signature-economy-v3.10.0':b.abilityRevision>=13?'signature-economy-v3.9.4':'signature-economy-v3.9.2')||
     (b.classId!=='basic'&&!Object.hasOwn(SIGNATURE_CLASSES,b.classId)))return;
-  // A pending, locally owned v3.10 choice has already been paid for.
-  if(b.abilityRevision>=15&&b.lastForge?.version===b.economyVersion&&b.pendingChoice==='bulk')
-    b.lastForge.version=SIGNATURE_META.economyVersion;
+  rememberPracticeOffer(b);
   if(SIGNATURE_CLASSES[b.classId]?.fixedName)b.ballName=signatureFormName(b.classId,b.level);
   Object.assign(b,SIGNATURE_META,{element:signatureElement(b.classId)});
-  resumeOffers(b,Date.now(),Math.random);
+  resumeOffers(b,now,Math.random);
 }
 
 export function tickPracticeLesson(lesson,now){
   ensure(Number.isFinite(now)&&now>=lesson.clockAt,'연습 시계를 확인하세요.');lesson.clockAt=now;
-  if(signatureBuild(lesson.inventory))for(const b of lesson.inventory.slots)resumePracticeSlot(b);
-  for(const b of lesson.inventory.slots)if(signatureBuild(b)&&b.hiddenOffer&&now>=b.hiddenOffer.expiresAt)
+  if(signatureBuild(lesson.inventory))for(const b of lesson.inventory.slots)resumePracticeSlot(b,now);
+  for(const b of lesson.inventory.slots)if(signatureBuild(b)&&!b.locked&&!b.storageLocked&&
+    (b.classId==='sig_bomb'||b.abilityRevision===SIGNATURE_META.abilityRevision)&&b.hiddenOffer&&now>=b.hiddenOffer.expiresAt)
     mutateBall(lesson.inventory,b.slotId,copy=>expireSignatureOffer(copy,now));
   if(lesson.phase==='QUIZ'&&now>=lesson.deadline)startPracticeForge(lesson,lesson.deadline);
   if(lesson.phase==='FORGE'&&now>=lesson.deadline){
@@ -122,7 +121,7 @@ function applyLocal(lesson,slotId,msg,now,draw=lesson.draw){
     const draft=settle?{...b,...SIGNATURE_META}:b;
     const result=signatureAction(draft,{
       ...signatureRef(b),resultId:b.lastForge?.resultId,...msg,commandId:'practice-'+(++lesson.forgeSerial)
-    },now,{draw,retiredPractice:settle,candidateDraw:lesson.candidateDraw,allowNew:lesson.phase!=='DRAINING'});
+    },now,{draw,practice:true,retiredPractice:settle,candidateDraw:lesson.candidateDraw,allowNew:lesson.phase!=='DRAINING'});
     if(settle){
       if(draft.classId==='sig_bomb')for(const k of Object.keys(SIGNATURE_META))draft[k]=b[k];
       Object.assign(b,draft);

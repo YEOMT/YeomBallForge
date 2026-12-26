@@ -86,6 +86,7 @@ function expire(c,s,cloud){
 }
 
 function apply(c,s,cloud){
+  if(c.t.submerged323)return;
   const index=c.t.seat??0;
   if((cloud.victims??0)&1<<index||s.marks.filter(m=>m.target===c.t).length>=2||distance(cloud,c.t)>cloud.r+c.t.r)return;
   cloud.victims=(cloud.victims??0)|(1<<index);

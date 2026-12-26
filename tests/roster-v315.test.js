@@ -32,7 +32,7 @@ test('315 • all 115 unique contracted choices resolve in game, elemental and L
 
 test('315 • exact six-card pool and paid legacy offers never reroll on restoration',()=>{
   const normal=Object.keys(classes).filter(k=>!classes[k].hidden);
-  assert.equal(normal.length,38);assert.equal(hidden.length,12);assert.equal(NORMAL_OFFER_SIZE,6);
+  assert.equal(normal.length,38);assert.equal(hidden.length,16);assert.equal(NORMAL_OFFER_SIZE,6);
   assert.ok(!normal.includes('sig_bomb')&&hidden.every(id=>!normal.includes(id)));
   const seen=new Set();
   for(let i=0;i<37;i++){

@@ -14,7 +14,7 @@ export function holdHidden39(a,b) {
 }
 
 export function untouchable(b,tick) {
-  return !alive(b) || b.invulnerable || b.invulnerableUntil>=tick || b.hero?.phase==='burrow';
+  return !alive(b) || b.submerged323 || b.invulnerable || b.invulnerableUntil>=tick || b.hero?.phase==='burrow';
 }
 
 function invalid(c, active) {

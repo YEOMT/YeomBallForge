@@ -36,10 +36,10 @@ test('314 · exact approved IDs, rarity, 92 unique choices and stale restoration
   assert.equal(rows.length,40);
   for(const row of rows){
     const [i,id,name,grade]=row.split(',');
-    assert.equal(ids[+i],id);assert.equal(classes[id].hidden,grade==='히든'&&!['sig_polarity','sig_vampire','sig_balloon','sig_paint'].includes(id),name);
+    assert.equal(ids[+i],id);assert.equal(classes[id].hidden,grade==='히든'&&!['gravity','sig_one_punch','sig_polarity','sig_vampire','sig_balloon','sig_paint'].includes(id),name);
   }
   const all=[...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS];
-  assert.equal(new Set(all.map(v=>v.id)).size,1150);
+  assert.equal(new Set(all.map(v=>v.id)).size,1242);
   for(const id of fresh)assert.equal(new Set(all.filter(v=>v.classId===id).map(v=>v.name)).size,23);
   const gate={totalCost:1,targetDisplayLevel:5};
   for(const id of ['prism','hourglass','sig_pendulum','sig_sporearmor','sig_twin_shadow']){

@@ -9,11 +9,11 @@ export const DUO_SIDE=260;
 const distance=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
 export const allied=(b,t)=>!!b?.teamId&&b.teamId===t?.teamId;
 export const hostile=(b,t)=>!!t?.alive&&t!==b&&!allied(b,t);
-export const aliveEnemies=b=>b.foes.filter(t=>t.alive);
+export const aliveEnemies=b=>b.foes.filter(t=>t.alive&&!t.submerged323);
 export function nearestEnemy(b,p=b){
   const [x,y]=b.foes;
-  if(!x.alive)return y.alive?y:null;
-  if(!y.alive)return x;
+  if(!x.alive||x.submerged323)return y.alive&&!y.submerged323?y:null;
+  if(!y.alive||y.submerged323)return x;
   return distance(p,x)<=distance(p,y)?x:y;
 }
 export function initDuo(a,builds){
@@ -56,9 +56,9 @@ export function selectTargets(a){
       q.fangAim=null;
     }
     const priority=b.grip?.target===b?b.grip.owner:b.grip?.target??q.offer?.target??q.punch39?.target;
-    if(priority?.alive){s.enemy=priority;continue;}
+    if(priority?.alive&&!priority.submerged323){s.enemy=priority;continue;}
     const target=nearestEnemy(b);
-    if(!target)continue;
+    if(!target){if(!old?.alive)s.enemy=b.foes.find(o=>o.alive)??old;continue;}
     const locked=q.fangAim||q.spinAim||b.state.portalExit||b.charge&&['bolt','beam'].includes(b.classId)||
       b.classId==='sig_daesong'&&f.phase!=='wait'||b.classId==='sig_potential'&&f.warnUntil;
     // Once a tell is visible, keep its original target even if another
@@ -66,7 +66,7 @@ export function selectTargets(a){
     const range=b.classId==='sig_vampire'?b.cl.fang.range+(s.public.augmentPicks[6]==='a'?6:0):
       b.classId==='sig_daesong'?(9+(s.public.augmentPicks[6]==='c'))*b.r:b.cl.range;
     const lost=range&&old?.alive&&distance(b,old)>range*range&&distance(b,target)<=range*range;
-    if(!old?.alive||(!locked&&(lost||b.classId==='sig_potential'||a.tick%12===0&&
+    if(!old?.alive||old.submerged323||(!locked&&(lost||b.classId==='sig_potential'||a.tick%12===0&&
       distance(b,target)<distance(b,old)*.85**2)))s.enemy=target;
   }
 }

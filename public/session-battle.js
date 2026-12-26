@@ -4,7 +4,7 @@ import {countdownMarkup} from './classroom-playback.js';
 import {displayLevelText} from './packages/content/economy.js';
 import { ArenaView } from "./arena.js";
 import {featuredMarkup} from './broadcast-ui.js';
-import { button, esc, who, roundName } from "./session-screens.js";
+import { button, esc, who, roundName, cheerControls, cheerLabel } from "./session-screens.js";
 import { ballOf, portrait, statLine, pathLabel, eliminationText } from "./ball-ui.js";
 
 const reasonName = {
@@ -153,7 +153,7 @@ export class Broadcast {
       insertIfChanged(this.stages.querySelector('.sf-between'),'<p>'+hint+'</p>'+info);
     } else this.stages.querySelector('.sf-between')?.remove();
     const cheerOff = !!b.done || !!s.room.paused || Date.now() < (s.cheerUntil || 0);
-    insertIfChanged(this.react, ["🔥","👏","⚡","💫"].map(e => button("cheer",e,"sf-emoji",cheerOff,e)).join(''));
+    insertIfChanged(this.react, cheerControls(cheerOff));
     this.react.querySelectorAll("button").forEach(b => b.setAttribute("aria-label", b.textContent + " 응원"));
     this.refreshCheers();
     const bracket = b.bracket || [];
@@ -183,7 +183,7 @@ export class Broadcast {
       if([...this.cheers.children].some(n=>n.dataset.cheerId===String(c.id)))continue;
       const chip=document.createElement('span');
       chip.dataset.cheerId=c.id;
-      chip.textContent=c.name+' '+c.emoji;
+      chip.textContent=c.name+' · '+cheerLabel(c.emoji);
       this.cheers.append(chip);
     }
   }

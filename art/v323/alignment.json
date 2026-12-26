@@ -1,0 +1,242 @@
+{
+  "bodies": {
+    "stormcloud": [
+      619,
+      712,
+      544,
+      535
+    ],
+    "blackfang": [
+      619,
+      649,
+      571,
+      574
+    ],
+    "tagbomb": [
+      568,
+      645,
+      531,
+      559
+    ],
+    "baseball": [
+      615,
+      700,
+      537,
+      543
+    ],
+    "stormcloud_awaken": [
+      616,
+      712,
+      505,
+      506
+    ],
+    "stormcloud_transcend": [
+      624,
+      714,
+      497,
+      496
+    ],
+    "tagbomb_awaken": [
+      576,
+      638,
+      509,
+      541
+    ],
+    "tagbomb_transcend": [
+      591,
+      737,
+      403,
+      401
+    ],
+    "baseball_awaken": [
+      622,
+      707,
+      501,
+      500
+    ],
+    "blackfang_transcend": [
+      625,
+      685,
+      507,
+      510
+    ],
+    "blackfang_awaken": [
+      624,
+      648,
+      556,
+      565
+    ],
+    "baseball_transcend": [
+      623,
+      718,
+      519,
+      514
+    ]
+  },
+  "sheets": {
+    "storm1": {
+      "columns": 3,
+      "keys": [
+        "stormcloud_charge",
+        "stormcloud_charged",
+        "stormcloud_rod",
+        "stormcloud_live_rod",
+        "stormcloud_capacitor",
+        "stormcloud_spark"
+      ]
+    },
+    "storm2": {
+      "columns": 3,
+      "keys": [
+        "stormcloud_build",
+        "stormcloud_bolt",
+        "stormcloud_impact",
+        "stormcloud_aura",
+        "stormcloud_greatbolt",
+        "stormcloud_ultimate_overlay"
+      ]
+    },
+    "fang1": {
+      "columns": 3,
+      "keys": [
+        "blackfang_pool",
+        "blackfang_blink",
+        "blackfang_warning",
+        "blackfang_hungry",
+        "blackfang_upper_jaw",
+        "blackfang_lower_jaw"
+      ]
+    },
+    "fang2": {
+      "columns": 3,
+      "keys": [
+        "blackfang_tooth",
+        "blackfang_wake",
+        "blackfang_emerge",
+        "blackfang_pounce",
+        "blackfang_bite",
+        "blackfang_aura"
+      ]
+    },
+    "fang3": {
+      "columns": 3,
+      "keys": [
+        "blackfang_return",
+        "blackfang_eclipse",
+        "blackfang_ultimate_overlay"
+      ]
+    },
+    "bomb1": {
+      "columns": 3,
+      "keys": [
+        "tagbomb_bomb",
+        "tagbomb_hotbomb",
+        "tagbomb_skullbomb"
+      ]
+    },
+    "bomb2": {
+      "columns": 3,
+      "keys": [
+        "tagbomb_pass",
+        "tagbomb_fuse",
+        "tagbomb_boom",
+        "tagbomb_backfire",
+        "tagbomb_aura",
+        "tagbomb_last"
+      ]
+    },
+    "bats": {
+      "columns": 3,
+      "keys": [
+        "baseball_bat",
+        "baseball_bat_awaken",
+        "baseball_bat_transcend"
+      ]
+    },
+    "homer": {
+      "columns": 3,
+      "keys": [
+        "baseball_sweet",
+        "baseball_swing",
+        "baseball_tip",
+        "baseball_ball",
+        "baseball_hit",
+        "baseball_aura"
+      ]
+    },
+    "ultimate": {
+      "columns": 2,
+      "keys": [
+        "tagbomb_ultimate_overlay",
+        "baseball_homer",
+        "baseball_fence",
+        "baseball_ultimate_overlay"
+      ]
+    },
+    "face1": {
+      "columns": 2,
+      "keys": [
+        "tagbomb_panic",
+        "tagbomb_tease",
+        "tagbomb_dismay",
+        "tagbomb_horror"
+      ]
+    },
+    "face2": {
+      "columns": 2,
+      "keys": [
+        "tagbomb_soot",
+        "baseball_ready",
+        "baseball_miss",
+        "baseball_out"
+      ]
+    },
+    "emblem1": {
+      "columns": 2,
+      "keys": [
+        "stormcloud_domain_symbol_A",
+        "stormcloud_domain_symbol_B",
+        "blackfang_domain_symbol_A",
+        "blackfang_domain_symbol_B"
+      ]
+    },
+    "emblem2": {
+      "columns": 2,
+      "keys": [
+        "tagbomb_domain_symbol_A",
+        "tagbomb_domain_symbol_B",
+        "baseball_domain_symbol_A",
+        "baseball_domain_symbol_B"
+      ]
+    }
+  },
+  "cuts": {
+    "homer": {
+      "xs": [
+        0,
+        538,
+        1024,
+        1536
+      ]
+    }
+  },
+  "boxes": {},
+  "offsets": {
+    "stormcloud_bolt": [
+      0.088,
+      -0.005
+    ],
+    "stormcloud_greatbolt": [
+      0.03,
+      -0.006
+    ],
+    "baseball_fence": [
+      0,
+      0.137
+    ]
+  },
+  "scales": {
+    "stormcloud_bolt": 0.84,
+    "stormcloud_greatbolt": 0.84
+  }
+}

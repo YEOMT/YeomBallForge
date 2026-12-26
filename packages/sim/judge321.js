@@ -274,7 +274,7 @@ function expire(c,f){
 export function judge321(c,phase,e){
   const {b,s,tick}=c;
   if(phase==='init'){
-    s.state.v321={cases:new Map(foes321(c).map(t=>[t.id,openCase(b,t)])),shield:0,
+    s.state.v321={cases:new Map((c.a.duo?b.foes:[c.t]).map(t=>[t.id,openCase(b,t)])),shield:0,
       stats:{codes:Array(10).fill(0),trials:0,objections:0,guilty:0,third:0,focus:0,zone:0,ult:0}};
     return;
   }

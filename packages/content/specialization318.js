@@ -1,3 +1,4 @@
+import {four323} from './signature-four323.js';
 import {five321} from './signature-five321.js';
 // Recompute from earned ordinary choices only. A client, a stored loadout or
 // a replay cannot grant bonuses by supplying an extra "specialized" field.
@@ -67,7 +68,7 @@ const special={
   sig_meteor:['벽 반사 직후 정면 충돌 강화','불꼬리 연장 · 3타 강화','분사 시간 +0.2초'],
   sig_daesong:['정권 넉백 +0.08','잽 전타 성공 시 마무리 강화','추격 속도 +10%'],
   sig_slot:['트리플 이상 강화 시간 +0.5초','꽝 후 쿨타임 -0.2초','보석 보호막 +1%'],
-  ...Object.fromEntries(five321.map(c=>[c.id,c.focus.map(([name,summary])=>name+' · '+summary)])),
+  ...Object.fromEntries([...five321,...four323].map(c=>[c.id,c.focus.map(([name,summary])=>name+' · '+summary)])),
   sig_golden:['강슛 넉백 +0.12','골문 너비 +3%','실패 후 슛 쿨타임 -0.3초']
 };
 export function focusText(id,key){

@@ -61,6 +61,6 @@ test('v394 S1 · hidden offer choices and terms are separate from manual reset',
     hiddenOffer:{classId:'sig_golden_spin',offerId:'offer-a',expiresAt:31000}};
   const html=signatureForge({me,room});
   assert.match(html,/data-offer-id="offer-a"/);assert.match(html,/data-offer-end="31000"/);
-  assert.match(html,/히든 전직 찬스![\s\S]+Lv\.2로 시작[\s\S]+강화권 9장 유지[\s\S]+환급되지 않아요[\s\S]+현재 공 유지/);
+  assert.match(html,/히든 전직 찬스![\s\S]+Lv\.2로 시작[\s\S]+강화권 9장 유지[\s\S]+환급 없음[\s\S]+현재 공 유지/);
   assert.doesNotMatch(html,/60%|data-action="resetBall"|autofocus/);
 });

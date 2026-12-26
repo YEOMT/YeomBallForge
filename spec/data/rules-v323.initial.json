@@ -1,0 +1,187 @@
+{
+  "version": "3.23.0",
+  "baseline": "d5790a2137adc6e9e048299fcb517c8566122e66",
+  "status": "design-initial",
+  "abilityRevision": 28,
+  "economyVersion": "signature-economy-v3.23.0",
+  "hiddenPoolInDrawOrder": [
+    "sig_angler",
+    "gomu_pirate",
+    "muhahan",
+    "sig_siege",
+    "sig_warlord",
+    "sig_golden_spin",
+    "sig_daldong",
+    "sig_eclosion",
+    "sig_slot",
+    "sig_golden",
+    "sig_bido",
+    "sig_judge",
+    "sig_stormcloud",
+    "sig_blackfang",
+    "sig_tagbomb",
+    "sig_baseball"
+  ],
+  "normalFixed": "sig_pure_basic",
+  "normalChoices": 6,
+  "hiddenChance": 0.04,
+  "hiddenChoices": 4,
+  "fps": 60,
+  "profiles": {
+    "sig_stormcloud": {
+      "name": "먹구름볼",
+      "element": "lightning",
+      "hidden": true,
+      "hpScale": {
+        "2": 1.0,
+        "10": 1.11,
+        "16": 1.14,
+        "20": 1.2
+      },
+      "bodyPower": {
+        "2": 1,
+        "10": 1,
+        "16": 1.03556,
+        "20": 1.1
+      },
+      "technique": 1,
+      "ordinaryBodyScale": 0.75,
+      "mass": 0.9,
+      "speed": 189
+    },
+    "sig_blackfang": {
+      "name": "흑아볼",
+      "element": "dark",
+      "hidden": true,
+      "hpScale": {
+        "2": 0.73,
+        "10": 0.81,
+        "16": 0.83,
+        "20": 0.88
+      },
+      "bodyPower": {
+        "2": 1,
+        "10": 1,
+        "16": 1.03556,
+        "20": 1.1
+      },
+      "technique": 1,
+      "ordinaryBodyScale": 0.85,
+      "mass": 0.8,
+      "speed": 181
+    },
+    "sig_tagbomb": {
+      "name": "술래볼",
+      "element": "neutral",
+      "hidden": true,
+      "hpScale": {
+        "2": 1.1,
+        "10": 1.22,
+        "16": 1.25,
+        "20": 1.32
+      },
+      "bodyPower": {
+        "2": 1,
+        "10": 1,
+        "16": 1.03556,
+        "20": 1.1
+      },
+      "technique": 1,
+      "ordinaryBodyScale": 0.7,
+      "mass": 0.95,
+      "speed": 189
+    },
+    "sig_baseball": {
+      "name": "야구볼",
+      "element": "neutral",
+      "hidden": true,
+      "hpScale": {
+        "2": 1.05,
+        "10": 1.165,
+        "16": 1.19,
+        "20": 1.26
+      },
+      "bodyPower": {
+        "2": 1,
+        "10": 1,
+        "16": 1.03556,
+        "20": 1.1
+      },
+      "technique": 1,
+      "ordinaryBodyScale": 0.85,
+      "mass": 1.1,
+      "speed": 163
+    }
+  },
+  "baseMechanics": {
+    "stormcloud": {
+      "pinCD": 42,
+      "minPinDistance": 48,
+      "minTriangleFraction": 0.045,
+      "warning": 36,
+      "triangleCD": 150,
+      "wireD": 0.35,
+      "wireCD": 36,
+      "boltD": 0.65,
+      "boltOffsets": [
+        0,
+        6,
+        12
+      ],
+      "centerExtraD": 0.65,
+      "stormCharges": 3,
+      "surgeD": 2.4,
+      "capD": 7.5
+    },
+    "blackfang": {
+      "hide": 108,
+      "warning": 24,
+      "reveal": 132,
+      "windup": 12,
+      "lunge": 18,
+      "reach": 134,
+      "hitD": 2.7,
+      "devourD": 4.4,
+      "charge": 2,
+      "capD": 7.5,
+      "endNoHide": 180
+    },
+    "tagbomb": {
+      "first": 90,
+      "fuse": 300,
+      "rearm": 120,
+      "baseD": 3.1,
+      "passGain": 0.15,
+      "passCap": 4,
+      "self": 0.5,
+      "ally": 0.5,
+      "clutchTicks": 60,
+      "clutch": 1.4,
+      "skullSuccesses": 2,
+      "skullFuse": 240,
+      "skullPower": 1.5,
+      "capD": 7.5
+    },
+    "baseball": {
+      "firstAim": 33,
+      "windup": 15,
+      "interval": 72,
+      "leadSeconds": 0.16,
+      "ballBeyond": 155,
+      "reach": 105,
+      "halfDegrees": 35,
+      "foulBand": 10,
+      "inner": 48,
+      "sweetMin": 76,
+      "sweetMax": 93,
+      "sweetAngle": 10,
+      "ballMax": 2,
+      "ballGain": 0.35,
+      "hitD": 0.95,
+      "homerD": 4.8,
+      "capD": 7.8,
+      "outs": 3,
+      "strikes": 3
+    }
+  }
+}

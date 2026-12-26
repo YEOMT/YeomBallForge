@@ -8,16 +8,16 @@ export const SIGNATURE_ELEMENT_NAMES=Object.freeze({
   light:'빛',dark:'어둠',space:'시공',machine:'기계',wind:'바람',neutral:'무속성'
 });
 const groups={
-  neutral:['sig_pure_basic','sig_brawler','sig_one_punch','cue_master','sig_dice','sig_golden','sig_rebound','sig_slot','gomu_pirate','sig_judge'],
+  neutral:['sig_pure_basic','sig_brawler','sig_one_punch','cue_master','sig_dice','sig_rebound','sig_taichi','sig_shooter','sig_golden','sig_slot','gomu_pirate','sig_judge','sig_tagbomb','sig_baseball'],
   fire:['crimson','sig_meteor','sig_bomb_reborn','sig_daldong'],
   nature:['seed','sig_sporearmor','sig_daesong','sig_eclosion'],
   earth:['mace','crystal','sig_mason','sig_warlord'],
-  lightning:['bolt','sig_potential','sig_polarity'],
-  water:['frost','sig_current','sig_angler','sig_taichi','sig_paint'],
+  lightning:['bolt','sig_potential','sig_polarity','sig_stormcloud'],
+  water:['frost','sig_current','sig_paint','sig_angler'],
   light:['prism','beam','blade','sig_golden_spin'],
-  dark:['summoner','sig_twin_shadow','sig_vampire'],
+  dark:['summoner','sig_twin_shadow','sig_vampire','sig_blackfang'],
   space:['portal','hourglass','gravity','muhahan'],
-  machine:['scrap_mech','sig_siege','sig_pendulum','sig_shooter','sig_rail'],
+  machine:['scrap_mech','sig_pendulum','sig_rail','sig_siege'],
   wind:['sig_balloon','sig_fencing','sig_iai','sig_bido'],
 };
 export const SIGNATURE_CATALOG_ORDER=Object.freeze(Object.values(groups).flat());

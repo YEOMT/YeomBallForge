@@ -42,26 +42,28 @@ test('paid first upgrade · one free, disjoint replacement set, same choice on r
   assert.equal(b.classId,next.candidates[2]);assert.ok(!b.classOffer);
 });
 
-test('hidden · one 4% gate, 12 equiprobable first selections, ordered distinct triples',()=>{
+test('hidden · one 4% gate, 16 equiprobable first selections, ordered distinct fours',()=>{
   let n=0;
   assert.equal(drawHiddenOffer(()=>{n++;return .04;}),null);assert.equal(n,1);
-  const outcomes=new Set(),counts=new Map();
-  for(let i=0;i<12;i++)for(let j=0;j<11;j++)for(let k=0;k<10;k++){
-    const rolls=[.039999,(i+.5)/12,(j+.5)/11,(k+.5)/10];
+  const outcomes=new Set(),sets=new Map(),counts=new Map();
+  for(let i=0;i<16;i++)for(let j=0;j<15;j++)for(let k=0;k<14;k++)for(let m=0;m<13;m++){
+    const rolls=[.039999,(i+.5)/16,(j+.5)/15,(k+.5)/14,(m+.5)/13];
     const ids=drawHiddenOffer(()=>rolls.shift());
-    assert.equal(rolls.length,0);assert.equal(new Set(ids).size,3);
+    assert.equal(rolls.length,0);assert.equal(new Set(ids).size,4);
     outcomes.add(ids.join('/'));
+    const key=[...ids].sort().join('/');sets.set(key,(sets.get(key)??0)+1);
     for(const id of ids){assert.ok(classes[id].hidden);counts.set(id,(counts.get(id)??0)+1);}
   }
-  assert.equal(outcomes.size,1320);assert.equal(counts.size,12);
-  assert.deepEqual(new Set(counts.values()),new Set([330]));
+  assert.equal(outcomes.size,43680);assert.equal(counts.size,16);
+  assert.equal(sets.size,1820);assert.deepEqual(new Set(sets.values()),new Set([24]));
+  assert.deepEqual(new Set(counts.values()),new Set([10920]));
 });
 
 test('ack, decline, expiry, forged identity and replay of accepted offer',()=>{
   for(const action of ['accept','decline','expire']){
     const b=wallet(signaturePreset('sig_shooter',3));success(b);
     const {candidates,offerId,expiresAt}=b.hiddenOffer;
-    const accept=command(b,'hidden',{accept:true,offerId,classId:candidates[2]});
+    const accept=command(b,'hidden',{accept:true,offerId,classId:candidates[3]});
     assert.equal(signatureOwnerView(b).hiddenOffer,null);
     assert.throws(()=>signatureAction(b,accept,490));
     ack(b);
@@ -76,7 +78,7 @@ test('ack, decline, expiry, forged identity and replay of accepted offer',()=>{
       assert.throws(()=>signatureAction(b,accept,expiresAt));
       assert.ok(expireSignatureOffer(b,expiresAt));
     }else signatureAction(b,action==='accept'?accept:command(b,'hidden',{accept:false,offerId}),520);
-    assert.equal(b.classId,action==='accept'?candidates[2]:'sig_shooter');
+    assert.equal(b.classId,action==='accept'?candidates[3]:'sig_shooter');
     assert.equal(b.level,action==='accept'?1:4);
     assert.equal(b.tickets,balance);assert.equal(b.hiddenOffer,null);
     assert.throws(()=>signatureAction(b,accept,530));

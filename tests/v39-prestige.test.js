@@ -100,16 +100,16 @@ test('Protected prestige holds and ordinary failures remove prestige and debit t
   }
 });
 
-test('A paid Lv.21 or Lv.22 offers three jobs. Acceptance starts an empty ledger, expiry and refusal keep the upgraded build',()=>{
+test('A paid Lv.21 or Lv.22 offers four jobs. Acceptance starts an empty ledger, expiry and refusal keep the upgraded build',()=>{
   for(const extra of [0,1])for(const decision of ['accepted','declined','expired']) {
     const {p,slot,send,enhance,tick,state}=lesson();
     Object.assign(slot(),prestige('sig_pure_basic',extra),{investedTickets:37,safeguardUsed:true});
     Object.assign(p.inventory,{changePasses:1,safeguardUsed:true,tickets:80,highestBuild:structuredClone(slot())});
     const original=structuredClone(slot());
-    const r=enhance([0,.029999,9.5/12],true);
+    const r=enhance([0,.029999,9.5/16],true);
     assert.equal(r.displayLevel,21+extra);
     const {offerId,candidates:[classId]}=slot().hiddenOffer;
-    assert.equal(slot().hiddenOffer.candidates.length,3);
+    assert.equal(slot().hiddenOffer.candidates.length,4);
     assert.equal(classId,'sig_golden');
     assert.equal(p.inventory.tickets,72);
     assert.equal(slot().investedTickets,45);

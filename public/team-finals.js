@@ -1,7 +1,7 @@
 import {duoPreview} from './matchup322.js';
 import {damageBars,specialAwards} from './battle-awards.js';
 import {duoOutcome} from './duo316.js';
-import {button,esc,who} from './session-screens.js';
+import {button,esc,who,cheerControls} from './session-screens.js';
 import {portrait} from './ball-ui.js';
 import {classResults,learning,resultsList} from './results-v331.js';
 import {loadTeamArt} from './team-art.js';
@@ -334,7 +334,7 @@ export class TeamBoard {
       }
     }
     const cool=blocked(s)||Date.now()<(s.cheerUntil||0);
-    replace(this.react,['🔥','👏','⚡','💫'].map(emoji=>button('cheer',emoji,'sf-emoji',cool,emoji)).join(''));
+    replace(this.react,cheerControls(cool));
     for(const btn of this.react.querySelectorAll('button'))btn.setAttribute('aria-label',btn.textContent+' 응원');
     replace(this.tools,live?(document.fullscreenEnabled?button('fullscreen','전체 화면'):'')+
       button('audio',options.sound?'소리 켜짐':'소리 꺼짐')+button('effects',options.reduced?'간소 효과':'기본 효과'):'');

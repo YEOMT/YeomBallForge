@@ -16,8 +16,8 @@ const seat=(id,key,level=20,idNumber=0)=>({
 function duel(id,key,lv,target='mace',seed=318){
   return createArena([seat(id,key,lv),seat(target,'abc',lv,1)],{seed,id:'t',mode:'duel',outcomePolicy:'ranking',limitTicks:2400});
 }
-test('318 · 150 focus paths activate on earned picks, including nonconsecutive choices',()=>{
-  assert.equal(ids.length,50);
+test('318 · 162 focus paths activate on earned picks, including nonconsecutive choices',()=>{
+  assert.equal(ids.length,54);
   for(const id of ids)for(const k of 'abc'){
     const next=k==='b'?'c':'b';
     const pattern=k+next+k+next+k+k+next;

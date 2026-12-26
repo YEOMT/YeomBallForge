@@ -1,0 +1,13 @@
+classId,name,level,pick,lane,kind,card,ui,implementation
+sig_stormcloud,먹구름볼,focus,a,배선,focus,자동 배선,뇌옥 빗나가면 다음 대기 절반,"낙뢰 본편 전부 빗나가면 재무장 총 시간 ×0.5, 연쇄 발동 금지"
+sig_stormcloud,먹구름볼,focus,b,낙뢰,focus,벼락의 심판,중심 적중 시 폭풍 +1칸,"일반 뇌옥당 1회, 대낙뢰와 초월 추가타 제외"
+sig_stormcloud,먹구름볼,focus,c,전류,focus,감전 지대,감전 2번마다 작은 낙뢰,"대상별 유효 전선 감전 2회마다 0.55D 1회, 추가타 재귀 금지"
+sig_blackfang,흑아볼,focus,a,추적,focus,추적자,도약 중 한 번 방향 전환,"도약 중간 같은 대상 쪽 최대 25도 회전, 재탐색 금지"
+sig_blackfang,흑아볼,focus,b,송곳니,focus,살육 본능,HP 35% 이하 적 포식 +40%,포식 직전 현재 HP 비율 기준
+sig_blackfang,흑아볼,focus,c,생존,focus,밤의 지배자,사냥 성공 시 보호막 4%,실제 본타 적중 후 최대HP 4% 보호막 0.8초. 초월 C와 겹치면 큰 값·긴 시간만
+sig_tagbomb,술래볼,focus,a,추격,focus,잡았다,마지막 1.2초에 추격 돌진,본인 보유 시 폭탄당 1회 직선 가속. 초월 A와 같은 0.3초 내 중복 돌진은 한 번에 합쳐 거리 +20%
+sig_tagbomb,술래볼,focus,b,도주,focus,나 잡아봐라,넘기자마자 반대쪽으로 튕김,"직접 전달 시 뒤로 속도 65 추가, 벽 뚫기 금지"
+sig_tagbomb,술래볼,focus,c,화약,focus,위험물 취급,전달당 위력 +5% · 최대 +1회,"Lv.12/15 C와 합산, 전달 보너스 최대 6회, 아군 위험도 동반 증가"
+sig_baseball,야구볼,focus,a,교타자,focus,컨택의 귀재,2스트라이크 때 타격 거리 +15%,기본 거리 기준. 헛스윙과 파울은 여전히 삼진
+sig_baseball,야구볼,focus,b,거포,focus,홈런왕,홈런 시 더 멀리 · 벽 충격 추가,"넉백의 강인함 감쇠 30% 완화, 첫 외벽에 0.8D 추가, 0.9초 이내, 같은 예산"
+sig_baseball,야구볼,focus,c,승부사,focus,해결사,2아웃 타격 데미지 +30%,"안타와 홈런 모두 적용, 아웃 취소 없음"

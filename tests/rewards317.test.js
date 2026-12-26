@@ -98,7 +98,7 @@ test('3.16.1 practice · preserve all choices, prestige, bulk and investment, ap
 });
 test('3.16.1 baseline · 45 classes retain identity, order and all 990 pairings',()=>{
   const active=Object.keys(SIGNATURE_CLASSES);
-  assert.equal(active.length,50);
+  assert.equal(active.length,54);
   const ids=active.slice(0,45);
   assert.equal(ids.length,45);
   const csv=readFileSync(new URL('../docs/evidence-v3.17.0/Baseline_v3.16.1_Duel_990.csv',import.meta.url),'utf8');

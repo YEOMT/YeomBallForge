@@ -8,6 +8,7 @@ export function entry(x,y,dx,dy,r){
   return t<=1?t:Infinity;
 }
 export function crossing(a,b,o,r,instant=false){
+  if(b.submerged323)return Infinity;
   const x=instant||b.teleportedAt===a.tick?b.x:b.px;
   const y=instant||b.teleportedAt===a.tick?b.y:b.py;
   const u=o.px??o.x,v=o.py??o.y;

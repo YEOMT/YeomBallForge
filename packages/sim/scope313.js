@@ -42,7 +42,7 @@ function install(c,d){
   for(let tries=0;tries<16&&d.circles.length<requested;tries++){
     const chance=seek?draw():1;
     const lead=assisted?.70:.50;
-    const proposal=chance<lead+.20?scopePrediction317(a,c.t,preview,armedBase,chance>=lead):
+    const proposal=!c.t.submerged323&&chance<lead+.20?scopePrediction317(a,c.t,preview,armedBase,chance>=lead):
       {x:draw()*a.width,y:draw()*a.height,plan:'random'};
     seek=false;
     const {x,y}=proposal;
@@ -134,7 +134,7 @@ export function scope(c,phase){
     const o=d.circles[0];
     if(tick===d.second){
       const previous=a.index.get(d.followId);
-      if(previous?.alive&&Math.hypot(previous.x-o.x,previous.y-o.y)<=o.r+previous.r){
+      if(previous?.alive&&!previous.submerged323&&Math.hypot(previous.x-o.x,previous.y-o.y)<=o.r+previous.r){
         s.eventTarget=previous;shoot(c,d,o,1,true);s.eventTarget=null;
       }
       else {c.note('scope-lost',{rootAttackId:d.root.id});reload(c,d,false,o.zone);}
@@ -143,7 +143,7 @@ export function scope(c,phase){
   }
   let first,target,at=Infinity;
   for(const o of d.circles)if(tick>=o.from){
-    for(const foe of a.duo?c.b.foes:[t])if(foe.alive){
+    for(const foe of a.duo?c.b.foes:[t])if(foe.alive&&!foe.submerged323){
       const time=crossing(a,foe,o,o.r+foe.r,tick===o.from);
       if(time<at){first=o;at=time;target=foe;}
     }

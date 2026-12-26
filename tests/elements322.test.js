@@ -19,7 +19,11 @@ import {freezeEntry} from '../apps/server/tournament-entry.js';
 import {combatant} from '../apps/server/duo-roster.js';
 
 const read=name=>readFileSync(new URL('../spec/data/'+name+'-v322.csv',import.meta.url),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(s=>s.split(','));
-const rows=read('catalog').slice(1);
+const oldArt=new Map(read('catalog').slice(1).map(row=>[row[1],row[4]]));
+const rows=readFileSync(new URL('../spec/data/catalog-v323.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1).map(s=>{
+  const [rank,id,name,,,rarity,key]=s.split(',');
+  return [rank,id,name,rarity,oldArt.get(id)??key,key];
+});
 const keys=Object.keys(SIGNATURE_ELEMENT_NAMES);
 const player=(job,i,level=1)=>({...signaturePreset(job,level),id:'seat'+i,name:'같은 이름'});
 
@@ -30,13 +34,13 @@ test('322 · exact assignment, presentation order, offers, and distinct artwork 
   }});
   let artworkElement;
   try{({artworkElement}=await import('../public/orb-materials.js'));}finally{hook.deregister();}
-  assert.equal(rows.length,50);
-  assert.equal(new Set(rows.map(r=>r[1])).size,50);
+  assert.equal(rows.length,54);
+  assert.equal(new Set(rows.map(r=>r[1])).size,54);
   assert.deepEqual(SIGNATURE_CATALOG_ORDER,rows.map(r=>r[1]));
   assert.deepEqual(new Set(Object.keys(SIGNATURE_CLASSES)),new Set(SIGNATURE_CATALOG_ORDER));
-  assert.deepEqual(Object.values(SIGNATURE_CLASSES).filter(c=>c.hidden).length,12);
-  assert.equal(rows.filter(r=>r[4]!==r[5]).length,24);
-  assert.equal(rows.filter(r=>r[5]==='neutral').length,10);
+  assert.deepEqual(Object.values(SIGNATURE_CLASSES).filter(c=>c.hidden).length,16);
+  assert.equal(rows.filter(r=>r[4]!==r[5]).length,22);
+  assert.equal(rows.filter(r=>r[5]==='neutral').length,14);
   for(const [rank,id,name,rarity,old,key] of rows){
     assert.equal(SIGNATURE_CATALOG_ORDER[Number(rank)-1],id);
     assert.equal(SIGNATURE_CLASSES[id].n[0],name);
@@ -57,7 +61,7 @@ test('322 · exact assignment, presentation order, offers, and distinct artwork 
   assert.equal(combatElement({classId:'scrap_mech',element:'earth'}),'earth');
 });
 
-test('322 · all 121 ordered factors, 1,225 pairs and two original rule sets',()=>{
+test('322 · all 121 ordered factors, 1,431 pairs and two original rule sets',()=>{
   assert.deepEqual(SIGNATURE_CYCLES,[['fire','nature','earth','lightning','water'],['light','dark','space','machine','wind']]);
   const [header,...matrix]=read('matrix');
   assert.deepEqual(header.slice(1),keys.map(k=>SIGNATURE_ELEMENT_NAMES[k]));
@@ -83,7 +87,7 @@ test('322 · all 121 ordered factors, 1,225 pairs and two original rule sets',()
     if(Math.max(left,right)>1)boosted++;
     pairs++;
   }
-  assert.deepEqual([pairs,boosted],[1225,159]);
+  assert.deepEqual([pairs,boosted],[1431,160]);
 });
 
 test('322 · spawn, queue, DUO, AI and frozen tournament seats ignore supplied elements',()=>{
@@ -98,7 +102,7 @@ test('322 · spawn, queue, DUO, AI and frozen tournament seats ignore supplied e
   assert.equal(p.build.element,'machine');
   const a=createArena([{...p.build,id:'rail',element:'water'},player('sig_judge',1)]);
   assert.deepEqual(arenaSnapshot(a).balls.map(b=>b.element),['machine','neutral']);
-  assert.equal(a.combatVersion,'3.22.0');
+  assert.equal(a.combatVersion,'3.23.0');
 });
 
 function queue(a,source,target,extra={}){
@@ -142,15 +146,17 @@ test('322 · a single DUO attack resolves each actual enemy separately and never
 });
 
 test('322 · rev26 migration is local and idempotent, preserving paid candidates, deadlines, history and fixed records',()=>{
-  const prior={abilityRevision:26,buildVersion:'3.21.0',combatVersion:'3.21.0',contentVersion:'3.21.0'};
+  const prior={economyVersion:'signature-economy-v3.18.0',abilityRevision:26,buildVersion:'3.21.0',combatVersion:'3.21.0',contentVersion:'3.21.0'};
   for(const mark of [{},{locked:true},{storageLocked:true},{contentVersion:'bad'},{economyVersion:'bad'}]){
     for(const hidden of [false,true]){
       const lesson=createPracticeLesson([['word',['a','b'],0]],'local',{rulesetId:'signature-v3'});
       const slot=lesson.inventory.slots[0];
       const b={...(hidden?signaturePreset('sig_rail',3):initialSignature()),tickets:48,slotId:0,generation:1,instanceId:'local'};
-      const act=(type,params={})=>signatureAction(b,{type,commandId:type,...signatureRef(b),...params},b.lastForge?.readyAt??1000,{draw:()=>0,candidateDraw:()=>.3});
+      const act=(type,params={})=>signatureAction(b,{type,commandId:type,...signatureRef(b),...params},b.lastForge?.readyAt??1000,{draw:()=>0,candidateDraw:()=>.1});
       act('enhance',{protect:false,quote:signatureQuote(b)});
       act('ackForge',{resultId:b.lastForge.resultId});
+      b.lastForge.version=prior.economyVersion;
+      if(hidden)b.hiddenOffer.candidates=['gravity','gomu_pirate','sig_one_punch'];
       assert.equal((hidden?b.hiddenOffer:b.classOffer).candidates.length,hidden?3:6);
       lesson.inventory.tickets=b.tickets;delete b.tickets;
       Object.assign(slot,b,prior,{element:'neutral'},mark);
@@ -158,7 +164,12 @@ test('322 · rev26 migration is local and idempotent, preserving paid candidates
       const expected=structuredClone(lesson.inventory),history=structuredClone(lesson.initialSnapshot);
       if(!Object.keys(mark).length)Object.assign(expected.slots[0],SIGNATURE_META,{element:hidden?'machine':'neutral'});
       tickPracticeLesson(lesson,1501);tickPracticeLesson(lesson,1502);
-      assert.deepEqual(lesson.inventory,expected);
+      const after=structuredClone(lesson.inventory);
+      if(!Object.keys(mark).length){
+        assert.equal(after.slots[0].localOffer.offerId,(b.classOffer??b.hiddenOffer).offerId);
+        delete after.slots[0].localOffer;
+      }
+      assert.deepEqual(after,expected);
       assert.deepEqual(lesson.initialSnapshot,history);
     }
   }

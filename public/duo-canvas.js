@@ -1,6 +1,7 @@
 // DUO uses the same world scale, effects and recorded playback clock as 1:1.
 // Only the HUD and the portrait marks are drawn on this additional layer.
 import {status317} from './parts315.js';
+import {loss323} from './score323.js';
 import {status321} from './parts321.js';
 import {paintCore} from './painted-core.js';
 import {legacyImage} from './visual-assets.js';
@@ -55,6 +56,9 @@ export function drawDuoMarks(c,frame,players,playerId){
   c.save();
   for(const b of players){
     const {x,y,r,teamId}=b;
+    if(['hide','warning'].includes(b.four?.blackfang?.phase)){
+      teamMark(c,b,x+r*.8,y+r*.25,3.1); continue;
+    }
     c.save();
     arc(c,x,y,r+1.4);c.strokeStyle='#051123';c.lineWidth=2.9;c.stroke();
     c.strokeStyle=shade(b);c.lineWidth=1.7;
@@ -116,7 +120,7 @@ export function duoHud(c,f,w,h,now,trail,options,fit){
       drawHealthImpact(c,{x:left,y:barY,width:barW,height:barH,hp:b.hp,maxHp:b.maxHp,geometry:g,right,impact:hit?.strength||0,tier:hit?.tier||0,reduced:options.reduced,low:options.low});
     }
     c.globalAlpha=1;c.fillStyle=b.alive?'#fff':'#b5c3de';c.textAlign='center';c.font='800 '+(small?10:13)+'px '+face;
-    c.fillText(b.alive?Math.ceil(Math.max(0,b.hp))+' / '+Math.ceil(b.maxHp):b.elimination==='golden_out'?'3골 탈락':'탈락',left+barW/2,barY+barH/2,barW-2);
+    c.fillText(b.alive?Math.ceil(Math.max(0,b.hp))+' / '+Math.ceil(b.maxHp):loss323(b.cause)?loss323(b.cause):b.elimination==='golden_out'?'3골 탈락':'탈락',left+barW/2,barY+barH/2,barW-2);
     if(gold)for(let j=0;j<3;j++){
       arc(c,x+bw-3-j*8,barY+barH/2,2.9);c.fillStyle=(b.cycleGoals??b.four?.goals)>2-j?'#ffdd41':'#4c5267';c.fill();
       c.strokeStyle='#ffe293';c.lineWidth=.65;c.stroke();

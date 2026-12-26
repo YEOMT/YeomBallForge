@@ -5,6 +5,7 @@ import {fields317,traces317,rewards317,summonMarks317} from './win-ink.js';
 import {winCues317} from './game-audio.js';
 import {drawSuperArmor} from './super-armor.js';
 import {court315,contacts315,drawReels315,pantryBanner318,focusRing318} from './parts315.js';
+import {four323,ground323,shadow323,body323,bats323,overlay323} from './parts323.js';
 import {court321,weapons321,impacts321,interpolate321,five321} from './parts321.js';
 import {render314,silkBehind317,cocoon318} from './parts314.js';
 import {drawFour,terminalCue} from './four-parts.js';
@@ -511,6 +512,7 @@ export class ArenaView{
         drawSignatureGround(c,f,this.options);
         if(f.mode==='duo')drawDuoZones(c,f);
         if(f.abilityRevision>=26)court321(c,f,players,sample.tick,this.options);
+        if(!final&&f.abilityRevision>=28)ground323(c,f,players,sample.tick,this.options);
         if(f.abilityRevision>=24)for(const b of players)silkBehind317(c,b,sample.tick,f);
         if(f.abilityRevision>=19)for(const b of players)pathInk(c,b,f,sample.tick,this.options.reduced||this.options.effects===false);
         for(const b of players)if(b.six&&b.classId!=='sig_bomb_reborn'){
@@ -549,6 +551,7 @@ export class ArenaView{
       }
     }
     for(const b of final?[]:players){
+      if(b.four?.blackfang&&shadow323(c,b,sample.tick,this.options))continue;
       const reduced=this.options.reduced||this.options.effects===false;
       const hit=this.options.effects===false?null:this.hits.get(b.id),pose=elasticPose(
         hitPose(hit,this.recoils.get(b.id),now,reduced),b,hit,now,this.options);
@@ -571,7 +574,7 @@ export class ArenaView{
       }else if(modern)this.motionTrails.delete(b.id);
       if(!reduced)drawReturn(c,b,this.previous,sample.tick,this.options);
       const spin=b.classId==='sig_golden_spin'?drawSpin(c,b,sample.tick,this.options):0;
-      const fixed=five321.has(b.classId);
+      const fixed=five321.has(b.classId)||four323.has(b.classId);
       c.save();c.translate(b.x+(fixed?0:pose.x),b.y+(fixed?0:pose.y));
       beforeCore(c,b,sample.tick,this.fx,this.options);
       if(!fixed&&(pose.sx!==1||pose.sy!==1)){
@@ -587,6 +590,7 @@ export class ArenaView{
       if(f.abilityRevision>=25&&b.signature)focusRing318(c,b);
       if(spin)c.rotate(spin);
       if(!cocoon318(c,b,sample.tick,f))sprite(c,b,0,0,b.r,this.options.skin||'painted-core',true);
+      if(b.four)body323(c,b,players,sample.tick);
       if(spin)c.rotate(-spin);
       if(f.abilityRevision>=12)drawSuperArmor(c,b,sample.tick,f.tick,sample.next.events);
       if(['blade','summoner','gravity','muhahan','portal'].includes(b.classId)){
@@ -621,6 +625,7 @@ export class ArenaView{
     }
     if(final)terminalCue(c,f,end.age,this.options);
     if(!final&&f.abilityRevision>=26)weapons321(c,f,players,sample.tick,this.options);
+    if(!final&&f.abilityRevision>=28)bats323(c,f,players,sample.tick,this.options);
     if(!final)for(const b of players)if(b.six){
       if(b.classId==='sig_bomb_reborn')drawSixParts(c,b,combatTarget(b,players),sample.tick,this.options,f);
       if(b.classId==='sig_dice')drawDiceFace(c,b,sample.tick,f,this.options);
@@ -740,6 +745,7 @@ export class ArenaView{
       summonMarks317(c,byId,sample.tick);
     }
     if(f.mode==='duo')drawDuoMarks(c,f,players,this.options.playerId);
+    if(!final&&f.abilityRevision>=28)overlay323(c,f,players,sample.tick,this.options);
     c.restore();drawWalls(c,f);
     c.setTransform(d,0,0,d,0,0);
     const burning=f.burning&&!f.done&&f.tick-(f.burningStartTick??1800)<54;

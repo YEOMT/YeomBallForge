@@ -11,6 +11,9 @@
 :is([data-kind=wind],[data-element=wind]){--type:#88f1f2}
 :is([data-kind=neutral],[data-element=neutral]){--type:#d4deef}
 .art-shelf{container:guide / inline-size}
+.art-shelf .sg-search{box-sizing:border-box;width:100%;margin-top:8px;padding:7px 12px;min-height:40px;
+  border:1px solid #465a76;border-radius:10px;color:#eef6ff;background:#101b2c;font-size:16px}
+.art-shelf .sg-search::placeholder{color:#aebdd3}
 .sg-cycle-panel{background:#101b2c;border:1px solid #33455d;border-radius:16px;padding:12px}
 .sg-rule,.sg-controls,.sg-cycle{display:flex;align-items:center;gap:6px}
 .sg-rule{justify-content:space-between;font-size:15px;margin-bottom:8px}
@@ -103,9 +106,6 @@
 .sig-candidate .sig-tip span{color:#f4f6ff;font-size:12px;letter-spacing:-.4px}
 .sig-forge .sig-classes .sig-candidate .sig-card[aria-pressed=true]::after{left:4px;right:auto}
 .sig-classes .sig-candidate [aria-pressed=true] .sig-new{display:none}
-@media(max-width:520px){
-  .sig-candidate .rare-pick.sf-button{padding-right:36px}
-}
 @media(max-height:480px) and (min-width:690px){
   .sig-candidate .sig-inspect{width:29px;height:29px}
   .sig-forge .sig-classes .sig-candidate .sig-card{flex-direction:column;gap:2px}
@@ -116,12 +116,12 @@
   .sg-zoom>div:has(.sg-deployed)>span:last-child{margin-left:12px}
   .sg-affinity{margin-top:4px}
   .sg-affinity summary{padding:5px}
-  .sig-forge .sig-pane.sig-rare{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:6px;padding:8px}
+  .sig-forge .sig-pane.sig-rare{grid-template-columns:minmax(0,1fr);gap:4px;padding:6px}
   .sig-forge .sig-rare .sig-rare-head{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center}
   .sig-rare .sig-rare-head h3{font-size:17px}
-  .sig-rare .rare-picks{grid-row:span 2}
-  .sig-rare .rare-pick .sig-icon{width:50px}
-  .sig-rare .sig-rare-terms,.sig-rare .sig-rare-keep{margin:0;padding-block:0;gap:2px}
+  .sig-rare .rare-picks .rare-pick{padding:4px;gap:2px}
+  .sig-rare .rare-pick .sig-icon{width:38px}
+  .sig-rare .sig-rare-terms,.sig-rare .sig-rare-keep{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:100%;margin:0;padding-block:0;gap:6px;font-size:13px}
   .sig-rare .sig-rare-terms p{font-size:12px;margin:0}
-  .sig-rare .sig-rare-keep{padding-top:4px}
+  .sig-rare .sig-rare-keep .sf-button{width:134px;min-height:44px;padding:4px 8px}
 }

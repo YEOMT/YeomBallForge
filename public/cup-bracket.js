@@ -1,7 +1,7 @@
 import {damageBars} from './battle-awards.js';
 import {preloadCores} from './visual-assets.js';
 import {countdownMarkup} from './classroom-playback.js';
-import {button,esc,roundName,who} from './session-screens.js';
+import {button,esc,roundName,who,cheerControls} from './session-screens.js';
 import {portrait,ballOf} from './ball-ui.js';
 import {displayLevelText} from './packages/content/economy.js';
 
@@ -221,7 +221,7 @@ export class CupBoard{
     this.mapHidden=this.map.hidden;
     const cheer=onAir&&replayStages.has(cp.stage);
     this.board.querySelector('.cup-cheers').hidden=!cheer;
-    set(cast.react,cheer?['🔥','👏','⚡','💫'].map(e=>button('cheer',e,'sf-emoji',!!room.paused||Date.now()<(s.cheerUntil||0),e)).join(''):'');
+    set(cast.react,cheer?cheerControls(!!room.paused||Date.now()<(s.cheerUntil||0)):'');
     for(const b of cast.react.children)b.setAttribute('aria-label',b.textContent+' 응원');
     cast.refreshCheers();
   }

@@ -265,3 +265,38 @@ test('first frame failure frees all four seats without settling or retrying on t
   assert.ok(ps.every(p=>!p.currentMatch&&!p.inventory.slots[0].locked));
   assert.ok([a,b].every(d=>!d.officialMatches&&!d.activityPoints&&d.rating==null));
 });
+
+const hidden323=['sig_tagbomb','sig_stormcloud','sig_baseball','sig_blackfang'];
+for(const [mode,paired,n] of [
+  ['individual_tournament',true,4],['individual_tournament',true,3],
+  ['black_white',true,4],['black_white',false,8]
+])test('323 four hidden builds · host start, skip, recorded result, awards / '+[mode,paired,n].join('/'),()=>{
+  const f=start(n,mode,paired),{r,cmd,ps}=f;
+  ps.forEach((p,i)=>Object.assign(p.inventory.slots[0],signaturePreset(hidden323[i%4],19,'abcabca','ab'[i%2],3,'a')));
+  const tf=f.final();cmd('teamReveal');cmd('teamReveal');
+  const played=new Set();
+  let games=0;
+  while(r.phase!=='RESULTS'&&games++<6){
+    const roster=tf.lineup(tf.current);
+    if(n===3)assert.equal(roster.filter(b=>b.ai).length,1);
+    for(const b of roster)if(!b.ai)played.add(b.classId);
+    const matchId=tf.current.matchId;
+    play(f);
+    const replay=tf.replay(matchId);
+    const end=unpackFrame(replay.frames.at(-1));
+    assert(end.balls.filter(b=>hidden323.includes(b.classId)).every(b=>b.four?.[b.classId.slice(4)]));
+    const again=createArena(replay.snapshot.frozenBuilds,{id:matchId,seed:replay.snapshot.seed,
+      mode:roster.length===4?'duo':'duel',duoParty:roster.length===4&&paired,
+      limitTicks:2400,outcomePolicy:'ranking'});
+    while(!again.done)stepArena(again);
+    assert.deepEqual(JSON.parse(JSON.stringify(again.outcome)),end.outcome);
+    for(const b of again.balls){
+      const final=end.balls.find(o=>o.id===b.id);
+      assert.equal(final.cause,b.cause);
+      assert.equal(final.killedById,b.killedById);
+    }
+  }
+  assert.equal(r.phase,'RESULTS');
+  assert.equal(played.size,Math.min(n,4));
+  assert(r.state(ps[0],0).room.results.battleAwards.some(x=>x.key==='dealt'));
+});

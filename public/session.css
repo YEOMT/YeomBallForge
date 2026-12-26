@@ -147,7 +147,7 @@
 .sf-stages:fullscreen .sf-exit-full {display:block;position:absolute;z-index:2;right:12px;bottom:10px;font-size:.83rem;min-height:30px;padding:4px 9px;}
 .sf-arena>footer {flex-wrap:wrap;font-size:.87rem;color:var(--sf-muted);min-height:38px;}
 .sf-arena>footer span {font-weight:500;font-style:normal;letter-spacing:0;}
-.sf-emoji {font-size:1.1rem;min-width:42px;}
+.sf-emoji {font-size:.94rem;min-width:44px;white-space:nowrap;}
 .sf-cheer,.sf-bracket,.sf-learning {margin-top:16px;}
 .sf-cheer h3 {margin-bottom:5px;font-size:1rem;}
 .sf-session summary {cursor:pointer;font-weight:700;}

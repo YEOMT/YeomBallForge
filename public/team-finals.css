@@ -87,7 +87,7 @@
 }
 .bw-mine b{color:var(--team)}
 .bw-support .sf-button{font-size:.87rem;padding:7px 11px}
-.bw-support .sf-emoji{background:#1e2730;font-size:1.25rem;border-color:#37434d}
+.bw-support .sf-emoji{background:#1e2730;font-size:.94rem;border-color:#37434d}
 .bw-support .bw-cheers{width:100%;min-height:26px;order:3}
 .bw-finals .bw-cheers:empty{display:none}
 .bw-cheers span{max-width:100%;overflow-wrap:anywhere}
@@ -257,6 +257,18 @@
  .bw-schedule.pair-schedule li{grid-template-columns:65px minmax(0,1fr) auto;gap:5px}
  .bw-finals .pair-faces{gap:1px}
  .pair-schedule li .bw-kind{font-size:.78rem}
+}
+
+/* Keep the whole 2v2 arena below the teacher controls at laptop heights. */
+@media(min-width:901px) and (min-height:541px){
+  .bw-finals:is([data-stage=live],[data-stage=holding]) .bw-board:has([data-duo=true]) .bw-intro{
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  }
+  .bw-board:has([data-duo=true]) .bw-intro h2{font-size:1.42rem;margin:0}
+  .bw-board:has([data-duo=true]) .bw-intro p{margin:0}
+  .sf-shell.is-team-final .bw-screen:not(:fullscreen) .sf-arena[data-duo=true]>canvas{
+    height:clamp(314px,100svh - 278px,70svh);min-height:0;
+  }
 }
 
 /* The four lifebars and match clock live inside the arena. */

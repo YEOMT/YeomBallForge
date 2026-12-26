@@ -28,8 +28,8 @@ const opts={abilityRevision:5,width:360};
 const feed=()=>new ClarityFeed(frame(0),names);
 
 test('V01 · every loadout alias is shared by the server, cast signal, frozen snapshot and confirmed impact',()=>{
-  assert.equal(SIGNATURE_AUGMENTS.length,1050);
-  assert.equal(SIGNATURE_DOMAINS.length,100);
+  assert.equal(SIGNATURE_AUGMENTS.length,1134);
+  assert.equal(SIGNATURE_DOMAINS.length,108);
   for(const pick of [...SIGNATURE_AUGMENTS,...SIGNATURE_DOMAINS]){
     const domain=pick.effectType==='domain';
     const roster=[build(pick.classId,'p',19,domain?'a':pick.direction,domain?pick.direction:'a')];
@@ -134,7 +134,7 @@ test('V02 · separate critical, reflection, KO, DoT, actual guard and recovery',
   assert.equal(damageNumber({...hit,type:'part-hit'},opts).icon,'gear');
 });
 
-test('V02 · 18 themes, sizes, contrast, stop, corner and mirror constraints',()=>{
+test('V02 · 55 themes, sizes, contrast, stop, corner and mirror constraints',()=>{
   const {flightMs,largeFlightMs,displacedFadeMs,projectileFadeMs,...common}=rules.display;
   assert.deepEqual(readoutTiming,{...common,flightMs:560,largeFlightMs:740},'old recordings retain their timing');
   assert.equal(flightDuration(false,rules.abilityRevision),flightMs);
@@ -144,6 +144,7 @@ test('V02 · 18 themes, sizes, contrast, stop, corner and mirror constraints',()
   const luminance=color=>color.slice(1).match(/../g).reduce((sum,x,i)=>{
     const v=parseInt(x,16)/255;return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   },0);
+  assert.equal(new Set(rules.themes.map(t=>t.id)).size,55);
   for(const row of rules.themes){
     const {id,color,outline,face,motif}=row;
     assert.deepEqual(themeFor(id),{id,color,outline,face,motif});
