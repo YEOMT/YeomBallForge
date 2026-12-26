@@ -1,6 +1,8 @@
-# DS BALL FORGE v3.21.0 · THE FIFTY
+# DS BALL FORGE v3.22.0 · 속성 상성과 도감
 
-[신규 5종과 검증 자료](docs/v3.21.0.md) · [v3.19.0 듀오 대진표와 특별상](docs/v3.19.0.md)
+[최종 속성 배정과 플레이 규칙](docs/v3.22.0.md) · [화면과 대전 검증 자료](docs/evidence-v3.22.0/README.md)
+
+[v3.21.0 신규 5종과 검증 자료](docs/v3.21.0.md) · [v3.19.0 듀오 대진표와 특별상](docs/v3.19.0.md)
 
 [공식 플레이 주소](https://yeomt.github.io/YeomBallForge/) · [듀오 수업·전투와 검증](docs/evidence-v3.16.0/README.md) · [3.15 전투와 검증](docs/evidence-v3.15.0/README.md) · [3.13 검증과 화면](docs/evidence-v3.13.0/README.md) · [흑백 팀 결정전 검증과 화면](docs/evidence-v3.12.0/README.md) · [v3.11.1 수정과 검증](docs/evidence-v3.11.1/README.md) · [v3.11.0 전투·원화·통신 검증](docs/evidence-v3.11.0/README.md) · [v3.10.0 검증과 보류 항목](docs/evidence-v3.10.0/README.md) · [v3.9.5 검증 및 남은 편차](docs/evidence-v3.9.5/README.md) · [v3.8 변경 내역과 검증](docs/evidence-v3.8.0/README.md) · [이전 변경 내역](docs/patch-v3.7.0.md) · [수업 전 점검·배포와 복구](docs/deployment.md)
 
