@@ -1,15 +1,19 @@
-// Run with a clean v3.16.1 tree extracted under artifacts/v317/before.
+// Default compares 3.16.1 -> 3.17.0. Pass --v321 with a clean rev25
+// tree in artifacts/v321/before to compare 3.19.0 -> 3.21.0.
 // One process, alternating the order of the two builds for each seed.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {inflateSync} from 'node:zlib';
 
-const before=resolve(process.argv[2]??'artifacts/v317/before');
-const dir=resolve(process.argv[3]??'docs/evidence-v3.17.0/records');
+const current=process.argv.includes('--v321');
+const refresh=current&&process.argv.includes('--refresh-added');
+const args=process.argv.slice(2).filter(k=>!['--v321','--refresh-added'].includes(k));
+const before=resolve(args[0]??(current?'artifacts/v321/before':'artifacts/v317/before'));
+const dir=resolve(args[1]??(current?'docs/evidence-v3.21.0/records':'docs/evidence-v3.17.0/records'));
 const hash=obj=>createHash('sha256').update(JSON.stringify(obj)).digest('hex');
 const cpu=process.threadCpuUsage??process.cpuUsage;
 const rounded=n=>Math.round(100*n)/100;
@@ -20,7 +24,7 @@ async function engine(root){
   const {Room}=await get('apps/server/room');
   const {RankingSession}=await get('apps/server/ranking');
   const {DUO_FRAME_INTERVAL,sealDuo}=await get('apps/server/league316');
-  const {recordedFrames}=await get('apps/server/replay-record');
+  const {recordedFrames,unpackFrame}=await get('apps/server/replay-record');
   const {createArena,stepArena,arenaSnapshot}=await get('packages/sim/index');
   const {SIGNATURE_CLASSES}=await get('packages/content/signature-v3');
   const {signaturePreset}=await get('packages/content/signature-build');
@@ -58,6 +62,24 @@ async function engine(root){
     }
     const {bytes,metrics}=sealDuo(league,m);
     const replay=JSON.parse(inflateSync(bytes));
+    const responseBytes=Buffer.byteLength(JSON.stringify({type:'ack',commandId:'0'.repeat(128),ok:true,data:replay}));
+    assert.ok(responseBytes<=2*1024*1024+128*1024);
+    assert.ok(metrics.workingBytes<=2*1024*1024&&m.frames.length<=402&&arena.tick<=2400);
+    if(current){
+      // Seek through independently packed frames with the current decoder.
+      // Legacy matches have no current-engine input path.
+      const end=replay.frames.length-1,mid=end>>1;
+      for(const i of [mid,end,0,mid]){
+        const original=unpackFrame(replay.frames[i]);
+        assert.equal(hash(engines.after.unpackFrame(replay.frames[i])),hash(original));
+      }
+      if(revision===25&&seed===317650){
+        const frames=[0,mid,end].map(i=>replay.frames[i]);
+        const excerpt={frameEncoding:replay.frameEncoding,matchId:replay.matchId,
+          snapshot:replay.snapshot,frames,events:[],frameHashes:frames.map(f=>hash(unpackFrame(f)))};
+        writeFileSync(join(dir,'rev25-frames.json'),JSON.stringify(excerpt)+'\n');
+      }
+    }
     if(revision===23&&seed===317650&&process.env.PREVIOUS_REPLAY)
       writeFileSync(process.env.PREVIOUS_REPLAY,JSON.stringify(replay));
     const copy=createArena(replay.snapshot.frozenBuilds,settings);
@@ -98,15 +120,17 @@ async function engine(root){
       meanSnapshotBytes:rounded(sum(packetSizes)/packetSizes.length),
       p95SnapshotBytes:quantile(packetSizes,.95),maxSnapshotBytes:Math.max(...packetSizes),
       maxDecodedFrameBytes:m.maxDecodedFrameBytes,packedBytes:bytes.length,workingBytes:metrics.workingBytes,
+      ...(current?{responseBytes,eventHash:hash(events),outcomeHash:hash(arena.outcome)}:{}),
       cpuUs:user+system,elapsedMs:rounded(elapsed),finalHash:replay.finalHash};
   }
-  return {revision,classes,inspect};
+  return {revision,classes,inspect,unpackFrame};
 }
 const engines={before:await engine(before),after:await engine(process.cwd())};
-assert.deepEqual(engines.before.classes,engines.after.classes);
-assert.equal(engines.before.revision,23);
-assert.equal(engines.after.revision,24);
-const cases=engines.after.classes.map((job,i)=>({id:'mirror'+(316650+i),
+const additions=current?['sig_iai','sig_siege','sig_angler','sig_bido','sig_judge']:[];
+assert.deepEqual([...engines.before.classes,...additions],engines.after.classes);
+assert.equal(engines.before.revision,current?25:23);
+assert.equal(engines.after.revision,current?26:24);
+const cases=engines.before.classes.map((job,i)=>({id:'mirror'+(316650+i),
   seed:316650+i,jobs:Array(4).fill(job),levels:Array(4).fill(23),duoParty:true}));
 const groups=[
   ['sig_golden','sig_pure_basic','sig_eclosion','sig_daldong'],
@@ -125,6 +149,7 @@ function aggregate(rows){
   const ticks=sum(rows.map(x=>x.ticks));
   const weighted=sum(rows.map(x=>x.meanSnapshotBytes*x.frames));
   return {matches:rows.length,ticks,meanSnapshotBytes:rounded(weighted/sum(rows.map(x=>x.frames))),
+    ...(current?{maxFrames:Math.max(...rows.map(r=>r.frames)),maxResponseBytes:Math.max(...rows.map(r=>r.responseBytes))}:{}),
     maxSnapshotBytes:Math.max(...rows.map(r=>r.maxSnapshotBytes)),
     maxWorkingBytes:Math.max(...rows.map(r=>r.workingBytes)),
     maxPackedBytes:Math.max(...rows.map(r=>r.packedBytes)),
@@ -134,10 +159,19 @@ function aggregate(rows){
     elapsedUsPerTick:rounded(1000*sum(rows.map(r=>r.elapsedMs))/ticks)};
 }
 const rows=[],failures=[];
+const extra=[];
+if(current)for(const [i,job] of additions.entries()){
+  for(const [j,level] of [2,10,20,23].entries()){
+    const seed=321650+10*i+j;
+    extra.push({id:'mirror'+seed,seed,jobs:Array(4).fill(job),levels:Array(4).fill(level),duoParty:j!==2});
+  }
+  const seed=321750+i;
+  extra.push({id:'mixed'+seed,seed,jobs:additions.filter(id=>id!==job),levels:[23,23,23,23],duoParty:true});
+}
 await mkdir(dir,{recursive:true});
 const run=(sample,i)=>{
   const row={...sample};
-  for(const name of i%2?['after','before']:['before','after']){
+  for(const name of i===-1?['after']:i%2?['after','before']:['before','after']){
     try{row[name]=engines[name].inspect(sample);}
     catch(error){
       row[name]={error:error.message};
@@ -145,13 +179,34 @@ const run=(sample,i)=>{
       console.error(sample.id,name,error.stack);
     }
   }
+  if(current&&row.before&&!row.before.error&&!row.after.error){
+    for(const key of ['eventHash','outcomeHash'])if(row.before[key]!==row.after[key])failures.push([row.id,'legacy mismatch',key]);
+  }
   return row;
 };
-// A shared warm-up is discarded so neither build is always cold.
-run(cases.at(-1),0);
-for(const [i,sample]of cases.entries()){
-  rows.push(run(sample,i));
-  if((i+1)%10===0)console.log('checked',i+1,'/',cases.length);
+// After changes limited to the five additions, preserve paired legacy
+// timings. Reject missing, failed, different-platform or changed samples.
+if(refresh){
+  const prior=JSON.parse(await readFile(join(dir,'records.json'),'utf8'));
+  assert.equal(prior.node,process.version);
+  assert.equal(prior.system,process.platform+' '+process.arch);
+  assert.ok(prior.failures.every(([id])=>extra.some(x=>x.id===id)));
+  assert.deepEqual(prior.rows.map(({before,after,...sample})=>sample),cases);
+  for(const row of prior.rows){
+    assert.equal(row.before.revision,25);
+    assert.equal(row.after.revision,26);
+    assert.equal(row.before.eventHash,row.after.eventHash);
+    assert.equal(row.before.outcomeHash,row.after.outcomeHash);
+  }
+  rows.push(...prior.rows);
+  run(extra.at(-1),-1);
+}else{
+  // A shared warm-up is discarded so neither build is always cold.
+  run(cases.at(-1),0);
+  for(const [i,sample]of cases.entries()){
+    rows.push(run(sample,i));
+    if((i+1)%10===0)console.log('checked',i+1,'/',cases.length);
+  }
 }
 const summary={};
 for(const name of ['before','after']){
@@ -164,6 +219,12 @@ for(const name of ['before','after']){
 }
 const report={node:process.version,system:process.platform+' '+process.arch,
   timing:process.threadCpuUsage?'threadCpuUsage':'cpuUsage',summary,failures,rows};
+if(current){
+  const added=extra.map(x=>run(x,-1));
+  summary.added=aggregate(added.filter(r=>!r.after.error).map(r=>r.after));
+  report.added=added;
+  report.refreshedAdditions=refresh;
+}
 await writeFile(join(dir,'records.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(summary));
 assert.deepEqual(failures,[]);

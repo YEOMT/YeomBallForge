@@ -27,7 +27,7 @@ test('S1 · 138 approved labels, independent lanes and actual growth references'
 test('S2 · no retired bomb alias or hidden class at Lv.2 and no preselected fourth form',()=>{
   assert.deepEqual(signatureCandidates({pendingChoice:'class'}).classes,[]);
   const normal=Object.keys(SIGNATURE_CLASSES).filter(id=>!SIGNATURE_CLASSES[id].hidden);
-  assert.equal(normal.length,35);
+  assert.equal(normal.length,38);
   assert.equal(SIGNATURE_ARCHIVE.sig_bomb.visualId,'bomb');
   assert.equal(SIGNATURE_CLASSES.sig_bomb_reborn.visualId,'bomb_reborn');
   assert.throws(()=>signaturePreset('sig_bomb',1));

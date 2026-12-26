@@ -20,11 +20,11 @@ test('v3.2–3.9.2 source identities, 234 + 70 + 32 PNGs and the active / archiv
   assert.equal(manifest.sourceManifestSha256,'ad46784be34898351c56668cef023c4e548a294a06c7747cc16b8af167b29556');
   assert.equal(manifest.collection,'v3.2');
   assert.equal(extra.sourceManifestSha256,'433dcd39f9bd0488a450425f6321892fe2618d6debabe21b0ba41c753cbf9f21');
-  const previous=all.filter(r=>!['sig_bomb_reborn','sig_current','sig_dice','sig_mason','sig_pendulum','sig_sporearmor','sig_twin_shadow','sig_daldong','sig_shooter','sig_rebound','sig_fencing','sig_eclosion','sig_polarity','sig_paint','sig_potential','sig_meteor','sig_daesong','sig_slot','sig_golden'].includes(r.classId))
+  const previous=all.filter(r=>!['sig_bomb_reborn','sig_current','sig_dice','sig_mason','sig_pendulum','sig_sporearmor','sig_twin_shadow','sig_daldong','sig_shooter','sig_rebound','sig_fencing','sig_eclosion','sig_polarity','sig_paint','sig_potential','sig_meteor','sig_daesong','sig_slot','sig_golden','sig_iai','sig_siege','sig_angler','sig_bido','sig_judge'].includes(r.classId))
     .map(r=>['brawler','taichi','rail','one_punch','balloon','warlord','golden_spin','vampire'].includes(r.visualId)?{...r,effects:{}}:r);
   assert.deepEqual(Object.fromEntries([...manifest.roster,...extra.roster].map(r=>[r.classId,r])),
     Object.fromEntries(previous.map(r=>[r.classId,r])));
-  assert.equal(roster.length,45);
+  assert.equal(roster.length,50);
   assert.deepEqual(visualArchive.map(r=>r.classId),['sig_bomb']);
   assert.equal(manifest.expansion.sourceManifestSha256,'2468d585773e33f68c63bd0c9ed5fae4e75e8732357d8ef3ec69c560969a985b');
   assert.deepEqual(new Set(roster.map(r=>r.classId)),new Set(Object.keys(SIGNATURE_CLASSES)));
@@ -66,7 +66,7 @@ test('v3.2–3.9.2 source identities, 234 + 70 + 32 PNGs and the active / archiv
   }
 });
 
-test('45 active + 1 archived class × 11 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
+test('50 active + 1 archived class × 11 levels × A/B × A/B/C always use the current stage, including demotion and restoration',()=>{
   assert.deepEqual(displayLevels,Array.from({length:20},(_,i)=>publicLevel(i)));
   for(const row of all){
     const {classId,visualId}=row;

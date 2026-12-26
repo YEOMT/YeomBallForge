@@ -7,6 +7,8 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.16.0/classroom';
+const slow=Math.max(1,Math.min(12,Number(process.env.DUO_BROWSER_SLOW)||1));
+const fifty=process.env.DUO_BROWSER_FIFTY==='1';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
 
@@ -15,11 +17,18 @@ const browser=await pw[engine].launch({headless:true,executablePath:engine==='ch
 game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/';
 const report={engine,version:browser.version(),entry:[],errors:[],layouts:[],matches:[],replayChunks:0,clock:"accelerated between captures"};
-const shot=async(p,name)=>p.screenshot({path:out+'/'+engine+'-'+name+'.png',scale:'css',animations:'disabled'});
+const shot=async(p,name)=>p.screenshot({path:out+'/'+engine+'-'+name+'.png',scale:'css',animations:'disabled',
+  mask:[p.locator('[data-qr]:visible, .sf-context .bf-copyable:visible, input[type=password]:visible')]});
+// Keep the anonymous outcomes useful without retaining transient room or player identifiers.
+function outcome({winnerTeamId,reason,tieRule,decisionTick,players}){
+  return {winnerTeamId,reason,tieRule,decisionTick,
+    players:players.map(({teamId,slot,alive,hp,maxHp,kills})=>({teamId,slot,alive,hp,maxHp,kills}))};
+}
 async function page(width,height,path=''){
   const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:width<900?2:1,
     isMobile:width<900,hasTouch:width<=1024,reducedMotion:width===390?"reduce":"no-preference",serviceWorkers:'block'});
-  p.setDefaultTimeout(12000);
+  p.setDefaultTimeout(12000*slow);
+  p.setDefaultNavigationTimeout(20000*slow);
   p.on('websocket',socket=>socket.on('framereceived',({payload})=>{
     if(typeof payload!=='string')return;
     const message=JSON.parse(payload);
@@ -33,7 +42,7 @@ async function page(width,height,path=''){
   await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());await p.goto(base+path);return p;
 }
 async function until(fn,label,step=0,ms=18000){
-  const end=performance.now()+ms;
+  const end=performance.now()+ms*slow;
   while(!fn()){assert.ok(performance.now()<end,label);skew+=step;await wait(28);}
 }
 const pages=[];
@@ -44,6 +53,21 @@ const approve=async(p,key)=>{await act(p,key).click();await p.locator('dialog[op
 const realNow=Date.now;
 let skew=0;
 Date.now=()=>realNow()+skew;
+// On a saturated host, a fresh page load can outlast the entire 40-second
+// final. Slow only the local clock while collecting the live screenshots.
+// Preserve the exact elapsed server time when returning to normal speed.
+function liveCaptureClock(){
+  const normal=Date.now,start=realNow();
+  if(slow>1){
+    report.liveCaptureClock='1/'+slow+' speed';
+    Date.now=()=>start+Math.floor((realNow()-start)/slow)+skew;
+  }
+  return ()=>{
+    const elapsed=realNow()-start;
+    skew+=Math.floor(elapsed/slow)-elapsed;
+    Date.now=normal;
+  };
+}
 const view=p=>p.packet?.room.teamFinal;
 const current=p=>view(p)?.matches.find(m=>m.matchId===view(p)?.currentMatchId);
 const stage=(label,step=0)=>until(()=>pages.every(p=>view(p)?.stage===label),label,step);
@@ -100,10 +124,20 @@ try{
   console.log('Quiz');
   await approve(h,'advance');await until(()=>pages.every(p=>p.packet.room.phase==='FORGE'),'forge');
   room.signatureDraw=()=>0;
-  await act(a,'enhance').click();
-  await a.locator('.sig-classes [data-value=sig_pure_basic]').click();
-  await act(a,'sigConfirm').click();
-  await until(()=>a.packet.me.inventory.slots[0]?.classId==='sig_pure_basic','first growth');
+  // Inject only the sample order. Every choice uses the normal paid receipt, UI and server confirmation.
+  if(fifty)room.signatureCandidateDraw=()=>1-Number.EPSILON;
+  const draft=fifty?['sig_angler','sig_iai','sig_siege','sig_pure_basic']:['sig_pure_basic'];
+  await Promise.all(draft.map(async(id,i)=>{
+    const p=students[i];
+    await act(p,'enhance').click();
+    const job=p.locator('.sig-classes [data-value="'+id+'"]');
+    await job.waitFor();
+    if(fifty)assert.equal(await p.locator('.sig-classes [data-value]').count(),6);
+    await job.click();
+    await act(p,'sigConfirm').click();
+    await until(()=>p.packet.me.inventory.slots[0]?.classId===id,'first growth '+id);
+  }));
+  report.classes=draft;
   await wait(350);await capture(a,'forge');
   await approve(h,'advance');
   await until(()=>pages.every(p=>p.packet.room.phase==='ACTIVE'),'active');
@@ -126,15 +160,22 @@ try{
   skew+=42000;
   await until(()=>match.arena.done,'settle',210);
   await until(()=>pages.every(p=>p.packet.room.duo.duos.every(x=>x.officialLeagueMatches===1)),'rating',80);
-  assert.equal(match.status,'complete');report.league=match.summary.outcome;
+  assert.equal(match.status,'complete');report.league=outcome(match.summary.outcome);
   console.log('Tournament');
   await approve(h,'endRanking');await stage('reveal-ready',60);
   await act(h,'teamReveal').click();await stage('ready',80);
+  if(fifty){
+    h.packet=null;await h.reload();
+    await until(()=>view(h)?.stage==='ready','teacher resume');
+    assert.equal(h.packet.room.code,code);await act(h,'teamStartMatch').waitFor();
+    report.teacherResume='ready';
+  }
   await capture(h,'cup');await capture(c,'cup');
   await act(h,'teamStartMatch').click();await stage('countdown');
   assert.equal(room.duo.invites.finals.size,0);
   for(const p of students)assert.equal(await act(p,'duo.consent').count(),0);
   await stage('live',45);console.log('Live');
+  const restoreClock=liveCaptureClock();
   await h.locator('.bw-screen canvas:visible').first().waitFor();
   await wait(600);await Promise.all([capture(h,'battle'),capture(a,'battle'),capture(b,'battle'),capture(d,'battle')]);
   const bounds=await d.locator('.bw-screen canvas:visible').first().boundingBox();
@@ -143,11 +184,13 @@ try{
   c.packet=null;await c.reload();
   await until(()=>view(c)?.stage==='live','resume',0,10000);
   assert.equal(current(c).matchId,current(h).matchId);
+  report.studentResume='live';
   await c.locator('.bw-screen canvas:visible').first().waitFor();await capture(c,'rejoined');
+  assert.equal(view(c).stage,'live');restoreClock();console.log('Rejoined');
   await act(h,'teamSkipResult').click();
   await until(()=>['result','holding'].includes(view(h)?.stage),'skip',60);await stage('result',100);
   for(const p of pages)assert.deepEqual(current(p).outcome,current(h).outcome);
-  report.matches.push(current(h).outcome);
+  report.matches.push(outcome(current(h).outcome));
   await act(h,'teamNext').click();await stage('finished');
   await Promise.all(pages.map(p=>p.locator('.ct-podium.title-tournament').waitFor()));
   for(const p of pages)assert.deepEqual(p.packet.room.results.awards,h.packet.room.results.awards);

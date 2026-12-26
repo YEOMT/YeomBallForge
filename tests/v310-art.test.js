@@ -6,7 +6,7 @@ import {withArtRevision} from '../public/awakened-visuals.js';
 import {SIGNATURE_META} from '../packages/content/signature-v3.js';
 
 test('three visual stages and replay picks include the eight approved effect sets',()=>{
-  assert.equal(roster.length,45);
+  assert.equal(roster.length,50);
   assert.equal(new Set(Object.values(domainArtPaths).flatMap(Object.values)).size,24);
   assert.ok(!domainArtPaths.sig_pure_basic);
   assert.deepEqual(new Set(approvedDomainArt),new Set(Object.keys(domainArtPaths)));

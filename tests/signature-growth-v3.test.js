@@ -74,7 +74,7 @@ function setup(mode='ranking',count=2) {
 }
 
 test('signature-v3 · all 40 jobs can grow through the same server transaction with seven mixed picks',()=>{
-  assert.equal(Object.keys(SIGNATURE_CLASSES).length,45);
+  assert.equal(Object.keys(SIGNATURE_CLASSES).length,50);
   assert.deepEqual(Object.values(SIGNATURE_CLASSES).filter(c=>c.hidden).map(c=>c.id).sort(),[...HIDDEN_CLASSES].sort());
   for(const row of Object.values(SIGNATURE_CLASSES)){
     const {p,room,slot,roll,ack,command,advance}=setup();
@@ -384,7 +384,7 @@ test('signature-v3 · paid normal and protected hidden offers, expiry, refusal a
 
 test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three legacy classes',()=>{
   assert.deepEqual(LEGACY_HIDDEN,['prism','gravity','hourglass']);
-  assert.deepEqual(HIDDEN_CLASSES,["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden"]);
+  assert.deepEqual(HIDDEN_CLASSES,["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge"]);
   assert.equal(SIGNATURE_ECONOMY.hiddenChance,.04);
   assert.equal(SIGNATURE_ECONOMY.hiddenFromDisplayLevel,5);
   for(const [index,expected] of HIDDEN_CLASSES.entries())for(const v of [index/HIDDEN_CLASSES.length,(index+1)/HIDDEN_CLASSES.length-Number.EPSILON]){
@@ -402,19 +402,19 @@ test('v3.4 E03 · candidate draw is conditional, uniform and preserves the three
     const rng=[0,bad];
     assert.throws(()=>drawHiddenClass(()=>rng.shift()));
   }
-  const counts=Array(10).fill(0);
+  const counts=Array(12).fill(0);
   for(let i=0;i<120000;i++){
-    const rng=[i/120000,(i%10+.5)/HIDDEN_CLASSES.length];
+    const rng=[i/120000,(i%12+.5)/HIDDEN_CLASSES.length];
     const id=drawHiddenClass(()=>rng.shift());
     if(id)counts[HIDDEN_CLASSES.indexOf(id)]++;
   }
-  assert.deepEqual(counts,Array(10).fill(480));
-  const kinds=Array(10).fill(0);
+  assert.deepEqual(counts,Array(12).fill(400));
+  const kinds=Array(12).fill(0);
   for(let i=0;i<120000;i++){
     const rng=[0,i/120000];
     kinds[HIDDEN_CLASSES.indexOf(drawHiddenClass(()=>rng.shift()))]++;
   }
-  assert.deepEqual(kinds,Array(10).fill(12000));
+  assert.deepEqual(kinds,Array(12).fill(10000));
 });
 
 test('v3.2 · normal and protected Lv.4→5 success, repeat reach, and draw exclusions',()=>{

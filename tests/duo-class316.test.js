@@ -127,7 +127,7 @@ test('316 formation · pause, extend, edit conflicts, lock, swap, attendance, un
 });
 test('316 AI · all 69 levels, full picks, fixed class, reset, reselect and immutable invitation',()=>{
   const policy=aiPolicy('fixed');
-  assert.equal(Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden).length,35);
+  assert.equal(Object.values(SIGNATURE_CLASSES).filter(c=>!c.hidden).length,38);
   for(const delta of [-1,0,1])for(let l=1;l<=23;l++){
     const bot=aiBuild({...policy,delta},l);
     const actual=l===1?1:Math.min(23,Math.max(1,l+delta));

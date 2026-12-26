@@ -26,7 +26,7 @@ const {signatureForge,signatureDraft}=await import('../public/signature-forge.js
 const {drawDuoMarks,drawDuoZones}=await import('../public/duo-canvas.js');
 hooks.deregister();
 
-test('student copy covers all 1,035 choices including optional details without technical units',()=>{
+test('student copy covers all 1,150 choices including optional details without technical units',()=>{
   const seen=new Set();
   for(const c of Object.values(classes)){
     for(const level of [...AUGMENT_LEVELS,16]){
@@ -39,7 +39,7 @@ test('student copy covers all 1,035 choices including optional details without t
       }
     }
   }
-  assert.equal(seen.size,1035);
+  assert.equal(seen.size,1150);
   for(const key of [...Object.keys(cardText),...Object.keys(cardDetails)])assert.ok(seen.has(key),key);
   assert.equal(choiceInfo(classes.sig_golden,6,'b').description,'골문 너비 +4%');
   assert.equal(choiceInfo(classes.sig_slot,3,'b').description,'첫 슬롯 0.4초 단축');

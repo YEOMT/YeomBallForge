@@ -24,7 +24,7 @@ function percentiles(values){
   return xs.length?{n:xs.length,p50:at(.5),p95:at(.95),p99:at(.99),max:at(1)}:{n:0};
 }
 const originalNow=Date.now;
-const classes=['sig_potential','sig_meteor','sig_daesong','sig_slot','sig_golden','sig_daldong',
+const classes=[...(process.env.FIFTY321?['sig_iai','sig_siege','sig_angler','sig_bido','sig_judge']:[]),'sig_potential','sig_meteor','sig_daesong','sig_slot','sig_golden','sig_daldong',
   'sig_twin_shadow','summoner','sig_polarity','sig_eclosion','sig_paint','sig_warlord','gravity',
   'sig_balloon','sig_golden_spin','sig_rebound','sig_mason','sig_pendulum','muhahan','crimson'];
 const party=p=>p.state?.room.duo;
@@ -268,22 +268,13 @@ async function run(n){
       const players=students.filter(p=>seats.some(s=>s.id===p.id));
       if(m.kind==='captain')await send(teacher,'teamSetPoints',{...roundFields(teacher),points:5});
       await send(teacher,'teamStartMatch',roundFields(teacher));
-      if(doubles){
-        await stage('consent');
-        const accept=()=>players.map(p=>({p,inviteId:party(p).invite.id}));
-        if(i===0){
-          const [{p,inviteId}]=accept();
-          await send(p,'duo.withdraw',{inviteId});
-          await until(()=>team(teacher).consent?.status==='expired','expired');
-          await send(teacher,'teamStartMatch',roundFields(teacher));
-          await until(()=>players.every(x=>party(x).invite?.id&&party(x).invite.id!==inviteId),'re-issued');
-        }
-        const actions=accept();
-        await Promise.all(actions.slice(1).map(({p,inviteId})=>send(p,'duo.consent',{inviteId})));
-        assert.equal(r.teamFinal.stage,'consent');
-        await send(actions[0].p,'duo.consent',{inviteId:actions[0].inviteId});
-      }
+      // League duels still require individual consent. Finals start with
+      // the host's instruction and must not create a second invitation.
       await stage('countdown');
+      if(doubles){
+        assert.equal(r.duo.invites.finals.size,0);
+        assert.ok(players.every(p=>!party(p)?.invite));
+      }
       await stage('live');
       await until(()=>every(p=>p.arena?.id===id&&p.arena.tick>0),'all students watching');
       if(i===0&&n===28){
