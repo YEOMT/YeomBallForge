@@ -2,6 +2,9 @@ import { HERO_PROFILES } from './heroes.js';
 import { NEW_PROFILES } from './new-profiles.js';
 // World units and fixed 60 Hz ticks. These numbers are shared by the server and codex.
 export const ELEMENTS = {
+  wind: { id: 'wind', name: '바람', icon: '≋', color: '#299ab9' },
+  machine: { id: 'machine', name: '기계', icon: '⬢', color: '#828c27' },
+  light: { id: 'light', name: '빛', icon: '✦', color: '#e2ad33' },
   neutral: { id: 'neutral', name: '공용', icon: '●', color: '#475569' },
   fire: { id: 'fire', name: '화염', icon: '▲', color: '#dc4a27', strong: 'nature', weak: 'water' },
   water: { id: 'water', name: '물결', icon: '≈', color: '#087db9', strong: 'fire', weak: 'lightning' },
@@ -59,6 +62,16 @@ export const SIGNATURE_PROFILES = Object.freeze({
     '상대를 쫓아가 방향을 잡고 빠른 잽과 묵직한 정권을 날려요.','송풍권','방향이 고정되면 옆으로 이탈',{"hpScale":1,"bodyPower":1.235,"mass":1,"speed":191.58,"color":"#87DC96"}),
   sig_slot: ball('sig_slot','슬롯볼','neutral','★',
     '세 릴을 돌려 같은 그림이 맞으면 회복하거나 특별한 힘을 얻어요.','트리플 릴','당첨 효과가 끝난 뒤 접근',{"hpScale":1,"bodyPower":1.3,"mass":1,"speed":186,"color":"#FD8BC3"},true),
+  sig_iai: ball('sig_iai','발도볼','wind','╱',
+    '스치면 발도 · 검기 3개로 절공일섬','발도','정면 충돌로 발도 차단 · 일섬 예고선 이탈',{"hpScale":1.01,"bodyPower":1.02,"mass":0.97,"speed":192,"color":"#79DBFF"},false),
+  sig_siege: ball('sig_siege','공성볼','machine','◉',
+    '이동하다 멈춰서 예측 포격 3발','곡사포','포신 아래로 파고들기 · 착탄 원 이탈',{"hpScale":1.08,"bodyPower":1.08,"mass":1.12,"speed":166,"color":"#CDD955"},false),
+  sig_angler: ball('sig_angler','낚시볼','water','∿',
+    '멀어질수록 팽팽해진 줄로 당겨 충돌','낚시','줄이 느슨할 때 접근 · 당긴 직후 충돌 피하기',{"hpScale":1.05,"bodyPower":1.16,"mass":1.04,"speed":181,"color":"#44DFC9"},false),
+  sig_bido: ball('sig_bido','비도볼','wind','◈',
+    '벽에 꽂힌 비도 4개 회수 · 3개 적중 시 출혈','비도 투척','회수선이 겹치는 곳에서 벗어나기',{"hpScale":1,"bodyPower":1,"mass":0.94,"speed":190,"color":"#DE6AFF"},true),
+  sig_judge: ball('sig_judge','재판볼','light','⚖',
+    '죄목 3개면 재판 · 강한 한 방으로 이의 제기','재판','망치가 내려오기 전에 강한 일격',{"hpScale":1.09,"bodyPower":1.08,"mass":1.06,"speed":174,"color":"#F6C865"},true),
   sig_golden: ball('sig_golden','골든볼','neutral','✦',
     '상대를 골대로 튕겨 넣어 세 골을 넣으면 체력과 관계없이 이겨요.','골문 슈팅','골대를 벗어난 방향으로 반사',{"hpScale":1,"bodyPower":1.235,"mass":1,"speed":189.72,"color":"#FFCB49"},true),
   sig_fencing: ball('sig_fencing','펜싱볼','neutral','✧',

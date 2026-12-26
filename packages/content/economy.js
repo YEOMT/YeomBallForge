@@ -18,6 +18,7 @@ export const NORMAL_ELEMENTS = Object.freeze({
   blade: 'neutral', trinity: 'neutral', ninja: 'neutral', elastic: 'neutral', beam: 'neutral',
   frost: 'water', portal: 'neutral', summoner: 'neutral', chain: 'neutral', idol: 'neutral',
   star: 'neutral', berserk: 'neutral',
+  sig_iai:'wind', sig_siege:'machine', sig_angler:'water', sig_bido:'wind', sig_judge:'light',
   sig_potential:'lightning', sig_meteor:'fire', sig_daesong:'nature', sig_eclosion:'nature',
   sig_bomb_reborn: 'neutral', sig_current: 'water', sig_dice: 'neutral', sig_mason: 'earth', sig_pendulum: 'neutral', sig_sporearmor: 'nature',
 });

@@ -92,6 +92,9 @@ export function detachDuo(a,b,m,cause){
     if(t.delayed?.target===b)t.delayed=null;
     if(t.tether?.target===b)t.tether=null;
     const q=t.sig.state;
+    if(t.alive&&q.v321&&!allied(t,b))dispatch(t,'detach',b,b);
+    if(t.disarm321?.judge===b)delete t.disarm321;
+    if(t.sentence321?.judge===b)delete t.sentence321;
     t.state.link317?.delete(b.id);
     if(t.state.portalExit?.targetId===b.id)t.state.portalExit=null;
     for(const wave of q.current311?.cast?.streams??[])wave.outIds?.delete(b.id);

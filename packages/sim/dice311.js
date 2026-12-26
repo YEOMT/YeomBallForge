@@ -148,7 +148,10 @@ export function dice311(c,phase,e){
   const s=c.s.state.dice311;
   if(phase==='step'){
     if(!c.s.zone)s.lock=null;
-    if(c.tick>=s.ready)roll(c,s);
+    if(c.tick>=s.ready){
+      if(!c.ult&&c.disarmed?.())s.ready=c.tick+21;
+      else roll(c,s);
+    }
     if(s.cast){
       release(c,s.cast);
       if(c.tick-s.cast.releaseAt>=14)s.cast=null;

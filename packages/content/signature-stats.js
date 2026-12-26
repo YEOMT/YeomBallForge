@@ -37,6 +37,11 @@ export const pureBonuses={
 // have a curve. Columns are HP at Lv.10/16/20, mature body coefficient,
 // then technique units per D at Lv.10/16/20. No enemy or match state inputs.
 const growth311={
+  sig_iai:[1.34,1.54,1.87,1.47,1.32,1.52,1.70],
+  sig_siege:[1.39,1.57,1.84,1.40,1.06,1.17,1.25],
+  sig_angler:[1.39,1.57,1.90,1.64,1.25,1.44,1.64],
+  sig_bido:[1.30,1.50,1.78,1.40,1.24,1.44,1.65],
+  sig_judge:[1.47,1.66,1.98,1.50,1.14,1.32,1.50],
   sig_potential:[1.32,1.49,1.79,1.52,0.735,0.84,0.89],
   sig_meteor:[1.41,1.61,1.92,1.8,1.65,1.86,2.08],
   sig_daesong:[1.33,1.5,1.85,1.71,0.775,0.97,1.12],
@@ -71,6 +76,7 @@ export function signatureProfile(classId,internalLevel,build={}){
   if(Object.hasOwn(growth311,classId)){
     const result=profile311(profile,levelOf(internalLevel)+1,growth311[classId]);
     const has=lv=>internalLevel+1>=lv&&build.augmentPicks?.[lv]==='c'?1:0;
+    if(classId==='sig_iai'&&internalLevel>=2&&build.augmentPicks?.[3]==='a')result.speed*=1.06;
     if(classId==='sig_daldong'){
       result.hpScale*=1+.05*has(3);
       if(has(12))result.kickFactor=.94;

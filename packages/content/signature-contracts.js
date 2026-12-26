@@ -1,3 +1,4 @@
+import {five321} from './signature-five321.js';
 import {five315} from './signature-five315.js';
 // The executable trigger/cooldown are resolved from the combat recipes in
 // the auditor. Keeping the text side data-only avoids loading a second engine
@@ -7,7 +8,7 @@ import {SIGNATURE_AUGMENTS,SIGNATURE_DOMAINS} from './signature-v3.js';
 import {four313} from './signature-four313.js';
 import {four314} from './signature-four314.js';
 const lanes={
-  ...Object.fromEntries([...four313,...four314,...five315].map(c=>[c.id,[...c.u.map(([lane])=>lane+'|'+c.counter),c.counter,c.counter]])),
+  ...Object.fromEntries([...four313,...four314,...five315,...five321].map(c=>[c.id,[...c.u.map(([lane])=>lane+'|'+c.counter),c.counter,c.counter]])),
   sig_bomb_reborn:["도화|접촉 전에 거리를 벌리기","폭약|접촉 전에 거리를 벌리기","폭압|접촉 전에 거리를 벌리기","접촉 전에 거리를 벌리기","접촉 전에 거리를 벌리기"],
   sig_current:["수압|돌아오는 물길을 피하기","회류|돌아오는 물길을 피하기","파폭|돌아오는 물길을 피하기","돌아오는 물길을 피하기","돌아오는 물길을 피하기"],
   sig_dice:["연타|눈이 뜨면 공격선에서 이탈","충격|눈이 뜨면 공격선에서 이탈","강운|눈이 뜨면 공격선에서 이탈","눈이 뜨면 공격선에서 이탈","눈이 뜨면 공격선에서 이탈"],

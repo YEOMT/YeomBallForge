@@ -26,6 +26,7 @@ const band=b=>[9,16,20].filter(n=>b.level+1>=n).length;
 const tag=r=>({rootAttackId:r.id,abilityId:r.abilityId});
 function warn(c,q){
   const {b,t,tick,a}=c,until=tick+b.cl.steel.warning;
+  if(!c.ult&&c.disarmed?.()){q.readyAt=tick+21;return;}
   // Project once, including the thrower's own motion during wind-up.
   const lead=Math.min(.32,Math.hypot(t.x-b.x,t.y-b.y)/b.cl.steel.speed*.6);
   const project=(o,k,dt,bound)=>{

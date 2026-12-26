@@ -64,6 +64,11 @@ const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',k
 const legacy=Object.assign({},...Object.values(attacks));
 const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
 const move315={
+  sig_iai:{'iai-cut':'발도','iai-trace':'잔흔','iai-twin':'이도류','iai-flash':'절공일섬'},
+  sig_siege:{'siege-shell':'기동탄','siege-blast':'곡사포','siege-barrage':'탄막포격','siege-carpet':'융단폭격','siege-heavy':'천공중포'},
+  sig_angler:{'angler-hook':'낚싯바늘','angler-harpoon':'작살낚시','angler-reel':'낚시 충돌','angler-fly':'플라이피싱','angler-splash':'월척','angler-fish':'바다의 왕'},
+  sig_bido:{'bido-throw':'비도 투척','bido-recall':'비도 회수','bido-reverse':'역류','bido-echo':'천수귀환','bido-bleed':'출혈','bido-burst':'과다출혈','bido-cut':'사망유희'},
+  sig_judge:{'judge-reparation':'손해배상','judge-verdict':'유죄','judge-penalty':'추가 처벌','judge-fine':'벌금형','judge-prison':'무기징역','judge-final':'최후의 심판'},
   sig_potential:{'potential-discharge':'전위차'},
   sig_meteor:{'meteor-front':'유성 돌진','meteor-tail':'유성 분사'},
   sig_daesong:{'daesong-jab':'송풍권','daesong-heavy':'종결 정권'},
@@ -71,6 +76,7 @@ const move315={
   sig_golden:{'golden-shot':'슛','golden-goal':'득점','golden-miss':'빗나감','golden-win':'3골 승리'}
 };
 const expansionNames={
+  sig_iai:'발도',sig_siege:'곡사포',sig_angler:'낚시',sig_bido:'비도 투척',sig_judge:'재판',
   sig_potential:'전위차',
   sig_meteor:'유성 분사',
   sig_daesong:'송풍권',

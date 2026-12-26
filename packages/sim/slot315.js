@@ -164,7 +164,10 @@ export function slot315(c,phase,e){
     b.cl.mass=b.baseCombat.mass;
     f.jackpotUntil=0;
   }
-  if(tick===f.next&&f.start!==tick)start(c,f);
+  if(tick===f.next&&f.start!==tick){
+    if(!c.ult&&!f.fever&&c.disarmed?.())f.next=tick+21;
+    else start(c,f);
+  }
   if(f.start&&tick===f.start+33&&!f.result)lock(c,f);
   if(f.start&&tick===f.start+84&&!f.paid)reward(c,f);
   s.state.drive=1+Math.max(tick<f.lightningUntil?f.speed:0,tick<f.jackpotUntil?.35:0);
