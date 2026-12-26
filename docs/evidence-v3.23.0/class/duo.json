@@ -1,0 +1,75 @@
+{
+  "version": "3.23.0",
+  "engine": "158.0.8127.0",
+  "errors": [],
+  "captures": [
+    {
+      "label": "duo-bracket",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": []
+    },
+    {
+      "label": "duo-student",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          368,
+          363
+        ]
+      ],
+      "arenaBounds": [
+        226,
+        590
+      ]
+    },
+    {
+      "label": "duo-teacher",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          790,
+          490
+        ]
+      ],
+      "arenaBounds": [
+        210,
+        701
+      ]
+    },
+    {
+      "label": "duo-result",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": []
+    }
+  ],
+  "chunks": 0,
+  "builds": [
+    "sig_tagbomb",
+    "sig_stormcloud",
+    "sig_baseball",
+    "sig_blackfang"
+  ],
+  "final": {
+    "mode": "duo",
+    "consent": false,
+    "skip": true,
+    "seed": 2693948196,
+    "tick": 1073,
+    "hash": "8ac1025d41c40fab16f19e87e2f1302996dd306cf89d0e65dab93ade798facab",
+    "frames": 91,
+    "winner": "B",
+    "awards": 6
+  }
+}

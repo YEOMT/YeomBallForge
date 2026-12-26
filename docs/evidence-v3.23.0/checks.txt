@@ -1,16 +1,16 @@
 v3.23.0 · local clean install
 v24.24.0
 npm ci --ignore-scripts (offline cache)
-added 32 packages in 1s
+added 32 packages in 887ms
 npm test
-ℹ tests 2285
+ℹ tests 2286
 ℹ suites 0
-ℹ pass 2285
+ℹ pass 2286
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 359758.235559
+ℹ duration_ms 335961.059488
 npm run build
 Built DS Ball Forge 3.23.0 in dist/ · practice available, classroom server pending
 local Pages subpath build with classroom configuration
@@ -20,7 +20,7 @@ Package model check
 PASS | combinations 43680 | unique sets 1820 | board and bomb base rules
 tools/frames323.mjs
 212 independent replay frames []
-232 frames 77 expected [] []
+332 frames 77 expected [] []
 
 tools/report323.py
 10 deltas; unrelated: 0

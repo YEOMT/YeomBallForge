@@ -46,9 +46,9 @@ B11,중간 프레임 복구·같은 스윙 재전송,"재집계 0, 구형 기록
 Q01,증강·영역·초월·특화,"92개와 12개 모두 수치 변화 증거, 3·4회 경계 및 24개 조합",통과,combat.md | ../../tests/sim323.test.js
 Q02,초월 미충전·소비·다시 충전,불법 발동·같은 충전 중복 소비 없음,통과,combat.md | ../../tests/sim323.test.js
 Q03,기존 팀전·방 생성·접속 복구·랭킹,수락 절차·단계·성장·종료 결과 보존,통과,class/class.json | selection/selection.json | ../../tests/finals316.test.js | ../../tests/classroom-v25.test.js
-Q04,듀오·흑백·개인·결선·연습·관전·스킵,같은 시드 승자·탈락 순서·피해와 기록 일치,통과,combat.md | class/class.json | ../../tests/finals316.test.js | ../../tests/signature-v3-practice.test.js
-Q05,기록 상한과 최악 부하 4인전,"프레임·이벤트·패킷·시뮬레이션 정상, 무효 0",통과,combat.md | ../../tests/sim323.test.js | balance/summary.csv
+Q04,듀오·흑백·개인·결선·연습·관전·스킵,같은 시드 승자·탈락 순서·피해와 기록 일치,통과,combat.md | class/class.json | ../../tests/finals316.test.js | ../../tests/signature-v3-practice.test.js | class/duo.json | class/bw.json
+Q05,기록 상한과 최악 부하 4인전,"프레임·이벤트·패킷·시뮬레이션 정상, 무효 0",통과,combat.md | ../../tests/sim323.test.js | balance/summary.csv | balance/timeline.csv.gz
 Q06,신규 원화와 화면 파일,"77소스와 101경로 검증, 전부 실제 사용 증거",통과,art-checks.csv | art-portraits.csv | arena/render.json | ../../tests/art323.test.js
-Q07,모바일 세로·가로·태블릿·PC,4번째 카드·거절 버튼·전광판 겹침과 레이아웃 이동 없음,통과 (브라우저 에뮬레이션),selection/selection.json | arena/render.json | class/class.json
-Q08,저사양·효과 끄기·모션 줄이기,전선·잠복 눈·타이머·스코어보드 유지,통과 (브라우저 에뮬레이션),../../tests/renderer323.test.js | arena/render.json
+Q07,모바일 세로·가로·태블릿·PC,4번째 카드·거절 버튼·전광판 겹침과 레이아웃 이동 없음,통과 (브라우저 에뮬레이션),selection/selection.json | arena/render.json | class/class.json | class/duo.json | class/bw.json
+Q08,저사양·효과 끄기·모션 줄이기,전선·잠복 눈·타이머·스코어보드 유지,통과 (브라우저 에뮬레이션),../../tests/renderer323.test.js | arena/render.json | arena/perf.json
 Q09,게임 빌드와 전체 검사,"npm test 및 npm run build 성공, 실패한 시드 보관",통과,checks.txt | README.md | ../../tests/sim323.test.js

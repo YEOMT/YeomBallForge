@@ -49,6 +49,8 @@
 - [예비전](balance/initial.json.gz) · [1차](balance/cycle1.json.gz) · [2차](balance/cycle2.json.gz) · [최종](balance/hold.json.gz). 레코드에 시드·모드·레벨·좌우·종료 틱·사유·공·선수·빌드 번호·승패·HP·피해·위험 손실·조건을 보존했다. 1차부터 `split`은 몸통, 주 공격, 후속 계열의 반올림한 피해량이다. 후속은 전선, 벽, 재낙뢰, 추가타, 귀환, 그물 종류를 별도로 묶는 분석용 구분이다. 틱은 60Hz다. CSV의 `eliminatedPct`는 해당 공의 모든 탈락을 센다. 동작별 분리 검사는 [전투 검증표](combat.md)를 따른다.
 
 
+[경기별 시간과 프레임 수](balance/timeline.csv.gz)는 시드와 진영 반전 여부로 원자료와 연결한다. 초 단위 시간은 실제 전투 틱 수를 60으로 나눴다. 예정 프레임 수는 첫 장과 중복 없는 마지막 장을 포함해 개인전 6틱, 복식 12틱당 1장으로 계산했다. 최종 표본에서 개인전은 최대 401장, 복식은 최대 201장이다. 모든 경기를 영상으로 인코딩하지 않았다. 실제 압축과 재조립을 검사한 경기는 [전투 검증표](combat.md)에 구분했다.
+
 ## 실제 화면
 
 [홈런](arena/dist-homer.jpg) · [4인 전광판](arena/dist-score.jpg) · [폭탄 중첩](arena/dist-stack.jpg) · [삼각뇌옥](arena/dist-triangle.jpg) · [잠복](arena/dist-hidden.jpg) · [3아웃](arena/public-out.jpg)
@@ -57,8 +59,28 @@
 
 - Chromium 158.0.8127.0과 로컬 WebSocket 서버에서 학생·교사 화면을 열었다. 방 참여부터 진행한 개인전에서 빌드와 경과 시간은 테스트용으로 고정했다. [학생 화면](class/student-live.png)과 [교사 화면](class/teacher-live.png), [피해 그래프](class/student-damage.png), [리플레이](class/student-replay.png), [응원](class/student-cheer.png), [개인 결선](class/teacher-cup.png), [시상](class/teacher-results.png)을 캡처했다. [실행 기록](class/class.json)에서 시드 1917519597의 840틱, 141프레임, 104이벤트, 19조각을 확인할 수 있다. 결선은 1,272틱에서 먹구름이 이겼고 시상 6개가 생성됐다.
 - [히든 선택](selection/selection.json)은 초기 레벨과 난수 입력만 고정했다. [360×800](selection/offer-360x800.png), [390×844](selection/offer-390x844.png), [844×390](selection/offer-844x390.png), [768×1024](selection/offer-768x1024.png), [1440×900](selection/offer-1440x900.png)에서 카드 배치와 거절, 재접속, 네 번째 야구볼 선택을 확인했다.
-- [전투 화면 기록](arena/render.json)은 서버에서 압축·복원한 기록의 서로 다른 시점 212개를 포함해 232장을 검사했다. 개발 경로와 Pages 하위 경로를 로컬에서 각각 열었다. 코어 12개, 파츠 49개, 효과 16개의 실제 그리기와 [도감·카드 24개](art-portraits.csv)를 합치면 101개다. 효과 끄기·모션 줄이기·저사양 설정의 [폭탄](arena/public-fuse.jpg), [눈](arena/public-hidden.jpg), [전광판](arena/public-score.jpg)도 남겼다.
+- [전투 화면 기록](arena/render.json)은 서버에서 압축·복원한 기록의 서로 다른 시점 212개를 포함해 332장을 검사했다. 개발 경로와 Pages 하위 경로를 로컬에서 각각 열었다. 기존 50종을 새 공과 짝지어 양쪽 경로에서 100회 더 그린 결과를 포함한다. 코어 12개, 파츠 49개, 효과 16개의 실제 그리기와 [도감·카드 24개](art-portraits.csv)를 합치면 101개다. 효과 끄기·모션 줄이기·저사양 설정의 [폭탄](arena/public-fuse.jpg), [눈](arena/public-hidden.jpg), [전광판](arena/public-score.jpg)도 남겼다.
 - [원화 검수](../art323.md)와 [파일 대조](art-checks.csv)를 별도로 수행했다. [카드](art-portraits.jpg), [파츠와 효과](art-sprites.jpg), [표정](art-faces.jpg)을 참고한다.
+
+### 듀오와 흑백팀전 결선
+
+| 모드 | 대진 | 교사 | 학생 | 결과 | 실제 기록 |
+|---|---|---|---|---|---|
+| 듀오 토너먼트 | [브라켓](class/duo-bracket.png) | [1366×768](class/duo-teacher.png) | [390×844](class/duo-student.png) | [승패](class/duo-result.png) | [1,073틱 · 91장](class/duo.json) |
+| 흑백팀전 | [편성](class/bw-bracket.png) | [1366×768](class/bw-teacher.png) | [390×844](class/bw-student.png) | [승패](class/bw-result.png) | [1,177틱 · 100장](class/bw.json) |
+
+신규 4종으로 자동 배정, 호스트 단독 시작, 양쪽 화면의 경기 ID 일치, 결과 바로 보기, 피해 4명, 기록 해시와 시상 6개를 확인했다. 노트북 교사 화면에서 전장 하단이 접히는 문제는 듀오 결선 제목과 전장 높이를 조정했다. 활성 캔버스 상하단을 기록하고 실제 화면 높이 안에 있는지 검사한다.
+
+### 같은 환경에서 렌더링 비교
+
+AMD EPYC 9V74, Chromium 158.0.8127.0 헤드리스, 화면 390×844, 캔버스 360×472, DPR 1에서 Lv.20 듀오 시드 32310을 사용했다. 발도·공성·낚시·비도 4명의 두 버전 HP가 80프레임 모두 동일한지 확인했다. 매 6틱마다 그리기와 픽셀 한 개 읽기를 포함한 80장 평균을 한 표본으로 삼았다. 두 번 예열하고 실행 순서를 번갈아 가며 7회 측정했다. 아래 값은 중앙값이며 단위는 ms/장이다.
+
+| 설정 | v3.22.0 기존 4종 | v3.23.0 같은 4종 | v3.23.0 신규 4종 |
+|---|---:|---:|---:|
+| 일반 | 5.339 | 5.449 | 4.358 |
+| 저사양 | 4.782 | 4.821 | 4.361 |
+
+[단독 실행 기록](arena/perf.json)에서 같은 공 기준 차이는 일반 +0.110ms, 저사양 +0.039ms였다. [전체 테스트와 동시에 실행](arena/perf-concurrent.json)한 첫 측정에서는 저사양이 3.804ms에서 4.860ms로 늘어나 별도로 다시 측정했다. 부하와 실행 순서에 따른 편차가 있다. 수치는 화면 갱신 간격이나 실제 단말의 FPS를 뜻하지 않는다. 신규 네 공의 별도 행렬은 전투 구성이 달라 참고용이다.
 
 ## 재현
 
@@ -72,8 +94,12 @@ node tools/economy-v24.mjs --out artifacts/economy-v24.json
 python3 tools/enhancement_balance_dp.py
 node tools/selection323.mjs
 node tools/class323.mjs
+node tools/class323.mjs docs/evidence-v3.23.0/class duo
+node tools/class323.mjs docs/evidence-v3.23.0/class bw
 node tools/frames323.mjs
 node tools/review-art323.mjs
+# v3.22.0 소스 경로를 인수로 전달한다.
+node tools/perf323.mjs ../v3.22.0
 node tools/balance323.mjs artifacts/hold323 hold 6
 node tools/balance323.mjs artifacts/old323 old 6
 python3 tools/report323.py
@@ -83,5 +109,6 @@ python3 tools/report323.py
 
 ## 확인한 문제와 한계
 
-- 첫 전체 실행에서 31개 소켓 테스트 1건이 병렬 부하 중 시간 초과로 실패했다. 시간 제한을 유지하고 다시 확인했다. 기존 검사 중 5건은 등급 이동, 히든 후보 수, 난수 인덱스 변경을 반영했다. 최종 별도 사본에서 설치 후 2,285건 전부 통과했고 건너뛴 검사는 없다.
-- 실제 기기나 교내 네트워크에서 프레임 속도를 측정하지 않았다. 모바일·태블릿은 브라우저 화면 크기로 검사했다. 저사양은 게임 설정 기준이다. 교사·학생 브라우저를 처음부터 끝까지 연결한 대전은 개인전이다. 듀오·흑백팀전은 서버의 결선 진행 검사와 전투 화면 검사를 따로 진행했다. 운영 서버나 실제 학생 데이터에는 접근하지 않았다.
+- 구버전 대조 중 발도·공성·낚시·비도 4인전 시드 32310에서 화면 오류를 재현했다. 여러 세대가 함께 쓰는 four 속성의 선택 필드를 새 이펙트로 잘못 해석했다. 신규 ID와 대응 상태만 읽도록 제한했다. [회귀 검사](../../tests/renderer323.test.js)는 JSON 변환 전의 비어 있는 필드를 포함해 기존 50종을 직접 그리기 함수에 전달한다. 수정 전 검사 실패와 수정 후 통과를 확인했다.
+- 첫 전체 실행에서 31개 소켓 테스트 1건이 병렬 부하 중 시간 초과로 실패했다. 시간 제한을 유지하고 다시 확인했다. 기존 검사 중 5건은 등급 이동, 히든 후보 수, 난수 인덱스 변경을 반영했다. 최종 별도 사본에서 설치 후 2,286건 전부 통과했고 건너뛴 검사는 없다.
+- 실제 기기나 교내 네트워크에서 프레임 속도를 측정하지 않았다. 모바일·태블릿은 브라우저 화면 크기로 검사했다. 저사양은 게임 설정 기준이다. 개인전은 실제 교사·학생 웹 UI와 다른 한 명의 WebSocket 클라이언트, 팀전 결선은 교사·학생 웹 UI와 세 명의 WebSocket 클라이언트를 연결했다. 자동화에서 강화 빌드와 경과 시간을 지정했다. 모든 참가자 기기에서 동시에 수동 플레이한 결과와는 차이가 있다. 운영 서버나 실제 학생 데이터에는 접근하지 않았다.

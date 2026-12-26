@@ -251,7 +251,8 @@ export function overlay323(c,f,players,t,o){
     }
   }
   for(const b of f.balls){
-    if(!b.four)continue;
+    // Older abilities also use four for unrelated fields, including optional scalars.
+    if(!b.four||!four323.has(b.classId))continue;
     const wall=b.four.baseball?.fence;
     if(wall&&active(t,wall.tick,still(o)?8:18)){
       const turn=wall.x<=1?Math.PI/2:wall.x>=f.width-1?-Math.PI/2:wall.y<=1?Math.PI:0;
@@ -263,7 +264,8 @@ export function overlay323(c,f,players,t,o){
       stamp(c,b,g.friendly?'backfire':'boom',g.x,g.y,size,0,1-(t-g.tick)/24);
       if(g.clutch)stamp(c,b,'last',g.x,g.y,size*1.3);
     }
-    for(const s of Object.values(b.four))effect(c,b,s,t,o);
+    const state=b.four[b.classId.slice(4)];
+    if(state)effect(c,b,state,t,o);
   }
   for(const [holder,list] of carriers323(f,players,t))tokens(c,f,holder,list,t,o);
 }

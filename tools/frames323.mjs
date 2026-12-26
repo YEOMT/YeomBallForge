@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {resolve,extname} from 'node:path';
+import {SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {createArena,stepArena,arenaSnapshot} from '../packages/sim/index.js';
 import {packFrame,unpackFrame} from '../apps/server/replay-record.js';
@@ -14,9 +15,9 @@ await mkdir(out,{recursive:true});
 const palette=['stormcloud','blackfang','baseball','tagbomb'];
 const sources=new Map();
 const scenes=['duo','triangle','warning','hunt','pass','stack','fuse','homer','out','score','hidden','duel'];
-function build(roster,lv,k,seed){
+function build(roster,lv,k,seed,ids=roster.map(id=>'sig_'+id)){
   const builds=roster.map((id,i)=>({
-    ...signaturePreset('sig_'+id,lv-1,'abc'[(k+i)%3].repeat(7),'ab'[k%2]),id:'s'+i,
+    ...signaturePreset(ids[i],lv-1,'abc'[(k+i)%3].repeat(7),'ab'[k%2]),id:'s'+i,
     name:['최준','이수현','윤성재','정효원'][i]
   }));
   return createArena(builds,{seed,id:'capture',mode:roster.length===4?'duo':'duel',duoParty:roster.length===4,outcomePolicy:'ranking',limitTicks:2400});
@@ -90,10 +91,20 @@ for(const id of palette)for(let i=0;i<6;i++)collect([Array(4).fill(id),20,i,3236
 for(let i=0;i<12;i++)collect([[palette[i%4],palette[(i+1)%4]],20,i,32600+i]);
 const rows=Array.from(new Set(sources.values()));
 console.log(rows.length,'independent replay frames',scenes.filter(n=>!sources.has(n)));
+// Exercise raw practice snapshots too. JSON strips undefined fields on network replay.
+const existing=Object.keys(SIGNATURE_CLASSES).filter(id=>!palette.includes(id.slice(4)));
+assert.equal(existing.length,50);
+const mixed=existing.map((id,i)=>{
+  const ids=[id,'sig_'+palette[i%4]];
+  const params=[ids,20,i%6,32380+i];
+  const a=build(...params,ids);
+  while(!a.done&&a.tick<180)stepArena(a);
+  return {params,frame:arenaSnapshot(a)};
+});
 const issues=[];
 const browser=await pw.chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
 const sizes=[[390,844],[844,390],[1024,768],[1366,768]];
-const report={browser:browser.version(),emulation:true,sizes,issues,uses:{},screens:{},frames:0};
+const report={browser:browser.version(),emulation:true,sizes,issues,existing:[...existing],uses:{},screens:{},frames:0};
 try{
   for(const root of ['dist','public']){
     const page=await browser.newPage({viewport:{width:820,height:760},deviceScaleFactor:1});
@@ -164,6 +175,7 @@ try{
       for(const file of info.files)report.uses[file]??={params,tick:frame.tick};
       report.frames++;
     };
+    for(const row of mixed)await render(row,{low:root==='public'});
     if(root==='public'){
       for(const row of rows)await render(row);
     }

@@ -1,5 +1,5 @@
 """Summarise the saved mirror-paired simulations. No new simulator input."""
-import csv, gzip, json, statistics, sys
+import csv, gzip, io, json, statistics, sys
 from pathlib import Path
 from collections import defaultdict, Counter
 
@@ -28,8 +28,18 @@ print(len(diff),'deltas; unrelated: 0')
 summaries=[]
 details=[]
 parties=[]
+timeline=io.StringIO()
+clock=csv.writer(timeline,lineterminator='\n')
+clock.writerow('trial kind seed flip ticks seconds intervalTicks scheduledFrames'.split())
 for trial in ['initial','cycle1','cycle2','hold']:
     rows=load(trial)
+    for row in rows:
+        # Server cadence, with the opening snapshot and one deduplicated final frame.
+        interval=12 if len(row['players'])==4 else 6
+        ticks=row['ticks']
+        frames=1+(ticks+interval-1)//interval
+        assert 0<ticks<=2400 and frames<=402
+        clock.writerow([trial,row['kind'],row['seed'],int(row['flip']),ticks,round(ticks/60,3),interval,frames])
     hist=Counter(row['kind'] for row in rows)
     print(trial,hist)
     if trial!='initial':
@@ -71,3 +81,4 @@ for trial in ['initial','cycle1','cycle2','hold']:
 save('summary.csv','trial kind job games winPct pairedSEpp seconds damage risk condition triggeredPct longGames longTriggeredPct threeOutPct timeWinsPct eliminatedPct',summaries)
 save('conditions.csv','kind job metric count perAppearance',details)
 save('partners.csv','job partner games wins winPct',parties)
+(root/'timeline.csv.gz').write_bytes(gzip.compress(timeline.getvalue().encode(),mtime=0))

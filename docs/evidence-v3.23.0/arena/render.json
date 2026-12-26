@@ -20,36 +20,2892 @@
     ]
   ],
   "issues": [],
+  "existing": [
+    "crimson",
+    "frost",
+    "bolt",
+    "mace",
+    "seed",
+    "blade",
+    "portal",
+    "summoner",
+    "crystal",
+    "beam",
+    "cue_master",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "gomu_pirate",
+    "muhahan",
+    "sig_brawler",
+    "sig_taichi",
+    "sig_rail",
+    "sig_pure_basic",
+    "sig_one_punch",
+    "sig_balloon",
+    "sig_warlord",
+    "sig_golden_spin",
+    "sig_vampire",
+    "sig_bomb_reborn",
+    "sig_current",
+    "sig_dice",
+    "sig_mason",
+    "sig_pendulum",
+    "sig_sporearmor",
+    "sig_twin_shadow",
+    "sig_daldong",
+    "sig_shooter",
+    "sig_rebound",
+    "sig_fencing",
+    "sig_eclosion",
+    "sig_polarity",
+    "sig_paint",
+    "sig_potential",
+    "sig_meteor",
+    "sig_daesong",
+    "sig_slot",
+    "sig_golden",
+    "sig_iai",
+    "sig_siege",
+    "sig_angler",
+    "sig_bido",
+    "sig_judge"
+  ],
   "uses": {
-    "stormcloud_domain_symbol_A.png": {
+    "ball_fire_domain_symbol.png": {
       "params": [
         [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
+          "crimson",
+          "sig_stormcloud"
         ],
         20,
         0,
-        32310
+        32380
       ],
       "tick": 180
     },
-    "blackfang_domain_symbol_A.png": {
+    "stormcloud_domain_symbol_A.png": {
       "params": [
         [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
+          "crimson",
+          "sig_stormcloud"
         ],
         20,
         0,
-        32310
+        32380
+      ],
+      "tick": 180
+    },
+    "stormcloud_live_rod.png": {
+      "params": [
+        [
+          "crimson",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32380
+      ],
+      "tick": 180
+    },
+    "ball_fire_projectile_ember.png": {
+      "params": [
+        [
+          "crimson",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32380
+      ],
+      "tick": 180
+    },
+    "ball_fire_aura.png": {
+      "params": [
+        [
+          "crimson",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32380
+      ],
+      "tick": 180
+    },
+    "ball_fire_transcend_core.png": {
+      "params": [
+        [
+          "crimson",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32380
+      ],
+      "tick": 180
+    },
+    "stormcloud_aura.png": {
+      "params": [
+        [
+          "crimson",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32380
+      ],
+      "tick": 180
+    },
+    "ball_stormcloud_transcend_core.png": {
+      "params": [
+        [
+          "crimson",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32380
+      ],
+      "tick": 180
+    },
+    "ball_ice_domain_symbol.png": {
+      "params": [
+        [
+          "frost",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32381
+      ],
+      "tick": 180
+    },
+    "blackfang_domain_symbol_B.png": {
+      "params": [
+        [
+          "frost",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32381
+      ],
+      "tick": 180
+    },
+    "ball_ice_aura.png": {
+      "params": [
+        [
+          "frost",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32381
+      ],
+      "tick": 180
+    },
+    "ball_ice_transcend_core.png": {
+      "params": [
+        [
+          "frost",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32381
+      ],
+      "tick": 180
+    },
+    "blackfang_aura.png": {
+      "params": [
+        [
+          "frost",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32381
+      ],
+      "tick": 180
+    },
+    "ball_blackfang_transcend_core.png": {
+      "params": [
+        [
+          "frost",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32381
+      ],
+      "tick": 180
+    },
+    "ball_lightning_domain_symbol.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
       ],
       "tick": 180
     },
     "baseball_domain_symbol_A.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "baseball_sweet.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "ball_lightning_aura.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "ball_lightning_transcend_core.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "baseball_aura.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "ball_baseball_transcend_core.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "baseball_ready.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "baseball_bat_transcend.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "baseball_ball.png": {
+      "params": [
+        [
+          "bolt",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32382
+      ],
+      "tick": 180
+    },
+    "ball_mace_domain_symbol.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "tagbomb_domain_symbol_B.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "ball_mace_aura.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "ball_mace_transcend_core.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "tagbomb_aura.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "ball_tagbomb_transcend_core.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "tagbomb_panic.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "ball_mace_part_head.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "ball_mace_part_chain.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "tagbomb_bomb.png": {
+      "params": [
+        [
+          "mace",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32383
+      ],
+      "tick": 180
+    },
+    "ball_seed_domain_symbol.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "stormcloud_build.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_seed_part_pollen.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_seed_projectile_seed.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_seed_part_bud.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_seed_aura.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_seed_transcend_core.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "stormcloud_ultimate_overlay.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_seed_part_bloom.png": {
+      "params": [
+        [
+          "seed",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32384
+      ],
+      "tick": 180
+    },
+    "ball_moon_domain_symbol.png": {
+      "params": [
+        [
+          "blade",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32385
+      ],
+      "tick": 180
+    },
+    "ball_moon_projectile_crescent.png": {
+      "params": [
+        [
+          "blade",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32385
+      ],
+      "tick": 180
+    },
+    "ball_moon_aura.png": {
+      "params": [
+        [
+          "blade",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32385
+      ],
+      "tick": 180
+    },
+    "ball_moon_transcend_core.png": {
+      "params": [
+        [
+          "blade",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32385
+      ],
+      "tick": 180
+    },
+    "ball_dimension_domain_symbol.png": {
+      "params": [
+        [
+          "portal",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32386
+      ],
+      "tick": 180
+    },
+    "ball_dimension_part_portal.png": {
+      "params": [
+        [
+          "portal",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32386
+      ],
+      "tick": 180
+    },
+    "ball_dimension_aura.png": {
+      "params": [
+        [
+          "portal",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32386
+      ],
+      "tick": 180
+    },
+    "ball_dimension_transcend_core.png": {
+      "params": [
+        [
+          "portal",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32386
+      ],
+      "tick": 180
+    },
+    "ball_summon_domain_symbol.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "ball_summon_summon_wisp.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "ball_summon_aura.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "ball_summon_transcend_core.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "tagbomb_tease.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "tagbomb_pass.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "tagbomb_skullbomb.png": {
+      "params": [
+        [
+          "summoner",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32387
+      ],
+      "tick": 180
+    },
+    "ball_crystal_domain_symbol.png": {
+      "params": [
+        [
+          "crystal",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32388
+      ],
+      "tick": 180
+    },
+    "ball_crystal_part_reflector.png": {
+      "params": [
+        [
+          "crystal",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32388
+      ],
+      "tick": 180
+    },
+    "ball_crystal_aura.png": {
+      "params": [
+        [
+          "crystal",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32388
+      ],
+      "tick": 180
+    },
+    "ball_crystal_transcend_core.png": {
+      "params": [
+        [
+          "crystal",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32388
+      ],
+      "tick": 180
+    },
+    "ball_wave_domain_symbol.png": {
+      "params": [
+        [
+          "beam",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32389
+      ],
+      "tick": 180
+    },
+    "ball_wave_aura.png": {
+      "params": [
+        [
+          "beam",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32389
+      ],
+      "tick": 180
+    },
+    "ball_wave_transcend_core.png": {
+      "params": [
+        [
+          "beam",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32389
+      ],
+      "tick": 180
+    },
+    "ball_billiard_domain_symbol.png": {
+      "params": [
+        [
+          "cue_master",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32390
+      ],
+      "tick": 180
+    },
+    "ball_billiard_part_cue_ball.png": {
+      "params": [
+        [
+          "cue_master",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32390
+      ],
+      "tick": 180
+    },
+    "ball_billiard_aura.png": {
+      "params": [
+        [
+          "cue_master",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32390
+      ],
+      "tick": 180
+    },
+    "ball_billiard_transcend_core.png": {
+      "params": [
+        [
+          "cue_master",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32390
+      ],
+      "tick": 180
+    },
+    "ball_robot_domain_symbol.png": {
+      "params": [
+        [
+          "scrap_mech",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32391
+      ],
+      "tick": 180
+    },
+    "ball_robot_aura.png": {
+      "params": [
+        [
+          "scrap_mech",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32391
+      ],
+      "tick": 180
+    },
+    "ball_robot_transcend_core.png": {
+      "params": [
+        [
+          "scrap_mech",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32391
+      ],
+      "tick": 180
+    },
+    "tagbomb_horror.png": {
+      "params": [
+        [
+          "scrap_mech",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32391
+      ],
+      "tick": 180
+    },
+    "ball_robot_part_armor.png": {
+      "params": [
+        [
+          "scrap_mech",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32391
+      ],
+      "tick": 180
+    },
+    "ball_prism_domain_symbol.png": {
+      "params": [
+        [
+          "prism",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32392
+      ],
+      "tick": 180
+    },
+    "ball_prism_projectile_shard.png": {
+      "params": [
+        [
+          "prism",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32392
+      ],
+      "tick": 180
+    },
+    "ball_prism_aura.png": {
+      "params": [
+        [
+          "prism",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32392
+      ],
+      "tick": 180
+    },
+    "ball_prism_transcend_core.png": {
+      "params": [
+        [
+          "prism",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32392
+      ],
+      "tick": 180
+    },
+    "ball_gravity_part_satellite.png": {
+      "params": [
+        [
+          "gravity",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32393
+      ],
+      "tick": 180
+    },
+    "ball_gravity_aura.png": {
+      "params": [
+        [
+          "gravity",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32393
+      ],
+      "tick": 180
+    },
+    "ball_gravity_transcend_core.png": {
+      "params": [
+        [
+          "gravity",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32393
+      ],
+      "tick": 180
+    },
+    "blackfang_return.png": {
+      "params": [
+        [
+          "gravity",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32393
+      ],
+      "tick": 180
+    },
+    "ball_hourglass_domain_symbol.png": {
+      "params": [
+        [
+          "hourglass",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32394
+      ],
+      "tick": 180
+    },
+    "ball_hourglass_aura.png": {
+      "params": [
+        [
+          "hourglass",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32394
+      ],
+      "tick": 180
+    },
+    "ball_hourglass_transcend_core.png": {
+      "params": [
+        [
+          "hourglass",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32394
+      ],
+      "tick": 180
+    },
+    "ball_gomu_pirate_domain_symbol.png": {
+      "params": [
+        [
+          "gomu_pirate",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32395
+      ],
+      "tick": 180
+    },
+    "ball_gomu_pirate_aura.png": {
+      "params": [
+        [
+          "gomu_pirate",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32395
+      ],
+      "tick": 180
+    },
+    "ball_gomu_pirate_transcend_core.png": {
+      "params": [
+        [
+          "gomu_pirate",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32395
+      ],
+      "tick": 180
+    },
+    "stormcloud_bolt.png": {
+      "params": [
+        [
+          "muhahan",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32396
+      ],
+      "tick": 180
+    },
+    "ball_muhahan_transcend_core.png": {
+      "params": [
+        [
+          "muhahan",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32396
+      ],
+      "tick": 180
+    },
+    "ball_brawler_domain_symbol.png": {
+      "params": [
+        [
+          "sig_brawler",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32397
+      ],
+      "tick": 180
+    },
+    "ball_brawler_aura.png": {
+      "params": [
+        [
+          "sig_brawler",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32397
+      ],
+      "tick": 180
+    },
+    "ball_brawler_ultimate_overlay.png": {
+      "params": [
+        [
+          "sig_brawler",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32397
+      ],
+      "tick": 180
+    },
+    "ball_brawler_transcend_core.png": {
+      "params": [
+        [
+          "sig_brawler",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32397
+      ],
+      "tick": 180
+    },
+    "ball_taichi_domain_symbol.png": {
+      "params": [
+        [
+          "sig_taichi",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32398
+      ],
+      "tick": 180
+    },
+    "ball_taichi_aura.png": {
+      "params": [
+        [
+          "sig_taichi",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32398
+      ],
+      "tick": 180
+    },
+    "ball_taichi_transcend_core.png": {
+      "params": [
+        [
+          "sig_taichi",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32398
+      ],
+      "tick": 180
+    },
+    "ball_rail_domain_symbol.png": {
+      "params": [
+        [
+          "sig_rail",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32399
+      ],
+      "tick": 180
+    },
+    "ball_rail_aura.png": {
+      "params": [
+        [
+          "sig_rail",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32399
+      ],
+      "tick": 180
+    },
+    "ball_rail_transcend_core.png": {
+      "params": [
+        [
+          "sig_rail",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32399
+      ],
+      "tick": 180
+    },
+    "ball_pure_basic_transcend_core.png": {
+      "params": [
+        [
+          "sig_pure_basic",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32400
+      ],
+      "tick": 180
+    },
+    "stormcloud_charge.png": {
+      "params": [
+        [
+          "sig_pure_basic",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32400
+      ],
+      "tick": 180
+    },
+    "ball_one_punch_domain_symbol.png": {
+      "params": [
+        [
+          "sig_one_punch",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32401
+      ],
+      "tick": 180
+    },
+    "ball_one_punch_aura.png": {
+      "params": [
+        [
+          "sig_one_punch",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32401
+      ],
+      "tick": 180
+    },
+    "ball_one_punch_transcend_core.png": {
+      "params": [
+        [
+          "sig_one_punch",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32401
+      ],
+      "tick": 180
+    },
+    "ball_one_punch_part_fist.png": {
+      "params": [
+        [
+          "sig_one_punch",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32401
+      ],
+      "tick": 180
+    },
+    "ball_balloon_domain_symbol.png": {
+      "params": [
+        [
+          "sig_balloon",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32402
+      ],
+      "tick": 180
+    },
+    "ball_balloon_aura.png": {
+      "params": [
+        [
+          "sig_balloon",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32402
+      ],
+      "tick": 180
+    },
+    "ball_balloon_transcend_core.png": {
+      "params": [
+        [
+          "sig_balloon",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32402
+      ],
+      "tick": 180
+    },
+    "ball_warlord_domain_symbol.png": {
+      "params": [
+        [
+          "sig_warlord",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32403
+      ],
+      "tick": 180
+    },
+    "ball_warlord_aura.png": {
+      "params": [
+        [
+          "sig_warlord",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32403
+      ],
+      "tick": 180
+    },
+    "ball_warlord_transcend_core.png": {
+      "params": [
+        [
+          "sig_warlord",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32403
+      ],
+      "tick": 180
+    },
+    "ball_golden_spin_domain_symbol.png": {
+      "params": [
+        [
+          "sig_golden_spin",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32404
+      ],
+      "tick": 180
+    },
+    "ball_golden_spin_part_steelball_transcend.png": {
+      "params": [
+        [
+          "sig_golden_spin",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32404
+      ],
+      "tick": 180
+    },
+    "ball_golden_spin_aura.png": {
+      "params": [
+        [
+          "sig_golden_spin",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32404
+      ],
+      "tick": 180
+    },
+    "ball_golden_spin_ultimate_overlay.png": {
+      "params": [
+        [
+          "sig_golden_spin",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32404
+      ],
+      "tick": 180
+    },
+    "ball_golden_spin_transcend_core.png": {
+      "params": [
+        [
+          "sig_golden_spin",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32404
+      ],
+      "tick": 180
+    },
+    "ball_vampire_domain_symbol.png": {
+      "params": [
+        [
+          "sig_vampire",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32405
+      ],
+      "tick": 180
+    },
+    "ball_vampire_aura.png": {
+      "params": [
+        [
+          "sig_vampire",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32405
+      ],
+      "tick": 180
+    },
+    "ball_vampire_transcend_core.png": {
+      "params": [
+        [
+          "sig_vampire",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32405
+      ],
+      "tick": 180
+    },
+    "ball_bomb_reborn_domain_symbol.png": {
+      "params": [
+        [
+          "sig_bomb_reborn",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32406
+      ],
+      "tick": 180
+    },
+    "ball_bomb_reborn_aura.png": {
+      "params": [
+        [
+          "sig_bomb_reborn",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32406
+      ],
+      "tick": 180
+    },
+    "ball_bomb_reborn_transcend_core.png": {
+      "params": [
+        [
+          "sig_bomb_reborn",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32406
+      ],
+      "tick": 180
+    },
+    "ball_current_domain_symbol.png": {
+      "params": [
+        [
+          "sig_current",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32407
+      ],
+      "tick": 180
+    },
+    "current_trail.png": {
+      "params": [
+        [
+          "sig_current",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32407
+      ],
+      "tick": 180
+    },
+    "current_return_wave.png": {
+      "params": [
+        [
+          "sig_current",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32407
+      ],
+      "tick": 180
+    },
+    "ball_current_aura.png": {
+      "params": [
+        [
+          "sig_current",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32407
+      ],
+      "tick": 180
+    },
+    "ball_current_ultimate_overlay.png": {
+      "params": [
+        [
+          "sig_current",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32407
+      ],
+      "tick": 180
+    },
+    "ball_current_transcend_core.png": {
+      "params": [
+        [
+          "sig_current",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32407
+      ],
+      "tick": 180
+    },
+    "ball_dice_domain_symbol.png": {
+      "params": [
+        [
+          "sig_dice",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32408
+      ],
+      "tick": 180
+    },
+    "ball_dice_aura.png": {
+      "params": [
+        [
+          "sig_dice",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32408
+      ],
+      "tick": 180
+    },
+    "ball_dice_transcend_core.png": {
+      "params": [
+        [
+          "sig_dice",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32408
+      ],
+      "tick": 180
+    },
+    "dice_result_fx.png": {
+      "params": [
+        [
+          "sig_dice",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32408
+      ],
+      "tick": 180
+    },
+    "dice_pips_3.png": {
+      "params": [
+        [
+          "sig_dice",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32408
+      ],
+      "tick": 180
+    },
+    "stormcloud_spark.png": {
+      "params": [
+        [
+          "sig_dice",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32408
+      ],
+      "tick": 180
+    },
+    "ball_mason_domain_symbol.png": {
+      "params": [
+        [
+          "sig_mason",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32409
+      ],
+      "tick": 180
+    },
+    "mason_circle.png": {
+      "params": [
+        [
+          "sig_mason",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32409
+      ],
+      "tick": 180
+    },
+    "mason_wall_preview.png": {
+      "params": [
+        [
+          "sig_mason",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32409
+      ],
+      "tick": 180
+    },
+    "ball_mason_aura.png": {
+      "params": [
+        [
+          "sig_mason",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32409
+      ],
+      "tick": 180
+    },
+    "ball_mason_transcend_core.png": {
+      "params": [
+        [
+          "sig_mason",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32409
+      ],
+      "tick": 180
+    },
+    "ball_pendulum_domain_symbol.png": {
+      "params": [
+        [
+          "sig_pendulum",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32410
+      ],
+      "tick": 180
+    },
+    "pendulum_chain.png": {
+      "params": [
+        [
+          "sig_pendulum",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32410
+      ],
+      "tick": 180
+    },
+    "pendulum_anchor.png": {
+      "params": [
+        [
+          "sig_pendulum",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32410
+      ],
+      "tick": 180
+    },
+    "ball_pendulum_aura.png": {
+      "params": [
+        [
+          "sig_pendulum",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32410
+      ],
+      "tick": 180
+    },
+    "ball_pendulum_transcend_core.png": {
+      "params": [
+        [
+          "sig_pendulum",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32410
+      ],
+      "tick": 180
+    },
+    "ball_sporearmor_domain_symbol.png": {
+      "params": [
+        [
+          "sig_sporearmor",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32411
+      ],
+      "tick": 180
+    },
+    "spore_node.png": {
+      "params": [
+        [
+          "sig_sporearmor",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32411
+      ],
+      "tick": 180
+    },
+    "ball_sporearmor_aura.png": {
+      "params": [
+        [
+          "sig_sporearmor",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32411
+      ],
+      "tick": 180
+    },
+    "ball_sporearmor_transcend_core.png": {
+      "params": [
+        [
+          "sig_sporearmor",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32411
+      ],
+      "tick": 180
+    },
+    "twin_shadow_fusion_clasp.png": {
+      "params": [
+        [
+          "sig_twin_shadow",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32412
+      ],
+      "tick": 180
+    },
+    "ball_twin_shadow_transcend_core.png": {
+      "params": [
+        [
+          "sig_twin_shadow",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32412
+      ],
+      "tick": 180
+    },
+    "ingredient_onion.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_pear.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_apple.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_ginger.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_soy_sauce.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_sugar.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_salt.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_pepper.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_sesame.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ingredient_chili_powder.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "daldong_pantry_stamp.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ball_daldong_transcend_core.png": {
+      "params": [
+        [
+          "sig_daldong",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32413
+      ],
+      "tick": 180
+    },
+    "ball_shooter_transcend_core.png": {
+      "params": [
+        [
+          "sig_shooter",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32414
+      ],
+      "tick": 180
+    },
+    "ball_rebound_transcend_core.png": {
+      "params": [
+        [
+          "sig_rebound",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32415
+      ],
+      "tick": 180
+    },
+    "fencing_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_fencing",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32416
+      ],
+      "tick": 180
+    },
+    "fencing_aura.png": {
+      "params": [
+        [
+          "sig_fencing",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32416
+      ],
+      "tick": 180
+    },
+    "ball_fencing_transcend_core.png": {
+      "params": [
+        [
+          "sig_fencing",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32416
+      ],
+      "tick": 180
+    },
+    "fencing_weak_wedge.png": {
+      "params": [
+        [
+          "sig_fencing",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32416
+      ],
+      "tick": 180
+    },
+    "fencing_precision_diamond.png": {
+      "params": [
+        [
+          "sig_fencing",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32416
+      ],
+      "tick": 180
+    },
+    "eclosion_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_eclosion",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32417
+      ],
+      "tick": 180
+    },
+    "eclosion_wing_eye.png": {
+      "params": [
+        [
+          "sig_eclosion",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32417
+      ],
+      "tick": 180
+    },
+    "eclosion_aura.png": {
+      "params": [
+        [
+          "sig_eclosion",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32417
+      ],
+      "tick": 180
+    },
+    "ball_eclosion_transcend_core.png": {
+      "params": [
+        [
+          "sig_eclosion",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32417
+      ],
+      "tick": 180
+    },
+    "polarity_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_polarity",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32418
+      ],
+      "tick": 180
+    },
+    "polarity_aura.png": {
+      "params": [
+        [
+          "sig_polarity",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32418
+      ],
+      "tick": 180
+    },
+    "ball_polarity_transcend_core.png": {
+      "params": [
+        [
+          "sig_polarity",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32418
+      ],
+      "tick": 180
+    },
+    "baseball_swing.png": {
+      "params": [
+        [
+          "sig_polarity",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32418
+      ],
+      "tick": 180
+    },
+    "polarity_fist_shield.png": {
+      "params": [
+        [
+          "sig_polarity",
+          "sig_baseball"
+        ],
+        20,
+        2,
+        32418
+      ],
+      "tick": 180
+    },
+    "paint_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_paint",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32419
+      ],
+      "tick": 180
+    },
+    "paint_aura.png": {
+      "params": [
+        [
+          "sig_paint",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32419
+      ],
+      "tick": 180
+    },
+    "ball_paint_transcend_core.png": {
+      "params": [
+        [
+          "sig_paint",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32419
+      ],
+      "tick": 180
+    },
+    "tagbomb_ultimate_overlay.png": {
+      "params": [
+        [
+          "sig_paint",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32419
+      ],
+      "tick": 180
+    },
+    "paint_stamp_flower.png": {
+      "params": [
+        [
+          "sig_paint",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32419
+      ],
+      "tick": 180
+    },
+    "paint_brush_strip_flower.png": {
+      "params": [
+        [
+          "sig_paint",
+          "sig_tagbomb"
+        ],
+        20,
+        3,
+        32419
+      ],
+      "tick": 180
+    },
+    "potential_tuft.png": {
+      "params": [
+        [
+          "sig_potential",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32420
+      ],
+      "tick": 180
+    },
+    "potential_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_potential",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32420
+      ],
+      "tick": 180
+    },
+    "potential_aura.png": {
+      "params": [
+        [
+          "sig_potential",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32420
+      ],
+      "tick": 180
+    },
+    "ball_potential_transcend_core.png": {
+      "params": [
+        [
+          "sig_potential",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32420
+      ],
+      "tick": 180
+    },
+    "potential_positive.png": {
+      "params": [
+        [
+          "sig_potential",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32420
+      ],
+      "tick": 180
+    },
+    "potential_negative.png": {
+      "params": [
+        [
+          "sig_potential",
+          "sig_stormcloud"
+        ],
+        20,
+        4,
+        32420
+      ],
+      "tick": 180
+    },
+    "meteor_nose.png": {
+      "params": [
+        [
+          "sig_meteor",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32421
+      ],
+      "tick": 180
+    },
+    "meteor_tail.png": {
+      "params": [
+        [
+          "sig_meteor",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32421
+      ],
+      "tick": 180
+    },
+    "meteor_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_meteor",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32421
+      ],
+      "tick": 180
+    },
+    "meteor_aura.png": {
+      "params": [
+        [
+          "sig_meteor",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32421
+      ],
+      "tick": 180
+    },
+    "ball_meteor_transcend_core.png": {
+      "params": [
+        [
+          "sig_meteor",
+          "sig_blackfang"
+        ],
+        20,
+        5,
+        32421
+      ],
+      "tick": 180
+    },
+    "daesong_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_daesong",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32422
+      ],
+      "tick": 180
+    },
+    "daesong_aura.png": {
+      "params": [
+        [
+          "sig_daesong",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32422
+      ],
+      "tick": 180
+    },
+    "ball_daesong_transcend_core.png": {
+      "params": [
+        [
+          "sig_daesong",
+          "sig_baseball"
+        ],
+        20,
+        0,
+        32422
+      ],
+      "tick": 180
+    },
+    "slot_flame.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "slot_power_glove.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "slot_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "slot_aura.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "ball_slot_transcend_core.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "slot_reel_back.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "slot_reel_frame.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "slot_reel_stop.png": {
+      "params": [
+        [
+          "sig_slot",
+          "sig_tagbomb"
+        ],
+        20,
+        1,
+        32423
+      ],
+      "tick": 180
+    },
+    "golden_net.png": {
+      "params": [
+        [
+          "sig_golden",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32424
+      ],
+      "tick": 180
+    },
+    "golden_post.png": {
+      "params": [
+        [
+          "sig_golden",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32424
+      ],
+      "tick": 180
+    },
+    "golden_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_golden",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32424
+      ],
+      "tick": 180
+    },
+    "golden_aura.png": {
+      "params": [
+        [
+          "sig_golden",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32424
+      ],
+      "tick": 180
+    },
+    "ball_golden_transcend_core.png": {
+      "params": [
+        [
+          "sig_golden",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32424
+      ],
+      "tick": 180
+    },
+    "golden_pip_empty.png": {
+      "params": [
+        [
+          "sig_golden",
+          "sig_stormcloud"
+        ],
+        20,
+        2,
+        32424
+      ],
+      "tick": 180
+    },
+    "iai_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_iai",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32425
+      ],
+      "tick": 180
+    },
+    "iai_aura.png": {
+      "params": [
+        [
+          "sig_iai",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32425
+      ],
+      "tick": 180
+    },
+    "ball_iai_transcend_core.png": {
+      "params": [
+        [
+          "sig_iai",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32425
+      ],
+      "tick": 180
+    },
+    "iai_pip.png": {
+      "params": [
+        [
+          "sig_iai",
+          "sig_blackfang"
+        ],
+        20,
+        3,
+        32425
+      ],
+      "tick": 180
+    },
+    "siege_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_siege",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32426
+      ],
+      "tick": 180
+    },
+    "siege_aura.png": {
+      "params": [
+        [
+          "sig_siege",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32426
+      ],
+      "tick": 180
+    },
+    "ball_siege_transcend_core.png": {
+      "params": [
+        [
+          "sig_siege",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32426
+      ],
+      "tick": 180
+    },
+    "siege_rail.png": {
+      "params": [
+        [
+          "sig_siege",
+          "sig_baseball"
+        ],
+        20,
+        4,
+        32426
+      ],
+      "tick": 180
+    },
+    "angler_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_angler",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32427
+      ],
+      "tick": 180
+    },
+    "angler_aura.png": {
+      "params": [
+        [
+          "sig_angler",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32427
+      ],
+      "tick": 180
+    },
+    "ball_angler_transcend_core.png": {
+      "params": [
+        [
+          "sig_angler",
+          "sig_tagbomb"
+        ],
+        20,
+        5,
+        32427
+      ],
+      "tick": 180
+    },
+    "bido_domain_symbol_A.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "bido_hub.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "bido_aura.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "bido_ultimate_overlay.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "ball_bido_transcend_core.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "bido_stuck.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "bido_armed.png": {
+      "params": [
+        [
+          "sig_bido",
+          "sig_stormcloud"
+        ],
+        20,
+        0,
+        32428
+      ],
+      "tick": 180
+    },
+    "judge_domain_symbol_B.png": {
+      "params": [
+        [
+          "sig_judge",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32429
+      ],
+      "tick": 180
+    },
+    "judge_aura.png": {
+      "params": [
+        [
+          "sig_judge",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32429
+      ],
+      "tick": 180
+    },
+    "ball_judge_transcend_core.png": {
+      "params": [
+        [
+          "sig_judge",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32429
+      ],
+      "tick": 180
+    },
+    "judge_paper.png": {
+      "params": [
+        [
+          "sig_judge",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32429
+      ],
+      "tick": 180
+    },
+    "judge_seal.png": {
+      "params": [
+        [
+          "sig_judge",
+          "sig_blackfang"
+        ],
+        20,
+        1,
+        32429
+      ],
+      "tick": 180
+    },
+    "blackfang_domain_symbol_A.png": {
       "params": [
         [
           "stormcloud",
@@ -76,272 +2932,6 @@
         32310
       ],
       "tick": 180
-    },
-    "stormcloud_live_rod.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "baseball_sweet.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "stormcloud_aura.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "ball_stormcloud_transcend_core.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "blackfang_aura.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "ball_blackfang_transcend_core.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "baseball_aura.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "ball_baseball_transcend_core.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "baseball_ready.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "tagbomb_aura.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "ball_tagbomb_transcend_core.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "tagbomb_tease.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "baseball_bat_transcend.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "baseball_ball.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "tagbomb_bomb.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 180
-    },
-    "stormcloud_build.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 237
-    },
-    "stormcloud_ultimate_overlay.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 237
-    },
-    "tagbomb_ultimate_overlay.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 237
-    },
-    "tagbomb_horror.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 237
     },
     "tagbomb_hotbomb.png": {
       "params": [
@@ -455,34 +3045,6 @@
       ],
       "tick": 84
     },
-    "stormcloud_charge.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 360
-    },
-    "tagbomb_panic.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 360
-    },
     "blackfang_pounce.png": {
       "params": [
         [
@@ -524,34 +3086,6 @@
         32310
       ],
       "tick": 360
-    },
-    "baseball_swing.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 120
-    },
-    "tagbomb_pass.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 120
     },
     "tagbomb_dismay.png": {
       "params": [
@@ -651,20 +3185,6 @@
       ],
       "tick": 108
     },
-    "stormcloud_spark.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 150
-    },
     "baseball_fence.png": {
       "params": [
         [
@@ -678,20 +3198,6 @@
         32310
       ],
       "tick": 204
-    },
-    "stormcloud_bolt.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 273
     },
     "stormcloud_impact.png": {
       "params": [
@@ -763,20 +3269,6 @@
       ],
       "tick": 600
     },
-    "tagbomb_skullbomb.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        0,
-        32310
-      ],
-      "tick": 711
-    },
     "blackfang_tooth.png": {
       "params": [
         [
@@ -847,35 +3339,7 @@
       ],
       "tick": 165
     },
-    "blackfang_domain_symbol_B.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        1,
-        32311
-      ],
-      "tick": 165
-    },
     "baseball_domain_symbol_B.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        1,
-        32311
-      ],
-      "tick": 165
-    },
-    "tagbomb_domain_symbol_B.png": {
       "params": [
         [
           "stormcloud",
@@ -930,20 +3394,6 @@
         32311
       ],
       "tick": 708
-    },
-    "blackfang_return.png": {
-      "params": [
-        [
-          "stormcloud",
-          "blackfang",
-          "baseball",
-          "tagbomb"
-        ],
-        20,
-        1,
-        32311
-      ],
-      "tick": 1236
     },
     "baseball_out.png": {
       "params": [
@@ -1472,6 +3922,6 @@
       }
     }
   },
-  "frames": 232,
+  "frames": 332,
   "missing": []
 }

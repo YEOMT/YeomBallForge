@@ -1,4 +1,5 @@
-// Local two-player lesson. Only the class builds and elapsed server clock are
+// Usage: node tools/class323.mjs [evidence folder] [solo|duo|bw]
+// Local two-player lesson or four-player final. Only the class builds and elapsed server clock are
 // fixtures. Browser controls, consent, damage, replay and cup are authoritative.
 import assert from 'node:assert/strict';
 import {randomUUID,createHash} from 'node:crypto';
@@ -17,6 +18,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
 const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
 game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/',ws=base.replace('http:','ws:')+'ws';
+const mode=process.argv[3]??'solo',team=mode!=='solo';
+assert.ok(['solo','duo','bw'].includes(mode));
 const out=process.argv[2]??'docs/evidence-v3.23.0/class';
 await mkdir(out,{recursive:true});
 const report={version:meta.buildVersion,engine:browser.version(),errors:[],captures:[],chunks:0};
@@ -54,12 +57,19 @@ async function shot(p,label){
   const screen=await p.evaluate(()=>({width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth,
     imagesMissing:[...document.images].filter(img=>img.complete&&!img.naturalWidth&&img.clientWidth>0).length,
     canvases:[...document.querySelectorAll('canvas')].filter(c=>c.clientWidth>0).map(c=>[c.clientWidth,c.clientHeight])}));
+  if(/^(duo|bw)-(teacher|student)$/.test(label)){
+    screen.arenaBounds=await p.locator('.bw-screen canvas:visible').first().evaluate(c=>{
+      const {top,bottom}=c.getBoundingClientRect();
+      return [Math.floor(top),Math.ceil(bottom)];
+    });
+    assert.ok(screen.arenaBounds[0]>=0&&screen.arenaBounds[1]<=screen.height,JSON.stringify(screen));
+  }
   await p.screenshot({path:out+'/'+label+'.png',scale:'css',animations:'disabled',
     maskColor:'#24354b',mask:[p.locator('[data-qr]:visible,.sf-context .bf-copyable:visible,input[type=password]:visible')]});
   assert.ok(screen.overflow<=1);assert.equal(screen.imagesMissing,0);
   report.captures.push({label,...screen});
 }
-const peer=await TestPeer.connect(ws);
+const peer=await TestPeer.connect(ws),extra=[];
 try{
   const h=await page(1366,768);
   await h.locator('[data-open=create]').click();
@@ -73,10 +83,58 @@ try{
   const send=(type,fields)=>peer.send(type,{connectionEpoch:seat.connectionEpoch,...fields},randomUUID(),30000);
   const phase=label=>until(()=>[a,h,peer].every(p=>(p.packet??p.state)?.room.phase===label),50);
   await until(()=>h.packet.room.players.length===2);
-  await act(h,'start').click();await phase('QUIZ');await advance(h);await phase('FORGE');
-  report.builds=['sig_baseball','sig_stormcloud'];
+  if(team){
+    for(const name of ['지율','수현']){
+      const guest=await TestPeer.connect(ws);extra.push(guest);
+      await guest.send('join',{...meta,name,code});
+    }
+    const finalMode=mode==='bw'?'black_white':'individual_tournament';
+    await until(()=>h.packet.room.players.length===4);
+    const form=h.locator('[data-form=settings]');
+    await form.locator('select[name=partyMode]').selectOption('duo');
+    await form.locator('select[name=finalMode]').selectOption(finalMode);
+    await form.locator('[type=submit]').click();
+    await until(()=>room.settings.partyMode==='duo'&&room.settings.finalMode===finalMode);
+    for(const key of ['start','close','confirm'])await act(h,'formation.'+key).click();
+  }else await act(h,'start').click();
+  await phase('QUIZ');await advance(h);await phase('FORGE');
+  report.builds=team?['sig_tagbomb','sig_stormcloud','sig_baseball','sig_blackfang']:['sig_baseball','sig_stormcloud'];
   room.active().forEach((player,i)=>Object.assign(player.inventory.slots[0],signaturePreset(report.builds[i],19,'bbbcbba','a',3,'b')));
   await advance(h);await phase('ACTIVE');
+  if(team){
+    console.log('start',mode);
+    await advance(h,'endRanking');
+    await until(()=>room.teamFinal,155);
+    const tf=room.teamFinal;
+    await act(h,'teamReveal').click();
+    await until(()=>tf.stage!=='reveal-ready',70);
+    if(tf.stage==='revealing')await act(h,'teamReveal').click();
+    await until(()=>tf.stage==='ready',100);
+    await act(h,'teamStartMatch').waitFor();
+    await shot(h,mode+'-bracket');
+    assert.equal(tf.view(true).consent,null);
+    await act(h,'teamStartMatch').click();
+    await until(()=>tf.stage==='live'&&tf.arena.tick>=200,130);
+    await until(()=>a.arena?.tick>0&&h.arena?.tick>0);
+    for(const p of [h,a])await p.locator('canvas:visible').first().waitFor();
+    assert.equal(h.arena.id,a.arena.id);
+    assert.equal(tf.arena.balls.length,4);
+    assert.deepEqual(tf.arena.balls.map(b=>b.classId).sort(),[...report.builds].sort());
+    assert.equal(room.duo.invites.finals.size,0);
+    await Promise.all([shot(h,mode+'-teacher'),shot(a,mode+'-student')]);
+    await act(h,'teamSkipResult').click();
+    await until(()=>tf.stage==='result',200);
+    assert.equal(tf.current.damageChart.length,4);
+    const replay=tf.replay(tf.current.matchId);
+    assert.equal(replay.summary.finalHash,tf.current.finalHash);
+    report.final={mode,consent:false,skip:true,seed:tf.arena.seed,tick:tf.arena.tick,
+      hash:replay.summary.finalHash,frames:replay.frames.length,winner:tf.arena.outcome.winnerTeamId};
+    await shot(a,mode+'-result');
+    await act(h,'teamNext').click();
+    await phase('RESULTS');
+    report.final.awards=h.packet.room.results.battleAwards.length;
+    assert.ok(report.final.awards>0);
+  }else{
   console.log('league');
   await send('challenge',{targetId:a.packet.me.id,...signatureRef(peer.state.me.inventory.slots[0])});
   await act(a,'acceptInvite').waitFor();assert.equal(room.ranking.active.size,0);
@@ -147,8 +205,10 @@ try{
   await shot(h,'teacher-results');
   report.final={seed:final.seed,tick:final.tick,winner:final.balls.find(b=>b.id===final.outcome.winnerId)?.classId,
     awards:h.packet.room.results.battleAwards.length};
-  assert.ok(report.chunks>0);assert.deepEqual(report.errors,[]);
-  await writeFile(out+'/class.json',JSON.stringify(report,null,2)+'\n');
+  assert.ok(report.chunks>0);
+  }
+  assert.deepEqual(report.errors,[]);
+  await writeFile(out+'/'+(team?mode:'class')+'.json',JSON.stringify(report,null,2)+'\n');
   console.log('complete');
 }catch(e){
   console.error(report.errors);
@@ -157,4 +217,4 @@ try{
     await shot(p,'error-'+i).catch(()=>{});
   }
   throw e;
-}finally{Date.now=real;peer.disconnect();await browser.close();await game.close()}
+}finally{Date.now=real;peer.disconnect();for(const guest of extra)guest.disconnect();await browser.close();await game.close()}

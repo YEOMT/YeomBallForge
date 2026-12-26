@@ -259,6 +259,18 @@
  .pair-schedule li .bw-kind{font-size:.78rem}
 }
 
+/* Keep the whole 2v2 arena below the teacher controls at laptop heights. */
+@media(min-width:901px) and (min-height:541px){
+  .bw-finals:is([data-stage=live],[data-stage=holding]) .bw-board:has([data-duo=true]) .bw-intro{
+    display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  }
+  .bw-board:has([data-duo=true]) .bw-intro h2{font-size:1.42rem;margin:0}
+  .bw-board:has([data-duo=true]) .bw-intro p{margin:0}
+  .sf-shell.is-team-final .bw-screen:not(:fullscreen) .sf-arena[data-duo=true]>canvas{
+    height:clamp(314px,100svh - 278px,70svh);min-height:0;
+  }
+}
+
 /* The four lifebars and match clock live inside the arena. */
 .bw-screen .sf-arena[data-duo=true]>:is(header,footer){display:none}
 .bw-finals[data-stage=live] .bw-personal{display:none}

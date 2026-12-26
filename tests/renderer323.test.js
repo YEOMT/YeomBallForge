@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {carriers323} from '../public/parts323.js';
+import {SIGNATURE_CLASSES} from '../packages/content/signature-v3.js';
+import {signaturePreset} from '../packages/content/signature-build.js';
+import {createArena,stepArena,arenaSnapshot} from '../packages/sim/arena.js';
+import {carriers323,overlay323,four323} from '../public/parts323.js';
 import {boardHeight,score323} from '../public/score323.js';
 import {recordBattle,battleAwards} from '../apps/server/battle-awards.js';
 const batter=(id,teamId,last='헛스윙',o=0)=>({id,name:id,teamId,four:{baseball:{
@@ -45,4 +48,25 @@ test('T08 self and ally risk and three outs are separate from kills, dealt, rece
   for(const {dealt,taken,hit,ko} of room.battleBook.totals.values())
     assert.deepEqual([dealt,taken,hit,ko],[10,10,6,undefined]);
   assert(!battleAwards(room).some(award=>award.key==='ko'));
+});
+
+test('323 · raw snapshots for pre-existing classes do not supply v323 impact records',()=>{
+  const roster=Object.keys(SIGNATURE_CLASSES).filter(id=>!four323.has(id));
+  // In-memory practice snapshots retain undefined fields that JSON omits.
+  const draw=new Proxy({},{get:(_,key)=>{throw Error('unexpected new effect '+String(key));}});
+  const inspect=f=>{
+    overlay323(draw,f,f.balls,f.tick,{});
+    overlay323(draw,f,f.balls,f.tick,{low:true});
+  };
+  for(let i=0;i<roster.length;i+=4){
+    const ids=roster.slice(i,i+4),duo=ids.length===4;
+    const builds=ids.map((id,k)=>({...signaturePreset(id,19,'abc'[k%3].repeat(7),'a'),id:'s'+k,name:'P'+k}));
+    const arena=createArena(builds,{seed:32310,id:'overlay',mode:duo?'duo':'duel',duoParty:duo,outcomePolicy:'ranking',limitTicks:2400});
+    for(let tick=0;tick<=120;tick++){
+      if(tick%6===0)inspect(arenaSnapshot(arena));
+      if(arena.done)break;
+      stepArena(arena);
+    }
+  }
+  inspect({tick:6,balls:[{classId:'sig_siege',four:{form:undefined,deploy:null}}]});
 });
