@@ -52,7 +52,7 @@
 | 로컬 동일 출처 | Node 24에서 `npm ci --ignore-scripts`, `npm start`. `http://localhost:3000/`과 같은 출처의 `/ws`를 사용한다. 다른 기기에서는 접근 가능한 교사 PC의 LAN 주소가 필요하다. `public/config.js`는 빈 설정으로 둔다. |
 | 연습용 정적 빌드 | 주소 없이 `npm run build`하면 `dist/config.js`에 `requiresBackend=true`와 빈 주소가 기록된다. 하위 경로와 정적 파일을 유지한다. |
 | Pages | 기존 저장소 변수 `BALLFORGE_WS_URL`은 Publish arena의 빌드 단계에서 읽는다. `BALLFORGE_PAGES_BUILD=1`에서 빈 값, 잘못된 프로토콜·경로, 자격증명, 쿼리, 해시가 있으면 업로드 전에 빌드가 실패한다. 공개 엔드포인트 형식은 `wss://<수업 서버>/ws`다. |
-| Node | 실제 배포 방식에 맞춰 기존 비공개 환경의 `NODE_ENV=production`, 교사용 `TEACHER_PASSWORD` 12자 이상, `ALLOWED_ORIGINS=https://yeomt.github.io`와 내부 바인딩을 확인한다. 공개 출처를 일괄 허용하지 않는다. Caddy는 `/ws` Upgrade, `/api/qr`, `/health`를 같은 서비스로 전달해야 한다. |
+| Node | 실제 배포 방식에 맞춰 기존 비공개 환경의 `NODE_ENV=production`, [방 생성 방식](v3.20.0.md)에 맞게 공개 서버는 `BALLFORGE_PUBLIC_HOSTING=1`, 비공개 서버는 `TEACHER_PASSWORD` 12자 이상, `ALLOWED_ORIGINS=https://yeomt.github.io`와 내부 바인딩을 확인한다. 공개 출처를 일괄 허용하지 않는다. Caddy는 `/ws` Upgrade, `/api/qr`, `/health`를 같은 서비스로 전달해야 한다. |
 | 버전 | 프로토콜 6, `signature-v3`, build/content `3.16.0`, combat `3.16.0`, economy `signature-economy-v3.15.0`, abilityRevision `22`이다. 교사 진단과 실제 입장은 전체 호환 필드를 검사한다. `protocol:6`만 같아서는 충분하지 않다. |
 | 출처 추적 | Pages는 `GITHUB_SHA`, 서버는 승인된 배포 시 실제로 실행하는 소스의 전체 40자리 SHA를 `BALLFORGE_BUILD_SHA`로 제공한다. `buildSha`가 없거나 형식이 다르면 null이다. SHA는 운영 대조용이며 미확인 SHA만으로 같은 소스라고 단정하지 않는다. |
 

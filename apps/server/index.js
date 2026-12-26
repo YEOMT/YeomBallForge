@@ -218,15 +218,19 @@ function take(table, key, now, max, duration) {
 }
 export function createGameServer(options = {}) {
   const prod = options.production ?? process.env.NODE_ENV === 'production';
+  // Hosting is a server setting. A missing secret must never open a private server.
+  const publicHosting = (options.publicHosting ?? (process.env.BALLFORGE_PUBLIC_HOSTING === '1')) === true;
+  const roomLimit = Number(options.roomLimit ?? process.env.BALLFORGE_ROOM_LIMIT ?? 100);
+  ensure(Number.isInteger(roomLimit) && roomLimit >= 1 && roomLimit <= 100, 'BALLFORGE_ROOM_LIMIT은 1~100 사이의 정수로 설정하세요.');
   const password = options.password ?? process.env.TEACHER_PASSWORD ?? (prod ? '' : 'forge');
   const configured = options.origins ?? process.env.ALLOWED_ORIGINS ?? '';
   const allowed = new Set((Array.isArray(configured) ? configured : configured.split(',')).map(s => s.trim()).filter(Boolean));
-  ensure(password && (!prod || (password !== 'forge' && password.length >= 12)), '운영용 TEACHER_PASSWORD를 12자 이상으로 설정하세요.');
+  if (!publicHosting) ensure(password && (!prod || (password !== 'forge' && password.length >= 12)), '운영용 TEACHER_PASSWORD를 12자 이상으로 설정하세요.');
   ensure(!prod || allowed.size > 0, '운영용 ALLOWED_ORIGINS를 설정하세요.');
   for (const origin of allowed) ensure(new URL(origin).origin === origin && (!prod || origin.startsWith('https://')), 'ALLOWED_ORIGINS에 정확한 웹 주소를 입력하세요.');
-  const passHash = hash(password);
+  const passHash = publicHosting ? null : hash(password);
   const source = options.buildSha ?? process.env.BALLFORGE_BUILD_SHA ?? process.env.GITHUB_SHA;
-  const release = { ...SIGNATURE_HANDSHAKE, buildSha: /^[a-f0-9]{40}$/i.test(source) ? source : null };
+  const release = { ...SIGNATURE_HANDSHAKE, ...(publicHosting ? {publicHosting:true} : {}), buildSha: /^[a-f0-9]{40}$/i.test(source) ? source : null };
   const rooms = new Map(), dirty = new Set(), authLimits = new Map(), connectLimits = new Map(), qrLimits = new Map();
   function originOK(req) {
     const origin = req.headers.origin;
@@ -350,8 +354,8 @@ export function createGameServer(options = {}) {
           const rulesetId=checkCompatibility(msg,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
           if (msg.type === 'create') {
             ensure(take(authLimits, req.socket.remoteAddress, now, 20, 5 * 60_000), '방 생성 시도가 많습니다. 잠시 후 다시 시도하세요.');
-            ensure(typeof msg.password === 'string' && msg.password.length <= 1024 && timingSafeEqual(hash(msg.password), passHash), '교사 비밀번호를 확인하세요.');
-            ensure(rooms.size < 100, '현재 방이 모두 사용 중입니다.');
+            if (!publicHosting) ensure(typeof msg.password === 'string' && msg.password.length <= 1024 && timingSafeEqual(hash(msg.password), passHash), '교사 비밀번호를 확인하세요.');
+            ensure(rooms.size < roomLimit, '현재 방이 모두 사용 중입니다. 잠시 후 다시 시도하세요.');
             let code;
             do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
             const created = new Room(code, now, rulesetId);

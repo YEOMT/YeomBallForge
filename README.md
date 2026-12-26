@@ -1,10 +1,10 @@
-# DS BALL FORGE v3.19.0 · 듀오 대진표와 특별상, 학생 재접속
+# DS BALL FORGE v3.20.0 · 공개 방 만들기
 
-[변경 사항과 검증 방법](docs/v3.19.0.md)
+[공개 방 운영 안내](docs/v3.20.0.md) · [듀오 대진표와 학생 재접속](docs/v3.19.0.md)
 
 [공식 플레이 주소](https://yeomt.github.io/YeomBallForge/) · [듀오 수업·전투와 검증](docs/evidence-v3.16.0/README.md) · [3.15 전투와 검증](docs/evidence-v3.15.0/README.md) · [3.13 검증과 화면](docs/evidence-v3.13.0/README.md) · [흑백 팀 결정전 검증과 화면](docs/evidence-v3.12.0/README.md) · [v3.11.1 수정과 검증](docs/evidence-v3.11.1/README.md) · [v3.11.0 전투·원화·통신 검증](docs/evidence-v3.11.0/README.md) · [v3.10.0 검증과 보류 항목](docs/evidence-v3.10.0/README.md) · [v3.9.5 검증 및 남은 편차](docs/evidence-v3.9.5/README.md) · [v3.8 변경 내역과 검증](docs/evidence-v3.8.0/README.md) · [이전 변경 내역](docs/patch-v3.7.0.md) · [수업 전 점검·배포와 복구](docs/deployment.md)
 
-교사는 ‘교사 방 만들기’에서 **수업 서버 연결됨**을 확인한 뒤 방을 만든다. 학생은 QR에서 이름만 입력하거나 6자리 코드로 참가한다. 연결이 끊기면 같은 탭에서 자동 복귀한다. 탭을 닫았다면 같은 브라우저에서 방 코드 또는 QR로 ‘내 공으로 이어하기’를 누른다. 공용 기기를 반납할 때는 참가 화면에서 방 코드를 입력한 뒤 ‘이 기기에서 참가 기록 지우기’를 누른다. 내 공과 점수, 미확인 강화 결과를 확인한 뒤 조작이 열린다. 상대 대기가 취소된 학생만 다시 신청한다.
+‘방 만들기’에서 모드를 선택한다. 공개 서버에서는 누구나 비밀번호 없이 자기 방을 만들 수 있다. 비공개 서버에서는 교사 비밀번호를 입력한다. 학생은 QR에서 이름만 입력하거나 6자리 코드로 참가한다. 연결이 끊기면 같은 탭에서 자동 복귀한다. 탭을 닫았다면 같은 브라우저에서 방 코드 또는 QR로 ‘내 공으로 이어하기’를 누른다. 공용 기기를 반납할 때는 참가 화면에서 방 코드를 입력한 뒤 ‘이 기기에서 참가 기록 지우기’를 누른다. 내 공과 점수, 미확인 강화 결과를 확인한 뒤 조작이 열린다. 상대 대기가 취소된 학생만 다시 신청한다.
 
 공식 주소의 실제 서비스 버전은 [공개 설정](https://yeomt.github.io/YeomBallForge/config.js)과 연결 서버의 `/health`를 함께 대조한다. Pages는 기존 `BALLFORGE_WS_URL`의 WSS 서버를 사용한다. Pages 게시만으로 AWS 서버가 갱신되지는 않으므로 같은 릴리스로 함께 맞춰야 한다.
 
@@ -80,7 +80,7 @@ npm ci --ignore-scripts
 npm start
 ```
 
-`http://localhost:3000/`에서 방을 만듭니다. 로컬 개발 비밀번호는 `forge`이며, 수업용 비밀번호는 `.env.example`을 참고해 비공개 `.env`의 `TEACHER_PASSWORD`에 설정합니다. 기본 문제은행은 중3~고1 영어 뜻 맞추기 50문항입니다. UTF-8 한 줄에 `문제|정답|오답1|오답2|오답3` 형식으로 [기본 50문항](examples/BALLFORGE_English_Vocabulary_50.txt)을 바꾸어 업로드할 수 있습니다.
+`http://localhost:3000/`에서 방을 만듭니다. 비공개 모드의 로컬 개발 비밀번호는 `forge`이며, 수업용 비밀번호는 `.env.example`을 참고해 비공개 `.env`의 `TEACHER_PASSWORD`에 설정합니다. 기본 문제은행은 중3~고1 영어 뜻 맞추기 50문항입니다. UTF-8 한 줄에 `문제|정답|오답1|오답2|오답3` 형식으로 [기본 50문항](examples/BALLFORGE_English_Vocabulary_50.txt)을 바꾸어 업로드할 수 있습니다.
 
 학생에게는 교사 PC의 접근 가능한 LAN 주소 또는 실제 HTTPS/WSS 서버 주소가 필요합니다. GitHub Pages만으로는 여러 기기의 실시간 방을 운영하지 않습니다. 서버 미설정 상태에서도 [오프라인 CPU 연습](docs/v2.1-practice.md)은 가능합니다. 연습에는 실제 학생 Elo와 보상이 없습니다.
 

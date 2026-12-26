@@ -6,7 +6,7 @@ import {SIGNATURE_HANDSHAKE as current} from '../packages/protocol/index.js';
 import {TestPeer} from '../tools/ws-client.js';
 
 for(const [version,revision] of [['3.9.2',11],['3.9.3',12],['3.9.4',13],['3.9.5',14],['3.10.0',15],['3.11.0',16],['3.11.1',17],['3.13.0',18],['3.13.2',19],['3.14.0',20],['3.15.0',21],['3.16.0',22],['3.16.1',23]])
-test('v'+version+' handshake cannot enter a v3.19.0 room or replace a live session',async t=>{
+test('v'+version+' handshake cannot enter a v3.20.0 room or replace a live session',async t=>{
   const password='test-loopback-room',app=createGameServer({password,production:false,origins:[]});
   const peers=[];
   t.after(async()=>{

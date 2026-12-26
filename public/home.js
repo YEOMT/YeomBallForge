@@ -120,9 +120,9 @@ function entry(mode) {
     overlay('서버 설정 필요','<div class="guide"><p>이 페이지의 실시간 수업 서버 연결이 아직 설정되지 않았습니다. '+(student?'선생님이 공유한 수업 서버의 QR 또는 주소를 열어 주세요.':'수업 서버를 연결하면 방 코드로 최대 30명이 함께 참가할 수 있습니다.')+'</p><p>지금은 이 기기에서 퀴즈, 강화, 공 선택과 CPU 대전을 모두 연습할 수 있습니다.</p><button id="try-practice" class="primary">혼자 연습하기</button><a href="https://github.com/YEOMT/YeomBallForge" target="_blank" rel="noreferrer">GitHub에서 게임 소스 보기</a></div>');
     document.querySelector('#try-practice').onclick=practice;return;
   }
-  overlay(student?'학생으로 참가':'교사 방 만들기','<form class="entry-form">'+(student?
+  overlay(student?'학생으로 참가':'방 만들기','<form class="entry-form">'+(student?
     '<div data-code-entry '+(/^\d{6}$/.test(queryCode)?'hidden':'')+'><label>방 코드<input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" placeholder="000000" required></label></div>'+(/^\d{6}$/.test(queryCode)?'<p class="entry-room"><span class="bf-copyable">수업 '+htmlEsc(queryCode)+'</span> <button type="button" data-other-room>다른 방</button></p>':'')+'<label>이름<input name="name" maxlength="16" autocomplete="off" placeholder="친구들이 알아볼 이름" required></label><button type="button" class="secondary" data-forget hidden>이 기기에서 참가 기록 지우기</button>':
-    partySettings({})+'<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label><p role="status" data-server-status></p><button type="button" class="secondary" data-recheck hidden></button>')+
+    partySettings({})+'<p role="status" data-server-status></p><button type="button" class="secondary" data-recheck hidden></button>')+
     '<p class="error" role="alert"></p><button class="primary" type="submit">'+(student?'참가하기':'새 방 만들기')+'</button></form>');
   const form=body.querySelector('form');
   const submit=form.querySelector('[type=submit]');
@@ -134,9 +134,14 @@ function entry(mode) {
       const controller=diagnosis=new AbortController();
       retry.hidden=true;submit.disabled=true;status.textContent='연결 확인 중';
       try{
-        await probeServer(window.BALLFORGE_CONFIG?.wsUrl,controller.signal);
+        const server=await probeServer(window.BALLFORGE_CONFIG?.wsUrl,controller.signal);
         if(controller.signal.aborted)return;
-        status.textContent='수업 서버 연결됨';
+        if(server.publicHosting===true){
+          status.textContent='서버 연결됨 · 방을 만든 사람이 진행자입니다.';
+        }else{
+          status.insertAdjacentHTML('beforebegin','<label>교사 비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="교사 비밀번호 입력" required></label>');
+          status.textContent='수업 서버 연결됨';
+        }
         submit.disabled=false;
       }catch(error){
         if(controller.signal.aborted)return;
