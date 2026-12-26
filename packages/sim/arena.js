@@ -1419,7 +1419,11 @@ function applyDamage(a) {
       }
       if (amount > 0) bySource.set(h.source ?? null, (bySource.get(h.source ?? null) ?? 0) + amount);
       heroAfterHit(a,h,amount,mechanics);tacticAfterHit(a,h,amount,emit);newAfterHit(a,h,amount,mechanics);evolutionAfterHit(a,h,amount);awakeningAfterHit(a,h,amount,mechanics);
-      emit(a, 'hit', h.kind, h.source, target, h.x, h.y, {
+      // Several projectiles can be queued before the first one spends the
+      // shared limit. Keep their resolution order, but a spent sibling didn't
+      // hit anything. A real guard or a blocked hit still has its own feedback.
+      const spent=h.abilityId&&h.signatureRoot&&h.signatureRoot.used>=h.signatureLimit&&amount===0&&!h.blocked;
+      emit(a, spent?'resolve':'hit', h.kind, h.source, target, h.x, h.y, {
         ...(amount>0&&h.reward317?{reward317:h.reward317}:{}),
         ...(h.seedStage?{seedStage:h.seedStage}:{}),
         ...(h.secondary?{secondary:true}:{}), nx: round(h.nx), ny: round(h.ny), damage: a.five321||h.kind==='fang-impact'?amount:round(amount),blocked:round(h.blocked??0), attackId: h.attackId,rootAttackId:h.attackId,weaponAngle:h.weaponAngle,

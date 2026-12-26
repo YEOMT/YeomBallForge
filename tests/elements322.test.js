@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
+import {createReplayFrameReader} from '../packages/replay/frame-codec.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {registerHooks} from 'node:module';
@@ -160,4 +162,28 @@ test('322 · rev26 migration is local and idempotent, preserving paid candidates
       assert.deepEqual(lesson.initialSnapshot,history);
     }
   }
+});
+test('322 · the rev26 recording keeps pre-patch identities on random access',async()=>{
+  const record=JSON.parse(readFileSync(new URL('../docs/evidence-v3.22.0/rev26-frames.json',import.meta.url),'utf8'));
+  assert.equal(record.snapshot.abilityRevision,26);
+  const reader=createReplayFrameReader(record);
+  try{
+    for(const i of [1,2,0,1]){
+      const frame=await reader.get(i);
+      assert.equal(createHash('sha256').update(JSON.stringify(frame)).digest('hex'),record.frameHashes[i]);
+      assert.deepEqual(frame.balls.map(b=>b.element),['light','neutral','earth','neutral']);
+      assert.deepEqual(frame.balls.map(b=>signatureElement(b.classId)),['neutral','machine','machine','water']);
+    }
+  }finally{reader.close();}
+});
+
+test('322 · four overlapping domain lifetimes keep per-body affiliation, including shadow and mounted forms',()=>{
+  const jobs=['sig_twin_shadow','sig_siege','sig_judge','sig_rail'];
+  const a=createArena(jobs.map((id,i)=>player(id,i,19)),{mode:'duo',duoParty:true,seed:32291});
+  const active=()=>a.balls.filter(b=>b.sig.zone);
+  while(!a.done&&active().length<4&&a.tick<440)stepArena(a);
+  assert.equal(active().length,4);
+  assert.equal(new Set(active().map(b=>b.sig.zone.ownerId)).size,4);
+  assert.deepEqual(arenaSnapshot(a).balls.map(b=>b.element),['dark','machine','neutral','machine']);
+  assert.ok(a.balls[0].sig.state.shadow);
 });

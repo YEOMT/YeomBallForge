@@ -1,0 +1,53 @@
+{
+  "before": "3.21.0",
+  "after": "3.22.0",
+  "profiles": 3300,
+  "offers": 463,
+  "rerolls": 463,
+  "upgrades": 1024,
+  "hidden": 12,
+  "changed": [
+    "blade",
+    "portal",
+    "summoner",
+    "beam",
+    "scrap_mech",
+    "prism",
+    "gravity",
+    "hourglass",
+    "muhahan",
+    "sig_taichi",
+    "sig_rail",
+    "sig_balloon",
+    "sig_warlord",
+    "sig_golden_spin",
+    "sig_vampire",
+    "sig_bomb_reborn",
+    "sig_pendulum",
+    "sig_twin_shadow",
+    "sig_daldong",
+    "sig_shooter",
+    "sig_fencing",
+    "sig_polarity",
+    "sig_paint",
+    "sig_judge"
+  ],
+  "replay": {
+    "seek": [
+      1,
+      2,
+      0,
+      1
+    ],
+    "ticks": [
+      0,
+      960,
+      1845
+    ],
+    "hashes": [
+      "8d62517117809c85e21c301d7df91640fbf141d8db26c6c4e1baf016704c4fb7",
+      "34df0cf9e899972688e339c1ec9619696850e1f93f0e52b0b4ff5176589f627b",
+      "3f009057bf1963564d873036f2a8683c336965d9b2dd2110004e81a0b34358c7"
+    ]
+  }
+}
