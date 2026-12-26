@@ -25,7 +25,7 @@ function position(k,tick){
 function launch(c,f){
   const {b,p,s,tick,skillUnit:U}=c;
   if(!c.room()||held(c))return;
-  const t=c.t.hp>0?c.t:foes321(c)[0];
+  const t=!c.t.submerged323&&c.t.hp>0?c.t:foes321(c)[0];
   if(!t)return;
   if(repeat321(c)){f.next=tick+21;return;}
   const z=f.cycle?f.cycle.z:c.zone(),first=!f.cycle;

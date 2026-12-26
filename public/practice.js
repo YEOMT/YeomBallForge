@@ -42,7 +42,9 @@ function recordTick(record,arena){
   if(!arena.done)return;
   const builds=record.snapshot.frozenBuilds;
   record.summary={
-    damageChart:arena.balls.map(b=>({id:b.id,name:b.name,element:b.element,damage:Math.round(b.damage||0)})),
+    damageChart:arena.balls.map(b=>({id:b.id,name:b.name,element:b.element,damage:Math.round(b.damage||0),
+    ...(b.riskDamage?{riskDamage:Math.round(b.riskDamage)}:{}),
+    ...(['three-outs','self-bomb','ally-bomb'].includes(b.cause)?{ruleLoss:b.cause}:{})})),
     clarity:claritySummary(record.events,builds,arena.tick),
     status:'complete',durationTicks:arena.tick,reason:arena.reason,reasonCode:arena.outcome.reason,
     winnerId:arena.outcome.winnerId,tieRule:arena.outcome.tieRule,

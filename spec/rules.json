@@ -1,12 +1,12 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.22.0",
-  "combatVersion": "3.22.0",
+  "version": "3.23.0",
+  "combatVersion": "3.23.0",
   "finalModes": ["individual_tournament", "black_white", "league_only"],
-  "baseCommit": "1c93a88feca66b1ae4f50861ecdb3a1c89b8a3aa",
+  "baseCommit": "d5790a2137adc6e9e048299fcb517c8566122e66",
   "rulesetId": "signature-v3",
-  "abilityRevision": 27,
-  "economyVersion": "signature-economy-v3.18.0",
+  "abilityRevision": 28,
+  "economyVersion": "signature-economy-v3.23.0",
   "duo": {"size":260,"teamSize":2,"duoRoomHpMultiplier":1.2,"cupStart":"teacher","blackWhiteStart":"teacher","challengeCooldownSeconds":10,"partnerTicketTransfer":true,"formationSeconds":60,"pairSeconds":15,"consentSeconds":20,"friendlyDamage":false,"goalsPerElimination":3},
   "specialization":{"levels":[3,6,9,12,15,18],"visualAt":2,"activateAt":4},
   "proposed": true,
@@ -158,10 +158,10 @@
   },
   "hidden": {
     "threshold": 0.04,
-    "candidateCount": 3,
+    "candidateCount": 4,
     "fromDisplayLevel": 5,
     "offerMs": 30000,
-    "uniform": ["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge"],
+    "uniform": ["sig_angler","gomu_pirate","muhahan","sig_siege","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge","sig_stormcloud","sig_blackfang","sig_tagbomb","sig_baseball"],
     "allowRepeatPaidSuccess": true
   },
   "room": {
@@ -486,7 +486,16 @@
     {"id":"sig_fencing","name":"펜싱볼","color":"#E5BD69","outline":"#152442","face":"round","motif":"투셰","example":"일점관통"},
     {"id":"sig_eclosion","name":"우화볼","color":"#A6E5D2","outline":"#152442","face":"round","motif":"고치와 두 날개","example":"월광 절단"},
     {"id":"sig_polarity","name":"극성볼","color":"#50CEFB","outline":"#152442","face":"heavy","motif":"주먹과 별","example":"양극 방벽"},
-    {"id":"sig_paint","name":"페인트볼","color":"#FA58BC","outline":"#152442","face":"round","motif":"스탬프 인쇄","example":"한 방울의 우주"}
+    {"id":"sig_paint","name":"페인트볼","color":"#FA58BC","outline":"#152442","face":"round","motif":"스탬프 인쇄","example":"한 방울의 우주"},
+    {"id":"sig_iai","name":"발도볼","color":"#79DBFF","outline":"#103865","face":"edge","motif":"발도","example":"섬광난무"},
+    {"id":"sig_siege","name":"공성볼","color":"#CDD955","outline":"#393b14","face":"heavy","motif":"곡사포","example":"융단폭격"},
+    {"id":"sig_angler","name":"낚시볼","color":"#44DFC9","outline":"#103f4a","face":"round","motif":"낚시","example":"월척"},
+    {"id":"sig_bido","name":"비도볼","color":"#DE6AFF","outline":"#42144e","face":"rush","motif":"비도 투척","example":"천수귀환"},
+    {"id":"sig_judge","name":"재판볼","color":"#F6C865","outline":"#562518","face":"heavy","motif":"재판","example":"약식재판"},
+    {"id":"sig_stormcloud","name":"먹구름볼","color":"#79C9FF","outline":"#19265C","face":"edge","motif":"삼각뇌옥","example":"만뢰천옥"},
+    {"id":"sig_blackfang","name":"흑아볼","color":"#C690FA","outline":"#321443","face":"rush","motif":"그림자 사냥","example":"일식포식"},
+    {"id":"sig_tagbomb","name":"술래볼","color":"#FF826D","outline":"#641833","face":"round","motif":"폭탄 돌리기","example":"최후의 술래"},
+    {"id":"sig_baseball","name":"야구볼","color":"#9DBEFF","outline":"#24397A","face":"heavy","motif":"타격","example":"끝내기 홈런"}
   ],
   "refund": {
     "rate": 0.6,

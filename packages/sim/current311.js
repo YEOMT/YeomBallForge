@@ -46,6 +46,7 @@ function startReturn(c,s,cast,w){
 // Intersect the directed segment and the target disc. This is deliberately
 // not a homing steering function. Split streams share the same two hit bits.
 function tryHit(c,cast,w,x,y,nx,ny){
+  if(c.t.submerged323)return;
   const {p,t,J}=c,i=Number(w.returning);
   const bit=1<<((t.seat??0)*2+i);
   if(cast.bits&bit)return;

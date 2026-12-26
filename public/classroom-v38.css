@@ -138,7 +138,7 @@
 .cup-cheers [data-react],.cup-cheers [data-cheers] {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .cup-cheers [data-cheers] {font-size:.81rem;color:var(--dim);overflow-wrap:anywhere}
 .cup-cheers [data-cheers]:empty{display:none}
-.cup-board .sf-emoji {font-size:1.14rem;padding:5px 10px}
+.cup-board .sf-emoji {font-size:.94rem;padding:5px 10px}
 @media(min-width:1150px) {
   .cup-board:not(.cup-split,.cup-list) [data-cup-tabs]{display:none}
 }

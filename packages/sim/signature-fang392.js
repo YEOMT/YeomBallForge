@@ -43,7 +43,7 @@ function bite(c,q){
   const dx=t.x-b.x,dy=t.y-b.y,dist=Math.hypot(dx,dy);
   const zone=c.zone(t),stats=fangStats(c,zone,ult);
   q.readyAt=tick+stats.cooldown;
-  if(!t.alive||dist>range||dx*Math.cos(angle)+dy*Math.sin(angle)<dist*cosLimit){
+  if(!t.alive||t.submerged323||dist>range||dx*Math.cos(angle)+dy*Math.sin(angle)<dist*cosLimit){
     c.note('fang-miss',{abilityId,rootAttackId,angle,range,phase:'resolve'});
     return;
   }
@@ -83,7 +83,7 @@ export function vampire392(c,phase,e){
   if(phase==='init')Object.assign(q,{readyAt:18,leech:0,fangBase:{speed:b.cl.speed,bodyPower:b.cl.bodyPower}});
   if(phase==='before'){
     refresh(c);
-    if(!q.fangAim&&tick>=q.readyAt)warn(c,q);
+    if(!c.t.submerged323&&!q.fangAim&&tick>=q.readyAt)warn(c,q);
   }
   if(phase==='step'&&q.fangAim?.until===tick)bite(c,q);
   if(phase==='hit')record(c,q,e);

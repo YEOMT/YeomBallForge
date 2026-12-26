@@ -33,7 +33,8 @@ export function portrait(ball, className = '') {
   const v=resolveBallVisual(ball),large=className.includes('hero')||className.includes('art-card');
   const backup=v.visualId?' data-ball-fallback="'+v.classId+'" data-ball-stage="'+(['attack','deployed'].includes(v.form)?v.form+'-':'')+v.stage+'" data-ball-kind="'+(large?'card':'icon')+'"':'';
   const src=portraitSource(v,large);
-  const barrel=barrelUrl(v);
+  // Baseball card and icon textures already contain the resting bat.
+  const barrel=v.classId==='sig_siege'?barrelUrl(v):null;
   const gun=barrel?'<img style="position:absolute;left:39%;top:'+(v.form==='deployed'?'12.6%':'18%')+';width:'+(v.form==='deployed'?'83.4%':'71.2%')+';height:auto;transform-origin:15% 50%;transform:translateY(-50%) rotate(-12deg);pointer-events:none" src="'+htmlEsc(barrel)+'" alt="" decoding="async" loading="lazy">':'';
   return '<span class="ball-portrait ' + className + '" style="'+(barrel?'position:relative;overflow:visible;':'')+'--ball-color:' + htmlEsc(ball?.color || v.accent || '#a3b7ce') + '"><img'+backup+' src="' + htmlEsc(src) + '" alt="" decoding="async" loading="lazy">'+gun+'</span>';
 }

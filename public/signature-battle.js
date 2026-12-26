@@ -1,3 +1,4 @@
+import {four323} from './parts323.js';
 // Canvas projections of the public frame only. This module never schedules
 // spawns, predicts hits, or consults the student's current inventory.
 import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signaturePick,signatureName} from './packages/content/signature-v3.js';
@@ -115,7 +116,7 @@ export function drawSignatureGround(c,f,options){
     if(f.abilityRevision>=2){
       // The expansion into a vacated half keeps the original clock.
       const opening=!options.reduced&&f.tick-(z.until-DOMAIN_TIMING.duration)<21;
-      if(options.effects!==false||five321.has(b.classId))zoneArt(c,b,width,height,clock,options,opening);
+      if(options.effects!==false||(five321.has(b.classId)||four323.has(b.classId)))zoneArt(c,b,width,height,clock,options,opening);
       drawCrest(c,b,width,height,col,opening,options.adornment);
     }else if(!options.low){
       c.rotate(clock*.002);

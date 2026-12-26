@@ -283,6 +283,9 @@ const special={
 export function sound317(e){
   if(!(e.abilityRevision>=24))return;
   if(e.type==='hit'&&e.damage>0&&!e.finishing){
+    if(e.kind==='baseball-homer')return 'stadium';
+    if(e.kind==='baseball-hit')return 'volley';
+    if(e.kind==='baseball-wall')return 'wallslam';
     if(e.kind==='daesong-heavy')return 'haymaker';
     if(e.kind==='daesong-jab')return 'jab';
   }

@@ -72,7 +72,7 @@ function context(a,b,m,run){
   function hit(r,kind,damage,options={}){
     const {source=b,target=enemy(),...opts}=options;
     if(!(damage>0)||!source.alive||!target.alive||r.used>=r.limit)return;
-    if(s.state.v321){
+    if(s.state.v321||s.state.v323){
       if(source.hp<=0||target===source||untouchable(target,a.tick)||a.duo&&target.teamId===source.teamId)return;
       opts.duoArea=true;
       opts.reactive??=!!(opts.child321||opts.dot321);
@@ -80,7 +80,7 @@ function context(a,b,m,run){
       opts.push=Math.min(1.4*force(target),opts.push??0);
     }
     m.hit(a,source,target,kind,damage*r.scale/source.atk,source,{
-      ...opts,push:s.state.v321?opts.push:Math.min(1.4*force(),opts.push??0),reactive:opts.reactive??true,attackId:r.id,
+      ...opts,push:s.state.v321||s.state.v323?opts.push:Math.min(1.4*force(),opts.push??0),reactive:opts.reactive??true,attackId:r.id,
       abilityId:opts.abilityId??r.abilityId,signatureRoot:r,signatureLimit:Math.min(r.limit,opts.signatureLimit??Infinity),normalized:true
     });
   }
@@ -122,6 +122,10 @@ export function expansionObjects(b){
 export function dispatch(b,phase,e,target){
   const c=b?.sig?.adapter;
   if(!c)return;
+  if(phase==='hit'&&c.s.state.v323&&e.h.abilityId){
+    const f=c.s.state.v323;
+    f.impact={x:e.h.x,y:e.h.y,tick:c.tick,kind:e.h.kind,ult:f.ult??f.cast?.ult};
+  }
   if(c.a.duo){
     const s=b.sig,q=s.state;
     const opponent=target??(phase==='hit'?e.h.target:phase==='hurt'?e.h.source:

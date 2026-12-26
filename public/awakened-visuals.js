@@ -1,3 +1,4 @@
+import {four323} from './parts323.js';
 // Local paint only. The renderer never changes a frame, collider or timer.
 import {effectImage,partImage} from './visual-assets.js';
 import {five315} from './parts315.js';
@@ -25,7 +26,7 @@ export function zoneArt(c,b,width,height,tick,opts,opening=false){
   // Their moving targets are identified by the separate live silhouettes.
   if(b.abilityRevision>=5&&['gravity','muhahan'].includes(b.classId))return;
   const side=b.signature.awakeningPick==='a'?1:-1;
-  if(five321.has(b.classId)){
+  if((five321.has(b.classId)||four323.has(b.classId))){
     stamp(c,effectImage(b,'domain_symbol'),Math.min(width,height)*.47,opening?.5:.31);
     return;
   }
@@ -45,14 +46,14 @@ export function auraArt(c,b,tick,opts){
       c.lineTo(x,7);c.lineTo(x-sign*4,10);c.stroke();
     }
     c.restore();
-  }else stamp(c,effectImage(b,'aura'),five321.has(b.classId)?1.68*b.r:five315.has(b.classId)?2.1*b.r:r*166/98*.92,
+  }else stamp(c,effectImage(b,'aura'),(five321.has(b.classId)||four323.has(b.classId))?1.68*b.r:five315.has(b.classId)?2.1*b.r:r*166/98*.92,
     Math.min(.88,opts.adornment??1)*(s.zone ? .68:b.level===19 ? .45:.32)*(compact ? .7:1),compact?0:tick*(s.awakeningPick==='b'?-.009:.009));
   // The charge itself is not a cast. The server stores the most recent
   // release so a missed packet/seek resumes the same phase without stacking.
   const age=tick-s.releasedAt;
   if(b.level!==19||!Number.isFinite(s.releasedAt)||!s.ultimateId||!(age>=0&&age<25))return;
   const fade=Math.min(1,(25-age)/12);
-  if(five321.has(b.classId)){
+  if((five321.has(b.classId)||four323.has(b.classId))){
     stamp(c,effectImage(b,'ultimate_overlay'),2.72*b.r,fade*(compact?.56:.91));
     return;
   }

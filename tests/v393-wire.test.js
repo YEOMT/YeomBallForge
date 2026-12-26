@@ -5,8 +5,8 @@ import {createGameServer} from '../apps/server/index.js';
 import {SIGNATURE_HANDSHAKE as current} from '../packages/protocol/index.js';
 import {TestPeer} from '../tools/ws-client.js';
 
-for(const [version,revision] of [['3.9.2',11],['3.9.3',12],['3.9.4',13],['3.9.5',14],['3.10.0',15],['3.11.0',16],['3.11.1',17],['3.13.0',18],['3.13.2',19],['3.14.0',20],['3.15.0',21],['3.16.0',22],['3.16.1',23],['3.17.0',24],['3.18.0',25],['3.19.0',25],['3.21.0',26]])
-test('v'+version+' handshake cannot enter a v3.22.0 room or replace a live session',async t=>{
+for(const [version,revision] of [['3.9.2',11],['3.9.3',12],['3.9.4',13],['3.9.5',14],['3.10.0',15],['3.11.0',16],['3.11.1',17],['3.13.0',18],['3.13.2',19],['3.14.0',20],['3.15.0',21],['3.16.0',22],['3.16.1',23],['3.17.0',24],['3.18.0',25],['3.19.0',25],['3.20.0',25],['3.21.0',26],['3.22.0',27]])
+test('v'+version+' handshake cannot enter a v3.23.0 room or replace a live session',async t=>{
   const password='test-loopback-room',app=createGameServer({password,production:false,origins:[]});
   const peers=[];
   t.after(async()=>{
@@ -41,5 +41,5 @@ test('v'+version+' handshake cannot enter a v3.22.0 room or replace a live sessi
   await denied('resume',{code,token});
   assert.equal(room.students.get(playerId).epoch,connectionEpoch);
   assert.deepEqual(replies,Array.from({length:4},()=>['VERSION_MISMATCH','refresh']));
-  assert.equal((await student.send('probe',current)).abilityRevision,27);
+  assert.equal((await student.send('probe',current)).abilityRevision,28);
 });

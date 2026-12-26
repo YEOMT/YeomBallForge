@@ -16,7 +16,7 @@ const views={sig_iai:iaiView321,sig_siege:siegeView321,sig_angler:anglerView321,
 export function view321(c){return views[c.b.classId](c);}
 
 export function foes321(c){
-  return (c.a.duo?c.b.foes:[c.t]).filter(t=>t.alive&&t.hp>0);
+  return (c.a.duo?c.b.foes:[c.t]).filter(t=>t.alive&&!t.submerged323&&t.hp>0);
 }
 export function roll321(c,key,ordinal){
   return randomStream([c.a.seed,'v321',c.b.seat??c.a.balls.indexOf(c.b),c.b.classId,key,ordinal].join(':'))();

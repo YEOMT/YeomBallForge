@@ -1,0 +1,54 @@
+﻿ID,조건,기대 결과,구현 검증,근거 경로
+R01,활성 ID·도감·프로필·일반·히든 집합,"54종, 일반 38 히든 16, 중복·누락 0",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R02,속성별 필터 및 기본볼 위치,"10속성 3+1, 무속성 8+6, 기본볼 첫 위치 1회",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R03,이전 50종과 변경 대조,"등급 변경 4, 속성 변경 2, 기존 공 자체 스탯 변경 0",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R04,일반 지급과 재추첨,"기본볼 + 5개, 재추첨 32종 중 5개, 히든 유출 0",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R05,적격 강화 경계,"실패·비적격 0회, 0.039999 당첨, 0.04 미당첨",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R06,서버 함수에 전체 구간 강제 주입,"순열 43680, 조합 1820, 각 공 10920회",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R07,카드 4번 선택·거절·만료·중복,"한 건만 확정, 새로고침으로 순서 바뀌지 않음",통과,../../tests/offers-v313.test.js | ../../tests/signature-growth-v3.test.js | selection/selection.json
+R08,히든 발견 전·후 교사와 타 학생 관찰,"기존 비공개 정책 준수, 목록·숫자 누출 0",통과,../../tests/roster323.test.js | ../../tests/classroom3161.test.js | ../../tests/classroom-league-v37.test.js | ../../tests/classroom-v25.test.js
+R09,구버전 유료 후보 및 변경 등급,"기존 후보 순서·결제 유지, 선택 완료 뒤 현행 등급",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+R10,상성표 전체 교차,"54×54, 유리한 방향 160칸만 1.06배",통과,../../tests/roster323.test.js | ../../tests/offers-v313.test.js
+C01,실외벽과 코너·가짜 벽,"접촉당 1점, 42틱·거리 48 제한",통과,combat.md | ../../tests/sim323.test.js
+C02,직선 3점·면적 미달,최신 두 점 유지 후 다음 설치 가능,통과,combat.md | ../../tests/sim323.test.js
+C03,고속 전선 통과 후 선 위 체류,"통과 1회만 감전, 대상별 차단 36틱",통과,combat.md | ../../tests/sim323.test.js
+C04,삼각형 경계·중심·이탈,"각 타격 재판정, 외부 피해 없음, 중심 보너스 마지막만",통과,combat.md | ../../tests/sim323.test.js
+C05,3칸 뒤 대낙뢰 및 헛발동,"예고 시 소비, 후속타 자기 충전 없음",통과,combat.md | ../../tests/sim323.test.js
+C06,듀오 적 둘과 아군 한 명 포함,"적별 독립 예산, 아군 0, 본편 충전 한 번",통과,combat.md | ../../tests/sim323.test.js
+C07,영역 B 종료와 초월 C가 겹침,선 개수·만료 및 피격 출처 일치,통과,combat.md | ../../tests/sim323.test.js
+F01,잠복 중 조준·몸통·지속·전선·골문·아이템,"공격·피격·몸통 접촉 없음, 다른 탄환 통과",통과,combat.md | ../../tests/sim323.test.js
+F02,첫 실체 틱에 일격볼 피격,"대미지와 넉백 반영, 기습 실패 가능",통과,combat.md | ../../tests/sim323.test.js
+F03,사냥 헛방·선회·재도약,"실체 시간 132틱 보장, 추가 추적 제한",통과,combat.md | ../../tests/sim323.test.js
+F04,성공 2회 후 포식,"한 번 소비, 후속타만으로 다음 포식 불가",통과,combat.md | ../../tests/sim323.test.js
+F05,동종전 동시 출격,"상호 대상 지정 가능, 좌석 반전 검증",통과,combat.md | ../../tests/sim323.test.js
+F06,투신 잡기·강슛·폭탄 보유와 잠복 중첩,"먼저 확정된 상태 보존, 폭탄 소지 시 실체 유지",통과,combat.md | ../../tests/sim323.test.js
+F07,듀오 동료만 잠복·남은 3초,"생존 수 보존, 대상 없음 안전 처리, 막판 재잠복 금지",통과,combat.md | ../../tests/sim323.test.js
+T01,아군↔아군·적↔적·적↔아군,"모든 방향 전달, 타이머 유지",통과,combat.md | ../../tests/sim323.test.js
+T02,보유자와 붙어 있음·재접촉,"분리 전 왕복 없음, 재접촉 시 재전달",통과,combat.md | ../../tests/sim323.test.js
+T03,3인 동시 충돌과 양방향 교환,"사전 목록 기준 폭탄별 1회, 순회 순서 불변",통과,combat.md | ../../tests/sim323.test.js
+T04,마지막 61·60·1·0틱,막판 판정 거짓·참·참·0틱 인계 불가,통과,combat.md | ../../tests/sim323.test.js
+T05,자폭과 아군 소지 폭발,"표준 50%, 둘 다 탈락 가능, 주변 0",통과,combat.md | ../../tests/sim323.test.js
+T06,타인 소유 폭탄 중첩·해골폭탄,"폭탄별 독립 기한·출처·상한, 보호막 중복 차감 없음",통과,combat.md | ../../tests/sim323.test.js
+T07,적 소지자 사망 및 발행자 사망,"기한 전 소멸, 기한 확정 후 중복 취소 없음",통과,combat.md | ../../tests/sim323.test.js
+T08,자폭 시 리플레이·상장·그래프,적 공격·단일 최강타·처치자 기록에 산입 0,통과,combat.md | ../../tests/sim323.test.js | ../../tests/renderer323.test.js | ../../tests/battle-awards319.test.js
+T09,일반 아군 몸통과 기존 폭탄볼,"기존 무피해·방향과 넉백 유지, 오인 인계 없음",통과,combat.md | ../../tests/sim323.test.js
+B01,거리·각도 155/105/48/76/93 및 35/25/10 경계,"기본형 참조 함수와 일치, 한 스윙 한 결과",통과,combat.md | ../../tests/sim323.test.js
+B02,볼 볼 볼 홈런,"B 상한 2, 7.8D, B/S 초기화",통과,combat.md | ../../tests/sim323.test.js
+B03,"볼 안타, 볼 헛스윙 안타","1.2825D, 두 번째 안타는 0.95D",통과,combat.md | ../../tests/sim323.test.js
+B04,헛스윙 파울 볼 파울,"삼진 1아웃, B/S는 0",통과,combat.md | ../../tests/sim323.test.js
+B05,기존 2아웃 2S에서 안타·홈런,"두 결과 모두 아웃 2 유지, S만 초기화 및 B 소모",통과,combat.md | ../../tests/sim323.test.js
+B06,3아웃과 HP 만충·보호막 동시,"즉시 규칙 탈락, 가상 적대 피해 0",통과,combat.md | ../../tests/sim323.test.js
+B07,듀오 3아웃 후 파트너 생존,"개인만 탈락, 경기 계속, 전광판 O 3",통과,combat.md | ../../tests/sim323.test.js
+B08,동시 3아웃·골든볼 3골·자폭,"결과 1건만 확정, 동률 처리 재현",통과,combat.md | ../../tests/sim323.test.js
+B09,각성 B·초월 B/C·홈런왕 벽 충돌,"홈런 한 번, 별도 안타 없음, 총 한도 7.8D",통과,combat.md | ../../tests/sim323.test.js
+B10,야구볼 4명 동시에 스윙,"각자 독립 카운트와 최근 결과, 선수 구별",통과,combat.md | ../../tests/sim323.test.js | ../../tests/renderer323.test.js | arena/render.json
+B11,중간 프레임 복구·같은 스윙 재전송,"재집계 0, 구형 기록에 가짜 카운트 없음",통과,combat.md | ../../tests/sim323.test.js | ../../tests/renderer323.test.js | arena/render.json
+Q01,증강·영역·초월·특화,"92개와 12개 모두 수치 변화 증거, 3·4회 경계 및 24개 조합",통과,combat.md | ../../tests/sim323.test.js
+Q02,초월 미충전·소비·다시 충전,불법 발동·같은 충전 중복 소비 없음,통과,combat.md | ../../tests/sim323.test.js
+Q03,기존 팀전·방 생성·접속 복구·랭킹,수락 절차·단계·성장·종료 결과 보존,통과,class/class.json | selection/selection.json | ../../tests/finals316.test.js | ../../tests/classroom-v25.test.js
+Q04,듀오·흑백·개인·결선·연습·관전·스킵,같은 시드 승자·탈락 순서·피해와 기록 일치,통과,combat.md | class/class.json | ../../tests/finals316.test.js | ../../tests/signature-v3-practice.test.js
+Q05,기록 상한과 최악 부하 4인전,"프레임·이벤트·패킷·시뮬레이션 정상, 무효 0",통과,combat.md | ../../tests/sim323.test.js | balance/summary.csv
+Q06,신규 원화와 화면 파일,"77소스와 101경로 검증, 전부 실제 사용 증거",통과,art-checks.csv | art-portraits.csv | arena/render.json | ../../tests/art323.test.js
+Q07,모바일 세로·가로·태블릿·PC,4번째 카드·거절 버튼·전광판 겹침과 레이아웃 이동 없음,통과 (브라우저 에뮬레이션),selection/selection.json | arena/render.json | class/class.json
+Q08,저사양·효과 끄기·모션 줄이기,전선·잠복 눈·타이머·스코어보드 유지,통과 (브라우저 에뮬레이션),../../tests/renderer323.test.js | arena/render.json
+Q09,게임 빌드와 전체 검사,"npm test 및 npm run build 성공, 실패한 시드 보관",통과,checks.txt | README.md | ../../tests/sim323.test.js

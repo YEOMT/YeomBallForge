@@ -1,5 +1,9 @@
 // Presentation copy only. The content table supplies order separately from draws.
 export const catalog={
+  sig_stormcloud: {style:'전선 설치',intro:'피뢰침 세 개로 번개 감옥 완성'},
+  sig_blackfang: {style:'기습',intro:'그림자에서 튀어나와 한입'},
+  sig_tagbomb: {alias:'자폭볼',style:'폭탄 전달',intro:'아군도 조심! 마지막에 들고 있으면 폭발'},
+  sig_baseball: {style:'홈런',intro:'볼 다음 한 방 강화 · 3아웃 탈락'},
   sig_pure_basic: {"style": "몸싸움", "intro": "몸통으로 승부 · 초월 후 6초마다 슈퍼아머"},
   crimson: {"style": "돌진", "intro": "벽에서 불을 모아 들이받는다"},
   frost: {"style": "길막기", "intro": "주변을 얼린 뒤 깨뜨린다"},

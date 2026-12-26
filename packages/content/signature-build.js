@@ -1,7 +1,7 @@
 import {ensure} from '../protocol/index.js';
 import {publicLevel,effectiveDisplayLevel,MAX_LEVEL,signatureElement,tierOf} from './economy.js';
 import {SIGNATURE_CLASSES,SIGNATURE_META,SIGNATURE_RULESET,AUGMENT_LEVELS,signatureName,signatureFormName} from './signature-v3.js';
-import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenOffer,sampleClasses,signatureInvestedTickets,signatureResetRefund} from './signature-economy.js';
+import {SIGNATURE_ECONOMY,signatureQuote,unitDraw,drawHiddenOffer,HIDDEN_OFFER_SIZE,sampleClasses,signatureInvestedTickets,signatureResetRefund} from './signature-economy.js';
 
 export const signatureBuild=b=>b?.rulesetId===SIGNATURE_RULESET;
 export const signatureRef=b=>({slotId:b.slotId,instanceId:b.instanceId,generation:b.generation,buildRevision:b.revision,
@@ -124,14 +124,21 @@ function chooseClass(b,classId){
   ensure(validClass(classId)&&classId!==b.classId,'다른 공을 선택하세요.');
   b.classLocked=true;b.classId=classId;
   delete b.classOffer;
+  delete b.localOffer;
   refresh(b);
 }
 
 function closeOffer(b,now,decision,classId) {
-  const offer=b.hiddenOffer;
+  const offer=b.hiddenOffer,local=localMatches(b);
   b.lastForge.resolvedOffer={...offer,decision,resolvedAt:now};
   b.hiddenOffer=null;
-  if(decision!=='accepted'){refresh(b);return;}
+  delete b.localOffer;
+  if(decision!=='accepted'){
+    refresh(b);
+    // A final paid upgrade can first show a hidden offer, then a bulk choice.
+    if(local&&b.pendingChoice==='bulk')b.localOffer=localReceipt(b,b.lastForge.version);
+    return;
+  }
   // Keep the original upgrade receipt immutable. The separate transition
   // closes that result id once, inside the same inventory transaction.
   b.lastForge.resolvedOffer.previousInvestment=signatureInvestedTickets(b);
@@ -160,30 +167,91 @@ export const signatureHiddenEligible=(b,q,success)=>Boolean(success&&q.totalCost
   q.targetDisplayLevel>=SIGNATURE_ECONOMY.hiddenFromDisplayLevel&&b.classLocked&&normalClass(b.classId));
 const randomCandidate=()=>crypto.getRandomValues(new Uint32Array(1))[0]/2**32;
 function issueClasses(b,originResultId,now,draw,unique,prior){
+  delete b.localOffer;
   const pool=classCandidates.filter(id=>id!==fixed&&!prior?.candidates.includes(id));
   b.classOffer={offerId:unique(),originResultId,createdAt:now,slotId:b.slotId,instanceId:b.instanceId,
     generation:b.generation,rerollsRemaining:prior?0:1,candidates:[fixed,...sampleClasses(pool,NORMAL_OFFER_SIZE-1,draw)]};
 }
-// Only a locally stored paid, pending selection may be upgraded on resume.
+// Read the original pool before updating the local slot. A paid decision can
+// outlive a roster change. Reuse its exact IDs, never an old client flag.
+// Active intervals are append-only in signature-v3. The historical draw
+// tables predate v3.14 and v3.15 demotions and v3.21's five additions.
+const commonHidden=['gravity','gomu_pirate','muhahan','sig_one_punch','sig_warlord','sig_golden_spin'];
+const legacyHidden=new Set([...commonHidden,'sig_daldong','sig_eclosion','sig_slot','sig_golden','sig_bido','sig_judge']);
+const hidden314=new Set([...commonHidden,'sig_balloon','sig_vampire','sig_daldong','sig_eclosion','sig_polarity','sig_paint']);
+const hidden313=new Set([...commonHidden,'sig_balloon','sig_vampire','sig_daldong','prism','hourglass',
+  'sig_pendulum','sig_sporearmor','sig_twin_shadow']);
+const classOrder=Object.keys(SIGNATURE_CLASSES);
+function issuedGrade(id,revision){
+  const end=revision>=26?50:revision>=21?45:revision===20?40:revision>=18?36:revision>=16?32:26;
+  const idx=classOrder.indexOf(id);
+  if(idx<0||idx>=end)return null;
+  return (revision>=21?legacyHidden:revision===20?hidden314:hidden313).has(id);
+}
+const sameIds=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((id,i)=>id===b[i]);
+const offerIds=o=>o?.candidates??(o?.classId?[o.classId]:[]);
+const bound=(b,o)=>o.originResultId===b.lastForge?.resultId&&['slotId','generation','instanceId'].every(k=>o[k]===b[k]);
+
+function localReceipt(b,version){
+  return {kind:b.pendingChoice,originResultId:b.lastForge.resultId,version,slotId:b.slotId,
+    generation:b.generation,instanceId:b.instanceId,classId:b.classId};
+}
+export function rememberPracticeOffer(b){
+  const kind=b.pendingChoice,r=b.lastForge;
+  delete b.localOffer;
+  if(!r?.success||!r.resultId||r.level!==b.level||(r.version!=null&&r.version!==b.economyVersion)||
+    (b.abilityRevision>=18&&r.version!==b.economyVersion)||(r.after&&r.after.classId!==b.classId)||
+    b.locked||b.storageLocked)return;
+  if(r.pendingChoice&&r.pendingChoice!==kind&&!(kind==='bulk'&&r.pendingChoice==='hidden-offer'&&
+    ['declined','expired'].includes(r.resolvedOffer?.decision)))return;
+  const local=localReceipt(b,b.economyVersion);
+  if(kind==='bulk'&&b.abilityRevision>=15&&r.version===b.economyVersion&&r.displayLevel===23){
+    b.localOffer=local;return;
+  }
+  const rare=kind==='hidden-offer',o=rare?b.hiddenOffer:b.classOffer,ids=offerIds(o);
+  if(!o?.offerId||!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!validClass(id)))return;
+  if(!rare&&o.rerollsRemaining===1&&r.immutableCandidates?.classes&&!sameIds(r.immutableCandidates.classes,ids))return;
+  const oldSingle=rare&&ids.length===1&&o.originResultId==null&&o.classId===ids[0];
+  if(!oldSingle&&!bound(b,o))return;
+  if(rare){
+    if(!b.classLocked||!validClass(b.classId)||![1,3].includes(ids.length)||!Number.isFinite(o.expiresAt)||
+      issuedGrade(b.classId,b.abilityRevision)!==false||!ids.every(id=>issuedGrade(id,b.abilityRevision)===true))return;
+  }else if(kind!=='class'||b.level!==1||b.classLocked||b.classId!=='basic'||![5,6].includes(ids.length)||
+    ids[0]!==fixed||![0,1].includes(o.rerollsRemaining)||ids.some(id=>issuedGrade(id,b.abilityRevision)!==false))return;
+  b.localOffer={...local,offerId:o.offerId,candidates:[...ids]};
+}
+function localMatches(b){
+  const m=b.localOffer,r=b.lastForge;
+  if(!m||!r||!bound(b,m)||m.classId!==b.classId||m.kind!==b.pendingChoice||
+    (r.version!=null&&m.version!==r.version))return false;
+  if(m.kind==='bulk')return r.version===m.version;
+  const o=m.kind==='class'?b.classOffer:b.hiddenOffer;
+  return !!o&&m.offerId===o.offerId&&sameIds(m.candidates,offerIds(o));
+}
+// The server always passes local=false. Only the local practice path and
+// display code may read an already validated historical decision.
+export function offeredClasses(b,local=false){
+  const rare=b.pendingChoice==='hidden-offer',o=rare?b.hiddenOffer:b.classOffer,ids=offerIds(o);
+  if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!validClass(id)))return [];
+  if(local&&localMatches(b))return ids;
+  if(local&&b.classId==='sig_bomb'&&rare&&ids.length===1&&hidden313.has(ids[0]))return ids;
+  return ids.every(id=>SIGNATURE_CLASSES[id].hidden===rare)?ids:[];
+}
+
 export function resumeOffers(b,now,draw){
-  // Restore only the live slot. Receipts, investment history and replays retain their old identity.
-  if(!signatureBuild(b)||b.classId==='sig_bomb')return;
+  if(!signatureBuild(b)||b.classId==='sig_bomb'||b.locked||b.storageLocked)return;
   if(b.classLocked&&validClass(b.classId)){
     b.hidden=SIGNATURE_CLASSES[b.classId].hidden;
     b.hiddenClass=b.hidden?b.classId:null;
   }
-  const pendingIds=b.hiddenOffer?.candidates??[b.hiddenOffer?.classId];
-  if(b.hiddenOffer&&(b.hidden||!Array.isArray(pendingIds)||!pendingIds.length||pendingIds.some(id=>!validClass(id)||!SIGNATURE_CLASSES[id].hidden)
-    ||new Set(pendingIds).size!==pendingIds.length)){
+  const compatible=localMatches(b);
+  if(b.hiddenOffer&&!compatible&&(b.hidden||offeredClasses(b).length!==HIDDEN_OFFER_SIZE)){
     if(b.lastForge)closeOffer(b,now,'expired');
     else {b.hiddenOffer=null;refresh(b);}
   }
-  // A pending five-card practice offer stays exactly as issued until chosen or rerolled.
   const pool=b.classOffer?.candidates;
-  if(b.classOffer&&(!Array.isArray(pool)||![NORMAL_OFFER_SIZE,5].includes(pool.length)||pool[0]!==fixed||
-    new Set(pool).size!==pool.length||pool.some(id=>!normalClass(id)))){
-    delete b.classOffer;
-  }
+  if(b.classOffer&&!compatible&&(!Array.isArray(pool)||![NORMAL_OFFER_SIZE,5].includes(pool.length)||
+    pool[0]!==fixed||!offeredClasses(b).length))delete b.classOffer;
   if(b.resetChoiceId&&b.pendingChoice==='class'){
     delete b.resetChoiceId;
     b.level=0;refresh(b);
@@ -241,7 +309,7 @@ export function signatureCandidates(b){
 export function signatureOwnerView(build){
   const visible=structuredClone(build);
   delete visible.changePasses;
-  if(!visible.lastForge?.acknowledged)visible.hiddenOffer=null;
+  if(!visible.lastForge?.acknowledged){visible.hiddenOffer=null;delete visible.localOffer;}
   if(visible.lastForge)delete visible.lastForge.resolvedOffer;
   return visible;
 }
@@ -251,7 +319,7 @@ export function signatureOwnerView(build){
 export function signatureAction(b,msg,now,options={}){
   validateSignatureRef(b,msg);
   ensure((msg.type==='chooseClass'||msg.type==='hidden'||msg.classId===undefined)&&
-    ['candidates','classOffer','hiddenOffer','rerollsRemaining','level','prestige','displayLevel','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick','finalBulkPick',
+    ['localOffer','practice','retiredPractice','candidates','classOffer','hiddenOffer','rerollsRemaining','level','prestige','displayLevel','success','hiddenClass','hiddenChance','rng','chance','augmentPicks','awakeningPick','finalBulkPick',
       'investedTickets','refundedTickets','lastResetRefund','resetChoiceId','changePasses','failureRefundTickets','refundBaseTickets']
       .every(k=>msg[k]===undefined),'강화 결과와 공 정보는 서버에서 결정합니다.');
   ensure(!b.locked&&!b.storageLocked,'출전·보관 잠금을 먼저 해제하세요.');
@@ -267,6 +335,7 @@ export function signatureAction(b,msg,now,options={}){
     return {resultId:receipt.resultId,acknowledged:true};
   }
   ensure(receipt.acknowledged&&receipt.success&&pending(b)===b.pendingChoice,'강화 결과부터 확인하세요.');
+  const local=options.practice===true&&localMatches(b);
   switch(b.pendingChoice){
     case 'class': {
       const offer=b.classOffer;
@@ -277,20 +346,17 @@ export function signatureAction(b,msg,now,options={}){
         issueClasses(b,receipt.resultId,now,options.candidateDraw??randomCandidate,options.unique??receiptId,offer);
         break;
       }
-      ensure(msg.type==='chooseClass'&&normalClass(msg.classId)&&offer.candidates.includes(msg.classId),'현재 후보 중 일반 공을 선택하세요.');
+      ensure(msg.type==='chooseClass'&&offeredClasses(b,local).includes(msg.classId),'현재 후보 중 일반 공을 선택하세요.');
       chooseClass(b,msg.classId);break;
     }
     case 'hidden-offer': {
       const offer=b.hiddenOffer;
-      // A legacy single-card offer is still bound by its ball and acknowledged receipt.
-      if(offer.originResultId!=null)ensure(offer.originResultId===receipt.resultId&&
-        ['slotId','generation','instanceId'].every(k=>offer[k]===b[k]),'이 공의 히든 제안을 확인하세요.');
-      const ids=offer.candidates??[offer.classId];
-      ensure(msg.type==='hidden'&&msg.offerId===b.hiddenOffer.offerId&&typeof msg.accept==='boolean'&&
-        now<b.hiddenOffer.expiresAt&&!b.hidden&&
-          (normalClass(b.classId)||options.retiredPractice&&b.classId==='sig_bomb')&&
-          ids.every(id=>validClass(id)&&SIGNATURE_CLASSES[id].hidden)&&new Set(ids).size===ids.length&&(msg.accept?validClass(msg.classId)&&SIGNATURE_CLASSES[msg.classId].hidden&&
-          ids.includes(msg.classId):msg.classId===undefined),'유효한 히든 제안이 없습니다.');
+      const retired=options.retiredPractice===true&&b.classId==='sig_bomb';
+      const ids=offeredClasses(b,local||retired);
+      ensure(offer&&(bound(b,offer)||(local||retired)&&offer.originResultId==null&&ids.length===1)&&
+        msg.type==='hidden'&&msg.offerId===offer.offerId&&typeof msg.accept==='boolean'&&now<offer.expiresAt&&
+        ids.length&&(local||retired||ids.length===HIDDEN_OFFER_SIZE&&!b.hidden&&normalClass(b.classId))&&
+        (msg.accept?ids.includes(msg.classId):msg.classId===undefined),'유효한 히든 제안이 없습니다.');
       closeOffer(b,now,msg.accept?'accepted':'declined',msg.classId);break;
     }
     case 'augment':
@@ -298,8 +364,8 @@ export function signatureAction(b,msg,now,options={}){
       b.augmentPicks[publicLevel(b.level)]=msg.pick;refresh(b);break;
     case 'bulk':
       ensure(msg.type==='chooseBulk'&&validPick(msg.pick)&&b.prestige===3&&b.finalBulkPick==null&&
-        receipt.version===SIGNATURE_ECONOMY.version&&receipt.displayLevel===23,'최종 체급 하나를 선택하세요.');
-      b.finalBulkPick=msg.pick;refresh(b);break;
+        (local||receipt.version===SIGNATURE_ECONOMY.version)&&receipt.displayLevel===23,'최종 체급 하나를 선택하세요.');
+      delete b.localOffer;b.finalBulkPick=msg.pick;refresh(b);break;
     case 'awakening':
       ensure(msg.type==='chooseAwakening'&&validArea(msg.pick),'영역 하나를 선택하세요.');
       b.awakeningPick=msg.pick;refresh(b);break;

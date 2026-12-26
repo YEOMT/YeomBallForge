@@ -1,3 +1,4 @@
+import {four323,restBat323} from './parts323.js';
 import {coreImage,resolveBallVisual} from './visual-assets.js';
 import {five315} from './parts315.js';
 import {five321,siegeBarrel} from './parts321.js';
@@ -10,7 +11,7 @@ export function paintCorePlaceholder(ctx,ball,x,y,r){
   if(!art.coreSources||!(r>0))return false;
   // R2 newcomers warm their approved artwork before combat. Never substitute
   // an unrelated ball or a geometric crest while the decoder is pending.
-  if(five315.has(ball.classId)||five321.has(ball.classId))return true;
+  if(five315.has(ball.classId)||(five321.has(ball.classId)||four323.has(ball.classId)))return true;
   ctx.save();
   ctx.translate(x,y);ctx.scale(r,r);
   ctx.fillStyle='#0e192b';ctx.strokeStyle=art.accent;ctx.lineWidth=.07;
@@ -38,6 +39,7 @@ export function paintCore(ctx,ball,x,y,r,live=false){
       const side=2*radius;
       ctx.imageSmoothingEnabled=true;
       ctx.drawImage(image,-art.pivot[0]*side,-art.pivot[1]*side,side,side);
+      if(!live&&ball.classId==='sig_baseball')restBat323(ctx,ball,r);
       if(!live&&ball.classId==='sig_siege')siegeBarrel(ctx,ball,0,0,r);
       return true;
     }

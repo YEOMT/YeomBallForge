@@ -87,7 +87,7 @@
 }
 .bw-mine b{color:var(--team)}
 .bw-support .sf-button{font-size:.87rem;padding:7px 11px}
-.bw-support .sf-emoji{background:#1e2730;font-size:1.25rem;border-color:#37434d}
+.bw-support .sf-emoji{background:#1e2730;font-size:.94rem;border-color:#37434d}
 .bw-support .bw-cheers{width:100%;min-height:26px;order:3}
 .bw-finals .bw-cheers:empty{display:none}
 .bw-cheers span{max-width:100%;overflow-wrap:anywhere}

@@ -4,7 +4,7 @@ import {isTeamRoom} from './team-settings.js';
 import {FINAL_BULK} from './packages/content/signature-stats.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE,AUGMENT_LEVELS,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
-import {signatureRef,NORMAL_OFFER_SIZE} from './packages/content/signature-build.js';
+import {offeredClasses,signatureRef,NORMAL_OFFER_SIZE} from './packages/content/signature-build.js';
 import {signatureResetRefund,signatureInvestedTickets} from './packages/content/signature-economy.js';
 import {forgeQuote,buildReady} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
@@ -23,14 +23,24 @@ const playStyle={
   sig_rail:'벽 활주',sig_bomb_reborn:'부착 폭탄',sig_current:'왕복 파도',sig_dice:'여섯 눈',
   sig_mason:'벽 세우기',sig_shooter:'조준경 감시',sig_rebound:'반사 가속'
 };
+// A compact win condition keeps all four controls in view on a phone.
+// The guide and accessible tooltip retain the full description.
+const winPlan={
+  sig_angler:'긴 낚싯줄로 당겨 강타',gomu_pirate:'벽에서 충전 후 주먹 연타',muhahan:'경계 침입 시 반격',
+  sig_siege:'멈추면 예측 포격 3발',sig_warlord:'잡아 던져 벽 충돌',sig_golden_spin:'회전 완성 후 강타 2회',
+  sig_daldong:'재료 14개로 초강화',sig_eclosion:'고치 수호 후 변신',sig_slot:'별 3개로 잭팟',
+  sig_golden:'3골째 상대 탈락',sig_bido:'비도 회수 3타로 출혈',sig_judge:'죄목 3개로 재판',
+  sig_stormcloud:'피뢰침 3개로 번개 감옥',sig_blackfang:'그림자에서 기습 물기',
+  sig_tagbomb:'폭탄 전달 · 아군도 폭발',sig_baseball:'홈런 강타 · 3아웃 탈락'
+};
 const newcomers=new Set(['sig_potential','sig_meteor','sig_daesong']);
-const candidates=b=>(b.classOffer?.candidates??[]).map(id=>classes[id]).filter(row=>row&&!row.hidden);
+const candidates=b=>offeredClasses(b,true).map(id=>classes[id]);
 const indexOf=letter=>'abc'.indexOf(letter);
 const btn=(action,label,off=false,value='',style='')=>`<button type="button" class="sf-button ${style}" data-action="${action}" data-value="${esc(value)}" ${off?'disabled':''}>${label}</button>`;
 export const isSignature=b=>b?.rulesetId===SIGNATURE_RULESET;
 export const reference=b=>isSignature(b)?signatureRef(b):{};
 export const pending=b=>!!(b?.pendingChoice||b?.lastForge&&!b.lastForge.acknowledged);
-const key=b=>[b.instanceId,b.generation,b.revision,b.classOffer?.offerId,b.lastForge?.resultId,b.pendingChoice].join('/');
+const key=b=>[b.instanceId,b.generation,b.revision,b.classOffer?.offerId,b.hiddenOffer?.offerId,b.lastForge?.resultId,b.pendingChoice].join('/');
 const type=b=>b.pendingChoice==='augment'&&b.level===19?'finisher':b.pendingChoice;
 const directions=['a','b','c'];
 const label={bulk:'최종 체급 선택',class:'나의 공 선택',augment:'증강 선택',awakening:'영역 각성',finisher:'초월 선택'};
@@ -46,9 +56,10 @@ export function signatureDraft(b,action,value){
 // generated the controls, so a refresh/replacement can never confirm a stale choice.
 export function signatureCommand(b,draft){
   if(!draft?.value||draft.key!==key(b))return null;
-  if(draft.kind==='class'&&!candidates(b).some(row=>row.id===draft.value))return null;
+  if(['class','hidden-offer'].includes(draft.kind)&&!candidates(b).some(row=>row.id===draft.value))return null;
   const fields={...signatureRef(b),resultId:b.lastForge?.resultId};
   if(draft.kind!==type(b))return null;
+  if(b.pendingChoice==='hidden-offer')return ['hidden',{...fields,offerId:b.hiddenOffer.offerId,accept:true,classId:draft.value}];
   if(b.pendingChoice==='bulk'&&directions.includes(draft.value))return ['chooseBulk',{...fields,pick:draft.value}];
   if(b.pendingChoice==='class')return ['chooseClass',{...fields,classId:draft.value}];
   if(b.pendingChoice==='awakening'||b.pendingChoice==='augment')return [b.pendingChoice==='awakening'?'chooseAwakening':'chooseAugment',{...fields,pick:draft.value}];
@@ -111,22 +122,26 @@ function choicePanel(b,draft,off,mode){
   const grid=mode==='class',normal=candidates(b);
   const selected=grid?normal.find(row=>row.id===draft?.value)?.id:draft?.value;
   if(mode==='hidden-offer'){
-    const offer=b.hiddenOffer,ids=offer?.candidates??[offer?.classId];
-    if(!offer||!ids.every(id=>classes[id]?.hidden))return '<section class="sig-pane" role="status">제안을 확인하고 있어요.</section>';
+    const offer=b.hiddenOffer,ids=offeredClasses(b,true);
+    if(!offer||!ids.length)return '<section class="sig-pane" role="status">제안 확인 중</section>';
+    const choice=ids.includes(selected)?selected:null;
     return `<section class="sig-pane sig-rare" data-decision="hidden-offer" data-offer-id="${esc(offer.offerId)}" aria-labelledby="sig-rare-title" style="--accent:#c597ff">
       <div class="sig-rare-head">
-        <div class="sig-kicker">히든 제안 총 등장률 4% · <time data-offer-end="${offer.expiresAt}"></time></div>
+        <div class="sig-kicker">히든 등장률 4% · <time data-offer-end="${offer.expiresAt}"></time></div>
         <h3 id="sig-rare-title">히든 전직 찬스!</h3>
-        <span>${ids.length===3?'3개 중 1개를 고릅니다 · ':''}Lv.2로 시작</span>
+        <span>${ids.length}개 중 1개 선택 · Lv.2로 시작</span>
       </div>
-      <div class="rare-picks">${ids.map(id=>offerCard(classes[id],title=>btn('hidden',portrait({classId:id,level:1},'sig-icon')+
-        '<b>'+title+'</b><small>'+esc(catalog[id].intro)+'</small>',off,id,'rare-pick'))).join('')}</div>
+      <div class="rare-picks" style="--offer-count:${ids.length}">${ids.map(id=>offerCard(classes[id],title=>
+        `<button type="button" class="sf-button rare-pick" data-action="sigPreview" data-value="${esc(id)}" title="${esc(catalog[id].intro)}" aria-pressed="${id===choice}" ${off?'disabled':''}>
+          ${portrait({classId:id,level:1},'sig-icon')}<b>${title}</b><small>${esc(winPlan[id]??catalog[id].intro)}</small>
+        </button>`)).join('')}</div>
       <div class="sig-rare-terms">
         <strong>남은 강화권 ${b.tickets}장 유지</strong>
-        <p>기존 증강·각성·초월과 추가 레벨을 포기해요.<br>투자한 강화권은 환급되지 않아요.</p>
+        <p>기존 성장 초기화 · 투자 강화권 환급 없음</p>
       </div>
       <div class="sig-rare-keep">${btn('hidden','현재 공 유지',off,'no')}
-        <small>시간이 지나면 현재 공을 유지해요.</small></div>
+        ${btn('sigConfirm',choice?esc(classes[choice].n[0])+' 확정':'선택 확정',off||!choice,'','sf-primary')}
+        <small>시간 종료 시 현재 공 유지</small></div>
     </section>`;
   }
   const lv=effectiveDisplayLevel(b);
@@ -246,15 +261,16 @@ export function refreshOfferClock(root,clock){
 // Keyboard / assistive activation has no preceding pointer and detail === 0.
 export function installOfferGuard(root){
   let panel,unlockAt,pressed,previous=[];
-  const decision=event=>event.target.closest('[data-offer-id] button[data-action="hidden"]');
+  const decision=event=>event.target.closest('[data-offer-id] button:is([data-action="hidden"],[data-action="sigConfirm"])');
   function sync(){
     const next=root.querySelector('[data-offer-id]');
     if(next===panel)return;
+    const same=next&&panel&&next.dataset.offerId===panel.dataset.offerId;
     panel=next;
     pressed=null;
-    if(!panel)return;
+    if(!panel||same)return;
     unlockAt=performance.now()+450;
-    // Keep the three cards aligned. Guard the previous payment region in time.
+    // Keep the cards aligned. Guard the previous payment region in time.
     if(panel.querySelectorAll('.rare-pick').length>1)return;
     // The same panel can follow different layouts, zoom settings and scroll
     // positions. Leave the old payment strip empty if a decision would land there.

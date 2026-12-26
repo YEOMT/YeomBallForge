@@ -39,9 +39,9 @@ const csv=file=>readFileSync(new URL('../spec/data/'+file+'-v321.csv',import.met
   .trim().split(/\r?\n/).slice(1).map(row=>row.split(','));
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-7,`${x} != ${y}`);
 
-test('R01 · 50 active classes, ordered additions and a read-only bomb archive',()=>{
-  assert.equal(active.length,50);assert.equal(pool.length+1,38);assert.equal(hidden.length,12);
-  assert.deepEqual(active.slice(-5),ids);assert.deepEqual(hidden.slice(-2),ids.slice(-2));
+test('R01 · 54 active classes, ordered additions and a read-only bomb archive',()=>{
+  assert.equal(active.length,54);assert.equal(pool.length+1,38);assert.equal(hidden.length,16);
+  assert.deepEqual(active.slice(45,50),ids);assert.deepEqual(hidden.slice(10,12),ids.slice(-2));
   assert.deepEqual(new Set(active.filter(id=>classes[id].hidden)),new Set(hidden));
   assert.equal(classes.sig_bomb,undefined);assert.ok(SIGNATURE_ARCHIVE.sig_bomb);
   assert.throws(()=>signaturePreset('sig_bomb',1));
@@ -84,18 +84,18 @@ test('R02 · every one of 37 initial slots rerolls over exactly the remaining 32
     }
   }
 });
-test('R03 · gate at exactly 4%, complete ordered triples and per-position frequencies',()=>{
+test('R03 · gate at exactly 4%, complete ordered four-card offers and per-position frequencies',()=>{
   assert.equal(drawHiddenOffer(()=>.04,()=>assert.fail('sampled after rejection')),null);
-  const all=new Set(),freq=new Map(hidden.map(id=>[id,[0,0,0]]));
-  for(let i=0;i<12;i++)for(let j=0;j<11;j++)for(let k=0;k<10;k++){
-    const gate=[.04-Number.EPSILON,(i+.5)/12],rest=[(j+.5)/11,(k+.5)/10];
+  const all=new Set(),freq=new Map(hidden.map(id=>[id,[0,0,0,0]]));
+  for(let i=0;i<16;i++)for(let j=0;j<15;j++)for(let k=0;k<14;k++)for(let m=0;m<13;m++){
+    const gate=[.04-Number.EPSILON,(i+.5)/16],rest=[(j+.5)/15,(k+.5)/14,(m+.5)/13];
     const offer=drawHiddenOffer(()=>gate.shift(),()=>rest.shift());
-    assert.equal(offer[0],hidden[i]);assert.equal(new Set(offer).size,3);
+    assert.equal(offer[0],hidden[i]);assert.equal(new Set(offer).size,4);
     assert.equal(gate.length+rest.length,0);all.add(offer.join('/'));
     offer.forEach((id,n)=>freq.get(id)[n]++);
   }
-  assert.equal(all.size,1320);
-  for(const counts of freq.values())assert.deepEqual(counts,[110,110,110]);
+  assert.equal(all.size,43680);
+  for(const counts of freq.values())assert.deepEqual(counts,[2730,2730,2730,2730]);
 });
 
 test('R04 · no offer before Lv.5, on failure, on free upgrades or while hidden',()=>{
@@ -124,14 +124,14 @@ for(const outcome of ['sig_bido','sig_judge','decline','expire']){
     const act=(type,fields={})=>cmd(p,type,{...signatureRef(slot()),resultId:slot().lastForge?.resultId,...fields});
     cmd(room.teacher,'settings',{mode:'ranking'});cmd(room.teacher,'start');at(60000);
     const accept=ids.includes(outcome);
-    Object.assign(slot(),signaturePreset('sig_angler',accept?15:3,'abc','b'),{investedTickets:12});
+    Object.assign(slot(),signaturePreset('sig_iai',accept?15:3,'abc','b'),{investedTickets:12});
     p.inventory.tickets=100;
-    const rolls=[0,0,(outcome==='sig_judge'?11.5:10.5)/12];
+    const rolls=[0,0,(outcome==='sig_judge'?11.5:10.5)/16];
     room.signatureDraw=()=>rolls.shift();room.signatureCandidateDraw=()=>0;
     const quote=signatureQuote(slot()),receipt=act('enhance',{protect:false,quote});
     const {offerId,candidates,expiresAt}=slot().hiddenOffer;
     assert.equal(expiresAt,receipt.readyAt+30000);
-    assert.equal(rolls.length,0);assert.equal(candidates.length,3);
+    assert.equal(rolls.length,0);assert.equal(candidates.length,4);
     assert.equal(signatureOwnerView(slot()).hiddenOffer,null);
     assert.ok(!JSON.stringify(room.state(q,now)).includes(offerId));
     at(receipt.readyAt);act('ackForge');
@@ -145,7 +145,7 @@ for(const outcome of ['sig_bido','sig_judge','decline','expire']){
     assert.equal(slot().hiddenOffer,null);assert.deepEqual(q.discoveredHidden??[],[]);
     assert.deepEqual(p.acceptedHidden,accept?[outcome]:[]);
     assert.deepEqual(p.discoveredHidden??[],accept?[outcome]:[]);
-    assert.equal(slot().classId,accept?outcome:'sig_angler');assert.equal(slot().level,accept?1:4);
+    assert.equal(slot().classId,accept?outcome:'sig_iai');assert.equal(slot().level,accept?1:4);
     if(accept){
       assert.deepEqual(slot().augmentPicks,{});assert.equal(slot().awakeningPick,null);
       assert.equal(slot().investedTickets,0);assert.equal(slot().lastForge.resolvedOffer.refundedTickets,0);
@@ -159,6 +159,8 @@ test('R05 · rev25 practice resumes paid five/six and single/triple offers witho
     const b=wallet(size<=3?signaturePreset('sig_current',3):initialSignature());
     b.investedTickets=31;
     forge(b);action(b,'ackForge');
+    const economyVersion=b.lastForge.version='signature-economy-v3.18.0';
+    if(size<=3)b.hiddenOffer.candidates=['gravity','gomu_pirate','sig_one_punch'];
     if(size===5){
       b.classOffer.candidates.length=5;
       b.lastForge.immutableCandidates.classes.length=5;
@@ -168,12 +170,15 @@ test('R05 · rev25 practice resumes paid five/six and single/triple offers witho
     }
     const slot=lesson.inventory.slots[0];
     lesson.inventory.tickets=b.tickets;delete b.tickets;
-    Object.assign(slot,b,{abilityRevision:25,contentVersion:version,buildVersion:version,combatVersion:version});
+    Object.assign(slot,b,{economyVersion,abilityRevision:25,contentVersion:version,buildVersion:version,combatVersion:version});
     assert.throws(()=>validateSignatureRef(slot,signatureRef(slot)));
     const expected=structuredClone(lesson.inventory);Object.assign(expected.slots[0],SIGNATURE_META);
     if(size===1)expected.slots[0].hiddenOffer.candidates=[slot.hiddenOffer.classId];
     tickPracticeLesson(lesson,501);tickPracticeLesson(lesson,502);
-    assert.deepEqual(lesson.inventory,expected);
+    const after=structuredClone(lesson.inventory);
+    assert.equal(after.slots[0].localOffer.offerId,(slot.classOffer??slot.hiddenOffer).offerId);
+    delete after.slots[0].localOffer;
+    assert.deepEqual(after,expected);
     assert.equal((slot.classOffer??slot.hiddenOffer).candidates.length,size);
   }
 });
@@ -181,7 +186,7 @@ test('R05 · locked practice slots and unrelated versions keep their original me
   for(const mark of [{locked:true},{storageLocked:true},{economyVersion:'mismatch'}]){
     const lesson=createPracticeLesson([['질문',['정답','오답'],0]],'old',{rulesetId:SIGNATURE_META.rulesetId});
     Object.assign(lesson.inventory.slots[0],signaturePreset('sig_golden',19,'a','b',3,'c'),{
-      abilityRevision:25,contentVersion:'3.19.0',buildVersion:'3.19.0',combatVersion:'3.19.0',...mark});
+      economyVersion:'signature-economy-v3.18.0',abilityRevision:25,contentVersion:'3.19.0',buildVersion:'3.19.0',combatVersion:'3.19.0',...mark});
     const expected=structuredClone(lesson.inventory);
     tickPracticeLesson(lesson,500);assert.deepEqual(lesson.inventory,expected);
   }
@@ -204,7 +209,7 @@ test('R06 · filters expose no undiscovered names, urls, element counts or alter
   const order=SIGNATURE_CATALOG_ORDER;
   assert.deepEqual(new Set(order),new Set(Object.keys(catalog)));
   assert.equal(order[0],basic);
-  for(const [id,prior] of [['sig_iai','sig_fencing'],['sig_siege','scrap_mech'],['sig_angler','sig_current']])
+  for(const [id,prior] of [['sig_iai','sig_fencing'],['sig_siege','sig_rail'],['sig_angler','sig_paint']])
     assert.equal(order.indexOf(id),order.indexOf(prior)+1);
   const list={},zoom={};
   const shelf={querySelector:selector=>selector==='.sg-zoom'?zoom:list,querySelectorAll:()=>[],contains:()=>true};
@@ -243,8 +248,8 @@ test('R07 · all 115 CSV cards match gameplay IDs, guide names, visible copy, tr
     if(level===16)assert.equal(signaturePick(id,16,direction),undefined);
   }
   assert.deepEqual(totals,{augment:90,domain:10,transcend:15});
-  assert.equal(SIGNATURE_AUGMENTS.filter(r=>r.level<20).length,900);
-  assert.equal(SIGNATURE_DOMAINS.length,100);assert.equal(SIGNATURE_AUGMENTS.filter(r=>r.level===20).length,150);
+  assert.equal(SIGNATURE_AUGMENTS.filter(r=>r.level<20).length,972);
+  assert.equal(SIGNATURE_DOMAINS.length,108);assert.equal(SIGNATURE_AUGMENTS.filter(r=>r.level===20).length,162);
 });
 test('R08 · 15 CSV specializations at 3, 4, 5, 6 and after mixed picks, downgrade and recovery',()=>{
   const seen=new Set();
@@ -264,7 +269,7 @@ test('R08 · 15 CSV specializations at 3, 4, 5, 6 and after mixed picks, downgra
     }
   }
   assert.equal(seen.size,15);
-  assert.equal(active.flatMap(id=>[...'abc'].map(k=>focusText(id,k))).filter(Boolean).length,150);
+  assert.equal(active.flatMap(id=>[...'abc'].map(k=>focusText(id,k))).filter(Boolean).length,162);
 });
 test('R09 · 90 legal Lv.23 paths use the selected bulk, domain boundaries and ultimate',()=>{
   const seen=new Set();

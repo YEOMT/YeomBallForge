@@ -4,6 +4,7 @@ import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
 import {bestNotice} from './signature-feedback.js';
 import {paintCore} from './painted-core.js';
 import {status315,status317} from './parts315.js';
+import {boardHeight,score323,loss323} from './score323.js';
 import {status321} from './parts321.js';
 import {digits,themeFor} from './clarity-themes.js';
 import {ELEMENTS,CLASSES} from './packages/content/classes.js';
@@ -15,7 +16,8 @@ export {drawBattleOverlay,battleVerdict} from './impact-hud.js';
 const statusNames={frost:'감속',poison:'중독',burn:'화상',rage:'분노','time-stop':'시간 정지',burrow:'잠행',exposed:'빈틈'};
 const stateNames={locked:'Lv.18 해금',charging:'충전 중',ready:'발동 준비',warning:'영역 전개',active:'발동 중',spent:'사용 완료',cancelled:'발동 취소'};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export const hudHeight=(w,frame)=>frame?.mode==='duo'?(w<540?84:106):frame?.mode==='rumble'||frame?.balls?.length!==2?(w<540?152:156):(w<540?97:110);
+export const hudHeight=(w,frame)=>boardHeight(frame)+baseHudHeight(w,frame);
+const baseHudHeight=(w,frame)=>frame?.mode==='duo'?(w<540?84:106):frame?.mode==='rumble'||frame?.balls?.length!==2?(w<540?152:156):(w<540?97:110);
 const textCache=new Map();
 function fit(c,text,width){const key=c.font+'/'+width+'/'+text;if(textCache.has(key))return textCache.get(key);let shown=String(text);if(c.measureText(shown).width>width){while(shown.length&&c.measureText(shown+'…').width>width)shown=shown.slice(0,-1);shown+='…';}if(textCache.size>600)textCache.clear();textCache.set(key,shown);return shown;}
 function label(c,text,x,y,width){c.fillText(fit(c,text,width),x,y);}
@@ -41,6 +43,9 @@ function supportLine(c,clarity,id,x,y,width,small){
   c.restore();return used;
 }
 export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
+  const band=Math.min(boardHeight(f),h*.44);
+  if(band)score323(c,f,w,h-band,band);
+  h-=band;
   if(f.mode==='duo')return duoHud(c,f,w,h,now,trail,options,fit);
   const duel=f.mode!=='rumble'&&f.balls.length===2,small=w<540,pad=small?9:14,gap=duel?(small?32:64):0;
   c.fillStyle='#101c28';c.fillRect(0,0,w,h);c.fillStyle='#263c4b';c.fillRect(0,h-2,w,2);c.textBaseline='top';
@@ -89,7 +94,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const states=(b.status||[]).map(key=>statusNames[key]||key);
     const shield=b.signature?.shield??b.shield?.value??b.shieldHp??null;
     const tactical=b.tacticResource;
-    const status=states[0]||(shield>0?'방패 '+Math.ceil(shield):null);
+    const status=loss323(b.cause)||states[0]||(shield>0?'방패 '+Math.ceil(shield):null);
     const action=b.signature&&awText?awText:(awakening?.status==='active'||awakening?.status==='warning')?awText:
       resource?.ready?core:evo?.active?'발동 · '+evo.name:evo?.ready?'준비 · '+evo.name:null;
     const secondary=awText||((resource||b.charge)?core:tactical?

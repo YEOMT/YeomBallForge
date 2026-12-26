@@ -1,0 +1,129 @@
+{
+  "version": "3.23.0",
+  "engine": "158.0.8127.0",
+  "errors": [],
+  "captures": [
+    {
+      "label": "student-live",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          358,
+          472
+        ]
+      ]
+    },
+    {
+      "label": "teacher-live",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          792,
+          606
+        ]
+      ]
+    },
+    {
+      "label": "student-damage",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": []
+    },
+    {
+      "label": "student-replay",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          328,
+          464
+        ]
+      ]
+    },
+    {
+      "label": "student-cheer",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          368,
+          482
+        ]
+      ]
+    },
+    {
+      "label": "teacher-cup",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": [
+        [
+          917,
+          633
+        ]
+      ]
+    },
+    {
+      "label": "teacher-results",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "imagesMissing": 0,
+      "canvases": []
+    }
+  ],
+  "chunks": 19,
+  "builds": [
+    "sig_baseball",
+    "sig_stormcloud"
+  ],
+  "league": {
+    "teacherAndStudentSameArena": true,
+    "consent": true,
+    "seed": 1917519597,
+    "tick": 840,
+    "damage": [
+      {
+        "id": "sig_stormcloud",
+        "damage": 613.684886925
+      },
+      {
+        "id": "sig_baseball",
+        "damage": 775.3158000000001
+      }
+    ],
+    "frames": 141,
+    "events": 104,
+    "hash": "b91e643c6354232ac2e82c14eb07b2a395cc04f2faf5f0206b511fe20cff5af2"
+  },
+  "cheer": {
+    "labels": [
+      "가자",
+      "박수",
+      "힘내",
+      "최고"
+    ],
+    "caption": "가람 · 힘내",
+    "studentAndTeacher": true
+  },
+  "skip": true,
+  "final": {
+    "seed": 0.09471354843117297,
+    "tick": 1272,
+    "winner": "sig_stormcloud",
+    "awards": 6
+  }
+}

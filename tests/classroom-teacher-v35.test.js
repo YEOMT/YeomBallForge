@@ -11,10 +11,18 @@ const hooks=registerHooks({resolve(specifier,ctx,next){
   return next(specifier,ctx);
 }});
 const {teacherControls,teacherPrep}=await import('../public/teacher-v331.js');
-const {roster}=await import('../public/session-screens.js');
+const {roster,cheerControls,cheerLabel}=await import('../public/session-screens.js');
 const {classResults}=await import('../public/results-v331.js');
 const {SessionUI}=await import('../public/session.js');
 hooks.deregister();
+
+test('323 · cheers keep wire values but use the same short words on buttons and captions',()=>{
+  const options=[...cheerControls(false).matchAll(/data-value="([^"]+)">([^<]+)<\/button>/g)];
+  assert.deepEqual(options.map(([,value,label])=>[value,label]),[['🔥','가자'],['👏','박수'],['⚡','힘내'],['💫','최고']]);
+  for(const [,value,label] of options)assert.equal(cheerLabel(value),label);
+  assert.equal(cheerLabel('unknown'),'응원');
+  assert.equal(cheerControls(true).match(/ disabled/g).length,4);
+});
 
 const makeRoom=()=>({
   code:'012345',runId:'run',runGeneration:3,phase:'LOBBY',phaseRevision:5,

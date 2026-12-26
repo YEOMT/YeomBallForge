@@ -1,0 +1,327 @@
+{
+  "version": "3.23.0",
+  "browser": "158.0.8127.0",
+  "checks": [
+    {
+      "width": 360,
+      "height": 800,
+      "cards": [
+        [
+          21,
+          217,
+          156,
+          95
+        ],
+        [
+          183,
+          217,
+          156,
+          95
+        ],
+        [
+          21,
+          318,
+          156,
+          95
+        ],
+        [
+          183,
+          318,
+          156,
+          95
+        ]
+      ],
+      "timer": [
+        222,
+        146,
+        31,
+        16
+      ],
+      "actions": [
+        [
+          23,
+          468,
+          139,
+          48
+        ],
+        [
+          170,
+          468,
+          167,
+          48
+        ]
+      ],
+      "overflow": 0,
+      "columns": 2,
+      "order": [
+        "sig_stormcloud",
+        "sig_blackfang",
+        "sig_tagbomb",
+        "sig_baseball"
+      ],
+      "tipIndependent": true,
+      "layoutShiftPx": 0,
+      "reloaded": true,
+      "accepted": "sig_baseball",
+      "displayLevel": 2,
+      "tickets": 9
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cards": [
+        [
+          21,
+          217,
+          171,
+          95
+        ],
+        [
+          198,
+          217,
+          171,
+          95
+        ],
+        [
+          21,
+          318,
+          171,
+          95
+        ],
+        [
+          198,
+          318,
+          171,
+          95
+        ]
+      ],
+      "timer": [
+        237,
+        146,
+        31,
+        16
+      ],
+      "actions": [
+        [
+          23,
+          468,
+          153,
+          48
+        ],
+        [
+          184,
+          468,
+          183,
+          48
+        ]
+      ],
+      "overflow": 0,
+      "columns": 2,
+      "order": [
+        "sig_stormcloud",
+        "sig_blackfang",
+        "sig_tagbomb",
+        "sig_baseball"
+      ],
+      "tipIndependent": true,
+      "layoutShiftPx": 0,
+      "reloaded": false,
+      "accepted": "sig_baseball",
+      "displayLevel": 2,
+      "tickets": 9
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "cards": [
+        [
+          17,
+          115,
+          198,
+          88
+        ],
+        [
+          221,
+          115,
+          198,
+          88
+        ],
+        [
+          425,
+          115,
+          198,
+          88
+        ],
+        [
+          629,
+          115,
+          198,
+          88
+        ]
+      ],
+      "timer": [
+        305,
+        90,
+        31,
+        16
+      ],
+      "actions": [
+        [
+          213,
+          231,
+          134,
+          44
+        ],
+        [
+          353,
+          231,
+          134,
+          44
+        ]
+      ],
+      "overflow": 0,
+      "columns": 4,
+      "order": [
+        "sig_stormcloud",
+        "sig_blackfang",
+        "sig_tagbomb",
+        "sig_baseball"
+      ],
+      "tipIndependent": true,
+      "layoutShiftPx": 0,
+      "reloaded": false,
+      "accepted": "sig_baseball",
+      "displayLevel": 2,
+      "tickets": 9
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "cards": [
+        [
+          42,
+          225,
+          167,
+          149
+        ],
+        [
+          214,
+          225,
+          167,
+          149
+        ],
+        [
+          387,
+          225,
+          167,
+          149
+        ],
+        [
+          560,
+          225,
+          167,
+          149
+        ]
+      ],
+      "timer": [
+        426,
+        125,
+        31,
+        16
+      ],
+      "actions": [
+        [
+          206,
+          471,
+          158,
+          48
+        ],
+        [
+          372,
+          471,
+          190,
+          48
+        ]
+      ],
+      "overflow": 0,
+      "columns": 4,
+      "order": [
+        "sig_stormcloud",
+        "sig_blackfang",
+        "sig_tagbomb",
+        "sig_baseball"
+      ],
+      "tipIndependent": true,
+      "layoutShiftPx": 0,
+      "reloaded": false,
+      "accepted": "sig_baseball",
+      "displayLevel": 2,
+      "tickets": 9
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "cards": [
+        [
+          311,
+          230,
+          200,
+          149
+        ],
+        [
+          517,
+          230,
+          200,
+          149
+        ],
+        [
+          723,
+          230,
+          200,
+          149
+        ],
+        [
+          929,
+          230,
+          200,
+          149
+        ]
+      ],
+      "timer": [
+        762,
+        130,
+        31,
+        16
+      ],
+      "actions": [
+        [
+          542,
+          476,
+          158,
+          48
+        ],
+        [
+          708,
+          476,
+          190,
+          48
+        ]
+      ],
+      "overflow": 0,
+      "columns": 4,
+      "order": [
+        "sig_stormcloud",
+        "sig_blackfang",
+        "sig_tagbomb",
+        "sig_baseball"
+      ],
+      "tipIndependent": true,
+      "layoutShiftPx": 0,
+      "reloaded": false,
+      "accepted": "sig_baseball",
+      "displayLevel": 2,
+      "tickets": 9
+    }
+  ],
+  "errors": []
+}

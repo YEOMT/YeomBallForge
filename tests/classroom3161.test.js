@@ -27,7 +27,7 @@ const {signatureForge,signatureDraft}=await import('../public/signature-forge.js
 const {drawDuoMarks,drawDuoZones}=await import('../public/duo-canvas.js');
 hooks.deregister();
 
-test('student copy covers all 1,150 choices including optional details without technical units',()=>{
+test('student copy covers all 1,242 choices including optional details without technical units',()=>{
   const seen=new Set();
   for(const c of Object.values(classes)){
     for(const level of [...AUGMENT_LEVELS,16]){
@@ -40,7 +40,7 @@ test('student copy covers all 1,150 choices including optional details without t
       }
     }
   }
-  assert.equal(seen.size,1150);
+  assert.equal(seen.size,1242);
   for(const key of [...Object.keys(cardText),...Object.keys(cardDetails)])assert.ok(seen.has(key),key);
   assert.equal(choiceInfo(classes.sig_golden,6,'b').description,'골문 너비 +4%');
   assert.equal(choiceInfo(classes.sig_slot,3,'b').description,'첫 슬롯 0.4초 단축');
@@ -59,9 +59,9 @@ test('student copy covers all 1,150 choices including optional details without t
 test('catalog order is separate from roster, hidden identity is private and elements agree with live builds',()=>{
   const order=Object.keys(classes),ids=SIGNATURE_CATALOG_ORDER;
   assert.deepEqual(new Set(ids),new Set(Object.keys(catalog)));
-  assert.deepEqual(ids.slice(0,6),['sig_pure_basic','sig_brawler','sig_one_punch','cue_master','sig_dice','sig_golden']);
+  assert.deepEqual(ids.slice(0,6),['sig_pure_basic','sig_brawler','sig_one_punch','cue_master','sig_dice','sig_rebound']);
   assert.deepEqual(new Set(ids),new Set(order));
-  assert.equal(ids.filter(id=>signatureElement(id)==='neutral').length,10);
+  assert.equal(ids.filter(id=>signatureElement(id)==='neutral').length,14);
   assert.equal(signatureElement('sig_eclosion'),'nature');
   assert.equal(signatureElement('sig_bomb_reborn'),'fire');
   assert.equal(signatureElement('sig_polarity'),'lightning');

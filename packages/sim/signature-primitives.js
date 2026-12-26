@@ -263,7 +263,7 @@ export function advanceSignatures(a,m){
       o.x=clamp(a.width-b.x,zone?.left??0,zone?.right??a.width);o.y=b.y;
     }else if(o.follow){o.x=b.x;o.y=b.y;}
     else if(o.vx||o.vy){
-      if(o.homing){
+      if(o.homing&&!t.submerged323){
         const v=dist(o.vx,o.vy),target=Math.atan2(t.y-y,t.x-x),heading=Math.atan2(o.vy,o.vx);
         const a1=heading+Math.atan2(Math.sin(target-heading),Math.cos(target-heading))*o.homing;
         o.vx=Math.cos(a1)*v;o.vy=Math.sin(a1)*v;
@@ -298,6 +298,7 @@ export function advanceSignatures(a,m){
 }
 
 function resolveShape(a,m,b,t,zone,o,x,y){
+    if(t.submerged323)return true;
     if(t.sig.state.shadow&&o.damage>0&&(o.vx||o.vy||o.x2!=null)&&(!zone||inside(zone,t.sig.state.shadow))){
       const scale=b.sig.damageScale;
       const ceiling=(o.priority===3?LIMITS.finisherDamage:o.domainId?LIMITS.domainDamage:LIMITS.maxDamagePerRoot)*scale;

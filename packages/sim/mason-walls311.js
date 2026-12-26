@@ -113,7 +113,7 @@ export function masonBodies311(a){
   const first=a.masonTick311!==a.tick;
   a.masonTick311=a.tick;
   for(const b of a.balls){
-    if(!b.alive)continue;
+    if(!b.alive||b.submerged323)continue;
     const h=first&&b.teleportedAt!==a.tick&&wallCast311(a,b.px,b.py,b.x,b.y,b.r);
     if(h){
       const {wall:w,nx,ny,x,y}=h,c=w.c;
@@ -149,7 +149,7 @@ export function masonBodies311(a){
 }
 
 function legal(c,w){
-  for(const b of c.a.balls)if(b.alive&&gap(w,b)<.5)return false;
+  for(const b of c.a.balls)if(b.alive&&!b.submerged323&&gap(w,b)<.5)return false;
   return true;
 }
 

@@ -1,3 +1,4 @@
+import {loss323} from './score323.js';
 import {chartHints} from './matchup322.js';
 import {esc,who} from './session-screens.js';
 
@@ -9,7 +10,9 @@ export function damageBars(chart,viewer){
     chart.map(row=>'<div class="'+(row.id===viewer?'mine ':'')+(row.team==='B'?'second':'')+'">'+
       '<span>'+esc(row.name)+(row.id===viewer?' · 나':'')+'</span>'+
       '<i aria-hidden="true"><b style="width:'+100*row.damage/max+'%"></b></i>'+
-      '<strong>'+number(row.damage)+'</strong></div>').join('')+chartHints(chart,viewer)+'</section>';
+      '<strong>'+number(row.damage)+'</strong></div>'+
+      (row.riskDamage||row.ruleLoss?'<small>'+esc(row.name)+' · '+
+        [row.riskDamage?'폭탄 사고 '+number(row.riskDamage):'',loss323(row.ruleLoss)].filter(Boolean).join(' · ')+'</small>':'' )).join('')+chartHints(chart,viewer)+'</section>';
 }
 
 const medals={

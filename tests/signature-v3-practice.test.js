@@ -45,8 +45,8 @@ test('Local v3 lesson carries pending choices and duplicate-safe receipts across
   assert.equal(inv.slots[0].classId,'seed');
 });
 
-test('Practice offers the same twelve candidates only after confirmation of a paid Lv.5 success',()=>{
-  const jobs=["gravity","gomu_pirate","muhahan","sig_one_punch","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge"];
+test('Practice offers the same sixteen candidates only after confirmation of a paid Lv.5 success',()=>{
+  const jobs=["sig_angler","gomu_pirate","muhahan","sig_siege","sig_warlord","sig_golden_spin","sig_daldong","sig_eclosion","sig_slot","sig_golden","sig_bido","sig_judge","sig_stormcloud","sig_blackfang","sig_tagbomb","sig_baseball"];
   for(const [index,classId] of jobs.entries()){
     const l=lesson(),inv=l.inventory;
     const draws=[0,0,0,0,.029999,(index+.5)/jobs.length];
@@ -87,7 +87,7 @@ test('Local hidden expiry returns to the same pending augment, with no new roll 
   practiceForge(l,0,'chooseAugment',{pick:'a'},840);
   grow(l,850);
   grow(l,1260);
-  const draws=[.1,.034999,1.5/10];
+  const draws=[.1,.034999,1.5/16];
   const r=grow(l,1670,()=>draws.shift());
   const offer=inv.slots[0].hiddenOffer;
   assert.equal(offer.candidates[0],'gomu_pirate');

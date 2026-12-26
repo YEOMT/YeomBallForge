@@ -1,0 +1,1477 @@
+{
+  "browser": "158.0.8127.0",
+  "emulation": true,
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1366,
+      768
+    ]
+  ],
+  "issues": [],
+  "uses": {
+    "stormcloud_domain_symbol_A.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "blackfang_domain_symbol_A.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "baseball_domain_symbol_A.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "tagbomb_domain_symbol_A.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "stormcloud_live_rod.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "baseball_sweet.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "stormcloud_aura.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "ball_stormcloud_transcend_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "blackfang_aura.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "ball_blackfang_transcend_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "baseball_aura.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "ball_baseball_transcend_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "baseball_ready.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "tagbomb_aura.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "ball_tagbomb_transcend_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "tagbomb_tease.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "baseball_bat_transcend.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "baseball_ball.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "tagbomb_bomb.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180
+    },
+    "stormcloud_build.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237
+    },
+    "stormcloud_ultimate_overlay.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237
+    },
+    "tagbomb_ultimate_overlay.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237
+    },
+    "tagbomb_horror.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237
+    },
+    "tagbomb_hotbomb.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237
+    },
+    "tagbomb_fuse.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237
+    },
+    "stormcloud_rod.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84
+    },
+    "blackfang_warning.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84
+    },
+    "blackfang_wake.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84
+    },
+    "blackfang_pool.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84
+    },
+    "blackfang_blink.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84
+    },
+    "baseball_miss.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84
+    },
+    "stormcloud_charge.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 360
+    },
+    "tagbomb_panic.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 360
+    },
+    "blackfang_pounce.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 360
+    },
+    "blackfang_upper_jaw.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 360
+    },
+    "blackfang_lower_jaw.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 360
+    },
+    "baseball_swing.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 120
+    },
+    "tagbomb_pass.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 120
+    },
+    "tagbomb_dismay.png": {
+      "params": [
+        [
+          "tagbomb",
+          "tagbomb",
+          "tagbomb",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 261
+    },
+    "tagbomb_boom.png": {
+      "params": [
+        [
+          "tagbomb",
+          "tagbomb",
+          "tagbomb",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 261
+    },
+    "tagbomb_last.png": {
+      "params": [
+        [
+          "tagbomb",
+          "tagbomb",
+          "tagbomb",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 261
+    },
+    "baseball_ultimate_overlay.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 192
+    },
+    "baseball_homer.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 192
+    },
+    "baseball_hit.png": {
+      "params": [
+        [
+          "baseball",
+          "baseball",
+          "baseball",
+          "baseball"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 1494
+    },
+    "blackfang_emerge.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 108
+    },
+    "stormcloud_spark.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 150
+    },
+    "baseball_fence.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 204
+    },
+    "stormcloud_bolt.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 273
+    },
+    "stormcloud_impact.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 285
+    },
+    "blackfang_bite.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 369
+    },
+    "tagbomb_soot.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 489
+    },
+    "tagbomb_backfire.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 489
+    },
+    "blackfang_hungry.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 600
+    },
+    "tagbomb_skullbomb.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 711
+    },
+    "blackfang_tooth.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 720
+    },
+    "blackfang_ultimate_overlay.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 840
+    },
+    "blackfang_eclipse.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 840
+    },
+    "baseball_tip.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 48
+    },
+    "stormcloud_domain_symbol_B.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 165
+    },
+    "blackfang_domain_symbol_B.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 165
+    },
+    "baseball_domain_symbol_B.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 165
+    },
+    "tagbomb_domain_symbol_B.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 165
+    },
+    "stormcloud_greatbolt.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 252
+    },
+    "stormcloud_charged.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 477
+    },
+    "stormcloud_capacitor.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 708
+    },
+    "blackfang_return.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        1,
+        32311
+      ],
+      "tick": 1236
+    },
+    "baseball_out.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        2,
+        32312
+      ],
+      "tick": 264
+    },
+    "ball_stormcloud_awaken_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        16,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_baseball_awaken_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        16,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_tagbomb_awaken_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        16,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "baseball_bat_awaken.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        16,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_blackfang_awaken_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        16,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_stormcloud_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        10,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_baseball_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        10,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_tagbomb_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        10,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "baseball_bat.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        10,
+        0,
+        32310
+      ],
+      "tick": 3
+    },
+    "ball_blackfang_core.png": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        10,
+        0,
+        32310
+      ],
+      "tick": 3
+    }
+  },
+  "screens": {
+    "dist-duo": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180,
+      "width": 390,
+      "height": 844,
+      "o": {}
+    },
+    "dist-triangle": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237,
+      "width": 844,
+      "height": 390,
+      "o": {}
+    },
+    "dist-warning": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 84,
+      "width": 1024,
+      "height": 768,
+      "o": {}
+    },
+    "dist-hunt": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 360,
+      "width": 1366,
+      "height": 768,
+      "o": {}
+    },
+    "dist-pass": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 120,
+      "width": 390,
+      "height": 844,
+      "o": {}
+    },
+    "dist-stack": {
+      "params": [
+        [
+          "tagbomb",
+          "tagbomb",
+          "tagbomb",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 261,
+      "width": 844,
+      "height": 390,
+      "o": {}
+    },
+    "dist-fuse": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 228,
+      "width": 1024,
+      "height": 768,
+      "o": {}
+    },
+    "dist-homer": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 192,
+      "width": 1366,
+      "height": 768,
+      "o": {}
+    },
+    "dist-out": {
+      "params": [
+        [
+          "baseball",
+          "baseball",
+          "baseball",
+          "baseball"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 1494,
+      "width": 390,
+      "height": 844,
+      "o": {}
+    },
+    "dist-score": {
+      "params": [
+        [
+          "baseball",
+          "baseball",
+          "baseball",
+          "baseball"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 231,
+      "width": 844,
+      "height": 390,
+      "o": {}
+    },
+    "dist-hidden": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 240,
+      "width": 1024,
+      "height": 768,
+      "o": {}
+    },
+    "dist-duel": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang"
+        ],
+        20,
+        0,
+        32600
+      ],
+      "tick": 180,
+      "width": 1366,
+      "height": 768,
+      "o": {}
+    },
+    "public-duo": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 180,
+      "width": 390,
+      "height": 844,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-homer": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 192,
+      "width": 844,
+      "height": 390,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-triangle": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 237,
+      "width": 1024,
+      "height": 768,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-stack": {
+      "params": [
+        [
+          "tagbomb",
+          "tagbomb",
+          "tagbomb",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 261,
+      "width": 1366,
+      "height": 768,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-out": {
+      "params": [
+        [
+          "baseball",
+          "baseball",
+          "baseball",
+          "baseball"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 1494,
+      "width": 390,
+      "height": 844,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-hidden": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 240,
+      "width": 844,
+      "height": 390,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-fuse": {
+      "params": [
+        [
+          "stormcloud",
+          "blackfang",
+          "baseball",
+          "tagbomb"
+        ],
+        20,
+        0,
+        32310
+      ],
+      "tick": 228,
+      "width": 1024,
+      "height": 768,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    },
+    "public-score": {
+      "params": [
+        [
+          "baseball",
+          "baseball",
+          "baseball",
+          "baseball"
+        ],
+        20,
+        0,
+        32363
+      ],
+      "tick": 231,
+      "width": 1366,
+      "height": 768,
+      "o": {
+        "effects": false,
+        "reduced": true,
+        "low": true
+      }
+    }
+  },
+  "frames": 232,
+  "missing": []
+}

@@ -41,11 +41,11 @@ function cycles(){
   return SIGNATURE_CYCLES.map(line=>'<div class="sg-cycle">'+[...line,line[0]]
     .map(id=>filter('element',id,names[id])).join('<span aria-hidden="true">→</span>')+'</div>').join('');
 }
-function listing(rows,level,element,rarity,lobby){
+function listing(rows,level,element,rarity,lobby,query=''){
   const entries=rows.filter(c=>rarity==='all'||c.hidden===(rarity==='hidden'));
   const groups=[];
   // Anonymous placeholders never participate in element grouping or filtering.
-  const known=entries.filter(c=>c.id);
+  const known=entries.filter(c=>c.id&&(!query||c.n[0].includes(query)||catalog[c.id].alias?.includes(query)));
   const basic=known.find(c=>c.id==='sig_pure_basic');
   if(basic&&element==='all'){
     groups.push(`<div class="art-grid sg-basic">${cards([basic],level)}<span>무속성 · 상성 없음</span></div>`);
@@ -59,14 +59,14 @@ function listing(rows,level,element,rarity,lobby){
       <div class="art-grid">${cards(members,level)}</div>
     </section>`);
   }
-  if(element==='all'&&rarity!=='normal'){
+  if(!query&&element==='all'&&rarity!=='normal'){
     const hidden=entries.filter(c=>c.hidden),locked=hidden.filter(c=>!c.id);
     groups.push(`<section class="sg-group sg-locked">
       <h3>히든 <span>발견 ${hidden.length-locked.length} / ${hidden.length}</span></h3>
       ${locked.length?'<div class="art-grid">'+cards(locked,level)+'</div>':''}
     </section>`);
   }
-  return (groups.join('')||'<p>발견한 공이 없습니다.</p>')+(lobby&&element==='all'&&rarity==='all'?archive():'');
+  return (groups.join('')||'<p>발견한 공이 없습니다.</p>')+(!query&&lobby&&element==='all'&&rarity==='all'?archive():'');
 }
 export function guideMarkup(discovered){
   return `<section class="art-shelf">
@@ -75,6 +75,7 @@ export function guideMarkup(discovered){
         ${filter('element','all','전체',true)}${filter('element','neutral','무속성')}</div>
       <div class="sg-cycles">${cycles()}</div>
     </div>
+    <input class="sg-search" type="search" aria-label="공 이름 검색" placeholder="공 이름 검색" maxlength="30">
     <div class="sg-controls">
       <div class="sg-filters" role="group" aria-label="종류">
         ${filter('rarity','all','모두',true)}${filter('rarity','normal','일반')}${filter('rarity','hidden','히든')}
@@ -91,7 +92,7 @@ export function guideMarkup(discovered){
 export function bindGuide(root,discovered){
   const shelf=root.querySelector('.art-shelf'),rows=discovery(discovered);
   const zoom=shelf.querySelector('.sg-zoom'),list=shelf.querySelector('[data-shelf-list]');
-  let level=2,current,element='all',rarity='all';
+  let level=2,current,element='all',rarity='all',query='';
   const show=()=>{
     const open=zoom.querySelector('details')?.open;
     zoom.firstElementChild.innerHTML=face(current,level,true);
@@ -102,6 +103,12 @@ export function bindGuide(root,discovered){
     current=null;zoom.hidden=true;zoom.firstElementChild.replaceChildren();list.hidden=false;
     if(restore){opener.focus({preventScroll:true});opener.scrollIntoView({block:'nearest'});}
   }
+  const update=()=>{list.innerHTML=listing(rows,level,element,rarity,discovered===undefined,query);};
+  shelf.oninput=e=>{
+    if(!e.target.matches('.sg-search'))return;
+    if(current)close(false);
+    query=e.target.value.trim();update();
+  };
   shelf.onkeydown=e=>{
     if(e.key==='Escape'&&current){e.preventDefault();close(true);}
   };
@@ -117,7 +124,7 @@ export function bindGuide(root,discovered){
       if(key==='stage')level=Number(b.dataset.stage);
       for(const el of shelf.querySelectorAll('[data-'+key+']'))
         el.setAttribute('aria-pressed',String(el.dataset[key]===b.dataset[key]));
-      list.innerHTML=listing(rows,level,element,rarity,discovered===undefined);
+      update();
       if(current)show();
       return;
     }

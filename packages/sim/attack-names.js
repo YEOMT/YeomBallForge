@@ -64,6 +64,10 @@ const common={body:'몸체 충돌',wallslam:'벽 충돌',block:'유효 방어',k
 const legacy=Object.assign({},...Object.values(attacks));
 const get=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
 const move315={
+  sig_stormcloud:{'storm-wire':'전선 감전','storm-lightning':'삼각뇌옥','storm-surge':'대낙뢰','storm-center':'중심 낙뢰','storm-net':'천둥 그물','storm-after':'추가 낙뢰'},
+  sig_blackfang:{'fang-bite':'물기','fang-devour':'포식','fang-return':'역도약','fang-extra':'추가 물기'},
+  sig_tagbomb:{'tag-blast':'시한폭탄'},
+  sig_baseball:{'baseball-homer':'홈런','baseball-hit':'안타','baseball-wall':'벽 충격'},
   sig_iai:{'iai-cut':'발도','iai-trace':'잔흔','iai-twin':'이도류','iai-flash':'절공일섬'},
   sig_siege:{'siege-shell':'기동탄','siege-blast':'곡사포','siege-barrage':'탄막포격','siege-carpet':'융단폭격','siege-heavy':'천공중포'},
   sig_angler:{'angler-hook':'낚싯바늘','angler-harpoon':'작살낚시','angler-reel':'낚시 충돌','angler-fly':'플라이피싱','angler-splash':'월척','angler-fish':'바다의 왕'},
@@ -76,6 +80,7 @@ const move315={
   sig_golden:{'golden-shot':'슛','golden-goal':'득점','golden-miss':'빗나감','golden-win':'3골 승리'}
 };
 const expansionNames={
+  sig_stormcloud:'삼각뇌옥',sig_blackfang:'그림자 사냥',sig_tagbomb:'폭탄 돌리기',sig_baseball:'스윙',
   sig_iai:'발도',sig_siege:'곡사포',sig_angler:'낚시',sig_bido:'비도 투척',sig_judge:'재판',
   sig_potential:'전위차',
   sig_meteor:'유성 분사',

@@ -108,9 +108,10 @@ export function sampleClasses(pool,count,draw){
   while(out.length<count)out.push(left.splice(Math.floor(unitDraw(draw)*left.length),1)[0]);
   return out;
 }
+export const HIDDEN_OFFER_SIZE=4;
 export function drawHiddenOffer(draw,sample=draw){
   const first=drawHiddenClass(draw);
-  return first?[first,...sampleClasses(SIGNATURE_HIDDEN_CLASSES.filter(id=>id!==first),2,sample)]:null;
+  return first?[first,...sampleClasses(SIGNATURE_HIDDEN_CLASSES.filter(id=>id!==first),HIDDEN_OFFER_SIZE-1,sample)]:null;
 }
 
 // A second independent draw chooses the offered identity. The first draw

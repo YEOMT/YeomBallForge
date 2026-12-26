@@ -1,3 +1,4 @@
+import {SIGNATURE_CLASSES} from './signature-v3.js';
 import {signatureElement} from './signature-elements.js';
 import {progress318} from './specialization318.js';
 import {CLASSES,COMBAT,SIGNATURE_PROFILES} from './classes.js';
@@ -71,11 +72,37 @@ function profile311(base,level,row){
     bodyPower:base.bodyPower+(body-base.bodyPower)*(level-2)/18,
     technique:sample(1,skill10,skill16,skill20)};
 }
+// The four v3.23 profiles use the same Lv.2/10/16/20 knots for HP and attack.
+// Their lighter collisions do not change the damage unit used by skills.
+const growth323={
+  sig_stormcloud:[1.11,1.14,1.20],
+  sig_blackfang:[.81,.83,.88],
+  sig_tagbomb:[1.22,1.25,1.32],
+  sig_baseball:[1.165,1.19,1.26]
+};
+function profile323(base,level,build){
+  const pick=(lv,key)=>level>=lv&&build.augmentPicks?.[lv]===key;
+  const sample=(a,b,c,d)=>level<=10?a+(b-a)*(level-2)/8:
+    level<=16?b+(c-b)*(level-10)/6:c+(d-c)*(level-16)/4;
+  const result={...base,hpScale:sample(base.hpScale,...growth323[base.id]),bodyPower:sample(1,1,1.03556,1.1),technique:1};
+  // v3.23.0 mirrored pilot. Preserve the entry profile and ramp against
+  // opponents' level 16 domains and transcendence in the last four levels.
+  result.hpScale*=sample(1,...({
+    sig_stormcloud:[1.07,1.13,1.26],sig_blackfang:[1.03,1.03,1.10],
+    sig_tagbomb:[1.04,1.08,1.34],sig_baseball:[1,1.12,1.18]
+  })[base.id]);
+  if(base.id==='sig_stormcloud'&&pick(6,'a'))result.speed*=1.08;
+  if(base.id==='sig_tagbomb'&&pick(12,'b'))result.hpScale*=1.07;
+  if(base.id==='sig_blackfang')result.hpScale*=1+.06*pick(6,'c')+.07*pick(15,'c');
+  return result;
+}
 export function signatureProfile(classId,internalLevel,build={}){
   const base=Object.hasOwn(SIGNATURE_PROFILES,classId)?SIGNATURE_PROFILES[classId]:
     Object.hasOwn(CLASSES,classId)?CLASSES[classId]:CLASSES.basic;
   const element=signatureElement(classId);
-  const profile=base.element===element?base:{...base,element};
+  const hidden=SIGNATURE_CLASSES[classId]?.hidden??base.hidden;
+  const profile=base.element===element&&base.hidden===hidden?base:{...base,element,hidden};
+  if(Object.hasOwn(growth323,classId))return profile323(profile,Math.max(2,levelOf(internalLevel)+1),build);
   if(Object.hasOwn(growth311,classId)){
     const result=profile311(profile,levelOf(internalLevel)+1,growth311[classId]);
     const has=lv=>internalLevel+1>=lv&&build.augmentPicks?.[lv]==='c'?1:0;
@@ -119,6 +146,10 @@ export function signatureProfile(classId,internalLevel,build={}){
 // and base body damage remain independently accessible to the hit adapters.
 export function ordinaryBodyScale(classId,level,duo=false){
   switch(classId){
+    case 'sig_stormcloud':return .75;
+    case 'sig_blackfang':return .85;
+    case 'sig_tagbomb':return duo?.92:.70;
+    case 'sig_baseball':return .85;
     case 'sig_paint':return .88;
     case 'sig_daesong':return level<15?.92:.85;
     case 'sig_potential':return duo?1:level<15?.95:.86;

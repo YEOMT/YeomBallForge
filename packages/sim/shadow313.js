@@ -81,6 +81,7 @@ export function guardRay(t,x,y,u,v,r,amount,root,to=1){
   return absorbShadow(t.sig.adapter,amount,root);
 }
 export function shieldContact(c){
+  if(c.t.submerged323||c.t.sig?.state.v323?.phase==='lunge')return;
   const {s,t,a,b,tick}=c,d=s.state.shadow;
   if(!d||!['guard','echo'].includes(d.state))return;
   d.mergeAt=tick>=d.lock?crossing(a,b,d,b.r+d.r):Infinity;

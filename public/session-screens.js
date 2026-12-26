@@ -1,3 +1,4 @@
+import {EMOJI} from './packages/protocol/index.js';
 import {partySettings,isDuo} from './duo316.js';
 import {attendance,studentLink,who} from './classroom-live.js';
 import {finalLabels,finalModeFor,isTeamRoom} from './team-settings.js';
@@ -14,6 +15,10 @@ export const esc = value => String(value ?? "").replace(/[&<>"']/g, x => ({ "&":
 const disabled = value => value ? " disabled" : "";
 export const button = (action, label, style = "", off = false, value = "") =>
   '<button type="button" class="sf-button ' + style + '" data-action="' + action + '" data-value="' + esc(value) + '"' + disabled(off) + '>' + label + '</button>';
+// The four protocol values stay unchanged across live and practice games.
+const cheerLabels = ['가자', '박수', '힘내', '최고'];
+export const cheerLabel = value => cheerLabels[EMOJI.indexOf(value)] ?? '응원';
+export const cheerControls = off => EMOJI.map(value => button('cheer', cheerLabel(value), 'sf-emoji', off, value)).join('');
 const small = (title, value) => '<div class="sf-stat bf-touch-target"><span>' + title + '</span><strong>' + esc(value) + '</strong></div>';
 const numbered = n => String(n).padStart(2, "0");
 export const title = (over, heading, description = "") =>

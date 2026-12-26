@@ -48,6 +48,7 @@ export function cycleArmor(a,b){
 }
 
 export function deniesMotion(a,target,source,kind){
+  if(target.submerged323)return true;
   const other=source?.id??source;
   if(other==null||source===target||other===target.id||!activeArmor(a,target))return false;
   a.traceArmor?.(target,kind==='kick'?'rejectedEnemyKick':'denied',{kind,sourceId:other});
