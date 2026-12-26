@@ -21,9 +21,13 @@ test('anonymous and student galleries reveal only discovered hidden portraits an
       assert.ok(!anon.includes(text),text);assert.ok(personal.includes(text),text);
     }
     assert.equal((personal.match(/sg-mystery/g)||[]).length,11);
-    assert.doesNotMatch(personal,/퇴역 기록|data-size|data-paper|undefined|상성|Lv\.|쿨타임|기술과|<select/);
+    assert.doesNotMatch(personal,/퇴역 기록|data-size|data-paper|undefined|×1\.20|×0\.85|Lv\.|쿨타임|기술과|<select/);
   }
   const all=guideMarkup(hidden.map(c=>c.id));
+  assert.match(all,/바로 다음 속성에 <b>데미지 \+6%/);
+  assert.match(all,/무속성 · 상성 없음/);
+  assert.equal((all.match(/data-guide-job="sig_pure_basic"/g)||[]).length,1);
+  assert.equal((all.match(/class="sg-cycle"/g)||[]).length,2);
   assert.equal((all.match(/data-guide-job=/g)||[]).length,50);
   assert.equal((all.match(/data-stage=/g)||[]).length,3);
   assert.doesNotMatch(all,/sg-mystery|undefined/);

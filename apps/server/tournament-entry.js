@@ -1,15 +1,15 @@
 import {effectiveDisplayLevel} from '../../packages/content/economy.js';
 import {SIGNATURE_META,signatureName} from '../../packages/content/signature-v3.js';
-import {signatureReady,signatureCombatFields,initialSignature,expireSignatureOffer} from '../../packages/content/signature-build.js';
+import {signatureReady,combatElement,signatureCombatFields,initialSignature,expireSignatureOffer} from '../../packages/content/signature-build.js';
 
 // The tournament can use a resolved outcome while its animation is still
 // visible. Queue admission, further forging and the owner's receipt are unchanged.
 const currentRules=ball=>!!ball&&Object.keys(SIGNATURE_META).every(k=>ball[k]===SIGNATURE_META[k]);
 export function entryReady(ball){return currentRules(ball)&&signatureReady({...ball,lastForge:null});}
 function snapshot(ball){
-  const {slotId,instanceId,generation,level,classId,ballId,element,path,traitId}=ball;
+  const {slotId,instanceId,generation,level,classId,ballId,path,traitId}=ball;
   return {...signatureCombatFields(ball),slotId,instanceId,generation,level,classId,ballId,
-    element,path,traitId,profileId:classId,locked:true};
+    element:combatElement(ball),path,traitId,profileId:classId,locked:true};
 }
 function sameBall(inv,id,ref){
   const b=inv.slots[id];

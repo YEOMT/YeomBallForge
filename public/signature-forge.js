@@ -8,7 +8,8 @@ import {signatureRef,NORMAL_OFFER_SIZE} from './packages/content/signature-build
 import {signatureResetRefund,signatureInvestedTickets} from './packages/content/signature-economy.js';
 import {forgeQuote,buildReady} from './packages/content/forge.js';
 import {forgeChoiceAllowed} from './classroom-flow.js';
-import {htmlEsc as esc,portrait,weightLine} from './ball-ui.js';
+import {signatureElement,SIGNATURE_ELEMENT_NAMES as names} from './packages/content/signature-elements.js';
+import {htmlEsc as esc,portrait,weightLine,affinityLines} from './ball-ui.js';
 import {choiceInfo,passiveStage} from './signature-choice.js';
 
 const playStyle={
@@ -92,6 +93,19 @@ export function buildDetails(b,party=false){
     ${list||'<p>Lv.3에서 첫 증강을 선택해요.</p>'}</details>`;
 }
 
+// The info control is a sibling, never a descendant of a purchase/choice target.
+function offerCard(row,render){
+  const element=signatureElement(row.id),name=esc(row.n[0]);
+  const title=name+' <em class="sig-element">'+names[element]+'</em>';
+  return `<div class="sig-candidate" data-kind="${element}">
+    ${render(title)}
+    <button type="button" class="sig-inspect" aria-expanded="false" aria-label="${name} 속성 정보">
+      <span aria-hidden="true" class="sig-i">i</span>
+      <span class="sig-tip"><b>${names[element]}</b>${affinityLines(element)}</span>
+    </button>
+  </div>`;
+}
+
 function choicePanel(b,draft,off,mode){
   const c=classes[b.classId]??SIGNATURE_ARCHIVE[b.classId];
   const grid=mode==='class',normal=candidates(b);
@@ -105,8 +119,8 @@ function choicePanel(b,draft,off,mode){
         <h3 id="sig-rare-title">히든 전직 찬스!</h3>
         <span>${ids.length===3?'3개 중 1개를 고릅니다 · ':''}Lv.2로 시작</span>
       </div>
-      <div class="rare-picks">${ids.map(id=>btn('hidden',portrait({classId:id,level:1},'sig-icon')+
-        '<b>'+esc(classes[id].n[0])+'</b><small>'+esc(catalog[id].intro)+'</small>',off,id,'rare-pick')).join('')}</div>
+      <div class="rare-picks">${ids.map(id=>offerCard(classes[id],title=>btn('hidden',portrait({classId:id,level:1},'sig-icon')+
+        '<b>'+title+'</b><small>'+esc(catalog[id].intro)+'</small>',off,id,'rare-pick'))).join('')}</div>
       <div class="sig-rare-terms">
         <strong>남은 강화권 ${b.tickets}장 유지</strong>
         <p>기존 증강·각성·초월과 추가 레벨을 포기해요.<br>투자한 강화권은 환급되지 않아요.</p>
@@ -118,8 +132,8 @@ function choicePanel(b,draft,off,mode){
   const lv=effectiveDisplayLevel(b);
   const ordinary=mode==='augment'&&focusLevels.includes(lv);
   const {count,focus}=progress318(b.augmentPicks,lv-1);
-  const list=grid?normal.map(row=>tile('sigPreview',row.id,selected,
-    (newcomers.has(row.id)?'<b class="sig-new">NEW</b>':'')+portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${esc(row.n[0])}</strong><small class="sig-style">${esc(playStyle[row.id])}</small>`,row.c,off)):
+  const list=grid?normal.map(row=>offerCard(row,title=>tile('sigPreview',row.id,selected,
+    (newcomers.has(row.id)?'<b class="sig-new">NEW</b>':'')+portrait({classId:row.id,level:b.level},'sig-icon')+`<strong>${title}</strong><small class="sig-style">${esc(playStyle[row.id]??catalog[row.id].style)}</small>`,row.c,off))):
     directions.slice(0,mode==='awakening'?2:3).map((pick,i)=>{
       const {name,description,trigger=''}=mode==='bulk'?FINAL_BULK[pick]:choiceInfo(c,b.level+1,pick,b);
       const badge=ordinary&&!focus?' '+(count[pick]+1)+'/4':'';
@@ -274,6 +288,12 @@ export function installOfferGuard(root){
   }
   function cancel(){pressed=null;}
   function click(event){
+    const inspect=event.target.closest('.sig-inspect');
+    if(inspect){
+      event.stopImmediatePropagation();
+      inspect.setAttribute('aria-expanded',String(inspect.getAttribute('aria-expanded')!=='true'));
+      return;
+    }
     const button=decision(event);
     if(!button)return;
     const explicit=event.detail===0&&!event.pointerType&&!event.sourceCapabilities?.firesTouchEvents;
@@ -281,7 +301,19 @@ export function installOfferGuard(root){
     cancel();
     if(!valid){event.preventDefault();event.stopImmediatePropagation();}
   }
-  const handlers={pointerdown:down,pointerup:up,pointercancel:cancel,click};
+  function focusin({target}){
+    if(target.matches('.sig-inspect:focus-visible'))target.setAttribute('aria-expanded','true');
+  }
+  function focusout({target}){
+    if(target.matches('.sig-inspect'))target.setAttribute('aria-expanded','false');
+  }
+  function keydown(event){
+    if(event.key==='Escape'&&event.target.matches('.sig-inspect[aria-expanded=true]')){
+      event.preventDefault();
+      event.target.setAttribute('aria-expanded','false');
+    }
+  }
+  const handlers={pointerdown:down,pointerup:up,pointercancel:cancel,click,focusin,focusout,keydown};
   for(const [name,handle] of Object.entries(handlers))root.addEventListener(name,handle,true);
   return {sync,destroy(){
     for(const [name,handle] of Object.entries(handlers))root.removeEventListener(name,handle,true);

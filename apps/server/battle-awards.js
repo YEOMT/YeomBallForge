@@ -5,7 +5,7 @@ export function recordBattle(room,a){
   const book=room.battleBook??={seen:new WeakMap(),totals:new Map()};
   if(book.seen.has(a))return book.seen.get(a);
   const chart=a.balls.map(b=>({id:b.id,name:b.name,damage:Math.round(b.damage||0),
-    ...(a.duo?{team:b.teamId}:{})}));
+    ...(a.sig?{element:b.element}:{}),...(a.duo?{team:b.teamId}:{})}));
   book.seen.set(a,chart);
   for(const b of a.balls){
     const player=room.students.get(b.id);

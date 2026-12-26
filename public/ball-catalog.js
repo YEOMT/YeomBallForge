@@ -1,4 +1,4 @@
-// Display order only. Class draws and seeded combat use the content tables.
+// Presentation copy only. The content table supplies order separately from draws.
 export const catalog={
   sig_pure_basic: {"style": "몸싸움", "intro": "몸통으로 승부 · 초월 후 6초마다 슈퍼아머"},
   crimson: {"style": "돌진", "intro": "벽에서 불을 모아 들이받는다"},
@@ -51,3 +51,12 @@ export const catalog={
   sig_judge: {"style":"증거 수집","intro":"죄목 3개면 재판 · 강한 한 방으로 이의 제기"},
   sig_golden: {"style": "득점", "intro": "상대를 골문에 넣어 득점 · 개인전 3골 승리 · 듀오 3번째 골의 상대 탈락 후 골 수 초기화"},
 };
+
+// Keep unknown slots indistinguishable even in the list used for filtering.
+export function visibleCatalog(classes,order,discovered){
+  const known=new Set(discovered);
+  return order.map(id=>{
+    const c=classes[id];
+    return c.hidden&&!known.has(id)?{hidden:true}:c;
+  });
+}

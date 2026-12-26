@@ -89,6 +89,9 @@ export function signaturePreset(classId,level,pattern='abc',awakeningPick='a',pr
   return refresh(b);
 }
 
+// Resolve only live builds here. Replay readers use the recorded element as-is.
+export const combatElement=b=>signatureBuild(b)?signatureElement(b.classId):b.element;
+
 // Explicit allow-list shared by queue snapshots and tournament competitors.
 // Dormant choices and forge receipts never enter a public duel or its replay.
 export function signatureCombatFields(b){

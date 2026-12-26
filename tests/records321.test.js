@@ -39,7 +39,7 @@ function run(jobs,seed){
   assert.ok(metrics.workingBytes<=2*1024*1024);
   assert.ok(replay.frames.length<=402);
   assert.ok(Buffer.byteLength(JSON.stringify({type:'ack',commandId:'x'.repeat(128),ok:true,data:replay}))<=2*1024*1024+128*1024);
-  assert.equal(replay.snapshot.abilityRevision,26);
+  assert.equal(replay.snapshot.abilityRevision,27);
   return {arena,replay,settings,room};
 }
 for(const [jobs,seed] of [

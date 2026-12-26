@@ -315,7 +315,7 @@ export function createArena(builds, options = {}) {
     const atk = stats?.baseAttack ?? (rules.attackBase + level * rules.attackPerLevel) * (modifiers.attack ?? 1);
     const ball = {
       id: build.id, name: build.name, classId: cl.id, level, ...(stats&&build.prestige?{prestige:build.prestige}:{}),
-      ...(stats?.contactScale?{contactScale:stats.contactScale,finalBulkPick:build.finalBulkPick}:{}), element: build.element ?? cl.element, cl, traitId: build.traitId??null,
+      ...(stats?.contactScale?{contactScale:stats.contactScale,finalBulkPick:build.finalBulkPick}:{}), element: stats ? cl.element : build.element ?? cl.element, cl, traitId: build.traitId??null,
       ballId: build.ballId ?? null, path: build.path ?? null, ballName: variant?.name ?? cl.name,
       portraitKey: variant?.portraitKey ?? cl.id, glyph: variant?.glyph ?? cl.icon,
       x, y, px: x, py: y, r: options.combatTuning?.radius??rules.radius, vx: Math.cos(theta) * cl.speed, vy: Math.sin(theta) * cl.speed,
@@ -1326,7 +1326,12 @@ function applyDamage(a) {
     const requested=source?source.atk*h.power:h.power;
     const split=h.signatureRoot?.bodyAllocated!=null;
     const basis=split?reserveContactDamage(h,requested):requested;
-    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,(source ? basis * advantage(h.frozenElement??source.element, target.element, !!a.sig) * signatureSkillMultiplier(a,h) : basis)*hostileDamageMultiplier(a,h)));
+    const matchup=source?advantage(h.frozenElement??source.element,target.element,!!a.sig):1;
+    // A copied amount has already passed through damage settlement. A mixed
+    // strike (hourglass) carries its independent share through the root cap.
+    const multiplier=a.sig&&h.damageCopy?1+(matchup-1)*(h.freshShare??0):matchup;
+    const modified=source?basis*multiplier*signatureSkillMultiplier(a,h):basis;
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,modified*hostileDamageMultiplier(a,h)));
     // The original 17 jobs use post-modifier flat caps, including reflected hits.
     if(h.signatureRoot&&!split){
       raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));

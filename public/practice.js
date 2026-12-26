@@ -1,3 +1,5 @@
+import {damageBars} from './battle-awards.js';
+import {challengeHint} from './matchup322.js';
 import {SIGNATURE_META,SIGNATURE_RULESET,SIGNATURE_CLASSES} from './packages/content/signature-v3.js';
 import {signaturePreset,migrateRetiredBomb} from './packages/content/signature-build.js';
 import {installOfferGuard,resetSummary,signatureCommand,signatureDraft,refreshOfferClock,pending,riskKey,eligibleEntry} from './signature-forge.js';
@@ -40,6 +42,7 @@ function recordTick(record,arena){
   if(!arena.done)return;
   const builds=record.snapshot.frozenBuilds;
   record.summary={
+    damageChart:arena.balls.map(b=>({id:b.id,name:b.name,element:b.element,damage:Math.round(b.damage||0)})),
     clarity:claritySummary(record.events,builds,arena.tick),
     status:'complete',durationTicks:arena.tick,reason:arena.reason,reasonCode:arena.outcome.reason,
     winnerId:arena.outcome.winnerId,tieRule:arena.outcome.tieRule,
@@ -57,7 +60,7 @@ function practiceReport(record){
   const result=m.winnerId===own?'승리':'패배';
   return '<h3 data-verdict>'+esc(method+' '+result)+'</h3><p>'+esc(scene)+'</p>'+
     (attack?'<strong class="practice-move">'+esc(attack)+'</strong>':'')+
-    clarityReport(m,own)+
+    damageBars(m.damageChart,own)+clarityReport(m,own)+
     '<details class="practice-details"><summary>전투 기록 · '+(m.durationTicks/60).toFixed(1)+'초</summary>'+
     m.players.map(p=>'<h4>'+esc(p.name)+(digits(p.damage)?' · 피해 '+digits(p.damage):'')+'</h4>'+
       p.details.map(move=>'<p>'+esc(moveText({...move,hits:move.count},digits))+'</p>').join('')).join('')+'</details>';
@@ -307,6 +310,7 @@ export function startPractice(root, {preferences = () => ({}),acceptedHidden=[]}
     const open=root.querySelector('.lab-settings')?.open;
     root.innerHTML=header()+'<section class="practice-lab sig-lab">'+
       '<div class="lab-versus">'+labPreview(state,'left')+labPreview(state,'right')+'</div>'+
+      challengeHint(labBuild(state,'left'),labBuild(state,'right'))+
       '<div class="sf-actions">'+button('labBattle',state.labEdited?'이 조합으로 시작':'추천 조합으로 시작','sf-primary')+'</div>'+
       '<details class="lab-settings"'+(open?' open':'')+'><summary>직업·단계 설정과 고정 시드</summary>'+
       '<div class="lab-seed"><label><input type="checkbox" data-practice-setting="useSeed" '+(state.useSeed?'checked':'')+'> 고정 시드</label>'+

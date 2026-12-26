@@ -1,11 +1,11 @@
 {
   "product": "DS BALL FORGE",
-  "version": "3.21.0",
-  "combatVersion": "3.21.0",
+  "version": "3.22.0",
+  "combatVersion": "3.22.0",
   "finalModes": ["individual_tournament", "black_white", "league_only"],
-  "baseCommit": "2bdf762d7cc23b7a31c9f7f35673fe2970a44b15",
+  "baseCommit": "1c93a88feca66b1ae4f50861ecdb3a1c89b8a3aa",
   "rulesetId": "signature-v3",
-  "abilityRevision": 26,
+  "abilityRevision": 27,
   "economyVersion": "signature-economy-v3.18.0",
   "duo": {"size":260,"teamSize":2,"duoRoomHpMultiplier":1.2,"cupStart":"teacher","blackWhiteStart":"teacher","challengeCooldownSeconds":10,"partnerTicketTransfer":true,"formationSeconds":60,"pairSeconds":15,"consentSeconds":20,"friendlyDamage":false,"goalsPerElimination":3},
   "specialization":{"levels":[3,6,9,12,15,18],"visualAt":2,"activateAt":4},
@@ -197,7 +197,7 @@
     "baseRadius": 17,
     "tickRate": 60
   },
-  "signatureElementMultipliers": {"strong":1.18,"weak":0.87,"other":1},
+  "signatureElementMultipliers": {"strong":1.06,"weak":1,"other":1},
   "sporeCloudCooldownTicks": 151,
   "initialSkillMultipliers": {
     "bolt": 1.08,

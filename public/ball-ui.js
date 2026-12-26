@@ -1,7 +1,8 @@
 import {signatureStats,signatureProfile,ordinaryBodyScale} from './packages/content/signature-stats.js';
 import {SIGNATURE_CLASSES,SIGNATURE_ARCHIVE,signatureName,SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {resolveBallVisual,barrelUrl} from './visual-assets.js';
-import {displayLevelText,signatureElement} from './packages/content/economy.js';
+import {displayLevelText} from './packages/content/economy.js';
+import {signatureElement,signatureMatchup,SIGNATURE_ELEMENT_NAMES as names} from './packages/content/signature-elements.js';
 import {catalog} from './ball-catalog.js';
 import { CLASSES, SIGNATURE_PROFILES, ELEMENTS, COMBAT } from './packages/content/classes.js';
 import { getBall, PATHS, tierOf } from './packages/content/balls.js';
@@ -15,7 +16,7 @@ export function ballOf(build){
     const [,id,lv]=build.ballId?.split(':')||[],level=build.level??Number(lv)-1;
     const classId=build.classId||id||'basic',row=SIGNATURE_CLASSES[classId]??SIGNATURE_ARCHIVE[classId];
     const name=build.ballName||signatureName(classId,level);
-    return {id:build.ballId,classId,level,prestige:build.prestige??0,tier:tierOf(level),color:row?.c,name,profileName:name,hidden:!!row?.hidden,rulesetId:SIGNATURE_RULESET,
+    return {id:build.ballId,classId,element:build.element,level,prestige:build.prestige??0,tier:tierOf(level),color:row?.c,name,profileName:name,hidden:!!row?.hidden,rulesetId:SIGNATURE_RULESET,
       finalBulkPick:build.finalBulkPick??build.signature?.finalBulkPick,abilityRevision:build.abilityRevision,targetDisplayLevel:build.targetDisplayLevel,
       modifiers:build.modifiers,augmentPicks:build.augmentPicks??build.signature?.augmentPicks,
       awakeningPick:build.awakeningPick??build.signature?.awakeningPick};
@@ -72,17 +73,17 @@ export function combatIdentity(ball){
 
 export function ballCard(ball, {action, disabled = false, selected = false, compact = false, discovery = false, level} = {}) {
   const cl = CLASSES[ball.classId] || CLASSES.basic;
-  const tag = ball.hidden ? '히든' : ball.common ? '공용' : pathLabel(ball.path);
+  const info=ball.rulesetId===SIGNATURE_RULESET&&catalog[ball.classId];
+  const element=info?ball.element??signatureElement(ball.classId):null;
+  const tag = info?(ball.hidden?'히든 · ':'')+names[element]:ball.hidden ? '히든' : ball.common ? '공용' : pathLabel(ball.path);
   const heading = '<span class="ball-card-top">' + portrait(ball) + '<span><span class="ball-tag">' + (discovery ? '' : (ball.rulesetId===SIGNATURE_RULESET?tierLabel(ball):'Lv.'+(21-ball.tier)) + ' · ') + htmlEsc(tag) + '</span><strong>' + htmlEsc(ball.rulesetId===SIGNATURE_RULESET?ball.name:cl.name||ball.name) + '</strong></span></span>';
   const detail = statLine(ball, level) + '<span class="ball-trigger">출전 속성 · '+htmlEsc(ball.hidden?'선택한 경로의 속성':ELEMENTS[ball.element]?.name||'무속성')+'</span><span class="ball-description">' + htmlEsc(ball.description || cl.description) + '</span>' +
     (!compact ? '<span class="ball-trigger"><b>전투 스킬</b> ' + htmlEsc(ball.trigger || cl.trigger) + '</span><span class="ball-weakness"><b>약점</b> ' + htmlEsc(ball.weakness || cl.weakness) + '</span>' : '');
   const summary='<span class="ball-description">'+htmlEsc(cl.shortDescription||cl.cardLine||ball.cardLine||cl.trigger||ball.trigger||cl.description)+'</span>';
-  const info=ball.rulesetId===SIGNATURE_RULESET&&catalog[ball.classId];
-  const element=signatureElement(ball.classId);
   const description=ball.classId==='sig_pure_basic'
     ?(compact?'':statLine(ball,level))+'<span class="ball-description">패시브 · 고유 공격 없음</span>'
     :info?(compact?'':statLine(ball,level))+'<span class="ball-trigger">'+
-      (element==='neutral'?'무속성':ELEMENTS[element].name)+' · '+htmlEsc(info.style)+'</span>'+
+      htmlEsc(info.style)+'</span>'+
       '<span class="ball-description">'+htmlEsc(info.intro)+'</span>'
     :compact?summary:detail+combatIdentity(ball);
   const contents = heading + (discovery?'':description) + (action ? '<span class="ball-pick">' + (selected ? '현재 공 유지' : '이 공 선택 →') + '</span>' : '');
@@ -93,6 +94,17 @@ export function pathCards({action = 'choosePath', disabled = false,paths} = {}) 
   return '<div class="ball-path-grid">' + Object.values(PATHS).filter(p=>!paths||paths.includes(p.id)).map(path => '<button type="button" class="ball-path-card" data-action="' + action + '" data-value="' + htmlEsc(path.id) + '"' + (disabled ? ' disabled' : '') + '><span style="color:' + htmlEsc(path.color) + '">' + htmlEsc(path.icon) + '</span><strong>' + htmlEsc(path.name) + '</strong></button>').join('') + '</div>';
 }
 
+export function affinitySummary(key){
+  const {strong,weak}=signatureMatchup(key);
+  return strong?names[strong]+'에 강함 · '+names[weak]+'에 약함':'상성 없음';
+}
+export function affinityLines(key){
+  const {strong,weak}=signatureMatchup(key);
+  return strong?`<span>${names[strong]}에게 주는 데미지 +6%</span><span>${names[weak]}에게 받는 데미지 +6%</span>`:
+    '<span>주는 데미지와 받는 데미지 모두 그대로</span>';
+}
+
+// Legacy rulesets only.
 export function elementMatchup(elementId) {
   const element = ELEMENTS[elementId];
   return element?.strong ? element.name + ' · ' + ELEMENTS[element.strong].name + '에게 ×1.20 · ' + ELEMENTS[element.weak].name + '에게 ×0.85' : '공용 속성 · 상성 보정 없음';

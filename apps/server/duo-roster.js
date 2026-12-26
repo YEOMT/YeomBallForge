@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {effectiveDisplayLevel, tierOf} from '../../packages/content/economy.js';
 import {SIGNATURE_CLASSES, signatureName} from '../../packages/content/signature-v3.js';
-import {signaturePreset, signatureCombatFields, signatureReady} from '../../packages/content/signature-build.js';
+import {signaturePreset, combatElement,signatureCombatFields, signatureReady} from '../../packages/content/signature-build.js';
 import {LEAGUE_RULES, placementRating} from '../../packages/content/league.js';
 import {ensure} from '../../packages/protocol/index.js';
 
@@ -63,7 +63,7 @@ export function combatant(room,p,ball=currentBall(p)) {
   return {...signatureCombatFields(ball),id:p.id,name:displayName(room,p),ai,
     slotId:ball.slotId??0,instanceId:ball.instanceId??p.id,generation:ball.generation??0,buildRevision:ball.revision??0,
     classId:ball.classId,profileId:ball.classId,level:ball.level,tier:tierOf(ball.level),ballId:ball.ballId,
-    path:ball.path??null,element:ball.element,traitId:ball.traitId??null};
+    path:ball.path??null,element:combatElement(ball),traitId:ball.traitId??null};
 }
 
 export function seatView(room,p,b=currentBall(p)) {

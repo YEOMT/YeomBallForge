@@ -1,3 +1,4 @@
+import {duoPreview} from './matchup322.js';
 import {damageBars,specialAwards} from './battle-awards.js';
 import {duoOutcome} from './duo316.js';
 import {button,esc,who} from './session-screens.js';
@@ -63,7 +64,8 @@ function lineup(s,m,players){
         p.displayLevel+' '+esc(p.ballName??'')+'</small></span></div>').join('')+'</section>';
     const names=new Map(m.sides.flat().map(p=>[p.id,p.name]));
     const participants=m.outcome?.players.map(p=>({...p,name:names.get(p.id)}));
-    return '<div class="pair-lineups">'+m.sides.map(side).join('')+'</div>'+duoOutcome(m.outcome,participants)+
+    return '<div class="pair-lineups">'+m.sides.map(side).join('')+'</div>'+
+      (s.room.teamFinal.stage==='ready'?duoPreview(m.sides,s.me.id):'')+duoOutcome(m.outcome,participants)+
       (m.reason?'<p class="bw-mine">'+esc(m.reason)+'</p>':'');
   }
   const seat=side=>{

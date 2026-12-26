@@ -1,3 +1,4 @@
+import {signatureElement} from './signature-elements.js';
 import {progress318} from './specialization318.js';
 import {CLASSES,COMBAT,SIGNATURE_PROFILES} from './classes.js';
 
@@ -71,8 +72,10 @@ function profile311(base,level,row){
     technique:sample(1,skill10,skill16,skill20)};
 }
 export function signatureProfile(classId,internalLevel,build={}){
-  const profile=Object.hasOwn(SIGNATURE_PROFILES,classId)?SIGNATURE_PROFILES[classId]:
+  const base=Object.hasOwn(SIGNATURE_PROFILES,classId)?SIGNATURE_PROFILES[classId]:
     Object.hasOwn(CLASSES,classId)?CLASSES[classId]:CLASSES.basic;
+  const element=signatureElement(classId);
+  const profile=base.element===element?base:{...base,element};
   if(Object.hasOwn(growth311,classId)){
     const result=profile311(profile,levelOf(internalLevel)+1,growth311[classId]);
     const has=lv=>internalLevel+1>=lv&&build.augmentPicks?.[lv]==='c'?1:0;
