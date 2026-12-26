@@ -1,3 +1,4 @@
+import {chartHints} from './matchup322.js';
 import {esc,who} from './session-screens.js';
 
 const number=n=>Math.round(n).toLocaleString('ko-KR');
@@ -8,7 +9,7 @@ export function damageBars(chart,viewer){
     chart.map(row=>'<div class="'+(row.id===viewer?'mine ':'')+(row.team==='B'?'second':'')+'">'+
       '<span>'+esc(row.name)+(row.id===viewer?' · 나':'')+'</span>'+
       '<i aria-hidden="true"><b style="width:'+100*row.damage/max+'%"></b></i>'+
-      '<strong>'+number(row.damage)+'</strong></div>').join('')+'</section>';
+      '<strong>'+number(row.damage)+'</strong></div>').join('')+chartHints(chart,viewer)+'</section>';
 }
 
 const medals={

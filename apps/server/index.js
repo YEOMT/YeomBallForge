@@ -32,6 +32,7 @@ const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','
 export const REPLAY_OUTPUT_LIMITS = Object.freeze({maxBytes:RANKING_RULES.maxRecordBytes+128*1024,timeoutMs:15000});
 const outputStates = new WeakMap();
 const contentPaths = new Set([
+  '/packages/content/signature-elements.js',
   '/packages/content/signature-five321.js','/packages/sim/five321.js','/packages/sim/iai321.js',
   '/packages/sim/siege321.js','/packages/sim/angler321.js','/packages/sim/bido321.js','/packages/sim/judge321.js',
   '/packages/content/signature-five315.js','/packages/sim/five315.js','/packages/sim/meteor315.js',

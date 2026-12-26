@@ -1,0 +1,114 @@
+{
+  "engine": "159.0.8154.113",
+  "checks": [
+    {
+      "width": 390,
+      "height": 844,
+      "dist": false,
+      "anonymous": 38,
+      "locked": 12,
+      "space": [
+        "portal",
+        "hourglass"
+      ],
+      "orders": [
+        [
+          "sig_pure_basic",
+          "sig_rail",
+          "seed",
+          "sig_paint",
+          "prism",
+          "hourglass"
+        ],
+        [
+          "sig_golden_spin",
+          "gomu_pirate",
+          "sig_eclosion"
+        ]
+      ],
+      "accidentalCommands": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dist": false,
+      "anonymous": 38,
+      "locked": 12,
+      "space": [
+        "portal",
+        "hourglass"
+      ],
+      "orders": [
+        [
+          "sig_pure_basic",
+          "sig_rail",
+          "seed",
+          "sig_paint",
+          "prism",
+          "hourglass"
+        ],
+        [
+          "sig_golden_spin",
+          "gomu_pirate",
+          "sig_eclosion"
+        ]
+      ],
+      "accidentalCommands": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dist": true,
+      "anonymous": 38,
+      "locked": 12,
+      "space": [
+        "portal",
+        "hourglass"
+      ],
+      "orders": [
+        [
+          "sig_pure_basic",
+          "sig_rail",
+          "seed",
+          "sig_paint",
+          "prism",
+          "hourglass"
+        ],
+        [
+          "sig_golden_spin",
+          "gomu_pirate",
+          "sig_eclosion"
+        ]
+      ],
+      "accidentalCommands": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dist": true,
+      "anonymous": 38,
+      "locked": 12,
+      "space": [
+        "portal",
+        "hourglass"
+      ],
+      "orders": [
+        [
+          "sig_pure_basic",
+          "sig_rail",
+          "seed",
+          "sig_paint",
+          "prism",
+          "hourglass"
+        ],
+        [
+          "sig_golden_spin",
+          "gomu_pirate",
+          "sig_eclosion"
+        ]
+      ],
+      "accidentalCommands": 0
+    }
+  ],
+  "errors": []
+}

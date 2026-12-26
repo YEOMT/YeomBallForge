@@ -50,9 +50,9 @@ test('actual body collisions use class power, matchup, then burning and never cr
   }
   assert.equal(contact('beam','seed',2),7.5);
   assert.equal(contact('beam','seed',20),21.7);
-  assert.equal(contact('crimson','seed',5),round(13*.86*1.18));
-  assert.equal(contact('crimson','frost',5),round(13*.86*.87));
-  assert.equal(contact('crimson','seed',5,true),round(13*.86*1.18*1.35));
+  assert.equal(contact('crimson','seed',5),round(13*.86*1.06));
+  assert.equal(contact('crimson','frost',5),round(13*.86));
+  assert.equal(contact('crimson','seed',5,true),round(13*.86*1.06*1.35));
   const a=duel('beam',5);
   Object.assign(a.index.get('p'),{x:17,y:90,vx:-180,vy:0});
   Object.assign(a.index.get('q'),{x:160,y:136,vx:170,vy:0});
@@ -72,7 +72,11 @@ test('shared root caps bound same-tick hits and delayed siblings at all three ti
     near(root.used,limit);
     near(e.initialMaxHp-e.hp,limit);
     const hits=a.tickEvents.filter(ev=>ev.type==='hit'&&ev.rootAttackId===root.id);
-    assert.ok(hits.length>=1&&hits.every(hit=>hit.procDepth===1));
+    assert.ok(hits.length>=1&&hits.every(hit=>hit.procDepth===1&&hit.damage>0));
+    const spent=a.tickEvents.filter(ev=>ev.type==='resolve'&&ev.rootAttackId===root.id);
+    // The domain already limits simultaneous projectiles to two.
+    assert.equal(spent.length,level===16?0:1);
+    assert.ok(spent.every(ev=>ev.phase==='resolve'&&ev.damage===0&&!ev.impulse));
     // C scales each beam packet by .85, never the root's overall budget.
     near(hits[0].damage,round((level===20?74:28)*signatureDamageScale(level-1)*.85));
     stepArena(a);

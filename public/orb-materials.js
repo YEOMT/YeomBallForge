@@ -1,4 +1,4 @@
-import {CLASSES,ELEMENTS} from './packages/content/classes.js';
+import {CLASSES,ELEMENTS,SIGNATURE_PROFILES} from './packages/content/classes.js';
 import {HERO_INSIGNIA} from './hero-render.js';
 const skins=new Map(),TAU=Math.PI*2;
 function circle(c,r,fill,stroke,width){c.beginPath();c.arc(0,0,r,0,TAU);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
@@ -29,11 +29,19 @@ fracture:'M0-.42 L.31-.21 L.39.13 L.1.39 L-.27.29 L-.4-.08 Z M0-.42 L-.1-.13 L.1
 combo:'M-.42-.05 L-.27-.25 L-.07-.13 L-.02.18 L-.23.35 L-.43.22 Z M.06-.24 L.25-.39 L.44-.2 L.4.05 L.15.21 L.04.08 Z M-.32-.03 L-.12.01 M.17-.19 L.35-.13',
 };
 function emblem(c,id,color,fallback){c.strokeStyle=color;c.fillStyle=color;c.lineWidth=.052;c.lineCap='round';c.lineJoin='round';if(insignia[id]||HERO_INSIGNIA[id]){const p=new Path2D(insignia[id]||HERO_INSIGNIA[id]);c.stroke(p);}else{c.textAlign='center';c.textBaseline='middle';c.font='bold .57px "Segoe UI Symbol",sans-serif';c.fillText(fallback,0,.018);}}
+// Signature art keeps its original palette even when combat affinity changes.
+// The content profiles are immutable artwork defaults, not live battle stats.
+export function artworkElement(ball){
+  return ball.signature
+    ? (SIGNATURE_PROFILES[ball.classId]??CLASSES[ball.classId])?.element??ball.element
+    : ball.element;
+}
 // Restores the project's original 23c5c34 layered metal/core material, without
 // replacing current collision, weapon, portrait or interpolation code.
 export function orbSkin(b){
   const cl=CLASSES[b.classId]||CLASSES.basic,material=cl.material||cl.orbMaterial||(['tide','crystal','frost','returner','current','fracture','captor','rewind','mimic'].includes(b.classId)?'glass':'metal');
-  const color=b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;
+  const element=artworkElement(b);
+  const color=element==='neutral'?cl.color:ELEMENTS[element]?.color||cl.color;
   // Hero tier presentation has three stable bands; transient growth/parts are
   // rendered separately from server hero state, never baked into this cache.
   const band=HERO_INSIGNIA[b.classId]?(b.level>=19?5:b.level>=15?3:1):(b.level>=19?5:b.level>=15?4:b.level>=10?3:b.level>=5?2:b.level>=2?1:0),key=`${b.classId}/${color}/${band}/${material}`;

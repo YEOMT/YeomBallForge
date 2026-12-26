@@ -1,3 +1,4 @@
+import {challengeHint} from './matchup322.js';
 import {portrait,ballOf,htmlEsc as esc} from './ball-ui.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 import {preloadCores} from './visual-assets.js';
@@ -52,10 +53,10 @@ export class InvitePanel {
   update(){
     const s=this.s,m=s.me,inv=s.room.phase==='ACTIVE'&&!s.locked?invited(m):null;
     const id=inv?.inviteId,accepted=inv?.status==='accepted',receive=inv&&m.incomingChallenge&&!accepted;
+    const own=m.inventory?.slots?.[m.inventory.battleSlotId];
     const name=inv?esc(who(s.room,inv.opponent.id,inv.opponent.name)):'';
     if(!receive||id!==this.current?.inviteId)this.dismiss();
     if(inv&&id!==this.current?.inviteId&&s.options?.skin!=='orb'){
-      const own=m.inventory?.slots?.[m.inventory.battleSlotId];
       void preloadCores([own,inv.opponent].filter(b=>b?.classId));
     }
     this.current=inv;
@@ -65,7 +66,7 @@ export class InvitePanel {
       this.modal.innerHTML=`<div class="dc-head"><strong>대결 신청</strong><time data-dc-time></time></div>
         <div class="dc-hero">${portrait(b,'dc-portrait')}</div>
         <h2 id="dc-who" tabindex="-1" autofocus>${name}님이<br>대결을 신청했습니다</h2>
-        <p id="dc-ball">Lv.${effectiveDisplayLevel(b)} · ${esc(b.ballName||ballOf(b).name)}</p>
+        <p id="dc-ball">Lv.${effectiveDisplayLevel(b)} · ${esc(b.ballName||ballOf(b).name)}<br>${challengeHint(own,b)}</p>
         <div class="dc-actions"><button type="button" data-action="declineInvite" data-value="${esc(id)}">거절</button>
         <button type="button" data-action="acceptInvite" data-value="${esc(id)}">수락</button></div>`;
       this.modal.showModal();

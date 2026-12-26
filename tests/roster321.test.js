@@ -15,6 +15,7 @@ import {ELEMENTS,advantage} from '../packages/content/classes.js';
 import {signatureElement} from '../packages/content/economy.js';
 import {createArena,arenaSnapshot} from '../packages/sim/arena.js';
 import {DOMAIN_TIMING,updateZones} from '../packages/sim/signature-domains.js';
+import {SIGNATURE_CATALOG_ORDER} from '../packages/content/signature-elements.js';
 import {catalog} from '../public/ball-catalog.js';
 import {resolveBallVisual} from '../public/visual-assets.js';
 import {Room} from '../tools/connected-room.js';
@@ -31,7 +32,7 @@ const {choiceInfo}=await import('../public/signature-choice.js');
 hook.deregister();
 
 const fresh={sig_iai:['발도볼','wind'],sig_siege:['공성볼','machine'],sig_angler:['낚시볼','water'],
-  sig_bido:['비도볼','wind'],sig_judge:['재판볼','light']};
+  sig_bido:['비도볼','wind'],sig_judge:['재판볼','neutral']};
 const ids=Object.keys(fresh),active=Object.keys(classes);
 const basic='sig_pure_basic',pool=active.filter(id=>!classes[id].hidden&&id!==basic);
 const csv=file=>readFileSync(new URL('../spec/data/'+file+'-v321.csv',import.meta.url),'utf8')
@@ -185,23 +186,25 @@ test('R05 · locked practice slots and unrelated versions keep their original me
     tickPracticeLesson(lesson,500);assert.deepEqual(lesson.inventory,expected);
   }
 });
-test('R06 · 9×9 keeps the original five-element cycle and four neutral attributes',()=>{
-  const cycle=['fire','nature','earth','lightning','water'],all=[...cycle,'neutral','wind','machine','light'];
+test('R06 · 11×11 keeps the legacy cycle separate from the two directional signature cycles',()=>{
+  const cycle=['fire','nature','earth','lightning','water'],second=['light','dark','space','machine','wind'],all=[...cycle,...second,'neutral'];
   assert.deepEqual(new Set(Object.keys(ELEMENTS)),new Set(all));
   for(const a of all){
     assert.ok(ELEMENTS[a].icon&&ELEMENTS[a].name&&ELEMENTS[a].color);
     for(const b of all){
       const i=cycle.indexOf(a);
       const win=i>=0&&cycle[(i+1)%5]===b,loss=i>=0&&cycle[(i+4)%5]===b;
-      assert.equal(advantage(a,b,true),win?1.18:loss?.87:1);
+      const j=second.indexOf(a);
+      assert.equal(advantage(a,b,true),win||j>=0&&second[(j+1)%5]===b?1.06:1);
       assert.equal(advantage(a,b),win?1.2:loss?.85:1);
     }
   }
 });
 test('R06 · filters expose no undiscovered names, urls, element counts or alternate text in any stage',()=>{
-  const order=Object.keys(catalog);
+  const order=SIGNATURE_CATALOG_ORDER;
+  assert.deepEqual(new Set(order),new Set(Object.keys(catalog)));
   assert.equal(order[0],basic);
-  for(const [id,prior] of [['sig_iai','sig_fencing'],['sig_siege','sig_shooter'],['sig_angler','sig_current']])
+  for(const [id,prior] of [['sig_iai','sig_fencing'],['sig_siege','scrap_mech'],['sig_angler','sig_current']])
     assert.equal(order.indexOf(id),order.indexOf(prior)+1);
   const list={},zoom={};
   const shelf={querySelector:selector=>selector==='.sg-zoom'?zoom:list,querySelectorAll:()=>[],contains:()=>true};

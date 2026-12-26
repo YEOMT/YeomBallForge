@@ -1,3 +1,4 @@
+import {challengeHint} from './matchup322.js';
 import {damageBars} from './battle-awards.js';
 import {ChallengeBoard} from './challenge-board.js';
 import {isDuo,partnerInfo,duoEntry,duoBoard,myDuo,duoOutcome} from './duo316.js';
@@ -224,7 +225,7 @@ export class RankingView{
     if(isDuo(this.s.room))return duoBoard(this.s);
     const rows=rank.standings??rank.top10??[];
     const finishing=rows.find(p=>p.id===m.id)?.status==='finishing';
-    const meReady=this.challengeReady(rows,m);
+    const meReady=this.challengeReady(rows,m),chosen=this.battleSelected();
     return `<ol class="rank-board rank-full-board">${rows.map((p,i)=>{
       const art=p.entryBall??p.lastBall,mine=p.id===m.id;
       const label=mine?'나':p.availabilityLabel??(p.connected===false?'재접속 대기':'');
@@ -233,7 +234,7 @@ export class RankingView{
         m.outgoingChallenge?.opponent.id===p.id?'수락 대기':this.sendingTo===p.id?'신청 중':
         p.challengeable?'도전 신청':'바쁨';
       return `<li class="${mine?'mine':''}"><span>${p.rank||i+1}</span><strong>${art?portrait(art,'rank-badge'):''}${esc(who(this.s.room,p.id,p.name))}
-        ${art?`<small class="rank-last">Lv.${displayLevelText(art)} ${esc(art.ballName||ballOf(art).name)}</small>`:''}<small class="rank-availability">${esc(label)}</small>${scoreParts(p)}</strong>
+        ${art?`<small class="rank-last">Lv.${displayLevelText(art)} ${esc(art.ballName||ballOf(art).name)}</small>`:''}<small class="rank-availability">${esc(label)}</small>${mine?'':challengeHint(chosen,p.entryBall)}${scoreParts(p)}</strong>
         <div class="rank-challenge-cell"><b>${leagueTotal(p)}</b>${mine?'':`<button type="button" class="sf-button rank-challenge" data-action="challenge" data-value="${esc(p.id)}" ${off?'disabled':''} aria-label="${esc(who(this.s.room,p.id,p.name))}에게 도전 신청" title="${esc(!meReady?(finishing?'경기 결과 연출이 끝나면 도전할 수 있어요.':isTeamRoom(this.s.room)?'강화와 선택을 마치고 대기를 해제하세요.':'출전 공을 선택하고 대기를 마쳐 주세요.'):p.challengeReason||'이 상대에게 도전')}">${labelAction}</button>`}</div></li>`;
     }).join('')||'<li class="rank-board-empty">첫 순위를 준비하고 있어요.</li>'}</ol>`;
   }

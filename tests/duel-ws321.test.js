@@ -69,7 +69,7 @@ test('X03 · solo consent, resume, replay and a teacher-led cup over local WebSo
   await until(()=>room.ranking.active.size===0,'settlement',240);
   assert.equal(match.status,'complete');
   const replay=await send(back,'replay',{matchId});
-  assert.equal(replay.snapshot.abilityRevision,26);
+  assert.equal(replay.snapshot.abilityRevision,27);
   const reader=createReplayFrameReader(replay);
   try{
     const frame=await reader.get(reader.length-1);

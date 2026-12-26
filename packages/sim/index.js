@@ -1,4 +1,4 @@
-import {signatureBuild,signatureCombatFields} from '../content/signature-build.js';
+import {signatureBuild,combatElement,signatureCombatFields} from '../content/signature-build.js';
 import { COMBAT } from '../content/classes.js';
 import { createArena, stepArena, arenaSnapshot } from './arena.js';
 import { randomStream, shuffled } from './random.js';
@@ -98,7 +98,7 @@ export function createCompetition(builds, mode = 'tournament', seed = 1, battleI
   if(options.seedOrder && (mode!=='tournament'||options.seedOrder.length!==builds.length||
     new Set(options.seedOrder).size!==builds.length||options.seedOrder.some(id=>!builds.some(b=>b.id===id))))
     throw new RangeError('시드는 모든 참가자를 한 번씩 포함해야 합니다.');
-  const frozen = builds.map(b => ({ ...signatureCombatFields(b),id: b.id, name: b.name, level: b.level, classId: b.classId, element: b.element,
+  const frozen = builds.map(b => ({ ...signatureCombatFields(b),id: b.id, name: b.name, level: b.level, classId: b.classId, element: combatElement(b),
     ballId: b.ballId ?? null, path: b.path ?? null,traitId:b.traitId??null, tier: 20 - Math.max(0, Math.min(19, Number(b.level) || 0)) }));
   const c = {
     baseId: battleId, battleId: battleId + '/tournament', mode, stage: 'tournament', builds: frozen,

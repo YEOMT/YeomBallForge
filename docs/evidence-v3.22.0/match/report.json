@@ -1,0 +1,458 @@
+{
+  "chromium": "159.0.8154.113",
+  "cases": [
+    {
+      "classes": [
+        "sig_daldong",
+        "sig_eclosion"
+      ],
+      "mode": "solo",
+      "elements": [
+        "fire",
+        "nature"
+      ],
+      "hits": [
+        859,
+        624
+      ],
+      "tick": 1365
+    },
+    {
+      "classes": [
+        "sig_daldong",
+        "sig_angler",
+        "sig_eclosion",
+        "frost"
+      ],
+      "mode": "duo",
+      "elements": [
+        "fire",
+        "water",
+        "nature",
+        "water"
+      ],
+      "hits": [
+        803,
+        589,
+        817,
+        1307
+      ],
+      "tick": 1456
+    }
+  ],
+  "errors": [],
+  "screens": [
+    {
+      "file": "dist-challenge-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-challenge-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-challenge-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-challenge-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-challenge-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-challenge-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-challenge-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-challenge-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-invite-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-invite-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-invite-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-invite-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-solo-result-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-solo-result-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-solo-result-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-solo-result-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-solo-result-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-solo-result-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-solo-result-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-solo-result-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-duo-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-duo-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "local-duo-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-duo-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "local-duo-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-duo-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "dist-duo-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "local-duo-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-duo-result-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-duo-result-390.png",
+      "width": 390,
+      "height": 844,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "dist-duo-result-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "local-duo-result-768.png",
+      "width": 768,
+      "height": 1024,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "local-duo-result-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-duo-result-844.png",
+      "width": 844,
+      "height": 390,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    },
+    {
+      "file": "local-duo-result-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "내 데미지 +6%",
+        "상대 데미지 +6%"
+      ]
+    },
+    {
+      "file": "dist-duo-result-1366.png",
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "broken": 0,
+      "clipped": 0,
+      "text": [
+        "상성 없음",
+        "상성 없음"
+      ]
+    }
+  ]
+}

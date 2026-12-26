@@ -282,7 +282,12 @@ export function runFinisher(ctx,pick,s,events){
     case 'hourglass':
       if(A&&!n){
         const last=cast.wounds.length?cast.wounds:[S];
-        for(const p of last)line('return-time',clip(p),e,16,Math.min(65,62/last.length+(p.damage??0)*.2),{life:18,delay:9,damageCopy:p.damage>0});
+        // Only the new hit is elemental. The wound is a share of HP already lost.
+        const base=62/last.length;
+        for(const p of last){
+          const power=Math.min(65,base+(p.damage??0)*.2);
+          line('return-time',clip(p),e,16,power,{life:18,delay:9,damageCopy:p.damage>0,freshShare:base/power});
+        }
       }
       if(!A){
         // The second fixed imprint pays more only on a real crossing.

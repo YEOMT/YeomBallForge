@@ -8,7 +8,7 @@ import { ensure, PREPARATION } from '../../packages/protocol/index.js';
 import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
 import { INVENTORY_SLOTS,createInventory, fundInventory, inventoryBuild, createBall, ensureInventoryCore, resetInventoryBall, deleteBall, setStorageLock, mutateBall,selectBall,selectBattleBall } from '../../packages/content/inventory.js';
 import {signatureResetQuote} from '../../packages/content/signature-economy.js';
-import {signatureHiddenEligible,signatureBuild,validateSignatureRef,expireSignatureOffer,signatureCombatFields} from '../../packages/content/signature-build.js';
+import {signatureHiddenEligible,signatureBuild,validateSignatureRef,expireSignatureOffer,combatElement,signatureCombatFields} from '../../packages/content/signature-build.js';
 import {choiceSlots,entryPreview,forgetSlot,freezeEntry,needsChoice,rememberEntry} from './tournament-entry.js';
 import {LEAGUE_RULES,placementRating} from '../../packages/content/league.js';
 import {streakReward} from '../../packages/content/signature-economy.js';
@@ -32,7 +32,7 @@ const finiteBody=b=>Number.isFinite(b.x)&&Number.isFinite(b.y)&&Number.isFinite(
 // A read-only history projection. Keep the complete frozen source on the
 // participant; these identifiers never replace current inventory revisions.
 const initialBuildSummary=b=>b?{...signatureCombatFields(b),slotId:b.slotId,instanceId:b.instanceId,level:b.level,
-  ballId:b.ballId,classId:b.classId,path:b.path,element:b.element,
+  ballId:b.ballId,classId:b.classId,path:b.path,element:combatElement(b),
   traitId:b.traitId??null,hiddenClass:b.hiddenClass??null}:null;
 const validSlot=id=>Number.isInteger(id)&&id>=0&&id<INVENTORY_SLOTS;
 const round=v=>Math.round(v*100)/100;
@@ -265,7 +265,7 @@ export class RankingSession {
   snapshotBuild(p,slotId) {
     const b=inventoryBuild(p.inventory,slotId);
     return {...signatureCombatFields(b),id:p.id,name:p.name,instanceId:b.instanceId,slotId,...(this.signature?{generation:b.generation}:{}),level:b.level,tier:tierOf(b.level),classId:b.classId,
-      ballId:b.ballId,profileId:b.profileId??b.classId,path:b.path,element:b.element,traitId:b.traitId??null,
+      ballId:b.ballId,profileId:b.profileId??b.classId,path:b.path,element:combatElement(b),traitId:b.traitId??null,
       buildRevision:b.revision,buildVersion:b.buildVersion??'2.5.0'};
   }
   queue(p,slotId,instanceId,buildRevision) {

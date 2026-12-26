@@ -1,0 +1,41 @@
+/* Keep the compact ranking rows fixed when a player switches their entry. */
+.elm322{font-weight:750;font-size:13px;line-height:1.35;letter-spacing:-.02em}
+.elm322.plus{color:#bffc80}
+.elm322.against{color:#ffbb9b}
+.elm322.even,.elm322.pending{color:#becde0}
+.challenge-board .rank-board li>div>.elm322,.rank-full-board .elm322{
+  display:block;font-size:12px;line-height:16px
+}
+.challenge-board .rank-board li>div:has(.elm322){line-height:1.2}
+.challenge-board .rank-board li>div:has(.elm322) .rank-badge{margin-top:4px}
+.dc-invite .elm322{display:inline-block;margin-top:4px;font-size:14px}
+.lab-versus+.elm322{display:block;text-align:center;margin-bottom:10px}
+.damage319 .match322{
+  display:block;text-align:left;margin:8px 0 0;padding:7px 0 0;background:none;
+  border:0;border-top:1px solid #324655;color:#cbdaec;font-size:13px;line-height:1.4
+}
+.damage319 .match322 summary{
+  font:inherit;font-weight:700;cursor:pointer;color:#c9edff;line-height:26px;padding:0
+}
+.targets322{
+  display:grid;gap:4px;margin:8px auto 0;padding:0;list-style:none;
+  width:min(100%,580px);text-align:left
+}
+.targets322 li{
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto;
+  border-radius:7px;gap:6px;padding:5px 8px;color:#c6d6e7;background:#081524;
+  font-size:13px;font-weight:600;line-height:1.4
+}
+.targets322 li b{color:#f1f6fa;font-weight:750}
+.targets322 li>span{overflow-wrap:anywhere;min-width:0}
+.targets322 li>.elm322{text-align:right;white-space:nowrap}
+.targets322 li>i{height:auto;font-size:11px;font-style:normal;color:#92a8bf;background:none}
+@media(max-width:480px){
+  .targets322 li{font-size:12px;gap:4px;padding:5px}
+  .targets322 li>.elm322{font-size:12px}
+}
+@media(max-height:500px){
+  .d316-consent .targets322{margin-top:5px;gap:2px}
+  .d316-consent .targets322 li{padding-block:2px}
+  .d316-consent .targets322+.d316-tools{margin-top:6px}
+}

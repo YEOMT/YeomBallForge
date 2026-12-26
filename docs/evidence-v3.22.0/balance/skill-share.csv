@@ -1,0 +1,5 @@
+cohort,n,offWins,onWins,offPct,onPct,pp,changed,changedPct,gain,loss,offMeanSec,offMedianSec,offKo,offDoubleKo,offTime,offGoldenWins,offGoldenPct,offGoldenOutGames,offGoldenOutPct,offOuts,off1v2,offComebacks,offSkillSharePct,offSkillHitsPerGame,onMeanSec,onMedianSec,onKo,onDoubleKo,onTime,onGoldenWins,onGoldenPct,onGoldenOutGames,onGoldenOutPct,onOuts,on1v2,onComebacks,onSkillSharePct,onSkillHitsPerGame
+하위,1968,1027,1189,52.18,60.42,8.23,172,8.74,167,5,25.76,25.9,1694,139,135,0,0,0,0,0,0,0,28.25,4.08,25.15,25.06,1697,152,119,0,0,0,0,0,0,0,28.17,3.96
+중하위,1920,934,1099,48.65,57.24,8.59,165,8.59,165,0,24.24,23.88,1731,90,99,0,0,0,0,0,0,0,60.76,10.43,23.59,23.23,1766,72,82,0,0,0,0,0,0,0,60.58,10.16
+중상위,1872,1045,1149,55.82,61.38,5.56,116,6.2,110,6,16.49,15.4,1725,124,23,0,0,0,0,0,0,0,78.02,13.99,15.98,14.94,1731,122,19,0,0,0,0,0,0,0,77.98,13.55
+상위,1872,882,1057,47.12,56.46,9.35,199,10.63,187,12,16.95,15.55,1772,82,18,0,0,0,0,0,0,0,85.33,30.03,16.43,15.04,1784,75,13,0,0,0,0,0,0,0,85.33,29.12

@@ -1,7 +1,10 @@
+import {signatureBonus} from './signature-elements.js';
 import { HERO_PROFILES } from './heroes.js';
 import { NEW_PROFILES } from './new-profiles.js';
 // World units and fixed 60 Hz ticks. These numbers are shared by the server and codex.
 export const ELEMENTS = {
+  dark: { id: 'dark', name: '어둠', icon: '☾', color: '#9864cf' },
+  space: { id: 'space', name: '시공', icon: '◴', color: '#5476ce' },
   wind: { id: 'wind', name: '바람', icon: '≋', color: '#299ab9' },
   machine: { id: 'machine', name: '기계', icon: '⬢', color: '#828c27' },
   light: { id: 'light', name: '빛', icon: '✦', color: '#e2ad33' },
@@ -148,8 +151,9 @@ export const COMBAT = Object.freeze({
 
 // Historical arenas keep the original two-argument rule.
 export function advantage(attacker, defender, signature = false) {
+  if (signature) return signatureBonus(attacker,defender);
   const element = ELEMENTS[attacker];
-  if (element?.strong === defender) return signature ? 1.18 : 1.20;
-  if (element?.weak === defender) return signature ? .87 : .85;
+  if (element?.strong === defender) return 1.20;
+  if (element?.weak === defender) return .85;
   return 1;
 }

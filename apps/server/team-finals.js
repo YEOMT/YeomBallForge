@@ -5,7 +5,7 @@ import {championshipPlan,duoBracket,advanceBracket,cupPodium} from '../../packag
 import {sealDuo,DUO_FRAME_INTERVAL} from './league316.js';
 import {validatePoints,scoreResult,winnerForScore} from '../../packages/content/team-finals.js';
 import {effectiveDisplayLevel,tierOf} from '../../packages/content/economy.js';
-import {signatureCombatFields} from '../../packages/content/signature-build.js';
+import {combatElement,signatureCombatFields} from '../../packages/content/signature-build.js';
 import {createArena,stepArena,arenaSnapshot} from '../../packages/sim/index.js';
 import {REPLAY_FRAME_ENCODING,REPLAY_CODEC_LIMITS,validateReplayRecord} from '../../packages/replay/frame-codec.js';
 import {recordedFrames} from './replay-record.js';
@@ -22,7 +22,7 @@ const active=new Set(['countdown','live','holding']);
 function entrant(p){
   const b=p.build;
   const build={...signatureCombatFields(b),id:p.id,name:p.name,level:b.level,tier:tierOf(b.level),
-    classId:b.classId,ballId:b.ballId,element:b.element,path:b.path,traitId:b.traitId};
+    classId:b.classId,ballId:b.ballId,element:combatElement(b),path:b.path,traitId:b.traitId};
   Object.freeze(build.augmentPicks);
   return Object.freeze(build);
 }

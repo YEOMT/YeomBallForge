@@ -1,3 +1,4 @@
+import {challengeHint} from './matchup322.js';
 import {htmlEsc as esc,ballOf,portrait} from './ball-ui.js';
 import {displayLevelText} from './packages/content/economy.js';
 import {leagueTotal} from './league-score.js';
@@ -47,6 +48,7 @@ export class ChallengeBoard{
     // The next state packet can arrive before the browser's scroll event.
     if(!reset&&this.list.scrollTop>0)this.top=this.list.scrollTop;
     const all=room.ranking?.standings??[],current=new Map(all.map(p=>[p.id,p]));
+    const chosen=v.battleSelected();
     const ready=v.challengeReady(all,me),query=this.search.value.trim().toLowerCase();
     const hold=!reset&&(this.pressing||this.top>0)&&this.order;
     const fresh=all.filter(p=>(!this.only.checked||p.challengeable)&&
@@ -74,7 +76,8 @@ export class ChallengeBoard{
       if(this.list.children[i]!==row)this.list.insertBefore(row,this.list.children[i]??null);
       const name=who(room,id,p.name);
       const info=(art?portrait(art,'rank-badge'):'')+'<strong>'+esc(name)+'</strong><small>'+
-        (art?'Lv.'+displayLevelText(art)+' '+esc(art.ballName||ballOf(art).name):esc(p.availabilityLabel||''))+'</small>';
+        (art?'Lv.'+displayLevelText(art)+' '+esc(art.ballName||ballOf(art).name):esc(p.availabilityLabel||''))+'</small>'+
+        (mine?'':challengeHint(chosen,p.entryBall));
       const [place,desc,points,button]=row.children;
       if(row.info!==info){desc.innerHTML=info;row.info=info;}
       if(place.textContent!==String(rank))place.textContent=rank;

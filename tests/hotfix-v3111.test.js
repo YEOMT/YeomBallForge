@@ -171,7 +171,7 @@ test('pendulum · off-arc contacts cannot spend A/B/C or double the centre attac
 test('new signature elements apply in damage settlement, two-argument rules stay historical',()=>{
   const cycle=['fire','nature','earth','lightning','water'];
   for(const [i,attacker] of cycle.entries()){
-    for(const [offset,current,legacy] of [[1,1.18,1.20],[4,.87,.85],[2,1,1],[0,1,1]]){
+    for(const [offset,current,legacy] of [[1,1.06,1.20],[4,1,.85],[2,1,1],[0,1,1]]){
       const defender=cycle[(i+offset)%5],a=pair('sig_pure_basic',2,122),[b,t]=a.balls;
       assert.equal(advantage(attacker,defender),legacy);
       assert.equal(advantage(attacker,defender,true),current);

@@ -11,6 +11,7 @@ import {createArena,arenaSnapshot} from '../packages/sim/arena.js';
 import * as names from '../packages/sim/attack-names.js';
 import {ClarityFeed} from '../public/clarity-feed.js';
 import {drawClarity} from '../public/clarity-ink.js';
+import {SIGNATURE_CATALOG_ORDER} from '../packages/content/signature-elements.js';
 import {catalog} from '../public/ball-catalog.js';
 import {cardText,cardDetails} from '../public/choice-copy.js';
 
@@ -56,16 +57,18 @@ test('student copy covers all 1,150 choices including optional details without t
   assert.match(html,/<details class="sig-choice-detail">.*첫 회전만/);
 });
 test('catalog order is separate from roster, hidden identity is private and elements agree with live builds',()=>{
-  const order=Object.keys(classes),ids=Object.keys(catalog);
-  assert.deepEqual(ids.slice(0,6),['sig_pure_basic','crimson','frost','bolt','mace','seed']);
+  const order=Object.keys(classes),ids=SIGNATURE_CATALOG_ORDER;
+  assert.deepEqual(new Set(ids),new Set(Object.keys(catalog)));
+  assert.deepEqual(ids.slice(0,6),['sig_pure_basic','sig_brawler','sig_one_punch','cue_master','sig_dice','sig_golden']);
   assert.deepEqual(new Set(ids),new Set(order));
-  assert.equal(ids.filter(id=>signatureElement(id)==='neutral').length,31);
+  assert.equal(ids.filter(id=>signatureElement(id)==='neutral').length,10);
   assert.equal(signatureElement('sig_eclosion'),'nature');
-  for(const id of ['sig_bomb_reborn','sig_polarity'])assert.equal(signatureElement(id),'neutral');
+  assert.equal(signatureElement('sig_bomb_reborn'),'fire');
+  assert.equal(signatureElement('sig_polarity'),'lightning');
   for(const id of ids)assert.equal(signaturePreset(id,19).element,signatureElement(id));
   assert.equal(classes.sig_eclosion.hidden,true);
   assert.doesNotMatch(guideMarkup([]),/우화볼|sig_eclosion/);
-  assert.match(guideMarkup(['sig_eclosion']),/우화볼<small>✳ 자연/);
+  assert.match(guideMarkup(['sig_eclosion']),/data-kind="nature">[^]*?우화볼<small>변신/);
   assert.deepEqual(Object.keys(classes),order);
 });
 test('v3.16.0 practice refreshes the live butterfly only, leaving the saved loadout untouched',()=>{
@@ -134,4 +137,26 @@ test('duo names and slot markers never enter the playfield or the damage label f
   drawDuoZones(ctx,f);drawDuoMarks(ctx,f,f.balls,'b1');
   const layers=drawClarity(ctx,info,f.balls,{w:390,h:500,scale:1,ox:0,oy:0,hudHeight:60,dpr:1},{});
   assert.deepEqual(layers,[]);
+});
+
+
+test('v3.22 · independent element inspection on ordinary and rare cards, in draw order',()=>{
+  const plain=['sig_pure_basic','sig_rail','seed','sig_paint','prism','hourglass'];
+  const rare=['sig_golden_spin','gomu_pirate','sig_eclosion'];
+  for(const candidates of [plain,rare]){
+    const hidden=candidates===rare;
+    const me={level:1,slotId:0,tickets:10,pendingChoice:hidden?'hidden-offer':'class',
+      [hidden?'hiddenOffer':'classOffer']:{offerId:'choices',candidates,expiresAt:1000}};
+    const html=signatureForge({room:{phase:'FORGE'},me});
+    const actions=[...html.matchAll(/data-action="(?:hidden|sigPreview)" data-value="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(actions.filter(id=>id!=='no'),candidates);
+    assert.equal((html.match(/class="sig-inspect"/g)||[]).length,candidates.length);
+    assert.equal((html.match(/class="sig-element"/g)||[]).length,candidates.length);
+    assert.match(html,/빛<\/em>/);
+    assert.match(html,/어둠에게 주는 데미지 \+6%/);
+    assert.match(html,/바람에게 받는 데미지 \+6%/);
+    assert.match(html,/무속성<\/em>/);
+    assert.match(html,/주는 데미지와 받는 데미지 모두 그대로/);
+    assert.doesNotMatch(html,/×1\.20|×0\.85|화염 속성|물결|공용 속성|undefined/);
+  }
 });

@@ -116,6 +116,7 @@ export function makeContext(a,self,enemy,m){
         pull:clamp(spec.pull??0,-25,25),interval:Math.max(8,spec.interval??Infinity),
         knockback:clamp((spec.knockback??0)*(chain?.push?1.18:1),-240,300),slow:clamp(spec.slow??0,0,90),
         damage:clamp(damage,0,priority===3?74:28),next:from};
+      if(o.damageCopy)o.freshShare=spec.freshShare??0;
       if(a.duo)Object.assign(o,{teamId:self.teamId,rootAttackId:root.id,targetId:enemy.id});
       if(spec.onClose)sig.closingStrike=o;
       a.sig.objects.push(o);ctx.effects++;
@@ -374,7 +375,7 @@ function resolveShape(a,m,b,t,zone,o,x,y){
     // burning, simultaneous KO and decision ledger as the rest of the arena.
     m.hit(a,b,t,'signature-'+o.kind,amount/b.atk,o,{attackId:o.root.id,abilityId:o.abilityId,
       signatureRoot:o.root,signatureDomain:o.domainId,signatureLimit:limit,
-      reflected:o.reflected,creatorId:o.creatorId,damageCopy:o.damageCopy,
+      reflected:o.reflected,creatorId:o.creatorId,damageCopy:o.damageCopy,freshShare:o.freshShare,
       nx:factor*Math.cos(angle),ny:factor*Math.sin(angle),push:Math.abs(o.knockback),slowTicks:o.slow,
       derived:true,procDepth:1,reasonTags:['signature',o.kind]});
     if(!o.pierce&&o.interval===Infinity&&!o.pull){

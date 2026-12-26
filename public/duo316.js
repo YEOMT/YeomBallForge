@@ -1,3 +1,4 @@
+import {duoPreview} from './matchup322.js';
 import {portrait,htmlEsc as esc} from './ball-ui.js';
 
 const primary='sf-primary';
@@ -108,6 +109,7 @@ export function consentPanel(s){
   return '<section role="region" aria-label="듀오 대결 수락" class="d316-consent">'+
     '<header><strong>'+(invite.kind==='final'?'결선':'듀오 도전')+' · '+count+'/4 수락</strong>'+(count===4?'전장 대기':clock('invite',invite.remainingMs))+'</header>'+
     '<div class="d316-versus"><div>'+rows.slice(0,2).join('')+'</div><div>'+rows.slice(2).join('')+'</div></div>'+
+    duoPreview([invite.seats.slice(0,2),invite.seats.slice(2)],s.me.id)+
     '<div class="d316-tools">'+(!mine.accepted?control('duo.consent','대결 수락',invite.id,off,primary):'')+
     control('duo.withdraw',mine.accepted?'수락 취소':'거절',invite.id,off)+'</div></section>';
 }

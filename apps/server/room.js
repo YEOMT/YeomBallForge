@@ -10,7 +10,7 @@ import { tierOf, ECONOMY_VERSION, ECONOMY_RULES } from '../../packages/content/e
 import { createCompetition, stepCompetition, competitionSnapshot, arenaSnapshot } from '../../packages/sim/index.js';
 import {SIGNATURE_RULESET,SIGNATURE_META,signatureName} from '../../packages/content/signature-v3.js';
 import {SIGNATURE_ECONOMY} from '../../packages/content/signature-economy.js';
-import {initialSignature,signatureBuild,signatureCombatFields} from '../../packages/content/signature-build.js';
+import {initialSignature,signatureBuild,combatElement,signatureCombatFields} from '../../packages/content/signature-build.js';
 import { initialBuild, buildReady } from './forge.js';
 import { forgeAction, FORGE_COMMANDS, publicBuild } from './forge-actions.js';
 import {assignedSlot,entryPreview,entryReady} from './tournament-entry.js';
@@ -168,7 +168,7 @@ export class Room {
         }
         ensure(this.settings.mode==='tournament'||this.ranking?.finalsStarted,'새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
         const builds = this.active().map(p => ({ ...signatureCombatFields(p.build),id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
-          classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: p.build.element, traitId:p.build.traitId }));
+          classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: combatElement(p.build), traitId:p.build.traitId }));
         this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'),seedOrder?{seedOrder}:{});
         this.teacher.focus=this.competition.active[0]?.id??null;
         this.teacher.pinnedMatchId=null;this.lastBroadcast=null;this.broadcastHoldUntilTick=0;
@@ -595,7 +595,7 @@ export class Room {
     const players = [...this.students.values()].map(s => ({
       id: s.id, name: s.name, connected: Boolean(s.socket), waiting: s.waiting,
       locked: s.build.locked, level: s.build.level, tier: tierOf(s.build.level), classId: s.build.classId,
-      ballId: s.build.ballId, path: s.build.path, element: s.build.element,
+      ballId: s.build.ballId, path: s.build.path, element: combatElement(s.build),
       ...(isTeacher ? { answered: s.answered, correct: s.correct, best: s.build.best } : {})
     }));
     const build=publicBuild(p.build);

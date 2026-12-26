@@ -21,7 +21,7 @@ import {drawClarity} from './clarity-ink.js';
 import {drawLink} from './signature-ink.js';
 import {CLASSES, SIGNATURE_PROFILES, ELEMENTS} from './packages/content/classes.js';
 import {PresentationClock,HpTrail} from './presentation.js';
-import {drawOrb} from './orb-materials.js';
+import {artworkElement,drawOrb} from './orb-materials.js';
 import {drawCombatHud,hudHeight as getHudHeight} from './combat-hud.js';
 import {startFinish,advanceFinish,drawFinishWorld,drawFinishTitle,VICTORY_AT,VICTORY_HOLD} from './final-impact.js';
 import {drawBattleOverlay} from './impact-hud.js';
@@ -68,7 +68,11 @@ function lowDamageLabel(c,text,x,y,size,color,font){
   c.drawImage(label.canvas,x-label.canvas.width/2,y-label.baseline);
 }
 export function renderDiagnostics(){return {portraits:assetLoadStats().portraits,damageLabels:labelCount(),damageLabelLimit:LABEL_LIMIT};}
-function colorOf(b){const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;return cl.hidden||b.element==='neutral'?cl.color:ELEMENTS[b.element]?.color||cl.color;}
+function colorOf(b){
+  const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic;
+  const element=artworkElement(b);
+  return cl.hidden||element==='neutral'?cl.color:ELEMENTS[element]?.color||cl.color;
+}
 function sprite(ctx,b,x,y,r,mode='painted-core',live=false){
   if(mode==='painted-core'&&(paintCore(ctx,b,x,y,r,live)||paintCorePlaceholder(ctx,b,x,y,r)))return;
   const cl=SIGNATURE_PROFILES[b.classId]||CLASSES[b.classId]||CLASSES.basic,color=colorOf(b),img=mode==='orb'?null:legacyImage(b);
