@@ -1,0 +1,26 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": {
+    "mobile": {
+      "readyMs": 400,
+      "observedMs": 448,
+      "scripts": 53,
+      "images": 10,
+      "transferBytes": 234168
+    },
+    "desktop": {
+      "readyMs": 323,
+      "observedMs": 384,
+      "scripts": 53,
+      "images": 10,
+      "transferBytes": 572847
+    },
+    "visibility": "visible",
+    "samples": [],
+    "backgroundFixture": true,
+    "sessionPaused": true
+  },
+  "errors": [],
+  "expected": []
+}

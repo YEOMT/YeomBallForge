@@ -1,0 +1,13 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": {
+    "homeSource": "https://github.com/YEOMT/YeomBallForge/tree/main",
+    "setupSource": "https://github.com/YEOMT/YeomBallForge/tree/main",
+    "leadingZero": "https://yeomt.github.io/YeomBallForge/?code=001204",
+    "practice": true,
+    "guide": true
+  },
+  "errors": [],
+  "expected": []
+}

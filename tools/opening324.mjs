@@ -535,12 +535,58 @@ async function faults(){
   return {probeLoss:true,createAckLoss:true,manualRetries:1,automaticResends:0,delayedResponseMs:900,
     versionMismatchBlocked:true,stoppedServerPractice:true,submitUnchanged:true};
 }
+async function cold(){
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:3});
+  const p=await page({context,motion:'no-preference'});
+  await p.goto(base);
+  await decode(p);
+  const metrics=async p=>p.evaluate(()=>{
+    const resources=performance.getEntriesByType('resource');
+    return {readyMs:window.interactiveAt,observedMs:Math.round(performance.now()),
+      scripts:resources.filter(r=>/\.js$/.test(r.name)).length,
+      images:resources.filter(r=>r.initiatorType==='img').length,
+      transferBytes:resources.filter(r=>r.initiatorType==='img').reduce((n,r)=>n+r.transferSize,0)};
+  });
+  const mobile=await metrics(p);
+  const visibility=await p.evaluate(()=>{
+    window.visibilitySamples=[];
+    document.addEventListener('visibilitychange',()=>window.visibilitySamples.push(document.visibilityState));
+    return document.visibilityState;
+  });
+  const other=await context.newPage();
+  await other.bringToFront();await delay(200);
+  await p.bringToFront();await delay(200);
+  const samples=await p.evaluate(()=>window.visibilitySamples);
+  if(!samples.includes('hidden')){
+    // Many headless windows remain "visible" in background tabs. Exercise the
+    // exact same event handler, recording explicitly that this was a fixture.
+    await p.evaluate(()=>{
+      Object.defineProperty(document,'hidden',{configurable:true,value:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    assert.equal(await p.locator('.star-actor img').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+    await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
+  }
+  assert.equal(await p.locator('.star-actor img').first().evaluate(el=>getComputedStyle(el).animationPlayState),'running');
+  await context.close();
+  const q=await page({width:1920,height:1080,motion:'no-preference'});
+  await q.goto(base);await decode(q);
+  const desktop=await metrics(q);
+  await q.locator('[data-open=create]').click();
+  await q.getByText('수업 서버 연결됨',{exact:true}).waitFor();
+  await q.locator('.entry-form [type=submit]').click();
+  await q.locator('[data-qr]').waitFor();
+  assert.ok(await q.locator('#home').isHidden());
+  assert.equal(await q.locator('.star-actor img').first().evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+  await q.close();
+  return {mobile,desktop,visibility,samples,backgroundFixture:!samples.includes('hidden'),sessionPaused:true};
+}
 const targets=process.argv.slice(2);
 try{
   for(engine of process.env.OPENING_ENGINES?.split(',')||['chromium','webkit']){
     browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:process.env.WEBKIT_PATH});
     try{
-      for(const [key,run] of Object.entries({responsive,posters,skills,loading,pages,faults,entries})){
+      for(const [key,run] of Object.entries({cold,responsive,posters,skills,loading,pages,faults,entries})){
         if(targets.length&&!targets.includes(key))continue;
         console.log(engine,key);
         const result=await run();

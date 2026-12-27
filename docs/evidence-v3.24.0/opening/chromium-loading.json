@@ -1,0 +1,147 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": {
+    "interactiveMs": 672,
+    "before": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "actions": [
+        [
+          19.19,
+          628.81,
+          196.23,
+          52
+        ],
+        [
+          225.42,
+          628.81,
+          145.38,
+          52
+        ],
+        [
+          71.55,
+          690.81,
+          74.53,
+          44
+        ],
+        [
+          170.08,
+          690.81,
+          61.53,
+          44
+        ],
+        [
+          255.61,
+          690.81,
+          62.83,
+          44
+        ]
+      ],
+      "tooSmall": [],
+      "collisions": []
+    },
+    "after": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "actions": [
+        [
+          19.19,
+          628.81,
+          196.23,
+          52
+        ],
+        [
+          225.42,
+          628.81,
+          145.38,
+          52
+        ],
+        [
+          71.55,
+          690.81,
+          74.53,
+          44
+        ],
+        [
+          170.08,
+          690.81,
+          61.53,
+          44
+        ],
+        [
+          255.61,
+          690.81,
+          62.83,
+          44
+        ]
+      ],
+      "tooSmall": [],
+      "collisions": []
+    },
+    "fallback": {
+      "width": 390,
+      "height": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "actions": [
+        [
+          19.19,
+          628.81,
+          196.23,
+          52
+        ],
+        [
+          225.42,
+          628.81,
+          145.38,
+          52
+        ],
+        [
+          71.55,
+          690.81,
+          74.53,
+          44
+        ],
+        [
+          170.08,
+          690.81,
+          61.53,
+          44
+        ],
+        [
+          255.61,
+          690.81,
+          62.83,
+          44
+        ]
+      ],
+      "tooSmall": [],
+      "collisions": []
+    },
+    "paused": "paused"
+  },
+  "errors": [],
+  "expected": [
+    [
+      404,
+      "/assets/ui/opening324/P01-640.webp"
+    ],
+    [
+      "console",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    [
+      404,
+      "/assets/ball-v32/classes/iai/ball_iai_icon.png"
+    ],
+    [
+      "console",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  ]
+}

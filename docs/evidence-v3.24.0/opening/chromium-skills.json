@@ -1,0 +1,114 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": {
+    "ordinary": [
+      "sig_iai",
+      "sig_meteor",
+      "sig_pure_basic",
+      "sig_daesong",
+      "sig_balloon",
+      "bolt",
+      "gravity",
+      "sig_one_punch",
+      "frost",
+      "crimson",
+      "seed",
+      "sig_current",
+      "sig_bomb_reborn",
+      "sig_sporearmor",
+      "sig_vampire",
+      "blade",
+      "sig_twin_shadow",
+      "summoner",
+      "beam",
+      "prism",
+      "scrap_mech",
+      "sig_polarity",
+      "mace",
+      "sig_mason",
+      "sig_potential",
+      "sig_rail",
+      "portal",
+      "hourglass",
+      "sig_taichi",
+      "sig_pendulum",
+      "crystal",
+      "sig_dice",
+      "sig_brawler",
+      "sig_fencing",
+      "sig_shooter",
+      "sig_paint",
+      "sig_rebound",
+      "cue_master"
+    ],
+    "hiddenGuideFixture": [
+      [
+        "gomu_pirate",
+        "늘어난 주먹과 몸의 반동"
+      ],
+      [
+        "muhahan",
+        "푸른 경계에 멈추는 궤적"
+      ],
+      [
+        "sig_warlord",
+        "잡아서 회전 후 던지기"
+      ],
+      [
+        "sig_golden_spin",
+        "황금장방형과 나선형 충격"
+      ],
+      [
+        "sig_daldong",
+        "열네 번째 재료와 불붙은 석쇠"
+      ],
+      [
+        "sig_eclosion",
+        "고치가 갈라지고 날개가 펼쳐짐"
+      ],
+      [
+        "sig_slot",
+        "릴 세 칸의 순차 정지"
+      ],
+      [
+        "sig_golden",
+        "골대 방향으로 감기는 슛"
+      ],
+      [
+        "sig_siege",
+        "정지 후 세 발의 포구 섬광"
+      ],
+      [
+        "sig_angler",
+        "찌가 가라앉고 팽팽해진 낚싯줄"
+      ],
+      [
+        "sig_bido",
+        "벽에 박힌 비도 동시 회수"
+      ],
+      [
+        "sig_judge",
+        "세 죄목과 판결 도장"
+      ],
+      [
+        "sig_stormcloud",
+        "세 피뢰침이 이어지며 낙뢰"
+      ],
+      [
+        "sig_blackfang",
+        "그림자에서 튀어나오는 송곳니"
+      ],
+      [
+        "sig_tagbomb",
+        "도화선이 짧아지며 폭탄 전달"
+      ],
+      [
+        "sig_baseball",
+        "스윙과 전광판의 홈런 표시"
+      ]
+    ]
+  },
+  "errors": [],
+  "expected": []
+}

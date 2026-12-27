@@ -1,0 +1,147 @@
+{
+  "version": "3.24.0",
+  "fixture": "Local WS, chosen builds, controlled clock, teacher and student",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "views": [
+        {
+          "label": "live",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "chromium-live.jpg"
+        },
+        {
+          "label": "phone",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "chromium-phone.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "targetOverflow": 0
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "targetOverflow": 0
+        },
+        {
+          "label": "mine",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "chromium-mine.jpg"
+        },
+        {
+          "label": "all",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "chromium-all.jpg"
+        },
+        {
+          "label": "replay",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "chromium-replay.jpg"
+        },
+        {
+          "label": "replay-result",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0
+        }
+      ],
+      "liveTick": 144,
+      "finishTick": 1895,
+      "mine": "내 활약 · 야구볼홈런 1회아웃 0회승부처 · 몸체 충돌 · 상대 탈락탈락 원인 · 몸체 충돌에 탈락"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "views": [
+        {
+          "label": "live",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "webkit-live.jpg"
+        },
+        {
+          "label": "phone",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "webkit-phone.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "targetOverflow": 0
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "targetOverflow": 0
+        },
+        {
+          "label": "mine",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "webkit-mine.jpg"
+        },
+        {
+          "label": "all",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "webkit-all.jpg"
+        },
+        {
+          "label": "replay",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0,
+          "filename": "webkit-replay.jpg"
+        },
+        {
+          "label": "replay-result",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "targetOverflow": 0
+        }
+      ],
+      "liveTick": 144,
+      "finishTick": 1659,
+      "mine": "내 활약 · 야구볼홈런 0회아웃 0회탈락 원인 · 폭탄을 들고 폭발"
+    }
+  ],
+  "errors": []
+}

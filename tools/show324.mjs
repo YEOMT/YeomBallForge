@@ -115,6 +115,36 @@ async function exercise(browser){
   await shot(s,'manual');
   assert.equal(result.requests.filter(x=>x==='student').length,1);
   assert.ok(result.requests.includes('teacher'));
+  // Capture only the match canvas, never the surrounding session / room chrome.
+  if(engine==='chromium'){
+    const film=await teacher.evaluate(async()=>{
+      const card=document.querySelector('[data-moment]');
+      card.click();
+      const start=performance.now();
+      let canvas;
+      do{
+        await new Promise(requestAnimationFrame);
+        canvas=document.querySelector('[data-scene] canvas:not([hidden])');
+        if(performance.now()-start>3500)throw Error('clip did not open');
+      }while(!canvas);
+      const stream=canvas.captureStream(24),parts=[];
+      const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:1100000});
+      recorder.ondataavailable=e=>parts.push(e.data);
+      const stopped=new Promise(resolve=>{recorder.onstop=resolve;});
+      recorder.start();
+      while(canvas.isConnected&&performance.now()-start<9000)await new Promise(requestAnimationFrame);
+      recorder.stop();await stopped;
+      stream.getTracks().forEach(t=>t.stop());
+      return new Promise(resolve=>{
+        const f=new FileReader();f.onload=()=>resolve(f.result.split(',')[1]);
+        f.readAsDataURL(new Blob(parts,{type:'video/webm'}));
+      });
+    });
+    const buffer=Buffer.from(film,'base64');
+    assert.ok(buffer.length>8000);
+    await writeFile(out+'/final.webm',buffer);
+    result.recordedBytes=buffer.length;
+  }
   report.cases.push(result);
   console.log('PASS',engine,result.requests,result.sample);
   await Promise.all(pages.map(page=>page.close()));

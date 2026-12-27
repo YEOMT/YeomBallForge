@@ -34,6 +34,17 @@ async function step(ms){
     await wait(10);
   }
   if(round.unexpectedClose)throw Error(JSON.stringify(round.unexpectedClose));
+  // Server bufferedAmount cannot see the 31 receivers' inflate/parse queues.
+  // Synchronize the accelerated clock on a wire round trip every 12 samples.
+  if(++round.steps%12===0){
+    const start=performance.now();
+    await Promise.all(peers.map(p=>new Promise((resolve,reject)=>{
+      const handle=setTimeout(()=>reject(Error('client drain timeout')),20000);
+      p.ws.once('pong',()=>{clearTimeout(handle);resolve();});
+      p.ws.ping();
+    })));
+    round.maxDrainMs=Math.max(round.maxDrainMs,Math.ceil(performance.now()-start));
+  }
 }
 const check=async(ok,delta=100,ms=120000)=>{
   const end=performance.now()+ms;
@@ -70,7 +81,7 @@ const sample=setInterval(()=>{
 },20);
 try{
   for(let c=1;c<=cycles;c++){
-    hist.reset();round={cycle:c,wireBytes:0,chunks:0,maxPacket:0};
+    hist.reset();round={cycle:c,steps:0,maxDrainMs:0,wireBytes:0,chunks:0,maxPacket:0};
     if(c===1){await connect(0);await Promise.all(indexes.map(i=>connect(i)));}
     else await restore(indexes);
     assert.equal(app.rooms.size,1);

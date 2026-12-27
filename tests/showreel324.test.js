@@ -45,6 +45,8 @@ function sample(n,bad=false,opt={}){
   }
   if(n===2)run(20,...lethal(second,bad?'c':'p'));
   a.done=n!==16;a.outcome=a.done?{winnerId:'p',winnerTeamId:duo?'A':undefined,reason:n===4&&!duo?'golden_goal':'ko'}:null;
+  if(opt.draw)a.outcome.draw=true;
+  if(opt.simultaneous){b.hp=0;b.alive=false;}
   if(n===4||n===16){
     t.alive=false;
     if(n===4&&duo)second.alive=false;
@@ -76,6 +78,9 @@ test('causality and inclusive boundaries',()=>{
   assert.equal(sample(1,false,{onlySkill:true}),undefined);
   assert.equal(sample(4,false,{duo:true}),'H04');
   assert.equal(sample(3,false,{enemy:29.99}),undefined);
+  for(const n of [2,3])for(const opt of [{draw:true},{simultaneous:true}])
+    assert.equal(sample(n,false,opt),undefined);
+  assert.equal(sample(6,false,{tick:41}),'H06');
   assert.equal(sample(6,false,{tick:40}),'H06');
   for(const props of [{tick:42},{friendly:true},{bombId:'z'},{sender:'q'}])assert.equal(sample(6,false,props),undefined);
   assert.equal(sample(7,false,{tick:312}),undefined);
@@ -176,4 +181,68 @@ test('clip cap, cross-room FIFO eviction and reset without damaging sources',()=
     assert.equal(usage().videos,rooms.length-2);
   }finally{rooms.forEach(clearReel);}
   assert.deepEqual(usage(),{total:0,room:0,videos:0});
+});
+test('server selection survives batching, viewer order and reuse of the cup archive',()=>{
+  function settled(batch){
+    const r=mockRoom('top3','finals');
+    try{
+      r.runId=r.reel.run='fixed';
+      r.competition={bracket:[{id:'title',roundSize:2}]};
+      const a=createArena(['sig_pure_basic','sig_one_punch'].map((j,i)=>({
+        ...signaturePreset(j,19,'abcabc','b'),id:'p'+i,name:'참가'+i
+      })),{id:'title',seed:324001,final:true});
+      const frames=[];
+      const capture=()=>{
+        const {events,...frame}=arenaSnapshot(a);
+        frames.push(packFrame({...frame,events:[],cueWindow:events}));
+      };
+      capture();
+      while(!a.done){
+        for(let i=0;i<batch&&!a.done;i++){
+          stepArena(a);
+          trackMoment(r,a,'cup');
+          if(a.tick%6===0||a.done)capture();
+        }
+        if(batch===1)arenaSnapshot(a);
+      }
+      saveMoment(r,a,{frames});
+      saveMoment(r,a,{frames});
+      frames.length=0;
+      finishReel(r);
+      const {moments}=reelSummary(r);
+      assert.equal(moments?.length,1);
+      const [c]=r.reel.cards;
+      const clip=JSON.parse(c.buffer);
+      assert.equal(c.focusTick,a.tick);
+      assert.equal(unpackFrame(clip.frames.at(-1)).tick,a.tick);
+      assert.ok(clip.events.some(e=>e.eventId===c.eventId&&e.type==='hit'));
+      assert.equal(new Set(clip.events.map(e=>e.eventId)).size,clip.events.length);
+      return moments;
+    }finally{clearReel(r);}
+  }
+  assert.deepEqual(settled(1),settled(120));
+});
+
+test('one transfer per socket, timeout and stale round cancellation',async t=>{
+  const {output,REPLAY_OUTPUT_LIMITS}=await import('../apps/server/index.js');
+  const {EventEmitter}=await import('node:events');
+  t.mock.timers.enable({apis:['setTimeout']});
+  const socket=new EventEmitter(),sent=[],closed=[];
+  Object.assign(socket,{readyState:1,bufferedAmount:0,send:(s,callback)=>sent.push({s,callback}),close:code=>closed.push(code)});
+  const packet={type:'ack',commandId:'read',ok:true,data:{matchId:'clip',frames:[],events:[],padding:'x'.repeat(220000)}};
+  let current=true;
+  const send=()=>output(socket,packet,false,true,true,()=>current);
+  assert.ok(send());
+  assert.equal(sent.length,1);
+  assert.throws(send,/리플레이/);
+  current=false;
+  sent[0].callback();
+  assert.equal(sent.length,1);
+  t.mock.timers.tick(REPLAY_OUTPUT_LIMITS.timeoutMs);
+  assert.deepEqual(closed,[]);
+  current=true;
+  assert.ok(send());
+  t.mock.timers.tick(REPLAY_OUTPUT_LIMITS.timeoutMs);
+  assert.deepEqual(closed,[1013]);
+  socket.emit('close');
 });

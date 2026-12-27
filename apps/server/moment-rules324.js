@@ -109,8 +109,8 @@ export function createObserver(meta){
       if(last&&b.classId==='sig_baseball'&&h.kind==='baseball-homer'&&s.homer?.at===tick){
         consider(s.homer.clutch?'H01':'H05',h);
       }
-      if(s.solo&&s.solo.delete(t.id)&&!s.solo.size&&last)consider('H02',h);
-      if(last&&s.low)consider('H03',h);
+      if(s.solo&&s.solo.delete(t.id)&&!s.solo.size&&last&&living(b))consider('H02',h);
+      if(last&&s.low&&living(b))consider('H03',h);
       if(b.classId==='sig_tagbomb'&&h.kind==='tag-blast'&&s.pass?.id&&s.pass.id===(detail.bombId??h.bombId)&&
          s.pass.to===t.id&&tick-s.pass.at<=30&&skills.some(q=>q.kind==='tag-detonate'&&
          q.sourceId===b.id&&q.bombId===s.pass.id&&q.holderId===t.id&&!q.friendly)){

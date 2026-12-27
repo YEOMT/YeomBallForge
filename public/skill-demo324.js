@@ -194,7 +194,7 @@ function frame(ctx,id,t,sprite,accent){
       sprite('fencing_hit_flash',356,101,104*finish);break;
     case 'sig_iai':
       sprite('iai_draw',222,100,222,-.2);line(61,160,150+295*rush,36,5,'white');
-      body(95+291*rush,115-34*rush,-.17);sprite('iai_cut',237,100,184*travel);break;
+      sprite('iai_cut',237,100,184*travel);body(95+291*rush,115-34*rush,-.17);break;
     case 'sig_angler':
       body();sprite('angler_rod',171,85,146);
       line(192,30,401,122+37*travel,2,'#cfedff');

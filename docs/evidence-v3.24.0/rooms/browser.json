@@ -1,0 +1,385 @@
+{
+  "version": "3.24.0",
+  "fixture": "Loopback WS, server clock, chosen builds, resumed teacher and student",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "kind": "solo",
+      "views": [
+        {
+          "label": "desktop",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 759,
+          "filename": "chromium-solo-desktop.jpg"
+        },
+        {
+          "label": "mobile",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 549,
+          "filename": "chromium-solo-mobile.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 373,
+          "filename": "chromium-solo-landscape.jpg"
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 708
+        },
+        {
+          "label": "winner",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 330,
+          "filename": "chromium-solo-winner.jpg"
+        },
+        {
+          "label": "awards",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 316,
+          "filename": "chromium-solo-awards.jpg"
+        }
+      ],
+      "remainingAtResume": 2300,
+      "finishTick": 1771,
+      "seed": 0.021357801742851734
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "kind": "duo",
+      "views": [
+        {
+          "label": "desktop",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 712,
+          "filename": "chromium-duo-desktop.jpg"
+        },
+        {
+          "label": "mobile",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 662,
+          "filename": "chromium-duo-mobile.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 322,
+          "filename": "chromium-duo-landscape.jpg"
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 554
+        },
+        {
+          "label": "winner",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 242,
+          "filename": "chromium-duo-winner.jpg"
+        },
+        {
+          "label": "awards",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 333,
+          "filename": "chromium-duo-awards.jpg"
+        }
+      ],
+      "remainingAtResume": 2300,
+      "finishTick": 693,
+      "seed": 288479736
+    },
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "kind": "captain",
+      "views": [
+        {
+          "label": "desktop",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 678,
+          "filename": "chromium-captain-desktop.jpg"
+        },
+        {
+          "label": "mobile",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 473,
+          "filename": "chromium-captain-mobile.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 321,
+          "filename": "chromium-captain-landscape.jpg"
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 647
+        },
+        {
+          "label": "winner",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 285,
+          "filename": "chromium-captain-winner.jpg"
+        },
+        {
+          "label": "awards",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 603,
+          "filename": "chromium-captain-awards.jpg"
+        }
+      ],
+      "remainingAtResume": 2300,
+      "finishTick": 1464,
+      "seed": 709895837
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "kind": "solo",
+      "views": [
+        {
+          "label": "desktop",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 759,
+          "filename": "webkit-solo-desktop.jpg"
+        },
+        {
+          "label": "mobile",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 549,
+          "filename": "webkit-solo-mobile.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 373,
+          "filename": "webkit-solo-landscape.jpg"
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 708
+        },
+        {
+          "label": "winner",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 330,
+          "filename": "webkit-solo-winner.jpg"
+        },
+        {
+          "label": "awards",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 316,
+          "filename": "webkit-solo-awards.jpg"
+        }
+      ],
+      "remainingAtResume": 2300,
+      "finishTick": 1671,
+      "seed": 0.7846979687456042
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "kind": "duo",
+      "views": [
+        {
+          "label": "desktop",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 712,
+          "filename": "webkit-duo-desktop.jpg"
+        },
+        {
+          "label": "mobile",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 661,
+          "filename": "webkit-duo-mobile.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 321,
+          "filename": "webkit-duo-landscape.jpg"
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 554
+        },
+        {
+          "label": "winner",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 242,
+          "filename": "webkit-duo-winner.jpg"
+        },
+        {
+          "label": "awards",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 312,
+          "filename": "webkit-duo-awards.jpg"
+        }
+      ],
+      "remainingAtResume": 2300,
+      "finishTick": 672,
+      "seed": 1355458875
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "kind": "captain",
+      "views": [
+        {
+          "label": "desktop",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 678,
+          "filename": "webkit-captain-desktop.jpg"
+        },
+        {
+          "label": "mobile",
+          "width": 390,
+          "height": 844,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 473,
+          "filename": "webkit-captain-mobile.jpg"
+        },
+        {
+          "label": "landscape",
+          "width": 844,
+          "height": 390,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 321,
+          "filename": "webkit-captain-landscape.jpg"
+        },
+        {
+          "label": "tablet",
+          "width": 820,
+          "height": 1024,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 647
+        },
+        {
+          "label": "winner",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 285,
+          "filename": "webkit-captain-winner.jpg"
+        },
+        {
+          "label": "awards",
+          "width": 1366,
+          "height": 768,
+          "overflow": 0,
+          "missing": 0,
+          "bottom": 603,
+          "filename": "webkit-captain-awards.jpg"
+        }
+      ],
+      "remainingAtResume": 2300,
+      "finishTick": 1980,
+      "seed": 3601009980
+    }
+  ],
+  "errors": []
+}

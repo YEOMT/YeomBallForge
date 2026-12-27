@@ -80,6 +80,7 @@
   color:#adc0dd;font-size:13px;line-height:1.4;border-color:#a0bee325;
   min-height:clamp(42px,6svh,62px);padding-block:6px;
 }
+#home .hero-kicker [data-version] {display:none}
 #home [data-version] {font:700 13px/1.2 Consolas,monospace;letter-spacing:.06em}
 
 /* The scene has separate backdrop, rim light, actors, central sparks, controls and text. */
@@ -256,6 +257,7 @@
   #home .hero-links {margin-top:4px}
   #home .hero-tagline {font-size:13px}
   #home footer {display:none}
+  #home .hero-kicker [data-version] {display:inline;font-size:10px;color:#afc1db}
 }
 @media(max-height:550px) and (orientation:landscape) and (min-width:601px) {
   #home .landing {padding-block:5px}
@@ -269,6 +271,7 @@
   #home .opening {width:min(100%,calc(133svh - 150px))}
   .star-switch {margin-top:2px}
   #home footer {display:none}
+  #home .hero-kicker [data-version] {display:inline;font-size:10px;color:#afc1db}
 }
 @media(max-width:780px) and (orientation:landscape) {
   #home .hero-links i {display:none}

@@ -4,26 +4,22 @@ import {startBackgroundMusic} from './background-music.js';
 import {HIDDEN_OFFER_SIZE,SIGNATURE_LEVELS,SIGNATURE_ECONOMY} from './packages/content/signature-economy.js';
 import {bindGuide,guideMarkup} from './signature-guide.js';
 import {fillIcons} from './icons.js';
-import {unlockAudio} from './arena.js';
+import {unlockAudio} from './game-audio.js';
 import {htmlEsc} from './ball-ui.js';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_META} from './packages/content/signature-v3.js';
 import {probeServer,getSavedSession,savedStudent,forgetStudent} from './session-network.js';
-import {closeLab} from './replay-lab.js';
 
 const home = document.querySelector('#home'), mount = document.querySelector('#session');
 const dialog = document.querySelector('#overlay'), body = document.querySelector('#dialog-content');
 
 // Delegate only native menus/drag on play controls. Leave pointer/click,
 // form controls, links, selectable help and scrolling to the browser.
-const labDialog=document.createElement('dialog');
-labDialog.className='bf-lab';
-document.body.append(labDialog);
 // An ACK can unlock the same button before the matching state patch
 // arrives. Treat only repeated touch commits as one tap. Never consume a
 // new choice, a keyboard/AT click or a scroll gesture.
 const commits=new Set(['enhance','protectedEnhance','riskPay','rerollClass','sigConfirm','selectBattleSlot',
   'selectSlot','createBall','start','advance','cheer','growthBattleSlot','growthSlot','teamReveal','teamStartMatch','teamNext']);
-for(const root of [home,dialog,mount,labDialog]){
+for(const root of [home,dialog,mount]){
   let pointer,last;
   root.addEventListener('pointerdown',e=>{pointer=e.pointerType;},{capture:true,passive:true});
   root.addEventListener('click',e=>{
@@ -84,7 +80,6 @@ function preferences() {
   try {return JSON.parse(localStorage.getItem('ballforge-prefs')) || {};} catch { return {}; }
 }
 function clearPractice() {
-  closeLab(labDialog);
   practiceEpoch++; practiceCleanup?.(); practiceCleanup = null;
 }
 function overlay(title, content, wide=false) {
@@ -286,7 +281,7 @@ startBackgroundMusic();
 fillIcons(); const actions={art,join:()=>entry('join'),create:()=>entry('create'),guide,codex,settings,practice};
 const connectionStatus=document.querySelector('[data-connection-status]');
 connectionStatus.textContent=previewOnly?'서버 설정 필요':'6자리 코드나 QR로 참가하세요.';
-document.querySelector('[data-version]').textContent='v'+SIGNATURE_META.buildVersion;
+for(const badge of document.querySelectorAll('[data-version]'))badge.textContent='v'+SIGNATURE_META.buildVersion;
 const opening=createOpening(home,preferences,art);
 for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>actions[b.dataset.open]();
 document.querySelector('#dismiss').onclick=()=>{if(!connecting)dialog.close();};

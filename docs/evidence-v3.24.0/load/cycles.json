@@ -1,0 +1,106 @@
+{
+  "node": "v24.24.0",
+  "clients": 31,
+  "cycles": [
+    {
+      "cycle": 1,
+      "steps": 1514,
+      "maxDrainMs": 2351,
+      "wireBytes": 544365269,
+      "chunks": 147,
+      "maxPacket": 126129,
+      "rss": 443203584,
+      "heap": 153333872,
+      "clips": 419587,
+      "simultaneous": 15,
+      "queued": 4486462,
+      "resumed": 31,
+      "drains": 447,
+      "official": 15,
+      "cup": 29,
+      "awards": 6,
+      "rules": [
+        "H05",
+        "H05",
+        "H07"
+      ],
+      "clipLengths": [
+        360,
+        360,
+        360
+      ],
+      "totalClipBytes": 4102662,
+      "manual": 31,
+      "retained": 0,
+      "delayP99": 450.89,
+      "delayMax": 5045.75
+    },
+    {
+      "cycle": 2,
+      "steps": 1432,
+      "maxDrainMs": 1115,
+      "wireBytes": 509624964,
+      "chunks": 77,
+      "maxPacket": 127390,
+      "rss": 447668224,
+      "heap": 158323920,
+      "clips": 409784,
+      "simultaneous": 15,
+      "queued": 4975551,
+      "resumed": 31,
+      "official": 15,
+      "drains": 250,
+      "cup": 29,
+      "awards": 6,
+      "rules": [
+        "H06",
+        "H07",
+        "H07"
+      ],
+      "clipLengths": [
+        360,
+        360,
+        360
+      ],
+      "totalClipBytes": 4004329,
+      "manual": 31,
+      "retained": 0,
+      "delayP99": 233.05,
+      "delayMax": 456.92
+    },
+    {
+      "cycle": 3,
+      "steps": 1443,
+      "maxDrainMs": 2787,
+      "wireBytes": 521563558,
+      "chunks": 150,
+      "maxPacket": 128545,
+      "rss": 495845376,
+      "heap": 175702376,
+      "clips": 418997,
+      "simultaneous": 15,
+      "queued": 6113361,
+      "resumed": 31,
+      "drains": 526,
+      "official": 15,
+      "cup": 29,
+      "awards": 6,
+      "rules": [
+        "H05",
+        "H06",
+        "H10"
+      ],
+      "clipLengths": [
+        360,
+        360,
+        360
+      ],
+      "totalClipBytes": 4316582,
+      "manual": 31,
+      "retained": 0,
+      "delayP99": 375.91,
+      "delayMax": 3049.26
+    }
+  ],
+  "test": "loopback, accelerated clock, deterministic level presets"
+}
