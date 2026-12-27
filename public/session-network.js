@@ -81,7 +81,7 @@ export function socketAddress(address) {
   return url;
 }
 
-const connectionError = () => new Error('수업 서버 연결이 지연됩니다. 연결을 확인한 뒤 다시 시도해 주세요.');
+const connectionError = () => Object.assign(new Error('수업 서버 연결이 지연됩니다. 연결을 확인한 뒤 다시 시도해 주세요.'),{code:'CONNECTION_FAILED'});
 const changedRun = () => new Error('새 판이 시작됐어요. 현재 상태를 확인하세요.');
 function ackError(msg) {
   if(msg.code==='VERSION_MISMATCH')return versionMismatch();
@@ -125,7 +125,7 @@ export function probeServer(address,signal) {
   });
 }
 
-const reads=new Set(['bankPreview','replay']);
+const reads=new Set(['bankPreview','replay','momentReplay']);
 const noSnapshot=new Set([...reads,'watch','close']);
 const interrupted=()=>new Error('처리 기록이 없어요. 현재 상태를 확인하고 다시 시도하세요.');
 export class GameConnection {
@@ -151,7 +151,7 @@ export class GameConnection {
   }
 
   // A refresh keeps only opaque references to uncertain commands, never
-  // answers, bank contents, a password or a copy of a replay.
+  // answers, bank contents or a copy of a replay.
   save(){
     if(!this.identity||this.closed)return;
     const pending=[];
@@ -185,7 +185,9 @@ export class GameConnection {
     // A missing ACK isn't a rejection. Re-establish ownership and consult
     // the server instead of unlocking a paid button on timeout.
     const forge=['enhance','ackForge'].includes(entry.payload.type);
-    entry.timer=setTimeout(()=>this.recover(),forge?5000:15000);
+    entry.timer=entry.payload.type==='momentReplay'?
+      setTimeout(()=>this.finish(entry.payload.commandId,new Error('명장면을 불러오지 못했습니다.')),6000):
+      setTimeout(()=>this.recover(),forge?5000:15000);
     this.send(entry.payload);
   }
   finish(id,error,data){
@@ -195,6 +197,9 @@ export class GameConnection {
     this.requests.delete(id);
     this.save();
     if(error)entry.reject(error);else entry.resolve(data||{});
+  }
+  cancelMoment(){
+    for(const [id,e] of this.requests)if(e.payload.type==='momentReplay')this.finish(id,new Error('명장면을 닫았습니다.'));
   }
   cancelReplay(){
     for(const [id,e] of this.requests)if(e.payload.type==='replay')this.finish(id,new Error('다시보기를 닫았어요.'));
@@ -218,7 +223,8 @@ export class GameConnection {
   dial(args){
     if(this.closed||this.ws)return;
     const mode=args.mode;
-    const fields=mode==='create'?{password:args.password||'',finalTournament:args.finalTournament===true,...(args.partyMode==='duo'?{partyMode:'duo',formationSeconds:Number(args.formationSeconds)||60}:{})}:mode==='join'?
+    const fields=mode==='create'?{finalTournament:args.finalTournament===true,
+      ...(args.partyMode==='duo'?{partyMode:'duo',formationSeconds:Number(args.formationSeconds)||60}:{partyMode:'solo'})}:mode==='join'?
       {code:String(args.code).trim(),name:String(args.name).trim()}:{code:this.identity.code,token:this.identity.token};
     const commandId=requestId();
     let ws;
@@ -297,6 +303,8 @@ export class GameConnection {
     const entry=this.requests.get(id);
     if(!entry||!this.ready)return;
     if(!msg.ok)return this.finish(id,ackError(msg));
+    if(entry.payload.type==='momentReplay'&&entry.payload.clipId!==msg.data?.matchId)
+      return this.finish(id,new Error('명장면 정보가 다릅니다.'));
     if(entry.payload.type==='replay'&&entry.payload.matchId!==msg.data?.matchId)
       return this.finish(id,new Error('다시보기 경기 정보가 다릅니다.'));
     if(noSnapshot.has(entry.payload.type))return this.finish(id,null,msg.data);
@@ -362,6 +370,7 @@ export class GameConnection {
   }
 
   detach(){
+    this.cancelMoment();
     this.ready=this.hasState=false;
     clearTimeout(this.timer);
     clearTimeout(this.ping?.timer);this.ping=null;

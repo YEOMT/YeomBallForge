@@ -1,7 +1,6 @@
 // Classroom through an actual browser and two WebSocket peers. Only RNG
 // and the two initial builds are fixtures. Keep all artwork on loopback.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -13,7 +12,7 @@ import {TestPeer} from './ws-client.js';
 
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.9.4/countdown';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 const pure='sig_pure_basic';
 await mkdir(out,{recursive:true});
 const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
@@ -36,7 +35,7 @@ async function until(fn,label,ms=14000){
 }
 async function student(mode){
   const teacher=await TestPeer.connect(ws),other=await TestPeer.connect(ws);
-  const {code}=await teacher.send('create',{...meta,password});
+  const {code}=await teacher.send('create',{...meta});
   await other.send('join',{...meta,name:'레일',code});
   const room=game.rooms.get(code),p=await page(360,800,'?code='+code);
   const act=key=>p.locator('[data-action="'+key+'"]:visible').first();

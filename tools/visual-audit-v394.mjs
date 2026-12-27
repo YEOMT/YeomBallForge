@@ -50,7 +50,7 @@ console.log('center outliers',rows.filter(r=>r.offsetPct>4).map(r=>r.src));
 if(process.argv[2]){
   const engine=process.argv[2];
   const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-  const app=createGameServer({password:crypto.randomUUID(),origins:[],production:false});
+  const app=createGameServer({origins:[],production:false});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
   try{

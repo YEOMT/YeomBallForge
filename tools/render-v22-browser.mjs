@@ -10,7 +10,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.BR
 Object.assign(report,{node:process.version,platform:process.platform,browser:browser.version(),generatedAt:new Date().toISOString(),baselineSha:'cad650262eb44bff828c3b664b79b97cf74d5db1'});
 try{
   for(const version of ['before','after']){
-    const app=(version==='before'?base.createGameServer:createGameServer)({password:'perf-local',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+    const app=(version==='before'?base.createGameServer:createGameServer)({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
     try{for(const config of [{width:1440,height:900,low:false,reduced:false,skin:'hybrid'},{width:390,height:844,low:true,reduced:true,skin:'orb'},{width:844,height:390,low:false,reduced:true,skin:'portrait'}]){
       const page=await browser.newPage({viewport:{width:config.width,height:config.height}});page.on('pageerror',e=>report.errors.push(e.message));await page.goto('http://127.0.0.1:'+app.server.address().port);
       const metrics=await page.evaluate(async config=>{

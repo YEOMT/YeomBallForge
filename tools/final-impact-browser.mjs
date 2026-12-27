@@ -14,8 +14,7 @@ const out=process.env.IMPACT_OUT||'artifacts/final-impact26-clock';
 await mkdir(out,{recursive:true});
 const report={phases:[],errors:[],checks:[],screenshots:[],packets:0};
 const peers=[];
-const password='local-impact-check';
-const app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
 await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;
@@ -65,7 +64,6 @@ const submit=p=>p.locator('.entry-form [type=submit]').click();
 try{
   const host=await page(1920,1080);
   await host.locator('[data-open=create]').click();
-  await host.locator('[name=password]').fill(password);
   await submit(host);
   const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');
   const room=app.rooms.get(code);

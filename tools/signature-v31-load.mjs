@@ -1,6 +1,5 @@
 import {fork} from 'node:child_process';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {resolve} from 'node:path';
@@ -10,13 +9,12 @@ import assert from 'node:assert/strict';
 // Run the real listener in a child of the client harness. Only the authority
 // reads rooms or process.resourceUsage(). No inspector port or test route.
 const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
-const password=process.env.FIXTURE_KEY||randomUUID();
 const round=n=>+n.toFixed(2);
 async function server(root){
   const [{createGameServer},adapter,{createArena,stepArena}]=await Promise.all([
     load(root,'apps/server/index.js'),load(root,'tools/signature-load-adapter.mjs'),load(root,'packages/sim/arena.js')
   ]);
-  const app=createGameServer({password,production:false,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   let room,started,cpu,sampler,maxRSS=0,maxHeap=0,peak=0,integral=0,last=0,active=0;
   const sample=()=>{
@@ -76,7 +74,7 @@ async function server(root){
 }
 async function measure(root){
   const [{TestPeer},adapter]=await Promise.all([load(root,'tools/ws-client.js'),load(root,'tools/signature-load-adapter.mjs')]);
-  const child=fork(fileURLToPath(import.meta.url),['serve',root],{windowsHide:true,env:{...process.env,FIXTURE_KEY:password,LOAD_LEVEL:'20'}});
+  const child=fork(fileURLToPath(import.meta.url),['serve',root],{windowsHide:true,env:{...process.env,LOAD_LEVEL:'20'}});
   const receive=()=>new Promise((resolve,reject)=>{
     const exit=code=>{clearTimeout(timer);reject(Error('server exited '+code));};
     const timer=setTimeout(()=>reject(Error('child response timeout')),20000);
@@ -96,7 +94,7 @@ async function measure(root){
       return p;
     };
     const host=await connect();
-    const {code}=await host.send('create',{...adapter.handshake,password});
+    const {code}=await host.send('create',{...adapter.handshake});
     await host.until(p=>p.state);
     for(let i=0;i<30;i++){
       const p=await connect();await p.send('join',{...adapter.handshake,code,name:'P'+(i+1)});

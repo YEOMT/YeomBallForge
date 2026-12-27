@@ -4,7 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href:'playwright');
-const app=createGameServer({password:'render-check-only',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});
 const result={scope:'Headless Chromium on development PC; viewport emulation, not physical device FPS or AWS capacity',cases:[],errors:[]};
 try{

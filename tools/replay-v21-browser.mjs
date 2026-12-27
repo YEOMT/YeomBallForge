@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href:'playwright');
 const out=process.env.BROWSER_OUT||'artifacts/v2.1-replay';await fs.mkdir(out,{recursive:true});
-const app=createGameServer({password:'replay-local-check',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});
 const report={scope:'Local Chromium rendering and replay lifecycle; assigned demo/record fixtures, no live ranking rewards',checks:[],errors:[]};
 try{

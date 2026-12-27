@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createGameServer} from '../apps/server/index.js';
 const {chromium}=process.env.PLAYWRIGHT_MODULE?await import(pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href):await import('playwright');
 const output='artifacts/v2.1-practice';await mkdir(output,{recursive:true});
-const server=createGameServer({production:false,password:'local-practice-qa'});
+const server=createGameServer({production:false});
 await new Promise(r=>server.server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});
 const errors=[],checks=[];

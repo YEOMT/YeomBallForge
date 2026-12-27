@@ -8,7 +8,7 @@ import {BALL_CATALOG} from '../packages/content/balls.js';
 import {finalizeBuild} from '../packages/content/forge.js';
 const {chromium}=await import(pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)));
 const out='artifacts/v22-broadcast-browser';await fs.mkdir(out,{recursive:true});
-const app=createGameServer({password:'v22-browser-fixture',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+app.server.address().port,browser=await chromium.launch({headless:true}),sockets=[],pages=[];
 const report={scope:'Local actual browser sessions + WebSockets; legal advanced builds assigned explicitly; no deployed endpoint claim',checks:[],errors:[]};
 const wait=async fn=>{const end=Date.now()+55000;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,50));}throw new Error('Timed out '+fn);};
@@ -18,7 +18,7 @@ const check=async(name,fn)=>{const evidence=await fn();report.checks.push({name,
 let host,student,other,room,pupil;
 try{
   await check('teacher + two browser sessions + six additional independent sockets',async()=>{
-    host=await page();await host.locator('[data-open=create]').click();await host.locator('[name=password]').fill('v22-browser-fixture');await host.locator('.entry-form button[type=submit]').click();await host.locator('.sf-code').waitFor();const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');room=app.rooms.get(code);
+    host=await page();await host.locator('[data-open=create]').click();await host.locator('.entry-form button[type=submit]').click();await host.locator('.sf-code').waitFor();const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');room=app.rooms.get(code);
     student=await page(390,844);other=await page(844,390);
     for(const [p,name] of [[student,'학생 A'],[other,'학생 B']]){await p.locator('[data-open=join]').click();await p.locator('[name=code]').fill(code);await p.locator('[name=name]').fill(name);await p.locator('.entry-form button[type=submit]').click();await p.locator('.sf-context').waitFor();}
     for(let i=0;i<6;i++){const p=await TestPeer.connect(origin.replace('http','ws')+'/ws');sockets.push(p);await p.send('join',{code,name:'소켓 '+i});await p.until(x=>x.state);}

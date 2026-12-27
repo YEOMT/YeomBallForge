@@ -1,4 +1,6 @@
+import {momentList} from './showreel324.js';
 import {duoPreview} from './matchup322.js';
+import {showFinal,winnerRibbon} from './finals324.js';
 import {damageBars,specialAwards} from './battle-awards.js';
 import {duoOutcome} from './duo316.js';
 import {button,esc,who,cheerControls} from './session-screens.js';
@@ -8,7 +10,7 @@ import {loadTeamArt} from './team-art.js';
 import {reviewIds} from './signature-lab.js';
 
 const titles={
-  'reveal-ready':'팀 편성',consent:'대결 수락',revealing:'팀 공개',ready:'경기 준비',countdown:'카운트다운',
+  'reveal-ready':'팀 편성',consent:'대결 수락',revealing:'팀 공개',ready:'경기 준비',intro:'선수 입장',countdown:'카운트다운',
   live:'경기 중',holding:'경기 종료',result:'경기 결과',void:'경기 무효',finished:'팀 시상',unavailable:'팀전 구성 불가'
 };
 export const teamStageLabel=stage=>titles[stage]||'흑백 팀 결정전';
@@ -82,7 +84,8 @@ function personal(s,tf,players,final=false){
     const m=tf.matches.filter(m=>hasPlayer(m,s.me.id)).at(-1);
     if(!m)return '<p class="bw-mine">이번 결선은 관전 중입니다.</p>';
     const i=m.blackIds.includes(s.me.id)?0:1;
-    const result=m.winnerTeam?(m.winnerTeam===['black','white'][i]?'승리':'패배'):m.bye?'부전승':m.status==='live'?'경기 중':'대기';
+    const result=m.winnerTeam?(m.winnerTeam===['black','white'][i]?'승리':'패배'):m.bye?'부전승':
+      m.status==='intro'?'선수 입장':m.status==='live'?'경기 중':'대기';
     return '<p class="bw-mine">'+(tf.tournament?roundLabel(m.roundSize):teamName[['black','white'][i]])+' · '+groupName(m,i)+' · '+result+'</p>';
   }
   const team=tf.teams.find(t=>t.members.some(p=>p.id===s.me.id));
@@ -162,6 +165,7 @@ function controls(s,tf,m){
   const notice=tf.offline?.length?'<span>연결 끊김 · '+tf.offline.map(esc).join(', ')+' · 확정한 공으로 출전</span>':'';
   if(tf.stage==='void')return notice+button('teamStartMatch','같은 경기 재시도','sf-primary',off||!tf.canStart)+
     button('teamStop','리그 결과로 종료','sf-danger',off);
+  if(tf.stage==='intro')return button('teamSkipIntro','입장 건너뛰기','sf-primary',off||!tf.canSkipIntro);
   if(tf.stage==='live')return button('teamSkipResult',tf.skipping?'스킵 처리 중…':'현재 경기 결과 바로 보기','',off||!tf.canSkip);
   if(tf.stage==='holding')return '<strong role="status">승리 판정 확정</strong>';
   if(tf.stage==='result')return button('teamNext',m.order===tf.matches.length?'시상 진행':'다음 경기','sf-primary',off||!tf.canNext);
@@ -210,6 +214,8 @@ export class TeamBoard {
         <div data-bw-title aria-live="polite" aria-atomic="true"></div>
         <div class="bw-message" role="status"></div>
         <div class="bw-controls"></div>
+        <div data-final hidden></div>
+        <div data-team-winner></div>
         <div class="bw-vs"></div>
         <div class="sf-stages bw-screen" data-stages hidden>
           <button type="button" class="sf-button sf-exit-full" data-action="fullscreenExit">전체 화면 닫기</button>
@@ -229,6 +235,7 @@ export class TeamBoard {
     const find=selector=>root.querySelector(selector);
     cast.stages=find('[data-stages]');cast.cheers=find('[data-cheers]');
     this.el=find('.bw-finals');this.title=find('[data-bw-title]');
+    this.poster=find('[data-final]');this.winner=find('[data-team-winner]');
     for(const key of ['vs','draft','controls','personal','support','tools','react','fixtures','squads','message','rail'])
       this[key]=find('.bw-'+key);
   }
@@ -260,6 +267,7 @@ export class TeamBoard {
       fields.points=Number(value);
       if(fields.points===matchOf(tf)?.points)return;
     }else if(!(action==='teamReveal'&&['reveal-ready','revealing'].includes(tf.stage))&&
+             !(action==='teamSkipIntro'&&tf.canSkipIntro)&&
              !(action==='teamSkipResult'&&tf.canSkip)&&!(action==='teamStartMatch'&&tf.canStart)&&!(action==='teamNext'&&tf.canNext))return;
     return s.cmd(action,fields);
   }
@@ -290,6 +298,7 @@ export class TeamBoard {
     this.el.classList.toggle('bw-prime',!!m&&m.kind!=='regular');
     this.el.classList.toggle('duo-tree319',!!tf.tournament&&!airing);
     this.rail.hidden=draft;
+    showFinal(this.poster,stage==='intro'?m.sides:null,tf.tournament?'duo':'captain',b?.introRemainingMs??tf.remainingMs,s);
     const title=this.fixtures.querySelector('summary');
     if(title)title.textContent=tf.tournament?'듀오 토너먼트 대진표':'경기 순서와 결과';
     this.squads.hidden=!!tf.tournament;
@@ -306,16 +315,20 @@ export class TeamBoard {
       const seconds=Math.max(1,Math.ceil((b?.countdownRemainingMs??tf.remainingMs)/1000));
       replace(this.message,'<strong>'+(room.paused?'잠시 멈춤':seconds)+'</strong>');
     }else replace(this.message,stage==='void'?esc(tf.error||'기록을 검증하지 못했습니다. 같은 출전 공으로 다시 시도하세요.'):'');
-    const key=[tf.stageRevision,stage,JSON.stringify(tf.offline),tf.consent?.seats?.map(x=>+x.accepted).join(''),tf.consent?.status,Math.ceil((tf.consent?.remainingMs??0)/1000),s.busy,s.locked,s.teacher,room.paused,options.sound,options.reduced,
+    const key=[tf.stageRevision,stage,tf.canSkipIntro,JSON.stringify(tf.offline),tf.consent?.seats?.map(x=>+x.accepted).join(''),tf.consent?.status,Math.ceil((tf.consent?.remainingMs??0)/1000),s.busy,s.locked,s.teacher,room.paused,options.sound,options.reduced,
       Date.now()<s.cheerUntil,m?.points,m?.winnerId,tf.canSetPoints,tf.canStart,tf.canNext].join('/');
     if(this.key===key)return;
     this.key=key;
-    replace(this.title,heading(tf,m));
+    replace(this.title,stage==='intro'?'':heading(tf,m));
     replace(this.controls,controls(s,tf,m));
     replace(this.draft,draft?roster(s,tf):'');
     if(draft||!m)return;
     const players=rosterOf(tf);
-    replace(this.vs,live?'':lineup(s,m,players)+damageBars(m.damageChart,s.me.id));
+    const decisive=tf.tournament?m.roundSize===2:m.kind==='captain';
+    const won=decisive&&m.winnerTeam&&(stage==='holding'||stage==='result');
+    replace(this.winner,won?winnerRibbon(tf.tournament?'듀오 결승 우승':'대장전 승리 · '+teamName[m.winnerTeam],
+      m.sides[m.winnerTeam==='black'?0:1]):'');
+    replace(this.vs,live||stage==='intro'?'':lineup(s,m,players)+damageBars(m.damageChart,s.me.id));
     replace(this.personal,personal(s,tf,players));
     replace(this.fixtures.querySelector('div'),schedule(s,tf,players));
     replace(this.squads.querySelector('div'),tf.tournament?'':roster(s,tf));
@@ -360,11 +373,12 @@ export function teamResults(s){
     '<path d="M13 6h30v6h8v4q0 14-14 14l2-4q8 0 8-10h-4q0 15-12 19v8h8v4H17v-4h8v-8Q13 31 13 16H9q0 10 8 10l2 4Q5 30 5 16v-4h8zm0 43h30v3H13z"/>'+
     '<path fill="#1c2536" d="m28 11 2.6 5.5 6 .8-4.4 4.3 1.1 6L28 24.7l-5.3 2.9 1.1-6-4.4-4.3 6-.8z"/></svg>';
   const headline='<div class="bw-award bw-'+tf.winnerTeam+'">'+trophy+
-    '<h2>'+teamName[tf.winnerTeam]+' 우승</h2>'+score(tf)+'<p>'+(tf.tieBreak==='captain'?'동점 · 대장전 승리':'총점 우위')+
+    '<h2>'+teamName[tf.winnerTeam]+' 우승</h2>'+score(tf)+'<p>'+(tf.tieBreak==='captain'?'동점':'총점 우위')+
+    (tf.captainWinner?' · 대장전 승리 '+teamName[tf.captainWinner]:'')+
     '</p><div class="bw-reps">'+leaders.map(p=>'<figure class="bw-'+p.role+'">'+orb(p,true)+
       '<figcaption><b>'+role[p.role]+'</b><strong>'+playerName(s,p)+'</strong></figcaption></figure>').join('')+'</div></div>';
   return '<div class="bw-finals'+(s.options?.reduced||s.options?.low?' bw-still':'')+'" data-stage="finished"><div class="bw-board">'+headline+
-    personal(s,tf,players,true)+specialAwards(room,me.id)+'<details open><summary>팀 시상 명단</summary>'+roster(s,tf)+'</details></div>'+
+    momentList(room,s.teacher)+personal(s,tf,players,true)+specialAwards(room,me.id)+'<details open><summary>팀 시상 명단</summary>'+roster(s,tf)+'</details></div>'+
     '<div class="bw-rail"><details open><summary>경기 결과</summary>'+schedule(s,tf,players)+'</details>'+
     league+(s.teacher?learning(room):'')+'</div></div>';
 }

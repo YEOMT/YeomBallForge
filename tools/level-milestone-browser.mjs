@@ -45,7 +45,7 @@ for(const [index,def] of definitions.entries()){
 let browser,app;
 async function check(name,fn){if(only&&name!==only)return;try{report.checks.push({name,status:'PASS',evidence:await fn()});console.log('PASS '+name);}catch(e){report.checks.push({name,status:'FAIL',error:e.stack});console.error('FAIL '+name+': '+e.message);}}
 try{
-  app=createGameServer({password:'local-level-effects',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});report.browser=browser.version();
   const origin='http://127.0.0.1:'+app.server.address().port;
   async function pageFor(viewport){const page=await browser.newPage({viewport});page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});await page.goto(origin);await page.evaluate(async phase=>{const [{ArenaView},audio]=await Promise.all([import('/arena.js'),import('/game-audio.js')]);const assets=phase==='after'?await (await import('/particle-sprites.js')).milestoneAssetsReady():[];if(phase==='after'&&(assets.length!==6||assets.some(x=>!x)))throw Error('All six optional texture decodes must succeed for these visual captures');window.qa={ArenaView,audio,assets};await document.fonts.ready;},phase);return page;}

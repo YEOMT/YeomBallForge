@@ -12,7 +12,7 @@ const { chromium } = process.env.PLAYWRIGHT_MODULE
   : await import('playwright');
 const artifacts = path.resolve('artifacts/browser');
 await mkdir(artifacts,{recursive:true});
-const server = createGameServer({password:'browser-classroom',production:false});
+const server = createGameServer({production:false});
 await new Promise(resolve => server.server.listen(0,'127.0.0.1',resolve));
 const origin = 'http://127.0.0.1:' + server.server.address().port;
 const browser = await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE || undefined});
@@ -94,7 +94,6 @@ async function lessonAndDraw() {
   const learner = await openPage(true);
   await teacher.goto(origin);
   await teacher.locator('[data-open=create]').click();
-  await teacher.locator('[name=password]').fill('browser-classroom');
   await teacher.locator('.entry-form button[type=submit]').click();
   const code = (await teacher.locator('.sf-code').innerText()).replace(/\s/g,'');
   await teacher.locator('[name=mode]').selectOption('tournament');
@@ -139,7 +138,6 @@ async function scenario(count,mode) {
   const learner = await openPage(true);
   await teacher.goto(origin);
   await teacher.locator('[data-open=create]').click();
-  await teacher.locator('[name=password]').fill('browser-classroom');
   await teacher.locator('.entry-form button[type=submit]').click();
   await teacher.locator('.sf-code').waitFor();
   const code = (await teacher.locator('.sf-code').innerText()).replace(/\s/g,'');

@@ -1,0 +1,146 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createObserver,orderMoments,rules} from '../apps/server/moment-rules324.js';
+import {beginReel,clearReel,finishReel,readMoment,saveMoment,trackMoment,usage,reelSummary,MAX_CLIP,MAX_TOTAL,windowTicks} from '../apps/server/showreel324.js';
+import {Room} from '../apps/server/room.js';
+import {readReplayChunk} from '../packages/protocol/index.js';
+import {packFrame,unpackFrame} from '../apps/server/replay-record.js';
+import {createArena,arenaSnapshot,stepArena} from '../packages/sim/arena.js';
+import {signaturePreset} from '../packages/content/signature-build.js';
+
+const classByRule=['','sig_baseball','sig_pure_basic','sig_pure_basic','sig_golden','sig_baseball','sig_tagbomb','sig_daldong','sig_golden_spin','sig_slot','sig_blackfang','sig_stormcloud','sig_eclosion','sig_pendulum','sig_iai','sig_pure_basic','sig_golden','sig_pure_basic','sig_pure_basic'];
+const kinds=['','baseball-homer','body','body',null,'baseball-homer','tag-blast','body','body','body','fang-devour','storm-surge','eclosion-cut','body','iai-flash','body',null,'body','body'];
+// Tick fixtures intentionally exercise near misses which are rare in seeded play.
+function sample(n,bad=false,opt={}){
+  const duo=n===2||n===16||opt.duo;
+  const balls=['p','q',...(duo?['c','d']:[])].map((id,i)=>({id,name:id,teamId:duo?i%2?'B':'A':undefined,
+    alive:true,hp:100,maxHp:100,classId:i?'bolt':classByRule[n],sig:{state:{v315:{jackpotUntil:opt.until??90},v323:{cast:{last:32}}}}}));
+  const [b,t,mate,second]=balls,obs=createObserver({final:n===18&&!bad,finals:n===18,order:1,key:'run/cup'});
+  const a={balls,index:new Map(balls.map(b=>[b.id,b])),duo};
+  const note=(kind,props={})=>({type:'skill',kind,sourceId:'p',targetId:'q',...props});
+  const run=(tick,...events)=>{
+    a.tick=tick;a.tickEvents=events.map((e,i)=>({tick,eventId:tick+'-'+i,...e}));
+    a.tickEvents.push(...a.tickEvents);
+    obs.step(a);obs.step(a);
+  };
+  if(n===2)mate.alive=false;
+  if(n===3){b.hp=bad?5.0001:5;t.hp=opt.enemy??30;}
+  if(n===9)b.hp=bad?100:49;
+  run(1);
+  const start={
+    1:note('baseball-swing',{s:bad?1:2,o:2,result:'파울'}),
+    6:note('tag-pass',{holderId:'q',fromId:opt.sender??'p',bombId:bad?'other':'x'}),
+    7:note('pantry-complete',{count:bad?13:14}),
+    9:note('slot-paid',{grade:'jackpot'}),
+    11:note('storm-closed',{surge:!bad}),
+    12:note(bad?'eclosion-cocoon':'eclosion-open'),
+    13:note('pendulum-max',{duration:bad?1:150}),
+  }[n];
+  run(11,...(start?[start]:[]));
+  function lethal(target,sourceId,kind='body',damage=10){
+    target.hp=0;target.alive=false;
+    const hit={type:'hit',kind,sourceId,targetId:target.id,attackId:'x',rootAttackId:'r',damage,bombId:opt.bombId??'x'};
+    return [hit,{type:'ko',kind:'ko',targetId:target.id,sourceId,killedById:sourceId,
+      lethalKind:kind,lethalAttackId:opt.orphan?'z':'x',rootAttackId:'unrelated'}];
+  }
+  if(n===2)run(20,...lethal(second,bad?'c':'p'));
+  a.done=n!==16;a.outcome=a.done?{winnerId:'p',winnerTeamId:duo?'A':undefined,reason:n===4&&!duo?'golden_goal':'ko'}:null;
+  if(n===4||n===16){
+    t.alive=false;
+    if(n===4&&duo)second.alive=false;
+    run(41,note('golden-goal',{goals:bad?2:3}),...(duo?[{type:'elimination',kind:'golden_out',sourceId:'p',targetId:'q'}]:[]));
+  }else{
+    const skill={
+      1:note('baseball-swing',{result:'홈런'}),5:note('baseball-swing',{result:bad?'안타':'홈런'}),
+      6:note('tag-detonate',{bombId:'x',holderId:'q',friendly:opt.friendly}),
+      7:note('pantry-smash',{rootAttackId:'r'}),8:note('phi-impact',{rootAttackId:bad?'u':'x'}),
+      11:note('storm-surge'),13:note('pendulum-smash',{rootAttackId:'r'})
+    }[n];
+    const damage=n===15?bad?24.9:25:n===17?bad?14.9:15:10;
+    const events=lethal(t,'p',bad&&[10,14].includes(n)?'other':kinds[n],damage);
+    if(skill)events.splice(opt.reverse?0:1,0,skill);
+    if(opt.onlySkill)events.splice(events.findIndex(e=>e.type==='hit'),1);
+    run(opt.tick??41,...events);
+  }
+  return obs.best()?.ruleId;
+}
+for(let n=1;n<=18;n++)test('ALL STARS · H'+String(n).padStart(2,'0')+' accepts evidence once and rejects near miss',()=>{
+  const id='H'+String(n).padStart(2,'0');
+  assert.equal(sample(n),id);
+  assert.equal(sample(n,false,{reverse:true}),id);
+  assert.notEqual(sample(n,true),id);
+  if(![4,16].includes(n))assert.notEqual(sample(n,false,{orphan:true}),id);
+});
+test('causality and inclusive boundaries',()=>{
+  assert.equal(sample(1,true),'H05');
+  assert.equal(sample(1,false,{onlySkill:true}),undefined);
+  assert.equal(sample(4,false,{duo:true}),'H04');
+  assert.equal(sample(3,false,{enemy:29.99}),undefined);
+  assert.equal(sample(6,false,{tick:40}),'H06');
+  for(const props of [{tick:42},{friendly:true},{bombId:'z'},{sender:'q'}])assert.equal(sample(6,false,props),undefined);
+  assert.equal(sample(7,false,{tick:312}),undefined);
+  assert.equal(sample(9,false,{until:41}),undefined);
+  assert.equal(sample(9,false,{until:42}),'H09');
+  assert.deepEqual(windowTicks(3,180),{fromTick:0,toTick:180,focusTick:3});
+  assert.deepEqual(windowTicks(275,1000),{fromTick:5,toTick:365,focusTick:275});
+  assert.deepEqual(windowTicks(990,1000),{fromTick:640,toTick:1000,focusTick:990});
+  assert.equal(rules.size,18);
+  const c={score:90,base:90,key:'x',order:1,eventId:'a',tick:14,ruleId:'H06'};
+  for(const patch of [{score:89},{base:89},{order:2},{tick:15},{key:'y'},{eventId:'b'},{ruleId:'H07'}])
+    assert.ok(orderMoments(c,{...c,...patch})<0);
+});
+function mockRoom(mode='top3',scope='allOfficial'){
+  const r=new Room('000123',0,'signature-v3');
+  r.teacherAction({type:'settings',showreel:mode,showScope:scope},0);
+  beginReel(r);return r;
+}
+function finish(r,id,where='league',opts={}){
+  const a=createArena(['sig_pure_basic','bolt'].map((j,i)=>({...signaturePreset(j,4),id:i?'q':'p',name:'선수'})),{id,seed:33});
+  const frames=[packFrame({...arenaSnapshot(a),events:[],password:'blocked'})];
+  if(where==='cup')r.competition={bracket:[{id,roundSize:2}]};
+  a.tick=34;a.done=true;a.outcome={winnerId:'p',reason:'ko'};
+  a.balls[1].hp=0;
+  const events=a.tickEvents=[{eventId:'1',tick:34,type:'hit',kind:'body',attackId:'x',damage:80,sourceId:'p',targetId:'q',token:'blocked'},
+    {eventId:'2',tick:34,type:'ko',kind:'ko',lethalAttackId:'x',lethalKind:'body',killedById:'p',sourceId:'p',targetId:'q'}];
+  trackMoment(r,a,where);
+  frames.push(packFrame({...arenaSnapshot(a),events:[],cueWindow:events}));
+  if(opts.broken)frames[0].data='?';
+  const rec={frames,...(where==='league'?{events}:{}),recordLimited:!!opts.voided};
+  saveMoment(r,a,rec);saveMoment(r,a,rec);saveMoment(r,a,rec);
+  return a;
+}
+test('scope, limits, damaged additional copy and read-only membership',()=>{
+  for(const mode of ['off','best1','top3'])for(const scope of ['finals','allOfficial']){
+    const r=mockRoom(mode,scope);
+    try{
+      for(let j=0;j<4;j++)finish(r,'l'+j);
+      const count=mode==='off'?0:mode==='best1'?1:3;
+      assert.equal(r.reel?.cards.length??0,scope==='finals'?0:count);
+      finish(r,'bad','cup',{voided:true});
+      finish(r,'final','cup');r.phase='RESULTS';finishReel(r);
+      const {moments=[]}=reelSummary(r);
+      assert.equal(moments.length,scope==='finals'?Math.min(1,count):count);
+      if(!count)continue;
+      assert.equal(moments[0].mode,'cup');
+      assert.ok(!JSON.stringify(moments).includes('frames'));
+      const msg={type:'momentReplay',commandId:'check',runId:r.runId,phaseRevision:r.phaseRevision,
+        clipId:moments[0].clipId,connectionEpoch:r.teacher.epoch};
+      const clip=readMoment(r,r.teacher,msg);
+      assert.equal(clip.events.length,2);
+      assert.equal(unpackFrame(clip.frames.at(-1)).tick,34);
+      assert.equal(JSON.stringify(unpackFrame(clip.frames[0])).includes('blocked'),false);
+      assert.equal(JSON.stringify(clip.events).includes('blocked'),false);
+      assert.equal(r.teacher.seen.size,0);
+      for(const patch of [{matchId:'x'},{code:'123'},{fromTick:22},{clipId:'wrong'},{runId:'old'},{phaseRevision:100}])
+        assert.throws(()=>readMoment(r,r.teacher,{...msg,...patch}));
+      assert.throws(()=>readMoment(r,mockRoom('off').teacher,msg));
+      assert.ok(usage(r).room<=3*MAX_CLIP&&usage(r).total<=MAX_TOTAL);
+    }finally{clearReel(r);}
+  }
+  assert.equal(usage().total,0);
+  const r=mockRoom();
+  finish(r,'broken','cup',{broken:true});finishReel(r);
+  assert.equal(reelSummary(r).moments[0].available,false);
+  assert.throws(()=>readReplayChunk({payload:{type:'momentReplay',commandId:'id'}},{commandId:'id',count:2,index:1,text:'x'}));
+  clearReel(r);
+});

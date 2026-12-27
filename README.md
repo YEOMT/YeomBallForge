@@ -88,7 +88,7 @@ npm ci --ignore-scripts
 npm start
 ```
 
-`http://localhost:3000/`에서 방을 만듭니다. 로컬 개발 비밀번호는 `forge`이며, 수업용 비밀번호는 `.env.example`을 참고해 비공개 `.env`의 `TEACHER_PASSWORD`에 설정합니다. 기본 문제은행은 중3~고1 영어 뜻 맞추기 50문항입니다. UTF-8 한 줄에 `문제|정답|오답1|오답2|오답3` 형식으로 [기본 50문항](examples/BALLFORGE_English_Vocabulary_50.txt)을 바꾸어 업로드할 수 있습니다.
+`http://localhost:3000/`에서 방을 만듭니다. 개인전이나 듀오전을 선택하면 누구나 방을 열 수 있습니다. 진행 권한은 해당 방을 만든 사람에게만 있으며 원래 탭에서 새로고침하면 복구됩니다. 학생은 6자리 코드나 QR로 참가합니다. 운영 환경은 [.env.example](.env.example)과 [배포 절차](docs/deployment.md)를 참고하세요. 기본 문제은행은 중3~고1 영어 뜻 맞추기 50문항입니다. UTF-8 한 줄에 `문제|정답|오답1|오답2|오답3` 형식으로 [기본 50문항](examples/BALLFORGE_English_Vocabulary_50.txt)을 바꾸어 업로드할 수 있습니다.
 
 학생에게는 교사 PC의 접근 가능한 LAN 주소 또는 실제 HTTPS/WSS 서버 주소가 필요합니다. GitHub Pages만으로는 여러 기기의 실시간 방을 운영하지 않습니다. 서버 미설정 상태에서도 [오프라인 CPU 연습](docs/v2.1-practice.md)은 가능합니다. 연습에는 실제 학생 Elo와 보상이 없습니다.
 

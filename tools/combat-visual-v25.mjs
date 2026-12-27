@@ -10,7 +10,7 @@ const report={sourceBefore:await sourceFingerprint('.'),baselineSource:await sou
 const browser=await chromium.launch({headless:true});
 try{
  for(const version of ['before','after']){
-  const app=(version==='before'?baseline.createGameServer:createGameServer)({password:'local-visual-check',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  const app=(version==='before'?baseline.createGameServer:createGameServer)({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   try{
    const page=await browser.newPage({viewport:{width:1280,height:900}});page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});await page.goto('http://127.0.0.1:'+app.server.address().port);
    for(const [index,profile]of profiles.entries()){

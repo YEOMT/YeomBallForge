@@ -1,7 +1,6 @@
 // Negative browser checks. Two loopback rooms, temporary credentials, no
 // deployment config or output files. --legacy also runs the archived v3.4.1 server.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
@@ -10,8 +9,7 @@ import {TestPeer} from './ws-client.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const browser=await chromium.launch({headless:true});
-const password=randomUUID();
-const app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 async function listen(game){
   game.server.listen(0,'127.0.0.1');
   await once(game.server,'listening');
@@ -65,7 +63,6 @@ const submit=p=>p.locator('.entry-form [type=submit]').click();
 async function create(p){
   await p.locator('.hero-create').click();
   await p.locator('[data-server-status]').filter({hasText:'수업 서버 연결됨'}).waitFor();
-  await p.locator('[name=password]').fill(password);
   await submit(p);
 }
 async function join(p,code){
@@ -95,7 +92,7 @@ const blocked=p=>p.locator('.entry-form .error:not(:empty)').waitFor();
 
 try{
   teacher=await TestPeer.connect(service);
-  const {code:a}=await teacher.send('create',{...SIGNATURE_HANDSHAKE,password});
+  const {code:a}=await teacher.send('create',{...SIGNATURE_HANDSHAKE});
   const host=await page();
   await host.goto(origin+'/?code='+a);
   await host.locator('#dismiss').click();
@@ -170,13 +167,11 @@ try{
   await unavailable.locator('#dismiss').click();
   await unavailable.locator('.hero-create').click();
   await unavailable.locator('[data-server-status]').filter({hasText:'수업 서버 연결됨'}).waitFor();
-  await unavailable.locator('[name=password]').fill(randomUUID());
-  await submit(unavailable);await blocked(unavailable);
-  assert.match(await unavailable.locator('.entry-form .error').innerText(),/비밀번호/);
+  assert.equal(await unavailable.locator("input[type=password]").count(),0);
   assert.equal(await fingerprint(unavailable),null);
   assert.equal(app.rooms.size,2);
   await unavailable.close();
-  console.log('PASS nonexistent room and incorrect password are distinct, no extra seats');
+  console.log('PASS nonexistent room and creation preview, no extra seats');
 
   const interrupted=await page();
   await interrupted.goto(origin+'/');
@@ -219,7 +214,7 @@ try{
   const stale=await page();
   if(process.argv.includes('--legacy')){
     const {createGameServer:older}=await import('../artifacts/v350/base/apps/server/index.js');
-    legacy=older({password,production:false,origins:[origin]});
+    legacy=older({production:false,origins:[origin]});
     stale.config={wsUrl:(await listen(legacy)).replace('http:','ws:')+'/ws'};
   }else{
     // Default requires only this checkout. Simulate a cached old client module.

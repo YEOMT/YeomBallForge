@@ -18,5 +18,3 @@ services:
         value: 0.0.0.0
       - key: ALLOWED_ORIGINS
         value: https://yeomt.github.io
-      - key: TEACHER_PASSWORD
-        sync: false

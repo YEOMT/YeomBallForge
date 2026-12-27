@@ -2,7 +2,6 @@
 // enhancement draws are fixed, to exercise all four new portraits in order.
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -13,7 +12,7 @@ import {TestPeer} from './ws-client.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
-const password=randomUUID(),game=createGameServer({production:false,password,origins:[]});
+const game=createGameServer({production:false,origins:[]});
 game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/',ws=base.replace('http:','ws:')+'ws';
 const report={version:meta.buildVersion,browser:browser.version(),checks:[],errors:[]};
@@ -26,7 +25,7 @@ async function until(condition){
 }
 async function check(width,height){
   const teacher=await TestPeer.connect(ws),other=await TestPeer.connect(ws);
-  const {code}=await teacher.send('create',{...meta,password});
+  const {code}=await teacher.send('create',{...meta});
   await other.send('join',{...meta,name:'다온',code});
   const room=game.rooms.get(code),mobile=width<1024;
   const p=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});

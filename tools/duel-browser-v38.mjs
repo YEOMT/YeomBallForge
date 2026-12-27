@@ -2,7 +2,6 @@
 // node tools/duel-browser-v38.mjs chromium 30 [--tournament] [--out artifacts/v380/screens]
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {existsSync} from 'node:fs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:https';
@@ -20,7 +19,6 @@ const dir=process.argv.includes('--out')?process.argv[process.argv.indexOf('--ou
 const out=dir+'/'+engine+'-'+size+(cup?'-cup':'-league');
 await mkdir(out,{recursive:true});
 const {[engine]:driver}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID();
 const openssl='C:/Program Files/Git/usr/bin/openssl.exe';
 const pem=execFileSync(existsSync(openssl)?openssl:'openssl',['req','-x509','-newkey','ec','-pkeyopt','ec_paramgen_curve:prime256v1',
  '-nodes','-days','1','-subj','/CN=localhost','-addext','subjectAltName=IP:127.0.0.1','-keyout','-','-out','-'],{encoding:'utf8',windowsHide:true});
@@ -30,7 +28,7 @@ tls.listen(0,'127.0.0.1');await once(tls,'listening');
 const host='127.0.0.1:'+tls.address().port,origin='https://'+host,wsUrl='wss://'+host+'/ws';
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 execFileSync(process.execPath,['tools/build-client.js'],{env:{...process.env,BALLFORGE_WS_URL:wsUrl,BALLFORGE_PAGES_BUILD:'1',BALLFORGE_BUILD_SHA:sha}});
-const game=createGameServer({password,production:true,origins:[origin],buildSha:sha});
+const game=createGameServer({production:true,origins:[origin],buildSha:sha});
 const base=origin+'/YeomBallForge/';
 tls.on('upgrade',(...args)=>game.server.emit('upgrade',...args));
 tls.on('request',async(req,res)=>{
@@ -189,7 +187,7 @@ async function run(){
   const h=await make(size===30?1366:1920,size===30?768:1080);
   await h.locator('[data-open=create]').click();
   await h.getByText('수업 서버 연결됨',{exact:true}).waitFor();
-  await h.locator('[name=password]').fill(password);await submit(h);
+  await submit(h);
   await h.locator('[data-qr]').waitFor();
   const code=h.packet.room.code,room=game.rooms.get(code),link=base+'?code='+code;
   if(cup){

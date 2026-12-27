@@ -1,3 +1,4 @@
+import {observePlateLoss} from './moments324.js';
 import {allied} from './duo.js';
 import {masonShot311} from './mason-walls311.js';
 import {deniesMotion} from './unstoppable-v393.js';
@@ -404,7 +405,7 @@ export function heroAfterHit(a,h,amount,c){for(const id of h.heroBudgetIds??[]){
     if(kind==='hero-turret-shot'){const turret=a.objects.find(o=>o.id===h.projectile?.turretId&&o.hp>0);if(turret&&!turret.hitRoots?.has(h.attackId)){turret.hitRoots??=new Set();turret.hitRoots.add(h.attackId);turret.shotHits++;turret.growth=Math.min(2,Math.floor(turret.shotHits/2));grow(a,b,h.attackId,c);}}
   }
   const ts=target.hero;if(ts&&h.source&&h.source!==target&&!h.reactive&&!h.heroSelf){
-    if(target.classId==='scrap_mech'){ts.armorDamage+=amount;const lost=Math.min(3,Math.floor(ts.armorDamage/(target.maxHp*.10)));if(3-ts.resource<lost){ts.resource=3-lost;ts.progress=lost===3?2:lost;ts.stage=lost===3?2:1;target.evolution.stage=ts.stage;note(a,target,c,'hero-growth','scrap_mech',{stage:ts.stage,armor:ts.resource});if(!target.domainState&&ts.stage===2&&awakeningFor(target)&&target.awakeningState.status==='charging'){target.awakeningState.status='ready';target.awakeningState.ready=true;target.awakeningState.readyAt=a.tick;target.awakeningState.deadline=a.limitTicks;}}}
+    if(target.classId==='scrap_mech'){ts.armorDamage+=amount;const lost=Math.min(3,Math.floor(ts.armorDamage/(target.maxHp*.10)));if(3-ts.resource<lost){observePlateLoss(target,ts.resource-(3-lost));ts.resource=3-lost;ts.progress=lost===3?2:lost;ts.stage=lost===3?2:1;target.evolution.stage=ts.stage;note(a,target,c,'hero-growth','scrap_mech',{stage:ts.stage,armor:ts.resource});if(!target.domainState&&ts.stage===2&&awakeningFor(target)&&target.awakeningState.status==='charging'){target.awakeningState.status='ready';target.awakeningState.ready=true;target.awakeningState.readyAt=a.tick;target.awakeningState.deadline=a.limitTicks;}}}
     if(target.classId==='balloon_brawler'&&ts.phase==='inflate'&&++ts.leaks>=2)ts.until=a.tick+1;
   }
 }

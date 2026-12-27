@@ -10,7 +10,7 @@ import {sourceFingerprint} from './source-fingerprint.mjs';
 const target=path.resolve(process.env.V22_TARGET_ROOT||'.'),load=p=>import(pathToFileURL(path.join(target,p)).href);
 const [{createGameServer},{TestPeer},{BALL_CATALOG},{getBallChoices},{finalizeBuild},{compatibleTraits}]=await Promise.all([load('apps/server/index.js'),load('tools/ws-client.js'),load('packages/content/balls.js'),load('packages/content/balls.js'),load('packages/content/forge.js'),load('packages/content/traits.js')]);
 const duration=Number(process.env.SOAK_MS||900000),out=process.env.SOAK_OUT||'artifacts/v22-soak.json';
-const app=createGameServer({password:'local-soak-fixture',production:false,origins:[]});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
+const app=createGameServer({production:false,origins:[]});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],latencies=[],samples=[],errors=[],audit={privacy:0,reconnects:0,replays:0,pauses:0,commands:0,maxPacket:0};
 let host,room;const pct=(a,p)=>[...a].sort((a,b)=>a-b)[Math.floor((a.length-1)*p)]??0;
 audit.closed=[];
@@ -19,7 +19,7 @@ const observe=peer=>{peer.ws.on('close',(code,reason)=>{peer.lastClose={code,rea
 const report={scope:'Real wall-clock local 31 sockets with assigned legal combat builds, shared server/client process. Server and simulation source fingerprint excludes browser-only public files. Not natural classroom or AWS. Concurrent development checks may affect timing; use the separate quiet serial load comparison.',source:await sourceFingerprint(target,{includePublic:false}),durationRequestedMs:duration,environment:{node:process.version,cpu:os.cpus()[0].model,logicalCpus:os.cpus().length,totalMemoryGiB:os.totalmem()/2**30},audit,samples,errors};
 const lag=monitorEventLoopDelay({resolution:20});let began,cpuStart;
 try{
-  host=await TestPeer.connect(url);const identity=await command(host,'create',{password:'local-soak-fixture'});await host.until(p=>p.state);
+  host=await TestPeer.connect(url);const identity=await command(host,'create',{});await host.until(p=>p.state);
   await command(host,'settings',{sessionMinutes:30});
   for(let i=0;i<30;i++){const p=await TestPeer.connect(url);peers.push(p);observe(p);await command(p,'join',{code:identity.code,name:'장기검사'+(i+1)});await p.until(x=>x.state);}
   room=app.rooms.get(identity.code);await command(host,'start');await peers[0].until(p=>p.state.room.phase==='ACTIVE');

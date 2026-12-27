@@ -35,7 +35,7 @@ for(const id of ['sand_regent','scrap_mech'])for(const level of [18,19,20]){
  assert.ok(phases.length>0,id+' has no actual physical frame');assert.ok(positive.length>0,id+' has no actual domain physical hit');
  scenarios.push({id,level,owner,initial,setup:enabled.demo.setup,selected,positiveHits:positive.map(e=>({tick:e.tick,damage:e.damage,rootAttackId:e.rootAttackId,domainId:e.domainId})),returns:returns.map(e=>({tick:e.tick,type:e.type,partIndex:e.partIndex,rootAttackId:e.rootAttackId,returned:e.returned})),finishers:finishers.map(e=>({tick:e.tick,type:e.type})),phases});
 }
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),app=createGameServer({password:'v24-parts-scenes',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});await page.goto('http://127.0.0.1:'+app.server.address().port);

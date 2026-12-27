@@ -250,10 +250,11 @@ test('teacher credentials stay in the tab, room records age out and disabled sto
   entries.set(key,JSON.stringify({...JSON.parse(raw),expiresAt:Date.now()-1}));
   saved=null;
   assert.equal(savedStudent(seat.code),null);assert.equal(entries.size,0);
-  const teacher=connection(),op=teacher.open({mode:'create',password:'not-saved'});
+  const teacher=connection(),op=teacher.open({mode:'create'});
   const b=Socket.latest;b.start();b.ack({...seat,role:'teacher',token:'host'});
   b.emit(state(1,{}, {role:'teacher'}));await op;
-  assert.equal(entries.size,0);assert.doesNotMatch(saved,/not-saved/);
+  assert.equal(entries.size,0);assert.equal(JSON.parse(saved).role,'teacher');
+  assert.ok(!Object.hasOwn(b.out[0],'password'));
   assert.equal(savedStudent(seat.code),null);
   globalThis.localStorage.getItem=()=>{throw new Error('disabled');};
   const student=connection(),join=student.open({mode:'join',code:seat.code,name:'단풍'});

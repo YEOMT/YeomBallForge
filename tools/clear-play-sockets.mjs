@@ -82,7 +82,7 @@ async function elimination({room,teacher,peers,actor,audit,phase,send,twice}){
 }
 
 async function classroom(size) {
-  const password=randomUUID(),app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');
   await once(app.server,'listening');
   const url='ws://127.0.0.1:'+app.server.address().port+'/ws';
@@ -137,7 +137,7 @@ async function classroom(size) {
   assert.equal(teacher.ws.extensions.includes('permessage-deflate'),deflate);
   watchClose(teacher.ws);
   try {
-    const {code}=await send(teacher,'create',{...handshake,password});
+    const {code}=await send(teacher,'create',{...handshake});
     await teacher.until(p=>p.state);
     const room=app.rooms.get(code),actor=p=>room.students.get(p.expectedId);
     const phase=(name,limit=5000)=>Promise.all([teacher,...peers].map(p=>

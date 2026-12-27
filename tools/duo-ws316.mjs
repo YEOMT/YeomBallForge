@@ -39,8 +39,7 @@ async function run(n){
     commands:0,expectedRejections:[],maxPacket:0,bytes:0,frames:0,league:[],finals:[]};
   let now=originalNow();
   Date.now=()=>now;
-  const password=randomUUID();
-  const app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');
   await once(app.server,'listening');
   const peers=new Set(),students=[],acks=[],sendTimes=[],samples=[],leagueCosts=[],finalCosts=[],leagueBehind=[];
@@ -131,7 +130,7 @@ async function run(n){
     return replacement;
   }
   async function prepare(){
-    teacher=await connect('create',{password});
+    teacher=await connect('create',{});
     code=teacher.state.room.code;
     r=app.rooms.get(code);
     await send(teacher,'settings',{partyMode:mixed?'solo':'duo',formationSeconds:60,mode:'ranking',finalMode:'black_white'});

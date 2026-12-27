@@ -36,19 +36,18 @@ async function digest(){
 }
 async function target(staging) {
   if(staging) {
-    const {CLASSROOM_ORIGIN:origin,CLASSROOM_WSS,CLASSROOM_PASSWORD:password,CLASSROOM_APPROVED_STAGING}=process.env;
+    const {CLASSROOM_ORIGIN:origin,CLASSROOM_WSS,CLASSROOM_APPROVED_STAGING}=process.env;
     const u=new URL(CLASSROOM_WSS),o=new URL(origin);
     check(u.protocol==='wss:'&&u.href==='wss://'+u.host+'/ws'&&o.protocol==='https:'&&o.origin===origin,'invalid-staging-address');
-    check(CLASSROOM_APPROVED_STAGING===u.hostname&&/(?:^|[.-])(?:staging|test|sandbox)[.-]/.test(u.hostname)&&password,'not-approved-staging');
-    return {url:u.href,options:{origin},password};
+    check(CLASSROOM_APPROVED_STAGING===u.hostname&&/(?:^|[.-])(?:staging|test|sandbox)[.-]/.test(u.hostname),'not-approved-staging');
+    return {url:u.href,options:{origin}};
   }
-  const password=randomUUID();
   const child=fork(new URL('./classroom-server.mjs',import.meta.url),[],{
-    stdio:['ignore','ignore','inherit','ipc'],env:{...process.env,CLASSROOM_PASSWORD:password}});
+    stdio:['ignore','ignore','inherit','ipc']});
   try {
     const [{origin,cert,port}]=await Promise.race([once(child,'message'),
       once(child,'exit').then(()=>{throw Error('check:server-start');})]);
-    return {child,url:'wss://127.0.0.1:'+port+'/ws',options:{origin,ca:cert},password};
+    return {child,url:'wss://127.0.0.1:'+port+'/ws',options:{origin,ca:cert}};
   } catch(e) {child.kill();throw e;}
 }
 function observeServer(child) {
@@ -356,7 +355,7 @@ function classroom(endpoint,size,mode,round) {
   }
   async function run(){
     await server.begin();
-    teacher=await join('create',{password:endpoint.password},true);code=view(teacher).code;
+    teacher=await join('create',{},true);code=view(teacher).code;
     await send(teacher,'settings',{mode,finalTournament:false});
     for(let i=0;i<size;i++)peers.push(await join('join',{code,name:'검증'+(i+1)}));
     await send(teacher,'start');await phase('QUIZ');

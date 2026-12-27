@@ -8,7 +8,7 @@ import {getBallChoices} from '../packages/content/balls.js';
 import {compatibleTraits} from '../packages/content/traits.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href:'playwright');
 const out=process.env.BROWSER_OUT||'artifacts/v2.1-browser';await fs.mkdir(out,{recursive:true});
-const app=createGameServer({password:'v21-browser-classroom',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+app.server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});
 const report={scope:'Local real WebSocket/UI; assigned advanced states explicitly identified; not AWS/physical device/natural classroom balance',checks:[],screenshots:[],errors:[]};
@@ -21,7 +21,7 @@ async function check(name,fn){try{const evidence=await fn();report.checks.push({
 let host,student,peer,room,pupil,other;
 try{
   await check('host-and-two-independent-students',async()=>{
-    host=await page();await host.locator('[data-open=create]').click();await host.locator('[name=password]').fill('v21-browser-classroom');await host.locator('.entry-form button[type=submit]').click();
+    host=await page();await host.locator('[data-open=create]').click();await host.locator('.entry-form button[type=submit]').click();
     await host.locator('.sf-code').waitFor();const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');room=app.rooms.get(code);
     await host.locator('[data-file=bank]').setInputFiles({name:'browser-bank.txt',mimeType:'text/plain',buffer:Buffer.from(Array.from({length:6},(_,i)=>`검증 문제 ${i+1}|정답|오답1|오답2|오답3`).join('\n'))});
     student=await page(390,844);peer=await page(1280,720);

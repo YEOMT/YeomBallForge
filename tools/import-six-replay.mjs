@@ -1,7 +1,6 @@
 // Locally generated authority frames are losslessly compressed by the server's
 // codec, decoded in the browser and scrubbed by the game renderer.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
 import {pathToFileURL} from 'node:url';
@@ -9,7 +8,7 @@ import {createGameServer} from '../apps/server/index.js';
 
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.11.0/ui';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 
 await mkdir(out,{recursive:true});
 const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});

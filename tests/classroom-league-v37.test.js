@@ -205,12 +205,12 @@ test('league finals finish with one champion and preserve independent league sta
 });
 
 test('real WebSocket creation opts into finals and a direct challenge delivers one shared countdown without leaking to bystanders',async t=>{
-  const app=createGameServer({password:'league-test-only',production:false,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const peers=[];t.after(async()=>{for(const peer of peers)peer.disconnect();await app.close();});
   const connect=async()=>{const p=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');peers.push(p);return p;};
   const host=await connect();
-  const {code}=await host.send('create',{...SIGNATURE_HANDSHAKE,password:'league-test-only',finalTournament:true});
+  const {code}=await host.send('create',{...SIGNATURE_HANDSHAKE,finalTournament:true});
   const students=[];
   for(let i=0;i<3;i++){const p=await connect();await p.send('join',{...SIGNATURE_HANDSHAKE,code,name:'실시간'+i});students.push(p);}
   await host.until(p=>p.state?.room.players.length===3);

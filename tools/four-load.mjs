@@ -27,7 +27,7 @@ for(const job of ['sig_daldong','sig_shooter','sig_rebound','sig_twin_shadow']){
     send('endSession',{confirm:true});tick(0);send('teamReveal');tick(3000);
     const t=room.teamFinal,m=t.current;
     m.seed=31300+i;
-    send('teamStartMatch');tick(3000);
+    send('teamStartMatch');tick(4000);tick(3000);
     const {arena:a,record}=t;
     const row={job,area,lane,seed:m.seed,items:0,circles:0,maxSteps:0,slices:0};
     const observe=()=>{

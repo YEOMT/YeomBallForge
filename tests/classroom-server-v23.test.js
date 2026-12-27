@@ -29,8 +29,8 @@ test('tournament spectators cannot request another player arena or follow a winn
 });
 test('compatibility requires matching protocol, content and combat before room creation or joining',async t=>{
  const expected={contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION};assert.throws(()=>checkCompatibility({},expected),e=>e.code==='VERSION_MISMATCH');
- const app=createGameServer({password:'v23-test-only'});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());const peer=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');
- for(const fields of [{version:3},{contentVersion:'2.2.0'},{combatVersion:'old'},{version:undefined}])await assert.rejects(peer.send('create',{password:'v23-test-only',...fields}),/새로고침/);
- assert.equal(app.rooms.size,0);const identity=await peer.send('create',{password:'v23-test-only'});assert.equal(identity.version,PROTOCOL_VERSION);assert.equal(identity.contentVersion,CONTENT_VERSION);assert.equal(identity.combatVersion,RULESET_VERSION);await peer.until(p=>p.state);assert.ok(peer.state.room.stateSeq>0);
+ const app=createGameServer({});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());const peer=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');
+ for(const fields of [{version:3},{contentVersion:'2.2.0'},{combatVersion:'old'},{version:undefined}])await assert.rejects(peer.send('create',{...fields}),/새로고침/);
+ assert.equal(app.rooms.size,0);const identity=await peer.send('create',{});assert.equal(identity.version,PROTOCOL_VERSION);assert.equal(identity.contentVersion,CONTENT_VERSION);assert.equal(identity.combatVersion,RULESET_VERSION);await peer.until(p=>p.state);assert.ok(peer.state.room.stateSeq>0);
  const response=await fetch('http://127.0.0.1:'+app.server.address().port+'/packages/sim/hero-contracts.js');assert.equal(response.status,200);
 });

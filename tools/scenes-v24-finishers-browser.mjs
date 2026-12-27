@@ -35,7 +35,7 @@ for(const id of ids){
  if(!finisherPositiveHits.length)report.missing.push({id,phase:'positive hit with the actual finisher root'});
  scenarios.push({id,owner,level:20,initial:initialState,initialObjects,setup:on.demo?.setup||[],selected,domainHits,finisherPositiveHits,finalEvents,phases});
 }
-const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),app=createGameServer({password:'v24-final-scenes',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true});
+const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});await page.goto('http://127.0.0.1:'+app.server.address().port);
  report.servedSource=[];for(const file of ['arena.js','domain-render.js','hero-render.js']){const actual=await page.evaluate(async file=>await(await fetch('/'+file)).text(),file),expected=await fs.readFile('public/'+file,'utf8');assert.equal(actual,expected,'Browser render source mismatch '+file);report.servedSource.push({file,sha256:sha(actual)});}

@@ -11,8 +11,7 @@ import {Room} from '../apps/server/room.js';
 if (!process.send) throw new Error('Run tools/classroom-live.mjs');
 process.once('disconnect',()=>process.exit(0));
 const origin='https://127.0.0.1';
-const game=createGameServer({production:true,password:process.env.CLASSROOM_PASSWORD,origins:[origin]});
-delete process.env.CLASSROOM_PASSWORD;
+const game=createGameServer({production:true,origins:[origin]});
 
 // In-memory, single-process certificate. No changes to local or system trust.
 const gitOpenSSL='C:/Program Files/Git/usr/bin/openssl.exe';

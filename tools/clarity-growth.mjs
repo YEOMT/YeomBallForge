@@ -1,6 +1,5 @@
 // Run on loopback only. Progression presets shorten the setup, while every
 // attempt, reveal, choice, queue and result uses the normal WS command path.
-import {randomUUID} from 'node:crypto';
 import {signaturePreset} from '../packages/content/signature-build.js';
 import {SIGNATURE_HIDDEN_CLASSES} from '../packages/content/signature-v3.js';
 import {createGameServer} from '../apps/server/index.js';
@@ -9,8 +8,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID();
-const app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='http://127.0.0.1:'+app.server.address().port;
 const browser=await chromium.launch();
@@ -188,7 +186,7 @@ try{
  if(practiceOnly)await practiceSlots();
  else {
  h=await make({width:1280,height:720});
- await h.locator('[data-open=create]').click();await h.locator('[name=password]').fill(password);
+ await h.locator('[data-open=create]').click();
  await h.locator('.entry-form [type=submit]').click();await until(()=>h.packet?.room.code,'created');
  const code=h.packet.room.code;room=app.rooms.get(code);
 

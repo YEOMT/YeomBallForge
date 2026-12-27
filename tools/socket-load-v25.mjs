@@ -22,7 +22,7 @@ const [{createGameServer},{TestPeer},{BALL_CATALOG,getBallChoices,CONTENT_VERSIO
 const signature=process.env.LOAD_SIGNATURE==='1'?await import('./signature-load-adapter.mjs'):null;
 const v25=PROTOCOL_VERSION>=6,windowMs=Number(process.env.LOAD_MS??30000);
 assert.ok(Number.isFinite(windowMs)&&windowMs>=1000&&windowMs<=120000);
-const app=createGameServer({password:'v25-load-only',production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],audit=[],latencies=[],frameGaps=[],liveViewGaps=[],states=[];
 const tickAudit=new ActiveTickAudit(),tickSamples=tickAudit.raw;
@@ -67,7 +67,7 @@ const checkAudit=()=>{
  assert.equal(states.reduce((n,x)=>n+x.wrong,0),0);assert.ok(states.every(x=>!x.closed.length));ledger.check(room);
 };
 try{
- teacher=await TestPeer.connect(url);signature?.monitor(teacher,'teacher');const identity=await teacher.send('create',{...signature?.handshake,password:'v25-load-only'});await teacher.until(p=>p.state);
+ teacher=await TestPeer.connect(url);signature?.monitor(teacher,'teacher');const identity=await teacher.send('create',{...signature?.handshake});await teacher.until(p=>p.state);
  await teacher.send('bank',{filename:'load-English-50.txt',text:DEFAULT_BANK_TEXT});
  for(let i=0;i<30;i++){
   const peer=await TestPeer.connect(url),item={maxPacket:0,frames:0,states:0,bytes:0,wrong:0,examples:[],closed:[]};peers.push(peer);states.push(item);observe(peer,item);

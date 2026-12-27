@@ -2,7 +2,6 @@
 // PLAYWRIGHT_MODULE and optional CHROMIUM_HELPER_MODULE select installed tools.
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {createGameServer} from '../apps/server/index.js';
@@ -15,8 +14,8 @@ if(process.env.CHROMIUM_HELPER_MODULE){
   const {default:helper}=await import(pathToFileURL(process.env.CHROMIUM_HELPER_MODULE).href);
   launch.executablePath=await helper.executablePath();launch.args=helper.args;
 }else if(process.env.CHROMIUM_EXECUTABLE_PATH)launch.executablePath=process.env.CHROMIUM_EXECUTABLE_PATH;
-const browser=await chromium.launch(launch),password=randomUUID();
-const app=createGameServer({password,production:false,origins:[]});
+const browser=await chromium.launch(launch);
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;
 const out='artifacts/v37-browser';await mkdir(out,{recursive:true});
@@ -30,7 +29,6 @@ try{
   await teacher.goto(origin);
   await teacher.locator('.hero-create').click();
   await teacher.locator('[data-server-status]').filter({hasText:'수업 서버 연결됨'}).waitFor();
-  await teacher.locator('[name=password]').fill(password);
   await teacher.locator('.entry-form [type=submit]').click();
   await teacher.locator('[name=sessionMinutes]').waitFor();
   assert.equal(await teacher.locator('[name=finalMode]').inputValue(),'individual_tournament');

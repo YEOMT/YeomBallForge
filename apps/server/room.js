@@ -1,8 +1,9 @@
+import {showSettings,checkShow,beginReel,clearReel,finishReel,reelSummary,readMoment,trackMoment,saveMoment} from './showreel324.js';
 import {recordBattle,battleAwards} from './battle-awards.js';
 import {DuoClass,DUO_COMMANDS} from './duo.js';
 import {skipBudget} from './skip-budget.js';
 import {TeamFinal,TEAM_COMMANDS} from './team-finals.js';
-import {championship} from './championship.js';
+import {championship,awardEntrants} from './championship.js';
 import {resultLedger} from '../../packages/sim/replay.js';
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { DEFAULTS, finalSettings, EMOJI, ensure, MAX_STUDENTS, CLASSROOM_MODES } from '../../packages/protocol/index.js';
@@ -60,7 +61,7 @@ export class Room {
     this.stateSeq = 0;
     this.phaseRevision = 0;
     this.phase = 'LOBBY';
-    this.settings = { ...DEFAULTS };
+    this.settings = { ...DEFAULTS,...(signatureBuild(this)?showSettings:{}) };
     this.duo=new DuoClass(this);
     this.economyRules=signatureBuild(this)?SIGNATURE_ECONOMY:ECONOMY_RULES;
     this.bank = defaultBank();
@@ -111,12 +112,14 @@ export class Room {
     for(const p of this.active())p.build.packId=this.settings.packId;
     this.setPhase('QUIZ', now, this.settings.quizSeconds);
     this.ranking=new RankingSession(this,now);
+    if(signatureBuild(this))beginReel(this);
   }
   setPhase(phase, now, seconds = 0) {
     if(phase==='RESULTS'&&signatureBuild(this)&&this.ranking&&!this.awards){
       const league=this.settings.mode==='ranking'?this.ranking.finalStandings:null;
       const cup=this.competition?.done?this.competition.results.tournament:this.teamFinal?.podium;
       this.awards=championship(league,cup);
+      this.awardEntrants=awardEntrants(this);
     }
     if(phase==='RESULTS'&&(this.competition?.done||this.teamFinal||this.ranking?.teamMode)&&signatureBuild(this)){
       // Keep the frozen tournament build intact. The mutable inventory slot
@@ -132,6 +135,7 @@ export class Room {
     if(phase!=='FORGE'){this.choiceOnly=false;this.choiceEndsAt=null;}
     this.phaseRevision++;
     this.phase = phase;
+    if(phase==='RESULTS')finishReel(this);
     this.paused = false;
     this.left = 0;
     this.deadline = seconds ? now + seconds * 1000 : null;
@@ -219,6 +223,7 @@ export class Room {
           ledger=resultLedger(a.balls.map(b=>this.competition.byId.get(b.id)));
           this.duelLedgers.set(a.id,ledger);
         }
+        trackMoment(this,a,'cup');
         ledger.consume(a.tickEvents);
         if(!a.done||!a.results?.length)continue;
         this.duelLedgers.delete(a.id);
@@ -233,6 +238,8 @@ export class Room {
       }
       this.accumulator=Math.max(0,this.accumulator-1000);
       this.cup?.afterStep();
+      if(this.cup&&this.reel)for(const a of this.competition.active)if(a.done)
+        saveMoment(this,a,this.cup.recordings.get(a.id));
       if(this.cup&&this.cup.stageId!==previousStage)return true;
       this.cacheBroadcast();
     }
@@ -245,9 +252,10 @@ export class Room {
   reset(now) {
     ensure(this.phase === 'RESULTS', '결과 화면에서 재경기할 수 있습니다.');
     this.runId = randomUUID();
+    clearReel(this);
     this.runGeneration++;
     this.duo=new DuoClass(this);
-    this.awards=null;this.battleBook=null;
+    this.awards=null;this.awardEntrants=null;this.battleBook=null;
     this.teacher.autoWatch=true;
     this.completedDuels.clear();this.duelLedgers.clear();this.duelReports.clear();
     this.competition = null;
@@ -283,6 +291,7 @@ export class Room {
     if (msg.connectionEpoch !== undefined) ensure(msg.connectionEpoch === p.epoch, '이전 연결의 요청입니다.');
     // A preview carries the whole selected page. Never retain these read-only
     // payloads in the command journal, even if a teacher pages through it often.
+    if(msg.type==='momentReplay')return readMoment(this,p,msg);
     if (msg.type === 'bankPreview') {
       ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
       return this.teacherAction(msg, now);
@@ -398,6 +407,7 @@ export class Room {
         Object.assign(next,finalSettings(next,msg));
         ensure(next.finalMode!=='black_white'||signatureBuild(this),'흑백 팀 결정전은 최신 수업에서만 가능합니다.');
         next.questionCount=this.bank.count;
+        if(signatureBuild(this))checkShow(next);
         this.settings = next;
         break;
       }
@@ -465,7 +475,7 @@ export class Room {
         if(this.ranking)this.ranking.lastAt=now;
         break;
       case 'rematch': this.reset(now); break;
-      case 'close': this.duo.endLeague();this.ranking?.invites.end();this.closed = true; break;
+      case 'close': clearReel(this);this.duo.endLeague();this.ranking?.invites.end();this.closed = true; break;
     }
     return {};
   }
@@ -573,7 +583,7 @@ export class Room {
         ...(this.teamFinal?{teamFinal:this.teamFinal.view(isTeacher)}:{}),
         ranking:current.ranking,battle:this.frame(p),results:this.phase==='RESULTS'?
           {...(this.competition||this.teamFinal?this.resultsFor(p):{ranking:this.ranking.finalStandings??this.ranking.standings()}),
-            battleAwards:battleAwards(this),...(this.awards?{awards:this.awards}:{})}:null,
+            ...reelSummary(this),battleAwards:battleAwards(this),...(this.awards?{awards:this.awards,awardEntrants:this.awardEntrants}:{})}:null,
         cheers:(this.competition||this.teamFinal)&&this.phase==='BATTLE'?this.cheers.filter(c=>now-c.at<3500):[],
         announcements:this.announcementsAt(now),
         bankIsDefault:!!this.bank.isDefault,

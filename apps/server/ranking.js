@@ -1,3 +1,5 @@
+import {rememberLeagueBalls} from './championship.js';
+import {markGame,trackMoment,saveMoment} from './showreel324.js';
 import {recordBattle} from './battle-awards.js';
 import {startDuoMatch,commitDuo,DUO_FRAME_INTERVAL} from './league316.js';
 import {effectiveDisplayLevel} from '../../packages/content/economy.js';
@@ -466,6 +468,7 @@ export class RankingSession {
     const match={id,seed,arena,builds,ratings:[a.rating,b.rating],slotIds:[a.queue.slotId,b.queue.slotId],startedAt:this.clockMs,
       playAt:this.clockMs+(this.signature?3000:0),kind,
       frames:[],events:[],lastSeq:0,status:'playing',summary:null,rawBytes:8192,storageBytes:8192,maxDecodedFrameBytes:0,recordLimited:false};
+    markGame(this.room,arena);
     this.active.set(id,match);a.currentMatch=b.currentMatch=id;a.queue=b.queue=null;
     this.recordFrame(match);this.metrics.maxActive=Math.max(this.metrics.maxActive,this.active.size);
     if(!this.room.teacher.focus)this.room.teacher.focus=id;
@@ -483,6 +486,7 @@ export class RankingSession {
     this.metrics.maxFrameBytes=Math.max(this.metrics.maxFrameBytes,bytes);
   }
   recordEvents(m,leagueMatch=true) {
+    trackMoment(this.room,m.arena,leagueMatch?'league':'team');
     if(m.arena.eventOverflow){m.recordLimited=true;m.recordFailure='원본 사건 한도 초과';}
     for(const e of m.arena.tickEvents??m.arena.events)if(e.seq>m.lastSeq){
       if(e.seq!==m.lastSeq+1){m.recordLimited=true;m.recordFailure='원본 사건 순서 누락';break;}
@@ -572,7 +576,9 @@ export class RankingSession {
     ensure(bytes.length<=RANKING_RULES.maxRecordBytes,'경기 기록 압축 상한을 초과했습니다.');
     this.completed.add(m.id);this.version++;
     if(!voided)this.lastWinAt=this.clockMs;
+    if(this.signature&&!voided)rememberLeagueBalls(this,m.builds);
     if(this.signature&&!voided)m.summary.damageChart=recordBattle(this.room,m.arena);
+    if(this.signature&&!voided)saveMoment(this.room,m.arena,m);
     this.records.set(m.id,{bytes,summary:m.summary,endedAt:this.clockMs});this.recordBytes+=bytes.length;
     if(this.signature&&!voided)this.broadcastHistory=[...this.broadcastHistory,m.id].slice(-12);
     for(const [i,p] of players.entries()) {
@@ -619,7 +625,18 @@ export class RankingSession {
     ensure(p.role==='teacher'||p.recentMatches?.includes(id),'내 최근 경기만 재생할 수 있습니다.');
     const r=this.records.get(id);ensure(r,'현재 세션의 보존된 경기 기록이 없습니다.');
     ensure(r.bytes.length,r.expired?'수업 진행을 위해 오래된 영상 기록을 정리했어요. 경기 결과는 유지됩니다.':'기록 오류로 원본 경기를 재생할 수 없습니다.');
-    return JSON.parse(inflateSync(r.bytes,{maxOutputLength:REPLAY_CODEC_LIMITS.responseBytes}).toString());
+    const raw=inflateSync(r.bytes,{maxOutputLength:REPLAY_CODEC_LIMITS.responseBytes});
+    const record=JSON.parse(raw.toString());
+    // Teacher queue entries can outlive the selected result. Include their
+    // existing report only in the authorized response, if it fits. A display
+    // field must never grow an archive, void a match or block its replay.
+    const chart=r.summary?.damageChart;
+    if(p.role==='teacher'&&chart?.some(row=>row.moments)&&record.summary){
+      const withReport={...record,summary:{...record.summary,damageChart:chart}};
+      try{validateReplayRecord(withReport);return withReport;}
+      catch{return record;} // Retain the original two-frame decode budget.
+    }
+    return record;
   }
   end(now=this.lastAt,boundary=null) {
     if(this.room.phase!=='ACTIVE')return;

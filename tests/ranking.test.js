@@ -180,9 +180,9 @@ test('record capacity bounds memory without fake replay, extra Elo or dropping r
   assert.equal(a.achievements.matches,0);
 });
 test('real ranking WebSockets restore teacher/student identity, receipt, wallet and their own selected game',async t=>{
-  const app=createGameServer({password:'ranking-test',production:false,origins:[]});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
+  const app=createGameServer({production:false,origins:[]});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
   const url='ws://127.0.0.1:'+app.server.address().port+'/ws';let host=await TestPeer.connect(url),a=await TestPeer.connect(url),b=await TestPeer.connect(url);
-  const hostIdentity=await host.send('create',{password:'ranking-test'});await host.until(p=>p.state);
+  const hostIdentity=await host.send('create',{});await host.until(p=>p.state);
   const aIdentity=await a.send('join',{code:hostIdentity.code,name:'가'});await a.until(p=>p.state);await b.send('join',{code:hostIdentity.code,name:'나'});await b.until(p=>p.state);
   await host.send('start');await host.until(p=>p.state.room.phase==='QUIZ');await host.send('advance',{confirm:true});await host.until(p=>p.state.room.phase==='FORGE');await host.send('advance',{confirm:true});await a.until(p=>p.state.room.phase==='ACTIVE');assert.equal(a.state.me.inventory.tickets,10);
   const result=await a.send('enhance',commandFields(a,'enhance',{slotId:0,protect:false}),'same-hammer');

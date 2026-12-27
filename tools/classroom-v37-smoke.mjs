@@ -19,9 +19,7 @@ const observations={status:'RUNNING',versions:SIGNATURE_HANDSHAKE,participants:{
   ackLatencyMs:[],byCommand:{},wire:{receivedBytes:0,messages:0,maxPacketBytes:0,maxArenas:0,privacyIssues:[]},
   memory:{scope:'Server plus all synthetic WebSocket clients and test instrumentation in this process',rssStart:process.memoryUsage().rss,rssPeak:0,heapPeak:0}};
 const check=(condition,label)=>{assert.ok(condition,label);observations.checks.push(label);};
-// The transient password stays only in this process and is never written out.
-const password=randomUUID();
-const server=createGameServer({production:false,password,origins:[]});
+const server=createGameServer({production:false,origins:[]});
 server.server.listen(0,'127.0.0.1');await once(server.server,'listening');
 const url='ws://127.0.0.1:'+server.server.address().port+'/ws';
 const sample=setInterval(()=>{const m=process.memoryUsage();observations.memory.rssPeak=Math.max(observations.memory.rssPeak,m.rss);observations.memory.heapPeak=Math.max(observations.memory.heapPeak,m.heapUsed);},200);
@@ -76,7 +74,7 @@ async function fingerprint(){
 }
 try{
   observations.sourceFingerprint=await fingerprint();
-  host=await connect('teacher');host.identity=await send(host,'create',{password,finalTournament:true});
+  host=await connect('teacher');host.identity=await send(host,'create',{finalTournament:true});
   for(let i=0;i<30;i++){
     const p=await connect('student');p.identity=await send(p,'join',{code:host.identity.code,name:'검사학생'+String(i+1).padStart(2,'0')});peers.push(p);
   }

@@ -23,7 +23,7 @@ function setup(size,seeded){
   return {host,pupils,command,advance,snapshot,room,c:room.competition,cup:room.cup};
 }
 
-for(const size of [1,2,3,4,15,20,25,30])test('B9–15 · full authoritative tree, all waves, presentations and awards with '+size+' students',()=>{
+for(const size of [1,2,3,4,6,15,20,25,30])test('B9–15 · full authoritative tree, all waves, presentations and awards with '+size+' students',()=>{
   const seeded=size===15||size===25;
   const {room,pupils,c,cup,command,snapshot,advance}=setup(size,seeded);
   const slots=2**Math.ceil(Math.log2(size));
@@ -49,9 +49,18 @@ for(const size of [1,2,3,4,15,20,25,30])test('B9–15 · full authoritative tree
     assert.ok(c.active.every(a=>a.tick===0));assert.equal(snapshot().arenas.length,0);
     assert.equal(cup.mode,'bracket');assert.equal(cup.snapshot().selectedMatchId,null);
     const intro=cup.snapshot().stageId;
+    if(stage===2)assert.deepEqual(cup.snapshot().finalists.map(p=>p.id),rows[0].ids);
+    else assert.equal(cup.snapshot().finalists,undefined);
     pause();advance(3999);
     assert.ok(c.active.every(a=>a.tick===0));assert.equal(cup.stage,'round-intro');
     advance(1);assert.equal(cup.stage,'round-live');assert.equal(cup.stageId,intro+1);
+    if(stage===2){
+      assert.equal(snapshot().countdownRemainingMs,3000);
+      pause();advance(2999);
+      for(const p of [room.teacher,...pupils])assert.equal(snapshot(p).countdownRemainingMs,1);
+      advance(1);assert.equal(snapshot().countdownRemainingMs,0);
+      assert.equal(c.active[0].tick,0);
+    }
     assert.throws(()=>command('watch',{stageId:intro,matchId:c.active[0].id}),/라운드/);
     const waves=new Set();
     for(let step=0;step<1100&&cup.stage==='round-live';step++){
@@ -86,7 +95,7 @@ for(const size of [1,2,3,4,15,20,25,30])test('B9–15 · full authoritative tree
     command('advance',{confirm:true});
   }
   if(slots===32)assert.equal(checkedWave,size-16>4);
-  assert.equal(peak,Math.min(4,Math.floor(size/2)));
+  assert.equal(peak,Math.min(4,Math.max(size-slots/2,Math.floor(slots/4))));
   if(size===30)assert.deepEqual(visit,[32,16,8,4,2]);
   if(size===15)assert.deepEqual(visit,[16,8,4,2]);
   assert.equal(room.phase,'RESULTS');assert.equal(cup.stage,'finished');

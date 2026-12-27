@@ -1,3 +1,4 @@
+import {observePlateLoss} from './moments324.js';
 // Each direction owns six choices (Lv.3 through 18). Rows need no prior
 // choice. A missing satellite, mark or path gets a short-lived carrier,
 // never another direction's full upgrade. All damaging geometry goes back
@@ -731,7 +732,7 @@ const recipes={
   scrap_mech:{
     a:[
       hurt(once,z=>{
-        if(z.armor===3&&z.b.hero)z.b.hero.resource--;
+        if(z.armor===3&&z.b.hero){observePlateLoss(z.b,1);z.b.hero.resource--;}
         const o=z.shot('plate',z.b,z.e,6,{part:'armor',r:9,life:101,speed:131,bounces:1});
         if(o)z.mark('detach',o,'setup',3-z.armor);
       }),

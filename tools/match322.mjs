@@ -1,7 +1,6 @@
 // Chromium, real local WebSockets and server. Only builds and the lesson clock are fixtures.
 import {strict as assert} from 'node:assert';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {setTimeout as wait} from 'node:timers/promises';
 import {extname} from 'node:path';
@@ -39,7 +38,7 @@ await mkdir(out,{recursive:true});
 
 async function run(duo){
   console.log('Start',duo?'duo':'solo');
-  const password=randomUUID(),app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   mountPages(app.server);
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const base='http://127.0.0.1:'+app.server.address().port,clients=[];
@@ -92,7 +91,7 @@ async function run(duo){
       const file=p.source+'-'+label+'-'+width+'.png';
       report.screens.push({file,width,height,...layout});
       await p.screenshot({path:out+'/'+file,animations:'disabled',maskColor:'#2b3948',
-        mask:[p.locator('.bf-copyable:visible,[data-qr]:visible,input[type=password]:visible')]});
+        mask:[p.locator('.bf-copyable:visible,[data-qr]:visible')]});
       assert.deepEqual([layout.overflow,layout.broken,layout.clipped],[0,0,0],file);
       assert.ok(layout.text.length>0,file);
     }
@@ -102,7 +101,7 @@ async function run(duo){
     await h.locator('[data-open=create]').click();
     await h.getByText('수업 서버 연결됨',{exact:true}).waitFor();
     await h.locator('.entry-form [name=partyMode]').selectOption(duo?'duo':'solo');
-    await h.locator('[name=password]').fill(password);await submit(h);
+    await submit(h);
     await h.locator('[data-qr]').waitFor();
     const code=h.packet.room.code,room=app.rooms.get(code);
     const names=['누리','하늘','여울','새봄'];

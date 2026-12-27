@@ -822,13 +822,12 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
 
 for(const [index,expected] of [...HIDDEN_CLASSES,'4th','expired','decline'].entries())
 test('signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · '+expected,async t=>{
-  const password='local-classroom-test';
-  const app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const peers=[],open=async()=>{const peer=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');peers.push(peer);return peer;};
   t.after(async()=>{for(const p of peers)p.disconnect();await app.close();});
   const teacher=await open(),student=await open(),other=await open();
-  const {code}=await teacher.send('create',{...SIGNATURE_HANDSHAKE,password});
+  const {code}=await teacher.send('create',{...SIGNATURE_HANDSHAKE});
   await teacher.until(p=>p.state?.room.rulesetId===SIGNATURE_RULESET);
   await assert.rejects(other.send('join',{code,name:'v2'}));
   const old={...SIGNATURE_HANDSHAKE,buildVersion:'3.3.0',contentVersion:'3.3.0',

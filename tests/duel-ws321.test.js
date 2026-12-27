@@ -15,8 +15,7 @@ import {createReplayFrameReader} from '../packages/replay/frame-codec.js';
 test('X03 · solo consent, resume, replay and a teacher-led cup over local WebSockets',{timeout:180000},async t=>{
   let now=Date.now();
   t.mock.method(Date,'now',()=>now);
-  const password=randomUUID();
-  const app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');
   await once(app.server,'listening');
   const peers=new Set();
@@ -38,7 +37,7 @@ test('X03 · solo consent, resume, replay and a teacher-led cup over local WebSo
     await until(()=>p.state?.me.id===p.seat.playerId,type);
     return p;
   }
-  const host=await enter('create',{password}),code=host.seat.code;
+  const host=await enter('create',{}),code=host.seat.code;
   const room=app.rooms.get(code);
   const left=await enter('join',{code,name:'첫 번째'});
   const right=await enter('join',{code,name:'두 번째'});

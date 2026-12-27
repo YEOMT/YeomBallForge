@@ -8,7 +8,7 @@ const out='docs/evidence-v2.2/visual';await fs.mkdir(out,{recursive:true});
 const report={scope:'Local headless Chromium; actual ArenaView, legal same-tier builds, fixed seeds and recorded snapshots. Viewport emulation, not physical-device FPS. Audio graph exercised; human listening NOT RUN.',paired:[],viewports:[],coverage:[],errors:[]};
 const baselinePath=process.env.V22_BASELINE||'../ballforge-v22-baseline';
 const baseModule=await import(pathToFileURL(path.resolve(baselinePath,'apps/server/index.js')).href);
-const servers=[{version:'before',app:baseModule.createGameServer({password:'visual-only',production:false})},{version:'after',app:createGameServer({password:'visual-only',production:false})}];
+const servers=[{version:'before',app:baseModule.createGameServer({production:false})},{version:'after',app:createGameServer({production:false})}];
 for(const entry of servers){await new Promise(r=>entry.app.server.listen(0,'127.0.0.1',r));entry.origin='http://127.0.0.1:'+entry.app.server.address().port;}
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});
 Object.assign(report,{node:process.version,platform:process.platform,browser:browser.version(),generatedAt:new Date().toISOString(),baselineSha:'cad650262eb44bff828c3b664b79b97cf74d5db1'});

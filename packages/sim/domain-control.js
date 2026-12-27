@@ -1,4 +1,5 @@
 import {deniesMotion} from './unstoppable-v393.js';
+import {observeFreeze} from './moments324.js';
 import {domainContains} from '../content/domain-geometry.js';
 
 const permitted=(a,e,target)=>{const owner=a.index.get(e.ownerId);return !a.done&&owner?.alive&&owner.hp>0&&owner.domainState?.status==='active'&&a.tick<owner.domainState.endsAt&&domainContains(a.domain,owner,target)&&domainContains(a.domain,owner,e.point);};
@@ -24,6 +25,7 @@ export function applyDomainAwareSlow(a,target,{ticks,factor=.62,domainId,source,
   if(!(ticks>0))return;
   if(deniesMotion(a,target,source,'slow'))return false;
   if(domainId&&ordinary?.ticks>0)applyDomainAwareSlow(a,target,{...ordinary,source});
+  const freezing=source?.classId==='frost'&&(target.slowUntil<a.tick||target.slowFactor>=1)&&factor<1;
   if(target.sig){
     if(source&&source!==target&&source.id!==target.id){
       if(target.hostileSlow==null&&target.slowUntil>=a.tick)
@@ -44,10 +46,13 @@ export function applyDomainAwareSlow(a,target,{ticks,factor=.62,domainId,source,
     state.effects=state.effects.filter(old=>old.until>=a.tick&&permitted(a,old,target));
     const previous=state.effects.find(old=>old.ownerId===e.ownerId);
     if(previous){e.until=Math.max(e.until,previous.until);e.factor=Math.min(e.factor,previous.factor);state.effects.splice(state.effects.indexOf(previous),1);}
-    state.effects.push(e);applyLayers(a,target,state);return;
+    state.effects.push(e);applyLayers(a,target,state);
+    if(freezing)observeFreeze(source,target);
+    return;
   }
   if(state){const previous=state.baseUntil>=a.tick?state.baseFactor:1;state.baseUntil=Math.max(state.baseUntil,a.tick+ticks);state.baseFactor=replaceFactor?factor:Math.min(previous,factor);applyLayers(a,target,state);}
   else{target.slowUntil=Math.max(target.slowUntil,a.tick+ticks);target.slowFactor=replaceFactor?factor:Math.min(target.slowFactor,factor);}
+  if(freezing)observeFreeze(source,target);
 }
 export function assignDomainBodyValue(a,b,scope,key,value,ordinary){
   const object=scope==='ball'?b:b[scope],base=ordinary??object[key];object[key]=value;

@@ -27,7 +27,7 @@ const fields=p=>({matchId:view(p).currentMatchId,stageRevision:view(p).stageRevi
 async function run(mode,count){
   const cpu=process.cpuUsage(),memory=[],latency=[];
   const team=mode==='black_white',standalone=mode==='tournament';
-  const password=randomUUID(),app=createGameServer({password,production:false,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   const peers=new Set(),students=[],start=performance.now();
   const log={mode,students:count,node:process.version,handshake:SIGNATURE_HANDSHAKE,
     transport:'WebSocket 127.0.0.1, no compression, stepped Date.now, production tick loop',
@@ -109,7 +109,7 @@ async function run(mode,count){
   }
 
   async function prepare(){
-    teacher=await connect(true,{password});
+    teacher=await connect(true,{});
     code=teacher.state.room.code;room=app.rooms.get(code);
     const settings=standalone?{mode:'tournament'}:{mode:'ranking',finalMode:mode};
     await send(teacher,'settings',settings);

@@ -7,7 +7,7 @@ import {SIGNATURE_HANDSHAKE as meta} from '../packages/protocol/index.js';
 import {signatureRef} from '../packages/content/signature-build.js';
 
 test('A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies, retry and read-only recovery',async t=>{
-  const password='local-only-v38',app=createGameServer({password,production:false,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const peers=[];
   t.after(async()=>{for(const peer of peers)peer.disconnect();await app.close();});
@@ -15,7 +15,7 @@ test('A8/C22 · 31 sockets, fresh epoch, targeted traffic, simultaneous replies,
     const p=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');
     peers.push(p);p.info=await p.send(type,{...meta,...fields});return p;
   };
-  const host=await connect('create',{password}),code=host.info.code,room=app.rooms.get(code);
+  const host=await connect('create',{}),code=host.info.code,room=app.rooms.get(code);
   const pupils=[];
   for(let i=0;i<30;i++)pupils.push(await connect('join',{code,name:'소켓'+i}));
   await host.until(p=>p.state?.room.players.length===30);

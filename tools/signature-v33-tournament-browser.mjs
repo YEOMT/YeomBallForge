@@ -3,7 +3,6 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {TestPeer} from './ws-client.js';
@@ -16,8 +15,7 @@ const {SIGNATURE_HANDSHAKE}=await source('packages/protocol/index.js');
 const {signaturePreset}=await source('packages/content/signature-build.js');
 const out='docs/evidence-v3.3/tournament/'+(before?'before/':'');
 await mkdir(out,{recursive:true});
-const password=randomUUID();
-const app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
 await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;
@@ -80,7 +78,6 @@ async function advance(p){
 async function run(){
   const host=await page();
   await host.locator('[data-open=create]').click();
-  await host.locator('[name=password]').fill(password);
   await host.locator('.entry-form [type=submit]').click();
   const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');
   assert.match(code,/^\d{6}$/);

@@ -5,7 +5,7 @@ import {createGameServer} from '../apps/server/index.js';
 import {sourceFingerprint} from './source-fingerprint.mjs';
 import {PROTOCOL_VERSION} from '../packages/protocol/index.js';
 const source=await sourceFingerprint('.',{includePublic:false});
-const app=createGameServer({password:'local-health-fixture',production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 try {
   const base='http://127.0.0.1:'+app.server.address().port;

@@ -1,14 +1,13 @@
 // Loopback-only. Requires Playwright Chromium. Does not read deployment settings.
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {TestPeer} from '../tools/ws-client.js';
 import {createGameServer} from '../apps/server/index.js';
 import {SIGNATURE_HANDSHAKE} from '../packages/protocol/index.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const browser=await chromium.launch({headless:true});
-const password=randomUUID(), app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='http://127.0.0.1:'+app.server.address().port,ws=url.replace('http','ws')+'/ws';
 const host=await browser.newPage({viewport:{width:360,height:760},hasTouch:true});
@@ -26,7 +25,6 @@ try{
   await host.route('**/api/qr**',route=>route.abort());
   await host.goto(url+'/?garbage=discard#discard');
   await $('button[data-open=create]').click();
-  await $('input[name=password]').fill(password);
   await $('.entry-form [type=submit]').click();
   await $('.sf-code').waitFor();
   const code=await $('.sf-code').textContent();

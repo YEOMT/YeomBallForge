@@ -120,7 +120,7 @@ const endings=[
 });
 const benchFrames=matches.get(2721).filter(f=>f.tick>=96&&f.tick<=384);
 assert.ok(benchFrames.some(f=>f.events.some(e=>e.kind==='wallslam'&&e.damage>0)));
-const app=createGameServer({production:false,origins:[],password:'local-overdrive'});
+const app=createGameServer({production:false,origins:[]});
 await mkdir(out,{recursive:true});
 let browser;
 try{await run();}finally{

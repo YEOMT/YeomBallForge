@@ -41,8 +41,8 @@ function pace(factor){
   if(speed!==1)Date.now=()=>base+(actualNow()-reference)*factor;
 }
 pace(speed);
-const origin='https://127.0.0.1', password=randomUUID();
-const app=createGameServer({production:true,password,origins:[origin]});
+const origin='https://127.0.0.1';
+const app=createGameServer({production:true,origins:[origin]});
 const {key,cert}=certificate();
 const tls=createServer({key,cert});
 tls.on('upgrade',(req,socket,head)=>app.server.emit('upgrade',req,socket,head));
@@ -159,7 +159,7 @@ async function restore(peer,code) {
 async function trial() {
   tls.listen(0,'127.0.0.1');
   await once(tls,'listening');
-  let teacher=await connect(true,{password,finalTournament:true});
+  let teacher=await connect(true,{finalTournament:true});
   const code=teacher.state.room.code;
   room=app.rooms.get(code);
   const students=await Promise.all(Array.from({length:30},(_,i)=>connect(false,{code,name:'검증'+(i+1)})));

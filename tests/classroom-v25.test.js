@@ -119,8 +119,8 @@ test('normal Elo always has a minimum one-point zero-sum transfer at extreme rat
 });
 
 test('31 real sockets share authoritative prep, hide private state, run 15 duels and restore the same locked inventory',async t=>{
-  const app=createGameServer({password:'v25-local-test'});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
-  const url='ws://127.0.0.1:'+app.server.address().port+'/ws',host=await TestPeer.connect(url),identity=await host.send('create',{password:'v25-local-test'});await host.until(p=>p.state);
+  const app=createGameServer({});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
+  const url='ws://127.0.0.1:'+app.server.address().port+'/ws',host=await TestPeer.connect(url),identity=await host.send('create',{});await host.until(p=>p.state);
   const peers=await Promise.all(Array.from({length:30},()=>TestPeer.connect(url))),identities=[];
   await Promise.all(peers.map(async(p,i)=>{identities[i]=await p.send('join',{code:identity.code,name:'참가'+i});await p.until(x=>x.state);}));
   await host.send('start');await Promise.all(peers.map(p=>p.until(x=>x.state.room.phase==='QUIZ')));

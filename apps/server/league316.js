@@ -1,3 +1,5 @@
+import {rememberLeagueBalls} from './championship.js';
+import {markGame,saveMoment} from './showreel324.js';
 import {recordBattle} from './battle-awards.js';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
@@ -18,6 +20,7 @@ export function startDuoMatch(r,inv){
   const match={id,seed,arena,builds,ratings:inv.ratings,duoIds:inv.duoIds,startedAt:r.clockMs,
     playAt:r.clockMs+3000,kind:'duo',frames:[],events:[],lastSeq:0,status:'playing',
     summary:null,rawBytes:8192,storageBytes:8192,maxDecodedFrameBytes:0,recordLimited:false};
+  markGame(room,arena);
   r.recordFrame(match);
   ensure(!match.recordLimited,'전투 기록을 준비하지 못했어요.');
   const entries=inv.seats.map((p,i)=>p.ai?null:p.inventory.slots[builds[i].slotId]);
@@ -84,7 +87,11 @@ export function commitDuo(r,m,voided,reason){
     summary={matchId:m.id,mode:'duo',participants,players:participants,status:'void',reason,durationTicks:m.arena.tick};
   }
   r.completed.add(m.id);r.version++;
-  if(summary.status==='complete')summary.damageChart=recordBattle(room,m.arena);
+  if(summary.status==='complete'){
+    rememberLeagueBalls(r,m.builds);
+    summary.damageChart=recordBattle(room,m.arena);
+  if(summary.status==='complete')saveMoment(room,m.arena,m);
+  }
   m.summary=summary;m.status=summary.status;
   r.records.set(m.id,{bytes,summary,endedAt:r.clockMs});r.recordBytes+=bytes.length;
   for(const p of players){

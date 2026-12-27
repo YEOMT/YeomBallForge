@@ -1,4 +1,6 @@
+import {momentList} from './showreel324.js';
 import {damageBars,specialAwards} from './battle-awards.js';
+import {awardFaces} from './finals324.js';
 import {scoreParts,scoreChange} from './league-score.js';
 import {voidText} from './classroom-live.js';
 import {button,esc,who,roundName} from './session-screens.js';
@@ -12,7 +14,6 @@ import {matchMoment} from './packages/sim/replay.js';
 import {duoOutcome} from './duo316.js';
 const owns=(p,me)=>p.id===me.id||p.seats?.some(x=>x.id===me.id);
 const names=(p,room)=>esc(p.seats?p.name:who(room,p.id,p.name));
-const faces=row=>row.seats?'<div class="pair-faces">'+row.seats.map(p=>portrait({...p,targetDisplayLevel:p.displayLevel},'ball-portrait-hero')).join('')+'</div>':'';
 const points=n=>Number(n).toLocaleString('ko-KR')+'점';
 export function resultsList(room,me,rows,tournament,limit){
   const list=tournament?rows.filter(p=>p.rank<=limit):rows.slice(0,limit);
@@ -36,7 +37,7 @@ function awardsMarkup(room,awards){
     const entries=rows.slice(1).map(v=>`<li><span>${bronze&&v.rank===3?'공동 ':''}${v.rank}위</span>
       <b>${name(v)}</b><small>${info(v)}</small></li>`).join('');
     return `<section class="sf-panel ct-podium title-${kind}" aria-label="${title}">
-      <h3>${title}</h3>${hero?`${faces(hero)}<h2>${name(hero)}</h2><p>${info(hero)}</p>${scoreParts(hero)}
+      <h3>${title}</h3>${hero?`${awardFaces(room,hero,kind)}<h2>${name(hero)}</h2><p>${info(hero)}</p>${scoreParts(hero)}
       <ol>${entries}</ol>`:'<p class="no-medal">공식 리그 경기 기록 없음</p>'}
     </section>`;
   });
@@ -116,7 +117,7 @@ export function classResults({room,me,teacher}){
     resultsList(room,me,rows,tournament,10)+'</section>':'';
   const awards=room.results?.awards;
   return '<div class="ct-results '+(teacher?'ct-host-results':'ct-my-results')+'">'+
-    (awards?awardsMarkup(room,awards):'')+specialAwards(room,me.id)+'<div>'+
+    (awards?awardsMarkup(room,awards):'')+momentList(room,teacher)+specialAwards(room,me.id)+'<div>'+
     (!teacher&&!me.waiting?personal(room,me,rows,tournament):'')+(awards?'':podium(room,rows,tournament))+
     (teacher?learning(room):'')+records(room,me)+'</div><div>'+table+
     (room.results?.league?.length?'<details class="sf-panel ct-finals"><summary>토너먼트 시드 · 리그 최종 순위</summary>'+resultsList(room,me,room.results.league,false,30)+'</details>':'')+'</div></div>';
