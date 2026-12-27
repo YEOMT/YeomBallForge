@@ -23,7 +23,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 const clock = () => Date.now();
 const MAX_BUFFER = 256 * 1024;
 const STALE_BUFFER = 1024 * 1024;
-// A private command during free play leaves peers' views unchanged. The
+// Private growth commands acknowledge the actor immediately. The
 // teacher's progress counters are refreshed on the regular one-second summary.
 const PRIVATE_PROGRESS = new Set(['answer','nextQuestion','enhance','ackForge','chooseClass',
   'chooseAugment','chooseAwakening','chooseBulk','hidden']);
@@ -126,7 +126,10 @@ export function sendCupSnapshot(ws,packet,prepared){
   return true;
 }
 function liveWire(packet) {
-  return liveArena(packet)?.contacts?.length ? packet : JSON.stringify(packet);
+  // Preserve the match id until the per-socket pressure check, even when
+  // this sample has no contacts. Live league views are viewer-specific.
+  const arena=liveArena(packet);
+  return arena&&(arena.contacts?.length||packet.battle.mode==='ranking') ? packet : JSON.stringify(packet);
 }
 function contactDelta(packet, arena, previous) {
   if(previous?.id!==arena.id || previous.tick<arena.contacts[0].tick)return packet;
@@ -151,7 +154,16 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   if(frame&&ws.bufferedAmount>MAX_BUFFER)return false;
   ensure(!replay||!state.replay,'리플레이를 전송 중입니다. 완료 후 다시 열어 주세요.');
   const arena=typeof packet==='object'&&!replay ? liveArena(packet) : null;
-  const playbackId=arena&&(packet.battle??packet.room.battle).cupPresentation?.playbackId;
+  const battle=arena&&(packet.battle??packet.room.battle);
+  const playbackId=battle?.cupPresentation?.playbackId;
+  // Do not queue more compressed intermediate samples behind a previous
+  // write for the same match. Never suppress a state, control, terminal
+  // packet, countdown or the first frame after a change of focus.
+  if(frame&&battle?.mode==='ranking'&&arena.tick>0&&!arena.done&&!battle.done&&
+      !battle.finalArena&&state.league===arena.id&&state.ordinaryBytes>0){
+    if(traffic.hasSubscribers)traffic.publish({kind:'skip'});
+    return false;
+  }
   if(arena?.contacts?.length&&state.contactCursor?.playbackId===playbackId)
     packet=contactDelta(packet,arena,state.contactCursor);
   const start=traffic.hasSubscribers?performance.now():0;
@@ -197,6 +209,7 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
     if(control&&ws instanceof WebSocket)ws.send(text,{compress:false},finish);
     else ws.send(text,finish);
   }catch(error){finish(error);return false;}
+  if(battle?.mode==='ranking')state.league=arena.id;
   if(arena?.contacts?.length)state.contactCursor={id:arena.id,tick:arena.tick,playbackId};
   return true;
 }
@@ -349,8 +362,10 @@ export function createGameServer(options = {}) {
         }
         let data;
         const invitation=['challenge','challengeRespond','challengeCancel'].includes(msg.type);
-        const progressOnly=user?.role==='student'&&room.phase==='ACTIVE'&&
-          room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId&&PRIVATE_PROGRESS.has(msg.type);
+        const previousPhase=room?.phaseRevision;
+        const progressOnly=user?.role==='student'&&room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId&&
+          PRIVATE_PROGRESS.has(msg.type)&&(room.phase==='ACTIVE'||
+            (room.settings.partyMode==='solo'&&room.ranking&&['QUIZ','FORGE'].includes(room.phase)));
         const previousNews=progressOnly?room.announcements.at(-1):null;
         const previousRanking=progressOnly?room.ranking?.version:null;
         if (!user) {
@@ -413,7 +428,7 @@ export function createGameServer(options = {}) {
         // their immediate delivery paths.
         // Direct consent has a dedicated private dirty set including the
         // teacher. Everyone else sees availability at the usual summary.
-        if(!invitation&&(!progressOnly||room.phase!=='ACTIVE'||previousNews!==room.announcements.at(-1)||
+        if(!invitation&&(!progressOnly||previousPhase!==room.phaseRevision||previousNews!==room.announcements.at(-1)||
           previousRanking!==room.ranking?.version&&!room.ranking.invites.dirty.size))dirty.add(room);
       } catch (err) {
         output(ws, { type: 'ack', commandId: typeof msg?.commandId === 'string' ? msg.commandId.slice(0, 96) : null, ok: false,

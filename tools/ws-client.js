@@ -10,6 +10,16 @@ export class TestPeer {
     const peer = new TestPeer();
     peer.ws = new WebSocket(url, options);
     peer.ws.on('message', raw => peer.receive(raw));
+    peer.ws.on('close', code => {
+      // A dropped connection cannot deliver an ACK. Distinguish this from
+      // a live peer timing out, even when the disconnect precedes send().
+      peer.closeCode = code;
+      for (const entry of peer.pending.values()) {
+        clearTimeout(entry.timer);
+        entry.reject(new Error('socket closed (' + code + ') during ' + entry.payload.type));
+      }
+      peer.pending.clear();
+    });
     await once(peer.ws, 'open');
     return peer;
   }
@@ -43,6 +53,9 @@ export class TestPeer {
     }
   }
   send(type, fields = {}, commandId = randomUUID(), timeoutMs = 3500) {
+    if (this.ws.readyState !== WebSocket.OPEN) {
+      return Promise.reject(new Error('socket closed (' + (this.closeCode ?? 'closing') + ') before ' + type));
+    }
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => { this.pending.delete(commandId); reject(new Error('ack timeout: ' + type)); }, timeoutMs);
       this.pending.set(commandId, { resolve, reject, timer, payload:{type,commandId} });
