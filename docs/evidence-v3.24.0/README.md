@@ -2,7 +2,7 @@
 
 기준은 [v3.23.0 병합본 3ed4809](https://github.com/YEOMT/YeomBallForge/commit/3ed480905b54a4c73f6fd1e897ee432a2fd31ce6)이다. 원격 main에서 `codex/v3.24.0-all-stars-open-rooms`를 만들고 별도 작업 트리를 사용했다. 시작 시와 구현 후 모두 원격 main이 같은 커밋이었다.
 
-[수용 검사 53개 묶음](acceptance.md) · [오프닝 비교판](opening/posters.jpg) · [결승 3종](rooms/README.md) · [전투 기록](records/README.md) · [명장면](show/README.md) · [교실 부하 수치](load/cycles.json)
+[수용 검사 53개 묶음](acceptance.md) · [오프닝 비교판](opening/posters.jpg) · [결승 3종](rooms/README.md) · [전투 기록](records/README.md) · [명장면](show/README.md) · [교실 부하 수치](load/cycles.json) · [30인 실시간 재검증](realtime/README.md)
 
 ## 사용자에게 달라진 점
 
