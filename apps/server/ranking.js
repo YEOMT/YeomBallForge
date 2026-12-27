@@ -22,7 +22,7 @@ import {CONTENT_VERSION} from '../../packages/content/balls.js';
 import {FeaturedMatches} from './broadcast.js';
 import { assignQuestions, publicQuestion, shuffle } from './quiz.js';
 import { forgeAction, FORGE_COMMANDS, CHOICE_COMMANDS, publicBuild } from './forge-actions.js';
-import {packFrame,recordedFrames} from './replay-record.js';
+import {packFrame,packLeagueFrame,healthSamples,recordedFrames} from './replay-record.js';
 import {REPLAY_FRAME_ENCODING,validateReplayRecord,REPLAY_CODEC_LIMITS} from '../../packages/replay/frame-codec.js';
 
 export const RANKING_RULES=Object.freeze({version:'2.6.0',initialRating:1000,k:LEAGUE_RULES.k,quizRepeatMs:90000,drainMs:45000,
@@ -475,9 +475,11 @@ export class RankingSession {
     return match;
   }
   recordFrame(m) {
-    const frame=arenaSnapshot(m.arena,{sinceTick:m.frames.at(-1)?.tick});frame.events=[];
-    if(m.frames.at(-1)?.tick===frame.tick)return;
-    let packed;try{packed=packFrame(frame);}catch{m.recordLimited=true;m.recordFailure='원본 프레임 형식 또는 크기 상한 초과';return;}
+    const lastTick=m.frames.at(-1)?.tick;
+    if(lastTick===m.arena.tick)return;
+    const frame=arenaSnapshot(m.arena,{sinceTick:lastTick});frame.events=[];
+    const encode=m.kind!=='duo'&&this.active.get(m.id)===m?packLeagueFrame:packFrame;
+    let packed;try{packed=encode(frame);}catch{m.recordLimited=true;m.recordFailure='원본 프레임 형식 또는 크기 상한 초과';return;}
     const bytes=packed.byteLength,stored=Buffer.byteLength(JSON.stringify(packed))+1,maxFrame=Math.max(m.maxDecodedFrameBytes,bytes);
     // The same 2 MiB budget includes the encoded record and at most two
     // decoded frame payloads. No whole expanded match is retained.
@@ -549,7 +551,7 @@ export class RankingSession {
       reasonCode:voided?'technical_void':outcome?.reason??'ko',tieRule:voided?null:outcome?.tieRule??null,
       ...(!voided&&outcome?.goals?{goals:outcome.goals,decisionTick:outcome.decisionTick}:{}),
       durationTicks:corrupt?(finalFrame?.tick??0):m.arena.tick,participants:m.builds.map(b=>({id:b.id,name:b.name})),finalHash,
-      highlights:voided?[]:buildHighlights(m.id,frames,m.events),
+      highlights:voided?[]:buildHighlights(m.id,frames,m.events,healthSamples(m.frames)),
       ...(this.signature&&!voided?{clarity:claritySummary(m.events,m.builds,m.arena.tick)}:{}),
       players:players.map((p,i)=>({id:p.id,slotId:m.builds[i].slotId,instanceId:m.builds[i].instanceId,buildRevision:m.builds[i].buildRevision,
         ...(this.signature?{...signatureCombatFields(m.builds[i]),classId:m.builds[i].classId,generation:m.builds[i].generation,
