@@ -9,8 +9,8 @@ import {playSkill,skillCanvas} from './skill-demo324.js';
 // Centers are percentages of the 4:3 safe area. Hit boxes follow the face,
 // not the variable transparent padding around each class's artwork.
 const leads=[[32,52,31,-10],[68,47,31,10]];
-const eight=[...leads,[50,15,15,6],[16,17,17,-9],[83,14,15,11],[85,81,16,12],[25,86,15,-13],[55,83,17,7]];
-const six=[...leads,[43,15,17,7],[12,21,17,-9],[85,16,17,9],[57,82,19,-6]];
+const eight=[...leads,[50,15,15,6],[16,17,17,-9],[83,14,15,11],[85,81,16,12],[25,86,15,-13],[57,85,17,7]];
+const six=[...leads,[43,15,17,7],[13,18,17,-9],[85,14,17,9],[59,83,19,-6]];
 const regular=scenes.filter(s=>s.cast.length);
 
 function actor(id,index,layout,large){

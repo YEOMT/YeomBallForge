@@ -199,8 +199,8 @@ try{
 
   h=await make({width:1024,height:768});
   await h.locator('[data-open=create]').click();
-  const submit=h.locator('.entry-form [type=submit]');
-  await inspect(submit,'create','auto');await submit.focus();
+  const createButton=h.locator('.entry-form [type=submit]');
+  await inspect(createButton,'create','auto');await createButton.focus();
   assert.ok(await h.locator('.entry-form [type=submit]').evaluate(el=>el===document.activeElement));
   await h.keyboard.press('Enter');
   await until(()=>h.packet?.room.code,'created');

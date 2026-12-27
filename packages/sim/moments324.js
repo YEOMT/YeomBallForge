@@ -312,7 +312,9 @@ export function observeMoment(a,e,h,amount){
     const strike=r.lethal.find(({event:v})=>v.targetId===t.id&&v.kind===e.lethalKind&&
       v.attackId===e.lethalAttackId);
     if(strike){
-      const name=attackName(strike.event,a.balls);
+      // Base abilities can also accompany a normal contact. The receipt
+      // identifies a body collision even when the skill itself never landed.
+      const name=e.lethalKind==='body'?'몸체 충돌':attackName(strike.event,a.balls);
       const tag=e.lethalKind==='tag-blast';
       if(tag||name!=='기타 피해'){
         ledger(t).loss=tag?'폭탄을 들고 폭발':name+'에 탈락';

@@ -96,14 +96,14 @@ function mockRoom(mode='top3',scope='allOfficial'){
 }
 function finish(r,id,where='league',opts={}){
   const a=createArena(['sig_pure_basic','bolt'].map((j,i)=>({...signaturePreset(j,4),id:i?'q':'p',name:'선수'})),{id,seed:33});
-  const frames=[packFrame({...arenaSnapshot(a),events:[],password:'blocked'})];
+  const frames=[packFrame({...arenaSnapshot(a),...(opts.data?{objects:[{data:opts.data}]}:{}),events:[],password:'blocked'})];
   if(where==='cup')r.competition={bracket:[{id,roundSize:2}]};
   a.tick=34;a.done=true;a.outcome={winnerId:'p',reason:'ko'};
   a.balls[1].hp=0;
   const events=a.tickEvents=[{eventId:'1',tick:34,type:'hit',kind:'body',attackId:'x',damage:80,sourceId:'p',targetId:'q',token:'blocked'},
     {eventId:'2',tick:34,type:'ko',kind:'ko',lethalAttackId:'x',lethalKind:'body',killedById:'p',sourceId:'p',targetId:'q'}];
   trackMoment(r,a,where);
-  frames.push(packFrame({...arenaSnapshot(a),events:[],cueWindow:events}));
+  frames.push(packFrame({...arenaSnapshot(a),...(opts.data?{objects:[{data:opts.data}]}:{}),events:[],cueWindow:events}));
   if(opts.broken)frames[0].data='?';
   const rec={frames,...(where==='league'?{events}:{}),recordLimited:!!opts.voided};
   saveMoment(r,a,rec);saveMoment(r,a,rec);saveMoment(r,a,rec);
@@ -143,4 +143,37 @@ test('scope, limits, damaged additional copy and read-only membership',()=>{
   assert.equal(reelSummary(r).moments[0].available,false);
   assert.throws(()=>readReplayChunk({payload:{type:'momentReplay',commandId:'id'}},{commandId:'id',count:2,index:1,text:'x'}));
   clearReel(r);
+});
+
+// Exercise real deflate accounting, including the encoded restoration frames.
+test('clip cap, cross-room FIFO eviction and reset without damaging sources',()=>{
+  let seed=14327;
+  const entropy=Buffer.alloc(230400);
+  for(let i=0;i<entropy.length;i++){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+    entropy[i]=seed>>>24;
+  }
+  const rooms=[];
+  const record=(i,bytes)=>{
+    const r=mockRoom('best1');rooms.push(r);
+    finish(r,'cup'+i,'cup',{data:entropy.subarray(0,bytes).toString('base64')});
+    assert.ok(usage(r).room<=MAX_CLIP);
+    assert.ok(usage().total<=MAX_TOTAL);
+    return r;
+  };
+  try{
+    const big=record('big',entropy.length);
+    finishReel(big);
+    assert.equal(reelSummary(big).moments[0].available,false);
+    const active=record(0,174000);
+    assert.ok(usage(active).room>449000);
+    const retired=record(1,174000);
+    finishReel(retired);
+    assert.equal(reelSummary(retired).moments[0].available,true);
+    for(let i=2;i<40&&usage(retired).room;i++)record(i,174000);
+    assert.equal(reelSummary(retired).moments[0].available,false);
+    assert.ok(usage(active).room>0);
+    assert.equal(usage().videos,rooms.length-2);
+  }finally{rooms.forEach(clearReel);}
+  assert.deepEqual(usage(),{total:0,room:0,videos:0});
 });

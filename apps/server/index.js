@@ -290,6 +290,9 @@ export function createGameServer(options = {}) {
     }
     wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req));
   });
+  function expired(room,now){
+    return now-room.createdAt>12*3600_000||room.emptySince!==null&&now-room.emptySince>15*60_000;
+  }
   function drop(room, reason) {
     clearReel(room);
     rooms.delete(room.code);
@@ -302,6 +305,7 @@ export function createGameServer(options = {}) {
       user.seen.clear();
     }
     room.competition = null;
+    room.cup = null;
     room.teamFinal = null;
     room.ranking = null;
   }
@@ -365,6 +369,8 @@ export function createGameServer(options = {}) {
           } else {
             ensure(msg.type === 'join' || msg.type === 'resume', '먼저 방에 참가하세요.');
             const r = rooms.get(msg.code);
+            // A reconnect can arrive between the expiry deadline and the next runner frame.
+            if(r&&expired(r,now))drop(r,'room expired');
             if (!r || r.closed) throw Object.assign(new Error('방을 찾을 수 없습니다. 코드가 다르거나 서버 재시작·만료로 종료되었습니다.'),{code:'SESSION_EXPIRED'});
             if (r.rulesetId!==rulesetId)throw versionMismatch();
             if (msg.type === 'join') data = attach(r, r.add(msg.name));
@@ -436,7 +442,7 @@ export function createGameServer(options = {}) {
     if (frameDue) nextSnapshot = now + 80;
     if (summaryDue) nextSummary = now + 1000;
     for (const room of rooms.values()) {
-      if (now - room.createdAt > 12 * 3600_000 || (room.emptySince !== null && now - room.emptySince > 15 * 60_000)) {
+      if (expired(room,now)) {
         drop(room, 'room expired');
         continue;
       }

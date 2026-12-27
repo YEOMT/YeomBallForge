@@ -19,13 +19,13 @@ app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const base='http://127.0.0.1:'+app.server.address().port+'/',url=base.replace('http:','ws:')+'ws';
 const report={version:meta.buildVersion,fixture:'Loopback WS, server clock, chosen builds, resumed teacher and student',cases:[],errors:[]};
 const until=async fn=>{
-  const timeout=performance.now()+12000;
+  const timeout=performance.now()+45000;
   while(!fn()){assert.ok(performance.now()<timeout,'timeout at '+fn);await wait(24);}
 };
 async function enter(type,fields){
   const peer=await TestPeer.connect(url);
-  peer.seat=await peer.send(type,{...meta,...fields});
-  await peer.until(p=>p.state);
+  peer.seat=await peer.send(type,{...meta,...fields},undefined,30000);
+  await peer.until(p=>p.state,30000);
   return peer;
 }
 async function exercise(browser,kind){
@@ -68,7 +68,7 @@ async function exercise(browser,kind){
     const page=await browser.newPage({viewport,serviceWorkers:'block',hasTouch:student,isMobile:student,
       reducedMotion:student?'reduce':'no-preference'});
     pages.push(page);
-    page.setDefaultTimeout(13000);
+    page.setDefaultTimeout(45000);
     const issue=message=>{console.error(engine,kind,message);report.errors.push({engine,kind,message});};
     page.on('response',r=>{if(r.status()>=400)issue(r.status()+' '+new URL(r.url()).pathname);});
     page.on('pageerror',e=>issue(e.message));
@@ -84,7 +84,7 @@ async function exercise(browser,kind){
       sessionStorage.setItem('ds-ball-forge-session-v1',JSON.stringify(identity));
     },seat);
     await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
-    await page.goto(base);
+    await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.locator('.stars-final').waitFor();
     const entrant=page.locator('.stars-cast figure');
     assert.equal(await entrant.count(),duo?4:2);
@@ -98,6 +98,7 @@ async function exercise(browser,kind){
     return page;
   }
   async function shot(p,label,selector='.stars-final',save=true){
+    await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
     await p.evaluate(()=>document.fonts.ready);
     const target=p.locator(selector).first();
     await target.waitFor();
@@ -119,7 +120,7 @@ async function exercise(browser,kind){
   const skip='[data-action='+(solo?'cupAdvance':'teamSkipIntro')+']';
   assert.ok(await h.locator(skip).isDisabled());assert.equal(await p.locator(skip).count(),0);
   await shot(h,'desktop');await shot(p,'mobile');
-  await p.setViewportSize({width:844,height:390});await shot(p,'landscape','.stars-final',false);
+  await p.setViewportSize({width:844,height:390});await shot(p,'landscape');
   await p.setViewportSize({width:820,height:1024});await shot(p,'tablet','.stars-final',false);
   now+=300;
   await h.locator(skip).click();

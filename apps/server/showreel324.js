@@ -96,6 +96,7 @@ function extract(card,record){
     const raw=unpackFrame(sample);
     if(!record.events)raw.cueWindow?.forEach(collect);
     const clean={...project(raw,frameFields),balls:raw.balls.map(b=>project(b,ballFields)),objects:raw.objects,events:[]};
+    if(raw.outcome)clean.outcome=project(raw.outcome,['winnerId','winnerTeamId','reason','draw']);
     frames.push(packFrame(JSON.parse(JSON.stringify(clean,scrub))));
   }
   if(record.events)record.events.forEach(collect);
@@ -114,7 +115,7 @@ export function saveMoment(room,a,record){
   if(!state?.observer)return;
   games.delete(a);
   const r=room.reel;
-  if(!r||r.run!==state.run||r.closed||!a.done||!a.outcome?.winnerId||a.outcome.draw||
+  if(!r||r.run!==state.run||r.closed||!a.done||!(a.duo?a.outcome?.winnerTeamId:a.outcome?.winnerId)||a.outcome.draw||
      a.eventOverflow||record?.recordLimited||!record?.frames?.length)return;
   try{
     const pick=state.observer.best();

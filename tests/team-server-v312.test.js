@@ -38,6 +38,48 @@ function classroom(count=6,prepare=()=>{}){
 }
 const reveal=f=>{f.cmd('teamReveal');f.tick(3000);assert.equal(f.room.teamFinal.stage,'ready');};
 
+for(const boundary of [2000,4000])test('FIN04 · intro pause, resume and exactly one countdown at '+boundary+'ms',()=>{
+  const f=classroom(2),{room,players,cmd,tick,fields,state}=f;
+  reveal(f);
+  const tf=room.teamFinal,m=tf.current;
+  const start={...fields(),commandId:'begin'};
+  const ack=cmd('teamStartMatch',start);
+  assert.deepEqual(cmd('teamStartMatch',start),ack);
+  const {lockedPoints,seed}=m;
+  assert.equal(tf.stage,'intro');assert.equal(m.attempts,1);
+  tick(1900);assert.throws(()=>cmd('teamSkipIntro'),/2초/);
+  assert.equal(tf.arena,null);assert.equal(tf.view(true).canSkipIntro,false);
+  const stale=fields();
+  cmd('pause');tick(60000);
+  assert.equal(state(players[1]).teamFinal.remainingMs,2100);
+  assert.throws(()=>cmd('teamSkipIntro'));
+  cmd('resumeGame');tick(100);
+  assert.equal(tf.view(true).canSkipIntro,true);assert.equal(tf.view(false).canSkipIntro,false);
+  assert.throws(()=>cmd('teamSkipIntro',{},players[0]),/교사/);
+  assert.throws(()=>cmd('teamSkipIntro',stale));
+  for(const bad of [{matchId:'stale'},{stageRevision:0},{runId:'old'},{connectionEpoch:-1}]){
+    assert.throws(()=>cmd('teamSkipIntro',bad));
+  }
+  const ref={...fields(),commandId:'skipIntro'};
+  if(boundary===2000){
+    const skipped=cmd('teamSkipIntro',ref);
+    assert.deepEqual(cmd('teamSkipIntro',ref),skipped);
+  }else{
+    tick(1999);assert.equal(tf.remainingMs,1);tick(1);
+    assert.throws(()=>cmd('teamSkipIntro',ref));
+  }
+  assert.throws(()=>cmd('teamSkipIntro'));
+  assert.equal(tf.stage,'countdown');assert.equal(tf.remainingMs,3000);
+  assert.equal(tf.stageRevision,ref.stageRevision+1);
+  assert.equal(m.attempts,1);assert.equal(m.seed,seed);assert.equal(m.lockedPoints,lockedPoints);
+  tick(2999);assert.equal(tf.arena.tick,0);
+  tick(1);assert.equal(tf.arena.tick,0);assert.equal(tf.stage,'live');
+  tf.record.storageBytes=3000000;tick(200);assert.equal(tf.stage,'void');
+  cmd('teamStartMatch');tick(2000);
+  assert.throws(()=>cmd('teamSkipIntro',{...ref,commandId:'delayed'}));
+  assert.equal(m.attempts,2);assert.equal(m.seed,seed);assert.equal(tf.stage,'intro');
+});
+
 test('freeze after choice grace uses the previous complete build or temporary core, and no private assignment escapes',()=>{
   const f=classroom(7,([a,b])=>{
     const slot=a.inventory.slots[0];

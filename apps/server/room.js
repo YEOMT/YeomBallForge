@@ -288,12 +288,13 @@ export class Room {
   dispatch(p, msg, now) {
     ensure(!this.closed, '방이 종료되었습니다.');
     ensure(msg.runId === this.runId, '이전 경기의 요청입니다. 현재 방 상태를 확인하세요.');
+    ensure(msg.code===undefined||msg.code===this.code,'현재 방에서만 사용할 수 있습니다.');
     if (msg.connectionEpoch !== undefined) ensure(msg.connectionEpoch === p.epoch, '이전 연결의 요청입니다.');
     // A preview carries the whole selected page. Never retain these read-only
     // payloads in the command journal, even if a teacher pages through it often.
     if(msg.type==='momentReplay')return readMoment(this,p,msg);
     if (msg.type === 'bankPreview') {
-      ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
+      ensure(p===this.teacher&&p.role==='teacher','교사만 사용할 수 있는 기능입니다.');
       return this.teacherAction(msg, now);
     }
     const old = p.seen.get(msg.commandId);
@@ -313,7 +314,7 @@ export class Room {
       ensure(signatureBuild(this),'시그니처 수업에서 사용할 수 있습니다.');
       result=this.duo.command(p,msg,now)??{};
     } else if (TEACHER_COMMANDS.has(msg.type)) {
-      ensure(p.role === 'teacher', '교사만 사용할 수 있는 기능입니다.');
+      ensure(p===this.teacher&&p.role==='teacher','교사만 사용할 수 있는 기능입니다.');
       result = this.teacherAction(msg, now);
     } else if (msg.type === 'watch') {
       ensure(!this.teamFinal&&!this.paused,'팀 결선 또는 일시정지 중에는 중계 경기를 변경할 수 없습니다.');

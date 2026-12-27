@@ -73,11 +73,15 @@ function playback(s,el,queue,auto){
       if(record.matchId!==c.clipId||record.fromTick!==fromTick||record.toTick!==toTick||toTick-fromTick>360)return fallback();
       reader=createReplayFrameReader(record);
       const ticks=reader.ticks;
+      // Leave the last frame (often the KO) on screen before the 6s hard
+      // cut. Without this margin a timeout can win the race with the last RAF.
+      const span=toTick-fromTick;
+      const rate=span/Math.max(1,Math.min(span/.06,5450));
       let prev=fromTick-1,index=-1,start;
       const loop=async now=>{
         if(n!==current)return;
         try{
-          const tick=start==null?fromTick:Math.min(toTick,fromTick+Math.floor((now-start)*.06));
+          const tick=start==null?fromTick:Math.min(toTick,fromTick+Math.floor((now-start)*rate));
           let i=Math.max(index,0);
           while(i+1<ticks.length&&ticks[i+1]<=tick)i++;
           if(index!==i&&(!view||view.releaseReplayFrames())){
@@ -88,7 +92,7 @@ function playback(s,el,queue,auto){
               clearTimeout(timer);status.hidden=true;canvas.hidden=false;
               view=new ArenaView(canvas,{...s.options,replay:true,replayFrameLimit:2,sound:false});
               start=performance.now();
-              timer=setTimeout(next,Math.min(6000,(toTick-fromTick)/.06+180));
+              timer=setTimeout(next,Math.min(6000,span/.06+350));
             }
             const end=i===ticks.length-1?toTick:Math.max(fromTick,frame.tick);
             view.update({...frame,readoutTick:end,skipEndAnimation:true,
@@ -96,7 +100,7 @@ function playback(s,el,queue,auto){
             index=i;prev=end;
           }
           bar.value=(tick-fromTick)/Math.max(1,toTick-fromTick);
-          if(tick<toTick)raf=requestAnimationFrame(loop);
+          if(index<ticks.length-1||tick<toTick)raf=requestAnimationFrame(loop);
         }catch{fallback();}
       };
       raf=requestAnimationFrame(loop);
@@ -125,4 +129,5 @@ export function mountReel(s){
   try{if(sessionStorage.getItem(key)===s.room.runId)return;sessionStorage.setItem(key,s.room.runId);}catch{}
   if(s.options.reduced||s.options.low||navigator.connection?.saveData||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   playback(s,el,[...cards].reverse(),true);
+  el.scrollIntoView({block:'nearest'});
 }

@@ -22,10 +22,23 @@ const real=Date.now;let now=real();Date.now=()=>now;
 const report={node:process.version,clients:N+1,cycles:[],test:'loopback, accelerated clock, deterministic level presets'};
 const peers=[],hist=monitorEventLoopDelay({resolution:10});hist.enable();
 let room,round;
+// Don't fast-forward into outstanding local writes. The production server
+// still enforces its own limits. Abort if the actual sockets stop draining.
+async function step(ms){
+  now+=ms;
+  await wait(30);
+  const until=performance.now()+10000;
+  while([...app.wss.clients].some(w=>w.bufferedAmount>128*1024)){
+    round.drains=(round.drains??0)+1;
+    assert.ok(performance.now()<until,'WS queue stalled');
+    await wait(10);
+  }
+  if(round.unexpectedClose)throw Error(JSON.stringify(round.unexpectedClose));
+}
 const check=async(ok,delta=100,ms=120000)=>{
   const end=performance.now()+ms;
   while(!ok()){if(performance.now()>end)throw Error(ok+' timeout '+room?.phase+' '+room?.cup?.stage);
-    now+=delta;await wait(24);}
+    await step(delta);}
 };
 const connect=async (i,old)=>{
   const p=await TestPeer.connect(url,{headers:{'X-Forwarded-For':'192.0.2.'+(i+1)}});
@@ -34,6 +47,7 @@ const connect=async (i,old)=>{
   if(!room)room=app.rooms.get(id.code);
   if(old)assert.equal(id.playerId,old.playerId);
   p.session=id;peers[i]=p;
+  p.ws.on('close',(code,reason)=>{if(!p.expectedClose)round.unexpectedClose={i,code,reason:String(reason)};});
   p.ws.on('message',raw=>{round.wireBytes+=raw.length;round.maxPacket=Math.max(round.maxPacket,raw.length);
     if(raw.includes('replayChunk'))round.chunks++;});
   await p.until(s=>s.state,25000);
@@ -42,7 +56,7 @@ const send=(i,type,fields={})=>peers[i].send(type,{connectionEpoch:peers[i].sess
 const indexes=Array.from({length:N},(_,i)=>i+1);
 const restore=async group=>{
   const sessions=group.map(i=>peers[i].session);
-  group.forEach(i=>peers[i].disconnect());
+  group.forEach(i=>{peers[i].expectedClose=true;peers[i].disconnect();});
   await wait(60);
   await Promise.all(group.map((i,j)=>connect(i,sessions[j])));
   assert.equal(room.students.size,N);
@@ -94,7 +108,7 @@ try{
       if(cp.stage==='round-results'){
         console.log('round',cp.c.round,room.duelReports.size);
         await send(0,'advance',{confirm:true,stageId:cp.stageId,channelRevision:cp.channelRevision});
-      }else{now+=cp.stage==='round-live'?235:500;await wait(24);}
+      }else{await step(cp.stage==='round-live'?210:500);}
     }
     round.cup=room.duelReports.size;assert.equal(round.cup,N-1);
     await check(()=>peers.every(p=>p.state.room.phase==='RESULTS'),140);

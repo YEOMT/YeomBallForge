@@ -706,7 +706,15 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     if(mode==='ranking')for(const student of [p,q])command('queue',{},student);
     else {
       advance(4000);
-      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',...cupFields(room),type:'watchMode',enabled:true},now());
+      // The initial final broadcast shares the competitors' clock. Start a
+      // distinct teacher replay once the official countdown has completed.
+      const matchId=room.competition.active[0].id;
+      advance(3000);
+      assert.equal(room.competition.active[0].tick,0);
+      advance(200);
+      assert.equal(room.frame(p).arenas[0].tick,room.frame(room.teacher).arenas[0].tick);
+      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',...cupFields(room),type:'watch',matchId,restart:true},now());
+      assert.equal(room.frame(room.teacher).countdownRemainingMs,3000);
     }
     // Both the ranking entrance and a newly chosen cup replay count down for 3 s.
     for(let i=0;i<64;i++)advance(100);
