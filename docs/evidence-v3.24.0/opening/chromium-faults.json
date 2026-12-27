@@ -1,0 +1,21 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": {
+    "probeLoss": true,
+    "createAckLoss": true,
+    "manualRetries": 1,
+    "automaticResends": 0,
+    "delayedResponseMs": 900,
+    "versionMismatchBlocked": true,
+    "stoppedServerPractice": true,
+    "submitUnchanged": true
+  },
+  "errors": [],
+  "expected": [
+    [
+      "console",
+      "WebSocket connection to 'ws://127.0.0.1:51376/ws' failed: Error in connection establishment: net::ER"
+    ]
+  ]
+}

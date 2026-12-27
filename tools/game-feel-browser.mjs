@@ -44,7 +44,7 @@ assert.ok(scene,'Need natural impact, low-HP and KO coverage');
 let browser,app;
 const check=async(name,fn)=>{try{const evidence=await fn();report.checks.push({name,status:'PASS',evidence});console.log('PASS '+name);}catch(e){report.checks.push({name,status:'FAIL',error:e.stack});console.error('FAIL '+name+': '+e.message);}};
 try{
-  app=createGameServer({password:'local-game-feel-evidence',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});report.browser=browser.version();
   const origin='http://127.0.0.1:'+app.server.address().port;
   async function pageFor(viewport,options={}){

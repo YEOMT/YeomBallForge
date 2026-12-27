@@ -1,6 +1,5 @@
 // Five independent browser sessions on 127.0.0.1. No production endpoint.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -10,7 +9,7 @@ const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.
 const slow=Math.max(1,Math.min(12,Number(process.env.DUO_BROWSER_SLOW)||1));
 const fifty=process.env.DUO_BROWSER_FIFTY==='1';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 
 await mkdir(out,{recursive:true});
 const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
@@ -18,7 +17,7 @@ game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/';
 const report={engine,version:browser.version(),entry:[],errors:[],layouts:[],matches:[],replayChunks:0,clock:"accelerated between captures"};
 const shot=async(p,name)=>p.screenshot({path:out+'/'+engine+'-'+name+'.png',scale:'css',animations:'disabled',
-  maskColor:'#39424c',mask:[p.locator('[data-qr]:visible, .sf-context .bf-copyable:visible, input[type=password]:visible')]});
+  maskColor:'#39424c',mask:[p.locator('[data-qr]:visible, .sf-context .bf-copyable:visible')]});
 // Keep the anonymous outcomes useful without retaining transient room or player identifiers.
 function outcome({winnerTeamId,reason,tieRule,decisionTick,players}){
   return {winnerTeamId,reason,tieRule,decisionTick,
@@ -104,7 +103,7 @@ try{
   await h.locator('[data-open=create]').click();
   await h.getByText('수업 서버 연결됨',{exact:true}).waitFor();
   await h.locator('.entry-form [name=partyMode]').selectOption('duo');
-  await h.locator('[name=password]').fill(password);await submit(h);
+  await submit(h);
   await h.locator('[data-qr]').waitFor();
   const code=h.packet.room.code,room=game.rooms.get(code);
   assert.equal(room.settings.partyMode,'duo');

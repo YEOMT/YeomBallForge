@@ -16,7 +16,7 @@ import {signatureStyle} from '../public/signature-feedback.js';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const out=process.env.SIGNATURE_BROWSER_OUT||'artifacts/clear-play-classroom';
 await mkdir(out,{recursive:true});
-const app=createGameServer({password:'local-only-ui-fixture',production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
 await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;
@@ -268,7 +268,6 @@ async function testPractice(){
 async function testTournament(){
   host=await page();
   await host.locator('[data-open=create]').click();
-  await host.locator('[name=password]').fill('local-only-ui-fixture');
   await host.locator('.entry-form [type=submit]').click();
   const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');
   room=app.rooms.get(code);
@@ -322,7 +321,6 @@ try{
   await testTournament();
   host=await page();
   await host.locator('[data-open=create]').click();
-  await host.locator('[name=password]').fill('local-only-ui-fixture');
   await host.locator('.entry-form [type=submit]').click();
   const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');
   room=app.rooms.get(code);

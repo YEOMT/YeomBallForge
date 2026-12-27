@@ -1,6 +1,5 @@
 // Real local teacher + pupil browser sessions, three additional headless WS peers.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -12,7 +11,7 @@ import {TestPeer} from './ws-client.js';
 
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.9.4/cup-ui';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 
 await mkdir(out,{recursive:true});
 const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
@@ -67,7 +66,7 @@ try{
   const h=await page(1366,768);pages.push(h);
   await h.locator('[data-open=create]').click();
   await h.getByText('수업 서버 연결됨',{exact:true}).waitFor();
-  await h.locator('[name=password]').fill(password);await submit(h);
+  await submit(h);
   await h.locator('[data-qr]').waitFor();
   const code=h.packet.room.code,room=game.rooms.get(code);
   if(!await h.locator('[name=mode]').isVisible())await h.locator('.sf-lobby-setup summary').click();

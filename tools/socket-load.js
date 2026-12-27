@@ -12,7 +12,7 @@ import { BASE_TICKETS, TICKETS_PER_CORRECT, MAX_LEVEL, AWAKENING_LEVEL } from '.
 import { PATHS, getBallChoices } from '../packages/content/balls.js';
 import { RULESET_VERSION } from '../packages/sim/index.js';
 
-const app = createGameServer({ password: 'load-test-only', production: false, origins: [] });
+const app = createGameServer({ production: false, origins: [] });
 app.server.listen(0, '127.0.0.1'); await once(app.server, 'listening');
 const url = 'ws://127.0.0.1:' + app.server.address().port + '/ws';
 const peers = [], identities = [], records = [], runs = new Set();
@@ -120,7 +120,7 @@ async function completeWithRealRunner(room) {
 }
 
 try {
-  const host = await teacher.send('create', { password: 'load-test-only' });
+  const host = await teacher.send('create');
   const room = app.rooms.get(host.code);
   await Promise.all(Array.from({ length: 30 }, async (_, i) => {
     const peer = instrument(await TestPeer.connect(url), 'student');

@@ -1,0 +1,26 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "result": {
+    "mobile": {
+      "readyMs": 2607,
+      "observedMs": 2969,
+      "scripts": 53,
+      "images": 10,
+      "transferBytes": 234168
+    },
+    "desktop": {
+      "readyMs": 1483,
+      "observedMs": 1871,
+      "scripts": 53,
+      "images": 10,
+      "transferBytes": 572847
+    },
+    "visibility": "visible",
+    "samples": [],
+    "backgroundFixture": true,
+    "sessionPaused": true
+  },
+  "errors": [],
+  "expected": []
+}

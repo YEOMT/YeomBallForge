@@ -1,5 +1,27 @@
 // Snapshot once, after draining and the final winner hold. No inventory,
 // socket, presentation clock or re-simulation can change these medals.
+import {finalist} from './cup-presentation.js';
+
+export function rememberLeagueBalls(ranking,builds){
+  const last=ranking.lastLeagueBalls??=new Map();
+  for(const b of builds)last.set(b.id,finalist(b));
+}
+
+export function awardEntrants(room){
+  const entries={};
+  for(const [kind,rows] of Object.entries(room.awards)){
+    const winner=rows[0];
+    if(!winner)continue;
+    const players=winner.seats??[winner];
+    const cast=players.map(p=>{
+      if(kind==='league')return room.ranking.lastLeagueBalls?.get(p.id);
+      const b=room.competition?.byId.get(p.id)??room.teamFinal?.builds.get(p.id);
+      return b&&finalist(b);
+    });
+    if(cast.every(Boolean))entries[kind]=cast;
+  }
+  return entries;
+}
 const freeze=rows=>Object.freeze(rows.map(row=>Object.freeze(row)));
 export function championship(league,cup){
   const awards={};

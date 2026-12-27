@@ -8,8 +8,7 @@ import {signaturePreset,signatureRef} from '../packages/content/signature-build.
 import {signatureResetQuote} from '../packages/content/signature-economy.js';
 
 test('a private wallet, streak and reset choice survive actual socket replacement without double-credit',async t=>{
-  const password='local-test-only';
-  const app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const peers=[];
   t.after(async()=>{for(const p of peers)p.disconnect();await app.close();});
@@ -18,7 +17,7 @@ test('a private wallet, streak and reset choice survive actual socket replacemen
     peers.push(peer);return peer;
   };
   const host=await open(),peer=await open();
-  const {code}=await host.send('create',{...meta,password});
+  const {code}=await host.send('create',{...meta});
   await host.until(p=>p.state?.room);
   const {token}=await peer.send('join',{...meta,code,name:'도전'});
   await host.send('start');

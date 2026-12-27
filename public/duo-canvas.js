@@ -109,7 +109,7 @@ export function duoHud(c,f,w,h,now,trail,options,fit){
       status317(c,b,f,x+bw,headY,x+bw-identity,small,options);
     if(badge>=0)c.fillText(fit(c,name,Math.max(6,x+bw-identity-badge)),identity,headY,Math.max(6,x+bw-identity-badge));
     const barH=clamp(rowH*.35,11,21),barY=y+rowH*.52;
-    const gold=b.classId==='sig_golden',barW=space-(gold?26:0);
+    const gold=b.classId==='sig_golden'&&!(f.abilityRevision>=28),barW=space-(gold?26:0);
     const hp=trail.value(b.id,b.alive?b.hp:0,b.maxHp,now),g=healthGeometry(left,barW,hp.blue,hp.red,right);
     c.fillStyle='#060e1d';c.fillRect(left,barY,barW,barH);
     if(b.alive){

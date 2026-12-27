@@ -1,3 +1,4 @@
+import {mountReel} from './showreel324.js';
 import {collectNews,protectPresses} from './classroom-input.js';
 import {isDuo,composing,formation,consentPanel,actDuo,tickDuo,management,bindDuoDrag} from './duo316.js';
 import {guideMarkup,bindGuide} from './signature-guide.js';
@@ -191,7 +192,7 @@ export class SessionUI {
       const dialog=this.root.querySelector('dialog');
       if(!samePhase(old,this.room)&&dialog.querySelector('button[value="ok"]')&&dialog.open)dialog.close('cancel');
       const teamStage=this.room.teamFinal?.stage;
-      const teamStarted=teamStage&&teamStage!==old.teamFinal?.stage&&['countdown','live','holding'].includes(teamStage);
+      const teamStarted=teamStage&&teamStage!==old.teamFinal?.stage&&['intro','countdown','live','holding'].includes(teamStage);
       // A final consent window can open while the previous replay is still playing.
       const vote=this.me.role!=='teacher'&&this.room.duo?.invite;
       if(vote){
@@ -262,6 +263,7 @@ export class SessionUI {
     nodeWith(this.root,"[data-banner]",banner ? '<div class="sf-banner">' + esc(banner) + '</div>' : '');
     nodeWith(this.root,"[data-feedback]",this.feedback ? '<div class="sf-toast">' + esc(this.feedback) + '</div>' : '');
     if (this.ended) {
+      this.reelStop?.();
       this.closeReview?.();this.closeReview=null;
       this.cast?.destroy();this.cast=null;
       this.ranking?.destroy();this.ranking=null;
@@ -288,7 +290,7 @@ export class SessionUI {
       toolbar.className='ct-toolbar';head.before(toolbar);
       toolbar.append(head,shell.querySelector('[data-ops]'));
     }
-    const hasClock = !['LOBBY','RESULTS'].includes(room.phase);
+    const hasClock = !['LOBBY','RESULTS'].includes(room.phase)&&!room.battle?.cupPresentation?.finalists;
     const team=isTeamRoom(room),tf=room.teamFinal;
     const modeLabel=isDuo(room)?'듀오 · '+(team?'흑백 팀 결정전':room.settings.finalTournament?'토너먼트':'리그'):team?'리그 → 흑백 팀 결정전':room.settings.mode==='ranking'&&room.settings.finalTournament?'리그 → 토너먼트':modes[room.settings.mode];
     if(room.phase==='LOBBY'&&(team||isTeamRoom({settings:this.settingsDraft||room.settings})))loadTeamArt('teamLobby');
@@ -351,6 +353,7 @@ export class SessionUI {
     if(nodeWith(this.root,"[data-ops]",this.teacher ? teacherControls(room,this.busy||this.locked) : '')&&menuOpen)
       this.root.querySelector('.sf-close-room').open=true;
     this.renderPhase=room.phase;
+    mountReel(this);
     this.updateClock();
     this.ack?.refresh();fillIcons(this.root);
   }
@@ -379,7 +382,7 @@ export class SessionUI {
       const open=[...body.querySelectorAll('details')].map(el=>el.open);
       if(!nodeWith(this.root,'[data-body]',screen(this)))return;
       const field=focused?.name;
-      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode','partyMode','formationSeconds'].includes(field))
+      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode','partyMode','formationSeconds','showreel','showScope'].includes(field))
         body.querySelector('[name="'+field+'"]')?.focus({preventScroll:true});
       if(same)body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
       const canvas=body.querySelector('canvas[data-emblem]');
@@ -703,6 +706,7 @@ export class SessionUI {
   dispose(forget = false) {
     this.closeReview?.();this.closeReview=null;
     this.resultsClock?.cancel();
+    this.reelStop?.();
     this.destroyed = true;
     this.cast?.destroy();
     this.connection.cancelReplay?.();

@@ -21,7 +21,7 @@ async function oldRecords(){
     legacy('apps/server/index.js'),legacy('apps/server/room.js'),legacy('packages/content/balls.js'),legacy('packages/content/forge.js'),legacy('packages/content/traits.js'),legacy('packages/sim/index.js'),legacy('packages/content/economy.js'),
   ]);
   assert.equal(CONTENT_VERSION,'2.3.0');assert.equal(RULESET_VERSION,'2.3.0');
-  oldApp=oldServer({production:false,password:'local-replay-compat-baseline'});
+  oldApp=oldServer({production:false});
   await new Promise((resolve,reject)=>{oldApp.server.once('error',reject);oldApp.server.listen(0,'127.0.0.1',resolve);});
   const cases=[{id:'legacy-lv16',profiles:['mace','blade'],level:16},{id:'hero-lv20',profiles:['bubble_crafter','thread_puppet'],level:20},{id:'legacy-lv20',profiles:['seed','rewind'],level:20}],records=[];
   for(const [caseIndex,fixture]of cases.entries()){
@@ -61,7 +61,7 @@ try{
   if(process.env.EXPECTED_SOURCE_SHA)assert.equal(report.sourceBefore.sha256,process.env.EXPECTED_SOURCE_SHA,'Current source differs from requested freeze');
   const records=await oldRecords();
   const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href:'playwright');
-  app=createGameServer({production:false,password:'local-replay-compat-current'});await new Promise((resolve,reject)=>{app.server.once('error',reject);app.server.listen(0,'127.0.0.1',resolve);});
+  app=createGameServer({production:false});await new Promise((resolve,reject)=>{app.server.once('error',reject);app.server.listen(0,'127.0.0.1',resolve);});
   browser=await chromium.launch({headless:true});report.browser=browser.version();report.node=process.version;
   const page=await browser.newPage({viewport:{width:1440,height:1000}}),origin='http://127.0.0.1:'+app.server.address().port;
   page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});page.on('websocket',s=>report.errors.push('Read-only replay attempted WebSocket '+s.url()));

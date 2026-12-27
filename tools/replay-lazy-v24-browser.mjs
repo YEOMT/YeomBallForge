@@ -19,7 +19,7 @@ try{
   assert.equal(originalHash,original.finalHash);assert.equal(encoded.finalHash,original.finalHash);assert.deepEqual(encoded.events,original.events);
   report.archive={frames:encoded.frames.length,events:encoded.events.length,finalHash:originalHash,...validateReplayRecord(encoded),originalBytes:Buffer.byteLength(JSON.stringify(original)),source:'replay-compat/legacy-lv16-original.json'};
   const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href:'playwright');
-  app=createGameServer({password:'local-lazy-replay-check',production:false});await new Promise((resolve,reject)=>{app.server.once('error',reject);app.server.listen(0,'127.0.0.1',resolve);});
+  app=createGameServer({production:false});await new Promise((resolve,reject)=>{app.server.once('error',reject);app.server.listen(0,'127.0.0.1',resolve);});
   browser=await chromium.launch({headless:true});report.browser=browser.version();report.node=process.version;
   const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'}),origin='http://127.0.0.1:'+app.server.address().port;
   page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});
@@ -98,7 +98,7 @@ try{
   // response, not a copied modal implementation or a synthetic close event.
   await page.evaluate(async()=>{
     const p=lazyReplay;p.api.closeLab(p.dialog);const mount=document.createElement('section');document.body.append(mount);
-    const {startSession}=await import('/session.js');p.session=await startSession({mount,mode:'create',password:'local-lazy-replay-check',wsUrl:'/ws'});
+    const {startSession}=await import('/session.js');p.session=await startSession({mount,mode:'create',wsUrl:'/ws'});
     const stateDeadline=performance.now()+5000;while(!p.session.room?.runId||p.session.connection.runId!==p.session.room.runId){if(performance.now()>stateDeadline)throw Error('Initial teacher room state not received');await new Promise(r=>setTimeout(r,0));}
     p.session.root.querySelector('dialog').replaceWith(p.dialog);p.audio=await import('/game-audio.js');
     const request=p.session.connection.request.bind(p.session.connection);p.session.connection.request=async(...args)=>{const data=await request(...args);if(args[0]!=='bankPreview')return data;return new Promise(resolve=>{p.releaseBank=()=>resolve(data);});};

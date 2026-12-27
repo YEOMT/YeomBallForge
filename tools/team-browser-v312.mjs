@@ -14,7 +14,7 @@ import {TestPeer} from './ws-client.js';
 
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.15.0/ui';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 
 await mkdir(out,{recursive:true});
 const browser=await pw[engine].launch({headless:true,executablePath:engine==='chromium'?process.env.CHROME_PATH:undefined});
@@ -113,7 +113,7 @@ try{
   await checkArtFallback(h);await capture(h,'opening');
   await h.locator('[data-open=create]').click();
   await h.getByText('수업 서버 연결됨',{exact:true}).waitFor();
-  await h.locator('[name=password]').fill(password);await submit(h);
+  await submit(h);
   await h.locator('[data-qr]').waitFor();
   const code=h.packet.room.code,room=game.rooms.get(code);
   const {PNG}=await import('pngjs'),{default:jsQR}=await import('jsqr');

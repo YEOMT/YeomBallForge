@@ -88,10 +88,10 @@ test('tournament initial history remains separate from the selected frozen lower
 });
 
 test('socket reconnect receives the same compact initial history and complete current inventory',async t=>{
-  const app=createGameServer({password:'v25-payload-local'});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
+  const app=createGameServer({});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
   const peers=[];t.after(()=>peers.forEach(p=>p.disconnect()));
   const connect=async()=>{const p=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');peers.push(p);return p;};
-  const teacher=await connect(),identity=await teacher.send('create',{password:'v25-payload-local'});await teacher.until(p=>p.state);
+  const teacher=await connect(),identity=await teacher.send('create',{});await teacher.until(p=>p.state);
   const student=await connect(),joined=await student.send('join',{code:identity.code,name:'재접속'});await student.until(p=>p.state);
   await teacher.send('start');await teacher.until(p=>p.state.room.phase==='QUIZ');await teacher.send('advance',{confirm:true});
   await teacher.until(p=>p.state.room.phase==='FORGE');await student.until(p=>p.state.room.phase==='FORGE');

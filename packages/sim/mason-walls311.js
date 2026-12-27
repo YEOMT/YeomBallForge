@@ -1,3 +1,4 @@
+import {observeWallCollision} from './moments324.js';
 // Server capsules. A wall never counts as a combatant, an arena edge or
 // a wallslam surface, so an impact cannot trigger a wall skill recursively.
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
@@ -126,6 +127,7 @@ export function masonBodies311(a){
         b.heading=Math.atan2(b.vy,b.vx);
         w.remainingDurability-=clamp(impact/180,.22,1.8);
         const root=w.group.root;
+        if(enemy)observeWallCollision(c.b,b,w);
         c.note('mason311-body',{rootAttackId:root.id,x,y,nx,ny,ownerHit:!enemy,impulse:impact});
         if(valid){
           w.spent=true;

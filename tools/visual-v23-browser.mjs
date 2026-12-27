@@ -7,7 +7,7 @@ import {sourceFingerprint} from './source-fingerprint.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href:'playwright');
 const out='docs/evidence-v2.3/visual';await fs.mkdir(out,{recursive:true});
 const assetsOnly=process.argv.includes('--assets');
-const app=createGameServer({password:'local-visual-only',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+app.server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});
 const report={scope:'Local actual Canvas renderer and legal demo builds. Emulated viewports; human listening, physical-device FPS and classroom usability NOT RUN.',generatedAt:new Date().toISOString(),sourceBefore:await sourceFingerprint('.'),node:process.version,browser:browser.version(),portraits:[],coverage:[],viewports:[],errors:[]};
 async function pageFor(width=1440,height=1000){const page=await browser.newPage({viewport:{width,height}});page.on('pageerror',e=>report.errors.push(String(e.stack)));await page.goto(origin);await page.evaluate(()=>document.fonts.ready);return page;}

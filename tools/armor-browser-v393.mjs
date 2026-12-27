@@ -1,7 +1,6 @@
 // Local only. Real classroom sockets, preset Lv.19 / deterministic success,
 // then an isolated presentation clock over snapshots from the same engine.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -14,7 +13,7 @@ import {TestPeer} from './ws-client.js';
 
 const engine=process.argv[2]||'chromium',out=process.argv[3]||'docs/evidence-v3.9.3/tests/browser';
 const pw=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 const pure='sig_pure_basic',jobs=['sig_brawler','sig_taichi','sig_rail','sig_one_punch'];
 const phrase='상시 저지불가: 피해는 받지만 상대 공격에 밀리거나 경직되지 않음';
 await mkdir(out,{recursive:true});
@@ -39,7 +38,7 @@ async function until(fn,label,ms=14000){
 }
 async function student(){
   const teacher=await TestPeer.connect(ws),other=await TestPeer.connect(ws);
-  const {code}=await teacher.send('create',{...meta,password});
+  const {code}=await teacher.send('create',{...meta});
   await other.send('join',{...meta,name:'레일',code});
   const room=game.rooms.get(code),p=await page(360,800,'?code='+code);
   const act=key=>p.locator('[data-action="'+key+'"]:visible').first();

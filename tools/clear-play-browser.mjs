@@ -9,7 +9,7 @@ const root=before?process.env.V331_BASE||'artifacts/v331-base':'.';
 const load=name=>import(pathToFileURL(resolve(root,name)).href);
 const {createGameServer}=await load('apps/server/index.js');
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const app=createGameServer({password:'local-test-clear',production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='http://127.0.0.1:'+app.server.address().port;
 const browser=await chromium.launch();
@@ -60,7 +60,7 @@ async function advance(host){
 let p,h,room;
 try{
  h=await make({width:1280,height:720});
- await h.locator('[data-open=create]').click();await h.locator('[name=password]').fill('local-test-clear');
+ await h.locator('[data-open=create]').click();
  await h.locator('.entry-form [type=submit]').click();await until(()=>h.packet?.room.code,'created');
  const code=h.packet.room.code;room=app.rooms.get(code);
  if(!before){

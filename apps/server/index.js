@@ -1,6 +1,6 @@
 import http from 'node:http';
 import {channel} from 'node:diagnostics_channel';
-import { createHash, randomInt, timingSafeEqual } from 'node:crypto';
+import { randomInt } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { networkInterfaces } from 'node:os';
@@ -13,13 +13,13 @@ import { CONTENT_VERSION } from '../../packages/content/balls.js';
 import { RULESET_VERSION } from '../../packages/sim/index.js';
 import { Room } from './room.js';
 import { RANKING_RULES } from './ranking.js';
+import {clearReel} from './showreel324.js';
 import {validateReplayRecord} from '../../packages/replay/frame-codec.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp',
   '.jpg': 'image/jpeg', '.txt': 'text/plain', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg' };
-const hash = value => createHash('sha256').update(value).digest();
 const clock = () => Date.now();
 const MAX_BUFFER = 256 * 1024;
 const STALE_BUFFER = 1024 * 1024;
@@ -64,7 +64,7 @@ const contentPaths = new Set([
   '/packages/content/evolution.js','/packages/content/awakening.js','/packages/content/domains.js','/packages/content/domain-geometry.js','/packages/sim/domains.js','/packages/sim/domain-demo.js','/packages/sim/domain-legacy-motion.js','/packages/sim/domain-projectiles.js','/packages/sim/domain-profile-actions.js',
   '/packages/content/heroes.js','/packages/content/interactions.js','/packages/content/domain-descriptions.js','/packages/sim/heroes.js','/packages/sim/hero-contracts.js','/packages/sim/domain-hero-parts.js','/packages/sim/domain-hero-kinetics.js','/packages/sim/domain-restoration.js','/packages/sim/domain-control.js','/packages/sim/domain-hero-finishers.js','/packages/sim/domain-finishers.js',
   '/packages/sim/index.js', '/packages/sim/arena.js','/packages/sim/duo.js','/packages/sim/area-hit.js', '/packages/sim/random.js','/packages/sim/mechanics.js','/packages/sim/knockout.js','/packages/sim/tactics.js','/packages/sim/replay.js','/packages/sim/attack-names.js','/packages/sim/demo.js',
-  '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/highlights.js','/packages/replay/frame-codec.js']);
+  '/packages/sim/evolution.js','/packages/sim/awakening.js','/packages/sim/moments324.js','/packages/content/moments324.js','/packages/sim/highlights.js','/packages/replay/frame-codec.js']);
 function localJoinOrigin(req, listener) {
   if (!req.headers.origin || !listener || typeof listener === 'string') return;
   const origin = new URL(req.headers.origin);
@@ -137,7 +137,7 @@ function contactDelta(packet, arena, previous) {
   return packet.battle ? {...packet,battle} : {...packet,room:{...packet.room,battle}};
 }
 
-export function output(ws, packet, frame = false, replay = false, chunked = false) {
+export function output(ws, packet, frame = false, replay = false, chunked = false, validTransfer = null) {
   if (!ws || ws.readyState !== WebSocket.OPEN) return false;
   let state=outputStates.get(ws);
   if(!state){
@@ -183,7 +183,7 @@ export function output(ws, packet, frame = false, replay = false, chunked = fals
   if(replay&&chunked&&bytes>MAX_PAYLOAD){
     const parts=replayChunks(text,packet.commandId);
     const next=error=>{
-      if(error||ws.readyState!==WebSocket.OPEN)return finish(error);
+      if(error||ws.readyState!==WebSocket.OPEN||validTransfer&&!validTransfer())return finish(error);
       const part=parts.next();
       if(part.done)return finish();
       try{ws.send(part.value,next);}catch(sendError){finish(sendError);}
@@ -223,16 +223,13 @@ function take(table, key, now, max, duration) {
 }
 export function createGameServer(options = {}) {
   const prod = options.production ?? process.env.NODE_ENV === 'production';
-  const password = options.password ?? process.env.TEACHER_PASSWORD ?? (prod ? '' : 'forge');
   const configured = options.origins ?? process.env.ALLOWED_ORIGINS ?? '';
   const allowed = new Set((Array.isArray(configured) ? configured : configured.split(',')).map(s => s.trim()).filter(Boolean));
-  ensure(password && (!prod || (password !== 'forge' && password.length >= 12)), '운영용 TEACHER_PASSWORD를 12자 이상으로 설정하세요.');
   ensure(!prod || allowed.size > 0, '운영용 ALLOWED_ORIGINS를 설정하세요.');
   for (const origin of allowed) ensure(new URL(origin).origin === origin && (!prod || origin.startsWith('https://')), 'ALLOWED_ORIGINS에 정확한 웹 주소를 입력하세요.');
-  const passHash = hash(password);
   const source = options.buildSha ?? process.env.BALLFORGE_BUILD_SHA ?? process.env.GITHUB_SHA;
   const release = { ...SIGNATURE_HANDSHAKE, buildSha: /^[a-f0-9]{40}$/i.test(source) ? source : null };
-  const rooms = new Map(), dirty = new Set(), authLimits = new Map(), connectLimits = new Map(), qrLimits = new Map();
+  const rooms = new Map(), dirty = new Set(), createLimits = new Map(), connectLimits = new Map(), qrLimits = new Map();
   function originOK(req) {
     const origin = req.headers.origin;
     if (!origin) return !prod;
@@ -293,7 +290,11 @@ export function createGameServer(options = {}) {
     }
     wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req));
   });
+  function expired(room,now){
+    return now-room.createdAt>12*3600_000||room.emptySince!==null&&now-room.emptySince>15*60_000;
+  }
   function drop(room, reason) {
+    clearReel(room);
     rooms.delete(room.code);
     dirty.delete(room);
     room.ranking?.invites.end();
@@ -304,6 +305,7 @@ export function createGameServer(options = {}) {
       user.seen.clear();
     }
     room.competition = null;
+    room.cup = null;
     room.teamFinal = null;
     room.ranking = null;
   }
@@ -354,19 +356,21 @@ export function createGameServer(options = {}) {
         if (!user) {
           const rulesetId=checkCompatibility(msg,{contentVersion:CONTENT_VERSION,combatVersion:RULESET_VERSION});
           if (msg.type === 'create') {
-            ensure(take(authLimits, req.socket.remoteAddress, now, 20, 5 * 60_000), '방 생성 시도가 많습니다. 잠시 후 다시 시도하세요.');
-            ensure(typeof msg.password === 'string' && msg.password.length <= 1024 && timingSafeEqual(hash(msg.password), passHash), '교사 비밀번호를 확인하세요.');
-            ensure(rooms.size < 100, '현재 방이 모두 사용 중입니다.');
+            ensure(take(createLimits, req.socket.remoteAddress, now, 20, 5 * 60_000), '잠시 후 다시 시도');
+            ensure(rooms.size < 100, '사용 가능한 방이 없습니다');
             let code;
             do { code = String(randomInt(1_000_000)).padStart(6, '0'); } while (rooms.has(code));
             const created = new Room(code, now, rulesetId);
             created.duoEnabled=options.duoEnabled??process.env.BALLFORGE_DUO!=='0';
+            // Accept settings only. A caller cannot select a room code or assign a role.
             created.teacherAction({type:'settings',partyMode:msg.partyMode,formationSeconds:msg.formationSeconds,finalTournament:msg.finalTournament,finalMode:msg.finalMode},now);
             rooms.set(code, created);
             data = attach(created, created.teacher);
           } else {
             ensure(msg.type === 'join' || msg.type === 'resume', '먼저 방에 참가하세요.');
             const r = rooms.get(msg.code);
+            // A reconnect can arrive between the expiry deadline and the next runner frame.
+            if(r&&expired(r,now))drop(r,'room expired');
             if (!r || r.closed) throw Object.assign(new Error('방을 찾을 수 없습니다. 코드가 다르거나 서버 재시작·만료로 종료되었습니다.'),{code:'SESSION_EXPIRED'});
             if (r.rulesetId!==rulesetId)throw versionMismatch();
             if (msg.type === 'join') data = attach(r, r.add(msg.name));
@@ -378,7 +382,7 @@ export function createGameServer(options = {}) {
           }
         } else {
           ensure(user.socket === ws, '다른 창에서 연결이 복원되었습니다.');
-          if(msg.type==='replay'){
+          if(msg.type==='replay'||msg.type==='momentReplay'){
             // Reject before replay() inflates another retained archive.
             ensure(!outputStates.get(ws)?.replay,'리플레이를 전송 중입니다. 완료 후 다시 열어 주세요.');
             ensure(take(limits,'replay',now,8,10000),'리플레이 요청이 많습니다. 잠시 후 다시 열어 주세요.');
@@ -389,9 +393,10 @@ export function createGameServer(options = {}) {
           if (!user.seen.has(msg.commandId)) ensure(msg.phase === room.phase, '단계가 변경되었습니다. 현재 단계를 확인하세요.');
           data = room.dispatch(user, msg, now);
         }
-        output(ws, { type: 'ack', commandId: msg.commandId, ok: true, data },false,msg.type==='replay',room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId);
+        output(ws, { type: 'ack', commandId: msg.commandId, ok: true, data },false,msg.type==='replay'||msg.type==='momentReplay',room.rulesetId===SIGNATURE_HANDSHAKE.rulesetId,
+          msg.type==='momentReplay'?()=>room.runId===msg.runId&&!room.closed&&user.socket===ws:null);
         if (room.closed) return drop(room, 'room closed');
-        if (msg.type === 'bankPreview' || msg.type === 'replay') return;
+        if (msg.type === 'bankPreview' || msg.type === 'replay' || msg.type==='momentReplay') return;
         if(msg.type==='watch'&&room.cup){
           sendState(room,user,now,msg.commandId);
           dirty.add(room);return;
@@ -437,7 +442,7 @@ export function createGameServer(options = {}) {
     if (frameDue) nextSnapshot = now + 80;
     if (summaryDue) nextSummary = now + 1000;
     for (const room of rooms.values()) {
-      if (now - room.createdAt > 12 * 3600_000 || (room.emptySince !== null && now - room.emptySince > 15 * 60_000)) {
+      if (expired(room,now)) {
         drop(room, 'room expired');
         continue;
       }
@@ -493,11 +498,12 @@ export function createGameServer(options = {}) {
       ws.ping();
     }
     const now = clock();
-    for (const map of [authLimits, connectLimits, qrLimits]) for (const [k, item] of map) if (now >= item.end) map.delete(k);
+    for (const map of [createLimits, connectLimits, qrLimits]) for (const [k, item] of map) if (now >= item.end) map.delete(k);
   }, 30_000).unref();
   async function close() {
     clearInterval(runner); clearInterval(heartbeat);
     for (const ws of wss.clients) ws.terminate();
+    for(const r of rooms.values())clearReel(r);
     rooms.clear(); dirty.clear(); wss.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
   }

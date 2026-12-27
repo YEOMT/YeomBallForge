@@ -18,7 +18,9 @@ export async function receiveReplay(s,action,value,owner=s){
     const data=await s.connection.request('replay',{matchId});
     if(!request.current()||!dialog.open||owner.destroyed||s.destroyed||s.room.runId!==runId||
       s.room.phase!==phase||s.me.currentMatch!==currentMatch)return;
-    await openReplay(dialog,data.record||data,{...s.options,highlightId});
+    const saved=[...(s.me.recentMatches??[]),...(s.room.teamFinal?.matches??[]),s.room.battle?.selectedResult]
+      .find(m=>m?.matchId===matchId&&m.damageChart);
+    await openReplay(dialog,data.record||data,{...s.options,highlightId,playerId:s.me.id,damageChart:saved?.damageChart});
   }catch(err){
     if(request.current()&&!s.destroyed&&dialog.open)s.notify(err.message);
   }finally{

@@ -15,7 +15,7 @@ import {TestPeer} from './ws-client.js';
 
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
-const password=randomUUID(),game=createGameServer({production:false,origins:[],password});
+const game=createGameServer({production:false,origins:[]});
 game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
 const base='http://127.0.0.1:'+game.server.address().port+'/',ws=base.replace('http:','ws:')+'ws';
 const mode=process.argv[3]??'solo',team=mode!=='solo';
@@ -65,7 +65,7 @@ async function shot(p,label){
     assert.ok(screen.arenaBounds[0]>=0&&screen.arenaBounds[1]<=screen.height,JSON.stringify(screen));
   }
   await p.screenshot({path:out+'/'+label+'.png',scale:'css',animations:'disabled',
-    maskColor:'#24354b',mask:[p.locator('[data-qr]:visible,.sf-context .bf-copyable:visible,input[type=password]:visible')]});
+    maskColor:'#24354b',mask:[p.locator('[data-qr]:visible,.sf-context .bf-copyable:visible')]});
   assert.ok(screen.overflow<=1);assert.equal(screen.imagesMissing,0);
   report.captures.push({label,...screen});
 }
@@ -74,7 +74,7 @@ try{
   const h=await page(1366,768);
   await h.locator('[data-open=create]').click();
   await h.getByText('수업 서버 연결됨',{exact:true}).waitFor();
-  await h.locator('[name=password]').fill(password);await submit(h);await h.locator('[data-qr]').waitFor();
+  await submit(h);await h.locator('[data-qr]').waitFor();
   const code=h.packet.room.code,room=game.rooms.get(code);
   console.log('host',room.settings.mode,room.settings.finalMode);
   const a=await page(390,844,'?code='+code);

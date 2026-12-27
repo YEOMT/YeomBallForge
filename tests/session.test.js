@@ -32,13 +32,14 @@ test('authoritative deadline boundary, duplicate handling and frozen tournament 
 });
 
 test('real sockets restore roles, deny replay, protect teacher data, and keep the bank for three rematches', async t => {
-  const app = createGameServer({ password:'test-secret', production:false, origins:[] });
+  const app = createGameServer({production:false, origins:[] });
   app.server.listen(0,'127.0.0.1'); await once(app.server,'listening');
   const url = 'ws://127.0.0.1:' + app.server.address().port + '/ws';
   t.after(() => app.close());
   let teacher = await TestPeer.connect(url), student = await TestPeer.connect(url);
-  await assert.rejects(teacher.send('create',{ password:'bad' }), /비밀번호/);
-  const host = await teacher.send('create',{ password:'test-secret' });
+  await assert.rejects(teacher.send('create',{partyMode:'invalid'}), /참가 방식/);
+  assert.equal(app.rooms.size,0);
+  const host = await teacher.send('create',{});
   await teacher.until(c => c.state);
   const identity = await student.send('join',{ code:host.code,name:'민준' });
   await student.until(c => c.state);
@@ -102,10 +103,10 @@ test('real sockets restore roles, deny replay, protect teacher data, and keep th
   const closed = once(student.ws,'close'); await teacher.send('close'); assert.equal((await closed)[0],4002);
   assert.equal(app.rooms.size,0);
 });
-test('production configuration requires teacher secret and a concrete HTTPS origin', () => {
-  assert.throws(()=>createGameServer({production:true,password:'forge',origins:['https://school.test']}));
-  assert.throws(()=>createGameServer({production:true,password:'long-test-only-secret',origins:[]}));
-  assert.throws(()=>createGameServer({production:true,password:'long-test-only-secret',origins:['*']}));
+test('production configuration requires a concrete HTTPS origin', () => {
+  assert.throws(()=>createGameServer({production:true,origins:['http://school.test']}));
+  assert.throws(()=>createGameServer({production:true,origins:[]}));
+  assert.throws(()=>createGameServer({production:true,origins:['*']}));
 });
 test('late students wait for the next run and cannot change an ongoing battle', () => {
   const r = legacyRoom('012345',1000), first = r.add('먼저 참가');
@@ -140,7 +141,7 @@ test('lineup publishes the seeded pairs and bye before the same unchanged compet
   assert.equal(room.competition.tick,6);
 });
 test('real HTTP and WebSocket entry points serve QR and public content and enforce the configured origin', async t => {
-  const app=createGameServer({production:true,password:'test-only-private',origins:['https://school.test']});
+  const app=createGameServer({production:true,origins:['https://school.test']});
   app.server.listen(0,'127.0.0.1'); await once(app.server,'listening'); t.after(()=>app.close());
   const base='http://127.0.0.1:'+app.server.address().port;
   const qr=await fetch(base+'/api/qr?url='+encodeURIComponent('https://school.test/?code=012345'));
@@ -217,8 +218,8 @@ test('rumble student frames contain only personal status and death attribution, 
 });
 
 test('real sockets reject retired modes and stale or missing phase packets',async t=>{
-  const app=createGameServer({password:'classroom-test'});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
-  const host=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');await host.send('create',{password:'classroom-test'});await host.until(p=>p.state);
+  const app=createGameServer({});app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
+  const host=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');await host.send('create',{});await host.until(p=>p.state);
   for(const mode of ['rumble','combined'])await assert.rejects(host.send('settings',{mode}),/랭킹/);
   await assert.rejects(host.send('settings',{phase:undefined}),/단계/);assert.equal(host.state.room.settings.mode,'ranking');
 });

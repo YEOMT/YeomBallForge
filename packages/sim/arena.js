@@ -11,6 +11,7 @@ import {phaseFangs} from './blackfang323.js';
 import {transfer323} from './tagbomb323.js';
 import {settleRisks323} from './four323.js';
 import {bodyRemainder,guardRay,shieldContact} from './shadow313.js';
+import {observeMoment,observePull,observeDrone} from './moments324.js';
 import {recordTime,considerRewind,resolveRewind,splitSpectrum,collectColor,growSeed} from './identity3132.js';
 import {bendImpact,turnPhi317} from './phi3132.js';
 import {sixSnapshot} from './signature-new311.js';
@@ -361,7 +362,7 @@ export function createArena(builds, options = {}) {
   return a;
 }
 
-function emit(a, type, kind, owner, target, x, y, extra = {}) {
+function emit(a, type, kind, owner, target, x, y, extra = {}, paidHit, amount) {
   const seq=++a.seq;
   const event={ seq,matchId:a.id,eventId:`${a.id}:${seq}`,rootAttackId:extra.rootAttackId??extra.attackId??`${a.id}:event:${seq}`,tick:a.tick,type,kind,
     sourceId:owner?.id??null,targetId:target?.id??null,source:owner?.id??null,target:target?.id??null,
@@ -379,7 +380,10 @@ function emit(a, type, kind, owner, target, x, y, extra = {}) {
   }
   if(a.tickEvents.length<AUTHORITATIVE_EVENTS_PER_TICK)a.tickEvents.push(event);else a.eventOverflow=true;
   if (a.events.length > rules.eventBuffer) a.events.shift();
-  if(a.sig)signatureSignal(a,event,owner,target);
+  if(a.sig){
+    observeMoment(a,event,paidHit,amount);
+    signatureSignal(a,event,owner,target);
+  }
   if(event.abilityId)return;
   if(owner&&['hit','wall','block','skill','heal'].includes(type))evolutionSignal(a,owner,'event',event,mechanics);
   if(owner&&(type==='evo-ready'||type==='evo-activate'||type==='heal'&&['mythic-lifesteal','domain-lifesteal'].includes(kind)))awakeningSignal(a,owner,'event',event,mechanics);
@@ -449,6 +453,7 @@ function hit(a, source, target, kind, power, origin = source, options = {}) {
     h.reward317='bloom';
   }
   if(h.cancelled&&(h.projectile?.domainBase||h.projectile?.domainOriginal))h.projectile.hit?.delete(target.id);
+  if(source?.classId==='scrap_mech'&&origin.part==='drone')observeDrone(h);
   if(!h.cancelled)a.pending.push(h);
 }
 
@@ -1213,6 +1218,7 @@ function advanceObjects(a, live) {
           const [nx, ny] = unit(o.x - target.x, o.y - target.y);
           const pull=domainFieldValue(a,o,target,'mythicPull',o.pullScale??1);
           if(deniesMotion(a,target,b,'gravity'))continue;
+          observePull(a,b,target,o);
           if(a.judges321)target.forcedAt321=a.tick;
           if(target.sig?.state.v321?.form==='deployed'){
             addKick(target,nx,ny,cl.pull*pull*resistance321(target,a.tick));
@@ -1461,7 +1467,7 @@ function applyDamage(a) {
         ...(h.projectile?.colorIndex!=null?{colorIndex:h.projectile.colorIndex}:{}),
         ...(prior?{accelerated:motion(target).speed>prior.speed+.01}:{}),
         ...(h.fromX != null ? { fromX: h.fromX, fromY: h.fromY } : {}),
-      });
+      },h,amount);
       if(a.expansion&&amount>0){
         dispatch(h.source,'hit',{h,amount});dispatch(target,'hurt',{h,amount});
       }

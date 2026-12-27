@@ -53,6 +53,13 @@ for(const n of [2,3,5,8,15,16,29,30])test(n+' entrants · drain, frozen seeds an
   assert.equal(room.phase,'RESULTS');
   const awards=room.state(room.teacher,at).room.results.awards;
   assert.ok(Object.isFrozen(awards)&&Object.isFrozen(awards.combined[0]));
+  const cast=room.state(room.teacher,at).room.results.awardEntrants;
+  for(const kind of ['league','tournament','combined']){
+    assert.equal(cast[kind][0].id,awards[kind][0].id);
+    assert.equal(cast[kind][0].classId,'mace');
+    assert.equal(cast[kind][0].displayLevel,23);
+    assert.doesNotMatch(JSON.stringify(cast[kind]),/token|instanceId|wallet|augmentPicks|answers/);
+  }
   assert.equal(awards.league.length,2);
   assert.equal(awards.combined.length,2);
   assert.equal(awards.tournament.filter(v=>v.rank===3).length,Math.min(2,n-2));

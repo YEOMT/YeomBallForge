@@ -1,8 +1,41 @@
 import {loss323} from './score323.js';
 import {chartHints} from './matchup322.js';
 import {esc,who} from './session-screens.js';
+import {MOMENTS324} from './packages/content/moments324.js';
 
 const number=n=>Math.round(n).toLocaleString('ko-KR');
+export function momentText({unit},value){
+  if(value===null&&unit==='초')return '미달성';
+  if(!Number.isFinite(value)||value<0)return '';
+  if(unit==='초')return value.toFixed(1)+'초';
+  return number(value)+(unit==='damage'||unit==='HP'?'':unit);
+}
+
+function details(row,own){
+  const m=row.moments,spec=MOMENTS324[m?.classId];
+  if(!spec||!Array.isArray(m?.metrics))return '';
+  const stats=spec.metrics.map(def=>{
+    const value=m.metrics.find(v=>v?.metricId===def.metricId)?.value;
+    const text=momentText(def,value);
+    return text?'<span>'+def.label+' <b>'+text+'</b></span>':'';
+  });
+  if(stats.some(s=>!s))return '';
+  const title=(own?'내 활약':(row.team?esc(row.team)+'팀 · ':'')+esc(row.name))+' · '+spec.name;
+  return '<section class="moment324'+(own?' own324':'')+'"><strong>'+title+'</strong>'+
+    '<div>'+stats.join('')+'</div>'+
+    (m.scene?'<small>승부처 · '+esc(m.scene)+'</small>':'')+
+    (m.loss?'<small>탈락 원인 · '+esc(m.loss)+'</small>':'')+'</section>';
+}
+export function matchDetails(chart,viewer){
+  if(!chart?.some(row=>row.moments))return '';
+  const mine=chart.find(row=>row.id===viewer);
+  const rest=chart.filter(row=>row!==mine).map(row=>details(row,false)).join('');
+  const teams=['A','B'].map(id=>chart.find(row=>row.team===id));
+  const totals=teams.every(t=>Number.isFinite(t?.teamDamage))?
+    '<small class="totals324">팀 합산 데미지 · '+teams.map(t=>t.team+'팀 '+number(t.teamDamage)).join(' / ')+'</small>':'';
+  return totals+(mine?details(mine,true):'')+
+    (rest?'<details class="other324"><summary>'+(mine?'다른 선수 활약':'선수별 활약')+'</summary>'+rest+'</details>':'');
+}
 export function damageBars(chart,viewer){
   if(!chart?.length)return '';
   const max=Math.max(1,...chart.map(row=>row.damage));
@@ -11,8 +44,9 @@ export function damageBars(chart,viewer){
       '<span>'+esc(row.name)+(row.id===viewer?' · 나':'')+'</span>'+
       '<i aria-hidden="true"><b style="width:'+100*row.damage/max+'%"></b></i>'+
       '<strong>'+number(row.damage)+'</strong></div>'+
-      (row.riskDamage||row.ruleLoss?'<small>'+esc(row.name)+' · '+
-        [row.riskDamage?'폭탄 사고 '+number(row.riskDamage):'',loss323(row.ruleLoss)].filter(Boolean).join(' · ')+'</small>':'' )).join('')+chartHints(chart,viewer)+'</section>';
+      (row.riskDamage||row.ruleLoss&&!row.moments?.loss?'<small>'+esc(row.name)+' · '+
+        [row.riskDamage?'폭탄 사고 '+number(row.riskDamage):'',row.moments?.loss?'':loss323(row.ruleLoss)].filter(Boolean).join(' · ')+'</small>':'' )).join('')+
+    matchDetails(chart,viewer)+chartHints(chart,viewer)+'</section>';
 }
 
 const medals={

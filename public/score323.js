@@ -11,6 +11,86 @@ export const loss323=cause=>cause==='three-outs'?'3아웃 · 탈락':
   cause==='self-bomb'?'자폭 탈락':cause==='ally-bomb'?'아군 폭탄 탈락':'';
 const colors={'홈런':'#ffdb60','안타':'#7cc9ff','볼':'#65f0ca','파울':'#c9d6e6','헛스윙':'#ff957d'};
 
+const gradeNames={triple:'트리플',jackpot:'잭팟',double:'더블',miss:'꽝'};
+// Use only the frame already displayed. In particular, never consult the
+// result chart, next snapshot, hidden aim or a wall-clock timer on seek.
+export function condition324(b,f,compact=false,viewer){
+  if(!b.alive||f.done||!(f.abilityRevision>=28))return;
+  const d=b.four,t=f.tick;
+  switch(b.classId){
+    case 'sig_daldong':
+      if(d?.pantry){
+        const {count,completed}=d.pantry;
+        return {text:completed!=null&&t>=completed?'완성':'재료 '+count+'/14',alert:count===13};
+      }
+      break;
+    case 'sig_golden':{
+      const duo=f.mode==='duo',n=duo?b.cycleGoals??d?.cycleGoals:d?.goals;
+      if(n==null)return;
+      return {text:n+'/3골'+(n===2?(duo?' 탈락 기회':compact?' 매치':' 매치 포인트'):''),alert:n===2};
+    }
+    case 'sig_blackfang':{
+      const v=d?.blackfang;
+      if(!v)return;
+      if(v.phase==='hide'||v.phase==='warning')return {text:'잠복'};
+      if(v.phase==='exposed')return {text:'노출'};
+      if(v.phase==='lunge'||v.phase==='windup')return {text:v.devour?'포식':'사냥',alert:v.devour};
+      break;
+    }
+    case 'sig_stormcloud':{
+      const cloud=d?.stormcloud;
+      if(!cloud)return;
+      const cast=cloud.cast;
+      if(cast&&t>=cast.start&&t<cast.end)return {text:'감옥 완성',alert:true};
+      if(cloud.pins)return {text:'피뢰침 '+cloud.pins.length+'/3'};
+      break;
+    }
+    case 'sig_tagbomb':{
+      const q=d?.tagbomb?.bomb;
+      if(!q||t<q.start||t>=q.end)return;
+      const holder=f.balls.find(p=>p.id===q.holderId);
+      if(!holder?.alive)return;
+      const me=f.balls.find(p=>p.id===viewer)??b;
+      const alert=holder.id===me.id||!!me.teamId&&me.teamId===holder.teamId;
+      const sameName=f.balls.some(p=>p.name===holder.name&&p.id!==holder.id);
+      const name=viewer===holder.id?'나':sameName&&holder.slot?holder.slot:holder.name;
+      const limit=compact?3:6,chars=Array.from(name??'');
+      const label=chars.length>limit?chars.slice(0,limit).join('')+'…':name;
+      const seconds=(Math.ceil((q.end-t)/6)/10).toFixed(1);
+      return {text:(alert?'! ':'')+label+' · '+seconds+'초',alert};
+    }
+    case 'sig_slot':{
+      if(!d?.start||t<d.start)return;
+      const age=t-d.start;
+      if(age<84){
+        const count=[33,54].filter((at,i)=>age>=at&&d.reels?.[i]&&d.reels[i]!=='?').length;
+        return {text:'회전 중 '+count+'/3'};
+      }
+      if(d.grade==='jackpot'&&t<d.jackpotUntil)
+        return {text:'잭팟 '+(Math.ceil((d.jackpotUntil-t)/6)/10).toFixed(1)+'초',alert:true};
+      if(age<132&&Object.hasOwn(gradeNames,d.grade))return {text:gradeNames[d.grade],alert:d.grade==='triple'};
+      break;
+    }
+    case 'sig_eclosion':
+      if(d?.phase==='shell')return {text:'고치'};
+      if(d?.phase==='larva')return {text:'유충'};
+      if(d?.phase==='adult')return {text:'만개'+(d.flightEnd>t&&d.wings?' · 날개 '+d.wings:'')};
+      break;
+    case 'sig_golden_spin':{
+      const phi=b.signature?.phi;
+      if(phi?.left>0&&t<phi.until)return {text:'강타 '+phi.left+'회',alert:true};
+      if(b.signature)return {text:'회전 '+(t<phi?.until?phi.points.length:0)+'/4'};
+      break;
+    }
+    case 'sig_pendulum':{
+      const p=b.six;
+      if(p?.momentum==null)return;
+      if(t<p.maxUntil)return {text:'최대 진폭 '+Math.max(0,2-p.maxHits)+'회',alert:p.maxHits<2};
+      return {text:'진폭 '+p.momentum+'/4'};
+    }
+  }
+}
+
 export function score323(c,f,w,y,band){
   const list=lineup(f),step=band/rows(f,list),used=[0,0];
   c.save();

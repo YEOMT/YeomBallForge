@@ -16,7 +16,11 @@ function classroom(count=6,prepare=()=>{}){
   const cmd=(type,extra={},p=room.teacher)=>room.dispatch(p,{...fields(),type,commandId:String(++serial),...extra},now);
   const state=(p=room.teacher)=>room.state(p,now).room;
   const play=()=>{
-    cmd('teamStartMatch');tick(3000);
+    cmd('teamStartMatch');
+    if(room.teamFinal.current.kind==='captain'){
+      assert.equal(room.teamFinal.stage,'intro');tick(4000);
+    }
+    assert.equal(room.teamFinal.stage,'countdown');tick(3000);
     assert.equal(room.teamFinal.stage,'live');
     for(let i=0;i<41&&room.teamFinal.stage==='live';i++)tick(1000);
     assert.equal(room.teamFinal.stage,'holding');
@@ -33,6 +37,48 @@ function classroom(count=6,prepare=()=>{}){
   return {room,players,cmd,tick,state,fields,play};
 }
 const reveal=f=>{f.cmd('teamReveal');f.tick(3000);assert.equal(f.room.teamFinal.stage,'ready');};
+
+for(const boundary of [2000,4000])test('FIN04 · intro pause, resume and exactly one countdown at '+boundary+'ms',()=>{
+  const f=classroom(2),{room,players,cmd,tick,fields,state}=f;
+  reveal(f);
+  const tf=room.teamFinal,m=tf.current;
+  const start={...fields(),commandId:'begin'};
+  const ack=cmd('teamStartMatch',start);
+  assert.deepEqual(cmd('teamStartMatch',start),ack);
+  const {lockedPoints,seed}=m;
+  assert.equal(tf.stage,'intro');assert.equal(m.attempts,1);
+  tick(1900);assert.throws(()=>cmd('teamSkipIntro'),/2초/);
+  assert.equal(tf.arena,null);assert.equal(tf.view(true).canSkipIntro,false);
+  const stale=fields();
+  cmd('pause');tick(60000);
+  assert.equal(state(players[1]).teamFinal.remainingMs,2100);
+  assert.throws(()=>cmd('teamSkipIntro'));
+  cmd('resumeGame');tick(100);
+  assert.equal(tf.view(true).canSkipIntro,true);assert.equal(tf.view(false).canSkipIntro,false);
+  assert.throws(()=>cmd('teamSkipIntro',{},players[0]),/교사/);
+  assert.throws(()=>cmd('teamSkipIntro',stale));
+  for(const bad of [{matchId:'stale'},{stageRevision:0},{runId:'old'},{connectionEpoch:-1}]){
+    assert.throws(()=>cmd('teamSkipIntro',bad));
+  }
+  const ref={...fields(),commandId:'skipIntro'};
+  if(boundary===2000){
+    const skipped=cmd('teamSkipIntro',ref);
+    assert.deepEqual(cmd('teamSkipIntro',ref),skipped);
+  }else{
+    tick(1999);assert.equal(tf.remainingMs,1);tick(1);
+    assert.throws(()=>cmd('teamSkipIntro',ref));
+  }
+  assert.throws(()=>cmd('teamSkipIntro'));
+  assert.equal(tf.stage,'countdown');assert.equal(tf.remainingMs,3000);
+  assert.equal(tf.stageRevision,ref.stageRevision+1);
+  assert.equal(m.attempts,1);assert.equal(m.seed,seed);assert.equal(m.lockedPoints,lockedPoints);
+  tick(2999);assert.equal(tf.arena.tick,0);
+  tick(1);assert.equal(tf.arena.tick,0);assert.equal(tf.stage,'live');
+  tf.record.storageBytes=3000000;tick(200);assert.equal(tf.stage,'void');
+  cmd('teamStartMatch');tick(2000);
+  assert.throws(()=>cmd('teamSkipIntro',{...ref,commandId:'delayed'}));
+  assert.equal(m.attempts,2);assert.equal(m.seed,seed);assert.equal(tf.stage,'intro');
+});
 
 test('freeze after choice grace uses the previous complete build or temporary core, and no private assignment escapes',()=>{
   const f=classroom(7,([a,b])=>{
@@ -97,6 +143,7 @@ test('real sole captain duel · pause, discard damaged archive, retry same seed 
   assert.throws(()=>cmd('teamSetPoints',{...original,points:3}));
   cmd('teamStartMatch');
   const seed=m.seed,playback=t.playbackId;
+  tick(4000);assert.equal(t.stage,'countdown');
   tick(1500);cmd('pause');tick(90000);
   assert.equal(t.remainingMs,1500);
   cmd('resumeGame');tick(1500);
@@ -137,7 +184,7 @@ test('real sole captain duel · pause, discard damaged archive, retry same seed 
 test('a corrupted intermediate compressed frame voids a captain duel before settlement',()=>{
   const f=classroom(2);reveal(f);
   const team=f.room.teamFinal;
-  f.cmd('teamStartMatch');f.tick(3000);f.tick(300);
+  f.cmd('teamStartMatch');f.tick(4000);f.tick(3000);f.tick(300);
   const frame=team.record.frames[1];
   // Still valid base64, but the recorded deflate stream cannot be decoded.
   team.record.frames[1]={...frame,data:'AAAA'+frame.data.slice(4)};
@@ -152,7 +199,7 @@ test('a repeated invalid round can be ended without points or a guessed winner',
   const f=classroom(3);reveal(f);
   const {room,cmd,tick,state}=f;
   for(let i=0;i<2;i++){
-    cmd('teamStartMatch');tick(3000);
+    cmd('teamStartMatch');tick(4000);tick(3000);
     room.teamFinal.arena.balls[0].hp=NaN;tick(100);
     assert.equal(room.teamFinal.stage,'void');
   }
@@ -200,7 +247,7 @@ test('practice v3.11.1 keeps class, pending choices, slot IDs and the combat rev
     pendingChoice:'bulk',lastForge:{resultId:'paid',readyAt:500}});
   const expected=structuredClone(b);
   tickPracticeLesson(lesson,1);
-  assert.deepEqual(b,{...expected,contentVersion:'3.23.0',buildVersion:'3.23.0',combatVersion:'3.23.0',abilityRevision:28,economyVersion:'signature-economy-v3.23.0'});
+  assert.deepEqual(b,{...expected,contentVersion:'3.24.0',buildVersion:'3.24.0',combatVersion:'3.24.0',abilityRevision:28,economyVersion:'signature-economy-v3.23.0'});
 });
 
 test('v313 · scheduled skip preserves locked points, frame hashes, events and retry seed',()=>{
@@ -211,6 +258,7 @@ test('v313 · scheduled skip preserves locked points, frame hashes, events and r
   const t=room.teamFinal,m=t.current;
   cmd('teamSetPoints',{points:5});cmd('teamStartMatch');
   const seed=m.seed;
+  assert.throws(()=>cmd('teamSkipResult'));tick(4000);
   assert.throws(()=>cmd('teamSkipResult'));tick(3000);
   assert.throws(()=>cmd('teamSkipResult',{},players[0]));
   for(const bad of [{matchId:'stale'},{stageRevision:0},{phaseRevision:0},{runId:'old'}])
@@ -218,7 +266,7 @@ test('v313 · scheduled skip preserves locked points, frame hashes, events and r
   cmd('teamSkipResult');t.record.storageBytes=3000000;tick(200);
   assert.equal(t.stage,'void');assert.equal(t.records.size,0);
   assert.deepEqual(t.score,{black:0,white:0});
-  cmd('teamStartMatch');tick(3000);
+  cmd('teamStartMatch');tick(4000);tick(3000);
   assert.equal(m.seed,seed);
   const req={...fields(),commandId:'skip'},ack=cmd('teamSkipResult',req);
   for(let i=0;i<10;i++)assert.deepEqual(cmd('teamSkipResult',req),ack);

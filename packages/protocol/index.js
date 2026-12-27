@@ -28,7 +28,7 @@ export function* replayChunks(text,commandId){
 }
 export function readReplayChunk(entry,msg){
   const fail='리플레이 전송이 중단됐어요. 다시 열어 주세요.';
-  ensure(entry.payload.type==='replay'&&entry.payload.commandId===msg.commandId&&
+  ensure(['replay','momentReplay'].includes(entry.payload.type)&&entry.payload.commandId===msg.commandId&&
     Number.isInteger(msg.count)&&msg.count>0&&msg.count<=Math.ceil(MAX_REPLAY_BYTES/CHARS)&&
     typeof msg.text==='string'&&msg.text.length>0&&msg.text.length<=CHARS,fail);
   const parts=entry.parts??={count:msg.count,items:[]};

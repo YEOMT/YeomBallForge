@@ -1,3 +1,4 @@
+import {saveMoment} from './showreel324.js';
 import {recordBattle} from './battle-awards.js';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {deflateSync,inflateSync} from 'node:zlib';
@@ -10,12 +11,12 @@ import {createArena,stepArena,arenaSnapshot} from '../../packages/sim/index.js';
 import {REPLAY_FRAME_ENCODING,REPLAY_CODEC_LIMITS,validateReplayRecord} from '../../packages/replay/frame-codec.js';
 import {recordedFrames} from './replay-record.js';
 import {ensure} from '../../packages/protocol/index.js';
-import {CUP_TIME} from './cup-presentation.js';
+import {CUP_TIME,finalist} from './cup-presentation.js';
 
 import {skipBudget} from './skip-budget.js';
-export const TEAM_COMMANDS=['teamForfeit','teamChooseCup','teamSkipResult','teamReveal','teamSetPoints','teamStartMatch','teamNext'];
+export const TEAM_COMMANDS=['teamForfeit','teamChooseCup','teamSkipIntro','teamSkipResult','teamReveal','teamSetPoints','teamStartMatch','teamNext'];
 const REVEAL_MS=3000;
-const active=new Set(['countdown','live','holding']);
+const active=new Set(['intro','countdown','live','holding']);
 
 // Only the allow-listed fields below leave the room. The per-player wallet,
 // active socket, mutable slot and pending forge receipt are never retained.
@@ -95,6 +96,9 @@ export class TeamFinal {
   }
   get current(){return this.matches[this.index];}
   get currentMatchId(){return this.current?.matchId??null;}
+  get canSkipIntro(){
+    return this.stage==='intro'&&this.remainingMs<=CUP_TIME.intro-CUP_TIME.minimum;
+  }
   transition(stage,ms=0){
     this.skipping=false;
     this.stage=stage;
@@ -143,6 +147,10 @@ export class TeamFinal {
         ensure(this.stage==='ready'||this.stage==='void','시작할 수 있는 경기가 없습니다.');
         this.start(now);
         break;
+      case 'teamSkipIntro':
+        ensure(r.phase==='BATTLE'&&this.canSkipIntro,'입장 2초 후에 건너뛸 수 있습니다.');
+        this.countdown();
+        break;
       case 'teamSkipResult':
         ensure(r.phase==='BATTLE'&&this.stage==='live'&&!this.skipping&&!m.resultCommitted,'진행 중인 경기만 바로 볼 수 있습니다.');
         this.skipping=true;
@@ -186,6 +194,15 @@ export class TeamFinal {
     this.room.accumulator=0;
     this.room.cheers=[];
     this.error=null;
+    if(!m.bye&&(this.tournament?m.roundSize===2:m.kind==='captain')){
+      m.status='intro';
+      this.transition('intro',CUP_TIME.intro);
+      return;
+    }
+    this.countdown();
+  }
+  countdown(){
+    const m=this.current;
     const builds=this.lineup(m);
     try{
       this.arena=createArena(builds,{id:m.matchId,seed:m.seed,mode:builds.length===4?'duo':'duel',duoParty:this.paired,outcomePolicy:'ranking',limitTicks:2400});
@@ -218,6 +235,7 @@ export class TeamFinal {
       outcome:a.outcome,decisionTick:a.tick,finalHash:summary.finalHash,resultCommitted:true,status:'holding'});
     if(this.tournament)advanceBracket(this.matches,m);
     m.damageChart=recordBattle(this.room,a);
+    saveMoment(this.room,a,this.record);
     this.record=null;
     this.transition('holding',this.skipping?1800:CUP_TIME.hold);
   }
@@ -259,18 +277,20 @@ export class TeamFinal {
       ...(summary.goals?{goals:summary.goals,decisionTick:summary.decisionTick}:{}),
       resultCommitted:true,status:'holding'});
     m.damageChart=recordBattle(this.room,a);
+    saveMoment(this.room,a,this.record);
     this.record=null;
     this.transition('holding',this.skipping?1800:CUP_TIME.hold);
   }
   tick(now,scheduled=true){
-    const r=this.room,revision=this.stageRevision;
+    const r=this.room,revision=this.stageRevision,skipReady=this.canSkipIntro;
     let delta=Math.max(0,now-r.lastTickAt);
     r.lastTickAt=Math.max(now,r.lastTickAt);
-    if(this.remainingMs>0){
+    while(this.remainingMs>0){
       const used=Math.min(delta,this.remainingMs);
       delta-=used;this.remainingMs-=used;
-      if(this.remainingMs>0)return false;
+      if(this.remainingMs>0)return revision!==this.stageRevision||skipReady!==this.canSkipIntro;
       if(this.stage==='revealing')this.ready(now);
+      else if(this.stage==='intro')this.countdown();
       else if(this.stage==='countdown'){this.current.status='live';this.transition('live');}
       else if(this.stage==='holding'){this.current.status='done';this.transition('result');}
     }
@@ -301,6 +321,7 @@ export class TeamFinal {
     const m=this.current,a=this.arena;
     return {battleId:this.runId,mode:'team',stage:'team',round:m?.order??0,roundSize:m?.roundSize??(m?this.lineup(m).length:2),tick:a?.tick??0,
       playbackId:a?this.playbackId:null,countdownRemainingMs:this.stage==='countdown'?this.remainingMs:0,
+      ...(this.stage==='intro'?{introRemainingMs:this.remainingMs}:{}),
       done:this.stage==='finished',waitTicks:0,arenas:a?[arenaSnapshot(a)]:[],matches:[],bracket:[]};
   }
   view(teacher){
@@ -313,7 +334,11 @@ export class TeamFinal {
       ...(m.forfeit?{forfeit:m.forfeit}:{}),
       ...(m.outcome?{outcome:m.outcome,decisionTick:m.decisionTick,reasonCode:m.reasonCode}:{}),
       blackIds:this.ids(m,'black'),whiteIds:this.ids(m,'white'),
-      sides:['black','white'].map(side=>this.ids(m,side).map(id=>this.builds.has(id)?this.publicSeat(this.builds.get(id)):{id,name:'명단 확인'})),
+      sides:['black','white'].map(side=>this.ids(m,side).map(id=>{
+        const b=this.builds.get(id);
+        if(!b)return {id,name:'명단 확인'};
+        return this.stage==='intro'&&m===this.current?finalist(b):this.publicSeat(b);
+      })),
       ...(m.damageChart?{damageChart:m.damageChart}:{}),
       ...(m.resultCommitted?{winnerTeam:m.winnerTeam,winnerId:m.winnerId,reason:m.reason}:{}),
       ...(m.resultCommitted&&m.goals?{reasonCode:m.reasonCode,goals:m.goals,decisionTick:m.decisionTick}:{}),
@@ -328,6 +353,7 @@ export class TeamFinal {
       revealed,teams:visible?this.teams:[],matches,currentMatchId:this.currentMatchId,
       remainingMs:this.remainingMs,score:this.score,error:this.error,
       skipping:this.skipping,canSkip:control&&this.stage==='live'&&!this.skipping,
+      canSkipIntro:control&&this.canSkipIntro,
       canStart:control&&['ready','void'].includes(this.stage),
       canSetPoints:control&&!this.tournament&&this.stage==='ready'&&this.current.kind!=='regular',
       canNext:control&&this.stage==='result',...this.result};

@@ -22,7 +22,7 @@ const currentEconomy=ECONOMY_VERSION==='forge-economy-2.4.0';
 const {COMBAT}=await load('packages/content/classes.js');
 const {createArena}=await load('packages/sim/index.js');
 
-const app=createGameServer({password:'v21-load-only',production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='ws://127.0.0.1:'+app.server.address().port+'/ws',peers=[],audit=[],latencies=[];
 const round=n=>Math.round(n*100)/100,percentile=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.min(xs.length-1,Math.floor(xs.length*p))]??0;
@@ -39,7 +39,7 @@ const wireFields=(peer,type,fields={})=>{
  return fields;
 };
 try {
-  teacher=await TestPeer.connect(url);const identity=await teacher.send('create',{password:'v21-load-only'});await teacher.until(p=>p.state);
+  teacher=await TestPeer.connect(url);const identity=await teacher.send('create',{});await teacher.until(p=>p.state);
   const states=[];
   for(let i=0;i<30;i++) {
     const peer=await TestPeer.connect(url);peers.push(peer);states.push({maxPacket:0,frames:0,wrong:0});

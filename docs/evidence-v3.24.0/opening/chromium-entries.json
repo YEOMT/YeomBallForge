@@ -1,0 +1,111 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": {
+    "attempts": [
+      {
+        "type": "create",
+        "keys": [
+          "abilityRevision",
+          "buildVersion",
+          "combatVersion",
+          "commandId",
+          "contentVersion",
+          "economyVersion",
+          "finalTournament",
+          "partyMode",
+          "rulesetId",
+          "type",
+          "version"
+        ],
+        "partyMode": "solo",
+        "finalTournament": true
+      },
+      {
+        "type": "create",
+        "keys": [
+          "abilityRevision",
+          "buildVersion",
+          "combatVersion",
+          "commandId",
+          "contentVersion",
+          "economyVersion",
+          "finalTournament",
+          "formationSeconds",
+          "partyMode",
+          "rulesetId",
+          "type",
+          "version"
+        ],
+        "partyMode": "duo",
+        "formationSeconds": 30,
+        "finalTournament": true
+      },
+      {
+        "type": "create",
+        "keys": [
+          "abilityRevision",
+          "buildVersion",
+          "combatVersion",
+          "commandId",
+          "contentVersion",
+          "economyVersion",
+          "finalTournament",
+          "formationSeconds",
+          "partyMode",
+          "rulesetId",
+          "type",
+          "version"
+        ],
+        "partyMode": "duo",
+        "formationSeconds": 60,
+        "finalTournament": true
+      },
+      {
+        "type": "create",
+        "keys": [
+          "abilityRevision",
+          "buildVersion",
+          "combatVersion",
+          "commandId",
+          "contentVersion",
+          "economyVersion",
+          "finalTournament",
+          "formationSeconds",
+          "partyMode",
+          "rulesetId",
+          "type",
+          "version"
+        ],
+        "partyMode": "duo",
+        "formationSeconds": 90,
+        "finalTournament": true
+      },
+      {
+        "type": "create",
+        "keys": [
+          "abilityRevision",
+          "buildVersion",
+          "combatVersion",
+          "commandId",
+          "contentVersion",
+          "economyVersion",
+          "finalTournament",
+          "formationSeconds",
+          "partyMode",
+          "rulesetId",
+          "type",
+          "version"
+        ],
+        "partyMode": "duo",
+        "formationSeconds": 120,
+        "finalTournament": true
+      }
+    ],
+    "teacherReload": true,
+    "qrRole": "student",
+    "sameSeatOnNewTab": true
+  },
+  "errors": [],
+  "expected": []
+}

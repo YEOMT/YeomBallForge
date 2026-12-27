@@ -17,7 +17,7 @@ let browser;
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});report.browser=browser.version();
  for(const version of ['before','after']){
-  const app=(version==='before'?baseline.createGameServer:createGameServer)({password:'local-v24-render',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  const app=(version==='before'?baseline.createGameServer:createGameServer)({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   try{
    const scenes=[{kind:'ordinary',level:16},...(version==='after'?[18,...(smoke?[]:[19,20])].map(level=>({kind:'prepared-domain',level})):[])];
    for(const scene of scenes)for(const config of configs)for(let run=1;run<=runs;run++){

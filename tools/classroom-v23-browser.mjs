@@ -10,7 +10,7 @@ import {compatibleTraits} from '../packages/content/traits.js';
 const {chromium}=await import(pathToFileURL(path.resolve(process.env.PLAYWRIGHT_MODULE)).href);
 const out=process.env.BROWSER_OUT||'artifacts/v2.3-classroom';await fs.mkdir(out,{recursive:true});
 const source=await sourceFingerprint(process.cwd());
-const app=createGameServer({password:'local-v23-ui-check',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+app.server.address().port,browser=await chromium.launch({headless:true});
 const report={source,startedAt:new Date().toISOString(),scope:'Functional regression only: local Chromium and actual server. Other local balance/soak tasks may run concurrently; timing is not performance evidence. Advanced tiers explicitly assigned test fixtures; viewport emulation, not human usability or physical devices.',checks:[],errors:[],screenshots:[]};
 const pages=[];let host,pupil,peer,room,student,other;
@@ -23,7 +23,7 @@ async function check(name,fn){try{const evidence=await fn();report.checks.push({
 function assign(ballId,{receipt=false,choice=false}={}){const ball=getBall(ballId),previous=student.inventory.slots[0],b={...initialBuild(),instanceId:previous.instanceId,slotId:0,packId:'all',funded:true,level:20-ball.tier,best:20-ball.tier,ballId:ball.id,classId:ball.classId,profileId:ball.classId,path:ball.path||'earth',element:ball.element,classChosen:true,pendingChoice:choice,traitId:ball.tier<=10?compatibleTraits(ball.classId)[0].id:null};if(receipt)b.lastForge={resultId:'ui-fixture-'+Date.now(),createdAt:room.ranking.clockMs-500,acknowledged:false,success:true,tier:ball.tier,before:{classId:ball.classId},immutableCandidates:{balls:getBallChoices({...b,pendingChoice:true}).map(x=>x.id)}};delete b.tickets;delete b.shields;student.inventory.slots[0]=b;return b;}
 try{
   await check('QR name-only entry, real lobby and first question',async()=>{
-    host=await page();await shot(host,'01-home-after');await host.locator('[data-open=create]').click();await host.locator('[name=password]').fill('local-v23-ui-check');await host.locator('.entry-form [type=submit]').click();await host.locator('.sf-code').waitFor();const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');room=app.rooms.get(code);
+    host=await page();await shot(host,'01-home-after');await host.locator('[data-open=create]').click();await host.locator('.entry-form [type=submit]').click();await host.locator('.sf-code').waitFor();const code=(await host.locator('.sf-code').innerText()).replace(/\s/g,'');room=app.rooms.get(code);
     await host.locator('[data-file=bank]').setInputFiles({name:'ui-bank.txt',mimeType:'text/plain',buffer:Buffer.from(Array.from({length:6},(_,i)=>`수업 문제 ${i+1}: 아주 긴 보기에서도 선택 영역을 읽을 수 있나요?|정답|오답 하나|오답 둘|오답 셋`).join('\n'))});
     pupil=await page(360,800,origin+'/?code='+code);assert.equal(await pupil.locator('[data-code-entry]').isVisible(),false);await pupil.locator('[name=name]').fill('별사탕');await pupil.locator('.entry-form [type=submit]').click();await pupil.locator('.sf-lobby-name').waitFor();await shot(pupil,'02-lobby-mobile-after');await shot(host,'03-host-lobby-after');
     const waitingStudent=[...room.students.values()][0],walletBefore=JSON.stringify({inventory:waitingStudent.inventory,level:waitingStudent.level,tickets:waitingStudent.tickets,shields:waitingStudent.shields,ballId:waitingStudent.ballId});

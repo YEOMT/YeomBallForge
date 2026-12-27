@@ -706,7 +706,15 @@ test('v3.2 · both new careers enter ranking and tournament after accepting inde
     if(mode==='ranking')for(const student of [p,q])command('queue',{},student);
     else {
       advance(4000);
-      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',...cupFields(room),type:'watchMode',enabled:true},now());
+      // The initial final broadcast shares the competitors' clock. Start a
+      // distinct teacher replay once the official countdown has completed.
+      const matchId=room.competition.active[0].id;
+      advance(3000);
+      assert.equal(room.competition.active[0].tick,0);
+      advance(200);
+      assert.equal(room.frame(p).arenas[0].tick,room.frame(room.teacher).arenas[0].tick);
+      room.dispatch(room.teacher,{runId:room.runId,commandId:'hidden-coverage',...cupFields(room),type:'watch',matchId,restart:true},now());
+      assert.equal(room.frame(room.teacher).countdownRemainingMs,3000);
     }
     // Both the ranking entrance and a newly chosen cup replay count down for 3 s.
     for(let i=0;i<64;i++)advance(100);
@@ -822,13 +830,12 @@ test('v3.4 U02 · only accepted, private, per-run IDs reach results and unlock r
 
 for(const [index,expected] of [...HIDDEN_CLASSES,'4th','expired','decline'].entries())
 test('signature-v3 · real WebSocket reconnect replays one receipt and excludes incompatible room versions · '+expected,async t=>{
-  const password='local-classroom-test';
-  const app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const peers=[],open=async()=>{const peer=await TestPeer.connect('ws://127.0.0.1:'+app.server.address().port+'/ws');peers.push(peer);return peer;};
   t.after(async()=>{for(const p of peers)p.disconnect();await app.close();});
   const teacher=await open(),student=await open(),other=await open();
-  const {code}=await teacher.send('create',{...SIGNATURE_HANDSHAKE,password});
+  const {code}=await teacher.send('create',{...SIGNATURE_HANDSHAKE});
   await teacher.until(p=>p.state?.room.rulesetId===SIGNATURE_RULESET);
   await assert.rejects(other.send('join',{code,name:'v2'}));
   const old={...SIGNATURE_HANDSHAKE,buildVersion:'3.3.0',contentVersion:'3.3.0',

@@ -18,10 +18,13 @@ const bName=p=>'Lv.'+lv(p)+' '+esc(p.ballName||(!p.ready?'선택 중':''));
 function player(p,id){
   return '<div class="d316-player">'+face(p)+'<div>'+shortName(p,id)+'<small>'+bName(p)+' · '+badge(p)+'</small></div></div>';
 }
-export function partySettings(cfg,locked=false){
+export function partySettings(cfg,locked=false,entry=false){
   const party=cfg.partyMode==='duo';
-  return '<label>참가 방식<select name="partyMode"'+off(locked)+'><option value="solo"'+selected(!party)+'>개인</option><option value="duo"'+selected(party)+'>듀오 · 2 대 2</option></select></label>'+
-    '<div class="d316-intro"'+(party?'':' hidden')+'><label>짝 정하기 시간<select name="formationSeconds"'+off(locked)+'>'+
+  const mode=entry?'<fieldset><legend>참가 방식</legend>'+
+    ['solo','duo'].map(value=>'<label><input type="radio" name="partyMode" value="'+value+'"'+((value==='duo')===party?' checked':'')+'><span>'+(value==='duo'?'듀오전':'개인전')+'</span></label>').join('')+'</fieldset>':
+    '<label>참가 방식<select name="partyMode"'+off(locked)+'><option value="solo"'+selected(!party)+'>개인</option><option value="duo"'+selected(party)+'>듀오 · 2 대 2</option></select></label>';
+  return mode+
+    '<div class="d316-intro"'+(party?'':' hidden')+'><label>짝 정하기 시간<select name="formationSeconds"'+off(locked||(entry&&!party))+'>'+
     [30,60,90,120].map(n=>'<option value="'+n+'"'+selected(n===Number(cfg.formationSeconds||60))+'>'+n+'초</option>').join('')+
     '</select></label><p>직접 짝을 정해요. 남은 학생은 마감 때 자동으로 짝이 됩니다. 홀수면 한 명은 출전 공과 한 레벨 이내인 AI와 함께해요. AI가 먼저 각성할 수도 있어요.</p></div>';
 }

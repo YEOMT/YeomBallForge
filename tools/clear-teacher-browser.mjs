@@ -3,7 +3,6 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {once} from 'node:events';
-import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {TestPeer} from './ws-client.js';
@@ -17,8 +16,7 @@ const {signaturePreset,signatureRef}=await source('packages/content/signature-bu
 const tour=Number(process.argv.find(a=>a.startsWith('--tournament='))?.split('=')[1]||0);
 const out='docs/evidence-v3.3.1/'+(tour?'tournament/'+tour+'/':'teacher/')+(before?'before/':'');
 await mkdir(out,{recursive:true});
-const password=randomUUID();
-const app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
 await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;
@@ -83,7 +81,6 @@ async function advance(p){
 async function create(){
   const host=await page();
   await host.locator('[data-open=create]').click();
-  await host.locator('[name=password]').fill(password);
   await host.locator('.entry-form [type=submit]').click();
   await host.locator('.sf-code, .entry-form .error:not(:empty)').first().waitFor();
   if(await host.locator('.entry-form .error:not(:empty)').count())throw Error(await host.locator('.entry-form .error').innerText());

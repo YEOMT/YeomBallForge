@@ -1,3 +1,4 @@
+import {observeRecall} from './moments324.js';
 import {foes321,place321,ray321,repeat321,roll321,shadow321} from './five321.js';
 import {entry,round,clamp} from './geometry313.js';
 import {isMotionFrozen} from './hero-contracts.js';
@@ -152,7 +153,7 @@ function cross(c,f,k,path,x,y,phase,targets){
 function fly(c,f,k,targets){
   const {tick}=c;
   if(k.cancelled||k.phase==='wall'||tick<k.start)return;
-  if(k.phase==='warn')k.phase='back';
+  if(k.phase==='warn'){observeRecall(c.b,k.id);k.phase='back';}
   if(k.phase!=='after'){
     const {x,y}=position(k,tick);
     if(!ray321(c,k,k.x,k.y,x,y)){k.cancelled=true;return;}

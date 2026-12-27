@@ -1,4 +1,5 @@
 import {damageBars} from './battle-awards.js';
+import {showFinal,winnerRibbon} from './finals324.js';
 import {preloadCores} from './visual-assets.js';
 import {countdownMarkup} from './classroom-playback.js';
 import {button,esc,roundName,who,cheerControls} from './session-screens.js';
@@ -79,7 +80,7 @@ export function cupControls(s,cp){
   if(!s.teacher)return '';
   const off=blocked(s)||cp.skipping||cp.skipHold;
   const intro=cp.stage==='round-intro';
-  const advance=intro?'경기 시작':cp.roundSize<=2?'시상 보기':'다음 라운드';
+  const advance=intro?(cp.finalists?'입장 건너뛰기':'경기 시작'):cp.roundSize<=2?'시상 보기':'다음 라운드';
   let controls=button('cupAdvance',advance,'sf-primary',off||!cp.canAdvance);
   if(replayStages.has(cp.stage)){
     if(cp.skipping||cp.skipHold)controls+='<strong role="status">'+(cp.skipping?'스킵 처리 중…':'승리 판정 확정')+'</strong>';
@@ -116,16 +117,19 @@ export class CupBoard{
         <header class="cup-heading"><div><h2 data-cup-title></h2><span data-cup-progress></span></div>
           <strong data-cup-time role="status"></strong></header>
         <div data-cup-now></div>
+        <div data-cup-winner></div>
         <div data-cup-actions></div><div data-cup-damage></div>
         <div class="cup-tools"></div>
         <div class="cup-cheers"><div data-react></div><div data-cheers aria-live="polite"></div></div>
         <nav data-cup-channels aria-label="이번 라운드 중계 선택"></nav>
       </aside>
+      <div data-final hidden></div>
       <div class="cup-map"><nav data-cup-tabs aria-label="라운드 이동"></nav>
         <div class="cup-scroll" role="region" tabindex="0" aria-label="전체 대진표"><div class="cup-tree"></div></div>
       </div></section>`;
     const get=q=>root.querySelector(q);
     this.damage=get('[data-cup-damage]');this.board=get('.cup-board');
+    this.poster=get('[data-final]');this.winner=get('[data-cup-winner]');
     this.scroll=get('.cup-scroll');this.map=get('.cup-map');this.tree=get('.cup-tree');
     this.countdown=get('[data-match-countdown]');
     this.screen=get('.cup-screen');this.tools=get('.cup-tools');
@@ -180,7 +184,12 @@ export class CupBoard{
     const countdown=onAir?countdownMarkup(frame,room.paused):'';
     set(this.countdown,countdown);this.countdown.hidden=!countdown;
     let controls=cupControls(s,cp);
-    const overview=!onAir&&frame.bracket.length>=15;
+    const final=intro&&cp.finalists?.length===2&&matches.length===1;
+    showFinal(this.poster,final?cp.finalists.map(p=>[p]):null,'solo',cp.remainingMs,s);
+    const winnerId=cp.roundSize===2&&matches[0]?.winnerId;
+    const champ=winnerId&&room.players.find(p=>p.id===winnerId);
+    set(this.winner,champ&&(result||arena?.done)?winnerRibbon('개인 결승 우승',[champ]):'');
+    const overview=!onAir&&!final&&frame.bracket.length>=15;
     this.board.classList.toggle('cup-overview',overview&&!this.detail);
     if(overview)controls=button('cupDetail',this.detail?'한눈에 보기':'상세 대진')+controls;
     set(this.actions,controls);
@@ -191,7 +200,7 @@ export class CupBoard{
       set(this.channels,channelCards(s,frame));
     }
     this.screen.hidden=!onAir;
-    this.map.hidden=onAir&&!this.split;
+    this.map.hidden=!!final||onAir&&!this.split;
     this.channels.hidden=onAir&&this.split;
     this.board.classList.toggle('cup-air',onAir);
     this.board.classList.toggle('cup-list',!!this.channels.childElementCount);

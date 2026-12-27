@@ -84,6 +84,11 @@ function play(f){
   assert.equal(r.duo.invites.finals.size,0);
   assert.throws(()=>cmd('teamStartMatch'));
   assert.throws(()=>cmd('teamForfeit',{confirm:true,side:'black'}));
+  if(tf.tournament?m.roundSize===2:m.kind==='captain'){
+    assert.equal(tf.stage,'intro');assert.equal(tf.arena,null);
+    assert.equal(tf.view(false).matches.find(x=>x.matchId===m.matchId).sides.flat().length,four?4:2);
+    tick(4000);
+  }
   assert.equal(tf.stage,'countdown',tf.lastFailure);tick(3000);
   const epoch=tf.stageRevision;
   cmd('teamSkipResult');
@@ -151,7 +156,7 @@ test('league match freezes four builds, distributes one team settlement, and rep
   assert.ok(ps.every(p=>!p.inventory.slots[0].locked&&p.recentMatches.length===1));
   assert.ok(r.ranking.recordBytes<2097152);
 });
-for(const n of [4,5,6,8])test('duo cup: teacher starts every round without votes / '+n,()=>{
+for(const n of [4,5,6,8,9,10])test('duo cup: teacher starts every round without votes / '+n,()=>{
   const f=start(n),{cmd,r}=f,tf=f.final();
   cmd('teamReveal');cmd('teamReveal');
   const games=Math.ceil(n/2)-1;
@@ -184,6 +189,7 @@ test('invalid duo roster cannot start, retry reuses the frozen seed without a se
   const capture=f.r.ranking.recordFrame;
   f.r.ranking.recordFrame=()=>{throw Error('retry fixture');};
   f.cmd('teamStartMatch');
+  f.tick(4000);
   assert.equal(tf.stage,'void');assert.equal(m.resultCommitted,false);
   f.r.ranking.recordFrame=capture;
   const seed=m.seed;

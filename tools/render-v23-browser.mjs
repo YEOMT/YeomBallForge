@@ -11,7 +11,7 @@ const browser=await chromium.launch({headless:true,executablePath:process.env.BR
 Object.assign(report,{node:process.version,platform:process.platform,browser:browser.version(),generatedAt:new Date().toISOString(),baselineSha:'628c81aad776c69754bfa90663edd43d8d1ef6e8'});
 try{
   for(const version of ['before','after']){
-    const app=(version==='before'?base.createGameServer:createGameServer)({password:'perf-local',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+    const app=(version==='before'?base.createGameServer:createGameServer)({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
     try{for(const scene of version==='before'?['legacy-t5']:['legacy-t5','heroes-t5','heroes-prepared-t1'])for(const config of [{width:1440,height:900,low:false,reduced:false,skin:'hybrid'},{width:390,height:844,low:true,reduced:true,skin:'orb'},{width:844,height:390,low:false,reduced:true,skin:'portrait'}]){
       const page=await browser.newPage({viewport:{width:config.width,height:config.height}});page.on('pageerror',e=>report.errors.push(e.message));await page.goto('http://127.0.0.1:'+app.server.address().port);
       const metrics=await page.evaluate(async({config,scene})=>{

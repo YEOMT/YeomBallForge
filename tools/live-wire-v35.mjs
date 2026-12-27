@@ -1,6 +1,5 @@
 // Real loopback transport. Only this regression fixture sets a level and advances preparation.
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
 import {once} from 'node:events';
 import {registerHooks} from 'node:module';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -19,7 +18,7 @@ const {GameConnection}=await load('public/session-network.js');
 globalThis.location={href:'http://127.0.0.1/'};
 const deadline=process.argv.includes('--deadline');
 for(const cut of deadline?['before-ack']:['before-send','before-ack','after-ack','after-state']){
-  const password=randomUUID(),app=createGameServer({production:false,password,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const url='ws://127.0.0.1:'+app.server.address().port+'/ws',teacher=await TestPeer.connect(url);
   const observer=await TestPeer.connect(url);
@@ -48,7 +47,7 @@ for(const cut of deadline?['before-ack']:['before-send','before-ack','after-ack'
     }
   };
   try{
-    const {code}=await teacher.send('create',{...meta,password});
+    const {code}=await teacher.send('create',{...meta});
     await teacher.until(p=>p.state);
     await observer.send('join',{code,name:'참가',...meta});
     conn=new GameConnection(url,{message:m=>{if(m.type==='state'){latest=m;trace.push('<'+m.room.phase);}},status(){},notice(){},terminal(){throw Error('terminal');}});

@@ -1,10 +1,20 @@
 import {ensure} from '../../packages/protocol/index.js';
+import {effectiveDisplayLevel} from '../../packages/content/economy.js';
+import {progress318} from '../../packages/content/specialization318.js';
 import {arenaSnapshot,openFollowingRound} from '../../packages/sim/index.js';
 import {REPLAY_CODEC_LIMITS} from '../../packages/replay/frame-codec.js';
 import {packFrame,unpackFrame} from './replay-record.js';
 
 export const CUP_TIME=Object.freeze({intro:4000,results:4000,minimum:2000,hold:4500,countdown:3000});
 const STEP=6; // 10Hz, plus the exact last tick even when off the grid.
+
+// Read only the actual entrant. Private slots and unchosen upgrades stay server-side.
+export function finalist(b){
+  const displayLevel=effectiveDisplayLevel(b);
+  return {id:b.id,name:b.name,ai:!!b.ai,displayLevel,level:b.level,prestige:b.prestige??0,
+    classId:b.classId,ballId:b.ballId,ballName:b.ballName,
+    focus:progress318(b.augmentPicks,displayLevel).focus};
+}
 
 function immutable(data){
   if(data&&typeof data==='object'&&!Object.isFrozen(data)){
@@ -82,6 +92,9 @@ export class CupPresentation {
   }
   intro(){
     this.clearRound();
+    const final=this.c.roundSize===2&&this.c.bracket.find(m=>m.round===this.c.round&&!m.bye&&m.ids.length===2);
+    this.finalists=final?final.ids.map(id=>finalist(this.c.byId.get(id))):null;
+    this.finalStart=this.finalChannel=null;
     for(const m of this.c.bracket)if(m.round===this.c.round&&!m.bye)m.state='waiting';
     this.transition('round-intro',CUP_TIME.intro);
   }
@@ -179,6 +192,7 @@ export class CupPresentation {
   }
   snapshot(p=this.room.teacher){
     return {round:this.c.round,roundSize:this.c.roundSize,stage:this.stage,stageId:this.stageId,
+      ...(this.stage==='round-intro'&&this.finalists?{finalists:this.finalists}:{}),
       remainingMs:Math.max(0,this.until-this.clock),bracketRevision:this.revision,
       selectedMatchId:this.room.teacher.focus,watchMode:this.mode,channelRevision:this.channelRevision,
       playbackId:this.playbackId(p),view:this.ownRecording(p)?'own':this.room.teacher.focus?'host':'bracket',
@@ -191,7 +205,8 @@ export class CupPresentation {
     const own=this.ownRecording(p),channel=this.recordings.get(cp.selectedMatchId);
     const broadcast=channel?.read(this.skipHold?channel.head:Math.max(0,this.playMs*.06));
     const arena=own?.read()??broadcast;
-    frame.countdownRemainingMs=!own&&broadcast?Math.max(0,-this.playMs):0;
+    frame.countdownRemainingMs=own&&this.finalStart!==null?Math.max(0,this.finalStart-this.clock):
+      !own&&broadcast?Math.max(0,-this.playMs):0;
     frame.arenas=arena?[arena]:[];
     frame.broadcast=broadcast?{id:broadcast.id,players:broadcast.balls.map(({id,name,hp,maxHp})=>({
       id,name,hp:Math.max(0,Math.round(hp*10)/10),maxHp
@@ -226,7 +241,16 @@ export class CupPresentation {
       for(const m of c.bracket)if(c.active.some(a=>a.id===m.id))m.state='playing';
       this.transition('round-live');
       this.record();
+      if(this.finalists){
+        this.finalStart=this.clock+CUP_TIME.countdown;
+        this.select('auto',c.active[0].id);
+        this.finalChannel=this.channelRevision;
+      }
     }else if(this.stage==='last-ko-hold'){
+      if(this.channelRevision===this.finalChannel){
+        this.watched.add(this.room.teacher.focus);
+        this.select('bracket');
+      }
       this.transition('round-results',CUP_TIME.results);
     }else if(this.stage==='round-results'){
       if(c.done){
@@ -243,6 +267,12 @@ export class CupPresentation {
     const room=this.room,delta=Math.max(0,now-room.lastTickAt);
     this.clock+=delta;
     this.play(delta);
+    // The final countdown is shared by the two competitors and the live channel.
+    // Replaying a broadcast must never restart this clock or the competition.
+    if(this.stage==='round-live'&&this.finalStart!==null&&this.clock-delta<this.finalStart){
+      room.lastTickAt=now-Math.max(0,this.clock-this.finalStart);
+      if(this.clock<=this.finalStart)return true;
+    }
     if(this.stage==='round-live')return false;
     room.lastTickAt=now;
     if(this.stage!=='round-results'&&this.clock>=this.until)this.advance(now);
@@ -267,6 +297,9 @@ export class CupPresentation {
   afterStep(){
     const c=this.c;
     this.record();
+    // The initial final broadcast is live, not a delayed rerun. Anchor to the
+    // latest sample even when a frame spans several simulation steps.
+    if(this.channelRevision===this.finalChannel)this.playMs=this.recordings.get(this.room.teacher.focus).head*1000/60;
     this.finishSkip();
     this.follow();
     if(!c.active.every(a=>a.done))return;

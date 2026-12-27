@@ -121,11 +121,11 @@ test('an invalid duel or non-finite recorded event cannot block parallel matches
 });
 
 test('real WebSockets deliver the terminal scene once to each player and the selected host only',async t=>{
-  const app=createGameServer({password:'end-test',production:false,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   app.server.listen(0,'127.0.0.1');await once(app.server,'listening');t.after(()=>app.close());
   const url='ws://127.0.0.1:'+app.server.address().port+'/ws';
   const [host,a,b,c]=await Promise.all(Array.from({length:4},()=>TestPeer.connect(url)));
-  const {code}=await host.send('create',{password:'end-test'});await host.until(p=>p.state);
+  const {code}=await host.send('create',{});await host.until(p=>p.state);
   const students=[a,b,c];
   await Promise.all(students.map((p,i)=>p.send('join',{code,name:'연습'+i})));
   await host.send('start');await host.until(p=>p.state.room.phase==='QUIZ');

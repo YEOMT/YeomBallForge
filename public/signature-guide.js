@@ -1,3 +1,5 @@
+import {playSkill,skillCanvas} from './skill-demo324.js';
+import {MOMENTS324} from './packages/content/moments324.js';
 import {SIGNATURE_CLASSES as classes,SIGNATURE_ARCHIVE} from './packages/content/signature-v3.js';
 import {SIGNATURE_CATALOG_ORDER,SIGNATURE_CYCLES,SIGNATURE_ELEMENT_NAMES as names,
   signatureElement} from './packages/content/signature-elements.js';
@@ -84,7 +86,12 @@ export function guideMarkup(discovered){
     </div>
     <div class="sg-zoom" hidden>
       <div aria-live="polite"></div>
-      <button type="button" data-shrink>확대 닫기</button>
+      <section class="sg-skill" hidden>
+        <p></p>
+        ${skillCanvas}
+      </section>
+      <section class="sg-skill-tools"><button type="button" class="skill-replay" data-skill>기술 보기</button>
+        <button type="button" data-shrink>확대 닫기</button></section>
     </div>
     <div data-shelf-list>${listing(discovery(discovered),2,'all','all',discovered===undefined)}</div>
   </section>`;
@@ -99,6 +106,8 @@ export function bindGuide(root,discovered){
     if(open)zoom.querySelector('details').open=true;
   };
   function close(restore){
+    zoom.querySelector('.sg-skill').hidden=true;
+    zoom.querySelector('[data-skill]').textContent='기술 보기';
     const opener=list.querySelector('[data-guide-job="'+current.id+'"]');
     current=null;zoom.hidden=true;zoom.firstElementChild.replaceChildren();list.hidden=false;
     if(restore){opener.focus({preventScroll:true});opener.scrollIntoView({block:'nearest'});}
@@ -115,6 +124,14 @@ export function bindGuide(root,discovered){
   shelf.onclick=e=>{
     const b=e.target.closest('button');
     if(!b||b.disabled||!shelf.contains(b))return;
+    if(b.hasAttribute('data-skill')&&current){
+      const panel=zoom.querySelector('.sg-skill');
+      panel.hidden=false;panel.querySelector('p').textContent=MOMENTS324[current.id].preview;
+      b.textContent='다시 보기';
+      playSkill(panel.querySelector('canvas'),current.id);
+      b.scrollIntoView({block:'nearest'});
+      return;
+    }
     if(b.hasAttribute('data-shrink')){if(current)close(true);return;}
     const key=b.dataset.element?'element':b.dataset.rarity?'rarity':b.dataset.stage?'stage':null;
     if(key){

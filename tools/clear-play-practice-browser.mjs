@@ -11,7 +11,7 @@ await mkdir(out,{recursive:true});
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const {createGameServer}=await import(before?'../artifacts/v331-base/apps/server/index.js':'../apps/server/index.js');
 const browser=await chromium.launch();
-const app=createGameServer({password:'local-ui-only',production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');
 await once(app.server,'listening');
 const origin='http://127.0.0.1:'+app.server.address().port;

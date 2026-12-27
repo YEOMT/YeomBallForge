@@ -12,7 +12,7 @@ const browser=await chromium.launch({headless:true});
 const profiles=['mace','trinity','tide','beam','bolt','frost','summoner','star'];
 const heroes=['one_punch','sand_regent','magnet_lord','symbiote','chronarch','room_surgeon','fuse_bomber','turret_engineer'];
 try{for(const version of ['before','after']){
-  const app=(version==='before'?base.createGameServer:createGameServer)({password:'scenes-only',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  const app=(version==='before'?base.createGameServer:createGameServer)({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   try{const page=await browser.newPage({viewport:{width:1440,height:1000}});page.on('pageerror',e=>report.errors.push(String(e.stack)));await page.goto('http://127.0.0.1:'+app.server.address().port);
     const cases=version==='before'?[{type:'natural',tick:360}]:[{type:'natural',tick:360},{type:'hero-demo',tier:10,awakening:false},{type:'hero-demo',tier:1,awakening:true}];
     for(const scene of cases){const rows=await page.evaluate(async({profiles,heroes,version,scene})=>{

@@ -1,4 +1,5 @@
 import {damageBars} from './battle-awards.js';
+import {battleMoments} from './packages/sim/moments324.js';
 import {challengeHint} from './matchup322.js';
 import {SIGNATURE_META,SIGNATURE_RULESET,SIGNATURE_CLASSES} from './packages/content/signature-v3.js';
 import {signaturePreset,migrateRetiredBomb} from './packages/content/signature-build.js';
@@ -43,6 +44,7 @@ function recordTick(record,arena){
   const builds=record.snapshot.frozenBuilds;
   record.summary={
     damageChart:arena.balls.map(b=>({id:b.id,name:b.name,element:b.element,damage:Math.round(b.damage||0),
+    moments:battleMoments(arena,b),
     ...(b.riskDamage?{riskDamage:Math.round(b.riskDamage)}:{}),
     ...(['three-outs','self-bomb','ally-bomb'].includes(b.cause)?{ruleLoss:b.cause}:{})})),
     clarity:claritySummary(record.events,builds,arena.tick),

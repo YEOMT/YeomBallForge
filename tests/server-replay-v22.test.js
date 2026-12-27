@@ -75,11 +75,11 @@ test('send failure clears replay allowance instead of retaining a pending payloa
 });
 
 test('real compressed replay and following forge ACK arrive, parallel replay is rejected before archive inflation',async t=>{
-  const app=createGameServer({password:'replay-test-secret',production:false,origins:[]});
+  const app=createGameServer({production:false,origins:[]});
   t.after(()=>app.close());app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
   const url='ws://127.0.0.1:'+app.server.address().port+'/ws';
   const teacher=await TestPeer.connect(url),student=await TestPeer.connect(url);
-  const host=await teacher.send('create',{password:'replay-test-secret'});await teacher.until(p=>p.state);
+  const host=await teacher.send('create',{});await teacher.until(p=>p.state);
   const identity=await student.send('join',{code:host.code,name:'리플레이 검증'});await student.until(p=>p.state);
   await teacher.send('start');await teacher.until(p=>p.state.room.phase==='QUIZ');
   await teacher.send('advance',{confirm:true});await teacher.until(p=>p.state.room.phase==='FORGE');

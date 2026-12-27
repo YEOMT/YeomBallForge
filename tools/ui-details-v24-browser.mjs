@@ -6,7 +6,7 @@ import {createGameServer} from '../apps/server/index.js';
 import {sourceFingerprint} from './source-fingerprint.mjs';
 const {chromium}=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),out=process.env.UI_DETAILS_OUT||'artifacts/v24-ui-details';await fs.mkdir(out,{recursive:true});
 const report={scope:'Focused actual browser render of explicit UI fixtures. Candidate stats and Lv18 exterior come from legal shared content/engine; result summary is a labeled presentation fixture, not combat outcome evidence. Hit-target measurements are CSS boxes, not physical touch tests.',sourceBefore:await sourceFingerprint('.'),checks:[],errors:[],screenshots:[],targets:[]};
-const app=createGameServer({password:'v24-ui-details',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true});
+const app=createGameServer({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage();page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});await page.goto('http://127.0.0.1:'+app.server.address().port);
  for(const [width,height]of [[1920,1080],[1280,720],[1024,768],[390,844],[360,800],[844,390]]){

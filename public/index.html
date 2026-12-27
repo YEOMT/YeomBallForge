@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1010">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e19">
   <meta name="description" content="퀴즈를 풀고 나만의 공을 강화해 최대 30명이 함께하는 자동 전투에 출전하세요.">
   <title>Ball Forge · 문제를 풀고, 공을 키워 자동 대결</title>
   <link rel="icon" href="./assets/forge.svg" type="image/svg+xml">
@@ -24,32 +24,61 @@
   <link rel="stylesheet" href="./duo316.css">
   <link rel="stylesheet" href="./classroom-v3161.css">
   <script src="./config.js"></script><script type="module" src="./home.js"></script>
+  <link rel="stylesheet" href="./showreel324.css">
 </head>
 <body>
   <div id="home">
     <header class="top"><div class="top-inner">
       <a class="brand" href="./" aria-label="DS Ball Forge 홈"><img src="./assets/forge.svg" alt=""><span>DS <b>BALL FORGE</b></span></a>
       <nav aria-label="주 메뉴"><button class="nav-active" id="nav-lobby">홈</button><button data-open="guide">도움말</button></nav>
-      <button type="button" class="text-btn bf-music-toggle" data-bgm aria-pressed="true">♪ 음악 끄기</button><button class="icon-btn top-settings" data-open="settings" aria-label="환경 설정" title="환경 설정" data-icon="settings"></button>
+      <button type="button" class="text-btn bf-music-toggle" data-bgm aria-pressed="true">♪ 음악 끄기</button>
+      <button class="icon-btn top-settings" data-open="settings" aria-label="환경 설정" title="환경 설정" data-icon="settings"></button>
     </div></header>
     <main class="landing">
       <section class="hero" aria-labelledby="game-title">
         <div class="hero-content">
-          <div class="hero-kicker">DUO BATTLE</div>
-          <h1 id="game-title">BALL <em>FORGE</em></h1>
-          <p>각자 키운 공으로, 친구와 함께 결승까지!</p>
-          <div class="hero-actions"><button class="primary hero-play" data-open="join">참가하기</button><button class="secondary hero-create" data-open="create">방 만들기</button></div><p class="connection-status" data-connection-status role="status"></p><button class="text-btn hero-practice-note" data-open="practice">혼자 연습하기</button>
+          <div class="hero-kicker">ALL STARS <span data-version></span></div>
+          <h1 id="game-title"><svg class="logo" aria-label="BALL FORGE" role="img" viewBox="0 0 498 233" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(43 4) skewX(-11)" fill="#f9fcff" fill-rule="evenodd">
+<path d="M0 0H80L95 14V42L86 52L96 61V93L81 108H0ZM32 22V43H61V22ZM32 64V86H63V64Z"/>
+<path transform="translate(103)" d="M0 108L17 0H91L108 108H74L71 89H37L34 108ZM42 66H66L60 24H48Z"/>
+<path transform="translate(220)" d="M0 0H34V82H82V108H0Z"/><path transform="translate(311)" d="M0 0H34V82H86V108H0Z"/>
+<path fill="var(--lime)" d="M385 -2l6 23 24 5-24 7-6 22-7-22-23-7 23-5Z"/>
+<g fill="var(--lime)" transform="translate(0 116)">
+<path d="M0 0H78V26H31V45H72V70H31V108H0Z"/>
+<path transform="translate(85)" d="M0 15L16 0H80L95 15V93L80 108H16L0 93ZM31 25V83H64V25Z"/>
+<path transform="translate(188)" d="M0 0H77L92 15V60L76 73L98 108H61L42 76H31V108H0ZM31 25V52H61V25Z"/>
+<path transform="translate(291)" d="M0 15L15 0H77L92 15V34H61V24H31V83H61V68H47V46H92V94L78 108H15L0 93Z"/>
+<path transform="translate(391)" d="M0 0H81V24H31V42H77V66H31V84H81V108H0Z"/>
+</g></g></svg></h1>
+          <p class="hero-tagline">퀴즈로 키운 내 공이 결승에 오른다.</p>
+          <div class="hero-actions">
+            <button class="primary hero-play" data-open="join">참가하기 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="secondary hero-create" data-open="create">방 만들기</button>
+          </div>
+          <div class="hero-links">
+            <button class="text-btn" data-open="practice"><i data-icon="gamepad"></i>혼자 연습</button>
+            <button class="text-btn" data-open="art"><i data-icon="book"></i>볼 도감</button>
+            <a id="source" href="https://github.com/YEOMT/YeomBallForge/tree/main" target="_blank" rel="noopener noreferrer" aria-label="GitHub 최신 소스 새 탭">GitHub <i data-icon="external"></i></a>
+          </div>
+          <p class="connection-status" data-connection-status role="status"></p>
+          <div id="restore" hidden><button class="secondary" id="resume"></button><span id="restore-msg" role="status"></span></div>
         </div>
-        <div class="opening" data-opening data-season>
-          <img width="1481" height="1062" fetchpriority="high" alt="대송볼과 전위볼이 메테오볼과 골든볼을 상대하고 전광판에서 슬롯볼이 응원해요"
-            sizes="(max-width:600px) 92vw, (max-width:840px) and (orientation:portrait) 92vw, (min-width:1566px) 878px, 56vw"
-            srcset="./assets/ui/duo-640.webp 640w, ./assets/ui/duo-960.webp 960w, ./assets/ui/duo-1440.webp 1440w"
-            src="./assets/ui/duo-960.webp">
-        </div>
+        <section class="opening" data-opening aria-label="올스타 포스터">
+          <div class="star-scene">
+            <div class="star-backdrop"></div>
+            <div class="star-cast"></div>
+            <div class="star-preview" hidden></div>
+          </div>
+          <div class="star-switch">
+            <button data-step="-1" aria-label="이전 포스터"></button>
+            <div aria-live="polite" aria-atomic="true"><strong data-scene-title></strong><div class="star-dots" aria-hidden="true"></div></div>
+            <button data-step="1" aria-label="다음 포스터"></button>
+          </div>
+        </section>
       </section>
-      <div id="restore" hidden><button class="secondary" id="resume"></button><span id="restore-msg" role="status"></span></div>
     </main>
-    <footer><button type="button" data-open="art" class="art-open">볼 도감</button><a href="https://github.com/YEOMT/YeomBallForge" target="_blank" rel="noreferrer">GitHub <i data-icon="external"></i></a></footer>
+    <footer><span data-version></span><div data-poster-hint>공을 눌러 기술을 확인하세요.</div></footer>
   </div>
   <main id="session" hidden></main>
   <dialog id="overlay" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" id="dismiss" data-icon="close" aria-label="닫기"></button></div><div id="dialog-content"></div></dialog>

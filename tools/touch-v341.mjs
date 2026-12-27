@@ -9,8 +9,7 @@ import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
 const engine=process.argv[2]||'chromium';
 const {[engine]:driver}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
-const password=randomUUID();
-const app=createGameServer({password,production:false,origins:[]});
+const app=createGameServer({production:false,origins:[]});
 app.server.listen(0,'127.0.0.1');await once(app.server,'listening');
 const url='http://127.0.0.1:'+app.server.address().port;
 const browser=await driver.launch();
@@ -135,7 +134,6 @@ async function tournament(){
   try{
     h=await make({width:1440,height:900},'',true);
     await h.locator('[data-open=create]').click();
-    await h.locator('[name=password]').fill(password);
     await h.locator('.entry-form [type=submit]').click();
     await until(()=>h.packet?.room.code,'tournament create');
     const code=h.packet.room.code;
@@ -201,9 +199,8 @@ try{
 
   h=await make({width:1024,height:768});
   await h.locator('[data-open=create]').click();
-  const pw=h.locator('[name=password]');
-  assert.ok((await inspect(pw,'password','auto')).font>=16);
-  await pw.fill(password);await h.keyboard.press('Tab');
+  const createButton=h.locator('.entry-form [type=submit]');
+  await inspect(createButton,'create','auto');await createButton.focus();
   assert.ok(await h.locator('.entry-form [type=submit]').evaluate(el=>el===document.activeElement));
   await h.keyboard.press('Enter');
   await until(()=>h.packet?.room.code,'created');

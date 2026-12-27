@@ -17,6 +17,21 @@
 .damage319 .match322 summary{
   font:inherit;font-weight:700;cursor:pointer;color:#c9edff;line-height:26px;padding:0
 }
+.damage319 .totals324{display:block;margin:8px 0;color:#c6d7ea;font-size:12px}
+.damage319 .moment324{
+  display:grid;gap:5px;margin:7px 0 0;padding:9px 11px;min-width:0;
+  border-radius:8px;background:#091523;color:#e5effb;overflow-wrap:anywhere;
+  line-height:1.45;letter-spacing:-.015em;text-align:left
+}
+.damage319 .moment324.own324{background:#172d2c;border-left:3px solid #caff65}
+.damage319 .moment324>strong{color:#a9d8ff;font-size:13px}
+.damage319 .own324>strong{color:#caff65}
+.damage319 .moment324>div{display:flex;flex-wrap:wrap;gap:4px 15px}
+.damage319 .moment324 span{color:#cfdfef;font-size:13px;font-weight:600}
+.damage319 .moment324 span b{font-size:15px;color:#fff;white-space:nowrap}
+.damage319 .moment324 small{display:block;color:#ffd79d;font-size:12px;font-weight:600}
+.damage319 .other324{margin:4px 0 0;padding:0;border:0;background:none;font:inherit}
+.damage319 .other324>summary{cursor:pointer;line-height:32px;padding:0;color:#c9edff;font-weight:700}
 .targets322{
   display:grid;gap:4px;margin:8px auto 0;padding:0;list-style:none;
   width:min(100%,580px);text-align:left

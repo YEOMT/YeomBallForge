@@ -36,7 +36,7 @@ try{
  report.scenes=Object.fromEntries(Object.entries(scenes).map(([k,{snapshots,...v}])=>[k,v]));
  browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||undefined});report.browser=browser.version();
  for(const version of ['before','after']){
-  const app=(version==='before'?baseline.createGameServer:createGameServer)({password:'local-v25-render',production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  const app=(version==='before'?baseline.createGameServer:createGameServer)({production:false});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
   try{for(const viewport of sizes)for(const config of configs)for(let run=1;run<=runs;run++){
    const page=await browser.newPage({viewport,reducedMotion:config.reduced?'reduce':'no-preference'});page.on('pageerror',e=>report.errors.push(e.stack));page.on('response',r=>{if(r.status()>=400)report.errors.push(r.status()+' '+r.url());});await page.goto('http://127.0.0.1:'+app.server.address().port);
    const metrics=await page.evaluate(async({snapshots,config})=>{

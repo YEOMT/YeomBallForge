@@ -1,4 +1,5 @@
 import {combatTarget} from './duo-target.js';
+import {condition324} from './score323.js';
 // No private combat clocks. All the moving components use simulation ticks and
 // the current owner snapshot. Only short impact sparks need an event receipt.
 import {resolveBallVisual,partImage} from './visual-assets.js';
@@ -540,7 +541,12 @@ export function status317(c,b,f,right,y,width,small,o){
   if(!(f.abilityRevision>=24)||!b.alive||f.done)return 0;
   const d=b.four,s=b.six,p=b.signature?.phi,t=f.tick;
   let label='',quote=false,accent='#ffdb65';
-  if(d?.pantry){
+  if(f.abilityRevision>=28){
+    const cue=condition324(b,f,small&&width<115,o.playerId);
+    if(!cue)return 0;
+    label=cue.text;
+    accent=cue.alert?'#ffab93':'#c9ff8e';
+  }else if(d?.pantry){
     const done=d.pantry.completed;
     quote=f.abilityRevision<25&&done!=null&&done>(o.arrivalTick??-1)&&t>=done&&t<done+120;
     if(d.pantry.count===13)accent='#ff9b91';
@@ -569,7 +575,7 @@ export function status317(c,b,f,right,y,width,small,o){
   if(!label)return 0;
   const font=small?11:14;
   c.save();c.font='900 '+font+'px system-ui';c.textAlign='right';c.textBaseline='middle';
-  const w=Math.min(c.measureText(label).width+7,width);
+  const w=Math.min(c.measureText(label).width+7,f.abilityRevision>=28?Math.max(8,width*.72):width);
   c.fillStyle=quote?'#572121':'#0d1728';c.beginPath();c.roundRect(right-w,y-font*.69,w,font*1.38,3);c.fill();
   c.fillStyle=accent;c.fillText(label,right-3,y,Math.max(4,w-6));c.restore();
   return quote?-1:w+3;

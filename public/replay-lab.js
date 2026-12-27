@@ -8,6 +8,7 @@ import {CLASSES} from './packages/content/classes.js';
 import {DOMAINS} from './packages/content/domains.js';
 import {prepareDomainDemo} from './packages/sim/domains.js';
 import {attackName,matchMoment} from './packages/sim/replay.js';
+import {damageBars} from './battle-awards.js';
 import {resolveCast,castIdentity} from './packages/sim/attack-names.js';
 import {digits} from './clarity-themes.js';
 import {ArenaView} from './arena.js';
@@ -145,6 +146,12 @@ export async function openReplay(dialog,record,options={}){
       ' 승리 +'+esc(team.points)+'점 · 흑 '+esc(team.score.black)+' : '+esc(team.score.white)+' 백</p>':'';
     const root=prepare(dialog,clip?'원본 하이라이트 · '+clip.label:record.practice?'연습 기록':'최근 경기 · 원본 기록 재생',record.practice?'시드 '+record.snapshot.seed:'서버가 보존한 상태와 사건을 재생합니다. 재추첨·승점·강화권 지급은 없습니다.',score+ranks);
     root.querySelector('[data-replay-status]').textContent=won?(record.summary.comeback?'혼자서 역전!':record.summary.reason==='decision_time'?'시간 판정':'듀오 승리'):record.summary?.draw?'무승부':matchMoment(record.summary,undefined,digits).scene||'확정 결과';
+    // Keep final statistics separate from the sampled combat HUD. Seeking or
+    // restarting must never infer or recalculate a missing historical stat.
+    const chart=record.summary?.damageChart??options.damageChart;
+    if(!clip&&chart?.some(row=>row.moments))root.insertAdjacentHTML('beforeend',
+      '<details class="replay324"><summary>경기 결과와 활약</summary>'+
+      damageBars(chart,options.playerId??(record.practice?'practice-me':undefined))+'</details>');
     pendingReaders.delete(dialog);const stop=playback(dialog,root,record,{...options,clip},reader);transferred=true;await stop.ready;
   }catch(e){if(!current())return;const root=prepare(dialog,'원본 재생 불가',e.message);root.querySelector('canvas').hidden=true;root.querySelector('.replay-controls').hidden=true;}
   finally{if(!transferred)reader?.close();if(pendingReaders.get(dialog)===reader)pendingReaders.delete(dialog);dialog.removeEventListener('close',canceled);}

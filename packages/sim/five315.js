@@ -1,3 +1,4 @@
+import {observeCharge} from './moments324.js';
 import {golden315,goldenGuard315,goldenView315} from './golden315.js';
 import {meteor315,meteorView315} from './meteor315.js';
 import {slot315,slotView315} from './slot315.js';
@@ -67,6 +68,7 @@ function potential(c,phase,e){
     return;
   }
   if(phase!=='step')return;
+  const wasFull=f.charge>=100;
   const dx=t.x-b.x,dy=t.y-b.y,d=Math.hypot(dx,dy),z=c.zone(),inside=d<=3.6*b.r;
   const approach=d<f.previous;
   f.previous=d;
@@ -105,6 +107,7 @@ function potential(c,phase,e){
     f.charge=Math.min(100,f.charge+rate/60);
   }
   if(f.charge<100)return;
+  if(!wasFull)observeCharge(b);
   if(!f.warnUntil){
     f.warnUntil=tick+12;
     c.note('potential-warning',{duration:12});

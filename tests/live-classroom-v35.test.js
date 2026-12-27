@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {once} from 'node:events';
 import jsQR from 'jsqr';
@@ -29,8 +28,8 @@ test('live client crosses forge cutoff with one protected receipt at four interr
 });
 
 async function local(t){
-  const password=randomUUID(),buildSha='a'.repeat(40);
-  const game=createGameServer({production:true,origins:['https://class.invalid'],password,buildSha});
+  const buildSha='a'.repeat(40);
+  const game=createGameServer({production:true,origins:['https://class.invalid'],buildSha});
   game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
   const base='http://127.0.0.1:'+game.server.address().port;
   const all=[];
@@ -45,7 +44,7 @@ async function local(t){
     await peer.until(p=>p.state?.me.id===p.seat.playerId);
     return peer;
   }
-  const create=()=>enter('create',{password});
+  const create=()=>enter('create',{});
   const join=(host,name='동일')=>enter('join',{code:host.seat.code,name});
   const resume=peer=>enter('resume',{code:peer.seat.code,token:peer.seat.token});
   return {game,base,buildSha,connect,create,join,resume};

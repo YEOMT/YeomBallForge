@@ -1,0 +1,864 @@
+{
+  "engine": "chromium",
+  "version": "161.0.8219.4",
+  "result": [
+    {
+      "scene": "P01",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 231168,
+      "interactiveMs": 446,
+      "decodedMs": 583,
+      "transferBytes": 234168,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P01-640.webp",
+          "bytes": 73142
+        },
+        {
+          "path": "/assets/ball-v32/classes/iai/ball_iai_icon.png",
+          "bytes": 14446
+        },
+        {
+          "path": "/assets/ball-v32/classes/pure_basic/ball_pure_basic_icon.png",
+          "bytes": 15694
+        },
+        {
+          "path": "/assets/ball-v32/classes/meteor/ball_meteor_icon.png",
+          "bytes": 16525
+        },
+        {
+          "path": "/assets/ball-v32/classes/daesong/ball_daesong_icon.png",
+          "bytes": 18885
+        },
+        {
+          "path": "/assets/ball-v32/classes/balloon/ball_balloon_icon.png",
+          "bytes": 18370
+        },
+        {
+          "path": "/assets/ball-v32/classes/one_punch/ball_one_punch_icon.png",
+          "bytes": 21284
+        },
+        {
+          "path": "/assets/ball-v32/classes/gravity/ball_gravity_icon.png",
+          "bytes": 26239
+        },
+        {
+          "path": "/assets/ball-v32/classes/lightning/ball_lightning_icon.png",
+          "bytes": 26331
+        }
+      ]
+    },
+    {
+      "scene": "P01",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 569847,
+      "interactiveMs": 428,
+      "decodedMs": 570,
+      "transferBytes": 572847,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P01-960.webp",
+          "bytes": 138470
+        },
+        {
+          "path": "/assets/ball-v32/classes/iai/ball_iai_card.png",
+          "bytes": 143297
+        },
+        {
+          "path": "/assets/ball-v32/classes/pure_basic/ball_pure_basic_icon.png",
+          "bytes": 15694
+        },
+        {
+          "path": "/assets/ball-v32/classes/meteor/ball_meteor_card.png",
+          "bytes": 161025
+        },
+        {
+          "path": "/assets/ball-v32/classes/balloon/ball_balloon_icon.png",
+          "bytes": 18370
+        },
+        {
+          "path": "/assets/ball-v32/classes/daesong/ball_daesong_icon.png",
+          "bytes": 18885
+        },
+        {
+          "path": "/assets/ball-v32/classes/lightning/ball_lightning_icon.png",
+          "bytes": 26331
+        },
+        {
+          "path": "/assets/ball-v32/classes/gravity/ball_gravity_icon.png",
+          "bytes": 26239
+        },
+        {
+          "path": "/assets/ball-v32/classes/one_punch/ball_one_punch_icon.png",
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "scene": "P02",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 267356,
+      "interactiveMs": 416,
+      "decodedMs": 537,
+      "transferBytes": 269756,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P02-640.webp",
+          "bytes": 109294
+        },
+        {
+          "path": "/assets/ball-v32/classes/ice/ball_ice_icon.png",
+          "bytes": 29172
+        },
+        {
+          "path": "/assets/ball-v32/classes/fire/ball_fire_icon.png",
+          "bytes": 25440
+        },
+        {
+          "path": "/assets/ball-v32/classes/seed/ball_seed_icon.png",
+          "bytes": 31748
+        },
+        {
+          "path": "/assets/ball-v32/classes/current/ball_current_icon.png",
+          "bytes": 24751
+        },
+        {
+          "path": "/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_icon.png",
+          "bytes": 21367
+        },
+        {
+          "path": "/assets/ball-v32/classes/sporearmor/ball_sporearmor_icon.png",
+          "bytes": 25332
+        }
+      ]
+    },
+    {
+      "scene": "P02",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 776166,
+      "interactiveMs": 391,
+      "decodedMs": 518,
+      "transferBytes": 778566,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P02-960.webp",
+          "bytes": 205654
+        },
+        {
+          "path": "/assets/ball-v32/classes/ice/ball_ice_card.png",
+          "bytes": 248296
+        },
+        {
+          "path": "/assets/ball-v32/classes/fire/ball_fire_card.png",
+          "bytes": 218766
+        },
+        {
+          "path": "/assets/ball-v32/classes/seed/ball_seed_icon.png",
+          "bytes": 31748
+        },
+        {
+          "path": "/assets/ball-v32/classes/current/ball_current_icon.png",
+          "bytes": 24751
+        },
+        {
+          "path": "/assets/ball-v32/classes/bomb_reborn/ball_bomb_reborn_icon.png",
+          "bytes": 21367
+        },
+        {
+          "path": "/assets/ball-v32/classes/sporearmor/ball_sporearmor_icon.png",
+          "bytes": 25332
+        }
+      ]
+    },
+    {
+      "scene": "P03",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 204858,
+      "interactiveMs": 444,
+      "decodedMs": 569,
+      "transferBytes": 207258,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ball-v32/classes/moon/ball_moon_icon.png",
+          "bytes": 24773
+        },
+        {
+          "path": "/assets/ui/opening324/P03-640.webp",
+          "bytes": 62218
+        },
+        {
+          "path": "/assets/ball-v32/classes/vampire/ball_vampire_icon.png",
+          "bytes": 20894
+        },
+        {
+          "path": "/assets/ball-v32/classes/twin_shadow/ball_twin_shadow_icon.png",
+          "bytes": 19287
+        },
+        {
+          "path": "/assets/ball-v32/classes/summon/ball_summon_icon.png",
+          "bytes": 26614
+        },
+        {
+          "path": "/assets/ball-v32/classes/wave/ball_wave_icon.png",
+          "bytes": 24180
+        },
+        {
+          "path": "/assets/ball-v32/classes/prism/ball_prism_icon.png",
+          "bytes": 26640
+        }
+      ]
+    },
+    {
+      "scene": "P03",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 620539,
+      "interactiveMs": 439,
+      "decodedMs": 594,
+      "transferBytes": 622939,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P03-960.webp",
+          "bytes": 121082
+        },
+        {
+          "path": "/assets/ball-v32/classes/vampire/ball_vampire_card.png",
+          "bytes": 191896
+        },
+        {
+          "path": "/assets/ball-v32/classes/moon/ball_moon_card.png",
+          "bytes": 210588
+        },
+        {
+          "path": "/assets/ball-v32/classes/twin_shadow/ball_twin_shadow_icon.png",
+          "bytes": 19287
+        },
+        {
+          "path": "/assets/ball-v32/classes/summon/ball_summon_icon.png",
+          "bytes": 26614
+        },
+        {
+          "path": "/assets/ball-v32/classes/wave/ball_wave_icon.png",
+          "bytes": 24180
+        },
+        {
+          "path": "/assets/ball-v32/classes/prism/ball_prism_icon.png",
+          "bytes": 26640
+        }
+      ]
+    },
+    {
+      "scene": "P04",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 203476,
+      "interactiveMs": 647,
+      "decodedMs": 828,
+      "transferBytes": 205876,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P04-640.webp",
+          "bytes": 74008
+        },
+        {
+          "path": "/assets/ball-v32/classes/robot/ball_robot_icon.png",
+          "bytes": 24895
+        },
+        {
+          "path": "/assets/ball-v32/classes/mace/ball_mace_icon.png",
+          "bytes": 26761
+        },
+        {
+          "path": "/assets/ball-v32/classes/polarity/ball_polarity_icon.png",
+          "bytes": 16526
+        },
+        {
+          "path": "/assets/ball-v32/classes/mason/ball_mason_icon.png",
+          "bytes": 25292
+        },
+        {
+          "path": "/assets/ball-v32/classes/potential/ball_potential_icon.png",
+          "bytes": 15087
+        },
+        {
+          "path": "/assets/ball-v32/classes/rail/ball_rail_icon.png",
+          "bytes": 20655
+        }
+      ]
+    },
+    {
+      "scene": "P04",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 592557,
+      "interactiveMs": 613,
+      "decodedMs": 799,
+      "transferBytes": 594957,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P04-960.webp",
+          "bytes": 143592
+        },
+        {
+          "path": "/assets/ball-v32/classes/robot/ball_robot_card.png",
+          "bytes": 212438
+        },
+        {
+          "path": "/assets/ball-v32/classes/polarity/ball_polarity_card.png",
+          "bytes": 148480
+        },
+        {
+          "path": "/assets/ball-v32/classes/mace/ball_mace_icon.png",
+          "bytes": 26761
+        },
+        {
+          "path": "/assets/ball-v32/classes/mason/ball_mason_icon.png",
+          "bytes": 25292
+        },
+        {
+          "path": "/assets/ball-v32/classes/potential/ball_potential_icon.png",
+          "bytes": 15087
+        },
+        {
+          "path": "/assets/ball-v32/classes/rail/ball_rail_icon.png",
+          "bytes": 20655
+        }
+      ]
+    },
+    {
+      "scene": "P05",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 257664,
+      "interactiveMs": 713,
+      "decodedMs": 869,
+      "transferBytes": 260064,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P05-640.webp",
+          "bytes": 109676
+        },
+        {
+          "path": "/assets/ball-v32/classes/dimension/ball_dimension_icon.png",
+          "bytes": 26471
+        },
+        {
+          "path": "/assets/ball-v32/classes/pendulum/ball_pendulum_icon.png",
+          "bytes": 18899
+        },
+        {
+          "path": "/assets/ball-v32/classes/hourglass/ball_hourglass_icon.png",
+          "bytes": 29999
+        },
+        {
+          "path": "/assets/ball-v32/classes/taichi/ball_taichi_icon.png",
+          "bytes": 21109
+        },
+        {
+          "path": "/assets/ball-v32/classes/crystal/ball_crystal_icon.png",
+          "bytes": 27788
+        },
+        {
+          "path": "/assets/ball-v32/classes/dice/ball_dice_icon.png",
+          "bytes": 23470
+        }
+      ]
+    },
+    {
+      "scene": "P05",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 786716,
+      "interactiveMs": 719,
+      "decodedMs": 928,
+      "transferBytes": 789116,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ball-v32/classes/dimension/ball_dimension_card.png",
+          "bytes": 218424
+        },
+        {
+          "path": "/assets/ball-v32/classes/hourglass/ball_hourglass_card.png",
+          "bytes": 263684
+        },
+        {
+          "path": "/assets/ui/opening324/P05-960.webp",
+          "bytes": 213090
+        },
+        {
+          "path": "/assets/ball-v32/classes/taichi/ball_taichi_icon.png",
+          "bytes": 21109
+        },
+        {
+          "path": "/assets/ball-v32/classes/pendulum/ball_pendulum_icon.png",
+          "bytes": 18899
+        },
+        {
+          "path": "/assets/ball-v32/classes/crystal/ball_crystal_icon.png",
+          "bytes": 27788
+        },
+        {
+          "path": "/assets/ball-v32/classes/dice/ball_dice_icon.png",
+          "bytes": 23470
+        }
+      ]
+    },
+    {
+      "scene": "P06",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 212074,
+      "interactiveMs": 622,
+      "decodedMs": 848,
+      "transferBytes": 214474,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P06-640.webp",
+          "bytes": 93956
+        },
+        {
+          "path": "/assets/ball-v32/classes/shooter/ball_shooter_icon.png",
+          "bytes": 21869
+        },
+        {
+          "path": "/assets/ball-v32/classes/fencing/ball_fencing_icon.png",
+          "bytes": 15885
+        },
+        {
+          "path": "/assets/ball-v32/classes/brawler/ball_brawler_icon.png",
+          "bytes": 22816
+        },
+        {
+          "path": "/assets/ball-v32/classes/paint/ball_paint_icon.png",
+          "bytes": 17965
+        },
+        {
+          "path": "/assets/ball-v32/classes/rebound/ball_rebound_icon.png",
+          "bytes": 15352
+        },
+        {
+          "path": "/assets/ball-v32/classes/billiard/ball_billiard_icon.png",
+          "bytes": 23979
+        }
+      ]
+    },
+    {
+      "scene": "P06",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 597134,
+      "interactiveMs": 705,
+      "decodedMs": 876,
+      "transferBytes": 599534,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/P06-960.webp",
+          "bytes": 163878
+        },
+        {
+          "path": "/assets/ball-v32/classes/brawler/ball_brawler_card.png",
+          "bytes": 212568
+        },
+        {
+          "path": "/assets/ball-v32/classes/shooter/ball_shooter_icon.png",
+          "bytes": 21869
+        },
+        {
+          "path": "/assets/ball-v32/classes/fencing/ball_fencing_card.png",
+          "bytes": 141271
+        },
+        {
+          "path": "/assets/ball-v32/classes/paint/ball_paint_icon.png",
+          "bytes": 17965
+        },
+        {
+          "path": "/assets/ball-v32/classes/rebound/ball_rebound_icon.png",
+          "bytes": 15352
+        },
+        {
+          "path": "/assets/ball-v32/classes/billiard/ball_billiard_icon.png",
+          "bytes": 23979
+        }
+      ]
+    },
+    {
+      "scene": "S01",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 82334,
+      "interactiveMs": 1906,
+      "decodedMs": 2181,
+      "transferBytes": 82934,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S01-640.webp",
+          "bytes": 82082
+        },
+        {
+          "path": "/assets/ui/opening324/P06-640.webp",
+          "bytes": 93956
+        },
+        {
+          "path": "/assets/ball-v32/classes/brawler/ball_brawler_icon.png",
+          "bytes": 22816
+        },
+        {
+          "path": "/assets/ball-v32/classes/fencing/ball_fencing_icon.png",
+          "bytes": 15885
+        },
+        {
+          "path": "/assets/ball-v32/classes/shooter/ball_shooter_icon.png",
+          "bytes": 21869
+        },
+        {
+          "path": "/assets/ball-v32/classes/rebound/ball_rebound_icon.png",
+          "bytes": 15352
+        },
+        {
+          "path": "/assets/ball-v32/classes/paint/ball_paint_icon.png",
+          "bytes": 17965
+        },
+        {
+          "path": "/assets/ball-v32/classes/billiard/ball_billiard_icon.png",
+          "bytes": 23979
+        }
+      ]
+    },
+    {
+      "scene": "S01",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 160648,
+      "interactiveMs": 1905,
+      "decodedMs": 2251,
+      "transferBytes": 161248,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S01-960.webp",
+          "bytes": 160396
+        }
+      ]
+    },
+    {
+      "scene": "S02",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 112338,
+      "interactiveMs": 2003,
+      "decodedMs": 2330,
+      "transferBytes": 112938,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S02-640.webp",
+          "bytes": 112086
+        },
+        {
+          "path": "/assets/ball-v32/classes/paint/ball_paint_icon.png",
+          "bytes": 17965
+        },
+        {
+          "path": "/assets/ball-v32/classes/shooter/ball_shooter_icon.png",
+          "bytes": 21869
+        },
+        {
+          "path": "/assets/ball-v32/classes/fencing/ball_fencing_icon.png",
+          "bytes": 15885
+        },
+        {
+          "path": "/assets/ball-v32/classes/brawler/ball_brawler_icon.png",
+          "bytes": 22816
+        },
+        {
+          "path": "/assets/ui/opening324/P06-640.webp",
+          "bytes": 93956
+        },
+        {
+          "path": "/assets/ball-v32/classes/rebound/ball_rebound_icon.png",
+          "bytes": 15352
+        },
+        {
+          "path": "/assets/ball-v32/classes/billiard/ball_billiard_icon.png",
+          "bytes": 23979
+        }
+      ]
+    },
+    {
+      "scene": "S02",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 206576,
+      "interactiveMs": 1993,
+      "decodedMs": 2367,
+      "transferBytes": 207176,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S02-960.webp",
+          "bytes": 206324
+        }
+      ]
+    },
+    {
+      "scene": "S03",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 81760,
+      "interactiveMs": 2195,
+      "decodedMs": 2457,
+      "transferBytes": 82360,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S03-640.webp",
+          "bytes": 81508
+        },
+        {
+          "path": "/assets/ui/opening324/P06-640.webp",
+          "bytes": 93956
+        },
+        {
+          "path": "/assets/ball-v32/classes/fencing/ball_fencing_icon.png",
+          "bytes": 15885
+        },
+        {
+          "path": "/assets/ball-v32/classes/shooter/ball_shooter_icon.png",
+          "bytes": 21869
+        },
+        {
+          "path": "/assets/ball-v32/classes/brawler/ball_brawler_icon.png",
+          "bytes": 22816
+        },
+        {
+          "path": "/assets/ball-v32/classes/rebound/ball_rebound_icon.png",
+          "bytes": 15352
+        },
+        {
+          "path": "/assets/ball-v32/classes/paint/ball_paint_icon.png",
+          "bytes": 17965
+        },
+        {
+          "path": "/assets/ball-v32/classes/billiard/ball_billiard_icon.png",
+          "bytes": 23979
+        }
+      ]
+    },
+    {
+      "scene": "S03",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 142430,
+      "interactiveMs": 2139,
+      "decodedMs": 2493,
+      "transferBytes": 143030,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S03-960.webp",
+          "bytes": 142178
+        },
+        {
+          "path": "/assets/ui/opening324/P01-960.webp",
+          "bytes": 138470
+        }
+      ]
+    },
+    {
+      "scene": "S04",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "bytes": 112144,
+      "interactiveMs": 2102,
+      "decodedMs": 2371,
+      "transferBytes": 112744,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S04-640.webp",
+          "bytes": 111892
+        },
+        {
+          "path": "/assets/ball-v32/classes/fencing/ball_fencing_icon.png",
+          "bytes": 15885
+        },
+        {
+          "path": "/assets/ball-v32/classes/brawler/ball_brawler_icon.png",
+          "bytes": 22816
+        },
+        {
+          "path": "/assets/ball-v32/classes/shooter/ball_shooter_icon.png",
+          "bytes": 21869
+        },
+        {
+          "path": "/assets/ui/opening324/P06-640.webp",
+          "bytes": 93956
+        },
+        {
+          "path": "/assets/ball-v32/classes/paint/ball_paint_icon.png",
+          "bytes": 17965
+        },
+        {
+          "path": "/assets/ball-v32/classes/rebound/ball_rebound_icon.png",
+          "bytes": 15352
+        },
+        {
+          "path": "/assets/ball-v32/classes/billiard/ball_billiard_icon.png",
+          "bytes": 23979
+        }
+      ]
+    },
+    {
+      "scene": "S04",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "bytes": 215608,
+      "interactiveMs": 2151,
+      "decodedMs": 2549,
+      "transferBytes": 216208,
+      "images": [
+        {
+          "path": "/assets/forge.svg",
+          "bytes": 252
+        },
+        {
+          "path": "/assets/ui/opening324/S04-960.webp",
+          "bytes": 215356
+        },
+        {
+          "path": "/assets/ball-v32/classes/iai/ball_iai_card.png",
+          "bytes": 143297
+        },
+        {
+          "path": "/assets/ui/opening324/P01-960.webp",
+          "bytes": 138470
+        },
+        {
+          "path": "/assets/ball-v32/classes/meteor/ball_meteor_card.png",
+          "bytes": 161025
+        },
+        {
+          "path": "/assets/ball-v32/classes/daesong/ball_daesong_icon.png",
+          "bytes": 18885
+        },
+        {
+          "path": "/assets/ball-v32/classes/pure_basic/ball_pure_basic_icon.png",
+          "bytes": 15694
+        },
+        {
+          "path": "/assets/ball-v32/classes/balloon/ball_balloon_icon.png",
+          "bytes": 18370
+        },
+        {
+          "path": "/assets/ball-v32/classes/one_punch/ball_one_punch_icon.png",
+          "bytes": 21284
+        },
+        {
+          "path": "/assets/ball-v32/classes/lightning/ball_lightning_icon.png",
+          "bytes": 26331
+        },
+        {
+          "path": "/assets/ball-v32/classes/gravity/ball_gravity_icon.png",
+          "bytes": 26239
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "expected": []
+}

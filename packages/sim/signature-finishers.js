@@ -1,3 +1,4 @@
+import {observePlateLoss} from './moments324.js';
 // Each cast owns one attack budget for every wave. The announcement locks
 // the point of aim. Every damaging shape has a real, non-damaging preview.
 const TAU=Math.PI*2;
@@ -157,6 +158,7 @@ export function runFinisher(ctx,pick,s,events){
       }
       if(!A&&!B){
         if(n===0){
+          observePlateLoss(b,b.hero.resource);
           b.hero.resource=0;
           for(let i=0;i<4;i++)shot('eject',b,radial(b,i*TAU/4,100),12,'armor',{homing:.04,bounces:1});
         }

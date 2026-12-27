@@ -104,7 +104,7 @@ test('315 golden · black/white regular, vice, captain receive their locked poin
     const m=team.current;
     if(points>1)cmd('teamSetPoints',{points});
     m.seed=seed;
-    cmd('teamStartMatch');tick(3000);
+    cmd('teamStartMatch');if(m.kind==='captain')tick(4000);tick(3000);
     if(points>1)cmd('teamSkipResult');
     for(let i=0;i<2400&&team.stage==='live';i++)tick(points>1?17:250);
     assert.equal(team.stage,'holding');
