@@ -1,0 +1,106 @@
+{
+  "version": "3.24.0",
+  "fixture": "Loopback WS, server clock, chosen builds, resumed teacher and student",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "screens": [
+        "cards",
+        "auto",
+        "awards",
+        "manual"
+      ],
+      "requests": [
+        "teacher",
+        "student",
+        "teacher"
+      ],
+      "duels": [
+        {
+          "duration": 688,
+          "reason": "ko"
+        },
+        {
+          "duration": 1957,
+          "reason": "ko"
+        },
+        {
+          "duration": 514,
+          "reason": "ko"
+        }
+      ],
+      "selected": [
+        [
+          1,
+          "H15",
+          328,
+          688,
+          688,
+          true
+        ]
+      ],
+      "sample": {
+        "paintsPerSecond": 58.2,
+        "rafPerSecond": 58.2,
+        "width": 324,
+        "height": 422
+      },
+      "recordedBytes": 467540
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "screens": [
+        "cards",
+        "auto",
+        "awards",
+        "manual"
+      ],
+      "requests": [
+        "teacher",
+        "teacher",
+        "student"
+      ],
+      "duels": [
+        {
+          "duration": 912,
+          "reason": "ko"
+        },
+        {
+          "duration": 950,
+          "reason": "ko"
+        },
+        {
+          "duration": 1560,
+          "reason": "ko"
+        }
+      ],
+      "selected": [
+        [
+          1,
+          "H14",
+          590,
+          950,
+          950,
+          true
+        ],
+        [
+          2,
+          "H18",
+          1200,
+          1560,
+          1560,
+          true
+        ]
+      ],
+      "sample": {
+        "paintsPerSecond": 20.6,
+        "rafPerSecond": 20.6,
+        "width": 324,
+        "height": 422
+      }
+    }
+  ],
+  "errors": []
+}
