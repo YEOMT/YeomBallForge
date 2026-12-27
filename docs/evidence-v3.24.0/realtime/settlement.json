@@ -1,0 +1,131 @@
+{
+  "node": "v24.24.0",
+  "scope": "buildHighlights only, alternating paired runs",
+  "repeats": 6,
+  "pairsChecked": 18,
+  "fullScans": 1,
+  "comebacks": 2,
+  "equalHighlights": true,
+  "unmodifiedArchive": true,
+  "matches": [
+    {
+      "seed": 324000,
+      "lineup": [
+        "sig_pure_basic",
+        "sig_one_punch"
+      ],
+      "ticks": 1121,
+      "frames": 188,
+      "scanned": 85,
+      "events": 77,
+      "fullScan": false,
+      "highlights": [
+        "comeback",
+        "impact",
+        "ko",
+        "awakening-start"
+      ],
+      "medianMs": {
+        "before": 17.368000000000002,
+        "after": 0.44899999999999995
+      },
+      "samplesMs": {
+        "before": [
+          21.745,
+          16.929,
+          17.535,
+          20,
+          17.201,
+          14.43
+        ],
+        "after": [
+          0.752,
+          0.478,
+          0.38,
+          0.42,
+          0.673,
+          0.376
+        ]
+      }
+    },
+    {
+      "seed": 324001,
+      "lineup": [
+        "sig_baseball",
+        "sig_daldong"
+      ],
+      "ticks": 1992,
+      "frames": 333,
+      "scanned": 189,
+      "events": 154,
+      "fullScan": false,
+      "highlights": [
+        "comeback",
+        "impact",
+        "ko",
+        "awakening-start"
+      ],
+      "medianMs": {
+        "before": 38.217,
+        "after": 0.503
+      },
+      "samplesMs": {
+        "before": [
+          39.177,
+          57.429,
+          37.257,
+          40.325,
+          33.599,
+          37.206
+        ],
+        "after": [
+          0.505,
+          0.501,
+          0.706,
+          0.519,
+          0.387,
+          0.25
+        ]
+      }
+    },
+    {
+      "seed": 324002,
+      "lineup": [
+        "sig_stormcloud",
+        "sig_tagbomb"
+      ],
+      "ticks": 894,
+      "frames": 150,
+      "scanned": 150,
+      "events": 108,
+      "fullScan": true,
+      "highlights": [
+        "impact",
+        "ko",
+        "awakening-start"
+      ],
+      "medianMs": {
+        "before": 32.2905,
+        "after": 0.521
+      },
+      "samplesMs": {
+        "before": [
+          26.87,
+          33.546,
+          31.779,
+          29.108,
+          32.802,
+          35.476
+        ],
+        "after": [
+          0.533,
+          0.796,
+          0.618,
+          0.375,
+          0.509,
+          0.454
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "node": "v24.24.0",
+  "speed": 1,
+  "clients": 31,
+  "planned": 33,
+  "unexpected": [],
+  "phases": [
+    {
+      "label": "LOBBY",
+      "elapsed": 3150.95
+    },
+    {
+      "label": "QUIZ",
+      "elapsed": 3366.23
+    },
+    {
+      "label": "ACTIVE",
+      "elapsed": 123467.56
+    },
+    {
+      "label": "15 MATCHES",
+      "elapsed": 123921.49
+    },
+    {
+      "label": "31 RESUMED",
+      "elapsed": 128482.57
+    },
+    {
+      "label": "CUP 1",
+      "elapsed": 183329.62
+    },
+    {
+      "label": "CUP 2",
+      "elapsed": 346610.01
+    },
+    {
+      "label": "CUP 3",
+      "elapsed": 428494.67
+    },
+    {
+      "label": "CUP 4",
+      "elapsed": 468364.93
+    },
+    {
+      "label": "CUP 5",
+      "elapsed": 509996.97
+    },
+    {
+      "label": "RESULTS",
+      "elapsed": 547618.5
+    },
+    {
+      "label": "REMATCH",
+      "elapsed": 549474.99
+    }
+  ],
+  "wireBytes": 1241823966,
+  "chunks": 0,
+  "lesson": {
+    "students": 30,
+    "answers": 567,
+    "correct": 453,
+    "awarded": 1109,
+    "upgrades": 315,
+    "spent": 461,
+    "confirmed": 315,
+    "classes": 30,
+    "hidden": 10,
+    "augments": 76,
+    "awakenings": 0,
+    "bulk": 0,
+    "late": 0,
+    "minLevel": 4,
+    "maxLevel": 11,
+    "distinctClasses": 18
+  },
+  "levels": [
+    7,
+    9,
+    8,
+    5,
+    7,
+    3,
+    10,
+    8,
+    8,
+    8,
+    6,
+    10,
+    6,
+    8,
+    8,
+    5,
+    9,
+    9,
+    8,
+    4,
+    9,
+    6,
+    7,
+    3,
+    8,
+    7,
+    10,
+    10,
+    6,
+    8
+  ],
+  "awards": 6,
+  "rules": [
+    "H17",
+    "H17",
+    "H17"
+  ],
+  "manual": 31,
+  "clientsLoop": {
+    "p99": 23.3,
+    "max": 246.81
+  },
+  "stateAgeMs": {
+    "n": 38964,
+    "p50": 40,
+    "p99": 504,
+    "max": 2111
+  },
+  "latencyMs": {
+    "createAck": {
+      "n": 1,
+      "p50": 23.64,
+      "p99": 23.64,
+      "max": 23.64
+    },
+    "createState": {
+      "n": 1,
+      "p50": 59.05,
+      "p99": 59.05,
+      "max": 59.05
+    },
+    "joinAck": {
+      "n": 30,
+      "p50": 32.24,
+      "p99": 54.42,
+      "max": 54.42
+    },
+    "joinState": {
+      "n": 30,
+      "p50": 57.13,
+      "p99": 84.79,
+      "max": 84.79
+    },
+    "settingsAck": {
+      "n": 1,
+      "p50": 10.47,
+      "p99": 10.47,
+      "max": 10.47
+    },
+    "settingsState": {
+      "n": 1,
+      "p50": 35.85,
+      "p99": 35.85,
+      "max": 35.85
+    },
+    "startAck": {
+      "n": 1,
+      "p50": 82.64,
+      "p99": 82.64,
+      "max": 82.64
+    },
+    "startState": {
+      "n": 1,
+      "p50": 141.04,
+      "p99": 141.04,
+      "max": 141.04
+    },
+    "answerAck": {
+      "n": 567,
+      "p50": 2.8,
+      "p99": 374.15,
+      "max": 563.91
+    },
+    "answerState": {
+      "n": 567,
+      "p50": 31.46,
+      "p99": 589.32,
+      "max": 676.24
+    },
+    "enhanceAck": {
+      "n": 315,
+      "p50": 3.07,
+      "p99": 83.55,
+      "max": 126.77
+    },
+    "enhanceState": {
+      "n": 315,
+      "p50": 31.41,
+      "p99": 134.65,
+      "max": 151.79
+    },
+    "ackForgeAck": {
+      "n": 315,
+      "p50": 2.78,
+      "p99": 68.7,
+      "max": 113.87
+    },
+    "ackForgeState": {
+      "n": 315,
+      "p50": 31.26,
+      "p99": 123.27,
+      "max": 193.9
+    },
+    "chooseClassAck": {
+      "n": 30,
+      "p50": 1.68,
+      "p99": 48.42,
+      "max": 48.42
+    },
+    "chooseClassState": {
+      "n": 30,
+      "p50": 30.7,
+      "p99": 79.38,
+      "max": 79.38
+    },
+    "chooseAugmentAck": {
+      "n": 76,
+      "p50": 2.42,
+      "p99": 84.15,
+      "max": 84.15
+    },
+    "chooseAugmentState": {
+      "n": 76,
+      "p50": 32.13,
+      "p99": 134.41,
+      "max": 134.41
+    },
+    "hiddenAck": {
+      "n": 10,
+      "p50": 2.22,
+      "p99": 27.03,
+      "max": 27.03
+    },
+    "hiddenState": {
+      "n": 10,
+      "p50": 37.85,
+      "p99": 66.11,
+      "max": 66.11
+    },
+    "queueAck": {
+      "n": 30,
+      "p50": 174.84,
+      "p99": 254.34,
+      "max": 254.34
+    },
+    "queueState": {
+      "n": 30,
+      "p50": 402.42,
+      "p99": 431.23,
+      "max": 431.23
+    },
+    "resumeAck": {
+      "n": 33,
+      "p50": 84.19,
+      "p99": 107.32,
+      "max": 107.32
+    },
+    "resumeState": {
+      "n": 33,
+      "p50": 233.07,
+      "p99": 257.31,
+      "max": 257.31
+    },
+    "advanceAck": {
+      "n": 5,
+      "p50": 4.38,
+      "p99": 8.51,
+      "max": 8.51
+    },
+    "advanceState": {
+      "n": 5,
+      "p50": 45.8,
+      "p99": 66.43,
+      "max": 66.43
+    },
+    "momentReplayAck": {
+      "n": 31,
+      "p50": 207.06,
+      "p99": 264.51,
+      "max": 264.51
+    },
+    "rematchAck": {
+      "n": 1,
+      "p50": 3.25,
+      "p99": 3.25,
+      "max": 3.25
+    },
+    "rematchState": {
+      "n": 1,
+      "p50": 31.33,
+      "p99": 31.33,
+      "max": 31.33
+    }
+  },
+  "server": {
+    "stages": {
+      "LOBBY": {
+        "elapsedMs": 567,
+        "loopMaxMs": 82.64,
+        "rss": 237121536,
+        "heap": 22977952,
+        "socketMax": 27248,
+        "queuedMax": 296869,
+        "upToPongMs": 0,
+        "sendMaxMs": 47.82,
+        "compressQueue": 397,
+        "deliveredBytes": 389917,
+        "skips": 0,
+        "methods": {
+          "state": {
+            "count": 96,
+            "ms": 39.47,
+            "maxMs": 7.22
+          },
+          "tick": {
+            "count": 18,
+            "ms": 4.05,
+            "maxMs": 2.15
+          }
+        }
+      },
+      "QUIZ": {
+        "elapsedMs": 59922,
+        "loopMaxMs": 107.69,
+        "rss": 151580672,
+        "heap": 45424816,
+        "socketMax": 68374,
+        "queuedMax": 1670542,
+        "upToPongMs": 20.91,
+        "sendMaxMs": 715,
+        "compressQueue": 54699,
+        "deliveredBytes": 105463429,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 3691,
+            "ms": 194.1,
+            "maxMs": 4.11
+          },
+          "state": {
+            "count": 11200,
+            "ms": 4189.8,
+            "maxMs": 28.35
+          }
+        }
+      },
+      "FORGE": {
+        "elapsedMs": 60129,
+        "loopMaxMs": 537.94,
+        "rss": 176427008,
+        "heap": 56553640,
+        "socketMax": 38376,
+        "queuedMax": 953145,
+        "upToPongMs": 24.08,
+        "sendMaxMs": 327.34,
+        "compressQueue": 26092,
+        "deliveredBytes": 177229289,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 4073,
+            "ms": 191.81,
+            "maxMs": 13.61
+          },
+          "state": {
+            "count": 14448,
+            "ms": 6215.2,
+            "maxMs": 9.54
+          },
+          "battlePacket": {
+            "count": 31,
+            "ms": 4.45,
+            "maxMs": 3.21
+          }
+        }
+      },
+      "ACTIVE": {
+        "elapsedMs": 59954,
+        "loopMaxMs": 961.19,
+        "rss": 311644160,
+        "heap": 98834376,
+        "socketMax": 114382,
+        "queuedMax": 2304918,
+        "upToPongMs": 740.72,
+        "sendMaxMs": 1305.65,
+        "compressQueue": 101603,
+        "deliveredBytes": 117833936,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 2208,
+            "ms": 15537.63,
+            "maxMs": 873.44
+          },
+          "battlePacket": {
+            "count": 16854,
+            "ms": 1805.42,
+            "maxMs": 15.54
+          },
+          "state": {
+            "count": 1910,
+            "ms": 2307.85,
+            "maxMs": 30.22
+          },
+          "recordFrame": {
+            "count": 4126,
+            "ms": 4851.32,
+            "maxMs": 93.34
+          },
+          "commitMatch": {
+            "count": 15,
+            "ms": 2892.08,
+            "maxMs": 842.04
+          }
+        }
+      },
+      "LOCKED": {
+        "elapsedMs": 3969,
+        "loopMaxMs": 75.78,
+        "rss": 261058560,
+        "heap": 53148552,
+        "socketMax": 60613,
+        "queuedMax": 1696695,
+        "upToPongMs": 0,
+        "sendMaxMs": 97.59,
+        "compressQueue": 0,
+        "deliveredBytes": 7581921,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 162,
+            "ms": 19.64,
+            "maxMs": 4.93
+          },
+          "state": {
+            "count": 155,
+            "ms": 167.81,
+            "maxMs": 7.23
+          },
+          "battlePacket": {
+            "count": 2,
+            "ms": 0.26,
+            "maxMs": 0.22
+          }
+        }
+      },
+      "CUP-1": {
+        "elapsedMs": 159322,
+        "loopMaxMs": 654.78,
+        "rss": 266199040,
+        "heap": 66600160,
+        "socketMax": 116157,
+        "queuedMax": 2531797,
+        "upToPongMs": 423.1,
+        "sendMaxMs": 2034.31,
+        "compressQueue": 57647,
+        "deliveredBytes": 320941450,
+        "skips": 353,
+        "methods": {
+          "tick": {
+            "count": 6281,
+            "ms": 9983.05,
+            "maxMs": 534.32
+          },
+          "battlePacket": {
+            "count": 7372,
+            "ms": 2356.37,
+            "maxMs": 91.65
+          },
+          "state": {
+            "count": 4744,
+            "ms": 3263.56,
+            "maxMs": 162.88
+          }
+        }
+      },
+      "CUP-2": {
+        "elapsedMs": 81868,
+        "loopMaxMs": 68.74,
+        "rss": 259837952,
+        "heap": 56013152,
+        "socketMax": 64579,
+        "queuedMax": 1787169,
+        "upToPongMs": 9.18,
+        "sendMaxMs": 109.31,
+        "compressQueue": 55650,
+        "deliveredBytes": 170627689,
+        "skips": 21,
+        "methods": {
+          "tick": {
+            "count": 3336,
+            "ms": 3498.77,
+            "maxMs": 13.24
+          },
+          "battlePacket": {
+            "count": 3949,
+            "ms": 904.42,
+            "maxMs": 5.47
+          },
+          "state": {
+            "count": 2450,
+            "ms": 1185.19,
+            "maxMs": 6.42
+          }
+        }
+      },
+      "CUP-3": {
+        "elapsedMs": 39911,
+        "loopMaxMs": 82.01,
+        "rss": 256356352,
+        "heap": 59642024,
+        "socketMax": 64494,
+        "queuedMax": 1766515,
+        "upToPongMs": 2.17,
+        "sendMaxMs": 81.5,
+        "compressQueue": 55382,
+        "deliveredBytes": 88971231,
+        "skips": 6,
+        "methods": {
+          "tick": {
+            "count": 1642,
+            "ms": 1832.5,
+            "maxMs": 10.41
+          },
+          "state": {
+            "count": 1272,
+            "ms": 627.59,
+            "maxMs": 2.71
+          },
+          "battlePacket": {
+            "count": 1948,
+            "ms": 462.34,
+            "maxMs": 3.56
+          }
+        }
+      },
+      "CUP-4": {
+        "elapsedMs": 41601,
+        "loopMaxMs": 52.91,
+        "rss": 258998272,
+        "heap": 60970208,
+        "socketMax": 63288,
+        "queuedMax": 1758619,
+        "upToPongMs": 6.49,
+        "sendMaxMs": 56.64,
+        "compressQueue": 55255,
+        "deliveredBytes": 81851435,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 1735,
+            "ms": 1100.26,
+            "maxMs": 8.94
+          },
+          "state": {
+            "count": 1365,
+            "ms": 617.81,
+            "maxMs": 2.94
+          },
+          "battlePacket": {
+            "count": 1434,
+            "ms": 255.13,
+            "maxMs": 2.58
+          }
+        }
+      },
+      "CUP-5": {
+        "elapsedMs": 37575,
+        "loopMaxMs": 73.96,
+        "rss": 272670720,
+        "heap": 52664408,
+        "socketMax": 102251,
+        "queuedMax": 2673177,
+        "upToPongMs": 4.08,
+        "sendMaxMs": 80.21,
+        "compressQueue": 65356,
+        "deliveredBytes": 159151957,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 1566,
+            "ms": 656.38,
+            "maxMs": 6.02
+          },
+          "state": {
+            "count": 1241,
+            "ms": 598.92,
+            "maxMs": 3.25
+          },
+          "battlePacket": {
+            "count": 997,
+            "ms": 165.49,
+            "maxMs": 1.94
+          }
+        }
+      },
+      "RESULTS": {
+        "elapsedMs": 1919,
+        "loopMaxMs": 84.33,
+        "rss": 271269888,
+        "heap": 57496264,
+        "socketMax": 210978,
+        "queuedMax": 6200694,
+        "upToPongMs": 0,
+        "sendMaxMs": 153.52,
+        "compressQueue": 397,
+        "deliveredBytes": 11781712,
+        "skips": 0,
+        "methods": {
+          "tick": {
+            "count": 113,
+            "ms": 2.26,
+            "maxMs": 0.13
+          },
+          "state": {
+            "count": 94,
+            "ms": 41.73,
+            "maxMs": 2.12
+          }
+        }
+      }
+    },
+    "transitions": [
+      {
+        "atMs": 552.18,
+        "phase": "QUIZ"
+      },
+      {
+        "atMs": 60474.32,
+        "phase": "FORGE"
+      },
+      {
+        "atMs": 120603.8,
+        "phase": "ACTIVE"
+      },
+      {
+        "atMs": 180557.81,
+        "phase": "LOCKED"
+      },
+      {
+        "atMs": 184527.11,
+        "phase": "CUP-1"
+      },
+      {
+        "atMs": 343849.01,
+        "phase": "CUP-2"
+      },
+      {
+        "atMs": 425716.71,
+        "phase": "CUP-3"
+      },
+      {
+        "atMs": 465627.75,
+        "phase": "CUP-4"
+      },
+      {
+        "atMs": 507229.07,
+        "phase": "CUP-5"
+      },
+      {
+        "atMs": 544804.21,
+        "phase": "RESULTS"
+      },
+      {
+        "atMs": 546722.82,
+        "phase": "LOBBY"
+      }
+    ],
+    "network": {
+      "connections": 64,
+      "pings": 558,
+      "pongs": 558,
+      "closes": {
+        "1000": 33
+      },
+      "errors": [],
+      "terminations": []
+    },
+    "peak": 15,
+    "official": 15,
+    "cup": 29,
+    "maxClips": 341630,
+    "retained": 0,
+    "rooms": 1,
+    "students": 30,
+    "loopP99": 54.53,
+    "loopMax": 892.34
+  }
+}

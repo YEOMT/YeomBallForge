@@ -1,0 +1,420 @@
+{
+  "node": "v24.24.0",
+  "deflate": true,
+  "stages": [
+    {
+      "name": "setup",
+      "start": 0,
+      "received": 1145721,
+      "maxQueued": 0,
+      "maxPongMs": 0,
+      "maxReadGap": 0,
+      "ms": 664,
+      "loopMax": 155.19,
+      "loopP99": 155.19
+    },
+    {
+      "name": "league",
+      "start": 666,
+      "received": 45565810,
+      "maxQueued": 386311,
+      "maxPongMs": 1972,
+      "maxReadGap": 1574,
+      "ms": 9457,
+      "loopMax": 194.64,
+      "loopP99": 135.4
+    },
+    {
+      "name": "cup",
+      "start": 10124,
+      "received": 180118881,
+      "maxQueued": 113672,
+      "maxPongMs": 504,
+      "maxReadGap": 0,
+      "ms": 18310,
+      "loopMax": 94.37,
+      "loopP99": 69.73
+    }
+  ],
+  "clients": 31,
+  "errors": [],
+  "connections": [
+    {
+      "i": 0,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 1,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 2,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 3,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 4,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 5,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 6,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 7,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 8,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 9,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 10,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 11,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 12,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 13,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 14,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 15,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 16,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 17,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 18,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 19,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 20,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 21,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 22,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 23,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 24,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 25,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 26,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 27,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 28,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 29,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 30,
+      "rejoin": false,
+      "maxPongMs": 0,
+      "probes": 0
+    },
+    {
+      "i": 0,
+      "rejoin": true,
+      "maxPongMs": 1972,
+      "probes": 46
+    },
+    {
+      "i": 1,
+      "rejoin": true,
+      "maxPongMs": 814,
+      "probes": 51
+    },
+    {
+      "i": 2,
+      "rejoin": true,
+      "maxPongMs": 982,
+      "probes": 49
+    },
+    {
+      "i": 3,
+      "rejoin": true,
+      "maxPongMs": 892,
+      "probes": 50
+    },
+    {
+      "i": 4,
+      "rejoin": true,
+      "maxPongMs": 889,
+      "probes": 50
+    },
+    {
+      "i": 5,
+      "rejoin": true,
+      "maxPongMs": 895,
+      "probes": 50
+    },
+    {
+      "i": 6,
+      "rejoin": true,
+      "maxPongMs": 890,
+      "probes": 50
+    },
+    {
+      "i": 7,
+      "rejoin": true,
+      "maxPongMs": 890,
+      "probes": 50
+    },
+    {
+      "i": 8,
+      "rejoin": true,
+      "maxPongMs": 978,
+      "probes": 50
+    },
+    {
+      "i": 9,
+      "rejoin": true,
+      "maxPongMs": 893,
+      "probes": 50
+    },
+    {
+      "i": 10,
+      "rejoin": true,
+      "maxPongMs": 740,
+      "probes": 50
+    },
+    {
+      "i": 11,
+      "rejoin": true,
+      "maxPongMs": 745,
+      "probes": 50
+    },
+    {
+      "i": 12,
+      "rejoin": true,
+      "maxPongMs": 773,
+      "probes": 50
+    },
+    {
+      "i": 13,
+      "rejoin": true,
+      "maxPongMs": 772,
+      "probes": 50
+    },
+    {
+      "i": 14,
+      "rejoin": true,
+      "maxPongMs": 775,
+      "probes": 50
+    },
+    {
+      "i": 15,
+      "rejoin": true,
+      "maxPongMs": 805,
+      "probes": 50
+    },
+    {
+      "i": 16,
+      "rejoin": true,
+      "maxPongMs": 777,
+      "probes": 50
+    },
+    {
+      "i": 17,
+      "rejoin": true,
+      "maxPongMs": 809,
+      "probes": 50
+    },
+    {
+      "i": 18,
+      "rejoin": true,
+      "maxPongMs": 813,
+      "probes": 50
+    },
+    {
+      "i": 19,
+      "rejoin": true,
+      "maxPongMs": 806,
+      "probes": 50
+    },
+    {
+      "i": 20,
+      "rejoin": true,
+      "maxPongMs": 808,
+      "probes": 50
+    },
+    {
+      "i": 21,
+      "rejoin": true,
+      "maxPongMs": 811,
+      "probes": 50
+    },
+    {
+      "i": 22,
+      "rejoin": true,
+      "maxPongMs": 812,
+      "probes": 49
+    },
+    {
+      "i": 23,
+      "rejoin": true,
+      "maxPongMs": 810,
+      "probes": 50
+    },
+    {
+      "i": 24,
+      "rejoin": true,
+      "maxPongMs": 811,
+      "probes": 50
+    },
+    {
+      "i": 25,
+      "rejoin": true,
+      "maxPongMs": 852,
+      "probes": 50
+    },
+    {
+      "i": 26,
+      "rejoin": true,
+      "maxPongMs": 887,
+      "probes": 50
+    },
+    {
+      "i": 27,
+      "rejoin": true,
+      "maxPongMs": 854,
+      "probes": 50
+    },
+    {
+      "i": 28,
+      "rejoin": true,
+      "maxPongMs": 924,
+      "probes": 50
+    },
+    {
+      "i": 29,
+      "rejoin": true,
+      "maxPongMs": 858,
+      "probes": 50
+    },
+    {
+      "i": 30,
+      "rejoin": true,
+      "maxPongMs": 927,
+      "probes": 50
+    }
+  ],
+  "planned": 31,
+  "terminated": [],
+  "serverErrors": [],
+  "completed": 14,
+  "advanced": true
+}
