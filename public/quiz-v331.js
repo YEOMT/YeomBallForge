@@ -1,6 +1,5 @@
 import {htmlEsc as esc} from './ball-ui.js';
-import {TICKETS_PER_CORRECT} from './packages/content/economy.js';
-import {nextStreakReward,streakReward} from './packages/content/signature-economy.js';
+import {quizTicketRules,nextStreakReward,streakReward} from './packages/content/signature-economy.js';
 
 const key='ballforge-auto-next';
 let auto=true;
@@ -72,11 +71,12 @@ export class QuizAdvance{
   }
 }
 
-export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock,streak}){
+export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,number,total,correct,tickets,clock,streak,overdrive=false}){
+  const {perCorrect,multiplier}=quizTicketRules(overdrive);
   const count=streak??f?.streak;
-  const goal=Number.isSafeInteger(count)?count>=10?' · 10연속 달성! 계속 맞히면 매 문제 강화권 6장':` · ${count}연속 · 다음 ${nextStreakReward(count)}연속부터 ${3+streakReward(count)}장`:'';
-  const reward=f?.streakBonus?`정답 +${TICKETS_PER_CORRECT}장 · 연속 정답 ${esc(f.streak)}회! 보너스 +${esc(f.streakBonus)}장`:
-    `✓ 정답 +${esc(f?.awarded??TICKETS_PER_CORRECT)}장`;
+  const goal=Number.isSafeInteger(count)?count>=10?` · 10연속 달성! 계속 맞히면 매 문제 강화권 ${perCorrect+4*multiplier}장`:` · ${count}연속 · 다음 ${nextStreakReward(count)}연속부터 ${perCorrect+(1+streakReward(count))*multiplier}장`:'';
+  const reward=f?.streakBonus?`정답 +${perCorrect}장 · 연속 정답 ${esc(f.streak)}회! 보너스 +${esc(f.streakBonus)}장`:
+    `✓ 정답 +${esc(f?.awarded??perCorrect)}장`;
   const long=q.text.length>26||q.answers.some(a=>a.text.length>13);
   const answers=q.answers.map(({id,text},i)=>{
     const right=f&&text===f.correctText,wrong=f&&!f.correct&&String(id)===String(f.choice);
@@ -90,7 +90,7 @@ export function quizMarkup({q,feedback:f,answerAction,nextAction,active=true,num
   return `<section class="sf-quiz clear-quiz${long?' is-long':''}" data-question-key="${esc(q.attemptId??q.id)}">
     <header><strong data-quiz-count>문제 ${number}${total?' / '+total:''}</strong><time data-quiz-clock>${esc(clock??'')}</time><b>강화권 ${tickets}장</b></header>
     <div class="quiz-content">
-      <div class="quiz-word"><h3>${esc(q.text)}</h3><small>정답 ${correct}개${goal}</small></div>
+      <div class="quiz-word"><h3>${esc(q.text)}</h3><small>${overdrive?'<b class="boost325">폭주 · </b>':''}정답 ${correct}개${goal}</small></div>
       <div class="sf-answers">${answers}</div>
       ${extra?'<details class="quiz-explanation"><summary>해설</summary>'+esc(explanation)+'</details>':''}
     </div>

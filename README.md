@@ -1,8 +1,15 @@
-# DS BALL FORGE v3.24.0 · ALL STARS
+# DS BALL FORGE v3.25.0 · 최강의 한 수와 강화 폭주
 
-[최신 소스](https://github.com/YEOMT/YeomBallForge/tree/main) · [이번 변경과 53개 수용 검사](docs/evidence-v3.24.0/README.md) · [운영 전 확인 사항](docs/deployment.md)
+[최신 소스](https://github.com/YEOMT/YeomBallForge/tree/main) · [특별 규칙과 검증 자료](docs/evidence-v3.25.0/README.md) · [운영 전 확인 사항](docs/deployment.md)
 
 **방 만들기 → 개인전 또는 듀오전 → 방 만들기**로 수업을 열면 개설자가 그 방의 진행자가 됩니다. 참가 코드는 학생 입장용입니다. 대기실에서 명장면 공개 범위와 재생 수를 선택하세요. 기본은 결선 베스트 1입니다. 개인전과 듀오전 결승, 흑백팀 대장전에는 실제 진출자가 등장합니다. 시상 후 학생은 공개된 명장면을 직접 골라 볼 수 있습니다.
+
+**대기실 → 수업 설정 → 설정 저장**에서 두 규칙을 따로 켜거나 함께 켤 수 있습니다. 기본은 모두 꺼짐입니다.
+
+- **최강의 한 수**를 켜면 결선 직전 15초 동안 세 장 중 한 장을 고릅니다. 시간 종료 시 첫 카드를 확정합니다. 선택은 결선 모든 경기에 적용됩니다.
+- **강화 폭주**를 켜면 강화권 50장으로 시작합니다. 연속 정답 보너스를 포함한 정답 보상이 2배입니다. 10연속부터는 매 정답에 12장을 받습니다.
+
+[v3.24.0 ALL STARS와 53개 수용 검사](docs/evidence-v3.24.0/README.md)
 
 [신규 4종과 전투 규칙](docs/v3.23.0.md) · [원화 제작](docs/art323.md) · [경기 기록과 검증](docs/evidence-v3.23.0/README.md)
 

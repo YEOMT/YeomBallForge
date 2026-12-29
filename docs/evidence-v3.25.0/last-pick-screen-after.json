@@ -1,0 +1,87 @@
+{
+  "mode": "duel",
+  "level": 20,
+  "augments": "abc",
+  "awakening": "a",
+  "firstSeed": 325000,
+  "comparison": "Every class in each seat once. One uncontested card against no card, same seed as control.",
+  "duels": 1134,
+  "controls": 54,
+  "trialsPerPick": 108,
+  "controlWinsAcrossBothSeats": 54,
+  "controlMeanSeconds": 17.02,
+  "totals": {
+    "last-stand": {
+      "desc": "HP 20% 이하에서 슈퍼아머 2초 · 경기당 1회",
+      "wins": 53,
+      "flippedToWin": 3,
+      "flippedToLoss": 4,
+      "activations": 73,
+      "meanSeconds": 16.97
+    },
+    "glass": {
+      "desc": "데미지 +25% · 최대 HP -15%",
+      "wins": 66,
+      "flippedToWin": 18,
+      "flippedToLoss": 6,
+      "meanSeconds": 14.27
+    },
+    "giant": {
+      "desc": "최대 HP +12% · 이동속도 -12%",
+      "wins": 71,
+      "flippedToWin": 31,
+      "flippedToLoss": 14,
+      "meanSeconds": 18.48
+    },
+    "berserk": {
+      "desc": "잃은 HP에 따라 데미지 최대 +30%",
+      "wins": 70,
+      "flippedToWin": 16,
+      "flippedToLoss": 0,
+      "meanSeconds": 16.07
+    },
+    "opener": {
+      "desc": "첫 4초 데미지 +30%",
+      "wins": 64,
+      "flippedToWin": 10,
+      "flippedToLoss": 0,
+      "meanSeconds": 16.51
+    },
+    "late": {
+      "desc": "15초 후 데미지 +20%",
+      "wins": 61,
+      "flippedToWin": 7,
+      "flippedToLoss": 0,
+      "meanSeconds": 16.58
+    },
+    "fortress": {
+      "desc": "받는 공격 넉백 -40%",
+      "wins": 55,
+      "flippedToWin": 16,
+      "flippedToLoss": 15,
+      "meanSeconds": 17.52
+    },
+    "accelerate": {
+      "desc": "벽에 튕길 때마다 이동속도 +3% · 최대 +24%",
+      "wins": 47,
+      "flippedToWin": 15,
+      "flippedToLoss": 22,
+      "meanSeconds": 16.89
+    },
+    "execute": {
+      "desc": "HP 20% 이하인 적에게 데미지 +25%",
+      "wins": 60,
+      "flippedToWin": 6,
+      "flippedToLoss": 0,
+      "meanSeconds": 16.82
+    },
+    "survive": {
+      "desc": "치명적인 적 공격을 HP 1로 버티기 · 경기당 1회",
+      "wins": 67,
+      "flippedToWin": 13,
+      "flippedToLoss": 0,
+      "activations": 59,
+      "meanSeconds": 17.6
+    }
+  }
+}

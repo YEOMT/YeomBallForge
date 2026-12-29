@@ -18,6 +18,7 @@ const participants=r=>r.players.filter(p=>!p.waiting);
 const completed=p=>p.initialQuizComplete||p.initialQuestionCount>0&&p.initialAnswered===p.initialQuestionCount;
 const pending=p=>p.pendingSlots>0||p.entryPreview?.pending;
 export function nextAction(room){
+  if(room.phase==='LAST_PICK')return '선택 마감';
   if(room.phase==='QUIZ')return '지금 강화 시작';
   if(room.phase==='FORGE'&&!room.choiceOnly)return room.settings.mode==='ranking'?'지금 자유시간 시작':'출전 마감';
   if(room.phase==='LOCKED'&&!room.teamFinal&&!isTeamRoom(room))return '경기 시작';
@@ -25,6 +26,7 @@ export function nextAction(room){
 }
 
 export function affectedCount(room){
+  if(room.phase==='LAST_PICK')return room.lastPick.total-room.lastPick.selected;
   const active=participants(room);
   if(room.phase==='QUIZ')return active.filter(p=>!completed(p)).length;
   if(room.phase==='FORGE')return active.filter(pending).length;
@@ -48,7 +50,7 @@ export function teacherControls(room,off){
     if(label&&!room.battle?.cupPresentation)items.push(button('advance',label,'sf-primary',off||room.paused));
     if(room.phase==='ACTIVE'){
       const final=finalModeFor(room.settings);
-      const end=final==='black_white'?'리그 마감 · 흑백 팀 결정전':final==='individual_tournament'?'리그 마감 · 토너먼트':'수업 종료';
+      const end=room.settings.lastPick?'리그 마감 · 최강의 한 수':final==='black_white'?'리그 마감 · 흑백 팀 결정전':final==='individual_tournament'?'리그 마감 · 토너먼트':'수업 종료';
       items.push(button('endRanking',end,'sf-danger',off||room.paused));
     }
   }
@@ -72,9 +74,9 @@ export function teacherPrep({room}){
     late.map(p=>'<li><b>'+esc(who(room,p.id))+'</b><span>'+(p.connected?'접속 중':'재접속 대기')+'</span></li>').join('')+'</ul></details>':'';
   const summary=room.choiceOnly?'선택 중 '+room.pendingStudents+'명':quiz?'전체 '+all+'문항 중 '+solved+'회 응답':count+'명 중 '+ready+'명 준비';
   const label=quiz?'문제':room.choiceOnly?'선택 마무리':'첫 강화';
-  const next=quiz?'첫 강화':tournament?'대진 발표':'자유시간';
+  const next=quiz?'첫 강화':tournament?(room.settings.lastPick?'최강의 한 수':'대진 발표'):'자유시간';
   return '<section class="sf-panel ct-prep" data-kind="'+(quiz?'quiz':'forge')+'">'+
-    '<header><strong>'+label+'</strong><span>다음 · '+next+'</span></header>'+
+    '<header><strong>'+(room.settings.overdrive?'강화 폭주 · ':'')+label+'</strong><span>다음 · '+next+'</span></header>'+
     '<h2>'+heading+'</h2><time data-prep-clock></time><p>'+summary+'</p>'+
     '<progress value="'+(quiz?solved:ready)+'" max="'+Math.max(1,quiz?all:count)+'" aria-label="'+summary+'"></progress>'+
     '<dl class="ct-metrics">'+stats+'</dl></section>'+

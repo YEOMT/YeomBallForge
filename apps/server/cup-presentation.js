@@ -13,6 +13,7 @@ export function finalist(b){
   const displayLevel=effectiveDisplayLevel(b);
   return {id:b.id,name:b.name,ai:!!b.ai,displayLevel,level:b.level,prestige:b.prestige??0,
     classId:b.classId,ballId:b.ballId,ballName:b.ballName,
+    ...(b.lastPickId?{lastPickId:b.lastPickId}:{}),
     focus:progress318(b.augmentPicks,displayLevel).focus};
 }
 

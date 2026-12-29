@@ -1,3 +1,4 @@
+import {pickImpulse} from './last-pick.js';
 import {fourAdapters} from './four313.js';
 import {count321,resistance321,share321,repeat321,place321} from './five321.js';
 import {sixAdapter} from './signature-new311.js';
@@ -86,7 +87,7 @@ function context(a,b,m,run){
   }
   function kick(target,nx,ny,impulse){
     if(a.duo&&target!==b&&target.teamId===b.teamId||deniesMotion(a,target,b,'kick'))return 0;
-    impulse*=(target===b&&s.state.v321?1:resistance321(target,a.tick))*(target!==b?s.state.formPush??1:1);
+    impulse*=pickImpulse(target,b)*(target===b&&s.state.v321?1:resistance321(target,a.tick))*(target!==b?s.state.formPush??1:1);
     const J=force(s.state.v321&&target!==b?target:enemy());
     if(target!==b&&impulse&&a.judges321)target.forcedAt321=a.tick;
     return m.addKick(target,nx,ny,Math.max(-1.4*J,Math.min(1.4*J,impulse))/target.cl.mass);

@@ -1,3 +1,4 @@
+import {drawLastPick} from './last-pick-hud.js';
 import {duoHud} from './duo-canvas.js';
 import {displayLevelText} from './packages/content/economy.js';
 import {signatureLabel,loadoutLabel,combatName} from './signature-battle.js';
@@ -79,6 +80,7 @@ export function drawCombatHud(c,f,w,h,now,trail,selected,options={}){
     const element=ELEMENTS[b.element]||ELEMENTS.neutral;c.font=`600 ${small?10:12}px "Segoe UI","Malgun Gothic",sans-serif`;c.fillStyle='#B4C6DA';
     const support=clarity?supportLine(c,clarity,b.id,x,small?23:28,width,small):0;
     c.fillText(b.signature?player:`${element.icon} ${element.name} · ${identity}`,x+portrait,small?23:28,Math.max(32,width-support-portrait));
+    if(b.signature)drawLastPick(c,b,player,x+portrait,small?23:28,width-support-portrait);
     const y=small?43:49,barH=small?19:22,hp=trail.value(b.id,b.hp,b.maxHp,now),g=healthGeometry(x,width,hp.blue,hp.red,right);
     c.fillStyle='#39414b';c.fillRect(x,y,width,barH);c.fillStyle='#ef4444';c.fillRect(g.redX,y,g.redWidth,barH);c.fillStyle='#2563eb';c.fillRect(g.blueX,y,g.blueWidth,barH);
     c.fillStyle='#73b8ff';c.fillRect(g.blueX,y,g.blueWidth,2);c.strokeStyle='#97bbcd66';c.lineWidth=1;c.strokeRect(x+.5,y+.5,width-1,barH-1);

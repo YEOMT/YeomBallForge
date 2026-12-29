@@ -142,7 +142,7 @@ export class RankingView{
     app.classList.toggle('cp-deciding',!!own&&this.tab==='forge'&&pending(own));
     app.classList.toggle('cp-closing',!!r.choiceOnly||r.phase==='DRAINING');
     const inQuiz=this.tab==='quiz',title=r.choiceOnly?(queue.length?'선택 마무리':'출전 준비 완료'):
-      r.phase==='FORGE'?'첫 강화':r.phase==='DRAINING'?esc(drainingText(rank)):'자유시간';
+      r.phase==='FORGE'?(r.settings.overdrive?'강화 폭주':'첫 강화'):r.phase==='DRAINING'?esc(drainingText(rank)):'자유시간';
     patch(this.nodes.partner,isDuo(r)&&!m.currentMatch?partnerInfo(s):'');
     const announce=!isDuo(r)&&r.phase==='ACTIVE'&&!m.currentMatch&&Date.now()<(this.initialAnnouncementUntil||0);
     const inline=this.tab==='live'&&!isDuo(r);
@@ -271,7 +271,7 @@ export class RankingView{
     if(panel.querySelector('.sf-quiz')?.dataset.questionKey!==key)panel._html=null;
     const old=panel.querySelector('.quiz-content');
     const scroll=old?.parentElement.dataset.questionKey===key?old.scrollTop:0;
-    patch(panel,quizMarkup({q,feedback:f,answerAction:'rankAnswer',nextAction:'rankNext',
+    patch(panel,quizMarkup({q,feedback:f,overdrive:s.room.settings.overdrive,answerAction:'rankAnswer',nextAction:'rankNext',
       active:enabled&&this.waitingAttempt!==key,number:number+(!f&&q===m.question?1:0),
       total:initial?m.initialQuestionCount:null,correct:m.correct||0,tickets:inv.tickets,streak:m.quizStreak}));
     const content=panel.querySelector('.quiz-content');

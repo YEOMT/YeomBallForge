@@ -1,4 +1,5 @@
 import {saveMoment} from './showreel324.js';
+import {finalBuild} from './last-pick.js';
 import {recordBattle} from './battle-awards.js';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {deflateSync,inflateSync} from 'node:zlib';
@@ -49,7 +50,7 @@ export class TeamFinal {
     this.rows=standings.map((row,i)=>{
       const {id,name,rank,leagueScore,rating,activityPoints,officialLeagueMatches}=row;
       const members=this.paired?room.duo.finalBuilds(id):[entrant(room.students.get(id))];
-      for(const b of members)this.builds.set(b.id,b);
+      for(const b of members)this.builds.set(b.id,finalBuild(room,b));
       const seats=members.map(b=>this.publicSeat(b));
       const humans=seats.filter(b=>!b.ai);
       return {id,name,rank,leagueRank:i+1,leagueScore,rating,activityPoints,officialLeagueMatches,

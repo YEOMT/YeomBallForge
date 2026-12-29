@@ -38,9 +38,9 @@ export function createInventory(prefix = 'ball',rulesetId='legacy-v2') {
   return inv;
 }
 export const initialInventory = createInventory;
-export function fundInventory(inv) {
+export function fundInventory(inv, startingTickets = BASE_TICKETS) {
   currentInventory(inv);
-  if (!inv.funded) {inv.tickets = BASE_TICKETS; inv.funded = true;}
+  if (!inv.funded) {inv.tickets = startingTickets; inv.funded = true;}
   return inv.tickets;
 }
 export function inventoryBuild(inv, slotId = inv.selectedSlotId) {

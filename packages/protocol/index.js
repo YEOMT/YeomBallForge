@@ -13,7 +13,7 @@ export function finalSettings(settings,msg){
   const finalMode=settings.mode==='ranking'?mode:'league_only';
   return {finalMode,finalTournament:finalMode==='individual_tournament'};
 }
-export const DEFAULTS = Object.freeze({ partyMode:'solo', formationSeconds:60, mode: 'ranking', sessionMinutes:15, finalMode:'league_only', finalTournament:false, packId:'all', questionCount: 50, quizSeconds: PREPARATION.quizMs/1000, forgeSeconds: PREPARATION.forgeMs/1000 });
+export const DEFAULTS = Object.freeze({ overdrive:false, lastPick:false, partyMode:'solo', formationSeconds:60, mode: 'ranking', sessionMinutes:15, finalMode:'league_only', finalTournament:false, packId:'all', questionCount: 50, quizSeconds: PREPARATION.quizMs/1000, forgeSeconds: PREPARATION.forgeMs/1000 });
 export const MAX_STUDENTS = 30;
 export const MAX_PAYLOAD = 128 * 1024;
 
@@ -44,7 +44,7 @@ export function readReplayChunk(entry,msg){
   return ack;
 }
 export const EMOJI = Object.freeze(['🔥', '👏', '⚡', '💫']);
-export const PHASES = Object.freeze(['LOBBY', 'ACTIVE', 'DRAINING', 'QUIZ', 'FORGE', 'LOCKED', 'BATTLE', 'RESULTS']);
+export const PHASES = Object.freeze(['LOBBY', 'ACTIVE', 'DRAINING', 'QUIZ', 'FORGE', 'LAST_PICK', 'LOCKED', 'BATTLE', 'RESULTS']);
 export function ensure(condition, message) {
   if (!condition) throw new Error(message);
 }

@@ -173,7 +173,8 @@ export function movePendulum311(a,b,slow=1){
   // The orbit's commanded amplitude varies by zone and build. The hard
   // safety stop beyond that orbit is not a reachable turning point.
   p.amplitude=target;
-  const g=1100*freq*freq,gravity=g/p.L;
+  const swingFreq=freq*(b.lastPickSpeed??1);
+  const g=1100*swingFreq*swingFreq,gravity=g/p.L;
   // Peak tangential speed for this swing, from potential to kinetic
   // energy; the global speed limiter isn't the speed of this orbit.
   p.centreSpeed=Math.min(p.cap*p.L,Math.sqrt(2*g*p.L*(1-Math.cos(target))));

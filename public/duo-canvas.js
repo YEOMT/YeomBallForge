@@ -1,5 +1,6 @@
 // DUO uses the same world scale, effects and recorded playback clock as 1:1.
 // Only the HUD and the portrait marks are drawn on this additional layer.
+import {drawLastPick} from './last-pick-hud.js';
 import {status317} from './parts315.js';
 import {loss323} from './score323.js';
 import {status321} from './parts321.js';
@@ -108,6 +109,7 @@ export function duoHud(c,f,w,h,now,trail,options,fit){
     const badge=status321(c,b,f,x+bw,headY,x+bw-identity,small)||
       status317(c,b,f,x+bw,headY,x+bw-identity,small,options);
     if(badge>=0)c.fillText(fit(c,name,Math.max(6,x+bw-identity-badge)),identity,headY,Math.max(6,x+bw-identity-badge));
+    if(badge>=0)drawLastPick(c,b,name,identity,headY,x+bw-identity-badge);
     const barH=clamp(rowH*.35,11,21),barY=y+rowH*.52;
     const gold=b.classId==='sig_golden'&&!(f.abilityRevision>=28),barW=space-(gold?26:0);
     const hp=trail.value(b.id,b.alive?b.hp:0,b.maxHp,now),g=healthGeometry(left,barW,hp.blue,hp.red,right);
