@@ -1,14 +1,15 @@
+import {perkLabel} from './special325.js';
 import {htmlEsc as esc,portrait} from './ball-ui.js';
 import {effectiveDisplayLevel} from './packages/content/economy.js';
 
 const art=p=>portrait({...p,targetDisplayLevel:p.displayLevel},'ball-portrait-hero');
 const name=p=>(p.ai?'<small>AI</small> ':'')+esc(p.ai?p.name.replace(/^AI +/,''):p.name);
-function entrant(p){
+function entrant(p,room){
   const level=p.displayLevel??effectiveDisplayLevel(p);
   const stage=level>=20?'초월':level>=16?'각성':'기본';
   const focus=/^[abc]$/.test(p.focus)?' · '+p.focus.toUpperCase()+' 특화':'';
   return '<figure>'+art(p)+'<figcaption><strong>'+name(p)+'</strong><b>'+esc(p.ballName)+
-    '</b><span>Lv.'+level+' · '+stage+focus+'</span></figcaption></figure>';
+    '</b><span>Lv.'+level+' · '+stage+focus+'</span>'+perkLabel(room.lastPickIds?.[p.id]??p.lastPickId)+'</figcaption></figure>';
 }
 
 // Seek once to the server clock on entry/reconnect. Routine snapshots must
@@ -27,7 +28,7 @@ export function showFinal(el,sides,kind,remainingMs,{room,options}){
   const labels=captain?['흑팀','백팀']:['A','B'];
   const heading=captain?'대장전':paired?'듀오 결승':'개인 결승';
   const side=(rows,i)=>'<div class="stars-side"><div class="stars-label">'+labels[i]+'</div>'+
-    '<div class="stars-cast">'+rows.map(entrant).join('')+'</div></div>';
+    '<div class="stars-cast">'+rows.map(p=>entrant(p,room)).join('')+'</div></div>';
   el.innerHTML='<section class="stars-final" data-kind="'+kind+'" data-paired="'+paired+
     '" data-still="'+reduced+'" data-paused="'+!!room.paused+'" style="--seek:'+Math.min(0,remainingMs-4000)+'ms">'+
     '<header><span>'+(captain?'CAPTAIN MATCH':'GRAND FINAL')+'</span><h2>'+heading+'</h2></header>'+

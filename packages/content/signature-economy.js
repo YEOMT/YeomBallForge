@@ -1,4 +1,4 @@
-import {MAX_LEVEL, publicLevel, effectiveDisplayLevel} from './economy.js';
+import {BASE_TICKETS, TICKETS_PER_CORRECT, MAX_LEVEL, publicLevel, effectiveDisplayLevel} from './economy.js';
 import {SIGNATURE_HIDDEN_CLASSES, SIGNATURE_META} from './signature-v3.js';
 import {ensure} from '../protocol/index.js';
 
@@ -30,6 +30,11 @@ export const SIGNATURE_LEVELS=Object.freeze([
   [23,  4, 3, 8]
 ].map(([to,chancePct,normal,protectedTotal])=>Object.freeze({to,chancePct,normal,protectedTotal})));
 const byTarget=Object.freeze(Object.fromEntries(SIGNATURE_LEVELS.map(row=>[row.to,row])));
+
+// Room modifiers are independent of the forge quote and paid-ticket ledger.
+const standardQuiz=Object.freeze({start:BASE_TICKETS,perCorrect:TICKETS_PER_CORRECT,multiplier:1});
+const overdriveQuiz=Object.freeze({start:50,perCorrect:TICKETS_PER_CORRECT*2,multiplier:2});
+export const quizTicketRules=overdrive=>overdrive===true?overdriveQuiz:standardQuiz;
 
 export const STREAK_MILESTONES=Object.freeze([3,5,7,10]);
 export const streakReward=s=>Number.isSafeInteger(s)?STREAK_MILESTONES.filter(n=>n<=s).length:0;

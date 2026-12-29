@@ -1,3 +1,4 @@
+import {settingsFields,lastPickScreen,perkLabel} from './special325.js';
 import {mountReel} from './showreel324.js';
 import {collectNews,protectPresses} from './classroom-input.js';
 import {isDuo,composing,formation,consentPanel,actDuo,tickDuo,management,bindDuoDrag} from './duo316.js';
@@ -27,8 +28,8 @@ import {classResults} from './results-v331.js';
 
 export { getSavedSession };
 
-const screens = { LOBBY:lobby, QUIZ:quiz, FORGE:forge, LOCKED:locked, RESULTS:classResults };
-const symbols = {ACTIVE:'✦',DRAINING:'◷',LOBBY:"⌂", QUIZ:"?", FORGE:"✧", LOCKED:"◆", BATTLE:"✹", RESULTS:"★" };
+const screens = { LAST_PICK:lastPickScreen, LOBBY:lobby, QUIZ:quiz, FORGE:forge, LOCKED:locked, RESULTS:classResults };
+const symbols = {LAST_PICK:'',ACTIVE:'✦',DRAINING:'◷',LOBBY:"⌂", QUIZ:"?", FORGE:"✧", LOCKED:"◆", BATTLE:"✹", RESULTS:"★" };
 
 function formatClock(ms) {
   const seconds = Math.max(0,Math.ceil(ms / 1000));
@@ -110,7 +111,7 @@ export class SessionUI {
     this.change = e => { this.onChange(e).catch(err => this.notify(err.message)); };
     this.input = e => {
       const form = e.target.closest('[data-form="settings"]');
-      if (form) this.settingsDraft = {...this.room.settings,...this.settingsDraft,...Object.fromEntries(new FormData(form))};
+      if (form) this.settingsDraft = {...this.room.settings,...this.settingsDraft,...settingsFields(form)};
     };
     this.submit = e => { this.onSubmit(e).catch(err => this.notify(err.message)); };
   }
@@ -218,6 +219,7 @@ export class SessionUI {
       this.formState = formState;
     } else this.formState = null;
     if (old && (old.runId !== this.room.runId || old.phase !== this.room.phase)) {
+      if(this.room.phase==='LAST_PICK')document.querySelector('#overlay[open]')?.close();
       this.closeReview?.();this.closeReview=null;
       this.answerFeedback = null;this.ack?.cancel();this.allCandidates=false;
       this.forgeFx = null;
@@ -304,7 +306,7 @@ export class SessionUI {
     const {online,waiting:late}=attendance(room);
     const role = this.teacher ? '접속 '+online.length+'명'+(late.length?' · 다음 판 대기 '+late.length+'명':'') :
       me.waiting ? "관전자" : esc(who(room,me.id,me.name||this.identity?.name||'학생'));
-    nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modeLabel) + '</span></div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
+    nodeWith(this.root,"[data-head]",'<div class="sf-status-inner"><div class="sf-context"><b class="bf-copyable">방 ' + esc(room.code) + '</b><span>' + role + '</span><span>' + esc(modeLabel) + '</span>' + perkLabel(room.lastPickIds?.[me.id]) + '</div><div class="sf-phase"><span>' + symbols[room.phase] + '</span> ' +
       esc(room.paused?'잠시 멈췄어요':phaseLabel) + (hasClock ? ' <time data-clock></time>' : '') + '</div></div>');
     collectNews(this,room);
     const interrupt=JSON.stringify([this.locked,room.paused,room.duo?.invite?.id,me.incomingChallenge?.inviteId]);
@@ -382,7 +384,7 @@ export class SessionUI {
       const open=[...body.querySelectorAll('details')].map(el=>el.open);
       if(!nodeWith(this.root,'[data-body]',screen(this)))return;
       const field=focused?.name;
-      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode','partyMode','formationSeconds','showreel','showScope'].includes(field))
+      if(field&&['questionCount','quizSeconds','forgeSeconds','mode','sessionMinutes','finalMode','partyMode','formationSeconds','showreel','showScope','lastPick','overdrive'].includes(field))
         body.querySelector('[name="'+field+'"]')?.focus({preventScroll:true});
       if(same)body.querySelectorAll('details').forEach((el,i)=>{if(open[i])el.open=true;});
       const canvas=body.querySelector('canvas[data-emblem]');
@@ -535,6 +537,10 @@ export class SessionUI {
     if(action==='autoWatch'&&this.teacher){const enabled=!!this.cast?.manualLive||!(r.ranking?.autoWatch??m.autoWatch??true);if(enabled)this.cast?.resumeAutoBroadcast?.();else this.cast?.stopAutoBroadcast?.({manual:true});return this.cmd('watchMode',{enabled});}
     if(['replay','highlight'].includes(action)){this.cast?.stopAutoBroadcast?.({manual:true});return receiveReplay(this,action,value);}
     switch (action) {
+      case 'chooseLastPick':
+        if(!this.teacher&&r.phase==='LAST_PICK'&&!r.paused&&!m.lastPick?.chosenId&&m.lastPick?.choices.includes(value))
+          await this.cmd(action,{lastPickId:value,runId:r.runId,phaseRevision:r.phaseRevision});
+        break;
       case 'classNews': {
         this.unread=0;collectNews(this,r);
         const items=this.news.map(x=>'<li>'+esc(x.name)+' · Lv.'+(21-x.tier+(x.prestige??0))+' '+
@@ -564,10 +570,12 @@ export class SessionUI {
       case 'endRanking':
       case 'advance': {
         if(!this.teacher||this.busy||r.paused)break;
-        const label=action==='advance'?nextAction(r):isTeamRoom(r)?'리그 마감 · 팀 편성':r.settings.finalTournament?'리그 마감 · 토너먼트 시작':'수업 종료';
+        const label=action==='advance'?nextAction(r):r.settings.lastPick?'리그 마감 · 최강의 한 수':isTeamRoom(r)?'리그 마감 · 팀 편성':r.settings.finalTournament?'리그 마감 · 토너먼트 시작':'수업 종료';
         if(!label)break;
         const copy='<p>남은 시간 '+formatClock(this.remaining())+' · 영향받는 학생 '+affectedCount(r)+'명</p>'+
-          (action==='endRanking'?'<p>진행 중인 경기와 선택을 마친 뒤 '+(isTeamRoom(r)?'리그 순위와 출전 공을 확정하고 흑백 팀을 편성합니다.':r.settings.finalTournament?'리그 순위로 최종 토너먼트를 시작합니다.':'시상으로 넘어갑니다.')+'</p>':'');
+          (r.phase==='LAST_PICK'?'<p>미선택자는 첫 카드로 확정됩니다.</p>':
+           action==='endRanking'&&r.settings.lastPick?'<p>진행 중인 경기와 선택을 마친 뒤 결선 증강을 선택합니다.</p>':
+           action==='endRanking'?'<p>진행 중인 경기와 선택을 마친 뒤 '+(isTeamRoom(r)?'리그 순위와 출전 공을 확정하고 흑백 팀을 편성합니다.':r.settings.finalTournament?'리그 순위로 최종 토너먼트를 시작합니다.':'시상으로 넘어갑니다.')+'</p>':'');
         if(!await this.modal(label+'?',copy,label))break;
         // The class may already have advanced while the teacher checked the timer.
         if(this.room.phaseRevision!==r.phaseRevision||this.room.runId!==r.runId||this.room.phase!==r.phase||
@@ -686,7 +694,7 @@ export class SessionUI {
     if (event.target.dataset.form !== "settings") return;
     event.preventDefault();
     if(this.locked||!this.teacher||this.room.phase!=='LOBBY')return;
-    const cfg = Object.fromEntries(new FormData(event.target));
+    const cfg = settingsFields(event.target);
     if(cfg.mode==='tournament'){delete cfg.sessionMinutes;delete cfg.finalMode;}
     for (const k of ["quizSeconds","forgeSeconds","questionCount","sessionMinutes","formationSeconds"]) if(k in cfg)cfg[k] = Number(cfg[k]);
     await this.cmd("settings",cfg,() => { this.settingsDraft = null; this.notify("수업 설정을 저장했습니다."); });

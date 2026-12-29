@@ -102,7 +102,7 @@ test('322 · spawn, queue, DUO, AI and frozen tournament seats ignore supplied e
   assert.equal(p.build.element,'machine');
   const a=createArena([{...p.build,id:'rail',element:'water'},player('sig_judge',1)]);
   assert.deepEqual(arenaSnapshot(a).balls.map(b=>b.element),['machine','neutral']);
-  assert.equal(a.combatVersion,'3.24.0');
+  assert.equal(a.combatVersion,'3.25.0');
 });
 
 function queue(a,source,target,extra={}){

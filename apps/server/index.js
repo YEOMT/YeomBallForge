@@ -57,6 +57,7 @@ const contentPaths = new Set([
   '/packages/sim/signature-growth391.js','/packages/sim/signature-fang392.js','/packages/sim/signature-steel392.js',
   '/packages/sim/phi3132.js','/packages/sim/identity3132.js',
   '/packages/sim/unstoppable-v393.js','/packages/sim/contact-budget393.js','/packages/sim/tuning-v393.js','/packages/sim/middle-rewards394.js',
+  '/packages/content/last-pick.js','/packages/sim/last-pick.js',
   '/packages/content/specialization318.js','/packages/content/signature-v3.js','/packages/content/signature-stats.js','/packages/content/signature-build.js','/packages/content/signature-economy.js','/packages/content/signature-data.js',
   '/packages/sim/signature-v3.js','/packages/sim/signature-hidden.js','/packages/sim/signature-augments.js','/packages/sim/signature-domains.js','/packages/sim/signature-finishers.js','/packages/sim/signature-primitives.js',
   '/packages/content/league.js', '/packages/content/classes.js', '/packages/content/economy.js', '/packages/content/balls.js', '/packages/content/forge.js', '/packages/content/inventory.js',
@@ -378,7 +379,7 @@ export function createGameServer(options = {}) {
             const created = new Room(code, now, rulesetId);
             created.duoEnabled=options.duoEnabled??process.env.BALLFORGE_DUO!=='0';
             // Accept settings only. A caller cannot select a room code or assign a role.
-            created.teacherAction({type:'settings',partyMode:msg.partyMode,formationSeconds:msg.formationSeconds,finalTournament:msg.finalTournament,finalMode:msg.finalMode},now);
+            created.teacherAction({type:'settings',overdrive:msg.overdrive,lastPick:msg.lastPick,partyMode:msg.partyMode,formationSeconds:msg.formationSeconds,finalTournament:msg.finalTournament,finalMode:msg.finalMode},now);
             rooms.set(code, created);
             data = attach(created, created.teacher);
           } else {
@@ -466,7 +467,7 @@ export function createGameServer(options = {}) {
       const cupChange=room.cup&&room.sentCupStage!==room.cup.stageId;
       if(cupChange)room.sentCupStage=room.cup.stageId;
       const changed=dirty.delete(room)||cupChange;
-      const stateDue = changed||(summaryDue&&room.duo.phase==='forming')||(summaryDue && ['QUIZ','FORGE','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
+      const stateDue = changed||(summaryDue&&room.duo.phase==='forming')||(summaryDue && ['QUIZ','FORGE','LAST_PICK','LOCKED','BATTLE','ACTIVE','DRAINING'].includes(room.phase));
       const cache = new Map(),prepared=room.cup?new Map():null;
       for (const p of room.members()) {
         if (!p.socket) continue;

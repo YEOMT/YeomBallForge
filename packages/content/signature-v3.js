@@ -8,7 +8,7 @@ import {expansionData} from './signature-expansion.js';
 import {roster392} from './signature-roster392.js';
 import {signatureData} from './signature-data.js';
 
-export const SIGNATURE_VERSION='3.24.0';
+export const SIGNATURE_VERSION='3.25.0';
 export const SIGNATURE_RULESET='signature-v3';
 export const ABILITY_REVISION=28;
 // The order defines the sixteen equiprobable intervals for signature offers.

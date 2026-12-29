@@ -1,3 +1,4 @@
+import {pickImpulse} from './last-pick.js';
 import {applyDomainAwareSlow} from './domain-control.js';
 import {deniesMotion} from './unstoppable-v393.js';
 import {COMBAT as rules} from '../content/classes.js';
@@ -127,6 +128,8 @@ export function makeContext(a,self,enemy,m){
     impulse(b,vx,vy){
       if(![vx,vy].every(Number.isFinite))throw Error('invalid impulse');
       if(deniesMotion(a,b,self,'impulse'))return;
+      const scale=pickImpulse(b,self);
+      vx*=scale;vy*=scale;
       const oldX=b.kx,oldY=b.ky;
       b.kx=clamp(b.kx+vx,-320,320);b.ky=clamp(b.ky+vy,-320,320);ctx.effects++;
       if(a.sig.monitor)ctx.audit(b===self?'velocityChange':'knockback',dist(b.kx-oldX,b.ky-oldY));

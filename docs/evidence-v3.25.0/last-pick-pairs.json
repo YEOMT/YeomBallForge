@@ -1,0 +1,52 @@
+{
+  "mode": "duel",
+  "level": 20,
+  "augments": "abc",
+  "awakening": "a",
+  "firstSeed": 325500,
+  "comparison": "Both sides hold different perks. Alternate the perks using the same seed for each pair.",
+  "duels": 1080,
+  "trialsPerPick": 216,
+  "totals": {
+    "last-stand": {
+      "wins": 90,
+      "losses": 126
+    },
+    "glass": {
+      "wins": 115,
+      "losses": 101
+    },
+    "giant": {
+      "wins": 127,
+      "losses": 89
+    },
+    "berserk": {
+      "wins": 124,
+      "losses": 92
+    },
+    "opener": {
+      "wins": 97,
+      "losses": 119
+    },
+    "late": {
+      "wins": 103,
+      "losses": 113
+    },
+    "fortress": {
+      "wins": 104,
+      "losses": 112
+    },
+    "accelerate": {
+      "wins": 106,
+      "losses": 110
+    },
+    "execute": {
+      "wins": 93,
+      "losses": 123
+    },
+    "survive": {
+      "wins": 121,
+      "losses": 95
+    }
+  }
+}

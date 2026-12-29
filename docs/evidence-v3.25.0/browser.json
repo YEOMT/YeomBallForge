@@ -1,0 +1,52 @@
+{
+  "version": "3.25.0",
+  "fixture": "Loopback WS, server clock, chosen builds, resumed teacher and student",
+  "checks": [
+    {
+      "label": "rules",
+      "width": 1366,
+      "height": 768,
+      "fits": true,
+      "pageFits": true
+    },
+    {
+      "label": "choices",
+      "width": 390,
+      "height": 844,
+      "fits": true,
+      "pageFits": true
+    },
+    {
+      "label": "compact",
+      "width": 320,
+      "height": 568,
+      "fits": true,
+      "pageFits": true
+    },
+    {
+      "label": "progress",
+      "width": 1366,
+      "height": 768,
+      "fits": true,
+      "pageFits": true
+    },
+    {
+      "label": "final",
+      "width": 1366,
+      "height": 768,
+      "fits": true,
+      "pageFits": true
+    },
+    {
+      "label": "final-mobile",
+      "width": 390,
+      "height": 844,
+      "fits": true,
+      "pageFits": true
+    }
+  ],
+  "errors": [],
+  "engine": "Chromium 133.0.6943.0",
+  "resumeSameOffer": true,
+  "timeoutFirstCard": true
+}

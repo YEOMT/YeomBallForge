@@ -7,13 +7,12 @@ import {DuelInvites} from './duel-invites.js';
 import { randomInt, randomUUID, createHash } from 'node:crypto';
 import { deflateSync, inflateSync } from 'node:zlib';
 import { ensure, PREPARATION } from '../../packages/protocol/index.js';
-import { tierOf, TICKETS_PER_CORRECT, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
+import { tierOf, ECONOMY_VERSION,ECONOMY_RULES } from '../../packages/content/economy.js';
 import { INVENTORY_SLOTS,createInventory, fundInventory, inventoryBuild, createBall, ensureInventoryCore, resetInventoryBall, deleteBall, setStorageLock, mutateBall,selectBall,selectBattleBall } from '../../packages/content/inventory.js';
-import {signatureResetQuote} from '../../packages/content/signature-economy.js';
+import {quizTicketRules,signatureResetQuote,streakReward} from '../../packages/content/signature-economy.js';
 import {signatureHiddenEligible,signatureBuild,validateSignatureRef,expireSignatureOffer,combatElement,signatureCombatFields} from '../../packages/content/signature-build.js';
 import {choiceSlots,entryPreview,forgetSlot,freezeEntry,needsChoice,rememberEntry} from './tournament-entry.js';
 import {LEAGUE_RULES,placementRating} from '../../packages/content/league.js';
-import {streakReward} from '../../packages/content/signature-economy.js';
 import { buildReady, finalizeBuild } from '../../packages/content/forge.js';
 import { createArena, stepArena, arenaSnapshot, RULESET_VERSION } from '../../packages/sim/index.js';
 import {summarizeEvents,claritySummary} from '../../packages/sim/replay.js';
@@ -74,6 +73,7 @@ export class RankingSession {
     this.metrics={ticks:0,tickMs:[],maxActive:0,maxEvents:0,maxFrameBytes:0};
     this.economyRules=room.economyRules??ECONOMY_RULES;
     this.signature=signatureBuild(room);
+    this.quizTickets=quizTicketRules(this.signature&&room.settings.overdrive);
     this.versions=this.signature?{...room.versions,rulesetVersion:room.versions.combatVersion}:{};
     this.learning={answers:0,correct:0,normalAttempts:0,protectedAttempts:0,failures:0,resets:0,recoveries:0,
       ...(this.signature?{growth:{success:0,eligible:0,offers:0,accepted:0},streakBonuses:0}:{}),
@@ -84,7 +84,7 @@ export class RankingSession {
   }
   join(p) {
     if(p.inventory)return;
-    p.waiting=false;p.inventory=createInventory(p.id,this.room.rulesetId);fundInventory(p.inventory);
+    p.waiting=false;p.inventory=createInventory(p.id,this.room.rulesetId);fundInventory(p.inventory,this.quizTickets.start);
     if(this.signature){
       p.inventory.safeguardUsed=p.inventory.slots[0].safeguardUsed=Boolean(p.safeguardUsed);
     }p.rating=1000;p.ratingDelta=0;p.bestRating=1000;
@@ -151,11 +151,11 @@ export class RankingSession {
     let streakBonus=0;
     if(this.signature){
       p.quizStreak=correct?p.quizStreak+1:0;
-      streakBonus=streakReward(p.quizStreak);
+      streakBonus=streakReward(p.quizStreak)*this.quizTickets.multiplier;
       p.streakBonusTotal+=streakBonus;
       this.learning.streakBonuses+=streakBonus;
     }
-    const awarded=correct?TICKETS_PER_CORRECT+streakBonus:0;
+    const awarded=correct?this.quizTickets.perCorrect+streakBonus:0;
     if(correct){p.correct++;p.inventory.tickets+=awarded;}
     if(this.room.phase==='QUIZ'){p.initialAnswered++;if(correct)p.initialCorrect++;}
     this.learning.answers++;if(correct)this.learning.correct++;

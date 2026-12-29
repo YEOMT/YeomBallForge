@@ -1,3 +1,4 @@
+import {selectedPick,applyPickStats,accelerateOnBounce,pickDamage,pickImpulse,triggerResistance,reserveLastHp,pickView} from './last-pick.js';
 import {DUO_SIDE,allied,aliveEnemies,initDuo,selectTargets,settleDuo,decideDuo,resultFields,resolveGoals} from './duo.js';
 import {partitionZones} from './signature-domains.js';
 import {stageReward} from './tuning-v393.js';
@@ -330,6 +331,10 @@ export function createArena(builds, options = {}) {
       slowUntil: -1, slowFactor: 1, teleportedAt: -1, combo: 0, beat: 0, rage: 0, rageUntil: -1,
       tether: null, killedById: null, killedByName: null, cause: null, kx:0,ky:0, state:{}, awakeningUsed:false, awakeningUntil:-1,
     };
+    if(stats&&build.lastPickId!=null){
+      Object.assign(ball,selectedPick(build));
+      applyPickStats(ball);
+    }
     ball.baseRadius=ball.r;configureTactic(ball);ball.baseCombat={...ball.cl};configureEvolution(ball);configureAwakening(ball);configureHero(ball);return ball;
   });
   // Preserve the original physical ordering and its RNG consumption. Combat
@@ -787,7 +792,7 @@ function move(a, b) {
     clamp(speed + (desired - speed) * .075*(b.sig?.state.recovery??1), cl.speed * .75 * factor, rules.speedCap * Math.min(1, factor));
   const [nx, ny] = unit(b.vx, b.vy);
   const f323=b.sig?.state.v323;
-  const motor=f323?.motor?f323.motor*(b.submerged323?1:factor):restricted?Math.min(desired,nextSpeed):nextSpeed;
+  const motor=f323?.motor?f323.motor*(b.submerged323?b.lastPickSpeed??1:factor):restricted?Math.min(desired,nextSpeed):nextSpeed;
   const heading=deployed&&!speed?b.sig.state.v321.direction:undefined;
   b.vx = (heading==null?nx:Math.cos(heading))*motor; b.vy = (heading==null?ny:Math.sin(heading))*motor;
   if(b.classId==='sig_rail')dispatch(b,'motor');
@@ -817,6 +822,7 @@ function move(a, b) {
   if (!wall||b.submerged323) return;
   if(b.phiSpin)delete b.phiSpin;
   if(b.armor)a.traceArmor?.(b,'wall');
+  if(b.lastPickId==='accelerate'&&b.teleportedAt!==a.tick)accelerateOnBounce(b);
   if(!deployed&&b.classId!=='sig_pure_basic')engageOnBounce(a, b, wallNx, wallNy);
   const wallEnergy = kineticEnergy(cl.mass, Math.max(0,incomingX*wallNx)) + kineticEnergy(cl.mass, Math.max(0,incomingY*wallNy));
   b.heading = Math.atan2(b.vy, b.vx);
@@ -1347,7 +1353,7 @@ function applyDamage(a) {
     // strike (hourglass) carries its independent share through the root cap.
     const multiplier=a.sig&&h.damageCopy?1+(matchup-1)*(h.freshShare??0):matchup;
     const modified=source?basis*multiplier*signatureSkillMultiplier(a,h):basis;
-    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,modified*hostileDamageMultiplier(a,h)));
+    let raw = heroDamageBudget(a,h,awakeningRemainingDamage(a,h,modified*hostileDamageMultiplier(a,h)*pickDamage(a,h)));
     // The original 17 jobs use post-modifier flat caps, including reflected hits.
     if(h.signatureRoot&&!split){
       raw=Math.max(0,Math.min(raw,h.signatureLimit-h.signatureRoot.used));
@@ -1390,8 +1396,9 @@ function applyDamage(a) {
   }
   for (const [target, hits] of batches) {
     target.lethalTickHpRatio=target.stepStartHpRatio??target.hp/target.maxHp;
-    const total = hits.reduce((sum, h) => sum + h.value, 0);
-    const fraction = total > 0 ? Math.min(1, target.hp / total) : 0;
+    const requested = hits.reduce((sum, h) => sum + h.value, 0);
+    const total=target.lastPickId==='survive'?reserveLastHp(a,target,hits,requested,emit):requested;
+    const fraction = requested > 0 ? Math.min(1, Math.min(target.hp,total)/requested) : 0;
     const bySource = new Map();
     for (const h of hits) {
       const amount = h.value * fraction;
@@ -1402,7 +1409,7 @@ function applyDamage(a) {
       if(amount>0&&h.source?.sig&&h.kind==='prism')collectColor(h.source.sig.state,h.projectile);
       const heavy=HEAVY_HITS.has(h.kind);
       const railBrace=target.sig?.state.rail39?.sliding&&target.sig.public.augmentPicks[15]==='c';
-      const actualPush=amount>0?(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
+      const actualPush=amount>0?pickImpulse(target,h.source)*(railBrace?.9:1)*(h.push??0)*(h.source?.sig?.state.formPush??1)*
         (h.king323?.3+.7*resistance321(target,a.tick):resistance321(target,a.tick))*(heavy?1.22*(a.combatTuning?.heavyScale??1.18):1):0;
       const resistance=target.trait?.id==='stability'?target.trait.params.impulse:1;
       const pair = h.duoPair?.pair??a.impact?.pair;
@@ -1638,6 +1645,7 @@ export function stepArena(a) {
   }
   for(const b of live)if(b.sig?.state.clock?.request)resolveRewind(a,b,emit);
   if(a.four323)settleRisks323(a,emit);
+  for(const b of live)if(b.lastPickId==='last-stand')triggerResistance(a,b);
   if(a.expansion)for(const b of live)dispatch(b,'post');
   if(a.mason311)masonBodies311(a);
   if(a.pendulum311)constrainPendulum311(a);
@@ -1691,6 +1699,7 @@ export function arenaSnapshot(a, {sinceTick = a.tick - 12} = {}) {
       ballId: b.ballId, path: b.path, ballName: b.ballName, portraitKey: b.portraitKey, glyph: b.glyph,traitId:b.traitId,
       ...(a.duo?{...resultFields(b),targetId:b.alive&&!b.submerged323&&b.sig.enemy?.alive&&!b.sig.enemy.submerged323?b.sig.enemy.id:null}:{}),
       ...(b.sig?{signature:signatureSnapshot(b)}:{}),
+      ...(b.lastPickId?pickView(a,b):{}),
       ...(b.riskDamage?{riskDamage:round(b.riskDamage)}:{}),
       ...(b.sig?.fourView?{four:fourView(b)}:{}),
       ...(b.sig?.sixView?{six:sixSnapshot(b)}:{}),

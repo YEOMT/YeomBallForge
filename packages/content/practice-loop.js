@@ -41,7 +41,7 @@ function finalizePracticeInventory(lesson){
 // Reissue combat metadata only. Never upgrade a packet, a frozen loadout,
 // a running match or a replay. Receipts and hidden offers keep their clocks.
 function resumePracticeSlot(b,now){
-  const previous=b?.abilityRevision===28?'3.23.0':b?.abilityRevision===27?'3.22.0':b?.abilityRevision===26?'3.21.0':b?.abilityRevision===25&&['3.18.0','3.19.0','3.20.0'].includes(b.buildVersion)
+  const previous=b?.abilityRevision===28&&['3.23.0','3.24.0'].includes(b.buildVersion)?b.buildVersion:b?.abilityRevision===27?'3.22.0':b?.abilityRevision===26?'3.21.0':b?.abilityRevision===25&&['3.18.0','3.19.0','3.20.0'].includes(b.buildVersion)
     ?b.buildVersion:b?.abilityRevision===24?'3.17.0':b?.abilityRevision===23?'3.16.1':b?.abilityRevision===22?'3.16.0':b?.abilityRevision===21?'3.15.0':b?.abilityRevision===20?'3.14.0':b?.abilityRevision===19?'3.13.2':b?.abilityRevision===18?'3.13.0':b?.abilityRevision===17&&['3.12.0','3.11.1'].includes(b.buildVersion)?b.buildVersion:b?.abilityRevision===16?'3.11.0':b?.abilityRevision===15?'3.10.0':b?.abilityRevision===14?'3.9.5':b?.abilityRevision===13?'3.9.4':b?.abilityRevision===12?'3.9.3':b?.abilityRevision===11?'3.9.2':null;
   if(!previous||!signatureBuild(b)||b.locked||b.storageLocked||
     b.buildVersion!==previous||b.contentVersion!==previous||b.combatVersion!==(previous==='3.12.0'?'3.11.1':previous)||

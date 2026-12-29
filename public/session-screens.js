@@ -1,3 +1,4 @@
+import {specialSettings,specialNotice} from './special325.js';
 import {showSettings,showNotice} from './showreel324.js';
 import {EMOJI} from './packages/protocol/index.js';
 import {partySettings,isDuo} from './duo316.js';
@@ -7,10 +8,10 @@ export {who};
 import {displayLevelText} from './packages/content/economy.js';
 import {SIGNATURE_RULESET} from './packages/content/signature-v3.js';
 import {renderForge} from './forge-view.js';
-import { BASE_TICKETS, TICKETS_PER_CORRECT } from "./packages/content/economy.js";
+import {quizTicketRules} from './packages/content/signature-economy.js';
 import { ballOf, portrait, weightLine } from "./ball-ui.js";
 
-export const phases = { ACTIVE:"랭킹", DRAINING:"대결 마무리 중", LOBBY:"시작 대기", QUIZ:"문제 시간", FORGE:"강화 시간", LOCKED:"출전 준비", BATTLE:"자동 대결", RESULTS:"수업 결과" };
+export const phases = { LAST_PICK:"최강의 한 수", ACTIVE:"랭킹", DRAINING:"대결 마무리 중", LOBBY:"시작 대기", QUIZ:"문제 시간", FORGE:"강화 시간", LOCKED:"출전 준비", BATTLE:"자동 대결", RESULTS:"수업 결과" };
 export const modes = { ranking:"랭킹 도전 · 1:1", tournament:"토너먼트 · 1:1" };
 export const esc = value => String(value ?? "").replace(/[&<>"']/g, x => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[x]);
 const disabled = value => value ? " disabled" : "";
@@ -67,8 +68,8 @@ function settings(s) {
       '<label>리그 종료 후<select name="finalMode">'+Object.entries(finalLabels).map(([id,label])=>
         '<option value="'+id+'"'+(id===final?' selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
       (final==='black_white'?teamNote:'<p class="sf-note">준비 2분은 별도입니다. 리그 종료 후 진행 중인 경기를 마치고, 선택한 방식으로 우승자를 정해요.</p>'):
-      '<p class="sf-note">문제와 강화 후 바로 개인 토너먼트를 시작해요.</p>') +
-    showSettings(cfg)+'<button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
+      '<p class="sf-note">문제와 강화 후 개인 토너먼트를 시작해요.</p>') +
+    specialSettings(cfg)+showSettings(cfg)+'<button class="sf-button" type="submit"' + disabled(s.busy) + '>설정 저장</button></form>' +
     '<div class="sf-rule"></div><h4>문제은행 관리</h4>' +
     '<div class="sf-actions"><label class="sf-button sf-upload">TXT 업로드<input type="file" data-file="bank" accept=".txt,text/plain"' + disabled(s.busy) + '></label>' +
     button("bankPreview","문제 미리보기","",!bank.preview?.length) +
@@ -86,13 +87,13 @@ export function lobby(s) {
     (room.bank?.filename||'교사 문제은행')+' · '+Number(room.bank?.count||0)+'문항';
   const team=isTeamRoom(room),theme=team?' bw-lobby':'';
   if (!s.teacher) return title("", me.waiting ? "다음 판을 기다리고 있어요" : "참가 완료") +
-    '<div class="sf-grid'+theme+'"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>'+(isDuo(room)?'선생님이 시작하면 같이할 친구를 선택해요.':'선생님이 시작하면 문제가 나와요')+'</p>'+schedule(room.settings)+showNotice(room.settings)+(team?teamNote:'')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
+    '<div class="sf-grid'+theme+'"><section class="sf-panel sf-wait"><canvas data-emblem width="240" height="220" aria-label="내 기본 공"></canvas><h3 class="sf-lobby-name">'+esc(escPlainName(s))+'</h3>'+'<p>'+(isDuo(room)?'선생님이 시작하면 같이할 친구를 선택해요.':'선생님이 시작하면 문제가 나와요')+'</p>'+schedule(room.settings)+specialNotice(room.settings)+showNotice(room.settings)+(team?teamNote:'')+'</section>' + '<details class="sf-panel sf-lobby-roster"><summary>참가 '+room.players.filter(p=>!p.waiting).length+'명 · 명단 보기</summary>'+roster(s)+'</details></div>';
   return '<div class="sf-grid sf-host-lobby'+theme+'"><div class="sf-stack"><section class="sf-panel sf-invite"><div><h3>참가 코드</h3><strong class="sf-code bf-copyable">' +
     esc(String(room.code).slice(0,3)) + '<span>' + esc(String(room.code).slice(3)) + '</span>' + '</strong>' +
     (team?'<p class="sf-format-label">흑백 팀 결정전 · 공 1개</p>':'')+'<p>QR을 찍거나 참가 코드를 입력하세요.</p>' +
     button("copy","참가 링크 복사","",false,url.toString()) + '</div><p hidden data-qr-error>QR을 불러오지 못했어요. 코드나 링크로 참가하세요.</p><img data-qr alt="학생 참가용 QR 코드" src="' + esc(qr.href) + '" width="176" height="176"></section>' +
     '<section class="sf-panel sf-lobby-setup"><h3>'+esc(isDuo(room)?'듀오 랭킹 · 2:2':modes[room.settings.mode])+'</h3>' +
-    schedule(room.settings)+showNotice(room.settings) +
+    schedule(room.settings)+specialNotice(room.settings)+showNotice(room.settings) +
     '<p class="sf-bank-label">'+esc(bankLabel)+'</p><details open><summary>수업 설정·문제은행</summary>'+settings(s)+'</details></section></div>'+
     roster(s,true) + '</div>';
 }
@@ -112,20 +113,21 @@ function teacherProgress(s) {
 export function quiz(s) {
   if (s.teacher) return teacherProgress(s);
   const { room, me } = s;
+  const {start,perCorrect}=quizTicketRules(room.settings.overdrive);
   const feed = s.answerFeedback;
   const q = feed?.question || me.question;
   const count = room.settings.questionCount;
   const answered = me.answered || 0;
   if (!q) return title("QUIZ", "퀴즈를 모두 풀었습니다") + '<div class="sf-panel sf-wait"><div class="sf-large-symbol">✓</div><h3>정답 ' +
     me.correct + '개</h3><p>' + (me.streakBonusTotal?'연속 보상 +'+me.streakBonusTotal+'장 포함 · ':'') +
-    '<b>강화권 ' + (me.inventory?.tickets ?? BASE_TICKETS + me.correct * TICKETS_PER_CORRECT) + '장</b>으로 시작합니다.</p></div>';
+    '<b>강화권 ' + (me.inventory?.tickets ?? start + me.correct * perCorrect + (me.streakBonusTotal || 0)) + '장</b>으로 시작합니다.</p></div>';
   const ix = Math.min(count, feed?.index || answered + 1);
   return title("", "문제를 풀어 강화권을 모아요") + '<section class="sf-panel sf-quiz" data-question-key="'+esc(q.attemptId||q.id)+'"><div class="sf-quiz-meta"><b>문항 ' + numbered(ix) +
     ' <span>/ ' + numbered(count) + '</span></b><span>정답 ' + me.correct + '개</span></div><progress aria-label="제출한 문항" value="' + answered + '" max="' + count + '"></progress>' +
     '<h3>' + esc(q.text) + '</h3><div class="sf-answers">' + q.answers.map((a,i) =>
       button("answer", '<span>' + 'ABCD'[i] + '</span>' + esc(a.text), 'sf-answer' + (feed?.correctText === a.text ? ' sf-correct' : feed?.choice === a.id ? ' sf-wrong' : ''),
         s.busy || room.paused || !!feed, a.id)).join('') + '</div>' + (feed ? '<p class="sf-feedback" role="status"><b>' +
-    (feed.correct ? '정답! +' + (feed.awarded??TICKETS_PER_CORRECT) : '정답은 ' + esc(feed.correctText) + '입니다.') + '</b> ' + esc(feed.explanation === '정답은 ‘' + feed.correctText + '’입니다.' ? '' : feed.explanation || "") + '</p>'+button('quizNext','다음 문제','sf-primary',room.paused) :
+    (feed.correct ? '정답! +' + (feed.awarded??perCorrect) : '정답은 ' + esc(feed.correctText) + '입니다.') + '</b> ' + esc(feed.explanation === '정답은 ‘' + feed.correctText + '’입니다.' ? '' : feed.explanation || "") + '</p>'+button('quizNext','다음 문제','sf-primary',room.paused) :
     '<p class="sf-note">문항별로 한 번만 답을 제출할 수 있습니다.</p>') + '</section>';
 }
 

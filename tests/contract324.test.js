@@ -23,7 +23,8 @@ test('Opening_Lineups and Ball_Moments_54 · exact rosters, copy, labels and uni
 test('Highlight_Rules and Release_Contract · points, titles, timing, payload and version defaults',()=>{
   assert.deepEqual([...rules].map(([id,r])=>[id,r.base,r.title]),spec.rules);
   const {show,readOnlyBattle}=spec.contract;
-  for(const key of ['combatVersion','abilityRevision','economyVersion','rulesetId'])
+  assert.equal(SIGNATURE_HANDSHAKE.combatVersion,'3.25.0');
+  for(const key of ['abilityRevision','economyVersion','rulesetId'])
     assert.equal(SIGNATURE_HANDSHAKE[key],readOnlyBattle[key],key);
   assert.equal(CUP_TIME.intro,show.soloIntroMs);
   assert.equal(CUP_TIME.countdown,show.countdownMs);

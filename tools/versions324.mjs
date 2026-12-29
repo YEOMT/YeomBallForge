@@ -1,4 +1,4 @@
-// Pass a local checkout of v3.23.0 with its dependencies. Neither server
+// Pass a local checkout of v3.24.0 with its dependencies. Neither server
 // binds to the LAN. No valid teacher credentials are needed for this test.
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
@@ -9,12 +9,12 @@ import {SIGNATURE_HANDSHAKE as latest} from '../packages/protocol/index.js';
 import {createGameServer} from '../apps/server/index.js';
 
 const baseline=process.argv[2];
-assert.ok(baseline,'node tools/versions324.mjs <local-v3.23.0-checkout>');
+assert.ok(baseline,'node tools/versions324.mjs <local-v3.24.0-checkout>');
 const load=file=>import(pathToFileURL(resolve(baseline,file)).href);
 const {SIGNATURE_HANDSHAKE:prior}=await load('packages/protocol/index.js');
 const {createGameServer:previous}=await load('apps/server/index.js');
-assert.equal(prior.buildVersion,'3.23.0');
-assert.equal(latest.buildVersion,'3.24.0');
+assert.equal(prior.buildVersion,'3.24.0');
+assert.equal(latest.buildVersion,'3.25.0');
 for(const [make,local,remote] of [[previous,prior,latest],[createGameServer,latest,prior]]){
   const game=make({production:false,origins:[]});
   try{

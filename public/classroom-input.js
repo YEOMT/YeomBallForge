@@ -51,7 +51,7 @@ export function collectNews(s,room){
   }
   const btn=s.root.querySelector('[data-action=classNews]');
   const muted=s.options.announcements===false;
-  btn.hidden=s.teacher||muted||!!room.teamFinal||room.phase==='RESULTS';
+  btn.hidden=s.teacher||muted||!!room.teamFinal||room.phase==='RESULTS'||room.phase==='LAST_PICK';
   if(s.teacher)return;
   for(const item of room.announcements??[]){
     if(s.newsSeen.has(item.id))continue;

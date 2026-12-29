@@ -1,0 +1,106 @@
+{
+  "version": "3.25.0",
+  "method": "Exact DP for one ball, consecutive correct answers. Protect targets >= 10, no resets, transfers, hidden changes or time limits.",
+  "rows": [
+    {
+      "correct": 0,
+      "overdrive": false,
+      "tickets": 10,
+      "reachPct": {
+        "16": 0,
+        "20": 0,
+        "23": 0
+      }
+    },
+    {
+      "correct": 0,
+      "overdrive": true,
+      "tickets": 50,
+      "reachPct": {
+        "16": 0.85487,
+        "20": 0,
+        "23": 0
+      }
+    },
+    {
+      "correct": 10,
+      "overdrive": false,
+      "tickets": 49,
+      "reachPct": {
+        "16": 0.7068,
+        "20": 0,
+        "23": 0
+      }
+    },
+    {
+      "correct": 10,
+      "overdrive": true,
+      "tickets": 128,
+      "reachPct": {
+        "16": 94.88011,
+        "20": 1.62478,
+        "23": 0.00008
+      }
+    },
+    {
+      "correct": 20,
+      "overdrive": false,
+      "tickets": 109,
+      "reachPct": {
+        "16": 83.82819,
+        "20": 0.3133,
+        "23": 0
+      }
+    },
+    {
+      "correct": 20,
+      "overdrive": true,
+      "tickets": 248,
+      "reachPct": {
+        "16": 99.99952,
+        "20": 48.51174,
+        "23": 0.45353
+      }
+    },
+    {
+      "correct": 30,
+      "overdrive": false,
+      "tickets": 169,
+      "reachPct": {
+        "16": 99.72247,
+        "20": 11.41939,
+        "23": 0.00769
+      }
+    },
+    {
+      "correct": 30,
+      "overdrive": true,
+      "tickets": 368,
+      "reachPct": {
+        "16": 100,
+        "20": 86.05878,
+        "23": 6.42505
+      }
+    },
+    {
+      "correct": 50,
+      "overdrive": false,
+      "tickets": 289,
+      "reachPct": {
+        "16": 99.99998,
+        "20": 65.66932,
+        "23": 1.47197
+      }
+    },
+    {
+      "correct": 50,
+      "overdrive": true,
+      "tickets": 608,
+      "reachPct": {
+        "16": 100,
+        "20": 99.34728,
+        "23": 42.14763
+      }
+    }
+  ]
+}

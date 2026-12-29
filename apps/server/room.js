@@ -1,4 +1,5 @@
 import {showSettings,checkShow,beginReel,clearReel,finishReel,reelSummary,readMoment,trackMoment,saveMoment} from './showreel324.js';
+import {withLastPick,finalBuild} from './last-pick.js';
 import {recordBattle,battleAwards} from './battle-awards.js';
 import {DuoClass,DUO_COMMANDS} from './duo.js';
 import {skipBudget} from './skip-budget.js';
@@ -73,6 +74,7 @@ export class Room {
     this.competition = null;
     this.cup=null;
     this.teamFinal=null;
+    this.pickRound=null;this.lastPickIds=null;
     this.ranking = null;
     this.lastBroadcast = null;
     this.broadcastHoldUntilTick=0;
@@ -150,6 +152,7 @@ export class Room {
       case 'ACTIVE': this.ranking.end(now); return;
       case 'QUIZ':
       case 'FORGE': return this.ranking.advancePreparation(now,true);
+      case 'LAST_PICK': return this.pickRound.finish(this,now);
       case 'LOCKED':
         return this.setPhase(this.competition.done ? 'RESULTS' : 'BATTLE', now);
       default: throw new Error('현재 단계에서는 다음 단계로 넘길 수 없습니다.');
@@ -157,30 +160,38 @@ export class Room {
   }
   startTeamFinal(now,standings){
     ensure(this.ranking?.teamMode&&!this.teamFinal&&!this.competition,'팀 결정전이 이미 시작됐습니다.');
+    // In solo black/white an odd final seed is the fixed reserve. In duo
+    // the host may still switch an odd roster to a cup, so include all pairs.
+    const starters=standings.slice(0,standings.length-standings.length%2);
     this.teacher.focus=this.teacher.pinnedMatchId=null;
-    this.teamFinal=new TeamFinal(this,standings,now);
+    withLastPick(this,now,starters,at=>{this.teamFinal=new TeamFinal(this,standings,at);});
   }
   startDuoFinal(now,standings,tournament){
     ensure(!this.teamFinal&&!this.competition,'이미 결선이 시작됐습니다.');
     this.teacher.focus=this.teacher.pinnedMatchId=null;
-    this.teamFinal=new TeamFinal(this,standings.filter(x=>x.eligible),now,tournament);
+    const units=standings.filter(x=>x.eligible);
+    withLastPick(this,now,units,at=>{this.teamFinal=new TeamFinal(this,units,at,tournament);});
   }
   startTournament(now,seedOrder=null){
-        if(this.settings.partyMode==='duo'){
-          this.ranking.finalsStarted=true;
-          return this.startDuoFinal(now,this.ranking.finalStandings??this.duo.standings(),true);
-        }
-        ensure(this.settings.mode==='tournament'||this.ranking?.finalsStarted,'새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
-        const builds = this.active().map(p => ({ ...signatureCombatFields(p.build),id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
-          classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: combatElement(p.build), traitId:p.build.traitId }));
-        this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'),seedOrder?{seedOrder}:{});
-        this.teacher.focus=this.competition.active[0]?.id??null;
-        this.teacher.pinnedMatchId=null;this.lastBroadcast=null;this.broadcastHoldUntilTick=0;
-        if(signatureBuild(this)){
-          this.cup=new CupPresentation(this);
-          return this.setPhase('LOCKED',now,CUP_TIME.intro/1000);
-        }
-        return this.setPhase('LOCKED', now, 5);
+    if(this.settings.partyMode==='duo'){
+      this.ranking.finalsStarted=true;
+      return this.startDuoFinal(now,this.ranking.finalStandings??this.duo.standings(),true);
+    }
+    ensure(this.settings.mode==='tournament'||this.ranking?.finalsStarted,'새 경기는 1:1 토너먼트만 시작할 수 있습니다.');
+    const players=this.active();
+    return withLastPick(this,now,players,at=>this.openTournament(players,at,seedOrder));
+  }
+  openTournament(players,now,seedOrder){
+    const builds = players.map(p => finalBuild(this,{ ...signatureCombatFields(p.build),id: p.id, name: p.name, level: p.build.level, tier: tierOf(p.build.level),
+      classId: p.build.classId, ballId: p.build.ballId, path: p.build.path, element: combatElement(p.build), traitId:p.build.traitId }));
+    this.competition = createCompetition(builds, 'tournament', randomInt(0x100000000), randomBytes(9).toString('base64url'),seedOrder?{seedOrder}:{});
+    this.teacher.focus=this.competition.active[0]?.id??null;
+    this.teacher.pinnedMatchId=null;this.lastBroadcast=null;this.broadcastHoldUntilTick=0;
+    if(signatureBuild(this)){
+      this.cup=new CupPresentation(this);
+      return this.setPhase('LOCKED',now,CUP_TIME.intro/1000);
+    }
+    return this.setPhase('LOCKED', now, 5);
   }
   tick(now,scheduled=true) {
     if(this.closed)return false;
@@ -261,6 +272,7 @@ export class Room {
     this.competition = null;
     this.cup=null;
     this.teamFinal=null;
+    this.pickRound=null;this.lastPickIds=null;
     this.ranking = null;
     this.lastBroadcast = null;this.broadcastHoldUntilTick=0;
     this.cheers = [];this.featured=new FeaturedMatches();this.announcements=[];this.announced.clear();
@@ -316,6 +328,9 @@ export class Room {
     } else if (TEACHER_COMMANDS.has(msg.type)) {
       ensure(p===this.teacher&&p.role==='teacher','교사만 사용할 수 있는 기능입니다.');
       result = this.teacherAction(msg, now);
+    } else if(msg.type==='chooseLastPick'){
+      ensure(this.phase==='LAST_PICK'&&p.role==='student'&&!p.waiting,'최강의 한 수 선택 시간이 아닙니다.');
+      result=this.pickRound.choose(this,p,msg,now);
     } else if (msg.type === 'watch') {
       ensure(!this.teamFinal&&!this.paused,'팀 결선 또는 일시정지 중에는 중계 경기를 변경할 수 없습니다.');
       if(this.ranking&&!this.competition) {
@@ -406,6 +421,9 @@ export class Room {
         ensure(['solo','duo'].includes(next.partyMode)&&[30,60,90,120].includes(next.formationSeconds),'참가 방식과 짝 정하기 시간을 확인하세요.');
         if(next.partyMode==='duo')ensure(signatureBuild(this)&&this.duoEnabled!==false,'현재 서버에서 새 듀오 수업을 열 수 없습니다.');
         Object.assign(next,finalSettings(next,msg));
+        ensure(typeof next.lastPick==='boolean'&&typeof next.overdrive==='boolean','특별 규칙을 확인하세요.');
+        ensure(signatureBuild(this)||!(next.lastPick||next.overdrive),'특별 규칙은 최신 수업에서만 사용 가능합니다.');
+        if(next.mode==='ranking'&&next.finalMode==='league_only')next.lastPick=false;
         ensure(next.finalMode!=='black_white'||signatureBuild(this),'흑백 팀 결정전은 최신 수업에서만 가능합니다.');
         next.questionCount=this.bank.count;
         if(signatureBuild(this))checkShow(next);
@@ -448,6 +466,7 @@ export class Room {
       case 'advance':
         ensure(msg.confirm===true,'다음 단계 진행을 확인하세요.');
         ensure(!this.paused&&!this.choiceOnly,'일시정지 또는 선택 마무리 중입니다.');
+        if(this.pickRound)ensure(msg.phaseRevision===this.phaseRevision,'현재 선택 단계를 확인하세요.');
         if(this.cup)this.cup.validate(msg);
         this.advance(now);break;
       case 'endSession':
@@ -573,12 +592,15 @@ export class Room {
     const order=this.stateOrder(),duo=this.duo.view(p,now);
     if(this.ranking) {
       const current=this.ranking.state(p,this.duo.enabled?duo:null),isTeacher=p.role==='teacher';
+      if(this.pickRound)Object.assign(current.me,this.pickRound.privateView(p.id));
       if(this.ranking.tournament&&!this.teamFinal&&!isTeacher&&this.phase==='RESULTS'){
         current.me.recentMatches=[...this.duelReports.values()].filter(m=>m.players.some(x=>x.id===p.id)).slice(-3).reverse()
           .map(m=>({...m,result:m.winnerId===p.id?'win':'loss',opponent:m.players.find(x=>x.id!==p.id)}));
       }
       return {type:'state',room:{code:this.code,runId:this.runId,...order,...(duo?{duo:this.teamFinal?{...duo,duos:[]}:duo}:{}),phase:this.phase,paused:this.paused,deadline:this.deadline,
-        serverTime:now,remainingMs:this.teamFinal?this.teamFinal.remainingMs:this.phase==='LOCKED'?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
+        serverTime:now,remainingMs:this.teamFinal?this.teamFinal.remainingMs:(this.phase==='LOCKED'||this.pickRound)?(this.paused?this.left:Math.max(0,(this.deadline??now)-now)):current.ranking.remainingMs,settings:this.settings,economyVersion:ECONOMY_VERSION,...this.versions,
+        ...(this.pickRound?{lastPick:this.pickRound.summary()}:{}),
+        ...(this.lastPickIds?{lastPickIds:this.lastPickIds}:{}),
         choiceOnly:this.choiceOnly,choiceEndsAt:this.choiceEndsAt,
         ...(isTeacher&&this.choiceOnly?{pendingStudents:this.ranking.pendingStudents()}:{}),
         ...(this.teamFinal?{teamFinal:this.teamFinal.view(isTeacher)}:{}),
